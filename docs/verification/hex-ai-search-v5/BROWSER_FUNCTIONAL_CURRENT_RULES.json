@@ -1,0 +1,138 @@
+{
+  "schema": "lifeline-hex-v5-browser-observation-v1",
+  "status": "PASS_REAL_BROWSER_WORKER_FUNCTIONAL",
+  "observedBy": "root via CUA in-app Chromium browser",
+  "url": "http://127.0.0.1:8012/tests/hex-v5-browser.html",
+  "startedAt": "2026-10-21T06:35:20.303Z",
+  "finishedAt": "2026-10-21T06:35:33.415Z",
+  "browser": "Chromium 155.0.0.0 Windows 10 Win64",
+  "action": "Clicked 开始真实 Worker 验收 and read the rendered status and report-json after completion",
+  "plannedCases": 13,
+  "passedCases": 13,
+  "elapsedMs": 13112,
+  "maxResponseMs": 463.40000000596046,
+  "appliedCandidateActions": 55,
+  "simulatedHumanActions": 84,
+  "rows": [
+    {
+      "id": "n5-c4-ai1",
+      "status": "PASS",
+      "aiActions": 3,
+      "humanActions": 6,
+      "maxResponseMs": 203.7999999821186
+    },
+    {
+      "id": "n5-c4-ai2",
+      "status": "PASS",
+      "aiActions": 6,
+      "humanActions": 4,
+      "maxResponseMs": 138.59999999403954
+    },
+    {
+      "id": "n5-c5-ai1",
+      "status": "PASS",
+      "aiActions": 3,
+      "humanActions": 8,
+      "maxResponseMs": 264.59999999403954
+    },
+    {
+      "id": "n5-c5-ai2",
+      "status": "PASS",
+      "aiActions": 6,
+      "humanActions": 6,
+      "maxResponseMs": 181.5
+    },
+    {
+      "id": "n5-c6-ai1",
+      "status": "PASS",
+      "aiActions": 3,
+      "humanActions": 10,
+      "maxResponseMs": 295.69999998807907
+    },
+    {
+      "id": "n5-c6-ai2",
+      "status": "PASS",
+      "aiActions": 6,
+      "humanActions": 8,
+      "maxResponseMs": 189.40000000596046
+    },
+    {
+      "id": "n7-c4-ai1",
+      "status": "PASS",
+      "aiActions": 3,
+      "humanActions": 6,
+      "maxResponseMs": 324.40000000596046
+    },
+    {
+      "id": "n7-c4-ai2",
+      "status": "PASS",
+      "aiActions": 6,
+      "humanActions": 4,
+      "maxResponseMs": 397.5
+    },
+    {
+      "id": "n7-c5-ai1",
+      "status": "PASS",
+      "aiActions": 3,
+      "humanActions": 8,
+      "maxResponseMs": 325.19999998807907
+    },
+    {
+      "id": "n7-c5-ai2",
+      "status": "PASS",
+      "aiActions": 6,
+      "humanActions": 6,
+      "maxResponseMs": 172
+    },
+    {
+      "id": "n7-c6-ai1",
+      "status": "PASS",
+      "aiActions": 3,
+      "humanActions": 10,
+      "maxResponseMs": 391.89999997615814
+    },
+    {
+      "id": "n7-c6-ai2",
+      "status": "PASS",
+      "aiActions": 6,
+      "humanActions": 8,
+      "maxResponseMs": 459.30000001192093
+    },
+    {
+      "id": "cancel-reopen",
+      "status": "PASS",
+      "aiActions": 1,
+      "humanActions": 0,
+      "maxResponseMs": 463.40000000596046
+    }
+  ],
+  "checks": [
+    "Real browser module Workers and HTTP candidate assets",
+    "Frozen candidate SHA and exact model identity",
+    "All returned moves legal and source state/cache preserved",
+    "One and two candidate seats in each of six cells",
+    "Each candidate seat acts at least three times; each simulated human seat acts",
+    "Actual old Worker response rejected after engine replacement",
+    "Wrong request and duplicate response rejected",
+    "Default model remains v1"
+  ],
+  "sourceHashes": {
+    "tests/hex-v5-browser.html": "ca61832939acbae48335ca05672cb9d8ebe8ea2686c44ba5541e19b977de1038",
+    "tests/hex-v5-browser.mjs": "5b21439716a29a880ee68359595df60bea934a5a6b84835c37650d6393dcc54a",
+    "AIWorker.js": "0ef9227bc0deab0042c779db143d4812c4e802a6d3dd2d7160acdd6798f437a8",
+    "AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "GameEngine.js": "a7d62a6212023b94d2e4af028d4676aa080ab51c2473f8087a0b90a3df16eb36",
+    "HexFastSearchAI.js": "04860f6957f226a67c114bac3482c27b3bb6cda332f9fc26c45d6e76193698f8",
+    "HexPlayerRuntime.js": "c065ecf001c9b8aad75fb3de018c13bfeb4e1b0c1b84621291f08daa074b9270",
+    "HexSearchOptions.js": "d82c0402a70156f38ce9504301bb01919c400a594aecaec831a1bb7cfb771f2d",
+    "LocalAIModes.js": "25ea469b575133a7150d3595052d41440536221843994735d4cb2c90328b85b4",
+    "assets/research-ai/hex-player-search-v5.json": "e19d45b26e5fb7e2783e392993622bede692838043a9cb4d5af91d170f8448b5"
+  },
+  "limitations": [
+    "Dedicated browser test page, not full production Canvas UI acceptance",
+    "Short scripted games; not strength or full-game evidence",
+    "Latency includes startup/loading on this machine, not every game position",
+    "No server or mini-program deployment"
+  ],
+  "followupReason": "Concurrent board-shape support plus explicit hex-only loader guard; prior receipt preserved"
+}
