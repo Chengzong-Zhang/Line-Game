@@ -1,5 +1,5 @@
-import { GameEngine } from "./GameEngine.js?v=20261020-three1";
-import { deserializeEngineEdges } from "./AIStateProtocol.js?v=20261020-three1";
+import { GameEngine } from "./GameEngine.js?v=20261021-boardshapes1";
+import { deserializeEngineEdges } from "./AIStateProtocol.js?v=20261021-boardshapes1";
 import { GreedyAI, MCTSAI, MinimaxAI, restoreState } from "./AIEngine.js?v=20261020-three1";
 import { loadResearchModel, NeuralPUCTAI } from "./ResearchAI.js?v=20261020-three1";
 import { loadModelFreeModel, ModelFreeAI } from "./ModelFreeAI.js?v=20261020-three1";
@@ -23,7 +23,9 @@ self.onmessage = async (event) => {
     const engine = new GameEngine({
       gridSize: serializedState.gridSize,
       playerCount: serializedState.playerCount,
+      boardShape: serializedState.boardShape,
       startPlayer: serializedState.startPlayer,
+      initialPositions: serializedState.initialPositions,
       rulesVersion: serializedState.rulesVersion,
     });
 
@@ -42,6 +44,11 @@ self.onmessage = async (event) => {
 
     // 搜索期间跳过昂贵的领土计算（评估函数用 fastTerritoryBFS 代替）
     engine._updateTerritories = () => {};
+
+    const nativeShape = engine.playerCount >= 4 ? "hexagon" : "triangle";
+    if (engine.boardShape !== nativeShape && !["greedy", "minimax", "mcts"].includes(strategy)) {
+      throw new Error("当前模型不支持所选棋盘形状，请选择通用 AI。");
+    }
 
     let ai = null;
     let modelInfo = null;

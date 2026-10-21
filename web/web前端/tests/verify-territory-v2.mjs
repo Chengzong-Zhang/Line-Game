@@ -21,11 +21,15 @@ const {
   TerritoryRulesVersion,
 } = await import(engineUrl);
 
-async function moduleUrlWithEngine(name) {
+async function moduleUrlWithEngine(name, startingPointsUrl = null) {
   const source = await readFrontendSource(name);
-  const rewritten = source.replace(
+  let rewritten = source.replace(
     /^import\s+([^;]+)\s+from\s+"\.\/GameEngine\.js(?:\?v=[^"]+)?";/m,
     `import $1 from "${engineUrl}";`,
+  );
+  if (startingPointsUrl) rewritten = rewritten.replace(
+    /^import\s+([^;]+)\s+from\s+"\.\/StartingPoints\.js(?:\?v=[^"]+)?";/m,
+    `import $1 from "${startingPointsUrl}";`,
   );
   assert.notEqual(rewritten, source, `${name}: GameEngine import was not rewritten`);
   return asDataUrl(rewritten);
@@ -33,7 +37,8 @@ async function moduleUrlWithEngine(name) {
 
 const aiEngineUrl = await moduleUrlWithEngine("AIEngine.js");
 const rendererUrl = await moduleUrlWithEngine("Renderer.js");
-const onlineAppStateUrl = await moduleUrlWithEngine("OnlineAppState.js");
+const startingPointsUrl = await moduleUrlWithEngine("StartingPoints.js");
+const onlineAppStateUrl = await moduleUrlWithEngine("OnlineAppState.js", startingPointsUrl);
 const { saveState, restoreState } = await import(aiEngineUrl);
 const { Renderer } = await import(rendererUrl);
 const aiStateProtocolUrl = asDataUrl(await readFrontendSource("AIStateProtocol.js"));
@@ -462,10 +467,12 @@ const workerModelFreeAiUrl = asDataUrl(`
 `);
 const workerThreePlayerAiUrl = asDataUrl(`
   export async function loadThreePlayerModel() { throw new Error("not used by this Worker probe"); }
+  export async function loadThreePlayerRuntime() { throw new Error("not used by this Worker probe"); }
   export class ThreePlayerAI {}
 `);
 const workerHexPlayerAiUrl = asDataUrl(`
   export async function loadHexPlayerModel() { throw new Error("not used by this Worker probe"); }
+  export async function loadHexPlayerRuntime() { throw new Error("not used by this Worker probe"); }
   export class HexPlayerAI {}
 `);
 function rewriteWorkerSupportImports(source) {
@@ -475,11 +482,11 @@ function rewriteWorkerSupportImports(source) {
       `import $1 from "${aiStateProtocolUrl}";`,
     )
     .replace(
-      /^import (\{[^}]+\}) from "\.\/ThreePlayer(?:AI|Models)\.js\?v=[^"]+";/m,
+      /^import (\{[^}]+\}) from "\.\/ThreePlayer(?:AI|Models|Runtime)\.js\?v=[^"]+";/m,
       `import $1 from "${workerThreePlayerAiUrl}";`,
     )
     .replace(
-      /^import (\{[^}]+\}) from "\.\/HexPlayerAI\.js\?v=[^"]+";/m,
+      /^import (\{[^}]+\}) from "\.\/HexPlayer(?:AI|Runtime)\.js\?v=[^"]+";/m,
       `import $1 from "${workerHexPlayerAiUrl}";`,
     );
 }

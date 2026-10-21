@@ -1,4 +1,4 @@
-import { Player, PointState, PLAYER_ORDER, getBoardVertices, getBoardPositions, isBoardPoint } from "./GameEngine.js?v=20261020-three1";
+import { Player, PointState, PLAYER_ORDER, getBoardVertices, getBoardPositions, isBoardPoint } from "./GameEngine.js?v=20261021-boardshapes1";
 
 const SQRT3_OVER_2 = Math.sqrt(3) / 2;
 
@@ -287,8 +287,8 @@ export class Renderer {
     return { cssWidth, cssHeight, dpr };
   }
 
-  _getValidPoints(gridSize, playerCount = 2) {
-    return getBoardPositions(gridSize, playerCount);
+  _getValidPoints(gridSize, playerCount = 2, boardShape = null) {
+    return getBoardPositions(gridSize, playerCount, boardShape);
   }
 
   _computeLayout(snapshot) {
@@ -299,7 +299,8 @@ export class Renderer {
     const boardHeight = Math.max(1, cssHeight - topInset);
     const gridSize = snapshot?.gridSize ?? 9;
     const playerCount = snapshot?.playerCount ?? 2;
-    const validPoints = this._getValidPoints(gridSize, playerCount);
+    const boardShape = snapshot?.boardShape;
+    const validPoints = this._getValidPoints(gridSize, playerCount, boardShape);
     const normalizedPoints = validPoints.map(([gx, gy]) => [gx + gy * 0.5, gy * SQRT3_OVER_2]);
 
     let minNX = Number.POSITIVE_INFINITY;
@@ -332,6 +333,7 @@ export class Renderer {
       topInset,
       gridSize,
       playerCount,
+      boardShape,
       scale,
       offsetX,
       offsetY,
@@ -441,15 +443,15 @@ export class Renderer {
     });
   }
 
-  _isValidGridPoint(point, gridSize, playerCount = 2) {
-    return isBoardPoint(point, gridSize, playerCount);
+  _isValidGridPoint(point, gridSize, playerCount = 2, boardShape = null) {
+    return isBoardPoint(point, gridSize, playerCount, boardShape);
   }
 
   _canConnect(a, b) {
     return a[0] === b[0] || a[1] === b[1] || a[0] + a[1] === b[0] + b[1];
   }
 
-  _getLinePoints(start, end, gridSize, playerCount = 2) {
+  _getLinePoints(start, end, gridSize, playerCount = 2, boardShape = null) {
     if (!this._canConnect(start, end)) {
       return [];
     }
@@ -461,7 +463,7 @@ export class Renderer {
     if (x1 === x2) {
       for (let y = Math.min(y1, y2); y <= Math.max(y1, y2); y += 1) {
         const point = [x1, y];
-        if (this._isValidGridPoint(point, gridSize, playerCount)) {
+        if (this._isValidGridPoint(point, gridSize, playerCount, boardShape)) {
           points.push(point);
         }
       }
@@ -471,7 +473,7 @@ export class Renderer {
     if (y1 === y2) {
       for (let x = Math.min(x1, x2); x <= Math.max(x1, x2); x += 1) {
         const point = [x, y1];
-        if (this._isValidGridPoint(point, gridSize, playerCount)) {
+        if (this._isValidGridPoint(point, gridSize, playerCount, boardShape)) {
           points.push(point);
         }
       }
@@ -482,7 +484,7 @@ export class Renderer {
     const right = x1 < x2 ? [x2, y2] : [x1, y1];
     for (let i = 0; i <= right[0] - left[0]; i += 1) {
       const point = [left[0] + i, left[1] - i];
-      if (this._isValidGridPoint(point, gridSize, playerCount)) {
+      if (this._isValidGridPoint(point, gridSize, playerCount, boardShape)) {
         points.push(point);
       }
     }
@@ -509,7 +511,8 @@ export class Renderer {
     const gridSize = snapshot.gridSize;
     const playerCount = snapshot.playerCount ?? 2;
     const board = snapshot.boardMatrix;
-    const validPoints = this._getValidPoints(gridSize, playerCount);
+    const boardShape = snapshot?.boardShape;
+    const validPoints = this._getValidPoints(gridSize, playerCount, boardShape);
     const nodes = Object.fromEntries(PLAYER_ORDER.map((player) => [player, []]));
 
     for (const point of validPoints) {
@@ -522,6 +525,7 @@ export class Renderer {
     return {
       gridSize,
       playerCount,
+      boardShape,
       validPoints,
       board,
       nodes,
@@ -543,7 +547,7 @@ export class Renderer {
           continue;
         }
 
-        const linePoints = this._getLinePoints(start, end, boardData.gridSize, boardData.playerCount);
+        const linePoints = this._getLinePoints(start, end, boardData.gridSize, boardData.playerCount, boardData.boardShape);
         // O(1) 浜岀淮鏁扮粍绱㈠紩锛屾棤瀛楃涓叉嫾鎺?Map 鏌ユ壘
         const fullyOwned = linePoints.every((point) => ownedStates.has(board[point[1]][point[0]]));
         if (!fullyOwned) {
@@ -583,6 +587,7 @@ export class Renderer {
     return [
       snapshot?.gridSize ?? 9,
       snapshot?.playerCount ?? 2,
+      snapshot?.boardShape ?? "legacy",
       layout.cssWidth,
       layout.cssHeight,
       Math.round(layout.scale * 1000),
@@ -618,7 +623,7 @@ export class Renderer {
     ctx.fillStyle = this.theme.background;
     ctx.fillRect(0, 0, layout.cssWidth, layout.cssHeight);
 
-    const corners = getBoardVertices(layout.gridSize, layout.playerCount)
+    const corners = getBoardVertices(layout.gridSize, layout.playerCount, layout.boardShape)
       .map(([x, y]) => this._gridToPixel(x, y, layout));
     const centerX = corners.reduce((sum, [x]) => sum + x, 0) / corners.length;
     const centerY = corners.reduce((sum, [, y]) => sum + y, 0) / corners.length;
@@ -665,7 +670,7 @@ export class Renderer {
     ctx.beginPath();
     for (const point of boardData.validPoints) {
       for (const neighbor of [[point[0] + 1, point[1]], [point[0], point[1] + 1], [point[0] + 1, point[1] - 1]]) {
-        if (!this._isValidGridPoint(neighbor, boardData.gridSize, boardData.playerCount)) {
+        if (!this._isValidGridPoint(neighbor, boardData.gridSize, boardData.playerCount, boardData.boardShape)) {
           continue;
         }
         const [x1, y1] = this._gridToPixel(point[0], point[1], layout);
@@ -750,6 +755,20 @@ export class Renderer {
       ctx.stroke();
       ctx.restore();
     }
+  }
+
+  _drawStartingPoints(snapshot, layout) {
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.lineWidth = Math.max(1.5, layout.lineWidth * 0.35);
+    for (const [player, point] of Object.entries(snapshot.initialPositions ?? {})) {
+      const [x, y] = this._gridToPixel(point[0], point[1], layout);
+      ctx.strokeStyle = this._getPlayerStyle(player, "Node");
+      ctx.beginPath();
+      ctx.arc(x, y, layout.pointRadius + 4, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
   }
 
   _drawNodes(boardData, layout) {
@@ -960,6 +979,7 @@ export class Renderer {
       snapshot.renderEpoch ?? 0,
       snapshot.positionRevision ?? snapshot.turnCount ?? 0,
       snapshot.playerCount ?? 2,
+      snapshot.boardShape ?? "legacy",
       snapshot.rulesVersion ?? "territory-v1",
       snapshot.gameOver ? 1 : 0,
       snapshot.territoryPending ? 1 : 0,
@@ -968,6 +988,7 @@ export class Renderer {
       snapshot.lastAction?.player ?? "none",
       lp ? `${lp[0]},${lp[1]}` : "-",
       JSON.stringify(snapshot.inspectionOverlay ?? null),
+      JSON.stringify(snapshot.initialPositions ?? null),
     ].join(":");
   }
 
@@ -1025,6 +1046,7 @@ export class Renderer {
     this._drawTerritories(snapshot, this.layout);
     this._drawLegalMoves(snapshot, this.layout);
     this._drawNodes(boardData, this.layout);
+    this._drawStartingPoints(snapshot, this.layout);
     this._drawLastAction(snapshot, this.layout);
     this._drawInspectionOverlay(snapshot, this.layout);
     if (this._hintCtx) {

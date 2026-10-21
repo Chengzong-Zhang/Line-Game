@@ -92,38 +92,45 @@ const PLAYER_POINT_STATES = Object.freeze({
 
 /** Vertices follow the renderer's clockwise order, beginning at upper left.
  *  gridSize is the number of lattice points along each board side. */
-export function getBoardVertices(gridSize, playerCount = 2) {
+export function resolveBoardShape(playerCount = 2, boardShape = null) {
+  const shape = boardShape ?? (playerCount >= 4 ? "hexagon" : "triangle");
+  if (!["triangle", "hexagon"].includes(shape)) throw new Error("Unknown board shape.");
+  return shape;
+}
+
+export function getBoardVertices(gridSize, playerCount = 2, boardShape = null) {
   const r = gridSize - 1;
-  return playerCount >= 4
+  return resolveBoardShape(playerCount, boardShape) === "hexagon"
     ? [[r, 0], [2 * r, 0], [2 * r, r], [r, 2 * r], [0, 2 * r], [0, r]]
     : [[0, 0], [r, 0], [0, r]];
 }
 
-export function isBoardPoint(point, gridSize, playerCount = 2) {
+export function isBoardPoint(point, gridSize, playerCount = 2, boardShape = null) {
   const x = point?.[0];
   const y = point?.[1];
   if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0) return false;
   const r = gridSize - 1;
-  return playerCount >= 4
+  return resolveBoardShape(playerCount, boardShape) === "hexagon"
     ? x <= 2 * r && y <= 2 * r && x + y >= r && x + y <= 3 * r
     : x + y <= r;
 }
 
-export function getBoardPositions(gridSize, playerCount = 2) {
-  const extent = playerCount >= 4 ? 2 * gridSize - 1 : gridSize;
+export function getBoardPositions(gridSize, playerCount = 2, boardShape = null) {
+  const extent = resolveBoardShape(playerCount, boardShape) === "hexagon" ? 2 * gridSize - 1 : gridSize;
   const positions = [];
   for (let y = 0; y < extent; y += 1) {
     for (let x = 0; x < extent; x += 1) {
-      if (isBoardPoint([x, y], gridSize, playerCount)) positions.push([x, y]);
+      if (isBoardPoint([x, y], gridSize, playerCount, boardShape)) positions.push([x, y]);
     }
   }
   return positions;
 }
 
-function buildInitialPositions(gridSize, playerCount) {
-  if (playerCount >= 4) {
-    const vertices = getBoardVertices(gridSize, playerCount);
-    const occupiedVertices = playerCount === 4 ? [0, 1, 3, 4] : [0, 1, 2, 3, 4, 5];
+function buildInitialPositions(gridSize, playerCount, boardShape = null) {
+  if (resolveBoardShape(playerCount, boardShape) === "hexagon") {
+    const vertices = getBoardVertices(gridSize, playerCount, "hexagon");
+    const occupiedVertices = playerCount === 2 ? [0, 3] : playerCount === 3 ? [0, 2, 4]
+      : playerCount === 4 ? [0, 1, 3, 4] : [0, 1, 2, 3, 4, 5];
     return Object.freeze(Object.fromEntries(PLAYER_ORDER.slice(0, playerCount).map(
       (player, index) => [player, Object.freeze(vertices[occupiedVertices[index]])],
     )));
@@ -136,11 +143,38 @@ function buildInitialPositions(gridSize, playerCount) {
     });
   }
 
-  return Object.freeze({
-    [Player.BLACK]: Object.freeze([0, 0]),
-    [Player.WHITE]: Object.freeze([0, gridSize - 1]),
-    [Player.PURPLE]: Object.freeze([gridSize - 1, 0]),
-  });
+  const r = gridSize - 1;
+  const mid = Math.floor(r / 2);
+  // Extra seats follow the outer sides BLACK→WHITE→PURPLE→BLACK.
+  // Even side lengths have two central nodes: use the first along each side.
+  const seats = [[0, 0], [0, r], [r, 0], [0, mid], [mid, r - mid], [r - mid, 0]];
+  return Object.freeze(Object.fromEntries(PLAYER_ORDER.slice(0, playerCount).map(
+    (player, index) => [player, Object.freeze(seats[index])],
+  )));
+}
+
+// Starting nodes are part of the match configuration, not editable board state.
+// Validate and copy them so a settings draft cannot move a live game's roots.
+export function resolveInitialPositions(gridSize, playerCount, positions = null, boardShape = null) {
+  if (positions == null) return buildInitialPositions(gridSize, playerCount, boardShape);
+  const players = PLAYER_ORDER.slice(0, playerCount);
+  if (typeof positions !== "object" || Array.isArray(positions)
+    || Object.keys(positions).length !== players.length) {
+    throw new Error("Each player must have exactly one starting point.");
+  }
+  const occupied = new Set();
+  const result = {};
+  for (const player of players) {
+    const point = positions[player];
+    if (!Array.isArray(point) || point.length !== 2 || !isBoardPoint(point, gridSize, playerCount, boardShape)) {
+      throw new Error(`Invalid starting point for ${player}.`);
+    }
+    const key = pointKey(point);
+    if (occupied.has(key)) throw new Error("Starting points must not overlap.");
+    occupied.add(key);
+    result[player] = Object.freeze(clonePoint(point));
+  }
+  return Object.freeze(result);
 }
 
 function clonePoint(point) {
@@ -258,11 +292,12 @@ export class GameEngine {
     if (!Number.isInteger(this.playerCount) || this.playerCount < 2 || this.playerCount > 6) {
       throw new Error("playerCount must be an integer between 2 and 6.");
     }
-    this.boardShape = this.playerCount >= 4 ? "hexagon" : "triangle";
-    this.boardVertices = getBoardVertices(this.gridSize, this.playerCount);
+    this.boardShape = resolveBoardShape(this.playerCount, options.boardShape);
+    this.boardVertices = getBoardVertices(this.gridSize, this.playerCount, this.boardShape);
     // activePlayers is the single source of truth for turn order and rules.
     this.activePlayers = PLAYER_ORDER.slice(0, this.playerCount);
-    this.initialPositions = buildInitialPositions(this.gridSize, this.playerCount);
+    this.hasCustomInitialPositions = options.initialPositions != null;
+    this.initialPositions = resolveInitialPositions(this.gridSize, this.playerCount, options.initialPositions, this.boardShape);
     this.startPlayer = this.activePlayers.includes(options.startPlayer) ? options.startPlayer : this.activePlayers[0];
 
     this.validPositions = [];
@@ -305,7 +340,7 @@ export class GameEngine {
   _initGrid() {
     // 第一遍：建立索引映射
     this._keyToIdx = new Map();
-    for (const point of getBoardPositions(this.gridSize, this.playerCount)) {
+    for (const point of getBoardPositions(this.gridSize, this.playerCount, this.boardShape)) {
       const key = pointKey(point);
       const idx = this.validPositions.length;
       this.validPositions.push(point);
@@ -348,7 +383,7 @@ export class GameEngine {
 
   _pointToIndex(point) {
     if (this.boardShape === "hexagon") {
-      return isBoardPoint(point, this.gridSize, this.playerCount)
+      return isBoardPoint(point, this.gridSize, this.playerCount, this.boardShape)
         ? this._keyToIdx.get(pointKey(point)) ?? -1
         : -1;
     }
@@ -481,6 +516,7 @@ export class GameEngine {
       playerCount: this.playerCount,
       boardShape: this.boardShape,
       boardVertices: this.boardVertices.map(clonePoint),
+      initialPositions: Object.fromEntries(this.activePlayers.map((player) => [player, this._getInitialPosition(player)])),
       rulesVersion: this.rulesVersion,
       positionRevision: this.positionRevision,
       players: [...this.activePlayers],
@@ -1485,8 +1521,10 @@ export class GameEngine {
 
   _getCanonicalTerritoryTransforms(player) {
     if (this.boardShape === "hexagon") {
+      // Preserve the established seat-based scoring orientation when the
+      // connectivity root is moved away from its original vertex.
       const vertexIndex = this.boardVertices.findIndex(
-        (point) => pointEquals(point, this.initialPositions[player]),
+        (point) => pointEquals(point, buildInitialPositions(this.gridSize, this.playerCount, this.boardShape)[player]),
       );
       return [
         { rotation: -vertexIndex, reflected: false },
@@ -1499,6 +1537,11 @@ export class GameEngine {
         : [BARYCENTRIC_TRANSFORMS.SWAP_XZ];
     }
 
+    // Map each edge seat to the same reference edge and compare its two
+    // orientations, just as corner seats use their two base orientations.
+    if (player === Player.GREEN) return [BARYCENTRIC_TRANSFORMS.IDENTITY, BARYCENTRIC_TRANSFORMS.SWAP_YZ];
+    if (player === Player.ORANGE) return [BARYCENTRIC_TRANSFORMS.CYCLE_XZY, BARYCENTRIC_TRANSFORMS.SWAP_XZ];
+    if (player === Player.CYAN) return [BARYCENTRIC_TRANSFORMS.CYCLE_XYZ, BARYCENTRIC_TRANSFORMS.SWAP_XY];
     if (player === Player.BLACK) {
       return [BARYCENTRIC_TRANSFORMS.IDENTITY, BARYCENTRIC_TRANSFORMS.SWAP_XY];
     }
@@ -1879,7 +1922,9 @@ export class GameEngine {
     const transaction = new GameEngine({
       gridSize: this.gridSize,
       playerCount: this.playerCount,
+      boardShape: this.boardShape,
       startPlayer: this.startPlayer,
+      initialPositions: this.hasCustomInitialPositions ? this.initialPositions : undefined,
       rulesVersion: this.rulesVersion,
     });
     transaction._restoreReplayState(this._captureReplayState());

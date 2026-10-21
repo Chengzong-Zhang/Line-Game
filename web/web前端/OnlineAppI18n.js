@@ -1,5 +1,5 @@
-import { Player } from "./GameEngine.js?v=20261020-three1";
-import { ALL_PLAYERS } from "./OnlineAppState.js?v=20261021-hexai1";
+import { Player } from "./GameEngine.js?v=20261021-boardshapes1";
+import { ALL_PLAYERS } from "./OnlineAppState.js?v=20261021-boardshapes1";
 
 // 文案、比分格式化和错误提示都集中放在这里，避免 UI 文件里散落大量字符串。
 
@@ -247,8 +247,18 @@ const EN_TEXTS = Object.freeze({
   hexBoardTitle: "Regular Hexagonal Board",
   hexBoardAriaLabel: "LIFELINE regular hexagonal board",
   hexVertex: (vertex) => `Vertex ${vertex}`,
-  localHexHuman: "Choose a human or Hexagon AI for each corner, including matches with multiple AIs or all AI players. AI hints and training contributions are not available for this board.",
-  boardGeometry: (count) => count >= 4 ? `Regular hexagon · ${count} players · corners ${count === 4 ? "1, 2, 4, 5" : count === 5 ? "1–5" : "1–6"}. Corners run clockwise from the upper left; side length counts nodes.` : "Triangular board · the existing two- and three-player rules.",
+  startingPointLabel: "Start",
+  localHexHuman: "Choose a human or Hexagon AI for each player, including matches with multiple AIs or all AI players. AI hints and training contributions are not available for this board.",
+  boardShapeLabel: "Board shape",
+  triangleBoard: "Triangle",
+  hexagonBoard: "Hexagon",
+  triangleMidpoint: (edge) => `Outer edge ${edge} · midpoint`,
+  localGenericAI: "General AI",
+  localGenericNote: "This shape and player count support human players or General AI. General AI chooses from legal moves using the current board.",
+  boardGeometry: (count, shape = count >= 4 ? "hexagon" : "triangle") => shape === "hexagon"
+    ? `Regular hexagon · ${count} players · default vertices ${count === 2 ? "1, 4" : count === 3 ? "1, 3, 5" : count === 4 ? "1, 2, 4, 5" : count === 5 ? "1–5" : "1–6"}. Numbered clockwise from the upper left.`
+    : count <= 3 ? "Triangle · default starts at the original corners."
+      : "Triangle · first 3 players at the corners; players 4–6 at the midpoints of outer edges 1→2, 2→3, 3→1. With an even side length, use the first of the two central nodes along each edge.",
   localHuman: "Human",
   localHumanDescription: "A person plays this side on the board.",
   localController: "Player",
@@ -275,6 +285,7 @@ const EN_TEXTS = Object.freeze({
   aiModelGridGnn: "Grid-GNN + PUCT",
   aiModelTopologyGnn: "Topology-GNN + PUCT",
   aiModelDescriptions: Object.freeze({
+    greedy: "Evaluates legal moves on the current board and chooses one with a higher score.",
     "three-player": "A lightweight trained policy that considers both opponents.",
     "hex-player": "A policy for four- to six-player hexagonal boards that considers all opponents. Playing strength has not been independently evaluated.",
     minimax: "Searches ahead to choose a move.",
@@ -519,8 +530,18 @@ const ZH_TEXTS = Object.freeze({
   hexBoardTitle: "正六边形棋盘",
   hexBoardAriaLabel: "生命线正六边形棋盘",
   hexVertex: (vertex) => `顶点 ${vertex}`,
-  localHexHuman: "每个角都可选择人类或六边形 AI，支持一人对战多个 AI，也支持全 AI 对战；暂不提供 AI 提示与训练数据贡献。",
-  boardGeometry: (count) => count >= 4 ? `正六边形 · ${count} 人 · 占据${count === 4 ? " 1、2、4、5" : count === 5 ? " 1—5" : " 1—6"} 号顶点。自左上角起顺时针编号，边长表示每边格点数。` : "三角棋盘 · 沿用原有的两人、三人规则。",
+  startingPointLabel: "起点",
+  localHexHuman: "每位玩家都可选择人类或六边形 AI，支持一人对战多个 AI，也支持全 AI 对战；暂不提供 AI 提示与训练数据贡献。",
+  boardShapeLabel: "棋盘形状",
+  triangleBoard: "三角形",
+  hexagonBoard: "六边形",
+  triangleMidpoint: (edge) => `外边 ${edge} · 中点`,
+  localGenericAI: "通用 AI",
+  localGenericNote: "当前人数与形状组合支持人类或通用 AI。通用 AI 会按当前棋盘的合法落点评分并选择行动。",
+  boardGeometry: (count, shape = count >= 4 ? "hexagon" : "triangle") => shape === "hexagon"
+    ? `正六边形 · ${count} 人 · 默认占据 ${count === 2 ? "1、4" : count === 3 ? "1、3、5" : count === 4 ? "1、2、4、5" : count === 5 ? "1—5" : "1—6"} 号顶点，自左上角起顺时针编号。`
+    : count <= 3 ? "三角形 · 默认起点沿用原来的顶点位置。"
+      : "三角形 · 前 3 人占据顶点，第 4–6 人依次占据外边 1→2、2→3、3→1 的中点。偶数边长取沿该方向遇到的第一个中央格点。",
   localHuman: "人类",
   localHumanDescription: "由玩家在棋盘上操作这一方。",
   localController: "选择玩家",
@@ -547,6 +568,7 @@ const ZH_TEXTS = Object.freeze({
   aiModelGridGnn: "Grid-GNN + PUCT",
   aiModelTopologyGnn: "Topology-GNN + PUCT",
   aiModelDescriptions: Object.freeze({
+    greedy: "比较当前棋盘的合法落子，选择评分较高的一步。",
     "three-player": "经过训练的轻量策略，会同时考虑另外两方的局面。",
     "hex-player": "用于四至六人正六边形棋盘，同时考虑各对手的局面；棋力尚未独立评估。",
     minimax: "推演双方后续落子，择优行动。",

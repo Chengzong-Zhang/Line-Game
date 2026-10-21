@@ -1,4 +1,5 @@
-import { Player, TerritoryRulesVersion } from "./GameEngine.js?v=20261020-three1";
+import { Player, TerritoryRulesVersion, resolveBoardShape } from "./GameEngine.js?v=20261021-boardshapes1";
+import { startingPointSettings } from "./StartingPoints.js?v=20261021-boardshapes1";
 
 // 杩欎釜鏂囦欢涓撻棬瀛樻斁鈥滃彲澶嶇敤鐨勫墠绔姸鎬佸伐鍏封€濓紝
 // 閬垮厤 OnlineApp.js 鍐嶆鑶ㄨ儉鎴愪竴涓秴澶у伐鍏风鏂囦欢銆?
@@ -34,10 +35,16 @@ export function normalizeGameSettings(settings = {}) {
   const normalizedHintMaxCount = Number.isFinite(hintMaxCount)
     ? Math.max(HINT_MAX_COUNT_MIN, Math.min(HINT_MAX_COUNT_MAX, Math.round(hintMaxCount)))
     : DEFAULT_HINT_MAX_COUNT;
+  const nextGridSize = GRID_SIZE_OPTIONS.includes(gridSize) ? gridSize : 9;
+  const boardShape = resolveBoardShape(nextPlayerCount, ["triangle", "hexagon"].includes(settings?.boardShape) ? settings.boardShape : null);
+  let starts = {};
+  try {
+    starts = startingPointSettings({ ...settings, gridSize: nextGridSize, playerCount: nextPlayerCount, boardShape });
+  } catch (_) { /* Invalid preferences fall back to the original opening. Saves validate strictly. */ }
 
   return {
     playerCount: nextPlayerCount,
-    boardShape: nextPlayerCount >= 4 ? "hexagon" : "triangle",
+    boardShape,
     botCount: nextPlayerCount >= 3 ? Math.max(0, Math.min(nextPlayerCount - 1, Math.trunc(Number(settings?.botCount) || 0))) : 0,
     gridSize: GRID_SIZE_OPTIONS.includes(gridSize) ? gridSize : 9,
     startPlayer,
@@ -46,6 +53,7 @@ export function normalizeGameSettings(settings = {}) {
     turnTimeLimitSeconds: normalizedTurnTimeLimitSeconds,
     hintEnabled: Boolean(settings?.hintEnabled),
     hintMaxCount: normalizedHintMaxCount,
+    ...starts,
   };
 }
 

@@ -1,4 +1,6 @@
-import { ALL_LOCAL_PLAYER_CHOICES, normalizeLocalPlayers } from "./LocalAIModes.js?v=20261021-three4";
+import { ALL_LOCAL_PLAYER_CHOICES, normalizeLocalPlayers, usesGenericBoardAI } from "./LocalAIModes.js?v=20261021-boardshapes1";
+import { startingPointSettings } from "./StartingPoints.js?v=20261021-boardshapes1";
+import { resolveBoardShape } from "./GameEngine.js?v=20261021-boardshapes1";
 
 const LOCAL_GAME_SESSION_FORMAT = "lifeline-local-session";
 const PLAYER_COLORS = Object.freeze(["BLACK", "WHITE", "PURPLE", "GREEN", "ORANGE", "CYAN"]);
@@ -7,6 +9,7 @@ export const LOCAL_GAME_SESSION_STORAGE_KEY = "lifeline-local-game-session-v1";
 
 const GAME_SETTING_KEYS = Object.freeze([
   "playerCount",
+  "boardShape",
   "gridSize",
   "startPlayer",
   "rulesVersion",
@@ -43,6 +46,10 @@ function normalizeSettings(settings) {
     return null;
   }
   if (!PLAYER_COLORS.slice(0, normalized.playerCount).includes(normalized.startPlayer)) return null;
+  try {
+    normalized.boardShape = resolveBoardShape(normalized.playerCount, settings.boardShape);
+    Object.assign(normalized, startingPointSettings({ ...settings, ...normalized }));
+  } catch (_) { return null; }
 
   return normalized;
 }
@@ -97,7 +104,7 @@ function normalizeSession(value) {
     || ["BLACK", "WHITE"].some((color) => !ALL_LOCAL_PLAYER_CHOICES.includes(match.players?.[color]?.choice))
     || PLAYER_COLORS.slice(2).some((color) => match.players?.[color] && !ALL_LOCAL_PLAYER_CHOICES.includes(match.players[color].choice))
     || (settings.playerCount >= 4 && PLAYER_COLORS.slice(0, settings.playerCount).some((color) => !ALL_LOCAL_PLAYER_CHOICES.includes(match.players?.[color]?.choice))))) return null;
-  if (match && settings.playerCount >= 4
+  if (match && !usesGenericBoardAI(settings.playerCount, settings.boardShape) && settings.playerCount >= 4
     && PLAYER_COLORS.slice(0, settings.playerCount).some((color) => !["human", "hex-player"].includes(match.players[color].choice))) return null;
   if (match && settings.playerCount >= 4 && settings.rulesVersion !== "territory-v2"
     && PLAYER_COLORS.slice(0, settings.playerCount).some((color) => match.players[color].choice === "hex-player")) return null;
@@ -108,7 +115,7 @@ function normalizeSession(value) {
     savedAt: Number.isFinite(Number(value.savedAt)) ? Number(value.savedAt) : 0,
     settings,
     actions,
-    ...(match ? { match: { players: normalizeLocalPlayers(match.players, settings.playerCount), started: match.started, paused: match.paused } } : {}),
+    ...(match ? { match: { players: normalizeLocalPlayers(match.players, settings.playerCount, settings.boardShape), started: match.started, paused: match.paused } } : {}),
   };
 }
 
@@ -129,7 +136,7 @@ export function createLocalGameSession(settings, actions = [], match) {
     savedAt: Date.now(),
     settings: normalizedSettings,
     actions: normalizedActions,
-    ...(match ? { match: { players: normalizeLocalPlayers(match.players, normalizedSettings.playerCount), started: Boolean(match.started), paused: Boolean(match.paused) } } : {}),
+    ...(match ? { match: { players: normalizeLocalPlayers(match.players, normalizedSettings.playerCount, normalizedSettings.boardShape), started: Boolean(match.started), paused: Boolean(match.paused) } } : {}),
   };
 }
 
@@ -150,7 +157,8 @@ export function sessionMatchesSettings(session, settings) {
     return false;
   }
 
-  return GAME_SETTING_KEYS.every((key) => normalizedSession.settings[key] === normalizedSettings[key]);
+  return GAME_SETTING_KEYS.every((key) => normalizedSession.settings[key] === normalizedSettings[key])
+    && JSON.stringify(startingPointSettings(normalizedSession.settings)) === JSON.stringify(startingPointSettings(normalizedSettings));
 }
 
 export function loadLocalGameSession(storage = globalThis.localStorage) {

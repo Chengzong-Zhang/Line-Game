@@ -1,7 +1,7 @@
-import GameEngine, { Player, TerritoryRulesVersion, PLAYER_ORDER, getBoardPositions } from "./GameEngine.js?v=20261020-three1";
-import Renderer from "./Renderer.js?v=20261020-three1";
+import GameEngine, { Player, TerritoryRulesVersion, PLAYER_ORDER, getBoardPositions, resolveBoardShape } from "./GameEngine.js?v=20261021-boardshapes1";
+import Renderer from "./Renderer.js?v=20261021-boardshapes1";
 import { ServerEvent } from "./NetworkManager.js?v=20261020-three1";
-import { serializeEngineState } from "./AIStateProtocol.js?v=20261020-three1";
+import { serializeEngineState } from "./AIStateProtocol.js?v=20261021-boardshapes1";
 import {
   OneShotTerritoryWorker,
   applyTerritoryWorkerResult,
@@ -57,7 +57,7 @@ export class GameController {
       ? options.createTerritoryWorker
       : (typeof globalThis.Worker === "function"
         ? () => new globalThis.Worker(
-            new URL("./TerritoryWorker.js?v=20261020-three1", import.meta.url),
+            new URL("./TerritoryWorker.js?v=20261021-boardshapes1", import.meta.url),
             { type: "module" },
           )
         : null);
@@ -101,7 +101,7 @@ export class GameController {
   _updateLargeBoardClass() {
     const gridSize = this.options.engine?.gridSize ?? 9;
     if (typeof document !== "undefined" && document.body) {
-      if (gridSize >= 15 || (this.options.engine?.playerCount >= 4 && gridSize >= 9)) {
+      if (gridSize >= 15 || (resolveBoardShape(this.options.engine?.playerCount, this.options.engine?.boardShape) === "hexagon" && gridSize >= 9)) {
         document.body.classList.add("large-board");
       } else {
         document.body.classList.remove("large-board");
@@ -115,7 +115,7 @@ export class GameController {
       ...(engineOptions ?? {}),
     };
     const deferTerritoryUpdates = normalizedOptions.deferTerritoryUpdates
-      ?? (normalizedOptions.gridSize >= ASYNC_TERRITORY_MIN_GRID_SIZE || normalizedOptions.playerCount >= 4);
+      ?? (normalizedOptions.gridSize >= ASYNC_TERRITORY_MIN_GRID_SIZE || resolveBoardShape(normalizedOptions.playerCount, normalizedOptions.boardShape) === "hexagon");
     return new GameEngine({
       ...normalizedOptions,
       deferTerritoryUpdates,
@@ -299,9 +299,13 @@ export class GameController {
   }
 
   setGameConfig(engineOptions = {}, reset = true) {
+    const previousOptions = { ...this.options.engine };
+    delete previousOptions.initialPositions;
+    delete previousOptions.startingPointMode;
+    if (engineOptions.playerCount != null && !Object.hasOwn(engineOptions, "boardShape")) delete previousOptions.boardShape;
     this.options.engine = {
       ...DEFAULT_ENGINE_OPTIONS,
-      ...this.options.engine,
+      ...previousOptions,
       ...(engineOptions ?? {}),
     };
 
@@ -505,7 +509,7 @@ export class GameController {
   _findNearestGridPoint(pixelX, pixelY) {
     const validPoints = this._validGridPoints?.length
       ? this._validGridPoints
-      : this._deriveValidPoints(this.engine.gridSize ?? this.options.engine.gridSize, this.engine.playerCount);
+      : this._deriveValidPoints(this.engine.gridSize ?? this.options.engine.gridSize, this.engine.playerCount, this.engine.boardShape);
 
     let nearestPoint = null;
     let nearestDistance = Number.POSITIVE_INFINITY;
@@ -527,8 +531,8 @@ export class GameController {
     return clonePoint(nearestPoint);
   }
 
-  _deriveValidPoints(gridSize, playerCount = 2) {
-    return getBoardPositions(gridSize, playerCount);
+  _deriveValidPoints(gridSize, playerCount = 2, boardShape = null) {
+    return getBoardPositions(gridSize, playerCount, boardShape);
   }
 
   _getInteractionLockReason(snapshot = this.engine.getSnapshot()) {
@@ -837,9 +841,15 @@ export class GameController {
     // 联机重连后，在临时引擎上批量回放；只有完整成功才替换当前棋盘。
     const actions = Array.isArray(matchState?.actions) ? matchState.actions : [];
     const incomingSettings = matchState?.settings;
+    const previousOptions = { ...(this.options.engine ?? {}) };
+    if (incomingSettings && typeof incomingSettings === "object") {
+      delete previousOptions.initialPositions;
+      delete previousOptions.startingPointMode;
+      delete previousOptions.boardShape;
+    }
     const nextEngineOptions = {
       ...DEFAULT_ENGINE_OPTIONS,
-      ...(this.options.engine ?? {}),
+      ...previousOptions,
       ...(incomingSettings && typeof incomingSettings === "object" ? incomingSettings : {}),
     };
 

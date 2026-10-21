@@ -1,5 +1,5 @@
-import { GameEngine } from "./GameEngine.js?v=20261020-three1";
-import { deserializeEngineEdges } from "./AIStateProtocol.js?v=20261020-three1";
+import { GameEngine } from "./GameEngine.js?v=20261021-boardshapes1";
+import { deserializeEngineEdges } from "./AIStateProtocol.js?v=20261021-boardshapes1";
 
 function cloneTerritories(engine) {
   return Object.fromEntries(
@@ -44,7 +44,9 @@ self.onmessage = (event) => {
     const engine = new GameEngine({
       gridSize: serializedState.gridSize,
       playerCount: serializedState.playerCount,
+      boardShape: serializedState.boardShape,
       startPlayer: serializedState.startPlayer,
+      initialPositions: serializedState.initialPositions,
       rulesVersion: serializedState.rulesVersion,
     });
     restoreSerializedState(engine, serializedState);

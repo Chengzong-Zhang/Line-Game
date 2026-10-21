@@ -1,5 +1,6 @@
-import GameEngine from "./GameEngine.js?v=20261020-three1";
-import { Player } from "./GameEngine.js?v=20261020-three1";
+import GameEngine from "./GameEngine.js?v=20261021-boardshapes1";
+import { Player, resolveBoardShape } from "./GameEngine.js?v=20261021-boardshapes1";
+import { startingPointSettings } from "./StartingPoints.js?v=20261021-boardshapes1";
 
 export const REPLAY_FORMAT = "lifeline-replay";
 export const REPLAY_SCHEMA_VERSION = 1;
@@ -85,7 +86,9 @@ export function serializeRuleState(engine) {
     stateVersion: 1,
     gridSize: engine.gridSize,
     playerCount: engine.playerCount,
+    ...(engine.boardShape !== resolveBoardShape(engine.playerCount) ? { boardShape: engine.boardShape } : {}),
     startPlayer: engine.startPlayer,
+    ...(engine.hasCustomInitialPositions ? { initialPositions: cloneJson(engine.initialPositions) } : {}),
     rulesVersion: engine.rulesVersion,
     gridEntries,
     edges,
@@ -109,6 +112,8 @@ function normalizeSettings(settings = {}) {
     : PLAYERS.slice(0, playerCount);
   return {
     playerCount,
+    ...(resolveBoardShape(playerCount, settings.boardShape) !== resolveBoardShape(playerCount)
+      ? { boardShape: settings.boardShape } : {}),
     gridSize: Number(settings.gridSize ?? 9),
     players,
     startPlayer: settings.startPlayer ?? players[0],
@@ -118,6 +123,7 @@ function normalizeSettings(settings = {}) {
     turnTimeLimitSeconds: Number(settings.turnTimeLimitSeconds ?? 60),
     hintEnabled: Boolean(settings.hintEnabled),
     hintMaxCount: Number(settings.hintMaxCount ?? 0),
+    ...startingPointSettings({ ...settings, playerCount, gridSize: Number(settings.gridSize ?? 9) }),
   };
 }
 
@@ -125,7 +131,9 @@ function engineOptionsFromSettings(settings) {
   return {
     gridSize: settings.gridSize,
     playerCount: settings.playerCount,
+    boardShape: settings.boardShape,
     startPlayer: settings.startPlayer,
+    initialPositions: settings.initialPositions,
     rulesVersion: settings.rulesVersion,
     deferTerritoryUpdates: false,
   };
@@ -286,7 +294,9 @@ export async function validateReplayDocument(document) {
   if (document.format !== REPLAY_FORMAT || document.schemaVersion !== REPLAY_SCHEMA_VERSION) return fail("棋谱版本不受支持。");
   if (document.engineFamily !== REPLAY_ENGINE_FAMILY || !SUPPORTED_RULES.has(document.rulesVersion)) return fail("棋谱规则版本或引擎版本不兼容。");
   if (!isPlainObject(document.config) || !Array.isArray(document.actions) || !isPlainObject(document.initialState)) return fail("棋谱缺少必要字段。");
-  const config = normalizeSettings(document.config);
+  let config;
+  try { config = normalizeSettings(document.config); }
+  catch (_) { return fail("棋谱起点配置无效。"); }
   if (config.rulesVersion !== document.rulesVersion || !isValidSettings(config)) return fail("棋谱配置无效。");
   const engine = new GameEngine(engineOptionsFromSettings(config));
   const initialHash = await hashRuleState(engine);

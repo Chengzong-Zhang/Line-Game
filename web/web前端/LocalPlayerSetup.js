@@ -1,4 +1,4 @@
-import { LOCAL_PLAYER_CHOICES, THREE_PLAYER_CHOICES, HEX_PLAYER_CHOICES, normalizeLocalPlayers } from "./LocalAIModes.js?v=20261021-three4";
+import { LOCAL_PLAYER_CHOICES, THREE_PLAYER_CHOICES, HEX_PLAYER_CHOICES, GENERIC_PLAYER_CHOICES, usesGenericBoardAI, normalizeLocalPlayers } from "./LocalAIModes.js?v=20261021-boardshapes1";
 import { RESEARCH_FAMILIES, TRANSFER_SEEDS } from "./ResearchAIOptions.js?v=20261020-three1";
 
 export default {
@@ -8,18 +8,21 @@ export default {
     texts: { type: Object, required: true },
     players: { type: Object, required: true },
     playerCount: { type: Number, required: true },
+    boardShape: { type: String, required: true },
     startPlayer: { type: String, required: true },
+    initialPositions: { type: Object, default: null },
     locked: { type: Boolean, default: false },
     pending: { type: Boolean, default: true },
     started: { type: Boolean, default: false },
   },
   setup(props) {
     return {
-      choices: globalThis.Vue.computed(() => props.playerCount >= 4 ? HEX_PLAYER_CHOICES : props.playerCount === 3 ? THREE_PLAYER_CHOICES : LOCAL_PLAYER_CHOICES),
+      genericAI: globalThis.Vue.computed(() => usesGenericBoardAI(props.playerCount, props.boardShape)),
+      choices: globalThis.Vue.computed(() => usesGenericBoardAI(props.playerCount, props.boardShape) ? GENERIC_PLAYER_CHOICES : props.playerCount >= 4 ? HEX_PLAYER_CHOICES : props.playerCount === 3 ? THREE_PLAYER_CHOICES : LOCAL_PLAYER_CHOICES),
       families: RESEARCH_FAMILIES,
       versions: TRANSFER_SEEDS.map(String),
       sides: globalThis.Vue.computed(() => {
-        const players = normalizeLocalPlayers(props.players, props.playerCount);
+        const players = normalizeLocalPlayers(props.players, props.playerCount, props.boardShape);
         return [
           { color: "BLACK", accent: "blue", name: props.texts.localBluePlayer, ...players.BLACK },
           { color: "WHITE", accent: "red", name: props.texts.localRedPlayer, ...players.WHITE },
@@ -28,11 +31,12 @@ export default {
           { color: "ORANGE", accent: "orange", name: props.texts.localOrangePlayer, ...players.ORANGE },
           { color: "CYAN", accent: "cyan", name: props.texts.localCyanPlayer, ...players.CYAN },
         ].slice(0, props.playerCount).map((side, index) => ({
-          ...side, vertex: props.playerCount === 4 ? [1, 2, 4, 5][index] : index + 1,
+          ...side, vertex: props.playerCount === 2 ? [1, 4][index] : props.playerCount === 3 ? [1, 3, 5][index] : props.playerCount === 4 ? [1, 2, 4, 5][index] : index + 1,
+          midpoint: index - 2,
         }));
       }),
       choiceLabel: (choice) => ({
-        human: props.texts.localHuman, minimax: "Minimax",
+        human: props.texts.localHuman, minimax: "Minimax", greedy: props.texts.localGenericAI,
         "three-player": props.texts.localThreeAI,
         "hex-player": props.texts.localHexAI,
         "padded-cnn": "Padded-CNN + PUCT", "grid-gnn": "Grid-GNN + PUCT", "topology-gnn": "Topology-GNN + PUCT",
@@ -48,7 +52,9 @@ export default {
             <h3 :id="'local-player-heading-' + side.color">{{ side.name }}</h3>
             <span v-if="startPlayer === side.color || playerCount === 2" class="local-turn-badge">{{ startPlayer === side.color ? texts.localFirst : texts.localSecond }}</span>
           </div>
-          <p v-if="playerCount >= 4" class="help-copy local-seat-label">{{ texts.hexVertex(side.vertex) }}</p>
+          <p v-if="initialPositions?.[side.color]" class="help-copy local-seat-label">{{ texts.startingPointLabel }} ({{ initialPositions[side.color][0] + 1 }}, {{ initialPositions[side.color][1] + 1 }})</p>
+          <p v-else-if="boardShape === 'hexagon'" class="help-copy local-seat-label">{{ texts.hexVertex(side.vertex) }}</p>
+          <p v-else-if="side.midpoint > 0" class="help-copy local-seat-label">{{ texts.triangleMidpoint(side.midpoint) }}</p>
           <label class="field-label" :for="'local-player-' + side.color">{{ texts.localController }}</label>
           <select :id="'local-player-' + side.color" class="input-field local-player-select" :value="side.choice" :disabled="locked" @change="$emit('update-player', { color: side.color, patch: { choice: $event.target.value } })">
             <option v-for="choice in choices" :key="choice" :value="choice">{{ choiceLabel(choice) }}</option>
@@ -73,8 +79,9 @@ export default {
           </template>
         </section>
       </div>
-      <p v-if="playerCount === 3" class="help-copy">{{ texts.localThreeHuman }}</p>
-      <p v-if="playerCount >= 4" class="help-copy">{{ texts.localHexHuman }}</p>
+      <p v-if="genericAI" class="help-copy">{{ texts.localGenericNote }}</p>
+      <p v-else-if="playerCount === 3" class="help-copy">{{ texts.localThreeHuman }}</p>
+      <p v-else-if="playerCount >= 4" class="help-copy">{{ texts.localHexHuman }}</p>
       <div class="local-match-toolbar">
         <div class="local-starter-field">
           <label for="local-start-player" class="field-label">{{ texts.starterLabel }}</label>

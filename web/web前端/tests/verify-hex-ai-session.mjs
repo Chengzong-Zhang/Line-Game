@@ -53,6 +53,7 @@ const ruleState = () => JSON.stringify(serializeRuleState(controller.engine));
 const hasScheduledTurn = () => [...timers.values()].some(({ delay }) => delay <= 400);
 async function configure(count, aiColors, startPlayer = colors[count - 1]) {
   app.selectedPlayerCount.value = count;
+  app.selectedBoardShape.value = "hexagon";
   app.selectedGridSize.value = 5;
   app.selectedStartPlayer.value = startPlayer;
   for (const color of colors.slice(0, count)) {
@@ -233,7 +234,7 @@ try {
   app.toggleAiDuel();
 
   const settingsWatcher = watchers.find(({ source }) => Array.isArray(source)
-    && source[0] === app.selectedPlayerCount && source[1] === app.selectedGridSize);
+    && source[0] === app.selectedPlayerCount && source.includes(app.selectedGridSize));
   assert.ok(settingsWatcher);
   app.selectedPlayerCount.value = 6;
   app.selectedRoomBotCount.value = 5;

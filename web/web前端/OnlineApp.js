@@ -1,6 +1,6 @@
-import GameController from "./GameController.js?v=20261020-three1";
-import { Player } from "./GameEngine.js?v=20261020-three1";
-import { captureWorkerRequest, isWorkerResultForRequest, serializeEngineState } from "./AIStateProtocol.js?v=20261020-three1";
+import GameController from "./GameController.js?v=20261021-boardshapes1";
+import { Player } from "./GameEngine.js?v=20261021-boardshapes1";
+import { captureWorkerRequest, isWorkerResultForRequest, serializeEngineState } from "./AIStateProtocol.js?v=20261021-boardshapes1";
 import { RESEARCH_FAMILIES, TRANSFER_SEEDS, researchProfile } from "./ResearchAIOptions.js?v=20261020-three1";
 import {
   OneShotHintWorker,
@@ -29,7 +29,7 @@ import {
   normalizeGameSettings as normalizeAppGameSettings,
   persistAuth as persistAppAuth,
   persistSession as persistAppSession,
-} from "./OnlineAppState.js?v=20261021-hexai1";
+} from "./OnlineAppState.js?v=20261021-boardshapes1";
 import {
   formatArea as formatAppArea,
   formatConnectionState as formatAppConnectionState,
@@ -43,7 +43,7 @@ import {
   UI_STYLE_STORAGE_KEY,
   UI_STYLE_ACADEMIC,
   localizeErrorMessage as localizeAppErrorMessage,
-} from "./OnlineAppI18n.js?v=20261021-hexai1";
+} from "./OnlineAppI18n.js?v=20261021-boardshapes1";
 import { ensureGuideRuleImages, getGuideMarkdown, getGuideMarkdownAsset, parseGuideMarkdown } from "./GuideContent.js?v=20261020-three1";
 import {
   TUTORIAL_LEVELS,
@@ -59,15 +59,18 @@ import {
   createLocalGameSession,
   loadLocalGameSession,
   persistLocalGameSession,
-} from "./LocalGameSession.js?v=20261021-three4";
+} from "./LocalGameSession.js?v=20261021-boardshapes1";
 import {
   createReplayDocument,
   downloadReplayDocument,
   parseAndValidateReplay,
-} from "./ReplayCodec.js?v=20261020-three1";
-import { TrainingContribution, ContributionPanel } from "./TrainingContribution.js?v=20261020-three1";
-import { localAIPlayer, localMatchActors, localMatchMode, localPlayerProfile, normalizeLocalPlayers, loadLocalMatchPreferences, persistLocalMatchPreferences } from "./LocalAIModes.js?v=20261021-three4";
-import LocalPlayerSetup from "./LocalPlayerSetup.js?v=20261021-three4";
+} from "./ReplayCodec.js?v=20261021-boardshapes1";
+import { TrainingContribution, ContributionPanel } from "./TrainingContribution.js?v=20261021-boardshapes1";
+import { localAIPlayer, localMatchActors, localMatchMode, localPlayerProfile, normalizeLocalPlayers, loadLocalMatchPreferences, persistLocalMatchPreferences } from "./LocalAIModes.js?v=20261021-boardshapes1";
+import LocalPlayerSetup from "./LocalPlayerSetup.js?v=20261021-boardshapes1";
+import StartingPointSetup from "./StartingPointSetup.js?v=20261021-boardshapes1";
+import { randomInitialPositions, startingPointSettings } from "./StartingPoints.js?v=20261021-boardshapes1";
+import { resolveInitialPositions, resolveBoardShape } from "./GameEngine.js?v=20261021-boardshapes1";
 
 const {
   computed,
@@ -620,9 +623,10 @@ const ScorePanel = {
 
 const SetupPanel = {
   name: "SetupPanel",
-  components: { ContributionPanel, LocalPlayerSetup },
+  components: { ContributionPanel, LocalPlayerSetup, StartingPointSetup },
   emits: [
     "update:player-count",
+    "update:board-shape",
     "update:grid-size",
     "update:language",
     "update:ui-style",
@@ -636,6 +640,7 @@ const SetupPanel = {
     "start-local-match",
     "toggle-contributions",
     "retry-contributions",
+    "update-starting-points",
   ],
   props: {
     language: {
@@ -650,6 +655,7 @@ const SetupPanel = {
       type: Number,
       required: true,
     },
+    boardShape: { type: String, required: true },
     gridSize: {
       type: Number,
       required: true,
@@ -674,6 +680,7 @@ const SetupPanel = {
     startPlayer: { type: String, required: true },
     localPending: { type: Boolean, default: true },
     localStarted: { type: Boolean, default: false },
+    startingPoints: { type: Object, default: () => ({}) },
     contributionState: { type: Object, required: true },
     aiAvailable: {
       type: Boolean,
@@ -775,18 +782,29 @@ const SetupPanel = {
               </button>
             </div>
           </div>
-          <p class="help-copy settings-grid-item-wide board-geometry-summary">{{ texts.boardGeometry(playerCount) }}</p>
+          <div v-if="aiAvailable" class="settings-grid-item-wide">
+            <label id="board-shape-label" class="field-label">{{ texts.boardShapeLabel }}</label>
+            <div id="board-shape" class="language-switcher language-switcher-inline" role="radiogroup" aria-labelledby="board-shape-label">
+              <button v-for="shape in ['triangle', 'hexagon']" :key="shape" type="button" class="language-button"
+                :class="{ 'is-active': boardShape === shape }" role="radio" :aria-checked="boardShape === shape"
+                :data-board-shape="shape" :disabled="busy || settingsLocked" @click="$emit('update:board-shape', shape)">
+                {{ shape === 'triangle' ? texts.triangleBoard : texts.hexagonBoard }}
+              </button>
+            </div>
+          </div>
+          <p class="help-copy settings-grid-item-wide board-geometry-summary">{{ texts.boardGeometry(playerCount, boardShape) }}</p>
           <div class="settings-grid-item-wide" v-if="aiAvailable">
-            <LocalPlayerSetup :texts="texts" :players="localPlayers" :player-count="playerCount"
+            <LocalPlayerSetup :texts="texts" :players="localPlayers" :player-count="playerCount" :board-shape="boardShape"
+              :initial-positions="startingPoints.initialPositions"
               :start-player="startPlayer" :pending="localPending" :started="localStarted" :locked="busy || settingsLocked"
               @update-player="$emit('update-local-player', $event)" @update:start-player="$emit('update:start-player', $event)"
               @swap="$emit('swap-local-players')" @start="$emit('start-local-match')">
               <template #contribution>
-                <ContributionPanel v-if="playerCount <= 3" :language="language" :state="contributionState" @toggle="$emit('toggle-contributions', $event)" @retry="$emit('retry-contributions')" />
+                <ContributionPanel v-if="playerCount <= 3 && boardShape === 'triangle' && !startingPoints.initialPositions" :language="language" :state="contributionState" @toggle="$emit('toggle-contributions', $event)" @retry="$emit('retry-contributions')" />
               </template>
             </LocalPlayerSetup>
           </div>
-          <div v-else-if="playerCount <= 3" class="settings-grid-item-wide">
+          <div v-else-if="playerCount <= 3 && boardShape === 'triangle'" class="settings-grid-item-wide">
             <ContributionPanel :language="language" :state="contributionState" @toggle="$emit('toggle-contributions', $event)" @retry="$emit('retry-contributions')" />
           </div>
           <div class="settings-grid-item-wide">
@@ -812,6 +830,9 @@ const SetupPanel = {
               </button>
             </div>
           </div>
+          <StartingPointSetup v-if="aiAvailable" class="settings-grid-item-wide" :texts="texts" :language="language"
+            :player-count="playerCount" :board-shape="boardShape" :grid-size="gridSize" :selection="startingPoints" :locked="busy || settingsLocked"
+            @update="$emit('update-starting-points', $event)" @start="$emit('start-local-match')" />
           <div class="settings-grid-item-wide settings-timing-row">
             <div class="settings-timing-controls">
           <div>
@@ -840,7 +861,7 @@ const SetupPanel = {
               @change="$emit('update:turn-time-limit-seconds', Number($event.target.value))"
             />
           </div>
-          <div v-if="playerCount <= 3">
+          <div v-if="playerCount <= 3 && boardShape === 'triangle'">
             <label class="field-label" for="hint-enabled">{{ texts.hintSwitchLabel }}</label>
             <label class="toggle-field" for="hint-enabled">
               <input
@@ -853,7 +874,7 @@ const SetupPanel = {
               <span>{{ hintEnabled ? texts.toggleOn : texts.toggleOff }}</span>
             </label>
           </div>
-          <div v-if="playerCount <= 3">
+          <div v-if="playerCount <= 3 && boardShape === 'triangle'">
             <label class="field-label" for="hint-max-count">{{ texts.hintMaxCountLabel }}</label>
             <input
               id="hint-max-count"
@@ -1021,6 +1042,7 @@ const RoomPanel = {
   ],
   props: {
     playerCount: { type: Number, default: 2 },
+    boardShape: { type: String, default: "triangle" },
     botCount: { type: Number, default: 0 },
     roomId: {
       type: String,
@@ -1845,7 +1867,7 @@ const ReplayInspectorPanel = {
         <div class="replay-ai-head">
           <div>
             <p class="replay-inspector-label">{{ copy.aiTitle }}</p>
-            <p class="replay-panel-description">{{ gameState.playerCount >= 4 ? (language === "zh" ? "正六边形棋盘支持逐步复盘与规则检查；暂不提供 AI 对比。" : "Hexagonal boards support step-by-step replay and rule inspection. AI comparison is not available yet.") : copy.aiDescription }}</p>
+            <p class="replay-panel-description">{{ gameState.playerCount >= 4 ? (language === "zh" ? "多人棋盘支持逐步复盘与规则检查；暂不提供 AI 对比。" : "Multiplayer boards support step-by-step replay and rule inspection. AI comparison is not available yet.") : copy.aiDescription }}</p>
           </div>
           <button type="button" class="action-button action-button-secondary" :disabled="aiComparisonBusy || gameState.playerCount >= 4 || !gameState.legalMoves?.length" @click="$emit('compare-ai')">
             {{ aiComparisonBusy ? copy.aiRunning : copy.aiRun }}
@@ -2790,6 +2812,7 @@ const BoardCanvas = {
     },
     inputLocked: { type: Boolean, default: false },
     playerCount: { type: Number, default: 2 },
+    boardShape: { type: String, default: "triangle" },
   },
   emits: ["state-change", "controller-ready"],
   setup(props, { emit }) {
@@ -2835,7 +2858,7 @@ const BoardCanvas = {
             ref="canvasRef"
             class="game-canvas"
             :class="{ 'game-canvas-ai-thinking': aiThinking || inputLocked }"
-            :aria-label="playerCount >= 4 ? texts.hexBoardAriaLabel : texts.boardAriaLabel"
+            :aria-label="boardShape === 'hexagon' ? texts.hexBoardAriaLabel : texts.boardAriaLabel"
             :aria-disabled="inputLocked ? 'true' : 'false'"
             :aria-busy="aiThinking ? 'true' : 'false'"
           ></canvas>
@@ -2981,20 +3004,23 @@ const App = {
     const authError = ref("");
     const authFeedbackTone = ref("error");
     const selectedPlayerCount = ref(initialSettings.playerCount);
+    const selectedBoardShape = ref(initialSettings.boardShape);
     const selectedGridSize = ref(initialSettings.gridSize);
     const selectedStartPlayer = ref(initialSettings.startPlayer);
+    const selectedStartingPoints = ref(startingPointSettings(initialSettings));
+    let startingPointPreviewFresh = false;
     const selectedRulesVersion = ref(initialSettings.rulesVersion ?? APP_DEFAULT_RULES_VERSION);
     const selectedTurnTimerEnabled = ref(initialSettings.turnTimerEnabled);
     const selectedTurnTimeLimitSeconds = ref(initialSettings.turnTimeLimitSeconds);
-    const selectedLocalPlayers = ref(normalizeLocalPlayers(storedLocalGame?.match?.players ?? storedMatchPreferences?.players, initialSettings.playerCount));
-    const activeLocalPlayers = ref(normalizeLocalPlayers(storedLocalGame?.match?.players, normalGameSettings.playerCount));
+    const selectedLocalPlayers = ref(normalizeLocalPlayers(storedLocalGame?.match?.players ?? storedMatchPreferences?.players, initialSettings.playerCount, initialSettings.boardShape));
+    const activeLocalPlayers = ref(normalizeLocalPlayers(storedLocalGame?.match?.players, normalGameSettings.playerCount, normalGameSettings.boardShape));
     const selectedRoomBotCount = ref(0);
     const activeLocalSettings = ref(normalGameSettings);
     const localMatchStarted = ref(storedLocalGame?.match?.started ?? Boolean(storedLocalGame?.actions.length));
     const localSetupPending = computed(() => !localMatchStarted.value
       || JSON.stringify(selectedLocalPlayers.value) !== JSON.stringify(activeLocalPlayers.value)
       || JSON.stringify(normalizeAppGameSettings(draftGameSettings())) !== JSON.stringify(activeLocalSettings.value));
-    const selectedAiMode = computed(() => localMatchMode(activeLocalPlayers.value, activeLocalSettings.value.playerCount));
+    const selectedAiMode = computed(() => localMatchMode(activeLocalPlayers.value, activeLocalSettings.value.playerCount, activeLocalSettings.value.boardShape));
     const aiDuelPaused = ref(storedLocalGame?.match?.paused ?? false);
     const aiThinking = ref(false);
     const session = ref(networkManager.getSession());
@@ -3039,19 +3065,19 @@ const App = {
     let activeAiRequestId = null;
     let activeAiRequest = null;
     const hintWorkerSession = new OneShotHintWorker(
-      () => new Worker(new URL("./AIWorker.js?v=20261021-three4", import.meta.url), { type: "module" }),
+      () => new Worker(new URL("./AIWorker.js?v=20261021-boardshapes1", import.meta.url), { type: "module" }),
     );
     const aiComparisonWorkerSession = new OneShotHintWorker(
-      () => new Worker(new URL("./AIWorker.js?v=20261021-three4", import.meta.url), { type: "module" }),
+      () => new Worker(new URL("./AIWorker.js?v=20261021-boardshapes1", import.meta.url), { type: "module" }),
     );
     const chatEmojiTimeoutIds = new Set();
 
     const cancelHintRequest = () => hintWorkerSession.cancel();
     const cancelAiComparison = () => aiComparisonWorkerSession.cancel();
 
-    const getAiPlayer = (state = gameState.value) => localAIPlayer(activeLocalPlayers.value, activeLocalSettings.value.playerCount, state?.currentPlayer, activeLocalSettings.value.gridSize);
+    const getAiPlayer = (state = gameState.value) => localAIPlayer(activeLocalPlayers.value, activeLocalSettings.value.playerCount, state?.currentPlayer, activeLocalSettings.value.gridSize, activeLocalSettings.value.boardShape);
 
-    const selectedAiProfile = (player = gameState.value.currentPlayer) => localPlayerProfile(activeLocalPlayers.value[player], activeLocalSettings.value.playerCount, activeLocalSettings.value.gridSize);
+    const selectedAiProfile = (player = gameState.value.currentPlayer) => localPlayerProfile(activeLocalPlayers.value[player], activeLocalSettings.value.playerCount, activeLocalSettings.value.gridSize, activeLocalSettings.value.boardShape);
 
     const terminateAiWorker = () => {
       if (aiTimeoutId !== null) {
@@ -3088,7 +3114,7 @@ const App = {
 
     const ensureAiWorker = () => {
       if (!aiWorker && canRunLocalAI()) {
-        aiWorker = new Worker(new URL("./AIWorker.js?v=20261021-three4", import.meta.url), { type: "module" });
+        aiWorker = new Worker(new URL("./AIWorker.js?v=20261021-boardshapes1", import.meta.url), { type: "module" });
         const worker = aiWorker;
         aiWorker.onmessage = (event) => {
           if (event.data?.type !== "RESULT" && event.data?.type !== "ERROR") {
@@ -3117,7 +3143,7 @@ const App = {
               if (event.data.type === "ERROR" && sourceStillCurrent && profileStillCurrent && canRunLocalAI()) {
                 console.error(`AI worker failed: ${event.data.message}`);
                 const side = gameState.value.currentPlayer;
-                const fallback = activeLocalSettings.value.playerCount === 2 && activeLocalPlayers.value[side].choice !== "minimax";
+                const fallback = activeLocalSettings.value.playerCount === 2 && activeLocalSettings.value.boardShape === "triangle" && activeLocalPlayers.value[side].choice !== "minimax";
                 terminateAiWorker();
                 if (fallback) {
                   activeLocalPlayers.value = normalizeLocalPlayers({ ...activeLocalPlayers.value, [side]: { ...activeLocalPlayers.value[side], choice: "minimax" } });
@@ -3295,8 +3321,9 @@ const App = {
       authFeedbackTone.value = "error";
     });
 
-    watch([selectedPlayerCount, selectedGridSize, selectedStartPlayer, selectedRulesVersion, selectedTurnTimerEnabled, selectedTurnTimeLimitSeconds, selectedHintEnabled, selectedHintMaxCount], ([
+    watch([selectedPlayerCount, selectedBoardShape, selectedGridSize, selectedStartPlayer, selectedRulesVersion, selectedTurnTimerEnabled, selectedTurnTimeLimitSeconds, selectedHintEnabled, selectedHintMaxCount], ([
       playerCount,
+      boardShape,
       gridSize,
       startPlayer,
       rulesVersion,
@@ -3306,6 +3333,7 @@ const App = {
       hintMaxCount,
     ], [
       previousPlayerCount,
+      previousBoardShape,
       previousGridSize,
       previousStartPlayer,
       previousRulesVersion,
@@ -3318,8 +3346,23 @@ const App = {
         return;
       }
 
+      if (roomStatus.value === "solo") {
+        try {
+          if (boardShape !== previousBoardShape && previousBoardShape) throw new Error("Board changed");
+          startingPointSettings({ ...selectedStartingPoints.value, playerCount, gridSize, boardShape });
+        }
+        catch (_) {
+          const mode = selectedStartingPoints.value.startingPointMode ?? "default";
+          selectedStartingPoints.value = mode === "default" ? {} : {
+            startingPointMode: mode,
+            initialPositions: mode === "random" ? randomInitialPositions(gridSize, playerCount, Math.random, boardShape) : resolveInitialPositions(gridSize, playerCount, null, boardShape),
+          };
+        }
+      }
+
       const normalized = normalizeAppGameSettings({
         playerCount,
+        boardShape: roomStatus.value === "solo" ? boardShape : resolveBoardShape(playerCount),
         gridSize,
         startPlayer,
         rulesVersion,
@@ -3327,11 +3370,13 @@ const App = {
         turnTimeLimitSeconds,
         hintEnabled,
         hintMaxCount,
+        ...(roomStatus.value === "solo" ? selectedStartingPoints.value : {}),
       });
       selectedPlayerCount.value = normalized.playerCount;
+      selectedBoardShape.value = normalized.boardShape;
       selectedRoomBotCount.value = normalizeAppGameSettings({ ...normalized, botCount: selectedRoomBotCount.value }).botCount;
-      if (normalized.playerCount !== previousPlayerCount && roomStatus.value === "solo") {
-        selectedLocalPlayers.value = normalizeLocalPlayers(selectedLocalPlayers.value, normalized.playerCount);
+      if ((normalized.playerCount !== previousPlayerCount || normalized.boardShape !== previousBoardShape) && roomStatus.value === "solo") {
+        selectedLocalPlayers.value = normalizeLocalPlayers(selectedLocalPlayers.value, normalized.playerCount, normalized.boardShape);
       }
       selectedGridSize.value = normalized.gridSize;
       selectedStartPlayer.value = normalized.startPlayer;
@@ -3343,6 +3388,7 @@ const App = {
       syncSession();
 
       const gameAffectingChanged = normalized.playerCount !== previousPlayerCount
+        || normalized.boardShape !== previousBoardShape
         || normalized.gridSize !== previousGridSize
         || normalized.startPlayer !== previousStartPlayer
         || normalized.rulesVersion !== previousRulesVersion
@@ -3383,6 +3429,13 @@ const App = {
       persistLocalMatchPreferences(selectedLocalPlayers.value, draftGameSettings());
       if (!localSetupPending.value) scheduleAiMove(gameState.value);
     }, { deep: true });
+    watch(selectedStartingPoints, () => {
+      if (syncingRemoteSettings || tutorialActive.value || roomStatus.value !== "solo") return;
+      cancelHintRequest();
+      terminateAiWorker();
+      persistLocalMatchPreferences(selectedLocalPlayers.value, draftGameSettings());
+      if (!localSetupPending.value) scheduleAiMove(gameState.value);
+    }, { deep: true });
     watch(localSetupPending, (pending) => {
       cancelHintRequest();
       terminateAiWorker();
@@ -3392,13 +3445,21 @@ const App = {
       if (settingsLocked.value || roomStatus.value !== "solo" || !APP_ALL_PLAYERS.slice(0, selectedPlayerCount.value).includes(color)) return;
       terminateAiWorker();
       selectedLocalPlayers.value = normalizeLocalPlayers({ ...selectedLocalPlayers.value,
-        [color]: { ...selectedLocalPlayers.value[color], ...patch } }, selectedPlayerCount.value);
+        [color]: { ...selectedLocalPlayers.value[color], ...patch } }, selectedPlayerCount.value, selectedBoardShape.value);
       persistLocalMatchPreferences(selectedLocalPlayers.value, draftGameSettings());
     };
     const swapLocalPlayers = () => {
       if (settingsLocked.value || roomStatus.value !== "solo") return;
       terminateAiWorker();
-      selectedLocalPlayers.value = normalizeLocalPlayers({ ...selectedLocalPlayers.value, BLACK: selectedLocalPlayers.value.WHITE, WHITE: selectedLocalPlayers.value.BLACK }, selectedPlayerCount.value);
+      selectedLocalPlayers.value = normalizeLocalPlayers({ ...selectedLocalPlayers.value, BLACK: selectedLocalPlayers.value.WHITE, WHITE: selectedLocalPlayers.value.BLACK }, selectedPlayerCount.value, selectedBoardShape.value);
+      persistLocalMatchPreferences(selectedLocalPlayers.value, draftGameSettings());
+    };
+    const updateStartingPoints = (selection) => {
+      if (settingsLocked.value || roomStatus.value !== "solo" || tutorialActive.value || replayMode.value) return;
+      selectedStartingPoints.value = startingPointSettings({ ...selection, gridSize: selectedGridSize.value, playerCount: selectedPlayerCount.value, boardShape: selectedBoardShape.value });
+      startingPointPreviewFresh = true;
+      cancelHintRequest();
+      terminateAiWorker();
       persistLocalMatchPreferences(selectedLocalPlayers.value, draftGameSettings());
     };
     const toggleAiDuel = () => {
@@ -3444,6 +3505,7 @@ const App = {
         ...networkManager.getSession(),
         settings: {
           playerCount: selectedPlayerCount.value,
+          boardShape: selectedBoardShape.value,
           gridSize: selectedGridSize.value,
           startPlayer: selectedStartPlayer.value,
           rulesVersion: selectedRulesVersion.value,
@@ -3525,6 +3587,7 @@ const App = {
     function draftGameSettings() {
       return {
       playerCount: selectedPlayerCount.value,
+      boardShape: selectedBoardShape.value,
       gridSize: selectedGridSize.value,
       startPlayer: selectedStartPlayer.value,
       rulesVersion: selectedRulesVersion.value,
@@ -3532,6 +3595,7 @@ const App = {
       turnTimeLimitSeconds: selectedTurnTimeLimitSeconds.value,
       hintEnabled: selectedHintEnabled.value,
       hintMaxCount: selectedHintMaxCount.value,
+      ...(roomStatus.value === "solo" ? selectedStartingPoints.value : {}),
       };
     }
     const currentGameSettings = () => roomStatus.value === "solo" && !tutorialActive.value
@@ -3549,12 +3613,18 @@ const App = {
       setActionFeedback("", "neutral");
       localGameRestoring.value = true;
       try {
+        // A new random match gets a fresh opening. A pending preview is used
+        // exactly as displayed, and saved matches never reroll on restoration.
+        if (!localSetupPending.value && !startingPointPreviewFresh && selectedStartingPoints.value.startingPointMode === "random") {
+          selectedStartingPoints.value = { startingPointMode: "random", initialPositions: randomInitialPositions(selectedGridSize.value, selectedPlayerCount.value, Math.random, selectedBoardShape.value) };
+        }
         activeLocalSettings.value = normalizeAppGameSettings(draftGameSettings());
-        activeLocalPlayers.value = normalizeLocalPlayers(selectedLocalPlayers.value, activeLocalSettings.value.playerCount);
+        activeLocalPlayers.value = normalizeLocalPlayers(selectedLocalPlayers.value, activeLocalSettings.value.playerCount, activeLocalSettings.value.boardShape);
         localMatchStarted.value = true;
         aiDuelPaused.value = false;
         clearSavedLocalGame();
         gameState.value = controller.value.setGameConfig(activeLocalSettings.value, true);
+        startingPointPreviewFresh = false;
         localGamePositionRevision.value = gameState.value.positionRevision;
         overlayResult.value = null;
         resultModalDismissed.value = false;
@@ -3631,7 +3701,7 @@ const App = {
         localGameActions.value = nextSession.actions;
         localGamePositionRevision.value = nextState.positionRevision;
         if (contribution.enabled) {
-          const actors = localMatchActors(activeLocalPlayers.value, activeLocalSettings.value.playerCount, activeLocalSettings.value.gridSize);
+          const actors = localMatchActors(activeLocalPlayers.value, activeLocalSettings.value.playerCount, activeLocalSettings.value.gridSize, activeLocalSettings.value.boardShape);
           const signature = JSON.stringify(actors);
           if (!contributionContext) {
             contributionContext = { source: "local", actors, mixedProfiles: nextSession.actions.length > 1, hintsEnabled: selectedHintEnabled.value || contributionAssisted };
@@ -3911,8 +3981,8 @@ const App = {
           { id: "minimax-3", strategy: "minimax", depth: 3 },
           { id: "minimax-4", strategy: "minimax", depth: 4 },
         ];
-        const neuralUnsupported = sourceEngine.playerCount !== 2 || sourceEngine.gridSize < 5 || sourceEngine.gridSize > 15
-          ? "研究神经模型仅支持双人 5–15 边长棋盘。"
+        const neuralUnsupported = sourceEngine.playerCount !== 2 || sourceEngine.boardShape !== "triangle" || sourceEngine.gridSize < 5 || sourceEngine.gridSize > 15
+          ? "研究神经模型仅支持双人 5–15 边长三角形棋盘。"
           : "";
         configurations.push(...[
           ...RESEARCH_FAMILIES.flatMap((family) => ["legacy", ...TRANSFER_SEEDS.map(String)].map((version) => {
@@ -4102,8 +4172,8 @@ const App = {
         }
         applySettingsToController(restore.settings, false, false);
         activeLocalSettings.value = normalizeAppGameSettings(restore.settings);
-        activeLocalPlayers.value = normalizeLocalPlayers(restore.match?.players, restore.settings.playerCount);
-        selectedLocalPlayers.value = normalizeLocalPlayers(restore.match?.players ?? selectedLocalPlayers.value, restore.settings.playerCount);
+        activeLocalPlayers.value = normalizeLocalPlayers(restore.match?.players, restore.settings.playerCount, restore.settings.boardShape);
+        selectedLocalPlayers.value = normalizeLocalPlayers(restore.match?.players ?? selectedLocalPlayers.value, restore.settings.playerCount, restore.settings.boardShape);
         localMatchStarted.value = restore.match?.started ?? Boolean(restore.actions.length);
         aiDuelPaused.value = restore.match?.paused ?? false;
         gameState.value = restored.state;
@@ -4150,7 +4220,7 @@ const App = {
     ));
     const turnTimerEnabled = computed(() => effectiveGameSettings.value.turnTimerEnabled);
     const turnTimeLimitSeconds = computed(() => effectiveGameSettings.value.turnTimeLimitSeconds);
-    const hintEnabled = computed(() => effectiveGameSettings.value.playerCount <= 3 && effectiveGameSettings.value.hintEnabled);
+    const hintEnabled = computed(() => effectiveGameSettings.value.playerCount <= 3 && effectiveGameSettings.value.boardShape === "triangle" && effectiveGameSettings.value.hintEnabled);
     const hintMaxCount = computed(() => effectiveGameSettings.value.hintMaxCount);
 
     const applySettingsToController = (settings, reset = true, commitToController = true) => {
@@ -4159,8 +4229,11 @@ const App = {
       syncingRemoteSettings = true;
       try {
         selectedPlayerCount.value = normalized.playerCount;
+        selectedBoardShape.value = normalized.boardShape;
         selectedGridSize.value = normalized.gridSize;
         selectedStartPlayer.value = normalized.startPlayer;
+        selectedStartingPoints.value = startingPointSettings(normalized);
+        startingPointPreviewFresh = false;
         selectedRulesVersion.value = normalized.rulesVersion;
         selectedTurnTimerEnabled.value = normalized.turnTimerEnabled;
         selectedTurnTimeLimitSeconds.value = normalized.turnTimeLimitSeconds;
@@ -4966,7 +5039,7 @@ const App = {
 
       try {
         await ensureConnected();
-        await networkManager.createRoom(normalizeAppGameSettings({ ...draftGameSettings(), botCount: selectedRoomBotCount.value }));
+        await networkManager.createRoom(normalizeAppGameSettings({ ...draftGameSettings(), boardShape: resolveBoardShape(selectedPlayerCount.value), startingPointMode: "default", initialPositions: undefined, botCount: selectedRoomBotCount.value }));
       } catch (error) {
         handleNetworkError(error);
       } finally {
@@ -5124,20 +5197,17 @@ const App = {
     };
 
     const getChatEmojiAnchor = (color) => {
-      if (effectiveGameSettings.value.playerCount >= 4) {
-        const index = APP_ALL_PLAYERS.indexOf(color);
-        const vertex = effectiveGameSettings.value.playerCount === 4 ? [0, 1, 3, 4][index] : index;
-        return [{ x: 32, y: 14 }, { x: 68, y: 14 }, { x: 87, y: 50 }, { x: 68, y: 86 }, { x: 32, y: 86 }, { x: 13, y: 50 }][vertex] ?? { x: 50, y: 50 };
-      }
-      if (color === Player.WHITE) {
-        return effectiveGameSettings.value.playerCount === 3
-          ? { x: 20, y: 78 }
-          : { x: 78, y: 18 };
-      }
-      if (color === Player.PURPLE) {
-        return { x: 78, y: 18 };
-      }
-      return { x: 20, y: 18 };
+      const settings = effectiveGameSettings.value;
+      const roots = settings.initialPositions ?? resolveInitialPositions(settings.gridSize, settings.playerCount, null, settings.boardShape);
+      const point = roots[color];
+      if (!point) return { x: 50, y: 50 };
+      const r = settings.gridSize - 1;
+      const hex = settings.boardShape === "hexagon";
+      const nx = point[0] + point[1] / 2;
+      return {
+        x: 14 + 72 * (nx - (hex ? r / 2 : 0)) / (hex ? 2 * r : r),
+        y: 14 + 72 * point[1] / (hex ? 2 * r : r),
+      };
     };
 
     const getChatEmojiColorClass = (color) => getPlayerAccentClass(color).replace("player-accent-", "") || "blue";
@@ -5828,10 +5898,13 @@ const App = {
       serverUrl,
       roomIdInput,
       selectedPlayerCount,
+      selectedBoardShape,
       selectedRoomBotCount,
       retryRoomBots: () => networkManager.retryBots().catch(handleNetworkError),
       selectedGridSize,
       selectedStartPlayer,
+      selectedStartingPoints,
+      updateStartingPoints,
       selectedTurnTimerEnabled,
       selectedTurnTimeLimitSeconds,
       selectedHintEnabled,
@@ -5942,6 +6015,7 @@ const App = {
 
           <BoardCanvas
             :player-count="gameState.playerCount"
+            :board-shape="gameState.boardShape"
             :language="language"
             :ui-style="uiStyle"
             :hint-text="boardHint"
@@ -6071,6 +6145,7 @@ const App = {
             :language="language"
             :ui-style="uiStyle"
             :player-count="selectedPlayerCount"
+            :board-shape="selectedBoardShape"
             :grid-size="selectedGridSize"
             :turn-timer-enabled="selectedTurnTimerEnabled"
             :turn-time-limit-seconds="selectedTurnTimeLimitSeconds"
@@ -6080,6 +6155,7 @@ const App = {
             :start-player="selectedStartPlayer"
             :local-pending="localSetupPending"
             :local-started="localMatchStarted"
+            :starting-points="selectedStartingPoints"
             :contribution-state="contributionState"
             :ai-available="roomStatus === 'solo' && !tutorialActive"
             :settings-locked="settingsLocked"
@@ -6087,6 +6163,7 @@ const App = {
             @update:language="language = $event"
             @update:ui-style="uiStyle = $event"
             @update:player-count="selectedPlayerCount = $event"
+            @update:board-shape="selectedBoardShape = $event"
             @update:grid-size="selectedGridSize = $event"
             @update:turn-timer-enabled="selectedTurnTimerEnabled = $event"
             @update:turn-time-limit-seconds="selectedTurnTimeLimitSeconds = $event"
@@ -6096,6 +6173,7 @@ const App = {
             @update:start-player="selectedStartPlayer = $event"
             @swap-local-players="swapLocalPlayers"
             @start-local-match="startLocalMatch"
+            @update-starting-points="updateStartingPoints"
             @toggle-contributions="toggleContributions"
             @retry-contributions="retryContributions"
           />
@@ -6158,6 +6236,7 @@ const App = {
 
           <RoomPanel
             :player-count="selectedPlayerCount"
+            :board-shape="selectedBoardShape"
             :bot-count="selectedRoomBotCount"
             :language="language"
             :ui-style="uiStyle"

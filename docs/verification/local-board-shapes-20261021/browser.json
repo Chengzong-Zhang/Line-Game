@@ -1,0 +1,150 @@
+{
+  "date": "2026-10-21",
+  "status": "PASS",
+  "url": "http://localhost:18021/",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "defaultOpeningCases": [
+    {
+      "shape": "hexagon",
+      "count": 2,
+      "starts": [
+        "5,1",
+        "5,9"
+      ],
+      "canvasMove": "blue moved; red turn"
+    },
+    {
+      "shape": "hexagon",
+      "count": 3,
+      "starts": [
+        "(5, 1)",
+        "(9, 5)",
+        "(1, 9)"
+      ],
+      "summary": "正六边形 · 3 人 · 默认占据 1、3、5 号顶点，自左上角起顺时针编号。",
+      "boardLabel": "生命线正六边形棋盘"
+    },
+    {
+      "shape": "hexagon",
+      "count": 4,
+      "starts": [
+        "(5, 1)",
+        "(9, 1)",
+        "(5, 9)",
+        "(1, 9)"
+      ],
+      "summary": "正六边形 · 4 人 · 默认占据 1、2、4、5 号顶点，自左上角起顺时针编号。",
+      "boardLabel": "生命线正六边形棋盘"
+    },
+    {
+      "shape": "hexagon",
+      "count": 5,
+      "starts": [
+        "(5, 1)",
+        "(9, 1)",
+        "(9, 5)",
+        "(5, 9)",
+        "(1, 9)"
+      ],
+      "summary": "正六边形 · 5 人 · 默认占据 1—5 号顶点，自左上角起顺时针编号。",
+      "boardLabel": "生命线正六边形棋盘"
+    },
+    {
+      "shape": "hexagon",
+      "count": 6,
+      "starts": [
+        "(5, 1)",
+        "(9, 1)",
+        "(9, 5)",
+        "(5, 9)",
+        "(1, 9)",
+        "(1, 5)"
+      ],
+      "summary": "正六边形 · 6 人 · 默认占据 1—6 号顶点，自左上角起顺时针编号。",
+      "boardLabel": "生命线正六边形棋盘"
+    },
+    {
+      "shape": "triangle",
+      "count": 2,
+      "starts": [
+        "(1, 1)",
+        "(5, 1)"
+      ],
+      "summary": "三角形 · 默认起点沿用原来的顶点位置。",
+      "boardLabel": "TriAxis 三角棋盘"
+    },
+    {
+      "shape": "triangle",
+      "count": 3,
+      "starts": [
+        "(1, 1)",
+        "(1, 5)",
+        "(5, 1)"
+      ],
+      "summary": "三角形 · 默认起点沿用原来的顶点位置。",
+      "boardLabel": "TriAxis 三角棋盘"
+    },
+    {
+      "shape": "triangle",
+      "count": 4,
+      "starts": [
+        "(1, 1)",
+        "(1, 5)",
+        "(5, 1)",
+        "(1, 3)"
+      ],
+      "summary": "三角形 · 前 3 人占据顶点，第 4–6 人依次占据外边 1→2、2→3、3→1 的中点。偶数边长取沿该方向遇到的第一个中央格点。",
+      "boardLabel": "TriAxis 三角棋盘"
+    },
+    {
+      "shape": "triangle",
+      "count": 5,
+      "starts": [
+        "(1, 1)",
+        "(1, 5)",
+        "(5, 1)",
+        "(1, 3)",
+        "(3, 3)"
+      ],
+      "summary": "三角形 · 前 3 人占据顶点，第 4–6 人依次占据外边 1→2、2→3、3→1 的中点。偶数边长取沿该方向遇到的第一个中央格点。",
+      "boardLabel": "TriAxis 三角棋盘"
+    },
+    {
+      "shape": "triangle",
+      "count": 6,
+      "starts": [
+        "(1, 1)",
+        "(1, 5)",
+        "(5, 1)",
+        "(1, 3)",
+        "(3, 3)",
+        "(3, 1)"
+      ],
+      "summary": "三角形 · 前 3 人占据顶点，第 4–6 人依次占据外边 1→2、2→3、3→1 的中点。偶数边长取沿该方向遇到的第一个中央格点。",
+      "boardLabel": "TriAxis 三角棋盘"
+    }
+  ],
+  "checks": [
+    "2–6 × triangle/hexagon default opening UI",
+    "two-player hexagon Canvas move advances to red",
+    "six-player triangle custom root (2,2) and actual General AI Worker move",
+    "reload then exit existing tutorial restores six-player triangle and custom roots",
+    "replay to opening and return to live match",
+    "three-player hexagon random preview matches applied starts",
+    "even side length 6 uses documented central nodes",
+    "English and Chinese shape labels"
+  ],
+  "consoleWarningsAndErrors": [],
+  "screenshots": [
+    "C:/Users/zcz/.codex/visualizations/2026/10/21/01a15cd3-6dec-77a2-bf8c-3c84cb2e3e04/board-shape-options.png",
+    "C:/Users/zcz/.codex/visualizations/2026/10/21/01a15cd3-6dec-77a2-bf8c-3c84cb2e3e04/board-shape-six-triangle.png"
+  ],
+  "notVerified": [
+    "physical mobile device",
+    "production deployment",
+    "AI strength"
+  ]
+}
