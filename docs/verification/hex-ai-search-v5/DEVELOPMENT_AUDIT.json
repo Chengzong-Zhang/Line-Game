@@ -1,0 +1,231 @@
+{
+  "schema": "lifeline-hex-v5-development-audit-v1",
+  "status": "PASS_DEV_AGGREGATE_TELEMETRY_AND_ARENA_BUDGET_AUDIT",
+  "auditor": "release_audit",
+  "auditedAtUtc": "2026-10-21T05:54:13.948Z",
+  "scope": "Read-only independent aggregation of completed DEV records, source/receipt hashes and timing telemetry. No games or policy decisions rerun. DEV all-policy verifier is separate and still pending at this receipt.",
+  "sourceAudit": {
+    "path": "docs/verification/hex-ai-search-v5/INDEPENDENT_AUDIT.json",
+    "sha256": "59e5ee8ea77bebb3ed8adfc62c05e5df3489806a36ea6cedca984c3943b7646c",
+    "allSourceAndProtocolHashesStillMatch": true
+  },
+  "inputs": {
+    "arenaRoot": "local_artifacts/hex-search-v5-20261021/development",
+    "arenaIdentity": "5e7cb8d8806a1f76e46ace4ac461c187e8223139e1eea376b667a89a326f6f5e",
+    "summarySha256": "5128500b0fedf3512f42f078b89d6843a833e6ac85f5fb9d434aeb32ef70169f",
+    "checkpointSha256": "273d46a9de32afd347ea5e1c6884176576e0f253384a8e4b4f2da236bf02ff67",
+    "configSha256": "3e2d9391c4d7de9b9b90fc92a2f5b43d54aafedd5cf5da050311e8fd11f6b7a4",
+    "candidateSha256": "e19d45b26e5fb7e2783e392993622bede692838043a9cb4d5af91d170f8448b5",
+    "supervisorStateSha256": "9dbbf8295b586173ec83ec6cf275e1ca8c1a4fe994b5d6b91d37723ae180cb05",
+    "gameHashes": {
+      "n5-c4-black-p0-control.json": "197d5a98b580c01b36066b3ef776f8c46bfbdf4296589d9b6c1b9c7da57d15b0",
+      "n5-c4-black-p0-multi.json": "a680b7fe9aa92e1b69d70bfd3bf3301cd7ab45324b69c08895c2de42bed71419",
+      "n5-c4-black-p0-single.json": "fcf42d214e248bf711f5fc473c097c14e53e284651bae1e44b9ec60e1e5d0b72",
+      "n5-c5-black-p0-control.json": "76e88f0f9ed1b91968445946cb101ba6ce274cd85123adb0c2991edab20d888f",
+      "n5-c5-black-p0-multi.json": "f9e9d156db0ca6a9fe88d7afd9d79d7656c3b337825c52ebfa4ef0fc9fb4e3d1",
+      "n5-c5-black-p0-single.json": "8d6dfa01c870e5bf63e4bd214263756ac98dbb5f92d8bc7c774a6e3b06f1db19",
+      "n5-c6-black-p0-control.json": "d0124f2e8e5b148a49176d8f431f5924deaaeeb9d98d0bcc7479620aa7a7991f",
+      "n5-c6-black-p0-multi.json": "d7c0192b563e0254ebb471b8209b940c566e17d486352bbeee285b04469d20a7",
+      "n5-c6-black-p0-single.json": "e1657e06de1cedb26a5a8e7d4bc7d6d985f3e3c240cec8070d5b2c1d9ec48979",
+      "n7-c4-black-p0-control.json": "c5709df22bcb471eec30f0e2098bb84d27b474a30ee60b9c6203afb5298ee306",
+      "n7-c4-black-p0-multi.json": "b38247716eaf716759d00a56a66fb1f628354a3bea531c862181889ac0b994b5",
+      "n7-c4-black-p0-single.json": "994e11fdb4129b6c7c70cd2f5e60e4d6b6eda4e0e208bbfad265597340a70f2e",
+      "n7-c5-black-p0-control.json": "1255721cfacdd282e544a77538da34e52ced7c1f19d242be7070a78e66b864a3",
+      "n7-c5-black-p0-multi.json": "6b0129dd0419e3eec9e04ff30fe3a6f4e90cc3b6e5794a16c63bd79bb287c405",
+      "n7-c5-black-p0-single.json": "e91f7f7dbef926692247bc1563a90c5ec36833dced7b23a4b03f9ca2721e9383",
+      "n7-c6-black-p0-control.json": "b1d81c2d5ff3a9be996f75aa409e8531c8519ca9ae1e95d1ed87406ba380fb03",
+      "n7-c6-black-p0-multi.json": "8bdd9c1bf6d850c4ca22d684b4ac998beed930e40a9fbf14cc3d8b5bdc609cf7",
+      "n7-c6-black-p0-single.json": "115da2d7b045a7de46d361e4042ca04efeeadf6e743be024b4ccf18a4c186ba3"
+    }
+  },
+  "recomputation": {
+    "completedGames": 18,
+    "terminalGames": 18,
+    "truncatedGames": 0,
+    "independentPrefixClusters": 6,
+    "actions": 5346,
+    "candidatePolicyCalls": 1788,
+    "simulatedActions": 7202,
+    "allRecordSealsMatch": true,
+    "allGameIdentitiesMatch": true,
+    "pairedPrefixesAndSeatAssignmentsMatch": true,
+    "storedAreaWinnerSharedRewardConsistent": true,
+    "allStoredAggregatePointEstimatesMatch": true,
+    "canonicalAreaAndPolicyReplayPerformedByThisAuditor": false
+  },
+  "pointEstimates": {
+    "endpoint": "Candidate seats average shared-first-place reward minus the same seats in paired control; equal lineup and cell weighting.",
+    "meanDelta": 0.10694444444444444,
+    "bySize": {
+      "5": {
+        "games": 6,
+        "meanDelta": 0.04722222222222222
+      },
+      "7": {
+        "games": 6,
+        "meanDelta": 0.16666666666666666
+      }
+    },
+    "byCount": {
+      "4": {
+        "games": 4,
+        "meanDelta": 0.08333333333333333
+      },
+      "5": {
+        "games": 4,
+        "meanDelta": -0.0625
+      },
+      "6": {
+        "games": 4,
+        "meanDelta": 0.3
+      }
+    },
+    "byLineup": {
+      "single": {
+        "games": 6,
+        "meanDelta": 0.16666666666666666
+      },
+      "multi": {
+        "games": 6,
+        "meanDelta": 0.04722222222222222
+      }
+    },
+    "cells": [
+      {
+        "cluster": "n5-c4-black-p0",
+        "size": 5,
+        "count": 4,
+        "meanDelta": 0.16666666666666666,
+        "actions": 236,
+        "candidateDecisions": 56,
+        "computeMs": 1518,
+        "cumulativeBoundaryDeltaMs": 5620,
+        "p99Ms": 47,
+        "maxMs": 47
+      },
+      {
+        "cluster": "n5-c5-black-p0",
+        "size": 5,
+        "count": 5,
+        "meanDelta": -0.125,
+        "actions": 299,
+        "candidateDecisions": 87,
+        "computeMs": 2338,
+        "cumulativeBoundaryDeltaMs": 7684,
+        "p99Ms": 58,
+        "maxMs": 58
+      },
+      {
+        "cluster": "n5-c6-black-p0",
+        "size": 5,
+        "count": 6,
+        "meanDelta": 0.1,
+        "actions": 205,
+        "candidateDecisions": 56,
+        "computeMs": 1691,
+        "cumulativeBoundaryDeltaMs": 6364,
+        "p99Ms": 104,
+        "maxMs": 104
+      },
+      {
+        "cluster": "n7-c4-black-p0",
+        "size": 7,
+        "count": 4,
+        "meanDelta": 0,
+        "actions": 1596,
+        "candidateDecisions": 514,
+        "computeMs": 63039,
+        "cumulativeBoundaryDeltaMs": 121877,
+        "p99Ms": 182,
+        "maxMs": 203
+      },
+      {
+        "cluster": "n7-c5-black-p0",
+        "size": 7,
+        "count": 5,
+        "meanDelta": 0,
+        "actions": 1566,
+        "candidateDecisions": 477,
+        "computeMs": 63328,
+        "cumulativeBoundaryDeltaMs": 119321,
+        "p99Ms": 228,
+        "maxMs": 256
+      },
+      {
+        "cluster": "n7-c6-black-p0",
+        "size": 7,
+        "count": 6,
+        "meanDelta": 0.5,
+        "actions": 1444,
+        "candidateDecisions": 598,
+        "computeMs": 62489,
+        "cumulativeBoundaryDeltaMs": 113307,
+        "p99Ms": 234,
+        "maxMs": 261
+      }
+    ],
+    "developmentBootstrapInterpretation": "The helper produces a degenerate interval with one prefix cluster per cell; it is intentionally not reported as uncertainty or significance.",
+    "fivePlayerRisk": "DEV five-player mean delta is -0.0625, below the later FINAL group floor -0.05. This is a recorded risk, not a rule changing FINAL or a proof of general harm."
+  },
+  "timing": {
+    "population": "All 1788 candidate-policy calls in the 18 completed DEV games",
+    "nearestRankDefinition": "Sorted index ceil(p*N)-1",
+    "p50Ms": 25,
+    "p95Ms": 195,
+    "p99Ms": 226,
+    "maximumMs": 261,
+    "sumRecordedGameComputeMs": 194403,
+    "cumulativeRunMs": 374225,
+    "supervisorAttempts": 4,
+    "abnormalExits": 0,
+    "noProgressExits": 0,
+    "boundary": "DEV measured timing only; FINAL and browser/Worker latency still require their own checks."
+  },
+  "finalArenaBudgetFeasibility": {
+    "plannedGames": 90,
+    "independentClusters": 30,
+    "configuredBudgetSeconds": 5400,
+    "method": "Each size/count DEV cell scales by its count of starting seats. One estimate uses recorded game compute and observed run/compute overhead; another directly scales cumulative cell-boundary time.",
+    "projectedComputeMs": 971638,
+    "observedRunToComputeRatio": 1.9249960134360067,
+    "overheadAdjustedProjectionMs": 1870399,
+    "cumulativeBoundaryProjectionMs": 1863039,
+    "conservativeTwoTimesScenarioMs": 3740798,
+    "withinExistingBudgetAtTwoTimesScenario": true,
+    "assessment": "Arena planning is feasible within the frozen 5400-second cap; this is an estimate, not an execution-time guarantee.",
+    "limitations": "FINAL has unseen prefixes and other starters. A two-times scenario is a sensitivity calculation, not a statistical upper bound. The independent verifier needs its own DEV completion and runtime projection."
+  },
+  "developmentVerifierLaunch": {
+    "jobPath": "local_artifacts/hex-search-v5-20261021/development-verification/job.json",
+    "jobSha256": "09da8fd285361cd1fc89af270727e0e0c65a369cad8e9d3070a50262eb9b8f44",
+    "supervisorIdentity": "4715e400d637c3f8fca40dc760079246664e8b0e2f27a2287122a7ed16b97aeb",
+    "workerIdentity": "57574033b860a188323d7ae61c08c00d1c4b6ea020bb2c64f9b4e3b87f30e795",
+    "identityFileCountIncludingSupervisor": 21,
+    "observedStatus": "RUNNING",
+    "observedVerifiedGames": 10,
+    "maxWallSeconds": 1800,
+    "workerWallSeconds": 150,
+    "workerYieldSeconds": 120,
+    "automaticResumeFlag": false,
+    "assessment": "Frozen supervisor identity independently recomputed and matched; launch is correctly bounded. A final verification receipt will be a separate append-only artifact."
+  },
+  "nextStage": {
+    "status": "PENDING_DEV_ALL_POLICY_VERIFICATION_AND_VERIFIER_BUDGET_CHECK",
+    "protocolHasNumericDevPromotionGate": false,
+    "explanation": "DEV itself never promotes. Its five-player negative point estimate must remain visible; frozen protocol does not forbid a disjoint FINAL solely on DEV point estimates.",
+    "beforeFinal": [
+      "Complete the existing DEV independent verifier without changing candidate, rules or protocol.",
+      "Confirm its all-actions/all-policy receipt and project FINAL verifier workload into its existing 5400-second cap.",
+      "Use the disjoint frozen FINAL namespace, common source snapshot and unchanged candidate; retain original limits and no automatic --resume."
+    ],
+    "beforeDefaultPromotion": [
+      "All 90 FINAL games must end naturally.",
+      "Mean delta >=0.04, lower95 >0, each size/count >=-0.05 and each lineup >=0.",
+      "Independent verification of every FINAL action, candidate policy decision, simulation count, terminal area and aggregate.",
+      "FINAL candidate-call nearest-rank p99 <=2000 ms and max <=8000 ms.",
+      "Real browser/Worker acceptance under the existing timeout."
+    ],
+    "promotionByThisReceipt": false,
+    "serverOrMiniProgramDeploymentByThisReceipt": false
+  }
+}
