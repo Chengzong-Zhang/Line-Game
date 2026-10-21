@@ -4,7 +4,7 @@ import { GreedyAI, MCTSAI, MinimaxAI, restoreState } from "./AIEngine.js?v=20261
 import { loadResearchModel, NeuralPUCTAI } from "./ResearchAI.js?v=20261020-three1";
 import { loadModelFreeModel, ModelFreeAI } from "./ModelFreeAI.js?v=20261020-three1";
 import { loadThreePlayerRuntime } from "./ThreePlayerRuntime.js?v=20261021-three4";
-import { loadHexPlayerModel, HexPlayerAI } from "./HexPlayerAI.js?v=20261021-hexai1";
+import { loadHexPlayerRuntime } from "./HexPlayerRuntime.js?v=20261021-hexsearch5";
 
 self.onmessage = async (event) => {
   if (event.data?.type !== "COMPUTE") {
@@ -73,14 +73,9 @@ self.onmessage = async (event) => {
       ai = runtime.ai;
       modelInfo = runtime.modelInfo;
     } else if (strategy === "hex-player") {
-      const model = await loadHexPlayerModel(event.data?.modelId);
-      ai = new HexPlayerAI(model);
-      modelInfo = {
-        id: model.spec.id,
-        evidenceTier: model.spec.training.evidence_tier,
-        trainedBoardSizes: model.spec.training.trained_board_sizes,
-        compatibility: "territory-v2 hexagon 4–6 players",
-      };
+      const runtime = await loadHexPlayerRuntime(event.data?.modelId, engine);
+      ai = runtime.ai;
+      modelInfo = runtime.modelInfo;
     }
     if (!ai) {
       throw new Error(`Unsupported AI strategy: ${strategy}`);
