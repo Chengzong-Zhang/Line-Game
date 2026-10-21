@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { mkdir, copyFile, writeFile, readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+const root=resolve('.'), base=resolve(`local_artifacts/neural-deadline-test-${Date.now()}`);
+await mkdir(resolve(base,'web/tools'),{recursive:true});
+await mkdir(resolve(base,'local_artifacts/neural-terminal-headonly-r3-20261021'),{recursive:true});
+const supervisor=resolve(base,'web/tools/supervise-three-player-job.mjs');
+await copyFile(resolve('web/tools/supervise-three-player-job.mjs'),supervisor);
+const run=resolve(base,'run');await mkdir(run);
+const worker=resolve('web/web前端/tests/fixtures/supervised-job-worker.mjs'),config=resolve(run,'config.json');
+await writeFile(config,JSON.stringify({units:100,delay_ms:100}));
+const job={schema:'lifeline-supervised-job-v1',run_root:run,cwd:base,
+  command:[process.execPath,worker,'--run-root',run,'--config',config],identity_files:[worker,config],
+  max_wall_seconds:30,worker_wall_seconds:25,max_restarts:1,max_no_progress_exits:2,poll_ms:40};
+const jobPath=resolve(run,'job.json');await writeFile(jobPath,JSON.stringify(job));
+const deadlineEpochMs=Date.now()+1500;
+await writeFile(resolve(base,'local_artifacts/neural-terminal-headonly-r3-20261021/arena-budget.json'),JSON.stringify({deadlineEpochMs}));
+const child=spawn(process.execPath,[resolve(root,'web/tools/run-neural-headonly-deadline.mjs'),jobPath],{cwd:base,windowsHide:true,stdio:'pipe'});
+let errors='';child.stderr.on('data',b=>errors+=b);
+assert.equal(await new Promise((done,fail)=>{child.once('error',fail);child.once('exit',done);}),75,errors);
+const receipt=JSON.parse(await readFile(resolve(run,'absolute-deadline-exit.json')));
+assert.equal(receipt.stoppedAtAbsoluteDeadline,true);
+const launch=JSON.parse(await readFile(resolve(run,'worker-1.launch.json')));
+const alive=pid=>{try{process.kill(pid,0);return true;}catch(e){if(e.code==='ESRCH')return false;throw e;}};
+for(let i=0;i<60&&alive(launch.worker_pid);i++)await new Promise(done=>setTimeout(done,50));
+assert.equal(alive(launch.worker_pid),false,'Deadline must reap the worker');
+const checkpoint=JSON.parse(await readFile(resolve(run,'checkpoint.json')));
+assert.ok(checkpoint.units.length>0&&checkpoint.units.length<100);
+assert.deepEqual(checkpoint.units,Array.from({length:checkpoint.units.length},(_,i)=>i));
+const report={status:'PASS_ABSOLUTE_DEADLINE_REAPS_WORKER_AND_PRESERVES_CHECKPOINT',completedUnits:checkpoint.units.length,receipt};
+await writeFile(resolve(base,'receipt.json'),JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({...report,run:base}));

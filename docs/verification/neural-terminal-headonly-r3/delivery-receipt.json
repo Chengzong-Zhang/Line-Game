@@ -1,0 +1,316 @@
+{
+  "schema": "lifeline-neural-headonly-r3-delivery-v1",
+  "createdUtc": "2026-10-21T04:39:46.815Z",
+  "status": "COMPLETE_INDEPENDENTLY_VERIFIED",
+  "training": {
+    "routes": 2,
+    "updates": 240,
+    "stages": 6,
+    "sourceManifestSha256": "ec4d30147863869c50c2ca9a0f2a935e314f3179305229f964f3f5e894232836",
+    "scope": "Prior frozen training and optimizer/RNG/export parity evidence copied unchanged; no training rerun."
+  },
+  "development": {
+    "plannedGames": 72,
+    "completedGames": 72,
+    "identity": "b4d4ce4f13f856feab746c481ce2c44b02bee64939be2418e1511e638f876586",
+    "originalCompletedGamesPreserved": 28,
+    "originalInFlightActionsPreserved": 8
+  },
+  "final": {
+    "plannedGames": 120,
+    "completedGames": 120,
+    "identity": "0b8b3a7292b4385d0cccd979334d24808818116a19f1bb076f9decc7da7e0c5a",
+    "supervisorStatus": "COMPLETE",
+    "verifierStatus": "COMPLETE",
+    "terminalGames": 120,
+    "truncatedGames": 0
+  },
+  "selectedIds": [
+    "padded-cnn-transfer-v1-seed2026092203-terminal-head-r3-s040",
+    "grid-gnn-transfer-v1-seed2026092202-terminal-head-r3-s040"
+  ],
+  "eligibleModelIds": [],
+  "models": [
+    {
+      "id": "padded-cnn-transfer-v1-seed2026092203-terminal-head-r3-s040",
+      "parent_model_id": "padded-cnn-transfer-v1-seed2026092203",
+      "plannedGames": 60,
+      "terminalGames": 60,
+      "truncatedGames": 0,
+      "clusters": 30,
+      "meanScore": 0.48333333333333334,
+      "perSize": {
+        "5": 0.5,
+        "7": 0.5,
+        "9": 0.45
+      },
+      "meanScoreDelta": -0.016666666666666663,
+      "clusterSigns": {
+        "positive": 3,
+        "negative": 4,
+        "ties": 23,
+        "missing": 0
+      },
+      "signTest": {
+        "positive": 3,
+        "negative": 4,
+        "nonTied": 7,
+        "pValue": 0.7734375,
+        "exactNumerator": "99",
+        "exactDenominator": "128",
+        "ties": 23
+      },
+      "holmInputP": 0.7734375,
+      "bootstrap": {
+        "low": -0.1,
+        "high": 0.06666666666666667,
+        "replicates": 10000,
+        "seed": 2269785310,
+        "method": "Percentile bootstrap of paired-opening mean-score differences, resampling clusters within size; linear percentile interpolation.",
+        "scope": "Descriptive 95% interval, not multiplicity-adjusted and not used as a promotion gate."
+      },
+      "criteria": {
+        "allNaturalTerminals": true,
+        "meanScoreFloor": false,
+        "everySizeFloor": true,
+        "holmRejected": false
+      },
+      "holm": {
+        "id": "padded-cnn-transfer-v1-seed2026092203-terminal-head-r3-s040",
+        "pValue": 0.7734375,
+        "rank": 2,
+        "threshold": 0.05,
+        "adjustedP": 0.7734375,
+        "rejected": false
+      },
+      "promotionPass": false
+    },
+    {
+      "id": "grid-gnn-transfer-v1-seed2026092202-terminal-head-r3-s040",
+      "parent_model_id": "grid-gnn-transfer-v1-seed2026092202",
+      "plannedGames": 60,
+      "terminalGames": 60,
+      "truncatedGames": 0,
+      "clusters": 30,
+      "meanScore": 0.5583333333333333,
+      "perSize": {
+        "5": 0.45,
+        "7": 0.6,
+        "9": 0.625
+      },
+      "meanScoreDelta": 0.05833333333333335,
+      "clusterSigns": {
+        "positive": 8,
+        "negative": 5,
+        "ties": 17,
+        "missing": 0
+      },
+      "signTest": {
+        "positive": 8,
+        "negative": 5,
+        "nonTied": 13,
+        "pValue": 0.29052734375,
+        "exactNumerator": "2380",
+        "exactDenominator": "8192",
+        "ties": 17
+      },
+      "holmInputP": 0.29052734375,
+      "bootstrap": {
+        "low": -0.05,
+        "high": 0.16666666666666666,
+        "replicates": 10000,
+        "seed": 4242580151,
+        "method": "Percentile bootstrap of paired-opening mean-score differences, resampling clusters within size; linear percentile interpolation.",
+        "scope": "Descriptive 95% interval, not multiplicity-adjusted and not used as a promotion gate."
+      },
+      "criteria": {
+        "allNaturalTerminals": true,
+        "meanScoreFloor": true,
+        "everySizeFloor": true,
+        "holmRejected": false
+      },
+      "holm": {
+        "id": "grid-gnn-transfer-v1-seed2026092202-terminal-head-r3-s040",
+        "pValue": 0.29052734375,
+        "rank": 1,
+        "threshold": 0.025,
+        "adjustedP": 0.5810546875,
+        "rejected": false
+      },
+      "promotionPass": false
+    }
+  ],
+  "budget": {
+    "startedEpochMs": 1792555825232,
+    "maximumSeconds": 1800,
+    "deadlineEpochMs": 1792557625232,
+    "extended": false,
+    "assessmentEndedEpochMs": 1792557574943
+  },
+  "defaultsChanged": false,
+  "deployed": false,
+  "limitations": [
+    "Two-player application confirmation only; not the three-player search model.",
+    "Scoped to sizes 5/7/9, the corresponding original parent models, and PUCT-16.",
+    "Upstream verification rechecks first/middle neural policy decisions, not every policy decision.",
+    "No browser latency, human-play, deployment or general-strength claim."
+  ],
+  "evidence": {
+    "arena-budget.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/arena-budget.json",
+      "sha256": "bad345b4990cc3c03ffef8ad63487e0abca473371b1bdba3748958306883c1a7",
+      "bytes": 100
+    },
+    "checkout-recovery.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/checkout-recovery.json",
+      "sha256": "1dcb52d3c9e6331378f7b3ed2007e0a4a183df3a30202d0af9b59779be89e692",
+      "bytes": 2180
+    },
+    "checkout-byte-diagnosis.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/checkout-byte-diagnosis.json",
+      "sha256": "157fcd2f7008277efef3aa12ac289685592ed6f57c2bcf225bbb096a26e3e8f6",
+      "bytes": 13824
+    },
+    "dev-original.identity.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/dev/identity.json",
+      "sha256": "116f2328b2c66e5cebfba7790fef095f0d1fc831547d19a03a066f1ab7b8e3fb",
+      "bytes": 6784
+    },
+    "dev-original.supervisor-state.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/dev/supervisor-state.json",
+      "sha256": "2f8924bcb3dc3839fd8321d596474c778dd821ebd22ffee49103d36d2ab8e065",
+      "bytes": 790
+    },
+    "dev.identity.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/dev-checkout-recovery/identity.json",
+      "sha256": "116f2328b2c66e5cebfba7790fef095f0d1fc831547d19a03a066f1ab7b8e3fb",
+      "bytes": 6784
+    },
+    "dev.summary.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/dev-checkout-recovery/summary.json",
+      "sha256": "699dea5e14c8151c69afeaaf88b67ccd5f343d11f4a2fe5ce8d32794736517e6",
+      "bytes": 1974
+    },
+    "dev.verification.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/dev-checkout-recovery/verification.json",
+      "sha256": "f538cb9f38b96c6813de243491e1e73dfb4f696f18fc6b0da4405a03a9f9dfe9",
+      "bytes": 540
+    },
+    "dev.job.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/dev-checkout-recovery/job.json",
+      "sha256": "ab6eeaffec78f0a8afa9e9c40217dbe98008052959beba8a646d58ebe815dc4a",
+      "bytes": 5863
+    },
+    "dev.supervisor-state.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/dev-checkout-recovery/supervisor-state.json",
+      "sha256": "161ffa9adb760b3acbc8c8af2f0ca17eafd46ad814f8e1a0b2a2b92ddbe11ffa",
+      "bytes": 631
+    },
+    "dev.absolute-deadline-exit.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/dev-checkout-recovery/absolute-deadline-exit.json",
+      "sha256": "84474e62359ee6ee3168de0f557c6f3727f5491fa7f3aaa70aa1cc82e99827f9",
+      "bytes": 142
+    },
+    "final.identity.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/final/identity.json",
+      "sha256": "04690f2104b808ceda30d9f8d16413a3a26433d1d83429fa117b0e884a899416",
+      "bytes": 6033
+    },
+    "final.summary.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/final/summary.json",
+      "sha256": "dda5bd3aa40df758f793c5429f2b397527bca4f9d6ba6c994a9e88c6d0ba7ba2",
+      "bytes": 891
+    },
+    "final.verification.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/final/verification.json",
+      "sha256": "7ba7ac02982e908de1600407adaaca1312bed7f656c3122e7826caa8ba3b48f3",
+      "bytes": 542
+    },
+    "final.job.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/final/job.json",
+      "sha256": "5e4f3306e87ce5786973b948600196dd4018b41df70eae572cbdafd586cd0d2d",
+      "bytes": 4991
+    },
+    "final.supervisor-state.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/final/supervisor-state.json",
+      "sha256": "6b238230325707241f883714028e3c2b27bb3b74a1b3925dede41fd2142dda27",
+      "bytes": 632
+    },
+    "final.absolute-deadline-exit.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/final/absolute-deadline-exit.json",
+      "sha256": "df2bb83ea57e30ce3f401ad6ac6baca7ece343fe1a7e0c0a110e7b6bc3047b3f",
+      "bytes": 142
+    },
+    "final.selection-receipt.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/final/selection-receipt.json",
+      "sha256": "911eb9940ae14815980b1e1092c8b67261ca4fab1db6b4610c61f66a2a2519ff",
+      "bytes": 1557
+    },
+    "final.assessment-freeze.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/final/assessment-freeze.json",
+      "sha256": "c59f2fce7b5314e206b6d9f0f30a8770d9b699ad4cc223e3336ea94905dc2b51",
+      "bytes": 845
+    },
+    "final.confirmation-assessment.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/final/confirmation-assessment.json",
+      "sha256": "a29b99df7c2234b0f15d41d86c52b06e9d2812db86dd932864108a50fdea8e4f",
+      "bytes": 43135
+    },
+    "final.assessment-execution.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/final/assessment-execution.json",
+      "sha256": "f3877892169625af226d270827eb5062c9799abffcb64fbbd155e30d260f6085",
+      "bytes": 888
+    },
+    "final-verification.job.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/final-verification/job.json",
+      "sha256": "4bd025bdcbdcd5c9677c52b389603ab35b39e5c1f7778a536722a8cb9f44b25a",
+      "bytes": 5331
+    },
+    "final-verification.supervisor-state.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/final-verification/supervisor-state.json",
+      "sha256": "02d3180f3d5f124fcaaf375b957a4c15134e3c3ce34829c59cb1e670afc3bc7f",
+      "bytes": 625
+    },
+    "final-verification.verification-execution.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/final-verification/verification-execution.json",
+      "sha256": "ab58abc0ab6509505a16b7679b73094d56fc2529c771e1a081c3ede6fdb69992",
+      "bytes": 999
+    },
+    "final-verification.absolute-deadline-exit.json": {
+      "source": "local_artifacts/neural-terminal-headonly-r3-20261021/final-verification/absolute-deadline-exit.json",
+      "sha256": "088031ee6b0b58506c918b129b4c2d8a4884733006ce44521d82392876fcfb34",
+      "bytes": 141
+    },
+    "neural-terminal-r3-training-delivery.json": {
+      "source": "docs/verification/ai-improvement-round2-20261021/neural-terminal-r3-training-delivery.json",
+      "sha256": "bc4f6da8431b56446fb6caabbb0d45fae7f43efabb20835d144aa63405b30a6d",
+      "bytes": 9054
+    },
+    "neural-terminal-r3-training-verification.json": {
+      "source": "docs/verification/ai-improvement-round2-20261021/neural-terminal-r3-training-verification.json",
+      "sha256": "0448c982e9b3dfe2529bcbec667965c5d2f0ba5ae5fc846d38fef1d2e973be9b",
+      "bytes": 2175
+    },
+    "neural-terminal-r3-training-verification-execution.json": {
+      "source": "docs/verification/ai-improvement-round2-20261021/neural-terminal-r3-training-verification-execution.json",
+      "sha256": "c4e3d6111c1cbce559c3daef0bdcea413ee82a8dcf953ab17af7f512f9454bf2",
+      "bytes": 1037
+    },
+    "neural-terminal-r3-data-verification.json": {
+      "source": "docs/verification/ai-improvement-round2-20261021/neural-terminal-r3-data-verification.json",
+      "sha256": "ba8c3d35eeac3232a2b75fd92ed8d54e87819e7e363b7aad2b3ef10a1f6eba25",
+      "bytes": 841
+    },
+    "assessment-tests.json": {
+      "source": "local_artifacts/neural-headonly-assessment-tests-1792556778893/receipt.json",
+      "sha256": "2a75a6c954a9a103472b8e1761fea3033a617a13d1eed86dba641dcd37a1eb08",
+      "bytes": 1224
+    },
+    "deadline-test.json": {
+      "source": "local_artifacts/neural-deadline-test-1792556503297/receipt.json",
+      "sha256": "0c88f2ab55fa41f7e4889ca0604580cc3b38c51b46ca23e26f51ce23adc5cbbd",
+      "bytes": 304
+    }
+  },
+  "collectorSha256": "c66cde741b85926310088f82fa9c6e139270661dfdd3d706276a446a335cf93e"
+}

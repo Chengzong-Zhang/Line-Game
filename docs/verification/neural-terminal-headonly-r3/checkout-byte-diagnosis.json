@@ -1,0 +1,233 @@
+{
+  "status": "EXACT_ORIGINAL_JOB_IDENTITY_RECONSTRUCTED",
+  "identity": "846db8d47401904ef507a387248b260a1cc4bd916fcd2b49715ac076e6c9124d",
+  "changed": [
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\manifest.json",
+      "hash": "e8908ce0d22b54fb31d3bdac5c97eb88b3aa6e3068a7599a7c8be517f3b42250",
+      "current": "a6148b97ffe2175d1f42fbff3f273f29899e4f7587840ff7734a2d04f0af2dfa"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\transfer-v1\\manifest.json",
+      "hash": "847fd30c08a145e202fafe58bcfc5a70ddaf5bf422c74d9efbb2ec35b46ef1c4",
+      "current": "8c46031730fa746e2b1b5f091d5e140384619070fb36013bb650b8d026291e22"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\model-free-manifest.json",
+      "hash": "0762301fad905a62d1381777f2dd58bfe883d3320faeba94faa09fd19880e83d",
+      "current": "4a2dc25e4d2c1a70823c5f6280355c5af5a0e751ebba96845530cb84d316be6c"
+    }
+  ],
+  "allFiles": [
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\supervise-three-player-job.mjs",
+      "hash": "a4f05cb802ad9479faae0e7121bce0ad66bc81f56fe5bbdeaa4d33e0bb63fe8c",
+      "current": "a4f05cb802ad9479faae0e7121bce0ad66bc81f56fe5bbdeaa4d33e0bb63fe8c"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\ai-improvement-round2-20261021\\NEURAL_HEADONLY_R3_PROTOCOL.md",
+      "hash": "29e77270460dbc2f2fac3b2e6f3b86e0038d77d7899e5a8d52b32d00022fb850",
+      "current": "29e77270460dbc2f2fac3b2e6f3b86e0038d77d7899e5a8d52b32d00022fb850"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\neural-terminal-headonly-r3-20261021\\arena-budget.json",
+      "hash": "bad345b4990cc3c03ffef8ad63487e0abca473371b1bdba3748958306883c1a7",
+      "current": "bad345b4990cc3c03ffef8ad63487e0abca473371b1bdba3748958306883c1a7"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\neural-terminal-headonly-r3-20261021\\training\\candidate-manifest.json",
+      "hash": "ec4d30147863869c50c2ca9a0f2a935e314f3179305229f964f3f5e894232836",
+      "current": "ec4d30147863869c50c2ca9a0f2a935e314f3179305229f964f3f5e894232836"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\configs\\neural-headonly-r3-dev.json",
+      "hash": "2f9ac8a1ade665007e1f2b6bcbbb4c07e27290eecbf6f3d6c71cb57f6c59236e",
+      "current": "2f9ac8a1ade665007e1f2b6bcbbb4c07e27290eecbf6f3d6c71cb57f6c59236e"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\neural-posttraining-arena-v2.mjs",
+      "hash": "12c4b0633131ae3b0f87343430604caac7eaf68f1cb9f66a14d8f93ecdda2256",
+      "current": "12c4b0633131ae3b0f87343430604caac7eaf68f1cb9f66a14d8f93ecdda2256"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\neural-posttraining-data.mjs",
+      "hash": "8d4f027ea0b60336763cda432977fd896517c683aca245269dac03c01e418655",
+      "current": "8d4f027ea0b60336763cda432977fd896517c683aca245269dac03c01e418655"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\verify-neural-posttraining-v2.mjs",
+      "hash": "8eb8635f3271915b3507615bc02716a941bf672cf641f872601459b99915b119",
+      "current": "8eb8635f3271915b3507615bc02716a941bf672cf641f872601459b99915b119"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\run-neural-arena-verification.mjs",
+      "hash": "345370c78a448a5c09708a4b7e604f938827272842b36f7492f49527bc555bc6",
+      "current": "345370c78a448a5c09708a4b7e604f938827272842b36f7492f49527bc555bc6"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\select-neural-headonly-stage.mjs",
+      "hash": "1a0d518345c62d69f4cd03c26370687c8f686ca4c81180e5b255ef59eec3cb4a",
+      "current": "1a0d518345c62d69f4cd03c26370687c8f686ca4c81180e5b255ef59eec3cb4a"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\prepare-neural-headonly-arena.mjs",
+      "hash": "19df5b9e284be86a8630ead45096bfc0a2ed758c50a795720abfbd5bd84758f4",
+      "current": "19df5b9e284be86a8630ead45096bfc0a2ed758c50a795720abfbd5bd84758f4"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js",
+      "hash": "625e8d8a92801647702f963f56148040248cf471228a6ce5c719e20e4414a555",
+      "current": "625e8d8a92801647702f963f56148040248cf471228a6ce5c719e20e4414a555"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\AIEngine.js",
+      "hash": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+      "current": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\ResearchAI.js",
+      "hash": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+      "current": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\ModelFreeAI.js",
+      "hash": "f17771f1af1b94ad637b61407e81af485f0c53b0137551a1eaf8a57d0eca01be",
+      "current": "f17771f1af1b94ad637b61407e81af485f0c53b0137551a1eaf8a57d0eca01be"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\manifest.json",
+      "hash": "e8908ce0d22b54fb31d3bdac5c97eb88b3aa6e3068a7599a7c8be517f3b42250",
+      "current": "a6148b97ffe2175d1f42fbff3f273f29899e4f7587840ff7734a2d04f0af2dfa"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\transfer-v1\\manifest.json",
+      "hash": "847fd30c08a145e202fafe58bcfc5a70ddaf5bf422c74d9efbb2ec35b46ef1c4",
+      "current": "8c46031730fa746e2b1b5f091d5e140384619070fb36013bb650b8d026291e22"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\model-free-manifest.json",
+      "hash": "0762301fad905a62d1381777f2dd58bfe883d3320faeba94faa09fd19880e83d",
+      "current": "4a2dc25e4d2c1a70823c5f6280355c5af5a0e751ebba96845530cb84d316be6c"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\neural-terminal-headonly-r3-20261021\\dev\\candidate-manifest.json",
+      "hash": "09f40a805e9a5497e1c123ad78e0d838fb9ab6a2528537ae7c52d792f8e5d1ad",
+      "current": "09f40a805e9a5497e1c123ad78e0d838fb9ab6a2528537ae7c52d792f8e5d1ad"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\padded-cnn-d14-s20260825-g200.f32",
+      "hash": "cea913f58d1694926fb6710ca355bf6d41e5a6c49b991af87b836ae26d43bf1f",
+      "current": "cea913f58d1694926fb6710ca355bf6d41e5a6c49b991af87b836ae26d43bf1f"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\grid-gnn-d14-s20260825-g200.f32",
+      "hash": "92cc45bb2a3a6a56c896098c1e843a136587a9aaf07381fbf1d00ebb4fd02dfa",
+      "current": "92cc45bb2a3a6a56c896098c1e843a136587a9aaf07381fbf1d00ebb4fd02dfa"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\topology-gnn-d14-s20260825-g200.f32",
+      "hash": "de7f1a4c9c204d0f88598f5d7d92e180e291060b11cc711c8f9e786207cf34d0",
+      "current": "de7f1a4c9c204d0f88598f5d7d92e180e291060b11cc711c8f9e786207cf34d0"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\transfer-v1\\padded-cnn-transfer-v1-seed2026092201.f32",
+      "hash": "416ee1a88f092ab514dd40c8a22604a761a20b223409eaaef64f61c691108242",
+      "current": "416ee1a88f092ab514dd40c8a22604a761a20b223409eaaef64f61c691108242"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\transfer-v1\\padded-cnn-transfer-v1-seed2026092202.f32",
+      "hash": "cd36fdd3a96e78066475fb67056fa179bf7765028fbf9e4db7a172857b134af3",
+      "current": "cd36fdd3a96e78066475fb67056fa179bf7765028fbf9e4db7a172857b134af3"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\transfer-v1\\padded-cnn-transfer-v1-seed2026092203.f32",
+      "hash": "ee60f6d279941c78af999c6d051d514bf90f09b9478272d8557d482bb24dd07c",
+      "current": "ee60f6d279941c78af999c6d051d514bf90f09b9478272d8557d482bb24dd07c"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\transfer-v1\\grid-gnn-transfer-v1-seed2026092201.f32",
+      "hash": "e0b82a1736521fb967afb7861ba1fcc697b505990d5b6391abb8318dbef42a0b",
+      "current": "e0b82a1736521fb967afb7861ba1fcc697b505990d5b6391abb8318dbef42a0b"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\transfer-v1\\grid-gnn-transfer-v1-seed2026092202.f32",
+      "hash": "5db4b00462d8e30d2d293adf554da3e0e6b4cde6d40d3f82b590b23fa267000b",
+      "current": "5db4b00462d8e30d2d293adf554da3e0e6b4cde6d40d3f82b590b23fa267000b"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\transfer-v1\\grid-gnn-transfer-v1-seed2026092203.f32",
+      "hash": "67079d1d6108732cddfeecf74840ae63505488af052e068ab1a83bf96c56bf87",
+      "current": "67079d1d6108732cddfeecf74840ae63505488af052e068ab1a83bf96c56bf87"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\transfer-v1\\topology-gnn-transfer-v1-seed2026092201.f32",
+      "hash": "0235947ee5a3eb6aa36627da06270e0854f3ece5c2b509d6a4f85d830a54f5ba",
+      "current": "0235947ee5a3eb6aa36627da06270e0854f3ece5c2b509d6a4f85d830a54f5ba"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\transfer-v1\\topology-gnn-transfer-v1-seed2026092202.f32",
+      "hash": "4c424c0f0ac19724d7fa51741d199bd780781d7063b325671fe9197f6b6abc9b",
+      "current": "4c424c0f0ac19724d7fa51741d199bd780781d7063b325671fe9197f6b6abc9b"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\transfer-v1\\topology-gnn-transfer-v1-seed2026092203.f32",
+      "hash": "5a8f6f4ed6954c5dda131c16403f2f2c680edefffc050d19f2cab25850dcc84b",
+      "current": "5a8f6f4ed6954c5dda131c16403f2f2c680edefffc050d19f2cab25850dcc84b"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\dqn-all-sizes-e2000.f32",
+      "hash": "16f50c330ad7cc239cfb0b2334538817c7c0d6cf4c01f6048b05c9ee4a9466eb",
+      "current": "16f50c330ad7cc239cfb0b2334538817c7c0d6cf4c01f6048b05c9ee4a9466eb"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\ppo-all-sizes-e2000.f32",
+      "hash": "af41359ca0ee00b3be86a2f5b9363a513af942f6cfa0c50f31cb0f252c86de85",
+      "current": "af41359ca0ee00b3be86a2f5b9363a513af942f6cfa0c50f31cb0f252c86de85"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\sac-all-sizes-e2000.f32",
+      "hash": "63a1b80b456427a2545a31ff9af209fdde1f9cf8d41ae6984f36c09c116932bd",
+      "current": "63a1b80b456427a2545a31ff9af209fdde1f9cf8d41ae6984f36c09c116932bd"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\gail-all-sizes.f32",
+      "hash": "5951e4e3f057893275df6f44543f3747cd4275a616d52a5b8355e51760faea71",
+      "current": "5951e4e3f057893275df6f44543f3747cd4275a616d52a5b8355e51760faea71"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\gan-all-sizes.f32",
+      "hash": "63629d0027afb8ff2fdbc3e773be420c062361b315741d8371e47818c4ec30e5",
+      "current": "63629d0027afb8ff2fdbc3e773be420c062361b315741d8371e47818c4ec30e5"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\neural-terminal-headonly-r3-20261021\\training\\models\\padded-cnn-transfer-v1-seed2026092203\\stage-040\\padded-cnn-transfer-v1-seed2026092203-terminal-head-r3-s040.f32",
+      "hash": "653d59c2957bb2580c2e24139325a2cab74df8fea703a22d53c73c8271e6d076",
+      "current": "653d59c2957bb2580c2e24139325a2cab74df8fea703a22d53c73c8271e6d076"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\neural-terminal-headonly-r3-20261021\\training\\models\\padded-cnn-transfer-v1-seed2026092203\\stage-080\\padded-cnn-transfer-v1-seed2026092203-terminal-head-r3-s080.f32",
+      "hash": "ce760286d54bd28d894038cf4c7eac6dac51e4e145aad3304cab40daed1e7745",
+      "current": "ce760286d54bd28d894038cf4c7eac6dac51e4e145aad3304cab40daed1e7745"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\neural-terminal-headonly-r3-20261021\\training\\models\\padded-cnn-transfer-v1-seed2026092203\\stage-120\\padded-cnn-transfer-v1-seed2026092203-terminal-head-r3-s120.f32",
+      "hash": "fac1bb78f176812eb687f5481d241016aa151f659e4c8e34e4cbb575f8e9b32c",
+      "current": "fac1bb78f176812eb687f5481d241016aa151f659e4c8e34e4cbb575f8e9b32c"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\neural-terminal-headonly-r3-20261021\\training\\models\\grid-gnn-transfer-v1-seed2026092202\\stage-040\\grid-gnn-transfer-v1-seed2026092202-terminal-head-r3-s040.f32",
+      "hash": "c08b058f052528a4c5b07e9571a92b860ba8ae9213265a36e9967d4fa4e41a73",
+      "current": "c08b058f052528a4c5b07e9571a92b860ba8ae9213265a36e9967d4fa4e41a73"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\neural-terminal-headonly-r3-20261021\\training\\models\\grid-gnn-transfer-v1-seed2026092202\\stage-080\\grid-gnn-transfer-v1-seed2026092202-terminal-head-r3-s080.f32",
+      "hash": "e8730b0ab3887bfc97cc4412a95cc2a828189c25e1666b4c3e50eb065ff461d0",
+      "current": "e8730b0ab3887bfc97cc4412a95cc2a828189c25e1666b4c3e50eb065ff461d0"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\neural-terminal-headonly-r3-20261021\\training\\models\\grid-gnn-transfer-v1-seed2026092202\\stage-120\\grid-gnn-transfer-v1-seed2026092202-terminal-head-r3-s120.f32",
+      "hash": "d3e84f28b6f866c488ac513a3130dd434dda663c2d9d15cfd94968b57ef96a3f",
+      "current": "d3e84f28b6f866c488ac513a3130dd434dda663c2d9d15cfd94968b57ef96a3f"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "status": "PASS_ABSOLUTE_DEADLINE_REAPS_WORKER_AND_PRESERVES_CHECKPOINT",
+  "completedUnits": 7,
+  "receipt": {
+    "code": null,
+    "signal": "SIGKILL",
+    "stoppedAtAbsoluteDeadline": true,
+    "deadlineEpochMs": 1792556504808,
+    "endedEpochMs": 1792556504831,
+    "supervisorPid": 18120
+  }
+}
