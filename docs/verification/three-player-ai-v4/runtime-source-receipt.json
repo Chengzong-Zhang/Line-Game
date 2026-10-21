@@ -1,0 +1,17 @@
+{
+  "status": "PASS_LOCAL_RUNTIME_CONTRACTS",
+  "observedAt": "2026-10-21T12:26:28.6580283+08:00",
+  "command": "node --unhandled-rejections=strict web/web前端/tests/verify-three-player-v4-runtime.mjs",
+  "exit_code": 0,
+  "runtimeHashes": {
+    "web/web前端/ThreePlayerRuntime.js": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+    "web/web前端/ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+    "web/web前端/ThreePlayerSearchAI.js": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+    "web/web前端/AIWorker.js": "f41f74a30d6daa988bc7958fd7b2986433df9ede107f33528d2e29a889923bda",
+    "web/web前端/LocalAIModes.js": "989d19b38c5af8e78ebb5a6f609f829ba015fd5490fdbd3d134cd3435175e67d",
+    "web/web前端/tests/verify-three-player-v4-runtime.mjs": "42169dd8416996260f5461aa7d7d76f731b8b444377de67fc07793ccd4305218",
+    "web/web前端/assets/research-ai/three-player-search-v4-round12.json": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230"
+  },
+  "sourceHandling": "Frozen search implementation and selected candidate remain unchanged; new routing and loader honor explicit model IDs. Shared-checkout activation was already present when exact patch was attempted, so current source was inspected and tested without overwriting it.",
+  "mainUi": "Parent agent owns separate actual one-AI/two-AI browser acceptance."
+}

@@ -1,0 +1,25 @@
+{
+  "status": "PASS_V4_COMPATIBILITY_REGRESSIONS",
+  "tests": [
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-three-player-ai.mjs",
+      "exit_code": 0,
+      "output": "local_artifacts\\three-player-v4-20261021\\verify-three-player-ai.mjs.output.txt"
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-three-player-v2-runtime.mjs",
+      "exit_code": 0,
+      "output": "local_artifacts\\three-player-v4-20261021\\verify-three-player-v2-runtime.mjs.output.txt"
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-local-player-setup.mjs",
+      "exit_code": 0,
+      "output": "local_artifacts\\three-player-v4-20261021\\verify-local-player-setup.mjs.output.txt"
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-hex-player-setup.mjs",
+      "exit_code": 0,
+      "output": "local_artifacts\\three-player-v4-20261021\\verify-hex-player-setup.mjs.output.txt"
+    }
+  ]
+}

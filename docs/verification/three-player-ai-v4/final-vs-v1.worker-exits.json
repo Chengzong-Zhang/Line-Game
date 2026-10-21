@@ -1,0 +1,96 @@
+{
+  "arena": [
+    {
+      "attempt": 1,
+      "host_pid": 34360,
+      "worker_pid": 53224,
+      "started_epoch_ms": 1792554512014,
+      "identity": "bcbc876fdbda2747131ff3fe7b131d4e05c6094af5ad1ac2e4a388cb7b5c0208",
+      "exit_code": 75,
+      "signal": null,
+      "cancelled": null,
+      "finished_epoch_ms": 1792554813025
+    },
+    {
+      "attempt": 2,
+      "host_pid": 66712,
+      "worker_pid": 32124,
+      "started_epoch_ms": 1792554813494,
+      "identity": "bcbc876fdbda2747131ff3fe7b131d4e05c6094af5ad1ac2e4a388cb7b5c0208",
+      "exit_code": 75,
+      "signal": null,
+      "cancelled": null,
+      "finished_epoch_ms": 1792555114791
+    },
+    {
+      "attempt": 3,
+      "host_pid": 56980,
+      "worker_pid": 66496,
+      "started_epoch_ms": 1792555115191,
+      "identity": "bcbc876fdbda2747131ff3fe7b131d4e05c6094af5ad1ac2e4a388cb7b5c0208",
+      "exit_code": 75,
+      "signal": null,
+      "cancelled": null,
+      "finished_epoch_ms": 1792555416137
+    },
+    {
+      "attempt": 4,
+      "host_pid": 63852,
+      "worker_pid": 62596,
+      "started_epoch_ms": 1792555416710,
+      "identity": "bcbc876fdbda2747131ff3fe7b131d4e05c6094af5ad1ac2e4a388cb7b5c0208",
+      "exit_code": 0,
+      "signal": null,
+      "cancelled": null,
+      "finished_epoch_ms": 1792555600805
+    }
+  ],
+  "verificationOriginal": [
+    {
+      "attempt": 1,
+      "host_pid": 46200,
+      "worker_pid": 49940,
+      "started_epoch_ms": 1792555605666,
+      "identity": "2aca0f8821766ede1dcd69fa34490479e38e86de7ee45a5d092a1017332a4eba",
+      "exit_code": 75,
+      "signal": null,
+      "cancelled": null,
+      "finished_epoch_ms": 1792555866777
+    },
+    {
+      "attempt": 2,
+      "host_pid": 67764,
+      "worker_pid": 64000,
+      "started_epoch_ms": 1792555867209,
+      "identity": "2aca0f8821766ede1dcd69fa34490479e38e86de7ee45a5d092a1017332a4eba",
+      "exit_code": null,
+      "signal": "SIGKILL",
+      "cancelled": "FATAL",
+      "finished_epoch_ms": 1792556025009
+    }
+  ],
+  "verificationRecovery": [
+    {
+      "attempt": 1,
+      "host_pid": 38928,
+      "worker_pid": 57864,
+      "started_epoch_ms": 1792556263278,
+      "identity": "ff997b08b143a944ed922cf967e08e946eb3f8391f95d5a7db63458aa3ec5970",
+      "exit_code": 75,
+      "signal": null,
+      "cancelled": null,
+      "finished_epoch_ms": 1792556513921
+    },
+    {
+      "attempt": 2,
+      "host_pid": 60688,
+      "worker_pid": 63428,
+      "started_epoch_ms": 1792556514361,
+      "identity": "ff997b08b143a944ed922cf967e08e946eb3f8391f95d5a7db63458aa3ec5970",
+      "exit_code": 0,
+      "signal": null,
+      "cancelled": null,
+      "finished_epoch_ms": 1792556631178
+    }
+  ]
+}

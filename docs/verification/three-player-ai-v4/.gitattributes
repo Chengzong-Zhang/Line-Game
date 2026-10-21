@@ -1,0 +1,2 @@
+# These JSON receipts/configs bind exact bytes; checkout must preserve newlines.
+*.json -text
