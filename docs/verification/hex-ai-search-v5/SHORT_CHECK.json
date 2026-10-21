@@ -1,0 +1,287 @@
+{
+  "schema": "lifeline-hex-v5-short-check",
+  "version": 1,
+  "status": "PASS_SHORT_CHECK_AND_FIXED_STEP",
+  "elapsedMs": 20674,
+  "command": "node web/web前端/tests/verify-hex-fast-search-ai.mjs --arena-root local_artifacts/hex-search-v4-20261021/development --receipt local_artifacts/hex-v5-short-check-lf-20261021.json",
+  "fileHashes": {
+    "web/tools/configs/hex-search-v5-candidate.json": "e19d45b26e5fb7e2783e392993622bede692838043a9cb4d5af91d170f8448b5",
+    "web/web前端/HexFastSearchAI.js": "04860f6957f226a67c114bac3482c27b3bb6cda332f9fc26c45d6e76193698f8",
+    "web/web前端/tests/verify-hex-fast-search-ai.mjs": "d05fb63426c16a5c970a7caa1d59f1f67aef1203ea8ef358f13f91239c7425e6"
+  },
+  "localReceipt": {
+    "path": "local_artifacts/hex-v5-short-check-lf-20261021.json",
+    "sha256": "de529aa7b02a6cc0627908f5297976e0206fe2af9230590278ce0159898c0091"
+  },
+  "sourceMapping": {
+    "from": "HexFastSearchAI.js",
+    "to": "HexSearchAI.js",
+    "exportAlias": "HexFastSearchAI as HexSearchAI",
+    "candidateId": "hex-player-search-v5",
+    "note": "The final frozen common source directory is created by the root agent; do not use the workspace HexSearchAI.js, which is v4."
+  },
+  "checks": {
+    "v1ParentWeightsFeaturesTemperature": true,
+    "v4GatesUnchanged": true,
+    "legalMovesAndFinitePriors": true,
+    "fullStateCacheAndFlagsPreserved": true,
+    "exceptionRestoration": true,
+    "nonterminalExactAreaProhibited": true,
+    "nonterminalSoftmaxFormula": true,
+    "resignedSeatExcludedFromSoftmax": true,
+    "terminalCanonicalAreaBypassesInstance": true,
+    "realSharedWinAndTier": true,
+    "resignationTerminalScoring": true,
+    "real581ActionTerminal": true,
+    "unlistedSizes6And9UseV1": true,
+    "syntheticSuperkoNoMove": true,
+    "invalidSchemaIdAndLeafRejected": true
+  },
+  "frozenSlowStep": {
+    "status": "PASS_FIXED_STATE_ONLY",
+    "arenaIdentity": "6cd441e65bc6f06d00024eaeb3f14f8e9f192dc4b326f3e19601e72de6b5e0b1",
+    "gameSha256": "9cdaff4e1715bb84549d427e2eeed9faa5d2dda3d9e17e3ac424f5111ee5268d",
+    "frozenRuleHashes": {
+      "GameEngine.js": "a3f90baa9a3ab3a3e5462d974834fa5cfceeb0cabddb6a242eaa205cc1f2cbfc",
+      "AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+      "HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+      "HexSearchAI.js": "48153c27c225247e6668b095b68d4978f389536a0ec266df9a9825efece34e78"
+    },
+    "candidateV4Sha256": "12009835cfc4a125dc804bf5e361e8c2a053e1b2e4a89f5def3c71f32386f93b",
+    "actionIndex": 496,
+    "timingIndex": 121,
+    "historicalV4Ms": 7578,
+    "repeatedV4Ms": 6600.974,
+    "v5Ms": [
+      232.441,
+      173.172,
+      165.852
+    ],
+    "v5MedianMs": 173.172,
+    "speedup": 38.118,
+    "v4Move": [
+      4,
+      2
+    ],
+    "v5Move": [
+      4,
+      2
+    ],
+    "realTerminalActions": 581,
+    "realTerminalAreas": {
+      "BLACK": 8,
+      "WHITE": 66,
+      "PURPLE": 16,
+      "GREEN": 33
+    },
+    "scope": "Frozen same-rule state only; new heuristic may change actions; no global latency or strength claim"
+  },
+  "records": [
+    {
+      "label": "calibration",
+      "size": 5,
+      "count": 4,
+      "turns": 24,
+      "legal": 3,
+      "ms": 6.756,
+      "simulations": 0,
+      "simulatedActions": 0,
+      "valueMs": 0,
+      "reason": "single-or-clear-prior"
+    },
+    {
+      "label": "calibration",
+      "size": 5,
+      "count": 5,
+      "turns": 24,
+      "legal": 6,
+      "ms": 64.835,
+      "simulations": 2,
+      "simulatedActions": 10,
+      "valueMs": 4,
+      "reason": "searched-override"
+    },
+    {
+      "label": "calibration",
+      "size": 5,
+      "count": 6,
+      "turns": 24,
+      "legal": 4,
+      "ms": 2.63,
+      "simulations": 0,
+      "simulatedActions": 0,
+      "valueMs": 0,
+      "reason": "single-or-clear-prior"
+    },
+    {
+      "label": "calibration",
+      "size": 7,
+      "count": 4,
+      "turns": 24,
+      "legal": 20,
+      "ms": 15.89,
+      "simulations": 0,
+      "simulatedActions": 0,
+      "valueMs": 0,
+      "reason": "single-or-clear-prior"
+    },
+    {
+      "label": "calibration",
+      "size": 7,
+      "count": 5,
+      "turns": 24,
+      "legal": 17,
+      "ms": 173.029,
+      "simulations": 2,
+      "simulatedActions": 10,
+      "valueMs": 5,
+      "reason": "searched-v1-kept"
+    },
+    {
+      "label": "calibration",
+      "size": 7,
+      "count": 6,
+      "turns": 24,
+      "legal": 32,
+      "ms": 241.374,
+      "simulations": 2,
+      "simulatedActions": 12,
+      "valueMs": 4,
+      "reason": "searched-v1-kept"
+    },
+    {
+      "label": "forced-search-worker-cache",
+      "size": 5,
+      "count": 4,
+      "turns": 16,
+      "legal": 5,
+      "ms": 38.679,
+      "simulations": 2,
+      "simulatedActions": 8,
+      "valueMs": 0,
+      "reason": "searched-override"
+    },
+    {
+      "label": "deterministic-repeat",
+      "size": 5,
+      "count": 4,
+      "turns": 16,
+      "legal": 5,
+      "ms": 38.607,
+      "simulations": 2,
+      "simulatedActions": 8,
+      "valueMs": 0,
+      "reason": "searched-override"
+    },
+    {
+      "label": "resigned-seat",
+      "size": 5,
+      "count": 6,
+      "turns": 13,
+      "legal": 5,
+      "ms": 45.653,
+      "simulations": 2,
+      "simulatedActions": 10,
+      "valueMs": 0,
+      "reason": "searched-v1-kept"
+    },
+    {
+      "label": "explicit-unlisted-size-v1",
+      "size": 6,
+      "count": 4,
+      "turns": 4,
+      "legal": 18,
+      "ms": 9.47,
+      "simulations": 0,
+      "simulatedActions": 0,
+      "valueMs": 0,
+      "reason": "unsupported-search-size-v1"
+    },
+    {
+      "label": "explicit-unlisted-size-v1",
+      "size": 9,
+      "count": 4,
+      "turns": 4,
+      "legal": 32,
+      "ms": 36.827,
+      "simulations": 0,
+      "simulatedActions": 0,
+      "valueMs": 0,
+      "reason": "unsupported-search-size-v1"
+    },
+    {
+      "label": "synthetic-superko-no-move",
+      "size": 5,
+      "count": 4,
+      "turns": 0,
+      "legal": 0,
+      "ms": 4.361,
+      "simulations": 0,
+      "simulatedActions": 0,
+      "valueMs": 0,
+      "reason": "no-legal-move"
+    },
+    {
+      "label": "frozen-v4-max-slow-step",
+      "size": 7,
+      "count": 4,
+      "turns": 496,
+      "legal": 2,
+      "ms": 6600.974,
+      "simulations": 2,
+      "simulatedActions": 8,
+      "valueMs": 6346,
+      "reason": "searched-v1-kept"
+    },
+    {
+      "label": "frozen-v5-same-step-1",
+      "size": 7,
+      "count": 4,
+      "turns": 496,
+      "legal": 2,
+      "ms": 232.441,
+      "simulations": 2,
+      "simulatedActions": 8,
+      "valueMs": 3,
+      "reason": "searched-v1-kept"
+    },
+    {
+      "label": "frozen-v5-same-step-2",
+      "size": 7,
+      "count": 4,
+      "turns": 496,
+      "legal": 2,
+      "ms": 173.172,
+      "simulations": 2,
+      "simulatedActions": 8,
+      "valueMs": 3,
+      "reason": "searched-v1-kept"
+    },
+    {
+      "label": "frozen-v5-same-step-3",
+      "size": 7,
+      "count": 4,
+      "turns": 496,
+      "legal": 2,
+      "ms": 165.852,
+      "simulations": 2,
+      "simulatedActions": 8,
+      "valueMs": 2,
+      "reason": "searched-v1-kept"
+    }
+  ],
+  "history": [
+    {
+      "status": "PASS_SHORT_CHECK_AND_FIXED_STEP",
+      "elapsedMs": 20608,
+      "receipt": "local_artifacts/hex-v5-short-check-20261021.json",
+      "sha256": "a8c690d57bf220233ee6009e4d7b6487e1699ebfe82fccec56583dd39d1e27dc",
+      "candidateSha256": "89d7e5848ad8a787c17abf07529a634937bc8aae4a1be260e32d3505d24aa45d",
+      "sourceSha256": "9567a0b9ea2e043bbbb26e505119691ab78f8cd1ec659b28ab57fddb07a91ce6",
+      "reason": "Initial CRLF run passed; final source/config then normalized to LF with no semantic change and the complete check rerun."
+    }
+  ],
+  "scope": "Behavior, legality, state/cache restoration, canonical terminal scoring, nonterminal area prohibition; no new games, training or strength evaluation",
+  "performanceScope": "One specified frozen completed-v4-game state with frozen v4 rules, one v4 call and three v5 calls; not strength or global latency evidence.",
+  "promotionPass": false
+}
