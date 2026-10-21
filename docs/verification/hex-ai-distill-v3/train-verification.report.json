@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "identity": "87c2f7fd45a34ca4084520eb735318070c2239abe7117fb79abe538fadd2c144",
+  "sourceIdentity": "630b43ddb9303fa41921bf72e22c3fee4464b8a7ebdbb38708d2e05ffe5507fb",
+  "trajectories": 30,
+  "samples": 90,
+  "developmentGames": 105,
+  "terminalDevelopmentGames": 105,
+  "optimizerSteps": 60,
+  "actions": 13122,
+  "policyDecisions": 12462,
+  "scope": "Full-history source trajectories, every one-round teacher label, KL gradient/Adam replay, deterministic development policy, true area, selection/export",
+  "integrity": "9c7796aa3a5d454722f25d1b8a05ea7bf6c7fa8b6acf12ef0ef7e9104e94e424"
+}

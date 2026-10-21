@@ -1,0 +1,29 @@
+{
+  "identity": "630b43ddb9303fa41921bf72e22c3fee4464b8a7ebdbb38708d2e05ffe5507fb",
+  "status": "COMPLETE",
+  "samples": 90,
+  "trajectories": 30,
+  "developmentGames": 105,
+  "optimizerSteps": 60,
+  "scores": [
+    {
+      "stage": 3,
+      "meanDelta": 0.04166666666666667,
+      "anchorKl": 0.1504059151172903
+    },
+    {
+      "stage": 1,
+      "meanDelta": 0.0077777777777777776,
+      "anchorKl": 0.00392231382287608
+    },
+    {
+      "stage": 2,
+      "meanDelta": -0.041666666666666664,
+      "anchorKl": 0.03749104402604153
+    }
+  ],
+  "selectedStage": 3,
+  "outputSha256": "ab0b6d4c9490ff7a0cef2e9e0228a6772a1b976ff05f3ff796495b93949a544c",
+  "promotion": "REQUIRES_INDEPENDENT_FINAL",
+  "integrity": "ea520b2b1ef7dfb89daebda36c434afcf3abf04ca70b49be24363154ea263a47"
+}

@@ -1,0 +1,22 @@
+{
+  "status": "STOPPED_NO_ACTIVE_HEX_PROCESSES",
+  "checkedUtc": "2026-10-21T04:39:21.8095921Z",
+  "matchedNodeProcesses": 0,
+  "absoluteDeadlineEpochMs": 1792557441492,
+  "finalGames": 90,
+  "policyVerifiedGames": 67,
+  "fullPolicyVerification": "INCOMPLETE",
+  "terminalSummaryAudit": "PASS_TERMINAL_AND_SUMMARY_ONLY",
+  "lastWorkerExit": {
+    "attempt": 4,
+    "host_pid": 59832,
+    "worker_pid": 33840,
+    "started_epoch_ms": 1792557342994,
+    "identity": "854bdd8f55eae098b169f020d3f62977322bea84cd1de041313f6f89aa3c41a7",
+    "exit_code": null,
+    "signal": "SIGKILL",
+    "cancelled": "BUDGET_EXHAUSTED",
+    "finished_epoch_ms": 1792557438076
+  },
+  "newComputationStartedAfterDeadline": false
+}

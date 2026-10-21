@@ -1,0 +1,78 @@
+{
+  "status": "INCOMPLETE",
+  "scientificIdentity": "bcef2fcdc60a2a9785c089036d867ccf67db1211f343f1619301eedaff0ccd92",
+  "candidateSha256": "ab0b6d4c9490ff7a0cef2e9e0228a6772a1b976ff05f3ff796495b93949a544c",
+  "originalFilesUnchanged": true,
+  "reusedCompletedGames": 75,
+  "preservedInFlightActions": 583,
+  "finalCompletedGames": 90,
+  "finalStatus": "COMPLETE",
+  "verificationStatus": "BUDGET_EXHAUSTED",
+  "final": {
+    "identity": "bcef2fcdc60a2a9785c089036d867ccf67db1211f343f1619301eedaff0ccd92",
+    "candidateSha256": "ab0b6d4c9490ff7a0cef2e9e0228a6772a1b976ff05f3ff796495b93949a544c",
+    "parentSha256": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "status": "COMPLETE",
+    "games": 90,
+    "terminal": 90,
+    "truncated": 0,
+    "clusters": 30,
+    "meanDelta": -0.08527777777777779,
+    "bootstrap95": [
+      -0.15055555555555555,
+      -0.025555555555555554
+    ],
+    "bySize": {
+      "5": -0.1072222222222222,
+      "7": -0.06333333333333332
+    },
+    "byCount": {
+      "4": -0.10416666666666664,
+      "5": -0.0625,
+      "6": -0.09166666666666667
+    },
+    "byLineup": {
+      "single": -0.13333333333333333,
+      "multi": -0.03722222222222222
+    },
+    "checks": {
+      "meanDelta": false,
+      "positiveLower95": false,
+      "sizeNoRegression": false,
+      "countNoRegression": false,
+      "eachLineupNonnegative": false,
+      "allTerminal": true
+    },
+    "promote": false,
+    "statisticalUnit": "paired random-prefix cluster; single/multi share the control",
+    "integrity": "40c9ad6510e579dd2d07c07308914f68e4625ff1fceb24a51f137ce07c41b805"
+  },
+  "verification": null,
+  "terminalAndSummaryAudit": {
+    "status": "PASS_TERMINAL_AND_SUMMARY_ONLY",
+    "sourceIdentity": "bcef2fcdc60a2a9785c089036d867ccf67db1211f343f1619301eedaff0ccd92",
+    "identity": "b0f61d1efde878518e3e51ce3d66ed69f967e8b3cdf89e72f152cf6cae8065b8",
+    "games": 90,
+    "actions": 29087,
+    "scope": "Every action legal under full history, forced passes, true terminal discrete area, paired bootstrap summary; policy choices NOT checked",
+    "fullPolicyVerification": false,
+    "summarySha256": "38d12166ab507c7606c22fde4ccb23f5288e624a8872200d078022cd9b537356",
+    "completedEpochMs": 1792557265958,
+    "command": "node web/tools/audit-hex-v3-terminal-results.mjs"
+  },
+  "partialVerification": {
+    "status": "INCOMPLETE_NOT_A_PASS",
+    "checkedGames": 67,
+    "actions": 16736,
+    "policyDecisions": 16468,
+    "checkpointSha256": "6d5fd10bbc927dd55b4647b58666824ec5c93eaff05d8e66184467e6eb55af21",
+    "resumeRoot": "C:\\coding\\py\\line game\\local_artifacts\\hex-player-distill-v3\\final-checkout-recovery-verification-20261021-r1"
+  },
+  "hardBudgetSeconds": 4500,
+  "absoluteDeadlineEpochMs": 1792557441492,
+  "originalStartPreserved": true,
+  "independentlyVerifiedPromotion": false,
+  "defaultsChanged": false,
+  "deployed": false,
+  "command": "node web/tools/collect-hex-v3-checkout-recovery.mjs"
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "lifeline-supervisor-state-v1",
+  "identity": "1b648b2847816afb496b181f73a0f769ef7e98ace3e54d4666c077826083618e",
+  "status": "FATAL",
+  "attempts": 16,
+  "abnormal_exits": 0,
+  "no_progress_exits": 0,
+  "progress_units": 21625,
+  "worker_identity": "bcef2fcdc60a2a9785c089036d867ccf67db1211f343f1619301eedaff0ccd92",
+  "active_attempt": null,
+  "deadline_epoch_ms": 1792556601093,
+  "supervisor_pid": 3228,
+  "supervisor_lease_port": 34308,
+  "attempt_start_units": 21547,
+  "worker_pid": null,
+  "error": "ENOENT: no such file or directory, open 'C:\\coding\\py\\line game\\docs\\verification\\hex-ai-distill-v3\\PROTOCOL.md'",
+  "updated_epoch_ms": 1792556025267,
+  "integrity": "8359d86f6efe4bb8cba1b84209676d894593b1e73469c83eda7db1198da63df9"
+}
