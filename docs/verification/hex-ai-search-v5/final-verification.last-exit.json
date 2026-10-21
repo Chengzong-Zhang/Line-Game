@@ -1,0 +1,11 @@
+{
+  "attempt": 18,
+  "host_pid": 73440,
+  "worker_pid": 73628,
+  "started_epoch_ms": 1792566782867,
+  "identity": "ab9c3fe7d5279492c104887d46ca5b9b0a4e4cfa4b87282c5c48c3247a81912d",
+  "exit_code": 0,
+  "signal": null,
+  "cancelled": null,
+  "finished_epoch_ms": 1792566824247
+}

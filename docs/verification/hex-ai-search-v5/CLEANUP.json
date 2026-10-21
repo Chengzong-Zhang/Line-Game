@@ -1,0 +1,44 @@
+{
+  "schema": "lifeline-hex-v5-campaign-cleanup-v1",
+  "status": "PASS_COMPLETED_CAMPAIGN_LOGIN_ENTRY_REMOVED",
+  "createdAt": "2026-10-21T07:20:37.9439890Z",
+  "stages": [
+    {
+      "abnormalExits": 0,
+      "stateSha256": "9dbbf8295b586173ec83ec6cf275e1ca8c1a4fe994b5d6b91d37723ae180cb05",
+      "status": "COMPLETE",
+      "attempts": 4,
+      "stage": "development"
+    },
+    {
+      "abnormalExits": 0,
+      "stateSha256": "4365589bdfaf795592e1f0b5dbe5b8ad0ebdd69beb5d1364670bb4a8a6abc294",
+      "status": "COMPLETE",
+      "attempts": 4,
+      "stage": "development-verification"
+    },
+    {
+      "abnormalExits": 0,
+      "stateSha256": "068d853cd696ef858e2e9d97c4a8a5f8fd050dc21cb3908c623d0abc2168881c",
+      "status": "COMPLETE",
+      "attempts": 17,
+      "stage": "final"
+    },
+    {
+      "abnormalExits": 0,
+      "stateSha256": "c771c6463c88f45e4271dfae26a49ffc4bbd07adee33ee8f8c798a775791047c",
+      "status": "COMPLETE",
+      "attempts": 18,
+      "stage": "final-verification"
+    }
+  ],
+  "removedPath": "C:\\Users\\zcz\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\Lifeline-Hex-v5-20261021.lnk",
+  "removedSha256": "aae5138881760d79303bf39492458ca3e6ce1c2178c20722d248d6f7d1dd2352",
+  "target": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "arguments": "-NoProfile -NonInteractive -WindowStyle Hidden -File \"C:\\coding\\py\\line game\\local_artifacts\\hex-search-v5-20261021\\recover-at-login.ps1\"",
+  "shortcutAbsent": true,
+  "rawArtifactsPreserved": true,
+  "serverDeployment": false,
+  "miniProgramDeployment": false,
+  "scope": "Removed only this completed campaign login shortcut; retained source snapshots, games, proofs, checkpoints, logs and recovery wrapper."
+}
