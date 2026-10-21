@@ -1,2 +1,2 @@
 # Verification receipts bind exact bytes, including original line endings.
-*.json -text
+*.json -text whitespace=cr-at-eol
