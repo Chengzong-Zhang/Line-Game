@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "scope": "isolated fixture on the deployment filesystem",
+  "live_production_switched_during_rehearsal": false,
+  "before_tree": "5f8ade0d6de35a062f875f03f33ef7f49ee83c4696bed8845e33828786b96ab7",
+  "after_rollback_tree": "5f8ade0d6de35a062f875f03f33ef7f49ee83c4696bed8845e33828786b96ab7"
+}

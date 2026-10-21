@@ -1,0 +1,48 @@
+{
+  "status": "PREPARED_AND_RUNTIME_VERIFIED",
+  "release_id": "web-board-shapes-20261021",
+  "time": 1792570697.1755898,
+  "health": {
+    "game": "PASS",
+    "collector": "PASS",
+    "wechat": "PASS"
+  },
+  "runtime": {
+    "online_bots": [
+      {
+        "players": 3,
+        "success": true,
+        "fallback": false
+      },
+      {
+        "players": 4,
+        "success": true,
+        "fallback": false
+      },
+      {
+        "players": 5,
+        "success": true,
+        "fallback": false
+      },
+      {
+        "players": 6,
+        "success": true,
+        "fallback": false
+      }
+    ],
+    "contribution_sources": {
+      "GameEngine.js": "513e0cbc99ec6d25614a4487b1ac1b5860a50b13af2472b7f5c79bcd2240c639",
+      "ReplayCodec.js": "87d60bcf091545cd8ae7c05be5437b660021ed521f65edf1e264e61fe566e4a6",
+      "ResearchAI.js": "58c6afd32290c546aad15e465bbb6f3e4e169ae01f22511914e65fc25f61aef5"
+    }
+  },
+  "services": {
+    "lifeline-game.service": "MainPID=936369\nNRestarts=0\nActiveState=active",
+    "lifeline-training-contributions.service": "MainPID=936372\nNRestarts=0\nActiveState=active",
+    "lifeline-wechat.service": "MainPID=973795\nNRestarts=0\nActiveState=active"
+  },
+  "helpers": {
+    "web/tools/online_bot_bridge.mjs": "758a4657bbcdd0379760e298b818f8cf087d93fa096a5d87d84c361a3767fc1f",
+    "web/tools/validate_contribution.mjs": "f7f26b5f9c1a86e5aee6ea21252d56ced865cdcaeb2aae7777e6ba293233fc08"
+  }
+}

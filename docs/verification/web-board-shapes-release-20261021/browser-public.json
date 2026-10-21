@@ -1,0 +1,10 @@
+{
+  "release_id": "web-board-shapes-20261021",
+  "url": "https://lifelinegame.cn/",
+  "status": "PASS_RENDER_INTERACTION_INCOMPLETE",
+  "browser": "Chrome on Windows",
+  "observed": "Production tutorial, board, root rings, cabin controls and emote toolbar rendered",
+  "interaction_result": "NOT_COMPLETED: CUA timed out at default 30 seconds and at 60 seconds during interaction; screenshot succeeded with an extended timeout",
+  "local_exact_candidate": "PASS, see browser-candidate.json",
+  "physical_mobile_and_safari": "NOT_RUN"
+}

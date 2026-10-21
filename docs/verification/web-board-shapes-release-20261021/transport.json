@@ -1,0 +1,11 @@
+{
+  "ssh": {
+    "exit_code": 255,
+    "epoch": 1792570802.5233662
+  },
+  "deployment_finished_before_disconnect": true,
+  "public_verified_after_disconnect": true,
+  "independent_systemd_activation": true,
+  "credentials_stored": false,
+  "final_readonly_recheck_not_executed": true
+}

@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "runtime_files_reconstructed": 86,
+  "production_patch_sha256": "26c656e92f97187a41bc3ad4f7496aab944051542a2e09aaf12d83bcfa8b1c88",
+  "git_core_autocrlf": false,
+  "baseline": "verified production wechat-emote-20261021-r4",
+  "release_manifest": "supplied separately from release-manifest.json"
+}

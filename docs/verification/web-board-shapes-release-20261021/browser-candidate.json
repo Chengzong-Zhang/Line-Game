@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "url": "http://127.0.0.1:18022/",
+  "tested_release": "web-board-shapes-20261021",
+  "checks": [
+    "two-player hexagon random preview matches applied roots",
+    "six-player triangle custom BLACK (2,2)",
+    "real General AI Worker move",
+    "refresh restores six-player triangle and custom roots",
+    "replay to initial position and return to live game",
+    "existing chat emote toolbar preserved"
+  ],
+  "console_errors": 0,
+  "console_warnings": 0,
+  "physical_mobile": "NOT_RUN"
+}
