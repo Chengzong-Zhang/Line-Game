@@ -1,0 +1,20 @@
+{
+  "schema": "lifeline-hex-search-arena-v4",
+  "version": 1,
+  "stage": "FINAL",
+  "sizes": [5, 7],
+  "counts": [4, 5, 6],
+  "starters": "all",
+  "prefixesPerCell": 1,
+  "prefixMoves": 12,
+  "maxActions": 3000,
+  "maxGameSeconds": 900,
+  "totalBudgetSeconds": 7200,
+  "lineups": "paired",
+  "seedNamespace": "hex-search-v4/final/20261021",
+  "promotion": {
+    "minimumMeanDelta": 0.04,
+    "minimumGroupDelta": -0.05,
+    "bootstrapReplicates": 10000
+  }
+}

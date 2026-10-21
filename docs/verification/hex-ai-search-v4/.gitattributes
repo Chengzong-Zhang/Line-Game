@@ -1,0 +1,2 @@
+# Verification receipts bind exact bytes, including original line endings.
+*.json -text

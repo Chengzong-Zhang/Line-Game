@@ -1,0 +1,164 @@
+{
+  "schema": "lifeline-hex-v4-recovery-receipt-v1",
+  "status": "PASS_HEX_V4_RECOVERY",
+  "createdUtc": "2026-10-21T05:19:31.3580476Z",
+  "command": "node --unhandled-rejections=strict web/web前端/tests/verify-hex-v4-recovery.mjs",
+  "exitCode": 0,
+  "finalReceipt": "local_artifacts\\hex-v4-recovery-1792559841296\\receipt.json",
+  "finalReceiptSha256": "841a648e0f0fa63c30c6728eece8ecade49d605b79e10f7b371a2c932f2dd64f",
+  "beganAt": "2026-10-21T05:17:21.302Z",
+  "endedAt": "2026-10-21T05:18:20.378Z",
+  "config": {
+    "schema": "lifeline-hex-search-arena-v4",
+    "version": 1,
+    "stage": "RECOVERY_TEST",
+    "sizes": [
+      5
+    ],
+    "counts": [
+      4
+    ],
+    "starters": [
+      "BLACK"
+    ],
+    "prefixesPerCell": 1,
+    "prefixMoves": 12,
+    "maxActions": 14,
+    "maxGameSeconds": 30,
+    "totalBudgetSeconds": 180,
+    "lineups": "paired",
+    "seedNamespace": "hex-v4/recovery/20261021"
+  },
+  "scope": "Direct bounded child processes and recovery fixtures only; no supervisor, natural-terminal, playing-strength, browser, deployment or promotion claim.",
+  "limits": {
+    "childWallSeconds": 30,
+    "childExecutionSeconds": 25,
+    "arenaTotalBudgetSeconds": 180
+  },
+  "checkedGames": 3,
+  "checkedActions": 42,
+  "checkedPolicyDecisions": 6,
+  "terminalGames": 0,
+  "truncatedGames": 3,
+  "promotionPass": false,
+  "checks": [
+    "three-deliberately-truncated-recovery-games",
+    "action-before-commit-and-after-commit-resume",
+    "completed-game-bytes-and-mtime-preserved",
+    "partial-game-write-isolated",
+    "arena-pause-stop-without-new-games",
+    "actual-worker-kill-after-durable-action",
+    "duplicate-arena-worker-and-realpath-alias-excluded",
+    "identity-candidate-and-source-corruption-rejected-without-rewrite",
+    "resealed-null-active-actions-null-tail-and-wrong-identity-rejected-without-checkpoint-rewrite",
+    "independent-replay-all-42-actions-and-six-policy-decisions",
+    "orphan-proof-adopted-without-reverification",
+    "verifier-real-kill-and-next-action-resume",
+    "completed-proof-bytes-and-mtime-preserved",
+    "duplicate-verifier-excluded",
+    "verifier-pause-stop",
+    "partial-proof-write-isolated",
+    "semantically-forged-proof-rejected",
+    "post-verification-game-and-proof-mutation-rejected"
+  ],
+  "childExecutions": 34,
+  "maxChildElapsedMs": 12210.0,
+  "hardTimeouts": 0,
+  "exitCounts": [
+    {
+      "code": null,
+      "signal": "SIGKILL",
+      "count": 2
+    },
+    {
+      "code": 0,
+      "signal": null,
+      "count": 9
+    },
+    {
+      "code": 75,
+      "signal": null,
+      "count": 7
+    },
+    {
+      "code": 78,
+      "signal": null,
+      "count": 10
+    },
+    {
+      "code": 91,
+      "signal": null,
+      "count": 3
+    },
+    {
+      "code": 92,
+      "signal": null,
+      "count": 1
+    },
+    {
+      "code": 93,
+      "signal": null,
+      "count": 1
+    },
+    {
+      "code": 94,
+      "signal": null,
+      "count": 1
+    }
+  ],
+  "noActiveOwnedNodeProcesses": true,
+  "processCheckUtc": "2026-10-21T05:19:31.4015734Z",
+  "sourceHashes": {
+    "web/tools/configs/hex-search-v4-candidate.json": "12009835cfc4a125dc804bf5e361e8c2a053e1b2e4a89f5def3c71f32386f93b",
+    "web/tools/evaluate-hex-v4.mjs": "86a78373ae29490f117f5b0f9e91f7f5802c85ee3b96c5c260ceaaa282e65a5b",
+    "web/tools/verify-hex-v4-arena.mjs": "70256cb167444bfad0443a96a8ecfdb6efaea09b95a474870f93d24e311d0e3d",
+    "web/web前端/tests/verify-hex-v4-recovery.mjs": "791bc659ef81c02bc866aca377a54621542a172cd9ca1ae829744ec660d345da",
+    "web/tools/hex-v4-arena-lib.mjs": "f9793786b147e0665aaf8fe6cdb89a66093779df240ffbaabdbd96bea9fc17d4",
+    "web/tools/three-player-arena-lib.mjs": "4cc3c30f82d4881c7c72e1e29a342bd62d938abde0e80292ab3b38401173a56b",
+    "web/tools/neural-posttraining-data.mjs": "8d4f027ea0b60336763cda432977fd896517c683aca245269dac03c01e418655",
+    "web/web前端/GameEngine.js": "a3f90baa9a3ab3a3e5462d974834fa5cfceeb0cabddb6a242eaa205cc1f2cbfc",
+    "web/web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "web/web前端/HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "web/web前端/HexSearchAI.js": "48153c27c225247e6668b095b68d4978f389536a0ec266df9a9825efece34e78",
+    "web/web前端/assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b"
+  },
+  "attempts": [
+    {
+      "receipt": "local_artifacts/hex-v4-recovery-1792559496743/receipt.json",
+      "sha256": "510c27c9921929c335dc142689fdcbfb1d5672fb55276993d2c4a55ca4853e53",
+      "status": "FAIL_HEX_V4_RECOVERY",
+      "testExitCode": 1,
+      "passedChecks": 10,
+      "childExecutions": 21,
+      "reason": "Test observation window of 12 seconds elapsed at the second game action 12; fixture process was explicitly killed. No runner or verifier error. Observation window increased to 22 seconds without changing the 25/30-second child limits."
+    },
+    {
+      "receipt": "local_artifacts/hex-v4-recovery-1792559575827/receipt.json",
+      "sha256": "66cf57825b48c76c9493fc82f83ccd16e32d3e94f55bf3233e93bb80e09a078c",
+      "status": "FAIL_HEX_V4_RECOVERY",
+      "testExitCode": 1,
+      "passedChecks": 16,
+      "childExecutions": 28,
+      "reason": "Windows EPERM exhausted the previous atomic rename retry window while persisting verifier progress, before any live mutation. A Hex-specific bounded retry implementation was added; old three-player code was preserved."
+    },
+    {
+      "receipt": "local_artifacts/hex-v4-recovery-1792559722124/receipt.json",
+      "sha256": "e35f6eb8c7426d1d35c497dacc224d58e0ce6d0519d65964f6d5fb026f1980b3",
+      "status": "PASS_HEX_V4_RECOVERY",
+      "testExitCode": 0,
+      "passedChecks": 18,
+      "childExecutions": 33,
+      "reason": "Passed realpath exclusion, active null-array and wrong-identity checks, full recovery and tamper probes. A later action-shape guard added the null-tail case, which prompted the final rerun."
+    },
+    {
+      "receipt": "local_artifacts\\hex-v4-recovery-1792559841296\\receipt.json",
+      "sha256": "841a648e0f0fa63c30c6728eece8ecade49d605b79e10f7b371a2c932f2dd64f",
+      "status": "PASS_HEX_V4_RECOVERY",
+      "testExitCode": 0,
+      "passedChecks": 18,
+      "childExecutions": 34,
+      "reason": "Final source-bound pass, including resealed null action array, null trailing action and wrong identity; no hard child timeout."
+    }
+  ],
+  "artifactPolicy": "Only this compact receipt is placed in docs; raw games, proofs, logs, failure fixtures and execution trees remain in local_artifacts."
+}
