@@ -3133,8 +3133,10 @@ const App = {
             }
 
             const appliedProfile = selectedAiProfile();
-            if (appliedProfile?.strategy === "three-player" && event.data.modelInfo?.id !== appliedProfile.modelId) {
-              throw new Error("三人 AI 返回的模型身份与当前选择不一致。");
+            if (["three-player", "hex-player"].includes(appliedProfile?.strategy)
+                && event.data.modelInfo?.id !== appliedProfile.modelId) {
+              const label = appliedProfile.strategy === "hex-player" ? "六边形" : "三人";
+              throw new Error(`${label} AI 返回的模型身份与当前选择不一致。`);
             }
             if (event.data.moves?.length) {
               const move = event.data.moves[0];

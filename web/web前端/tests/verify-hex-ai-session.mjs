@@ -71,13 +71,15 @@ function nextRequest() {
   assert.equal(message.modelId, "hex-player-policy-v1");
   return { worker, message };
 }
-function reply({ worker, message }, point = controller.engine.getLegalMoves(message.aiPlayer)[0]?.point) {
+function reply({ worker, message }, point = controller.engine.getLegalMoves(message.aiPlayer)[0]?.point,
+  modelInfo = { id: message.modelId }) {
   worker.onmessage({ data: {
     type: "RESULT", requestId: message.requestId,
     positionRevision: message.serializedState.positionRevision,
     rulesVersion: message.serializedState.rulesVersion,
     currentPlayer: message.serializedState.currentPlayer,
     moves: point ? [{ point }] : [{ type: "pass", point: null }],
+    modelInfo,
   } });
 }
 function quietError(run) {
@@ -152,6 +154,28 @@ try {
     assert.equal(ruleState(), afterReset, "changing a seat cancels previous work");
     assert.equal(app.localSetupPending.value, true);
 
+    for (const modelInfo of [null, { id: "hex-player-policy-unexpected" }]) {
+      await configure(count, active);
+      const mismatched = nextRequest();
+      const beforeMismatch = ruleState();
+      const proposedPoint = modelInfo ? controller.engine.getLegalMoves(mismatched.message.aiPlayer)[0]?.point : null;
+      quietError(() => reply(mismatched, proposedPoint, modelInfo));
+      assert.equal(ruleState(), beforeMismatch, "missing or wrong model identity must not apply a pass or move");
+      assert.equal(mismatched.worker.terminated, true);
+      assert.equal(app.aiDuelPaused.value, true);
+      assert.equal(hasScheduledTurn(), false, "model identity failures must pause instead of retrying endlessly");
+      assert.equal(app.activeLocalPlayers.value[mismatched.message.aiPlayer].choice, "hex-player",
+        "model identity failures must preserve the selected strategy");
+      assert.match(app.localGameResumeNotice.value, /继续 AI|Resume AI/);
+      const restoredAfterMismatch = App.setup();
+      assert.equal(restoredAfterMismatch.aiDuelPaused.value, true, "model identity failure pause survives refresh");
+      app.toggleAiDuel();
+      const retriedIdentity = nextRequest();
+      assert.notEqual(retriedIdentity.message.requestId, mismatched.message.requestId);
+      reply(retriedIdentity);
+      assert.notEqual(ruleState(), beforeMismatch, "a fresh result from the expected model can be applied after retry");
+    }
+
     await configure(count, active);
     const failed = nextRequest();
     const beforeFailure = ruleState();
@@ -219,7 +243,7 @@ try {
     settingsWatcher.callback(settingsWatcher.source.map(({ value }) => value), previous);
     assert.equal(app.selectedRoomBotCount.value, maximumBots, "reducing player count must clamp the existing room AI selection");
   }
-  console.log("verify-hex-ai-session: PASS (4/5/6, every AI/starting seat, multiple/all AI, pause/refresh, stale/reset/settings, failures/retry/timeouts, Worker constructor recovery, terminal stop, no training upload, reduced-count bot clamp)");
+  console.log("verify-hex-ai-session: PASS (4/5/6, every AI/starting seat, multiple/all AI, pause/refresh, stale/reset/settings, model identity failures/retry, failures/retry/timeouts, Worker constructor recovery, terminal stop, no training upload, reduced-count bot clamp)");
 } finally {
   for (const unmount of unmounts) unmount();
 }
