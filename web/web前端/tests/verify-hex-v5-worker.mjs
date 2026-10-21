@@ -15,13 +15,15 @@ const candidate = await readFile(new URL("../../tools/configs/hex-search-v5-cand
 assert.ok(asset.equals(candidate), "Local explicit asset must preserve the frozen candidate bytes");
 assert.equal(hash(asset), HEX_SEARCH_MODEL_SHA256);
 const sourceHashes = {};
-for (const name of ["AIWorker.js", "AIStateProtocol.js", "GameEngine.js", "AIEngine.js", "HexPlayerAI.js", "HexFastSearchAI.js", "HexPlayerRuntime.js", "HexSearchOptions.js"]) {
+for (const name of ["AIWorker.js", "AIStateProtocol.js", "GameEngine.js", "AIEngine.js", "HexPlayerAI.js", "HexFastSearchAI.js", "HexPlayerRuntime.js", "HexSearchOptions.js", "LocalAIModes.js"]) {
   sourceHashes[name] = hash(await readFile(new URL(`../${name}`, import.meta.url)));
 }
 // The optional campaign manifest proves byte identity, stronger than a small
 // default-position behavioral sample. It does not establish custom-start skill.
 let frozenRuleCompatibility = { status: "NOT_CHECKED", reason: "Pass --source-manifest PATH to bind the evaluated rules" };
 const manifestIndex = process.argv.indexOf("--source-manifest");
+const compatibilityIndex = process.argv.indexOf("--rule-compatibility");
+assert.ok(manifestIndex === -1 || compatibilityIndex === -1, "Use one source compatibility evidence path");
 if (manifestIndex !== -1) {
   const manifestBytes = await readFile(process.argv[manifestIndex + 1]), manifest = JSON.parse(manifestBytes);
   assert.equal(manifest.candidateSha256, HEX_SEARCH_MODEL_SHA256);
@@ -29,6 +31,19 @@ if (manifestIndex !== -1) {
   assert.equal(sourceHashes["HexFastSearchAI.js"], manifest.sources["HexSearchAI.js"]);
   frozenRuleCompatibility = { status: "PASS_BYTE_IDENTICAL_EVALUATED_SOURCES", manifestSha256: hash(manifestBytes),
     scope: "Default opening evaluation uses these exact sources; custom starts remain outside strength evidence" };
+}
+if (compatibilityIndex !== -1) {
+  const bytes = await readFile(process.argv[compatibilityIndex + 1]);
+  const hashIndex = process.argv.indexOf("--rule-compatibility-sha256");
+  assert.ok(hashIndex !== -1, "A referenced rule-compatibility proof needs its recorded SHA256");
+  assert.equal(hash(bytes), process.argv[hashIndex + 1]);
+  const proof = JSON.parse(bytes);
+  assert.equal(proof.schema, "lifeline-hex-v5-default-shape-compatibility-v1");
+  assert.equal(proof.status, "PASS_SIX_CELL_REPLAY_SAMPLE"); assert.equal(proof.completedGames, 6);
+  assert.equal(proof.candidateSha256, HEX_SEARCH_MODEL_SHA256); assert.deepEqual(proof.driftedFiles, []);
+  for (const [name, digest] of Object.entries(proof.currentHashes)) assert.equal(sourceHashes[name], digest, `${name} drifted after compatibility sample`);
+  frozenRuleCompatibility = { status: "REFERENCED_SIX_CELL_RULE_COMPATIBILITY_SAMPLE", receiptSha256: hash(bytes),
+    checkedActions: proof.checkedActions, completedGames: proof.completedGames, scope: proof.scope };
 }
 const worker = new Worker(new URL("./fixtures/hex-v5-worker-adapter.mjs", import.meta.url));
 function receive() {
@@ -71,7 +86,7 @@ async function compute(engine, modelId = HEX_SEARCH_MODEL_ID, overrides = {}) {
     assert.ok(reply.moves.every(move => Number.isFinite(move.score) && Number.isFinite(move.prior)));
     assert.ok(!reply.moves.length || Math.abs(reply.moves.reduce((sum, move) => sum + move.prior, 0) - 1) < 1e-12);
   }
-  rows.push({ count: engine.playerCount, size: engine.gridSize, requestedModel: request.modelId ?? "default-v1",
+  rows.push({ count: engine.playerCount, size: engine.gridSize, boardShape: engine.boardShape, requestedModel: request.modelId ?? "default-v1",
     customStart: engine.hasCustomInitialPositions, type: reply.type, moves: reply.moves?.length ?? null, ms: Number(ms.toFixed(3)) });
   return reply;
 }
@@ -96,6 +111,11 @@ try {
     assert.deepEqual(localPlayerProfile({ choice: "hex-player" }, count, size), { strategy: "hex-player", modelId: "hex-player-policy-v1" });
   }
   for (const id of ["missing", "hex-player-search-v4"]) assert.equal((await compute(first, id)).type, "ERROR");
+  for (const count of [4, 5, 6]) for (const id of [HEX_SEARCH_MODEL_ID, "hex-player-policy-v1"]) {
+    const triangle = new GameEngine({ gridSize: 5, playerCount: count, boardShape: "triangle", rulesVersion: "territory-v2" });
+    const rejection = await compute(triangle, id);
+    assert.equal(rejection.type, "ERROR"); assert.match(rejection.message, /棋盘形状|六边形棋盘/);
+  }
   for (const config of [{ gridSize: 6, playerCount: 4, rulesVersion: "territory-v2" },
     { gridSize: 5, playerCount: 3, rulesVersion: "territory-v2" }, { gridSize: 5, playerCount: 4, rulesVersion: "territory-v1" }]) {
     assert.equal((await compute(new GameEngine(config))).type, "ERROR");

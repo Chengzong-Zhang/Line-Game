@@ -60,12 +60,17 @@ try {
     }
   }
   for (const gridSize of [6, 8, 9, 10, 11, 12, 13, 14, 15]) {
-    await assert.rejects(loadHexPlayerRuntime(HEX_SEARCH_MODEL_ID, { gridSize, playerCount: 4, rulesVersion: "territory-v2" }), /仅支持/);
+    await assert.rejects(loadHexPlayerRuntime(HEX_SEARCH_MODEL_ID, { gridSize, playerCount: 4, boardShape: "hexagon", rulesVersion: "territory-v2" }), /仅支持/);
   }
-  for (const context of [{ gridSize: 5, playerCount: 3, rulesVersion: "territory-v2" },
-    { gridSize: 5, playerCount: 4, rulesVersion: "territory-v1" },
-    { gridSize: 5.5, playerCount: 4, rulesVersion: "territory-v2" }, null]) {
+  for (const context of [{ gridSize: 5, playerCount: 3, boardShape: "hexagon", rulesVersion: "territory-v2" },
+    { gridSize: 5, playerCount: 4, boardShape: "hexagon", rulesVersion: "territory-v1" },
+    { gridSize: 5.5, playerCount: 4, boardShape: "hexagon", rulesVersion: "territory-v2" }, null]) {
     await assert.rejects(loadHexPlayerRuntime(HEX_SEARCH_MODEL_ID, context), /4–6/);
+  }
+  for (const id of [HEX_SEARCH_MODEL_ID, "hex-player-policy-v1"]) for (const playerCount of [4, 5, 6]) {
+    const triangle = new GameEngine({ gridSize: 5, playerCount, boardShape: "triangle", rulesVersion: "territory-v2" });
+    await assert.rejects(loadHexPlayerRuntime(id, triangle), /六边形棋盘/);
+    await assert.rejects(loadHexPlayerRuntime(id, { gridSize: 5, playerCount, rulesVersion: "territory-v2" }), /六边形棋盘/);
   }
   await assert.rejects(loadHexPlayerRuntime("hex-player-unknown", engine), /未找到/);
   await assert.rejects(loadHexPlayerRuntime("hex-player-search-v4", engine), /未找到/);
@@ -80,6 +85,6 @@ try {
   assert.equal(requests.length, 4);
   console.log(JSON.stringify({ status: "PASS_HEX_V5_EXPLICIT_LOADER_DRAFT", candidateSha256: HEX_SEARCH_MODEL_SHA256,
     checks: ["http-and-hash-retry", "cache-clone-isolation", "exact-5-7-and-4-5-6-context",
-      "v5-class-schema-and-inherited-parent", "unsupported-unknown-and-v4-explicit-request-rejection", "explicit-v1-preserved", "default-v1-unchanged"],
+      "v5-class-schema-and-inherited-parent", "nonhex-and-unspecified-shape-v1-v5-rejection", "unsupported-unknown-and-v4-explicit-request-rejection", "explicit-v1-preserved", "default-v1-unchanged"],
     limitations: "Controlled-fetch loader coverage only; actual Worker, native browser and promotion need separate evidence." }));
 } finally { globalThis.fetch = originalFetch; }

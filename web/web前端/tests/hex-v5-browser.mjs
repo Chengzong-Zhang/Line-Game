@@ -1,5 +1,5 @@
-import { GameEngine } from "../GameEngine.js?v=20261021-startpoints1";
-import { captureWorkerRequest, isWorkerResultForRequest, serializeEngineState } from "../AIStateProtocol.js?v=20261021-startpoints1";
+import { GameEngine } from "../GameEngine.js?v=20261021-boardshapes1";
+import { captureWorkerRequest, isWorkerResultForRequest, serializeEngineState } from "../AIStateProtocol.js?v=20261021-boardshapes1";
 import { localPlayerProfile } from "../LocalAIModes.js";
 import { HEX_SEARCH_MODEL_ID, HEX_SEARCH_MODEL_SHA256 } from "../HexSearchOptions.js";
 

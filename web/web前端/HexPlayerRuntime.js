@@ -25,9 +25,9 @@ export async function loadHexSearchCandidate(modelId = HEX_SEARCH_MODEL_ID) {
 }
 
 function requireHexContext(engine, searchOnly = false) {
-  if (!engine || !HEX_SEARCH_PLAYER_COUNTS.includes(engine.playerCount) || engine.rulesVersion !== "territory-v2"
+  if (!engine || engine.boardShape !== "hexagon" || !HEX_SEARCH_PLAYER_COUNTS.includes(engine.playerCount) || engine.rulesVersion !== "territory-v2"
       || !Number.isInteger(engine.gridSize) || engine.gridSize < 5 || engine.gridSize > 15) {
-    throw new Error("六边形 AI 需要边长 5–15、4–6 人的 territory-v2 对局。");
+    throw new Error("六边形 AI 需要六边形棋盘、边长 5–15、4–6 人的 territory-v2 对局。");
   }
   if (searchOnly && !HEX_SEARCH_SIZES.includes(engine.gridSize)) {
     throw new Error("六边形搜索 AI 候选仅支持 5、7 路；请明确选择当前尺寸的 v1 模型。");
