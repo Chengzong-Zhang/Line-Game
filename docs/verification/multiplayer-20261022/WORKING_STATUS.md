@@ -2,6 +2,14 @@
 
 这是可更新的工作索引，不是冻结实验协议或通过收据。更新于 2026-10-24。
 
+## 最新准备补记：候选控制流适配器与有限战术草案，仍未准入
+
+- 新增 `hard-early-comparison-v1-publication-adapter.mjs` 和 `rule-checker.mjs` 源码：46发布事件计划驱动真实候选循环/发布/catch，14规则输入计划经真实原生单根leaf/proof检查。seed只在同一synthetic用例内重放规定前置阶段，原生单根C=0；所有真实请求仍650ms。实际transform/生成/游戏导入/用例执行均0，`node --check`只解析辅助脚本，不证明生成模块或行为。
+- 两个战术draft共用同一个size9人工物理态。D=(2,0)加固、G=(6,0)扩张，独立h0值差0.02215865>.02有纯标量有理Taylor区间证书。G存在WHITE切断+固定PASS后缀的1/9/1败局；D后全部13个WHITE MOVE及PASS配固定后缀，B12/W<=9/P1。只能证明D/G子集和有限回应域，不是两个独立场景、全根实际首选或任意后续防败；战术采用仍UNADMITTED。
+- 尚缺实际全根/响应policy战术判据、非法leaf/native area数值直触发规格、完整suite/成对聚合/outer/执行ID/manifest；已有Error注入不替代数值防线。原收益门、650ms及45/48/49.5/50s边界未改。下一步补这些具体缺口后重新完整独审冻结，不先pilot。
+- 同前缀 `checker-preparation.md` 解释范围；新的静审报告与准备inputs只绑定源码文本及规格。旧candidate/14fixtures/46events/39输入清单/全部历史冻结文件保持；产品新空腔包仍另一路`bea2a7c9`，本轮没有AI收益或产品写入。
+- 本轮训练/新轨迹/性能/棋力/浏览器/发布均0；无候选worker，旧server41680保留，未占计时窗口，不重复通知其他聊天释放。共享脏树保留，不推送部署。
+
 ## 最新准备：早期比较源码变换已写，尚未执行准入
 
 - `hard-early-comparison-v1-candidate.mjs` 已实现隔离 Runtime/Rollout 文本变换，未调用、未生成游戏模块、未导入游戏或请求AI。状态 `IMPLEMENTED_AS_TEXT_TRANSFORM_NOT_EXECUTED / NOT_ADMITTED`；产品源未改。

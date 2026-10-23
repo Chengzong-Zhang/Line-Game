@@ -1,0 +1,97 @@
+{
+  "schema": "lifeline-hard-early-comparison-publication-adapter-static-review-v1",
+  "reviewer": "multiplayer_ui",
+  "reviewDateLocal": "2026-10-24",
+  "status": "PASS_STATIC_PREPARATION_REVIEW_WITH_EXECUTION_BLOCKERS",
+  "executionAdmitted": false,
+  "candidateAdopted": false,
+  "runId": null,
+  "method": "Independent source inspection of publication adapter, final rule checker and preparation note; metadata-only verification of all 48 inventory sources. Defence draft was authored by this reviewer, not independently validated here. No module import, source transformation, generated-module creation or case execution.",
+  "bindings": [
+    {"path":"web/tools/experiments/hard-early-comparison-v1-publication-adapter.mjs","bytes":28814,"sha256":"2b621e8583c7d5601ccdc5b2a7ba842c4c96b520f1fc22c7a070453f3d7adee0"},
+    {"path":"web/tools/experiments/hard-early-comparison-v1-candidate.mjs","bytes":17489,"sha256":"fdc0f1cef15ea72d75cb0452b51bce16e0515706d46ba5bc85d41a708caf6e33"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-publication-cases.json","bytes":50108,"sha256":"6acaa10feed9dadc2725cb5f54705f2656746848f975603bb894533eac71435b"},
+    {"path":"web/tools/experiments/hard-early-comparison-v1-rule-checker.mjs","bytes":13954,"sha256":"8705df5296913bd0f3d9bebd25681cc34604789c1b4cb2a89d9fec4457b3ce5a"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-fixtures.json","bytes":44730,"sha256":"118118b58f55344f834b15b0978dcfda98f772ef582573f22ea412b4ba04dc0e"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-defence-draft.json","bytes":21939,"sha256":"cafe984d563435c60ea5d533f3c15a7aad93167d25992de4af38addb3f827a73"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-defence-draft.md","bytes":5387,"sha256":"f5e3f56cd6c9c56db372ac4e2b1299a2a6f4f16f331a9bf17d6931310314dbf9"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-checker-preparation.md","bytes":4759,"sha256":"f6e1b4b693c551edad7fd6b5010c4b33785616dfcfeb65bb3f2ad7634660347a"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-checker-inputs.json","bytes":16361,"sha256":"6aebd0e63d708b15a797d45f8d93d9aaa96dac5daf822215f67c26b64e999770"}
+  ],
+  "publicationAdapterInspection": {
+    "result": "NO_MUST_FIX_FOUND_WITHIN_DECLARED_46_CASE_MAPPING",
+    "caseCountInspected": 46,
+    "casesExecuted": 0,
+    "observations": [
+      "Preparation calls the original candidate transformer only on future explicit invocation, after checking candidate/table text bindings; there is no top-level transformation or run.",
+      "Synthetic instrumentation retains the actual candidate getTopMoves rank/publish logic, horizon and prefix loops, response cache, proof predicate, counters, private DEADLINE catch and return. Dependencies, leaf scores and faults remain explicitly synthetic.",
+      "Seed prelude replays preceding complete phases inside the same case and verifies boundary packet/counters; it does not assign a prebuilt published packet to candidate state.",
+      "Cached prefix inputs require exact agreement. Aggregate injection uses responseIndex null. Covered roots are checked as a set normalized in rootKeys order, not evaluation order.",
+      "The real request budget remains 650 ms. An unexpected real timeout leaves intended events unconsumed and fails the case. Error('DEADLINE') remains different from the private deadline symbol.",
+      "P27 deliberately routes mocked continuation into canonical scoring to inject a canonical-body error. That case concerns propagation only, not native scoring or terminal validity.",
+      "Native-root mode supplies exactly one root and fallback while retaining native application, leaf/canonical scoring and proof. It observes h0 leaf and both postchecks, and separates retained h0, completed phases, timeout and allConfiguredPhasesCompleted.",
+      "Controlled single-root C=0 verifies neither a comparison gain, all-root selection nor tactical/performance strength. Successful source inspection does not prove future text anchors match or generated modules parse."
+    ]
+  },
+  "ruleCheckerInspection": {
+    "result": "NO_REMAINING_MUST_FIX_FOUND_WITHIN_DECLARED_SCOPE",
+    "declaredCases": {"syntheticTerminal":4,"naturalTerminal":9,"superkoControl":1,"total":14},
+    "previousIssue": {
+      "previousSha256":"df43afe3dedc1a4b2d0ebfb4051a49c5ecc7d0c5066cd490300152671a07cfe8",
+      "finding":"Final packet value/margin alone did not directly assert the observed native h0 terminal/value/margin.",
+      "resolution":"Final bound checker directly asserts h0Leaf.terminal === true and compares h0Leaf.value and h0Leaf.margin with independent fixture fractions before separately checking final packet values."
+    },
+    "observations": [
+      "The source has no game import or top-level run. A bound native-root callback is mandatory; it cannot silently skip this path.",
+      "The checker requires unique IDs and records all 14 units, checking final receipt IDs against input IDs. Independent native action/area checks remain separate from candidate proof observations.",
+      "Before and after candidate callback it checks caller own keys, descriptors, original references, prototype, deep values, saveState and serialized state.",
+      "The future caller must bind the supplied document and runtime closure to exact frozen fixture/source bytes. Schema and case counts are not source identity and this static inventory is not that execution wrapper."
+    ],
+    "casesExecuted":0
+  },
+  "inventoryVerification": {
+    "status":"PASS_METADATA_ONLY",
+    "recordedSourceCount":48,
+    "actualSourceCount":48,
+    "uniquePaths":48,
+    "exactByteLengthAndSha256Matches":48,
+    "metadataMismatches":[],
+    "priorSourceCount":39,
+    "priorSourcesRetainedWithIdenticalMetadata":39,
+    "declaredModulePathsListedExactlyOnce":11,
+    "selfReference":false,
+    "scope":"Includes original 39 sources plus nine preparation inputs. Existing product files are context only. Historical physical-state inputs are not new native rule results. Parser exit-code claims are recorded by parent; no syntax command was repeated by this reviewer.",
+    "notExecutionManifest":true
+  },
+  "preparationNoteInspection": {
+    "result":"CLAIMS_MATCH_SOURCE_ONLY_SCOPE",
+    "status":"SOURCE_ONLY_PREPARATION / NOT_ADMITTED / NOT_RUN",
+    "oneSharedSyntheticTacticalScene":true,
+    "actualRootAndResponsePolicyBound":false,
+    "tacticalAdoption":"UNADMITTED",
+    "defenceDomain":"After D=(2,0), the manually specified 13 WHITE moves plus PASS are exhaustive only for WHITE's single next choice; every subsequent action is a fixed PASS suffix. G=(6,0) has a declared losing cut-and-PASS continuation. Neither statement quantifies unrestricted later replies or all BLACK roots.",
+    "pairwiseH0Scope":"The sibling greedy draft concerns only the D/G pair and its threshold difference; it is not an all-root choice, true fallback, actual response-policy or strength result. No scalar certificate was recomputed for this final metadata review."
+  },
+  "uncoveredDirectGuards": [
+    "Nonfinite or out-of-range leaf values are not directly supplied by the frozen 46-case table.",
+    "Noninteger, negative or out-of-range native areas are not directly supplied by the frozen 46-case table.",
+    "Injected Error propagation does not establish that either numeric guard actually activated. Separate finite specifications and direct guard checks remain required."
+  ],
+  "remainingExecutionBlockers": [
+    "Full-root and actual-response-policy tactical choice/defence oracle remains unadmitted; later-response scope is still restricted.",
+    "No complete suite checker, paired measurement/aggregate gates, parent outer, execution identity or admitted execution manifest exists for this preparation.",
+    "Generated-module anchors/syntax, real adapter cases, native rule cases and candidate behavior have not been executed or validated.",
+    "Imported transformer identity, fixture bytes and bound native closure still require the future frozen runner/manifest binding."
+  ],
+  "preservedProtocol": {
+    "states":8,"pairs":16,"requests":32,"requestLimitMs":650,
+    "innerSeconds":45,"outerSeconds":48,"heldSeconds":49.5,"closeSeconds":50,
+    "unchangedGates":"C12/C24 nonregression per item, fewer zero-comparison requests, and each player-count publication gate remain unchanged."
+  },
+  "reviewExecutionCounts": {
+    "candidateTransformCalls":0,"adapterPrepareCalls":0,"generatedGameModules":0,
+    "gameImports":0,"ruleCases":0,"publicationCases":0,"tacticalPaths":0,
+    "timedRequests":0,"training":0,"trajectories":0,"browserRuns":0,"productWrites":0
+  },
+  "claimBoundary":"Static preparation only. No new AI benefit, latency, strength, training, browser, product-adoption or deployment result. Closed experiments remain closed; shared dirty-tree inputs are not a clean-checkout standalone execution package."
+}

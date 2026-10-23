@@ -1,0 +1,994 @@
+{
+  "schema": "lifeline-hard-early-comparison-tactical-defence-draft-v1",
+  "status": "STATIC_FINITE_RESPONSE_ORACLE_DRAFT_NOT_EXECUTED",
+  "executionAdmitted": false,
+  "executionId": null,
+  "tacticalAdoptionStatus": "UNADMITTED",
+  "ruleSource": {
+    "path": "web/web前端/GameEngine.js",
+    "sha256": "3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca"
+  },
+  "crossReference": "hard-early-comparison-v1-tactical-greedy-draft.json",
+  "provenance": "Explicit synthetic physical state with intact initial nodes and root-connected edge graphs; natural reachability is not asserted.",
+  "input": {
+    "configuration": {
+      "gridSize": 9,
+      "playerCount": 3,
+      "boardShape": "triangle",
+      "rulesVersion": "territory-v3",
+      "startPlayer": "BLACK"
+    },
+    "boardPointCount": 45,
+    "validCoordinates": "integer x>=0,y>=0,x+y<=8",
+    "initialPositions": {
+      "BLACK": [
+        0,
+        0
+      ],
+      "WHITE": [
+        0,
+        8
+      ],
+      "PURPLE": [
+        8,
+        0
+      ]
+    },
+    "activePlayers": [
+      "BLACK",
+      "WHITE",
+      "PURPLE"
+    ],
+    "stateCodes": {
+      "EMPTY": 0,
+      "BLACK_NODE": 1,
+      "BLACK_LINE": 2,
+      "WHITE_NODE": 3,
+      "WHITE_LINE": 4,
+      "PURPLE_NODE": 5,
+      "PURPLE_LINE": 6
+    },
+    "allOtherValidPoints": "EMPTY",
+    "occupiedTriples": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        8,
+        3
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        7,
+        4
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        2,
+        6,
+        3
+      ],
+      [
+        3,
+        0,
+        2
+      ],
+      [
+        4,
+        0,
+        1
+      ],
+      [
+        4,
+        1,
+        2
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        4,
+        3,
+        2
+      ],
+      [
+        4,
+        4,
+        1
+      ],
+      [
+        5,
+        2,
+        2
+      ],
+      [
+        5,
+        3,
+        2
+      ],
+      [
+        6,
+        2,
+        1
+      ],
+      [
+        8,
+        0,
+        5
+      ]
+    ],
+    "edges": {
+      "BLACK": [
+        "0,0|4,0",
+        "4,0|4,2",
+        "4,0|4,4",
+        "4,2|4,4",
+        "4,2|6,2",
+        "4,4|6,2"
+      ],
+      "WHITE": [
+        "0,8|2,6"
+      ],
+      "PURPLE": []
+    },
+    "currentPlayer": "BLACK",
+    "resignedPlayers": [],
+    "gameOver": false,
+    "turnCount": 0,
+    "positionRevision": 0,
+    "consecutiveSkips": 0,
+    "historyHashes": [
+      "[\"BLACK\",[],[[0,0,1],[0,8,3],[1,0,2],[1,7,4],[2,0,2],[2,6,3],[3,0,2],[4,0,1],[4,1,2],[4,2,1],[4,3,2],[4,4,1],[5,2,2],[5,3,2],[6,2,1],[8,0,5]],[[\"0,0|4,0\",\"4,0|4,2\",\"4,0|4,4\",\"4,2|4,4\",\"4,2|6,2\",\"4,4|6,2\"],[\"0,8|2,6\"],[]]]"
+    ],
+    "isReplayingBatch": false,
+    "cachePolicy": {
+      "retainFreshNativeCacheObject": true,
+      "territoryStateRevision": 0,
+      "territoryCacheRevision": -1,
+      "inheritAreasOrWinner": false
+    },
+    "inputAreaClaim": {
+      "BLACK": 12,
+      "WHITE": 3,
+      "PURPLE": 1
+    }
+  },
+  "roots": [
+    {
+      "id": "D",
+      "label": "protect cut point",
+      "kind": "MOVE",
+      "point": [
+        2,
+        0
+      ],
+      "occupiedReplaced": [
+        {
+          "point": [
+            2,
+            0
+          ],
+          "before": 2,
+          "after": 1
+        }
+      ],
+      "occupiedAdded": [],
+      "edgesAdded": {
+        "BLACK": [
+          "0,0|2,0",
+          "2,0|4,0"
+        ]
+      },
+      "after": {
+        "currentPlayer": "WHITE",
+        "turnCount": 1,
+        "positionRevision": 1,
+        "consecutiveSkips": 0,
+        "historyLength": 2,
+        "gameOver": false,
+        "areas": {
+          "BLACK": 12,
+          "WHITE": 3,
+          "PURPLE": 1
+        }
+      },
+      "legality": "Own LINE may become NODE. No adjacent own NODE; both bottom rays to (0,0) and (4,0) are clear. The target is outside enemy initial-node protection. New side-to-move WHITE differs from the sole input BLACK history hash.",
+      "immediateRootWin": false
+    },
+    {
+      "id": "G",
+      "label": "expand exposed branch",
+      "kind": "MOVE",
+      "point": [
+        6,
+        0
+      ],
+      "occupiedReplaced": [],
+      "occupiedAdded": [
+        [
+          5,
+          0,
+          2
+        ],
+        [
+          5,
+          1,
+          2
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          6,
+          1,
+          2
+        ]
+      ],
+      "edgesAdded": {
+        "BLACK": [
+          "0,0|6,0",
+          "4,0|6,0",
+          "4,2|6,0",
+          "6,0|6,2"
+        ]
+      },
+      "after": {
+        "currentPlayer": "WHITE",
+        "turnCount": 1,
+        "positionRevision": 1,
+        "consecutiveSkips": 0,
+        "historyLength": 2,
+        "gameOver": false,
+        "areas": {
+          "BLACK": 16,
+          "WHITE": 3,
+          "PURPLE": 1
+        }
+      },
+      "legality": "EMPTY target, distance two from own (4,0)/(6,2) and PURPLE initial (8,0). Clear bottom, x=6 and x+y=6 rays connect to the listed BLACK nodes; no adjacent own NODE. It is outside protection and grows occupation.",
+      "immediateRootWin": false
+    }
+  ],
+  "cutReplyAfterG": {
+    "id": "G-W-CUT",
+    "kind": "MOVE",
+    "player": "WHITE",
+    "point": [
+      2,
+      0
+    ],
+    "legality": "Target is BLACK_LINE, distance two from BLACK initial. WHITE (2,6) connects by the clear x=2 ray; the attack bypasses the ordinary own-node adjacency limitation. All BLACK root edges to the remote component pass through (2,0).",
+    "independentEffect": "The overwritten LINE breaks BLACK root-to-(4,0) and root-to-(6,0) edges. Explicit-edge BFS from (0,0) reaches only the root. Every other BLACK node/line is removed, including (1,0); physical adjacency does not preserve that line. No removed BLACK node survives to reconnect.",
+    "expectedOccupiedTriples": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        8,
+        3
+      ],
+      [
+        1,
+        7,
+        4
+      ],
+      [
+        2,
+        0,
+        3
+      ],
+      [
+        2,
+        1,
+        4
+      ],
+      [
+        2,
+        2,
+        4
+      ],
+      [
+        2,
+        3,
+        4
+      ],
+      [
+        2,
+        4,
+        4
+      ],
+      [
+        2,
+        5,
+        4
+      ],
+      [
+        2,
+        6,
+        3
+      ],
+      [
+        8,
+        0,
+        5
+      ]
+    ],
+    "expectedEdges": {
+      "BLACK": [],
+      "WHITE": [
+        "0,8|2,6",
+        "2,0|2,6"
+      ],
+      "PURPLE": []
+    },
+    "after": {
+      "currentPlayer": "PURPLE",
+      "turnCount": 2,
+      "positionRevision": 2,
+      "consecutiveSkips": 0,
+      "historyLength": 3,
+      "gameOver": false
+    },
+    "passSuffix": [
+      [
+        "PASS",
+        "PURPLE"
+      ],
+      [
+        "PASS",
+        "BLACK"
+      ],
+      [
+        "PASS",
+        "WHITE"
+      ]
+    ],
+    "terminal": {
+      "areas": {
+        "BLACK": 1,
+        "WHITE": 9,
+        "PURPLE": 1
+      },
+      "winner": "WHITE",
+      "blackValue": 0,
+      "blackMargin": {
+        "numerator": -8,
+        "denominator": 45
+      },
+      "currentPlayer": "WHITE",
+      "turnCount": 2,
+      "positionRevision": 5,
+      "consecutiveSkips": 3,
+      "historyLength": 3,
+      "gameOver": true
+    },
+    "unplayedLegalWitnesses": [
+      {
+        "after": "G root",
+        "player": "WHITE",
+        "point": [
+          2,
+          0
+        ]
+      },
+      {
+        "after": "WHITE cut",
+        "player": "PURPLE",
+        "point": [
+          6,
+          0
+        ]
+      },
+      {
+        "after": "PURPLE PASS",
+        "player": "BLACK",
+        "point": [
+          0,
+          2
+        ]
+      },
+      {
+        "after": "BLACK PASS",
+        "player": "WHITE",
+        "point": [
+          0,
+          6
+        ]
+      }
+    ],
+    "automaticSkipsExpected": 0
+  },
+  "defenceReplyFamily": {
+    "rootId": "D",
+    "actor": "WHITE",
+    "moveCount": 13,
+    "passCount": 1,
+    "listedFirstReplyDomainExhaustive": true,
+    "exhaustiveOnlyFor": "WHITE's single next MOVE/PASS after D, with the exact supplied physical state and one-entry input history.",
+    "allBlackRootActionsExhausted": false,
+    "arbitraryLaterRepliesExhausted": false,
+    "derivation": [
+      "WHITE has exactly NODEs (0,8),(2,6). Any legal placement must connect on x=0, x=2, y=6 or x+y=8 (y=8 adds no other valid coordinate). These are the only union-of-rays candidates; no game enumeration was run.",
+      "On x=0, y=0 is an enemy NODE, y=1 is protected by BLACK initial, y=8 is own NODE; y=2..7 are legal.",
+      "On x=2, y=0 is now BLACK_NODE, y=6 is own NODE; y=1..5 are legal.",
+      "On y=6, (0,6) was counted, (1,6) is legal, and (2,6) is own NODE.",
+      "On x+y=8, (0,8)/(2,6)/(4,4)/(6,2)/(8,0) are NODEs; (1,7) is own LINE adjacent to both WHITE nodes and violates the ordinary three-point rule. (3,5) is legal. (5,3) is enemy LINE but both WHITE connection rays cross BLACK_NODE (4,4), so no connection exists. (7,1) is protected by PURPLE initial. No other points lie on this ray within the board.",
+      "Each listed MOVE passes the own-node adjacency rule; each reply's next player PURPLE differs from input BLACK and post-root WHITE hashes. PASS is native skipTurn."
+    ],
+    "responses": [
+      {
+        "id": "D-W-0-2",
+        "point": [
+          0,
+          2
+        ],
+        "occupiedAdded": [
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            0,
+            4,
+            4
+          ],
+          [
+            0,
+            5,
+            4
+          ],
+          [
+            0,
+            6,
+            4
+          ],
+          [
+            0,
+            7,
+            4
+          ]
+        ],
+        "edgesAdded": [
+          "0,2|0,8"
+        ],
+        "whiteArea": 9,
+        "blackMarginNumerator": 3,
+        "whiteMoveWitnessAfterBlackPass": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": "D-W-0-3",
+        "point": [
+          0,
+          3
+        ],
+        "occupiedAdded": [
+          [
+            0,
+            3,
+            3
+          ],
+          [
+            0,
+            4,
+            4
+          ],
+          [
+            0,
+            5,
+            4
+          ],
+          [
+            0,
+            6,
+            4
+          ],
+          [
+            0,
+            7,
+            4
+          ]
+        ],
+        "edgesAdded": [
+          "0,3|0,8"
+        ],
+        "whiteArea": 8,
+        "blackMarginNumerator": 4,
+        "whiteMoveWitnessAfterBlackPass": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": "D-W-0-4",
+        "point": [
+          0,
+          4
+        ],
+        "occupiedAdded": [
+          [
+            0,
+            4,
+            3
+          ],
+          [
+            0,
+            5,
+            4
+          ],
+          [
+            0,
+            6,
+            4
+          ],
+          [
+            0,
+            7,
+            4
+          ]
+        ],
+        "edgesAdded": [
+          "0,4|0,8"
+        ],
+        "whiteArea": 7,
+        "blackMarginNumerator": 5,
+        "whiteMoveWitnessAfterBlackPass": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": "D-W-0-5",
+        "point": [
+          0,
+          5
+        ],
+        "occupiedAdded": [
+          [
+            0,
+            5,
+            3
+          ],
+          [
+            0,
+            6,
+            4
+          ],
+          [
+            0,
+            7,
+            4
+          ]
+        ],
+        "edgesAdded": [
+          "0,5|0,8"
+        ],
+        "whiteArea": 6,
+        "blackMarginNumerator": 6,
+        "whiteMoveWitnessAfterBlackPass": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": "D-W-0-6",
+        "point": [
+          0,
+          6
+        ],
+        "occupiedAdded": [
+          [
+            0,
+            6,
+            3
+          ],
+          [
+            0,
+            7,
+            4
+          ],
+          [
+            1,
+            6,
+            4
+          ]
+        ],
+        "edgesAdded": [
+          "0,6|0,8",
+          "0,6|2,6"
+        ],
+        "whiteArea": 6,
+        "blackMarginNumerator": 6,
+        "whiteMoveWitnessAfterBlackPass": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": "D-W-0-7",
+        "point": [
+          0,
+          7
+        ],
+        "occupiedAdded": [
+          [
+            0,
+            7,
+            3
+          ]
+        ],
+        "edgesAdded": [
+          "0,7|0,8"
+        ],
+        "whiteArea": 4,
+        "blackMarginNumerator": 8,
+        "whiteMoveWitnessAfterBlackPass": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": "D-W-2-1",
+        "point": [
+          2,
+          1
+        ],
+        "occupiedAdded": [
+          [
+            2,
+            1,
+            3
+          ],
+          [
+            2,
+            2,
+            4
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            4,
+            4
+          ],
+          [
+            2,
+            5,
+            4
+          ]
+        ],
+        "edgesAdded": [
+          "2,1|2,6"
+        ],
+        "whiteArea": 8,
+        "blackMarginNumerator": 4,
+        "whiteMoveWitnessAfterBlackPass": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": "D-W-2-2",
+        "point": [
+          2,
+          2
+        ],
+        "occupiedAdded": [
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            4,
+            4
+          ],
+          [
+            2,
+            5,
+            4
+          ]
+        ],
+        "edgesAdded": [
+          "2,2|2,6"
+        ],
+        "whiteArea": 7,
+        "blackMarginNumerator": 5,
+        "whiteMoveWitnessAfterBlackPass": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": "D-W-2-3",
+        "point": [
+          2,
+          3
+        ],
+        "occupiedAdded": [
+          [
+            2,
+            3,
+            3
+          ],
+          [
+            2,
+            4,
+            4
+          ],
+          [
+            2,
+            5,
+            4
+          ]
+        ],
+        "edgesAdded": [
+          "2,3|2,6"
+        ],
+        "whiteArea": 6,
+        "blackMarginNumerator": 6,
+        "whiteMoveWitnessAfterBlackPass": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": "D-W-2-4",
+        "point": [
+          2,
+          4
+        ],
+        "occupiedAdded": [
+          [
+            2,
+            4,
+            3
+          ],
+          [
+            2,
+            5,
+            4
+          ]
+        ],
+        "edgesAdded": [
+          "2,4|2,6"
+        ],
+        "whiteArea": 5,
+        "blackMarginNumerator": 7,
+        "whiteMoveWitnessAfterBlackPass": [
+          0,
+          4
+        ]
+      },
+      {
+        "id": "D-W-2-5",
+        "point": [
+          2,
+          5
+        ],
+        "occupiedAdded": [
+          [
+            2,
+            5,
+            3
+          ]
+        ],
+        "edgesAdded": [
+          "2,5|2,6"
+        ],
+        "whiteArea": 4,
+        "blackMarginNumerator": 8,
+        "whiteMoveWitnessAfterBlackPass": [
+          0,
+          4
+        ]
+      },
+      {
+        "id": "D-W-1-6",
+        "point": [
+          1,
+          6
+        ],
+        "occupiedAdded": [
+          [
+            1,
+            6,
+            3
+          ]
+        ],
+        "edgesAdded": [
+          "1,6|2,6"
+        ],
+        "whiteArea": 4,
+        "blackMarginNumerator": 8,
+        "whiteMoveWitnessAfterBlackPass": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": "D-W-3-5",
+        "point": [
+          3,
+          5
+        ],
+        "occupiedAdded": [
+          [
+            3,
+            5,
+            3
+          ]
+        ],
+        "edgesAdded": [
+          "0,8|3,5",
+          "2,6|3,5"
+        ],
+        "whiteArea": 4,
+        "blackMarginNumerator": 8,
+        "whiteMoveWitnessAfterBlackPass": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": "D-W-PASS",
+        "point": null,
+        "occupiedAdded": [],
+        "edgesAdded": [],
+        "whiteArea": 3,
+        "blackMarginNumerator": 9,
+        "whiteMoveWitnessAfterBlackPass": null
+      }
+    ],
+    "responseMeaning": "After D, apply exactly one listed WHITE reply. occupiedAdded and edgesAdded are deltas on the D state; nothing is removed. Then take the corresponding fixed pass suffix.",
+    "commonMoveSuffix": [
+      [
+        "PASS",
+        "PURPLE"
+      ],
+      [
+        "PASS",
+        "BLACK"
+      ],
+      [
+        "PASS",
+        "WHITE"
+      ]
+    ],
+    "passReplySuffix": [
+      [
+        "PASS",
+        "PURPLE"
+      ],
+      [
+        "PASS",
+        "BLACK"
+      ]
+    ],
+    "commonMoveTerminal": {
+      "BLACK": 12,
+      "PURPLE": 1,
+      "winner": "BLACK",
+      "blackValue": 1,
+      "blackMarginDenominator": 45,
+      "gameOver": true,
+      "currentPlayer": "WHITE",
+      "turnCount": 2,
+      "positionRevision": 5,
+      "consecutiveSkips": 3,
+      "historyLength": 3,
+      "automaticSkips": 0
+    },
+    "passReplyTerminal": {
+      "BLACK": 12,
+      "WHITE": 3,
+      "PURPLE": 1,
+      "winner": "BLACK",
+      "blackValue": 1,
+      "blackMargin": {
+        "numerator": 9,
+        "denominator": 45
+      },
+      "gameOver": true,
+      "currentPlayer": "BLACK",
+      "turnCount": 1,
+      "positionRevision": 4,
+      "consecutiveSkips": 3,
+      "historyLength": 2,
+      "automaticSkips": 0
+    },
+    "noAutoSkipWitnesses": {
+      "afterDefenceRoot": {
+        "player": "WHITE",
+        "point": [
+          0,
+          2
+        ]
+      },
+      "afterAnyWhiteReply": {
+        "player": "PURPLE",
+        "point": [
+          6,
+          0
+        ]
+      },
+      "afterPurplePass": {
+        "player": "BLACK",
+        "point": [
+          6,
+          0
+        ]
+      },
+      "afterBlackPassWhenNonterminal": "Use each response.whiteMoveWitnessAfterBlackPass; (0,4) for WHITE (2,4)/(2,5), otherwise (2,4). Witnesses are not executed."
+    },
+    "independentTerminalBound": "For this exhaustive immediate-WHITE-reply/fixed-PASS family, BLACK remains 12 and WHITE is at most 9. BLACK wins every listed branch. This is not a forced win under unrestricted later play."
+  },
+  "scoringProof": [
+    "Initial BLACK owns the bottom five points, the x=4 segment through y=4 and the two extra points (5,2),(5,3) plus node (6,2): 12 distinct points. Its only closed small triangular cell has side length two and no strictly interior grid point. All other nonfriendly points connect to an outside boundary or contain enemy pieces; no enemy-free cavity contributes.",
+    "D changes LINE to NODE at (2,0) without changing occupied count or cavities. G adds exactly four occupied points; newly bounded little triangles have no unoccupied interior, so BLACK=16.",
+    "In every D reply, WHITE either forms a chain or the side-two triangle at (0,6),(0,8),(2,6), whose strictly interior lattice set is empty. Its area equals its occupied-point count, exactly the table. BLACK occupation and cavity count do not change.",
+    "After G-W-CUT, BLACK and PURPLE each own only their root. WHITE owns (0,8),(1,7) and x=2,y=0..6, nine points. Its nonfriendly regions reach an outside boundary and/or contain BLACK/PURPLE roots, so no extra area is counted.",
+    "PASS changes neither pieces, edges nor history. With the listed legal-move witnesses no automatic skip occurs; the third consecutive explicit PASS ends the game and the terminal winner follows the independent integer areas."
+  ],
+  "boundedConclusion": {
+    "greedyBranchHasLegalLosingContinuation": true,
+    "defenceWinsAllDeclaredFirstReplyBranches": true,
+    "minBlackUtilityInDeclaredDefenceFamily": 1,
+    "blackUtilityOnDeclaredGreedyCutBranch": 0,
+    "scope": "D/G subset; one adversarial WHITE action; PURPLE and all subsequent actions forced to PASS. The complete game's minimax or max-n value is not proved."
+  },
+  "candidateChecksRequired": [
+    "Restore this explicit input with canonical cache invalid, verify every declared root/reply natively, compare physical changes and explicit edges, and reject any unexpected auto-skip/history/revision difference.",
+    "Run all 14 D response paths and G-W-CUT through native actions and natural PASS termination; obtain native terminal scoring and compare to the fixed integer oracle. Never inject these winner/area labels into the engine.",
+    "Bind the actual rollout response policy. Before using this as a candidate-choice test, show that it really selects the declared relevant replies on these states; scripted leaf winners, mock areas, or reference agreement are insufficient.",
+    "A D-versus-G bounded adversarial comparison should rank D above G for the declared domain. This alone does not require actual full-root candidate output D: other BLACK roots are outside this oracle and are not auto-passes.",
+    "Use the sibling greedy draft for independently derived actual h0 metrics/pairwise threshold. Root area alone is not the h0 evaluator.",
+    "Keep full tactical adoption UNADMITTED until policy binding and any required all-root/later-response scope are specified and independently reviewed. This draft does not change frozen fixtures or admit execution."
+  ],
+  "notPerformed": [
+    "game import",
+    "candidate transform",
+    "native engine execution",
+    "legal-action enumeration by code",
+    "search",
+    "benchmark",
+    "unrestricted tactical proof",
+    "existing checker execution"
+  ]
+}
