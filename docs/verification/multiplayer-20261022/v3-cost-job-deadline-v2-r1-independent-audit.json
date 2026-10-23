@@ -1,0 +1,515 @@
+{
+  "schema": "lifeline-v3-cost-job-deadline-independent-audit-v2-r1",
+  "auditStatus": "PASS_EVIDENCE_AUDIT_WITH_GUARDIAN_EXIT_EVIDENCE_GAP",
+  "mechanismStatus": "FAIL_COLD_ADMISSION_BEFORE_CONTROLLED_DISPATCH",
+  "scope": "persisted-evidence-only; no fixture rerun, compilation, game or training",
+  "auditScript": {
+    "path": "C:\\coding\\py\\line game\\web\\tools\\experiments\\audit-v3-cost-job-deadline-v2-r1.py",
+    "sha256": "fdd88247069a7b58c3e0eb5127030506ccfd59d516fe15e78df4e2472c6bb713",
+    "bytes": 13221,
+    "utf8Bom": false,
+    "crlfCount": 0,
+    "lfCount": 205,
+    "bareCrCount": 0,
+    "endsWithLf": true
+  },
+  "reproduce": "python web/tools/experiments/audit-v3-cost-job-deadline-v2-r1.py --out NEW_FRESH_AUDIT_PATH.json",
+  "manifestEvidence": [
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v2-r1-manifest.json",
+      "sha256": "95fc3959e57559ff5f65264abc916d221d726f4ee5eb0fd6651e25df1c63c6c0",
+      "bytes": 5661,
+      "matchesExpected": true,
+      "utf8Bom": false,
+      "crlfCount": 0,
+      "lfCount": 95,
+      "bareCrCount": 0,
+      "endsWithLf": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\manifest.json",
+      "sha256": "95fc3959e57559ff5f65264abc916d221d726f4ee5eb0fd6651e25df1c63c6c0",
+      "bytes": 5661,
+      "matchesExpected": true,
+      "utf8Bom": false,
+      "crlfCount": 0,
+      "lfCount": 95,
+      "bareCrCount": 0,
+      "endsWithLf": true
+    }
+  ],
+  "sourceEvidence": {
+    "liveSourcesAndExecutablesVerified": 9,
+    "sourceCopiesVerified": 7,
+    "sourceCopiesAreSevenFilesNotNine": true,
+    "live": [
+      {
+        "path": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-job-guardian-v2.cs",
+        "sha256": "89891883a80f532a80f700340b3a8d9c879ce9afd8f74317fce26d1d2b1c846b",
+        "bytes": 35243,
+        "matchesExpected": true,
+        "utf8Bom": false,
+        "crlfCount": 0,
+        "lfCount": 336,
+        "bareCrCount": 0,
+        "endsWithLf": true
+      },
+      {
+        "path": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-job-guardian-v2.ps1",
+        "sha256": "8d362604b8f35e87b02f9219647dbf345ba796ae2b4b8937fdcf9e9956ee2463",
+        "bytes": 6875,
+        "matchesExpected": true,
+        "utf8Bom": false,
+        "crlfCount": 0,
+        "lfCount": 95,
+        "bareCrCount": 0,
+        "endsWithLf": true
+      },
+      {
+        "path": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-job-controlled-entry-v2.mjs",
+        "sha256": "2af4cae5d22f57705479fb4490a980e4e8336a8f87fae93cd09a1732b9f48584",
+        "bytes": 3961,
+        "matchesExpected": true,
+        "utf8Bom": false,
+        "crlfCount": 0,
+        "lfCount": 78,
+        "bareCrCount": 0,
+        "endsWithLf": true
+      },
+      {
+        "path": "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-v3-cost-job-deadline-v2.ps1",
+        "sha256": "01059c70e900eb53382459d5676f5321fc0fa53a0990b06beb944d06a70925fe",
+        "bytes": 40371,
+        "matchesExpected": true,
+        "utf8Bom": false,
+        "crlfCount": 0,
+        "lfCount": 512,
+        "bareCrCount": 0,
+        "endsWithLf": true
+      },
+      {
+        "path": "C:\\coding\\py\\line game\\web\\tools\\experiments\\run-v3-cost-job-deadline-gate-v2.ps1",
+        "sha256": "f4eb7c214adb8fbcdc18bdd42f8a95e9e6218c1e340bd638fab66f9e3f76d2e7",
+        "bytes": 11618,
+        "matchesExpected": true,
+        "utf8Bom": false,
+        "crlfCount": 0,
+        "lfCount": 145,
+        "bareCrCount": 0,
+        "endsWithLf": true
+      },
+      {
+        "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v2-protocol-draft.md",
+        "sha256": "6aca015ec686a4068b336a2c6f99caa8d2ff03f1b8a65bc57fa95d02f55634e2",
+        "bytes": 15736,
+        "matchesExpected": true,
+        "utf8Bom": false,
+        "crlfCount": 0,
+        "lfCount": 220,
+        "bareCrCount": 0,
+        "endsWithLf": true
+      },
+      {
+        "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v2-implementation-static-review.md",
+        "sha256": "44d97ee373b247807a7b4f82577e34ffb229dd201827bf55db1cd8d9ee1a8685",
+        "bytes": 7111,
+        "matchesExpected": true,
+        "utf8Bom": false,
+        "crlfCount": 0,
+        "lfCount": 114,
+        "bareCrCount": 0,
+        "endsWithLf": true
+      },
+      {
+        "path": "C:\\Program Files\\nodejs\\node.exe",
+        "sha256": "780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b",
+        "bytes": 86969160,
+        "matchesExpected": true
+      },
+      {
+        "path": "C:\\Users\\zcz\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe",
+        "sha256": "362a356ce7f0940ec74f73a8fc2c990a2cc24a38a11c90bbd8eca947110ad139",
+        "bytes": 301368,
+        "matchesExpected": true
+      }
+    ],
+    "copies": [
+      {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\sources\\v3-cost-job-guardian-v2.cs",
+        "sha256": "89891883a80f532a80f700340b3a8d9c879ce9afd8f74317fce26d1d2b1c846b",
+        "bytes": 35243,
+        "matchesExpected": true,
+        "utf8Bom": false,
+        "crlfCount": 0,
+        "lfCount": 336,
+        "bareCrCount": 0,
+        "endsWithLf": true,
+        "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-job-guardian-v2.cs",
+        "byteIdenticalToOriginal": true
+      },
+      {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\sources\\v3-cost-job-guardian-v2.ps1",
+        "sha256": "8d362604b8f35e87b02f9219647dbf345ba796ae2b4b8937fdcf9e9956ee2463",
+        "bytes": 6875,
+        "matchesExpected": true,
+        "utf8Bom": false,
+        "crlfCount": 0,
+        "lfCount": 95,
+        "bareCrCount": 0,
+        "endsWithLf": true,
+        "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-job-guardian-v2.ps1",
+        "byteIdenticalToOriginal": true
+      },
+      {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\sources\\v3-cost-job-controlled-entry-v2.mjs",
+        "sha256": "2af4cae5d22f57705479fb4490a980e4e8336a8f87fae93cd09a1732b9f48584",
+        "bytes": 3961,
+        "matchesExpected": true,
+        "utf8Bom": false,
+        "crlfCount": 0,
+        "lfCount": 78,
+        "bareCrCount": 0,
+        "endsWithLf": true,
+        "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-job-controlled-entry-v2.mjs",
+        "byteIdenticalToOriginal": true
+      },
+      {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\sources\\verify-v3-cost-job-deadline-v2.ps1",
+        "sha256": "01059c70e900eb53382459d5676f5321fc0fa53a0990b06beb944d06a70925fe",
+        "bytes": 40371,
+        "matchesExpected": true,
+        "utf8Bom": false,
+        "crlfCount": 0,
+        "lfCount": 512,
+        "bareCrCount": 0,
+        "endsWithLf": true,
+        "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-v3-cost-job-deadline-v2.ps1",
+        "byteIdenticalToOriginal": true
+      },
+      {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\sources\\run-v3-cost-job-deadline-gate-v2.ps1",
+        "sha256": "f4eb7c214adb8fbcdc18bdd42f8a95e9e6218c1e340bd638fab66f9e3f76d2e7",
+        "bytes": 11618,
+        "matchesExpected": true,
+        "utf8Bom": false,
+        "crlfCount": 0,
+        "lfCount": 145,
+        "bareCrCount": 0,
+        "endsWithLf": true,
+        "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\run-v3-cost-job-deadline-gate-v2.ps1",
+        "byteIdenticalToOriginal": true
+      },
+      {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\sources\\v3-cost-job-deadline-v2-protocol-draft.md",
+        "sha256": "6aca015ec686a4068b336a2c6f99caa8d2ff03f1b8a65bc57fa95d02f55634e2",
+        "bytes": 15736,
+        "matchesExpected": true,
+        "utf8Bom": false,
+        "crlfCount": 0,
+        "lfCount": 220,
+        "bareCrCount": 0,
+        "endsWithLf": true,
+        "original": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v2-protocol-draft.md",
+        "byteIdenticalToOriginal": true
+      },
+      {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\sources\\v3-cost-job-deadline-v2-implementation-static-review.md",
+        "sha256": "44d97ee373b247807a7b4f82577e34ffb229dd201827bf55db1cd8d9ee1a8685",
+        "bytes": 7111,
+        "matchesExpected": true,
+        "utf8Bom": false,
+        "crlfCount": 0,
+        "lfCount": 114,
+        "bareCrCount": 0,
+        "endsWithLf": true,
+        "original": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v2-implementation-static-review.md",
+        "byteIdenticalToOriginal": true
+      }
+    ]
+  },
+  "productHashEvidence": [
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js",
+      "sha256": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+      "bytes": 106125,
+      "matchesExpected": true,
+      "utf8Bom": true,
+      "crlfCount": 0,
+      "lfCount": 2709,
+      "bareCrCount": 0,
+      "endsWithLf": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\AIEngine.js",
+      "sha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+      "bytes": 21922,
+      "matchesExpected": true,
+      "utf8Bom": false,
+      "crlfCount": 0,
+      "lfCount": 616,
+      "bareCrCount": 0,
+      "endsWithLf": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerSearch.js",
+      "sha256": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+      "bytes": 20093,
+      "matchesExpected": true,
+      "utf8Bom": false,
+      "crlfCount": 355,
+      "lfCount": 355,
+      "bareCrCount": 0,
+      "endsWithLf": true
+    }
+  ],
+  "receiptEvidence": [
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v2-r1-outer.json",
+      "sha256": "d6be0286492b26aa7561d6527831bab11820d358ea0e7f9d51603f57e4fe3ac1",
+      "bytes": 2453,
+      "utf8Bom": false,
+      "crlfCount": 0,
+      "lfCount": 63,
+      "bareCrCount": 0,
+      "endsWithLf": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\gate-result.json",
+      "sha256": "a011c87df339da31e846a30ff44686a4a85f43c4ca46b455e49bca601f34aa54",
+      "bytes": 2812,
+      "utf8Bom": false,
+      "crlfCount": 0,
+      "lfCount": 1,
+      "bareCrCount": 0,
+      "endsWithLf": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\cases\\01-normal\\result.json",
+      "sha256": "c19d747458b36e401da655db7dae3584bdb909ce804e877d9d8d64d672aa8155",
+      "bytes": 2766,
+      "utf8Bom": false,
+      "crlfCount": 0,
+      "lfCount": 1,
+      "bareCrCount": 0,
+      "endsWithLf": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\cases\\01-normal\\run\\request.json",
+      "sha256": "6b301b2ebae31b27ac519620692e48aaebfe083d2db1893125cc693a7673e337",
+      "bytes": 1975,
+      "utf8Bom": false,
+      "crlfCount": 0,
+      "lfCount": 1,
+      "bareCrCount": 0,
+      "endsWithLf": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\cases\\01-normal\\journal.ndjson",
+      "sha256": "ba35c6895738935a782fd78ca1d9d4c53d1ffb0ab8068f239d0bc9da0a3b810c",
+      "bytes": 1361,
+      "utf8Bom": false,
+      "crlfCount": 0,
+      "lfCount": 3,
+      "bareCrCount": 0,
+      "endsWithLf": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\gate-envelope.json",
+      "sha256": "5e3273aca72c6b4d11075498150a6f07f9c8be37079a4c53f5da05816da9514a",
+      "bytes": 254,
+      "utf8Bom": false,
+      "crlfCount": 0,
+      "lfCount": 1,
+      "bareCrCount": 0,
+      "endsWithLf": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\gate.stdout.log",
+      "sha256": "20cc846d7752c145aa5916fe195a12e2c755888feb8e00db18e693be00899f85",
+      "bytes": 787,
+      "utf8Bom": false,
+      "crlfCount": 0,
+      "lfCount": 2,
+      "bareCrCount": 0,
+      "endsWithLf": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\gate.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "utf8Bom": false,
+      "crlfCount": 0,
+      "lfCount": 0,
+      "bareCrCount": 0,
+      "endsWithLf": false
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v2-r1-execution-observation.json",
+      "sha256": "d7020ae3dc99b8bb6285ef6a88676bef6acdbcbc83a6ac0feda4c0257db1e2b7",
+      "bytes": 2249,
+      "utf8Bom": false,
+      "crlfCount": 0,
+      "lfCount": 45,
+      "bareCrCount": 0,
+      "endsWithLf": true
+    }
+  ],
+  "journalEvidence": {
+    "completeSealedRecords": 3,
+    "allSealsAndPreviousLinksVerified": true,
+    "partialTrailingWrite": false,
+    "finalSeal": "52b1bd0f0f48064466c5396abefa849c57304b69afa6f3d079f5d3feaa8910a4",
+    "kinds": [
+      "guardian-spawn-bound",
+      "guardian-event",
+      "forced-cleanup-attempt"
+    ]
+  },
+  "caseEvidence": {
+    "attemptedCases": 1,
+    "passedCases": 0,
+    "failedCases": [
+      "01-normal"
+    ],
+    "unexecutedCases": [
+      "02-stress",
+      "03-host-before-resume",
+      "04-host-after-resume",
+      "05-admission-rejections"
+    ],
+    "guardianSetupRejection": {
+      "event": "GUARDIAN_SETUP_REJECTED",
+      "fixture": true,
+      "realCostAdmitted": false,
+      "entryResumed": false,
+      "rootCreated": false,
+      "elapsedMs": 2887.3429,
+      "token": "cdfd54d59a603dfc22dcae5750abccabd462cde94e0b5d9cb5f35f062a4331f9",
+      "error": "Original STOP threshold reached before dispatch; no budget extension",
+      "stopSent": false,
+      "duplicate": false
+    },
+    "guardianBoundIdentity": {
+      "pid": 35636,
+      "fallbackTargetMs": 5000,
+      "creationFileTime": "134372182242870762",
+      "imagePath": "C:\\Users\\zcz\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe",
+      "tag": "primary"
+    },
+    "controlledRootBindings": 0,
+    "controlledEntryResumed": false,
+    "gameDispatchCount": 0,
+    "durableFixtureSteps": 0,
+    "fixtureCheckpointPresent": false,
+    "guardianFinalReportPresent": false,
+    "jobCreationObserved": false,
+    "checkerHelperLoaded": true,
+    "guardianCompilationCompleted": null,
+    "slowPreparationPhaseIdentified": false
+  },
+  "timeEvidence": {
+    "caseOriginalQpc": "3524064142163",
+    "caseOriginalEpochMs": 1792744624242,
+    "caseLimitMs": 6000,
+    "caseSelfReportedCloseMs": 3350.6607,
+    "caseExternalCloseFromQpcMs": 3428.6945,
+    "suiteExternalCloseFromCheckerQpcMs": 7118.471,
+    "suiteCloseReceivedAtOuterMs": 8560.0374,
+    "checkerExitObservedAtOuterMs": 8829.9316,
+    "checkerExitCode": 1,
+    "outerForcedStop": false,
+    "outerElapsedBeforeReportWriteMs": 9207.1714,
+    "outerOriginalLimitMs": 60000,
+    "coldFailureClosedWithinCaseLimit": true,
+    "mechanismDeadlineScenariosExecuted": false
+  },
+  "cleanupEvidence": {
+    "guardianExitObservedMs": null,
+    "guardianHeldHandleExitProven": false,
+    "forcedCleanupAttempts": [
+      {
+        "reason": "failed-case-cleanup",
+        "pid": 35636,
+        "elapsedMs": 3106.7856,
+        "target": "guardian",
+        "tag": "primary",
+        "creationFileTime": "134372182242870762"
+      }
+    ],
+    "cleanupError": "Exception calling \"Terminate\" with \"1\" argument(s): \"TerminateProcess failed; Win32=0\"",
+    "guardianTimerFired": false,
+    "guardianResidualCountByHeldHandle": null,
+    "checkerHeldSpawnHandleExitObserved": true,
+    "note": "Failure cleanup discards its final Wait result and does not persist a guardian exit event. Later process inventory is a separate observation."
+  },
+  "executionObservation": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v2-r1-execution-observation.json",
+    "sha256": "d7020ae3dc99b8bb6285ef6a88676bef6acdbcbc83a6ac0feda4c0257db1e2b7",
+    "provenance": "root transcription of tool output; not an independent raw logger or a new held-handle observation",
+    "content": {
+      "schema": "lifeline-v3-job-mechanism-execution-observation-v1",
+      "run": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1",
+      "scope": "tool-return and later process snapshot, not held-handle exit proof",
+      "command": [
+        "&",
+        "C:\\Users\\zcz\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe",
+        "-NoLogo",
+        "-NoProfile",
+        "-NonInteractive",
+        "-File",
+        "C:\\coding\\py\\line game\\web\\tools\\experiments\\run-v3-cost-job-deadline-gate-v2.ps1",
+        "-RunRoot",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1",
+        "-Out",
+        "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v2-r1-outer.json",
+        "-Manifest",
+        "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v2-r1-manifest.json",
+        "-ExpectedManifestSha256",
+        "95fc3959e57559ff5f65264abc916d221d726f4ee5eb0fd6651e25df1c63c6c0"
+      ],
+      "executorSessionId": 17506,
+      "executorExitCode": 1,
+      "stdoutCapturedFromToolReturn": "{\"elapsedAfterReportCloseMs\":9349.9955,\"status\":\"FAIL_V3_JOB_DEADLINE_OUTER\",\"event\":\"OUTER_CLOSED\",\"path\":\"C:\\\\coding\\\\py\\\\line game\\\\docs\\\\verification\\\\multiplayer-20261022\\\\v3-cost-job-deadline-v2-r1-outer.json\"}",
+      "outerSha256": "d6be0286492b26aa7561d6527831bab11820d358ea0e7f9d51603f57e4fe3ac1",
+      "snapshotObservedAt": "2026-10-23T08:47:09.2955482+00:00",
+      "processes": [
+        {
+          "pid": 41680,
+          "creationDate": "2026-10-22T21:57:24.7558490+08:00",
+          "commandLine": "\"C:\\Program Files\\nodejs\\node.exe\" web/tools/multiplayer-browser-server.mjs"
+        }
+      ],
+      "productHashes": {
+        "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+        "web/web前端/AIEngine.js": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+        "web/web前端/MultiplayerSearch.js": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f"
+      },
+      "realCostExecuted": 0,
+      "calibrationContinuations": 0,
+      "trainingUpdates": 0,
+      "productChanged": false,
+      "guardianHeldHandleExitVerified": false,
+      "rerun": false
+    }
+  },
+  "archiveConstraints": {
+    "allAuditedTextEvidenceUtf8WithoutBom": true,
+    "allAuditedTextEvidenceLfOnly": true,
+    "gitAttributesObserved": "* text=auto eol=lf; these bytes need no CRLF conversion",
+    "preserveBytes": "Copy frozen manifests, receipts and sources byte-for-byte. Do not reserialize or normalize them. Executables stay external and hash-bound."
+  },
+  "limits": [
+    "A source review is not compilation or mechanism execution proof.",
+    "The rejection does not identify which of hashing, compilation or other preparation consumed the budget.",
+    "Win32=0 is the recorded error text, not a reliable diagnosis: the failure path calls Wait before retrieving the last error.",
+    "There is no guardian held-handle exit record. A later no-residual snapshot cannot replace it.",
+    "Stress, duplicate, both guardian-death injections and the negative table did not run.",
+    "No real cost, sixteen continuations, new training, strength verification or production admission follows from this audit."
+  ],
+  "realCostAdmitted": false,
+  "calibrationComplete": false,
+  "teacherQualified": false,
+  "trainingExecuted": false,
+  "strengthVerified": false,
+  "productionPromoted": false
+}

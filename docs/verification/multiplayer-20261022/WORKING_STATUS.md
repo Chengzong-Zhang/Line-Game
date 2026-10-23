@@ -2,7 +2,18 @@
 
 这是可更新的工作索引，不是冻结实验协议或通过收据。更新于 2026-10-23。
 
-## 最新接续：V3 校准真实核心短恢复通过，监督硬截止未通过，真实成本尚未准入
+## 最新接续：独立 Job 截止机制首轮在创建任务前失败，真实成本仍未准入
+
+- **`v3-cost-job-deadline-v2-r1` 已关闭，不重跑、不修改冻结源码。** 新机制将 Job 截止线程与源码审计、进程发现、报告分离，事前独立静审后唯一执行。manifest `95fc3959…` 绑定 9 个来源（含两个运行时可执行文件），7 份文本原件留在 run/sources。首次 normal 场景报告 `Original STOP threshold reached before dispatch`，guardian 自报 +2887.3429 ms，rootCreated/entryResumed 均 false；随后四场景没有运行。
+- 本次不能判断 guardian 编译是否已完成，多个源码检查点使用同一个错误且无阶段记录；**不得把失败归因于 Add-Type、CIM 或其它特定步骤**。checker 自己的编译已完成，才会进入独立句柄绑定。没有任何 Node fixture 创建，原子 Job 入组、阻塞强停、监督进程死亡与负例拒绝均没有得到此次执行验证。
+- 唯一 case 报告关闭自测 +3350.6607 ms，outer 独立收到关闭事件为 +3428.6945 ms；checker 退出 1，outer 在 +8829.9316 ms 观察到。outer 工具返回记录约 9349.9955 ms/exit1，属于 root 转录的工具观察，不是新增独立 logger。原 6/60 秒上限未改变；整体状态仍为 FAIL，不能把在限内失败关闭写成机制 PASS。
+- guardian 的 `exitObservedMs=null`。失败清理在 +3106.7856 ms 尝试终止，记录 `TerminateProcess failed; Win32=0`，没有保留下独立句柄退出证据；错误码还可能被后续 Wait 调用覆盖，不能据此判定原因。后续进程快照只见旧静态 server41680，未停止；这是另一层现场观察，不能补造精确退出时序。
+- 独审 `v3-cost-job-deadline-v2-r1-independent-audit.json`（`c7d7efde…`）重核 9 live source/exe、7 原字节副本、3 产品源码、3 条 journal seal/链及关闭事件，确认失败事实与退出证据缺口。checker、normal case、outer 和工具观察分别保存为紧凑收据；原始日志与执行树留本地。所有已审文本为无 BOM 的 LF，归档仍须核 Git blob 与冻结原字节一致。
+- **真实 cost 0、16 续局 0、新训练 0、产品改动 0。** 既有 V2 训练/对战与失败优化全部保持关闭，终极仍未解锁。当前 GameEngine `3351258b…`、AIEngine `e4305b1f…`、Search `de2b6837…` 以及 v6-defense 应用包保持。两个已授权会话已收到本轮结果和计算窗口释放；接下来仅静态审计与归档。
+- 后续需先解决短启动路径和失败退出取证缺口，再提出独立协议；若采用事先编译产物，必须在原 60 秒套件准备预算中生成并绑定完整身份，明确它是新机制及新测量边界，不能称旧冷启动门通过。原 2/4/5/6 秒窗口不延期、不删身份核验，不执行 V2 同码重试或直接启动真实 cost。
+- 结果入口：`v3-cost-job-deadline-v2-r1-result.md`；实际命令与工具来源见 `v3-cost-job-deadline-v2-r1-execution-observation.json`。本轮没有 AI 棋力、浏览器或普遍一秒响应的新通过结论。
+
+## 已有接续：V3 校准真实核心短恢复通过，监督硬截止未通过，真实成本尚未准入
 
 - **本轮实际检查已全部结束，不重跑 r1/r2。** 新增独立 V3 教师校准 core、成本探针壳和监督准入检查，未修改产品。`v3-real-core-short-recovery-v1-r1` 四人数各一例 PASS：12 次真实完整 Medium 选择、8 个不同保存动作，连续执行、从落盘 JSON 恢复及独立原生非 batch 重放一致；完整规则状态、领土缓存与 snapshot 合法集一致，错误 seal/binding 被拒绝。core 762.4907 ms，outer 4778.0051 ms、exit0、已回收。此检查不覆盖真实进程杀死、proposal 或 continuation 恢复，不是棋力/时延验收。
 - `v3-cost-synthetic-recovery-v1-r1` 原 80 步合成任务在原 guard 下停于 60 步，整体 FAIL；崩溃恢复及 PAUSE/resume 子项不能组成通过。原记录及 checker 字节保留。唯一修订 r2 只将首任务和三处断言从 80 改为 24，未改 worker、config、outer 或任何时间限制。r2 的 24 步任务、14 个检查及正常 outer 子项完成，但强停 outer **10883.6256 ms > 6000 ms**，整体仍 FAIL。STOP 约在 outer +6.960 s 才创建，最后 RUNNING receipt 约 +9.625 s，没有 worker exit receipt；因此不只是报告写入慢。没有分段计时，不能断言 CIM 或其它特定操作是原因。

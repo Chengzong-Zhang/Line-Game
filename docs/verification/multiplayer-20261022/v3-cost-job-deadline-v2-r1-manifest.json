@@ -1,0 +1,95 @@
+{
+  "schema": "lifeline-v3-cost-job-deadline-manifest-v2",
+  "id": "v3-cost-job-deadline-v2-r1",
+  "scope": "mechanism-only",
+  "fixture": true,
+  "realCostAdmitted": false,
+  "createdUtc": "2026-10-23T08:29:55.071Z",
+  "repoRoot": "C:\\coding\\py\\line game",
+  "runRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1",
+  "nodePath": "C:\\Program Files\\nodejs\\node.exe",
+  "pwshPath": "C:\\Users\\zcz\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe",
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-job-guardian-v2.cs": "89891883a80f532a80f700340b3a8d9c879ce9afd8f74317fce26d1d2b1c846b",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-job-guardian-v2.ps1": "8d362604b8f35e87b02f9219647dbf345ba796ae2b4b8937fdcf9e9956ee2463",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-job-controlled-entry-v2.mjs": "2af4cae5d22f57705479fb4490a980e4e8336a8f87fae93cd09a1732b9f48584",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-v3-cost-job-deadline-v2.ps1": "01059c70e900eb53382459d5676f5321fc0fa53a0990b06beb944d06a70925fe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\run-v3-cost-job-deadline-gate-v2.ps1": "f4eb7c214adb8fbcdc18bdd42f8a95e9e6218c1e340bd638fab66f9e3f76d2e7",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v2-protocol-draft.md": "6aca015ec686a4068b336a2c6f99caa8d2ff03f1b8a65bc57fa95d02f55634e2",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v2-implementation-static-review.md": "44d97ee373b247807a7b4f82577e34ffb229dd201827bf55db1cd8d9ee1a8685",
+    "C:\\Program Files\\nodejs\\node.exe": "780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b",
+    "C:\\Users\\zcz\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe": "362a356ce7f0940ec74f73a8fc2c990a2cc24a38a11c90bbd8eca947110ad139"
+  },
+  "sourceCopies": [
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\sources\\v3-cost-job-guardian-v2.cs",
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-job-guardian-v2.cs",
+      "sha256": "89891883a80f532a80f700340b3a8d9c879ce9afd8f74317fce26d1d2b1c846b"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\sources\\v3-cost-job-guardian-v2.ps1",
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-job-guardian-v2.ps1",
+      "sha256": "8d362604b8f35e87b02f9219647dbf345ba796ae2b4b8937fdcf9e9956ee2463"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\sources\\v3-cost-job-controlled-entry-v2.mjs",
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-job-controlled-entry-v2.mjs",
+      "sha256": "2af4cae5d22f57705479fb4490a980e4e8336a8f87fae93cd09a1732b9f48584"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\sources\\verify-v3-cost-job-deadline-v2.ps1",
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-v3-cost-job-deadline-v2.ps1",
+      "sha256": "01059c70e900eb53382459d5676f5321fc0fa53a0990b06beb944d06a70925fe"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\sources\\run-v3-cost-job-deadline-gate-v2.ps1",
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\run-v3-cost-job-deadline-gate-v2.ps1",
+      "sha256": "f4eb7c214adb8fbcdc18bdd42f8a95e9e6218c1e340bd638fab66f9e3f76d2e7"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\sources\\v3-cost-job-deadline-v2-protocol-draft.md",
+      "original": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v2-protocol-draft.md",
+      "sha256": "6aca015ec686a4068b336a2c6f99caa8d2ff03f1b8a65bc57fa95d02f55634e2"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\sources\\v3-cost-job-deadline-v2-implementation-static-review.md",
+      "original": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v2-implementation-static-review.md",
+      "sha256": "44d97ee373b247807a7b4f82577e34ffb229dd201827bf55db1cd8d9ee1a8685"
+    }
+  ],
+  "suiteTotalMs": 60000,
+  "suiteKillAtMs": 55000,
+  "caseTotalMs": 6000,
+  "stopAtMs": 2000,
+  "jobKillAtMs": 4000,
+  "observerKillAtMs": 5000,
+  "finalReserveMs": 3000,
+  "caseIds": [
+    "01-normal",
+    "02-stress",
+    "03-host-before-resume",
+    "04-host-after-resume",
+    "05-admission-rejections"
+  ],
+  "jobKillTriggerIntervalMs": [
+    4000,
+    5000
+  ],
+  "strictReportAndExitLimitMs": 6000,
+  "automaticRetries": 0,
+  "resumeForbidden": true,
+  "gameDispatchCount": 0,
+  "trainingUpdates": 0,
+  "protocolStatus": "FROZEN_BEFORE_UNIQUE_EXECUTION",
+  "buildEnvironment": {
+    "node": "v22.22.3",
+    "powershell": "7.6.5",
+    "dotnet": ".NET 10.0.11",
+    "os": "Microsoft Windows 10.0.26200"
+  },
+  "currentProductUnchanged": {
+    "GameEngine": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "AIEngine": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+    "MultiplayerSearch": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f"
+  }
+}

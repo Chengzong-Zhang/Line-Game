@@ -1,0 +1,45 @@
+{
+  "schema": "lifeline-v3-job-mechanism-execution-observation-v1",
+  "run": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1",
+  "scope": "tool-return and later process snapshot, not held-handle exit proof",
+  "command": [
+    "&",
+    "C:\\Users\\zcz\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe",
+    "-NoLogo",
+    "-NoProfile",
+    "-NonInteractive",
+    "-File",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\run-v3-cost-job-deadline-gate-v2.ps1",
+    "-RunRoot",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1",
+    "-Out",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v2-r1-outer.json",
+    "-Manifest",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v2-r1-manifest.json",
+    "-ExpectedManifestSha256",
+    "95fc3959e57559ff5f65264abc916d221d726f4ee5eb0fd6651e25df1c63c6c0"
+  ],
+  "executorSessionId": 17506,
+  "executorExitCode": 1,
+  "stdoutCapturedFromToolReturn": "{\"elapsedAfterReportCloseMs\":9349.9955,\"status\":\"FAIL_V3_JOB_DEADLINE_OUTER\",\"event\":\"OUTER_CLOSED\",\"path\":\"C:\\\\coding\\\\py\\\\line game\\\\docs\\\\verification\\\\multiplayer-20261022\\\\v3-cost-job-deadline-v2-r1-outer.json\"}",
+  "outerSha256": "d6be0286492b26aa7561d6527831bab11820d358ea0e7f9d51603f57e4fe3ac1",
+  "snapshotObservedAt": "2026-10-23T08:47:09.2955482+00:00",
+  "processes": [
+    {
+      "pid": 41680,
+      "creationDate": "2026-10-22T21:57:24.7558490+08:00",
+      "commandLine": "\"C:\\Program Files\\nodejs\\node.exe\" web/tools/multiplayer-browser-server.mjs"
+    }
+  ],
+  "productHashes": {
+    "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "web/web前端/AIEngine.js": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+    "web/web前端/MultiplayerSearch.js": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f"
+  },
+  "realCostExecuted": 0,
+  "calibrationContinuations": 0,
+  "trainingUpdates": 0,
+  "productChanged": false,
+  "guardianHeldHandleExitVerified": false,
+  "rerun": false
+}

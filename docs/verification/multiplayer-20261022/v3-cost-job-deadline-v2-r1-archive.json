@@ -1,0 +1,142 @@
+{
+  "schema": "lifeline-v3-job-deadline-v2-r1-narrow-archive-v1",
+  "scope": "mechanism source and compact failed-run evidence only; no product changes, raw trees or logs",
+  "manifestSha256": "95fc3959e57559ff5f65264abc916d221d726f4ee5eb0fd6651e25df1c63c6c0",
+  "archivedFilesBeforeThisReceipt": [
+    {
+      "path": "web/tools/experiments/v3-cost-job-guardian-v2.cs",
+      "sha256": "89891883a80f532a80f700340b3a8d9c879ce9afd8f74317fce26d1d2b1c846b",
+      "bytes": 35243,
+      "crlfCount": 0
+    },
+    {
+      "path": "web/tools/experiments/v3-cost-job-guardian-v2.ps1",
+      "sha256": "8d362604b8f35e87b02f9219647dbf345ba796ae2b4b8937fdcf9e9956ee2463",
+      "bytes": 6875,
+      "crlfCount": 0
+    },
+    {
+      "path": "web/tools/experiments/v3-cost-job-controlled-entry-v2.mjs",
+      "sha256": "2af4cae5d22f57705479fb4490a980e4e8336a8f87fae93cd09a1732b9f48584",
+      "bytes": 3961,
+      "crlfCount": 0
+    },
+    {
+      "path": "web/tools/experiments/verify-v3-cost-job-deadline-v2.ps1",
+      "sha256": "01059c70e900eb53382459d5676f5321fc0fa53a0990b06beb944d06a70925fe",
+      "bytes": 40371,
+      "crlfCount": 0
+    },
+    {
+      "path": "web/tools/experiments/run-v3-cost-job-deadline-gate-v2.ps1",
+      "sha256": "f4eb7c214adb8fbcdc18bdd42f8a95e9e6218c1e340bd638fab66f9e3f76d2e7",
+      "bytes": 11618,
+      "crlfCount": 0
+    },
+    {
+      "path": "web/tools/experiments/audit-v3-cost-job-deadline-v2-r1.py",
+      "sha256": "fdd88247069a7b58c3e0eb5127030506ccfd59d516fe15e78df4e2472c6bb713",
+      "bytes": 13221,
+      "crlfCount": 0
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/v3-cost-job-deadline-v2-protocol-draft.md",
+      "sha256": "6aca015ec686a4068b336a2c6f99caa8d2ff03f1b8a65bc57fa95d02f55634e2",
+      "bytes": 15736,
+      "crlfCount": 0
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/v3-cost-job-deadline-v2-static-review.md",
+      "sha256": "bab62dbac3a1ba0c0f033ea9763b7a9a9904a4b056f29d8c4c4c991d6a8ad94a",
+      "bytes": 4072,
+      "crlfCount": 0
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/v3-cost-job-deadline-v2-implementation-static-review.md",
+      "sha256": "44d97ee373b247807a7b4f82577e34ffb229dd201827bf55db1cd8d9ee1a8685",
+      "bytes": 7111,
+      "crlfCount": 0
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/v3-cost-job-deadline-v2-r1-manifest.json",
+      "sha256": "95fc3959e57559ff5f65264abc916d221d726f4ee5eb0fd6651e25df1c63c6c0",
+      "bytes": 5661,
+      "crlfCount": 0
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/v3-cost-job-deadline-v2-r1-outer.json",
+      "sha256": "d6be0286492b26aa7561d6527831bab11820d358ea0e7f9d51603f57e4fe3ac1",
+      "bytes": 2453,
+      "crlfCount": 0
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/v3-cost-job-deadline-v2-r1-execution-observation.json",
+      "sha256": "d7020ae3dc99b8bb6285ef6a88676bef6acdbcbc83a6ac0feda4c0257db1e2b7",
+      "bytes": 2249,
+      "crlfCount": 0
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/v3-cost-job-deadline-v2-r1-checker.json",
+      "sha256": "a011c87df339da31e846a30ff44686a4a85f43c4ca46b455e49bca601f34aa54",
+      "bytes": 2812,
+      "crlfCount": 0
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/v3-cost-job-deadline-v2-r1-case-normal.json",
+      "sha256": "c19d747458b36e401da655db7dae3584bdb909ce804e877d9d8d64d672aa8155",
+      "bytes": 2766,
+      "crlfCount": 0
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/v3-cost-job-deadline-v2-r1-independent-audit.json",
+      "sha256": "c7d7efde7c6adadf90c7c369b409ba59ece56f2ce9d5e62f7504f123c15ba5a3",
+      "bytes": 20735,
+      "crlfCount": 0
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/v3-cost-job-deadline-v2-r1-failure-static-analysis.md",
+      "sha256": "256e222d04f1eeb27e1db88d34d9642508e9161261a505f059ee36719e76fa65",
+      "bytes": 11219,
+      "crlfCount": 0
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/v3-cost-job-deadline-v2-r1-result.md",
+      "sha256": "f93209a67703d4f4d949d3e919d53c0ccd9b8597ec14691ca6c095660184b553",
+      "bytes": 13536,
+      "crlfCount": 0
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/WORKING_STATUS.md",
+      "sha256": "f5675a36a9760200adba814e9f17051986f2682b17d2aa1b49a1bdaf989d4825",
+      "bytes": 74399,
+      "crlfCount": 0
+    },
+    {
+      "path": "docs/verification/multiplayer-20261023-current-result.md",
+      "sha256": "9c84040292a002335f1559e0d97ba536655c951e46f20fbc60a2ffa6a9c665c1",
+      "bytes": 13693,
+      "crlfCount": 0
+    }
+  ],
+  "indexBytesEqualWorkingBytes": true,
+  "secretPatternMatches": 0,
+  "largestBytes": 74399,
+  "copiedReceipts": [
+    {
+      "archived": "v3-cost-job-deadline-v2-r1-checker.json",
+      "localOriginal": "local_artifacts/multiplayer-20261023/v3-cost-job-deadline-v2-r1/gate-result.json",
+      "sha256": "a011c87df339da31e846a30ff44686a4a85f43c4ca46b455e49bca601f34aa54"
+    },
+    {
+      "archived": "v3-cost-job-deadline-v2-r1-case-normal.json",
+      "localOriginal": "local_artifacts/multiplayer-20261023/v3-cost-job-deadline-v2-r1/cases/01-normal/result.json",
+      "sha256": "c19d747458b36e401da655db7dae3584bdb909ce804e877d9d8d64d672aa8155"
+    }
+  ],
+  "reproducibilityBoundary": "Five mechanism implementation files have no game-code dependency; audit requires preserved local raw evidence and exact Windows runtime binaries. This archive is not a portable clean-checkout rerun claim; closed r1 cannot restart. No binaries or local execution trees committed.",
+  "mechanismStatus": "FAIL",
+  "realCostAdmitted": false,
+  "productChanged": false,
+  "pushed": false,
+  "deployed": false
+}
