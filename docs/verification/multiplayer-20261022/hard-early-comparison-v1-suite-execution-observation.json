@@ -1,0 +1,184 @@
+{
+  "schema": "lifeline-hard-early-comparison-suite-execution-observation-v1",
+  "runId": "hard-early-comparison-v1-r1",
+  "status": "FAIL_CLOSED_NOT_RETRY",
+  "evidenceKind": "root-transcription-of-one-parent-tool-call-and-persistent-receipts",
+  "independentLogger": false,
+  "frozenArchive": "cf5d934c16a17ec059048c0bcf88ba5d3781f5f4",
+  "archiveFilesRawBytesMatched": 10,
+  "manifestSha256": "b2f73c6118e15ea6987c23a5fb69fb1c90b8af03b32fc8297b3527eda936f41e",
+  "finalStaticReviewSha256": "f2173eee47a9b24800d12025c2141c7bb6db9f9eb97fc79f4c04492a86dc866e",
+  "exactCommand": "& 'C:/Users/zcz/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe' -NoProfile -File 'C:/coding/py/line game/web/tools/experiments/run-hard-early-comparison-v1.ps1' -ManifestSha256 b2f73c6118e15ea6987c23a5fb69fb1c90b8af03b32fc8297b3527eda936f41e",
+  "toolCall": {
+    "chunkId": "64eb9c",
+    "exitCode": 1,
+    "wallTimeSeconds": 7.0790699,
+    "reportedParentClosedMs": 5886.4767,
+    "noTrailingMetadataCommandInInvocation": true,
+    "notAChildClock": true
+  },
+  "preDispatch": {
+    "sourceIdentities": 100,
+    "allMatched": true,
+    "runDirectoryAbsent": true,
+    "indexEmpty": true,
+    "preservedServer": {
+      "pid": 41680,
+      "creationFileTimeUtc": "134371510447558490",
+      "command": "\"C:\\Program Files\\nodejs\\node.exe\" web/tools/multiplayer-browser-server.mjs"
+    },
+    "matchingConflicts": 0,
+    "scope": "Bound process-command filter; not a machine-wide absence claim"
+  },
+  "coordination": {
+    "weights": {
+      "threadId": "01a166f4-8b6f-7530-80f5-cd1d7e3eb595",
+      "freshAckReceived": true,
+      "commitment": "No related computation or core editing; will not start tests/builds or change bound sources."
+    },
+    "territory": {
+      "threadId": "01a1643a-101f-7590-a1d4-9844c492cfa8",
+      "firstReplyTurn": "01a16a94-e8d5-71e2-bbb4-e492207ef041",
+      "firstReplyWasNotAck": true,
+      "firstReplyReason": "Declined a cross-chat ACK and did not reserve the window.",
+      "clarification": "No cross-chat sending tool was requested; root reads the final response in its existing chat.",
+      "freshFinalTurn": "01a16a97-0db7-7f33-914a-914478cca4d5",
+      "freshFinalText": "当前聊天已空闲，没有正在运行的计算或核心源修改。我会暂不启动相关计算或改动；共享计算窗口没有由我另行锁定。",
+      "separateMachineLockClaimed": false
+    },
+    "releaseSentToBothAfterHeldExit": true
+  },
+  "parent": {
+    "pid": 76244,
+    "creationFileTimeUtc": "134372634467295724",
+    "startedUtc": "2026-10-23T21:10:47.2985445Z"
+  },
+  "child": {
+    "pid": 88896,
+    "creationFileTimeUtc": "134372634493991611",
+    "heldProcessHandle": true,
+    "exitCode": 1,
+    "reaped": true,
+    "exitObservedMs": 5381.6223,
+    "timedOut": false,
+    "stopOrPauseObserved": false,
+    "killRequestedMs": null,
+    "killError": null,
+    "cleanupError": null,
+    "error": null
+  },
+  "timing": {
+    "childSummaryPreparedMs": 3124.3084,
+    "childAfterReportMs": 3130.4916,
+    "childAfterReportBoundaryPassed": true,
+    "parentPreparedMs": 5857.2108,
+    "parentReceiptWriteObservedMs": 5864.7123,
+    "parentClosedMsFromTool": 5886.4767,
+    "toolWallMs": 7079.0699,
+    "budgets": {
+      "requestMs": 650,
+      "innerMs": 45000,
+      "outerExecutionMs": 48000,
+      "outerReapMs": 49500,
+      "outerMaximumMs": 50000
+    },
+    "noBudgetsExtended": true,
+    "clockDomainsKeptSeparate": true
+  },
+  "outcome": {
+    "suiteStatus": "FAIL_CLOSED",
+    "failure": {
+      "stage": "forcedCut",
+      "name": "AssertionError",
+      "message": "terminalG: PURPLE edges\n+ actual - expected\n\n  [\n    '0,2|1,1',\n    '0,2|2,0',\n    '0,2|2,2',\n    '0,2|3,2',\n    '1,1|1,3',\n    '1,1|2,0',\n+   '1,1|4,1',\n    '1,3|2,2',\n    '2,0|2,2',\n    '2,0|4,0',\n    '2,2|3,2',\n    '2,2|4,0',\n",
+      "stack": "AssertionError [ERR_ASSERTION]: terminalG: PURPLE edges\n+ actual - expected\n\n  [\n    '0,2|1,1',\n    '0,2|2,0',\n    '0,2|2,2',\n    '0,2|3,2',\n    '1,1|1,3',\n    '1,1|2,0',\n+   '1,1|4,1',\n    '1,3|2,2',\n    '2,0|2,2',\n    '2,0|4,0',\n    '2,2|3,2',\n    '2,2|4,0',\n\n    at physicalAndControls (file:///C:/coding/py/line%20game/web/tools/experiments/hard-early-comparison-v1-forced-cut-checker.mjs:156:40)\n    at checkState (file:///C:/coding/py/line%20game/web/tools/experiments/hard-early-comparison-v1-forced-cut-checker.mjs:167:3)\n    at checkAction (file:///C:/coding/py/line%20game/web/tools/experiments/hard-early-comparison-v1-forced-cut-checker.mjs:203:19)\n    at Module.checkHardEarlyForcedCut (file:///C:/coding/py/line%20game/web/tools/experiments/hard-early-comparison-v1-forced-cut-checker.mjs:352:7)\n    at async file:///C:/coding/py/line%20game/web/tools/experiments/hard-early-comparison-v1-suite.mjs:390:30"
+    },
+    "completedCorrectnessUnits": 79,
+    "expectedCorrectnessUnits": 90,
+    "completedScreenRequests": 0,
+    "expectedScreenRequests": 32,
+    "completedPairs": 0,
+    "completedTacticalFactoryRequests": 0,
+    "phaseResults": {
+      "rules": {
+        "status": "PASS_NATIVE_RULE_UNITS",
+        "units": 14
+      },
+      "publication": {
+        "status": "PASS_PUBLICATION_UNITS",
+        "units": 46
+      },
+      "numeric": {
+        "status": "PASS_NUMERIC_UNITS",
+        "units": 18
+      }
+    },
+    "forcedCutCompletedUnit": "D branch only",
+    "greedyCustomStarted": false,
+    "benefitGatesEvaluated": false,
+    "notNoGain": true,
+    "sourceHashesUnchanged": true,
+    "generatedModules": 25,
+    "generatedUnchanged": true,
+    "retryProhibited": true
+  },
+  "persistentArtifacts": [
+    {
+      "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/summary.json",
+      "bytes": 97249,
+      "sha256": "c67a56f4e41e762f3070b12679cda788d7900e9f3182fe8d1ca78713967b7010"
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/outer.json",
+      "bytes": 43147,
+      "sha256": "d39a5787ffafc884ce1247c5af11cc4625d3b3f6dd5f337161cd795f60db70b4"
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/outer-write-observation.json",
+      "bytes": 480,
+      "sha256": "e702125497f64970a9201af0af6b3ecb8b4e5144744f5c15875236534aed4535"
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/parent.claim",
+      "bytes": 454,
+      "sha256": "120d281db7a0cec4658c5c4da9295a999bf833b16c96a48ab65caa17fcda95a8"
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/child.claim",
+      "bytes": 289,
+      "sha256": "52581d61d9696e26c2411b1f28b0909fc1d3e1476da3c347e4d6e154ecf297fe"
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/dispatch.json",
+      "bytes": 166,
+      "sha256": "1413b831ac39824a5f772ee9c86ac64878cbd6e26a20a34d6a1c24a237e18860"
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/units.ndjson",
+      "bytes": 495577,
+      "sha256": "b7dd8f08b0286ad6b0826b3bb7d8097ad232de282699baf5e25030f994b34dc1"
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/requests.ndjson",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/stdout.txt",
+      "bytes": 459,
+      "sha256": "a0cceaf641b738e69a99eedec22b7f03fdc8f2dd05ee7910d214555bbd70bd74"
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "limitations": [
+    "A subset passed but the complete correctness gate failed. No performance/strength result follows.",
+    "The edge mismatch does not prove an AI regression or an engine bug; independent static diagnosis is separate.",
+    "Source manifests, fixtures, expected values, runner and original static reviews remain frozen.",
+    "No retry, pilot, continued remaining cases, training, product change, push or deployment.",
+    "Raw journals, generated modules and full runtime summary remain local; this transcription is not an independent process logger."
+  ]
+}

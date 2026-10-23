@@ -2,6 +2,15 @@
 
 这是可更新的工作索引，不是冻结实验协议或通过收据。更新于 2026-10-24。
 
+## 最新唯一运行：early-comparison suite FAIL_CLOSED，禁止重跑
+
+- `hard-early-comparison-v1-r1`已唯一执行并关闭FAIL_CLOSED/NOT_RETRY。14规则、46发布、18数值及size6防守D分支共79/90单元完成；G分支在terminalG的PURPLE边集断言失败，实际多`1,1|4,1`。80条unit日志含1failure；32screen请求/16对、4战术factory、size8均0。不是NO_GAIN，收益门未评估，没有速度/棋力结论。见`hard-early-comparison-v1-suite-result.md`。
+- 只读源码定位为手工oracle漏列：P20切断B根连接后B30/21/31被清空，行动方PURPLE原有crawl连接P11到P41。不是候选发布逻辑或新增其他玩家recrawl造成的证据。G后续controls/history/hash/domains/areas/winner未验证；PASS同边疑点仅静态且未执行。旧fixture/expected/静审/manifest/runner全不改，不补跑、不换ID重测。
+- 执行前冻结`cf5d934c16a17ec059048c0bcf88ba5d3781f5f4`，10文件Git/working原字节一致；manifest b2f73c61、最终静审f2173eee，100来源/25生成模块前后相同。summary c67a56f4、outer d39a5787、write e7021254；raw树仍local。记录独审只证明收据一致，不把79部分完成变suitePASS。
+- 父76244/FILETIME134372634467295724，Node子88896/FILETIME134372634493991611 exit1 held/reaped@5381.6223ms；外层无timeout/kill/STOP/error。子写后3130.4916、父receipt写后5864.7123、命令返回closed5886.4767、工具7079.0699ms分开；关闭时刻是root工具转录，非独立logger。原650/45/48/49.5/50不变，5.886秒不是AI请求性能。
+- 权重fresh ACK；领土初次未ACK，澄清无需跨聊工具后在本聊天确认空闲、暂不计算/改源（无另锁机器）。两边已收到FAIL/窗口释放，不重复通知。旧server41680保留，本run无存活worker。新训练/长cost/续局/浏览器/产品/推送部署0。
+- 下一步只读保留失败诊断与记录审计；已经完成的诊断不反复做。该候选此次唯一验证资格耗尽，不能修预期后重测或继续未到阶段。后续只有真正不同且有依据的算法方案可做静态研究，不能借改名绕过关闭门；无新实质变化保持安静。
+
 ## 最新完整 suite：实现与协议已接齐，等待最终独审冻结和计算交接
 
 - 新 suite 接入14规则、46发布、18数值、5防守、7贪心单元及固定32请求；完整执行仍为一次、650ms与45/48/49.5/50s不变。没有调用transform/helper、生成游戏模块或运行用例。详见 `hard-early-comparison-v1-suite-preparation.md`。

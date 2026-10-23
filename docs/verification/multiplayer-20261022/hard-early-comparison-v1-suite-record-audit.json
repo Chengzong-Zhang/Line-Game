@@ -1,0 +1,410 @@
+{
+  "schema": "lifeline-hard-early-comparison-suite-record-audit-v1",
+  "status": "PASS_RECORD_AUDIT",
+  "suiteStatus": "FAIL_CLOSED",
+  "runId": "hard-early-comparison-v1-r1",
+  "auditedUtc": "2026-10-23T21:15:06.826531+00:00",
+  "reviewer": "multiplayer_data independent stored-record and byte audit",
+  "auditScope": "Standard-library JSON/NDJSON parsing and SHA256/byte comparison of existing records, 100 bound sources, the manifest itself and 25 generated files. Only this new audit file is written.",
+  "gameOrAIExecutionDuringAudit": false,
+  "helperTransformReplayOrOldCheckerInvokedDuringAudit": false,
+  "suiteRerunResumeOrRetryPerformed": false,
+  "bindings": [
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-suite-manifest.json",
+      "bytes": 32971,
+      "sha256": "b2f73c6118e15ea6987c23a5fb69fb1c90b8af03b32fc8297b3527eda936f41e"
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/summary.json",
+      "bytes": 97249,
+      "sha256": "c67a56f4e41e762f3070b12679cda788d7900e9f3182fe8d1ca78713967b7010"
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/units.ndjson",
+      "bytes": 495577,
+      "sha256": "b7dd8f08b0286ad6b0826b3bb7d8097ad232de282699baf5e25030f994b34dc1"
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/requests.ndjson",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/outer.json",
+      "bytes": 43147,
+      "sha256": "d39a5787ffafc884ce1247c5af11cc4625d3b3f6dd5f337161cd795f60db70b4"
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/outer-write-observation.json",
+      "bytes": 480,
+      "sha256": "e702125497f64970a9201af0af6b3ecb8b4e5144744f5c15875236534aed4535"
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/dispatch.json",
+      "bytes": 166,
+      "sha256": "1413b831ac39824a5f772ee9c86ac64878cbd6e26a20a34d6a1c24a237e18860"
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/parent.claim",
+      "bytes": 454,
+      "sha256": "120d281db7a0cec4658c5c4da9295a999bf833b16c96a48ab65caa17fcda95a8"
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/child.claim",
+      "bytes": 289,
+      "sha256": "52581d61d9696e26c2411b1f28b0909fc1d3e1476da3c347e4d6e154ecf297fe"
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/stdout.txt",
+      "bytes": 459,
+      "sha256": "a0cceaf641b738e69a99eedec22b7f03fdc8f2dd05ee7910d214555bbd70bd74"
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-suite-protocol.md",
+      "bytes": 20120,
+      "sha256": "ffa1e25520ba954f9ede9ef0204e470832dfecb432f7875a99290c9e4185b427"
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-suite-static-review.json",
+      "bytes": 7963,
+      "sha256": "f2173eee47a9b24800d12025c2141c7bb6db9f9eb97fc79f4c04492a86dc866e"
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-suite-preparation-static-review.json",
+      "bytes": 12775,
+      "sha256": "cfbe726dec6c9318984a789561737fa6ff596d3de165f78e0a80769c39cb7ac9"
+    }
+  ],
+  "sourceAudit": {
+    "manifestSourceCount": 100,
+    "childBeforeSourceCount": 100,
+    "childAfterSourceCount": 100,
+    "outerBeforeTotalEntries": 101,
+    "outerAfterTotalEntries": 101,
+    "outerExtraEntry": "The fixed absolute manifest path, separately checked against its 32971B final identity.",
+    "currentSourcesChecked": 100,
+    "allPathSetsUniqueAndEqualToExpected": true,
+    "allCurrentSourceBytesAndHashesMatchManifest": true,
+    "allChildBeforeAndAfterSourceHashesMatchManifest": true,
+    "allOuterBeforeAndAfterSourceBytesAndHashesMatchManifest": true,
+    "mismatches": [],
+    "currentInventorySha256": "ff3f3fac1b48cf2d7fb995421e0e44456024a46ed17032df7e7855a9731b18c1",
+    "inventoryEncoding": "Manifest source order; compact JSON UTF-8, ensure_ascii=false; each object keys path,bytes,sha256."
+  },
+  "generatedAudit": {
+    "recordedCount": 25,
+    "currentFileCount": 25,
+    "allPathSetsUniqueAndEqual": true,
+    "allCurrentBytesAndHashesMatchRecordedGenerationInventory": true,
+    "recordedPostRunGeneratedUnchanged": true,
+    "historicalAfterEvidence": "summary.generatedUnchanged=true records the original runner post-check. There is no separate per-file historical after table. This independent audit rehashes surviving current bytes against all 25 recorded generation identities without source transformation.",
+    "nativeClosureFiles": 22,
+    "nativeSingleRootAdapterFiles": 1,
+    "syntheticAdapterFiles": 2,
+    "sharedModulesComparedByteForByte": [
+      "MultiplayerHardFallback",
+      "MultiplayerHardValue",
+      "MultiplayerSearch",
+      "MultiplayerNativeGeometry",
+      "GameEngine",
+      "AIEngine",
+      "ThreePlayerSearchAI",
+      "ThreePlayerAI",
+      "AIStateProtocol"
+    ],
+    "bindings": [
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/baseline/MultiplayerHardRuntime.mjs",
+        "bytes": 4506,
+        "sha256": "e1606539831299c8c4e98dfaf1822a4788d3153b3d7283670faf2e52b981fa2a",
+        "kind": "same-side-native-closure",
+        "side": "baseline"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/candidate/MultiplayerHardRuntime.mjs",
+        "bytes": 5472,
+        "sha256": "e3c62fd3a10ceb299b1cf3cd6883e3b0ec20188a4bb2bc13ed04081c0a4edc4f",
+        "kind": "same-side-native-closure",
+        "side": "candidate"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/baseline/MultiplayerHardRollout.mjs",
+        "bytes": 22523,
+        "sha256": "2c9c042f45e7d6825757a922512662b697fe07a056f9b3c0a36bec3c73aa7c76",
+        "kind": "same-side-native-closure",
+        "side": "baseline"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/candidate/MultiplayerHardRollout.mjs",
+        "bytes": 25350,
+        "sha256": "cb04cc056a5970732e5fc734f357a98afd4beee143e8207031c5841664286cf6",
+        "kind": "same-side-native-closure",
+        "side": "candidate"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/baseline/MultiplayerHardFallback.mjs",
+        "bytes": 9259,
+        "sha256": "9ee20e777e5dc294883df1a27848ce3adc25b9bb724164c5aa34469c5743e135",
+        "kind": "same-side-native-closure",
+        "side": "baseline"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/candidate/MultiplayerHardFallback.mjs",
+        "bytes": 9259,
+        "sha256": "9ee20e777e5dc294883df1a27848ce3adc25b9bb724164c5aa34469c5743e135",
+        "kind": "same-side-native-closure",
+        "side": "candidate"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/baseline/MultiplayerHardValue.mjs",
+        "bytes": 1976,
+        "sha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+        "kind": "same-side-native-closure",
+        "side": "baseline"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/candidate/MultiplayerHardValue.mjs",
+        "bytes": 1976,
+        "sha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+        "kind": "same-side-native-closure",
+        "side": "candidate"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/baseline/MultiplayerSearch.mjs",
+        "bytes": 20096,
+        "sha256": "2ea20dc4caf2527053eb3cb59698ca3ccbe0f89530cdaa36b9ab5bdbe91a663b",
+        "kind": "same-side-native-closure",
+        "side": "baseline"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/candidate/MultiplayerSearch.mjs",
+        "bytes": 20096,
+        "sha256": "2ea20dc4caf2527053eb3cb59698ca3ccbe0f89530cdaa36b9ab5bdbe91a663b",
+        "kind": "same-side-native-closure",
+        "side": "candidate"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/baseline/MultiplayerNativeGeometry.mjs",
+        "bytes": 3464,
+        "sha256": "921bc36de2801ca75498a5e90c9abda4645b8282ceb281db854dbdd7659c779d",
+        "kind": "same-side-native-closure",
+        "side": "baseline"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/candidate/MultiplayerNativeGeometry.mjs",
+        "bytes": 3464,
+        "sha256": "921bc36de2801ca75498a5e90c9abda4645b8282ceb281db854dbdd7659c779d",
+        "kind": "same-side-native-closure",
+        "side": "candidate"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/baseline/GameEngine.mjs",
+        "bytes": 107430,
+        "sha256": "3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca",
+        "kind": "same-side-native-closure",
+        "side": "baseline"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/candidate/GameEngine.mjs",
+        "bytes": 107430,
+        "sha256": "3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca",
+        "kind": "same-side-native-closure",
+        "side": "candidate"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/baseline/AIEngine.mjs",
+        "bytes": 21905,
+        "sha256": "e949f6c5c10af61d8227e816ab7b82b834c3a814e04e967f439768c076c4c23c",
+        "kind": "same-side-native-closure",
+        "side": "baseline"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/candidate/AIEngine.mjs",
+        "bytes": 21905,
+        "sha256": "e949f6c5c10af61d8227e816ab7b82b834c3a814e04e967f439768c076c4c23c",
+        "kind": "same-side-native-closure",
+        "side": "candidate"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/baseline/ThreePlayerSearchAI.mjs",
+        "bytes": 6663,
+        "sha256": "33bf472097597ad68ec76f44f2c9fbfe71eb6998378b99f0665855ef0e90d8ad",
+        "kind": "same-side-native-closure",
+        "side": "baseline"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/candidate/ThreePlayerSearchAI.mjs",
+        "bytes": 6663,
+        "sha256": "33bf472097597ad68ec76f44f2c9fbfe71eb6998378b99f0665855ef0e90d8ad",
+        "kind": "same-side-native-closure",
+        "side": "candidate"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/baseline/ThreePlayerAI.mjs",
+        "bytes": 6763,
+        "sha256": "ec691fd6eb036ef3ee01ad6a68bae7fb9df353161d2546d89d47042f4517bac0",
+        "kind": "same-side-native-closure",
+        "side": "baseline"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/candidate/ThreePlayerAI.mjs",
+        "bytes": 6763,
+        "sha256": "ec691fd6eb036ef3ee01ad6a68bae7fb9df353161d2546d89d47042f4517bac0",
+        "kind": "same-side-native-closure",
+        "side": "candidate"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/baseline/AIStateProtocol.mjs",
+        "bytes": 2692,
+        "sha256": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+        "kind": "same-side-native-closure",
+        "side": "baseline"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/candidate/AIStateProtocol.mjs",
+        "bytes": 2692,
+        "sha256": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+        "kind": "same-side-native-closure",
+        "side": "candidate"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/candidate/MultiplayerHardRolloutNative.mjs",
+        "bytes": 26105,
+        "sha256": "d796dbbcc7f1235d031b7f5f35b70e16f2c0b3d823e4576097a6c093ad192f4c",
+        "kind": "native-single-root-adapter",
+        "side": "candidate"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/synthetic/publication.mjs",
+        "bytes": 26227,
+        "sha256": "d1ebb09854a73040fbe8c36a6d198dae384742cef6ddd138c615888ab82f16df",
+        "kind": "controlled-synthetic-adapter",
+        "side": "synthetic"
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1/modules/synthetic/numeric.mjs",
+        "bytes": 26453,
+        "sha256": "351f29300227f3f81e91429d89037c3bd0b0b939e67c6a6ad0cb54809fec5b7c",
+        "kind": "controlled-synthetic-adapter",
+        "side": "synthetic"
+      }
+    ]
+  },
+  "journalAudit": {
+    "unitsBytes": 495577,
+    "rawRecordCount": 80,
+    "completedCorrectnessRecords": 79,
+    "failureRecords": 1,
+    "requiredCorrectnessRecords": 90,
+    "counts": {
+      "rules": 14,
+      "publication": 46,
+      "numeric": 18,
+      "forcedCut": 1
+    },
+    "contiguousUnitIndices": {
+      "first": 0,
+      "last": 78
+    },
+    "allRawRecordBytesAndHashesMatch": true,
+    "allCompactUnitsMatchRawReferences": true,
+    "trailingNewlinePresent": true,
+    "incompleteTrailingWritePresent": false,
+    "allJournalBytesAccountedFor": true,
+    "lastSuccessfulUnit": {
+      "unitIndex": 78,
+      "phase": "forcedCut",
+      "id": "D"
+    },
+    "failureRecord": {
+      "line": 80,
+      "phase": "failure",
+      "bytesWithoutNewline": 1298,
+      "sha256": "e19dc7baad6ef0d04fbdec7845182269b8d9f4290f12f3da7fe36de8ecc53a13"
+    },
+    "requestsBytes": 0,
+    "screenRequests": 0,
+    "screenPairs": 0,
+    "requiredScreenRequests": 32,
+    "requiredScreenPairs": 16,
+    "analysisPresent": false,
+    "greedyCustomStarted": false,
+    "screenStarted": false,
+    "completePhaseReceipts": {
+      "rules": {
+        "status": "PASS_NATIVE_RULE_UNITS",
+        "units": 14
+      },
+      "publication": {
+        "status": "PASS_PUBLICATION_UNITS",
+        "units": 46
+      },
+      "numeric": {
+        "status": "PASS_NUMERIC_UNITS",
+        "units": 18
+      }
+    },
+    "recordedNativeSingleRootReceipts": 13,
+    "publicationMockUnits": 46,
+    "numericMockUnits": 18,
+    "completedActualDefaultFactoryRequests": 0
+  },
+  "failure": {
+    "stage": "forcedCut",
+    "name": "AssertionError",
+    "recordedState": "terminalG",
+    "recordedPlayer": "PURPLE",
+    "recordedExtraActualEdge": "1,1|4,1",
+    "message": "terminalG: PURPLE edges\n+ actual - expected\n\n  [\n    '0,2|1,1',\n    '0,2|2,0',\n    '0,2|2,2',\n    '0,2|3,2',\n    '1,1|1,3',\n    '1,1|2,0',\n+   '1,1|4,1',\n    '1,3|2,2',\n    '2,0|2,2',\n    '2,0|4,0',\n    '2,2|3,2',\n    '2,2|4,0',\n",
+    "stack": "AssertionError [ERR_ASSERTION]: terminalG: PURPLE edges\n+ actual - expected\n\n  [\n    '0,2|1,1',\n    '0,2|2,0',\n    '0,2|2,2',\n    '0,2|3,2',\n    '1,1|1,3',\n    '1,1|2,0',\n+   '1,1|4,1',\n    '1,3|2,2',\n    '2,0|2,2',\n    '2,0|4,0',\n    '2,2|3,2',\n    '2,2|4,0',\n\n    at physicalAndControls (file:///C:/coding/py/line%20game/web/tools/experiments/hard-early-comparison-v1-forced-cut-checker.mjs:156:40)\n    at checkState (file:///C:/coding/py/line%20game/web/tools/experiments/hard-early-comparison-v1-forced-cut-checker.mjs:167:3)\n    at checkAction (file:///C:/coding/py/line%20game/web/tools/experiments/hard-early-comparison-v1-forced-cut-checker.mjs:203:19)\n    at Module.checkHardEarlyForcedCut (file:///C:/coding/py/line%20game/web/tools/experiments/hard-early-comparison-v1-forced-cut-checker.mjs:352:7)\n    at async file:///C:/coding/py/line%20game/web/tools/experiments/hard-early-comparison-v1-suite.mjs:390:30",
+    "interpretation": "The saved assertion reports an actual-versus-expected physical-edge mismatch. This audit does not recompute the board or decide whether fixture, expectation, checker or native engine is wrong."
+  },
+  "processClosure": {
+    "parentPowerShellPid": 76244,
+    "parentPowerShellCreationFileTimeUtc": "134372634467295724",
+    "heldNodeChildPid": 88896,
+    "heldNodeChildCreationFileTimeUtc": "134372634493991611",
+    "heldProcessHandle": true,
+    "reaped": true,
+    "exitCode": 1,
+    "timedOut": false,
+    "stopOrPauseObserved": false,
+    "killRequested": false,
+    "killError": null,
+    "cleanupError": null,
+    "outerError": null,
+    "conflicts": [],
+    "stderrBytes": 0,
+    "dispatchedMs": 2136.6489,
+    "exitObservedMs": 5381.6223,
+    "outerPreparedMs": 5857.2108,
+    "outerReceiptWriteObservedMs": 5864.7123,
+    "childSummaryPreparedMs": 3124.3084,
+    "childAfterReportMs": 3130.4916,
+    "childAfterReportBoundaryPassed": true,
+    "allStoredTimeBoundariesSatisfied": true,
+    "closedMsFromParentReturnNotAudited": true,
+    "observationLimit": "The write observation uses the same parent stopwatch, not an independent logger. No closedMs field exists in these stored receipts; this audit does not substitute an unstored parent-return value or independently prove a later full-parent-close timestamp."
+  },
+  "conclusions": {
+    "recordIntegrityAuditPassed": true,
+    "completeSuitePassed": false,
+    "finiteWorkBenefitEvaluated": false,
+    "finiteWorkBenefitPassed": false,
+    "noGainClassified": false,
+    "strengthVerified": false,
+    "universalSubsecondResponseVerified": false,
+    "browserOrDeviceLatencyVerified": false,
+    "productionAdmitted": false,
+    "trainingAdmitted": false,
+    "runClosedNonResumable": true,
+    "retryPolicy": "NOT_RETRY",
+    "qualification": "PASS_RECORD_AUDIT confirms consistency of the failed run's records and retained files. It does not change FAIL_CLOSED or establish complete correctness, speed, strength, adoption or training readiness."
+  }
+}
