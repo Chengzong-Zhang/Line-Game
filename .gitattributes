@@ -50,3 +50,4 @@ web/web前端/tests/fixtures/MultiplayerHardRollout.before-immediate-win-v1.txt 
 
 # Preserve the short hash diagnostic's original PowerShell receipt bytes.
 docs/verification/multiplayer-20261022/multiplayer-hash-v3-v1-r1-outer.json -text
+docs/verification/multiplayer-20261022/opponent-edge-json-v1-r1-outer.json -text

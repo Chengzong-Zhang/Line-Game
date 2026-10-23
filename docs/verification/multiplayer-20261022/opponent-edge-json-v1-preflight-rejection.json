@@ -1,0 +1,29 @@
+{
+  "schema": "lifeline-pre-dispatch-source-rejection-v1",
+  "status": "REJECTED_BEFORE_DISPATCH",
+  "oldWrapper": "web/tools/experiments/run-opponent-edge-json-v1.ps1",
+  "oldWrapperSha256": "4c51fe9e43752e374d0e19925dbdf158c659eae9517ad24adfba2a815a3b5bc8",
+  "expectedCheckerSha256": "39df78fde34f88f2f7569f9132488c2bd817a9d7e86364727ef651b79c789376",
+  "observedCheckerSha256": "30fe6166073e95b6ee14debae5c9ae7fe11d399182419fac797f16e9f53b0045",
+  "toolObservation": { "execChunk": "146f94", "exitCode": 1, "wallTimeSeconds": 1.0480199, "message": "Reviewed script changed", "line": 12 },
+  "runDirectoryExistedAfter": false,
+  "controlledNodeStarts": 0,
+  "generatedModules": 0,
+  "correctnessUnits": 0,
+  "pairs": 0,
+  "cause": "Checker received additional static correctness assertions after the prior review hash was captured. The wrapper rejected the changed bytes before creating its run marker or child.",
+  "exactDifference": [
+    "Two assertions require all guards after content/order invalidation to remain original, and exactly one cache build.",
+    "Require exactly 29 correctness units before timing.",
+    "Add expectedCorrectnessUnits:29 to report."
+  ],
+  "priorCheckerReconstruction": { "path": "local_artifacts/multiplayer-20261023/opponent-edge-json-v1-preflight-rejected/checker-reviewed-39df78.txt", "bytes": 25233, "sha256": "39df78fde34f88f2f7569f9132488c2bd817a9d7e86364727ef651b79c789376", "method": "Remove only the three recorded assertion/report additions from the current bytes; exact hash matches the prior review. This is a verified reconstruction, not a file captured before the rejection." },
+  "constantFormattingWasNotTheDifferenceBetweenTheseHashes": true,
+  "oldWrapperPreserved": true,
+  "newWrapper": "web/tools/experiments/run-opponent-edge-json-v1-bound.ps1",
+  "newWrapperSha256": "37eff5c7b108724ebd4b1d2174ee868c72ff13047d3c7c1c12aa38ead5a67d17",
+  "newWrapperChange": "Only bind the independently reviewed final checker hash; original 20/23/25-second bounds, experiment identity and gate are unchanged.",
+  "finalCheckerIndependentlyReviewedBeforeDispatch": true,
+  "candidatePreviouslyExecuted": false,
+  "strengthOrPerformanceResult": false
+}
