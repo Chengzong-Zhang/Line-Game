@@ -28,3 +28,7 @@ research/iclr2027/results/formal/d14_d16/aggregate_v1/training_curve.csv -text
 web/web前端/assets/research-ai/manifest.json -text
 web/web前端/assets/research-ai/transfer-v1/manifest.json -text
 web/web前端/assets/research-ai/model-free-manifest.json -text
+
+# Bounded native-commit diagnostic: preserve the frozen PowerShell receipts.
+docs/verification/multiplayer-20261022/native-commit-probe-v3-v1-r1-outer.json -text
+docs/verification/multiplayer-20261022/native-commit-probe-v3-v1-r1-run-outer.json -text
