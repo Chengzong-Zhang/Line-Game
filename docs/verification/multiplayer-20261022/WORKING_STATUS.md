@@ -2,6 +2,15 @@
 
 这是可更新的工作索引，不是冻结实验协议或通过收据。更新于 2026-10-23。
 
+## 最新接续：Hard 立即独赢选择修复，32 短回归与 v7 本地包通过
+
+- 收敛工具投入，未开 V4e/cost/训练/对局。只保护已经完成的 V3 根动作自然独赢，不增加探测或原生评分、不改预算/深度/候选。
+- 唯一 `hard-immediate-win-v1-r1` 32/32 PASS；8 个 threshold1 受控局面由旧 placement 改为获胜 PASS，8 个默认 .02 局面新旧本来都 PASS。没有默认自然输棋或胜率提升证明。
+- 16 完整获胜对照工作计数相同，非触发负例输出一致；anytime 第二前缀中断因 incumbent 改变多一个缓存终局叶，不能声称全部执行轨迹不变。故障注入边界和原生计分分别报告。
+- 子进程 exit0/回收，outer2534.4103ms；v7 构建及 Node 包检查合计9200.045ms/exit0/无timeout。以上是工具时间，非 AI 速度数据。
+- 当前本地包 `hard-application-build-v7-terminal-win`：238859B、`b9a05c8d0e1a4dd85a5e72141f20ec2d71e3f2e84beee074052d3928243da8c1`，tag `20261023-hardbundle6-terminal-win`。40配置/18非零请求通过；本轮未做真实浏览器测试，旧r4仅属于v6。终极仍拒绝。
+- 结果及紧凑独审：`hard-immediate-win-v1-result.md`、`hard-immediate-win-v1-audit.json`、`hard-immediate-win-v1-integration-audit.json`。原全量result/journal/partial与日志保留本地，不提交。OnlineApp共享改动不混入，单行patch归档。大盘首次完整比较问题未解决。
+
 
 ## 最新接续：V4d 配置修复进入 Main，独立模块观察未通过，已关闭
 

@@ -1,0 +1,186 @@
+{
+  "schema": "lifeline-hard-immediate-win-evidence-audit-v1",
+  "status": "PASS_READ_ONLY_EVIDENCE_AUDIT",
+  "date": "2026-10-23",
+  "method": "Read the existing result, case journal, outer receipt and verifier source; compare parsed case rows and SHA-256 file identities. No AI, test, compilation, game or scoring rerun.",
+  "artifacts": {
+    "source": {
+      "path": "web/web前端/MultiplayerHardRollout.js",
+      "bytes": 21532,
+      "sha256": "436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a"
+    },
+    "test": {
+      "path": "web/web前端/tests/verify-multiplayer-hard-immediate-win-v1.mjs",
+      "bytes": 25843,
+      "sha256": "4a4f0eabb0a8bba2d1a6cba03f906a3388107420a126fda6d741a6cb7cdde6d1"
+    },
+    "baselineFixture": {
+      "path": "web/web前端/tests/fixtures/MultiplayerHardRollout.before-immediate-win-v1.txt",
+      "bytes": 20544,
+      "sha256": "3cdeeb39220041125038fcfe7c279740d14f84e1b563dd42416d3df121692c31"
+    },
+    "baselineOriginalByteBackup": {
+      "path": "local_artifacts/multiplayer-20261023/hard-immediate-win-v1/MultiplayerHardRollout.baseline.js",
+      "bytes": 20544,
+      "sha256": "3cdeeb39220041125038fcfe7c279740d14f84e1b563dd42416d3df121692c31"
+    },
+    "rawResult": {
+      "path": "docs/verification/multiplayer-20261022/hard-immediate-win-v1-r1.json",
+      "bytes": 227684,
+      "sha256": "0e7d61b68738641d31eb4d693e59ba7af0f0f63e9f6d343a257516f17511c26e",
+      "retention": "Local raw evidence; preserve this original path and do not commit the full artifact."
+    },
+    "rawJournal": {
+      "path": "docs/verification/multiplayer-20261022/hard-immediate-win-v1-r1.json.cases.ndjson",
+      "bytes": 104556,
+      "sha256": "8b8f25221d6897b1e27b74dd4b3fe381e2fafe7033d361d0bd3af07b2e6f238e",
+      "retention": "Local raw evidence; preserve this original path and do not commit the full artifact."
+    },
+    "outerReceipt": {
+      "path": "docs/verification/multiplayer-20261022/hard-immediate-win-v1-r1-outer.json",
+      "bytes": 937,
+      "sha256": "3f45873b8fcca5baaa6325ffa061bef675b801c40bec797e8960ae496a301b90"
+    }
+  },
+  "resultAndJournal": {
+    "recordedStatus": "PASS_BOUNDED_REGRESSION",
+    "expectedCases": 32,
+    "completedCases": 32,
+    "passedCases": 32,
+    "failedCases": 0,
+    "journalRows": 32,
+    "uniqueJournalCaseIds": 32,
+    "journalRowsSemanticallyEqualToResultCasesInOrder": 32,
+    "failure": null,
+    "reportedWallMs": 2069,
+    "groups": {
+      "nativeV3ImmediateWin": 16,
+      "nativeV2TieOrNonterminal": 4,
+      "nativeV3TieOrLoss": 4,
+      "instrumentedFutureTerminal": 2,
+      "instrumentedDeadlineOrException": 4,
+      "controlledSecondResponseInterruption": 2
+    }
+  },
+  "selection": {
+    "nativeV3Coverage": {
+      "playerCounts": [3, 4, 5, 6],
+      "gridSize": 5,
+      "publicationModes": [false, true],
+      "responsePolicies": 2,
+      "ordinaryRolloutPlies": [0]
+    },
+    "controlledThresholdOne": {
+      "cases": 8,
+      "baselinePlacementToCandidateProvenPass": 8,
+      "candidateUniqueWinnerScore": 1,
+      "baselineSelectedPointsByPlayerCount": {
+        "3": [0, 2],
+        "4": [2, 2],
+        "5": [2, 2],
+        "6": [2, 2]
+      },
+      "interpretation": "A legal test-only threshold of 1 exposes the sticky-incumbent defect in genuine native V3 root-terminal states. This is not a reproduced default-threshold losing game."
+    },
+    "defaultThresholdPointZeroTwo": {
+      "cases": 8,
+      "baselineAlreadySelectedPass": 8,
+      "candidateSelectedPass": 8,
+      "actualSelectedActionChanged": 0,
+      "candidateProofPresent": 8
+    },
+    "negativeAndFutureCases": {
+      "nativeNegativeCases": 8,
+      "instrumentedFutureTerminalCases": 2,
+      "recordedFullOutputAndWorkParity": 10,
+      "proofIncorrectlyPublished": 0,
+      "evidenceBasis": "The passed verifier asserts baseline/candidate output and non-clock statistics equality; these rows retain candidate outputs and the assertion result, rather than duplicate all baseline outputs."
+    }
+  },
+  "workAndIsolation": {
+    "nativeWinCompleteComparisonsWithIndependentlyComparedWorkCounts": 16,
+    "nativeWinCompleteWorkCountMatches": 16,
+    "comparedWorkFields": [
+      "policyCandidates", "simulatedActions", "terminalLeaves", "heuristicLeaves",
+      "evaluatedLeaves", "canonicalScoreCalls", "canonicalCacheHits",
+      "legalRoots", "completedRootComparisons"
+    ],
+    "nativeWinCanonicalScoringCallsPerBaselineOrCandidate": 1,
+    "nativeWinCanonicalCacheHitsPerBaselineOrCandidate": 1,
+    "reportedSourceStateAndCachePreservationCases": 32,
+    "isolationEvidenceBasis": "The verifier asserts full saveState/serialized-state equality, source own-property descriptors and reference/content preservation, and coordinate-index identity. This audit reads those passing assertions; it does not replay the states.",
+    "allCasesIdenticalWorkClaim": false,
+    "secondResponseInterruption": {
+      "cases": 2,
+      "nodeBudget": 6,
+      "completedPhasesPerCase": 1,
+      "publishedVisitsPerMove": 1,
+      "completeFirstPrefixProofPreserved": 2,
+      "incompleteSecondPrefixPublished": 0,
+      "completeSweepModeWorkCountsEqual": true,
+      "completedComparisonsMode": {
+        "baselineTerminalLeaves": 1,
+        "candidateTerminalLeaves": 2,
+        "baselineEvaluatedLeaves": 3,
+        "candidateEvaluatedLeaves": 4,
+        "baselineCanonicalCacheHits": 0,
+        "candidateCanonicalCacheHits": 1,
+        "baselineCanonicalScoreCalls": 1,
+        "candidateCanonicalScoreCalls": 1,
+        "baselineSimulatedActions": 4,
+        "candidateSimulatedActions": 4,
+        "explanation": "The corrected first-prefix incumbent changes which root is first in the next prefix. Its terminal leaf uses the existing canonical cache, then the unchanged deadline check prevents publication. No extra native scoring call occurs; claiming identical counts for every interrupted case would be false."
+      }
+    },
+    "faultCases": {
+      "cases": 4,
+      "noPartialProofPublished": 4,
+      "indexAndPrototypeRestored": 4,
+      "cleanSubsequentImmediateWin": 4,
+      "identityCheckedExceptionPropagated": 2,
+      "deadlineCases": 2,
+      "deadlineScope": "An _updateTerritories entry replacement expires the fake clock and makes 64 artificial index probes. It exercises the existing canonical deadline wrapper and cleanup before nativeUpdate executes; it is not interruption inside native scoring work."
+    }
+  },
+  "sourceBinding": {
+    "beforeAfterHashMapsEqual": true,
+    "entries": 9,
+    "currentFileHashesMatchingRecordedBeforeAndAfter": 9,
+    "baselineFixtureMatchesOriginalByteBackup": true,
+    "baselineImportReview": "The data-URL baseline resolves relative imports against the live MultiplayerHardRollout.js URL, preserving import query strings and sharing the live dependency module identities.",
+    "hashes": {
+      "AIEngine.js": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+      "AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+      "baseline-fixture": "3cdeeb39220041125038fcfe7c279740d14f84e1b563dd42416d3df121692c31",
+      "GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+      "MultiplayerHardRollout.js": "436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a",
+      "MultiplayerHardValue.js": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+      "MultiplayerNativeGeometry.js": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+      "MultiplayerSearch.js": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+      "tests/verify-multiplayer-hard-immediate-win-v1.mjs": "4a4f0eabb0a8bba2d1a6cba03f906a3388107420a126fda6d741a6cb7cdde6d1"
+    }
+  },
+  "outerRecordedExit": {
+    "status": "PASS_SHORT_REGRESSION_EXIT",
+    "pid": 40624,
+    "creationFileTimeUtc": "134372364536678315",
+    "exitCode": 0,
+    "exitObservedMs": 2470.2665,
+    "totalMs": 2534.4103,
+    "executionBoundaryMs": 55000,
+    "maximumTotalWallMs": 60000,
+    "timedOut": false,
+    "stopRequested": false,
+    "reaped": true,
+    "sourceAndTestIdentitiesMatchResult": true,
+    "scope": "Existing outer receipt evidence; this audit did not start or inspect a live process."
+  },
+  "limits": [
+    "One completed bounded correctness run, not training or a playing-strength evaluation.",
+    "All ordinary decision fixtures are size 5 with zero continuation and a 10000 ms test budget; they do not verify the product 650 ms / 12,24-ply path or an end-to-end latency bound.",
+    "At the default improvement threshold, all eight native winning fixtures already selected PASS before the fix. No default-parameter win-rate improvement was measured.",
+    "Future-terminal scheduling, the deadline/exception boundary replacements, and controlled prefix budgets are instrumented correctness cases, not naturally played tournament evidence.",
+    "The audit verifies recorded evidence consistency and identities, not an independent rerun of native scoring or original assertions.",
+    "No browser, emitted bundle, deployment, universal one-second bound, no-strength-loss guarantee, trained V3 strength or four-tier ordering is established by this audit."
+  ]
+}

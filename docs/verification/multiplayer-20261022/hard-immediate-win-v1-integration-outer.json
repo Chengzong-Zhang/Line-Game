@@ -1,0 +1,45 @@
+{
+  "schema": "lifeline-hard-immediate-win-integration-v1",
+  "status": "PASS_LOCAL_INTEGRATION",
+  "totalMs": 9200.045,
+  "maximumTotalWallMs": 60000,
+  "stages": [
+    {
+      "name": "v7-build",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "web/tools/build-multiplayer-hard-worker-v1.mjs",
+        "local_artifacts/multiplayer-20261023/startup-bundle-build-tools",
+        "local_artifacts/multiplayer-20261023/hard-application-build-v7-terminal-win",
+        "bf008c72281a9689c3e30b89920338e13686c558103d78e106cb25d46d71b315"
+      ],
+      "pid": 53164,
+      "createdFileTimeUtc": 134372366273116175,
+      "maxWallMs": 10000,
+      "timedOut": false,
+      "exitCode": 0,
+      "reaped": true,
+      "elapsedMs": 2946.6126
+    },
+    {
+      "name": "v7-node-compatibility",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "web/web前端/tests/verify-multiplayer-hard-rules-bundle-v1.mjs",
+        "local_artifacts/multiplayer-20261023/hard-application-build-v7-terminal-win",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-immediate-win-v1\\v7-bundle-contract.json"
+      ],
+      "pid": 38516,
+      "createdFileTimeUtc": 134372366302985989,
+      "maxWallMs": 35000,
+      "timedOut": false,
+      "exitCode": 0,
+      "reaped": true,
+      "elapsedMs": 6108.4179
+    }
+  ],
+  "failure": null,
+  "timingClaim": false,
+  "browserRun": false,
+  "trainingRun": false
+}

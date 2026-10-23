@@ -40,3 +40,10 @@ docs/verification/multiplayer-20261022/v3-real-core-short-recovery-v1-r1-prepare
 
 # V3 shared-build gate: retain the original transcribed tool receipt bytes.
 docs/verification/multiplayer-20261022/v3-cost-job-deadline-v3-r1-execution-observation.json -text
+
+# Hard terminal-win regression and emitted bundle bind exact source bytes.
+web/web前端/MultiplayerHardRollout.js -text
+web/web前端/LocalAIWorkerFactory.js -text
+web/web前端/MultiplayerHardAIWorker.bundle.mjs -text
+web/web前端/MultiplayerHardAIWorker.bundle.manifest.json -text
+web/web前端/tests/fixtures/MultiplayerHardRollout.before-immediate-win-v1.txt -text

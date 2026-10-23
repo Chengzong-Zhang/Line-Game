@@ -1,0 +1,25 @@
+{
+  "schema": "lifeline-bounded-correctness-process-v1",
+  "run": "hard-immediate-win-v1-r1",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-hard-immediate-win-v1.mjs",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\hard-immediate-win-v1-r1.json"
+  ],
+  "maximumTotalWallMs": 60000,
+  "executionBoundaryMs": 55000,
+  "startedUtc": "2026-10-23T13:40:53.6499152Z",
+  "testSha256": "4a4f0eabb0a8bba2d1a6cba03f906a3388107420a126fda6d741a6cb7cdde6d1",
+  "sourceSha256": "436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a",
+  "timedOut": false,
+  "stopRequested": false,
+  "pid": 40624,
+  "createdFileTimeUtc": 134372364536678315,
+  "exitCode": 0,
+  "exitObservedMs": 2470.2665,
+  "reaped": true,
+  "testUnchanged": true,
+  "sourceUnchanged": true,
+  "totalMs": 2534.4103,
+  "status": "PASS_SHORT_REGRESSION_EXIT"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "lifeline-application-hard-worker-bundle-v1",
+  "publicModelId": "multiplayer-hard-v1",
+  "implementationId": "multiplayer-hard-heuristic-deadline-v2",
+  "bundleSha256": "b9a05c8d0e1a4dd85a5e72141f20ec2d71e3f2e84beee074052d3928243da8c1",
+  "bundleBytes": 238859,
+  "sourceMapSha256": "ef177b3da1baa6f1c368cd3b9bc8ce30586ead4dcb7bfe70076574ba6e0a7d43",
+  "compiler": "0.25.12",
+  "configSha256": "40ecf8f4877b83554b9d39a56f9b6772183174f61902b6624208b4042d9340c4",
+  "sourceHashes": {
+    "AIEngine.js": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+    "AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "AIWorker.js": "b6e8aea8a805fa01d793f545cccb62c6e4ccdb52982fa60702f0c5dc5e267f26",
+    "GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "HexPlayerAI.js": "aba9a85be49a897841340b8df3d0e5d8edb70abd551ed0f1fee66c93214b8269",
+    "MultiplayerAIWarmup.js": "c329a6b5193be79945d058ec4a359439d78df60cd6c46a14c347ee960a89adca",
+    "MultiplayerHardFallback.js": "0df510a7455f94c64d1d77db61b0acc31e14fefea661e83b2eb1c3e47e46a753",
+    "MultiplayerHardResources.js": "474c61781743a91b78a3edde8f03d7cd23d8dff635fbabd27197a0b4bf2502f5",
+    "MultiplayerHardRollout.js": "436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a",
+    "MultiplayerHardRuntime.js": "252452374945f9dcbb963a8201b83b163dbb8f8218542704aa20541c93f03c43",
+    "MultiplayerHardValue.js": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "MultiplayerHardWorkerEntry.js": "18bc32c996ed1933e6aad2889dfee6b0cef46d9c32eb6c1f83f411457dca7688",
+    "MultiplayerHardWorkerRuntime.js": "60281b21de9a6c85b9a271b0893b81ad60d5971ccb94585f7005424bba204302",
+    "MultiplayerNativeGeometry.js": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+    "MultiplayerSearch.js": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+    "ThreePlayerAI.js": "200c456a8e94198ce09dfa165af0f747960852ab7861a6e70ef8e01d77503a39",
+    "ThreePlayerModels.js": "a8550793e8be9e58831f79f22af718c933ea99e1f7420b18053fe4d3a66ac3ca",
+    "ThreePlayerRuntime.js": "9308d4cd4c0cbef3f656b36cf4af9df54961b74cd6166a53d3b59fdde85f49d8",
+    "ThreePlayerSearchAI.js": "fbef96e73a25ef7378fbc0f5e73cb1eb9f4773813bf366eec8e3caa8a974ec34",
+    "ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87"
+  },
+  "verified": false
+}
