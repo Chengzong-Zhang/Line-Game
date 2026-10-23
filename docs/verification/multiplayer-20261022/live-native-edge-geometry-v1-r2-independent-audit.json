@@ -1,0 +1,536 @@
+{
+  "schema": "lifeline-live-native-edge-geometry-independent-result-audit-v1",
+  "status": "PASS_INDEPENDENT_EVIDENCE_AUDIT_CANDIDATE_GATE_REJECTED",
+  "reviewer": "multiplayer_data",
+  "method": "Python standard-library JSON/hash/arithmetic audit of existing evidence only; no engine imports or new game/test/training execution.",
+  "artifacts": {
+    "outer1": {
+      "path": "docs/verification/multiplayer-20261022/live-native-edge-geometry-v1-r1-outer.json",
+      "sha256": "c9bfda6d2306ce653e5a49bb1a2e85c15ff180876e5581a0943df09c5bcbd364",
+      "bytes": 5004
+    },
+    "outer2": {
+      "path": "docs/verification/multiplayer-20261022/live-native-edge-geometry-v1-r2-outer.json",
+      "sha256": "5902bc40b800a49975c2436179101f6fa160173987df8349126a2222b799f20e",
+      "bytes": 9082
+    },
+    "correctness": {
+      "path": "docs/verification/multiplayer-20261022/live-native-edge-geometry-v1-r2-correctness.json",
+      "sha256": "2d7ec8132f16572605fa896b1b61ab2f02006467037020097c67ac62bf6798a1",
+      "bytes": 12130
+    },
+    "benefit": {
+      "path": "docs/verification/multiplayer-20261022/live-native-edge-geometry-v1-r2-benefit.json",
+      "sha256": "4346e9d81de4ba09bb9167d3719a17ed9dc401f2a7a02c32c8648135f9148481",
+      "bytes": 37564
+    }
+  },
+  "manifest": {
+    "path": "web/tools/experiments/live-native-edge-geometry-v1-screen.manifest.json",
+    "sha256": "e1204d92da2c14b2ff60af582b39ffbe4ff0a339f30070025ef078c70946eef1",
+    "bytes": 3617
+  },
+  "sourceBinding": {
+    "manifestEntries": 15,
+    "correctnessEntries": 24,
+    "benefitEntries": 29,
+    "beforeAfterAndCurrentHashesMatch": true,
+    "exactExpectedSourceSets": true
+  },
+  "journals": [
+    {
+      "path": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/correctness.jsonl",
+      "sha256": "0a42aa2260fe43e276bc7443d55846d896bd3c6917731a6dd838ac000984616f",
+      "bytes": 4506,
+      "completeLines": 31,
+      "caseRows": 27,
+      "pairRows": 0,
+      "progressRows": 4,
+      "reportedRowsExactlyEqual": true
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/benefit.jsonl",
+      "sha256": "18aa679d328044a02422cb59530f7f9f4c07806a7a3a6ee6d96af578ff6e694f",
+      "bytes": 20710,
+      "completeLines": 24,
+      "caseRows": 0,
+      "pairRows": 24,
+      "progressRows": 0,
+      "reportedRowsExactlyEqual": true
+    }
+  ],
+  "rawFixtureAndActionFiles": [
+    {
+      "path": "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p3-native-v3-complete-prefix-replay.json",
+      "sha256": "52ebd089b408ffd27c45353bbe9665c2d63d3a67dcb6beef293b54165c806bf4",
+      "bytes": 445817
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/policy-enumeration-current-v1-r1/p3-s15-t128-candidates.json",
+      "sha256": "588ad84a263ea80f473fe7551e2a9040c6334603759bb0a91eb4199a88465e75",
+      "bytes": 5390
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p4-native-v3-complete-prefix-replay.json",
+      "sha256": "8d5a69592cf261dbf1de04fde7b5c4bf32cad9019d3edd5fd4f104b6b0de86dc",
+      "bytes": 896924
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/policy-enumeration-current-v1-r1/p4-s15-t128-candidates.json",
+      "sha256": "c0c7b4d48e3be92a01cc9d5140423ec4fba20b44f552033c2c031e3698485b4d",
+      "bytes": 16870
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p5-native-v3-complete-prefix-replay.json",
+      "sha256": "4af0ce25e542611345a10cb2b4bcd2e978608c763c818af25fae0cbd08bce210",
+      "bytes": 894752
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/policy-enumeration-current-v1-r1/p5-s15-t128-candidates.json",
+      "sha256": "32fb11becd20a2024d2220b587a9c26e3579cfb14a248b149268c3f9a389a2cc",
+      "bytes": 57172
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p6-native-v3-complete-prefix-replay.json",
+      "sha256": "9b459bd7c0cecbbdd5089cd9e40c2a5264e2ce61fbd49bb6dad94cd207cf5b7f",
+      "bytes": 887874
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/policy-enumeration-current-v1-r1/p6-s15-t128-candidates.json",
+      "sha256": "17653cb489b8711b79e15707dd4f8f70f5aba7a7413ab84cd0ec44376edfb7cf",
+      "bytes": 47868
+    }
+  ],
+  "fixtures": [
+    {
+      "players": 3,
+      "stateSha256": "769bf2b657fd1b360c58ff2a6fcb754be7f447aa38da590339a996dc969f3df9",
+      "point": [
+        6,
+        5
+      ],
+      "originalStateJoin": true,
+      "preparedRoot": {
+        "path": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/prepared-roots/p3-native-v3-real-root.json",
+        "sha256": "bca9e8f0c83765544b4949790aef6437d1332df8f76a359f2c7a4dbc0c76ab3e",
+        "bytes": 262801
+      },
+      "realCacheRevision": 128
+    },
+    {
+      "players": 4,
+      "stateSha256": "831f61d0dd6e260dd40dd1c6d3e8cde1488783a63c306b2440e94dbed850fcba",
+      "point": [
+        16,
+        0
+      ],
+      "originalStateJoin": true,
+      "preparedRoot": {
+        "path": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/prepared-roots/p4-native-v3-real-root.json",
+        "sha256": "7c7314dd31f0f66bef4c6a0886cb8dfe65f4b55817324223e2f7b0468d4ec6ea",
+        "bytes": 568220
+      },
+      "realCacheRevision": 128
+    },
+    {
+      "players": 5,
+      "stateSha256": "39fd8bbc8e648b7122eb0129f56f074e245ef3e0da1d92c9fd2047a0d1b9885c",
+      "point": [
+        25,
+        14
+      ],
+      "originalStateJoin": true,
+      "preparedRoot": {
+        "path": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/prepared-roots/p5-native-v3-real-root.json",
+        "sha256": "596c00f2c3c4692be834c21942df3c6967a33a138dbd34f3108c5390e74ed294",
+        "bytes": 563391
+      },
+      "realCacheRevision": 128
+    },
+    {
+      "players": 6,
+      "stateSha256": "59e331cc9088d8943c47bd49350d887fd72af298993e982271446d789c2e3bd7",
+      "point": [
+        22,
+        8
+      ],
+      "originalStateJoin": true,
+      "preparedRoot": {
+        "path": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/prepared-roots/p6-native-v3-real-root.json",
+        "sha256": "96726553547500c20a4379e6450aaf8d125c285f18341dd0e0101be870dd0fc6",
+        "bytes": 567994
+      },
+      "realCacheRevision": 128
+    }
+  ],
+  "correctness": {
+    "passedGroupedCases": 27,
+    "uniqueCaseNames": 27,
+    "caseRowsMatchJournal": true,
+    "expectedCompletionMatches": true,
+    "internalElapsedBeforeReportWriteMs": 12705.4445,
+    "workerTerminated": true,
+    "workerTerminationExitCode": 0
+  },
+  "benefit": {
+    "completePairs": 24,
+    "allPairsMatchJournal": true,
+    "allPairArithmeticAndComponentSumsMatch": true,
+    "orderedBalancedScheduleMatches": true,
+    "completeStateEqualityAssertedByFrozenHarness": true,
+    "overall": {
+      "pairs": 24,
+      "medianRatio": 1.2077550008326852,
+      "medianSavedMs": 13.016449999999622
+    },
+    "cells": [
+      {
+        "players": 3,
+        "mode": "cold",
+        "pairs": 3,
+        "medianRatio": 0.8948302988298695,
+        "medianSavedMs": -2.0789000000000897,
+        "ratioGate": false,
+        "savingGate": false
+      },
+      {
+        "players": 3,
+        "mode": "warm",
+        "pairs": 3,
+        "medianRatio": 1.3500067337933526,
+        "medianSavedMs": 4.418100000000095,
+        "ratioGate": true,
+        "savingGate": true
+      },
+      {
+        "players": 4,
+        "mode": "cold",
+        "pairs": 3,
+        "medianRatio": 1.0804559588596674,
+        "medianSavedMs": 11.816800000000057,
+        "ratioGate": true,
+        "savingGate": true
+      },
+      {
+        "players": 4,
+        "mode": "warm",
+        "pairs": 3,
+        "medianRatio": 1.2464315013346954,
+        "medianSavedMs": 38.8103000000001,
+        "ratioGate": true,
+        "savingGate": true
+      },
+      {
+        "players": 5,
+        "mode": "cold",
+        "pairs": 3,
+        "medianRatio": 1.1986822129669916,
+        "medianSavedMs": 12.851599999999507,
+        "ratioGate": true,
+        "savingGate": true
+      },
+      {
+        "players": 5,
+        "mode": "warm",
+        "pairs": 3,
+        "medianRatio": 1.2448222409335348,
+        "medianSavedMs": 16.457000000000335,
+        "ratioGate": true,
+        "savingGate": true
+      },
+      {
+        "players": 6,
+        "mode": "cold",
+        "pairs": 3,
+        "medianRatio": 1.2565174271780062,
+        "medianSavedMs": 25.089199999999437,
+        "ratioGate": true,
+        "savingGate": true
+      },
+      {
+        "players": 6,
+        "mode": "warm",
+        "pairs": 3,
+        "medianRatio": 1.30617330080763,
+        "medianSavedMs": 28.67910000000029,
+        "ratioGate": true,
+        "savingGate": true
+      }
+    ],
+    "predeclaredGate": {
+      "pairs": 24,
+      "repeatsPerPlayerMode": 3,
+      "overallMedianRatioAtLeast": 1.05,
+      "overallMedianSavedMsAtLeast": 5,
+      "eachPlayerModeMedianRatioAtLeast": 1,
+      "eachPlayerModeMedianSavedMsAtLeast": 0
+    },
+    "gateDecisions": {
+      "overallRatio": true,
+      "overallSaving": true,
+      "everyCell": false
+    },
+    "passed": false,
+    "failedCells": [
+      {
+        "players": 3,
+        "mode": "cold"
+      }
+    ],
+    "allPairsRecomputed": [
+      {
+        "players": 3,
+        "mode": "cold",
+        "repeat": 0,
+        "ratio": 0.7921477622543224,
+        "savedMs": -6.583199999999977
+      },
+      {
+        "players": 3,
+        "mode": "warm",
+        "repeat": 0,
+        "ratio": 1.5170000836155357,
+        "savedMs": 9.892899999999997
+      },
+      {
+        "players": 3,
+        "mode": "cold",
+        "repeat": 1,
+        "ratio": 1.2637430017404245,
+        "savedMs": 5.591799999999978
+      },
+      {
+        "players": 3,
+        "mode": "warm",
+        "repeat": 1,
+        "ratio": 1.3500067337933526,
+        "savedMs": 4.418100000000095
+      },
+      {
+        "players": 3,
+        "mode": "cold",
+        "repeat": 2,
+        "ratio": 0.8948302988298695,
+        "savedMs": -2.0789000000000897
+      },
+      {
+        "players": 3,
+        "mode": "warm",
+        "repeat": 2,
+        "ratio": 0.8944065645702479,
+        "savedMs": -1.963700000000017
+      },
+      {
+        "players": 4,
+        "mode": "cold",
+        "repeat": 0,
+        "ratio": 0.9889528376873159,
+        "savedMs": -2.0778000000000247
+      },
+      {
+        "players": 4,
+        "mode": "warm",
+        "repeat": 0,
+        "ratio": 1.2080644686673705,
+        "savedMs": 34.64650000000006
+      },
+      {
+        "players": 4,
+        "mode": "cold",
+        "repeat": 1,
+        "ratio": 1.0804559588596674,
+        "savedMs": 11.816800000000057
+      },
+      {
+        "players": 4,
+        "mode": "warm",
+        "repeat": 1,
+        "ratio": 1.317098036965449,
+        "savedMs": 47.52510000000029
+      },
+      {
+        "players": 4,
+        "mode": "cold",
+        "repeat": 2,
+        "ratio": 1.2006024932925312,
+        "savedMs": 30.625100000000202
+      },
+      {
+        "players": 4,
+        "mode": "warm",
+        "repeat": 2,
+        "ratio": 1.2464315013346954,
+        "savedMs": 38.8103000000001
+      },
+      {
+        "players": 5,
+        "mode": "cold",
+        "repeat": 0,
+        "ratio": 0.9203483132907376,
+        "savedMs": -6.664600000000064
+      },
+      {
+        "players": 5,
+        "mode": "warm",
+        "repeat": 0,
+        "ratio": 1.2607181638308596,
+        "savedMs": 18.22360000000026
+      },
+      {
+        "players": 5,
+        "mode": "cold",
+        "repeat": 1,
+        "ratio": 1.2074455329979996,
+        "savedMs": 14.360499999999774
+      },
+      {
+        "players": 5,
+        "mode": "warm",
+        "repeat": 1,
+        "ratio": 1.2448222409335348,
+        "savedMs": 16.457000000000335
+      },
+      {
+        "players": 5,
+        "mode": "cold",
+        "repeat": 2,
+        "ratio": 1.1986822129669916,
+        "savedMs": 12.851599999999507
+      },
+      {
+        "players": 5,
+        "mode": "warm",
+        "repeat": 2,
+        "ratio": 1.1806204344054811,
+        "savedMs": 13.181299999999737
+      },
+      {
+        "players": 6,
+        "mode": "cold",
+        "repeat": 0,
+        "ratio": 1.494724278612467,
+        "savedMs": 50.9425999999994
+      },
+      {
+        "players": 6,
+        "mode": "warm",
+        "repeat": 0,
+        "ratio": 1.3295408252923562,
+        "savedMs": 33.00470000000041
+      },
+      {
+        "players": 6,
+        "mode": "cold",
+        "repeat": 1,
+        "ratio": 1.2565174271780062,
+        "savedMs": 25.089199999999437
+      },
+      {
+        "players": 6,
+        "mode": "warm",
+        "repeat": 1,
+        "ratio": 1.30617330080763,
+        "savedMs": 28.67910000000029
+      },
+      {
+        "players": 6,
+        "mode": "cold",
+        "repeat": 2,
+        "ratio": 1.0895527415405124,
+        "savedMs": 9.837100000000646
+      },
+      {
+        "players": 6,
+        "mode": "warm",
+        "repeat": 2,
+        "ratio": 1.0781196659102412,
+        "savedMs": 9.084700000000339
+      }
+    ],
+    "internalElapsedBeforeReportWriteMs": 5872.3698,
+    "workerTerminated": true,
+    "workerTerminationExitCode": 1
+  },
+  "execution": {
+    "r1": {
+      "zeroChildProcessLaunches": true,
+      "stages": 0,
+      "artifacts": 0,
+      "status": "FAIL_OUTER_OR_PREFLIGHT",
+      "elapsedBeforeReportWriteMs": 3163.1718
+    },
+    "r2": {
+      "stageExitCodes": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "stageProcessElapsedMs": {
+        "syntax-LiveNativeEdgeGeometryV1": 146.0111,
+        "syntax-screen-live-native-edge-geometry-v1": 120.965,
+        "correctness": 12868.703,
+        "benefit": 6043.2138
+      },
+      "allReaped": true,
+      "timeouts": 0,
+      "recordedResidualProcesses": 0,
+      "syntaxTotalMs": 358.5194,
+      "outerElapsedBeforeReportWriteMs": 24058.8985,
+      "withinDeclaredBoundaries": true
+    },
+    "stageLogs": [
+      {
+        "path": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/syntax-LiveNativeEdgeGeometryV1.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/syntax-LiveNativeEdgeGeometryV1.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/syntax-screen-live-native-edge-geometry-v1.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/syntax-screen-live-native-edge-geometry-v1.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/correctness.stdout.log",
+        "sha256": "c66101b99cb8a6dbc072e7d241157cdd63634fa481a50303b21ea5f19f523a60",
+        "bytes": 117
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/correctness.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/benefit.stdout.log",
+        "sha256": "c25fd9903f25bee4df21ac3b3c5de156c4a16ba94bc45c053920f6425d5df1e8",
+        "bytes": 1072
+      },
+      {
+        "path": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/benefit.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    ]
+  },
+  "decision": "REJECT_THIS_CANDIDATE_UNDER_ORIGINAL_ALL_PLAYER_ALL_CACHE_GATE",
+  "productIntegrationAdmitted": false,
+  "strengthClaim": false,
+  "universalOneSecondClaim": false,
+  "limitations": [
+    "This audit checks recorded equality assertions and frozen harness semantics; it does not independently rerun game state transitions.",
+    "Root scoring caches were produced by the completed correctness stage and verified by hash/revision/provenance, not rescored here.",
+    "Elapsed-before-report-write fields exclude final report writes; stage process lifetime is recorded separately by the outer supervisor.",
+    "Internal benefit worker termination exit 1 after DONE is distinct from outer benefit exit 1 caused by the rejected gate.",
+    "No post-hoc 4-6-player-only or warm-only product exception, changed gate, or retry is admitted."
+  ]
+}

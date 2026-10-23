@@ -1,0 +1,310 @@
+{
+  "schema": "lifeline-live-native-edge-geometry-screen-v1",
+  "mode": "correctness",
+  "status": "PASS_LIVE_NATIVE_GEOMETRY_CORRECTNESS_ONLY",
+  "maximumWallMs": 20000,
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\screen-live-native-edge-geometry-v1.mjs",
+    "correctness",
+    "docs/verification/multiplayer-20261022/live-native-edge-geometry-v1-r2-correctness.json",
+    "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/correctness.jsonl",
+    "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/prepared-roots"
+  ],
+  "cases": [
+    {
+      "name": "p3-late-full-legal-set-submit-snapshot-and-restore",
+      "pass": true,
+      "legalMoves": 11,
+      "point": [
+        6,
+        5
+      ],
+      "nativeRootScoringMs": 115.87389999999999
+    },
+    {
+      "name": "p3-illegal-superko-probe-exception-and-commit-exception-parity",
+      "pass": true
+    },
+    {
+      "name": "p4-late-full-legal-set-submit-snapshot-and-restore",
+      "pass": true,
+      "legalMoves": 29,
+      "point": [
+        16,
+        0
+      ],
+      "nativeRootScoringMs": 1982.0095000000001
+    },
+    {
+      "name": "p4-illegal-superko-probe-exception-and-commit-exception-parity",
+      "pass": true
+    },
+    {
+      "name": "p5-late-full-legal-set-submit-snapshot-and-restore",
+      "pass": true,
+      "legalMoves": 109,
+      "point": [
+        25,
+        14
+      ],
+      "nativeRootScoringMs": 2538.482
+    },
+    {
+      "name": "p5-illegal-superko-probe-exception-and-commit-exception-parity",
+      "pass": true
+    },
+    {
+      "name": "p6-late-full-legal-set-submit-snapshot-and-restore",
+      "pass": true,
+      "legalMoves": 91,
+      "point": [
+        22,
+        8
+      ],
+      "nativeRootScoringMs": 1697.2607000000007
+    },
+    {
+      "name": "p6-illegal-superko-probe-exception-and-commit-exception-parity",
+      "pass": true
+    },
+    {
+      "name": "geometry-positionKeys-same-size-delete-add",
+      "pass": true,
+      "candidateActiveAfter": true,
+      "witness": {
+        "player": "BLACK",
+        "edge": "0,14|14,0",
+        "key": "2,12",
+        "aliveBeforeIncludesKey": true,
+        "wasLine": true
+      }
+    },
+    {
+      "name": "geometry-positionKeys-replacement",
+      "pass": true,
+      "candidateActiveAfter": true,
+      "witness": {
+        "player": "BLACK",
+        "edge": "0,14|14,0",
+        "key": "2,12",
+        "aliveBeforeIncludesKey": true,
+        "wasLine": true
+      }
+    },
+    {
+      "name": "geometry-validPositions-replacement",
+      "pass": true,
+      "candidateActiveAfter": true
+    },
+    {
+      "name": "geometry-validPositions-in-place",
+      "pass": true,
+      "candidateActiveAfter": true
+    },
+    {
+      "name": "geometry-shape-change",
+      "pass": true,
+      "candidateActiveAfter": true
+    },
+    {
+      "name": "geometry-size-change",
+      "pass": true,
+      "candidateActiveAfter": true
+    },
+    {
+      "name": "geometry-line-method-change",
+      "pass": true,
+      "candidateActiveAfter": false
+    },
+    {
+      "name": "geometry-state-method-change",
+      "pass": true,
+      "candidateActiveAfter": false
+    },
+    {
+      "name": "geometry-live-grid-line-break",
+      "pass": true,
+      "candidateActiveAfter": true,
+      "witness": {
+        "player": "BLACK",
+        "edge": "0,14|14,0",
+        "key": "2,12",
+        "aliveBeforeIncludesKey": true,
+        "wasLine": true
+      }
+    },
+    {
+      "name": "geometry-live-explicit-edge-delete",
+      "pass": true,
+      "candidateActiveAfter": true,
+      "witness": {
+        "player": "BLACK",
+        "edge": "0,14|14,0",
+        "key": "2,12",
+        "aliveBeforeIncludesKey": true,
+        "wasLine": true
+      }
+    },
+    {
+      "name": "geometry-live-birth-node-remove",
+      "pass": true,
+      "candidateActiveAfter": true,
+      "witness": {
+        "point": [
+          14,
+          0
+        ]
+      }
+    },
+    {
+      "name": "capacity-{\"maximumEntries\":1}",
+      "pass": true,
+      "size": 1,
+      "coordinateCount": 14,
+      "stats": {
+        "calls": 1104,
+        "hits": 0,
+        "misses": 1104,
+        "evictions": 1103,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "name": "capacity-{\"maximumEntries\":2048,\"maximumCoordinates\":17}",
+      "pass": true,
+      "size": 1,
+      "coordinateCount": 14,
+      "stats": {
+        "calls": 1104,
+        "hits": 0,
+        "misses": 1104,
+        "evictions": 1103,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "name": "tagged-prototype-install-repeat-conflict-uninstall-and-fresh-instance",
+      "pass": true
+    },
+    {
+      "name": "prototype-helper-drift-inherited-versus-own-descriptor-semantics",
+      "pass": true
+    },
+    {
+      "name": "p3-real-controller-custom-starts-undo-replay-renderer-failure-stale-result-terminal",
+      "pass": true,
+      "renderer": "Node method mock; no pixels/browser",
+      "controllerTaggedPrototype": true
+    },
+    {
+      "name": "p4-real-controller-custom-starts-undo-replay-renderer-failure-stale-result-terminal",
+      "pass": true,
+      "renderer": "Node method mock; no pixels/browser",
+      "controllerTaggedPrototype": true
+    },
+    {
+      "name": "p5-real-controller-custom-starts-undo-replay-renderer-failure-stale-result-terminal",
+      "pass": true,
+      "renderer": "Node method mock; no pixels/browser",
+      "controllerTaggedPrototype": true
+    },
+    {
+      "name": "p6-real-controller-custom-starts-undo-replay-renderer-failure-stale-result-terminal",
+      "pass": true,
+      "renderer": "Node method mock; no pixels/browser",
+      "controllerTaggedPrototype": true
+    }
+  ],
+  "pairs": [],
+  "preparedRoots": [
+    {
+      "players": 3,
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\live-native-edge-geometry-v1-r2\\prepared-roots\\p3-native-v3-real-root.json",
+      "sha256": "bca9e8f0c83765544b4949790aef6437d1332df8f76a359f2c7a4dbc0c76ab3e",
+      "bytes": 262801
+    },
+    {
+      "players": 4,
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\live-native-edge-geometry-v1-r2\\prepared-roots\\p4-native-v3-real-root.json",
+      "sha256": "7c7314dd31f0f66bef4c6a0886cb8dfe65f4b55817324223e2f7b0468d4ec6ea",
+      "bytes": 568220
+    },
+    {
+      "players": 5,
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\live-native-edge-geometry-v1-r2\\prepared-roots\\p5-native-v3-real-root.json",
+      "sha256": "596c00f2c3c4692be834c21942df3c6967a33a138dbd34f3108c5390e74ed294",
+      "bytes": 563391
+    },
+    {
+      "players": 6,
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\live-native-edge-geometry-v1-r2\\prepared-roots\\p6-native-v3-real-root.json",
+      "sha256": "96726553547500c20a4379e6450aaf8d125c285f18341dd0e0101be870dd0fc6",
+      "bytes": 567994
+    }
+  ],
+  "productChanged": false,
+  "performanceAcceptance": false,
+  "strengthClaim": false,
+  "scope": [
+    "Actual Controller-tagged native engine, unchanged legal enumeration/auto-skip/full snapshot.",
+    "Node native-code proxy and Controller renderer method mocks; no browser/end-to-end or playing-strength claim.",
+    "Cold/warm describe geometry cache only, not OS/JIT/module/browser cold start.",
+    "Native direct playMove has no general exception rollback; only equivalence is tested for injected commit exceptions."
+  ],
+  "sourceAndInputHashes": {
+    "web/tools/experiments/screen-live-native-edge-geometry-v1.mjs": "c927bf908cda1ff72aecaba7fe1be7304762310c511f97d00b25720265b84d0b",
+    "docs/verification/multiplayer-20261022/live-native-edge-geometry-v1-screen-protocol.md": "292bec94d2be82c743153fbb259a38dac32eae65386feb39e8ec79d7bd6ba046",
+    "web/tools/experiments/LiveNativeEdgeGeometryV1.mjs": "84365a670e19c543334eb0a69624b17fb97e91b31f148afd89be353da194d210",
+    "docs/verification/multiplayer-20261022/hard-live-native-edge-geometry-v1-design.md": "31fa2506329734feadd29b1fbf3fef7ddbc0683b6996430a444016d6a719fcd4",
+    "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/GameController.js": "914a0898c7f5b590407e09d395f25b1999c36fd6a2c5edbaab879ac6742a22e5",
+    "web/web前端/Renderer.js": "c318d960b5562840c16da0bdcadbd854a5f8b80860c93e2f2e89ca313f176048",
+    "web/web前端/NetworkManager.js": "41e83397247d144b00822318d879701b5c609984d5742f25cb8498df3dec198b",
+    "web/web前端/TerritoryWorkerSession.js": "b1df4de597ee0f4d99ea08a961a0d70f6d1a34028c4aeeaf15493c73376f4cf8",
+    "web/web前端/TerritoryWorkerPool.js": "cd845530d2e44715089dff43c94b01895a7f699ed91e4f15ce16ff1dafc81be2",
+    "web/web前端/LocalUndo.js": "8844fce34d440128e0e57982b0903cfe85ddacce62fd4a353aae3f39be7528c7",
+    "web/web前端/OnlineApp.js": "340f7733f59506bfc2d253109e66c444239ca4a4f6a4c0d866cc0bfa7b7da9fb",
+    "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json": "759cae5fd80ec0fba3224b5924aa586d77c4c44c4fc7fe98942733b7d8703d53",
+    "docs/verification/multiplayer-20261022/policy-enumeration-current-v1-r1.json": "f5732173ca01e23c7696b61544ff5f285aef0dc0d87e6c1c3cc4c8ac563ed71c",
+    "web/tools/experiments/live-native-edge-geometry-v1-screen.manifest.json": "e1204d92da2c14b2ff60af582b39ffbe4ff0a339f30070025ef078c70946eef1",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-v3-fixtures-v2-r1\\p3-native-v3-complete-prefix-replay.json": "52ebd089b408ffd27c45353bbe9665c2d63d3a67dcb6beef293b54165c806bf4",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\policy-enumeration-current-v1-r1\\p3-s15-t128-candidates.json": "588ad84a263ea80f473fe7551e2a9040c6334603759bb0a91eb4199a88465e75",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-v3-fixtures-v2-r1\\p4-native-v3-complete-prefix-replay.json": "8d5a69592cf261dbf1de04fde7b5c4bf32cad9019d3edd5fd4f104b6b0de86dc",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\policy-enumeration-current-v1-r1\\p4-s15-t128-candidates.json": "c0c7b4d48e3be92a01cc9d5140423ec4fba20b44f552033c2c031e3698485b4d",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-v3-fixtures-v2-r1\\p5-native-v3-complete-prefix-replay.json": "4af0ce25e542611345a10cb2b4bcd2e978608c763c818af25fae0cbd08bce210",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\policy-enumeration-current-v1-r1\\p5-s15-t128-candidates.json": "32fb11becd20a2024d2220b587a9c26e3579cfb14a248b149268c3f9a389a2cc",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-v3-fixtures-v2-r1\\p6-native-v3-complete-prefix-replay.json": "9b459bd7c0cecbbdd5089cd9e40c2a5264e2ce61fbd49bb6dad94cd207cf5b7f",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\policy-enumeration-current-v1-r1\\p6-s15-t128-candidates.json": "17653cb489b8711b79e15707dd4f8f70f5aba7a7413ab84cd0ec44376edfb7cf"
+  },
+  "manifestSha256": "e1204d92da2c14b2ff60af582b39ffbe4ff0a339f30070025ef078c70946eef1",
+  "gate": {
+    "pairs": 24,
+    "repeatsPerPlayerMode": 3,
+    "overallMedianRatioAtLeast": 1.05,
+    "overallMedianSavedMsAtLeast": 5,
+    "eachPlayerModeMedianRatioAtLeast": 1,
+    "eachPlayerModeMedianSavedMsAtLeast": 0
+  },
+  "latestProgress": {
+    "kind": "CASE",
+    "count": 27
+  },
+  "expectedCompletion": {
+    "kind": "DONE",
+    "expectedCases": 27
+  },
+  "workerTerminationExitCode": 0,
+  "workerTerminated": true,
+  "sourcesUnchanged": true,
+  "elapsedBeforeReportWriteMs": 12705.4445,
+  "journal": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\live-native-edge-geometry-v1-r2\\correctness.jsonl",
+    "sha256": "0a42aa2260fe43e276bc7443d55846d896bd3c6917731a6dd838ac000984616f"
+  }
+}

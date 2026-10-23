@@ -1,0 +1,174 @@
+{
+  "schema": "lifeline-live-native-edge-geometry-outer-v2",
+  "startedUtc": "2026-10-23T06:08:00.2804109Z",
+  "workingDirectory": "C:\\coding\\py\\line game",
+  "maximumTotalWallMs": 58000,
+  "maximumStageWallMs": {
+    "correctness": 25000,
+    "syntaxTotal": 3000,
+    "benefit": 30000
+  },
+  "manifestPath": "web/tools/experiments/live-native-edge-geometry-v1-screen.manifest.json",
+  "expectedManifestSha256": "e1204d92da2c14b2ff60af582b39ffbe4ff0a339f30070025ef078c70946eef1",
+  "wrapperSha256": "fdb9682f7e9c4d0f86c56dbd6a95db95c1513dec2c43ae0a757f7bcf69bd63ab",
+  "status": "REJECTED_BY_PREDECLARED_LIVE_GEOMETRY_GATE",
+  "stages": [
+    {
+      "name": "syntax-LiveNativeEdgeGeometryV1",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "--check",
+        "web/tools/experiments/LiveNativeEdgeGeometryV1.mjs"
+      ],
+      "pid": 11672,
+      "startedUtc": "2026-10-23T06:08:01.9960193Z",
+      "exitedUtc": "2026-10-23T06:08:02.1615324Z",
+      "maximumProcessWallMs": 2994,
+      "elapsedMs": 146.0111,
+      "timedOut": false,
+      "exitCode": 0,
+      "reaped": true,
+      "stdout": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/syntax-LiveNativeEdgeGeometryV1.stdout.log",
+      "stderr": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/syntax-LiveNativeEdgeGeometryV1.stderr.log"
+    },
+    {
+      "name": "syntax-screen-live-native-edge-geometry-v1",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "--check",
+        "web/tools/experiments/screen-live-native-edge-geometry-v1.mjs"
+      ],
+      "pid": 97060,
+      "startedUtc": "2026-10-23T06:08:02.1734246Z",
+      "exitedUtc": "2026-10-23T06:08:02.2970407Z",
+      "maximumProcessWallMs": 2766,
+      "elapsedMs": 120.965,
+      "timedOut": false,
+      "exitCode": 0,
+      "reaped": true,
+      "stdout": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/syntax-screen-live-native-edge-geometry-v1.stdout.log",
+      "stderr": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/syntax-screen-live-native-edge-geometry-v1.stderr.log"
+    },
+    {
+      "name": "correctness",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "web/tools/experiments/screen-live-native-edge-geometry-v1.mjs",
+        "correctness",
+        "docs/verification/multiplayer-20261022/live-native-edge-geometry-v1-r2-correctness.json",
+        "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/correctness.jsonl",
+        "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/prepared-roots"
+      ],
+      "pid": 52852,
+      "startedUtc": "2026-10-23T06:08:02.3060960Z",
+      "exitedUtc": "2026-10-23T06:08:15.1780778Z",
+      "maximumProcessWallMs": 25000,
+      "elapsedMs": 12868.703,
+      "timedOut": false,
+      "exitCode": 0,
+      "reaped": true,
+      "stdout": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/correctness.stdout.log",
+      "stderr": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/correctness.stderr.log"
+    },
+    {
+      "name": "benefit",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "arguments": [
+        "web/tools/experiments/screen-live-native-edge-geometry-v1.mjs",
+        "benefit",
+        "docs/verification/multiplayer-20261022/live-native-edge-geometry-v1-r2-benefit.json",
+        "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/benefit.jsonl",
+        "docs/verification/multiplayer-20261022/live-native-edge-geometry-v1-r2-correctness.json"
+      ],
+      "pid": 57316,
+      "startedUtc": "2026-10-23T06:08:16.8487696Z",
+      "exitedUtc": "2026-10-23T06:08:22.8942983Z",
+      "maximumProcessWallMs": 30000,
+      "elapsedMs": 6043.2138,
+      "timedOut": false,
+      "exitCode": 1,
+      "reaped": true,
+      "stdout": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/benefit.stdout.log",
+      "stderr": "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/benefit.stderr.log"
+    }
+  ],
+  "productChanged": false,
+  "performanceAcceptance": false,
+  "sourceAndInputHashesBefore": {
+    "web/tools/experiments/screen-live-native-edge-geometry-v1.mjs": "c927bf908cda1ff72aecaba7fe1be7304762310c511f97d00b25720265b84d0b",
+    "docs/verification/multiplayer-20261022/live-native-edge-geometry-v1-screen-protocol.md": "292bec94d2be82c743153fbb259a38dac32eae65386feb39e8ec79d7bd6ba046",
+    "web/tools/experiments/LiveNativeEdgeGeometryV1.mjs": "84365a670e19c543334eb0a69624b17fb97e91b31f148afd89be353da194d210",
+    "docs/verification/multiplayer-20261022/hard-live-native-edge-geometry-v1-design.md": "31fa2506329734feadd29b1fbf3fef7ddbc0683b6996430a444016d6a719fcd4",
+    "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/GameController.js": "914a0898c7f5b590407e09d395f25b1999c36fd6a2c5edbaab879ac6742a22e5",
+    "web/web前端/Renderer.js": "c318d960b5562840c16da0bdcadbd854a5f8b80860c93e2f2e89ca313f176048",
+    "web/web前端/NetworkManager.js": "41e83397247d144b00822318d879701b5c609984d5742f25cb8498df3dec198b",
+    "web/web前端/TerritoryWorkerSession.js": "b1df4de597ee0f4d99ea08a961a0d70f6d1a34028c4aeeaf15493c73376f4cf8",
+    "web/web前端/TerritoryWorkerPool.js": "cd845530d2e44715089dff43c94b01895a7f699ed91e4f15ce16ff1dafc81be2",
+    "web/web前端/LocalUndo.js": "8844fce34d440128e0e57982b0903cfe85ddacce62fd4a353aae3f39be7528c7",
+    "web/web前端/OnlineApp.js": "340f7733f59506bfc2d253109e66c444239ca4a4f6a4c0d866cc0bfa7b7da9fb",
+    "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json": "759cae5fd80ec0fba3224b5924aa586d77c4c44c4fc7fe98942733b7d8703d53",
+    "docs/verification/multiplayer-20261022/policy-enumeration-current-v1-r1.json": "f5732173ca01e23c7696b61544ff5f285aef0dc0d87e6c1c3cc4c8ac563ed71c"
+  },
+  "competingComputationBefore": [],
+  "syntaxTotalMs": 358.5194,
+  "competingComputationBetween": [],
+  "sourceAndInputHashesAfter": {
+    "web/tools/experiments/screen-live-native-edge-geometry-v1.mjs": "c927bf908cda1ff72aecaba7fe1be7304762310c511f97d00b25720265b84d0b",
+    "docs/verification/multiplayer-20261022/live-native-edge-geometry-v1-screen-protocol.md": "292bec94d2be82c743153fbb259a38dac32eae65386feb39e8ec79d7bd6ba046",
+    "web/tools/experiments/LiveNativeEdgeGeometryV1.mjs": "84365a670e19c543334eb0a69624b17fb97e91b31f148afd89be353da194d210",
+    "docs/verification/multiplayer-20261022/hard-live-native-edge-geometry-v1-design.md": "31fa2506329734feadd29b1fbf3fef7ddbc0683b6996430a444016d6a719fcd4",
+    "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/GameController.js": "914a0898c7f5b590407e09d395f25b1999c36fd6a2c5edbaab879ac6742a22e5",
+    "web/web前端/Renderer.js": "c318d960b5562840c16da0bdcadbd854a5f8b80860c93e2f2e89ca313f176048",
+    "web/web前端/NetworkManager.js": "41e83397247d144b00822318d879701b5c609984d5742f25cb8498df3dec198b",
+    "web/web前端/TerritoryWorkerSession.js": "b1df4de597ee0f4d99ea08a961a0d70f6d1a34028c4aeeaf15493c73376f4cf8",
+    "web/web前端/TerritoryWorkerPool.js": "cd845530d2e44715089dff43c94b01895a7f699ed91e4f15ce16ff1dafc81be2",
+    "web/web前端/LocalUndo.js": "8844fce34d440128e0e57982b0903cfe85ddacce62fd4a353aae3f39be7528c7",
+    "web/web前端/OnlineApp.js": "340f7733f59506bfc2d253109e66c444239ca4a4f6a4c0d866cc0bfa7b7da9fb",
+    "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json": "759cae5fd80ec0fba3224b5924aa586d77c4c44c4fc7fe98942733b7d8703d53",
+    "docs/verification/multiplayer-20261022/policy-enumeration-current-v1-r1.json": "f5732173ca01e23c7696b61544ff5f285aef0dc0d87e6c1c3cc4c8ac563ed71c"
+  },
+  "sourcesUnchanged": true,
+  "cleanup": [
+    {
+      "pid": 11672,
+      "forced": false,
+      "reaped": true,
+      "exitCode": 0
+    },
+    {
+      "pid": 97060,
+      "forced": false,
+      "reaped": true,
+      "exitCode": 0
+    },
+    {
+      "pid": 52852,
+      "forced": false,
+      "reaped": true,
+      "exitCode": 0
+    },
+    {
+      "pid": 57316,
+      "forced": false,
+      "reaped": true,
+      "exitCode": 1
+    }
+  ],
+  "remainingOwnedProcesses": [],
+  "artifacts": {
+    "docs/verification/multiplayer-20261022/live-native-edge-geometry-v1-r2-correctness.json": {
+      "sha256": "2d7ec8132f16572605fa896b1b61ab2f02006467037020097c67ac62bf6798a1",
+      "bytes": 12130
+    },
+    "docs/verification/multiplayer-20261022/live-native-edge-geometry-v1-r2-benefit.json": {
+      "sha256": "4346e9d81de4ba09bb9167d3719a17ed9dc401f2a7a02c32c8648135f9148481",
+      "bytes": 37564
+    }
+  },
+  "elapsedBeforeReportWriteMs": 24058.8985,
+  "finishedUtc": "2026-10-23T06:08:24.3395633Z"
+}
