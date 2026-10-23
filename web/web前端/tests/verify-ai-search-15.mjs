@@ -30,11 +30,11 @@ const fixture = TERRITORY_V2_HOT_PATH_FIXTURES.find(
 assert.ok(fixture, "15×15 regression fixture is required");
 
 const EXPECTED_TOP_MOVES = Object.freeze([
-  Object.freeze({ point: Object.freeze([2, 5]), score: 164 }),
-  Object.freeze({ point: Object.freeze([4, 3]), score: 156 }),
-  Object.freeze({ point: Object.freeze([3, 2]), score: -1502 }),
-  Object.freeze({ point: Object.freeze([3, 1]), score: -1605 }),
-  Object.freeze({ point: Object.freeze([4, 1]), score: -1605 }),
+  Object.freeze({ point: Object.freeze([4, 3]), score: -19 }),
+  Object.freeze({ point: Object.freeze([2, 5]), score: -70 }),
+  Object.freeze({ point: Object.freeze([3, 2]), score: -323 }),
+  Object.freeze({ point: Object.freeze([3, 1]), score: -461 }),
+  Object.freeze({ point: Object.freeze([4, 1]), score: -461 }),
 ]);
 
 function pointKey(point) {

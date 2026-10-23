@@ -202,6 +202,98 @@ function orderMoves(engine, moves, player) {
   return [...tiers[0], ...tiers[1], ...tiers[2]].slice(0, 20);
 }
 
+// Minimax's reachable-space estimate is not the game's scored territory.
+// Keep the legacy evaluator above for Greedy/MCTS and existing model tooling.
+const MINIMAX_WEIGHTS = Object.freeze({
+  nodes: 30,
+  coverage: 4,
+  reachableSpace: 4,
+  attackOpportunity: 4,
+  // Potential loss is discounted relative to material already lost. A cut
+  // must never become attractive merely because it clears a risk penalty.
+  lostNodes: 24,
+  lostCoverage: 3,
+});
+
+function cutThreats(engine, defender) {
+  const nodes = engine._getPlayerNodes(defender).length;
+  const lines = engine._getPlayerLines(defender);
+  const coverage = nodes + lines.length;
+  const threats = new Map();
+  for (const attacker of getOpponents(engine, defender)) {
+    const sourceNodes = engine._getPlayerNodes(attacker);
+    for (const point of lines) {
+      // Use the real placement/Superko check before measuring the cut. The
+      // second probe only measures material; it must not advance the game.
+      if (!engine._evaluateMove(point, attacker, sourceNodes).legal) continue;
+      const snapshot = saveState(engine);
+      try {
+        engine.currentPlayer = attacker;
+        if (!engine._addNode(point, sourceNodes)) continue;
+        const remainingNodes = engine._getPlayerNodes(defender).length;
+        const remainingCoverage = remainingNodes + engine._getPlayerLines(defender).length;
+        const loss = MINIMAX_WEIGHTS.lostNodes * Math.max(0, nodes - remainingNodes)
+          + MINIMAX_WEIGHTS.lostCoverage * Math.max(0, coverage - remainingCoverage);
+        const key = pointKey(point);
+        threats.set(key, Math.max(threats.get(key) ?? 0, loss));
+      } finally {
+        restoreState(engine, snapshot);
+      }
+    }
+  }
+  return threats;
+}
+
+function evaluateMinimax(engine, player) {
+  const opponents = getOpponents(engine, player);
+  const myNodes = engine._getPlayerNodes(player);
+  const myLines = engine._getPlayerLines(player);
+  let opponentNodes = 0;
+  let opponentCoverage = 0;
+  let mainOpponent = null;
+  let mainOpponentNodes = -1;
+  let attacks = 0;
+  for (const opponent of opponents) {
+    const nodes = engine._getPlayerNodes(opponent);
+    const lines = engine._getPlayerLines(opponent);
+    opponentNodes += nodes.length;
+    opponentCoverage += nodes.length + lines.length;
+    if (nodes.length > mainOpponentNodes) {
+      mainOpponent = opponent;
+      mainOpponentNodes = nodes.length;
+    }
+    for (const point of lines) {
+      if (engine._evaluateMove(point, player, myNodes).legal) attacks += 1;
+    }
+  }
+  const reach = fastTerritoryBFS(engine, player)
+    - (mainOpponent === null ? 0 : fastTerritoryBFS(engine, mainOpponent));
+  // A player makes one cut per turn: summing every possible cut would count
+  // the same endangered branch repeatedly and discourage harmless contact.
+  const worstCut = Math.max(0, ...cutThreats(engine, player).values());
+  return MINIMAX_WEIGHTS.nodes * (myNodes.length - opponentNodes)
+    + MINIMAX_WEIGHTS.coverage * (myNodes.length + myLines.length - opponentCoverage)
+    + MINIMAX_WEIGHTS.reachableSpace * reach
+    + MINIMAX_WEIGHTS.attackOpportunity * attacks
+    - worstCut;
+}
+
+function orderMinimaxMoves(engine, moves, player) {
+  const threats = cutThreats(engine, player);
+  const ownLine = engine._getPlayerStates(player).line;
+  const enemyLines = new Set(getOpponents(engine, player)
+    .map((opponent) => engine._getPlayerStates(opponent).line));
+  return moves.map((point, index) => {
+    const defense = threats.get(pointKey(point)) ?? 0;
+    // Protect a threatened branch before the candidate cap, without making
+    // every harmless one-line cut outrank a profitable counterattack.
+    const tier = defense >= MINIMAX_WEIGHTS.lostNodes ? 0 : enemyLines.has(engine._getState(point)) ? 1
+      : engine.getAdjacentPositions(point).some((adjacent) => engine._getState(adjacent) === ownLine) ? 2 : 3;
+    return { point, index, defense, tier };
+  }).sort((left, right) => left.tier - right.tier || right.defense - left.defense || left.index - right.index)
+    .slice(0, 20).map(({ point }) => point);
+}
+
 class MinimaxAI {
   constructor(depth = 3) {
     this.depth = depth;
@@ -212,32 +304,32 @@ class MinimaxAI {
   }
 
   orderMoves(engine, moves, player) {
-    return orderMoves(engine, moves, player);
+    return orderMinimaxMoves(engine, moves, player);
+  }
+
+  evaluate(engine, player) {
+    return evaluateMinimax(engine, player);
   }
 
   minimax(engine, depth, alpha, beta, aiPlayer) {
     if (engine.gameOver || depth === 0) {
-      return evaluate(engine, aiPlayer);
+      return this.evaluate(engine, aiPlayer);
     }
 
     const legalMoves = this.getLegalMoves(engine, engine.currentPlayer);
     if (legalMoves.length === 0) {
       const snapshot = saveState(engine);
-      engine.consecutiveSkips += 1;
-      if (engine.consecutiveSkips >= engine.activePlayers.length) {
-        engine.gameOver = true;
-      } else {
-        engine._switchPlayer();
+      try {
+        engine.consecutiveSkips += 1;
+        if (engine.consecutiveSkips >= engine.activePlayers.length) {
+          engine.gameOver = true;
+        } else {
+          engine._switchPlayer();
+        }
+        return this.minimax(engine, depth - 1, alpha, beta, aiPlayer);
+      } finally {
+        restoreState(engine, snapshot);
       }
-      const score = this.minimax(
-        engine,
-        depth - 1,
-        alpha,
-        beta,
-        aiPlayer,
-      );
-      restoreState(engine, snapshot);
-      return score;
     }
 
     const ordered = this.orderMoves(engine, legalMoves, engine.currentPlayer);
@@ -248,13 +340,16 @@ class MinimaxAI {
       let bestValue = Number.NEGATIVE_INFINITY;
       for (const point of ordered) {
         const snapshot = saveState(engine);
-        const applied = applyMoveForAI(engine, point, depth === 1);
-        if (applied) {
-          const value = this.minimax(engine, depth - 1, alpha, beta, aiPlayer);
-          bestValue = Math.max(bestValue, value);
-          alpha = Math.max(alpha, bestValue);
+        try {
+          const applied = applyMoveForAI(engine, point, depth === 1);
+          if (applied) {
+            const value = this.minimax(engine, depth - 1, alpha, beta, aiPlayer);
+            bestValue = Math.max(bestValue, value);
+            alpha = Math.max(alpha, bestValue);
+          }
+        } finally {
+          restoreState(engine, snapshot);
         }
-        restoreState(engine, snapshot);
         if (beta <= alpha) {
           break;
         }
@@ -265,13 +360,16 @@ class MinimaxAI {
     let bestValue = Number.POSITIVE_INFINITY;
     for (const point of ordered) {
       const snapshot = saveState(engine);
-      const applied = applyMoveForAI(engine, point, depth === 1);
-      if (applied) {
-        const value = this.minimax(engine, depth - 1, alpha, beta, aiPlayer);
-        bestValue = Math.min(bestValue, value);
-        beta = Math.min(beta, bestValue);
+      try {
+        const applied = applyMoveForAI(engine, point, depth === 1);
+        if (applied) {
+          const value = this.minimax(engine, depth - 1, alpha, beta, aiPlayer);
+          bestValue = Math.min(bestValue, value);
+          beta = Math.min(beta, bestValue);
+        }
+      } finally {
+        restoreState(engine, snapshot);
       }
-      restoreState(engine, snapshot);
       if (beta <= alpha) {
         break;
       }
@@ -296,18 +394,21 @@ class MinimaxAI {
       const scoredMoves = [];
       for (const point of ordered) {
         const snapshot = saveState(engine);
-        const applied = applyMoveForAI(engine, point, this.depth <= 1);
-        if (applied) {
-          const score = this.minimax(
-            engine,
-            this.depth - 1,
-            Number.NEGATIVE_INFINITY,
-            Number.POSITIVE_INFINITY,
-            aiPlayer,
-          );
-          scoredMoves.push({ point, score });
+        try {
+          const applied = applyMoveForAI(engine, point, this.depth <= 1);
+          if (applied) {
+            const score = this.minimax(
+              engine,
+              this.depth - 1,
+              Number.NEGATIVE_INFINITY,
+              Number.POSITIVE_INFINITY,
+              aiPlayer,
+            );
+            scoredMoves.push({ point, score });
+          }
+        } finally {
+          restoreState(engine, snapshot);
         }
-        restoreState(engine, snapshot);
       }
 
       scoredMoves.sort((a, b) => b.score - a.score);
@@ -483,4 +584,4 @@ class MCTSAI {
   }
 }
 
-export { GreedyAI, MCTSAI, MinimaxAI, evaluate, fastTerritoryBFS, saveState, restoreState };
+export { GreedyAI, MCTSAI, MinimaxAI, MINIMAX_WEIGHTS, evaluate, evaluateMinimax, fastTerritoryBFS, saveState, restoreState };

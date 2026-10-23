@@ -6,7 +6,6 @@ import {
 } from "../GameEngine.js?v=20260910d";
 import {
   MinimaxAI,
-  evaluate,
   restoreState,
   saveState,
 } from "../AIEngine.js?v=20260910d";
@@ -20,10 +19,10 @@ const CONTROL_SKIP_PREFIX = Object.freeze([
 ]);
 
 const CONTROL_SKIP_EXPECTED_SCORES = Object.freeze([
-  Object.freeze(["0,2", 376]),
-  Object.freeze(["2,0", 376]),
-  Object.freeze(["3,0", 303]),
-  Object.freeze(["3,1", 376]),
+  Object.freeze(["0,2", 185]),
+  Object.freeze(["2,0", 185]),
+  Object.freeze(["3,0", 146]),
+  Object.freeze(["3,1", 185]),
 ]);
 
 const MIN_CONTROL_SKIP_PREFIX = Object.freeze([
@@ -33,9 +32,9 @@ const MIN_CONTROL_SKIP_PREFIX = Object.freeze([
 ]);
 
 const MIN_CONTROL_SKIP_EXPECTED_SCORES = Object.freeze([
-  Object.freeze(["0,4", -289]),
-  Object.freeze(["1,3", -289]),
-  Object.freeze(["2,2", -4]),
+  Object.freeze(["0,4", -162]),
+  Object.freeze(["1,3", -162]),
+  Object.freeze(["2,2", -12]),
 ]);
 
 function pointKey(point) {
@@ -80,7 +79,7 @@ function createEngineFromPrefix(prefix, label) {
 
 function referenceMinimax(ai, engine, depth, alpha, beta, aiPlayer) {
   if (engine.gameOver || depth === 0) {
-    return evaluate(engine, aiPlayer);
+    return ai.evaluate(engine, aiPlayer);
   }
 
   const legalMoves = ai.getLegalMoves(engine, engine.currentPlayer);

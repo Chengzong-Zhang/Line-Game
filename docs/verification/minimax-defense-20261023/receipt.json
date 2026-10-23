@@ -1,0 +1,305 @@
+{
+  "date": "2026-10-23",
+  "status": "PASS_LOCAL_TACTICAL_AND_STATE_CHECKS",
+  "scope": "Minimax heuristic adjustment; not server replay calibration or strength promotion",
+  "sourceSha256": {
+    "baselineAIEngine": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "AIEngine": "fb77385d1676d1e32da704aa1cd81858986d1f34e2d1c74d08d42b32109b7359",
+    "GameEngine": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627"
+  },
+  "runtime": "Node.js v22.22.3, Windows",
+  "weights": {
+    "nodes": 30,
+    "coverage": 4,
+    "reachableSpace": 4,
+    "attackOpportunity": 4,
+    "lostNodes": 24,
+    "lostCoverage": 3
+  },
+  "checks": [
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-minimax-defense.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-minimax-defense-invariants.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-ai-control-flow.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-ai-search-15.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-ai-comparison.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-ai-duel.mjs",
+      "exitCode": 0
+    }
+  ],
+  "tactical": {
+    "status": "PASS",
+    "scope": "TACTICAL-REGRESSION-ONLY",
+    "positions": 12,
+    "results": [
+      {
+        "fixture": "reinforce-before-second-node-loss",
+        "regression": "risk-diagnostic",
+        "depth": 2,
+        "rulesVersion": "territory-v2",
+        "point": [
+          0,
+          5
+        ],
+        "legacyPoint": [
+          0,
+          5
+        ],
+        "legacyMaxNodeLoss": 2,
+        "selectedMaxNodeLoss": 2,
+        "selectedMaxCoverageLoss": 4,
+        "selectedEnemyCaptured": 2,
+        "selectedWorstNodeDifference": 1,
+        "defensiveWitnessWorstNodeDifference": 2
+      },
+      {
+        "fixture": "several-small-cuts-beat-one-supply-collapse",
+        "regression": "trade-preservation",
+        "depth": 2,
+        "rulesVersion": "territory-v2",
+        "point": [
+          1,
+          4
+        ],
+        "legacyPoint": [
+          1,
+          4
+        ],
+        "legacyMaxNodeLoss": 2,
+        "selectedMaxNodeLoss": 2,
+        "selectedMaxCoverageLoss": 3,
+        "selectedEnemyCaptured": 3,
+        "selectedWorstNodeDifference": -6,
+        "defensiveWitnessWorstNodeDifference": -7
+      },
+      {
+        "fixture": "occupy-vulnerable-supply-point",
+        "regression": "trade-preservation",
+        "depth": 2,
+        "rulesVersion": "territory-v2",
+        "point": [
+          0,
+          2
+        ],
+        "legacyPoint": [
+          0,
+          2
+        ],
+        "legacyMaxNodeLoss": 2,
+        "selectedMaxNodeLoss": 2,
+        "selectedMaxCoverageLoss": 4,
+        "selectedEnemyCaptured": 4,
+        "selectedWorstNodeDifference": 1,
+        "defensiveWitnessWorstNodeDifference": -1
+      },
+      {
+        "fixture": "close-two-node-exposure-without-forgoing-a-capture",
+        "regression": "uncompensated-defense",
+        "depth": 1,
+        "rulesVersion": "territory-v2",
+        "point": [
+          4,
+          1
+        ],
+        "legacyPoint": [
+          1,
+          3
+        ],
+        "legacyMaxNodeLoss": 2,
+        "selectedMaxNodeLoss": 0,
+        "selectedMaxCoverageLoss": 0,
+        "selectedEnemyCaptured": 0,
+        "selectedWorstNodeDifference": -1,
+        "defensiveWitnessWorstNodeDifference": -1
+      },
+      {
+        "fixture": "avoid-uncompensated-one-node-branch",
+        "regression": "uncompensated-defense",
+        "depth": 1,
+        "rulesVersion": "territory-v2",
+        "point": [
+          0,
+          8
+        ],
+        "legacyPoint": [
+          5,
+          1
+        ],
+        "legacyMaxNodeLoss": 1,
+        "selectedMaxNodeLoss": 0,
+        "selectedMaxCoverageLoss": 3,
+        "selectedEnemyCaptured": 0,
+        "selectedWorstNodeDifference": 2,
+        "defensiveWitnessWorstNodeDifference": 2
+      },
+      {
+        "fixture": "avoid-uncompensated-three-node-supply-cut",
+        "regression": "uncompensated-defense",
+        "depth": 1,
+        "rulesVersion": "territory-v2",
+        "point": [
+          0,
+          8
+        ],
+        "legacyPoint": [
+          4,
+          2
+        ],
+        "legacyMaxNodeLoss": 3,
+        "selectedMaxNodeLoss": 0,
+        "selectedMaxCoverageLoss": 2,
+        "selectedEnemyCaptured": 0,
+        "selectedWorstNodeDifference": 2,
+        "defensiveWitnessWorstNodeDifference": 2
+      },
+      {
+        "fixture": "reinforce-before-second-node-loss",
+        "regression": "risk-diagnostic",
+        "depth": 2,
+        "rulesVersion": "territory-v3",
+        "point": [
+          0,
+          5
+        ],
+        "legacyPoint": [
+          0,
+          5
+        ],
+        "legacyMaxNodeLoss": 2,
+        "selectedMaxNodeLoss": 2,
+        "selectedMaxCoverageLoss": 4,
+        "selectedEnemyCaptured": 2,
+        "selectedWorstNodeDifference": 1,
+        "defensiveWitnessWorstNodeDifference": 2
+      },
+      {
+        "fixture": "several-small-cuts-beat-one-supply-collapse",
+        "regression": "trade-preservation",
+        "depth": 2,
+        "rulesVersion": "territory-v3",
+        "point": [
+          1,
+          4
+        ],
+        "legacyPoint": [
+          1,
+          4
+        ],
+        "legacyMaxNodeLoss": 2,
+        "selectedMaxNodeLoss": 2,
+        "selectedMaxCoverageLoss": 3,
+        "selectedEnemyCaptured": 3,
+        "selectedWorstNodeDifference": -6,
+        "defensiveWitnessWorstNodeDifference": -7
+      },
+      {
+        "fixture": "occupy-vulnerable-supply-point",
+        "regression": "trade-preservation",
+        "depth": 2,
+        "rulesVersion": "territory-v3",
+        "point": [
+          0,
+          2
+        ],
+        "legacyPoint": [
+          0,
+          2
+        ],
+        "legacyMaxNodeLoss": 2,
+        "selectedMaxNodeLoss": 2,
+        "selectedMaxCoverageLoss": 4,
+        "selectedEnemyCaptured": 4,
+        "selectedWorstNodeDifference": 1,
+        "defensiveWitnessWorstNodeDifference": -1
+      },
+      {
+        "fixture": "close-two-node-exposure-without-forgoing-a-capture",
+        "regression": "uncompensated-defense",
+        "depth": 1,
+        "rulesVersion": "territory-v3",
+        "point": [
+          4,
+          1
+        ],
+        "legacyPoint": [
+          1,
+          3
+        ],
+        "legacyMaxNodeLoss": 2,
+        "selectedMaxNodeLoss": 0,
+        "selectedMaxCoverageLoss": 0,
+        "selectedEnemyCaptured": 0,
+        "selectedWorstNodeDifference": -1,
+        "defensiveWitnessWorstNodeDifference": -1
+      },
+      {
+        "fixture": "avoid-uncompensated-one-node-branch",
+        "regression": "uncompensated-defense",
+        "depth": 1,
+        "rulesVersion": "territory-v3",
+        "point": [
+          0,
+          8
+        ],
+        "legacyPoint": [
+          5,
+          1
+        ],
+        "legacyMaxNodeLoss": 1,
+        "selectedMaxNodeLoss": 0,
+        "selectedMaxCoverageLoss": 3,
+        "selectedEnemyCaptured": 0,
+        "selectedWorstNodeDifference": 2,
+        "defensiveWitnessWorstNodeDifference": 2
+      },
+      {
+        "fixture": "avoid-uncompensated-three-node-supply-cut",
+        "regression": "uncompensated-defense",
+        "depth": 1,
+        "rulesVersion": "territory-v3",
+        "point": [
+          0,
+          8
+        ],
+        "legacyPoint": [
+          4,
+          2
+        ],
+        "legacyMaxNodeLoss": 3,
+        "selectedMaxNodeLoss": 0,
+        "selectedMaxCoverageLoss": 2,
+        "selectedEnemyCaptured": 0,
+        "selectedWorstNodeDifference": 2,
+        "defensiveWitnessWorstNodeDifference": 2
+      }
+    ],
+    "failures": []
+  },
+  "serverReplayCalibration": {
+    "status": "PENDING_AUTHENTICATION",
+    "currentServerDataRead": false,
+    "sshBatchMode": "Permission denied (publickey,password)",
+    "preparedReadOnlyLauncher": "local_artifacts/minimax-defense-20261023/server-read/login_readonly.ps1"
+  },
+  "limitations": [
+    "Six constructed replay fixtures tested under two territory versions, not twelve independent games.",
+    "Depth-1 uncompensated exposures improve; depth-2 exchanges remain supported. One depth-2 risk diagnostic remains unchanged and is not counted as a defense improvement.",
+    "No full-game win-rate test, broad timing benchmark, browser validation or deployment.",
+    "GameEngine is concurrent work, recorded by source hash and not modified by this change."
+  ]
+}
