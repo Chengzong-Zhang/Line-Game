@@ -2,6 +2,15 @@
 
 这是可更新的工作索引，不是冻结实验协议或通过收据。更新于 2026-10-24。
 
+## 最新战术准备：完整浅层贪心失败与两步自然终局预期
+
+- 新人工size8、自定义出生点B00/W22/P41的完整根仅D20、G60、PASS。完整h0的独立符号界给出vG-vD>113/3102>.02、PASS<D，任何合法entry anchor都选G；完整12/24层则应选D。仅为源码/手工条件预期，未执行、不主张自然可达，不替代默认8状态screen或教师准入。详见 `hard-early-comparison-v1-greedy-custom-preparation.md`。
+- D后W/P自动跳过→B60→P40自然终局15/11/10、B独赢；另一合法P50亦终局15/11/9、B独赢。G/PASS后W20→P30自然终局8/12/11、W独赢。每条根后恰有2个实际动作，自动跳过不计；全部根后仍live，不能授立即根胜proof。D的两种P应对均核，不以策略一致代替胜负预期。
+- size8默认V1/linear；P40/P50独立16特征给出V1分差>.09，条件预测P40。未来使用同一Search模块的multiplayerMoveFeatures核原生前后特征和argmax，非Runtime内部动作trace。完整域补入切断后非当前WHITE的60；实际P30随后封死该路，续行结论不变。
+- 11状态/4分支/14字面history哈希固定，源显式边闭包完整，不借缺边制造反例。新checker仅源码，计划各侧一次真实factory请求及4原生分支；保留阶段/packet、深值/引用/描述符/原型隔离和已知PASS负无穷编码。旧86来源及冻结材料保持；新源稿/检查器独审与身份信息见同前缀准备文件。
+- 最终checker35217B/d440fb58；旧7385766e及最终版各自身语法解析exit0，后一次仅澄清预期策略收据非内部trace。联合review15746B/7e8c2b96核22绑定、无静态must-fix，不是行为通过。`greedy-custom-inputs.json`32789B/6a0ed805末核96/96（旧86+6本轮证据+4自定义配置/原teacher边界支持源），排除可变状态头，仍非执行manifest；11运行模块闭包未扩大。
+- 状态仍SOURCE_ONLY_TACTICAL_PREPARATION / NOT_ADMITTED / NOT_RUN。完整suite、outer、正式协议/manifest/唯一执行ID及独立冻结准入仍待完成；此前不导入游戏、不调用transform/helper、不pilot或预热。原650ms/8状态32请求收益门及45/48/49.5/50s不变，不把静态反例当新棋力或提速。
+
 ## 最新短续行准备：独立 size6 防守输入，贪心反例仍缺
 
 - 新人工 size6 局面完整 BLACK 根域为 D(1,2)、G(3,1) 与 PASS。按完整枚举且有 MOVE 不主动 PASS 的实际策略，D→W02→P03→B31 后自然终局 B9/W3/P7；G/PASS→W 自动跳过→P20 后自然终局 B3/W3/P13。全部是手工/源码条件预期，未执行，不主张自然可达或任意对手策略必胜。D有3次实际响应，G/PASS仅1次，不把自动跳过计作动作。两败支只同棋盘/面积，显式边及历史分别保存。

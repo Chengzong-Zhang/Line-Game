@@ -54,3 +54,6 @@ docs/verification/multiplayer-20261022/opponent-edge-json-v1-r1-outer.json -text
 
 # Preserve the preparation readback's original PowerShell JSON bytes.
 docs/verification/multiplayer-20261022/hard-early-comparison-v1-product-readback.json -text
+
+# Preserve the greedy custom oracle review's original receipt bytes.
+docs/verification/multiplayer-20261022/hard-early-comparison-v1-greedy-custom-static-review.json -text
