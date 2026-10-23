@@ -2,13 +2,23 @@
 
 这是可更新的工作索引，不是冻结实验协议或通过收据。更新于 2026-10-23。
 
-## 最新接续：V4b 接口修复通过，唯一 Emit 因模块名为空失败
+## 最新接续：V4c 构建成功，首场宿主拒绝运行配置，已关闭
+
+- 新协议 `v3-cost-compiled-host-v4c-protocol.md` 及实现已完成，现有三个代理分别实现、独审和核对生命周期。仅新建 V4c 文件，父 V4b 原字节保留；显式传第 3 参数 `guardian-v4.dll`，并在唯一 Compilation.Create 前保存真实构造选项。
+- Data/UI 独立静审已完成且无 must-fix，review `022af386…`。唯一 metadata prepare exit0，实际 393 来源/174 编译输入/168 refs/184 target/186 bootstrap/9 copies，manifest `12e274e253ae1bf6f71bd0358ac4f293b10cb694d1589ecd42d2b008e79bd865` 已冻结；准备阶段未编译或启动候选。
+- **唯一 `v3-cost-compiled-host-v4c-r1` 已完整 FAIL/CLOSED，不重跑、不改冻结字节。** display1/1及唯一Emit1成功，实际20选项保存，ModuleName=guardian-v4.dll、keyContainer为空串/keyFile=null；before/after各177，DLL77312B/`28a9d8ad…`，父.NET10 helper加载成功（未调用Main），runtimeconfig输出198B。
+- 首normal的parent bootstrap191项于case+559.8897ms完成；fresh dotnet PID22792/FILETIME134372308107771482启动后拒绝rollForward与applyPatches并用。independent-witness初次proof702.2105ms、最后770.4203ms，exit2147516563；无fallback/终止请求。仅1个失败关闭case/0通过/余4未跑，Node/Main未进入，child CoreCLR/native模块身份未验证。case close980.9771ms，outer按case QPC接收1003.6935ms；5行journal留local。
+- outer held checker PID92696/FILETIME134372308010079385独立exit1@13130.199ms；OUTER_CLOSED14565.2227ms/工具exit1仅root转录，非独立outer logger。无强停、源码保持、仅旧server41680。原2/4/5/6/55/60/reserve3不变；build4705.3866ms非纯Emit。真实cost/续局/训练/产品仍0，两授权会话已收到结果和窗口释放。
+- 结果 `v3-cost-compiled-host-v4c-r1-result.md` 与原字节compact receipts已保存。独审同前缀 `independent-audit.json` SHA `8275673c…`，39/39证据一致，机制仍FAIL_FIRST_HOST_RUNTIME_CONFIG_BEFORE_MAIN；重核393来源/386父roles/174metadata/168refs/177前后输入/20实际options/有效PE/5行journal链/10stdout/5copy及独立退出。下一步仅据明确runtimeconfig冲突设计新版本，保留精确runtime身份与全部时限；不得修改旧模板或重跑，尚无V4d。机制成功也不自动准入真实cost。
+- 静析同前缀 `failure-static-analysis.md` SHA `38e79c98…` 已完成：严格四字段条件在preparer/checker，Main仅一般等价/hash绑定且固定输出槽，未硬编码四字段。因此最小新修订可保留Main原字节，新增三字段模板（tfm net8.0/framework8.0.21/rollForward Disable，去掉applyPatches）并改新脚本的严格契约与模板路径；不删类型/等价/哈希/实际runtime和native模块校验，不同时接受两种配置，不隐式试跑。尚未实现或验证此建议。
+
+## 已有接续：V4b 接口修复通过，唯一 Emit 因模块名为空失败
 
 - **唯一 `v3-cost-compiled-host-v4b-r1` 已完整结束 FAIL，不重跑、不改冻结实现。** 仅修 V4 的 ISymbol 显式接口调用，保留 Main/core/fixture/config 原字节、全部父 379 来源及原时限；新版本身份与同 run 跨版本共享互斥经独审。manifest `696ff637…` 实际绑定 386 来源、174 编译输入/168 refs、184 target/186 bootstrap、9 source copies，旧 V3 retainedBaseline 仍为 183 项。
 - display 方法实际调用 1/1 并返回正确入口类型，完整 entryPoint/signature 已记录。随后唯一 Emit attempt/actual 均 1、completed=true，但 `emitSucceeded=false`，诊断为 `error CS7087: Invalid module name: Name cannot be empty.`；整体仍失败。留下 0-byte `guardian-v4.dll`，不是文件不存在，也不是有效程序集；runtimeconfig 未生成、helper 未加载、0/5 场景启动、0 guardian/controlled Node。177 项 input-before、0 项 input-after；不可说完整构建首尾复查通过。
 - outer 独立 retained checker 观察 exit1 于 +11134.043 ms，无强停、源码保持。OUTER_CLOSED +12808.2849 ms/工具 exit1 是 root 转录而非独立 outer logger。build 内部区间 4248.7354 ms，BEFORE/AFTER 阶段也不等于纯 Emit 耗时；没有进入 case，不能评判新 guardian 或 2/4/5/6 秒效果。现场只旧 server41680，未停止。
 - 紧凑原字节证据 `v3-cost-compiled-host-v4b-r1-{manifest,envelope,build,checker,outer,execution-observation}.json`；结果、独审与静态分析同前缀。下一步仅据 CS7087 及实际编译器选项构造证据提出新修订，不能改旧期望 hash、反复换 run 或加预算。真实 cost/16 续局/新训练/产品变化仍 0；终极未解锁，两授权聊天已收到失败和窗口释放。
-- 独立审计 `v3-cost-compiled-host-v4b-r1-independent-audit.json` SHA `b1f7ac79…`，35/35 证据一致，机制仍 FAIL；另有 UI 报告边界复核。静析 `v3-cost-compiled-host-v4b-r1-failure-static-analysis.md` SHA `45456ff7…` 定位第 3 参数 moduleName 原样保存后触发 CS7087 的路径；null 转空串仍是推断。下一版仅建议同一次构造显式传冻结 `guardian-v4.dll`，唯一 Compilation.Create 前记录实际选项并检查 ModuleName，保留 null/空串区别；不连带改 key 字段。尚无 V4c 实现或测试，原时限、完整身份、计数和真实恢复准入边界不变。
+- 独立审计 `v3-cost-compiled-host-v4b-r1-independent-audit.json` SHA `b1f7ac79…`，35/35 证据一致，机制仍 FAIL；另有 UI 报告边界复核。静析 `v3-cost-compiled-host-v4b-r1-failure-static-analysis.md` SHA `45456ff7…` 定位第 3 参数 moduleName 原样保存后触发 CS7087 的路径；旧null转空串仍是推断。其建议后由上述V4c实现并唯一执行；V4c实际选项不能回填V4b未保存属性，旧失败与原时限保持。
 
 ## 已有接续：V4 编译宿主在入口符号绑定处失败，未进入 Emit 或场景
 

@@ -1,0 +1,1281 @@
+{
+  "schema": "lifeline-v3-cost-compiled-host-v4c-r1-independent-audit",
+  "status": "PASS_EVIDENCE_AUDIT_REPORTS_MECHANISM_FAILURE",
+  "mechanismStatus": "FAIL_FIRST_HOST_RUNTIME_CONFIG_BEFORE_MAIN",
+  "reviewer": "independent subagent /root/multiplayer_data",
+  "reviewedDate": "2026-10-23",
+  "scope": "Read-only audit of the unique V4c r1 run: successful compilation and observer helper loading followed by a failed first cold dotnet host launch. This verifies evidence consistency, not mechanism acceptance or AI performance.",
+  "runRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1",
+  "manifestSha256": "12e274e253ae1bf6f71bd0358ac4f293b10cb694d1589ecd42d2b008e79bd865",
+  "verdict": {
+    "evidenceChecksPassed": 39,
+    "evidenceChecksTotal": 39,
+    "mechanismPassed": false,
+    "entryPointDisplaySucceeded": true,
+    "emitAttemptCount": 1,
+    "actualEmitInvocations": 1,
+    "emitCompleted": true,
+    "emitSucceeded": true,
+    "buildSucceeded": true,
+    "validPeProduced": true,
+    "assemblyBytes": 77312,
+    "helperLoadedInChecker": true,
+    "mainInvokedByChecker": false,
+    "freshDotnetProcesses": 1,
+    "hostMainReached": false,
+    "parentBootstrapFilesVerified": 191,
+    "controlledNodeProcesses": 0,
+    "closedFailedCases": 1,
+    "passedCases": 0,
+    "unreachedCases": 4,
+    "failure": "The fresh dotnet process rejected the runtime configuration because rollForward coexists with applyPatches. The managed Main and guardian lifecycle were not reached.",
+    "productFilesUnchanged": true,
+    "trainingExecuted": false,
+    "realCostAdmitted": false,
+    "productionPromoted": false
+  },
+  "build": {
+    "entryPointDisplay": {
+      "method": {
+        "declaringType": "Microsoft.CodeAnalysis.ISymbol",
+        "name": "ToDisplayString",
+        "metadataToken": 100669752,
+        "parameterTypes": [
+          "Microsoft.CodeAnalysis.SymbolDisplayFormat"
+        ],
+        "returnType": "System.String",
+        "assemblyPath": "C:\\Users\\zcz\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\Microsoft.CodeAnalysis.dll",
+        "assemblySha256": "a11461236d71889c0d7e440e9b08cb2e381f59a16a845648c3809855b6305dcd",
+        "mvid": "bc961ed5-3be6-478b-adaf-34d3f75b70ec"
+      },
+      "attemptCount": 1,
+      "actualInvocationCount": 1,
+      "returned": true,
+      "result": "Lifeline.V3CompiledHostV4.Program",
+      "error": null,
+      "failureStage": null
+    },
+    "actualOptionsObservation": {
+      "stage": "before-unique-compilation-create",
+      "timestamp": "3649893713484",
+      "values": {
+        "moduleName": "guardian-v4.dll",
+        "mainTypeName": "Lifeline.V3CompiledHostV4.Program",
+        "scriptClassName": "Script",
+        "cryptoKeyContainer": "",
+        "cryptoKeyFile": null,
+        "outputKind": "ConsoleApplication",
+        "platform": "X64",
+        "optimizationLevel": "Release",
+        "deterministic": true,
+        "allowUnsafe": false,
+        "nullableContextOptions": "Disable",
+        "publicSign": false,
+        "delaySign": null,
+        "cryptoPublicKeyLength": 0,
+        "checkOverflow": false,
+        "concurrentBuild": true,
+        "reportSuppressedDiagnostics": false,
+        "warningLevel": 4,
+        "generalDiagnosticOption": "Default",
+        "metadataImportOptions": "Public"
+      },
+      "error": null
+    },
+    "emitAttempted": true,
+    "emitAttemptCount": 1,
+    "emitInvoked": true,
+    "actualEmitCount": 1,
+    "actualEmitInvocations": 1,
+    "emitCompleted": true,
+    "emitSucceeded": true,
+    "buildSucceeded": true,
+    "diagnostics": [],
+    "error": null,
+    "assemblySha256": "28a9d8ad3b885695f2ce1b013595176019624bf49f676c1071b95a0013f00d40",
+    "independentlyReadPeMetadata": {
+      "name": "Lifeline.V3CompiledHostV4",
+      "version": "0.0.0.0",
+      "mvid": "d76db2ae-9edd-4f9d-bbfd-e56157b9680a",
+      "bytes": 77312,
+      "moduleName": "guardian-v4.dll",
+      "machine": "Amd64",
+      "entryPointToken": 100663297,
+      "corFlags": "ILOnly"
+    },
+    "assemblyLoadedInChecker": true,
+    "entryInvokedInChecker": false,
+    "runtimeConfigSha256": "fee8ef7fcb8eb5d7fab9c6ad012678afd7cb5cc7612a7b976ce24e1173c88ce8",
+    "runtimeConfigBytes": 198,
+    "runtimeConfigMatchesFrozenTemplate": true,
+    "runtimeConfigAcceptedByChild": false,
+    "inputHashesBeforeCount": 177,
+    "inputHashesAfterCount": 177,
+    "allBeforeAfterInputHashesMatch": true,
+    "observedCompilationReferenceCount": 168,
+    "observationLimit": "The checker loaded the output for observer witness support in .NET 10 without calling Main. Successful build/PE/load does not prove that the target .NET 8 host ran the assembly. The observed key-container empty string and key-file null describe this run, not every signing path or the unsaved option value in the V4b parent."
+  },
+  "failure": {
+    "stage": "First fresh dotnet invocation, before managed Main, after parent bootstrap verification.",
+    "caseId": "01-normal",
+    "caseStatus": "FAIL",
+    "checkerError": "Case 01-normal failed or closed late: Cold preparation failed with zero fixture dispatch",
+    "stderr": "It's invalid to use both `rollForward` and one of `rollForwardOnNoCandidateFx` or `applyPatches` in the same runtime config.\r\nInvalid runtimeconfig.json [C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\build\\guardian-v4.runtimeconfig.json] [C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\build\\guardian-v4.runtimeconfig.dev.json]\r\n",
+    "process": {
+      "imagePath": "C:\\Program Files\\dotnet\\dotnet.exe",
+      "assemblyPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\build\\guardian-v4.dll",
+      "runtimeConfigPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\build\\guardian-v4.runtimeconfig.json",
+      "tag": "primary",
+      "pid": 22792,
+      "fallbackTargetMs": 5000,
+      "creationFileTime": "134372308107771482"
+    },
+    "exitCode": 2147516563,
+    "exitCodeHex": "0x80008093",
+    "actualRuntimeConfig": {
+      "runtimeOptions": {
+        "tfm": "net8.0",
+        "framework": {
+          "name": "Microsoft.NETCore.App",
+          "version": "8.0.21"
+        },
+        "rollForward": "Disable",
+        "applyPatches": false
+      }
+    },
+    "runtimeConfigDevFileExists": false,
+    "applicationDepsFileExists": false,
+    "hostIdentityEventObserved": false,
+    "independentTargetNativeModulesObserved": false,
+    "guardianReportExists": false,
+    "hostPreparationReceiptExists": false,
+    "controlledNodeDispatchCount": 0,
+    "interpretation": "Do not report zero host processes: one dotnet process started, acquired exact-handle witness identity and exited. Zero controlled Node dispatch and no managed host identity are separate facts.",
+    "noRetry": true
+  },
+  "caseEvidence": {
+    "caseId": "01-normal",
+    "exitProofs": [
+      {
+        "tag": "primary",
+        "pid": 22792,
+        "creationFileTime": "134372308107771482",
+        "handleKind": "independent-witness",
+        "waitMilliseconds": 0,
+        "waitReturned": true,
+        "signaled": true,
+        "exitCode": 2147516563,
+        "error": null,
+        "elapsedMs": 702.2105,
+        "status": "EXIT_OBSERVED"
+      },
+      {
+        "tag": "primary",
+        "pid": 22792,
+        "creationFileTime": "134372308107771482",
+        "handleKind": "independent-witness",
+        "waitMilliseconds": 0,
+        "waitReturned": true,
+        "signaled": true,
+        "exitCode": 2147516563,
+        "error": null,
+        "elapsedMs": 761.4969,
+        "status": "EXIT_OBSERVED"
+      },
+      {
+        "tag": "primary",
+        "pid": 22792,
+        "creationFileTime": "134372308107771482",
+        "handleKind": "independent-witness",
+        "waitMilliseconds": 0,
+        "waitReturned": true,
+        "signaled": true,
+        "exitCode": 2147516563,
+        "error": null,
+        "elapsedMs": 770.4203,
+        "status": "EXIT_OBSERVED"
+      }
+    ],
+    "bootstrap": {
+      "tag": "primary",
+      "startedAtMs": 4.8884,
+      "finishedAtMs": 559.8897,
+      "completed": 191,
+      "required": 191,
+      "success": true,
+      "error": null,
+      "requestSha256": "a6b39cc1e51ef61d7dd05c376743e727a36b6a177d2b91ce271bc4099e818555",
+      "hostSpecSha256": "3b5348f8abbb3fce7d597eb65b5106151e979ce88b1f5a2ee3080c3ba3262914",
+      "removedEnvironmentNames": [],
+      "effectiveResolverEnvironment": {
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_MULTILEVEL_LOOKUP": "0",
+        "DOTNET_ROLL_FORWARD": "Disable",
+        "DOTNET_ROLL_FORWARD_TO_PRERELEASE": "0",
+        "DOTNET_ROOT": "C:\\Program Files\\dotnet",
+        "DOTNET_ROOT_X64": "C:\\Program Files\\dotnet",
+        "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1"
+      }
+    },
+    "spawn": {
+      "imagePath": "C:\\Program Files\\dotnet\\dotnet.exe",
+      "assemblyPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\build\\guardian-v4.dll",
+      "runtimeConfigPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\build\\guardian-v4.runtimeconfig.json",
+      "tag": "primary",
+      "pid": 22792,
+      "fallbackTargetMs": 5000,
+      "creationFileTime": "134372308107771482"
+    },
+    "stderr": "It's invalid to use both `rollForward` and one of `rollForwardOnNoCandidateFx` or `applyPatches` in the same runtime config.\r\nInvalid runtimeconfig.json [C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\build\\guardian-v4.runtimeconfig.json] [C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\build\\guardian-v4.runtimeconfig.dev.json]\r\n",
+    "error": "Cold preparation failed with zero fixture dispatch",
+    "originEpochMs": 1792757210211,
+    "elapsedBeforeReportWriteMs": 856.6365,
+    "originTimestamp": "3649923838609",
+    "journalFinalHash": "bd354a17f4b9be07637be863b90f6d0383d252b399106a315e52542e764fec9c",
+    "status": "FAIL",
+    "firstGenericExitObservedMs": 697.7979,
+    "firstIndependentExitProofMs": 702.2105,
+    "firstIndependentExitJournalAppendMs": 705.8564,
+    "finalIndependentExitProofMs": 770.4203,
+    "finalIndependentExitJournalAppendMs": 770.6058,
+    "localCaseClosedMs": 980.9771,
+    "externalCaseClosedQpcMs": 1003.6935,
+    "independentWitnessObservationCount": 3,
+    "witnessObservationCountMeansProcessCount": false,
+    "journalRecords": 5,
+    "journalFileSha256": "86d3c2651923a120de4b182d4a851aa7bc1938931b8cf537455a1171ce20fc67",
+    "completedCasesFieldMeaning": "One case result was closed, with status FAIL. The completedCases=1 field is not one passing case.",
+    "unexecutedCaseIds": [
+      "02-stress",
+      "03-host-before-resume",
+      "04-host-after-resume",
+      "05-admission-rejections"
+    ],
+    "nodeMembers": 0,
+    "fixtureEvidence": null,
+    "duplicateResult": null,
+    "negativeResults": [],
+    "fallbackFired": false,
+    "forcedTerminationAttempts": 0,
+    "suiteCleanupJournalExists": false,
+    "unresolvedGuardian": false
+  },
+  "timingAndExit": {
+    "buildIntervalMs": 4705.3866,
+    "buildStartedTimestamp": "3649874924208",
+    "caseClosedLocalMs": 980.9771,
+    "frequency": 10000000,
+    "outerOriginTimestamp": "3649807388594",
+    "outerCloseTranscribedMs": 14565.2227,
+    "buildCloseReceivedBeforeCaseOriginMs": 70.4873,
+    "checkerExitObservedAtMs": 13130.199,
+    "buildFinishedTimestamp": "3649921978074",
+    "caseClosedExternalQpcMs": 1003.6935,
+    "caseOriginTimestamp": "3649923838609",
+    "outerReportBeforeWriteMs": 14531.4693,
+    "outerExitTranscribedCode": 1,
+    "checkerOriginTimestamp": "3649840265461",
+    "checkerExitCode": 1,
+    "startedEpochMs": 1792757198568,
+    "originalDeadlineEpochMs": 1792757258568,
+    "originalSuiteBudgetMs": 60000,
+    "originalForcedStopAtMs": 55000,
+    "caseStopMs": 2000,
+    "caseJobKillMs": 4000,
+    "caseObserverKillMs": 5000,
+    "caseTotalMs": 6000,
+    "finalReserveMs": 3000,
+    "buildIntervalIsPureEmitTime": false,
+    "checkerPid": 92696,
+    "checkerCreationFileTime": "134372308010079385",
+    "checkerImageSha256": "362a356ce7f0940ec74f73a8fc2c990a2cc24a38a11c90bbd8eca947110ad139",
+    "buildInProcess": true,
+    "compilerProcessSpawned": false,
+    "compilerProcessExitVerified": false,
+    "builderSelfReportAtBuildClose": "same-checker-process-still-running",
+    "outerRetainedProcessObservedCheckerExit": true,
+    "forcedStop": false,
+    "outerSelfExitIndependentlyLogged": false,
+    "timingLimit": "All times retain their own QPC origins. Build interval is not pure Emit time; first-case closure is of failed preparation, not an AI decision or passing lifecycle. Outer closure/exit itself is root tool-result transcription, not an independent logger."
+  },
+  "observationLayers": [
+    {
+      "layer": "Frozen input identities",
+      "result": "393 source hashes, parent 386 hash/role pairs, retained V3 183 hashes, 9 source copies, 174 compiler/reference metadata identities, 168 reference order, 184 target runtime files and 186 bootstrap files independently checked against current bytes."
+    },
+    {
+      "layer": "Original compiler execution",
+      "result": "Actual options snapshot, successful ISymbol display, exactly one successful Emit, 177 before/after input hashes, valid PE and checker helper load are recorded and bound by raw receipts/events. The audit read PE metadata without loading or invoking the output."
+    },
+    {
+      "layer": "Original parent bootstrap and process witness",
+      "result": "01-normal recorded 191/191 bootstrap checks complete by case +559.8897 ms, then one dotnet PID/creation/image-bound launch. Three independent-witness exit observations of that same process were sealed in the five-record journal."
+    },
+    {
+      "layer": "Unreached managed runtime",
+      "result": "The child reported an invalid runtimeconfig and exited 0x80008093 before managed Main. No HOST_IDENTITY_OBSERVED, READY, native module observation, guardian report, Node member or fixture evidence exists. Parent file verification does not establish target runtime execution."
+    },
+    {
+      "layer": "Original outer observer",
+      "result": "Raw BUILD_CLOSED, failed CASE_CLOSED and SUITE_CLOSED events are bound to exact files. The outer retained checker Process and observed exit code 1 at +13130.199 ms without force-stop."
+    },
+    {
+      "layer": "Outer's own completion",
+      "result": "The root execution-observation file transcribes exec/write_stdin output, including OUTER_CLOSED +14565.2227 ms and exit 1. It is not an independent outer-exit logger."
+    }
+  ],
+  "verificationMethod": {
+    "candidateSourceSyntaxParsedByAudit": false,
+    "candidatePreparationInvokedByAudit": false,
+    "candidateCompilationInvokedByAudit": false,
+    "candidateConstructorInvokedByAudit": false,
+    "displayApiInvokedByAudit": false,
+    "candidateAssemblyLoadedByAudit": false,
+    "candidateMethodInvokedByAudit": false,
+    "targetHostLaunchedByAudit": false,
+    "fixtureRunByAudit": false,
+    "frozenFilesModifiedByAudit": false,
+    "rawFilesHashedWith": "Get-FileHash -LiteralPath <path> -Algorithm SHA256",
+    "lengthsReadWith": "(Get-Item -LiteralPath <path>).Length",
+    "metadataReadWith": "AssemblyName.GetAssemblyName and PEReader/GetMetadataReader/GetModuleDefinition/MVID on read-only streams; MethodDefinitionHandle for recorded display, Emit and generated Main tokens; PE CorHeader entry token and machine. No candidate method invocation.",
+    "jsonDataReadWith": "Strict UTF-8 file decoding, JsonDocument duplicate-key rejection and ConvertFrom-Json -AsHashtable. JSON data parsing only.",
+    "structuralComparison": "Exact dictionary key sets and values; arrays preserve order; scalar types and values match. JSON numeric expectations use Int64.",
+    "hostSpecHashMethod": "SHA256 of the exact hostSpecJson string encoded as UTF-8 without BOM, plus a separate structural comparison.",
+    "journalHashMethod": "Each raw line has only its final sha256 field removed before UTF-8 SHA256 recomputation; previous hash, sequence and ordering are separately checked. No original file is rewritten or reserialized.",
+    "causalSourceInspection": "Frozen checker source confirms 186 bootstrap files plus five bound artifacts, request preparation charged to suite, case origin before bootstrap, Process.Start plus OpenVerified identity and ArmKillAt, sealed repeated exit observations and failure on exited host with no members.",
+    "sourceClosureCount": 393,
+    "parentSourceCount": 386,
+    "retainedBaselineSourceCount": 183,
+    "compilerAndReferenceMetadataCount": 174,
+    "actualCompilationReferenceCount": 168,
+    "targetRuntimeFileCount": 184,
+    "bootstrapFileCount": 186,
+    "parentPerInvocationBootstrapCount": 191,
+    "preservedSourceCopyCount": 9,
+    "compactRawByteCopyCount": 5,
+    "rawStdoutEventCount": 10,
+    "caseJournalRecordCount": 5,
+    "uniqueStrictJsonFileCount": 16,
+    "prohibitedActionsPerformed": []
+  },
+  "checks": [
+    {
+      "id": "manifest-raw-byte-copies",
+      "pass": true,
+      "detail": {
+        "sha256": "12e274e253ae1bf6f71bd0358ac4f293b10cb694d1589ecd42d2b008e79bd865",
+        "bytes": 417970
+      }
+    },
+    {
+      "id": "393-current-source-hashes",
+      "pass": true,
+      "detail": {
+        "checked": 393,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "386-parent-hashes-and-roles-preserved",
+      "pass": true,
+      "detail": {
+        "parentManifestSha256": "696ff637de5caffab152c385f134b3ddbe39fce62063ae254903cecaf7928173",
+        "checked": 386,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "183-retained-baseline",
+      "pass": true,
+      "detail": {
+        "checked": 183,
+        "sha256": "da87184aa3040488a5a9e2aee7a738033a3cd404da34d0adcb843187f814d0c0",
+        "mismatches": []
+      }
+    },
+    {
+      "id": "parent-plus-seven-source-union",
+      "pass": true,
+      "detail": {
+        "addedPaths": [
+          "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4b-r1-manifest.json",
+          "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4b-r1-failure-static-analysis.md",
+          "C:\\coding\\py\\line game\\web\\tools\\experiments\\prepare-v3-cost-compiled-host-v4c.ps1",
+          "C:\\coding\\py\\line game\\web\\tools\\experiments\\run-v3-cost-compiled-host-gate-v4c.ps1",
+          "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-v3-cost-compiled-host-v4c.ps1",
+          "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4c-protocol.md",
+          "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4c-implementation-review.md"
+        ]
+      }
+    },
+    {
+      "id": "nine-preserved-source-copies",
+      "pass": true,
+      "detail": {
+        "allOriginalAndCopyHashesMatch": true,
+        "checked": 9
+      }
+    },
+    {
+      "id": "three-product-hashes-unchanged",
+      "pass": true,
+      "detail": {
+        "products": [
+          {
+            "expected": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+            "sha256": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+            "path": "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js",
+            "name": "GameEngine"
+          },
+          {
+            "expected": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+            "sha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+            "path": "C:\\coding\\py\\line game\\web\\web前端\\AIEngine.js",
+            "name": "AIEngine"
+          },
+          {
+            "expected": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+            "sha256": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+            "path": "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerSearch.js",
+            "name": "MultiplayerSearch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "host-spec-exact-utf8-string-and-structure",
+      "pass": true,
+      "detail": {
+        "computedSha256": "3b5348f8abbb3fce7d597eb65b5106151e979ce88b1f5a2ee3080c3ba3262914",
+        "structuralEquivalent": true
+      }
+    },
+    {
+      "id": "174-compiler-and-reference-metadata-identities",
+      "pass": true,
+      "detail": {
+        "checked": 174,
+        "metadataMethod": "Read-only AssemblyName and PEReader; no compiler method invocation",
+        "mismatches": []
+      }
+    },
+    {
+      "id": "compiler-input-source-membership",
+      "pass": true,
+      "detail": {
+        "compilerInputCount": 174,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "168-reference-identities-and-ordinal-order",
+      "pass": true,
+      "detail": {
+        "order": "Ordinal",
+        "checked": 168,
+        "observedCount": 168,
+        "pathsAndDescriptorsMatch": true
+      }
+    },
+    {
+      "id": "184-target-runtime-file-inventory",
+      "pass": true,
+      "detail": {
+        "exactInventory": true,
+        "actualCount": 184,
+        "checked": 184,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "186-bootstrap-file-identities",
+      "pass": true,
+      "detail": {
+        "checked": 186,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "installed-host-selection-inventory",
+      "pass": true,
+      "detail": {
+        "hostFxrVersions": [
+          "6.0.16",
+          "8.0.21"
+        ],
+        "frameworkVersions": [
+          "6.0.16",
+          "8.0.21"
+        ]
+      }
+    },
+    {
+      "id": "build-role-specification-binding",
+      "pass": true,
+      "detail": {
+        "hostSpecSha256": "3b5348f8abbb3fce7d597eb65b5106151e979ce88b1f5a2ee3080c3ba3262914",
+        "runToken": "d744c7f692ca0cd831a1b13a42cebba36af12a7000ac5d33d566206449377926",
+        "mismatches": []
+      }
+    },
+    {
+      "id": "177-prebuild-and-postbuild-inputs",
+      "pass": true,
+      "detail": {
+        "prebuildCount": 177,
+        "postbuildCount": 177,
+        "postcheckCompleted": true
+      }
+    },
+    {
+      "id": "full-393-identity-role-map",
+      "pass": true,
+      "detail": {
+        "checked": 393,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "checker-preflight-full-source-map",
+      "pass": true,
+      "detail": {
+        "checked": 393
+      }
+    },
+    {
+      "id": "one-successful-display-and-method-identities",
+      "pass": true,
+      "detail": {
+        "displayMethodMetadata": {
+          "parameterNames": [
+            "format"
+          ],
+          "name": "ToDisplayString",
+          "declaringType": "Microsoft.CodeAnalysis.ISymbol",
+          "metadataToken": 100669752,
+          "signatureHex": "20010E128904",
+          "mvid": "bc961ed5-3be6-478b-adaf-34d3f75b70ec"
+        },
+        "displayRecord": {
+          "method": {
+            "declaringType": "Microsoft.CodeAnalysis.ISymbol",
+            "name": "ToDisplayString",
+            "metadataToken": 100669752,
+            "parameterTypes": [
+              "Microsoft.CodeAnalysis.SymbolDisplayFormat"
+            ],
+            "returnType": "System.String",
+            "assemblyPath": "C:\\Users\\zcz\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\Microsoft.CodeAnalysis.dll",
+            "assemblySha256": "a11461236d71889c0d7e440e9b08cb2e381f59a16a845648c3809855b6305dcd",
+            "mvid": "bc961ed5-3be6-478b-adaf-34d3f75b70ec"
+          },
+          "attemptCount": 1,
+          "actualInvocationCount": 1,
+          "returned": true,
+          "result": "Lifeline.V3CompiledHostV4.Program",
+          "error": null,
+          "failureStage": null
+        },
+        "emitMethodMetadata": {
+          "parameterNames": [
+            "peStream",
+            "pdbStream",
+            "xmlDocumentationStream",
+            "win32Resources",
+            "manifestResources",
+            "options",
+            "debugEntryPoint",
+            "sourceLinkStream",
+            "embeddedTexts",
+            "metadataPEStream",
+            "cancellationToken"
+          ],
+          "name": "Emit",
+          "declaringType": "Microsoft.CodeAnalysis.Compilation",
+          "metadataToken": 100666489,
+          "signatureHex": "200B12938C128125128125128125128125151280A50112875C1294141289FC128125151280A50112862412812511812D",
+          "mvid": "bc961ed5-3be6-478b-adaf-34d3f75b70ec"
+        },
+        "apiInvokedByAudit": false
+      }
+    },
+    {
+      "id": "single-successful-build-and-emit-helper-loaded-without-main",
+      "pass": true,
+      "detail": {
+        "diagnostics": [],
+        "actualEmitInvocations": 1,
+        "emitSucceeded": true,
+        "mainInvokedByChecker": false,
+        "emitCompleted": true,
+        "helperLoadedInChecker": true,
+        "buildSucceeded": true
+      }
+    },
+    {
+      "id": "20-actual-options-preserve-null-versus-empty",
+      "pass": true,
+      "detail": {
+        "observation": {
+          "stage": "before-unique-compilation-create",
+          "timestamp": "3649893713484",
+          "values": {
+            "moduleName": "guardian-v4.dll",
+            "mainTypeName": "Lifeline.V3CompiledHostV4.Program",
+            "scriptClassName": "Script",
+            "cryptoKeyContainer": "",
+            "cryptoKeyFile": null,
+            "outputKind": "ConsoleApplication",
+            "platform": "X64",
+            "optimizationLevel": "Release",
+            "deterministic": true,
+            "allowUnsafe": false,
+            "nullableContextOptions": "Disable",
+            "publicSign": false,
+            "delaySign": null,
+            "cryptoPublicKeyLength": 0,
+            "checkOverflow": false,
+            "concurrentBuild": true,
+            "reportSuppressedDiagnostics": false,
+            "warningLevel": 4,
+            "generalDiagnosticOption": "Default",
+            "metadataImportOptions": "Public"
+          },
+          "error": null
+        },
+        "rootCauseOfParentNotRetroactivelyProved": true,
+        "typeDistinction": "cryptoKeyContainer is an observed empty string; cryptoKeyFile and delaySign are JSON null"
+      }
+    },
+    {
+      "id": "generated-pe-identity-module-and-entrypoint",
+      "pass": true,
+      "detail": {
+        "signatureDecoded": "static System.Int32 Main(System.String[])",
+        "sha256": "28a9d8ad3b885695f2ce1b013595176019624bf49f676c1071b95a0013f00d40",
+        "mainMethodMetadata": {
+          "parameterNames": [
+            "args"
+          ],
+          "name": "Main",
+          "declaringType": "Lifeline.V3CompiledHostV4.Program",
+          "metadataToken": 100663297,
+          "signatureHex": "0001081D0E",
+          "mvid": "d76db2ae-9edd-4f9d-bbfd-e56157b9680a"
+        },
+        "identity": {
+          "name": "Lifeline.V3CompiledHostV4",
+          "version": "0.0.0.0",
+          "mvid": "d76db2ae-9edd-4f9d-bbfd-e56157b9680a",
+          "bytes": 77312,
+          "moduleName": "guardian-v4.dll",
+          "machine": "Amd64",
+          "entryPointToken": 100663297,
+          "corFlags": "ILOnly"
+        },
+        "assemblyLoadedByAudit": false
+      }
+    },
+    {
+      "id": "generated-config-exact-template-and-conflicting-options",
+      "pass": true,
+      "detail": {
+        "templateFidelityIsRuntimeAcceptance": false,
+        "bytes": 198,
+        "devConfigExists": false,
+        "applicationDepsExists": false,
+        "config": {
+          "runtimeOptions": {
+            "tfm": "net8.0",
+            "framework": {
+              "name": "Microsoft.NETCore.App",
+              "version": "8.0.21"
+            },
+            "rollForward": "Disable",
+            "applyPatches": false
+          }
+        },
+        "sha256": "fee8ef7fcb8eb5d7fab9c6ad012678afd7cb5cc7612a7b976ce24e1173c88ce8"
+      }
+    },
+    {
+      "id": "request-manifest-build-and-argument-binding",
+      "pass": true,
+      "detail": {
+        "launchToken": "f7d160301e5ed2268aefb4f55e2da282419af3bb4ecfcce957831d641869d1cf",
+        "requestSha256": "a6b39cc1e51ef61d7dd05c376743e727a36b6a177d2b91ce271bc4099e818555",
+        "note": "Request preparation is charged to the suite; the case origin is first set before bootstrap, so request creation can precede it",
+        "sourceCount": 393,
+        "requestCreatedEpochMs": 1792757210149,
+        "totalRemainingMsArgument": "5462"
+      }
+    },
+    {
+      "id": "191-parent-bootstrap-complete-before-host-spawn",
+      "pass": true,
+      "detail": {
+        "bootstrap": {
+          "tag": "primary",
+          "startedAtMs": 4.8884,
+          "finishedAtMs": 559.8897,
+          "completed": 191,
+          "required": 191,
+          "success": true,
+          "error": null,
+          "requestSha256": "a6b39cc1e51ef61d7dd05c376743e727a36b6a177d2b91ce271bc4099e818555",
+          "hostSpecSha256": "3b5348f8abbb3fce7d597eb65b5106151e979ce88b1f5a2ee3080c3ba3262914",
+          "removedEnvironmentNames": [],
+          "effectiveResolverEnvironment": {
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_MULTILEVEL_LOOKUP": "0",
+            "DOTNET_ROLL_FORWARD": "Disable",
+            "DOTNET_ROLL_FORWARD_TO_PRERELEASE": "0",
+            "DOTNET_ROOT": "C:\\Program Files\\dotnet",
+            "DOTNET_ROOT_X64": "C:\\Program Files\\dotnet",
+            "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1"
+          }
+        },
+        "closureComposition": "186 selected bootstrap files plus DLL, runtimeconfig, manifest, build receipt and request",
+        "parentVerificationDoesNotProveChildRuntimeSelection": true
+      }
+    },
+    {
+      "id": "runtimeconfig-rejection-before-controlled-main",
+      "pass": true,
+      "detail": {
+        "exitCode": 2147516563,
+        "stderr": "It's invalid to use both `rollForward` and one of `rollForwardOnNoCandidateFx` or `applyPatches` in the same runtime config.\r\nInvalid runtimeconfig.json [C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\build\\guardian-v4.runtimeconfig.json] [C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\build\\guardian-v4.runtimeconfig.dev.json]\r\n",
+        "mainReached": false,
+        "independentTargetNativeModulesObserved": false,
+        "exitCodeHex": "0x80008093",
+        "boundary": "A fresh dotnet process did start. The runtime configuration rejection prevented managed Main; no target runtime identity or guardian lifecycle was established.",
+        "hostIdentityEventObserved": false
+      }
+    },
+    {
+      "id": "five-record-raw-journal-chain",
+      "pass": true,
+      "detail": {
+        "method": "Hash exact raw JSON prefix after removing only its final sha256 field; retain all original ordering and numeric spelling",
+        "mismatches": [],
+        "finalHash": "bd354a17f4b9be07637be863b90f6d0383d252b399106a315e52542e764fec9c",
+        "rows": [
+          {
+            "sequence": 1,
+            "kind": "guardian-bootstrap-verified",
+            "elapsedMs": 633.1371,
+            "storedHash": "f655bbe6ec6fc6208d625256ea8b2a7c829df8362efcbdaa76ba1a03438d92b3",
+            "computedHash": "f655bbe6ec6fc6208d625256ea8b2a7c829df8362efcbdaa76ba1a03438d92b3"
+          },
+          {
+            "sequence": 2,
+            "kind": "guardian-spawn-bound",
+            "elapsedMs": 650.4261,
+            "storedHash": "41cf0ce191eb355f088ef76c5fb14687935468ae9d135f1321134a3e0805269c",
+            "computedHash": "41cf0ce191eb355f088ef76c5fb14687935468ae9d135f1321134a3e0805269c"
+          },
+          {
+            "sequence": 3,
+            "kind": "guardian-held-handle-exit-proof",
+            "elapsedMs": 705.8564,
+            "storedHash": "65f03f80f620a0563c503611e3f4f49a2a20f6db2c81bfb9c42a43fc43b2ed3e",
+            "computedHash": "65f03f80f620a0563c503611e3f4f49a2a20f6db2c81bfb9c42a43fc43b2ed3e"
+          },
+          {
+            "sequence": 4,
+            "kind": "guardian-held-handle-exit-proof",
+            "elapsedMs": 761.6625,
+            "storedHash": "36269607562e768869d3061e09605d8d7ef8865a1481bdc3064fb652aed8654b",
+            "computedHash": "36269607562e768869d3061e09605d8d7ef8865a1481bdc3064fb652aed8654b"
+          },
+          {
+            "sequence": 5,
+            "kind": "guardian-held-handle-exit-proof",
+            "elapsedMs": 770.6058,
+            "storedHash": "bd354a17f4b9be07637be863b90f6d0383d252b399106a315e52542e764fec9c",
+            "computedHash": "bd354a17f4b9be07637be863b90f6d0383d252b399106a315e52542e764fec9c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "one-dotnet-process-three-held-witness-exit-observations",
+      "pass": true,
+      "detail": {
+        "spawn": {
+          "imagePath": "C:\\Program Files\\dotnet\\dotnet.exe",
+          "assemblyPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\build\\guardian-v4.dll",
+          "runtimeConfigPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\build\\guardian-v4.runtimeconfig.json",
+          "tag": "primary",
+          "pid": 22792,
+          "fallbackTargetMs": 5000,
+          "creationFileTime": "134372308107771482"
+        },
+        "forcedTermination": false,
+        "firstGenericExitObservedMs": 697.7979,
+        "exitProofs": [
+          {
+            "tag": "primary",
+            "pid": 22792,
+            "creationFileTime": "134372308107771482",
+            "handleKind": "independent-witness",
+            "waitMilliseconds": 0,
+            "waitReturned": true,
+            "signaled": true,
+            "exitCode": 2147516563,
+            "error": null,
+            "elapsedMs": 702.2105,
+            "status": "EXIT_OBSERVED"
+          },
+          {
+            "tag": "primary",
+            "pid": 22792,
+            "creationFileTime": "134372308107771482",
+            "handleKind": "independent-witness",
+            "waitMilliseconds": 0,
+            "waitReturned": true,
+            "signaled": true,
+            "exitCode": 2147516563,
+            "error": null,
+            "elapsedMs": 761.4969,
+            "status": "EXIT_OBSERVED"
+          },
+          {
+            "tag": "primary",
+            "pid": 22792,
+            "creationFileTime": "134372308107771482",
+            "handleKind": "independent-witness",
+            "waitMilliseconds": 0,
+            "waitReturned": true,
+            "signaled": true,
+            "exitCode": 2147516563,
+            "error": null,
+            "elapsedMs": 770.4203,
+            "status": "EXIT_OBSERVED"
+          }
+        ],
+        "interpretation": "Three exact-handle observations of the same process, not three process launches",
+        "finalExitProof": {
+          "tag": "primary",
+          "pid": 22792,
+          "creationFileTime": "134372308107771482",
+          "handleKind": "independent-witness",
+          "waitMilliseconds": 0,
+          "waitReturned": true,
+          "signaled": true,
+          "exitCode": 2147516563,
+          "error": null,
+          "elapsedMs": 770.4203,
+          "status": "EXIT_OBSERVED"
+        }
+      }
+    },
+    {
+      "id": "one-failed-closed-case-no-node-and-four-unreached-cases",
+      "pass": true,
+      "detail": {
+        "passedCases": 0,
+        "suiteCleanupJournalExists": false,
+        "hostPreparationReceiptExists": false,
+        "controlledNodeProcesses": 0,
+        "freshDotnetProcesses": 1,
+        "unreachedCases": [
+          "02-stress",
+          "03-host-before-resume",
+          "04-host-after-resume",
+          "05-admission-rejections"
+        ],
+        "closedFailedCases": 1,
+        "guardianReportExists": false,
+        "completedCasesRecorded": 1
+      }
+    },
+    {
+      "id": "ten-stdout-events-match-outer-and-checker-phases",
+      "pass": true,
+      "detail": {
+        "stderrBytes": 0,
+        "phaseNames": [
+          "BUILD_PREPARATION_STARTED",
+          "BEFORE_UNIQUE_ROSLYN_EMIT",
+          "AFTER_UNIQUE_ROSLYN_EMIT",
+          "POST_BUILD_INPUT_CHECK_START",
+          "POST_BUILD_INPUT_CHECK_END",
+          "OUTPUT_LOAD_START",
+          "OUTPUT_LOAD_END"
+        ],
+        "eventCount": 10
+      }
+    },
+    {
+      "id": "closed-build-case-suite-raw-hash-chain",
+      "pass": true,
+      "detail": {
+        "buildClosedAtCheckerMs": 8266.2183,
+        "buildSha256": "fe01f59455c44cc2de5146ac61cb5b7a1d3d689126f17fa0bb56395ab9511ee8",
+        "suiteClosedAtCheckerMs": 9549.2766,
+        "manifestSha256": "12e274e253ae1bf6f71bd0358ac4f293b10cb694d1589ecd42d2b008e79bd865",
+        "normalCaseSha256": "a929d79d2e29627fc208713909698a78015be42f2dde86af72118eee19f86146",
+        "caseClosedAtCaseMs": 980.9771,
+        "checkerSha256": "739e4213183c40e29a6172841f27482c65a6cd693e32557f2e4a3f9586ba1357"
+      }
+    },
+    {
+      "id": "checker-builder-retained-process-exit",
+      "pass": true,
+      "detail": {
+        "observer": "Original outer retained Diagnostics.Process; audit reads the original observation and frozen observer source",
+        "imagePath": "C:\\Users\\zcz\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe",
+        "exitCode": 1,
+        "exitObservedAtOuterMs": 13130.199,
+        "pid": 92696,
+        "creationFileTime": "134372308010079385",
+        "forcedStop": false,
+        "imageSha256": "362a356ce7f0940ec74f73a8fc2c990a2cc24a38a11c90bbd8eca947110ad139"
+      }
+    },
+    {
+      "id": "unchanged-suite-and-case-budget-contract",
+      "pass": true,
+      "detail": {
+        "caseDeadlinesExercisedAsSuccessfulLifecycle": false,
+        "originalDeadlineEpochMs": 1792757258568,
+        "mismatches": [],
+        "budgets": {
+          "suiteTotalMs": 60000,
+          "automaticRetries": 0,
+          "jobKillAtMs": 4000,
+          "suiteKillAtMs": 55000,
+          "observerKillAtMs": 5000,
+          "caseTotalMs": 6000,
+          "stopAtMs": 2000,
+          "strictReportAndExitLimitMs": 6000,
+          "finalReserveMs": 3000
+        },
+        "originalStartedEpochMs": 1792757198568
+      }
+    },
+    {
+      "id": "causal-qpc-order-and-failed-case-closure",
+      "pass": true,
+      "detail": {
+        "caseClosedExternalQpcMs": 1003.6935,
+        "buildStartedTimestamp": "3649874924208",
+        "buildIntervalIsPureEmitTime": false,
+        "frequency": 10000000,
+        "outerOriginTimestamp": "3649807388594",
+        "caseReportBeforeWriteMs": 856.6365,
+        "buildReceiptIntervalMs": 4705.3866,
+        "buildCloseReceivedBeforeCaseOriginMs": 70.4873,
+        "note": "Closure is of a failed preparation case, not AI latency or passing lifecycle timing",
+        "buildFinishedTimestamp": "3649921978074",
+        "caseOriginTimestamp": "3649923838609",
+        "outerReceiveTimesMs": [
+          6803.6502,
+          9969.1977,
+          10848.4316,
+          10901.4344,
+          11251.7123,
+          11450.3721,
+          11485.3818,
+          11571.9887,
+          12646.1407,
+          12851.7309
+        ],
+        "checkerOriginTimestamp": "3649840265461",
+        "caseClosedLocalMs": 980.9771,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "five-compact-original-byte-copies",
+      "pass": true,
+      "detail": {
+        "copies": [
+          {
+            "original": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1/manifest.json",
+            "bytes": 417970,
+            "match": true,
+            "copy": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4c-r1-manifest.json",
+            "sha256": "12e274e253ae1bf6f71bd0358ac4f293b10cb694d1589ecd42d2b008e79bd865"
+          },
+          {
+            "original": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1/gate-envelope.json",
+            "bytes": 298,
+            "match": true,
+            "copy": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4c-r1-envelope.json",
+            "sha256": "4a1cd2993db0c5e0a1bdf92bc1f5a2c9c56ee89f1282703aed3a17d0f41b5807"
+          },
+          {
+            "original": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1/gate-result.json",
+            "bytes": 77061,
+            "match": true,
+            "copy": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4c-r1-checker.json",
+            "sha256": "739e4213183c40e29a6172841f27482c65a6cd693e32557f2e4a3f9586ba1357"
+          },
+          {
+            "original": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1/build/build-receipt.json",
+            "bytes": 241472,
+            "match": true,
+            "copy": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4c-r1-build.json",
+            "sha256": "fe01f59455c44cc2de5146ac61cb5b7a1d3d689126f17fa0bb56395ab9511ee8"
+          },
+          {
+            "original": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\cases\\01-normal\\result.json",
+            "bytes": 5076,
+            "match": true,
+            "copy": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4c-r1-normal-case.json",
+            "sha256": "a929d79d2e29627fc208713909698a78015be42f2dde86af72118eee19f86146"
+          }
+        ]
+      }
+    },
+    {
+      "id": "outer-close-tool-transcription-boundary",
+      "pass": true,
+      "detail": {
+        "outerToolExitCode": 1,
+        "outerCloseElapsedMs": 14565.2227,
+        "independentOuterExitLogger": false,
+        "observationKind": "root-transcription-of-exec-tool-results-not-independent-logger",
+        "note": "Root transcription of exec/write_stdin results; distinct from retained checker and dotnet witness exit evidence"
+      }
+    },
+    {
+      "id": "preparer-tool-transcription-consistency",
+      "pass": true,
+      "detail": {
+        "scope": "Metadata-only preparer snapshot; later unique gate compiled successfully",
+        "record": {
+          "manifest": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4c-r1-manifest.json",
+          "targetRuntimeFiles": 184,
+          "compilerInputCount": 174,
+          "retainedSourceCount": 183,
+          "sourceCopies": 9,
+          "sha256": "12e274e253ae1bf6f71bd0358ac4f293b10cb694d1589ecd42d2b008e79bd865",
+          "activeImplementationReferences": 168,
+          "compilationExecuted": false,
+          "run": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1",
+          "sourceCount": 393,
+          "bootstrapFiles": 186,
+          "executionStarted": false
+        }
+      }
+    },
+    {
+      "id": "no-mechanism-or-business-promotion",
+      "pass": true,
+      "detail": {
+        "strengthVerified": false,
+        "trainingUpdates": 0,
+        "realCostAdmitted": false,
+        "closedFailedCases": 1,
+        "gameDispatchCount": 0,
+        "passedCases": 0,
+        "outerStatus": "FAIL_V4C_COMPILED_HOST_OUTER",
+        "productionPromoted": false,
+        "checkerStatus": "FAIL_MECHANISM",
+        "timingGuarantee": false
+      }
+    },
+    {
+      "id": "strict-json-data-decoding",
+      "pass": true,
+      "detail": {
+        "utf8Decoding": "Strict UTF-8 for saved JSON files",
+        "duplicateKeys": "Rejected recursively using JsonDocument",
+        "uniqueJsonFileCount": 16,
+        "additionalJsonData": [
+          "hostSpecJson",
+          "10 stdout event payloads",
+          "5 journal records",
+          "prepare tool output",
+          "outer-close tool output",
+          "expected options data"
+        ],
+        "candidateSourceSyntaxParsed": false
+      }
+    }
+  ],
+  "rawEvidenceFiles": [
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4c-r1-manifest.json",
+      "sha256": "12e274e253ae1bf6f71bd0358ac4f293b10cb694d1589ecd42d2b008e79bd865",
+      "bytes": 417970
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4c-r1-outer.json",
+      "sha256": "ab61d29b9da599143286b182ed9ee2f50ad2d438ff372aa7b5f45840608707eb",
+      "bytes": 10714
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4c-r1-envelope.json",
+      "sha256": "4a1cd2993db0c5e0a1bdf92bc1f5a2c9c56ee89f1282703aed3a17d0f41b5807",
+      "bytes": 298
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4c-r1-checker.json",
+      "sha256": "739e4213183c40e29a6172841f27482c65a6cd693e32557f2e4a3f9586ba1357",
+      "bytes": 77061
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4c-r1-build.json",
+      "sha256": "fe01f59455c44cc2de5146ac61cb5b7a1d3d689126f17fa0bb56395ab9511ee8",
+      "bytes": 241472
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4c-r1-normal-case.json",
+      "sha256": "a929d79d2e29627fc208713909698a78015be42f2dde86af72118eee19f86146",
+      "bytes": 5076
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4c-r1-execution-observation.json",
+      "sha256": "7628386e8aa398a32c255cc4767e0aa0683bad2bc1caa25ffc07eaf1fd676a83",
+      "bytes": 3472
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\manifest.json",
+      "sha256": "12e274e253ae1bf6f71bd0358ac4f293b10cb694d1589ecd42d2b008e79bd865",
+      "bytes": 417970
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\gate-envelope.json",
+      "sha256": "4a1cd2993db0c5e0a1bdf92bc1f5a2c9c56ee89f1282703aed3a17d0f41b5807",
+      "bytes": 298
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\gate-result.json",
+      "sha256": "739e4213183c40e29a6172841f27482c65a6cd693e32557f2e4a3f9586ba1357",
+      "bytes": 77061
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\build\\build-receipt.json",
+      "sha256": "fe01f59455c44cc2de5146ac61cb5b7a1d3d689126f17fa0bb56395ab9511ee8",
+      "bytes": 241472
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\gate.stdout.log",
+      "sha256": "3ad2a60c35d35bc3bb4383c6b9ff39bb7586717c65972c464464dcd0516b727d",
+      "bytes": 5538
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\gate.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\build\\guardian-v4.dll",
+      "sha256": "28a9d8ad3b885695f2ce1b013595176019624bf49f676c1071b95a0013f00d40",
+      "bytes": 77312
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\build\\guardian-v4.runtimeconfig.json",
+      "sha256": "fee8ef7fcb8eb5d7fab9c6ad012678afd7cb5cc7612a7b976ce24e1173c88ce8",
+      "bytes": 198
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\cases\\01-normal\\result.json",
+      "sha256": "a929d79d2e29627fc208713909698a78015be42f2dde86af72118eee19f86146",
+      "bytes": 5076
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\cases\\01-normal\\journal.ndjson",
+      "sha256": "86d3c2651923a120de4b182d4a851aa7bc1938931b8cf537455a1171ce20fc67",
+      "bytes": 2901
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\cases\\01-normal\\run\\request.json",
+      "sha256": "a6b39cc1e51ef61d7dd05c376743e727a36b6a177d2b91ce271bc4099e818555",
+      "bytes": 72752
+    }
+  ],
+  "preservedSourceCopies": [
+    {
+      "bytes": 18173,
+      "matchesOriginal": true,
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\prepare-v3-cost-compiled-host-v4c.ps1",
+      "matchesManifest": true,
+      "sha256": "c905c75e37d76d79a8767e1139cd34a4fc9f416072570007606464ae01c788a0",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\sources\\prepare-v3-cost-compiled-host-v4c.ps1"
+    },
+    {
+      "bytes": 26288,
+      "matchesOriginal": true,
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\run-v3-cost-compiled-host-gate-v4c.ps1",
+      "matchesManifest": true,
+      "sha256": "342a9f49af1d05629d728730450864934c243894e6e84a808cbb1688925e28c0",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\sources\\run-v3-cost-compiled-host-gate-v4c.ps1"
+    },
+    {
+      "bytes": 96671,
+      "matchesOriginal": true,
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-v3-cost-compiled-host-v4c.ps1",
+      "matchesManifest": true,
+      "sha256": "69d218d17abbe5a18d8b74db696b4948b38734cb43d228ee6cc72ca046bd0e2b",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\sources\\verify-v3-cost-compiled-host-v4c.ps1"
+    },
+    {
+      "bytes": 6541,
+      "matchesOriginal": true,
+      "original": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4c-protocol.md",
+      "matchesManifest": true,
+      "sha256": "5a8fe0d14f94f655a9346909a1e1547e8ea7c19d6311fdf082907e4f69ab8f15",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\sources\\v3-cost-compiled-host-v4c-protocol.md"
+    },
+    {
+      "bytes": 12274,
+      "matchesOriginal": true,
+      "original": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4c-implementation-review.md",
+      "matchesManifest": true,
+      "sha256": "022af386cc3c3dde4a281526480af3c28ea5b2d3e3698055af21b82a1644cc3c",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\sources\\v3-cost-compiled-host-v4c-implementation-review.md"
+    },
+    {
+      "bytes": 41278,
+      "matchesOriginal": true,
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-job-guardian-v3.cs",
+      "matchesManifest": true,
+      "sha256": "823a6262c3001f108252427d5a51db6fb2ac87cff2114b23b1f40ca898eaaa97",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\sources\\v3-cost-job-guardian-v3.cs"
+    },
+    {
+      "bytes": 3961,
+      "matchesOriginal": true,
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-job-controlled-entry-v3.mjs",
+      "matchesManifest": true,
+      "sha256": "4b1cb98489ea79d12e69e6c45733f5763f485363da8c95f99e818c1f6972e24a",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\sources\\v3-cost-job-controlled-entry-v3.mjs"
+    },
+    {
+      "bytes": 45490,
+      "matchesOriginal": true,
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-compiled-host-v4.cs",
+      "matchesManifest": true,
+      "sha256": "57c5e2a601ecfb8b00b79aace13c0f182234c4153e9c5913ee1158b8e3fe30ce",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\sources\\v3-cost-compiled-host-v4.cs"
+    },
+    {
+      "bytes": 198,
+      "matchesOriginal": true,
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-compiled-host-v4.runtimeconfig.json",
+      "matchesManifest": true,
+      "sha256": "fee8ef7fcb8eb5d7fab9c6ad012678afd7cb5cc7612a7b976ce24e1173c88ce8",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4c-r1\\sources\\v3-cost-compiled-host-v4.runtimeconfig.json"
+    }
+  ],
+  "boundaries": [
+    "PASS applies only to this failed-run evidence audit. The checker and outer statuses remain FAIL_MECHANISM and FAIL_V4C_COMPILED_HOST_OUTER.",
+    "The build genuinely succeeded, produced a valid 77312-byte DLL and matching 198-byte runtimeconfig, and loaded the helper in the checker. It is incorrect to describe this run as zero Emit, zero output, or no helper load.",
+    "One fresh dotnet host process was launched. It is incorrect to describe zero host processes. The process rejected configuration before managed Main, and zero controlled Node processes were dispatched.",
+    "The generated runtimeconfig exactly matches the frozen template; that identity check does not make its rollForward/applyPatches combination valid. The preserved child stderr explicitly rejects that combination.",
+    "The actual options snapshot preserves empty cryptoKeyContainer separately from null cryptoKeyFile and DelaySign. It does not retrospectively observe the parent's unsaved ModuleName or establish universal signing-option safety.",
+    "The 191/191 parent bootstrap record establishes parent-side input verification. No child host identity or independent native-module inventory was received, so the selected target hostfxr/CoreCLR/runtime execution remains unverified.",
+    "The five-record journal has one spawn record and three witness exit records for the same PID/creation time; those are not multiple launches or successful lifecycle cases.",
+    "01-normal closed with FAIL. The other four cases never ran. No normal STOP/Job/observer fallback, stress, duplicate, negative or guardian-death success is established.",
+    "The case closed locally at 980.9771 ms and was received externally at case QPC +1003.6935 ms. These are failed-preparation closure observations, not AI latency or a universal one-second guarantee.",
+    "The original outer independently observed its checker process exit. The outer's own closure and exit are available only as root tool-result transcription.",
+    "No retry, alternate compiler, preparation, candidate syntax parse, constructor/display/Emit call, host launch, fixture/game/training execution or frozen-source edit occurred during this audit.",
+    "Real-cost calibration, kill/proposal/continuation recovery, teacher qualification, training, AI strength and production promotion remain unadmitted by this synthetic failure."
+  ],
+  "recommendation": "Preserve the closed run, valid build artifacts, conflicting runtimeconfig and complete failure receipts unchanged. Do not rerun this revision or admit real cost/training/product promotion from this evidence. Any future repair must be separately reviewed and authorized."
+}
