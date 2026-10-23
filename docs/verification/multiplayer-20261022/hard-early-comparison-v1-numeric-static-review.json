@@ -1,0 +1,35 @@
+{
+  "schema":"lifeline-hard-early-comparison-numeric-static-review-v1",
+  "reviewer":"multiplayer_ui",
+  "status":"PASS_STATIC_PREPARATION_REVIEW_NOT_EXECUTED",
+  "executionAdmitted":false,
+  "bindings":[
+    {"path":"web/tools/experiments/hard-early-comparison-v1-numeric-adapter.mjs","bytes":15552,"sha256":"4daef3b33fa931ddf20e8035efb274f20ce1c9d083b7744bdff9805684bedebe"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-numeric-cases.json","bytes":8176,"sha256":"da58112497f6cc70c937c041f7220b8342b063967e3673c845e5e91523a0c110"},
+    {"path":"web/tools/experiments/hard-early-comparison-v1-candidate.mjs","bytes":17489,"sha256":"fdc0f1cef15ea72d75cb0452b51bce16e0515706d46ba5bc85d41a708caf6e33"},
+    {"path":"web/tools/experiments/hard-early-comparison-v1-publication-adapter.mjs","bytes":28814,"sha256":"2b621e8583c7d5601ccdc5b2a7ba842c4c96b520f1fc22c7a070453f3d7adee0"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-publication-cases.json","bytes":50108,"sha256":"6acaa10feed9dadc2725cb5f54705f2656746848f975603bb894533eac71435b"}
+  ],
+  "method":"Read all new helper/case text and compare with the frozen candidate and publication-adapter seams. Metadata/JSON parsing only; no source transform, generated module, game import or case invocation.",
+  "casePartition":{"badLeaf":9,"badArea":6,"legalBoundaryControls":3,"total":18},
+  "mustFixFindings":[],
+  "staticFindings":[
+    "The future preparation function checks the numeric document, candidate and publication-adapter source identities before composing new source. Imported-module identity still belongs to the future execution manifest.",
+    "Both complete original guard statements remain verbatim between observation hooks, with exactly-one-anchor assertions. The adapter never manually throws the expected guard error.",
+    "Bad leaf values reach the real candidate leaf guard through the existing controlledLeaf seam after a completed synthetic heuristic leaf. NaN/infinities use explicit lossless encodings rather than JSON null substitution.",
+    "Bad native-area values are written by mock _updateTerritories into cachedTerritories. The existing candidate canonicalAreas guard reads those values; the adapter does not replace its integer/range condition.",
+    "Each rejected profile expects its actual error text, entered-before/not-reached-after guard trace, no returned move list or packet, zero comparisons, no intended timeout, and no response or aggregate postcheck. The first observed value is independently compared with the input specification.",
+    "Leaf 0/1 boundary controls keep terminal=false and therefore cannot manufacture immediate-terminal proof. Both complete the A anchor and retain fallback until the private deadline sentinel interrupts PASS at response entry.",
+    "The 0/N area boundary control performs the actual candidate terminal arithmetic on mocked areas, expects value=1/margin=1, reaches both guards and both postchecks, then publishes a one-root proof-only packet with C0=0. PASS is interrupted before application. This is a mock-data proof-predicate check, not a real game win.",
+    "Counters and callback order agree statically with the frozen candidate: rejected area scoring increments canonical calls but no completed leaf; rejected leaf input follows one completed heuristic leaf; legal area control records one terminal leaf and a partial-phase proof publication.",
+    "The old 46 cases and their historical uncovered-guard note remain unchanged. These eighteen additional prepared cases specify prospective direct guard coverage; they do not retroactively turn old propagation injections into guard execution."
+  ],
+  "limits":[
+    "Only the eighteen exact synthetic cases are specified. Terminal-type rejection uses one string example; malformed actor-area cases do not cover every actor/opponent/configuration/type combination.",
+    "There is no seeded previous publication in this helper. Its no-packet checks concern an initially empty packet.",
+    "No native geometry, real area correctness, source preservation, latency, strength or product integration is established.",
+    "Text-anchor matching, generated-source parsing, guard activation and profile assertions remain unexecuted. The future frozen full-suite runner/outer/manifest is still required."
+  ],
+  "reviewExecutionCounts":{"transformCalls":0,"generatedModules":0,"gameImports":0,"numericCases":0,"syntaxCheckRepeats":0,"timedRequests":0},
+  "coverageStatus":"PREPARED_DIRECT_GUARD_SPECIFICATIONS_ONLY_NOT_RUNTIME_COVERAGE"
+}

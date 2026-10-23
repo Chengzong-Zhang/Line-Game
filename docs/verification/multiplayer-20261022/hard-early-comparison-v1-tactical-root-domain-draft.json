@@ -1,0 +1,133 @@
+{
+  "schema":"lifeline-hard-early-comparison-tactical-root-domain-draft-v1",
+  "status":"STATIC_COMPLETE_LEGAL_ROOT_AND_BOUNDED_RESPONSE_PARTITION_NOT_EXECUTED",
+  "executionAdmitted":false,
+  "tacticalAdoptionStatus":"UNADMITTED",
+  "method":"Manual coordinate/ray/adjacency/explicit-edge reasoning from source and the existing synthetic fixture. No game import, transformation, scripted enumeration or search.",
+  "sources":[
+    {"path":"web/web前端/GameEngine.js","sha256":"3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca"},
+    {"path":"web/web前端/MultiplayerHardRollout.js","sha256":"436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-defence-draft.json","sha256":"cafe984d563435c60ea5d533f3c15a7aad93167d25992de4af38addb3f827a73"}
+  ],
+  "input":"Exactly the existing defence draft input; one synthetic size9 triangle with 45 points and BLACK to move. No natural reachability claim and no modified input or old expectation.",
+  "legalRootDomain":{
+    "blackNodes":[[0,0],[4,0],[4,2],[4,4],[6,2]],
+    "rayUnion":"x in {0,4,6}, or y in {0,2,4}, or x+y in {0,4,6,8}",
+    "legalMovesByY":[
+      {"y":0,"x":[1,2,3,5,6]},
+      {"y":1,"x":[0,3,5,6]},
+      {"y":2,"x":[0,1,2,3]},
+      {"y":3,"x":[0,1,3]},
+      {"y":4,"x":[0,1,2,3]},
+      {"y":5,"x":[0,1,3]},
+      {"y":6,"x":[0]},
+      {"y":7,"x":[]},
+      {"y":8,"x":[]}
+    ],
+    "moveCount":24,
+    "passIncluded":true,
+    "rootCount":25,
+    "allLegalRootKeys":["1,0","2,0","3,0","5,0","6,0","0,1","3,1","5,1","6,1","0,2","1,2","2,2","3,2","0,3","1,3","3,3","0,4","1,4","2,4","3,4","0,5","1,5","3,5","0,6","PASS"],
+    "excludedDisjointGroups":[
+      {"reason":"occupied NODE","points":[[0,0],[4,0],[4,2],[4,4],[6,2],[0,8],[2,6],[8,0]],"count":8},
+      {"reason":"enemy initial-node protection","points":[[7,0],[7,1],[0,7],[1,7]],"count":4},
+      {"reason":"ordinary placement adjacent to two existing BLACK nodes","points":[[4,1],[5,2],[4,3],[5,3]],"count":4},
+      {"reason":"outside every BLACK-node ray","points":[[1,1],[2,1],[2,3],[2,5],[1,6]],"count":5}
+    ],
+    "partitionArithmetic":"24 legal placements + 8 nodes + 4 protected + 4 three-point + 5 no-ray = 45 board points; PASS is additional.",
+    "legalityDerivation":[
+      "Existing BLACK nodes are pairwise nonadjacent. Each listed placement has at most one adjacent BLACK node, so neither ordinary three-point prohibition applies.",
+      "Each listed placement has an unblocked segment to one of the five listed BLACK nodes. On y=0 use (0,0)/(4,0); on x=0 use (0,0); on y=2 use (4,2); on y=4 use (4,4); remaining (3,1)/(1,3) use (4,0), (5,1)/(3,3)/(1,5) use (4,2), (6,1) uses (6,2), and (3,5) uses (4,4).",
+      "All target states are EMPTY or BLACK_LINE. WHITE_LINE (1,7) is already excluded by protection. No legal BLACK root is an attack.",
+      "All MOVE successor hashes have next player WHITE, distinct from the sole stored BLACK hash, so none is excluded by Superko. Native PASS is allowed while the game is live.",
+      "WHITE (1,6) stays EMPTY after every listed root: it is on no possible new segment from that root to an existing BLACK node. It connects directly to WHITE (2,6), with no three-point violation, so it witnesses no automatic skip after every BLACK root.",
+      "Thus every root is nonterminal: MOVE resets skips to zero and leaves WHITE a move; PASS gives one skip, below three, and also leaves WHITE a move. No root can be an immediate-terminal-win proof."
+    ],
+    "candidateScope":"This is the full rule domain with allowPass=true (the Rollout default and inspected root construction). It is not a computed ordering, fallback ranking or measured root coverage."
+  },
+  "boundedOneWhiteReplyThenPassDomain":{
+    "definition":"BLACK chooses one of the 25 roots. WHITE then chooses one legal MOVE or PASS. All subsequent actions are PASS. A losing witness does not mean every WHITE response wins, and neither outcome concerns unrestricted later play.",
+    "safeAgainstAllDeclaredWhiteChoices":["2,0","0,2","1,2","2,2","1,3","0,4","1,4","2,4","1,5","0,6"],
+    "safeCount":10,
+    "hasLosingWhiteCutContinuation":["1,0","3,0","5,0","6,0","0,1","3,1","5,1","6,1","3,2","0,3","3,3","3,4","0,5","3,5","PASS"],
+    "losingWitnessCount":15,
+    "unclassifiedRootsWithinThisBoundedDomain":[],
+    "safeRootCutBlockers":[
+      {"root":"2,0","reason":"cut target becomes BLACK_NODE"},
+      {"root":"0,2","reason":"new BLACK_LINE (2,2) blocks the WHITE (2,6) to (2,0) connection"},
+      {"root":"1,2","reason":"new BLACK_LINE (2,2) blocks that connection"},
+      {"root":"2,2","reason":"new BLACK_NODE (2,2) blocks that connection"},
+      {"root":"1,3","reason":"new BLACK_LINE (2,2) blocks that connection"},
+      {"root":"0,4","reason":"new BLACK_LINE (2,2) and (2,4) block that connection"},
+      {"root":"1,4","reason":"new BLACK_LINE (2,4) blocks that connection"},
+      {"root":"2,4","reason":"new BLACK_NODE (2,4) blocks that connection"},
+      {"root":"1,5","reason":"new BLACK_LINE (2,4) blocks that connection"},
+      {"root":"0,6","reason":"new BLACK_LINE (2,4) blocks that connection"}
+    ],
+    "safeRootProof":[
+      "WHITE still has only (0,8),(2,6), so its next-move ray union is unchanged. After any of these ten roots, the legal next MOVE set is a subset of the original D list: (0,2..7),(2,1..5),(1,6),(3,5). PASS is also allowed. This is a containment proof, not an assertion that all thirteen remain legal after every root.",
+      "The only original BLACK_LINE on a potentially unblocked WHITE attack ray is (2,0): (1,0) is protected, (3,0)/(4,1)/(4,3)/(5,2) are off WHITE rays, and (5,3) remains screened by original BLACK_NODE (4,4). The ten roots exclude (2,0) as detailed above.",
+      "A legal WHITE attack can therefore affect only new BLACK occupation/edges. Every original BLACK edge still has intact endpoints and original BLACK line points. Explicit-edge connectivity from (0,0) retains the entire original BLACK component and its twelve occupied points. Further crawl only adds connections. Consequently BLACK native area is at least 12, even when a new branch is removed.",
+      "For each allowed WHITE target, its connections/occupation are contained in the corresponding D response's connections/occupation: extra BLACK blockers can only remove those connections before the attack, while all original BLACK nodes survive. WHITE coverage is at most the existing D table's value, hence at most 9.",
+      "WHITE after one move has at most three nodes. The only noncollinear two-parent connection is (0,6), making a side-two triangle with no interior lattice point. Other legal targets give boundary chains or an interior chain ending above y=0; no extra enemy-free enclosed component arises. WHITE area is therefore at most 9, not merely coverage at most 9. PURPLE remains its single root with area 1.",
+      "After the fixed PASS suffix, BLACK has area at least 12 > WHITE at most 9 and PURPLE 1, so BLACK is the unique winner for every legal WHITE choice in this finite domain. This bound deliberately does not invent exact BLACK areas for the nine new roots."
+    ],
+    "safeRootNoAutoSkipWitnesses":{
+      "afterBlackRoot":{"player":"WHITE","point":[1,6]},
+      "afterAnyWhiteReply":{"player":"PURPLE","point":[6,0]},
+      "afterPurplePass":{"player":"BLACK","point":[6,0]},
+      "afterBlackPassWhenWhiteMoved":[
+        {"whiteFirstMove":"0,6","witness":[0,5],"reason":"A BLACK root at (0,6) would make this first WHITE move illegal; otherwise (0,5) is clear and has only the new WHITE (0,6) adjacent."},
+        {"whiteFirstMove":"0,7","witness":[2,5],"reason":"Direct clear connection to (2,6); no adjacent WHITE pair at that endpoint."},
+        {"whiteFirstMove":"1,6","blackRoot":"2,4","witness":[0,5],"reason":"The x=0 connection remains clear in this root branch."},
+        {"whiteFirstMove":"1,6","blackRoot":"any other safe root","witness":[2,4],"reason":"Target is EMPTY or BLACK_LINE, path via (2,5) to (2,6) is clear; an attack bypasses ordinary adjacency and an empty target is distance two from both WHITE (1,6),(2,6)."},
+        {"whiteFirstMove":"all other legal MOVE replies","witness":[0,7],"reason":"After WHITE (0,2..5), the target is WHITE_LINE and may be upgraded to NODE along the clear x=0 connection. In the other remaining branches it is EMPTY. In either case it is adjacent only to WHITE (0,8), which has no other adjacent WHITE node in these branches, so both ordinary three-point checks pass."}
+      ],
+      "whitePassBranch":"After WHITE PASS, PURPLE PASS then BLACK PASS ends naturally; no final WHITE turn is needed."
+    },
+    "losingCutContinuation":{
+      "whiteMove":[2,0],
+      "suffix":[["PASS","PURPLE"],["PASS","BLACK"],["PASS","WHITE"]],
+      "proof":"For all fifteen roots, (2,0) remains BLACK_LINE and x=2,y=1..5 remains free of BLACK occupation. WHITE connects from (2,6), overwrites (2,0), and cuts every original/root-added connection from BLACK initial to the remote component. Only a separately attached new node on x=0 or at (1,0) survives with the initial node. WHITE ends with exactly the existing G-cut nine-point component and PURPLE one point.",
+      "blackAreaGroups":[
+        {"blackArea":1,"roots":["3,0","5,0","6,0","3,1","5,1","6,1","3,2","3,3","3,4","3,5","PASS"],"retained":"(0,0) only"},
+        {"blackArea":2,"roots":["1,0"],"retained":"BLACK nodes (0,0),(1,0), their edge"},
+        {"blackArea":2,"roots":["0,1"],"retained":"BLACK nodes (0,0),(0,1), their edge"},
+        {"blackArea":4,"roots":["0,3"],"retained":"x=0,y=0..3, endpoint nodes and one edge"},
+        {"blackArea":6,"roots":["0,5"],"retained":"x=0,y=0..5, endpoint nodes and one edge"}
+      ],
+      "whiteArea":9,
+      "purpleArea":1,
+      "winner":"WHITE",
+      "blackTerminalValue":0,
+      "blackTerminalMargin":"(blackArea - 9) / 45",
+      "noAutoSkipWitnesses":{
+        "afterWhiteCut":{"player":"PURPLE","point":[6,0]},
+        "afterPurplePass":[
+          {"root":"0,1","player":"BLACK","point":[0,3]},
+          {"root":"0,3","player":"BLACK","point":[0,1]},
+          {"root":"all other losing-cut roots","player":"BLACK","point":[0,2]}
+        ],
+        "afterBlackPass":{"player":"WHITE","point":[0,6]}
+      },
+      "terminalCounters":{
+        "blackMoveRoots":{"turnCount":2,"positionRevision":5,"historyLength":3,"consecutiveSkips":3,"currentPlayer":"WHITE"},
+        "blackPassRoot":{"turnCount":1,"positionRevision":5,"historyLength":2,"consecutiveSkips":3,"currentPlayer":"WHITE"}
+      }
+    }
+  },
+  "unrestrictedOrActualPolicyDomain":{
+    "provedSafeRoots":[],
+    "provedForcedLossRoots":[],
+    "unknownRootCount":25,
+    "unknownRootsRef":"/legalRootDomain/allLegalRootKeys",
+    "unknownRootsMustRemainEligible":true,
+    "actualFallbackAnchorKnown":false,
+    "actualFullRootH0MaximumKnown":false,
+    "actualResponsePolicyBound":false,
+    "missingForFullH0Maximum":"Native graph nodes/coverage/reach metrics and h0 values have not been manually derived for all 24 MOVE successors plus PASS; the old D/G pair is insufficient. Root order, fallback anchor, sticky threshold and partial-publication progress also remain uncomputed.",
+    "missingForTacticalAdoption":"Bind real response policies and required later continuations, independently verify native root/reply states and integer-area bounds, and specify a full-root acceptance rule without discarding unknown actions. The finite PASS domain does not satisfy this gate."
+  },
+  "executionCounts":{"gameImports":0,"transformCalls":0,"scriptedLegalEnumeration":0,"nativeCases":0,"searches":0,"timedRequests":0},
+  "claimBoundary":"A complete manually derived legal-root domain and complete partition for one explicitly limited response experiment. It is not a native validation result, full-game minimax proof, actual candidate-selection result or AI-strength qualification."
+}

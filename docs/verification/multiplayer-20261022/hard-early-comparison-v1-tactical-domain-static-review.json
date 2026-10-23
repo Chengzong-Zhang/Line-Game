@@ -1,0 +1,57 @@
+{
+  "schema":"lifeline-hard-early-comparison-tactical-domain-static-review-v1",
+  "reviewer":"multiplayer_ui",
+  "status":"PASS_STATIC_WHITE_RESPONSE_REVIEW_WITH_FULL_TACTICAL_GAPS",
+  "executionAdmitted":false,
+  "tacticalAdoptionStatus":"UNADMITTED",
+  "bindings":[
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-policy-draft.json","bytes":29141,"sha256":"514ef2c615bca8a6417c236caa8388b4792f3a8eee905f380c887669a1eeb6d9"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-policy-draft.md","bytes":4112,"sha256":"135d7dbf2253fbfd21e17c55923b98479bc55c9152f0022e31da55e544577333"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-root-domain-draft.json","bytes":11957,"sha256":"ce04771e3a18f84f99051ad067f2c90c1ad58863a6dbb09e839931e5e72b68c7"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-root-domain-draft.md","bytes":3741,"sha256":"96a22b7a3b32cfeadfb987506791bb90df5cc75965420e0b0be3575c1c5a1468"},
+    {"path":"web/web前端/assets/research-ai/three-player-policy-v1.json","bytes":2354,"sha256":"8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794"},
+    {"path":"web/web前端/MultiplayerSearch.js","bytes":20093,"sha256":"de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f"},
+    {"path":"web/web前端/GameEngine.js","bytes":107430,"sha256":"3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca"},
+    {"path":"web/web前端/MultiplayerHardRollout.js","bytes":21532,"sha256":"436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a"}
+  ],
+  "reviewScope":"Independent source/coordinate review of the data agent's WHITE-policy draft. The BLACK-root-domain draft is authored by this reviewer and is bound for context, not self-certified as independently reviewed; another reviewer must review it separately.",
+  "whitePolicyMustFixFindings":[],
+  "whitePolicyStaticFindings":[
+    "The complete WHITE next-MOVE domain after G is the thirteen D responses plus the cut (2,0). Existing nodes, root protection, own-line adjacency and the blocker (4,4) exclude every other point in the WHITE source-node ray union.",
+    "The G position has a left 23-point empty component touching BLACK/WHITE and a right 2-point component touching BLACK/PURPLE. After nonattack moves, all remaining left empty points still touch both BLACK/WHITE; only (2,1) splits them into 13 and 5, preserving both contact masks.",
+    "The cut leaves empty components of 14 (BLACK/WHITE) and 20 (WHITE/PURPLE), so reach is BLACK=15, WHITE=43, PURPLE=21. Counts refer to graph metrics, not native territory area.",
+    "The ten BLACK frontier coordinates at G are correct. Nonattack rows remove a BLACK frontier point only for (2,1) and (3,5); all other rows retain ten.",
+    "All WHITE frontier sets were checked manually: x=0 targets y=2..7 give 9,8,7,6,4,4; x=2 targets y=1..5 give 12,12,10,8,6; (1,6) gives 5 and (3,5) gives 4. The cut gives x=1,y=0..6 plus x=3,y=0..5 plus (0,7), fourteen points. BLACK/PURPLE each have two after the cut.",
+    "Feature numerators match nodes, coverage, reach, opponent maxima, captured counts and gains. WHITE home distance is (8-y)/8 and triangle centrality is 3*min(x,y,8-x-y)/8. Frontier counts refer to distinct adjacent EMPTY points, not occupied-neighbor multiplicity.",
+    "The response path ranks legal MOVE candidates by the unchanged linear policy and uses PASS only if no MOVE exists. Its predicted choice remains conditional on complete enumeration finishing before deadline.",
+    "The policy artifact's territory-v2 label is retained explicitly. Applying its unchanged weights through the current V3-compatible runtime is not retraining or qualification."
+  ],
+  "independentArgmaxProof":{
+    "method":"Manual weighted coordinatewise dominance; no decimal dot products recomputed.",
+    "cutFeatureNumerators":[3,9,43,2,8,22,5,15,1,6,1,0,8,0,14,12],
+    "denominators":[45,45,45,45,45,45,45,45,45,45,1,1,8,8,45,45],
+    "reason":"Every feature with positive policy weight is at least as large for the cut as for every one of the thirteen alternatives; reach, opponent leads, capture, attack and frontier supply strict positive differences. The sole negative weight is centrality, and the cut's centrality is zero, no greater than any alternative. Thus each weighted score difference is a sum of nonnegative terms with a strictly positive term, proving the cut's unique highest score without relying on the printed decimal scores or tie-break.",
+    "conditionalUniqueArgmax":[2,0],
+    "decimalScoresSecondPlaceAndGapRecomputed":false
+  },
+  "blackRootContext":{
+    "rootCount":25,
+    "moveCount":24,
+    "passCount":1,
+    "boundedSafeCount":10,
+    "boundedLosingContinuationCount":15,
+    "domain":"One WHITE action followed by fixed PASS actions only.",
+    "actualPolicyOrUnrestrictedUnknownRoots":25,
+    "unknownActionsMustNotBeFiltered":true,
+    "fullRootH0MaximumKnown":false,
+    "externalReviewCorrection":"The data reviewer identified that the (0,7) witness is WHITE_LINE after WHITE (0,2..5), rather than EMPTY. The root draft now separately justifies legal own-line upgrade and empty-target placement; both have only WHITE (0,8) adjacent, with no existing adjacent WHITE pair. The witness and bounded result are unchanged."
+  },
+  "remainingGaps":[
+    "No native execution validates the hand-derived states, features or area bounds.",
+    "BLACK full-root h0/12/24 ranking, true fallback anchor and actual selected packet remain unproved.",
+    "Real PURPLE/BLACK continuation policies after the cut are not the fixed PASS suffix. No full-game minimax, forced-loss or strength conclusion follows.",
+    "All tactical drafts still describe one common synthetic scene, and the independent remote-player-threat scene remains absent.",
+    "This static result does not admit the original complete tactical adoption gate or an execution run."
+  ],
+  "reviewExecutionCounts":{"gameImports":0,"transformCalls":0,"enumerationScripts":0,"featureFunctionCalls":0,"dotProductsRecomputed":0,"nativeCases":0,"searches":0,"timedRequests":0}
+}

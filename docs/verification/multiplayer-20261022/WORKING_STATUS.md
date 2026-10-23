@@ -2,6 +2,14 @@
 
 这是可更新的工作索引，不是冻结实验协议或通过收据。更新于 2026-10-24。
 
+## 最新准备补记：18数值输入、完整根域与记录分析，仍未运行
+
+- 新增18数值guard规格及numeric-adapter源码：9非法leaf、6非法native area、3合法边界。未来须让实际候选原guard读取mock坏值并核前后钩子，不能手工抛同名错误；当前执行0。原candidate/14规则/46发布及旧适配器原字节保持。
+- 同一人工局面的完整BLACK域为24 MOVE+PASS；10根仅在“一次WHITE选择后固定PASS”域内保住胜利，另15根存在cut+PASS失败线。真实策略/任意后续仍25根未知。G后完整14个WHITE MOVE的静态特征/权重证明真实策略唯一首选cut(2,0)，不等于已观察执行。WHITE(0,7)见证已修为EMPTY或WHITE_LINE两分支。完整h0还缺其余23根metrics/分数、实际fallback anchor和选择，真实后续/独立远端威胁亦缺；战术采用仍UNADMITTED。
+- 新增baseline-observer及screen-analysis源码：实际published赋值指针记录，不从最后anchor/usedFallback猜来源；32请求固定序列、C0/C12/C24及实际packet/全格/全对/顺序门保持。分析器仅接受size15 original-linear，明确拒绝小盘V4；补有效source/input hash及完整fallback-only输出断言。参考每完成根加观测赋值，开销可能改变650ms内完成量，未来正式协议须明确绑插桩参考，不能称未插桩产品提速。
+- 三个新helper仅自身语法解析通过，未调用函数、transform或生成模块。静审报告是源码证据，不是数值/规则/发布/性能通过。详见 `hard-early-comparison-v1-screen-preparation.md` 与新 `screen-inputs.json`；后者仍非执行manifest。没有完整suite、outer、run ID或运行准入，不扩建监督框架。
+- 下一步聚焦尚缺的23根静态h0输入与实际anchor/后续战术判据，再接完整有限suite并独立冻结；不重算已有Taylor或已完成静审，不先pilot补预期。所有旧关闭实验保持关闭。新训练/轨迹/性能/棋力/浏览器/发布0；无本候选worker，旧server41680保留，未占计时窗口、不重复窗口释放通知；共享产品源未改，不推送部署。
+
 ## 最新准备补记：候选控制流适配器与有限战术草案，仍未准入
 
 - 新增 `hard-early-comparison-v1-publication-adapter.mjs` 和 `rule-checker.mjs` 源码：46发布事件计划驱动真实候选循环/发布/catch，14规则输入计划经真实原生单根leaf/proof检查。seed只在同一synthetic用例内重放规定前置阶段，原生单根C=0；所有真实请求仍650ms。实际transform/生成/游戏导入/用例执行均0，`node --check`只解析辅助脚本，不证明生成模块或行为。
