@@ -32,3 +32,4 @@ web/web前端/assets/research-ai/model-free-manifest.json -text
 # Bounded native-commit diagnostic: preserve the frozen PowerShell receipts.
 docs/verification/multiplayer-20261022/native-commit-probe-v3-v1-r1-outer.json -text
 docs/verification/multiplayer-20261022/native-commit-probe-v3-v1-r1-run-outer.json -text
+docs/verification/multiplayer-20261022/hard-dual-rules-node-r4.json -text

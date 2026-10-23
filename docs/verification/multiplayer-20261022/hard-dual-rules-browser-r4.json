@@ -1,0 +1,197 @@
+{
+  "schema": "lifeline-hard-rules-browser-static-audit-v1",
+  "status": "PASS_SAVED_BROWSER_CONTRACT_AUDIT",
+  "preparationIdentity": "fb39a36abda0366929f3265933f4c83b423402252c4c1f96754930ae8712d003",
+  "bundleSha256": "bf008c72281a9689c3e30b89920338e13686c558103d78e106cb25d46d71b315",
+  "browserReportedStatus": "PASS_HARD_DUAL_RULES_BROWSER_SMOKE",
+  "sourceChecks": {
+    "frozenSources": 68,
+    "allFrozenHashesMatch": true,
+    "allCurrentOriginalHashesMatch": true,
+    "buildDependenciesMatch": true,
+    "hostSha256": "f7c221c64d06c92dbc54cd220e1585b8f9900751d2fd2ff71c911657430d2f09",
+    "factoryCacheTag": "20261023-hardbundle5-defense",
+    "bundleAndNodeVerificationShareBuild": true
+  },
+  "rows": [
+    {
+      "requestId": 1,
+      "playerCount": 3,
+      "gridSize": 5,
+      "rulesVersion": "territory-v3",
+      "stateSha256": "8c11ff6d90fdb141961806428759e4285e84a97a5c34135d4b2741f2e32e0540",
+      "point": [
+        0,
+        2
+      ],
+      "messageTypes": [
+        "READY",
+        "RESULT"
+      ],
+      "reportedNativeLegal": true,
+      "modelId": "multiplayer-hard-v1",
+      "terminalEvaluation": "native-territory-v3",
+      "completedRootComparisons": 8,
+      "observedMsCopiedFromBrowser": 189.69999998807907,
+      "timingClaim": false
+    },
+    {
+      "requestId": 2,
+      "playerCount": 4,
+      "gridSize": 5,
+      "rulesVersion": "territory-v3",
+      "stateSha256": "208a37d6d269bb61d8f0093ea64e2b181e84504bf4aec27319fa8aa0d4dfc4e8",
+      "point": [
+        4,
+        2
+      ],
+      "messageTypes": [
+        "READY",
+        "RESULT"
+      ],
+      "reportedNativeLegal": true,
+      "modelId": "multiplayer-hard-v1",
+      "terminalEvaluation": "native-territory-v3",
+      "completedRootComparisons": 24,
+      "observedMsCopiedFromBrowser": 690.3999999761581,
+      "timingClaim": false
+    },
+    {
+      "requestId": 3,
+      "playerCount": 5,
+      "gridSize": 5,
+      "rulesVersion": "territory-v3",
+      "stateSha256": "c14ac77df05ad7716b03e3d45b3afec67450e9cc70913309c6a04d30fc0c30a6",
+      "point": [
+        4,
+        3
+      ],
+      "messageTypes": [
+        "READY",
+        "RESULT"
+      ],
+      "reportedNativeLegal": true,
+      "modelId": "multiplayer-hard-v1",
+      "terminalEvaluation": "native-territory-v3",
+      "completedRootComparisons": 24,
+      "observedMsCopiedFromBrowser": 651.5,
+      "timingClaim": false
+    },
+    {
+      "requestId": 4,
+      "playerCount": 6,
+      "gridSize": 5,
+      "rulesVersion": "territory-v3",
+      "stateSha256": "027b5cf28946779e891dfcf29cace96b8b07195e4c581d93a550b287a5b275f8",
+      "point": [
+        3,
+        1
+      ],
+      "messageTypes": [
+        "READY",
+        "RESULT"
+      ],
+      "reportedNativeLegal": true,
+      "modelId": "multiplayer-hard-v1",
+      "terminalEvaluation": "native-territory-v3",
+      "completedRootComparisons": 20,
+      "observedMsCopiedFromBrowser": 569.8000000119209,
+      "timingClaim": false
+    },
+    {
+      "requestId": 5,
+      "playerCount": 6,
+      "gridSize": 5,
+      "rulesVersion": "territory-v2",
+      "stateSha256": "fb2d010f72d1ff0e087b04c1ecf381e8ce2d5687d9ec5cfd3c9a10f9e1d0cdd7",
+      "point": [
+        3,
+        1
+      ],
+      "messageTypes": [
+        "READY",
+        "RESULT"
+      ],
+      "reportedNativeLegal": true,
+      "modelId": "multiplayer-hard-v1",
+      "terminalEvaluation": "native-territory-v2",
+      "completedRootComparisons": 20,
+      "observedMsCopiedFromBrowser": 560.1999999880791,
+      "timingClaim": false
+    }
+  ],
+  "lifetime": {
+    "originalStartedEpochMs": 1792733363990,
+    "originalDeadlineEpochMs": 1792733543990,
+    "maximumLifetimeMs": 180000,
+    "stoppedEpochMs": 1792733442641,
+    "reason": "STOP",
+    "pid": 46316,
+    "unchangedDeadlineAcrossMarkers": true,
+    "stoppedBeforeDeadline": true,
+    "exitCode": null,
+    "exitCodeEvidence": "The saved server-stopped marker has no exit-code field; parent execution reported exit 0 separately."
+  },
+  "visibility": [
+    {
+      "state": "visible",
+      "at": 516.1999999880791
+    }
+  ],
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+  "timingClaim": false,
+  "evidence": [
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-browser-v1-r4\\preparation.json",
+      "sha256": "fe0e65b35068ec9e0b3f60110e7183c8859d6891a815f1dd82fd865ecb1fd8f5"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-browser-v1-r4\\browser-report.json",
+      "sha256": "8651c1dfb8b1879a682e653a93d310e3af199f6a38e42cc5e58452635821438c"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-browser-v1-r4\\server-lock.json",
+      "sha256": "6fae0a6a8dca80dd1d9bd528a94810f2bf317ebc36cdfefb102c8830ef0f34c7"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-browser-v1-r4\\server-ready.json",
+      "sha256": "4733321275de3f71b185e8fca8ec735ead782829eff2331f167b4b42c48e9baf"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-browser-v1-r4\\server-stopped.json",
+      "sha256": "51eb5ced0cda0ef64a259ddac67f109ec9198e184837f95c3d32198233b1693a"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-browser-v1-r4\\STOP",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r4\\bundle-contract.json",
+      "sha256": "2b56231c66311bd512cd001f484a344c088942372ef51b388ffd0bc66964889b"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\hard-rules-browser-host-v1.mjs",
+      "sha256": "f7c221c64d06c92dbc54cd220e1585b8f9900751d2fd2ff71c911657430d2f09"
+    }
+  ],
+  "buildReceipt": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-application-build-v6-defense\\build-receipt.json",
+    "sha256": "064fc13d5067c46d83f79636a9ac5ed0a4b612594db735d997f947140860e050"
+  },
+  "verifier": {
+    "path": "C:\\coding\\py\\line game\\web\\tools\\audit-hard-rules-browser-v1.mjs",
+    "sha256": "c46edab120dc3ae346563594274f8c4b46b2d1facc4100e1eb4741dc9989a749"
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\audit-hard-rules-browser-v1.mjs",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-browser-v1-r4",
+    "local_artifacts/multiplayer-20261023/hard-rules-compat-r4/bundle-contract.json",
+    "docs/verification/multiplayer-20261022/hard-dual-rules-browser-r4.json"
+  ],
+  "limits": [
+    "Read-only evidence audit: no engine/model imports, no replay, no browser rerun and no latency recomputation.",
+    "Native legality was executed by the frozen browser harness. This audit binds its validation code and five saved true results; it is not an independent native replay.",
+    "Five opening states cannot establish large-board strength or universal subsecond behavior."
+  ]
+}

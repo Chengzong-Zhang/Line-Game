@@ -1,0 +1,204 @@
+# 多人 AI 持续改进工作状态
+
+这是可更新的工作索引，不是冻结实验协议或通过收据。更新于 2026-10-23。
+
+## 当前接续：主线程重复试走筛查未过收益门；新源码应用包已通过 r4 兼容检查
+
+- **`native-commit-probe-v3-v1-r1` 已完整结束，不再执行。** 三个原生 V3 的 4/5/6 人、15 路、128 动作快照，各取冻结枚举中的首个合法动作（不是模型首选），完成 9 对原生 `probe + playMove` 与 `captureReplayState + playMove` 对照。两侧使用真实根领土缓存、每次新建引擎，包含自动跳过和完整快照合法步枚举，9 对结果及规则/显示状态一致。配对节省中位数 **−6.5671 ms**，低于事前 5 ms 门；各人数 −7.4472/−4.8373/−6.5671 ms 也未过非负门。**不改产品提交路径，不以单项 probe 成本替代整体收益，不重测同码。** 这不排除其它动作分布的收益，仅表示该固定筛查未提供实施依据。
+- 首次外层预检误将已知静态 server PID 41680 当作竞态计算，语法/诊断均 0 次；原 `r1-outer.json` 保留。精确豁免该 PID 与命令后，唯一真实 `r1-run-outer.json` 记录语法一次、诊断一次，内部 10.0316 秒/实际进程 10.2283 秒，exit 1 为收益门失败、无超时、已回收、0 残留。14 项运行时来源保持，15 行 journal 含 9 对与 6 条进度；独立静态审计通过，见 `native-commit-probe-v3-v1-result.md`。
+- 三个固定状态的 probe 中位约 1.83/6.60/6.19 ms，完整基线提交约 230/91/127 ms。根领土计算准备观察约 2.48/2.57/1.66 秒，**属于 Node 冷恢复样本的配对计时外准备，仍计入 20 秒诊断总限；不是浏览器每步耗时或搜索耗时**。完整用户响应还包括提交/快照/渲染；不把 650 ms 搜索返回当成全程一秒。
+- 权重会话完成并提交自己的局部防守校准，最终 `AIEngine.js` SHA **`e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380`**（提交 `20e2755`），详见 `../minimax-defense-20261023/FINAL_CALIBRATION.md`。该修改影响普通 Minimax 的根风险偏好；标准多人 Hard 使用的状态工具未变，不把双人局部结果称为多人棋力提升。它已明确释放计算窗口且不再修改。
+- **源码同步已完成限定验收。** 新 `hard-application-build-v6-defense` bundle SHA `bf008c72281a9689c3e30b89920338e13686c558103d78e106cb25d46d71b315`，238050 字节/20 输入，factory 与 OnlineApp 缓存 tag 均为 `20261023-hardbundle5-defense`。相对 v5 仅 AIEngine 输入改变；关联 evidence 仅两处缓存入口改变，root 独核当前 41 项构建引用全部匹配。`hard-dual-rules-node-r4.json` 为 40 配置/18 非零请求/8 终局 PASS；`hard-dual-rules-browser-r4.json` 为原 5 个 size5 真实 Chrome 请求的独立保存证据静审 PASS。浏览器 189.7/690.4/651.5/569.8/560.2 ms 仅观察、`timingClaim:false`，不证明新版大盘棋力/普遍一秒。
+- 浏览器 host PID 46316 在原 180 秒内 STOP，约 78.9 秒、exit 0、0 残留；构建和两个 Node 检查也全部退出。旧 v5/r3 包、原失败和冻结协议保持。GameEngine 保持 `3351258b…`，没有修改 Controller/提交路径、搜索参数或模型。已有旧静态 server 41680 不属本轮 worker，未停止。当前没有本轮训练/计时任务，下一轮先核现场再取计算窗口。
+- r4 最终紧凑 Node SHA `f38eae7de6c4e68b77ad9098138a301f0d8b39cf1e0e0a8715555f11cacc2721`，browser SHA `1bf2a46b2e3e7d50342a5f92590c206a72fc9baed9670acec7a337c09253ddd5`；结果说明 `hard-defense-bundle-alignment-result-v1.md`。Node 汇总前的 `sourceCount` 数组格式草稿已原样保留，最终为 42，修正没有重跑测试。既有 heartbeat `ai` 已更新到最终结果和下一轮范围，没有新增自动任务。
+- 本轮提交 `83e3842` 保存独立诊断脚本、协议、静态分析与紧凑结果共 12 文件；两个冻结 CRLF 外层收据使用精确路径属性保留字节，已核暂存字节与原件一致。共享应用源码与其余任务改动未混入该提交；没有推送或部署。
+- 静态备选资料：`hard-ai-action-commit-static-plan-v1.md` 记录为什么不能直接删预检及异常/反馈恢复边界；`hard-rollout-prefix-static-hypothesis-v1.md` 说明 12/24 前缀复用不能解决首根零比较，重复根合法性方向此前已试过；`v3-teacher-calibration-decision-draft-v1.md` 仅是新规则终局校准草案，未执行/未冻结新训练。当前仍需新的 V3 棋力和主要耗时证据。
+- 下一轮可先静审将**已接受的精确 geometry helper 用于 live 原生完整提交**的独立小筛查：旧证据只覆盖私有搜索引擎，不能直接套用；保留原生合法枚举、自动跳过和完整快照，补查缓存生命周期、Superko、回放/悔棋和异常恢复。不重开旧 metrics/DeltaEdge/crawl，不预称收益。终局领土异步结算牵涉 `getWinner` 与终局比分同步契约，另立设计，不能只删一次同步调用。棋力草案使用 `MultiplayerSearch.MultiplayerMinimaxAI`，不是普通双人 `AIEngine.MinimaxAI`；双人校准不能代替多人教师资格。
+
+## 已有冻结结果：双规则应用兼容通过，metrics 正确性通过但速度门失败
+
+- **训练及 AI 算法 v3 的 32 局均为 COMPLETE，棋力晋升门为 FAIL。** 这里的 `heuristic-strength-v3` 是算法实验版本，实际使用 `territory-v2`，不是新 `territory-v3` 规则验收。32 局自然终局、2274 合法动作、0 截断，独立原生审计 PASS；U/M=4.5/8 低于 H/M=5.5/8，尽管 U/H=4/8 达标，也不启用终极档。详情见 `heuristic-strength-v3-results-r1.md` 与 `heuristic-strength-v3-native-audit-r1.json`。已完成任务不 resume、不重训、不重跑挑结果。
+- **metrics-loop-v1 尚无正确性用例或配对性能结果。** r1 在加载 verifier 时因缺失函数闭合产生 `SyntaxError: Unexpected reserved word`，237.0573 ms、exit 1、已回收；其后仅修复语法，9 个文件的 `metrics-loop-syntax-v1-r1.json` 为 `PASS_SYNTAX_ONLY`。r2 在创建 worker 前被原始 Search 哈希漂移阻止：期望 `e6b9b85a…`，现场 `de2b6837…`，348.2379 ms、exit 1、已回收。两个 outer 收据及原始错误日志保留，不能把语法通过、静审或启动失败算作正确性/提速通过，也不属于用例不等价或性能门失败。
+- **默认 V3 的旧包故障已修复，并通过限定的双规则应用验证。** 新 `hardbundle4-rules` 使用 build-v5-rules，bundle SHA `cc9f5b7c7f412c27dcac56ee968219394eed5a85392007b5c749aba020093b38`。`hard-dual-rules-node-r3.json` 记录 40 配置、18 次非零候选请求、8 个原生终局面积/utility 场景 PASS；`hard-dual-rules-browser-r3.json` 独立静审确认 5 个 size5 真实 Worker 请求、68 个冻结/当前源哈希、READY/RESULT 和规则回显，浏览器原报告为 PASS，host 于原 180 秒截止前 STOP、exit 0。r1 源码漂移与 r2 临时 V2-only 路由失败保留。该结果不证明 V3 棋力、大盘或任意设备一秒。
+- **独立 metrics V2 首轮正确性 PASS，唯一吞吐门 FAIL，候选不采纳。** 在冻结双规则闭包上，`metrics-loop-v3-fixtures-v2-r1.json` 原生回放 512 动作得到 12 个 V3 快照；`metrics-loop-correctness-v2-r1.json` 通过 75 用例、3166 个完整特征向量、100 次 Hard 比较及 8 个终局比较。`metrics-loop-throughput-v2-r1.json` 完成全部 28 对，但 4–6 人 21 个 ratio 的中位数 **1.03199964 < 1.05**，状态 `REJECTED_BY_PREDECLARED_GATE`。3/4/5/6 人各自中位 ratio 为 0.978786/1.034451/1.045387/1.001982，均通过 `1/1.05` 非退步门；这不能抵消总体门失败。三阶段源保持、worker 退出并回收，外部耗时 2.779/10.843/5.256 秒，exit 0/0/1。详见 `metrics-loop-v2-result.md`，没有选择性采纳或复测。
+- **本次规则变化与证据仍分开记录。** V3 为已有闭合区域与全部自有节点/线点的并集计分，开链及出生点也计分；已有模型训练来源和旧 32 局结果仍是 V2。新原生 V3 fixture 是对旧动作的合法重放，不能称 V3 模型生成的数据、V3 新训练或跨规则棋力验证。
+- **metrics 循环方向已关闭，本轮计算结束。** 不将候选接入产品，不改旧门、不重跑同码挑结果，不重启已完成训练或失败 GNN 对战。后续进展需要新问题、新算法或新的 V3 数据证据。V1/V2 manifest、派生源码、协议、失败和通过收据均保持；本任务未提交、推送或部署。共享工作区仍含大量未跟踪依赖，不能只提交 metrics 文件并称为可独立运行的代码变更。
+
+以下为历史接续快照，其中“正在运行”“资源已交”等描述仅指记录当时，不代表当前进程状态。
+
+## 历史接续：训练已完成，新排序候选验证中
+
+- **下一项改为等价的单调用 metrics 循环优化，尚未执行正确性或性能。** `policy-enumeration-current-v1-r1.json` 首轮归因PASS、1.032秒（外1.272秒），240完整候选/16特征/状态与exclusive分区一致，进程退出。当前hex after-move metrics为最大单项exclusive18.32%；crawl inclusive29.84%含nodes/rays，不能与子项相加且高频插桩会扰动占比。UI正新增隔离metrics/最小Search与Hard派生，training准备对应正确性和唯一7交替配对，data独立静审。保留所有未知/退赛占位、frontier/reach及16原公式，不跨局面缓存。新小改写的事前门见`multiplayer-metrics-loop-v1-decision.md`：4–6人21配对总体中位ratio≥1.05、每人数中位ratio≥1/1.05；不修改任何旧失败门。所有执行等待明确资源交接。
+- **连通签名复用方向已关闭。** `hex-connectivity-signature-potential-v1-r1.json` SHA `c2f5024b9f75c9928289d37fff27bc7e006d9b83a5e91dc230eca8a56c5d6150`：48调用、33唯一、15重复，229完整候选/16特征/状态和重复ordered alive一致。重复helper含必须保留的cleanup，仅占扣除记录开销后的观测枚举约1.425%；不是可实现速度收益，不写缓存变体。内部1.000秒、外1.280秒，exit0/无残留。
+- **新v3全部完成，原生审计PASS、原开发棋力门仍FAIL。** 32自然终局、2274合法动作、0截断；E/M=.5/8、H/M=5.5/8、U/M=4.5/8、U/H=4/8。本轮唯一失败项是候选对Medium得分未达到Hard，不能因U/H通过就解锁终极。Hard449决策/4757比较、U230决策/2488比较，均无零完整比较；最大651.459/651.7565ms，范围仅size5。`heuristic-strength-v3-native-audit-r1.json` SHA `4355eb251ae7f2c6ba779c0739d92e08afd5e053627b95143499747e4cb91559`，审计11.969秒/exit0，arena/guard/audit均退出，0监督异常且原截止未改。详见`heuristic-strength-v3-results-r1.md`。v3不得resume/重跑挑结果，不执行新浏览器。资源已交training运行唯一≤30秒连通签名潜力诊断，UI仅保留静态浏览器文件。
+- **唯一新32局正在运行。** 新v3恢复首轮23项PASS、42.186秒、8合成局40动作及2注入异常，收据`heuristic-strength-v3-recovery-r1.json` SHA `2d4937c3e3a6a3325fc85dc53a54ec7614cfddf4549221e591b09ec34920f687`，恢复进程全退后才启动真实任务。run `local_artifacts/multiplayer-20261023/heuristic-strength-v3-real-r1`，identity `f668c546defc4ed2c854d43514e7acbe142f292673d6403a96428615eec95e56`；原1800秒截止北京时间 **12:00:41.822**（1792728041822），启动收据`heuristic-strength-v3-launch-r1.json`。root现场读到11/32完成、803动作、attempt2/0异常，尚未完成或独立审计。data保有计算窗口直到完整结果与native audit；不另启动测试。prepare控制台继承了V2_NOT_RUN显示标签，启动收据已解释；sealed schema/algorithm/implementation均为v3，冻结代码不为文案修补。
+- **新排序运行时组合首轮已 PASS。** `hard-anchor-gnn-order-runtime-v1-real-r1.json`（SHA `f211d0df436c5ef8a8b678342844dbfc37c5053502f703701337ed482f1fb20a`）：127项、内部15.708秒、含syntax总窗口18.100秒、exit0且对应Node已退出。完整12/24的逐根评分、最终排序与原Hard相同；partial完整比较、GNN过期保留原Hard fallback及96真实排序输入检查通过。新派生额外接收外层absoluteDeadline，将入口校验计入同一650ms；同步推理仍是协作截止检查，不是严格抢占保证。旧Hard/v2源保持。data现拥有唯一计算窗口，先做新v3恢复（180/210秒内外限），PASS后按原32局门与1800秒绝对预算准备并启动唯一新run；目前尚无新棋力结果。UI只静态准备后续浏览器方案，training只静态准备连通BFS复用潜力诊断。
+- **安全上界潜力诊断已结束，不实现该剪枝变体。** `hex-linear-upper-bound-potential-v1-r1.json` 首轮 PASS，0.699 秒、229 个原生合法候选的严格上界均覆盖真实分数，进程已退出。在预先知道真实最佳分数的理想条件下，181/181 非攻击可排除，但最昂贵攻击仅 2/48 可排除；这不是实际加速，不能据此宣称一秒内保留大盘棋力。计算资源已交 UI 做新 `hard-anchor-gnn-order-v1` 的一次真实325包组合检查，外限120秒；data静态派生v3 arena、training独立静审。新32局尚未启动。
+- **下一算法已批准仅静态实施：`hard-anchor-gnn-order-v1`。** 相对当前Hard保留原medium/v4 fallback、完整linear ranking复用、12/24、leaf/.02/最终base+坐标tie，只让已验selected325 GNN决定根访问次序；共用650ms，GNN超时保留已完成原Hard合法fallback。不是失败v2的单因素根因检验，不保证等同完整650ms Hard最终棋力。UI新增独立runtime/minimal rootOrderResolver，data窄派生新v3 arena，旧v2全部冻结；numerics包复用不重训。当前尚未运行新算法，待组合/恢复/新原32局。现有heartbeat `ai` 已更新，不重复创建。
+- data对失败U/H的静态窄读已完成：8局411动作，77个Ultimate决策，无fallback-only；全部至少完成12 horizon，68到24、40到36；28保留GNN点、49改点、9PASS。该统计不建立失败原因。先前读全部2244动作在20秒停止，事实收据保留；新8并发窄读1.204秒完成。training获独占≤30秒，对4/5/6人size15 turn128固定3局做严格分数上界潜力诊断，不改搜索，不先称提速。
+- **真实32局已全部完成且原生audit通过，但晋升开发门FAIL。** `heuristic-strength-v2-native-audit-r1.json` SHA `bdad0003c0d3229acb0ee9e4badd06514a823b3c41e2a5349bf50aa411695b5c`：32自然终局/2244合法动作/0截断；E/M 0.5/8、H/M 6.5/8、U/M 6.5/8、U/H 1/8，唯U/H低于0.2375基线；U/H末席4局全0。全部实测秒内：Hard最大656.9254ms、Ultimate652.0321ms，473/215次决策均无零完整比较。arena/audit全退出，原截止保持。详见`heuristic-strength-v2-results-r1.md`。不解锁终极，不启动大盘或browser，不重跑同候选算法挑快。
+- 下一步是有依据的改进：data只读失败轨迹的fallback/phase/Pass/席位结构；UI静态比较GNN incumbent与Hard medium incumbent机制，提出保持Hard基线、GNN排序的新算法方案；training静态推导continuation线性argmax的严格安全上界，若可行先做有界剪枝潜力诊断。此前400/32均保持COMPLETE，禁止resume。新浏览器host五个文件只静态保留，未运行。尚未冻结或启动新训练/算法实验。
+- 唯一真实32局已运行：`local_artifacts/multiplayer-20261023/heuristic-strength-v2-real-r1`，identity `a5276c9edbbb280b26b9ec9293c26d7b2f4c5d9f660daa5609197d18fcf50447`，原1800秒截止北京时间11:12:36.286（1792725156286）。启动收据`heuristic-strength-v2-launch-r1.json`；root现场29/32自然终局、2110动作、attempt8/0异常。记录暂示easy/M 0.5/8、H/M 6.5/8、U/M 6.5/8、U/H 1/5，未完成且未独立audit，不作最终gate结论。data持独占，结束后执行有界原生audit。
+- 实际候选runtime组合首轮133项PASS/13.266秒，`heuristic-runtime-v2-real-r1.json` SHA `637c4c26f8fb926bceb818291e4f1755911221720f5efbdae31628847c08a9ea`，源与输入保持，无重复synthetic。四个Node初始上下文不是浏览器时延验收。新arena恢复首轮23项/42.090秒PASS，8合成局40动作/2预期异常，收据`heuristic-strength-v2-recovery-r1.json` SHA `bb240fc96fa2a31030e5e6a11cb908afbaf7c2bd034f4da0e330caaab7153816`；全部恢复进程退出后才启动真实32局。
+- 新候选真实numerics首轮PASS/exit0/reap：`local_artifacts/multiplayer-20261023/heuristic-numerics-scope300-v2-r1`，内145.203秒/外150.938秒，无timeout。96真实Node probes覆盖3–6人×5–15路，合法mask/完整状态/Float32逐字节导出通过；CPU-CUDA最大logits误差1.237e-6、Node1.132e-6。selected325 asset `03ce98c82fdd79d1fe9521d0231ed3c77c6e0dd9841d4a9d7e8e025fbf7906f0`，manifest `c4a93e37b813a170a3d33250e61ec570b293e57fdb6c6c7c3d32705c092e7926`，numerics receipt `ad7489762543eb2229295196d9f46d04e9c9adf99d9d5b2edfdd44d0ca5aa485`。四flags不变，未棋力/晋升。UI接独占≤120秒执行唯一真实runtime组合检查，不重复synthetic整套。
+- fit最终guard为COMPLETE_BEFORE_ORIGINAL_DEADLINE且相关进程已退出，总耗时1357.026秒。真实采样240新/120旧/40 SAC。selected325晚局CE从2.199431434降到1.627553646，旧多人CE从1.841747327升到2.285482030，不能称全面能力提升。helper5项/0.078秒PASS，真实CUDA numerics已启动（默认receipt选择，无candidate-step覆盖），训练仍持资源窗口。
+- 最新root现场：真实fit checkpoint及supervisor均COMPLETE，400/400更新、16/16候选，worker=null；默认按已冻结validation规则选择step325，未按对战换选。共5 attempts、2 abnormal exits、0无进展，期间段边界timeout后的持久恢复成功，不能称所有段自然退出。训练代理核guard/进程终态后执行helper和真实numerics；尚未数值/棋力验收。
+- 唯一真实fit现已启动并有持久进度：`local_artifacts/multiplayer-20261023/heuristic-training-scope300-v2-r1`，typed launch exit0/实际PID ACK；root现场checkpoint为75/400、2个已完成候选、attempt1/0异常/0无进展。training identity `d17dbeae3ef0d59aa4348052761572efc9590e8d811c78b791dbb9f7be91cf6e`，protocol文件SHA `45a64398b8c0db983a627b87121ff8f46d7108c4e4ec5e2fbfe9ed4982a3aa3f`。原绝对截止为2026-10-23 11:59:43.709北京时间（1792727983709），暂停/恢复不延长。进度数字仅此现场快照，后续读checkpoint，禁止重复launch。
+- 现有每30分钟heartbeat `ai` 已更新上述run与后续路线，未创建重复任务。numerics fresh8线程完整rehash窄修已静审，fit后先短helper检查，再inner300/outer330真实数值验证；当前计算资源由training独占。
+- 完整监督冷启动首轮PASS：`heuristic-supervised-cold-scope300-v2-r1.json`，完整host段119.088秒、1392样本/348批验证16.813秒、monitor134.425秒；1 attempt/0异常/exit0，无残留进程，0真实更新。与两次完整真实cost共同支持400更新配置，不能用纯梯度耗时推算吞吐。
+- 已冻结`configs/multiplayer-heuristic-training-v2-scope300.json`：400更新、interval25、300秒段、reserve40、原总截止7200秒；逐更新checkpoint和恢复不延期。预算依据见`heuristic-training-scope300-budget-decision-v1.md`。此条记录为准许prepare/launch，不等于已开始或完成训练。
+- 新typed launcher/dispatch首轮scope fixture14项PASS，52合成更新/102.990秒，全部进程退出；旧scope限制保持，正式scope复用权威proof bundle。结果见`heuristic-launch-scope-v2-result.md`，训练绑定期间不再改启动链源码。
+- 两次真实完整cost均PASS：cold-baseline99.719秒；25步candidate-cost137.516秒。每步含输入检查与checkpoint中位0.984秒/最大1.468秒；完整候选验证13.734秒。均为成本校准，不能作为真实fit或恢复checkpoint。
+- Lazy与新Edge组合正确性首轮147项PASS/13.0秒：118父权重精确argmax、29 canonical完整root resolver；见`lazy-edge-composition-v1-r1.json`。不是新候选权重或heuristic rollout验证。
+- UI静态实现`heuristic-v2-lazy-gnn-anytime-v1`实验runtime，data静态审查原32局评估入口；这是新算法，需要独立对战，不能称纯性能等价。终极仍禁用；未提交/推送/部署。
+
+## 最新接续：应用 v2 固定 40 请求通过，训练改用新 300/25 范围
+
+- 新300/25 CUDA范围恢复现已PASS：`heuristic-scope-v2-cuda-r1.json`，12项/52 fixture更新，内部151.266秒、外部162.141秒，exit0/reap；独立supervisor两次attempt，完整状态等价、候选保留与原deadline/job不变。Root复核9个绑定worker源hash全部一致。该52更新是恢复fixture，不计真实fit。训练资源窗口正在做实际cold-baseline cost，随后candidate25步成本及监督零更新冷验。
+- 真实loader r5现已完整PASS并exit0/reap：3431样本、129 episodes、5977绑定输入，loader124.313秒，含fresh独立全内容rehash共128.907秒、outer129.797秒，使用新240秒外限。仅为完整性/诊断验收耗时，不作独占benchmark；旧r1–r4失败不覆盖。下一步是新300/25恢复测试及真实成本，不再重跑完整loader。
+- UI补验host已STOP、exit0且CIM无进程，资源已交training。第三份补验报告和停止时间超过原900秒窗口约60/75秒，已保留，不能宣称原窗口预算合规。既存补验core回放为115请求、110落子、5取消；最终生命周期关联审计另用明确交接的10秒窗口。固定40请求的自身结论不扩大为整体验收。
+- 最终生命周期审计已在2.041秒内exit0：`hard-application-lifecycle-independent-v2-r2.json` 的Human+Hard、暂停继续、在途悔棋取消、同设置重开取消、跨刷新存档恢复五项均PASS，125次状态转移/3页。该补验本轮为四人，不冒充3–6全矩阵重测；完整范围与超窗口事实见`hard-v2-application-v2-result.md`。资源已返training执行新scope恢复。
+- `hard-application-browser-independent-v2.json` 已通过：真实 factory、正式 Hard modelId、应用包 `de551f9099…`，28 resident 最大685.5ms，12 cold 最大709.2ms，全部40请求低于1秒，172候选原生合法。大盘4–6人24请求中18次没有完整比较，共10次比较；仍不支持大盘棋力保持或任意设备/局面一秒保证。
+- 生命周期补验使用独立 r2 snapshot。首轮观察器对 Vue Proxy 使用 structuredClone 失败，异常来自测试观察器，原件保留；修复后只补交互，不重跑同包已通过的40请求。
+- loader并行窄fixture9项PASS，完整5976来源校验已提速到数秒，但真实r4在90.140秒外限仍未完成：最后89.641秒为108/129 episode，sealed JSON累计44.969秒、sample validation32.423秒。此前r3的诊断partial原子写碰撞和所有外限失败保留，运行中不读取partial；没有完整loader PASS。
+- 原60秒训练段是自定执行范围，与游戏一秒响应无关；新派生恢复测试实际使用300秒段、candidateInterval=25、52更新，旧core/旧证据保持原60/5范围。新proof bundle先验新实际范围，再把旧core仅作为原范围数值/设备/源码anchor，不能用旧proof直接放行300/25。独立静审发现并修复了自检前落盘可消费PASS的问题；自检磁盘件现在始终SELF_TEST_ONLY，只有全部测试通过后才写最终PASS，正式gate未增加绕过选项。
+- 拟正式配置仍为400更新、逐更新checkpoint，总预算最多7200秒；须先通过实际loader、新范围恢复、完整成本及监督零更新冷validation才能冻结并启动。成本包含逐更新输入stat/control和checkpoint，不能只按纯梯度吞吐推算。真实新fit仍0，终极仍禁用，未提交/推送/部署。
+
+## 接续：EdgeGeometry 已接入新应用包，训练 IO 并行修复待验
+
+- 应用v1实际操作独审已通过其限定范围：6份累计报告去重111请求、109正确Controller落子、2取消，覆盖native3–6、Hard+Easy/Medium同Worker、generic四人三角及普通双人。`hard-v2-application-v1-result.md`逐项保留边界：刷新恢复、悔棋、同人数重置中取消、暂停后继续等尚未浏览器覆盖，不能称原方案全门通过。v1服务器已STOP/exit0并核退出。
+- 新Restore候选57项正确性PASS，唯一配对整体FAIL（3/4/5/6人比1.204/1.220/1.013/1.089，7/7/4/5胜于各7对）。五、六人未达原门，不接入、不重测或挑人数；`hard-restore-edges-result-v1.md`有独立重算。
+- 已选择此前通过的原EdgeGeometry接入：新增`MultiplayerNativeGeometry.js`为接受模块仅改import路径，`MultiplayerSearch.js`增加import/install，Factory与OnlineApp对应版本号更新。精确来源映射及30context原生动作/状态一致性PASS（1.36秒）；首轮测试因隐式/显式起点序列化差异失败，原件保留，仅规范化测试开局。
+- 新应用bundle已构建且Node/factory/两套会话PASS：231571字节、20模块，SHA `de551f909904df5923eea4359801ea8573dbe9d90ff920b7f5066d7a4fe23ef5`。v2尚未浏览器计时；扩展观察器准备好但服务器未开，不能沿用v1的700.7ms作为v2结论。
+- 串行loader窄fixture r3 7项PASS，但真实r2在原90秒外限结束，88.219秒时仅5504/5976唯一refs，仍未进入episode阶段。重复去除还不足，现改为先完整规范化/heldout物理检查/冲突合并、再8线程以1MiB块完整hash；final独立rehash也为fresh并行读取，不复用加载缓存。串行源与失败均保留；并行fixture/真实r3验收进行中，真实训练cost与fit仍0。
+- 数据对live前端的新独审见 `heuristic-assembly-v2-live-frontend-dependencies-v1.md`：5976绑定path无live frontend；仅metadata/path/指定同名物理身份检查，不能当完整内容审计。冻结producer/assembly和输入源均未更改。
+
+## 接续：应用 Hard 包已构建并过固定首次请求门
+
+- 本地应用 bundle 已生成：227745字节、19模块，SHA `d1bf3a99596beea8edea68c66ad819417486eab3337da8ef3fc10ffdf005acea`。factory、实际bundle合同（8组/20 contexts）、原UI会话与新派生会话回归全部通过。
+- `hard-application-browser-independent-v1.json` 为实际factory和正式modelId的完整40请求审计PASS：28 resident最大687.1ms、12 cold最大700.7ms，0超秒，174返回候选均经原生合法性复验。源snapshot identity `ad5566368165486e56cb23babc4429df14d3fa128159cc2196e597d2b9fd84e3`。这些是新应用包实测，不沿用旧隔离包收据。
+- 仍不能声称大盘棋力保持：本轮4–6人size15的24请求中18次零完整比较，共9次完成比较。实际游戏的3–6人、混合、取消/重开及普通路径正在交互验收；固定请求不是完整产品流程通过。未部署。
+- 有界loader诊断25.531秒正常结束：10855次file_hash占17.235秒、10856次resolve占5.469秒、21708次stat占2.0秒。重复map窄修已写，11821引用合并5976原始唯一路径，保留全内容hash、heldout路径/物理别名检查及冲突拒绝；缓存按路径和物理身份限定在单次load。未验证该修复实际速度，不能用重复IO解释全部205秒。下一真实loader验收90秒外限并记录episode读取/样本校验/收尾hash分阶段进度。
+- 新 `NativeRestoreEdgesV1.mjs` 直接派生已通过的EdgeGeometry，在同一几何cache中复用恢复线段坐标，合并阻挡与空点读取且保留端点写入顺序。root已静审，57例正确性和唯一固定配对脚本准备完成，尚未运行；不能称优化通过。当前应用包仍使用原MultiplayerSearch，后续才接入通过的精确优化。
+
+## 08:22 接续：真实标签已完成，训练加载瓶颈正在修复
+
+- 真实 v2 producer 已 **COMPLETE**：109 labels、108 fit eligible，继承1659旧cells/93labels，新增213完整cells/16labels/0耗尽；19 attempts、0异常及无进展退出。原截止未改，旧v1仍STOPPED。只读完成审计 `heuristic-v2-producer-completion-readonly-v1.json` PASS，相关producer进程均退出；不要再次恢复已完成生产任务。
+- 真实assembly和独立来源/目标审计已通过：129轨迹、3431样本，dataset identity `445388db7ba21aed357f1aff6ceaf046af10decef4aef0bf006f16ad8c87cff9`。stdlib real loader在观察到205秒且未完成后定向终止，原失败收据 `heuristic-real-loader-v2-r1-interrupted.json` 保留；这不是预注册成本测量，没有loader PASS。正在有界定位重复路径解析/文件校验开销。真实cost、受监督冷validation及fit均未启动。
+- DeltaEdge首次执行24项正确性PASS，但唯一固定吞吐FAIL：3/4/5/6人配对中位比0.761/1.046/0.993/0.960，2/4/2/3次更快（各7次）。见 `hard-delta-edges-result-v1.md`；不接入、不挑人数或重测挑快。CPU窗口已明确还给training诊断。
+- Hard真实应用的factory、资源适配、bundle入口、会话测试及浏览器观测页已经实现并通过语法检查；当前代码引用的应用bundle仍待构建和实际验收，不能据此声称可玩或已发布。UI等待独占窗口。
+- 下一顺序：loader有界诊断及窄修；可在静态修复期间交UI构建/浏览器窗口；真实成本与监督冷validation通过后冻结拟合预算。终极仍禁用，未提交/推送/部署。
+
+## 08:00 接续：真实 v2 已运行，单文件首次响应门通过
+
+- 唯一真实run `local_artifacts/multiplayer-20261023/heuristic-distillation-unqualified-v2` 已启动，identity `4eba7ddddb5d018bef02e90490c77210ee2ae396cc61f9ad71f32ef06c96e81d`。新原始总截止为北京时间 **2026-10-23 09:59:12.404**（07:59:12.404启动+7200秒）；恢复或暂停均不延期。prepare30.744秒、typed launch12.293秒均exit0。
+- 首批不可变收据 `heuristic-v2-initial-durable-progress-v1.json` 为31新增完整cells/5labels/0耗尽；随后root现场读到45新增cells/6labels、attempt4、0异常/0无进展。1659cells/93labels原样继承，因此该现场快照为99/109 labels，并非109条全部完成；四个旧p4 late失败对应的新执行已完成。不要把旧失败改标成功，两个执行身份分别保留。
+- 单文件包 `hard-v2-startup-bundle-browser-independent-v1.json` PASS，SHA `ceceeea12f58c14284ad141bd757aaea51ec65366893426f4981a2229837c86c`。原40首次请求及167原生合法候选通过：28 resident最大699.9ms，12 cold最大698.8ms，无超秒。Node8组/20上下文、Chrome生命周期9项通过；实际Chrome本次handler已就绪，强制早到队列仅由Node受控检查覆盖。服务器/Worker已退出，CPU交data，不重复挑快。
+- 冷启动计时仍从创建前到RESULT；算法650ms与候选/12,24深度未改。这解决本固定池的启动瓶颈，但4–6人size15仍21/24零完整比较、仅3 comparisons，未证明大盘棋力。完整结果和应用方案见 `hard-v2-startup-bundle-v1-result.md`、`hard-v2-application-integration-plan-v1.md`。
+- root和training静态读审认可实际应用方案，UI继续最小本地实现。新包从当前AIWorker生成，整场混合席位共用稳定Worker；正式modelId、WARMUP/COMPUTE、完整状态/请求身份、取消及Ultimate拒绝保留。先新增文件，改OnlineApp/Runtime前由data确认未绑定当前run。实际路径与新包尚未验收，不能把隔离包通过当已可玩/已发布。
+- 新隔离 `NativeDeltaEdgeCleanupV1.mjs` / `MultiplayerDeltaEdgeSearchV1.mjs` 只完成代码及同伴静读：一次native候选枚举内按undo前后归属变化重验脏/新增/旧无效边。准备了45秒有界正确性入口 `verify-hard-delta-edges-v1.mjs`，**尚未执行**，无性能/棋力/接入结论。窄契约不支持任意callback改棋盘或嵌套probe；待当前真实任务释放CPU后再验证，不重复旧crawl失败尝试。
+- 已更新原有heartbeat `ai`，继续同一v2run及应用接入，不新增重复任务。真实拟合仍为0，终极仍禁用，无提交/推送/部署。
+
+## 2026-10-23 08时段接续：恢复已通过，真实补缺待浏览器窗口释放
+
+- v2 标签恢复 r5：27 项 PASS，49.152 秒，当前源码哈希与快照一致；快速协作 STOP 竞态已在专用 v2 supervisor 修复。旧通用 supervisor 的 resume 相对截止仍可能重算，原始总截止由不可变预算、worker 和独立 guard 执行，不能混称为通用监督器已修复。
+- 实际完整启动 `heuristic-v2-actual-restoration-cost-r2.json`：从 typed launcher spawn 到首个缺失 cell 可准入 11.248 秒，真实 ACK 11.617 秒。完整继承 1659 cells / 93 labels，重核 5235 refs，保留 5 条旧失败；新 cell budget/cell/label 均为 0，原件没有被重标为正式数据任务。未声称文件系统冷缓存或整个AI响应耗时。
+- root 对 74 项输入、16 源快照、原始 invocations、终态监督器/guard 及缺口预算做静态独审。`heuristic-v2-budget-decision-r1.json` 明确核准本地新 v2 一次 7200 秒总硬上限，引用原测量，不修改原测量；复核命令 `node web/tools/verify-multiplayer-heuristic-v2-prelaunch.mjs`。初次静态审计因 invocation 字段名不同在写输出前退出，修正为相应 schema 字段后 exit0；未运行模型、标签或测速。原 v1 永久 STOPPED，不延期。
+- 冻结正式配置 `web/tools/configs/multiplayer-heuristic-distillation-unqualified-v2.json`，SHA `e39724d9c5a84132cbab595e6d5db3b34c600181cedd38b6c53a9b4f31eda3f0`。109 状态中继承 93 labels，剩余 16；21 已知缺失 cells 加 11 待提议状态，新增上界 373 cells。按历史分层活跃成本与每段完整启动开销保守计划加25%余量约5462秒；全部cell各耗30秒的最坏值超过7200秒，因此不承诺一次全部完成。只有 UI 明确测试/服务器全退后，data才准备并启动唯一新run，届时生成不再延长的绝对截止。
+- 训练适配链当前通过 assembly 25项、loader 18项、CUDA entry 9项（95.344秒）、typed launcher 10项（85.481秒），相关测试进程已退出；均为独立合成/恢复验证，不是真实新拟合。真实union到齐后仍需装配/独审、实际成本与受监督0更新冷validation，再拟合和数值/棋力验证。
+- 单文件 Hard Worker 采用隔离 `esbuild@0.25.12`，bundle 235458 字节/19内置模块，原输入、import映射和工具哈希已冻结。此前最小依赖版本40请求中28常驻均秒内，但12 cold有2超秒；原失败保留。新bundle开始其唯一首轮 Node合同、Chrome生命周期与原40请求验证；暂未注册本地Runtime，未部署。
+
+## 已核验的当前应用候选
+
+- 当前分支 `codex/ai-improvement-recovery-20261021`。共享工作区存在其他任务改动；本任务未提交、推送或部署。
+- 当前本地保持 Simple300、原 Medium、完整阶段 Hard；未验收的 GNN Ultimate 现被正式 Runtime 拒绝，不能再通过旧存档绕过下拉菜单限制。新 `MultiplayerUltimateAdmission.js` 使用空的已验收发布表，在推理前返回明确错误，Worker/应用沿现有暂停保存流程显示中英文提示，保留棋局和选择，不静默换档。`ultimate-admission-integration-r1.json` 与文案修订r2均通过相应短回归：16个UI会话/4次复盘、3–6人四个真实Node Worker均在READY/RESULT前拒绝。没有浏览器交互或发布结论；旧文案不再暗示支持中途换档续局。
+- 此前已集成3–6人资源预热、根复验上下文复用、预算后复验调度、按策略加载和两 core import URL 统一。预热收据绑定旧Worker `d27211d1…`、OnlineApp `e31fceeb…`、helper `af0919c6…`；新增资格门后实际应用缓存版本为 `20261023-admission1`，Engine/Search/Model/权重仍不变，Rollout仍 `64535643…`。下述旧性能收据保持其原版本边界，不自动充当最新应用版本性能验收。
+- 预热已通过VM15项、真实Node Worker8项及集成字节独审；实际三人/六人size15两局共5次请求、25候选全部合法同Worker预热，最大672.1ms。独立原生重放还核对3个连续请求间的真实落子状态。UI看到回到人类回合并核对三人复盘。见 `multiplayer-warmup-game-v1.json`、`multiplayer-warmup-browser-v1.md`。预热领先7.8–29.8秒，计时不含UI调度/动画；不是即时点击或任意局面的1秒保证。集成后UI16session/4replay、Worker READY6场景也通过。
+- 两 core import 隔离版本已经过 VM 32 场景/5 导入故障与真实 Node Worker 17 请求/4 组人数重放、面积及 Superko 对照。已核对生产字节与该候选一致。GameEngine URL 身份 3→2，AIEngine 仍2份；不能称所有重复加载已消除。见 `worker-core-native-v1.json`。
+- 当前 Worker 浏览器原topN1冷启动24请求合法完成，但最大1270.4ms仍未过一秒门槛。新topN5 harness按实际请求覆盖四档/12个大盘局面共48请求，返回198个候选全部合法无重复、来源身份一致；4请求超过一秒，最大1519.1ms。见 `browser-core-import-cold-v1.json`、`browser-topn5-cold-v1.json`。主要超时READY之前，但READY接收时间不等于纯加载耗时。常驻topN5的112请求已分5批完成：487候选全部合法无重复、身份一致，中位199.8ms、最大678.6ms，112次全部低于一秒。见 `browser-topn5-resident-v1.json`；50请求使用后备，不能据此称棋力提高。各批结束后Worker均已终止。
+- v6 对冻结 v5 调度的 24 项及 4 组故障检查通过；独立 rollout、默认/anytime 阶段与 runtime、隔离和真实 Worker READY 等五组相关回归全部通过。独立静态审查确认改动范围及其余 27 个 snapshot 文件不变；见 `runtime-v6-regressions-v1.json`、`v6-static-independent-review-v1.json`。
+- v6 浏览器已完成：普通 112 请求通过，最大 777.7 ms；冷启动 24 请求全部合法完成，但 3 次超秒、最大 1516.3 ms，门槛失败。Hard 普通 22/28 无完整全根阶段、24/28 保留后备；不能称棋力改善。完整边界见 `runtime-v6-notes.md`。
+- v4 32 局均自然终局，2,343 动作合法和比分回放通过；**棋力门槛失败**：Easy/Medium 0.5/8，Hard/Medium 3/8，Ultimate/Medium 4/8，Ultimate/Hard 1.833333/8，最后一项低于固定参考 1.9/8。不修改旧门槛。
+- v5 普通浏览器 112 请求通过，最大 665.8 ms；大盘新 Worker 24 请求全部完成，但两次超过一秒，最大 1281.9 ms，因此冷启动门槛失败。Hard 最慢 1072.8 ms（READY 201.3 ms，后续 871.5 ms），Ultimate 最慢 1281.9 ms（READY 629.7 ms，后续 652.2 ms）。见 `browser-runtime-v5-r1.json`、`browser-cold-runtime-v5-r1.json`。旧 v4 的超时与重测通过记录均保留，未声明其原因已经解决。
+- 独立阶段诊断 `browser-timing-v2-observation-r1.json` 再次观察到启动和搜索内部超时：24 次中 7 次超过一秒，最慢 2236.3 ms。模块加载最长 1553.5 ms；另有 GNN 推理 711/783 ms、Hard 内部 1195.1 ms 的过时。诊断 wrapper 有额外开销，不能代替原 harness，也不能把所有超时归因主线程。见 `browser-timing-v2.md`。
+- 实际六人 5 路局完成简单／中等／困难三次落子，刷新后身份和行动方保持，3 步逐次复盘正确；终极仍禁用。见 `browser-ui-v5-six-player-r1.json`，截图在 `local_artifacts/multiplayer-20261023/ui-v5-six-player-replay.png`。
+- 证据以 `RESULTS.md`、`runtime-pilot-v4.json`、`runtime-pilot-v4-anytime.json` 及独立审查为准。
+
+## 当前分工和待验工作
+
+### 最新接续：启动缩依赖仍未过冷启动门；新标签任务继续做全量输入成本修复
+
+- Startup v1最小依赖路径：Node 20个真实上下文与Medium参数/身份相同，14项资源和消息生命周期检查通过；真实Chrome 9项通过，早到COMPUTE/WARMUP实际进队列且只派发一次。原40首次请求169候选全部合法，28常驻最大786.8ms，但12 cold仍2超秒（complex-3-128 1450.6ms、terminal-threat-5-15 1590ms），`hard-v2-startup-browser-independent-v1.json=LATENCY_GATE_FAILED`。4–6人15路18/24零完整比较。服务已停/exit0，不接live、不挑快重跑；`hard-v2-startup-v1-result.md`。两慢例单资源响应最长13/14.5ms，主要空档在模块请求间/求值前；不能归为网络下载或精确拆成纯构造。UI准备新单文件bundle并规范模块URL身份，保留650ms/40池/创建前起计时。
+- v2实际继承成本r1：1659成功cells（1363旧v1+296trial）、93完整labels、109固定状态、5旧失败；5235输入refs全部重哈希，新计算0。**supervisor spawn→首准入31.927秒**，其中worker10.233秒（context9.904/metadata0.162/runtime状态teacher0.168），未过固定15秒门。它没有经过typed launcher/transport，不能称真实外层启动全链；`heuristic-v2-actual-restoration-cost-r1.json`。
+- 新v2专用监督/context改为最多16并发完整文件校验，固定输入与输出顺序，不减少每poll检查，不改共享监督器。r4恢复在22项/lost-ack处失败：worker正常响应STOP并exit0早于poll，监督器先判缺COMPLETE而FATAL；原失败和69.707秒exit1保留，无残留进程。data在新副本修正且加当前marker/attempt/PID/identity限定，并将两层launcher的校验同样并发；fresh r5→cost-r2（含真实typed握手）正在排定执行，尚未启动真实补缺。
+- 混合装配r3已25项/19.647秒PASS，增加COMPLETE耗时/score/margin/terminal严格校验及protocolRef单次缓存；loader v2-r1为18项/12.109秒PASS，12.109秒是整个正负例suite，不是单次冷loader。见`heuristic-v2-training-adapter-20261023.md`。CUDA薄入口、launcher、真实数据cost/fit均未执行；真实cost还必须明确监督host扫描与poll竞争是否计入，不能从纯Python计时推整段60秒通过。
+- 当前CPU：data r5恢复和成本→training CUDA薄入口；UI只准备bundle。root已完成两项crawl尝试，均未过各自完整性能门，不再跑其整步/浏览器。
+
+### 07:33 接续增量：v2 恢复和混合装配已有合成通过，仍未启动真实补缺
+
+- `heuristic-label-v2-recovery-r2.json` 20项/43.290秒通过且所有fixture进程退出；r1为fixture误用20000ms而不匹配旧冻结2500ms，在0项处拒绝，原件保留。UI只读独审`heuristic-label-v2-recovery-independent-r2.json`核了41个原件及真实监督退出事件，但源已新增preflight路径，r2是历史证据，不能凭它启动当前字节。data准备fresh r3并增加每次invocation原始记录/源码快照，再测真实1363个v1完整cells加296个trial cells的全链恢复成本。
+- `heuristic-assembly-fixture-v2-r2.json` 20项/19.974秒通过：42合成样本，旧v3/旧v1原始成功、新v2重算、旧exhausted/incomplete来源、heldout别名、来源/目标伪造拒绝等。r1发现旧config字段访问，已改为按schema读取v2.teacherSettings或旧config，失败保留。这不是实际标签装配或训练。
+- 监督器pause/resume自己的deadline有重算，r2观察晚3438ms；原absolute-budget及guard仍不变。独审明确区分监督器内部时间与worker/guard执行的原始总截止，不声称监督器已修好。正式v2须以当前worker/guard复核与r3为准。
+- 另一项更小的settled-crawl候选已通过17项/9.056秒及4项触发/缺edge拒绝补例（1.336秒）；完整原生枚举内非攻击可省冗余actor重扫，攻击/证明不成立仍原生。但唯一固定配对总体FAIL：五/六人局部比1.137/1.114、均6/7更快，四人未过门且边际median回退。不凭同一数据事后挑人数接入，未做整步/浏览器；见`hard-settled-crawl-result-v1.md`。它与已弃用probe-crawl依赖表不同。
+- CPU交接：data r3→真实恢复成本；UI最小依赖Worker验证与training薄loader/入口恢复准备中，按就绪顺序串行计时。当前真实v2补缺、真实新拟合均未开始，终极仍禁用。现有heartbeat `ai` 已更新当前停止/补缺路线，不会恢复旧v1。
+
+### 07:20 接续增量：两项局部提速通过，浏览器冷启动仍未过门
+
+- EdgeGeometry固定完整候选配对全部通过：四个15路/turn128局面，各1 warmup+7交替配对；3/4/5/6人中位配对比为1.678/1.400/1.199/1.229，均7/7更快，候选和特征完全相同。`hard-edge-policy-throughput-v1.json`及`hard-edge-performance-v1.md`。整步12局面/24决策全合法且<1秒，candidate最大656.252ms；完整比较12对8的增益仅在三人，4–6人九局双方仍零比较，未证明大盘棋力改善。
+- Lazy GNN配对一次完成15.552秒，12晚局各7对共84对全部更快，中位旧/新1.4349–3.1721；logits与原prior argmax一致。`lazy-gnn-paired-timing-v1.json`与UI独立文件审计`lazy-gnn-paired-timing-independent-v1.json`；这是模型决策阶段，不包括rollout/Worker启动，不代表全场景1秒。
+- Hard V2浏览器r1因隔离shim相对路径错误，三批0 RESULT，失败已保留。只改路径的新r2完成40请求/176原生合法候选、38源首尾一致，但预定一秒门失败：28常驻请求全<1秒，最大983.3ms；12新Worker中initial-6-15=1513ms、terminal-threat-4-15=1593.5ms，READY分别860.9/942.4ms。22/40零完整比较，大盘4–6人20/24零比较。`hard-v2-browser-independent-r2.json`。不接入Hard V2、不重测挑快。UI准备最小依赖Worker，完整创建到RESULT计时保留。
+- 新隔离probe-crawl在每次候选枚举内复用未改变格子的扫描依赖。17项/8.858秒正确性通过，覆盖512原生动作、1029候选特征、Superko/异常及42固定工作量比较；但随后唯一固定配对**失败，已弃用**：3/4/5/6人中位配对比0.767/1.038/1.057/1.023，更快次数0/4/4/5（各7对），三人明显回退。只保留隔离源码和失败证据，不再整步/浏览器测试、不集成；范围与未验adapter限制见`hard-probe-crawl-rejected-v1.md`。
+- v2补缺执行链及assembly/loader仍在实现。data拥有下一CPU窗口做有界恢复与实际1363旧cells继承成本；未冻结、未启动真实v2任务，真实新拟合仍为0。旧v1保持STOPPED。
+
+### 07:08 接续增量：旧标签任务已停止，新训练尚未启动
+
+- `heuristic-distillation-unqualified-v1` 的固定p4/validation/late四状态（ply96/128/160/192）均出现永久BUDGET_EXHAUSTED，现有非空覆盖门已不可满足。见`heuristic-fixed-bucket-failure-v1.json`；其`maximumFitEligibleStatesUnderThisProtocol=0`仅指该固定桶，不表示其余已完成标签都无效。原30秒预算/标签/检查点均不改写。
+- 主代理授权停止已无法满足覆盖的旧实验。data核根目录与identity后于07:06:43.119写STOP；supervisor在07:06:47为STOPPED、worker=null、attempt152/0异常/0无进展；07:06:56命令行核本run已无进程，guard为TERMINAL_SUPERVISOR并退出。完整union/proof没有生成，真实assembly/cost/fit未执行，不把partial当完整。
+- 首耗尽的证据显示仅2.406秒是无worker空档；至少25.395秒在本cell求值前的恢复/校验/重建区域，不能把全部耗时称为空档或纯kernel。现有控制把60秒segment预留的30秒同时用于cell内beforeStep，使正常计算也在第30秒YIELD；重复两遍旧记录及旧engine/leaf geometry重建进一步消耗时间。后两段first durable progress观测上界23.731/22.749秒，未证明持续上升。见`heuristic-first-exhaustion-observation-v1.json`和`heuristic-worker-first-progress-observation-v1.json`。
+- 07:08已把独占窗口交UI执行冻结Hard V2浏览器40请求及独审，结束停服再由主代理运行EdgeGeometry配对，training运行Lazy配对。V2本地接入仍须原浏览器门通过，且先保留当前Runtime字节供Edge测试。
+- data/training开始协作设计显式新v2补缺实验，仅新增文件；旧v1保持失败/STOPPED。原109固定状态、教师、候选、12/24和medium/simple比较不变；完整旧cells/labels原字节引用复用，旧失败/不完整记录永久留存，缺失计算另有新v2身份与绝对预算，不能称旧cell退款或续跑成功。需先对齐逐cell多来源契约、可靠恢复和独立装配验证；当前未冻结/未启动任何新v2任务。不得拿已齐train或早期validation替代缺失桶。
+
+### 06:51 接续增量
+
+- 唯一标签任务现场为新增74/93完整比较、73 eligible/1原PASS omission，另16继承；1264 complete cells、0耗尽。train 69/69已完成，validation推进中，原07:42:41.465截止不变。两次安全暂停观察均已结束为`NO_SAFE_PAUSE`，未写PAUSE；不再尝试暂停，等待自然完成。
+- Lazy GNN首选的118项原对照及独审通过；新隔离Lazy root-prior resolver另有29项通过和独审，涵盖小盘完整阶段/固定1500工作量、12大盘完整根准备、浮点边界及过期身份拒绝，共136完整比较。29项大盘部分为0 rollout比较，不是大盘棋力证明。无合法placement的独立PASS补例已通过，保持29项已验源码不变。正式配对计时尚未运行。
+- 新`policy-deep-diagnostic-v1.json`为四个size15/turn128局面的细分调用诊断，1.591秒完成；完整候选/特征、调用方及探测引擎状态均与原实现相同。攻击清理、连线恢复、重新连线是主要内部工作，单次枚举调用getLinePoints为2112/6736/6595/5977次。插桩时间有重叠且与标签并行，仅用于定位，不是速度结论。
+- 计时窗口顺序已协调：完整标签/producer proof和进程终态 → UI冻结Hard V2浏览器40请求及独审 → 主代理EdgeGeometry配对（需保留当前Runtime字节）→ training Lazy配对/真实loader成本 → 冻结真实训练并启动。UI浏览器过门后先等Edge测试，再最小本地接入；失败不筛选重跑或改预算。真实fit仍为0，终极仍禁用。
+
+### 06:28 接续增量
+
+- 入口 CUDA r2 已通过9项/99.875秒，后台 typed launcher CUDA r2 已通过10项/95.296秒；均exit0且已核相关进程退出。前者包含step5验证中断、step10硬中断后的完整模型/优化器/RNG/采样器、候选指标与资产字节等价。后者使用新任务专用有界启动握手，仍计入原绝对截止和60秒工作段；共享标签器与监督器未改。首次launcher因冷启动10秒握手超时失败的原件保留。仅为恢复fixture通过，真实新拟合仍为0。
+- 新隔离 `hard-edge-geometry-v1` 缓存连线端点和坐标key，连通性与占用始终读当前状态，父版本为deferred-root，不叠加此前line/probe-node缓存。正确性r2为17项/10.328秒PASS：512真实动作、12局面1029候选特征、完整Superko、异常复原、live断边、固定工作量42完整比较及终局面积一致。r1因verifier漏用fixture.state在0项处失败；仅修两处fixture构造，候选字节不变。文件独审 `hard-edge-geometry-static-review-v1.json` 核42个source hash及精确派生通过。吞吐/整体决策/浏览器尚未运行，未集成、无加速或棋力结论。
+- 该缓存仅支持新建的私有搜索引擎及不变几何；不支持外部更换或原位改写positionKeys。现有guard/测试不代表检测任意几何突变。性能脚本预设四个大盘晚局、双方各一次warmup和七次交替配对；4–6人须各有至少6/7次胜出且中位配对比≥1.10，全部人数中位回退≤5%。保持原候选、12/24步与评分，实际执行须独占窗口。
+- 当时标签正常持续推进并观察无在途cell的安全切段，以争取一次计入原截止、最多180秒的测试暂停。不能暂停未完成cell：其30秒绝对期限包含暂停。两轮观察随后均未命中并结束，未暂停；见上方06:51增量。不改变原7200秒截止。
+
+以下为 2026-10-23 06:07 北京时间的详细基线；入口恢复和新隔离优化的较新状态以上方接续增量为准。
+
+1. **真实追加资格已经主动 STOPPED，不再恢复。** 原 v3 48结果/48原生审计完整结束：10自然终局、38截断、10888动作、1456.497秒，26正常分段/0异常；原判定 `FAIL_DEVELOPMENT_TEACHER_QUALIFICATION` 保留。追加run `local_artifacts/multiplayer-20261023/teacher-qualification-append-v1` 的两组四人局在总768步后仍截断，因此all48自然终局门已不可满足，停止剩余运行。累计1527新增动作、14/48结果（10继承、2新自然终局、2再次截断），另437步在途checkpoint原样保留；attempt4、0异常、0完整流程audit，无verification.json。supervisor STOPPED/worker null，guard TERMINAL_SUPERVISOR，已核无本run进程。原3600秒截止 **2026-10-23 06:07:55.686 北京时间（1792706875686）** 未改。`teacher-qualification-append-v1-partial-native-v1.json` 以10.711秒独立重放4条后缀共1090动作，并核继承与在途hash；这只是14/48部分审计，不能解锁旧训练门。
+2. **追加恢复已通过。** `teacher-qualification-append-v1-recovery-v3.json` 25项/89.861秒通过：24继承24追加、192新动作、3次预期故障；clean和恢复结果/审计字节一致，11个源首尾一致。前两次fixture构造/成本失败保持原件。UI独审见 `teacher-qualification-append-v1-recovery-v3-independent-audit.json`（SHA `18891587e96236e4028ab640f570e9d397c5b63873d9b592f287bd58bc03d475`），真实父48+48及冻结512/768/3600/60配置匹配。启动证据由对应 `prelaunch-v1.json` 绑定。
+3. **Hard v2 已通过小盘开发对照，未集成。** 算法和manifest `8d89b907…` 未改；正确性22项和原18个固定Node决策通过。新增 `hard-strength-v2-native-audit-r1.json` 独立原生重放16局/1212动作，全自然终局、0截断：候选vs Medium为6.5/8，fresh旧Hard在相同八开局/座位vs Medium为3.5/8，配对总差+3；原Hard开发门和新增同开局配对门均PASS。改善来自四人两席与五人尾席，其余相同。候选156次决策最大652.735ms，0超1秒、1820完整比较。此前恢复21项/28.215秒通过；正式supervisor COMPLETE/worker null、0异常、guard在原deadline之前结束。该固定size5开发结果不替代原32局四档晋升门，不代表大盘或统计非劣；4–6人size15九个诊断局面仍零完整比较。隔离真实Worker浏览器验收正在实现，生产源码不动。
+4. **重复全根复验优化已验证，仍隔离。** `hard-deferred-root-v1.manifest.json` 在同次完整原生linear排名内部保留返回fallback复验，其余根到实际native playMove时校验完整Superko；不削减根、12/24深度、响应或评分。`hard-deferred-root-correctness-v1.json` 12项通过（固定2000工作量输出/完整比较一致、occupied/Superko非法根拒绝、真实adapter开关和隔离）。新大盘对照24决策全部合法/源保持，候选12次最大654.8932ms；九个4–6人局面的根准备观察值由66.86–169.65ms降为19.60–47.81ms，但仍零完整比较。三人size15使用linear可启用优化；size5/7/9的v4不启用。总比较10对8是单次计时现象，不作棋力或统计收益。独审见 `hard-deferred-root-independent-audit-v1.json`。
+5. **训练恢复已通过，新真实拟合仍为0。** append合成装配17项通过；stdlib loader首次5秒超时保留，r3同源码11项通过。CPU恢复r1未在子窗口内到step10，失败保留；仅修verifier诊断和子窗口、总200/240秒不变。CPU r2为11项/134.703秒PASS，CUDA r1为11项/137.360秒PASS，当前Torch2.7.1+cu118/CUDA11.8/RTX4060 Laptop；worker/loader源码保持不变，训练状态bit-identical。`verify-multiplayer-conditional-numerics-v2.py` 全模型/导出/JS parity入口静态就绪，尚未运行。
+6. **启动器与新装配边界持续验证。** `conditional-launch-v2-r2.json` 12项PASS，63.722秒、exit0，12 tiny更新；main supervisor COMPLETE、lost-ack STOPPED、worker均空，无相关残留。新unqualified装配r2为15项/13.812秒PASS，loader r2为15项/2.406秒PASS，均不读取heldout。新CUDA typed入口r1实际运行90.375秒、exit1：前5项（包括step10硬中断后model/optimizer/RNG/sampler一致、候选字节保留）通过，但末尾负例错误使用Python seal读取JS audit，未形成完整PASS，失败原件保留。新adapter还需修整轮validation越过60秒工作段的风险：验证前预留时间、批次间control，不依靠累计硬杀恢复；旧BASE与旧合格入口不改。修复后再用fresh r2验证，typed launcher尚未运行。原核心CPU/CUDA恢复证据继续复用，不重复运行。新真实拟合仍为0。
+7. **两项精确优化已验证，未证明大盘有效搜索改善。** `policy-cost-diagnostic-v1.json` 将四个size15晚局的主要开销定位到原生试落子与攻击清理。几何缓存仅缓存坐标：`hard-line-geometry-correctness-v1-r2.json` 17项/6.948秒PASS，涵盖512步攻击重放、全候选特征、Superko、固定工作量比较和终局计分；24次大盘决策全部合法，候选最大652.952ms。单次枚举节点索引逐节点读取当前棋盘、finally卸载：`hard-probe-nodes-correctness-v1.json` 21项/7.939秒PASS；24次大盘决策全部合法，候选最大657.213ms。两项均已文件独审（`hard-line-geometry-independent-audit-v1.json`、`hard-probe-nodes-independent-audit-v1.json`）。根准备耗时变化混合，额外完整比较仅在三人；4–6人大盘双方九个位置仍零完整比较。因此均保持隔离，不能宣称关键瓶颈已解决或统计加速。
+8. **真实父模型CUDA吞吐代理已完成。** `heuristic-full-model-calibration-v1.json` 使用父权重`34f7129f…`及一份允许的631点train局面：batch2五次更新median0.078秒，batch4重复1392样本/348批validation代理32.906秒，峰值119537152字节（约114MiB）；外层55.907秒、进程CPU44.547秒。Root逐一复核15个输入/源码hash一致。无模型导出、无heldout读取，不是实际validation/拟合或棋力结果。旧validation实际1368样本/44文件，含小盘，不能把这个重复最大盘代理冒充完整数据耗时。并行单核CPU标签任务未观察到新的耗尽、kernel超过15秒或监督异常，因此允许单线程有界恢复正确性检查串行并行于标签；正式性能与棋力计时仍独占。训练草案固定当前造数同源GNN父模型并保留SAC replay，不声称直接复制SAC冠军权重。
+
+v3固定16试标已通过覆盖门：296格、16完整eligible、固定8全部eligible、0超时、570.783秒；所有格均为非终局启发值，不冒充原生终局。原v2覆盖失败、所有失败资格、旧32局四档棋力失败继续保留。旧qualified v2训练入口仍锁定。新 `heuristic-distillation-unqualified-v1` 保留minimax提议与12/24步完整比较，以teacherQualified=false、strengthVerified=false、productionPromoted=false、candidateOnly=true进入候选训练，不读取heldout。恢复r2为22项/63.167秒PASS，真实固定109名单（train85/validation24）与16原字节继承均已独审。
+
+**唯一真实新标签任务已启动并 RUNNING。** 启动收据为 `heuristic-unqualified-launch-v1.json`，run为 `local_artifacts/multiplayer-20261023/heuristic-distillation-unqualified-v1`，protocol identity `d3a4b8333118b852a6b37c57c95e99c2449c2c279eb0b85b31a86b82c5326b55`。原7200秒截止固定为 **2026-10-23 07:42:41.465 北京时间**，worker上限60秒/cell30秒，恢复不退款。06:07:26持久快照为新增34/93完整比较、33 eligible/1 PASS omission、617 completed cells/0 exhausted、另16继承；已核本run命令行与持续落盘进度，仍0监督异常。四人train已完成，五人推进中，尚未观察全部五/六人晚局，吞吐不外推全程。20.701秒最长cell墙时中至少10.959秒来自正常切段无worker空档，kernel5.269秒；已完成cell kernel最大6.741秒。全局耗尽只STOP并保存完成单元，不自动生成完整union；所有109条完整状态覆盖后才写union/proof。继续真实拟合、数值验证、原32局晋升门及独立大盘/浏览器检查之前，终极仍禁用，尚无成熟模型结论。
+
+Hard V2 的真实浏览器入口已准备（`hard-v2-browser-prepared-r1.md`、38冻结资源），未启动服务器或浏览器计时；标签任务释放后优先给UI这一短独占窗口，再接真实训练成本/拟合。新正式Runtime资格门不改变标签冻结资源或已准备浏览器副本。新候选评估应走明确隔离的实验runtime，不能在正式产品入口伪签资格或增加绕过开关。
+
+## 恢复与后续跟进
+
+- 应用内已创建本对话每 30 分钟跟进，automation id `ai`。先核查现有子智能体和真实持久状态，避免重复运行；只在实质进展或新问题时通知。
+- 训练、标签和对战均须在启动前完成本任务的恢复验证，使用独立监督与明确 PAUSE/STOP。不可把旧工作流的 PASS 当作新采样器或标签器已通过。
+- 已发现通用监督器显式 `--resume` 会重置 deadline；v4 用独立原截止看门确保未延长预算。后续长任务从启动即绑定原始绝对截止，不能在恢复时赠送额外时间。
+- 新采集和教师 worker 自身也核对原绝对截止；launcher 恢复先建立截止 guard。校准 v1 因 host 端口被现有 Ollama 占用而零动作失败，保留失败且未动该进程；v2 加启动前端口检查后完成。共享 supervisor 未改。
+- 已完成的采集无需 resume。固定采集 24/24 条、5810 动作、137 样本；3 条自然终局、21 条截断。supervisor/guard 已结束，manifest `40830188…`。三次主动暂停分别 174.994/46.674/34.301 秒，计入原 **02:51:19** 截止，未补时间。
+- canonical 独立审计现已通过：121.009 秒、1 attempt、0 异常；137 个完整合法集和输入一致，跨全部 accepted 样本无重复，训练/验证/留出为 89/24/24。见 `late-data-v1-canonical.json`、`late-data-v1-complete.json`。
+- 教师成本 run `local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1` 已于原截止北京时间02:50:35之前完成，wall190.048秒、6正常分段、0异常；supervisor COMPLETE/worker null，guard及watcher已结束。16单根cells中11完成、5在30秒预算耗尽；四个成本状态仍永久排除拟合。见 `fixed-teacher-cost-v1-summary.json`。不需恢复或延长旧预算。
+- 旧v1五个耗尽cell都已完成根+全部12/24续局动作，最后动作耗时0.987–3.314秒，其后原生精确领土计分未完成。p4叶有界profile见 `teacher-leaf-profile-v1.json`。v2依据独立成本结果冻结双horizon及上述预算；不补fallback标签、不把非终局估值称作原生面积。
+- teacher-v2修后恢复20项PASS（68.904秒），PAUSE/硬kill后的500ms cell保持原截止，仅1动作并永久耗尽；11秒首proposal及时ACK。独审已核原件、sealed hashes和10个source hashes，见 `fixed-teacher-v2-recovery-v2.json` 与 `teacher-v2-ui-static-review-v2.md`。旧首次恢复及问题记录保留。
+- Dense 新独占12对根测量已完整通过，五/六人根准备约快14%，三人回退，暂不合入。条件trainer当前版16项tiny CPU recovery完成，真实入口仍fail-closed，未启动新训练。资格runner v2 19项恢复已通过（39.374秒、48合成单位/96动作/48审计），当前无worker。真实48续局未启动。16个试标只用于资格，不能直接装配训练；资格通过后另冻结覆盖32/64与96+train及validation的全量标签job，两种protocol身份分开绑定。
+- 不从已用于选型的竞技对局或浏览器固定局面回灌训练，不把 late 拟合成功视为小盘四／五人弱点已修复。后续候选仍需保留能力回归和独立对战。
