@@ -1,0 +1,53 @@
+{
+  "schema": "lifeline-v3-cost-job-deadline-execution-observation-v3",
+  "status": "FAILED_CLOSED",
+  "evidenceKind": "root-transcription-of-tool-output-not-independent-raw-logger",
+  "run": "local_artifacts/multiplayer-20261023/v3-cost-job-deadline-v3-r1",
+  "manifestSha256": "da87184aa3040488a5a9e2aee7a738033a3cd404da34d0adcb843187f814d0c0",
+  "prepare": {
+    "execChunk": "778229",
+    "exitCode": 0,
+    "wallTimeSeconds": 3.3187576,
+    "sourceCount": 183,
+    "compilerInputCount": 173,
+    "referenceCount": 167,
+    "sourceCopies": 8,
+    "compilationExecuted": false,
+    "executionStarted": false
+  },
+  "execution": {
+    "executable": "C:\\Users\\zcz\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe",
+    "arguments": [
+      "-NoLogo",
+      "-NoProfile",
+      "-NonInteractive",
+      "-File",
+      "C:\\coding\\py\\line game\\web\\tools\\experiments\\run-v3-cost-job-deadline-gate-v3.ps1",
+      "-RunRoot",
+      "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1",
+      "-Out",
+      "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v3-r1-outer.json",
+      "-Manifest",
+      "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v3-r1-manifest.json",
+      "-ExpectedManifestSha256",
+      "da87184aa3040488a5a9e2aee7a738033a3cd404da34d0adcb843187f814d0c0"
+    ],
+    "firstChunk": "d78893",
+    "sessionId": 28406,
+    "completionChunk": "0ba24a",
+    "exitCode": 1,
+    "outerClosedEvent": {
+      "status": "FAIL_V3_JOB_DEADLINE_OUTER",
+      "elapsedAfterReportCloseMs": 9629.4323
+    },
+    "attempts": 1
+  },
+  "postRunSnapshot": {
+    "toolChunk": "88a038",
+    "description": "No V3 run-specific worker observed. Existing static server 41680 retained. Snapshot does not replace held-handle exit records."
+  },
+  "realCostRuns": 0,
+  "continuationUnits": 0,
+  "trainingUpdates": 0,
+  "productChanges": 0
+}

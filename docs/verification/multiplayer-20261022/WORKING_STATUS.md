@@ -2,7 +2,16 @@
 
 这是可更新的工作索引，不是冻结实验协议或通过收据。更新于 2026-10-23。
 
-## 最新接续：独立 Job 截止机制首轮在创建任务前失败，真实成本仍未准入
+## 最新接续：共享构建完成，V3 首场仍在来源检查时触及原准入门
+
+- **唯一 `v3-cost-job-deadline-v3-r1` 已结束并关闭，不重跑、不改冻结源码。** 新协议将唯一共享编译纳入原 60 秒总限，各场仍从新 guardian 启动前计原 2/4/5/6 秒。183 来源、173 编译输入（含 167 references）、8 原字节快照，manifest `da87184a…`。独立静审后才执行；不是旧 V2 冷编译契约通过。
+- 唯一 Add-Type 调用完成并加载，DLL `3c16a09b…`、37888 bytes；前后阶段间隔 1426.9105 ms。首次 normal 的 source sweep 在第 156/183 项完成时到 case +2000.1858 ms，随后 +2021.0369 ms 发出 STOP 准入拒绝。partial sweep 646.8992 ms 包含检查/路径/输出/读取/hash/调度，不能称纯 hash。没有 Node root 创建，未进入 guardian DLL load 或 Guardian.Run；0/5 PASS、1 个失败场景关闭、其余四场未运行。
+- 本次失败清理成功，已落盘原生终止调用结果和独立句柄 signaled/exitCode3758096390，首次 held exit +2132.2006 ms、最后独立 proof +2142.9685 ms；补上此前退出取证缺口，但未验证 native-error / UNKNOWN / 原子 Job 路径。16 行 case journal 封存一致，后续没有追加。case 自报 close +2236.74 ms、outer 接收 QPC 重算 +2278.0925 ms，均不能代替机制通过。
+- outer Stopwatch 观察 checker exit1/+8751.3531 ms，返回 `OUTER_CLOSED` +9629.4323 ms/工具 exit1，未 outer 强停；最终事件是 root 转录，非额外独立 logger。outer 预先采集 QPC 与 Stopwatch 启动差约3.85ms，结果分别标明。现场无该 run 进程，只保留旧静态 server41680。三产品源、模型、预算和 v6-defense bundle 不变。
+- 紧凑证据为 `v3-cost-job-deadline-v3-r1-{manifest,envelope,build,checker,normal-case,outer,execution-observation}.json`，独审 `v3-cost-job-deadline-v3-r1-independent-audit.json` SHA `77ef3057…`，29/29 证据检查一致，仍为机制 FAIL；结果与静态后续分析为同前缀 `result.md` / `failure-static-analysis.md`。原 DLL、执行树与日志仅保留本地，观测收据 CRLF 用精确属性保护。
+- **真实 cost 0、16 续局 0、新训练 0、产品变化 0。** 两个已授权聊天已收到窗口释放；本轮后续仅审计归档。下一版必须针对本次已分段记录的启动/检查成本提出实质机制变化并重新静审冻结，不能再跑 V3 碰运气，不延长原限或删身份核验。即便未来机制通过，也不能自动准入真实 cost，仍需真实 kill/proposal/continuation 恢复与旧 core 的单独绑定。
+
+## 已有接续：独立 Job 截止机制首轮在创建任务前失败，真实成本仍未准入
 
 - **`v3-cost-job-deadline-v2-r1` 已关闭，不重跑、不修改冻结源码。** 新机制将 Job 截止线程与源码审计、进程发现、报告分离，事前独立静审后唯一执行。manifest `95fc3959…` 绑定 9 个来源（含两个运行时可执行文件），7 份文本原件留在 run/sources。首次 normal 场景报告 `Original STOP threshold reached before dispatch`，guardian 自报 +2887.3429 ms，rootCreated/entryResumed 均 false；随后四场景没有运行。
 - 本次不能判断 guardian 编译是否已完成，多个源码检查点使用同一个错误且无阶段记录；**不得把失败归因于 Add-Type、CIM 或其它特定步骤**。checker 自己的编译已完成，才会进入独立句柄绑定。没有任何 Node fixture 创建，原子 Job 入组、阻塞强停、监督进程死亡与负例拒绝均没有得到此次执行验证。

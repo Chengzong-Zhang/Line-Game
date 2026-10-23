@@ -37,3 +37,6 @@ docs/verification/multiplayer-20261022/hard-dual-rules-node-r4.json -text
 # V3 calibration preflight: preserve the frozen PowerShell receipt bytes.
 docs/verification/multiplayer-20261022/v3-real-core-short-recovery-v1-r1-outer.json -text
 docs/verification/multiplayer-20261022/v3-real-core-short-recovery-v1-r1-prepare.json -text
+
+# V3 shared-build gate: retain the original transcribed tool receipt bytes.
+docs/verification/multiplayer-20261022/v3-cost-job-deadline-v3-r1-execution-observation.json -text
