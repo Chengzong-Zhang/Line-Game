@@ -2,6 +2,14 @@
 
 这是可更新的工作索引，不是冻结实验协议或通过收据。更新于 2026-10-24。
 
+## 最新短续行准备：独立 size6 防守输入，贪心反例仍缺
+
+- 新人工 size6 局面完整 BLACK 根域为 D(1,2)、G(3,1) 与 PASS。按完整枚举且有 MOVE 不主动 PASS 的实际策略，D→W02→P03→B31 后自然终局 B9/W3/P7；G/PASS→W 自动跳过→P20 后自然终局 B3/W3/P13。全部是手工/源码条件预期，未执行，不主张自然可达或任意对手策略必胜。D有3次实际响应，G/PASS仅1次，不把自动跳过计作动作。两败支只同棋盘/面积，显式边及历史分别保存。
+- 独审纠正最初遗漏的 B31：中间 B8/W3/P8 不是终局，先前临时保平说法已撤回；还补正 D→W02 后非当前 WHITE 可攻 B_LINE11 的域。新稿保留修正史。size6 默认 V1/linear，不套 size9 V4/V2。
+- 三根完整 h0 的符号界证明 D>4/9、G<1/3、PASS更低，任意anchor都越过 .02 选择D。因此这仅补防守正例，不能填独立贪心失败缺口。另一 size9 延伸未闭合，不写成有效fixture。详见 `hard-early-comparison-v1-forced-cut-preparation.md`。
+- 新 fixture/checker 仍仅源码准备；不调用游戏、变换、检查器或AI，不生成模块、不pilot。下一步补独立贪心完整合法输入及真实后续预期，之后才冻结完整suite/正式协议/manifest/唯一run ID/有界父壳。原收益门和650ms/45/48/49.5/50s不变。旧冻结材料、产品与共享改动保持，本轮速度/棋力/训练/新轨迹/浏览器/发布0。
+- 新 `forced-cut-checker.mjs` 26796B（cfc08afe）仅自身语法解析 exit0；联合 `forced-cut-static-review.json`（20ffbb53）核16绑定并保留修正史，非运行通过。`forced-cut-inputs.json` 29696B（27748513）继承旧80并增至86来源，逐项字节与SHA匹配、排除两可变状态头，仍不是执行manifest。未来收据须保留实际phase和candidate packet，PASS baseScore负无穷显式编码；不能用JSON静默null丢证据。
+
 ## 最新战术补记：更正size9策略绑定，完整h0不支持旧贪心解释
 
 - 发现先前把V1 WHITE特征表解释成默认size9 Hard主搜索策略的绑定错误。当前源码HardResources→[5,7,9]→V4-round12，主Rollout使用其顶层V2权重；V1仅属V4 fallback一条对手分支。新 `tactical-policy-route-correction` 保留旧文件并明确勘误。正确V2标量仍预测G后cut(2,0)唯一第一（1.5844363501，次名-1.7367710533），相同动作不能消除错误；没有观察实际请求。size15固定screen仍V1，不因此改门或重跑。
