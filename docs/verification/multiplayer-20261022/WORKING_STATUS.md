@@ -2,7 +2,15 @@
 
 这是可更新的工作索引，不是冻结实验协议或通过收据。更新于 2026-10-23。
 
-## 最新接续：V4 编译宿主在入口符号绑定处失败，未进入 Emit 或场景
+## 最新接续：V4b 接口修复通过，唯一 Emit 因模块名为空失败
+
+- **唯一 `v3-cost-compiled-host-v4b-r1` 已完整结束 FAIL，不重跑、不改冻结实现。** 仅修 V4 的 ISymbol 显式接口调用，保留 Main/core/fixture/config 原字节、全部父 379 来源及原时限；新版本身份与同 run 跨版本共享互斥经独审。manifest `696ff637…` 实际绑定 386 来源、174 编译输入/168 refs、184 target/186 bootstrap、9 source copies，旧 V3 retainedBaseline 仍为 183 项。
+- display 方法实际调用 1/1 并返回正确入口类型，完整 entryPoint/signature 已记录。随后唯一 Emit attempt/actual 均 1、completed=true，但 `emitSucceeded=false`，诊断为 `error CS7087: Invalid module name: Name cannot be empty.`；整体仍失败。留下 0-byte `guardian-v4.dll`，不是文件不存在，也不是有效程序集；runtimeconfig 未生成、helper 未加载、0/5 场景启动、0 guardian/controlled Node。177 项 input-before、0 项 input-after；不可说完整构建首尾复查通过。
+- outer 独立 retained checker 观察 exit1 于 +11134.043 ms，无强停、源码保持。OUTER_CLOSED +12808.2849 ms/工具 exit1 是 root 转录而非独立 outer logger。build 内部区间 4248.7354 ms，BEFORE/AFTER 阶段也不等于纯 Emit 耗时；没有进入 case，不能评判新 guardian 或 2/4/5/6 秒效果。现场只旧 server41680，未停止。
+- 紧凑原字节证据 `v3-cost-compiled-host-v4b-r1-{manifest,envelope,build,checker,outer,execution-observation}.json`；结果、独审与静态分析同前缀。下一步仅据 CS7087 及实际编译器选项构造证据提出新修订，不能改旧期望 hash、反复换 run 或加预算。真实 cost/16 续局/新训练/产品变化仍 0；终极未解锁，两授权聊天已收到失败和窗口释放。
+- 独立审计 `v3-cost-compiled-host-v4b-r1-independent-audit.json` SHA `b1f7ac79…`，35/35 证据一致，机制仍 FAIL；另有 UI 报告边界复核。静析 `v3-cost-compiled-host-v4b-r1-failure-static-analysis.md` SHA `45456ff7…` 定位第 3 参数 moduleName 原样保存后触发 CS7087 的路径；null 转空串仍是推断。下一版仅建议同一次构造显式传冻结 `guardian-v4.dll`，唯一 Compilation.Create 前记录实际选项并检查 ModuleName，保留 null/空串区别；不连带改 key 字段。尚无 V4c 实现或测试，原时限、完整身份、计数和真实恢复准入边界不变。
+
+## 已有接续：V4 编译宿主在入口符号绑定处失败，未进入 Emit 或场景
 
 - **唯一 `v3-cost-compiled-host-v4-r1` 已结束 FAIL，不重跑、不改冻结实现。** 新机制保留原 native core/Node fixture，以一次 ConsoleApplication 构建和每场 fresh dotnet 替换 PowerShell guardian 控制入口；完整设计及实现独审后才冻结并执行。manifest `f04b9f8f…` 绑定 379 来源、174 编译输入（168 个 net8 implementation references）、184 target 文件、186 bootstrap 文件及 10 份原字节副本；原 183 项全部保留，原 2/4/5/6/60 秒不改。
 - 唯一构建任务已创建语法树与 Compilation，保存 168 项实际 references；读取入口类型名称时 PowerShell 报 `Cannot find an overload for "ToDisplayString" and the argument count: "1"`。这不是 C# 编译诊断或时限触发。`emitAttempted=false`、actual Emit 两个计数均 0，未生成 DLL/runtimeconfig，未加载 helper，0/5 场景启动、0 controlled Node；没有验证新 guardian 启动或原生 Job 能力。input-before 177 项，input-after 0，不能说完整构建首尾校验通过。
