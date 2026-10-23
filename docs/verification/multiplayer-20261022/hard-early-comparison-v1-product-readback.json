@@ -1,0 +1,84 @@
+{
+  "schema": "lifeline-early-comparison-product-readback-v1",
+  "status": "STATIC_READBACK_ONLY",
+  "observedUtc": "2026-10-23T17:33:35.1029487Z",
+  "executedGameOrVerifier": false,
+  "changedProduct": false,
+  "sourceMapEntries": [
+    {
+      "source": "GameEngine.js",
+      "sha256": "3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca",
+      "bytes": 107430
+    },
+    {
+      "source": "MultiplayerHardRuntime.js",
+      "sha256": "252452374945f9dcbb963a8201b83b163dbb8f8218542704aa20541c93f03c43",
+      "bytes": 4538
+    },
+    {
+      "source": "MultiplayerHardRollout.js",
+      "sha256": "436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a",
+      "bytes": 21532
+    }
+  ],
+  "references": [
+    {
+      "path": "web/web前端/MultiplayerHardAIWorker.bundle.mjs",
+      "sha256": "bea2a7c9587a8697e71a981a4e5f3cb92ff7bd92d8ad107b845ba6ba004e6911",
+      "bytes": 240388
+    },
+    {
+      "path": "web/web前端/MultiplayerHardAIWorker.bundle.manifest.json",
+      "sha256": "65451533e0bedd23f5f1df5fc67fff4a5f99f0b116635befec9c2c4ce6895589",
+      "bytes": 2472
+    },
+    {
+      "path": "web/web前端/LocalAIWorkerFactory.js",
+      "sha256": "98c457341db112223bf6262748cf2070163dc69c0ed3b157fe3ff82200c935e2",
+      "bytes": 1567
+    },
+    {
+      "path": "web/web前端/OnlineApp.js",
+      "sha256": "89e0f72212d3fe3c451e04995b59206e3d09c42dc4a9a9a1733f4c1ee61110ca",
+      "bytes": 254987
+    },
+    {
+      "path": "local_artifacts/territory-v3-hard-worker-build-20261024-r1/MultiplayerHardAIWorker.bundle.mjs.map",
+      "sha256": "d60c79e72650dfc5cbe71809400ae126c4da3ac06ccb016aaabb08c699b966bb",
+      "bytes": 404391
+    },
+    {
+      "path": "local_artifacts/territory-v3-hard-worker-build-20261024-r1/build-receipt.json",
+      "sha256": "8a847a5df1626fdde4f99d142ba52b0d6f29610657eff74e8fd8f261dca4c751",
+      "bytes": 23145
+    },
+    {
+      "path": "local_artifacts/territory-v3-hard-worker-build-20261024-r1/v3-hard-worker-verification.json",
+      "sha256": "179d4659c70a221ad8621dc807df71cad85d2ead81c8f0b4dba0a88134d78983",
+      "bytes": 1151
+    },
+    {
+      "path": "local_artifacts/territory-v3-hard-worker-build-20261024-r1/hard-scoring-contract.json",
+      "sha256": "dba281c3ce7bce093c9c695068d3f60ef025131267115ef0dbcef24bda2ef7fa",
+      "bytes": 4975
+    },
+    {
+      "path": "local_artifacts/territory-v3-hard-worker-build-20261024-r1/hard-bundle-contract.json",
+      "sha256": "18c4f110928e9709ab67c51ed92f8747ac02716e6d2558b402dd6c4151f87b8a",
+      "bytes": 113141
+    }
+  ],
+  "tag": "20261024-v3-pocket1",
+  "existingReceipts": {
+    "workerRoute": "PASS_V3_HARD_WORKER_SOURCE_AND_ROUTE",
+    "bundle": "PASS_DUAL_RULES_BUNDLE_CONTRACT:40-contexts-18-nonzero-requests",
+    "scoring": "PASS_DUAL_RULES_SCORING_CONTRACT:8-size5-open-chain"
+  },
+  "limits": [
+    "Existing receipts were read, not rerun or independently recomputed here.",
+    "Manifest verified=false remains unchanged; Node contract receipts have their own stated scope.",
+    "No browser, device, universal latency or strength acceptance.",
+    "Historical v7 identities and all frozen experiment expectations remain unchanged.",
+    "Earlier failed lookup assumed source map next to bundle; actual source map is local build directory."
+  ]
+}

@@ -2,6 +2,14 @@
 
 这是可更新的工作索引，不是冻结实验协议或通过收据。更新于 2026-10-24。
 
+## 最新准备：早期比较源码变换已写，尚未执行准入
+
+- `hard-early-comparison-v1-candidate.mjs` 已实现隔离 Runtime/Rollout 文本变换，未调用、未生成游戏模块、未导入游戏或请求AI。状态 `IMPLEMENTED_AS_TEXT_TRANSFORM_NOT_EXECUTED / NOT_ADMITTED`；产品源未改。
+- `[0,12,24]`、同层完整比较原子发布、普通anchor保留旧packet、完整原生立即胜proof保留、仅DEADLINE可返回旧结果、显式来源/覆盖与C0/C12/C24均已编码；首次比较计时包含fallback，原生面积补整数/范围校验。语法检查只覆盖transform本身，不证明生成模块或行为。
+- 同前缀 `protocol-draft.md`、`fixtures.json`、`publication-cases.json` 是待执行规格：4人工空腔、9自然前缀、1Superko及46发布控制事件，均未执行。size9三人两次B落子闭合三角+PASS的自然空腔独立预期15/1/1、margin14/45经两代理静查；不能当原生回归通过。独立战术胜负预期、真实控制流adapter、checker/outer/执行ID/正式准入manifest仍缺，不能先pilot或把mock当战术证据。下一步聚焦有限战术反例与实际checker，不扩监督框架。
+- **当前包已有外部更新：** 读取`bea2a7c9`/240388B/tag`20261024-v3-pocket1`；manifest和本地sourceMap的GameEngine已为`3b70b69c`。此前“当前仍v7旧引擎”现在只作历史。既有Node源/路由、8size5开链计分、40配置18非零包契约PASS收据只读，未重跑/独立重算；manifest仍verified=false，无浏览器/棋力验收。本轮`product-readback.json`记录精确文件身份。
+- 准备说明 `hard-early-comparison-v1-preparation.md`。本轮新训练/轨迹/性能执行/棋力/浏览器/发布均0；旧失败及完成实验不重跑，旧server41680保留，未占计算计时窗口。
+
 ## 最新静态接续：新计分回合完成，早期比较方案尚未实现
 
 - 领土聊天回合`01a16987-b5b6-7900-b21e-e15e3044b6ca`已完成/idle；本轮读其规则/指南核验记录并静查代码，未重跑。GameEngine仍`3b70b69c`，旧V3本已计开链，新变化是全部友点作墙后的敌点排除空腔计分。旧Hard bundle仍`b9a05c8d`/旧引擎，不用同名V3冒充语义一致。
