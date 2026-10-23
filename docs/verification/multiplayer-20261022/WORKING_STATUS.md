@@ -2,7 +2,15 @@
 
 这是可更新的工作索引，不是冻结实验协议或通过收据。更新于 2026-10-23。
 
-## 最新接续：共享构建完成，V3 首场仍在来源检查时触及原准入门
+## 最新接续：V4 编译宿主在入口符号绑定处失败，未进入 Emit 或场景
+
+- **唯一 `v3-cost-compiled-host-v4-r1` 已结束 FAIL，不重跑、不改冻结实现。** 新机制保留原 native core/Node fixture，以一次 ConsoleApplication 构建和每场 fresh dotnet 替换 PowerShell guardian 控制入口；完整设计及实现独审后才冻结并执行。manifest `f04b9f8f…` 绑定 379 来源、174 编译输入（168 个 net8 implementation references）、184 target 文件、186 bootstrap 文件及 10 份原字节副本；原 183 项全部保留，原 2/4/5/6/60 秒不改。
+- 唯一构建任务已创建语法树与 Compilation，保存 168 项实际 references；读取入口类型名称时 PowerShell 报 `Cannot find an overload for "ToDisplayString" and the argument count: "1"`。这不是 C# 编译诊断或时限触发。`emitAttempted=false`、actual Emit 两个计数均 0，未生成 DLL/runtimeconfig，未加载 helper，0/5 场景启动、0 controlled Node；没有验证新 guardian 启动或原生 Job 能力。input-before 177 项，input-after 0，不能说完整构建首尾校验通过。
+- checker 退出 1，outer 独立 retained process 观察退出为 +9549.1528 ms；`OUTER_CLOSED` +10924.1561 ms、工具 exit1 为 root 转录，非新增独立 logger。outer 无强停并核源码未变，现场仅旧 server41680。保留 `*-manifest/envelope/build/checker/outer/execution-observation.json`；原始执行树和 stdout/stderr 留 local，均不恢复。
+- 独立只读审计 `v3-cost-compiled-host-v4-r1-independent-audit.json` SHA `01187f23…` 已完成，30/30 项证据一致，机制仍 FAIL。下一版仅围绕已有元数据证明的接口绑定错误做显式新修订，不能对同码换 run 重试，不能把本轮 0 Emit 写成没有任何编译准备。静态分析入口 `v3-cost-compiled-host-v4-r1-failure-static-analysis.md`；结果入口 `v3-cost-compiled-host-v4-r1-result.md`。即使后续合成机制通过，真实 kill/proposal/continuation 恢复仍需单独补齐，V1 prepare 不接纳这些机制收据。
+- **真实 cost 0、16 续局 0、新训练 0、产品变化 0。** 产品三源及 v6-defense 包保持，终极未解锁；两已授权聊天已收到失败与计算窗口释放。旧训练/棋力/收益失败及 V1/V2/V3 机制均保持关闭。
+
+## 已有接续：共享构建完成，V3 首场仍在来源检查时触及原准入门
 
 - **唯一 `v3-cost-job-deadline-v3-r1` 已结束并关闭，不重跑、不改冻结源码。** 新协议将唯一共享编译纳入原 60 秒总限，各场仍从新 guardian 启动前计原 2/4/5/6 秒。183 来源、173 编译输入（含 167 references）、8 原字节快照，manifest `da87184a…`。独立静审后才执行；不是旧 V2 冷编译契约通过。
 - 唯一 Add-Type 调用完成并加载，DLL `3c16a09b…`、37888 bytes；前后阶段间隔 1426.9105 ms。首次 normal 的 source sweep 在第 156/183 项完成时到 case +2000.1858 ms，随后 +2021.0369 ms 发出 STOP 准入拒绝。partial sweep 646.8992 ms 包含检查/路径/输出/读取/hash/调度，不能称纯 hash。没有 Node root 创建，未进入 guardian DLL load 或 Guardian.Run；0/5 PASS、1 个失败场景关闭、其余四场未运行。
