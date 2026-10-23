@@ -2,6 +2,15 @@
 
 这是可更新的工作索引，不是冻结实验协议或通过收据。更新于 2026-10-23。
 
+## 最新接续：完整 Hard 候选验证已准备，NOT_RUN
+
+- 新`opponent-edge-json-hard-v1`只做准备：协议、30来源manifest、checker和独立父壳已写；8个既有V3 size15局面、16对/32请求，仍650ms/[12,24]/.02/全根/立即独赢保护。不重复局部枚举24对。
+- 以完整根比较总数严格增加且>=1.05、各人数不退步、零比较数不增加及响应包络为有限门；累计比较不等于最新发布层覆盖，额外记录anchor-only。不是棋力或整步8%提速结论。
+- 静态解决Node隔离加载query串导致同名模块多实例的问题：双方统一到产品构建器同样的无query basename单实例，记录精确import变换；只有Engine/Search算法不同。11源逐项对当前v7构建manifest一致，实际两个policy JSON绑定。
+- manifest`3663e1dc`、protocol`31b7b38d`、checker`c672de68`、outer`ef097564`；Node仅`--check`、PS仅ParseFile通过，不执行脚本体。独审见`opponent-edge-json-hard-v1-static-review.json`；准备说明`opponent-edge-json-hard-v1-preparation.md`。
+- 本轮没有生成模块、创建runDir、游戏请求或计算窗口占用；产品三源/HardRollout/v7 bundle/OnlineApp保持。数据/训练/性能/棋力/浏览器/发布没有新运行结果。
+- 未来唯一`opponent-edge-json-hard-v1-r1`须先核30项来源、真实进程和窗口交接；inner45s/outer48s/held退出49.5s/完整关闭50s，STOP/PAUSE关闭本次不resume。旧server41680保留；所有旧失败/完成实验和V4e/teacher准入边界保持。不得把准备或静审当运行通过。
+
 ## 最新接续：边 JSON 内容复用有限筛查通过，尚未接入产品
 
 - 唯一 `multiplayer-hash-v3-v1-r1` 诊断已关闭：8原生V3状态、652候选/10432特征相同；非攻击原生hash含计数72.3892ms，占instrumented枚举12.289%，不是可节省比例。9文件归档 `404686e`，不重跑。
