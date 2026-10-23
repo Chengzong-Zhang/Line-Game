@@ -1,0 +1,10 @@
+{
+  "schema": "lifeline-finite-hard-edge-outer-write-observation-v1",
+  "runId": "opponent-edge-json-hard-v1-r1",
+  "receiptPath": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\opponent-edge-json-hard-v1-r1-outer.json",
+  "receiptSha256": "ac0a2c07be73559257cde97cd4559841a6055f74d177fc818da343facc7f7b9f",
+  "receiptWriteObservedMs": 27595.7451,
+  "maximumMs": 50000,
+  "observer": "same-parent-stopwatch-after-closed-write",
+  "independentLogger": false
+}

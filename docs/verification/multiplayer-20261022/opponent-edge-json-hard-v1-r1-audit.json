@@ -1,0 +1,1018 @@
+{
+  "schema": "lifeline-opponent-edge-json-hard-record-audit-v1",
+  "status": "PASS_RECORD_AUDIT",
+  "runId": "opponent-edge-json-hard-v1-r1",
+  "screenStatus": "NO_GAIN_GATE_CLOSED",
+  "gatePassed": false,
+  "outcome": "NO_GAIN: attempt closed; no product integration, changed gate or rerun",
+  "method": "Read existing records, hash bytes and reproduce generated source strings only. The frozen data-only patch module is the sole non-builtin import; no game module, request or action was executed.",
+  "verification": {
+    "script": "web/tools/experiments/audit-opponent-edge-json-hard-v1-r1.mjs",
+    "sha256": "6e06c0a3efbed090c6e90a9c9a981dd3ec0aaecad84fb4eb3b1054fb2d30ad9b",
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\coding\\py\\line game\\web\\tools\\experiments\\audit-opponent-edge-json-hard-v1-r1.mjs",
+      "--check"
+    ]
+  },
+  "evidence": {
+    "summary": {
+      "path": "docs/verification/multiplayer-20261022/opponent-edge-json-hard-v1-r1.json",
+      "bytes": 141948,
+      "sha256": "737c03ae61da2b992616211aa0bfc79bfce9ba46768df6a39cb2fb9a87ef4cdc"
+    },
+    "outer": {
+      "path": "docs/verification/multiplayer-20261022/opponent-edge-json-hard-v1-r1-outer.json",
+      "bytes": 13522,
+      "sha256": "ac0a2c07be73559257cde97cd4559841a6055f74d177fc818da343facc7f7b9f"
+    },
+    "writeObservation": {
+      "path": "docs/verification/multiplayer-20261022/opponent-edge-json-hard-v1-r1-outer-write-observation.json",
+      "bytes": 482,
+      "sha256": "c8d7bf871116f205452ebd8d7b25020a88c4b9b0eb997896f86ac7ad2290807e"
+    },
+    "journal": {
+      "path": "local_artifacts/multiplayer-20261023/opponent-edge-json-hard-v1-r1/requests.ndjson",
+      "bytes": 392681,
+      "sha256": "3d3e1cddbcbfdf707da3fc32cb33da8c3b26daee53e0ed1f7d118f572bdae904"
+    },
+    "stdout": {
+      "path": "local_artifacts/multiplayer-20261023/opponent-edge-json-hard-v1-r1/stdout.txt",
+      "bytes": 3852,
+      "sha256": "3fa2f9f567366279e6573c872886243b9de6d327190278cf7b96b1faa0623395"
+    },
+    "stderr": {
+      "path": "local_artifacts/multiplayer-20261023/opponent-edge-json-hard-v1-r1/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "started": {
+      "path": "local_artifacts/multiplayer-20261023/opponent-edge-json-hard-v1-r1/STARTED",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "manifest": {
+      "path": "docs/verification/multiplayer-20261022/opponent-edge-json-hard-v1-manifest.json",
+      "bytes": 10534,
+      "sha256": "3663e1dc9a6d347b66010a15a1f7b6e353f6c03c93c4f0ab7ab1648e80a2e5d7"
+    },
+    "review": {
+      "path": "docs/verification/multiplayer-20261022/opponent-edge-json-hard-v1-static-review.json",
+      "bytes": 9545,
+      "sha256": "a61affb3d60947d917eef0ee8b536a3a17dfe19c81708e7f0baea42db43dee9b"
+    },
+    "rootObservation": {
+      "path": "docs/verification/multiplayer-20261022/opponent-edge-json-hard-v1-r1-execution-observation.json",
+      "bytes": 4018,
+      "sha256": "ae2d46610b4564df2357a17b0a761ad6a99caada5e44ae06b45b5b9839216c80"
+    }
+  },
+  "counts": {
+    "journalRows": 48,
+    "completedRequests": 32,
+    "completedPairs": 16,
+    "fullFallbackParityPairs": 16,
+    "matchingProgressOutputParityPairs": 14,
+    "differingProgressPairs": [
+      0,
+      1
+    ],
+    "returnedPlacements": 156,
+    "returnedPasses": 3,
+    "fullFallbackRankingEntriesBothSides": 2608,
+    "nonfiniteAuxiliarySentinels": 3,
+    "sourceBindings": 30,
+    "parentBindings": 32,
+    "reconstructedGeneratedModules": 22,
+    "runtimeRequestsDuringAudit": 0
+  },
+  "sourcesVerified": {
+    "allMatchedBeforeAfterAndAuditRead": true,
+    "priorPatchBytesIdentical": true,
+    "sourceBuildModuleBindings": 11,
+    "protectedBundleHashAndBytesMatched": true,
+    "transformationsReproducedExactly": true,
+    "generatedHashes": {
+      "baseline/MultiplayerHardRuntime.mjs": "e1606539831299c8c4e98dfaf1822a4788d3153b3d7283670faf2e52b981fa2a",
+      "candidate/MultiplayerHardRuntime.mjs": "e1606539831299c8c4e98dfaf1822a4788d3153b3d7283670faf2e52b981fa2a",
+      "baseline/MultiplayerHardRollout.mjs": "71571d72aa335a15bd7cbc12ac84f1e82c3a6bb9edf9a181b98cdc38c242b214",
+      "candidate/MultiplayerHardRollout.mjs": "71571d72aa335a15bd7cbc12ac84f1e82c3a6bb9edf9a181b98cdc38c242b214",
+      "baseline/MultiplayerHardFallback.mjs": "9ee20e777e5dc294883df1a27848ce3adc25b9bb724164c5aa34469c5743e135",
+      "candidate/MultiplayerHardFallback.mjs": "9ee20e777e5dc294883df1a27848ce3adc25b9bb724164c5aa34469c5743e135",
+      "baseline/MultiplayerHardValue.mjs": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+      "candidate/MultiplayerHardValue.mjs": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+      "baseline/MultiplayerSearch.mjs": "2ea20dc4caf2527053eb3cb59698ca3ccbe0f89530cdaa36b9ab5bdbe91a663b",
+      "candidate/MultiplayerSearch.mjs": "7d8e8450e96e0f2218e010bb7de7b9e6da60f83c7293129f4abbe7d4595bc0d7",
+      "baseline/MultiplayerNativeGeometry.mjs": "921bc36de2801ca75498a5e90c9abda4645b8282ceb281db854dbdd7659c779d",
+      "candidate/MultiplayerNativeGeometry.mjs": "921bc36de2801ca75498a5e90c9abda4645b8282ceb281db854dbdd7659c779d",
+      "baseline/GameEngine.mjs": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+      "candidate/GameEngine.mjs": "61c41da3f8a87b917ffb6146cb20b8ae84e001fd013695ac101cd00082042fe1",
+      "baseline/AIEngine.mjs": "e949f6c5c10af61d8227e816ab7b82b834c3a814e04e967f439768c076c4c23c",
+      "candidate/AIEngine.mjs": "e949f6c5c10af61d8227e816ab7b82b834c3a814e04e967f439768c076c4c23c",
+      "baseline/ThreePlayerSearchAI.mjs": "33bf472097597ad68ec76f44f2c9fbfe71eb6998378b99f0665855ef0e90d8ad",
+      "candidate/ThreePlayerSearchAI.mjs": "33bf472097597ad68ec76f44f2c9fbfe71eb6998378b99f0665855ef0e90d8ad",
+      "baseline/ThreePlayerAI.mjs": "ec691fd6eb036ef3ee01ad6a68bae7fb9df353161d2546d89d47042f4517bac0",
+      "candidate/ThreePlayerAI.mjs": "ec691fd6eb036ef3ee01ad6a68bae7fb9df353161d2546d89d47042f4517bac0",
+      "baseline/AIStateProtocol.mjs": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+      "candidate/AIStateProtocol.mjs": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2"
+    }
+  },
+  "gates": {
+    "minimumTotalComparisonRatio": 1.05,
+    "requirePositiveBaseline": true,
+    "requireStrictTotalGain": true,
+    "perPlayerNonRegression": true,
+    "zeroComparisonNonRegression": true,
+    "maximumRequestMs": 1000,
+    "latencyMedianRatio": 1.05,
+    "latencyMedianFloorMs": 650,
+    "complete": true,
+    "usefulWorkPassed": false,
+    "zeroComparisonPassed": true,
+    "latencyEnvelopePassed": true,
+    "gatePassed": false
+  },
+  "overall": {
+    "baseline": {
+      "requests": 16,
+      "totalComparisons": 18,
+      "zeroComparisonRequests": 12,
+      "anchors": 4,
+      "completedPhases": 2,
+      "baselineComplete": 16,
+      "fallbackOnly": 12,
+      "anchorOnly": 0,
+      "simulatedActions": 381,
+      "policyCandidates": 8443,
+      "medianMs": 651.1459,
+      "maximumMs": 652.8455000000004,
+      "over1000Ms": 0
+    },
+    "candidate": {
+      "requests": 16,
+      "totalComparisons": 18,
+      "zeroComparisonRequests": 12,
+      "anchors": 4,
+      "completedPhases": 1,
+      "baselineComplete": 16,
+      "fallbackOnly": 12,
+      "anchorOnly": 0,
+      "simulatedActions": 377,
+      "policyCandidates": 8431,
+      "medianMs": 651.0278499999988,
+      "maximumMs": 654.6045999999988,
+      "over1000Ms": 0
+    },
+    "comparisonRatio": 1,
+    "comparisonDelta": 0,
+    "comparisonNonRegression": true,
+    "zeroComparisonNonRegression": true,
+    "responseEnvelope": true
+  },
+  "byPlayer": {
+    "3": {
+      "baseline": {
+        "requests": 4,
+        "totalComparisons": 18,
+        "zeroComparisonRequests": 0,
+        "anchors": 4,
+        "completedPhases": 2,
+        "baselineComplete": 4,
+        "fallbackOnly": 0,
+        "anchorOnly": 0,
+        "simulatedActions": 329,
+        "policyCandidates": 3584,
+        "medianMs": 651.1459,
+        "maximumMs": 652.0403999999999,
+        "over1000Ms": 0
+      },
+      "candidate": {
+        "requests": 4,
+        "totalComparisons": 18,
+        "zeroComparisonRequests": 0,
+        "anchors": 4,
+        "completedPhases": 1,
+        "baselineComplete": 4,
+        "fallbackOnly": 0,
+        "anchorOnly": 0,
+        "simulatedActions": 331,
+        "policyCandidates": 3543,
+        "medianMs": 650.8732999999995,
+        "maximumMs": 653.0965999999999,
+        "over1000Ms": 0
+      },
+      "comparisonRatio": 1,
+      "comparisonDelta": 0,
+      "comparisonNonRegression": true,
+      "zeroComparisonNonRegression": true,
+      "responseEnvelope": true
+    },
+    "4": {
+      "baseline": {
+        "requests": 4,
+        "totalComparisons": 0,
+        "zeroComparisonRequests": 4,
+        "anchors": 0,
+        "completedPhases": 0,
+        "baselineComplete": 4,
+        "fallbackOnly": 4,
+        "anchorOnly": 0,
+        "simulatedActions": 17,
+        "policyCandidates": 2029,
+        "medianMs": 651.407549999999,
+        "maximumMs": 652.8455000000004,
+        "over1000Ms": 0
+      },
+      "candidate": {
+        "requests": 4,
+        "totalComparisons": 0,
+        "zeroComparisonRequests": 4,
+        "anchors": 0,
+        "completedPhases": 0,
+        "baselineComplete": 4,
+        "fallbackOnly": 4,
+        "anchorOnly": 0,
+        "simulatedActions": 14,
+        "policyCandidates": 2005,
+        "medianMs": 651.0278499999988,
+        "maximumMs": 652.9555,
+        "over1000Ms": 0
+      },
+      "comparisonRatio": null,
+      "comparisonDelta": 0,
+      "comparisonNonRegression": true,
+      "zeroComparisonNonRegression": true,
+      "responseEnvelope": true
+    },
+    "5": {
+      "baseline": {
+        "requests": 4,
+        "totalComparisons": 0,
+        "zeroComparisonRequests": 4,
+        "anchors": 0,
+        "completedPhases": 0,
+        "baselineComplete": 4,
+        "fallbackOnly": 4,
+        "anchorOnly": 0,
+        "simulatedActions": 15,
+        "policyCandidates": 1239,
+        "medianMs": 650.7469000000006,
+        "maximumMs": 652.3590999999979,
+        "over1000Ms": 0
+      },
+      "candidate": {
+        "requests": 4,
+        "totalComparisons": 0,
+        "zeroComparisonRequests": 4,
+        "anchors": 0,
+        "completedPhases": 0,
+        "baselineComplete": 4,
+        "fallbackOnly": 4,
+        "anchorOnly": 0,
+        "simulatedActions": 14,
+        "policyCandidates": 1291,
+        "medianMs": 652.2710500000007,
+        "maximumMs": 654.6045999999988,
+        "over1000Ms": 0
+      },
+      "comparisonRatio": null,
+      "comparisonDelta": 0,
+      "comparisonNonRegression": true,
+      "zeroComparisonNonRegression": true,
+      "responseEnvelope": true
+    },
+    "6": {
+      "baseline": {
+        "requests": 4,
+        "totalComparisons": 0,
+        "zeroComparisonRequests": 4,
+        "anchors": 0,
+        "completedPhases": 0,
+        "baselineComplete": 4,
+        "fallbackOnly": 4,
+        "anchorOnly": 0,
+        "simulatedActions": 20,
+        "policyCandidates": 1591,
+        "medianMs": 651.4377999999997,
+        "maximumMs": 652.6499999999996,
+        "over1000Ms": 0
+      },
+      "candidate": {
+        "requests": 4,
+        "totalComparisons": 0,
+        "zeroComparisonRequests": 4,
+        "anchors": 0,
+        "completedPhases": 0,
+        "baselineComplete": 4,
+        "fallbackOnly": 4,
+        "anchorOnly": 0,
+        "simulatedActions": 18,
+        "policyCandidates": 1592,
+        "medianMs": 652.0332000000008,
+        "maximumMs": 653.5974999999999,
+        "over1000Ms": 0
+      },
+      "comparisonRatio": null,
+      "comparisonDelta": 0,
+      "comparisonNonRegression": true,
+      "zeroComparisonNonRegression": true,
+      "responseEnvelope": true
+    }
+  },
+  "byOrder": {
+    "baselineFirst": {
+      "baseline": {
+        "requests": 8,
+        "totalComparisons": 9,
+        "zeroComparisonRequests": 6,
+        "anchors": 2,
+        "completedPhases": 1,
+        "baselineComplete": 8,
+        "fallbackOnly": 6,
+        "anchorOnly": 0,
+        "simulatedActions": 193,
+        "policyCandidates": 4233,
+        "medianMs": 651.288399999999,
+        "maximumMs": 652.8455000000004,
+        "over1000Ms": 0
+      },
+      "candidate": {
+        "requests": 8,
+        "totalComparisons": 8,
+        "zeroComparisonRequests": 6,
+        "anchors": 2,
+        "completedPhases": 0,
+        "baselineComplete": 8,
+        "fallbackOnly": 6,
+        "anchorOnly": 0,
+        "simulatedActions": 168,
+        "policyCandidates": 3894,
+        "medianMs": 651.5389499999999,
+        "maximumMs": 653.5974999999999,
+        "over1000Ms": 0
+      },
+      "comparisonRatio": 0.8888888888888888,
+      "comparisonDelta": -1,
+      "comparisonNonRegression": false,
+      "zeroComparisonNonRegression": true,
+      "responseEnvelope": true
+    },
+    "candidateFirst": {
+      "baseline": {
+        "requests": 8,
+        "totalComparisons": 9,
+        "zeroComparisonRequests": 6,
+        "anchors": 2,
+        "completedPhases": 1,
+        "baselineComplete": 8,
+        "fallbackOnly": 6,
+        "anchorOnly": 0,
+        "simulatedActions": 188,
+        "policyCandidates": 4210,
+        "medianMs": 651.1113499999992,
+        "maximumMs": 652.6499999999996,
+        "over1000Ms": 0
+      },
+      "candidate": {
+        "requests": 8,
+        "totalComparisons": 10,
+        "zeroComparisonRequests": 6,
+        "anchors": 2,
+        "completedPhases": 1,
+        "baselineComplete": 8,
+        "fallbackOnly": 6,
+        "anchorOnly": 0,
+        "simulatedActions": 209,
+        "policyCandidates": 4537,
+        "medianMs": 650.7766499999993,
+        "maximumMs": 654.6045999999988,
+        "over1000Ms": 0
+      },
+      "comparisonRatio": 1.1111111111111112,
+      "comparisonDelta": 1,
+      "comparisonNonRegression": true,
+      "zeroComparisonNonRegression": true,
+      "responseEnvelope": true
+    }
+  },
+  "cells": {
+    "p3-s15-t96": {
+      "baseline": {
+        "requests": 2,
+        "totalComparisons": 8,
+        "zeroComparisonRequests": 0,
+        "anchors": 2,
+        "completedPhases": 2,
+        "baselineComplete": 2,
+        "fallbackOnly": 0,
+        "anchorOnly": 0,
+        "simulatedActions": 159,
+        "policyCandidates": 1979,
+        "medianMs": 651.0182500000005,
+        "maximumMs": 651.1686,
+        "over1000Ms": 0
+      },
+      "candidate": {
+        "requests": 2,
+        "totalComparisons": 7,
+        "zeroComparisonRequests": 0,
+        "anchors": 2,
+        "completedPhases": 1,
+        "baselineComplete": 2,
+        "fallbackOnly": 0,
+        "anchorOnly": 0,
+        "simulatedActions": 146,
+        "policyCandidates": 1823,
+        "medianMs": 650.8732999999995,
+        "maximumMs": 650.8748,
+        "over1000Ms": 0
+      },
+      "comparisonRatio": 0.875,
+      "comparisonDelta": -1,
+      "comparisonNonRegression": false,
+      "zeroComparisonNonRegression": true,
+      "responseEnvelope": true
+    },
+    "p3-s15-t128": {
+      "baseline": {
+        "requests": 2,
+        "totalComparisons": 10,
+        "zeroComparisonRequests": 0,
+        "anchors": 2,
+        "completedPhases": 0,
+        "baselineComplete": 2,
+        "fallbackOnly": 0,
+        "anchorOnly": 0,
+        "simulatedActions": 170,
+        "policyCandidates": 1605,
+        "medianMs": 651.5817999999999,
+        "maximumMs": 652.0403999999999,
+        "over1000Ms": 0
+      },
+      "candidate": {
+        "requests": 2,
+        "totalComparisons": 11,
+        "zeroComparisonRequests": 0,
+        "anchors": 2,
+        "completedPhases": 0,
+        "baselineComplete": 2,
+        "fallbackOnly": 0,
+        "anchorOnly": 0,
+        "simulatedActions": 185,
+        "policyCandidates": 1720,
+        "medianMs": 651.97705,
+        "maximumMs": 653.0965999999999,
+        "over1000Ms": 0
+      },
+      "comparisonRatio": 1.1,
+      "comparisonDelta": 1,
+      "comparisonNonRegression": true,
+      "zeroComparisonNonRegression": true,
+      "responseEnvelope": true
+    },
+    "p4-s15-t96": {
+      "baseline": {
+        "requests": 2,
+        "totalComparisons": 0,
+        "zeroComparisonRequests": 2,
+        "anchors": 0,
+        "completedPhases": 0,
+        "baselineComplete": 2,
+        "fallbackOnly": 2,
+        "anchorOnly": 0,
+        "simulatedActions": 10,
+        "policyCandidates": 1172,
+        "medianMs": 651.9724999999994,
+        "maximumMs": 652.8455000000004,
+        "over1000Ms": 0
+      },
+      "candidate": {
+        "requests": 2,
+        "totalComparisons": 0,
+        "zeroComparisonRequests": 2,
+        "anchors": 0,
+        "completedPhases": 0,
+        "baselineComplete": 2,
+        "fallbackOnly": 2,
+        "anchorOnly": 0,
+        "simulatedActions": 9,
+        "policyCandidates": 1171,
+        "medianMs": 650.6941500000005,
+        "maximumMs": 651.0769000000005,
+        "over1000Ms": 0
+      },
+      "comparisonRatio": null,
+      "comparisonDelta": 0,
+      "comparisonNonRegression": true,
+      "zeroComparisonNonRegression": true,
+      "responseEnvelope": true
+    },
+    "p4-s15-t128": {
+      "baseline": {
+        "requests": 2,
+        "totalComparisons": 0,
+        "zeroComparisonRequests": 2,
+        "anchors": 0,
+        "completedPhases": 0,
+        "baselineComplete": 2,
+        "fallbackOnly": 2,
+        "anchorOnly": 0,
+        "simulatedActions": 7,
+        "policyCandidates": 857,
+        "medianMs": 651.407549999999,
+        "maximumMs": 651.408199999998,
+        "over1000Ms": 0
+      },
+      "candidate": {
+        "requests": 2,
+        "totalComparisons": 0,
+        "zeroComparisonRequests": 2,
+        "anchors": 0,
+        "completedPhases": 0,
+        "baselineComplete": 2,
+        "fallbackOnly": 2,
+        "anchorOnly": 0,
+        "simulatedActions": 5,
+        "policyCandidates": 834,
+        "medianMs": 651.9671499999986,
+        "maximumMs": 652.9555,
+        "over1000Ms": 0
+      },
+      "comparisonRatio": null,
+      "comparisonDelta": 0,
+      "comparisonNonRegression": true,
+      "zeroComparisonNonRegression": true,
+      "responseEnvelope": true
+    },
+    "p5-s15-t96": {
+      "baseline": {
+        "requests": 2,
+        "totalComparisons": 0,
+        "zeroComparisonRequests": 2,
+        "anchors": 0,
+        "completedPhases": 0,
+        "baselineComplete": 2,
+        "fallbackOnly": 2,
+        "anchorOnly": 0,
+        "simulatedActions": 8,
+        "policyCandidates": 709,
+        "medianMs": 651.5467999999987,
+        "maximumMs": 652.3590999999979,
+        "over1000Ms": 0
+      },
+      "candidate": {
+        "requests": 2,
+        "totalComparisons": 0,
+        "zeroComparisonRequests": 2,
+        "anchors": 0,
+        "completedPhases": 0,
+        "baselineComplete": 2,
+        "fallbackOnly": 2,
+        "anchorOnly": 0,
+        "simulatedActions": 7,
+        "policyCandidates": 672,
+        "medianMs": 653.302799999999,
+        "maximumMs": 654.6045999999988,
+        "over1000Ms": 0
+      },
+      "comparisonRatio": null,
+      "comparisonDelta": 0,
+      "comparisonNonRegression": true,
+      "zeroComparisonNonRegression": true,
+      "responseEnvelope": true
+    },
+    "p5-s15-t128": {
+      "baseline": {
+        "requests": 2,
+        "totalComparisons": 0,
+        "zeroComparisonRequests": 2,
+        "anchors": 0,
+        "completedPhases": 0,
+        "baselineComplete": 2,
+        "fallbackOnly": 2,
+        "anchorOnly": 0,
+        "simulatedActions": 7,
+        "policyCandidates": 530,
+        "medianMs": 650.5653000000011,
+        "maximumMs": 650.7593000000015,
+        "over1000Ms": 0
+      },
+      "candidate": {
+        "requests": 2,
+        "totalComparisons": 0,
+        "zeroComparisonRequests": 2,
+        "anchors": 0,
+        "completedPhases": 0,
+        "baselineComplete": 2,
+        "fallbackOnly": 2,
+        "anchorOnly": 0,
+        "simulatedActions": 7,
+        "policyCandidates": 619,
+        "medianMs": 651.6113000000009,
+        "maximumMs": 652.5411000000022,
+        "over1000Ms": 0
+      },
+      "comparisonRatio": null,
+      "comparisonDelta": 0,
+      "comparisonNonRegression": true,
+      "zeroComparisonNonRegression": true,
+      "responseEnvelope": true
+    },
+    "p6-s15-t96": {
+      "baseline": {
+        "requests": 2,
+        "totalComparisons": 0,
+        "zeroComparisonRequests": 2,
+        "anchors": 0,
+        "completedPhases": 0,
+        "baselineComplete": 2,
+        "fallbackOnly": 2,
+        "anchorOnly": 0,
+        "simulatedActions": 10,
+        "policyCandidates": 823,
+        "medianMs": 650.4789000000001,
+        "maximumMs": 650.630799999999,
+        "over1000Ms": 0
+      },
+      "candidate": {
+        "requests": 2,
+        "totalComparisons": 0,
+        "zeroComparisonRequests": 2,
+        "anchors": 0,
+        "completedPhases": 0,
+        "baselineComplete": 2,
+        "fallbackOnly": 2,
+        "anchorOnly": 0,
+        "simulatedActions": 9,
+        "policyCandidates": 818,
+        "medianMs": 651.9588499999991,
+        "maximumMs": 653.5974999999999,
+        "over1000Ms": 0
+      },
+      "comparisonRatio": null,
+      "comparisonDelta": 0,
+      "comparisonNonRegression": true,
+      "zeroComparisonNonRegression": true,
+      "responseEnvelope": true
+    },
+    "p6-s15-t128": {
+      "baseline": {
+        "requests": 2,
+        "totalComparisons": 0,
+        "zeroComparisonRequests": 2,
+        "anchors": 0,
+        "completedPhases": 0,
+        "baselineComplete": 2,
+        "fallbackOnly": 2,
+        "anchorOnly": 0,
+        "simulatedActions": 10,
+        "policyCandidates": 768,
+        "medianMs": 652.4474,
+        "maximumMs": 652.6499999999996,
+        "over1000Ms": 0
+      },
+      "candidate": {
+        "requests": 2,
+        "totalComparisons": 0,
+        "zeroComparisonRequests": 2,
+        "anchors": 0,
+        "completedPhases": 0,
+        "baselineComplete": 2,
+        "fallbackOnly": 2,
+        "anchorOnly": 0,
+        "simulatedActions": 9,
+        "policyCandidates": 774,
+        "medianMs": 652.0332000000008,
+        "maximumMs": 653.5610000000015,
+        "over1000Ms": 0
+      },
+      "comparisonRatio": null,
+      "comparisonDelta": 0,
+      "comparisonNonRegression": true,
+      "zeroComparisonNonRegression": true,
+      "responseEnvelope": true
+    }
+  },
+  "perHorizon": {
+    "baseline": {
+      "12": {
+        "phasesEntered": 16,
+        "anchors": 4,
+        "completedRootComparisons": 18,
+        "completedPhases": 2
+      },
+      "24": {
+        "phasesEntered": 2,
+        "anchors": 0,
+        "completedRootComparisons": 0,
+        "completedPhases": 0
+      }
+    },
+    "candidate": {
+      "12": {
+        "phasesEntered": 16,
+        "anchors": 4,
+        "completedRootComparisons": 18,
+        "completedPhases": 1
+      },
+      "24": {
+        "phasesEntered": 1,
+        "anchors": 0,
+        "completedRootComparisons": 0,
+        "completedPhases": 0
+      }
+    }
+  },
+  "baselinePositiveCandidateZero": [],
+  "pairs": [
+    {
+      "pairIndex": 0,
+      "id": "p3-s15-t96",
+      "round": 0,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baselineMs": 651.1686,
+      "candidateMs": 650.8748,
+      "baselineComparisons": 4,
+      "candidateComparisons": 3,
+      "comparisonDelta": -1,
+      "matchingProgress": false
+    },
+    {
+      "pairIndex": 1,
+      "id": "p3-s15-t128",
+      "round": 0,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baselineMs": 651.1232,
+      "candidateMs": 653.0965999999999,
+      "baselineComparisons": 5,
+      "candidateComparisons": 6,
+      "comparisonDelta": 1,
+      "matchingProgress": false
+    },
+    {
+      "pairIndex": 2,
+      "id": "p4-s15-t96",
+      "round": 0,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baselineMs": 652.8455000000004,
+      "candidateMs": 651.0769000000005,
+      "baselineComparisons": 0,
+      "candidateComparisons": 0,
+      "comparisonDelta": 0,
+      "matchingProgress": true
+    },
+    {
+      "pairIndex": 3,
+      "id": "p4-s15-t128",
+      "round": 0,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baselineMs": 651.4069,
+      "candidateMs": 652.9555,
+      "baselineComparisons": 0,
+      "candidateComparisons": 0,
+      "comparisonDelta": 0,
+      "matchingProgress": true
+    },
+    {
+      "pairIndex": 4,
+      "id": "p5-s15-t96",
+      "round": 0,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baselineMs": 650.7344999999996,
+      "candidateMs": 652.0009999999993,
+      "baselineComparisons": 0,
+      "candidateComparisons": 0,
+      "comparisonDelta": 0,
+      "matchingProgress": true
+    },
+    {
+      "pairIndex": 5,
+      "id": "p5-s15-t128",
+      "round": 0,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baselineMs": 650.3713000000007,
+      "candidateMs": 650.6814999999997,
+      "baselineComparisons": 0,
+      "candidateComparisons": 0,
+      "comparisonDelta": 0,
+      "matchingProgress": true
+    },
+    {
+      "pairIndex": 6,
+      "id": "p6-s15-t96",
+      "round": 0,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baselineMs": 650.630799999999,
+      "candidateMs": 653.5974999999999,
+      "baselineComparisons": 0,
+      "candidateComparisons": 0,
+      "comparisonDelta": 0,
+      "matchingProgress": true
+    },
+    {
+      "pairIndex": 7,
+      "id": "p6-s15-t128",
+      "round": 0,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baselineMs": 652.6499999999996,
+      "candidateMs": 650.5054,
+      "baselineComparisons": 0,
+      "candidateComparisons": 0,
+      "comparisonDelta": 0,
+      "matchingProgress": true
+    },
+    {
+      "pairIndex": 8,
+      "id": "p3-s15-t96",
+      "round": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baselineMs": 650.8679000000011,
+      "candidateMs": 650.871799999999,
+      "baselineComparisons": 4,
+      "candidateComparisons": 4,
+      "comparisonDelta": 0,
+      "matchingProgress": true
+    },
+    {
+      "pairIndex": 9,
+      "id": "p3-s15-t128",
+      "round": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baselineMs": 652.0403999999999,
+      "candidateMs": 650.8575000000001,
+      "baselineComparisons": 5,
+      "candidateComparisons": 5,
+      "comparisonDelta": 0,
+      "matchingProgress": true
+    },
+    {
+      "pairIndex": 10,
+      "id": "p4-s15-t96",
+      "round": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baselineMs": 651.0994999999984,
+      "candidateMs": 650.3114000000005,
+      "baselineComparisons": 0,
+      "candidateComparisons": 0,
+      "comparisonDelta": 0,
+      "matchingProgress": true
+    },
+    {
+      "pairIndex": 11,
+      "id": "p4-s15-t128",
+      "round": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baselineMs": 651.408199999998,
+      "candidateMs": 650.9787999999971,
+      "baselineComparisons": 0,
+      "candidateComparisons": 0,
+      "comparisonDelta": 0,
+      "matchingProgress": true
+    },
+    {
+      "pairIndex": 12,
+      "id": "p5-s15-t96",
+      "round": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baselineMs": 652.3590999999979,
+      "candidateMs": 654.6045999999988,
+      "baselineComparisons": 0,
+      "candidateComparisons": 0,
+      "comparisonDelta": 0,
+      "matchingProgress": true
+    },
+    {
+      "pairIndex": 13,
+      "id": "p5-s15-t128",
+      "round": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baselineMs": 650.7593000000015,
+      "candidateMs": 652.5411000000022,
+      "baselineComparisons": 0,
+      "candidateComparisons": 0,
+      "comparisonDelta": 0,
+      "matchingProgress": true
+    },
+    {
+      "pairIndex": 14,
+      "id": "p6-s15-t96",
+      "round": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baselineMs": 650.3270000000011,
+      "candidateMs": 650.3201999999983,
+      "baselineComparisons": 0,
+      "candidateComparisons": 0,
+      "comparisonDelta": 0,
+      "matchingProgress": true
+    },
+    {
+      "pairIndex": 15,
+      "id": "p6-s15-t128",
+      "round": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baselineMs": 652.2448000000004,
+      "candidateMs": 653.5610000000015,
+      "baselineComparisons": 0,
+      "candidateComparisons": 0,
+      "comparisonDelta": 0,
+      "matchingProgress": true
+    }
+  ],
+  "lifecycle": {
+    "outcome": "All scheduled records complete; child exit 1 is the frozen no-gain rejection, not a crash or timeout",
+    "pid": 23104,
+    "creationFileTimeUtc": "134372448679005915",
+    "heldProcessHandle": true,
+    "reaped": true,
+    "exitCode": 1,
+    "timedOut": false,
+    "stopped": false,
+    "killed": false,
+    "errors": false,
+    "summaryPreparedMs": 24682.4371,
+    "childAfterReportMs": 24696.2598,
+    "childAfterReportBoundaryPassed": true,
+    "exitObservedMs": 27236.121,
+    "outerPreparedMs": 27569.5975,
+    "receiptWriteObservedMs": 27595.7451,
+    "receiptHashMatched": true,
+    "executionCutoffMs": 48000,
+    "heldExitBoundaryMs": 49500,
+    "outerMaximumMs": 50000,
+    "finalParentClosureEvidence": {
+      "source": "docs/verification/multiplayer-20261022/opponent-edge-json-hard-v1-r1-execution-observation.json",
+      "parentClosedMs": 27617.522,
+      "rootToolShellElapsedMs": 28327.0459,
+      "independentlyLoggedInThisAudit": false,
+      "scope": "parentClosedMs is after both parent writes; shell elapsed includes interpreter/tool overhead and is not the parent stopwatch"
+    },
+    "independentFinalParentLogger": false,
+    "coordinationEvidence": {
+      "source": "docs/verification/multiplayer-20261022/opponent-edge-json-hard-v1-r1-execution-observation.json",
+      "weightsFreshWindowAcknowledgement": true,
+      "rulesFreshWindowAcknowledgement": false,
+      "note": "The rules thread supplied no fresh affirmative acknowledgement; the recorded root decision used idle/readback and source/process checks. This audit does not convert that into an acknowledgement."
+    }
+  },
+  "limits": [
+    "PASS_RECORD_AUDIT means the records and recomputation agree. The actual AI useful-work gate failed: 18 versus 18 completed comparisons and 12 versus 12 zero-comparison requests.",
+    "All 16 full fallback rankings and all 14 structurally matching-progress TopN outputs were independently compared from raw records. Different-progress pair outputs are not declared equivalent.",
+    "The original source-bound checker asserted native legality, complete caller preservation and descriptor/reference preservation. The audit verifies their records and hashes, not those game operations again.",
+    "Cumulative completed comparisons are distinct from latest published coverage; horizons, anchors, complete phases and fallback-only requests are reported separately. No win-rate or strength conclusion is established.",
+    "All recorded requests fit the frozen response envelope, but this finite Node sample is not universal latency, browser/UI end-to-end evidence, or proof of reduced thinking time.",
+    "Receipt durable-write completion has a same-parent bound disk observation. Final parent closure and outer tool-shell elapsed are explicitly attributed root-tool transcript values, not a second independent logger.",
+    "This failed finite attempt is closed. No replay, extra request, altered threshold, product integration, training or long-job recovery admission follows."
+  ],
+  "productionAdmitted": false,
+  "strengthVerified": false,
+  "browserLatencyVerified": false,
+  "longJobAdmitted": false
+}
