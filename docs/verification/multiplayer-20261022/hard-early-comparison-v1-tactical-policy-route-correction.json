@@ -1,0 +1,98 @@
+{
+  "schema":"lifeline-hard-early-comparison-tactical-policy-route-correction-v1",
+  "date":"2026-10-24",
+  "author":"multiplayer_training",
+  "status":"STATIC_ROUTE_ERRATUM_AND_V2_SCALAR_RECALCULATION_NOT_EXECUTED",
+  "executionAdmitted":false,
+  "tacticalAdoptionStatus":"UNADMITTED",
+  "runId":null,
+  "summary":"The existing WHITE response draft correctly names and evaluates V1, but its use as the current-source default size9 Hard main-rollout response policy was a route-binding error. The source default resolves size9 to V4, whose top-level linear weights equal V2; no actual runtime request was observed. The new V2 scalar calculation still selects the same cut; that coincident action does not repair the old binding or validate its V1 proof for V2.",
+  "bindings":[
+    {"path":"web/web前端/MultiplayerHardResources.js","bytes":3031,"sha256":"474c61781743a91b78a3edde8f03d7cd23d8dff635fbabd27197a0b4bf2502f5"},
+    {"path":"web/web前端/ThreePlayerSearchOptions.js","bytes":522,"sha256":"299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87"},
+    {"path":"web/web前端/ThreePlayerRuntime.js","bytes":3186,"sha256":"9308d4cd4c0cbef3f656b36cf4af9df54961b74cd6166a53d3b59fdde85f49d8"},
+    {"path":"web/web前端/ThreePlayerSearchAI.js","bytes":6660,"sha256":"fbef96e73a25ef7378fbc0f5e73cb1eb9f4773813bf366eec8e3caa8a974ec34"},
+    {"path":"web/web前端/MultiplayerRuntime.js","bytes":8668,"sha256":"2553f623db9937e56daab95c18be1d24e3784c5a775c5543d41fe0c0a4eb9b40"},
+    {"path":"web/web前端/MultiplayerHardRuntime.js","bytes":4538,"sha256":"252452374945f9dcbb963a8201b83b163dbb8f8218542704aa20541c93f03c43"},
+    {"path":"web/web前端/MultiplayerHardFallback.js","bytes":9256,"sha256":"0df510a7455f94c64d1d77db61b0acc31e14fefea661e83b2eb1c3e47e46a753"},
+    {"path":"web/web前端/MultiplayerHardRollout.js","bytes":21532,"sha256":"436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a"},
+    {"path":"web/web前端/assets/research-ai/three-player-search-v4-round12.json","bytes":3032,"sha256":"9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230"},
+    {"path":"web/web前端/assets/research-ai/three-player-policy-v2.json","bytes":3973,"sha256":"00fc241c500dfd01ff85b5e2a4f1907cc5a9d8307d68bb78be64b0aad129f56e"},
+    {"path":"web/web前端/assets/research-ai/three-player-policy-v1.json","bytes":2354,"sha256":"8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-policy-draft.json","bytes":29141,"sha256":"514ef2c615bca8a6417c236caa8388b4792f3a8eee905f380c887669a1eeb6d9"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-policy-draft.md","bytes":4112,"sha256":"135d7dbf2253fbfd21e17c55923b98479bc55c9152f0022e31da55e544577333"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-domain-static-review.json","bytes":6181,"sha256":"d5fa3959121e7da45fa26edbfc024ee6c55c8cb6bdb2260a9fb7282dc8b821c0"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-screen-preparation.md","bytes":5764,"sha256":"c879c10a4efa4e35561faf190801b826f73709884dd9fc8b80941fae733a526c"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-screen-inputs.json","bytes":19281,"sha256":"a6241e47cfe4a2f18d85cdd2d3e4263fe5bd0b2327c7f47b7baac5096730a63d"}
+  ],
+  "route":{
+    "evidence":"Current-source default size9 routing, not an observed loaded runtime or request. Source modelInfo qualification labels are metadata and are not independently accepted here.",
+    "fixture":{"players":3,"gridSize":9,"boardShape":"triangle","rulesVersion":"territory-v3","state":"The same synthetic BLACK G=(6,0) successor referenced by the old policy draft; WHITE acts next."},
+    "steps":[
+      "ThreePlayerSearchOptions.threePlayerModelIdForBoard(9) selects three-player-search-v4-round12 because 9 belongs to the explicit [5,7,9] set.",
+      "prepareHardResources loads that exact ID through loadThreePlayerRuntime. The latter hash-checks the V4 JSON and constructs ThreePlayerSearchAI(payload).",
+      "ThreePlayerSearchAI owns base and spec=structuredClone(payload). HardResources therefore supplies runtime.ai.spec as medium.policySpec, with modelInfo.id equal to the V4 ID.",
+      "createHardRuntimeV2 sets searchV4=true on HardDeadlineFallbackV2 and, if time remains, constructs the main Rollout with basePolicy:medium.policySpec and responsePolicies:[medium.policySpec].",
+      "The Rollout scorer uses only policy.weights/temperature, rather than executing policy.search. The top-level V4 weights and temperature are exactly V2's; V1 is not this main response policy.",
+      "The alternative createMediumRuntime size9 path also returns runtime.ai.spec as policySpec, so it does not change the finding."
+    ],
+    "mainRolloutPolicy":{"artifactId":"three-player-search-v4-round12","effectiveLinearWeightIdentity":"three-player-policy-v2","responsePolicyCount":1,"temperature":1},
+    "identityChecks":{"v4TopLevelWeightsEqualV2":true,"v4TopLevelWeightsEqualV1":false,"v4FeatureOrderEqualV2":true,"v4TemperatureEqualV2":true},
+    "v1Scope":"V1 is a member of the V4 fallback's search.opponents array, alongside V2. It supplies one opponent-response branch inside that separate fallback search, not the size9 Hard main-rollout response vector.",
+    "rulesBoundary":"The V4/V2 assets retain territory-v2 labels. Current routing accepts territory-v3. This source-level application of unchanged weights is neither retraining nor a new qualification.",
+    "size15Boundary":"The current-source default size15 three-player route remains V1. This size9 correction does not change the separate eight-state size15 screen policy."
+  },
+  "fallbackAnchor":{
+    "algorithm":"interruptible-original-v4",
+    "rootWidth":3,
+    "rolloutPlies":12,
+    "opponentPolicyIds":["three-player-policy-v1","three-player-policy-v2"],
+    "minimumImprovement":0.02,
+    "actualAnchorKnown":false,
+    "reason":"Only after the linear enumeration completes does fullRanking record the complete V2 linear ranking; before that it remains null. The returned fallback can be reordered by completed V4 root comparisons over two opponent branches. The Hard main phase uses the first actually returned fallback move as its entry anchor. Pure linear ranking, a V1 first-response table and this correction cannot determine that anchor.",
+    "deadlineBoundary":"If fallback consumes the shared deadline, Runtime may return before any h0 search exists. This correction does not promise that fallback, h0 or any response enumeration finishes."
+  },
+  "scalarRecalculation":{
+    "input":"The 14 previously hand-derived and separately reviewed rational feature rows in the bound old policy draft, without adding, removing or enumerating game actions.",
+    "featuresPointer":"/rows/<index>/features/numerators",
+    "denominatorsPointer":"/featureDenominators",
+    "weightsPointer":"/weights in the bound V4 JSON (equal to V2)",
+    "formula":"score(row) = sum_{i=0}^{15} (numerator[row,i] / denominator[i]) * v4.weights[i] / v4.temperature",
+    "method":"PowerShell JSON reads followed by a 16-term double-precision sum for each of the 14 existing rows. No game, feature extractor, scorer, candidate transformer or enumeration helper was imported or called.",
+    "toolOutputChunk":"d6b8f8",
+    "processExitCode":0,
+    "temperature":1,
+    "rows":[
+      {"rowIndex":0,"id":"white-0-2","point":[0,2],"v2Score":-1.7367710533374332},
+      {"rowIndex":1,"id":"white-0-3","point":[0,3],"v2Score":-1.9993787249406532},
+      {"rowIndex":2,"id":"white-0-4","point":[0,4],"v2Score":-2.2619863965438727},
+      {"rowIndex":3,"id":"white-0-5","point":[0,5],"v2Score":-2.5245940681470924},
+      {"rowIndex":4,"id":"white-0-6","point":[0,6],"v2Score":-2.517315454154166},
+      {"rowIndex":5,"id":"white-0-7","point":[0,7],"v2Score":-3.0498094113535323},
+      {"rowIndex":6,"id":"white-2-0","point":[2,0],"v2Score":1.5844363500908147},
+      {"rowIndex":7,"id":"white-2-1","point":[2,1],"v2Score":-1.8301533578920872},
+      {"rowIndex":8,"id":"white-2-2","point":[2,2],"v2Score":-1.9607877619463006},
+      {"rowIndex":9,"id":"white-2-3","point":[2,3],"v2Score":-2.243551293487111},
+      {"rowIndex":10,"id":"white-2-4","point":[2,4],"v2Score":-2.5263148250279217},
+      {"rowIndex":11,"id":"white-2-5","point":[2,5],"v2Score":-2.95687835789165},
+      {"rowIndex":12,"id":"white-1-6","point":[1,6],"v2Score":-2.9294438839611328},
+      {"rowIndex":13,"id":"white-3-5","point":[3,5],"v2Score":-3.1090074853782474}
+    ],
+    "conditionalPrediction":{"firstPoint":[2,0],"firstScore":1.5844363500908147,"secondPoint":[0,2],"secondScore":-1.7367710533374332,"gap":3.321207403428248,"unique":true,"tieBreakNeeded":false},
+    "condition":"On this exact G successor, assuming the old hand-derived legal domain and features match native execution and the complete current V2-weight response enumeration finishes, the main policy's first WHITE response is (2,0). This is not an observed AI response.",
+    "oldProofBoundary":"The old coordinatewise dominance argument is specific to V1's signs. V2 has different positive and negative weights, so that argument is not reused; the new table is a separate scalar recalculation."
+  },
+  "errata":{
+    "preserveOldBytes":true,
+    "affectedMaterials":[
+      {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-policy-draft.json","affected":"policySelectionContract/runtime and adoptionBoundary language linking the bound V1 table to actual size9 Hard response policy.","retained":"The explicitly named V1 scores and V1 conditional argmax; the hand-written geometry and feature rows are not changed by this route correction."},
+      {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-policy-draft.md","affected":"Title and prose describing the V1 result as evidence for the actual G-after-response path under current size9 Hard.","retained":"The table is still a V1 calculation on the declared hand features, not a V2 calculation."},
+      {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-domain-static-review.json","affected":"Any reading of its source-policy and unchanged-weight findings as independent verification of the actual size9 Hard route.","retained":"Its manual geometry/feature review and V1 coordinatewise dominance proof remain V1-scoped. It did not bind HardResources, ThreePlayerSearchOptions or the V4/V2 asset route."},
+      {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-screen-preparation.md","affected":"The tactical paragraph naming 3.8895103525 and 0.8464203547 as current actual-policy scores must be read as historical V1-only numbers.","retained":"The separate fixed size15 linear-fallback screen, numerical-guard specifications and declared execution blockers are not changed by this size9 correction."},
+      {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-screen-inputs.json","affected":"Its inventory records the affected frozen artifacts and hashes but cannot certify the correctness of their size9 policy-route interpretation.","retained":"Historical byte identities remain unchanged; this correction is an additive document, not an edit to that inventory."}
+    ],
+    "notOverridden":["No native geometry or feature checks are claimed.","No full BLACK-root choice or actual V4 fallback anchor is established by the WHITE table.","No subsequent PURPLE/BLACK strategy, 12/24-ply result, unrestricted forced loss, strength preservation or independent remote-threat scenario is established.","The h0 nonterminal heuristic uses graph metrics and separate weights; this route correction alone does not settle complete h0 selection."]
+  },
+  "preparationCounts":{"gameImports":0,"gameConstructors":0,"gameActions":0,"gameEnumerationScripts":0,"featureFunctionCalls":0,"gameScorerCalls":0,"transformCalls":0,"scalarDotProducts":14,"aiRequests":0,"timingRuns":0,"training":0,"productWrites":0},
+  "claimBoundary":"New static route correction and scalar prediction only. Same action under V1 and V2 does not erase the original binding error or produce runtime/tactical adoption evidence."
+}

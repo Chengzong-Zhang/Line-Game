@@ -2,6 +2,13 @@
 
 这是可更新的工作索引，不是冻结实验协议或通过收据。更新于 2026-10-24。
 
+## 最新战术补记：更正size9策略绑定，完整h0不支持旧贪心解释
+
+- 发现先前把V1 WHITE特征表解释成默认size9 Hard主搜索策略的绑定错误。当前源码HardResources→[5,7,9]→V4-round12，主Rollout使用其顶层V2权重；V1仅属V4 fallback一条对手分支。新 `tactical-policy-route-correction` 保留旧文件并明确勘误。正确V2标量仍预测G后cut(2,0)唯一第一（1.5844363501，次名-1.7367710533），相同动作不能消除错误；没有观察实际请求。size15固定screen仍V1，不因此改门或重跑。
+- 新 `tactical-h0-draft` 补全25根手工几何/metrics；UI独审。新 `tactical-h0-selection-proof` 用新增3值的纯有理界和G单独上界证明：整个h0完成时，anchor=(0,4)则保留它，其余anchor全选(0,6)。无需知道实际V4 anchor；未完成h0、后续h12/h24及最终返回不受此完整层结论覆盖。旧D/G Taylor未重跑，游戏/AI执行0。
+- 两个完整h0可能选择均属旧一次WHITE+固定PASS域的防守集合。D/G子集G胜D不能当本局面完整h0贪心失败反例；原完整战术门仍未准入。独立合法远端威胁场景仍缺，size5手工尝试因敌出生点保护违规在静态阶段拒绝，未入fixture或执行；放大后唯一应对/胜负条件不再成立，不编造预期。
+- 下一步聚焦合法、少分支的独立威胁/贪心检验及真实后续策略有限预期，不重做已完成25根/路由/数学，不为未知V4 anchor造答案。完整suite/outer/正式协议/manifest/run ID仍无；不pilot、不放宽650ms/45/48/49.5/50s或原收益门。详见 `hard-early-comparison-v1-tactical-preparation.md` 与新静态库存；全部旧冻结材料/关闭实验/共享产品保持。新训练、轨迹、性能、棋力、浏览器、发布0，旧server41680保留，无窗口占用或重复释放通知。
+
 ## 最新准备补记：18数值输入、完整根域与记录分析，仍未运行
 
 - 新增18数值guard规格及numeric-adapter源码：9非法leaf、6非法native area、3合法边界。未来须让实际候选原guard读取mock坏值并核前后钩子，不能手工抛同名错误；当前执行0。原candidate/14规则/46发布及旧适配器原字节保持。

@@ -1,0 +1,128 @@
+{
+  "schema":"lifeline-hard-early-comparison-tactical-h0-selection-proof-v1",
+  "date":"2026-10-24",
+  "author":"multiplayer_training",
+  "status":"STATIC_CONDITIONAL_FULL_H0_SELECTION_PROOF_NOT_EXECUTED",
+  "executionAdmitted":false,
+  "tacticalAdoptionStatus":"UNADMITTED",
+  "runId":null,
+  "bindings":[
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-h0-draft.json","bytes":15915,"sha256":"da3dbd5a260882819bb7ae9f3f9253acc1cdb4201770422f0f02394bb663de40"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-h0-static-review.json","bytes":4346,"sha256":"6bef38a5f6cc4f0b67cb63e4f62421bf4d65ef8ed8f50b017f9a862492e96775"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-root-domain-draft.json","bytes":11957,"sha256":"ce04771e3a18f84f99051ad067f2c90c1ad58863a6dbb09e839931e5e72b68c7"},
+    {"path":"web/tools/experiments/hard-early-comparison-v1-candidate.mjs","bytes":17489,"sha256":"fdc0f1cef15ea72d75cb0452b51bce16e0515706d46ba5bc85d41a708caf6e33"},
+    {"path":"web/web前端/MultiplayerHardRollout.js","bytes":21532,"sha256":"436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a"},
+    {"path":"web/web前端/MultiplayerHardRuntime.js","bytes":4538,"sha256":"252452374945f9dcbb963a8201b83b163dbb8f8218542704aa20541c93f03c43"},
+    {"path":"web/web前端/MultiplayerHardValue.js","bytes":1976,"sha256":"53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb"}
+  ],
+  "conditionalScope":{
+    "scene":"The same synthetic size9 three-player BLACK root state used by the earlier D/G and full-root drafts; not an additional independent scene.",
+    "rootCount":25,
+    "moveCount":24,
+    "passCount":1,
+    "horizon":0,
+    "responsePrefix":1,
+    "minimumImprovement":"1/50",
+    "assumptions":[
+      "The complete legal-root domain and native after-root metrics agree with the bound independently inspected manual geometry table.",
+      "All 25 root successors remain nonterminal and all three players remain alive. The WHITE(1,6) witness prevents automatic skip; MOVE resets skips to zero and PASS increases them only to one.",
+      "The candidate completes all 25 roots at h0 with the fixed entry anchor and the declared minimumImprovement=0.02; no error or private DEADLINE interrupts that phase.",
+      "The statement concerns the full h0 working/publication state at phase completion, before a later horizon publishes a new packet. It is not a claim that the timed top-level request returns that phase.",
+      "A future native check must validate the metric/oracle values and numeric tolerance separately; no native leaf values were obtained in this proof."
+    ],
+    "anchorDomain":"Any one of the 25 legal roots, including PASS. This deliberately contains every possible legal V4 fallback anchor and does not require observing which anchor V4 returns."
+  },
+  "mathematicalValue":{
+    "strength":"S_p=15*nodes_p+8*coverage_p+20*reach_p; actual heuristic strength is S_p/43.",
+    "formula":"v=1/(1+exp(-5*(S_B-S_W)/1161)+exp(-5*(S_B-S_P)/1161)).",
+    "margin":"(S_B-max(S_W,S_P))/1935",
+    "runtimeRelation":"This is the real-arithmetic form of the bound nonterminal helper with N=45 and temperature=3/25. Its evaluation is separate from V1/V2 linear response-policy scores."
+  },
+  "newRationalCertificate":{
+    "method":"Exact Python Fraction arithmetic, only on the three predeclared new scalar triples below; no game module, evaluator, transformer or geometry traversal.",
+    "toolOutputChunk":"013554",
+    "processExitCode":0,
+    "degree":20,
+    "exponentialBounds":"For x>0, L=S_20(x)=sum_{k=0}^{20} x^k/k! and U=L+(x^21/21!)/(1-x/22). All listed x<22. Positivity gives L<exp(x)<U; the geometric bound follows because every later successive-term ratio is at most x/22.",
+    "valueBounds":"Given two pairs (L_W,U_W),(L_P,U_P), Vlo=1/(1+1/L_W+1/L_P) and Vhi=1/(1+1/U_W+1/U_P) enclose v strictly. Every coarse endpoint below was compared to those exact rational values, with no floating-point exponential involved.",
+    "cases":[
+      {"point":[0,6],"strengthNumerators":[1078,214,163],"positiveExponentInputs":["160/43","1525/387"],"coarseLower":"9581/10000","coarseUpper":"9583/10000","strictRationalEnclosureVerified":true,
+       "valueLowerExact":"325749906853251398121325947386269108294803199759647548249764926073565017598253403366082342544052898981415591373109/339968433324942146501315638402085632347481522639626653450282100764145990053198207131950425721389695851981170682122",
+       "valueUpperExact":"30351987109200061262437990680826043203075808335642658276332523244595848146681584956459406586091853781659827572405297576651/31676808767422179956083824567879824238594907258260720606412399456336455625891901479140668980185626680165596150770687155958"},
+      {"point":[0,4],"strengthNumerators":[1086,254,163],"positiveExponentInputs":["4160/1161","4615/1161"],"coarseLower":"4777/5000","coarseUpper":"2389/2500","strictRationalEnclosureVerified":true,
+       "valueLowerExact":"25088072063785282821608595613222884583448244215221351783894599569711727143941246334088501109302419215253829056234792033497646292435463269202914701/26256368744891885640525083076519624591949399690414931002642099536562401705530284252419452320095899501343594748131154214105115126306102425653705178",
+       "valueUpperExact":"2304522027683216635514529862489619892292378679127862823388634650569580531187379861623675798912431985314358930481798012926283142732690085380894378958562577765197/2411838581434373747819797295649958907650542586804307078978482305054473141071691508273037939472391714213202017849806101911774614664103752969138586683566935659866"},
+      {"point":[0,2],"strengthNumerators":[1046,414,163],"positiveExponentInputs":["3160/1161","4415/1161"],"coarseLower":"919/1000","coarseUpper":"1149/1250","strictRationalEnclosureVerified":true,
+       "valueLowerExact":"15445898418650838321815587427271866193146869523689060712782978874969761289169978884226533186541047540995333895623849460457728473451984842923281675805229/16806157511538880755110901475543154014919256238335764260732879024844539705400272623006588795428913511169388910104612145696965626643025753565571973444162",
+       "valueUpperExact":"1610491704706989297693676118649958798492616902174591204970401024359886233644326043277525508357101976245198726705961353007473308481717390433081493408365799674580923/1752321329991486528958929619729878232260622862962755840609995842878081210338833612051505819102282238486624525861944958277078278449841096066329284713190987704870094"}
+    ],
+    "oldDGTaylorCertificateRecomputed":false,
+    "reproductionPseudocode":[
+      "For each listed positive rational x: term=1; L=1; for k=1..20: term=term*x/k; L=L+term.",
+      "first=term*x/21; ratio=x/22; U=L+first/(1-ratio).",
+      "Use exact fractions to form Vlo and Vhi above, then assert coarseLower<Vlo<Vhi<coarseUpper."
+    ]
+  },
+  "allOtherRootsBound":{
+    "monotonicity":"v is strictly increasing in each strength difference (S_B-S_W,S_B-S_P). The (0,2) differences are (632,883).",
+    "dominatedClasses":[
+      {"class":"promotion","roots":["1,0","2,0","3,0"],"differences":[432,843]},
+      {"class":"right-one","roots":["5,0","5,1","6,1"],"differences":[440,871]},
+      {"class":"left-one","roots":["0,1","3,1","3,2","3,3","3,4","3,5"],"differences":[460,851]},
+      {"class":"left-three","roots":["1,2","2,2","0,3","1,3","1,4","2,4","1,5"],"differences":[516,867]},
+      {"class":"left-five-open","roots":["0,5"],"differences":[572,883]},
+      {"class":"pass","roots":["PASS"],"differences":[417,828]}
+    ],
+    "dominatedRootCount":21,
+    "GException":{
+      "root":"6,0",
+      "differences":[464,955],
+      "notCoordinatewiseDominated":true,
+      "proof":"Its WHITE exponent t=5*464/1161=2320/1161<2. Ignoring the positive PURPLE term gives v_G<1/(1+exp(-t))<exp(2)/(1+exp(2)). S_4(2)=7; the tail beginning at k=5 is strictly below (4/15)/(1-1/3)=2/5. Hence exp(2)<37/5<8 and v_G<8/9<919/1000<v_(0,2). This short symbolic estimate does not invoke or recompute the old D/G certificate."
+    },
+    "coverage":"21 dominated roots + G + (0,2) + (0,4) + (0,6) = 25, with no omitted legal root.",
+    "conclusion":"Every root except (0,4) and (0,6) has value at most v_(0,2)<9192/10000."
+  },
+  "thresholdConsequences":{
+    "uniqueMaximum":[0,6],
+    "gap06minus04":{"strictLower":"1/400","strictUpper":"29/10000","strictlyBelowThreshold":true},
+    "gap06minusEveryOther":{"strictLower":"389/10000","strictlyAboveThreshold":true},
+    "nearMaximumRootsStrictlyWithinThreshold":[[0,6],[0,4]],
+    "marginAndPolicyTieBreaksNeeded":false
+  },
+  "stickyProof":{
+    "generalLemma":"With no immediate-root proof and fixed full-phase entry anchor a, let g be the unique highest-value root. The bound rank function first sorts by value, then moves a to the front exactly when v_g-v_a<delta. Therefore its complete-phase selected root is a in that case and g otherwise. The anchor is fixed at phase entry; publications do not reset it to successive winners within that phase.",
+    "application":[
+      "All root successors are nonterminal, so none has immediateTerminalWin; the proof override and proof-retention block are inactive at h0.",
+      "The unique full-domain best root is g=(0,6). With a=(0,4), its gap is strictly between .0025 and .0029, below .02, so the fixed anchor (0,4) is retained.",
+      "With a=(0,6), the selected root is already (0,6). With any other legal a, the gap is greater than .0389, so the anchor is not moved in front and (0,6) wins.",
+      "Since all 25 roots finish, the final completed comparison publishes the full ranking from this phase. No older proof packet exists at the first h0 phase. The result is independent of challenger order, base-policy weights, root priors and the unknown legal fallback anchor, except for the stated a=(0,4) branch."
+    ],
+    "selectionFunction":"selected=(0,4) if entryAnchor=(0,4); selected=(0,6) otherwise",
+    "possibleSelections":[[0,4],[0,6]],
+    "allAnchorsCovered":25,
+    "futureFiniteAssertions":[
+      "After independently validating the native root domain and metrics, require h0 rootCount=25, evaluatedRoots=25, completedComparisons=24 and fullRootCoverage=true.",
+      "At the h0 completion boundary require publication stage={horizon:0,responsePrefix:1}, publicationKind=completed-comparison, all h0 leaves nonterminal and no immediate-root proof.",
+      "Inspect the actual recorded entryIncumbentPoint. Require selectedPoint=(0,4) exactly when that point is (0,4), and (0,6) otherwise; assert coverage of all 25 roots without filtering.",
+      "For an ordinary production-shaped request, do not require its final return to equal h0 if a later h12/h24 comparison packet has been published. A boundary observation/checker must preserve that distinction."
+    ]
+  },
+  "tacticalInterpretation":{
+    "boundedSafety":"Both (0,4) and (0,6) belong to the old ten-root safe set for exactly one legal WHITE response followed by a forced PASS suffix.",
+    "correction":"The earlier two-root D/G result that G scores above D is not a counterexample showing full-domain completed h0 selects a losing-cut root. This full-domain analysis selects one of the two bounded-safe roots for every anchor.",
+    "notFullGameSafety":true,
+    "partialH0ChoiceKnown":false,
+    "h12h24ChoiceKnown":false,
+    "actualFallbackAnchorObserved":false,
+    "mainRequestMayNeverReachH0":true,
+    "limitations":[
+      "An unfinished h0 phase need not have evaluated the best roots and may retain another anchor or partial publication.",
+      "h12/h24 run actual V2-weight continuations and can publish another comparison; h0 values cannot decide those later scores or final returned action.",
+      "The bounded safe classification does not quantify unrestricted later play or prove a game-theoretic forced win.",
+      "This remains one shared synthetic scenario; no independent remote-player-threat scenario, native validation, timing, strength or adoption result is added."
+    ]
+  },
+  "executionCounts":{"newRationalScalarCases":3,"oldDGTaylorRuns":0,"gameImports":0,"gameActions":0,"gameEnumerationScripts":0,"featureCalls":0,"gameScorerCalls":0,"transformCalls":0,"nativeCases":0,"aiRequests":0,"timingRuns":0,"training":0,"productWrites":0},
+  "claimBoundary":"Static conditional mathematical selection proof only; no runtime request was observed or executed and no tactical adoption is admitted."
+}

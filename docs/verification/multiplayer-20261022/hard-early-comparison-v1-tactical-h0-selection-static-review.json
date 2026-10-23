@@ -1,0 +1,48 @@
+{
+  "schema":"lifeline-hard-early-comparison-tactical-h0-selection-static-review-v1",
+  "reviewer":"multiplayer_data",
+  "status":"PASS_STATIC_CONDITIONAL_H0_SELECTION_REVIEW_NOT_EXECUTED",
+  "executionAdmitted":false,
+  "tacticalAdoptionStatus":"UNADMITTED",
+  "bindings":[
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-h0-selection-proof.json","bytes":12501,"sha256":"926f0e865e154fe1e9942dac7f91c117cf34c058169cf81cd2b6199d8a7f9253"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-h0-selection-proof.md","bytes":4287,"sha256":"5cbdaf4ffbfbc2b12534d7203f611799c73d76ce1ddbc659386cc4f8aa4c84c8"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-h0-draft.json","sha256":"da3dbd5a260882819bb7ae9f3f9253acc1cdb4201770422f0f02394bb663de40"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-h0-static-review.json","sha256":"6bef38a5f6cc4f0b67cb63e4f62421bf4d65ef8ed8f50b017f9a862492e96775"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-root-domain-draft.json","sha256":"ce04771e3a18f84f99051ad067f2c90c1ad58863a6dbb09e839931e5e72b68c7"},
+    {"path":"web/tools/experiments/hard-early-comparison-v1-candidate.mjs","sha256":"fdc0f1cef15ea72d75cb0452b51bce16e0515706d46ba5bc85d41a708caf6e33"},
+    {"path":"web/web前端/MultiplayerHardRollout.js","sha256":"436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a"},
+    {"path":"web/web前端/MultiplayerHardRuntime.js","sha256":"252452374945f9dcbb963a8201b83b163dbb8f8218542704aa20541c93f03c43"},
+    {"path":"web/web前端/MultiplayerHardValue.js","sha256":"53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb"}
+  ],
+  "scope":"Independent static review of training's conditional h0 selection proof, its displayed scalar certificate construction, full-root class coverage and candidate publication/threshold logic. The geometry was authored by this reviewer and is independently reviewed by multiplayer_ui in the bound geometry receipt; this receipt does not replace that independent geometry review.",
+  "mustFixFindings":[],
+  "checkedClaims":[
+    "The three strength triples map to the stated positive exponent inputs: (0,6) has 160/43 and 1525/387; (0,4) has 4160/1161 and 4615/1161; (0,2) has 3160/1161 and 4415/1161. All are positive and below22.",
+    "For positive x, the positive degree20 partial sum L is strictly below exp(x). The omitted tail begins at x^21/21!, and successive ratios are bounded by x/22<1, giving the stated strict upper bound U. Reciprocation reverses each exponential bound; consequently 1/(1+1/Lw+1/Lp) is a lower value bound and the U analogue is an upper bound, as written.",
+    "The displayed coarse rational endpoints correspond to .9581/.9583, .9554/.9556 and .9190/.9192. Using those bounds gives .0025<value06-value04<.0029 and value06-valueOthers>.0389. The .02 comparisons are strict and do not depend on equality conventions.",
+    "The six dominated classes contain 3+3+6+7+1+1=21 roots, matching the hand table. Their strength-difference pairs are each coordinatewise at most (632,883), with a strict coordinate, so they are strictly below (0,2). G is correctly excluded from this argument because its second difference955 exceeds883.",
+    "The separate G proof has the correct direction: t=2320/1161<2, deleting its positive PURPLE denominator term increases the value, S4(2)=7, and the tail is strictly below (4/15)/(1-1/3)=2/5. Thus exp(2)<37/5<8, giving valueG<8/9<.9190<value02 without reusing or rerunning the old D/G certificate.",
+    "The partition 21 dominated roots + G + (0,2) + (0,4) + (0,6) covers all25 roots once. It establishes unique maximum (0,6), with only (0,4) within .02 below that maximum.",
+    "All25 successors are conditionally nonterminal by the independently reviewed root/geometry witness, so immediateTerminalWin ordering and proof retention do not apply. The source rank function sorts by value, then restores the fixed entry anchor only when the best-minus-anchor difference is below minimumImprovement.",
+    "The candidate captures entryKey before its root loop and keeps it fixed throughout the phase. At a completed first h0 response prefix, the anchor plus24 challengers yields a completed-comparison packet covering25 roots. No previous immediate-root proof can prevent that first full h0 packet.",
+    "Conditional on validated metrics and complete stage(0,1), anchor(0,4) selects(0,4); every other legal anchor, including PASS and(0,6), selects(0,6). Unique values make margin, base-score and prior tie-breaks irrelevant to the full-domain winner. Challenger order cannot alter this completed-phase conclusion."
+  ],
+  "certificateReviewBoundary":{
+    "newCases":3,
+    "methodAndInputMappingStaticallyReviewed":true,
+    "longIntegerFractionResultsRead":true,
+    "longIntegerFractionsRegenerated":false,
+    "exactCrossProductsRerun":false,
+    "authorArithmeticReceipt":"The proof records exact Fraction output chunk013554, exit0, and three strictRationalEnclosureVerified results. This reviewer inspected the construction and its logical use but did not independently rerun or regenerate those large integer fractions.",
+    "oldDGTaylorCertificateRerun":false
+  },
+  "requiredLimits":[
+    "The selection conclusion is conditional on the full h0 stage with responsePrefix1 completing and on future native metric/value validation; it is not an observed runtime result.",
+    "Incomplete h0 may not have visited the maximum roots. Subsequent h12/h24 packets may change the returned action. The final top-level request is not asserted to return the complete h0 selection.",
+    "The actual V4 fallback anchor, timed root coverage, later continuations and unrestricted outcomes remain unknown. The finite PASS-domain safety of (0,4)/(0,6) is not full-game safety.",
+    "The D/G subset comparison cannot establish a full-domain greedy failure. This remains one synthetic scene and does not admit tactical adoption."
+  ],
+  "metadataVerification":{"proofFilesMatched":2,"proofSourceBindingsMatched":7},
+  "reviewExecutionCounts":{"gameImports":0,"gameConstructors":0,"gameActions":0,"transformCalls":0,"scriptedLegalEnumeration":0,"scorerCalls":0,"nativeCases":0,"searches":0,"timedRequests":0,"scalarCertificateRuns":0,"oldTaylorReruns":0}
+}
