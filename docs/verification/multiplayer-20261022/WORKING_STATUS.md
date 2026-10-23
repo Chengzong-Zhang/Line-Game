@@ -2,6 +2,16 @@
 
 这是可更新的工作索引，不是冻结实验协议或通过收据。更新于 2026-10-23。
 
+
+## 最新接续：V4d 配置修复进入 Main，独立模块观察未通过，已关闭
+
+- 唯一 `v3-cost-compiled-host-v4d-r1` FAIL/CLOSED，不重跑不改冻结字节。新模板移除冲突的 applyPatches，Main/core/fixture/旧模板保持。静审20项通过；prepare实际401来源/174编译输入/168refs/184target/186bootstrap/9copies，manifest `a965b385…`。
+- Emit唯一1次成功，DLL仍77312B/`28a9d8ad…`，新runtimeconfig171B/`cd3e3492…`，实际20options及177前后输入保持。首normal确已进入Main，401来源完成，子进程自报.NET8.0.21及native模块，native Job/deadline已执行，READY自报1875.6011ms/observer1956.03ms。
+- checker独立Process.Modules count/path断言失败，实际matches/失败模块未存，不能断言加载错模块或已证明退出竞争。无ACK_READY，原2秒准入关闭，0Node派发；1失败关闭/0通过/4未跑。空Job终止不是stress kill通过。首独立held退出2867.5617ms/exit1、最后2879.5053ms；STOP文件存在而较早快照stopWritten=false须分开。
+- case self-close2953.7966ms、outer按caseQPC接收2992.4451ms。outer独立观察checker exit1于14900.261ms；工具OUTER_CLOSED16275.413ms为root转录，非独立logger。29journal/10stdout，无observer强停或fallback；产品源保持。原时限不变，真实cost/续局/训练/产品新增均0。
+- 独审40/40证据一致，机制仍FAIL；audit `dde6850a…`，静析 `c38b8e78…`。数组顺序不是该断言原因；READY接收仅余43.97ms，退出竞争未证实。
+- 结果 `v3-cost-compiled-host-v4d-r1-result.md`；独审及静析同前缀另存。用户询问耗时和成效，已明确说明近期主要修实验工具、没有新AI收益，完整四档及复杂盘秒内仍未交付。不得把检查/提交数量当产品成果，下一步应收敛工具投入，依据已有失败定位具体问题，不直接cost或训练。
+
 ## 最新接续：V4c 构建成功，首场宿主拒绝运行配置，已关闭
 
 - 新协议 `v3-cost-compiled-host-v4c-protocol.md` 及实现已完成，现有三个代理分别实现、独审和核对生命周期。仅新建 V4c 文件，父 V4b 原字节保留；显式传第 3 参数 `guardian-v4.dll`，并在唯一 Compilation.Create 前保存真实构造选项。

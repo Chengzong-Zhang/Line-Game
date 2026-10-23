@@ -1,0 +1,236 @@
+{
+  "schema": "lifeline-v3-cost-compiled-host-implementation-static-review-v4d",
+  "mechanismRevision": "runtime-config-v4d",
+  "reviewStatus": "STATIC_ONLY",
+  "conclusion": "NO_REMAINING_MUST_FIX_IN_REVIEWED_REVISION",
+  "intendedRunId": "v3-cost-compiled-host-v4d-r1",
+  "reviewer": "/root/multiplayer_data",
+  "independentLifecycleCrossReview": "/root/multiplayer_ui",
+  "scope": "Read-only source, text diff, JSON metadata, byte hashes and static path-set comparison. The only file created by this review is this report.",
+  "notExecutionAdmission": true,
+  "mechanismExecutionPassed": false,
+  "realCostAdmitted": false,
+  "trainingAdmitted": false,
+  "universalOneSecondClaimEstablished": false,
+  "sourceBindings": [
+    {
+      "path": "web/tools/experiments/prepare-v3-cost-compiled-host-v4d.ps1",
+      "bytes": 18144,
+      "sha256": "94591c231c3a030404f0bef22372471256be358b7abd724548d514c06b8c3ca2"
+    },
+    {
+      "path": "web/tools/experiments/run-v3-cost-compiled-host-gate-v4d.ps1",
+      "bytes": 26381,
+      "sha256": "9769c3f4305118000fd8e868adef1513976e1ba20e2242e9bfa28df79a75f76d"
+    },
+    {
+      "path": "web/tools/experiments/verify-v3-cost-compiled-host-v4d.ps1",
+      "bytes": 96665,
+      "sha256": "342b947a18f83a4d69a24a90bf2d12996573d487518f3d78ef8a9bd89a9356bb"
+    },
+    {
+      "path": "web/tools/experiments/v3-cost-compiled-host-v4d.runtimeconfig.json",
+      "bytes": 171,
+      "sha256": "cd3e3492100187a5b4bb8388a7956c257f3f8b4b7bf768ae096a37c075dbf9be"
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/v3-cost-compiled-host-v4d-protocol.md",
+      "bytes": 5354,
+      "sha256": "33489ecff1461b3090d4c6fea71cdbc122a517149ebb9cb3baa7a36e4b75531e"
+    }
+  ],
+  "unchangedBindings": [
+    {
+      "path": "web/tools/experiments/v3-cost-compiled-host-v4.cs",
+      "bytes": 45490,
+      "sha256": "57c5e2a601ecfb8b00b79aace13c0f182234c4153e9c5913ee1158b8e3fe30ce"
+    },
+    {
+      "path": "web/tools/experiments/v3-cost-job-guardian-v3.cs",
+      "bytes": 41278,
+      "sha256": "823a6262c3001f108252427d5a51db6fb2ac87cff2114b23b1f40ca898eaaa97"
+    },
+    {
+      "path": "web/tools/experiments/v3-cost-job-controlled-entry-v3.mjs",
+      "bytes": 3961,
+      "sha256": "4b1cb98489ea79d12e69e6c45733f5763f485363da8c95f99e818c1f6972e24a"
+    },
+    {
+      "path": "web/tools/experiments/v3-cost-compiled-host-v4.runtimeconfig.json",
+      "bytes": 198,
+      "sha256": "fee8ef7fcb8eb5d7fab9c6ad012678afd7cb5cc7612a7b976ce24e1173c88ce8"
+    }
+  ],
+  "parent": {
+    "path": "docs/verification/multiplayer-20261022/v3-cost-compiled-host-v4c-r1-manifest.json",
+    "bytes": 417970,
+    "sha256": "12e274e253ae1bf6f71bd0358ac4f293b10cb694d1589ecd42d2b008e79bd865",
+    "sourceCountObservedFromClosedParentJson": 393,
+    "roleCountObservedFromClosedParentJson": 393,
+    "all393CurrentSourceHashesMatchClosedParent": true,
+    "missingOrMalformedParentRoleArrays": [],
+    "retainedBaseline": {
+      "path": "docs/verification/multiplayer-20261022/v3-cost-job-deadline-v3-r1-manifest.json",
+      "sha256": "da87184aa3040488a5a9e2aee7a738033a3cd404da34d0adcb843187f814d0c0",
+      "sourceCountObservedFromClosedBaselineJson": 183,
+      "all183IdentitiesAndRetainedRolesPresentInParent": true
+    }
+  },
+  "supportingFailureAnalysis": {
+    "path": "docs/verification/multiplayer-20261022/v3-cost-compiled-host-v4c-r1-failure-static-analysis.md",
+    "bytes": 15768,
+    "sha256": "38e79c982ea4499cbbddcdbeb4202f6deb99f3a11dcfee34da97337f06053d1f",
+    "observedParentFailure": "Fresh dotnet rejected simultaneous rollForward and applyPatches before Main. A successful Emit or helper load did not establish child launch.",
+    "replacementSuccessNotEstablishedByThisReview": true
+  },
+  "staticUnionDerivation": {
+    "method": "Ordinal set of the 393 closed parent absolute source paths plus the eight paths below; every added path is distinct from the parent and from the other additions.",
+    "expectedUnionCount": 401,
+    "preparedManifestObserved": false,
+    "actualPreparedUnionCount": null,
+    "expectedCopiedSources": 9,
+    "additionalPaths": [
+      "docs/verification/multiplayer-20261022/v3-cost-compiled-host-v4c-r1-manifest.json",
+      "docs/verification/multiplayer-20261022/v3-cost-compiled-host-v4c-r1-failure-static-analysis.md",
+      "web/tools/experiments/prepare-v3-cost-compiled-host-v4d.ps1",
+      "web/tools/experiments/run-v3-cost-compiled-host-gate-v4d.ps1",
+      "web/tools/experiments/verify-v3-cost-compiled-host-v4d.ps1",
+      "docs/verification/multiplayer-20261022/v3-cost-compiled-host-v4d-protocol.md",
+      "docs/verification/multiplayer-20261022/v3-cost-compiled-host-v4d-implementation-static-review.json",
+      "web/tools/experiments/v3-cost-compiled-host-v4d.runtimeconfig.json"
+    ],
+    "selfBindingPolicy": "This report names its path only for the static union. It contains no hash binding for itself. Metadata preparation must bind the final report bytes after review completion."
+  },
+  "expectedRuntimeConfig": {
+    "runtimeOptions": {
+      "tfm": "net8.0",
+      "framework": {
+        "name": "Microsoft.NETCore.App",
+        "version": "8.0.21"
+      },
+      "rollForward": "Disable"
+    }
+  },
+  "checks": [
+    {
+      "id": "minimal-repair",
+      "status": "PASS_STATIC",
+      "evidence": "Full git diff --no-index comparisons of V4c and V4d prepare, outer and checker show only separate revision/run labels, parent provenance/counts, new template and review paths, and the strict three-field runtime-config repair. The original Main, core, fixture and old template hashes remain unchanged."
+    },
+    {
+      "id": "strict-template-shape-and-types",
+      "status": "PASS_STATIC",
+      "evidence": "The new 171-byte template has exactly root.runtimeOptions. Prepare lines 146-151 reject recursive duplicate keys and require root cardinality 1, runtimeOptions cardinality 3, framework cardinality 2, and exact string values. The old four-field form and additional properties are not an alternate accepted contract."
+    },
+    {
+      "id": "checker-config-equivalence",
+      "status": "PASS_STATIC",
+      "evidence": "Checker lines 872-873 define the exact three-field contract and compare it recursively; lines 53-67 reject duplicate keys. Assert-Equivalent preserves object/array cardinality and scalar type/value checks. No applyPatches compatibility fallback remains in the new scripts."
+    },
+    {
+      "id": "template-lease-and-output-byte-identity",
+      "status": "PASS_STATIC",
+      "evidence": "Checker line 174 leases the template by frozen hash. Lines 342-347 read bytes from the held stream, validate the complete contract, create a fresh output and require its hash to equal the template hash. Lines 349-353 rehash held inputs after building."
+    },
+    {
+      "id": "unchanged-main-generic-config-support",
+      "status": "PASS_STATIC",
+      "evidence": "Unchanged Main line 351 verifies the manifest-selected template identity without hard-coding the old source-template filename. Line 380 compares build and target contracts; lines 451-457 check actual output/request hashes, output size, complete config equivalence and exact template bytes. Its generic JSON comparison supports the new strict contract without editing Main."
+    },
+    {
+      "id": "fixed-output-and-protocol-identities",
+      "status": "PASS_STATIC",
+      "evidence": "Prepare line 163 and checker lines 870-871 preserve Lifeline.V3CompiledHostV4, Lifeline.V3CompiledHostV4.Program.Main, guardian-v4.dll, guardian-v4.runtimeconfig.json, build-receipt.json and original Main/core source paths. Inner V4 manifest/build schemas and core protocol 3/host protocol 4 remain unchanged; V4d outer/case/suite labels and runtime-config-v4d are distinct."
+    },
+    {
+      "id": "complete-parent-and-baseline-retention",
+      "status": "PASS_STATIC",
+      "evidence": "Prepare lines 58-93 bind the original 183-entry baseline and closed 393-entry V4c parent, compare each current hash and preserve every parent role. Outer and checker independently require the same parent hash/counts and verify every retained identity/role. Static metadata comparison found no missing baseline identities or retained-v3-baseline roles."
+    },
+    {
+      "id": "new-source-and-review-bindings",
+      "status": "PASS_STATIC",
+      "evidence": "Prepare lines 94-105 bind the three new scripts, V4d protocol, this JSON review and separate template. New template receives active-config-template; old template and its inherited roles remain in the retained parent. Source copies include five active source/contracts plus core, fixture, Main and new template, for nine statically expected copies."
+    },
+    {
+      "id": "compiler-inputs-and-runtime-inventory",
+      "status": "PASS_STATIC",
+      "evidence": "Unchanged compiler construction/inventory preserves 174 compiler input identities, 168 explicit net8 implementation references, 184 target-runtime files and 186 host bootstrap files. The closed parent metadata confirms these counts. Final actual prepared counts must still be measured by root."
+    },
+    {
+      "id": "single-constructor-and-module-name-repair",
+      "status": "PASS_STATIC",
+      "evidence": "Checker lines 209-219 retain the V4c explicit guardian-v4.dll moduleName assertion and identical 27 constructor arguments, including both key-string arguments. No signing-option normalization or alternative constructor is added."
+    },
+    {
+      "id": "twenty-actual-options-and-single-compilation",
+      "status": "PASS_STATIC",
+      "evidence": "Checker lines 223-250 retain all 20 separately assigned actual option observations, their partial failure state and moduleName check. Line 252 is the single Compilation.Create; lines 253-259 preserve observed reference verification and the single GetEntryPoint. No additional call path appears in the complete diff."
+    },
+    {
+      "id": "display-and-emit-accounting",
+      "status": "PASS_STATIC",
+      "evidence": "The existing explicit ISymbol.ToDisplayString API selection and actual invocation accounting remain. The one preselected Emit call and exception-chain actual-entry counting at lines 318-341 are unchanged. Build receipt lines 372-389 retain attempted/invoked/completed/succeeded and actual invocation fields, the build phases, source hashes, options observation and closure event. No API probe was run during review."
+    },
+    {
+      "id": "target-runtime-vs-observer-runtime",
+      "status": "PASS_STATIC",
+      "evidence": "The target remains exact .NET 8.0.21 on Windows X64 with CoreLib path/hash/MVID, directory inventory and hostfxr/hostpolicy/CoreCLR observations. The approved environment removes resolver prefixes and explicitly disables roll forward. Parent helper load remains observer-witness-only with entryInvoked=false and cannot substitute for child runtime identity. Cross-review independently confirms this unchanged path."
+    },
+    {
+      "id": "fresh-host-bootstrap-and-source-checks",
+      "status": "PASS_STATIC",
+      "evidence": "Unchanged Start-Guardian/Observe-GuardianHost and Main retain fresh dotnet per host, 191 per-host bootstrap identities checked after the case origin, leased sources and full source verification. No warmup, trial configuration launch, alternate runtime or omitted bootstrap work is introduced."
+    },
+    {
+      "id": "case-and-suite-time-budgets",
+      "status": "PASS_STATIC",
+      "evidence": "Prepare lines 175-177 and checker lines 854-858 preserve STOP 2000 ms, Job kill 4000 ms, guardian/observer kill 5000 ms, case closure 6000 ms, outer cleanup 55000 ms, total 60000 ms and final reserve 3000 ms. The shared build remains inside the original outer budget. No retry, resume, rebased origin or extension is added."
+    },
+    {
+      "id": "exact-process-identity-and-exit-proofs",
+      "status": "PASS_STATIC",
+      "evidence": "Cross-review and the complete unchanged implementation diff preserve held process handles, PID/creation-time/image witnesses, child-native observations, independent exit proofs, sealed journals, UNKNOWN hold and rejection causes. Outer QPC receipt and case QPC origin remain distinct from root tool transcription."
+    },
+    {
+      "id": "five-cases-and-success-contract",
+      "status": "PASS_STATIC",
+      "evidence": "The five cases remain 01-normal, 02-stress, 03-host-before-resume, 04-host-after-resume and 05-admission-rejections. Duplicate-host and negative paths remain. Outer still requires one successful closed build, independently observed builder exit, build closure received before case origins, five passed/closed cases within unchanged deadlines and one bound suite closure. Timely failure closure alone cannot pass."
+    },
+    {
+      "id": "shared-mutex-restored",
+      "status": "PASS_STATIC",
+      "evidence": "Final outer line 86 is exactly Local\\LifelineV4CompiledHostGate- plus the unchanged run-derived key. The draft accidental Dompiled substitution was corrected before this review was sealed; the reviewed final outer hash is 9769c3f4305118000fd8e868adef1513976e1ba20e2242e9bfa28df79a75f76d."
+    },
+    {
+      "id": "new-source-byte-format",
+      "status": "PASS_STATIC",
+      "evidence": "The three new scripts, new runtimeconfig and new protocol were independently read as bytes; all have zero CR bytes and no UTF-8 BOM. Hashes and lengths are recorded above."
+    },
+    {
+      "id": "static-review-boundary",
+      "status": "PASS_STATIC",
+      "evidence": "No metadata preparation, candidate syntax parser, constructor/compiler/display API probe, timing trial, dotnet configuration trial, candidate host, fixture, browser, game or training execution was performed for this review. The static conclusion does not establish launch, mechanism success, model strength, training readiness or universal sub-second response."
+    }
+  ],
+  "resolvedFindings": [
+    {
+      "id": "shared-mutex-accidental-replacement",
+      "severity": "must-fix",
+      "status": "RESOLVED_BEFORE_FREEZE",
+      "location": "web/tools/experiments/run-v3-cost-compiled-host-gate-v4d.ps1:86",
+      "draftProblem": "Global revision-label replacement changed Compiled to Dompiled in the inherited mutex prefix.",
+      "resolution": "Restored exact Local\\LifelineV4CompiledHostGate-. Both independent reviewers reread the final line and verified the final source hash."
+    }
+  ],
+  "remainingMustFix": [],
+  "nextBoundary": "Root alone may perform the separately authorized metadata-only preparation, verify its measured source/role union, copies, hashes and coordinated process window, then decide the unique gate under the frozen protocol. Any failure closes that run. A synthetic PASS still does not admit real cost or training.",
+  "reviewVerificationMethods": [
+    "git diff --no-index -- web/tools/experiments/prepare-v3-cost-compiled-host-v4c.ps1 web/tools/experiments/prepare-v3-cost-compiled-host-v4d.ps1",
+    "git diff --no-index -- web/tools/experiments/run-v3-cost-compiled-host-gate-v4c.ps1 web/tools/experiments/run-v3-cost-compiled-host-gate-v4d.ps1",
+    "git diff --no-index -- web/tools/experiments/verify-v3-cost-compiled-host-v4c.ps1 web/tools/experiments/verify-v3-cost-compiled-host-v4d.ps1",
+    "Get-FileHash -Algorithm SHA256 for each bound source and every source in the closed V4c parent map; compare literal lowercase hashes.",
+    "Read parent/baseline JSON as data; compare 393 source/role entries, all 183 retained baseline identities/roles and the ordinal eight-path addition set.",
+    "Read final source and protocol bytes; inspect exact line ranges, recursive object/type checks, preserved call paths and LF/no-BOM properties."
+  ]
+}
