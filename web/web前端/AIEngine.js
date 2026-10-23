@@ -213,6 +213,9 @@ const MINIMAX_WEIGHTS = Object.freeze({
   // must never become attractive merely because it clears a risk penalty.
   lostNodes: 24,
   lostCoverage: 3,
+  // Extra preference for avoiding an uncompensated cut on the next turn.
+  // This is a conservative root choice, in addition to the searched value.
+  rootRiskAversion: 1.5,
 });
 
 function cutThreats(engine, defender) {
@@ -242,6 +245,25 @@ function cutThreats(engine, defender) {
     }
   }
   return threats;
+}
+
+function opponentRiskMaterial(engine, player) {
+  return getOpponents(engine, player).reduce((total, opponent) => {
+    const nodes = engine._getPlayerNodes(opponent).length;
+    const coverage = nodes + engine._getPlayerLines(opponent).length;
+    return total + MINIMAX_WEIGHTS.lostNodes * nodes
+      + MINIMAX_WEIGHTS.lostCoverage * coverage;
+  }, 0);
+}
+
+function immediateRiskPenalty(engine, player, previousOpponentMaterial) {
+  if (engine.gameOver || engine.currentPlayer === player) return 0;
+  // A profitable immediate exchange can justify a counter-cut. Credit only
+  // material actually captured, using the same units as the potential loss.
+  const capturedMaterial = Math.max(0,
+    previousOpponentMaterial - opponentRiskMaterial(engine, player));
+  const worstCut = Math.max(0, ...cutThreats(engine, player).values());
+  return Math.max(0, worstCut - capturedMaterial);
 }
 
 function evaluateMinimax(engine, player) {
@@ -391,12 +413,19 @@ class MinimaxAI {
       }
 
       const ordered = this.orderMoves(engine, legalMoves, aiPlayer);
+      const previousOpponentMaterial = this.depth > 1
+        ? opponentRiskMaterial(engine, aiPlayer) : 0;
       const scoredMoves = [];
       for (const point of ordered) {
         const snapshot = saveState(engine);
         try {
           const applied = applyMoveForAI(engine, point, this.depth <= 1);
           if (applied) {
+            // At depth 1 the leaf already prices this exact exposure. Deeper
+            // searches also get a conservative preference at the real choice;
+            // a speculative later recovery should not erase an imminent cut.
+            const immediateRisk = this.depth > 1
+              ? immediateRiskPenalty(engine, aiPlayer, previousOpponentMaterial) : 0;
             const score = this.minimax(
               engine,
               this.depth - 1,
@@ -404,7 +433,7 @@ class MinimaxAI {
               Number.POSITIVE_INFINITY,
               aiPlayer,
             );
-            scoredMoves.push({ point, score });
+            scoredMoves.push({ point, score: score - MINIMAX_WEIGHTS.rootRiskAversion * immediateRisk });
           }
         } finally {
           restoreState(engine, snapshot);

@@ -31,10 +31,10 @@ assert.ok(fixture, "15×15 regression fixture is required");
 
 const EXPECTED_TOP_MOVES = Object.freeze([
   Object.freeze({ point: Object.freeze([4, 3]), score: -19 }),
-  Object.freeze({ point: Object.freeze([2, 5]), score: -70 }),
-  Object.freeze({ point: Object.freeze([3, 2]), score: -323 }),
-  Object.freeze({ point: Object.freeze([3, 1]), score: -461 }),
-  Object.freeze({ point: Object.freeze([4, 1]), score: -461 }),
+  Object.freeze({ point: Object.freeze([2, 5]), score: -74.5 }),
+  Object.freeze({ point: Object.freeze([3, 2]), score: -431 }),
+  Object.freeze({ point: Object.freeze([3, 1]), score: -614 }),
+  Object.freeze({ point: Object.freeze([4, 1]), score: -614 }),
 ]);
 
 function pointKey(point) {

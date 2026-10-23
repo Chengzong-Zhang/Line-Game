@@ -32,8 +32,8 @@ const MIN_CONTROL_SKIP_PREFIX = Object.freeze([
 ]);
 
 const MIN_CONTROL_SKIP_EXPECTED_SCORES = Object.freeze([
-  Object.freeze(["0,4", -162]),
-  Object.freeze(["1,3", -162]),
+  Object.freeze(["0,4", -216]),
+  Object.freeze(["1,3", -211.5]),
   Object.freeze(["2,2", -12]),
 ]);
 
@@ -128,15 +128,62 @@ function referenceMinimax(ai, engine, depth, alpha, beta, aiPlayer) {
   return bestValue;
 }
 
+function referenceMaterial(engine, player) {
+  const nodes = engine._getPlayerNodes(player).length;
+  return { nodes, coverage: nodes + engine._getPlayerLines(player).length };
+}
+
+function referenceOpponentMaterial(engine, aiPlayer) {
+  return engine.activePlayers.filter((player) => player !== aiPlayer)
+    .reduce((total, player) => {
+      const { nodes, coverage } = referenceMaterial(engine, player);
+      return total + 24 * nodes + 3 * coverage;
+    }, 0);
+}
+
+function referenceRootPenalty(engine, aiPlayer, depth, opponentMaterialBefore) {
+  if (depth <= 1 || engine.gameOver || engine.currentPlayer === aiPlayer) return 0;
+
+  // Independent oracle: inspect complete legal replies on isolated engines
+  // through playMove, including its attack cleanup, Superko and turn rules.
+  // Do not use the production cut estimator or its exported weight object.
+  const before = referenceMaterial(engine, aiPlayer);
+  const state = engine._captureReplayState();
+  let worstLoss = 0;
+  for (const { point } of engine.getLegalMoves()) {
+    const reply = new GameEngine({
+      gridSize: engine.gridSize,
+      playerCount: engine.playerCount,
+      boardShape: engine.boardShape,
+      startPlayer: engine.startPlayer,
+      initialPositions: engine.hasCustomInitialPositions ? engine.initialPositions : undefined,
+      rulesVersion: engine.rulesVersion,
+      deferTerritoryUpdates: true,
+    });
+    reply._restoreReplayState(state);
+    reply._isReplayingBatch = true;
+    applyMoveOrThrow(reply, point, "reference immediate reply");
+    const remaining = referenceMaterial(reply, aiPlayer);
+    worstLoss = Math.max(worstLoss,
+      24 * Math.max(0, before.nodes - remaining.nodes)
+      + 3 * Math.max(0, before.coverage - remaining.coverage));
+  }
+  const capturedMaterial = Math.max(0,
+    opponentMaterialBefore - referenceOpponentMaterial(engine, aiPlayer));
+  return 1.5 * Math.max(0, worstLoss - capturedMaterial);
+}
+
 function referenceTopMoves(ai, engine, aiPlayer) {
   const legalMoves = ai.getLegalMoves(engine, aiPlayer);
   const orderedMoves = ai.orderMoves(engine, legalMoves, aiPlayer);
+  const opponentMaterialBefore = referenceOpponentMaterial(engine, aiPlayer);
   const scoredMoves = [];
 
   for (const point of orderedMoves) {
     const snapshot = saveState(engine);
     try {
       applyMoveOrThrow(engine, point, "reference root");
+      const rootPenalty = referenceRootPenalty(engine, aiPlayer, ai.depth, opponentMaterialBefore);
       scoredMoves.push({
         point: [...point],
         score: referenceMinimax(
@@ -146,7 +193,7 @@ function referenceTopMoves(ai, engine, aiPlayer) {
           Number.NEGATIVE_INFINITY,
           Number.POSITIVE_INFINITY,
           aiPlayer,
-        ),
+        ) - rootPenalty,
       });
     } finally {
       restoreState(engine, snapshot);
@@ -198,12 +245,6 @@ assertEngineStateUnchanged(engine, baseline, "CONTROL-SKIP transition probe");
 const productionMoves = ai.getTopMoves(engine, rootPlayer, 20);
 assertEngineStateUnchanged(engine, baseline, "production Minimax");
 
-assert.deepEqual(
-  sortedScoreEntries(productionMoves),
-  CONTROL_SKIP_EXPECTED_SCORES,
-  "CONTROL-SKIP frozen witness scores drifted",
-);
-
 const referenceMoves = referenceTopMoves(ai, engine, rootPlayer);
 assertEngineStateUnchanged(engine, baseline, "reference Minimax");
 
@@ -211,6 +252,11 @@ assert.deepEqual(
   sortedScoreEntries(productionMoves),
   sortedScoreEntries(referenceMoves),
   "Minimax must derive MAX/MIN from the actual currentPlayer after automatic skip normalization",
+);
+assert.deepEqual(
+  sortedScoreEntries(productionMoves),
+  CONTROL_SKIP_EXPECTED_SCORES,
+  "CONTROL-SKIP frozen witness scores drifted after reference agreement",
 );
 
 const minControlEngine = createEngineFromPrefix(
@@ -279,12 +325,6 @@ assertEngineStateUnchanged(
   minControlBaseline,
   "CONTROL-SKIP MIN production Minimax",
 );
-assert.deepEqual(
-  sortedScoreEntries(minControlProductionMoves),
-  MIN_CONTROL_SKIP_EXPECTED_SCORES,
-  "CONTROL-SKIP MIN frozen root scores drifted",
-);
-
 const minControlReferenceMoves = referenceTopMoves(
   minControlAI,
   minControlEngine,
@@ -299,6 +339,11 @@ assert.deepEqual(
   sortedScoreEntries(minControlProductionMoves),
   sortedScoreEntries(minControlReferenceMoves),
   "the opponent must keep minimizing when automatic skip leaves it in control",
+);
+assert.deepEqual(
+  sortedScoreEntries(minControlProductionMoves),
+  MIN_CONTROL_SKIP_EXPECTED_SCORES,
+  "CONTROL-SKIP MIN frozen root scores drifted after reference agreement",
 );
 
 console.log(JSON.stringify({

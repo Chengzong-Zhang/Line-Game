@@ -10,16 +10,16 @@ const fixture = fixtures.find(({ id }) => id === "reinforce-before-second-node-l
 assert.ok(fixture, "the legal defensive prefix is required");
 const pointKey = (point) => point.join(",");
 
-function makeEngine(rulesVersion) {
+function makeEngine(rulesVersion, sourceFixture = fixture) {
   const engine = new GameEngine({
-    gridSize: fixture.gridSize,
+    gridSize: sourceFixture.gridSize,
     playerCount: 2,
     rulesVersion,
     deferTerritoryUpdates: true,
   });
   engine._isReplayingBatch = true;
   try {
-    for (const [index, point] of fixture.moves.entries()) {
+    for (const [index, point] of sourceFixture.moves.entries()) {
       const result = engine.playMove(point);
       assert.equal(result.success, true,
         `${rulesVersion}: prefix ${index + 1} ${pointKey(point)}: ${result.reason}`);
@@ -27,7 +27,7 @@ function makeEngine(rulesVersion) {
   } finally {
     engine._isReplayingBatch = false;
   }
-  assert.equal(engine.currentPlayer, fixture.player);
+  assert.equal(engine.currentPlayer, sourceFixture.player);
   return engine;
 }
 
@@ -88,6 +88,77 @@ function attackKeys(engine, player) {
     .map(({ point }) => pointKey(point)).sort();
 }
 
+function makeAutoSkipEngine(rulesVersion) {
+  // Existing legal CONTROL-SKIP witness: every next WHITE move causes BLACK
+  // to auto-skip. No turn or gameOver fields are forced by this test.
+  const engine = new GameEngine({ gridSize: 5, playerCount: 2, rulesVersion,
+    deferTerritoryUpdates: true });
+  engine._isReplayingBatch = true;
+  for (const point of [[0, 4], [1, 3], [0, 3], [1, 2], [1, 0]]) {
+    assert.equal(engine.playMove(point).success, true);
+  }
+  engine._isReplayingBatch = false;
+  return engine;
+}
+
+function findCanonicalTerminalTransition(source) {
+  // Complete this tiny, already blocked position with canonical legal moves.
+  // Retain only the last real transition; no fabricated terminal state.
+  let current = copyEngine(source);
+  for (let step = 0; step < 24; step += 1) {
+    assert.equal(current.gameOver, false);
+    const point = current.getLegalMoves()[0]?.point;
+    assert.ok(point, "the auto-skip witness must have a canonical continuation");
+    const next = copyEngine(current);
+    assert.equal(next.playMove(point).success, true);
+    if (next.gameOver) return { before: current, point };
+    current = next;
+  }
+  assert.fail("the tiny auto-skip witness must terminate within the bounded continuation");
+}
+
+function assertNoRootRiskAfterGuardedTransition(engine, point, expectedTerminal) {
+  const player = engine.currentPlayer;
+  const oracle = copyEngine(engine);
+  assert.equal(oracle.playMove(point).success, true);
+  assert.equal(oracle.gameOver, expectedTerminal, "canonical terminal expectation");
+  if (!expectedTerminal) {
+    assert.equal(oracle.currentPlayer, player, "canonical auto-skip must retain AI control");
+    assert.equal(oracle.consecutiveSkips, 1);
+  }
+  const baseline = capture(engine);
+  const originalPlayMove = engine.playMove;
+  const originalGetNodes = engine._getPlayerNodes;
+  let insideCanonicalTransition = false;
+  const ai = new MinimaxAI(2);
+  ai.orderMoves = (_engine, moves) => {
+    assert.ok(moves.some((candidate) => pointKey(candidate) === pointKey(point)));
+    return [point];
+  };
+  // Isolate the root contract from later search values. A guarded transition
+  // must pass through its continuation value unchanged and must not probe a
+  // counter-cut by a player who cannot take the next turn.
+  ai.minimax = () => 123;
+  engine.playMove = function canonicalTransition(...args) {
+    insideCanonicalTransition = true;
+    try { return originalPlayMove.apply(this, args); }
+    finally { insideCanonicalTransition = false; }
+  };
+  engine._getPlayerNodes = function disallowPostTransitionRiskProbe(...args) {
+    if (!insideCanonicalTransition && this.turnCount > baseline.ruleState.turnCount) {
+      throw new Error("guarded root must not inspect counter-cut material");
+    }
+    return originalGetNodes.apply(this, args);
+  };
+  try {
+    assert.deepEqual(ai.getTopMoves(engine, player, 1), [{ point, score: 123 }]);
+  } finally {
+    engine.playMove = originalPlayMove;
+    engine._getPlayerNodes = originalGetNodes;
+  }
+  assert.deepEqual(capture(engine), baseline, "guarded root transition changed caller state");
+}
+
 const results = [];
 for (const rulesVersion of [TerritoryRulesVersion.V2, TerritoryRulesVersion.V3]) {
   assert.ok(rulesVersion, "both territory rule versions must be available");
@@ -132,6 +203,74 @@ for (const rulesVersion of [TerritoryRulesVersion.V2, TerritoryRulesVersion.V3])
   assert.ok(reachedLeaf, `${rulesVersion}: leaf failure was not exercised`);
   assert.deepEqual(capture(engine), baseline, `${rulesVersion}: leaf failure leaked state`);
 
+  const depthOneFixture = fixtures.find(({ regression }) => regression === "uncompensated-defense");
+  assert.ok(depthOneFixture, "the no-double-penalty check needs an uncompensated exposure");
+  const depthOneEngine = makeEngine(rulesVersion, depthOneFixture);
+  const depthOneBaseline = capture(depthOneEngine);
+  const depthOneChoices = new MinimaxAI(1).getTopMoves(depthOneEngine, depthOneFixture.player, 100);
+  assert.ok(depthOneChoices.some(({ point }) => pointKey(point) === pointKey(depthOneFixture.legacyMove)));
+  for (const choice of depthOneChoices) {
+    const after = copyEngine(depthOneEngine);
+    assert.equal(after.playMove(choice.point).success, true);
+    assert.equal(choice.score, evaluateMinimax(after, depthOneFixture.player),
+      `${rulesVersion}: depth-1 root must equal the canonical leaf value without extra risk`);
+  }
+  const exposedLeaf = copyEngine(depthOneEngine);
+  assert.equal(exposedLeaf.playMove(depthOneFixture.legacyMove).success, true);
+  for (const opponent of depthOneEngine.activePlayers.filter((player) => player !== depthOneFixture.player)) {
+    assert.deepEqual(material(exposedLeaf, opponent), material(depthOneEngine, opponent),
+      "the exposed depth-1 choice must not receive immediate capture compensation");
+  }
+  assert.ok(canonicalDamagingCuts(exposedLeaf, depthOneFixture.player).length > 0,
+    "depth-1 no-double-penalty witness must contain real counter-cut exposure");
+  assert.deepEqual(capture(depthOneEngine), depthOneBaseline, `${rulesVersion}: depth-1 root checks changed state`);
+
+  // Inject failure specifically after a root move has really been applied,
+  // outside playMove's own legality and auto-skip probes. This exercises the
+  // new root-risk path separately from both move ordering and leaf evaluation.
+  for (const inCanonicalProbe of [true, false]) {
+    const rootAI = new MinimaxAI(2);
+    rootAI.orderMoves = (_engine, moves) => {
+      assert.ok(moves.some((point) => pointKey(point) === pointKey(fixture.legacyMove)));
+      return [fixture.legacyMove];
+    };
+    rootAI.minimax = () => assert.fail("root risk failure must precede recursive search");
+    const originalPlayMove = engine.playMove;
+    const originalAddNode = engine._addNode;
+    let insideCanonicalTransition = false;
+    let reachedRootProbe = false;
+    engine.playMove = function rootTransition(...args) {
+      insideCanonicalTransition = true;
+      try { return originalPlayMove.apply(this, args); }
+      finally { insideCanonicalTransition = false; }
+    };
+    engine._addNode = function failingRootProbe(...args) {
+      const success = originalAddNode.apply(this, args);
+      if (success && !insideCanonicalTransition
+        && this.turnCount > baseline.ruleState.turnCount
+        && Boolean(this._moveProbeUndo) === inCanonicalProbe) {
+        reachedRootProbe = true;
+        throw new Error("intentional root-risk probe failure");
+      }
+      return success;
+    };
+    try {
+      assert.throws(() => rootAI.getTopMoves(engine, fixture.player, 1), /intentional root-risk probe failure/);
+      assert.ok(reachedRootProbe, `${rulesVersion}: root risk probe was not exercised`);
+    } finally {
+      engine.playMove = originalPlayMove;
+      engine._addNode = originalAddNode;
+    }
+    assert.deepEqual(capture(engine), baseline,
+      `${rulesVersion}: ${inCanonicalProbe ? "canonical" : "material"} root risk probe leaked state`);
+  }
+
+  const autoSkipEngine = makeAutoSkipEngine(rulesVersion);
+  const autoSkipPoint = autoSkipEngine.getLegalMoves()[0].point;
+  assertNoRootRiskAfterGuardedTransition(autoSkipEngine, autoSkipPoint, false);
+  const terminalTransition = findCanonicalTerminalTransition(autoSkipEngine);
+  assertNoRootRiskAfterGuardedTransition(terminalTransition.before, terminalTransition.point, true);
+
   const cuts = canonicalDamagingCuts(engine, fixture.player);
   assert.ok(cuts.length > 0, `${rulesVersion}: fixture must have a real damaging cut`);
   const blocked = copyEngine(engine);
@@ -165,6 +304,11 @@ for (const rulesVersion of [TerritoryRulesVersion.V2, TerritoryRulesVersion.V3])
     canonicalProbeFailureRestored: true,
     materialProbeFailureRestored: true,
     leafFailureRestored: true,
+    depthOneHasNoExtraRootRisk: true,
+    canonicalRootProbeFailureRestored: true,
+    materialRootProbeFailureRestored: true,
+    autoSkipRootRiskSkipped: true,
+    terminalRootRiskSkipped: true,
     superkoBlockedCuts: cuts.length,
     superkoRiskFiltered: true,
   });

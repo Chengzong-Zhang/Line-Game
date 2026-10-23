@@ -1,0 +1,165 @@
+{
+  "schema": "minimax-server-defense-final-verification-v1",
+  "createdAt": "2026-10-23T05:16:08.032Z",
+  "status": "PASS_LOCAL_TACTICAL_AND_SERVER_POSITION_CHECKS",
+  "scope": "Single replay position calibration and functional regression; not strength promotion or production deployment",
+  "runtime": "v22.22.3",
+  "sourceSha256": {
+    "web/web前端/AIEngine.js": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+    "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "web/web前端/ReplayCodec.js": "b294ddb3b4826ebdee044490ae9e9c1e8ce1d7e8411e8072df0c93c070f2aa00",
+    "web/web前端/StartingPoints.js": "7b09547988a75cbccda06fbd554af8aaa18957f9b3029d772106894e4921894d",
+    "web/web前端/tests/fixtures/minimax-defense.json": "0f4a8301e0b4fa90fdb5750a8bcc8056ab6fdf56d47747bfc4b255f5564c3d42",
+    "web/tools/analyze-minimax-replay-defense.mjs": "405c3acb928e7b3cff11e18a27c3cf65e027859b401f791925299bb7060f6690",
+    "web/tools/compare-minimax-replay-position.mjs": "4439a5d29ca86183159a8ff9041c1435981fbb1e7ff1dffa5cf8f52e5a44534d"
+  },
+  "weights": {
+    "nodes": 30,
+    "coverage": 4,
+    "reachableSpace": 4,
+    "attackOpportunity": 4,
+    "lostNodes": 24,
+    "lostCoverage": 3,
+    "rootRiskAversion": 1.5
+  },
+  "rootRisk": "depth > 1 only; 1.5 * max(0, maximum single legal cut value - actual immediate captured value); zero for terminal or own continuation",
+  "server": {
+    "totalGames": 26,
+    "declaredMinimax": 2,
+    "stableHumanMinimax": 1,
+    "stableResult": {
+      "minimaxArea": 15,
+      "humanArea": 41
+    },
+    "observedCuts": 8,
+    "observedNodeLoss": 10,
+    "observedCoverageLoss": 29,
+    "exportSha256": "73a57d00a8b4bbee164635bb7fb089e7821cda9f91189acff9354cca7d93f966"
+  },
+  "finalReplayEvidence": {
+    "path": "docs/verification/minimax-defense-20261023/FINAL_REPLAY_CHECK.json",
+    "sha256": "935beae7a78284c461d1c21e391cb9398522ae8e7a879359b2db713ae9239923",
+    "completedSearches": 13,
+    "positionDepthPairs": 8,
+    "criticalCases": 3,
+    "additionalPositions": 5,
+    "originalAuditByteSha256": "246f61ec6c6562938a3717a88259a35f76698279a68500f7ef0a8332e86b37ba",
+    "normalization": "Repository LF line endings only; original CRLF bytes preserved locally."
+  },
+  "checks": [
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-minimax-defense.mjs",
+      "exitCode": 0,
+      "sourceSha256": "33f343e3b69524442091e045ae99af27c966d3e4311f2119cb3fd90d1879d521",
+      "stdoutSha256": "53465300cc9f03bbbb6ccecc10b3d041a3704d3096fa10bd951ee3b9d9be3e36",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-minimax-defense-invariants.mjs",
+      "exitCode": 0,
+      "sourceSha256": "6dd75ffc301e78166ecbf39084d80b865501207664101a8243ffeff168a430a4",
+      "stdoutSha256": "d2570db575b3877745ceeea4a15162670ea95167749ce9c1e2bddc191b244dc3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-ai-control-flow.mjs",
+      "exitCode": 0,
+      "sourceSha256": "a7de9b976aa30dcc4c857d0f5e49aaab029e72397b85aa19b265d6965b6fd9bd",
+      "stdoutSha256": "adaa6064cf8327dc5210aacc2841915501f4e5bd6e0665840f42b3da9573e766",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-ai-search-15.mjs",
+      "exitCode": 0,
+      "sourceSha256": "b971eff34354c442691ad01d348dc99c756fd211bdc979665f8c58146749b617",
+      "stdoutSha256": "f723f0dedac56923e9f7b48eb6869c2a844983d621fbf9be52f58b3e5e68c07a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-ai-comparison.mjs",
+      "exitCode": 0,
+      "sourceSha256": "d9049007108650b648c86c0f0ef01f4b3e342b1ba89b7ab03d082055a0cbcef9",
+      "stdoutSha256": "1c155e0829e10e130c0debb71b9a67a7bebac83a1e694d5db0f5b82f8a6e1e01",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-ai-duel.mjs",
+      "exitCode": 0,
+      "sourceSha256": "b8f6ec7db91120fe68f49a6458a5305ffb8cb4a140ef436ac554d300151e1c49",
+      "stdoutSha256": "0db5ea52804889cbb94402ddca99ff9d56d6c49105ddfdbe69312a8296274afe",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "synthetic": {
+    "positions": 12,
+    "scope": "TACTICAL-REGRESSION-ONLY",
+    "profitableExchangeCases": [
+      {
+        "rulesVersion": "territory-v2",
+        "selectedEnemyCaptured": 3,
+        "selectedMaxNodeLoss": 2,
+        "selectedWorstNodeDifference": -6,
+        "defensiveWitnessWorstNodeDifference": -7
+      },
+      {
+        "rulesVersion": "territory-v2",
+        "selectedEnemyCaptured": 4,
+        "selectedMaxNodeLoss": 2,
+        "selectedWorstNodeDifference": 1,
+        "defensiveWitnessWorstNodeDifference": -1
+      },
+      {
+        "rulesVersion": "territory-v3",
+        "selectedEnemyCaptured": 3,
+        "selectedMaxNodeLoss": 2,
+        "selectedWorstNodeDifference": -6,
+        "defensiveWitnessWorstNodeDifference": -7
+      },
+      {
+        "rulesVersion": "territory-v3",
+        "selectedEnemyCaptured": 4,
+        "selectedMaxNodeLoss": 2,
+        "selectedWorstNodeDifference": 1,
+        "defensiveWitnessWorstNodeDifference": -1
+      }
+    ]
+  },
+  "stateInvariants": [
+    {
+      "rulesVersion": "territory-v2",
+      "normalEvaluationRestored": true,
+      "canonicalProbeFailureRestored": true,
+      "materialProbeFailureRestored": true,
+      "leafFailureRestored": true,
+      "depthOneHasNoExtraRootRisk": true,
+      "canonicalRootProbeFailureRestored": true,
+      "materialRootProbeFailureRestored": true,
+      "autoSkipRootRiskSkipped": true,
+      "terminalRootRiskSkipped": true,
+      "superkoBlockedCuts": 2,
+      "superkoRiskFiltered": true
+    },
+    {
+      "rulesVersion": "territory-v3",
+      "normalEvaluationRestored": true,
+      "canonicalProbeFailureRestored": true,
+      "materialProbeFailureRestored": true,
+      "leafFailureRestored": true,
+      "depthOneHasNoExtraRootRisk": true,
+      "canonicalRootProbeFailureRestored": true,
+      "materialRootProbeFailureRestored": true,
+      "autoSkipRootRiskSkipped": true,
+      "terminalRootRiskSkipped": true,
+      "superkoBlockedCuts": 2,
+      "superkoRiskFiltered": true
+    }
+  ],
+  "limits": [
+    "Only one stable human game; no win-rate inference.",
+    "Historical AIEngine source identities are absent.",
+    "Depth 4 timed out for the earlier baseline/candidate and was not rerun for the final candidate.",
+    "The root preference can devalue sacrifices compensated by later recaptures.",
+    "One synthetic depth-2 risk diagnostic remains unchanged.",
+    "No browser/device check, push, or deployment."
+  ]
+}
