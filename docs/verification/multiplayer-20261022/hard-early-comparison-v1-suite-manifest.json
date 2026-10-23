@@ -1,0 +1,898 @@
+{
+  "schema": "lifeline-hard-early-comparison-suite-v1",
+  "status": "EXECUTION_ADMITTED_SUBJECT_TO_FINAL_FREEZE_AND_HANDOFF_NOT_RUN",
+  "runId": "hard-early-comparison-v1-r1",
+  "executionAdmitted": true,
+  "retryPolicy": "NOT_RETRY",
+  "nodePath": "C:/Program Files/nodejs/node.exe",
+  "powershellPath": "C:/Users/zcz/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe",
+  "budgets": {
+    "requestMs": 650,
+    "innerMs": 45000,
+    "outerExecutionMs": 48000,
+    "outerReapMs": 49500,
+    "outerMaximumMs": 50000
+  },
+  "options": {
+    "baselineHorizons": [
+      12,
+      24
+    ],
+    "candidateHorizons": [
+      0,
+      12,
+      24
+    ],
+    "minimumImprovement": 0.02,
+    "candidateCap": null,
+    "allowPass": true,
+    "rootPriors": null,
+    "topN": 5
+  },
+  "expectedUnits": {
+    "rules": 14,
+    "publication": 46,
+    "numeric": 18,
+    "forcedCut": 5,
+    "greedyCustom": 7,
+    "screenRequests": 32,
+    "screenPairs": 16
+  },
+  "phaseOrder": [
+    "rules",
+    "publication",
+    "numeric",
+    "forcedCut",
+    "greedyCustom",
+    "screen"
+  ],
+  "modulePaths": [
+    "web/web前端/MultiplayerHardRuntime.js",
+    "web/web前端/MultiplayerHardRollout.js",
+    "web/web前端/MultiplayerHardFallback.js",
+    "web/web前端/MultiplayerHardValue.js",
+    "web/web前端/MultiplayerSearch.js",
+    "web/web前端/MultiplayerNativeGeometry.js",
+    "web/web前端/GameEngine.js",
+    "web/web前端/AIEngine.js",
+    "web/web前端/ThreePlayerSearchAI.js",
+    "web/web前端/ThreePlayerAI.js",
+    "web/web前端/AIStateProtocol.js"
+  ],
+  "policies": {
+    "triangle": "web/web前端/assets/research-ai/three-player-policy-v1.json",
+    "hexagon": "web/web前端/assets/research-ai/hex-player-policy-v1.json"
+  },
+  "helpers": {
+    "candidate": "web/tools/experiments/hard-early-comparison-v1-candidate.mjs",
+    "baselineObserver": "web/tools/experiments/hard-early-comparison-v1-baseline-observer.mjs",
+    "publication": "web/tools/experiments/hard-early-comparison-v1-publication-adapter.mjs",
+    "numeric": "web/tools/experiments/hard-early-comparison-v1-numeric-adapter.mjs",
+    "rules": "web/tools/experiments/hard-early-comparison-v1-rule-checker.mjs",
+    "forcedCut": "web/tools/experiments/hard-early-comparison-v1-forced-cut-checker.mjs",
+    "greedyCustom": "web/tools/experiments/hard-early-comparison-v1-greedy-custom-checker.mjs",
+    "screenAnalysis": "web/tools/experiments/hard-early-comparison-v1-screen-analysis.mjs"
+  },
+  "documents": {
+    "rules": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-fixtures.json",
+    "publication": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-publication-cases.json",
+    "numeric": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-numeric-cases.json",
+    "forcedCut": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-forced-cut-draft.json",
+    "greedyCustom": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-greedy-custom-draft.json"
+  },
+  "protocolPath": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-suite-protocol.md",
+  "runnerPath": "web/tools/experiments/hard-early-comparison-v1-suite.mjs",
+  "outerPath": "web/tools/experiments/run-hard-early-comparison-v1.ps1",
+  "outputRoot": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1",
+  "productBuildManifestPath": "web/web前端/MultiplayerHardAIWorker.bundle.manifest.json",
+  "bundlePath": "web/web前端/MultiplayerHardAIWorker.bundle.mjs",
+  "referenceObservation": {
+    "instrumented": true,
+    "id": "actual-reference-assignment-v1",
+    "overheadIncluded": true,
+    "unobservedProductTimingClaim": false
+  },
+  "sourceCount": 100,
+  "sources": [
+    {
+      "path": "web/web前端/MultiplayerHardRuntime.js",
+      "bytes": 4538,
+      "sha256": "252452374945f9dcbb963a8201b83b163dbb8f8218542704aa20541c93f03c43",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/MultiplayerHardRollout.js",
+      "bytes": 21532,
+      "sha256": "436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/MultiplayerHardFallback.js",
+      "bytes": 9256,
+      "sha256": "0df510a7455f94c64d1d77db61b0acc31e14fefea661e83b2eb1c3e47e46a753",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/MultiplayerHardValue.js",
+      "bytes": 1976,
+      "sha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/MultiplayerSearch.js",
+      "bytes": 20093,
+      "sha256": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/MultiplayerNativeGeometry.js",
+      "bytes": 3463,
+      "sha256": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/GameEngine.js",
+      "bytes": 107430,
+      "sha256": "3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/AIEngine.js",
+      "bytes": 21922,
+      "sha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/ThreePlayerSearchAI.js",
+      "bytes": 6660,
+      "sha256": "fbef96e73a25ef7378fbc0f5e73cb1eb9f4773813bf366eec8e3caa8a974ec34",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/ThreePlayerAI.js",
+      "bytes": 6780,
+      "sha256": "200c456a8e94198ce09dfa165af0f747960852ab7861a6e70ef8e01d77503a39",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/AIStateProtocol.js",
+      "bytes": 2692,
+      "sha256": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/assets/research-ai/three-player-policy-v1.json",
+      "bytes": 2354,
+      "sha256": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+      "roles": [
+        "unchanged-policy-input"
+      ]
+    },
+    {
+      "path": "web/web前端/assets/research-ai/hex-player-policy-v1.json",
+      "bytes": 3321,
+      "sha256": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+      "roles": [
+        "unchanged-policy-input"
+      ]
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p3-native-v3-complete-prefix-replay.json",
+      "bytes": 445817,
+      "sha256": "52ebd089b408ffd27c45353bbe9665c2d63d3a67dcb6beef293b54165c806bf4",
+      "roles": [
+        "historical-physical-state-source-not-new-rule-verification"
+      ]
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p4-native-v3-complete-prefix-replay.json",
+      "bytes": 896924,
+      "sha256": "8d5a69592cf261dbf1de04fde7b5c4bf32cad9019d3edd5fd4f104b6b0de86dc",
+      "roles": [
+        "historical-physical-state-source-not-new-rule-verification"
+      ]
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p5-native-v3-complete-prefix-replay.json",
+      "bytes": 894752,
+      "sha256": "4af0ce25e542611345a10cb2b4bcd2e978608c763c818af25fae0cbd08bce210",
+      "roles": [
+        "historical-physical-state-source-not-new-rule-verification"
+      ]
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p6-native-v3-complete-prefix-replay.json",
+      "bytes": 887874,
+      "sha256": "9b459bd7c0cecbbdd5089cd9e40c2a5264e2ce61fbd49bb6dad94cd207cf5b7f",
+      "roles": [
+        "historical-physical-state-source-not-new-rule-verification"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json",
+      "bytes": 6555,
+      "sha256": "759cae5fd80ec0fba3224b5924aa586d77c4c44c4fc7fe98942733b7d8703d53",
+      "roles": [
+        "historical-source-receipt"
+      ]
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+      "bytes": 3121616,
+      "sha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+      "roles": [
+        "historical-v2-source-only"
+      ]
+    },
+    {
+      "path": "C:/Program Files/nodejs/node.exe",
+      "bytes": 86969160,
+      "sha256": "780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b",
+      "roles": [
+        "node-executable-metadata"
+      ]
+    },
+    {
+      "path": "C:/Users/zcz/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe",
+      "bytes": 301368,
+      "sha256": "362a356ce7f0940ec74f73a8fc2c990a2cc24a38a11c90bbd8eca947110ad139",
+      "roles": [
+        "powershell-executable-metadata"
+      ]
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 3034,
+      "sha256": "0295571719d6fc4a790410e1989297231657dbdb68f6a1250efec4bd93a87717",
+      "roles": [
+        "repository-agreement"
+      ]
+    },
+    {
+      "path": "web/tools/experiments/hard-early-comparison-v1-candidate.mjs",
+      "bytes": 17489,
+      "sha256": "fdc0f1cef15ea72d75cb0452b51bce16e0515706d46ba5bc85d41a708caf6e33",
+      "roles": [
+        "unexecuted-text-transform"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-design.md",
+      "bytes": 9577,
+      "sha256": "14b658af20fbc80ae515d753043cf9454cd909fc5df3855105a725d228d0e126",
+      "roles": [
+        "preparation-document"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-protocol-draft.md",
+      "bytes": 9851,
+      "sha256": "7bec760ed24cb23b3987349a02a394d6d2e8df877b2eca84ecc3f6319d3cd539",
+      "roles": [
+        "preparation-document"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-fixtures.json",
+      "bytes": 44730,
+      "sha256": "118118b58f55344f834b15b0978dcfda98f772ef582573f22ea412b4ba04dc0e",
+      "roles": [
+        "preparation-document"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-fixtures.md",
+      "bytes": 5507,
+      "sha256": "bdb4bfd33e191de38c845ec6deb353fec43a25b9eb31fde9d945de6a91e54996",
+      "roles": [
+        "preparation-document"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-publication-cases.json",
+      "bytes": 50108,
+      "sha256": "6acaa10feed9dadc2725cb5f54705f2656746848f975603bb894533eac71435b",
+      "roles": [
+        "preparation-document"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-preparation.md",
+      "bytes": 4115,
+      "sha256": "ad3eb616704f5eea9d3113142a03bb0f51261fbbace67f2b56ffa6795f73c212",
+      "roles": [
+        "preparation-document"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-product-readback.json",
+      "bytes": 3384,
+      "sha256": "11b3bbf6138b471bda99620ac67d644853ad14a0c637be1b6cc1cca0d8dd635a",
+      "roles": [
+        "preparation-document"
+      ]
+    },
+    {
+      "path": "web/web前端/MultiplayerHardAIWorker.bundle.mjs",
+      "bytes": 240388,
+      "sha256": "bea2a7c9587a8697e71a981a4e5f3cb92ff7bd92d8ad107b845ba6ba004e6911",
+      "roles": [
+        "product-context-readback-only"
+      ]
+    },
+    {
+      "path": "web/web前端/MultiplayerHardAIWorker.bundle.manifest.json",
+      "bytes": 2472,
+      "sha256": "65451533e0bedd23f5f1df5fc67fff4a5f99f0b116635befec9c2c4ce6895589",
+      "roles": [
+        "product-context-readback-only"
+      ]
+    },
+    {
+      "path": "web/web前端/LocalAIWorkerFactory.js",
+      "bytes": 1567,
+      "sha256": "98c457341db112223bf6262748cf2070163dc69c0ed3b157fe3ff82200c935e2",
+      "roles": [
+        "product-context-readback-only"
+      ]
+    },
+    {
+      "path": "web/web前端/OnlineApp.js",
+      "bytes": 254987,
+      "sha256": "89e0f72212d3fe3c451e04995b59206e3d09c42dc4a9a9a1733f4c1ee61110ca",
+      "roles": [
+        "product-context-readback-only"
+      ]
+    },
+    {
+      "path": "local_artifacts/territory-v3-hard-worker-build-20261024-r1/MultiplayerHardAIWorker.bundle.mjs.map",
+      "bytes": 404391,
+      "sha256": "d60c79e72650dfc5cbe71809400ae126c4da3ac06ccb016aaabb08c699b966bb",
+      "roles": [
+        "product-context-readback-only"
+      ]
+    },
+    {
+      "path": "local_artifacts/territory-v3-hard-worker-build-20261024-r1/build-receipt.json",
+      "bytes": 23145,
+      "sha256": "8a847a5df1626fdde4f99d142ba52b0d6f29610657eff74e8fd8f261dca4c751",
+      "roles": [
+        "product-context-readback-only"
+      ]
+    },
+    {
+      "path": "local_artifacts/territory-v3-hard-worker-build-20261024-r1/v3-hard-worker-verification.json",
+      "bytes": 1151,
+      "sha256": "179d4659c70a221ad8621dc807df71cad85d2ead81c8f0b4dba0a88134d78983",
+      "roles": [
+        "product-context-readback-only"
+      ]
+    },
+    {
+      "path": "local_artifacts/territory-v3-hard-worker-build-20261024-r1/hard-scoring-contract.json",
+      "bytes": 4975,
+      "sha256": "dba281c3ce7bce093c9c695068d3f60ef025131267115ef0dbcef24bda2ef7fa",
+      "roles": [
+        "product-context-readback-only"
+      ]
+    },
+    {
+      "path": "local_artifacts/territory-v3-hard-worker-build-20261024-r1/hard-bundle-contract.json",
+      "bytes": 113141,
+      "sha256": "18c4f110928e9709ab67c51ed92f8747ac02716e6d2558b402dd6c4151f87b8a",
+      "roles": [
+        "product-context-readback-only"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-preparation-inputs.json",
+      "bytes": 11898,
+      "sha256": "c699a1a7f732743f846c60cd9416f8ecd9f1cac857a7a671c4e36b25e93b9b7c",
+      "roles": [
+        "static-checker-preparation-input-not-execution-admission"
+      ]
+    },
+    {
+      "path": "web/tools/experiments/hard-early-comparison-v1-publication-adapter.mjs",
+      "bytes": 28814,
+      "sha256": "2b621e8583c7d5601ccdc5b2a7ba842c4c96b520f1fc22c7a070453f3d7adee0",
+      "roles": [
+        "static-checker-preparation-input-not-execution-admission"
+      ]
+    },
+    {
+      "path": "web/tools/experiments/hard-early-comparison-v1-rule-checker.mjs",
+      "bytes": 13954,
+      "sha256": "8705df5296913bd0f3d9bebd25681cc34604789c1b4cb2a89d9fec4457b3ce5a",
+      "roles": [
+        "static-checker-preparation-input-not-execution-admission"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-greedy-draft.json",
+      "bytes": 14070,
+      "sha256": "2e2b53205b2f671c346583d721972d472c266fd4877d4fd43684b905277548d1",
+      "roles": [
+        "static-checker-preparation-input-not-execution-admission"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-greedy-draft.md",
+      "bytes": 3966,
+      "sha256": "08c7061da00538bf13ef41edf471c804285054a25e092c5c0ade33da6d72eaff",
+      "roles": [
+        "static-checker-preparation-input-not-execution-admission"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-defence-draft.json",
+      "bytes": 21939,
+      "sha256": "cafe984d563435c60ea5d533f3c15a7aad93167d25992de4af38addb3f827a73",
+      "roles": [
+        "static-checker-preparation-input-not-execution-admission"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-defence-draft.md",
+      "bytes": 5387,
+      "sha256": "f5e3f56cd6c9c56db372ac4e2b1299a2a6f4f16f331a9bf17d6931310314dbf9",
+      "roles": [
+        "static-checker-preparation-input-not-execution-admission"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-rule-checker-static-review.json",
+      "bytes": 12290,
+      "sha256": "287c677b1b23e4e74f20c33efbebf22de01c32413cb46e7682142c48d4cc7e43",
+      "roles": [
+        "static-checker-preparation-input-not-execution-admission"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-checker-preparation.md",
+      "bytes": 4759,
+      "sha256": "f6e1b4b693c551edad7fd6b5010c4b33785616dfcfeb65bb3f2ad7634660347a",
+      "roles": [
+        "static-checker-preparation-input-not-execution-admission"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-checker-inputs.json",
+      "bytes": 16361,
+      "sha256": "6aebd0e63d708b15a797d45f8d93d9aaa96dac5daf822215f67c26b64e999770",
+      "roles": [
+        "source-only-screen-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-publication-adapter-static-review.json",
+      "bytes": 9038,
+      "sha256": "dd1a42da2e3c8fbf645e2658c700ba28271aa9bd27edeebf5455793ed1df1479",
+      "roles": [
+        "source-only-screen-preparation"
+      ]
+    },
+    {
+      "path": "web/tools/experiments/hard-early-comparison-v1-numeric-adapter.mjs",
+      "bytes": 15552,
+      "sha256": "4daef3b33fa931ddf20e8035efb274f20ce1c9d083b7744bdff9805684bedebe",
+      "roles": [
+        "source-only-screen-preparation"
+      ]
+    },
+    {
+      "path": "web/tools/experiments/hard-early-comparison-v1-baseline-observer.mjs",
+      "bytes": 4230,
+      "sha256": "42cf3a7bd67d2586559ef8693395045f84133a9c67449f9991520ac9e6dcf43a",
+      "roles": [
+        "source-only-screen-preparation"
+      ]
+    },
+    {
+      "path": "web/tools/experiments/hard-early-comparison-v1-screen-analysis.mjs",
+      "bytes": 15565,
+      "sha256": "3f9ad0af217f453a803b3fb58da03ece8f1ea09b0e5aa89c51b37a7136cdd632",
+      "roles": [
+        "source-only-screen-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-numeric-cases.json",
+      "bytes": 8176,
+      "sha256": "da58112497f6cc70c937c041f7220b8342b063967e3673c845e5e91523a0c110",
+      "roles": [
+        "source-only-screen-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-numeric-static-review.json",
+      "bytes": 4582,
+      "sha256": "4ed0b9cd1f298898c4d477ccdda95fa8c2d27b2572c99143d5e92e9610820bbf",
+      "roles": [
+        "source-only-screen-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-policy-draft.json",
+      "bytes": 29141,
+      "sha256": "514ef2c615bca8a6417c236caa8388b4792f3a8eee905f380c887669a1eeb6d9",
+      "roles": [
+        "source-only-screen-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-policy-draft.md",
+      "bytes": 4112,
+      "sha256": "135d7dbf2253fbfd21e17c55923b98479bc55c9152f0022e31da55e544577333",
+      "roles": [
+        "source-only-screen-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-root-domain-draft.json",
+      "bytes": 11957,
+      "sha256": "ce04771e3a18f84f99051ad067f2c90c1ad58863a6dbb09e839931e5e72b68c7",
+      "roles": [
+        "source-only-screen-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-root-domain-draft.md",
+      "bytes": 3741,
+      "sha256": "96a22b7a3b32cfeadfb987506791bb90df5cc75965420e0b0be3575c1c5a1468",
+      "roles": [
+        "source-only-screen-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-domain-static-review.json",
+      "bytes": 6181,
+      "sha256": "d5fa3959121e7da45fa26edbfc024ee6c55c8cb6bdb2260a9fb7282dc8b821c0",
+      "roles": [
+        "source-only-screen-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-root-static-review.json",
+      "bytes": 5454,
+      "sha256": "0438802d8b3f309b28a2154b7b683e1c234183b63a659c166f5419b92152e71c",
+      "roles": [
+        "source-only-screen-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-screen-static-review.json",
+      "bytes": 10084,
+      "sha256": "3c4b3e535dba928f19454784ce77001976d7149431b3e897cd157ffe3d96413e",
+      "roles": [
+        "source-only-screen-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-screen-preparation.md",
+      "bytes": 5764,
+      "sha256": "c879c10a4efa4e35561faf190801b826f73709884dd9fc8b80941fae733a526c",
+      "roles": [
+        "source-only-screen-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-screen-inputs.json",
+      "bytes": 19281,
+      "sha256": "a6241e47cfe4a2f18d85cdd2d3e4263fe5bd0b2327c7f47b7baac5096730a63d",
+      "roles": [
+        "prior-static-inventory"
+      ]
+    },
+    {
+      "path": "web/web前端/MultiplayerHardResources.js",
+      "bytes": 3031,
+      "sha256": "474c61781743a91b78a3edde8f03d7cd23d8dff635fbabd27197a0b4bf2502f5",
+      "roles": [
+        "tactical-route-or-prior-evidence"
+      ]
+    },
+    {
+      "path": "web/web前端/ThreePlayerSearchOptions.js",
+      "bytes": 522,
+      "sha256": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+      "roles": [
+        "tactical-route-or-prior-evidence"
+      ]
+    },
+    {
+      "path": "web/web前端/ThreePlayerRuntime.js",
+      "bytes": 3186,
+      "sha256": "9308d4cd4c0cbef3f656b36cf4af9df54961b74cd6166a53d3b59fdde85f49d8",
+      "roles": [
+        "tactical-route-or-prior-evidence"
+      ]
+    },
+    {
+      "path": "web/web前端/MultiplayerRuntime.js",
+      "bytes": 8668,
+      "sha256": "2553f623db9937e56daab95c18be1d24e3784c5a775c5543d41fe0c0a4eb9b40",
+      "roles": [
+        "tactical-route-or-prior-evidence"
+      ]
+    },
+    {
+      "path": "web/web前端/assets/research-ai/three-player-search-v4-round12.json",
+      "bytes": 3032,
+      "sha256": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+      "roles": [
+        "tactical-route-or-prior-evidence"
+      ]
+    },
+    {
+      "path": "web/web前端/assets/research-ai/three-player-policy-v2.json",
+      "bytes": 3973,
+      "sha256": "00fc241c500dfd01ff85b5e2a4f1907cc5a9d8307d68bb78be64b0aad129f56e",
+      "roles": [
+        "tactical-route-or-prior-evidence"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-h0-draft.json",
+      "bytes": 15915,
+      "sha256": "da3dbd5a260882819bb7ae9f3f9253acc1cdb4201770422f0f02394bb663de40",
+      "roles": [
+        "new-tactical-static-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-h0-draft.md",
+      "bytes": 4268,
+      "sha256": "9104762771a9590167a0c74073109f8be26a2f529c23c19ee3e85aba5513ac84",
+      "roles": [
+        "new-tactical-static-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-h0-static-review.json",
+      "bytes": 4346,
+      "sha256": "6bef38a5f6cc4f0b67cb63e4f62421bf4d65ef8ed8f50b017f9a862492e96775",
+      "roles": [
+        "new-tactical-static-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-policy-route-correction.json",
+      "bytes": 12328,
+      "sha256": "5ce117c5e2dbb1d16296dc9b9788ce6c04bc2c690660b905b119010a22b1b7aa",
+      "roles": [
+        "new-tactical-static-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-policy-route-correction.md",
+      "bytes": 4719,
+      "sha256": "48dc4ff33466cfecb93651226fba512c740bbc52d5e2e980795a43f7e2a10c03",
+      "roles": [
+        "new-tactical-static-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-h0-selection-proof.json",
+      "bytes": 12501,
+      "sha256": "926f0e865e154fe1e9942dac7f91c117cf34c058169cf81cd2b6199d8a7f9253",
+      "roles": [
+        "new-tactical-static-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-h0-selection-proof.md",
+      "bytes": 4287,
+      "sha256": "5cbdaf4ffbfbc2b12534d7203f611799c73d76ce1ddbc659386cc4f8aa4c84c8",
+      "roles": [
+        "new-tactical-static-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-preparation.md",
+      "bytes": 4537,
+      "sha256": "a2a666252ee4c1a6d98c39f2d7d5a4c78c9289ab42744cd86521848dc18f255b",
+      "roles": [
+        "new-tactical-static-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-h0-selection-static-review.json",
+      "bytes": 6400,
+      "sha256": "6624329421851cc41929331a56667f774ede437118042005b5ea07044630650b",
+      "roles": [
+        "new-tactical-static-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-route-static-review.json",
+      "bytes": 6364,
+      "sha256": "58e81ccdd55478e803c142ea3adca0292f00c7b04aff4cc08344dbe22fa651d0",
+      "roles": [
+        "new-tactical-static-preparation"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-inputs.json",
+      "bytes": 25326,
+      "sha256": "9334857687ae715a896ead5b52b38a9c8e157fa29f3c80a4aa8063c0b6d193d8",
+      "roles": [
+        "prior-static-inventory"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-forced-cut-draft.json",
+      "bytes": 70957,
+      "sha256": "eeffa4e0ea56b9f6a8dde0cac172c3205685592bfa6dc04d065a7f5012d36999",
+      "roles": [
+        "new-forced-cut-static-preparation-not-execution-admission"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-forced-cut-draft.md",
+      "bytes": 5782,
+      "sha256": "95ac9151f6dfdf99319be8a19ae016ccaab9b6a7a211d1e53e1cd7412c6b0b77",
+      "roles": [
+        "new-forced-cut-static-preparation-not-execution-admission"
+      ]
+    },
+    {
+      "path": "web/tools/experiments/hard-early-comparison-v1-forced-cut-checker.mjs",
+      "bytes": 26796,
+      "sha256": "cfc08afed6b4ef934b0a0b7897b9c5c416135bc9ac2bf7276690136be1a7ec18",
+      "roles": [
+        "new-forced-cut-static-preparation-not-execution-admission"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-forced-cut-preparation.md",
+      "bytes": 4026,
+      "sha256": "2d008189150b179f503b6afb95b1f211bd42bd68c9d754abc13f1413f2d383f6",
+      "roles": [
+        "new-forced-cut-static-preparation-not-execution-admission"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-forced-cut-static-review.json",
+      "bytes": 13014,
+      "sha256": "20ffbb5348145fded8982195596062b3fcdf2cbba359dc2d21e0feecf75e18a6",
+      "roles": [
+        "new-forced-cut-static-preparation-not-execution-admission"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-forced-cut-inputs.json",
+      "bytes": 29696,
+      "sha256": "27748513050cd3e6821988a44dc1c34af49955aed0c38e1a7c15305a6e5d74b0",
+      "roles": [
+        "prior-static-inventory"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-greedy-custom-draft.json",
+      "bytes": 53879,
+      "sha256": "c16947ad72e89699583d4df77573ed026e84ca67da65694d0946b3158015ff1e",
+      "roles": [
+        "new-greedy-custom-static-preparation-not-execution-admission"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-greedy-custom-draft.md",
+      "bytes": 6720,
+      "sha256": "5857c2fcf500baa846ea6ff60e44ada8f3107809acd507aaf7c071ad93b75865",
+      "roles": [
+        "new-greedy-custom-static-preparation-not-execution-admission"
+      ]
+    },
+    {
+      "path": "web/tools/experiments/hard-early-comparison-v1-greedy-custom-checker.mjs",
+      "bytes": 35217,
+      "sha256": "d440fb586960a000391aaa2c423f4ba30c9e4b27fff5e988ac445baf20ffa0b1",
+      "roles": [
+        "new-greedy-custom-static-preparation-not-execution-admission"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-greedy-custom-preparation.md",
+      "bytes": 5710,
+      "sha256": "3190399df2040b6005de2b426550e05c0a7ab4304b925957c3e4d483e6301273",
+      "roles": [
+        "new-greedy-custom-static-preparation-not-execution-admission"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-greedy-custom-static-review.json",
+      "bytes": 15746,
+      "sha256": "7e8c2b968e8718085c3d1c75cf7e471e54fc774d21cbc2635e7977daff309bc1",
+      "roles": [
+        "new-greedy-custom-static-preparation-not-execution-admission"
+      ]
+    },
+    {
+      "path": "web/web前端/StartingPoints.js",
+      "bytes": 1534,
+      "sha256": "7b09547988a75cbccda06fbd554af8aaa18957f9b3029d772106894e4921894d",
+      "roles": [
+        "static-custom-start-support-or-default-teacher-boundary-not-new-runtime-module"
+      ]
+    },
+    {
+      "path": "web/web前端/StartingPointSetup.js",
+      "bytes": 10819,
+      "sha256": "36f8fa51286e2dd865862d7751f2d338d1b0cccc4a2aac9d10adfca428e2b1a6",
+      "roles": [
+        "static-custom-start-support-or-default-teacher-boundary-not-new-runtime-module"
+      ]
+    },
+    {
+      "path": "web/web前端/LocalGameSession.js",
+      "bytes": 7786,
+      "sha256": "4968d215771a3cfe71cfd230e0dc3108faf40c56d2705231c0501440f55a12f0",
+      "roles": [
+        "static-custom-start-support-or-default-teacher-boundary-not-new-runtime-module"
+      ]
+    },
+    {
+      "path": "web/tools/experiments/v3-teacher-calibration-core-v1.mjs",
+      "bytes": 25794,
+      "sha256": "feda5c2f2dfc532c432bc136dfba3133c7e3eccedc9326cde9490eecc3c4355d",
+      "roles": [
+        "static-custom-start-support-or-default-teacher-boundary-not-new-runtime-module"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-greedy-custom-inputs.json",
+      "bytes": 32789,
+      "sha256": "6a0ed80506d0e32f86322b5dffecad2239652f8d773bf251c5d3e82e4ef88dcd",
+      "roles": [
+        "prior-static-inventory-not-execution-admission"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-suite-protocol.md",
+      "bytes": 20120,
+      "sha256": "ffa1e25520ba954f9ede9ef0204e470832dfecb432f7875a99290c9e4185b427",
+      "roles": [
+        "new-complete-suite-source-pending-independent-freeze"
+      ]
+    },
+    {
+      "path": "web/tools/experiments/hard-early-comparison-v1-suite.mjs",
+      "bytes": 41564,
+      "sha256": "c238f4efc31c8a9afb5dea1b780cb4f2efc782b452dc9652463700756040f9b6",
+      "roles": [
+        "new-complete-suite-source-pending-independent-freeze"
+      ]
+    },
+    {
+      "path": "web/tools/experiments/run-hard-early-comparison-v1.ps1",
+      "bytes": 12637,
+      "sha256": "8f96c2efe8e0bea3eb530223a89e509ac4920f18662dd3498c0fb5b25bc219fd",
+      "roles": [
+        "new-complete-suite-source-pending-independent-freeze"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "schema": "lifeline-hard-early-comparison-suite-preparation-static-review-v1",
+  "status": "STATIC_PREPARATION_REVIEW_COMPLETE_NOT_ADMITTED_NOT_RUN",
+  "reviewedOn": "2026-10-24",
+  "reviewer": "multiplayer_ui independent source and metadata review",
+  "runId": "hard-early-comparison-v1-r1",
+  "executionAdmitted": false,
+  "executionPerformed": false,
+  "mustFixFindings": [],
+  "bindings": [
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-suite-manifest.json",
+      "bytes": 32949,
+      "sha256": "177d4f91306ede4309fd7ee0dd2bf90d53e5903c5911ea89955d8519c60768e2",
+      "stateAtReview": "executionAdmitted=false; SOURCE_PREPARATION_NOT_ADMITTED_NOT_RUN"
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-suite-protocol.md",
+      "bytes": 20039,
+      "sha256": "bb903eda8195bb3abc53442b70218ac6f78b06d7bbd8a258f81dd470c03c562d"
+    },
+    {
+      "path": "web/tools/experiments/hard-early-comparison-v1-suite.mjs",
+      "bytes": 41564,
+      "sha256": "c238f4efc31c8a9afb5dea1b780cb4f2efc782b452dc9652463700756040f9b6"
+    },
+    {
+      "path": "web/tools/experiments/run-hard-early-comparison-v1.ps1",
+      "bytes": 12637,
+      "sha256": "8f96c2efe8e0bea3eb530223a89e509ac4920f18662dd3498c0fb5b25bc219fd"
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-greedy-custom-inputs.json",
+      "bytes": 32789,
+      "sha256": "6a0ed80506d0e32f86322b5dffecad2239652f8d773bf251c5d3e82e4ef88dcd"
+    }
+  ],
+  "sourceMetadataReview": {
+    "method": "PowerShell file length and Get-FileHash SHA256; literal JSON reads only",
+    "declaredSourceCount": 100,
+    "actualSourceCount": 100,
+    "uniqueSourcePaths": 100,
+    "sourceFilesMatchingBytesAndHash": 100,
+    "previousInventorySources": 96,
+    "previousInventoryIdentitiesUnchanged": 96,
+    "newSourceRows": [
+      "docs/verification/multiplayer-20261022/hard-early-comparison-v1-greedy-custom-inputs.json",
+      "docs/verification/multiplayer-20261022/hard-early-comparison-v1-suite-protocol.md",
+      "web/tools/experiments/hard-early-comparison-v1-suite.mjs",
+      "web/tools/experiments/run-hard-early-comparison-v1.ps1"
+    ],
+    "manifestSelfHashExcluded": true,
+    "reviewSelfHashExcluded": true,
+    "unrelatedDirtyWorktreePreserved": true,
+    "branchAtReview": "codex/ai-improvement-recovery-20261021",
+    "remoteAtReview": "https://github.com/Chengzong-Zhang/Line-Game.git"
+  },
+  "reviewMethod": {
+    "completeNewRunnerSourceRead": true,
+    "completeNewOuterSourceRead": true,
+    "completeNewProtocolRead": true,
+    "manifestInterfaceAndSourceRowsRead": true,
+    "boundHelperInterfacesReviewed": true,
+    "nativeAndSyntheticPathsSeparatelyReviewed": true,
+    "checksPerformed": [
+      "Read the complete rule, publication, numeric, baseline-observer and screen-analysis helper interfaces and their relevant control flow.",
+      "Reuse the preserved independent forced-cut and greedy-custom static reviews; inspect their final callback requirements and receipt shapes for this integration.",
+      "Read literal fixture schemas, historical snapshot structure and source provenance receipt without replaying actions or recomputing game geometry.",
+      "Compare all 100 manifest source paths, file lengths and SHA256 values with physical files; compare all 96 inherited identities with the prior inventory.",
+      "Check final caller isolation, generated-module closure, publication observations, evidence serialization and parent/child closure by source inspection."
+    ],
+    "notPerformedByReviewer": [
+      "Game-module import or constructor",
+      "Any game action, legal generator, geometry operation or score computation",
+      "Any helper, candidate transformer, generated module or checker execution",
+      "Any AI request, warmup, pilot, timing sample, training or old-experiment rerun",
+      "Syntax parsing or node --check",
+      "Process dispatch, termination test, supervision change or execution admission"
+    ],
+    "generatedModuleBytesExistenceOrExecutionVerified": false,
+    "runtimeCorrectnessVerified": false,
+    "performanceVerified": false
+  },
+  "staticIntegration": {
+    "phaseOrder": ["rules", "publication", "numeric", "forcedCut", "greedyCustom", "screen"],
+    "expectedUnits": {
+      "rules": 14,
+      "publication": 46,
+      "numeric": 18,
+      "forcedCut": 5,
+      "greedyCustom": 7,
+      "screenRequests": 32,
+      "screenPairs": 16
+    },
+    "totalCorrectnessUnits": 90,
+    "necessaryCorrectnessAndRequestRecords": 122,
+    "countsAreRequiredFutureCoverageNotExecutedResults": true,
+    "ruleNativeCallback": {
+      "helper": "createNativeRootChecker",
+      "classOrigin": "candidate/MultiplayerHardRolloutNative.mjs derived from the bound publication adapter nativeRootModuleSource",
+      "candidateClosure": "Same candidate GameEngine, AIEngine, Search and Value identities as the ordinary candidate closure",
+      "nativeGameApplyLeafAndPostchecksRetained": true,
+      "independentExpectedFixtureValuesRetained": true,
+      "callerIsolationCheckedInFinally": true,
+      "singleRootIsNotComparativeWork": true,
+      "syntheticClassExcluded": true
+    },
+    "publicationAndNumeric": {
+      "publicationCases": 46,
+      "numericCases": 18,
+      "syntheticSourcesSeparateFromNativeClosure": true,
+      "candidatePublicationLogicAndNumericGuardsRetainedByBoundAdapters": true,
+      "mockEvidenceNotCountedAsGeometryOrPerformance": true,
+      "allCasesRequiredNoSkipOrReplacement": true
+    },
+    "tacticalInterfaces": {
+      "forcedCut": "Three native branches plus baseline/candidate default Runtime requests; size6 positive defence example, not greedy failure.",
+      "greedyCustom": "Four native branches, independent native-feature argmax and baseline/candidate default Runtime requests; size8 custom-start greedy failure only.",
+      "bothReceiveRealSameSideRuntimeAndV1Policy": true,
+      "runtimeInternalActionTraceClaim": false,
+      "defaultStartTeacherQualificationClaim": false,
+      "naturalReachabilityClaimForSyntheticStates": false
+    },
+    "generatedClosure": {
+      "nativeModulesPerSide": 11,
+      "nativeSides": ["baseline", "candidate"],
+      "nativeModuleBasenames": [
+        "MultiplayerHardRuntime", "MultiplayerHardRollout", "MultiplayerHardFallback",
+        "MultiplayerHardValue", "MultiplayerSearch", "MultiplayerNativeGeometry",
+        "GameEngine", "AIEngine", "ThreePlayerSearchAI", "ThreePlayerAI", "AIStateProtocol"
+      ],
+      "unchangedDependenciesPerSide": 9,
+      "extraNativeRootAdapterFiles": 1,
+      "syntheticFiles": 2,
+      "totalGeneratedFiles": 25,
+      "sameSideUniqueBasenameMjsImports": true,
+      "queryRemoved": true,
+      "outsideClosureDynamicAndSideEffectImportsRejected": true,
+      "originalIntermediateNormalizedAndDiskIdentitiesRecorded": true,
+      "hashCheckedAfterWriteBeforeImportAndAtClose": true,
+      "generationDeferredUntilAdmittedRun": true
+    },
+    "historicalInputs": {
+      "selectedStates": 8,
+      "players": [3, 4, 5, 6],
+      "turns": [96, 128],
+      "gridSize": 15,
+      "selectorsAndStateHashesFromBoundRulesDocument": true,
+      "historicalPhysicalAndActionSourceHashesChecked": true,
+      "actionsReplayed": false,
+      "freshCurrentV3EngineRestore": true,
+      "physicalGridAllSeatEdgesRootsHistoryControlAndRoundtripChecked": true,
+      "freshCacheObjectAndRevisionMinusOne": true,
+      "oldAreaWinnerLabelOrQualificationInherited": false,
+      "historicalGameEngineSha256": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+      "currentGameEngineSha256": "3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca"
+    },
+    "screen": {
+      "fixedOrder": "p3,p4,p5,p6; each turn96 then128; each cell baseline/candidate then candidate/baseline",
+      "requestCount": 32,
+      "pairCount": 16,
+      "topN": 5,
+      "requestBudgetMs": 650,
+      "freshSourceAndRuntimePerRequest": true,
+      "rawNumericMovesAndStatsAnalyzedBeforeEncoding": true,
+      "fullFallbackRankingComparedOnlyWhenBothComplete": true,
+      "actualBaselinePublicationObserverRequired": true,
+      "baselinePublicationReconstructionForbidden": true,
+      "callerIsolationCheckedBeforeIndependentLegalityProbe": true,
+      "passUsesBoundNativeLiveStateContractWithoutExtraProbe": true,
+      "sampleFiltersWarmupRetryAndReorderingAbsent": true,
+      "allOriginalWorkAndLatencyGatesRetained": true,
+      "referenceInstrumented": true,
+      "observerOverheadIncludedAndDisclosed": true
+    },
+    "evidence": {
+      "plainJsonOwnDataFieldsRequired": true,
+      "undefinedHolesAccessorsSymbolsHiddenFieldsRejected": true,
+      "onlyKnownPassBaseScoreNegativeInfinityEncodedInReceiptCopy": true,
+      "numericMockInputExplicitNumberEncodingsPreserved": true,
+      "unexpectedNonfiniteValuesRejected": true,
+      "noSilentJsonNullCoercion": true,
+      "completedUnitsAndRequestsFlushedIncrementally": true,
+      "rawRecordHashesAndPathsRecorded": true,
+      "failureKeepsCompletedEvidence": true
+    }
+  },
+  "staticClosureReview": {
+    "runIdAndOutputRootFixed": true,
+    "outerOnlyArgument": "ManifestSha256",
+    "manifestHashCheckedAtParsePreflightAndDispatch": true,
+    "outerOwnBytesBoundByManifest": true,
+    "childRequiresMatchingParentClaimManifestHash": true,
+    "childRequiresDirectClaimedParentPid": true,
+    "childRequiresExactRelativeOutputRootResolvedFromRepository": true,
+    "claimAndEvidenceCreateNew": true,
+    "existingRunRejectedWithoutRetry": true,
+    "independentParentConflictCheckBeforeDispatch": true,
+    "serverExemptionRequiresExactPidCreationFileTimeAndCommand": true,
+    "childProcessHandleRetained": true,
+    "nameBasedTerminationAbsent": true,
+    "innerMs": 45000,
+    "outerExecutionMs": 48000,
+    "outerReapMs": 49500,
+    "outerMaximumMs": 50000,
+    "stopAndPauseCloseRunWithoutResume": true,
+    "pipeDrainBoundedByOriginalCleanupDeadline": true,
+    "pipeDrainFailureRecordedWithoutSkippingReceipt": true,
+    "sourcesRehashedAtClose": true,
+    "reportWriteIncludedInBoundaryChecks": true,
+    "sameParentClockWriteObservationDisclosed": true,
+    "childExitCodePreserved": true,
+    "summaryPassProvisionalUntilChildExitAndOuterClose": true,
+    "actualClosureOrTimeBoundDemonstrated": false
+  },
+  "resolvedDuringSourceReview": [
+    {
+      "finding": "Manifest could change between initial hash check and dispatch.",
+      "resolution": "Outer rechecks the external frozen manifest hash after parsing, after source preflight and immediately before dispatch; child checks parent.claim manifestSha256 against the actual manifest bytes."
+    },
+    {
+      "finding": "Output read or write failure could bypass later outer receipts.",
+      "resolution": "Output drain/read/write are caught into cleanupError and source verification/receipt construction continues."
+    },
+    {
+      "finding": "Immediately testing asynchronous pipe completion after process exit could falsely reject the single run.",
+      "resolution": "Drain waits only within the original absolute49.5s cleanup boundary; no new timeout or indefinite read was introduced."
+    },
+    {
+      "finding": "Claimed parent identity and output path needed stronger child checks.",
+      "resolution": "The child requires parentPid===process.ppid and the exact fixed relative output root resolved against ROOT."
+    },
+    {
+      "finding": "Prepared manifest temporarily bound the preceding runner version.",
+      "resolution": "Preparation manifest now binds41564bytes/c238f4efc31c8a9afb5dea1b780cb4f2efc782b452dc9652463700756040f9b6; all100source identities were then rechecked."
+    }
+  ],
+  "remainingAdmissionBoundary": [
+    "This exact reviewed manifest has executionAdmitted=false and both executors reject it. This review does not authorize any run.",
+    "Changing preparation status or executionAdmitted produces a new manifest identity. Preserve this review and independently bind the complete final admitted manifest before dispatch.",
+    "Any runner, outer, protocol, source, fixture, policy or manifest change invalidates the corresponding identity binding and requires review before execution.",
+    "The one-run permit, independent fresh conflict window and final source freeze remain external prerequisites; no execution has occurred here.",
+    "Only actual complete same-run units, fixed32requests, all gates, source integrity and exact45/48/49.5/50closure can establish a finite suite outcome.",
+    "Neither static review nor a future finite pass grants product adoption, general strength preservation, universal subsecond response, browser/device acceptance, teacher qualification or training admission."
+  ]
+}

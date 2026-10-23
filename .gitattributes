@@ -57,3 +57,6 @@ docs/verification/multiplayer-20261022/hard-early-comparison-v1-product-readback
 
 # Preserve the greedy custom oracle review's original receipt bytes.
 docs/verification/multiplayer-20261022/hard-early-comparison-v1-greedy-custom-static-review.json -text
+
+# Preserve the exact independently reviewed finite-suite manifest bytes.
+docs/verification/multiplayer-20261022/hard-early-comparison-v1-suite-manifest.json -text

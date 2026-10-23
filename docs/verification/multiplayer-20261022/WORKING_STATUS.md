@@ -2,6 +2,12 @@
 
 这是可更新的工作索引，不是冻结实验协议或通过收据。更新于 2026-10-24。
 
+## 最新完整 suite：实现与协议已接齐，等待最终独审冻结和计算交接
+
+- 新 suite 接入14规则、46发布、18数值、5防守、7贪心单元及固定32请求；完整执行仍为一次、650ms与45/48/49.5/50s不变。没有调用transform/helper、生成游戏模块或运行用例。详见 `hard-early-comparison-v1-suite-preparation.md`。
+- 100来源manifest新版本已编写；false准备态的独审与true最终态的独立绑定分开。技术开关不代表已执行，最终冻结和fresh计算交接前不得启动。旧96来源保持，旧冻结协议、预期及关闭实验不改。
+- root对runner仅自身node --check exit0，对outer仅PowerShell Parser解析错误0；不是生成代码、游戏或AI验证。插桩参考开销明确披露；有限门即便以后通过也不授整体棋力、产品或长任务资格。
+
 ## 最新战术准备：完整浅层贪心失败与两步自然终局预期
 
 - 新人工size8、自定义出生点B00/W22/P41的完整根仅D20、G60、PASS。完整h0的独立符号界给出vG-vD>113/3102>.02、PASS<D，任何合法entry anchor都选G；完整12/24层则应选D。仅为源码/手工条件预期，未执行、不主张自然可达，不替代默认8状态screen或教师准入。详见 `hard-early-comparison-v1-greedy-custom-preparation.md`。
