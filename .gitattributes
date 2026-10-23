@@ -33,3 +33,7 @@ web/web前端/assets/research-ai/model-free-manifest.json -text
 docs/verification/multiplayer-20261022/native-commit-probe-v3-v1-r1-outer.json -text
 docs/verification/multiplayer-20261022/native-commit-probe-v3-v1-r1-run-outer.json -text
 docs/verification/multiplayer-20261022/hard-dual-rules-node-r4.json -text
+
+# V3 calibration preflight: preserve the frozen PowerShell receipt bytes.
+docs/verification/multiplayer-20261022/v3-real-core-short-recovery-v1-r1-outer.json -text
+docs/verification/multiplayer-20261022/v3-real-core-short-recovery-v1-r1-prepare.json -text

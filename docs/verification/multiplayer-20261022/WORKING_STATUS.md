@@ -2,7 +2,18 @@
 
 这是可更新的工作索引，不是冻结实验协议或通过收据。更新于 2026-10-23。
 
-## 最新接续：live 几何缓存正确性通过，但三人冷缓存回退，原门拒绝
+## 最新接续：V3 校准真实核心短恢复通过，监督硬截止未通过，真实成本尚未准入
+
+- **本轮实际检查已全部结束，不重跑 r1/r2。** 新增独立 V3 教师校准 core、成本探针壳和监督准入检查，未修改产品。`v3-real-core-short-recovery-v1-r1` 四人数各一例 PASS：12 次真实完整 Medium 选择、8 个不同保存动作，连续执行、从落盘 JSON 恢复及独立原生非 batch 重放一致；完整规则状态、领土缓存与 snapshot 合法集一致，错误 seal/binding 被拒绝。core 762.4907 ms，outer 4778.0051 ms、exit0、已回收。此检查不覆盖真实进程杀死、proposal 或 continuation 恢复，不是棋力/时延验收。
+- `v3-cost-synthetic-recovery-v1-r1` 原 80 步合成任务在原 guard 下停于 60 步，整体 FAIL；崩溃恢复及 PAUSE/resume 子项不能组成通过。原记录及 checker 字节保留。唯一修订 r2 只将首任务和三处断言从 80 改为 24，未改 worker、config、outer 或任何时间限制。r2 的 24 步任务、14 个检查及正常 outer 子项完成，但强停 outer **10883.6256 ms > 6000 ms**，整体仍 FAIL。STOP 约在 outer +6.960 s 才创建，最后 RUNNING receipt 约 +9.625 s，没有 worker exit receipt；因此不只是报告写入慢。没有分段计时，不能断言 CIM 或其它特定操作是原因。
+- r1/r2 总检查耗时约 16.986/32.591 s，分别记录 9/21 个 PID 全部退出、最终 0 残留。r2 强停后的源码校验未在原限内完成；最终无残留不能抵消截止失败。**真实成本探针 0、草案 16 个续局 0、训练更新 0、产品改动 0；当前 outer 未获准启动真实 cost。** 不进行第三次同机制演练，不提高原 6/60 秒限制，不恢复已关闭任务。
+- 协议语义已澄清：根生成与 baseline 用当前完整 Medium，三人 size5 为 `three-player-search-v4-round12`；续局的 `medium-linear` 是旧教师响应策略，不能冒称三人产品 Medium。四轮定义为 `4 × playerCount` 次显式动作（含 PASS，原生 auto-skip 不另计）；教师是 `MultiplayerSearch.MultiplayerMinimaxAI`，固定 nodeBudget1200/depth=min(p+1,6)/pruning，保留完整排名、bound 和 completedDepth。12/24 horizon 从强制候选后计响应步，提前终局单列，不把启发值当胜率。首次真实成本方案仅 p3/size5 一个根、一次 proposal、baseline × medium-linear 最多 24 步，仍未执行。
+- 证据：core `682bbaae…`、outer `77d63519…`、synthetic r1 `77e02a4b…`、r2 `97bdeec9…`；独立审计 `v3-calibration-recovery-independent-audit-v1-r1-r2.json` SHA `faef606b…`。独审只核已存 JSON/哈希，真实 core 的 69 来源项和 r2 的 14 实现/27 runtime/196 frozen/31 journal 一致，没有重跑动作。r1/r2 两套各 14 个实现原件保存在本地 `implementation-sources`，不能用当前 r2 checker 冒充 r1。完整边界见 `v3-teacher-calibration-preflight-result-v1.md`。
+- 本地应用继续为 `hard-application-build-v6-defense`，模型、预算、终极资格不变。当前源码 GameEngine `3351258b…`、AIEngine `e4305b1f…`、MultiplayerSearch `de2b6837…` 保持。最终现场仅旧静态 server41680，未停止。已有训练/对战/速度方向仍全部保持关闭。
+- **下一轮先静态解决截止机制，不能直接运行 cost 或 16 续局。** 将独立截止执行器与可能阻塞的进程发现、源码审计、报告工作解耦，同时保留精确 run/创建时间身份、防重复、原绝对预算与独立清理证明；这是尚未实现/未验证的新方向。先形成有限协议和实现审查，再安排一次新机制恢复门；不能靠延时或删身份核验取得 PASS。
+- 本轮为增量代码与证据归档，不是干净检出即可运行的完整版本。14 implementation/27 runtime 去重 39 个来源依赖中，还有既存未跟踪模块及 7 个已跟踪但修改的前置文件；不将共享应用改动混入本轮提交。具体清单见 `v3-teacher-calibration-archive-scope-v1.md`。本地冻结原件保留，后续打包需重新绑定实际字节，不能改旧 hash 适配换行归一化。
+
+## 已有接续：live 几何缓存正确性通过，但三人冷缓存回退，原门拒绝
 
 - **`live-native-edge-geometry-v1-r2` 唯一实际筛查已完整结束，不重跑。** 独立候选仅替换原生两个几何 helper，保留完整合法枚举、非 batch 提交、auto-skip 与完整 snapshot。27 组正确性 PASS，覆盖真实 Controller query 引擎、V3 大盘、Superko/异常、快照隔离、undo/replay/renderer 失败、缓存边界与动态有效坐标。不是浏览器或棋力验收。
 - 全部 24 对完整 `probe + playMove` 配对完成：总体 baseline/candidate 中位 **1.207755**、节省中位 **13.01645 ms**，但 **三人 cold 中位 0.894830 / -2.0789 ms** 违反每人数×缓存模式非退步门；其余七格非退步，不能抵消此项。**不接入产品，不挑 4–6 人或 warm 子集采纳，不改门，不重复同码。** 详细八格见 `live-native-edge-geometry-v1-result.md`。

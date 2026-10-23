@@ -1,0 +1,23 @@
+{
+  "schema": "lifeline-v3-core-recovery-source-prepare-v1",
+  "status": "PREPARED_FROZEN_SOURCE_CONTAINER_ONLY",
+  "startedUtc": "2026-10-23T06:49:46.8892584Z",
+  "finishedUtc": "2026-10-23T06:49:47.2477997Z",
+  "elapsedMs": 334.3802,
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "exitCode": 0,
+  "config": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-real-core-short-recovery-v1-r1-source.config.json",
+  "configSha256": "e4cf7adf859c5704f618577a1731efbc6bbe757f66a24f0ff0d6a430b17d2ea4",
+  "container": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-real-core-short-recovery-v1-r1-source",
+  "protocolPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-real-core-short-recovery-v1-r1-source\\protocol.json",
+  "protocolSha256": "1dbaae9dd4fe90b809d821c6b5b5c41b93cd28bd22934e8554d752fefac3c35a",
+  "expectedSources": {
+    "web/tools/experiments/verify-v3-teacher-calibration-core-recovery-v1.mjs": "e3e1c80b1e05e064540d2d9d385deda573edf9d89f58e4f70fdd5006739cb1d6",
+    "web/tools/experiments/v3-teacher-calibration-probe-v1.mjs": "5980ec7122e3c7c3e9732b8bdcbce38570bbed539db3f522e0edd8945d6a9f9a",
+    "web/tools/experiments/run-v3-teacher-calibration-core-recovery-v1.ps1": "3f9db11ce2f8ec404b3fe60c19e5eb0c269da7b12738da82ff7b43336fc23583"
+  },
+  "stdout": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-real-core-short-recovery-v1-r1-prepare\\prepare.stdout.log",
+  "stderr": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-real-core-short-recovery-v1-r1-prepare\\prepare.stderr.log",
+  "workerStarted": false,
+  "realCoreExecuted": false
+}
