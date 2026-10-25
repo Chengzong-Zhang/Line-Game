@@ -6,7 +6,7 @@ export const REPLAY_FORMAT = "lifeline-replay";
 export const REPLAY_SCHEMA_VERSION = 1;
 export const REPLAY_ENGINE_FAMILY = "web-game-engine";
 const GENESIS_EVENT_HASH = "GENESIS";
-const SUPPORTED_RULES = new Set(["territory-v1", "territory-v2"]);
+const SUPPORTED_RULES = new Set(["territory-v1", "territory-v2", "territory-v3"]);
 const PLAYERS = [Player.BLACK, Player.WHITE, Player.PURPLE, Player.GREEN, Player.ORANGE, Player.CYAN];
 
 // Schema 1 triangular replays hash three edge/effect keys, including the unused
@@ -117,7 +117,7 @@ function normalizeSettings(settings = {}) {
     gridSize: Number(settings.gridSize ?? 9),
     players,
     startPlayer: settings.startPlayer ?? players[0],
-    rulesVersion: settings.rulesVersion ?? "territory-v2",
+    rulesVersion: settings.rulesVersion ?? "territory-v3",
     superko: "enforce",
     turnTimerEnabled: Boolean(settings.turnTimerEnabled),
     turnTimeLimitSeconds: Number(settings.turnTimeLimitSeconds ?? 60),
@@ -145,6 +145,30 @@ function isValidSettings(settings) {
     && SUPPORTED_RULES.has(settings.rulesVersion)
     && canonicalize(settings.players) === canonicalize(PLAYERS.slice(0, settings.playerCount))
     && settings.players.includes(settings.startPlayer);
+}
+
+function normalizeActors(actors, settings) {
+  if (!isPlainObject(actors) || Object.keys(actors).length !== settings.players.length
+    || settings.players.some((player) => !Object.hasOwn(actors, player))) throw new Error("棋谱棋手配置无效。");
+  return Object.fromEntries(settings.players.map((player) => {
+    const actor = actors[player];
+    if (!isPlainObject(actor) || !["human", "ai"].includes(actor.kind)) throw new Error("棋谱棋手类型无效。");
+    if (actor.kind === "human") {
+      if (Object.keys(actor).length !== 1) throw new Error("人类棋手不能包含 AI 模型配置。");
+      return [player, { kind: "human" }];
+    }
+    const keys = ["kind", "strategy", "modelId", "seed", "simulations", "cPuct", "depth"];
+    if (Object.keys(actor).some((key) => !keys.includes(key))
+      || !["greedy", "minimax", "mcts", "neural-puct", "model-free", "three-player", "hex-player", "multiplayer"].includes(actor.strategy)) throw new Error("棋谱 AI 策略无效。");
+    if (actor.modelId !== undefined && (typeof actor.modelId !== "string" || !actor.modelId.length || actor.modelId.length > 128)) throw new Error("棋谱 AI 模型标识无效。");
+    if (["neural-puct", "model-free", "three-player", "hex-player", "multiplayer"].includes(actor.strategy) && !actor.modelId) throw new Error("棋谱缺少 AI 模型标识。");
+    for (const key of ["seed", "simulations", "cPuct", "depth"]) {
+      if (actor[key] !== undefined && (typeof actor[key] !== "number" || !Number.isFinite(actor[key]) || actor[key] < 0)) throw new Error("棋谱 AI 参数无效。");
+    }
+    if (actor.strategy === "multiplayer" && (settings.playerCount < 3 || !["territory-v2", "territory-v3"].includes(settings.rulesVersion)
+      || !/^multiplayer-(easy|medium|hard|ultimate)-v1$/.test(actor.modelId))) throw new Error("棋谱多人 AI 模型配置无效。");
+    return [player, { ...actor }];
+  }));
 }
 
 function normalizeAction(action) {
@@ -217,7 +241,7 @@ function buildTerminalSummary(engine, finalStateHash, eventCount) {
     : null;
 }
 
-export async function createReplayDocument(settings, actions = []) {
+export async function createReplayDocument(settings, actions = [], options = {}) {
   const config = normalizeSettings(settings);
   if (!isValidSettings(config)) {
     throw new Error("当前规则或玩家配置不支持导出棋谱。");
@@ -282,7 +306,7 @@ export async function createReplayDocument(settings, actions = []) {
       finalStateHash,
       canonicalDocumentHash: null,
     },
-    extensions: {},
+    extensions: options.actors === undefined ? {} : { actors: normalizeActors(options.actors, config) },
   };
   document.integrity.canonicalDocumentHash = await sha256({ ...document, integrity: { ...document.integrity, canonicalDocumentHash: null } });
   return document;
@@ -298,6 +322,10 @@ export async function validateReplayDocument(document) {
   try { config = normalizeSettings(document.config); }
   catch (_) { return fail("棋谱起点配置无效。"); }
   if (config.rulesVersion !== document.rulesVersion || !isValidSettings(config)) return fail("棋谱配置无效。");
+  if (document.extensions?.actors !== undefined) {
+    try { normalizeActors(document.extensions.actors, config); }
+    catch (error) { return fail(error.message); }
+  }
   const engine = new GameEngine(engineOptionsFromSettings(config));
   const initialHash = await hashRuleState(engine);
   if (document.initialState.stateHash !== initialHash

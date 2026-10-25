@@ -42,8 +42,22 @@ docs/verification/multiplayer-20261022/v3-real-core-short-recovery-v1-r1-prepare
 docs/verification/multiplayer-20261022/v3-cost-job-deadline-v3-r1-execution-observation.json -text
 
 # Hard terminal-win regression and emitted bundle bind exact source bytes.
+web/web前端/AIWorker.js -text whitespace=cr-at-eol
+web/web前端/HexPlayerAI.js -text whitespace=cr-at-eol
 web/web前端/MultiplayerHardRollout.js -text
 web/web前端/LocalAIWorkerFactory.js -text
+web/web前端/MultiplayerAIWarmup.js -text whitespace=cr-at-eol
+web/web前端/MultiplayerHardFallback.js -text whitespace=cr-at-eol
+web/web前端/MultiplayerHardResources.js -text whitespace=cr-at-eol
+web/web前端/MultiplayerHardRuntime.js -text whitespace=cr-at-eol
+web/web前端/MultiplayerModel.js -text whitespace=cr-at-eol
+web/web前端/MultiplayerRollout.js -text whitespace=cr-at-eol
+web/web前端/MultiplayerRuntime.js -text whitespace=cr-at-eol
+web/web前端/MultiplayerSearch.js -text whitespace=cr-at-eol
+web/web前端/MultiplayerUltimateAdmission.js -text whitespace=cr-at-eol
+web/web前端/ThreePlayerAI.js -text whitespace=cr-at-eol
+web/web前端/ThreePlayerRuntime.js -text whitespace=cr-at-eol
+web/web前端/ThreePlayerSearchAI.js -text whitespace=cr-at-eol
 web/web前端/MultiplayerHardAIWorker.bundle.mjs -text
 web/web前端/MultiplayerHardAIWorker.bundle.manifest.json -text
 web/web前端/tests/fixtures/MultiplayerHardRollout.before-immediate-win-v1.txt -text

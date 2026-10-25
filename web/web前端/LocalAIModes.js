@@ -5,10 +5,19 @@ export const LOCAL_PLAYER_CHOICES = Object.freeze([
   "human", "minimax", ...RESEARCH_FAMILIES, "dqn", "ppo", "sac", "gail", "gan",
 ]);
 export const LOCAL_PLAYER_COLORS = Object.freeze(["BLACK", "WHITE", "PURPLE", "GREEN", "ORANGE", "CYAN"]);
-export const HEX_PLAYER_CHOICES = Object.freeze(["human", "hex-player"]);
-export const THREE_PLAYER_CHOICES = Object.freeze(["human", "three-player"]);
+export const MULTIPLAYER_AI_CHOICES = Object.freeze(["ai-easy", "ai-medium", "ai-hard", "ai-ultimate"]);
+export const MULTIPLAYER_PLAYER_CHOICES = Object.freeze(["human", ...MULTIPLAYER_AI_CHOICES]);
+export const MULTIPLAYER_GENERIC_CHOICES = Object.freeze(["human", "ai-easy", "ai-hard"]);
+// Enable only after the trained asset passes the runtime and promotion checks.
+export const MULTIPLAYER_ULTIMATE_AVAILABLE = false;
+export const HEX_PLAYER_CHOICES = MULTIPLAYER_PLAYER_CHOICES;
+export const THREE_PLAYER_CHOICES = MULTIPLAYER_PLAYER_CHOICES;
 export const GENERIC_PLAYER_CHOICES = Object.freeze(["human", "greedy"]);
-export const ALL_LOCAL_PLAYER_CHOICES = Object.freeze([...LOCAL_PLAYER_CHOICES, "three-player", "hex-player", "greedy"]);
+export const ALL_LOCAL_PLAYER_CHOICES = Object.freeze([...LOCAL_PLAYER_CHOICES, ...MULTIPLAYER_AI_CHOICES, "three-player", "hex-player", "greedy"]);
+export function localPlayerChoices(playerCount, boardShape) {
+  if (playerCount >= 3) return usesGenericBoardAI(playerCount, boardShape) ? MULTIPLAYER_GENERIC_CHOICES : MULTIPLAYER_PLAYER_CHOICES;
+  return usesGenericBoardAI(playerCount, boardShape) ? GENERIC_PLAYER_CHOICES : LOCAL_PLAYER_CHOICES;
+}
 export function usesGenericBoardAI(playerCount, boardShape) {
   return Boolean(boardShape && boardShape !== (playerCount >= 4 ? "hexagon" : "triangle"));
 }
@@ -18,14 +27,16 @@ export function normalizeLocalPlayers(players = {}, playerCount, boardShape) {
   return Object.fromEntries(LOCAL_PLAYER_COLORS.map((color) => {
     const value = players?.[color];
     let choice = ALL_LOCAL_PLAYER_CHOICES.includes(value?.choice) ? value.choice : "human";
-    if (usesGenericBoardAI(playerCount, boardShape)) {
+    if (playerCount >= 3 && MULTIPLAYER_AI_CHOICES.includes(choice)) {
+      if (usesGenericBoardAI(playerCount, boardShape) && !MULTIPLAYER_GENERIC_CHOICES.includes(choice)) choice = "ai-hard";
+    } else if (usesGenericBoardAI(playerCount, boardShape)) {
       if (choice !== "human") choice = "greedy";
     } else {
       if (playerCount === 2 && choice === "greedy") choice = "minimax";
       if (playerCount >= 4 && choice === "greedy") choice = "hex-player";
       if (playerCount === 3 && choice !== "human") choice = "three-player";
-      if (playerCount === 2 && ["three-player", "hex-player"].includes(choice)) choice = "minimax";
-      if (playerCount >= 4 && playerCount <= 6 && !HEX_PLAYER_CHOICES.includes(choice)) choice = "human";
+      if (playerCount === 2 && ["three-player", "hex-player", ...MULTIPLAYER_AI_CHOICES].includes(choice)) choice = "minimax";
+      if (playerCount >= 4 && playerCount <= 6 && !["human", "hex-player"].includes(choice)) choice = "human";
     }
     return [color, {
       choice,
@@ -38,6 +49,7 @@ export function normalizeLocalPlayers(players = {}, playerCount, boardShape) {
 export function localPlayerProfile(player, playerCount, gridSize, boardShape) {
   const config = normalizeLocalPlayers({ BLACK: player }, playerCount, boardShape).BLACK;
   if (config.choice === "human") return null;
+  if (MULTIPLAYER_AI_CHOICES.includes(config.choice)) return { strategy: "multiplayer", modelId: `multiplayer-${config.choice.slice(3)}-v1` };
   if (config.choice === "greedy") return { strategy: "greedy" };
   if (config.choice === "three-player") return { strategy: "three-player", modelId: threePlayerModelIdForBoard(gridSize) };
   if (config.choice === "hex-player") return { strategy: "hex-player", modelId: "hex-player-policy-v1" };

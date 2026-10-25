@@ -26,7 +26,7 @@ export async function loadThreePlayerSearchModel(id = THREE_PLAYER_SEARCH_MODEL_
 
 export async function loadThreePlayerRuntime(modelId = "three-player-policy-v1", engine) {
   if (modelId === THREE_PLAYER_SEARCH_MODEL_ID) {
-    if (engine.playerCount !== 3 || engine.rulesVersion !== "territory-v2"
+    if (engine.playerCount !== 3 || !["territory-v2", "territory-v3"].includes(engine.rulesVersion)
         || !THREE_PLAYER_SEARCH_SIZES.includes(engine.gridSize)) {
       throw new Error("三人搜索 AI 仅支持 territory-v2 的 5、7、9 路三人对局。");
     }

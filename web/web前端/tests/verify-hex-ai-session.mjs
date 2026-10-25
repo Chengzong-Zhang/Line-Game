@@ -75,7 +75,7 @@ function nextRequest() {
 function reply({ worker, message }, point = controller.engine.getLegalMoves(message.aiPlayer)[0]?.point,
   modelInfo = { id: message.modelId }) {
   worker.onmessage({ data: {
-    type: "RESULT", requestId: message.requestId,
+    type: "RESULT", requestId: message.requestId, strategy: message.strategy,
     positionRevision: message.serializedState.positionRevision,
     rulesVersion: message.serializedState.rulesVersion,
     currentPlayer: message.serializedState.currentPlayer,

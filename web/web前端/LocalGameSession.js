@@ -1,6 +1,7 @@
-import { ALL_LOCAL_PLAYER_CHOICES, normalizeLocalPlayers, usesGenericBoardAI } from "./LocalAIModes.js?v=20261021-boardshapes1";
+import { ALL_LOCAL_PLAYER_CHOICES, MULTIPLAYER_AI_CHOICES, normalizeLocalPlayers, usesGenericBoardAI } from "./LocalAIModes.js?v=20261022-multiplayer1";
 import { startingPointSettings } from "./StartingPoints.js?v=20261021-boardshapes1";
 import { resolveBoardShape } from "./GameEngine.js?v=20261021-boardshapes1";
+import { normalizeUndoUsage } from "./LocalUndo.js?v=20261021-undo1";
 
 const LOCAL_GAME_SESSION_FORMAT = "lifeline-local-session";
 const PLAYER_COLORS = Object.freeze(["BLACK", "WHITE", "PURPLE", "GREEN", "ORANGE", "CYAN"]);
@@ -17,6 +18,8 @@ const GAME_SETTING_KEYS = Object.freeze([
   "turnTimeLimitSeconds",
   "hintEnabled",
   "hintMaxCount",
+  "undoEnabled",
+  "undoMaxCount",
 ]);
 
 function cloneJson(value) {
@@ -105,9 +108,11 @@ function normalizeSession(value) {
     || PLAYER_COLORS.slice(2).some((color) => match.players?.[color] && !ALL_LOCAL_PLAYER_CHOICES.includes(match.players[color].choice))
     || (settings.playerCount >= 4 && PLAYER_COLORS.slice(0, settings.playerCount).some((color) => !ALL_LOCAL_PLAYER_CHOICES.includes(match.players?.[color]?.choice))))) return null;
   if (match && !usesGenericBoardAI(settings.playerCount, settings.boardShape) && settings.playerCount >= 4
-    && PLAYER_COLORS.slice(0, settings.playerCount).some((color) => !["human", "hex-player"].includes(match.players[color].choice))) return null;
-  if (match && settings.playerCount >= 4 && settings.rulesVersion !== "territory-v2"
+    && PLAYER_COLORS.slice(0, settings.playerCount).some((color) => !["human", "hex-player", ...MULTIPLAYER_AI_CHOICES].includes(match.players[color].choice))) return null;
+  if (match && settings.playerCount >= 4 && !["territory-v2", "territory-v3"].includes(settings.rulesVersion)
     && PLAYER_COLORS.slice(0, settings.playerCount).some((color) => match.players[color].choice === "hex-player")) return null;
+  if (match && !["territory-v2", "territory-v3"].includes(settings.rulesVersion)
+    && PLAYER_COLORS.slice(0, settings.playerCount).some((color) => MULTIPLAYER_AI_CHOICES.includes(match.players[color]?.choice))) return null;
 
   return {
     format: LOCAL_GAME_SESSION_FORMAT,
@@ -115,7 +120,9 @@ function normalizeSession(value) {
     savedAt: Number.isFinite(Number(value.savedAt)) ? Number(value.savedAt) : 0,
     settings,
     actions,
-    ...(match ? { match: { players: normalizeLocalPlayers(match.players, settings.playerCount, settings.boardShape), started: match.started, paused: match.paused } } : {}),
+    ...(match ? { match: { players: normalizeLocalPlayers(match.players, settings.playerCount, settings.boardShape), started: match.started, paused: match.paused,
+      ...(match.undo ? { undo: normalizeUndoUsage(match.undo) } : {}),
+    } } : {}),
   };
 }
 
@@ -136,7 +143,9 @@ export function createLocalGameSession(settings, actions = [], match) {
     savedAt: Date.now(),
     settings: normalizedSettings,
     actions: normalizedActions,
-    ...(match ? { match: { players: normalizeLocalPlayers(match.players, normalizedSettings.playerCount, normalizedSettings.boardShape), started: Boolean(match.started), paused: Boolean(match.paused) } } : {}),
+    ...(match ? { match: { players: normalizeLocalPlayers(match.players, normalizedSettings.playerCount, normalizedSettings.boardShape), started: Boolean(match.started), paused: Boolean(match.paused),
+      ...(match.undo ? { undo: normalizeUndoUsage(match.undo) } : {}),
+    } } : {}),
   };
 }
 

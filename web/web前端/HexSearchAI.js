@@ -78,7 +78,7 @@ export class HexSearchAI {
   getTopMoves(engine,player=engine.currentPlayer,topN=5) {
     const started=Date.now(), stats={simulations:0,simulatedActions:0,terminalLeaves:0,policyCalls:0,policyMs:0,valueMs:0,transitionMs:0,elapsedMs:0,evaluated:[],reason:"unstarted"};
     this.lastSearch=stats;
-    if(![4,5,6].includes(engine.playerCount)||engine.rulesVersion!=="territory-v2"
+    if(![4,5,6].includes(engine.playerCount)||!["territory-v2", "territory-v3"].includes(engine.rulesVersion)
       ||engine.currentPlayer!==player||engine.gridSize<5||engine.gridSize>15) throw new Error("Hex v4 requires the current actor in 4–6 player territory-v2, size 5–15");
     if(engine.gameOver||engine.resignedPlayers.has(player)){stats.reason="terminal-or-inactive";return [];}
     const snapshot=saveState(engine), flag=engine._isReplayingBatch;

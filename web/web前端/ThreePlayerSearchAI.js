@@ -53,7 +53,7 @@ export class ThreePlayerSearchAI {
 
   getTopMoves(engine, player = engine.currentPlayer, topN = 5) {
     this.lastSearch = { simulations: 0, simulatedActions: 0, terminalLeaves: 0, elapsedMs: 0, evaluated: [] };
-    if (engine.playerCount !== 3 || engine.rulesVersion !== "territory-v2" || engine.currentPlayer !== player
+    if (engine.playerCount !== 3 || !["territory-v2", "territory-v3"].includes(engine.rulesVersion) || engine.currentPlayer !== player
       || engine.gridSize < 5 || engine.gridSize > 15) throw new Error("INVALID v4 game contract");
     if (engine.gameOver) return [];
     const snapshot = saveState(engine), flag = engine._isReplayingBatch;

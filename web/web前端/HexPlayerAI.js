@@ -155,7 +155,7 @@ export class HexPlayerAI {
   constructor(model) { this.model = model; }
 
   getTopMoves(engine, player, topN = 5) {
-    if (![4, 5, 6].includes(engine.playerCount) || engine.rulesVersion !== "territory-v2"
+    if (![4, 5, 6].includes(engine.playerCount) || !["territory-v2", "territory-v3"].includes(engine.rulesVersion)
       || engine.gridSize < 5 || engine.gridSize > 15) {
       throw new Error("六边形 AI 需要边长 5–15、4–6 人的 territory-v2 对局。");
     }

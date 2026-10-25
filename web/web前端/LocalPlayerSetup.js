@@ -1,4 +1,4 @@
-import { LOCAL_PLAYER_CHOICES, THREE_PLAYER_CHOICES, HEX_PLAYER_CHOICES, GENERIC_PLAYER_CHOICES, usesGenericBoardAI, normalizeLocalPlayers } from "./LocalAIModes.js?v=20261021-boardshapes1";
+import { localPlayerChoices, MULTIPLAYER_ULTIMATE_AVAILABLE, usesGenericBoardAI, normalizeLocalPlayers } from "./LocalAIModes.js?v=20261022-multiplayer1";
 import { RESEARCH_FAMILIES, TRANSFER_SEEDS } from "./ResearchAIOptions.js?v=20261020-three1";
 
 export default {
@@ -18,7 +18,12 @@ export default {
   setup(props) {
     return {
       genericAI: globalThis.Vue.computed(() => usesGenericBoardAI(props.playerCount, props.boardShape)),
-      choices: globalThis.Vue.computed(() => usesGenericBoardAI(props.playerCount, props.boardShape) ? GENERIC_PLAYER_CHOICES : props.playerCount >= 4 ? HEX_PLAYER_CHOICES : props.playerCount === 3 ? THREE_PLAYER_CHOICES : LOCAL_PLAYER_CHOICES),
+      choices: globalThis.Vue.computed(() => localPlayerChoices(props.playerCount, props.boardShape)),
+      choiceAvailable: (choice) => choice !== "ai-ultimate" || MULTIPLAYER_ULTIMATE_AVAILABLE,
+      choicesForSide: (choice) => {
+        const choices = localPlayerChoices(props.playerCount, props.boardShape);
+        return choices.includes(choice) ? choices : [...choices, choice];
+      },
       families: RESEARCH_FAMILIES,
       versions: TRANSFER_SEEDS.map(String),
       sides: globalThis.Vue.computed(() => {
@@ -39,6 +44,8 @@ export default {
         human: props.texts.localHuman, minimax: "Minimax", greedy: props.texts.localGenericAI,
         "three-player": props.texts.localThreeAI,
         "hex-player": props.texts.localHexAI,
+        "ai-easy": props.texts.localEasyAI, "ai-medium": props.texts.localMediumAI,
+        "ai-hard": props.texts.localHardAI, "ai-ultimate": props.texts.localUltimateAI,
         "padded-cnn": "Padded-CNN + PUCT", "grid-gnn": "Grid-GNN + PUCT", "topology-gnn": "Topology-GNN + PUCT",
       }[choice] ?? choice.toUpperCase()),
       difficultyLabel: (depth) => ({ 2: props.texts.aiDifficultyEasy, 3: props.texts.aiDifficultyMedium, 4: props.texts.aiDifficultyHard }[depth]),
@@ -57,7 +64,7 @@ export default {
           <p v-else-if="side.midpoint > 0" class="help-copy local-seat-label">{{ texts.triangleMidpoint(side.midpoint) }}</p>
           <label class="field-label" :for="'local-player-' + side.color">{{ texts.localController }}</label>
           <select :id="'local-player-' + side.color" class="input-field local-player-select" :value="side.choice" :disabled="locked" @change="$emit('update-player', { color: side.color, patch: { choice: $event.target.value } })">
-            <option v-for="choice in choices" :key="choice" :value="choice">{{ choiceLabel(choice) }}</option>
+            <option v-for="choice in choicesForSide(side.choice)" :key="choice" :value="choice" :disabled="!choiceAvailable(choice)">{{ choiceLabel(choice) }}{{ choiceAvailable(choice) ? '' : ' · ' + texts.localAIUnavailable }}</option>
           </select>
           <p class="help-copy local-player-description">{{ side.choice === 'human' ? texts.localHumanDescription : texts.aiModelDescriptions[side.choice] }}</p>
           <div v-if="side.choice === 'minimax'" class="local-player-difficulty">
@@ -79,7 +86,7 @@ export default {
           </template>
         </section>
       </div>
-      <p v-if="genericAI" class="help-copy">{{ texts.localGenericNote }}</p>
+      <p v-if="genericAI" class="help-copy">{{ playerCount >= 3 ? texts.localMultiplayerGenericNote : texts.localGenericNote }}</p>
       <p v-else-if="playerCount === 3" class="help-copy">{{ texts.localThreeHuman }}</p>
       <p v-else-if="playerCount >= 4" class="help-copy">{{ texts.localHexHuman }}</p>
       <div class="local-match-toolbar">

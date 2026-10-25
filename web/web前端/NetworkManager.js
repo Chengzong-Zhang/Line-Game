@@ -14,6 +14,8 @@ const ServerEvent = Object.freeze({
   PLAYER_RESIGNED: "PLAYER_RESIGNED",
   RESET_STATUS: "RESET_STATUS",
   MATCH_RESET: "MATCH_RESET",
+  UNDO_STATUS: "UNDO_STATUS",
+  ROOM_UNDO: "ROOM_UNDO",
   PLAYER_LEFT: "PLAYER_LEFT",
   CHAT_EMOJI: "chat_emoji",
   PONG: "PONG",
@@ -282,6 +284,14 @@ export class NetworkManager {
         reason: normalizedReason,
       },
       [ServerEvent.RESET_STATUS, ServerEvent.MATCH_RESET],
+    );
+  }
+
+  async sendUndo(accept = true) {
+    await this._ensureOpen();
+    return this._sendRequest(
+      { type: "player_undo", accept: Boolean(accept) },
+      [ServerEvent.UNDO_STATUS, ServerEvent.ROOM_UNDO],
     );
   }
 

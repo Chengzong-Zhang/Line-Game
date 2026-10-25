@@ -52,7 +52,8 @@ for (const count of [4, 5, 6]) {
     const setup = LocalPlayerSetup.setup({ texts, players, playerCount: count });
     assert.deepEqual(setup.sides.value.map(({ color }) => color), active);
     assert.deepEqual(setup.sides.value.map(({ vertex }) => vertex), count === 4 ? [1, 2, 4, 5] : Array.from({ length: count }, (_, index) => index + 1));
-    assert.deepEqual(setup.choices.value, ["human", "hex-player"]);
+    assert.deepEqual(setup.choices.value, ["human", "ai-easy", "ai-medium", "ai-hard", "ai-ultimate"]);
+    assert.ok(setup.choicesForSide("hex-player").includes("hex-player"), "loaded legacy profiles remain visible without becoming new defaults");
     assert.equal(typeof setup.choiceLabel("hex-player"), "string");
     assert.equal(typeof texts.aiModelDescriptions["hex-player"], "string");
     assert.ok(texts.roomBotOption(count, count - 1).includes("1"));

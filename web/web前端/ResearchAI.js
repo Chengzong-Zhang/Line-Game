@@ -23,12 +23,17 @@ function webInferenceBoardSizeRange(spec) {
 }
 
 export function supportsResearchInference(spec, engine) {
+  // A v2 policy may be tried on v3 positions; this is runtime compatibility,
+  // not evidence of strength or calibration under the new terminal score.
   const [minimumSize, maximumSize] = webInferenceBoardSizeRange(spec);
   return engine?.playerCount === 2
     && Number.isInteger(engine?.gridSize)
     && engine.gridSize >= minimumSize
     && engine.gridSize <= maximumSize
-    && (!spec?.browser_inference?.rules_versions || spec.browser_inference.rules_versions.includes(engine.rulesVersion));
+    && (!spec?.browser_inference?.rules_versions
+      || spec.browser_inference.rules_versions.includes(engine.rulesVersion)
+      || (engine.rulesVersion === "territory-v3"
+        && spec.browser_inference.rules_versions.includes("territory-v2")));
 }
 
 export function describeResearchInferenceRange(spec) {

@@ -31,6 +31,10 @@ async function moduleUrlWithEngine(name, startingPointsUrl = null) {
     /^import\s+([^;]+)\s+from\s+"\.\/StartingPoints\.js(?:\?v=[^"]+)?";/m,
     `import $1 from "${startingPointsUrl}";`,
   );
+  if (name === "OnlineAppState.js") rewritten = rewritten.replace(
+    /^import\s+([^;]+)\s+from\s+"\.\/LocalUndo\.js(?:\?v=[^"]+)?";/m,
+    `import $1 from "${await moduleUrlWithEngine("LocalUndo.js")}";`,
+  );
   assert.notEqual(rewritten, source, `${name}: GameEngine import was not rewritten`);
   return asDataUrl(rewritten);
 }
@@ -67,7 +71,7 @@ const controllerSource = await readFrontendSource("GameController.js");
 const controllerUrl = asDataUrl(
   controllerSource
     .replace(
-      /^import (GameEngine, \{[^}]+\}) from "\.\/GameEngine\.js\?v=[^"]+";/m,
+      /^import (GameEngine, \{[^}]+\}) from "\.\/GameEngine\.js(?:\?v=[^"]+)?";/m,
       `import $1 from "${engineUrl}";`,
     )
     .replace(
@@ -83,8 +87,12 @@ const controllerUrl = asDataUrl(
       `import { serializeEngineState } from "${aiStateProtocolUrl}";`,
     )
     .replace(
-      /^import \{\r?\n  OneShotTerritoryWorker,\r?\n  applyTerritoryWorkerResult,\r?\n\} from "\.\/TerritoryWorkerSession\.js\?v=[^"]+";/m,
+      /^import\s+\{\s*(?:OneShotTerritoryWorker,\s*)?applyTerritoryWorkerResult,?\s*\}\s+from "\.\/TerritoryWorkerSession\.js\?v=[^"]+";/m,
       `import { OneShotTerritoryWorker, applyTerritoryWorkerResult } from "${territoryWorkerSessionStubUrl}";`,
+    )
+    .replace(
+      /^import TerritoryWorkerPool from "\.\/TerritoryWorkerPool\.js\?v=[^"]+";/m,
+      `import TerritoryWorkerPool from "${new URL("TerritoryWorkerPool.js", frontendRoot).href}";`,
     ),
 );
 const { GameController } = await import(controllerUrl);
@@ -475,6 +483,9 @@ const workerHexPlayerAiUrl = asDataUrl(`
   export async function loadHexPlayerRuntime() { throw new Error("not used by this Worker probe"); }
   export class HexPlayerAI {}
 `);
+const workerMultiplayerAiUrl = asDataUrl(`
+  export async function loadMultiplayerRuntime() { throw new Error("not used by this Worker probe"); }
+`);
 function rewriteWorkerSupportImports(source) {
   return source
     .replace(
@@ -488,16 +499,20 @@ function rewriteWorkerSupportImports(source) {
     .replace(
       /^import (\{[^}]+\}) from "\.\/HexPlayer(?:AI|Runtime)\.js\?v=[^"]+";/m,
       `import $1 from "${workerHexPlayerAiUrl}";`,
+    )
+    .replace(
+      /^import (\{[^}]+\}) from "\.\/MultiplayerRuntime\.js\?v=[^"]+";/m,
+      `import $1 from "${workerMultiplayerAiUrl}";`,
     );
 }
 const workerUrl = asDataUrl(
   rewriteWorkerSupportImports(workerSource)
     .replace(
-      /^import \{ GameEngine \} from "\.\/GameEngine\.js\?v=[^"]+";/m,
+      /^import \{ GameEngine \} from "\.\/GameEngine\.js(?:\?v=[^"]+)?";/m,
       `import { GameEngine } from "${engineUrl}";`,
     )
     .replace(
-      /^import \{ GreedyAI, MCTSAI, MinimaxAI, restoreState \} from "\.\/AIEngine\.js\?v=[^"]+";/m,
+      /^import \{ GreedyAI, MCTSAI, MinimaxAI, restoreState \} from "\.\/AIEngine\.js(?:\?v=[^"]+)?";/m,
       `import { GreedyAI, MCTSAI, MinimaxAI, restoreState } from "${aiEngineUrl}";`,
     )
     .replace(
@@ -549,11 +564,11 @@ const workerStateProbeAiUrl = asDataUrl(`
 const workerStateProbeUrl = asDataUrl(
   rewriteWorkerSupportImports(workerSource)
     .replace(
-      /^import \{ GameEngine \} from "\.\/GameEngine\.js\?v=[^"]+";/m,
+      /^import \{ GameEngine \} from "\.\/GameEngine\.js(?:\?v=[^"]+)?";/m,
       `import { GameEngine } from "${engineUrl}";`,
     )
     .replace(
-      /^import \{ GreedyAI, MCTSAI, MinimaxAI, restoreState \} from "\.\/AIEngine\.js\?v=[^"]+";/m,
+      /^import \{ GreedyAI, MCTSAI, MinimaxAI, restoreState \} from "\.\/AIEngine\.js(?:\?v=[^"]+)?";/m,
       `import { GreedyAI, MCTSAI, MinimaxAI, restoreState } from "${workerStateProbeAiUrl}";`,
     )
     .replace(
@@ -609,8 +624,8 @@ assert.equal(workerMessages.at(-1).requestId, "worker-invalid-rule");
 assert.equal(workerMessages.at(-1).currentPlayer, invalidWorkerState.currentPlayer);
 globalThis.self = previousSelf;
 
-assert.equal(DEFAULT_RULES_VERSION, TerritoryRulesVersion.V2);
-assert.equal(normalizeGameSettings({}).rulesVersion, TerritoryRulesVersion.V2);
+assert.equal(DEFAULT_RULES_VERSION, TerritoryRulesVersion.V3);
+assert.equal(normalizeGameSettings({}).rulesVersion, TerritoryRulesVersion.V3);
 assert.equal(
   normalizeGameSettings({ rulesVersion: TerritoryRulesVersion.V1 }).rulesVersion,
   TerritoryRulesVersion.V1,
@@ -624,7 +639,7 @@ const previousLocalStorage = globalThis.localStorage;
 globalThis.localStorage = {
   getItem: () => JSON.stringify({ roomId: "1234", settings: { gridSize: 7 } }),
 };
-assert.equal(loadStoredSession().settings.rulesVersion, TerritoryRulesVersion.V2);
+assert.equal(loadStoredSession().settings.rulesVersion, TerritoryRulesVersion.V3);
 globalThis.localStorage = previousLocalStorage;
 
 const fingerprint = Renderer.prototype._getBoardFingerprint;

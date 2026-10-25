@@ -13,6 +13,7 @@ export default {
     language: { type: String, default: "zh" },
     texts: { type: Object, required: true },
     locked: { type: Boolean, default: false },
+    online: { type: Boolean, default: false },
   },
   emits: ["update", "start"],
   setup(props, { emit }) {
@@ -146,9 +147,9 @@ export default {
           <button type="button" class="action-button action-button-secondary" :disabled="locked" @click="applyCoordinates">{{ copy.apply }}</button>
         </div>
         <p v-if="error" class="starting-point-error" role="alert">{{ error }}</p>
-        <p class="help-copy" role="status">{{ mode === 'random' ? copy.randomReady : copy.ready }}</p>
+        <p class="help-copy" role="status">{{ online ? (language === 'zh' ? '房主修改后将同步给房间内所有玩家；开局和重连使用这组起点。' : 'The host shares these starts with everyone in the room. Matches and reconnections use the same points.') : (mode === 'random' ? copy.randomReady : copy.ready) }}</p>
       </template>
-      <button type="button" class="action-button action-button-primary starting-point-start" :disabled="locked" @click="$emit('start')">{{ texts.localStart }}</button>
+      <button v-if="!online" type="button" class="action-button action-button-primary starting-point-start" :disabled="locked" @click="$emit('start')">{{ texts.localStart }}</button>
     </section>
   `,
 };

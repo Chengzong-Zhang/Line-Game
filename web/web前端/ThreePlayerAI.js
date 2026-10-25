@@ -114,7 +114,7 @@ export class ThreePlayerAI {
   constructor(model) { this.model = model; }
 
   getTopMoves(engine, player, topN = 5) {
-    if (engine.playerCount !== 3 || engine.rulesVersion !== "territory-v2"
+    if (engine.playerCount !== 3 || !["territory-v2", "territory-v3"].includes(engine.rulesVersion)
         || engine.gridSize < 5 || engine.gridSize > 15) {
       throw new Error("三人 AI 需要 5–15 边长的 territory-v2 三人对局。");
     }

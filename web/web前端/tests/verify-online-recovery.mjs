@@ -68,8 +68,12 @@ const rewrittenControllerSource = controllerSource
     `import { serializeEngineState } from "${aiStateProtocolStubUrl}";`,
   )
   .replace(
-    /^import \{\r?\n  OneShotTerritoryWorker,\r?\n  applyTerritoryWorkerResult,\r?\n\} from "\.\/TerritoryWorkerSession\.js\?v=[^"]+";/m,
+    /^import\s+\{\s*(?:OneShotTerritoryWorker,\s*)?applyTerritoryWorkerResult,?\s*\}\s+from "\.\/TerritoryWorkerSession\.js\?v=[^"]+";/m,
     `import { OneShotTerritoryWorker, applyTerritoryWorkerResult } from "${territoryWorkerSessionStubUrl}";`,
+  )
+  .replace(
+    /^import TerritoryWorkerPool from "\.\/TerritoryWorkerPool\.js\?v=[^"]+";/m,
+    `import TerritoryWorkerPool from "${new URL("TerritoryWorkerPool.js", frontendRoot).href}";`,
   );
 assert.notEqual(rewrittenControllerSource, controllerSource, "controller imports must be rewritten");
 const { GameController } = await import(asDataUrl(rewrittenControllerSource));
@@ -125,7 +129,7 @@ function createControllerProbe(engineOptions) {
 }
 
 function snapshotWithoutRenderFields(snapshot) {
-  const { renderEpoch, lastAction, inspectionOverlay, ...rest } = snapshot;
+  const { renderEpoch, lastAction, inspectionOverlay, renderTerritories, ...rest } = snapshot;
   return rest;
 }
 
@@ -344,6 +348,7 @@ assert.equal(successProbe.controller._engineEpoch, 5);
 assert.deepEqual(successProbe.controller.options.engine, restoredOptions);
 assert.deepEqual(successProbe.controller.lastAction, referenceLastAction);
 assert.deepEqual(successResult.state.snapshot, referenceSnapshot);
+assert.equal(successProbe.metrics.lastRenderedSnapshot.renderTerritories, null, "settled recovery cannot carry a partial territory preview");
 assert.deepEqual(
   snapshotWithoutRenderFields(successProbe.metrics.lastRenderedSnapshot),
   referenceSnapshot,
