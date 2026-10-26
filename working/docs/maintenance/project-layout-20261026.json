@@ -1,0 +1,151 @@
+{
+  "date": "2026-10-26",
+  "branch": "codex/project-layout-20261026",
+  "physicalMoves": {
+    "docs": "working/docs",
+    "tasks": "working/task",
+    "output": "working/output",
+    "tmp": "working/tmp",
+    "softcopyright": "working/softcopyright"
+  },
+  "preservedPhysicalLocations": [
+    "research",
+    "local_artifacts",
+    "line-game-ai-search-publish-20260910"
+  ],
+  "preservedReason": "Frozen source root calculations and embedded Git worktree registrations depend on original paths. Navigation junctions expose them within the new categories.",
+  "movedContentVerification": {
+    "files": 1577,
+    "unchangedSha256": 1576,
+    "intentionalNavigationEdit": "working/docs/README.md"
+  },
+  "cleanup": {
+    "disposition": "Windows Recycle Bin",
+    "files": 80,
+    "bytes": 11073198,
+    "paths": [
+      {
+        "path": ".pytest_cache",
+        "files": 5,
+        "bytes": 7501,
+        "disposition": "recycle-bin"
+      },
+      {
+        "path": "working/docs/verification/current-sync-20261023/frontend/__pycache__",
+        "files": 1,
+        "bytes": 18384,
+        "disposition": "recycle-bin"
+      },
+      {
+        "path": "working/docs/verification/multiplayer-reconnection-release-20261022-r2/__pycache__",
+        "files": 2,
+        "bytes": 23113,
+        "disposition": "recycle-bin"
+      },
+      {
+        "path": "working/docs/verification/web-board-shapes-release-20261021/__pycache__",
+        "files": 1,
+        "bytes": 12245,
+        "disposition": "recycle-bin"
+      },
+      {
+        "path": "web/tests/__pycache__",
+        "files": 16,
+        "bytes": 295953,
+        "disposition": "recycle-bin"
+      },
+      {
+        "path": "web/tools/__pycache__",
+        "files": 7,
+        "bytes": 125375,
+        "disposition": "recycle-bin"
+      },
+      {
+        "path": "web/web后端/__pycache__",
+        "files": 7,
+        "bytes": 270846,
+        "disposition": "recycle-bin"
+      },
+      {
+        "path": "core algorithm/__pycache__",
+        "files": 2,
+        "bytes": 85627,
+        "disposition": "recycle-bin"
+      },
+      {
+        "path": "working/tmp/pdfs/lifeline_landing_20261022/renders",
+        "files": 35,
+        "bytes": 8883459,
+        "disposition": "recycle-bin"
+      },
+      {
+        "path": "working/tmp/pdfs/lifeline_landing_20261022/contact-1.png",
+        "files": 1,
+        "bytes": 428109,
+        "disposition": "recycle-bin"
+      },
+      {
+        "path": "working/tmp/pdfs/lifeline_landing_20261022/contact-2.png",
+        "files": 1,
+        "bytes": 430586,
+        "disposition": "recycle-bin"
+      },
+      {
+        "path": "working/tmp/pdfs/lifeline_landing_20261022/contact-3.png",
+        "files": 1,
+        "bytes": 423125,
+        "disposition": "recycle-bin"
+      },
+      {
+        "path": "working/tmp/pdfs/lifeline_landing_20261022/extracted.txt",
+        "files": 1,
+        "bytes": 68875,
+        "disposition": "recycle-bin"
+      },
+      {
+        "path": "web/u524d",
+        "files": 0,
+        "bytes": 0,
+        "disposition": "recycle-bin"
+      },
+      {
+        "path": "mobile/tools",
+        "files": 0,
+        "bytes": 0,
+        "disposition": "recycle-bin"
+      }
+    ]
+  },
+  "verification": [
+    {
+      "command": "powershell -ExecutionPolicy Bypass -File working/tools/setup-layout.ps1 -Check",
+      "result": "PASS, 15 links"
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-territory-v3.mjs",
+      "result": "PASS"
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-replay-codec.mjs",
+      "result": "PASS"
+    },
+    {
+      "command": "C:/Users/zcz/anaconda3/python.exe -B -m pytest web/tests/test_online_start_undo.py -q",
+      "result": "7 passed; existing FastAPI deprecation warnings"
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-defensive-training-v1.mjs",
+      "result": "UNAVAILABLE: script absent in this checkout before relocation; no training/source changes made"
+    },
+    {
+      "command": "Run setup-layout.ps1 then -Check in a fresh isolated layout fixture with unavailable optional platform worktrees",
+      "result": "PASS; mandatory links created, optional worktrees reported unavailable, no external project edited"
+    }
+  ],
+  "limitations": [
+    "Platform project links use existing independent worktrees; no source merge or platform build/release.",
+    "Historical Markdown was preserved; use old docs compatibility entry for historical relative links.",
+    "Two existing hex-ai-search-v4 receipts have CRLF working bytes versus LF index bytes, exposed by relocation; bytes were preserved and these differences remain unstaged."
+  ],
+  "externalActions": []
+}

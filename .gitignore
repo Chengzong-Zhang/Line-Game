@@ -101,3 +101,20 @@ Thumbs.db
 *.fls
 *.out
 *.synctex.gz
+
+# Organized workspace: local directory links and generated material.
+/docs/
+/tasks/
+/output/
+/tmp/
+/softcopyright/
+/working/local_artifacts/
+/working/output/
+/working/tmp/
+/working/softcopyright/
+/working/archives/ai-search-publish/
+/core algorithm/research/
+/wechat/project/
+/mobile/*/project/
+/mobile/local_artifacts/
+/platform/*/project/

@@ -1,6 +1,6 @@
 # 文档导航
 
-运行项目先看[主 README](../README.md)和 [Web 说明](../web/README.md)。当前网页中的工程介绍是[妙处 · Code](../web/web前端/guide/interesting/why-code.zh.md)。
+运行项目先看[主 README](../../README.md)和 [Web 说明](../../web/README.md)。当前网页中的工程介绍是[妙处 · Code](../../web/web前端/guide/interesting/why-code.zh.md)。
 
 ## 产品设计与契约
 
@@ -30,4 +30,4 @@
 - [archive/](archive/)：早期课程文档、提示词与工程说明。
 - [assets/](assets/)：文档示例图片。
 
-研究代码与冻结实验材料从 [research/](../research/README.md) 进入。
+研究代码与冻结实验材料从 [research/](../../research/README.md) 进入。

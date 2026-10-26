@@ -55,3 +55,11 @@ These rules apply to all future work in this repository.
   configuration corruption and bound repeated failures without progress.
 - Keep training, evaluation, recovery checks and final verification status
   distinct. A restarted process is not a completed or scientifically verified run.
+
+## Organized local workspace
+
+- Canonical documentation and tasks now live in `working/docs/` and `working/task/`.
+- Run `working/tools/setup-layout.ps1` to restore local compatibility links after a clone; use `-Check` to verify them.
+- Platform `project/` directories are links to independent worktrees, not merged source copies. Inspect the owning worktree before editing.
+- Frozen research and nested Git worktrees keep their original physical paths. Use `core algorithm/research/` and `working/local_artifacts/` as navigation entries; do not recursively delete through them.
+- Put new scratch outputs under `working/local_artifacts/` or `working/tmp/`. Pytest cache is configured at `working/.pytest_cache/`.

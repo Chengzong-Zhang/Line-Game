@@ -30,16 +30,16 @@ web/web前端/assets/research-ai/transfer-v1/manifest.json -text
 web/web前端/assets/research-ai/model-free-manifest.json -text
 
 # Bounded native-commit diagnostic: preserve the frozen PowerShell receipts.
-docs/verification/multiplayer-20261022/native-commit-probe-v3-v1-r1-outer.json -text
-docs/verification/multiplayer-20261022/native-commit-probe-v3-v1-r1-run-outer.json -text
-docs/verification/multiplayer-20261022/hard-dual-rules-node-r4.json -text
+working/docs/verification/multiplayer-20261022/native-commit-probe-v3-v1-r1-outer.json -text
+working/docs/verification/multiplayer-20261022/native-commit-probe-v3-v1-r1-run-outer.json -text
+working/docs/verification/multiplayer-20261022/hard-dual-rules-node-r4.json -text
 
 # V3 calibration preflight: preserve the frozen PowerShell receipt bytes.
-docs/verification/multiplayer-20261022/v3-real-core-short-recovery-v1-r1-outer.json -text
-docs/verification/multiplayer-20261022/v3-real-core-short-recovery-v1-r1-prepare.json -text
+working/docs/verification/multiplayer-20261022/v3-real-core-short-recovery-v1-r1-outer.json -text
+working/docs/verification/multiplayer-20261022/v3-real-core-short-recovery-v1-r1-prepare.json -text
 
 # V3 shared-build gate: retain the original transcribed tool receipt bytes.
-docs/verification/multiplayer-20261022/v3-cost-job-deadline-v3-r1-execution-observation.json -text
+working/docs/verification/multiplayer-20261022/v3-cost-job-deadline-v3-r1-execution-observation.json -text
 
 # Hard terminal-win regression and emitted bundle bind exact source bytes.
 web/web前端/AIWorker.js -text whitespace=cr-at-eol
@@ -63,14 +63,14 @@ web/web前端/MultiplayerHardAIWorker.bundle.manifest.json -text
 web/web前端/tests/fixtures/MultiplayerHardRollout.before-immediate-win-v1.txt -text
 
 # Preserve the short hash diagnostic's original PowerShell receipt bytes.
-docs/verification/multiplayer-20261022/multiplayer-hash-v3-v1-r1-outer.json -text
-docs/verification/multiplayer-20261022/opponent-edge-json-v1-r1-outer.json -text
+working/docs/verification/multiplayer-20261022/multiplayer-hash-v3-v1-r1-outer.json -text
+working/docs/verification/multiplayer-20261022/opponent-edge-json-v1-r1-outer.json -text
 
 # Preserve the preparation readback's original PowerShell JSON bytes.
-docs/verification/multiplayer-20261022/hard-early-comparison-v1-product-readback.json -text
+working/docs/verification/multiplayer-20261022/hard-early-comparison-v1-product-readback.json -text
 
 # Preserve the greedy custom oracle review's original receipt bytes.
-docs/verification/multiplayer-20261022/hard-early-comparison-v1-greedy-custom-static-review.json -text
+working/docs/verification/multiplayer-20261022/hard-early-comparison-v1-greedy-custom-static-review.json -text
 
 # Preserve the exact independently reviewed finite-suite manifest bytes.
-docs/verification/multiplayer-20261022/hard-early-comparison-v1-suite-manifest.json -text
+working/docs/verification/multiplayer-20261022/hard-early-comparison-v1-suite-manifest.json -text

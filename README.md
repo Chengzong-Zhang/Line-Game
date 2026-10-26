@@ -2,11 +2,11 @@
 
 一款在三角网格上进行的圈地策略游戏：落子会自动连线，切断一条关键连接，就可能让整片失去基点连接的结构消失。胜负按最终领土结算。
 
-**[在线试玩](https://lifelinegame.cn/) · [游戏规则](web/web前端/guide/rule/essential%20rule.md) · [代码与工程设计](web/web前端/guide/interesting/why-code.zh.md) · [文档导航](docs/README.md)**
+**[在线试玩](https://lifelinegame.cn/) · [游戏规则](web/web前端/guide/rule/essential%20rule.md) · [代码与工程设计](web/web前端/guide/interesting/why-code.zh.md) · [文档导航](working/docs/README.md)**
 
 ## 现在可以玩什么
 
-- 本地 2–6 人对局与账号房间联机：2/3 人使用三角棋盘，4/5/6 人使用正六边形棋盘；Web 边长支持 5–15 个格点。六边形功能的本地验证范围见[说明](docs/product/LIFELINE_HEX_BOARD_20261020.md)。
+- 本地 2–6 人对局与账号房间联机：2/3 人使用三角棋盘，4/5/6 人使用正六边形棋盘；Web 边长支持 5–15 个格点。六边形功能的本地验证范围见[说明](working/docs/product/LIFELINE_HEX_BOARD_20261020.md)。
 - 双人局分别为蓝方、红方选择棋手和先手，支持人人、人机及 AI 对战。
 - 三人局支持配置 1 或 2 个 AI 席位；4–6 人六边形局支持真人轮流对战。
 - 9 种 AI 策略：Minimax、Padded-CNN + PUCT、Grid-GNN + PUCT、Topology-GNN + PUCT、DQN、PPO、SAC、GAIL、GAN。
@@ -16,7 +16,7 @@
 - 可自愿贡献匿名的完整本地棋谱，供筛选与训练。
 - 中英文界面、Canvas 棋盘与响应式布局。
 
-神经模型的训练范围和版本状态见[模型兼容说明](docs/product/LIFELINE_AI_COMPATIBILITY.md)与资产清单。迁移模型属于 `PILOT_ONLY` / `COMPATIBILITY_TRIAL`；搜索估值不能当成真实胜率，种子顺序也不表示棋力排名。
+神经模型的训练范围和版本状态见[模型兼容说明](working/docs/product/LIFELINE_AI_COMPATIBILITY.md)与资产清单。迁移模型属于 `PILOT_ONLY` / `COMPATIBILITY_TRIAL`；搜索估值不能当成真实胜率，种子顺序也不表示棋力排名。
 
 ## 本地启动 Web
 
@@ -49,27 +49,37 @@ powershell -ExecutionPolicy Bypass -File "web/start/start_online_server.ps1"
 
 ```text
 Line-Game/
-├── web/                    浏览器玩法、联机服务、发布工具与回归测试
-│   ├── web前端/            Vue / Canvas / 规则引擎 / Worker / 棋谱
-│   ├── web后端/            FastAPI / 账号 / 房间 / 匿名棋谱收件
-│   ├── start/              本地启动脚本
-│   ├── tools/              模型、棋谱与原子发布工具
-│   └── tests/              后端回归测试
-├── core algorithm/         Python/Pygame 桌面版本与 Minimax 示例
-├── research/               研究源码、冻结协议、聚合结果与论文
-├── docs/                   统一文档入口
-│   ├── product/            玩法、棋谱、教学、发布门槛与 AI 契约
-│   ├── platforms/          各平台的迁移计划
-│   ├── web/                Web 架构说明
-│   ├── releases/           网页更新及上线记录
-│   ├── verification/       紧凑验证证据
-│   ├── maintenance/        仓库整理记录
-│   ├── archive/            早期课程资料、提示词与工程说明
-│   └── assets/             文档示例图片
-└── AGENTS.md               版本管理与实验可靠运行约定
+├── web/                    网页前端、后端、启动与回归测试
+├── wechat/                 微信小游戏入口
+│   └── project/            连接到现有微信独立工作副本
+├── mobile/
+│   ├── ios/                iOS 工程入口
+│   ├── android/            Android 工程入口
+│   └── harmonyos/          HarmonyOS 工程入口
+├── platform/
+│   ├── steam/              Steam / Electron 工程入口
+│   ├── taptap/             TapTap 渠道工程入口
+│   └── itch/               itch.io 发布工程入口
+├── core algorithm/         Python/Pygame 与算法
+│   └── research/           冻结研究资料入口，保留实体路径
+├── working/
+│   ├── docs/               规范、发布记录与紧凑验证证据
+│   ├── task/               计划与待办
+│   ├── local_artifacts/    本机产物及 Git 工作副本入口
+│   ├── .pytest_cache/      自动生成、可清理的测试缓存
+│   ├── output/             最终 PDF 等保留成品
+│   ├── tmp/                临时制作脚本和 QA 资料
+│   ├── softcopyright/      软著准备材料
+│   └── tools/              目录兼容入口设置工具
+├── README.md               项目入口
+└── AGENTS.md               开发与研究约定
 ```
 
 生成的压缩包、录屏、数据库、缓存、原始轨迹与检查点保留在本机；自动化回归测试保留在源码中。
+
+平台目录中的 `project/` 连接到本机已有独立工作副本，编辑会作用于对应分支；本次目录整理不代表代码合并或平台发布。冻结研究目录及包含 Git 工作副本的本地产物保留实体位置，通过分类入口访问。旧路径兼容入口在资源管理器中隐藏，详细规则见 [working/README.md](working/README.md)。
+
+新克隆在运行使用旧路径的开发脚本前，先执行 `powershell -ExecutionPolicy Bypass -File working/tools/setup-layout.ps1`；已有本机入口可加 `-Check` 验证。
 
 ## 规则与工程设计
 
@@ -79,7 +89,7 @@ Superko 的历史集合会影响合法动作，因此保存、恢复、搜索与
 
 前端负责棋盘规则与渲染，后端负责账号、房间同步和棋谱收件。Python/Pygame 是 legacy v1 lineage；研究环境按各自冻结协议运行，三者不自动视为逐状态等价。
 
-详细解释见[妙处 · Code](web/web前端/guide/interesting/why-code.zh.md)、[Web 架构](docs/web/architecture.md)和[研究入口](research/README.md)。
+详细解释见[妙处 · Code](web/web前端/guide/interesting/why-code.zh.md)、[Web 架构](working/docs/web/architecture.md)和[研究入口](research/README.md)。
 
 ## Python/Pygame 示例
 
