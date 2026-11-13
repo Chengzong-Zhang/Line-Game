@@ -248,7 +248,7 @@ export async function prepareCandidate({
     reproducibility: 'Fresh isolated rebuild matches every existing dist file, including 17 verified model assets, byte for byte; test evidence is bound separately',
     runtime: { node: process.version, platform: process.platform, arch: process.arch },
     ...(admission.status === 'PASS_TERMINAL_RELEASE_ADMISSION_V4' ? { terminalAdmission: admission } : {}),
-    uploadDescription: '生命线策略棋：统一棋盘重置与认输，图形多边界及起点编辑，颜色拖动顺序，行内数字设置与3D优化。',
+    uploadDescription: '生命线策略棋：修复AI请求失效与恢复，优化棋谱导入和复盘进度取消，完善拓扑棋盘、领土说明及存档校验。',
     acceptance: { nativeCandidateImport: 'NOT_RUN', physicalDevice: 'NOT_RUN',
       accountPermissions: 'NOT_VERIFIED', serviceConnectivity: 'NOT_VERIFIED',
       actualWechatLogin: 'NOT_RUN', crossPlatformDeviceMatch: 'NOT_RUN',

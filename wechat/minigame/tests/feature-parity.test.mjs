@@ -174,7 +174,7 @@ test('navigation and backgrounding cancel pending clipboard import before any li
 test('backgrounding the first STATE leaves a visible recovery instead of a permanent empty board', async () => {
   const h = uiHarness({ workerDelay: 100 }), { app, p, tap, render } = h;
   try {
-    await until(() => app.session.busy);
+    await until(() => app.session.scheduler.active?.kind === 'STATE');
     p.callbacks.hide(); p.callbacks.show();
     await render();
     assert.equal(app.session.snapshot, null);

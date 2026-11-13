@@ -1,5 +1,5 @@
 import { ComputeScheduler } from './scheduler.js';
-import { SaveStore } from './storage.js';
+import { SaveStore, trustComputedSave } from './storage.js';
 import { GameSession } from './session.js';
 import { TUTORIAL_LEVELS, TopologyRulesVersion, createLocalGameSession, resolveInitialPositions, resolveInitialRoots, randomInitialPositions, randomInitialRoots, requiresExplicitStartingPoints } from './core.js';
 import { TEXT, errorText } from './i18n.js';
@@ -11,7 +11,7 @@ import { readPreferences, savePreferences } from './preferences.js';
 import { BASIC_CONTROLLERS, playerIds, controllerChoices, normalControllerChoices, experimentControllerChoices, defaultAIProfile, presetControllers, controllersMode } from './controllers.js';
 import { drawSetup, drawPlayers, drawPlayOptions, drawLessons, drawLibrary, libraryPageSize, drawModels, drawAnalysis } from './screens.js';
 import { normalizePlayOptions } from './play-options.js';
-import { withNewGameProtectionRule, withoutInactiveProtectionRule } from './state.js';
+import { withNewGameProtectionRule, withoutInactiveProtectionRule, topologySessionFromComputedState } from './state.js';
 import { MODEL_CATALOG, MULTIPLAYER_AI_CATALOG, controllerLabel } from './model-catalog.js';
 import { ModelAssets } from './model-assets.js';
 import { readDisplay, saveDisplay, PLAYER_COLORS, PLAYER_LABEL_KEYS } from './display.js';
@@ -170,7 +170,7 @@ export function createApp(platform, config = {}) {
   const guideImages = createGuideImages(platform.createImage, redraw);
   const scheduler = new ComputeScheduler(platform.createWorker, { timeoutMs: config.workerTimeoutMs || 15000 });
   const library = new ReplayLibrary(platform.storage);
-  let libraryEntries = [], libraryPage = 0, fileBusy = false, fileGeneration = 0, archiveNotice = '';
+  let libraryEntries = [], libraryPage = 0, fileBusy = false, fileGeneration = 0, fileProgress = null, archiveNotice = '';
   const completedLevels = new Set();
   try {
     const saved = JSON.parse(platform.storage.get('lifeline-wx-lessons-v1') || '[]');
@@ -950,7 +950,12 @@ export function createApp(platform, config = {}) {
         page: value => { resultPage = value; redraw(); },
         back: () => { scene = 'game'; redraw(); },
         replay: () => { scene = 'game'; selected = null; void session.replay(0); redraw(); },
-        save: async () => { if (!isOnline() && !session.hidden) { archiveCurrent(); await platform.message(label('replaySaved')); } },
+        save: async () => {
+          if (isOnline() || session.hidden || session.busy) return;
+          const current = session, epoch = current.epoch, id = await archiveCurrent();
+          if (id && session === current && current.epoch === epoch && !current.hidden && scene === 'result')
+            await platform.message(label('replaySaved'));
+        },
       }); return;
     }
     if (scene === 'replay-hub') {
@@ -1020,11 +1025,16 @@ export function createApp(platform, config = {}) {
     if (scene === 'library') {
       const pages = Math.max(1, Math.ceil(libraryEntries.length / libraryPageSize(metrics, top)));
       libraryPage = Math.max(0, Math.min(libraryPage, pages - 1));
-      drawLibrary(ui, { entries: libraryEntries, page: libraryPage, busy: fileBusy,
+      drawLibrary(ui, { entries: libraryEntries, page: libraryPage, busy: fileBusy, progress: fileProgress,
         hasGame: Boolean(localSession.snapshot && !localSession.tutorial) }, {
         open: savedGameMenu, page: direction => { libraryPage += direction; redraw(); },
-        import: importReplay, export: () => exportReplay(localSession.capture()),
-        save: async () => { archiveCurrent(); refreshLibrary(); await platform.message(label('replaySaved')); },
+        import: importReplay, export: () => exportReplay(localSession.capture({ checkpoint: true })),
+        cancel: () => { cancelFileTask(); redraw(); },
+        save: () => fileTask(async ({ check, isCurrent }) => {
+          const id = await archiveCurrent({ canCommit: isCurrent }); check();
+          if (!id) return;
+          refreshLibrary(); await platform.message(label('replaySaved'));
+        }),
       }); return;
     }
     const snapshot = session.snapshot;
@@ -1032,6 +1042,9 @@ export function createApp(platform, config = {}) {
       const error = isOnline() ? online.error || session.error : session.error;
       wrap(session.restorePending && error && error !== 'SAVE_READ_FAILED' ? label('saveRestoreFailure')
         : error ? errorText(error, t()) : label(session.paused ? 'loadPaused' : 'thinking'), 24, top + 60, w - 48);
+      if (session.processingProgress) wrap(`${label('replayProcessing')} · ${session.processingProgress.completed} / ${session.processingProgress.total}`, 24, top + 108, w - 48, 14, THEME.muted);
+      if (session.busy && !isOnline()) button('cancel-session-task', label('cancel'), 24, top + 164, w - 48,
+        () => { session.pause(); redraw(); }, { primary: true });
       if (!session.busy && !isOnline()) {
         const readFailure = !isOnline() && (error === 'SAVE_READ_FAILED' || session.restorePending);
         button('load-retry', label(readFailure ? 'retryLoad' : 'again'), 24, top + 164, w - 48,
@@ -1119,6 +1132,7 @@ export function createApp(platform, config = {}) {
       if (lesson.restriction && !session.tutorial.restrictionObserved) target = blocked = lesson.restriction.point;
     }
     if (session.replayIndex !== null) instruction = `${label('replay')} · ${session.replayIndex} / ${session.actions.length}`;
+    if (session.processingProgress) instruction = `${label('replayProcessing')} · ${session.processingProgress.completed} / ${session.processingProgress.total}`;
     if (isOnline() && session.replayIndex === null) instruction = `${online.room?.code || ''} · ${online.room?.status === 'waiting' ? label('roomWaiting') : online.room?.status === 'closed' ? label('roomClosed') : snapshot.gameOver ? label('result') : playerLabel(snapshot.currentPlayer)}`;
     if (isOnline() && online.room?.rankedAI && session.replayIndex === null)
       instruction = rankedForfeit ? (language === 'en' ? 'AI challenge forfeited' : 'AI 挑战已认输结算')
@@ -1641,7 +1655,12 @@ export function createApp(platform, config = {}) {
       if ((current.restorePending || current.snapshot && !current.snapshot.gameOver && current.actions.length)
         && !await platform.confirm(label('confirmNew'))) return;
       if (session !== current || current.epoch !== epoch || scene !== previousScene || generation !== cabinGeneration || current.hidden) return;
-      if (current === localSession && current.snapshot && current.actions.length && !current.tutorial) archiveCurrent({ bestEffort: true });
+      if (current === localSession && current.snapshot && current.actions.length && !current.tutorial) {
+        current.pause();
+        const archiveEpoch = current.epoch;
+        await archiveCurrent({ bestEffort: true });
+        if (session !== current || current.epoch !== archiveEpoch || scene !== previousScene || generation !== cabinGeneration || current.hidden) return;
+      }
       clearEmote(); invalidateContribution(); cabin = null; cabinGeneration++; selected = null; scene = 'game';
       const order = currentTurnOrder(null); startPlayer = order[0];
       let started;
@@ -1744,13 +1763,26 @@ export function createApp(platform, config = {}) {
     invalidateContribution();
     const current = session, fromRoom = isOnline(), target = fromRoom ? localSession : current, generation = cabinGeneration;
     const canCommit = () => appVisible && session === current && scene === 'branch' && !current.hidden && cabinGeneration === generation;
+    const preparationEpoch = current.epoch;
+    current.busy = true; current.notify();
+    try {
+      await library.readAsync(payload => scheduler.request('VALIDATE_SAVE', { payload }, current.context(), 0,
+        current.processingOptions(preparationEpoch, 'load')));
+      if (!canCommit() || current.epoch !== preparationEpoch) return;
+    } catch (error) {
+      if (canCommit() && current.epoch === preparationEpoch && error.message !== 'CANCELLED') current.error = error.message;
+      return;
+    } finally {
+      if (current.epoch === preparationEpoch) { current.busy = false; current.processingProgress = null; current.notify(); }
+    }
     const pending = current.forkReplay({ keepPlayers: keepBranchPlayers, target, canCommit, archive: payload => {
       // Keep both the room's complete replay and any previous local game before
       // replacing the local automatic save with an independent trial.
       if (fromRoom && localSession.snapshot) {
-        const previous = localSession.tutorial ? localSession.savedGame : localSession.capture();
+        const previous = localSession.tutorial ? localSession.savedGame : localSession.capture({ checkpoint: true });
         if (previous?.session.actions.length) {
           const { snapshot: _snapshot, stateHash: _stateHash, ...payload } = previous;
+          if (payload.session.format === 'lifeline-topology-local-session' && localSession.savedComputedState) trustComputedSave(payload, localSession.savedComputedState);
           library.save(payload);
         }
       }
@@ -1855,24 +1887,41 @@ export function createApp(platform, config = {}) {
   }
   async function openLibrary() {
     localSession.pause(); selected = null; scene = 'library';
-    const record = refreshLibrary();
-    if (record.recovered) await platform.message(label('libraryRecovered'));
+    return fileTask(async ({ check, compute }) => {
+      const record = await library.readAsync(payload => compute('VALIDATE_SAVE', { payload }));
+      check(); libraryEntries = record.entries; redraw();
+      if (record.recovered) await platform.message(label('libraryRecovered'));
+    });
   }
-  function archiveCurrent({ bestEffort = false } = {}) {
-    if (!localSession.snapshot || localSession.tutorial) return;
+  async function archiveCurrent({ bestEffort = false, canCommit = () => true } = {}) {
+    if (!localSession.snapshot || localSession.tutorial || localSession.busy) return null;
+    const epoch = localSession.epoch, wasBusy = localSession.busy;
+    const current = () => !disposed && appVisible && !localSession.hidden && epoch === localSession.epoch;
+    localSession.busy = true; localSession.notify();
     try {
-      const id = library.save(localSession.capture()); archiveNotice = ''; return id;
+      await library.readAsync(async payload => {
+        if (!current() || !canCommit()) throw new Error('CANCELLED');
+        const result = await scheduler.request('VALIDATE_SAVE', { payload }, localSession.context(), 0,
+          localSession.processingOptions(epoch, 'load'));
+        if (!current() || !canCommit()) throw new Error('CANCELLED');
+        return result;
+      });
+      if (!current() || !canCommit()) throw new Error('CANCELLED');
+      const id = library.save(localSession.capture({ checkpoint: true })); archiveNotice = ''; return id;
     } catch (error) {
+      if (error.message === 'CANCELLED') return null;
       if (!bestEffort) throw error;
       // Archiving is optional; a storage problem must not lock a player out of
       // the next match. The library itself preserves its last readable index.
       archiveNotice = label('archiveSkipped'); redraw(); return null;
+    } finally {
+      if (current()) { localSession.busy = wasBusy; localSession.processingProgress = null; localSession.notify(); }
     }
   }
   function cancelFileTask() {
     fileGeneration++;
     if (fileBusy) scheduler.cancel();
-    fileBusy = false;
+    fileBusy = false; fileProgress = null;
   }
   async function fileTask(run) {
     if (fileBusy || scene !== 'library' || localSession.hidden) return;
@@ -1883,20 +1932,28 @@ export function createApp(platform, config = {}) {
     const check = () => { if (!current()) throw new Error('CANCELLED'); };
     const compute = async (kind, payload) => {
       check();
-      const result = await scheduler.request(kind, payload, localSession.context(), 0);
+      const result = await scheduler.request(kind, payload, localSession.context(), 0, { onProgress: progress => {
+        if (current()) { fileProgress = progress; redraw(); }
+      } });
       check(); return result;
     };
-    fileBusy = true; redraw();
-    try { await run({ check, compute }); }
+    fileBusy = true; fileProgress = null; redraw();
+    try { await run({ check, compute, isCurrent: current }); }
     catch (error) { if (current() && error.message !== 'CANCELLED') await platform.message(errorText(error.message, t())); }
-    finally { if (generation === fileGeneration) { fileBusy = false; redraw(); } }
+    finally { if (generation === fileGeneration) { fileBusy = false; fileProgress = null; redraw(); } }
   }
   async function importReplay() {
     return fileTask(async ({ check, compute }) => {
       if (!platform.readClipboard) throw new Error('CLIPBOARD_UNAVAILABLE');
       const source = await platform.readClipboard(); check();
       const result = await compute('IMPORT_REPLAY', { text: source });
-      const payload = { session: createLocalGameSession(result.settings, result.actions), mode: 'human', difficulty: 'normal' };
+      const session = result.session ?? (result.settings.rulesVersion === 'surface-v1'
+        ? topologySessionFromComputedState(result.settings, result.actions, result)
+        : createLocalGameSession(result.settings, result.actions));
+      const { topologyState: _state, ...checkpoint } = session;
+      const payload = { session: session.format === 'lifeline-topology-local-session' ? checkpoint : session,
+        mode: 'human', difficulty: 'normal', ...(result.sourceReplay ? { sourceReplay: result.sourceReplay } : {}) };
+      if (session.format === 'lifeline-topology-local-session') trustComputedSave(payload, result);
       library.save(payload); refreshLibrary();
       await platform.message(label('replayImported'));
     });
@@ -1904,8 +1961,9 @@ export function createApp(platform, config = {}) {
   async function exportReplay(payload) {
     return fileTask(async ({ check, compute }) => {
       if (!platform.writeClipboard) throw new Error('CLIPBOARD_UNAVAILABLE');
-      const document = await compute('EXPORT_REPLAY', { settings: payload.session.settings, actions: payload.session.actions });
-      check(); await platform.writeClipboard(JSON.stringify(document));
+      const document = await compute('EXPORT_REPLAY', { settings: payload.session.settings, actions: payload.session.actions,
+        ...(payload.sourceReplay ? { sourceReplay: payload.sourceReplay } : {}) });
+      check(); await platform.writeClipboard(payload.sourceReplay ?? JSON.stringify(document));
       check(); await platform.message(label('replayCopied'));
     });
   }
@@ -1925,14 +1983,16 @@ export function createApp(platform, config = {}) {
     return fileTask(async ({ check, compute }) => {
       const payload = entry.payload;
       // Validate in isolation before replacing or archiving the current game.
-      await compute('STATE', { settings: payload.session.settings, actions: payload.session.actions });
+      const computedResult = payload.session.format === 'lifeline-topology-local-session'
+        ? await compute('VALIDATE_SAVE', { payload })
+        : await compute('STATE', { settings: payload.session.settings, actions: payload.session.actions });
       if ((localSession.restorePending || localSession.snapshot && localSession.actions.length)
         && !await platform.confirm(label('confirmLoadReplay'))) return;
-      check(); archiveCurrent({ bestEffort: true });
+      check(); await archiveCurrent({ bestEffort: true }); check();
       if (localSession.replayIndex !== null) await localSession.exitReplay();
       selected = null; scene = 'game';
       const loaded = await localSession.load(payload.session.settings, payload.session.actions,
-        { ...payload, paused: true, autoplay: false, replacePending: true });
+        { ...payload, computedResult, expectedHash: payload.session.stateHash, paused: true, autoplay: false, replacePending: true });
       if (loaded && choice === 'replay') await localSession.replay(0);
       redraw();
     });

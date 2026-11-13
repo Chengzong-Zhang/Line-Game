@@ -1,5 +1,5 @@
 import { checksum, utf8 } from './integrity.js';
-import { validateSave } from './storage.js';
+import { validateSave, trustComputedSave, isDamagedRecord } from './storage.js';
 
 const LEGACY_KEY = 'lifeline-wechat-library-v1', LEGACY_LIMIT = 2 * 1024 * 1024;
 const KEY = 'lifeline-wechat-library-v2', ENTRY_KEY = `${KEY}-entry-`, INDEX_LIMIT = 64 * 1024;
@@ -15,7 +15,10 @@ const newestFirst = entries => entries.map((entry, index) => ({ entry, index }))
   .sort((a, b) => b.entry.savedAt - a.entry.savedAt || a.index - b.index).map(({ entry }) => entry);
 
 export class ReplayLibrary {
-  constructor(storage) { this.storage = storage; this.cache = new Map(); }
+  constructor(storage) {
+    this.storage = storage; this.cache = new Map(); this.computedEntries = new Map(); this.computedLegacy = new Map();
+    this.validatedLegacyRaw = new Set();
+  }
   // Immutable content keys let a save write just one replay and a small index.
   // Read each distinct key once per operation; unchanged bytes reuse validated
   // payloads, but storage corruption is still detected on the next read.
@@ -30,6 +33,11 @@ export class ReplayLibrary {
       else {
         if (utf8(raw).length !== ref.bytes) invalid();
         entry = JSON.parse(raw);
+        const computed = this.computedEntries.get(ref.key);
+        if (computed?.raw === raw) {
+          if (computed.error) throw computed.error;
+          trustComputedSave(entry.payload, computed.result);
+        }
         validateSave(entry.payload);
         if (entry.id !== gameId(entry.payload) || !Number.isFinite(entry.savedAt)
           || ref.key !== `${ENTRY_KEY}${checksum(entry).slice(7)}`) invalid();
@@ -72,12 +80,16 @@ export class ReplayLibrary {
           || !Array.isArray(record.entries) || record.entries.length > MAX_SAVED_GAMES
           || record.hash !== checksum({ sequence: record.sequence, entries: record.entries })) invalid();
         const ids = new Set();
-        for (const entry of record.entries) {
-          validateSave(entry.payload);
+        for (const [index, entry] of record.entries.entries()) {
+          const computed = this.computedLegacy.get(raw)?.[index];
+          if (computed?.error) throw computed.error;
+          if (computed?.result) trustComputedSave(entry.payload, computed.result);
+          if (!this.validatedLegacyRaw.has(raw)) validateSave(entry.payload);
           if (entry.id !== gameId(entry.payload) || ids.has(entry.id) || !Number.isFinite(entry.savedAt)) invalid();
           ids.add(entry.id);
         }
         valid.push({ ...record, refs: [], slot });
+        this.validatedLegacyRaw.add(raw);
       } catch (_) { damaged++; }
     }
     valid.sort((a, b) => b.sequence - a.sequence);
@@ -85,12 +97,81 @@ export class ReplayLibrary {
     // Bound the parse cache to keys actually referenced by valid indexes.
     const keep = new Set(valid.flatMap(record => record.refs.map(ref => ref.key)));
     for (const key of this.cache.keys()) if (!keep.has(key)) this.cache.delete(key);
+    const legacyRaw = new Set([0, 1].map(slot => this.storage.get(`${LEGACY_KEY}-${slot}`)));
+    for (const raw of this.validatedLegacyRaw) if (!legacyRaw.has(raw)) this.validatedLegacyRaw.delete(raw);
     return { entries: valid[0]?.entries || [], sequence: valid[0]?.sequence || 0,
       slot: valid[0]?.slot ?? 1, version: valid[0]?.version || 2, records: valid, recovered: damaged > 0 };
   }
   read() {
     const record = this.inspect();
     return { entries: clone(record.entries), sequence: record.sequence, slot: record.slot, recovered: record.recovered };
+  }
+  async readAsync(validate) {
+    const references = new Map();
+    const observed = new Map();
+    try {
+      for (let slot = 0; slot < 2; slot++) {
+        const key = `${KEY}-${slot}`, raw = this.storage.get(key);
+        observed.set(key, raw);
+        try {
+          if (typeof raw !== 'string' || raw.length > INDEX_LIMIT) continue;
+          const record = JSON.parse(raw);
+          if (record.version !== 2 || !Array.isArray(record.entries) || record.entries.length > MAX_SAVED_GAMES
+            || record.hash !== checksum({ sequence: record.sequence, entries: record.entries })) continue;
+          for (const ref of record.entries) {
+            if (typeof ref.key === 'string' && new RegExp(`^${ENTRY_KEY}[0-9a-f]{64}$`).test(ref.key)) references.set(ref.key, ref);
+          }
+        } catch (_) { /* The normal reader classifies malformed index records. */ }
+      }
+      for (const [key, ref] of references) {
+        const raw = this.storage.get(key);
+        observed.set(key, raw);
+        if (this.cache.get(key)?.raw === raw) continue;
+        try {
+          if (typeof raw !== 'string' || raw.length > MAX_REPLAY_BYTES || utf8(raw).length !== ref.bytes) continue;
+          const entry = JSON.parse(raw);
+          if (entry.payload?.session?.format !== 'lifeline-topology-local-session') continue;
+          const result = await validate(entry.payload);
+          trustComputedSave(entry.payload, result);
+          this.computedEntries.set(key, { raw, result });
+        } catch (error) {
+          if (!isDamagedRecord(error)) throw error;
+          this.computedEntries.set(key, { raw, error });
+        }
+        if (this.storage.get(key) !== raw) throw new Error('SAVE_READ_FAILED');
+      }
+      // Preserve the v1 migration path while moving its topology verification
+      // to the same Worker boundary as current immutable entries.
+      for (let slot = 0; slot < 2; slot++) {
+        const key = `${LEGACY_KEY}-${slot}`, raw = this.storage.get(key);
+        observed.set(key, raw);
+        if (this.validatedLegacyRaw.has(raw)) continue;
+        try {
+          if (typeof raw !== 'string' || raw.length > LEGACY_LIMIT) continue;
+          const record = JSON.parse(raw);
+          if (record.version !== 1 || !Array.isArray(record.entries) || record.entries.length > MAX_SAVED_GAMES
+            || record.hash !== checksum({ sequence: record.sequence, entries: record.entries })) continue;
+          const computed = [];
+          for (const entry of record.entries) {
+            if (entry.payload?.session?.format !== 'lifeline-topology-local-session') { computed.push(null); continue; }
+            try {
+              const result = await validate(entry.payload);
+              trustComputedSave(entry.payload, result);
+              computed.push({ result });
+            } catch (error) {
+              if (!isDamagedRecord(error)) throw error;
+              computed.push({ error });
+            }
+          }
+          this.computedLegacy.set(raw, computed);
+        } catch (error) {
+          if (!(error instanceof SyntaxError) && !isDamagedRecord(error)) throw error;
+          // The normal reader classifies malformed legacy records.
+        }
+      }
+      for (const [key, raw] of observed) if (this.storage.get(key) !== raw) throw new Error('SAVE_READ_FAILED');
+      return this.read();
+    } finally { this.computedEntries.clear(); this.computedLegacy.clear(); }
   }
   discard(key) {
     try { if (this.storage.remove) this.storage.remove(key); else this.storage.set(key, ''); } catch (_) { /* Cleanup must not undo a verified save. */ }

@@ -73,10 +73,16 @@ function normalizeTopologyActions(actions, sampleIds) {
   });
 }
 
-function checkTopologyState(settings, actions, suppliedState, suppliedHash) {
-  const engine = restoreGame(settings, actions);
+function checkTopologyState(settings, actions, suppliedState, suppliedHash, options = {}) {
+  // The Worker can supply its identity-checked complete-prefix restorer.
+  // Public file callers use the full-log restoration path by default.
+  const engine = options.restore ? options.restore(settings, actions) : restoreGame(settings, actions, options);
+  if (options.restore) options.onValidatedState?.(engine, actions.length, null);
   const view = ruleView(engine);
-  if (suppliedState === undefined) return { engine, view };
+  if (suppliedState === undefined) {
+    if (suppliedHash !== undefined && suppliedHash !== view.stateHash) invalid('TOPOLOGY_STATE_MISMATCH');
+    return { engine, view };
+  }
   let decoded;
   try { decoded = decodeTopologyState(suppliedState); } catch (_) { invalid('INVALID_TOPOLOGY_STATE'); }
   if (decoded.contractVersion !== TOPOLOGY_PROTOCOL_VERSION) invalid('INVALID_TOPOLOGY_PROTOCOL');
@@ -245,15 +251,19 @@ export function applyAction(engine, action) {
   throw new Error('INVALID_ACTION');
 }
 
-export function restoreGame(settings, actions = []) {
+export function restoreGame(settings, actions = [], options = {}) {
   const normalized = validateSettings(withoutInactiveProtectionRule(settings));
   if (!Array.isArray(actions) || actions.length > MAX_ACTIONS) throw new Error('INVALID_ACTIONS');
   const engine = new GameEngine({ ...normalized, deferTerritoryUpdates: false });
+  options.onValidatedState?.(engine, 0, null);
+  options.onProgress?.({ completed: 0, total: actions.length });
   if (actions.length) {
     const result = engine.replayBatch((transaction) => {
       for (let i = 0; i < actions.length; i++) {
         const step = applyAction(transaction, actions[i]);
         if (!step.success) throw new Error(`${step.reason}:${i + 1}`);
+        options.onValidatedState?.(transaction, i + 1, actions[i]);
+        options.onProgress?.({ completed: i + 1, total: actions.length });
       }
       return { success: true };
     });
@@ -292,7 +302,7 @@ export function createTopologyLocalGameSession(settings, actions = [], topologyS
   };
 }
 
-export function validateTopologyLocalGameSession(session) {
+export function validateTopologyLocalGameSession(session, options = {}) {
   if (!record(session) || session.format !== TOPOLOGY_LOCAL_SESSION_FORMAT
     || session.schemaVersion !== TOPOLOGY_LOCAL_SESSION_SCHEMA_VERSION) invalid('INVALID_TOPOLOGY_SESSION');
   const normalized = normalizeGameSettings(session.settings);
@@ -302,7 +312,7 @@ export function validateTopologyLocalGameSession(session) {
   const compiled = compileTopologyBoard(normalized);
   const actions = normalizeTopologyActions(session.actions, new Set(compiled.sampleIds));
   if (session.boardHash !== normalized.boardHash) invalid('BOARD_HASH_MISMATCH');
-  const { view } = checkTopologyState(normalized, actions, session.topologyState, session.stateHash);
+  const { view } = checkTopologyState(normalized, actions, session.topologyState, session.stateHash, options);
   return {
     format: TOPOLOGY_LOCAL_SESSION_FORMAT,
     schemaVersion: TOPOLOGY_LOCAL_SESSION_SCHEMA_VERSION,
@@ -333,16 +343,33 @@ export function createTopologyReplayDocument(settings, actions = []) {
   };
 }
 
-export function validateTopologyReplayDocument(document) {
+// The caller already obtained this complete view by executing the rules in a
+// Worker. Persistence still validates untrusted sessions through the full log.
+export function topologySessionFromComputedState(settings, actions, view) {
+  const normalized = normalizeGameSettings(settings);
+  const board = compileTopologyBoard(normalized);
+  const canonicalActions = normalizeTopologyActions(actions, new Set(board.sampleIds));
+  if (!isTopologySettings(normalized) || view.boardHash !== normalized.boardHash
+    || !view.topologyState || checksum(view.topologyState) !== view.stateHash) invalid('TOPOLOGY_STATE_MISMATCH');
+  return { format: TOPOLOGY_LOCAL_SESSION_FORMAT, schemaVersion: TOPOLOGY_LOCAL_SESSION_SCHEMA_VERSION,
+    topologyProtocolVersion: normalized.topologyProtocolVersion, settings: normalized, actions: canonicalActions,
+    boardHash: view.boardHash, topologyState: clone(view.topologyState), stateHash: view.stateHash };
+}
+
+export function validateTopologyReplayDocument(document, options = {}) {
   if (!record(document) || document.format !== TOPOLOGY_REPLAY_FORMAT
     || document.schemaVersion !== TOPOLOGY_REPLAY_SCHEMA_VERSION
     || document.engineFamily !== 'lifeline-topology-engine'
-    || document.rulesVersion !== SURFACE_RULES || !record(document.finalState)) invalid('REPLAY_INVALID');
+    || document.rulesVersion !== SURFACE_RULES || !record(document.finalState)
+    || !/^sha256:[0-9a-f]{64}$/.test(document.finalState.stateHash)) invalid('REPLAY_INVALID');
   if (document.topologyProtocolVersion !== undefined
     && document.topologyProtocolVersion !== TOPOLOGY_PROTOCOL_VERSION) invalid('REPLAY_INVALID');
-  const session = createTopologyLocalGameSession(document.config, document.actions,
-    document.finalState.topologyState, document.finalState.stateHash);
-  if (document.finalState.boardHash !== session.boardHash) invalid('BOARD_HASH_MISMATCH');
-  return { topologyProtocolVersion: session.topologyProtocolVersion,
-    settings: session.settings, actions: session.actions, ...ruleView(restoreGame(session.settings, session.actions)) };
+  const settings = normalizeGameSettings(document.config);
+  const board = compileTopologyBoard(settings);
+  const actions = normalizeTopologyActions(document.actions, new Set(board.sampleIds));
+  const { engine, view } = checkTopologyState(settings, actions,
+    document.finalState.topologyState, document.finalState.stateHash, options);
+  if (document.finalState.boardHash !== view.boardHash) invalid('BOARD_HASH_MISMATCH');
+  options.onValidatedState?.(engine, actions.length, null);
+  return { topologyProtocolVersion: settings.topologyProtocolVersion, settings, actions, ...view };
 }

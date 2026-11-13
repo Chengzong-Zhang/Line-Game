@@ -186,5 +186,8 @@ export function drawLibrary(ui, state, actions) {
   button('library-next', label('next'), 36 + half, footer, half, () => actions.page(1), { height: 36, disabled: state.busy || state.page + 1 >= pages });
   button('import-replay', label('importReplay'), 24, footer + 46, half, actions.import, { disabled: state.busy });
   button('export-replay', label('exportReplay'), 36 + half, footer + 46, half, actions.export, { disabled: state.busy || !state.hasGame });
-  button('save-replay', label(state.busy ? 'thinking' : 'saveReplay'), 24, footer + 103, w - 48, actions.save, { primary: true, disabled: state.busy || !state.hasGame });
+  if (state.busy) {
+    if (state.progress) text(`${label('replayProcessing')} · ${state.progress.completed} / ${state.progress.total}`, 24, footer - 10, 13, '#738476');
+    button('cancel-file-task', label('cancel'), 24, footer + 103, w - 48, actions.cancel, { primary: true });
+  } else button('save-replay', label('saveReplay'), 24, footer + 103, w - 48, actions.save, { primary: true, disabled: !state.hasGame });
 }

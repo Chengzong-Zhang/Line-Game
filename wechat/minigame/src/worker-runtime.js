@@ -4,12 +4,16 @@ import { BudgetedMinimaxAI } from '../../../web/web前端/BudgetedMinimaxAI.js';
 import { multiplayerClock } from '../../../web/web前端/MultiplayerClock.js';
 import { searchTopologyMoves } from './topology/TopologySearchAI.js';
 import { GreedyAI, MinimaxAI, createReplayDocument, validateReplayDocument, buildEventEffects,
+  decodeTopologyState,
   TOPOLOGY_AI_ROUTE, TOPOLOGY_AI_ADAPTER_VERSION, buildTopologyAIState,
   rankTopologyCandidates, validateTopologyAIRequest } from './core.js';
 import { controllerChoices } from './controllers.js';
 import { restoreGame, ruleView, applyAction, validateSettings, MAX_ACTIONS,
-  createTopologyReplayDocument, validateTopologyReplayDocument, TOPOLOGY_REPLAY_FORMAT,
+  validateTopologyReplayDocument, validateTopologyLocalGameSession, topologySettingsFor,
+  topologySessionFromComputedState, TOPOLOGY_REPLAY_FORMAT,
   TOPOLOGY_PROTOCOL_VERSION } from './state.js';
+import { validateTopologyReplayDocument as validateWebTopologyReplay } from '../../../web/web前端/ReplayCodec.js';
+import { validateTopologyMetadata } from './storage.js';
 import { checksum } from './integrity.js';
 import { modelForProfile, multiplayerModelForProfile } from './model-catalog.js';
 import { checkedModelBytes } from './model-assets.js';
@@ -23,7 +27,7 @@ const TOPOLOGY_GENERIC_PROFILE = 'topology-generic';
 const TOPOLOGY_AI_PASS = 'PASS';
 const REPLAY_CHECKPOINT_INTERVAL = 16;
 const REPLAY_CHECKPOINT_LIMIT = 64;
-const REPLAY_CACHE_BUDGET_BYTES = 2 * 1024 * 1024;
+const REPLAY_CACHE_BUDGET_BYTES = 6 * 1024 * 1024;
 
 function assertLiveTopologyContext(message, engine) {
   const context = message.context;
@@ -59,7 +63,6 @@ function topologyAI(engine, message, payload, kind, before, requestStarted) {
   if ([payload.player, message.context?.player].some(player => player != null && player !== engine.currentPlayer)) {
     throw new Error('WRONG_PLAYER');
   }
-  const legalMoveIds = engine.getLegalMoves(engine.currentPlayer).map(move => move.vertexId);
   const coverageByPlayer = engine._coverageByPlayer();
   const logicalPathsByPlayer = Object.fromEntries(engine.activePlayers.map(player => [player,
     [...engine.topologyPaths[player].values()].map(path => ({ ...path })),
@@ -68,7 +71,9 @@ function topologyAI(engine, message, payload, kind, before, requestStarted) {
     rulesVersion: engine.rulesVersion,
     positionRevision: engine.positionRevision,
     currentPlayer: engine.currentPlayer,
-    legalMoveIds: [...legalMoveIds, TOPOLOGY_AI_PASS],
+    // Search enumerates every real legal root within its absolute deadline.
+    // The adapter envelope needs the always-supported PASS identity only.
+    legalMoveIds: [TOPOLOGY_AI_PASS],
     coverageByPlayer,
     logicalPathsByPlayer,
     historyHashes: [...engine.historyHashes],
@@ -98,7 +103,7 @@ function topologyAI(engine, message, payload, kind, before, requestStarted) {
   const moves = searchedMoves.map(move => move.type === 'pass'
     ? { type: 'skip', score: move.score }
     : { type: 'move', vertexId: move.vertexId, score: move.score });
-  if (ruleView(engine).stateHash !== before.stateHash) throw new Error('SEARCH_MUTATED_STATE');
+  if (checksum(engine.encodeTopologyState()) !== before.stateHash) throw new Error('SEARCH_MUTATED_STATE');
   return {
     moves,
     stateHash: before.stateHash,
@@ -113,7 +118,50 @@ function topologyAI(engine, message, payload, kind, before, requestStarted) {
   };
 }
 
-function runTask(message, restore = restoreGame, recordAction = () => {}) {
+async function importTopologyReplay(text, document, hooks) {
+  if (!Array.isArray(document.actions) || document.actions.length > MAX_ACTIONS) throw new Error('REPLAY_INVALID');
+  hooks.total = document.actions.length;
+  const options = { onProgress: hooks.progress, onValidatedState: hooks.validatedState };
+  let settings, actions, engine;
+  if (document.engineFamily === 'web-game-engine') {
+    const decoded = decodeTopologyState(document.initialState?.topologyState);
+    settings = topologySettingsFor(decoded.board.definition, {
+      playerCount: Object.keys(decoded.ruleState.startingVertices).length,
+      startPlayer: decoded.ruleState.turnOrder?.[0] ?? decoded.ruleState.currentPlayer,
+      ...(decoded.ruleState.turnOrder ? { turnOrder: decoded.ruleState.turnOrder } : {}),
+    });
+    // Native saves reconstruct from the opening. Refuse an arbitrary initial
+    // state until its entire history can be represented by that contract.
+    if (ruleView(restoreGame(settings)).stateHash !== document.initialState.stateHash) {
+      throw new Error('REPLAY_INITIAL_STATE_UNSUPPORTED');
+    }
+    const checked = await validateWebTopologyReplay(document, {
+      ...options, onValidatedState(source, cursor, event) {
+        engine = source;
+        hooks.validatedState(source, cursor, event);
+      },
+    });
+    if (!checked.success) throw new Error('REPLAY_INVALID');
+    actions = document.actions.map(event => ({ type: event.type, player: event.actor,
+      ...(event.type === 'move' ? { vertexId: event.vertexId } : {}) }));
+    if (checksum(engine.encodeTopologyState()) !== checked.finalStateHash) throw new Error('TOPOLOGY_STATE_MISMATCH');
+  } else {
+    const checked = validateTopologyReplayDocument(document, {
+      ...options, onValidatedState(source, cursor, event) {
+        engine = source;
+        hooks.validatedState(source, cursor, event);
+      },
+    });
+    ({ settings, actions } = checked);
+  }
+  const view = ruleView(engine);
+  const session = topologySessionFromComputedState(settings, actions, view);
+  hooks.adopt(settings, actions, engine);
+  hooks.rememberSource(text, session);
+  return { settings, actions: session.actions, ...view, session, sourceReplay: text };
+}
+
+function runTask(message, restore = restoreGame, recordAction = () => {}, hooks = {}) {
   const { kind, payload } = message;
   const requestStarted = ['AI', 'HINT', 'ANALYZE'].includes(kind) && payload.settings?.rulesVersion === 'surface-v1'
     ? (globalThis.performance?.now?.() ?? Date.now()) : null;
@@ -140,7 +188,7 @@ function runTask(message, restore = restoreGame, recordAction = () => {}) {
     if (typeof payload.text !== 'string' || payload.text.length > 2 * 1024 * 1024) throw new Error('REPLAY_INVALID');
     let document;
     try { document = JSON.parse(payload.text); } catch (_) { throw new Error('REPLAY_INVALID'); }
-    if (document?.format === TOPOLOGY_REPLAY_FORMAT) return validateTopologyReplayDocument(document);
+    if (document?.format === TOPOLOGY_REPLAY_FORMAT) return importTopologyReplay(payload.text, document, hooks);
     validateSettings(document?.config);
     if (!Array.isArray(document.actions) || document.actions.length > MAX_ACTIONS) throw new Error('REPLAY_INVALID');
     return validateReplayDocument(document, checksum).then(result => {
@@ -150,14 +198,48 @@ function runTask(message, restore = restoreGame, recordAction = () => {}) {
       return { settings: result.settings, actions: result.actions, ...ruleView(engine) };
     });
   }
+  if (kind === 'VALIDATE_SAVE') {
+    const saved = payload.payload;
+    hooks.total = saved?.session?.actions?.length ?? 0;
+    let engine;
+    const session = validateTopologyLocalGameSession(saved?.session, {
+      restore: (settings, actions) => {
+        engine = restore(settings, actions);
+        return engine;
+      },
+      onProgress: hooks.progress,
+    });
+    validateTopologyMetadata(saved, session.settings);
+    const view = ruleView(engine);
+    if (saved.session.stateHash !== undefined && saved.session.stateHash !== view.stateHash) {
+      throw new Error('TOPOLOGY_STATE_MISMATCH');
+    }
+    return { settings: session.settings, actions: session.actions, ...view, session };
+  }
   const hardStartedAt = ['AI', 'HINT', 'ANALYZE'].includes(kind) && payload.profile === 'minimax-4'
     && payload.settings?.boardShape !== 'diamond'
     ? multiplayerClock.now() : null;
   const hardDeadline = hardStartedAt === null ? null : hardStartedAt + 3000;
   const engine = restore(payload.settings, payload.actions);
-  if (kind === 'EXPORT_REPLAY') return engine.isTopologyBoard
-    ? createTopologyReplayDocument(payload.settings, payload.actions)
-    : createReplayDocument(payload.settings, payload.actions, checksum);
+  if (kind === 'EXPORT_REPLAY') {
+    if (!engine.isTopologyBoard) return createReplayDocument(payload.settings, payload.actions, checksum);
+    const view = ruleView(engine);
+    const session = topologySessionFromComputedState(payload.settings, payload.actions, view);
+    if (payload.sourceReplay !== undefined) {
+      if (typeof payload.sourceReplay !== 'string' || payload.sourceReplay.length > 2 * 1024 * 1024) throw new Error('REPLAY_INVALID');
+      const original = JSON.parse(payload.sourceReplay);
+      if (hooks.hasSource(payload.sourceReplay, session)) return original;
+      return importTopologyReplay(payload.sourceReplay, original, hooks).then(checked => {
+        if (checksum([checked.session.settings, checked.session.actions, checked.session.stateHash])
+          !== checksum([session.settings, session.actions, session.stateHash])) throw new Error('TOPOLOGY_STATE_MISMATCH');
+        return original;
+      });
+    }
+    return { format: TOPOLOGY_REPLAY_FORMAT, schemaVersion: 1,
+      engineFamily: 'lifeline-topology-engine', rulesVersion: 'surface-v1',
+      topologyProtocolVersion: session.topologyProtocolVersion, config: session.settings, actions: session.actions,
+      finalState: { boardHash: session.boardHash, stateHash: session.stateHash, topologyState: session.topologyState } };
+  }
   if (kind === 'STATE') return ruleView(engine);
   if (kind === 'TERRITORY') {
     if (engine.isTopologyBoard) assertLiveTopologyContext(message, engine);
@@ -172,7 +254,7 @@ function runTask(message, restore = restoreGame, recordAction = () => {}) {
   }
   if (kind === 'AI' || kind === 'HINT' || kind === 'ANALYZE') {
     if (engine.gameOver) throw new Error('GAME_OVER');
-    const before = ruleView(engine);
+    const before = engine.isTopologyBoard ? { stateHash: checksum(engine.encodeTopologyState()) } : ruleView(engine);
     if (engine.isTopologyBoard) {
       assertLiveTopologyContext(message, engine);
       return topologyAI(engine, message, payload, kind, before, requestStarted);
@@ -268,12 +350,47 @@ export function createTaskRuntime(options = {}) {
   // One bounded cache belongs to this Worker realm. It contains full Superko
   // history and only reuses an engine after comparing every action in its prefix.
   let cached = null, sequence = 0;
+  const verifiedSources = new Map();
   const budgetBytes = Number.isSafeInteger(options.checkpointBudgetBytes) && options.checkpointBudgetBytes >= 0
     ? options.checkpointBudgetBytes : REPLAY_CACHE_BUDGET_BYTES;
-  return function execute(message) {
+  return function execute(message, progress = () => {}) {
     const ticket = ++sequence, previous = cached;
     cached = null;
     let pending = null;
+    const verifiedCheckpoints = new Map();
+    const verifiedHistory = { values: [], indexes: new Map(), bytes: 4 };
+    let verifiedCheckpointBytes = 0;
+    const validatedState = (engine, cursor) => {
+      if (cursor % REPLAY_CHECKPOINT_INTERVAL !== 0 && cursor < hooks.total - 1) return;
+      const entry = captureCheckpoint(engine, budgetBytes, verifiedHistory);
+      if (!entry) return;
+      verifiedCheckpointBytes -= verifiedCheckpoints.get(cursor)?.encodedBytes ?? 0;
+      verifiedCheckpoints.set(cursor, entry);
+      verifiedCheckpointBytes += entry.encodedBytes;
+      while (verifiedCheckpointBytes + verifiedHistory.bytes > budgetBytes / 2
+        || verifiedCheckpoints.size > REPLAY_CHECKPOINT_LIMIT) {
+        if (!verifiedCheckpoints.size) break;
+        const oldest = verifiedCheckpoints.keys().next().value;
+        verifiedCheckpointBytes -= verifiedCheckpoints.get(oldest).encodedBytes;
+        verifiedCheckpoints.delete(oldest);
+      }
+    };
+    const sourceIdentity = session => checksum([session.settings, session.actions, session.stateHash]);
+    const hooks = { progress, validatedState, total: 0,
+      adopt(settings, actions, engine) {
+        const settingsKey = plainJsonKey(settings), actionKeys = actions.map(plainJsonKey);
+        if (budgetBytes <= 0 || settingsKey === null || actionKeys.some(key => key === null)) return;
+        const geometryBytes = cacheEncodedBytes([engine.compiledBoard, engine._viewBoard, engine.boardDefinition]);
+        pending = { engine, settingsKey, actionKeys, knownActionKeys: [...actionKeys],
+          checkpoints: verifiedCheckpoints, checkpointBytes: verifiedCheckpointBytes, geometryBytes, history: verifiedHistory,
+          reservedBytes: geometryBytes + cacheEncodedBytes([settingsKey, actionKeys, actionKeys]) };
+      },
+      rememberSource(text, session) {
+        verifiedSources.set(checksum(text), sourceIdentity(session));
+        while (verifiedSources.size > 16) verifiedSources.delete(verifiedSources.keys().next().value);
+      },
+      hasSource(text, session) { return verifiedSources.get(checksum(text)) === sourceIdentity(session); },
+    };
     const restore = (settings, actions = []) => {
       validateSettings(settings);
       if (!Array.isArray(actions) || actions.length > MAX_ACTIONS) throw Error('INVALID_ACTIONS');
@@ -284,6 +401,7 @@ export function createTaskRuntime(options = {}) {
       const compatible = previous && previous.settingsKey === settingsKey
         && actionKeys.every((key, index) => index >= previous.knownActionKeys.length || key === previous.knownActionKeys[index]);
       const checkpoints = compatible ? new Map(previous.checkpoints) : new Map();
+      const history = compatible ? previous.history : { values: [], indexes: new Map(), bytes: 4 };
       let knownActionKeys = compatible ? [...previous.knownActionKeys] : [];
       const checkpointBytes = compatible ? previous.checkpointBytes : 0;
       let engineBytes = compatible ? previous.engineBytes : 0;
@@ -295,8 +413,9 @@ export function createTaskRuntime(options = {}) {
         if (start > actionKeys.length || checkpointCursor > start) {
           if (checkpointCursor >= 0) {
             start = checkpointCursor;
-            const { state, encodedBytes } = checkpoints.get(start);
-            engineBytes = encodedBytes;
+            const entry = checkpoints.get(start);
+            const state = { ...entry.state, historyHashes: new Set(entry.state.historyHashes.map(index => history.values[index])) };
+            engineBytes = entry.engineBytes;
             if (engine.isTopologyBoard) engine._restoreTopologyState(state);
             else engine._restoreReplayState(state);
           } else {
@@ -311,18 +430,19 @@ export function createTaskRuntime(options = {}) {
       const geometryBytes = compatible ? previous.geometryBytes : cacheEncodedBytes(engine.isTopologyBoard
         ? [engine.compiledBoard, engine._viewBoard, engine.boardDefinition]
         : [engine.validPositions, engine.positionKeys, engine.boardVertices, engine.initialPositions, engine.initialRoots]);
-      const nextCache = { engine, settingsKey, actionKeys, knownActionKeys, checkpoints, checkpointBytes,
+      const nextCache = { engine, settingsKey, actionKeys, knownActionKeys, checkpoints, checkpointBytes, history,
         geometryBytes, reservedBytes: geometryBytes + cacheEncodedBytes([settingsKey, actionKeys, knownActionKeys]) };
       const retain = (transaction, cursor) => {
-        const entry = captureCheckpoint(transaction, budgetBytes - nextCache.reservedBytes);
+        const entry = captureCheckpoint(transaction, budgetBytes - nextCache.reservedBytes, history);
         // Reserve an additional full state for the live engine owned by the
         // cache. An oversized engine is discarded when this request completes.
-        const stateBytes = entry?.encodedBytes ?? budgetBytes;
+        const stateBytes = entry?.engineBytes ?? budgetBytes;
         retainCheckpoint(nextCache, cursor, entry, budgetBytes, stateBytes);
       };
       if (!compatible || !checkpoints.size || !engineBytes) retain(engine, start);
       else retainCheckpoint(nextCache, -1, null, budgetBytes, engineBytes);
       if (start < actions.length) {
+        if (engine.isTopologyBoard) progress({ completed: start, total: actions.length });
         const result = engine.replayBatch(transaction => {
           for (let index = start; index < actions.length; index++) {
             if (index % REPLAY_CHECKPOINT_INTERVAL === 0 && !checkpoints.has(index)) {
@@ -330,6 +450,7 @@ export function createTaskRuntime(options = {}) {
             }
             const step = applyAction(transaction, actions[index]);
             if (!step.success) throw Error(`${step.reason}:${index + 1}`);
+            if (engine.isTopologyBoard) progress({ completed: index + 1, total: actions.length });
           }
           return { success: true };
         });
@@ -365,16 +486,16 @@ export function createTaskRuntime(options = {}) {
       if (ticket === sequence && pending) {
         pending.reservedBytes = pending.geometryBytes
           + cacheEncodedBytes([pending.settingsKey, pending.actionKeys, pending.knownActionKeys]);
-        const entry = captureCheckpoint(pending.engine, budgetBytes - pending.reservedBytes);
+        const entry = captureCheckpoint(pending.engine, budgetBytes - pending.reservedBytes, pending.history);
         if (entry) {
-          retainCheckpoint(pending, pending.actionKeys.length, entry, budgetBytes, entry.encodedBytes);
-          pending.engineBytes = entry.encodedBytes;
+          retainCheckpoint(pending, pending.actionKeys.length, entry, budgetBytes, entry.engineBytes);
+          pending.engineBytes = entry.engineBytes;
           cached = pending;
         }
       }
       return result;
     };
-    const result = runTask(message, restore, recordAction);
+    const result = runTask(message, restore, recordAction, hooks);
     return result?.then ? result.then(complete) : complete(result);
   };
 }
@@ -384,15 +505,23 @@ function cacheEncodedBytes(value) {
     : item instanceof Set ? [...item] : item).length * 2;
 }
 
-function captureCheckpoint(engine, availableBytes) {
-  let historyBytes = 0;
-  for (const hash of engine.historyHashes) {
-    historyBytes += hash.length * 2;
-    if (historyBytes > availableBytes) return null;
-  }
+function captureCheckpoint(engine, availableBytes, history) {
   const state = engine.isTopologyBoard ? engine._captureTopologyState() : engine._captureReplayState();
+  const engineBytes = cacheEncodedBytes(state);
+  if (engineBytes + history.bytes > availableBytes) return null;
+  const hashes = [...state.historyHashes], additions = hashes.filter(hash => !history.indexes.has(hash));
+  const addedBytes = additions.reduce((bytes, hash) => bytes + cacheEncodedBytes(hash) + 2, 0);
+  const firstNewIndex = history.values.length;
+  const newIndexes = new Map(additions.map((hash, index) => [hash, firstNewIndex + index]));
+  state.historyHashes = hashes.map(hash => history.indexes.get(hash) ?? newIndexes.get(hash));
   const encodedBytes = cacheEncodedBytes(state);
-  return encodedBytes <= availableBytes ? { state, encodedBytes } : null;
+  if (encodedBytes + engineBytes + history.bytes + addedBytes > availableBytes) return null;
+  for (const hash of additions) {
+    history.indexes.set(hash, history.values.length);
+    history.values.push(hash);
+  }
+  history.bytes += addedBytes;
+  return { state, encodedBytes, engineBytes };
 }
 
 function retainCheckpoint(cache, cursor, entry, budgetBytes, engineBytes) {
@@ -402,7 +531,7 @@ function retainCheckpoint(cache, cursor, entry, budgetBytes, engineBytes) {
     cache.checkpointBytes += entry.encodedBytes;
   }
   while (cache.checkpoints.size && (cache.checkpoints.size > REPLAY_CHECKPOINT_LIMIT
-    || cache.checkpointBytes + cache.reservedBytes + engineBytes > budgetBytes)) {
+    || cache.checkpointBytes + cache.reservedBytes + cache.history.bytes + engineBytes > budgetBytes)) {
     const oldest = [...cache.checkpoints.keys()].find(value => value !== 0)
       ?? cache.checkpoints.keys().next().value;
     cache.checkpointBytes -= cache.checkpoints.get(oldest).encodedBytes;
@@ -432,17 +561,18 @@ function withNativeClone(task) {
   } catch (error) { release(); throw error; }
 }
 
-export function executeTask(message) {
-  return withNativeClone(() => taskRuntime(message));
+export function executeTask(message, progress) {
+  return withNativeClone(() => taskRuntime(message, progress));
 }
 
-export function handleWorkerMessage(message) {
+export function handleWorkerMessage(message, postProgress = () => {}) {
   const success = result => ({ id: message.id, context: message.context, ok: true, result });
   const failure = error => ({ id: message.id, context: message.context, ok: false,
     error: typeof error.code === 'string' && /^[A-Z][A-Z0-9_]{1,79}$/.test(error.code)
       ? error.code : error.message || 'COMPUTE_FAILED' });
   try {
-    const result = executeTask(message);
+    const result = executeTask(message, progress => postProgress({ type: 'PROGRESS',
+      id: message.id, context: message.context, progress }));
     return result?.then ? result.then(success, failure) : success(result);
   } catch (error) { return failure(error); }
 }

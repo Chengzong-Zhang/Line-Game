@@ -1,6 +1,8 @@
 import { createLocalGameSession, TUTORIAL_LEVELS, randomInitialPositions, randomInitialRoots, requiresExplicitStartingPoints, startingPointSettings, createLocalUndoTimeline, planLocalUndo, consumeLocalUndo, recordUndoAction } from './core.js';
-import { settingsFor, withNewGameProtectionRule, withoutInactiveProtectionRule, MODES, LEGACY_PROTECTION_RULE, SURFACE_RULES, isTopologySettings, normalizeGameSettings, topologySettingsFor, createTopologyLocalGameSession,
+import { settingsFor, withNewGameProtectionRule, withoutInactiveProtectionRule, MODES, LEGACY_PROTECTION_RULE, SURFACE_RULES, isTopologySettings, normalizeGameSettings, topologySettingsFor, topologySessionFromComputedState,
   TOPOLOGY_LOCAL_SESSION_FORMAT, TOPOLOGY_LOCAL_SESSION_SCHEMA_VERSION, restoreGame } from './state.js';
+import { trustComputedSave } from './storage.js';
+import { isVerifiedComputedSession } from './scheduler.js';
 import { presetControllers, validateControllers, controllersMode, defaultAIProfile, playerIds } from './controllers.js';
 import { normalizePlayOptions, validatePlayProgress, validateUndoUsage } from './play-options.js';
 import { TurnClock } from './turn-clock.js';
@@ -35,6 +37,7 @@ export class GameSession {
     this.scheduler = scheduler; this.store = store; this.onChange = onChange;
     this.settings = settingsFor(); this.actions = []; this.mode = 'ai-white'; this.difficulty = 'simple';
     this.snapshot = null; this.stateHash = null; this.topologyState = null; this.busy = false; this.epoch = 0;
+    this.computedState = null; this.sourceReplay = null; this.processingProgress = null; this.savedComputedState = null;
     this.hidden = false; this.paused = false; this.error = null; this.saveError = false; this.saveErrorCode = null; this.restorePending = false;
     this.replayIndex = null; this.tutorial = null; this.savedGame = null; this.hintPoint = null;
     this.replayView = null; this.controllers = null;
@@ -85,27 +88,34 @@ export class GameSession {
     const epoch = this.begin();
     this.undoPending = true;
     try {
-      const result = await this.scheduler.request('STATE', { settings: this.settings, actions }, this.context(), 0);
+      const result = await this.scheduler.request('STATE', { settings: this.settings, actions }, this.context(), 0,
+        this.processingOptions(epoch, 'load'));
       if (!this.isCurrent(epoch)) return false;
       this.actions = actions; this.snapshot = result.snapshot; this.stateHash = result.stateHash;
       this.topologyState = result.topologyState ?? null; this.undoUsage = usage;
+      this.computedState = result; this.sourceReplay = null;
       this.clock.reset(this.settings.turnTimeLimitSeconds * 1000); this.busy = false; this.paused = false;
-      this.undoPending = false; this.save(); this.notify(); void this.maybeAI(); return true;
+      this.undoPending = false; this.processingProgress = null; this.save(); this.notify(); void this.maybeAI(); return true;
     } catch (error) { this.failed(epoch, error); return false; }
     finally { if (epoch === this.epoch) { this.undoPending = false; this.notify(); } }
   }
   capture({ checkpoint = false } = {}) {
+    const computed = this.replayView?.computedState ?? this.computedState;
     const session = isTopologySettings(this.settings) && checkpoint
       ? { format: TOPOLOGY_LOCAL_SESSION_FORMAT, schemaVersion: TOPOLOGY_LOCAL_SESSION_SCHEMA_VERSION,
         topologyProtocolVersion: this.settings.topologyProtocolVersion, settings: clone(this.settings), actions: clone(this.actions),
         boardHash: this.settings.boardHash, stateHash: this.stateHash }
       : isTopologySettings(this.settings)
-      ? createTopologyLocalGameSession(this.settings, this.actions, this.topologyState, this.stateHash)
+      ? topologySessionFromComputedState(this.settings, this.actions, computed ?? {
+        boardHash: this.settings.boardHash, topologyState: this.replayView?.topologyState ?? this.topologyState, stateHash: this.stateHash })
       : createLocalGameSession(this.settings, this.actions);
-    return { session, mode: this.mode, difficulty: this.difficulty,
+    const payload = { session, mode: this.mode, difficulty: this.difficulty,
       ...(this.controllers ? { controllers: clone(this.controllers) } : {}),
       ...(this.undoUsage.usedCount ? { undoUsage: clone(this.undoUsage) } : {}),
-      ...(this.settings.turnTimerEnabled || this.hintsUsed ? { progress: { remainingMs: this.clock.remaining(), hintsUsed: this.hintsUsed } } : {}) };
+      ...(this.settings.turnTimerEnabled || this.hintsUsed ? { progress: { remainingMs: this.clock.remaining(), hintsUsed: this.hintsUsed } } : {}),
+      ...(this.sourceReplay ? { sourceReplay: this.sourceReplay } : {}) };
+    if (isTopologySettings(this.settings) && isVerifiedComputedSession(computed, session)) trustComputedSave(payload, computed);
+    return payload;
   }
   context(settings = this.settings, snapshot = this.snapshot) {
     const topology = isTopologySettings(settings);
@@ -121,10 +131,17 @@ export class GameSession {
     if (!keepReplayPlayback) this.stopReplayPlayback();
     this.scheduler.cancel({ keepIdle: true }); this.epoch++; this.busy = true; this.error = null; this.hintPoint = null;
     this.modelLoading = null;
+    this.processingProgress = null;
     this.undoPending = false;
     this.notify(); return this.epoch;
   }
   isCurrent(epoch) { return epoch === this.epoch && !this.hidden; }
+  processingOptions(epoch, stage) {
+    return { onProgress: progress => {
+      if (!this.isCurrent(epoch)) return;
+      this.processingProgress = { ...progress, stage }; this.notify();
+    } };
+  }
   save() {
     if (!this.snapshot || this.tutorial || this.replayIndex !== null) return;
     if (this.restorePending) { this.saveError = true; this.saveErrorCode = 'SAVE_RESTORE_PENDING'; return false; }
@@ -147,17 +164,22 @@ export class GameSession {
     try {
       settings = normalizeGameSettings(settings);
       const topology = isTopologySettings(settings);
-      const session = topology ? createTopologyLocalGameSession(settings, actions, options.topologyState, options.expectedHash) : null;
-      if (session) { settings = session.settings; actions = session.actions; }
-      else settings = withoutInactiveProtectionRule({ ...settings, ...normalizePlayOptions(settings) });
+      if (!topology) settings = withoutInactiveProtectionRule({ ...settings, ...normalizePlayOptions(settings) });
       const controllers = validateSessionControllers(options.controllers, settings);
       const progress = validatePlayProgress(options.progress, settings);
       const undoUsage = validateUndoUsage(options.undoUsage, settings);
       // A new topology game must not inherit a prior game's board identity or
       // protocol in the Worker envelope while its initial state is built.
-      const result = await this.scheduler.request('STATE', { settings, actions }, { ...this.context(settings, null), epoch }, 0);
+      const previousResult = options.computedResult;
+      const result = topology && isVerifiedComputedSession(previousResult, {
+        format: TOPOLOGY_LOCAL_SESSION_FORMAT, schemaVersion: TOPOLOGY_LOCAL_SESSION_SCHEMA_VERSION,
+        topologyProtocolVersion: settings.topologyProtocolVersion, boardHash: settings.boardHash,
+        settings, actions, stateHash: previousResult?.stateHash })
+        ? previousResult : await this.scheduler.request('STATE', { settings, actions },
+          { ...this.context(settings, null), epoch }, 0, this.processingOptions(epoch, 'load'));
       if (!this.isCurrent(epoch)) return false;
       if (options.expectedHash && result.stateHash !== options.expectedHash) throw new Error('STATE_MISMATCH');
+      if (options.topologyState !== undefined && checksum(options.topologyState) !== result.stateHash) throw new Error('STATE_MISMATCH');
       this.settings = clone(settings); this.actions = clone(actions);
       this.mode = settings.playerCount > 2 ? 'human' : MODES.includes(options.mode) ? options.mode : this.mode;
       this.controllers = controllers;
@@ -167,6 +189,8 @@ export class GameSession {
       this.hintsUsed = progress.hintsUsed; this.clock.reset(progress.remainingMs);
       this.undoUsage = undoUsage; this.undoPending = false;
       this.snapshot = result.snapshot; this.stateHash = result.stateHash; this.topologyState = result.topologyState ?? null;
+      this.computedState = result; this.sourceReplay = typeof options.sourceReplay === 'string' ? options.sourceReplay : null;
+      this.processingProgress = null;
       this.busy = false; this.paused = Boolean(options.paused);
       this.restorePending = false;
       if (options.save !== false) this.save();
@@ -178,10 +202,22 @@ export class GameSession {
   async restore() {
     this.restorePending = true;
     this.paused = true;
-    this.begin();
+    const restoreEpoch = this.begin();
     let stored;
-    try { stored = this.store.read(); }
-    catch (_) { this.busy = false; this.error = 'SAVE_READ_FAILED'; this.notify(); return false; }
+    const computed = new Map();
+    try {
+      stored = typeof this.store.readAsync === 'function'
+        ? await this.store.readAsync(async payload => {
+          if (!this.isCurrent(restoreEpoch)) throw new Error('CANCELLED');
+          const result = await this.scheduler.request('VALIDATE_SAVE', { payload }, this.context(), 0,
+            this.processingOptions(restoreEpoch, 'load'));
+          if (!this.isCurrent(restoreEpoch)) throw new Error('CANCELLED');
+          computed.set(checksum([payload.session.settings, payload.session.actions,
+            payload.session.stateHash ?? checksum(payload.session.topologyState)]), result);
+          return result;
+        }) : this.store.read();
+      if (!this.isCurrent(restoreEpoch)) return false;
+    } catch (_) { if (this.isCurrent(restoreEpoch)) { this.busy = false; this.error = 'SAVE_READ_FAILED'; this.notify(); } return false; }
     // A readable predecessor cannot establish which position is newest while
     // another slot is inaccessible. Keep both untouched until reading works.
     if (stored.unreadable?.length) {
@@ -203,6 +239,8 @@ export class GameSession {
       }
       const loaded = await this.load(p.session.settings, p.session.actions,
         { ...p, ...(topology ? { expectedHash: p.session.stateHash ?? checksum(p.session.topologyState) } : {}),
+          computedResult: topology ? computed.get(checksum([p.session.settings, p.session.actions,
+            p.session.stateHash ?? checksum(p.session.topologyState)])) : undefined,
           save: false, autoplay: false, paused: true, restoring: true });
       if (this.epoch !== expectedEpoch) return false;
       if (loaded) {
@@ -296,6 +334,7 @@ export class GameSession {
       if (!this.isCurrent(epoch)) return false;
       this.actions = [...this.actions, normalized]; this.snapshot = result.snapshot; this.stateHash = result.stateHash;
       this.topologyState = result.topologyState ?? null;
+      this.computedState = result; this.sourceReplay = null;
       this.undoUsage = isTopologySettings(this.settings) ? this.undoUsage : recordUndoAction(this.undoUsage, normalized.player);
       this.clock.reset(this.settings.turnTimeLimitSeconds * 1000);
       this.busy = false;
@@ -361,24 +400,24 @@ export class GameSession {
   failed(epoch, error) {
     if (!this.isCurrent(epoch) || error.message === 'CANCELLED') return;
     this.stopReplayPlayback();
-    this.busy = false; this.modelLoading = null; this.error = error.message; this.paused = true; this.notify();
+    this.busy = false; this.modelLoading = null; this.processingProgress = null; this.error = error.message; this.paused = true; this.notify();
   }
   pause() {
     this.stopReplayPlayback();
     this.undoPending = false;
-    this.epoch++; this.scheduler.cancel(); this.busy = false; this.modelLoading = null; this.paused = true; this.save(); this.notify();
+    this.epoch++; this.scheduler.cancel({ keepIdle: true }); this.busy = false; this.modelLoading = null; this.processingProgress = null; this.paused = true; this.save(); this.notify();
   }
   resume() {
     if (this.restorePending) { this.notify(); return; }
     this.hidden = false; this.paused = false; this.error = null; this.notify(); void this.maybeAI();
   }
-  hide() { this.pause(); this.hidden = true; }
+  hide() { this.pause(); this.hidden = true; this.scheduler.cancel(); }
   show() { this.hidden = false; this.notify(); }
   async replay(index, { autoplay = false } = {}) {
     if (!this.snapshot || this.tutorial || this.hidden || !Number.isInteger(index)) return false;
     if (this.replayIndex === null) {
       this.replayView = { snapshot: clone(this.snapshot), stateHash: this.stateHash,
-        topologyState: this.topologyState ? clone(this.topologyState) : null };
+        topologyState: this.topologyState ? clone(this.topologyState) : null, computedState: this.computedState };
       this.replayIndex = this.actions.length;
       this.replayStateHash = this.stateHash;
     }
@@ -386,11 +425,11 @@ export class GameSession {
     const epoch = this.begin({ keepReplayPlayback: autoplay });
     try {
       const result = await this.scheduler.request('STATE', { settings: this.settings,
-        actions: this.actions.slice(0, target) }, this.context(), 0);
+        actions: this.actions.slice(0, target) }, this.context(), 0, this.processingOptions(epoch, 'seek'));
       if (!this.isCurrent(epoch)) return false;
       // Commit cursor and board together; cancellation must not mislabel an older board.
       this.snapshot = result.snapshot; this.replayStateHash = result.stateHash; this.topologyState = result.topologyState ?? null;
-      this.replayIndex = target; this.busy = false; this.notify(); return true;
+      this.replayIndex = target; this.busy = false; this.processingProgress = null; this.notify(); return true;
     } catch (error) { this.failed(epoch, error); return false; }
   }
   stopReplayPlayback() {
@@ -413,10 +452,11 @@ export class GameSession {
     if (this.replayIndex === null || this.hidden) return null;
     const cursor = this.replayIndex, epoch = this.begin();
     try {
-      const result = await this.scheduler.request('REPLAY_STEP', { settings: this.settings, actions: this.actions, cursor }, this.context(), 0);
+      const result = await this.scheduler.request('REPLAY_STEP', { settings: this.settings, actions: this.actions, cursor }, this.context(), 0,
+        this.processingOptions(epoch, 'seek'));
       if (!this.isCurrent(epoch) || this.replayIndex !== cursor) return null;
       if (result.stateHash !== this.replayStateHash) throw new Error('STATE_MISMATCH');
-      this.busy = false; this.notify(); return result;
+      this.busy = false; this.processingProgress = null; this.notify(); return result;
     } catch (error) { this.failed(epoch, error); return null; }
   }
   async forkReplay({ keepPlayers = false, archive, target = this, canCommit = () => true } = {}) {
@@ -424,23 +464,25 @@ export class GameSession {
     if (!(target instanceof GameSession) || target.hidden || target.busy || target.restorePending) return false;
     const targetEpoch = target.epoch;
     const cursor = this.replayIndex, expectedHash = this.replayStateHash;
-    const original = this.capture(), settings = clone(this.settings), actions = clone(this.actions.slice(0, cursor));
+    const original = this.capture({ checkpoint: true }), settings = clone(this.settings), actions = clone(this.actions.slice(0, cursor));
     const mode = keepPlayers ? this.mode : 'human', controllers = keepPlayers ? clone(this.controllers) : null;
     const epoch = this.begin();
     try {
       if (typeof archive !== 'function') throw new Error('BRANCH_ARCHIVE_REQUIRED');
-      const result = await this.scheduler.request('STATE', { settings, actions }, this.context(), 0);
+      const result = await this.scheduler.request('STATE', { settings, actions }, this.context(), 0,
+        this.processingOptions(epoch, 'load'));
       if (!this.isCurrent(epoch) || this.replayIndex !== cursor
         || target !== this && (target.epoch !== targetEpoch || target.hidden)) return false;
       if (result.stateHash !== expectedHash || result.snapshot.gameOver) throw new Error('STATE_MISMATCH');
       // The room can keep receiving updates while this local verification runs.
       // Leaving the branch panel invalidates its pending write independently.
-      if (!canCommit()) { this.busy = false; this.notify(); return false; }
+      if (!canCommit()) { this.busy = false; this.processingProgress = null; this.notify(); return false; }
       const branchSession = isTopologySettings(settings)
-        ? createTopologyLocalGameSession(settings, actions, result.topologyState, result.stateHash)
+        ? topologySessionFromComputedState(settings, actions, result)
         : createLocalGameSession(settings, actions);
       const payload = { session: branchSession, mode, difficulty: this.difficulty,
         ...(controllers ? { controllers } : {}) };
+      if (isTopologySettings(settings) && isVerifiedComputedSession(result, branchSession)) trustComputedSave(payload, result);
       // Both writes are synchronous. Preserve the complete original before the
       // branch becomes the automatic save. Commit memory only after both writes;
       // the original archive also survives an unverified branch save.
@@ -450,12 +492,13 @@ export class GameSession {
       target.settings = settings; target.actions = actions; target.mode = mode; target.controllers = controllers;
       target.difficulty = this.difficulty;
       target.snapshot = result.snapshot; target.stateHash = result.stateHash; target.topologyState = result.topologyState ?? null;
+      target.computedState = result; target.sourceReplay = null;
       target.replayIndex = null; target.replayStateHash = null; target.replayView = null;
       target.tutorial = null; target.savedGame = null; target.hintPoint = null; target.modelLoading = null; target.undoPending = false;
       target.hintsUsed = 0; target.clock.reset(settings.turnTimeLimitSeconds * 1000);
       target.undoUsage = { usedCount: 0, blockedPlayers: [] };
-      target.busy = false; target.paused = true; target.saveError = false;
-      this.busy = false;
+      target.busy = false; target.paused = true; target.saveError = false; target.processingProgress = null;
+      this.busy = false; this.processingProgress = null;
       target.notify(); if (target !== this) this.notify(); return true;
     } catch (error) { this.failed(epoch, error); return false; }
   }
@@ -495,6 +538,7 @@ export class GameSession {
     if (this.replayView) {
       this.snapshot = this.replayView.snapshot; this.stateHash = this.replayView.stateHash;
       this.topologyState = this.replayView.topologyState ?? null;
+      this.computedState = this.replayView.computedState ?? null;
     }
     this.replayView = null; this.notify(); return true;
   }
@@ -505,6 +549,7 @@ export class GameSession {
       if (this.replayIndex !== null) this.exitReplay();
       saved = this.snapshot ? { ...this.capture(), snapshot: clone(this.snapshot), stateHash: this.stateHash,
         topologyState: this.topologyState ? clone(this.topologyState) : null } : null;
+      this.savedComputedState = this.computedState;
     }
     const level = TUTORIAL_LEVELS[index];
     if (!level) return this.exitTutorial();
@@ -526,7 +571,9 @@ export class GameSession {
       const progress = validatePlayProgress(saved.progress, this.settings);
       this.hintsUsed = progress.hintsUsed; this.clock.reset(progress.remainingMs);
       this.snapshot = saved.snapshot; this.stateHash = saved.stateHash; this.topologyState = saved.topologyState ?? null;
-    } else { this.snapshot = null; this.actions = []; this.stateHash = null; this.topologyState = null; }
+      this.computedState = this.savedComputedState; this.sourceReplay = saved.sourceReplay ?? null;
+    } else { this.snapshot = null; this.actions = []; this.stateHash = null; this.topologyState = null; this.computedState = null; this.sourceReplay = null; }
+    this.savedComputedState = null;
     return Boolean(saved);
   }
   async exitTutorial() {

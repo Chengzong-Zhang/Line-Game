@@ -51,13 +51,21 @@ test('temporary Worker failure cannot load an older valid checkpoint or let hide
       const restored = new sut.GameSession(g.scheduler, new sut.SaveStore(storage));
       if (priorSnapshot) assert.equal(await restored.load(old.session.settings, old.session.actions,
         { ...old, save: false, autoplay: false }), true);
-      let requests = 0;
+      let requests = 0, loads = 0, failedLatest = false;
       g.scheduler.request = (kind, ...args) => {
-        if (kind === 'STATE' && ++requests === 1) return Promise.reject(Error('WORKER_TIMEOUT'));
+        if (kind === 'STATE') loads++;
+        if (kind === 'VALIDATE_SAVE') {
+          requests++;
+          if (args[0].payload.session.actions.length === 1 && !failedLatest) {
+            failedLatest = true; return Promise.reject(Error('WORKER_TIMEOUT'));
+          }
+        }
         return request(kind, ...args);
       };
       assert.equal(await restored.restore(), false);
-      assert.equal(requests, 1, 'must not load the older record');
+      assert.equal(requests, 2, 'both stored slots are checked in isolation');
+      assert.equal(failedLatest, true);
+      assert.equal(loads, 0, 'must not load the older record after latest-slot validation fails');
       assert.equal(restored.restorePending, true);
       restored.resume();
       assert.ok(!restored.canPlay());
@@ -172,7 +180,7 @@ test('retry-reading UI restores the original game without creating or saving a n
     assert.equal(writes, 0);
     const states = [], request = h.app.session.scheduler.request.bind(h.app.session.scheduler);
     h.app.session.scheduler.request = (kind, payload, ...args) => {
-      if (kind === 'STATE') states.push(payload);
+      if (kind === 'VALIDATE_SAVE') states.push(payload.payload.session);
       return request(kind, payload, ...args);
     };
     storage.get = get;
@@ -182,8 +190,7 @@ test('retry-reading UI restores the original game without creating or saving a n
     assert.deepEqual(h.app.session.actions, g.session.actions);
     assert.equal(writes, 0);
     assert.deepEqual(new Map([...storage.map].filter(([key]) => key.startsWith(prefix))), before);
-    assert.equal(states.length, 1);
-    assert.equal(states[0].actions.length, 1);
+    assert.deepEqual(states.map(state => state.actions.length).sort(), [0, 1]);
   } finally { h?.app.dispose(); g.scheduler.cancel(); }
 });
 
