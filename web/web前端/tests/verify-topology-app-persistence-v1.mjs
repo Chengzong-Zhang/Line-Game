@@ -414,11 +414,11 @@ const rootsBeforeNew = structuredClone(oldController.engine.initialRoots);
 oldApp.updateLocalPlayer({color:'BLACK',patch:{choice:'human'}});
 oldApp.updateLocalPlayer({color:'WHITE',patch:{choice:'human'}});
 assert.equal(await oldApp.startLocalMatch(),true);
-assert.equal(oldController.engine.boardDefinition.topology.movementStrategy,'simple-rays-v3');
+assert.equal(oldController.engine.boardDefinition.topology.movementStrategy,'simple-rays-v4');
 assert.notEqual(oldController.engine.boardHash,oldEncoded.boardHash);
 assert.deepEqual(oldController.engine.initialRoots,rootsBeforeNew);
 assert.equal(oldApp.selectedTopologyHash.value,oldController.engine.boardHash);
-assert.equal(oldApp.selectedTopologyDefinition.value.topology.movementStrategy,'simple-rays-v3');
+assert.equal(oldApp.selectedTopologyDefinition.value.topology.movementStrategy,'simple-rays-v4');
 assert.equal(loadTopologyLocalGameSession().boardHash,oldController.engine.boardHash);
 
 // Real app save/reload path: a 5-point torus retains its setup identity,

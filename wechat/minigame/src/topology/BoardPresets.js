@@ -35,7 +35,7 @@ function makeRectangularTriangularPatch(width, height, preset) {
     topology: {
       family: "surface",
       preset,
-      movementStrategy: "simple-rays-v3",
+      movementStrategy: "simple-rays-v4",
       territoryStrategy: "surface-discrete-v1",
       specialVertexPolicy: "stop",
     },
@@ -171,7 +171,7 @@ export function createTetrahedronBoardDefinition(options = {}) {
   if (!Number.isInteger(gridSize) || gridSize < 5 || gridSize > 15) throw new Error("gridSize must be 5 through 15.");
   const m = Math.floor((gridSize - 1) / 2), extent = 2 * m;
   const definition = createLegacyBoardDefinition({ gridSize: extent + 1, boardShape: "triangle" });
-  definition.topology = { ...definition.topology, family: "surface", preset: "tetrahedron", movementStrategy: "simple-rays-v3" };
+  definition.topology = { ...definition.topology, family: "surface", preset: "tetrahedron", movementStrategy: "simple-rays-v4" };
   definition.startingVertices = { BLACK: vertexId(0, 0), WHITE: vertexId(m, m) };
   for (let i = 0; i < m; i += 1) {
     addPair(definition, "tetra:top:" + i, [[i, 0], [i + 1, 0]], [[extent - i, 0], [extent - i - 1, 0]], ([x]) => [extent - x, 0]);
@@ -201,7 +201,7 @@ export function createConeBoardDefinition(options = {}) {
   }
   const definition = {
     schemaVersion: 1, coordinateSystem: "triangular-axial-v1",
-    topology: { family: "surface", preset: "cone", movementStrategy: "simple-rays-v3", territoryStrategy: "surface-discrete-v1", specialVertexPolicy: "stop" },
+    topology: { family: "surface", preset: "cone", movementStrategy: "simple-rays-v4", territoryStrategy: "surface-discrete-v1", specialVertexPolicy: "stop" },
     vertices, faces, seamPairs: [],
     startingVertices: { BLACK: vertexId(r, 0), WHITE: vertexId(r, r) },
     scoring: { strategy: "canonical-vertices-v1" },

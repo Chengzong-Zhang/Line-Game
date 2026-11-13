@@ -164,7 +164,11 @@ const viabilityCache = new Map();
 function feasibility(kind, settings, prng) {
   const key = `${kind}:${settings.gridSize}:${settings.playerCount}:${settings.minStartDistance}`;
   if (viabilityCache.has(key)) return viabilityCache.get(key);
-  const d = template(kind, settings.gridSize), compiled = compileBoard(d);
+  const d = template(kind, settings.gridSize);
+  // Generator v4 is a reproducible definition format. Fresh matches upgrade
+  // its movement strategy at the explicit new-match boundary.
+  d.topology.movementStrategy = 'simple-rays-v3';
+  const compiled = compileBoard(d);
   if (!compiled.ok || !isRandomSurfaceManifold(compiled.value, kind)) { viabilityCache.set(key, null); return null; }
   const random = prng(`v4-feasibility:${key}`);
   let witness = null;
@@ -199,6 +203,7 @@ export function generateRandomSurfaceBoard(options, seed, createPrng) {
   const [kind] = selected;
   for (let attempt = 1; attempt <= settings.maxAttempts; attempt++) {
     const candidate = template(kind, settings.gridSize, random);
+    candidate.topology.movementStrategy = 'simple-rays-v3';
     const candidateBoard = compileBoard(candidate);
     if (!candidateBoard.ok || !isRandomSurfaceManifold(candidateBoard.value, kind)) continue;
     const definition = layout(candidate, candidateBoard.value, settings.playerCount, settings.minStartDistance, random);

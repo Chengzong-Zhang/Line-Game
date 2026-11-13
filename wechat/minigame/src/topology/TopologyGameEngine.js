@@ -226,6 +226,12 @@ function cloneTerritory(territory) {
     area: territory.area,
     displayArea: territory.displayArea ?? territory.area,
     renderPoints: [...(territory.renderPoints ?? [])],
+    ...(territory.ownedSampleIds ? {
+      ownedSampleIds: [...territory.ownedSampleIds],
+      ownedArea: territory.ownedArea,
+      nodeCount: territory.nodeCount,
+      linePointCount: territory.linePointCount,
+    } : {}),
     ...(territory.components ? { components: territory.components.map((component) => ({
       ...component,
       sampleIds: [...component.sampleIds],
@@ -636,7 +642,7 @@ export class TopologyGameEngine {
         // The legacy crawl connects the first node in each direction.
         if (path.vertices.slice(1, -1).some((id) => nodeSet.has(id))) continue;
         if ([...this.topologyPaths[player].values()].some((existing) =>
-          this.boardDefinition.topology.movementStrategy === "simple-rays-v3"
+          ["simple-rays-v3", "simple-rays-v4"].includes(this.boardDefinition.topology.movementStrategy)
             ? physicalPathKey(this.compiledBoard, existing) === physicalPathKey(this.compiledBoard, path)
             : samePhysicalPath(existing, path))) continue;
         this.topologyPaths[player].set(path.pathId, cloneConnection(path));
@@ -645,22 +651,37 @@ export class TopologyGameEngine {
     }
   }
 
-  _addNode(point, player = this.currentPlayer) {
+  _addNode(point, player = this.currentPlayer, diagnostics = null) {
     const vertexId = this._canonicalId(point);
-    if (!vertexId || this.resignedPlayers.has(player)) return false;
+    if (!vertexId || this.resignedPlayers.has(player)) {
+      if (diagnostics) diagnostics.detailReason = vertexId ? "PLAYER_RESIGNED" : "UNKNOWN_VERTEX";
+      return false;
+    }
     const originalState = this.grid.get(vertexId);
     const empty = originalState === this._runtime.pointState.EMPTY;
     const ownLine = this._isOwnLineState(originalState, player);
     const enemyLine = this._isEnemyLineState(originalState, player);
-    if (!empty && !ownLine && !enemyLine) return false;
-    if (this._isInProtectionZone(vertexId, player)) return false;
+    if (!empty && !ownLine && !enemyLine) {
+      if (diagnostics) diagnostics.detailReason = "OCCUPIED";
+      return false;
+    }
+    if (this._isInProtectionZone(vertexId, player)) {
+      if (diagnostics) diagnostics.detailReason = "PROTECTION_ZONE";
+      return false;
+    }
     const cutsEnemyPath = enemyLine && this._getOpponents(player).some((opponent) =>
       [...this.topologyPaths[opponent].values()].some((path) =>
         path.vertices.slice(1, -1).includes(vertexId) && this._pathsIntactFor(opponent, path)));
-    if (!cutsEnemyPath && !this._checkThreePointLimitation(vertexId, player)) return false;
+    if (!cutsEnemyPath && !this._checkThreePointLimitation(vertexId, player)) {
+      if (diagnostics) diagnostics.detailReason = "THREE_POINT_LIMIT";
+      return false;
+    }
 
     const connections = this._connectionsForPlacement(vertexId, player, originalState);
-    if (!connections.length) return false;
+    if (!connections.length) {
+      if (diagnostics) diagnostics.detailReason = "NO_CONNECTION";
+      return false;
+    }
     this.grid.set(vertexId, this._getPlayerStates(player).node);
     for (const connection of connections) {
       this.topologyPaths[player].set(connection.pathId, cloneConnection(connection));
@@ -670,7 +691,9 @@ export class TopologyGameEngine {
       this._crawlTopology(player);
       for (const opponent of this._getOpponents(player)) this._crawlTopology(opponent);
     }
-    return this.grid.get(vertexId) === this._getPlayerStates(player).node;
+    const connected = this.grid.get(vertexId) === this._getPlayerStates(player).node;
+    if (!connected && diagnostics) diagnostics.detailReason = "DISCONNECTED";
+    return connected;
   }
 
   _computeStateHash(nextPlayer) {
@@ -744,12 +767,14 @@ export class TopologyGameEngine {
       return { legal: false, reason: "PLAYER_RESIGNED", state: null, isAttack: false };
     }
     const vertexId = this._canonicalId(point);
-    if (!vertexId) return { legal: false, reason: "INVALID_MOVE", state: null, isAttack: false };
+    if (!vertexId) return { legal: false, reason: "INVALID_MOVE", detailReason: "UNKNOWN_VERTEX", state: null, isAttack: false };
     const originalState = this.grid.get(vertexId);
     const state = this._captureTopologyState();
+    const diagnostics = {};
     try {
-      if (!this._addNode(vertexId, player)) {
-        return { legal: false, reason: "INVALID_MOVE", state: originalState, isAttack: false };
+      if (!this._addNode(vertexId, player, diagnostics)) {
+        return { legal: false, reason: "INVALID_MOVE", detailReason: diagnostics.detailReason,
+          state: originalState, isAttack: false };
       }
       const stateHash = this._computeStateHash(this._getNextPlayer(player));
       if (this.historyHashes.has(stateHash)) {
@@ -840,6 +865,17 @@ export class TopologyGameEngine {
     return { ownedSampleIdsByPlayer: this._coverageByPlayer() };
   }
 
+  _ownedTerritorySummary(player, ownedSampleIds) {
+    const nodeState = this._getPlayerStates(player).node;
+    const nodeCount = ownedSampleIds.filter(id => this.grid.get(id) === nodeState).length;
+    return {
+      ownedSampleIds: [...ownedSampleIds],
+      ownedArea: ownedSampleIds.reduce((area, id) => area + this.compiledBoard.sampleWeights[id], 0),
+      nodeCount,
+      linePointCount: ownedSampleIds.length - nodeCount,
+    };
+  }
+
   _updateTerritories() {
     const position = this._topologyPositionForTerritory();
     for (const player of this.activePlayers) {
@@ -849,6 +885,7 @@ export class TopologyGameEngine {
         area: result.area,
         displayArea: result.area,
         renderPoints: sorted(new Set([...result.ownedSampleIds, ...result.enclosedSampleIds])),
+        ...this._ownedTerritorySummary(player, result.ownedSampleIds),
         components: result.components.map((component) => ({
           ...component,
           sampleIds: [...component.sampleIds],
@@ -873,6 +910,7 @@ export class TopologyGameEngine {
   applyTerritoryCache(territories, territoryStateRevision = this._territoryStateRevision) {
     if (territoryStateRevision !== this._territoryStateRevision || !territories) return false;
     const next = {};
+    const coverageByPlayer = this._coverageByPlayer();
     for (const player of this.activePlayers) {
       const territory = territories[player];
       if (!territory || !Number.isFinite(territory.area) || territory.area < 0
@@ -884,11 +922,16 @@ export class TopologyGameEngine {
           || typeof component.counted !== "boolean"))) return false;
       const components = territory.components
         ?? computeTerritory(this.compiledBoard, this._topologyPositionForTerritory(), player).components;
+      const owned = this._ownedTerritorySummary(player, coverageByPlayer[player]);
+      const area = owned.ownedArea + components.filter(component => component.counted)
+        .reduce((sum, component) => sum + component.weight, 0);
+      if (!Number.isFinite(area) || Math.abs(area - territory.area) > 1e-9 * Math.max(1, area)) return false;
       next[player] = {
         polygon: null,
         area: territory.area,
         displayArea: Number.isFinite(territory.displayArea) ? territory.displayArea : territory.area,
         renderPoints: [...new Set(territory.renderPoints)],
+        ...owned,
         components: components.map((component) => ({ ...component, sampleIds: [...component.sampleIds] })),
       };
     }
@@ -980,28 +1023,38 @@ export class TopologyGameEngine {
     };
   }
 
-  _createActionResult(success, reason) {
-    return { success, reason, snapshot: this._isReplayingBatch ? null : this.getSnapshot() };
+  _createActionResult(success, reason, detailReason) {
+    return { success, reason, ...(detailReason ? { detailReason } : {}),
+      snapshot: this._isReplayingBatch ? null : this.getSnapshot() };
   }
 
   playMove(point) {
     if (this.gameOver) return this._createActionResult(false, "GAME_OVER");
     const state = this._captureTopologyState();
-    if (!this._addNode(point, this.currentPlayer)) return this._createActionResult(false, "INVALID_MOVE");
-    const stateHash = this._computeStateHash(this._getNextPlayer(this.currentPlayer));
-    if (this.historyHashes.has(stateHash)) {
+    const diagnostics = {};
+    try {
+      if (!this._addNode(point, this.currentPlayer, diagnostics)) {
+        this._restoreTopologyState(state);
+        return this._createActionResult(false, "INVALID_MOVE", diagnostics.detailReason);
+      }
+      const stateHash = this._computeStateHash(this._getNextPlayer(this.currentPlayer));
+      if (this.historyHashes.has(stateHash)) {
+        this._restoreTopologyState(state);
+        return this._createActionResult(false, "SUPERKO_VIOLATION");
+      }
+      this.historyHashes.add(stateHash);
+      this.turnCount += 1;
+      this.positionRevision += 1;
+      this._territoryStateRevision += 1;
+      this.consecutiveSkips = 0;
+      this._switchPlayer();
+      this._checkAndAutoSkip();
+      if (!this.deferTerritoryUpdates || this.gameOver) this._updateTerritories();
+      return this._createActionResult(true, null);
+    } catch (error) {
       this._restoreTopologyState(state);
-      return this._createActionResult(false, "SUPERKO_VIOLATION");
+      throw error;
     }
-    this.historyHashes.add(stateHash);
-    this.turnCount += 1;
-    this.positionRevision += 1;
-    this._territoryStateRevision += 1;
-    this.consecutiveSkips = 0;
-    this._switchPlayer();
-    this._checkAndAutoSkip();
-    if (!this.deferTerritoryUpdates || this.gameOver) this._updateTerritories();
-    return this._createActionResult(true, null);
   }
 
   skipTurn() {
@@ -1119,7 +1172,7 @@ export class TopologyGameEngine {
       // vertices from the compiled geometry before it can affect ownership,
       // scoring or Superko.
       assertExactCompiledConnection(this.compiledBoard, path);
-      if (["simple-rays-v2", "simple-rays-v3"].includes(this.compiledBoard.definition.topology.movementStrategy)) {
+      if (["simple-rays-v2", "simple-rays-v3", "simple-rays-v4"].includes(this.compiledBoard.definition.topology.movementStrategy)) {
         if (new Set(path.vertices).size !== path.vertices.length) throw topologyError("INVALID_LOGIC_PATH", "Self-crossing path");
         const inner = new Set(path.vertices.slice(1, -1));
         for (const other of candidatePaths[path.owner].values()) {

@@ -138,6 +138,9 @@ assert.equal(largeGame.playMove('v:1,5').success,true);
 const largeSnapshot=largeGame.getSnapshot();
 const scoreBefore=structuredClone(largeGame.getScoreboard());
 assert.equal(scoreBefore.BLACK.area,61);
+const countedComponents = largeSnapshot.territories.BLACK.components.filter(component => component.counted);
+assert.deepEqual(countedComponents.map(component => component.weight).sort((a,b) => a-b), [3,37]);
+assert.equal(largeSnapshot.territories.BLACK.renderPoints.length,61);
 const largeRegions=buildTopologyTerritoryDisplay(largeSnapshot).filter(part=>part.player==='BLACK');
 assert.ok(largeRegions.some(part=>pointInDisplayPolygon([6.2,6.2],part.polygon)),
   'already-scored large region is displayed even beyond half the surface');

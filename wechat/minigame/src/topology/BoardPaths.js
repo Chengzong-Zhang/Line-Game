@@ -160,21 +160,34 @@ function buildTraversalIndex(board) {
   }
   for (const values of rawCopiesByCanonical.values()) values.sort();
   const seamExits = new Map();
+  const completeSeams = board.definition.topology.movementStrategy === "simple-rays-v4";
   for (const transition of board.directionTransitions ?? []) {
     for (const rule of transition.endpointTransport ?? []) {
       const sourceRawVertexId = transition.sourceFaceSide?.orientedVertices?.[rule.sourceEndpointIndex];
       const targetRawVertexId = transition.targetFaceSide?.orientedVertices?.[rule.targetEndpointIndex];
       if (!sourceRawVertexId || !targetRawVertexId) continue;
-      const key = sourceRawVertexId + "|" + rule.sourceExitDirectionIndex;
-      const values = seamExits.get(key) ?? [];
-      values.push({
-        transition,
-        rule,
-        sourceRawVertexId,
-        targetRawVertexId,
-      });
-      seamExits.set(key, values);
+      const directions = completeSeams
+        ? outwardDirections(rawCoordinates, transition.sourceFaceSide)
+        : [rule.sourceExitDirectionIndex];
+      for (const directionIndex of directions) {
+        const key = sourceRawVertexId + "|" + directionIndex;
+        const values = seamExits.get(key) ?? [];
+        const transported = completeSeams
+          ? { ...rule, sourceExitDirectionIndex: directionIndex,
+            targetEntryDirectionIndex: unfoldedDirection({ rawCoordinates }, transition, directionIndex) }
+          : rule;
+        // Adjacent paired edge occurrences can describe the same zero-length
+        // atlas change at a shared vertex. They have one physical successor.
+        if (completeSeams && values.some(value => value.targetRawVertexId === targetRawVertexId
+          && value.rule.targetEntryDirectionIndex === transported.targetEntryDirectionIndex)) continue;
+        values.push({ transition, rule: transported, sourceRawVertexId, targetRawVertexId });
+        seamExits.set(key, values);
+      }
     }
+  }
+  const edgeClassByOccurrence = new Map();
+  for (const edgeClass of board.edgeClasses ?? []) {
+    for (const occurrence of edgeClass.occurrences ?? []) edgeClassByOccurrence.set(occurrence.id, edgeClass.id);
   }
   const index = {
     rawCoordinates,
@@ -183,6 +196,9 @@ function buildTraversalIndex(board) {
     rawEdgeOccurrences,
     rawCopiesByCanonical,
     seamExits,
+    completeSeams,
+    edgeClassByOccurrence,
+    seamContinuationCache: new Map(),
     realBoundary: new Set(board.realBoundarySampleIds ?? []),
     specialVertices: new Set((board.specialVertices ?? []).map((vertex) => vertex.id)),
     stopOnEntry: new Set((board.specialVertices ?? []).filter(v => !v.manifold || (v.kind === "cycle" && v.incidentEdgeClassCount !== 6)).map(v => v.id)),
@@ -190,6 +206,15 @@ function buildTraversalIndex(board) {
   // Compiled boards are immutable. Do not cache caller-created mutable boards.
   if (Object.isFrozen(board)) traversalIndexCache.set(board, index);
   return index;
+}
+
+function outwardDirections(rawCoordinates, side) {
+  const [from, to] = side.orientedVertices.map(id => rawCoordinates.get(id));
+  const interior = rawCoordinates.get(side.interiorVertexId);
+  const cross = (dx, dy) => (to[0] - from[0]) * dy - (to[1] - from[1]) * dx;
+  const interiorSide = cross(interior[0] - from[0], interior[1] - from[1]);
+  return TRIANGULAR_UNIT_DIRECTIONS.flatMap(([dx, dy], directionIndex) =>
+    cross(dx, dy) * interiorSide < 0 ? [directionIndex] : []);
 }
 
 export function transportDirectionAcrossSeam(board, transition, directionIndex) {
@@ -211,10 +236,45 @@ function regularStep(index, rawVertexId, directionIndex) {
 function continuationKind(index, rawVertexId, directionIndex) {
   const direct = regularStep(index, rawVertexId, directionIndex);
   if (direct) return { kind: "regular", ...direct };
+  if (index.completeSeams) return completeSeamContinuation(index, rawVertexId, directionIndex);
   const exits = index.seamExits.get(rawVertexId + "|" + directionIndex) ?? [];
   if (exits.length === 1) return { kind: "seam", ...exits[0] };
   if (exits.length > 1) return { kind: "ambiguous-seam" };
   return { kind: "none" };
+}
+
+// At a corner several seam changes can be needed before the next real edge.
+// Resolve their finite zero-length state graph, retaining one actual edge
+// class. This also distinguishes a real branch from duplicate atlas routes.
+function completeSeamContinuation(index, rawVertexId, directionIndex) {
+  const startKey = rawVertexId + "|" + directionIndex;
+  const cached = index.seamContinuationCache.get(startKey);
+  if (cached) return cached;
+  const queue = [{ rawVertexId, directionIndex, firstExit: null }];
+  const seen = new Set();
+  const successors = new Map();
+  for (let cursor = 0; cursor < queue.length; cursor++) {
+    const state = queue[cursor];
+    const key = state.rawVertexId + "|" + state.directionIndex;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const step = regularStep(index, state.rawVertexId, state.directionIndex);
+    if (step) {
+      const edgeClass = index.edgeClassByOccurrence.get(step.occurrenceIds[0]) ?? step.occurrenceIds[0];
+      if (!successors.has(edgeClass)) successors.set(edgeClass, state.firstExit);
+      continue;
+    }
+    for (const exit of index.seamExits.get(key) ?? []) {
+      queue.push({ rawVertexId: exit.targetRawVertexId,
+        directionIndex: exit.rule.targetEntryDirectionIndex,
+        firstExit: state.firstExit ?? exit });
+    }
+  }
+  const result = successors.size === 1
+    ? { kind: "seam", ...successors.values().next().value }
+    : { kind: successors.size > 1 ? "ambiguous-seam" : "none" };
+  index.seamContinuationCache.set(startKey, result);
+  return result;
 }
 
 function selectInitialRawCopy(board, index, canonicalVertexId, direction) {
@@ -338,7 +398,7 @@ export function traceRay(board, position, fromVertexId, directionState) {
       });
       rawVertexId = targetRawVertexId;
       canonicalVertexId = board.rawVertexToCanonical[rawVertexId];
-      currentDirection = board.definition.topology.movementStrategy === "simple-rays-v3"
+      currentDirection = ["simple-rays-v3", "simple-rays-v4"].includes(board.definition.topology.movementStrategy)
         ? unfoldedDirection(index, transition, currentDirection) : rule.targetEntryDirectionIndex;
       seamCrossings[seamCrossings.length - 1].targetDirectionState = currentDirection;
       continue;
@@ -471,7 +531,7 @@ export function enumerateConnections(board, position, newVertexId, playerId, opt
   }
   connections.sort((left, right) => compareStableIdentifiers(left.pathId, right.pathId));
   const strategy = board.definition.topology.movementStrategy;
-  if ((strategy !== "simple-rays-v2" && strategy !== "simple-rays-v3") || options.geometryOnly) return connections;
+  if (!["simple-rays-v2", "simple-rays-v3", "simple-rays-v4"].includes(strategy) || options.geometryOnly) return connections;
   // Version 2 prevents a new line from crossing an existing friendly line or
   // passing through another friendly node. The placement itself may be on a
   // line, including an enemy line being cut; only the interior is restricted.
@@ -488,7 +548,7 @@ export function enumerateConnections(board, position, newVertexId, playerId, opt
     // Multiple rays from the same placement can wrap and meet again on a
     // quotient. Resolve them deterministically without creating a crossing.
     if (inner.some(id => occupied.has(id)) || interiors.has(connection.endVertexId)) continue;
-    const physicalKey = strategy === "simple-rays-v3" ? physicalPathKey(board, connection) : null;
+    const physicalKey = ["simple-rays-v3", "simple-rays-v4"].includes(strategy) ? physicalPathKey(board, connection) : null;
     if (physicalKey != null && physicalPaths.has(physicalKey)) continue;
     selected.push(connection);
     if (physicalKey != null) physicalPaths.add(physicalKey);

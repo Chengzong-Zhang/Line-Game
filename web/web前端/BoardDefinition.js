@@ -327,8 +327,8 @@ export function validateBoardDefinition(raw, limits = {}) {
     addError(errors, "INVALID_TOPOLOGY", "topology.family", "Expected planar or surface.");
   }
   if (isPlainObject(raw.topology) && raw.topology.movementStrategy != null
-    && !["simple-rays-v1", "simple-rays-v2", "simple-rays-v3"].includes(raw.topology.movementStrategy)) {
-    addError(errors, "UNSUPPORTED_MOVEMENT_STRATEGY", "topology.movementStrategy", "Expected simple-rays-v1, simple-rays-v2 or simple-rays-v3.");
+    && !["simple-rays-v1", "simple-rays-v2", "simple-rays-v3", "simple-rays-v4"].includes(raw.topology.movementStrategy)) {
+    addError(errors, "UNSUPPORTED_MOVEMENT_STRATEGY", "topology.movementStrategy", "Expected simple-rays-v1, simple-rays-v2, simple-rays-v3 or simple-rays-v4.");
   }
   if (!Array.isArray(raw.vertices) || raw.vertices.length === 0) {
     addError(errors, "INVALID_VERTICES", "vertices", "At least one vertex is required.");
