@@ -7,6 +7,7 @@ import {
 } from "./TerritoryWorkerSession.js?v=20261029-unified-r1";
 import TerritoryWorkerPool from "./TerritoryWorkerPool.js?v=20261029-unified-r1";
 import { decodeTopologyState } from "./TopologyStateCodec.js?v=20261029-unified-r1";
+import { applyReplayConnectionRules } from "./ReplayCompatibility.js?v=20261112-player-feedback-r1";
 
 // GameController 鏄墠绔殑鈥滆兌姘村眰鈥濓細
 // 瀹冩妸 Model(GameEngine)銆乂iew(Renderer) 鍜岃仈鏈哄眰(NetworkManager) 涓茶捣鏉ワ紝
@@ -20,6 +21,14 @@ const ASYNC_TERRITORY_MIN_GRID_SIZE = 15;
 const TOUCH_MOVE_THRESHOLD_CSS_PX = 8;
 const TOUCH_CLICK_SUPPRESSION_MS = 800;
 const TOUCH_CLICK_SUPPRESSION_RADIUS_CSS_PX = 28;
+const REPLAY_CHECKPOINT_INTERVAL = 16;
+const REPLAY_CHECKPOINT_LIMIT = 64;
+const REPLAY_CHECKPOINT_BUDGET_BYTES = 4 * 1024 * 1024;
+
+function replayCacheEncodedBytes(value) {
+  return JSON.stringify(value, (_key, item) => item instanceof Map ? [...item]
+    : item instanceof Set ? [...item] : item).length * 2;
+}
 
 function clonePoint(point) {
   // Topology boards expose canonical vertex IDs rather than a fabricated
@@ -389,7 +398,6 @@ export class GameController {
     this._validGridPoints = nextValidPoints;
     this._engineEpoch += 1;
     this._lastServerActionIndex = 0;
-    this.renderer.invalidate();
     return this.engine;
   }
 
@@ -1274,6 +1282,7 @@ export class GameController {
   }
 
   _syncSnapshot(snapshot, { forceRender = false, scheduleTerritory = true } = {}) {
+    const sourceEngine = this.engine;
     const preview = this._territoryPreview;
     const renderTerritories = snapshot.territoryPending && preview?.engine === this.engine
       && preview.positionRevision === snapshot.positionRevision
@@ -1281,19 +1290,42 @@ export class GameController {
       && preview.currentPlayer === snapshot.currentPlayer
       && preview.territoryStateRevision === this.engine.getTerritoryStateRevision()
       ? preview.territories : null;
-    this.renderer.render({
-      ...snapshot,
-      renderTerritories,
-      legalMoves: this.readOnlyMode ? [] : snapshot.legalMoves,
-      renderEpoch: this._engineEpoch,
-      lastAction: this._cloneLastAction(),
-      lastMoves: this._cloneLastMoves(),
-      inspectionOverlay: this.inspectionOverlay,
-    }, { force: forceRender });
+    let renderingError = null;
+    try {
+      this.renderer.render({
+        ...snapshot,
+        renderTerritories,
+        legalMoves: this.readOnlyMode ? [] : snapshot.legalMoves,
+        renderEpoch: this._engineEpoch,
+        lastAction: this._cloneLastAction(),
+        lastMoves: this._cloneLastMoves(),
+        inspectionOverlay: this.inspectionOverlay,
+      }, { force: forceRender });
+    } catch (error) {
+      renderingError = error;
+      // A failed draw may already have recorded its fingerprint. Invalidate
+      // it so the next ordinary refresh can repaint the committed position.
+      this.renderer.invalidate?.();
+    }
     this._syncCanvasInteractivity(snapshot);
     this._emitStateChange(snapshot);
     if (scheduleTerritory) {
       this._scheduleTerritoryRefresh();
+    }
+    if (sourceEngine !== this.engine || snapshot.positionRevision !== sourceEngine.positionRevision) return;
+    const previousFailure = this._presentationFailure;
+    this._presentationFailure = renderingError
+      ? { engine: sourceEngine, positionRevision: snapshot.positionRevision, error: renderingError } : null;
+    if (renderingError && (previousFailure?.engine !== sourceEngine
+      || previousFailure.positionRevision !== snapshot.positionRevision)) {
+      // Persistence and turn scheduling have already received the committed
+      // state. Report once for that position without turning success into an
+      // apparent rejected move or starting an automatic repaint retry loop.
+      const presentationError = new Error("BOARD_RENDER_FAILED");
+      presentationError.code = "BOARD_RENDER_FAILED";
+      presentationError.cause = renderingError;
+      try { this._reportNetworkError(presentationError); }
+      catch (error) { console.error("Unable to report a board rendering failure.", error); }
     }
   }
 
@@ -1323,6 +1355,7 @@ export class GameController {
       type: "move",
       success: result.success,
       reason: result.reason,
+      ...(result.detailReason ? { detailReason: result.detailReason } : {}),
       player: actingPlayer,
       point: normalizedPoint,
     });
@@ -1330,6 +1363,7 @@ export class GameController {
     return {
       success: result.success,
       reason: result.reason,
+      ...(result.detailReason ? { detailReason: result.detailReason } : {}),
       point: normalizedPoint,
       state: this._buildGameState(result.snapshot),
     };
@@ -1405,9 +1439,12 @@ export class GameController {
     if (this.multiplayerEnabled && this.networkManager?.serverAuthoritative) {
       // The shared service is the sole authority. A lost response must not
       // leave an optimistic move on the local board.
-      if (!this.engine._evaluateMove(point, snapshot.currentPlayer).legal) {
-        this._emitActionFeedback({ type: "move", success: false, reason: "INVALID_MOVE", point });
-        return { success: false, reason: "INVALID_MOVE", state: this.getGameState() };
+      const evaluation = this.engine._evaluateMove(point, snapshot.currentPlayer);
+      if (!evaluation.legal) {
+        const rejection = { success: false, reason: "INVALID_MOVE",
+          ...(evaluation.detailReason ? { detailReason: evaluation.detailReason } : {}) };
+        this._emitActionFeedback({ type: "move", ...rejection, point });
+        return { ...rejection, state: this.getGameState() };
       }
       void this._syncLocalMove(point);
       return { success: true, pending: true, reason: null, state: this.getGameState() };
@@ -1947,6 +1984,70 @@ export class GameController {
       ...(normalizedIncomingSettings ?? {}),
     };
 
+    // This cache belongs to an explicitly identified, read-only review. Its
+    // checkpoints are generated by successful rule replay in this controller.
+    // Public replay checkpoints and network restores never enter this path.
+    const navigationKey = !this.multiplayerEnabled && this.readOnlyMode === true
+      ? restoreOptions.replayNavigationKey : null;
+    const replayConnectionRulesVersion = restoreOptions.replayConnectionRulesVersion ?? null;
+    const requestedBudget = restoreOptions.replayCheckpointBudgetBytes;
+    const checkpointBudget = Number.isSafeInteger(requestedBudget) && requestedBudget >= 0
+      ? requestedBudget : REPLAY_CHECKPOINT_BUDGET_BYTES;
+    const actionKeys = navigationKey ? Array.from(actions, action => JSON.stringify(action)) : null;
+    const settingsKey = navigationKey ? JSON.stringify([nextEngineOptions, matchState?.initialTopologyState ?? null,
+      replayConnectionRulesVersion]) : null;
+    let navigationCache = navigationKey ? this._replayNavigationCache : null;
+    if (navigationKey && (navigationCache?.key !== navigationKey
+      || navigationCache.settingsKey !== settingsKey
+      || navigationCache.budgetBytes !== checkpointBudget
+      || actionKeys.some((key, index) => index < navigationCache.actionKeys.length
+        && key !== navigationCache.actionKeys[index]))) {
+      navigationCache = { key: navigationKey, settingsKey, actionKeys: [], checkpoints: new Map(), checkpointBytes: 0, budgetBytes: checkpointBudget };
+    } else if (navigationCache) {
+      navigationCache = { ...navigationCache, checkpoints: new Map(navigationCache.checkpoints) };
+    }
+    if (navigationCache) {
+      const retainedKeys = actionKeys.length > navigationCache.actionKeys.length ? actionKeys : navigationCache.actionKeys;
+      navigationCache.metadataBytes = replayCacheEncodedBytes([settingsKey, retainedKeys]);
+      if (navigationCache.metadataBytes > checkpointBudget) navigationCache = null;
+    }
+    const trimCheckpoints = () => {
+      if (!navigationCache) return;
+      while (navigationCache.checkpoints.size && (navigationCache.checkpoints.size > REPLAY_CHECKPOINT_LIMIT
+        || navigationCache.checkpointBytes + navigationCache.metadataBytes > checkpointBudget)) {
+        const oldest = [...navigationCache.checkpoints.keys()].find(value => value !== 0)
+          ?? navigationCache.checkpoints.keys().next().value;
+        navigationCache.checkpointBytes -= navigationCache.checkpoints.get(oldest).encodedBytes;
+        navigationCache.checkpoints.delete(oldest);
+      }
+    };
+    trimCheckpoints();
+    let checkpoint = null;
+    for (const entry of navigationCache?.checkpoints.values() ?? []) {
+      if (entry.cursor <= actions.length && (!checkpoint || entry.cursor > checkpoint.cursor)) checkpoint = entry;
+    }
+    const storeCheckpoint = (engine, cursor, lastAction, lastMoves) => {
+      if (!navigationCache) return;
+      const availableBytes = checkpointBudget - navigationCache.metadataBytes;
+      let historyBytes = 0;
+      for (const hash of engine.historyHashes) {
+        historyBytes += hash.length * 2;
+        if (historyBytes > availableBytes) return;
+      }
+      const entry = {
+        cursor,
+        ruleState: engine.isTopologyBoard ? engine._captureTopologyState() : engine._captureReplayState(),
+        lastAction: lastAction ? { ...lastAction, point: clonePoint(lastAction.point) } : null,
+        lastMoves: Object.fromEntries(Object.entries(lastMoves).map(([player, point]) => [player, clonePoint(point)])),
+      };
+      entry.encodedBytes = replayCacheEncodedBytes(entry);
+      if (entry.encodedBytes > availableBytes) return;
+      navigationCache.checkpointBytes -= navigationCache.checkpoints.get(cursor)?.encodedBytes ?? 0;
+      navigationCache.checkpoints.set(cursor, entry);
+      navigationCache.checkpointBytes += entry.encodedBytes;
+      trimCheckpoints();
+    };
+
     const preserveCurrentEngine = (reason, preservedSnapshot = null) => {
       const error = reason instanceof Error ? reason : new Error(String(reason));
       this._reportNetworkError(error);
@@ -1967,12 +2068,28 @@ export class GameController {
     let candidateEngine;
     let replayResult;
     try {
+      if (replayConnectionRulesVersion && !navigationKey) {
+        throw new Error("Historical connection rules require an identified local read-only replay.");
+      }
       candidateEngine = this._createEngine(nextEngineOptions);
+      applyReplayConnectionRules(candidateEngine, replayConnectionRulesVersion);
+      if (checkpoint) {
+        if (candidateEngine.isTopologyBoard) candidateEngine._restoreTopologyState(checkpoint.ruleState);
+        else candidateEngine._restoreReplayState(checkpoint.ruleState);
+      } else if (matchState?.initialTopologyState) {
+        if (!candidateEngine.isTopologyBoard) throw new Error("Topology replay initial state requires a topology board.");
+        candidateEngine.restoreTopologyState(matchState.initialTopologyState);
+      }
       replayResult = candidateEngine.replayBatch((engine) => {
-        let lastAction = null;
-        const lastMoves = {};
+        applyReplayConnectionRules(engine, replayConnectionRulesVersion);
+        let lastAction = checkpoint?.lastAction ? { ...checkpoint.lastAction, point: clonePoint(checkpoint.lastAction.point) } : null;
+        const lastMoves = Object.fromEntries(Object.entries(checkpoint?.lastMoves ?? {})
+          .map(([player, point]) => [player, clonePoint(point)]));
 
-        for (let index = 0; index < actions.length; index += 1) {
+        for (let index = checkpoint?.cursor ?? 0; index < actions.length; index += 1) {
+          if (navigationCache && index % REPLAY_CHECKPOINT_INTERVAL === 0) {
+            storeCheckpoint(engine, index, lastAction, lastMoves);
+          }
           const action = actions[index];
           if (!action || typeof action.type !== "string") {
             return {
@@ -2120,6 +2237,7 @@ export class GameController {
       engineOptions: this.options.engine,
       validGridPoints: this._validGridPoints,
       engineEpoch: this._engineEpoch,
+      lastServerActionIndex: this._lastServerActionIndex,
       lastAction: this._cloneLastAction(),
       lastMoves: this._cloneLastMoves(),
     };
@@ -2138,6 +2256,13 @@ export class GameController {
         Math.max(maximum, Number.isInteger(action?.actionIndex) ? action.actionIndex : index + 1), 0);
       this._updateLargeBoardClass();
       this._syncSnapshot(replayResult.snapshot);
+      if (navigationCache) {
+        storeCheckpoint(candidateEngine, actions.length, replayResult.lastAction, replayResult.lastMoves);
+        if (actions.length > navigationCache.actionKeys.length) navigationCache.actionKeys = actionKeys;
+        this._replayNavigationCache = navigationCache;
+      } else {
+        this._replayNavigationCache = null;
+      }
     } catch (error) {
       this.options.engine = previousControllerState.engineOptions;
       this.engine = previousControllerState.engine;
@@ -2187,6 +2312,7 @@ export class GameController {
       engineOptions: this.options.engine,
       validGridPoints: this._validGridPoints,
       engineEpoch: this._engineEpoch,
+      lastServerActionIndex: this._lastServerActionIndex,
       lastAction: this._cloneLastAction(),
       lastMoves: this._cloneLastMoves(),
     };

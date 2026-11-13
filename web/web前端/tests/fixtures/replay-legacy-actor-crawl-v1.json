@@ -1,0 +1,1055 @@
+{
+  "format": "lifeline-replay",
+  "schemaVersion": 1,
+  "engineFamily": "web-game-engine",
+  "rulesVersion": "territory-v2",
+  "engineBuild": {
+    "id": "lifeline-web-runtime-v1",
+    "sourceHash": "unavailable"
+  },
+  "config": {
+    "playerCount": 3,
+    "gridSize": 10,
+    "players": [
+      "BLACK",
+      "WHITE",
+      "PURPLE"
+    ],
+    "startPlayer": "BLACK",
+    "rulesVersion": "territory-v2",
+    "superko": "enforce",
+    "turnTimerEnabled": false,
+    "turnTimeLimitSeconds": 60,
+    "hintEnabled": false,
+    "hintMaxCount": 3
+  },
+  "initialState": {
+    "stateVersion": 1,
+    "ruleState": {
+      "stateVersion": 1,
+      "gridSize": 10,
+      "playerCount": 3,
+      "startPlayer": "BLACK",
+      "rulesVersion": "territory-v2",
+      "gridEntries": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          9,
+          0,
+          5
+        ],
+        [
+          0,
+          9,
+          3
+        ]
+      ],
+      "edges": {
+        "BLACK": [],
+        "WHITE": [],
+        "PURPLE": []
+      },
+      "historyHashes": [
+        "[\"BLACK\",[],[[0,0,1],[0,9,3],[9,0,5]],[[],[],[]]]"
+      ],
+      "currentPlayer": "BLACK",
+      "gameOver": false,
+      "consecutiveSkips": 0,
+      "resignedPlayers": [],
+      "turnCount": 0
+    },
+    "stateHash": "sha256:c65054918aba5a9f04e6ea80b531c42a3b39f46f79dbfc4e557f7bc6cb73f21b"
+  },
+  "actions": [
+    {
+      "seq": 1,
+      "type": "move",
+      "actor": "BLACK",
+      "point": [
+        0,
+        6
+      ],
+      "preStateHash": "sha256:c65054918aba5a9f04e6ea80b531c42a3b39f46f79dbfc4e557f7bc6cb73f21b",
+      "postStateHash": "sha256:6e2dd54260160c5bc3ca38c122b1d158ab17f6b3dcc5a4c385408bda697822b5",
+      "preTurnCount": 0,
+      "postTurnCount": 1,
+      "prevEventHash": "GENESIS",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [
+            "0,0|0,6"
+          ],
+          "WHITE": [],
+          "PURPLE": []
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 0
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:1b5f945e81c280c351c736584bbb84684df4c210da0949300d80ca86b04b69ac"
+    },
+    {
+      "seq": 2,
+      "type": "move",
+      "actor": "WHITE",
+      "point": [
+        0,
+        7
+      ],
+      "preStateHash": "sha256:6e2dd54260160c5bc3ca38c122b1d158ab17f6b3dcc5a4c385408bda697822b5",
+      "postStateHash": "sha256:efbbda294cb249baeb3c3527487c9c1fcc2a463a525ac31055d7de7e81bf71ea",
+      "preTurnCount": 1,
+      "postTurnCount": 2,
+      "prevEventHash": "sha256:1b5f945e81c280c351c736584bbb84684df4c210da0949300d80ca86b04b69ac",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [],
+          "WHITE": [
+            "0,7|0,9"
+          ],
+          "PURPLE": []
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 0
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:5d4d21b9f6c8225dfe90fe01390f46f90c9f059ac383e9377b75477a9d876d6d"
+    },
+    {
+      "seq": 3,
+      "type": "move",
+      "actor": "PURPLE",
+      "point": [
+        2,
+        7
+      ],
+      "preStateHash": "sha256:efbbda294cb249baeb3c3527487c9c1fcc2a463a525ac31055d7de7e81bf71ea",
+      "postStateHash": "sha256:03f0f153f965d8d16de9d736e4d7f5a5c47bc7a71fa2592b3dfacdb27cb765c3",
+      "preTurnCount": 2,
+      "postTurnCount": 3,
+      "prevEventHash": "sha256:5d4d21b9f6c8225dfe90fe01390f46f90c9f059ac383e9377b75477a9d876d6d",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [],
+          "WHITE": [],
+          "PURPLE": [
+            "9,0|2,7"
+          ]
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 0
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:c026be77ab2b179040cd8a853f5fda6f983dec5106cafc5ab91ca37d7e22e10e"
+    },
+    {
+      "seq": 4,
+      "type": "move",
+      "actor": "BLACK",
+      "point": [
+        2,
+        6
+      ],
+      "preStateHash": "sha256:03f0f153f965d8d16de9d736e4d7f5a5c47bc7a71fa2592b3dfacdb27cb765c3",
+      "postStateHash": "sha256:661a23b9404a8f57b19689574b731b7e491153eb491667424a1ee5213257f6d1",
+      "preTurnCount": 3,
+      "postTurnCount": 4,
+      "prevEventHash": "sha256:c026be77ab2b179040cd8a853f5fda6f983dec5106cafc5ab91ca37d7e22e10e",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [
+            "0,6|2,6"
+          ],
+          "WHITE": [],
+          "PURPLE": []
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 0
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:827cc1e4681b53d146b159b1fa2ba884383510502eae4067af688d309eda5380"
+    },
+    {
+      "seq": 5,
+      "type": "move",
+      "actor": "WHITE",
+      "point": [
+        1,
+        6
+      ],
+      "preStateHash": "sha256:661a23b9404a8f57b19689574b731b7e491153eb491667424a1ee5213257f6d1",
+      "postStateHash": "sha256:47d0b1205a53cfbb10961350f57b8196b0dd7bcc9828c3e5c8d992e7f4b65310",
+      "preTurnCount": 4,
+      "postTurnCount": 5,
+      "prevEventHash": "sha256:827cc1e4681b53d146b159b1fa2ba884383510502eae4067af688d309eda5380",
+      "effects": {
+        "capturedPoints": [
+          [
+            2,
+            6
+          ]
+        ],
+        "addedEdgesByPlayer": {
+          "BLACK": [],
+          "WHITE": [
+            "1,6|0,7"
+          ],
+          "PURPLE": []
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 0
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:765b21bb99d473ccc1fd9edeadc2eb7df5746e29245b41e7b57f548df0e5293f"
+    },
+    {
+      "seq": 6,
+      "type": "move",
+      "actor": "PURPLE",
+      "point": [
+        1,
+        7
+      ],
+      "preStateHash": "sha256:47d0b1205a53cfbb10961350f57b8196b0dd7bcc9828c3e5c8d992e7f4b65310",
+      "postStateHash": "sha256:7f8b9886fbad20f06f4e75b2438a05b92bb09f8334e89b3804d117a35c2ce955",
+      "preTurnCount": 5,
+      "postTurnCount": 6,
+      "prevEventHash": "sha256:765b21bb99d473ccc1fd9edeadc2eb7df5746e29245b41e7b57f548df0e5293f",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [],
+          "WHITE": [],
+          "PURPLE": [
+            "1,7|2,7"
+          ]
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 0
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:d74a0217db2831d1ac14cf7f95a324d41e1ab2ee50938fe064844adf27698b39"
+    },
+    {
+      "seq": 7,
+      "type": "move",
+      "actor": "BLACK",
+      "point": [
+        0,
+        5
+      ],
+      "preStateHash": "sha256:7f8b9886fbad20f06f4e75b2438a05b92bb09f8334e89b3804d117a35c2ce955",
+      "postStateHash": "sha256:92e3f8e3f2365d0330f8327d477a2598f9fb3602831f32e2fa41d323ccb3d139",
+      "preTurnCount": 6,
+      "postTurnCount": 7,
+      "prevEventHash": "sha256:d74a0217db2831d1ac14cf7f95a324d41e1ab2ee50938fe064844adf27698b39",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [
+            "0,0|0,5",
+            "0,5|0,6"
+          ],
+          "WHITE": [],
+          "PURPLE": []
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 0
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:1b6e2fb96a3a5821495ae14957a111b5843253a07a4145d523ca0d00521bb2f6"
+    },
+    {
+      "seq": 8,
+      "type": "move",
+      "actor": "WHITE",
+      "point": [
+        3,
+        4
+      ],
+      "preStateHash": "sha256:92e3f8e3f2365d0330f8327d477a2598f9fb3602831f32e2fa41d323ccb3d139",
+      "postStateHash": "sha256:18e9d8cff04bb071f070ed7f669578544442208ec78dcdc38dee0109171ecc01",
+      "preTurnCount": 7,
+      "postTurnCount": 8,
+      "prevEventHash": "sha256:1b6e2fb96a3a5821495ae14957a111b5843253a07a4145d523ca0d00521bb2f6",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [],
+          "WHITE": [
+            "3,4|0,7",
+            "3,4|1,6"
+          ],
+          "PURPLE": []
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 0
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:5cc8686fc22f216770f7221d32ba2f3f1c2c32019859ca9e86629ef32d9a0133"
+    },
+    {
+      "seq": 9,
+      "type": "move",
+      "actor": "PURPLE",
+      "point": [
+        3,
+        5
+      ],
+      "preStateHash": "sha256:18e9d8cff04bb071f070ed7f669578544442208ec78dcdc38dee0109171ecc01",
+      "postStateHash": "sha256:7efd6235af9a8143eeaf6472d67cf9c453efdd7578f041a0252623f97524aa25",
+      "preTurnCount": 8,
+      "postTurnCount": 9,
+      "prevEventHash": "sha256:5cc8686fc22f216770f7221d32ba2f3f1c2c32019859ca9e86629ef32d9a0133",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [],
+          "WHITE": [],
+          "PURPLE": [
+            "3,5|1,7"
+          ]
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 11
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:0dd4f9a198fe5567bf2d08a8a47501c7ad18f1d917320270b986dd6e61dcfcee"
+    },
+    {
+      "seq": 10,
+      "type": "move",
+      "actor": "BLACK",
+      "point": [
+        2,
+        5
+      ],
+      "preStateHash": "sha256:7efd6235af9a8143eeaf6472d67cf9c453efdd7578f041a0252623f97524aa25",
+      "postStateHash": "sha256:ea1d959c86b4a92adaf7b7558f303b346e27e1bcbc247691bd1819d57feb3285",
+      "preTurnCount": 9,
+      "postTurnCount": 10,
+      "prevEventHash": "sha256:0dd4f9a198fe5567bf2d08a8a47501c7ad18f1d917320270b986dd6e61dcfcee",
+      "effects": {
+        "capturedPoints": [
+          [
+            3,
+            4
+          ]
+        ],
+        "addedEdgesByPlayer": {
+          "BLACK": [
+            "0,5|2,5"
+          ],
+          "WHITE": [],
+          "PURPLE": []
+        },
+        "territoryDelta": {
+          "BLACK": 9,
+          "WHITE": 0,
+          "PURPLE": 0
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:64ae88eaf55e39b896f26459aaab130639300e97202eb63327527ce2ea9fc338"
+    },
+    {
+      "seq": 11,
+      "type": "move",
+      "actor": "WHITE",
+      "point": [
+        2,
+        6
+      ],
+      "preStateHash": "sha256:ea1d959c86b4a92adaf7b7558f303b346e27e1bcbc247691bd1819d57feb3285",
+      "postStateHash": "sha256:c500d156359d14db1d4b73bdc4265cb436ea9eadc7296feb42a29c3bbd67af24",
+      "preTurnCount": 10,
+      "postTurnCount": 11,
+      "prevEventHash": "sha256:64ae88eaf55e39b896f26459aaab130639300e97202eb63327527ce2ea9fc338",
+      "effects": {
+        "capturedPoints": [
+          [
+            3,
+            5
+          ]
+        ],
+        "addedEdgesByPlayer": {
+          "BLACK": [],
+          "WHITE": [
+            "1,6|2,6"
+          ],
+          "PURPLE": []
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": -11
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:0a99680eea2ccc6701f118b4df7138e876561bb5018f6ebd7cc3648c814c4dd9"
+    },
+    {
+      "seq": 12,
+      "type": "move",
+      "actor": "PURPLE",
+      "point": [
+        4,
+        5
+      ],
+      "preStateHash": "sha256:c500d156359d14db1d4b73bdc4265cb436ea9eadc7296feb42a29c3bbd67af24",
+      "postStateHash": "sha256:7619891cd1e24eeb4f87206813c60444a2938ddd89bd06f3b89db86732ef46a5",
+      "preTurnCount": 11,
+      "postTurnCount": 12,
+      "prevEventHash": "sha256:0a99680eea2ccc6701f118b4df7138e876561bb5018f6ebd7cc3648c814c4dd9",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [],
+          "WHITE": [],
+          "PURPLE": [
+            "4,5|2,7",
+            "9,0|4,5"
+          ]
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 0
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:c61fb952b2f8424ce70b53c9444d5a33dfa939198128f56e6e93739e0f9219e1"
+    },
+    {
+      "seq": 13,
+      "type": "move",
+      "actor": "BLACK",
+      "point": [
+        0,
+        3
+      ],
+      "preStateHash": "sha256:7619891cd1e24eeb4f87206813c60444a2938ddd89bd06f3b89db86732ef46a5",
+      "postStateHash": "sha256:391d67f5bbd01ad4265bddf8f625a897fe5d06916e30e61a75958e7a4648b613",
+      "preTurnCount": 12,
+      "postTurnCount": 13,
+      "prevEventHash": "sha256:c61fb952b2f8424ce70b53c9444d5a33dfa939198128f56e6e93739e0f9219e1",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [
+            "0,0|0,3",
+            "0,3|0,5",
+            "0,3|0,6"
+          ],
+          "WHITE": [],
+          "PURPLE": []
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 0
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:4e6f1caa52d03bb48801399f661cbea5483024eca480cab8879038d67d5f617d"
+    },
+    {
+      "seq": 14,
+      "type": "move",
+      "actor": "WHITE",
+      "point": [
+        1,
+        5
+      ],
+      "preStateHash": "sha256:391d67f5bbd01ad4265bddf8f625a897fe5d06916e30e61a75958e7a4648b613",
+      "postStateHash": "sha256:537f07c0081713ff3d22716b4b511dad22aee1efff7f7f3a69c48eedfc370a54",
+      "preTurnCount": 13,
+      "postTurnCount": 14,
+      "prevEventHash": "sha256:4e6f1caa52d03bb48801399f661cbea5483024eca480cab8879038d67d5f617d",
+      "effects": {
+        "capturedPoints": [
+          [
+            2,
+            5
+          ]
+        ],
+        "addedEdgesByPlayer": {
+          "BLACK": [],
+          "WHITE": [
+            "1,5|1,6"
+          ],
+          "PURPLE": []
+        },
+        "territoryDelta": {
+          "BLACK": -9,
+          "WHITE": 0,
+          "PURPLE": 0
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:51bac987b759aa4dc0570eb4f79245e9de36e9c5d47dc7e0b20a5dc23aa045e7"
+    },
+    {
+      "seq": 15,
+      "type": "move",
+      "actor": "PURPLE",
+      "point": [
+        4,
+        3
+      ],
+      "preStateHash": "sha256:537f07c0081713ff3d22716b4b511dad22aee1efff7f7f3a69c48eedfc370a54",
+      "postStateHash": "sha256:23c3bed31cf5e8d9c28e58b40d3e17ec8f9730c9e6f31927ce9028e76264333f",
+      "preTurnCount": 14,
+      "postTurnCount": 15,
+      "prevEventHash": "sha256:51bac987b759aa4dc0570eb4f79245e9de36e9c5d47dc7e0b20a5dc23aa045e7",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [],
+          "WHITE": [],
+          "PURPLE": [
+            "4,3|4,5"
+          ]
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 12
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:732bfaeedcc76fc575da05b2005677acae97f4da7206dcedcdf2a8be1e3c7500"
+    },
+    {
+      "seq": 16,
+      "type": "move",
+      "actor": "BLACK",
+      "point": [
+        3,
+        3
+      ],
+      "preStateHash": "sha256:23c3bed31cf5e8d9c28e58b40d3e17ec8f9730c9e6f31927ce9028e76264333f",
+      "postStateHash": "sha256:b6ac8032ce2159e05bedd16fa90f0d7a9ad9e914e850c127f075cde21ed9d754",
+      "preTurnCount": 15,
+      "postTurnCount": 16,
+      "prevEventHash": "sha256:732bfaeedcc76fc575da05b2005677acae97f4da7206dcedcdf2a8be1e3c7500",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [
+            "0,3|3,3"
+          ],
+          "WHITE": [],
+          "PURPLE": []
+        },
+        "territoryDelta": {
+          "BLACK": 11,
+          "WHITE": 0,
+          "PURPLE": 0
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:14fa5428deeacb3f61b019bb279fc510e589afdb4bf81c7684cd42276dd17cda"
+    },
+    {
+      "seq": 17,
+      "type": "move",
+      "actor": "WHITE",
+      "point": [
+        3,
+        4
+      ],
+      "preStateHash": "sha256:b6ac8032ce2159e05bedd16fa90f0d7a9ad9e914e850c127f075cde21ed9d754",
+      "postStateHash": "sha256:cedad4d37f398277b5f30763826b6d8c753d687aa0e72f7c5f18e1b702cc0f21",
+      "preTurnCount": 16,
+      "postTurnCount": 17,
+      "prevEventHash": "sha256:14fa5428deeacb3f61b019bb279fc510e589afdb4bf81c7684cd42276dd17cda",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [],
+          "WHITE": [
+            "3,4|0,7",
+            "3,4|1,6"
+          ],
+          "PURPLE": []
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": 8,
+          "PURPLE": 0
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:757a1e14f9fd8b20db7ce054f719e25c0759ada6042b5eb6578bc727de931028"
+    },
+    {
+      "seq": 18,
+      "type": "move",
+      "actor": "PURPLE",
+      "point": [
+        2,
+        5
+      ],
+      "preStateHash": "sha256:cedad4d37f398277b5f30763826b6d8c753d687aa0e72f7c5f18e1b702cc0f21",
+      "postStateHash": "sha256:dd67e21fdb25af2c40cfcdf3c1650c3884b58075badfff5b13e29ba1af036ce8",
+      "preTurnCount": 17,
+      "postTurnCount": 18,
+      "prevEventHash": "sha256:757a1e14f9fd8b20db7ce054f719e25c0759ada6042b5eb6578bc727de931028",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [],
+          "WHITE": [],
+          "PURPLE": [
+            "2,5|4,5",
+            "4,3|2,5"
+          ]
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": -8,
+          "PURPLE": 3
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:eb0475976ad03d6fc678be635997672bd6f90728cfe78d1fae7fbc5cc01a472e"
+    },
+    {
+      "seq": 19,
+      "type": "move",
+      "actor": "BLACK",
+      "point": [
+        2,
+        4
+      ],
+      "preStateHash": "sha256:dd67e21fdb25af2c40cfcdf3c1650c3884b58075badfff5b13e29ba1af036ce8",
+      "postStateHash": "sha256:0f16beb1858b6cf127c5fff153be3a61cdf9713b095647dec8e761061e563684",
+      "preTurnCount": 18,
+      "postTurnCount": 19,
+      "prevEventHash": "sha256:eb0475976ad03d6fc678be635997672bd6f90728cfe78d1fae7fbc5cc01a472e",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [
+            "3,3|2,4"
+          ],
+          "WHITE": [],
+          "PURPLE": []
+        },
+        "territoryDelta": {
+          "BLACK": 1,
+          "WHITE": 0,
+          "PURPLE": 0
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:aa4ffba86f4e9fdb45564d9ef0433bd62ecd8c0df64b19f716deb8b6ef44a61c"
+    },
+    {
+      "seq": 20,
+      "type": "move",
+      "actor": "WHITE",
+      "point": [
+        1,
+        3
+      ],
+      "preStateHash": "sha256:0f16beb1858b6cf127c5fff153be3a61cdf9713b095647dec8e761061e563684",
+      "postStateHash": "sha256:8094666434adf8e6ebb2e1acf853c2331627754c31c797321dfecac5306b4026",
+      "preTurnCount": 19,
+      "postTurnCount": 20,
+      "prevEventHash": "sha256:aa4ffba86f4e9fdb45564d9ef0433bd62ecd8c0df64b19f716deb8b6ef44a61c",
+      "effects": {
+        "capturedPoints": [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "addedEdgesByPlayer": {
+          "BLACK": [],
+          "WHITE": [
+            "1,3|1,5",
+            "1,3|1,6"
+          ],
+          "PURPLE": []
+        },
+        "territoryDelta": {
+          "BLACK": -12,
+          "WHITE": 0,
+          "PURPLE": 0
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:65cf59206dbf92f23d8a9f2eef2cad2c95ac442808662be375c156e64753cd92"
+    },
+    {
+      "seq": 21,
+      "type": "move",
+      "actor": "PURPLE",
+      "point": [
+        2,
+        3
+      ],
+      "preStateHash": "sha256:8094666434adf8e6ebb2e1acf853c2331627754c31c797321dfecac5306b4026",
+      "postStateHash": "sha256:da87fc8c575cdd4a72a7edb78b6caf630a0a7377735a3d2ef322df20b11e6d26",
+      "preTurnCount": 20,
+      "postTurnCount": 21,
+      "prevEventHash": "sha256:65cf59206dbf92f23d8a9f2eef2cad2c95ac442808662be375c156e64753cd92",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [],
+          "WHITE": [],
+          "PURPLE": [
+            "2,3|2,5",
+            "2,3|4,3"
+          ]
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 3
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:003acfa7b992a69af30631bbc0546f08fad06a01e948510352c939ee5f5a36ed"
+    },
+    {
+      "seq": 22,
+      "type": "move",
+      "actor": "BLACK",
+      "point": [
+        1,
+        4
+      ],
+      "preStateHash": "sha256:da87fc8c575cdd4a72a7edb78b6caf630a0a7377735a3d2ef322df20b11e6d26",
+      "postStateHash": "sha256:69d341c790ead03d5459a6fdb373b1ea359857f7eb3e9bca6d69551a7e17132f",
+      "preTurnCount": 21,
+      "postTurnCount": 22,
+      "prevEventHash": "sha256:003acfa7b992a69af30631bbc0546f08fad06a01e948510352c939ee5f5a36ed",
+      "effects": {
+        "capturedPoints": [
+          [
+            1,
+            3
+          ]
+        ],
+        "addedEdgesByPlayer": {
+          "BLACK": [
+            "1,4|0,5"
+          ],
+          "WHITE": [],
+          "PURPLE": []
+        },
+        "territoryDelta": {
+          "BLACK": 8,
+          "WHITE": 0,
+          "PURPLE": 0
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:d01583abf84deda324913914eedc1482ff5dba754d2d8cf57927f9b7f70c7706"
+    },
+    {
+      "seq": 23,
+      "type": "move",
+      "actor": "WHITE",
+      "point": [
+        2,
+        4
+      ],
+      "preStateHash": "sha256:69d341c790ead03d5459a6fdb373b1ea359857f7eb3e9bca6d69551a7e17132f",
+      "postStateHash": "sha256:af551acbdce11e3ab59e1123773a57b5f2d7bbc1b72bd2354abb82f8e64f0985",
+      "preTurnCount": 22,
+      "postTurnCount": 23,
+      "prevEventHash": "sha256:d01583abf84deda324913914eedc1482ff5dba754d2d8cf57927f9b7f70c7706",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [],
+          "WHITE": [
+            "2,4|1,5"
+          ],
+          "PURPLE": []
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": -1
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:82a862673d36106b3b0ccf6674b8b5a0f663df249350626df2bd035596c165f6"
+    },
+    {
+      "seq": 24,
+      "type": "move",
+      "actor": "PURPLE",
+      "point": [
+        5,
+        2
+      ],
+      "preStateHash": "sha256:af551acbdce11e3ab59e1123773a57b5f2d7bbc1b72bd2354abb82f8e64f0985",
+      "postStateHash": "sha256:d4f6c3323e3b3031cd7d58e1e1eb2ce2d00f6412acfe99c9ccdc410856fb56cf",
+      "preTurnCount": 23,
+      "postTurnCount": 24,
+      "prevEventHash": "sha256:82a862673d36106b3b0ccf6674b8b5a0f663df249350626df2bd035596c165f6",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [],
+          "WHITE": [],
+          "PURPLE": [
+            "5,2|2,5",
+            "5,2|4,3"
+          ]
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 2
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:a9685ce87a136305851d1de0a74fd61eeb67c62659d45c95fd63aaf670585f15"
+    },
+    {
+      "seq": 25,
+      "type": "move",
+      "actor": "BLACK",
+      "point": [
+        0,
+        2
+      ],
+      "preStateHash": "sha256:d4f6c3323e3b3031cd7d58e1e1eb2ce2d00f6412acfe99c9ccdc410856fb56cf",
+      "postStateHash": "sha256:20506f225808f2d023754453b8bc5af51e8fc000b4b050639ae1723c9dcdeca3",
+      "preTurnCount": 24,
+      "postTurnCount": 25,
+      "prevEventHash": "sha256:a9685ce87a136305851d1de0a74fd61eeb67c62659d45c95fd63aaf670585f15",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [
+            "0,0|0,2",
+            "0,2|0,3",
+            "0,2|0,5",
+            "0,2|0,6"
+          ],
+          "WHITE": [],
+          "PURPLE": []
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 0
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:32df8aa88879425a5faafd2d1fe9142dd22f6c7d8728efd6ff943b4cec308ea3"
+    },
+    {
+      "seq": 26,
+      "type": "move",
+      "actor": "WHITE",
+      "point": [
+        3,
+        4
+      ],
+      "preStateHash": "sha256:20506f225808f2d023754453b8bc5af51e8fc000b4b050639ae1723c9dcdeca3",
+      "postStateHash": "sha256:e50d1b9463c63179d150b76d8babb60fb178ce0009b67e4606f7c5f3f41eaa54",
+      "preTurnCount": 25,
+      "postTurnCount": 26,
+      "prevEventHash": "sha256:32df8aa88879425a5faafd2d1fe9142dd22f6c7d8728efd6ff943b4cec308ea3",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [],
+          "WHITE": [
+            "2,4|3,4"
+          ],
+          "PURPLE": []
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": -1
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:dbb3d3ed920893de9c1fe2ed118b9fc5cb9502e9768a7d4079d23259d5b99a7c"
+    },
+    {
+      "seq": 27,
+      "type": "move",
+      "actor": "PURPLE",
+      "point": [
+        3,
+        2
+      ],
+      "preStateHash": "sha256:e50d1b9463c63179d150b76d8babb60fb178ce0009b67e4606f7c5f3f41eaa54",
+      "postStateHash": "sha256:40183c2f8c203920d02777f2d255956f5b153acaa7cfe77246088e45305e2273",
+      "preTurnCount": 26,
+      "postTurnCount": 27,
+      "prevEventHash": "sha256:dbb3d3ed920893de9c1fe2ed118b9fc5cb9502e9768a7d4079d23259d5b99a7c",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [],
+          "WHITE": [],
+          "PURPLE": [
+            "3,2|2,3",
+            "3,2|5,2"
+          ]
+        },
+        "territoryDelta": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 2
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:1ed132ddc1e1c6964c784ffaccf91b32e05c038241a02792411e4cc0bab55716"
+    },
+    {
+      "seq": 28,
+      "type": "move",
+      "actor": "BLACK",
+      "point": [
+        5,
+        0
+      ],
+      "preStateHash": "sha256:40183c2f8c203920d02777f2d255956f5b153acaa7cfe77246088e45305e2273",
+      "postStateHash": "sha256:c870a0969fdd7a04854f2392dc9f919c09b6ae0f341c96eabcf8d427762a21b7",
+      "preTurnCount": 27,
+      "postTurnCount": 28,
+      "prevEventHash": "sha256:1ed132ddc1e1c6964c784ffaccf91b32e05c038241a02792411e4cc0bab55716",
+      "effects": {
+        "capturedPoints": [],
+        "addedEdgesByPlayer": {
+          "BLACK": [
+            "0,0|5,0"
+          ],
+          "WHITE": [],
+          "PURPLE": []
+        },
+        "territoryDelta": {
+          "BLACK": 11,
+          "WHITE": 0,
+          "PURPLE": 0
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:86a027a13af6534b8dffc841df5b887985f946ec9b9b67713b8b557524979a89"
+    },
+    {
+      "seq": 29,
+      "type": "move",
+      "actor": "WHITE",
+      "point": [
+        4,
+        4
+      ],
+      "preStateHash": "sha256:c870a0969fdd7a04854f2392dc9f919c09b6ae0f341c96eabcf8d427762a21b7",
+      "postStateHash": "sha256:d7e8a8770fef3cfa447737253513186f08a7a04decd52f11ac988edc62cda3af",
+      "preTurnCount": 28,
+      "postTurnCount": 29,
+      "prevEventHash": "sha256:86a027a13af6534b8dffc841df5b887985f946ec9b9b67713b8b557524979a89",
+      "effects": {
+        "capturedPoints": [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "addedEdgesByPlayer": {
+          "BLACK": [],
+          "WHITE": [
+            "2,4|4,4",
+            "3,4|4,4"
+          ],
+          "PURPLE": []
+        },
+        "territoryDelta": {
+          "BLACK": 3,
+          "WHITE": 0,
+          "PURPLE": -9
+        },
+        "gameEnded": false
+      },
+      "eventHash": "sha256:eae801102b392b72dafa4dd7d7fb288d53490f12981794a789c84f8f6c7b4f74"
+    }
+  ],
+  "checkpoints": [],
+  "terminal": null,
+  "integrity": {
+    "eventCount": 29,
+    "finalEventHash": "sha256:eae801102b392b72dafa4dd7d7fb288d53490f12981794a789c84f8f6c7b4f74",
+    "finalStateHash": "sha256:d7e8a8770fef3cfa447737253513186f08a7a04decd52f11ac988edc62cda3af",
+    "canonicalDocumentHash": "sha256:78093d4e49157e0c58caa29608987f1b16d9adc1c4ceadb6c377cc222ca29424"
+  },
+  "extensions": {}
+}

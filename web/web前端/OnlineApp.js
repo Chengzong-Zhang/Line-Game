@@ -1,4 +1,5 @@
 import { MultiplayerWarmupSession } from "./MultiplayerAIWarmup.js?v=20261029-unified-r1";
+import { topologyTerritoryExplanation } from "./TopologyTerritoryExplanation.js?v=20261112-player-feedback-r1";
 import { createLocalAIWorker } from "./LocalAIWorkerFactory.js?v=20261029-unified-r1";
 import GameController from "./GameController.js?v=20261101-platform-alignment-r1";
 import Renderer from "./Renderer.js?v=20261029-unified-r1";
@@ -1739,7 +1740,7 @@ const ControlPanel = {
 
 const ReplayPanel = {
   name: "ReplayPanel",
-  emits: ["export", "import-start", "import-cancel", "import-error", "import-file", "import-native", "review-current", "review-imported", "exit-review"],
+  emits: ["export", "import-start", "import-cancel", "import-error", "import-file", "import-native", "review-current", "review-imported", "exit-review", "cancel-operation"],
   props: {
     language: { type: String, required: true },
     actionCount: { type: Number, default: 0 },
@@ -1748,6 +1749,7 @@ const ReplayPanel = {
     canReview: { type: Boolean, default: false },
     replayMode: { type: Boolean, default: false },
     busy: { type: Boolean, default: false },
+    progress: { type: Object, default: null },
     error: { type: String, default: "" },
   },
   setup(props, { emit }) {
@@ -1770,6 +1772,7 @@ const ReplayPanel = {
           active: "复盘已在主界面打开。",
           step: "步",
           busy: "正在校验…",
+          cancel: "取消处理",
         }
       : {
           title: "Review mode",
@@ -1784,7 +1787,17 @@ const ReplayPanel = {
           active: "Review is open on the main screen.",
           step: "steps",
           busy: "Verifying…",
+          cancel: "Cancel processing",
         });
+    const progressLabel = computed(() => {
+      if (!props.progress) return "";
+      const stages = props.language === "zh"
+        ? { build: "正在生成棋谱", verify: "正在校验棋谱", read: "正在读取文件" }
+        : { build: "Building replay", verify: "Verifying replay", read: "Reading file" };
+      const stage = stages[props.progress.stage] ?? copy.value.busy;
+      return Number.isInteger(props.progress.total)
+        ? `${stage} · ${props.progress.completed} / ${props.progress.total}` : stage;
+    });
     const openFilePicker = () => {
       if (typeof globalThis.LifelinePlatform?.importReplay === "function") {
         const previousRequestId = latestImportRequestId;
@@ -1878,7 +1891,7 @@ const ReplayPanel = {
       if (previousRequestId > 0) emit("import-cancel", { requestId, previousRequestId });
     });
 
-    return { copy, fileInput, handleFileChange, openFilePicker };
+    return { copy, fileInput, handleFileChange, openFilePicker, progressLabel };
   },
   template: `
     <section class="replay-panel panel panel-subtle" aria-live="polite">
@@ -1902,6 +1915,10 @@ const ReplayPanel = {
       </div>
       <p v-if="!replayMode && actionCount === 0 && !importedReady" class="help-copy">{{ copy.empty }}</p>
       <p v-else-if="!replayMode && importedReady" class="help-copy">{{ copy.imported }}</p>
+      <div v-if="busy && progress" class="replay-panel-actions">
+        <span role="status">{{ progressLabel }}</span>
+        <button type="button" class="action-button action-button-secondary" @click="$emit('cancel-operation')">{{ copy.cancel }}</button>
+      </div>
       <p v-if="error" class="error-copy replay-error">{{ error }}</p>
     </section>
   `,
@@ -1922,39 +1939,55 @@ const REPLAY_NODE_STATES = new Set([
 // Topology replay events deliberately contain only committed actions and
 // hashes. Derive presentation-only effects in an isolated engine, leaving the
 // signed document and the live/review controller untouched.
+const topologyReplayEffectTimelines = new WeakMap();
+
 export function topologyReplayInspectionEffects(document, cursor) {
   if (!document?.initialState?.topologyState || !Number.isInteger(cursor) || cursor < 1 || cursor > document.actions?.length) return null;
-  const decoded = decodeTopologyState(document.initialState.topologyState);
-  const engine = new GameEngine({
-    compiledBoard: decoded.board,
-    playerCount: Object.keys(decoded.ruleState.startingVertices).length,
-    startPlayer: decoded.ruleState.turnOrder?.[0] ?? decoded.ruleState.currentPlayer,
-    ...(decoded.ruleState.turnOrder !== undefined ? { turnOrder: decoded.ruleState.turnOrder } : {}),
-    rulesVersion: decoded.ruleState.rulesVersion,
-    deferTerritoryUpdates: false,
-  });
-  engine.restoreTopologyState(document.initialState.topologyState);
-  let before, after;
-  for (let i = 0; i < cursor; i += 1) {
-    const event = document.actions[i];
-    if (i === cursor - 1) before = engine.getSnapshot();
-    const result = event.type === "move" ? engine.playMove(event.vertexId)
-      : event.type === "skip" ? engine.skipTurn()
-        : event.type === "resign" ? engine.resignPlayer(event.actor) : null;
-    if (!result?.success) throw new Error("Topology replay inspection could not reproduce an action.");
-    if (i === cursor - 1) after = engine.getSnapshot();
+  let timeline = topologyReplayEffectTimelines.get(document);
+  try {
+    if (!timeline) {
+      const decoded = decodeTopologyState(document.initialState.topologyState);
+      const engine = new GameEngine({
+        compiledBoard: decoded.board,
+        playerCount: Object.keys(decoded.ruleState.startingVertices).length,
+        startPlayer: decoded.ruleState.turnOrder?.[0] ?? decoded.ruleState.currentPlayer,
+        ...(decoded.ruleState.turnOrder !== undefined ? { turnOrder: decoded.ruleState.turnOrder } : {}),
+        rulesVersion: decoded.ruleState.rulesVersion,
+        deferTerritoryUpdates: false,
+      });
+      engine.restoreTopologyState(document.initialState.topologyState);
+      timeline = { engine, snapshot: engine.getSnapshot(), effects: [] };
+      topologyReplayEffectTimelines.set(document, timeline);
+    }
+    // Each prefix is evaluated once. Only presentation effects are cached,
+    // leaving the signed document and the current/review engines independent.
+    while (timeline.effects.length < cursor) {
+      const event = document.actions[timeline.effects.length];
+      const before = timeline.snapshot;
+      const engine = timeline.engine;
+      const result = event.type === "move" ? engine.playMove(event.vertexId)
+        : event.type === "skip" ? engine.skipTurn()
+          : event.type === "resign" ? engine.resignPlayer(event.actor) : null;
+      if (!result?.success) throw new Error("Topology replay inspection could not reproduce an action.");
+      const after = result.snapshot ?? engine.getSnapshot();
+      const capturedPoints = Object.entries(before.boardStates ?? {})
+        .filter(([id, state]) => REPLAY_NODE_STATES.has(state) && after.boardStates?.[id] !== state)
+        .map(([id]) => id);
+      const addedEdgesByPlayer = Object.fromEntries((before.players ?? []).map((player) => {
+        const previous = new Set(before.edges?.[player] ?? []);
+        return [player, (after.edges?.[player] ?? []).filter(edge => !previous.has(edge))];
+      }));
+      const territoryDelta = Object.fromEntries((before.players ?? []).map((player) => [
+        player, Number(after.territories?.[player]?.area ?? 0) - Number(before.territories?.[player]?.area ?? 0),
+      ]));
+      timeline.effects.push({ capturedPoints, addedEdgesByPlayer, territoryDelta, gameEnded: Boolean(after.gameOver && !before.gameOver) });
+      timeline.snapshot = after;
+    }
+    return JSON.parse(JSON.stringify(timeline.effects[cursor - 1]));
+  } catch (error) {
+    topologyReplayEffectTimelines.delete(document);
+    throw error;
   }
-  const capturedPoints = Object.entries(before.boardStates ?? {})
-    .filter(([id, state]) => REPLAY_NODE_STATES.has(state) && after.boardStates?.[id] !== state)
-    .map(([id]) => id);
-  const addedEdgesByPlayer = Object.fromEntries((before.players ?? []).map((player) => {
-    const previous = new Set(before.edges?.[player] ?? []);
-    return [player, (after.edges?.[player] ?? []).filter(edge => !previous.has(edge))];
-  }));
-  const territoryDelta = Object.fromEntries((before.players ?? []).map((player) => [
-    player, Number(after.territories?.[player]?.area ?? 0) - Number(before.territories?.[player]?.area ?? 0),
-  ]));
-  return { capturedPoints, addedEdgesByPlayer, territoryDelta, gameEnded: Boolean(after.gameOver && !before.gameOver) };
 }
 
 const ReplayControls = {
@@ -1997,7 +2030,7 @@ const ReplayControls = {
       <div class="replay-transport">
         <button type="button" class="action-button replay-step-button" :aria-label="copy.first" :title="copy.first" :disabled="cursor === 0" @click="$emit('seek', 0)">|◀</button>
         <button type="button" class="action-button replay-step-button" :aria-label="copy.previous" :title="copy.previous" :disabled="cursor === 0" @click="$emit('seek', cursor - 1)">◀</button>
-        <button type="button" class="action-button replay-step-button" :aria-label="playing ? copy.pause : copy.play" :title="playing ? copy.pause : copy.play" :disabled="cursor === replayDocument.actions.length && !playing" @click="$emit('toggle-play')">{{ playing ? 'Ⅱ' : '▶' }}</button>
+        <button type="button" class="action-button replay-step-button" :aria-label="playing ? copy.pause : copy.play" :title="playing ? copy.pause : copy.play" :disabled="cursor === replayDocument.actions.length && !playing" @click="$emit('toggle-play')">{{ playing ? copy.pause : copy.play }}</button>
         <button type="button" class="action-button replay-step-button" :aria-label="copy.next" :title="copy.next" :disabled="cursor === replayDocument.actions.length" @click="$emit('seek', cursor + 1)">▶</button>
         <button type="button" class="action-button replay-step-button" :aria-label="copy.last" :title="copy.last" :disabled="cursor === replayDocument.actions.length" @click="$emit('seek', replayDocument.actions.length)">▶|</button>
         <label class="replay-progress">
@@ -2020,6 +2053,7 @@ const ReplayInspectorPanel = {
     selectedPoint: { type: [Array, String], default: null },
     aiComparison: { type: Object, default: null },
     aiComparisonBusy: { type: Boolean, default: false },
+    aiComparisonUnavailable: { type: Boolean, default: false },
     aiComparisonError: { type: String, default: "" },
   },
   setup(props, { emit }) {
@@ -2046,6 +2080,7 @@ const ReplayInspectorPanel = {
           structure: "结构摘要",
           links: "连线",
           territory: "领土",
+          territoryBreakdown: "领土边界与计分分解",
           candidates: "合法候选（只读）",
           candidateHint: "点击候选点只查看，不会把它下到棋盘上。",
           selected: "已查看候选点",
@@ -2093,6 +2128,7 @@ const ReplayInspectorPanel = {
           structure: "Structure summary",
           links: "edges",
           territory: "territory",
+          territoryBreakdown: "Territory boundaries and score components",
           candidates: "Legal candidates (read-only)",
           candidateHint: "Click a candidate to inspect it; it will not be played on the board.",
           selected: "Inspected candidate",
@@ -2134,6 +2170,8 @@ const ReplayInspectorPanel = {
       edges: props.gameState.snapshot?.edges?.[player]?.length ?? 0,
       territory: props.gameState.snapshot?.territories?.[player]?.area ?? 0,
     })));
+    const territoryExplanation = computed(() => props.gameState.territoryPending ? []
+      : topologyTerritoryExplanation(props.gameState.snapshot, { language: props.language, playerName }));
     const selectedCandidateLabel = computed(() => props.selectedPoint
       ? `${copy.value.selected}：${pointLabel(props.selectedPoint)}`
       : "");
@@ -2203,6 +2241,7 @@ const ReplayInspectorPanel = {
       selectCandidate,
       selectedCandidateLabel,
       structureStats,
+      territoryExplanation,
     };
   },
   template: `
@@ -2238,6 +2277,12 @@ const ReplayInspectorPanel = {
         </div>
       </div>
       <div class="replay-inspector-section">
+        <div v-if="territoryExplanation.length" class="replay-inspector-section">
+          <p class="replay-inspector-label">{{ copy.territoryBreakdown }}</p>
+          <ul class="replay-effect-details">
+            <li v-for="line in territoryExplanation" :key="line">{{ line }}</li>
+          </ul>
+        </div>
         <p class="replay-inspector-label">{{ copy.candidates }}</p>
         <p class="replay-panel-description">{{ copy.candidateHint }}</p>
         <div class="replay-candidate-list">
@@ -2254,7 +2299,7 @@ const ReplayInspectorPanel = {
             <p class="replay-inspector-label">{{ copy.aiTitle }}</p>
             <p class="replay-panel-description">{{ gameState.isTopologyBoard ? (language === "zh" ? "比较拓扑通用 AI 在不同搜索深度下的候选；预算可能使搜索不完整。" : "Compare topology AI candidates at different depths; the search budget may leave results incomplete.") : gameState.playerCount >= 4 ? (language === "zh" ? "多人棋盘支持逐步复盘与规则检查；暂不提供 AI 对比。" : "Multiplayer boards support step-by-step replay and rule inspection. AI comparison is not available yet.") : copy.aiDescription }}</p>
           </div>
-          <button type="button" class="action-button action-button-secondary" :disabled="aiComparisonBusy || (!gameState.isTopologyBoard && gameState.playerCount >= 4) || !gameState.legalMoves?.length" @click="$emit('compare-ai')">
+          <button type="button" class="action-button action-button-secondary" :disabled="aiComparisonUnavailable || aiComparisonBusy || (!gameState.isTopologyBoard && gameState.playerCount >= 4) || !gameState.legalMoves?.length" @click="$emit('compare-ai')">
             {{ aiComparisonBusy ? copy.aiRunning : copy.aiRun }}
           </button>
         </div>
@@ -3510,7 +3555,17 @@ const App = {
     const localGamePositionRevision = ref(-1);
     const localGameRestoring = ref(false);
     const localGameResumeNotice = ref("");
+    const localGameSaveFailed = ref(false);
+    const localGameSaveFailureMessage = computed(() => language.value === "zh"
+      ? "当前进度保存失败，刷新可能回到上次存档。请重试保存。"
+      : "Save failed. Reloading may restore the previous checkpoint. Retry saving.");
     const replayDocument = ref(null);
+    const replayConnectionRulesVersion = ref(null);
+    const replayCompatibilityNotice = computed(() => replayConnectionRulesVersion.value
+      ? language.value === "zh"
+        ? "此棋谱按历史的“仅行动方重新连线”规则复盘，暂不支持 AI 分析。"
+        : "This replay uses historical actor-only reconnection rules. AI analysis is unavailable for this rule version."
+      : "");
     const replaySource = ref("");
     const replayActions = ref([]);
     const replayCursor = ref(0);
@@ -3518,6 +3573,9 @@ const App = {
     const replayPlaying = ref(false);
     const replayInspectorOpen = ref(false);
     const replayBusy = ref(false);
+    const replayProgress = ref(null);
+    let replayAbortController = null;
+    let currentReplayBuild = null;
     let replayOperationGeneration = 0;
     let replayImportGeneration = 0;
     let replayImportOwnsBusy = false;
@@ -4855,13 +4913,25 @@ const App = {
         return false;
       }
     };
+    const recordLocalSaveResult = (saved) => {
+      const previouslyFailed = localGameSaveFailed.value;
+      localGameSaveFailed.value = !saved;
+      if (!saved) showLocalGameNotice(localGameSaveFailureMessage.value);
+      else if (previouslyFailed) showLocalGameNotice(language.value === "zh"
+        ? "当前完整进度已重新保存。" : "The complete current match has been saved.");
+      return saved;
+    };
     const saveLocalMatch = () => {
-      if (roomStatus.value !== "solo" || tutorialActive.value || localGameRestoring.value || replayMode.value) return;
-      if (isTopologyLocalMatch()) {
-        persistTopologyMatch();
-        return;
+      if (!controller.value?.engine || roomStatus.value !== "solo" || tutorialActive.value
+        || localGameRestoring.value || replayMode.value) return false;
+      let saved = false;
+      try {
+        saved = isTopologyLocalMatch() ? persistTopologyMatch()
+          : persistLocalGameSession(createLocalGameSession(currentGameSettings(), localGameActions.value, currentLocalMatch()));
+      } catch (error) {
+        console.warn("Could not save the local match.", error);
       }
-      persistLocalGameSession(createLocalGameSession(currentGameSettings(), localGameActions.value, currentLocalMatch()));
+      return recordLocalSaveResult(saved);
     };
     const armContributionForFreshLocalMatch = () => {
       invalidateContributionTicket();
@@ -4980,6 +5050,7 @@ const App = {
     };
 
     const clearSavedLocalGame = () => {
+      localGameSaveFailed.value = false;
       localGameActions.value = [];
       undoUsage.value = normalizeUndoUsage();
       invalidateContributionTicket();
@@ -5037,11 +5108,12 @@ const App = {
         }
         if (!nextSession) return;
         const nextUndoUsage = recordUndoAction(undoUsage.value, action.player);
-        persistTopologyLocalGameSession(nextSession);
+        const saved = persistTopologyLocalGameSession(nextSession);
         topologyLocalSession = nextSession;
         undoUsage.value = nextUndoUsage;
         localGameActions.value = [...localGameActions.value, topologyAction];
         localGamePositionRevision.value = nextState.positionRevision;
+        recordLocalSaveResult(saved);
         return;
       }
 
@@ -5058,10 +5130,11 @@ const App = {
       }
 
       // Keep the in-memory history usable even if browser storage is full.
-      persistLocalGameSession(nextSession);
+      const saved = persistLocalGameSession(nextSession);
       undoUsage.value = nextUndoUsage;
       localGameActions.value = nextSession.actions;
       localGamePositionRevision.value = nextState.positionRevision;
+      recordLocalSaveResult(saved);
       if (contribution.enabled) {
         const settings = currentGameSettings();
         const actors = localMatchActors(activeLocalPlayers.value, activeLocalSettings.value.playerCount, activeLocalSettings.value.gridSize, activeLocalSettings.value.boardShape);
@@ -5133,18 +5206,23 @@ const App = {
     };
 
     const isTopologyReplayDocument = (document) => document?.format === TOPOLOGY_REPLAY_FORMAT;
+    const topologyReplaySettingsCache = new WeakMap();
     const topologyReplaySettings = (document) => {
+      if (topologyReplaySettingsCache.has(document)) return topologyReplaySettingsCache.get(document);
       const decoded = decodeTopologyState(document?.initialState?.topologyState);
-      return normalizeAppGameSettings({
+      const settings = normalizeAppGameSettings({
         playerCount: Object.keys(decoded.ruleState.startingVertices ?? {}).length,
         boardShape: "custom",
         rulesVersion: "surface-v1",
         topologyProtocolVersion: "board-topology-v1",
         boardDefinition: decoded.board.definition,
         boardHash: decoded.boardHash,
-        startPlayer: decoded.ruleState.currentPlayer ?? "BLACK",
+        startPlayer: decoded.ruleState.turnOrder?.[0] ?? decoded.ruleState.currentPlayer ?? "BLACK",
+        ...(decoded.ruleState.turnOrder !== undefined ? { turnOrder: decoded.ruleState.turnOrder } : {}),
         initialPositions: decoded.ruleState.startingVertices,
       });
+      topologyReplaySettingsCache.set(document, settings);
+      return settings;
     };
     const toControllerReplayActions = (document) => {
       if (isTopologyReplayDocument(document)) {
@@ -5179,7 +5257,10 @@ const App = {
         const restored = controller.value.restoreMatchState({
           settings,
           actions: replayActions.value.slice(0, boundedCursor),
-        });
+          ...(isTopologyReplayDocument(replayDocument.value)
+            ? { initialTopologyState: replayDocument.value.initialState.topologyState } : {}),
+        }, { replayNavigationKey: replayDocument.value,
+          replayConnectionRulesVersion: replayConnectionRulesVersion.value });
         if (!restored.success) {
           replayError.value = language.value === "zh"
             ? `复盘第 ${boundedCursor} 步失败：${restored.reason}`
@@ -5196,11 +5277,55 @@ const App = {
 
     const isReplayImportAllowed = () => !replayAppDisposed && roomStatus.value === "solo"
       && !tutorialActive.value && !replayMode.value && !networkBusy.value;
+    const finishReplayProcessing = (options = null) => {
+      if (options && replayAbortController?.signal !== options.signal) return;
+      replayAbortController = null;
+      replayProgress.value = null;
+    };
+    const startReplayProcessing = (stage) => {
+      replayAbortController?.abort();
+      const operation = new AbortController();
+      replayAbortController = operation;
+      replayProgress.value = { stage, completed: 0, total: null };
+      return {
+        signal: operation.signal,
+        onProgress: (progress) => {
+          if (replayAbortController === operation) replayProgress.value = { ...progress, stage };
+        },
+      };
+    };
     const invalidateReplayImport = () => {
       replayImportGeneration += 1;
       activeReplayPanelImportId = null;
-      if (replayImportOwnsBusy) replayBusy.value = false;
+      if (replayImportOwnsBusy) {
+        replayAbortController?.abort();
+        finishReplayProcessing();
+        replayBusy.value = false;
+      }
       replayImportOwnsBusy = false;
+    };
+    const handleCancelReplayOperation = () => {
+      replayAbortController?.abort();
+      replayOperationGeneration += 1;
+      invalidateReplayImport();
+      finishReplayProcessing();
+      replayBusy.value = false;
+      replayError.value = "";
+    };
+    const buildCurrentReplay = async (settings, actions, processing) => {
+      const settingsSnapshot = JSON.parse(JSON.stringify(settings));
+      const actionSnapshot = JSON.parse(JSON.stringify(actions));
+      const topology = isTopologyGameSettings(settingsSnapshot);
+      const actors = topology ? null
+        : localMatchActors(activeLocalPlayers.value, settingsSnapshot.playerCount, settingsSnapshot.gridSize, settingsSnapshot.boardShape);
+      const key = JSON.stringify([settingsSnapshot, actionSnapshot, actors]);
+      if (currentReplayBuild?.key === key) return currentReplayBuild.document;
+      const document = topology
+        ? await createTopologyReplayDocument({ ...settingsSnapshot, ...processing },
+          topologyActionsForController(actionSnapshot, settingsSnapshot.boardHash))
+        : await createReplayDocument(settingsSnapshot, actionSnapshot, { actors, ...processing });
+      currentReplayBuild = { key, document };
+      return document;
     };
     watch([roomStatus, tutorialActive, replayMode, networkBusy], ([status, tutorial, reviewing, busy]) => {
       if (status !== "solo" || tutorial || reviewing || busy) invalidateReplayImport();
@@ -5215,16 +5340,13 @@ const App = {
       replayBusy.value = true;
       const generation = ++replayOperationGeneration;
       const feedbackRevisionAtStart = actionFeedbackRevision;
+      const processing = startReplayProcessing("build");
       replayError.value = "";
       try {
         const settings = currentGameSettings();
-        const document = isTopologyGameSettings(settings)
-          ? await createTopologyReplayDocument(settings,
-            topologyActionsForController(localGameActions.value, settings.boardHash))
-          : await createReplayDocument(settings, localGameActions.value, {
-            actors: localMatchActors(activeLocalPlayers.value, settings.playerCount, settings.gridSize, settings.boardShape),
-          });
+        const document = await buildCurrentReplay(settings, localGameActions.value, processing);
         if (replayAppDisposed || generation !== replayOperationGeneration) return false;
+        finishReplayProcessing(processing);
         const outcome = await downloadReplayDocument(document, isTopologyGameSettings(settings)
           ? "lifeline-topology-replay.json" : "lifeline-replay.json");
         if (replayAppDisposed || generation !== replayOperationGeneration) return false;
@@ -5241,6 +5363,7 @@ const App = {
       } catch (error) {
         if (!replayAppDisposed && generation === replayOperationGeneration) replayError.value = error?.message ?? String(error);
       } finally {
+        finishReplayProcessing(processing);
         if (generation === replayOperationGeneration) replayBusy.value = false;
       }
     };
@@ -5250,6 +5373,7 @@ const App = {
       replayImportOwnsBusy = false;
       activeReplayPanelImportId = null;
       replayBusy.value = false;
+      finishReplayProcessing();
     };
 
     const handleReplayPanelImportStart = (requestId) => {
@@ -5265,6 +5389,7 @@ const App = {
       replayImportOwnsBusy = true;
       replayBusy.value = true;
       replayError.value = "";
+      startReplayProcessing("read");
     };
 
     const handleReplayPanelImportCancel = ({ previousRequestId }) => {
@@ -5287,6 +5412,7 @@ const App = {
         invalidateReplayImport();
         return;
       }
+      const processing = startReplayProcessing("verify");
       try {
         if (new TextEncoder().encode(String(text)).byteLength > 4_000_000) {
           throw new Error(language.value === "zh"
@@ -5296,8 +5422,8 @@ const App = {
         let parsed;
         try { parsed = JSON.parse(String(text)); } catch { parsed = null; }
         const result = parsed?.format === TOPOLOGY_REPLAY_FORMAT
-          ? await validateTopologyReplayDocument(parsed)
-          : await parseAndValidateReplay(text);
+          ? await validateTopologyReplayDocument(parsed, processing)
+          : await parseAndValidateReplay(text, undefined, processing);
         if (requestGeneration !== replayImportGeneration) return;
         if (!isReplayImportAllowed()) {
           invalidateReplayImport();
@@ -5310,6 +5436,7 @@ const App = {
           return;
         }
         replayDocument.value = result.document;
+        replayConnectionRulesVersion.value = result.connectionRulesVersion ?? null;
         replaySource.value = "imported";
         replayActions.value = isTopologyReplayDocument(result.document)
           ? result.actions.map((action) => ({ ...action,
@@ -5327,6 +5454,7 @@ const App = {
           replayError.value = error?.message ?? String(error);
         }
       } finally {
+        finishReplayProcessing(processing);
         finishReplayImportBusy(requestGeneration);
       }
     };
@@ -5377,6 +5505,8 @@ const App = {
       if (source === "imported" && (replaySource.value !== "imported" || !replayDocument.value)) return;
 
       replayBusy.value = true;
+      const generation = ++replayOperationGeneration;
+      const processing = startReplayProcessing("build");
       // Freeze AI turns while the replay document is built; resume if review fails.
       terminateAiWorker();
       replayError.value = "";
@@ -5387,12 +5517,8 @@ const App = {
           const sourceRevision = gameState.value.positionRevision;
           const sourceSettings = currentGameSettings();
           const sourceActions = JSON.parse(JSON.stringify(localGameActions.value));
-          const document = isTopologyGameSettings(sourceSettings)
-            ? await createTopologyReplayDocument(sourceSettings,
-              topologyActionsForController(sourceActions, sourceSettings.boardHash))
-            : await createReplayDocument(sourceSettings, sourceActions, {
-              actors: localMatchActors(activeLocalPlayers.value, sourceSettings.playerCount, sourceSettings.gridSize, sourceSettings.boardShape),
-            });
+          const document = await buildCurrentReplay(sourceSettings, sourceActions, processing);
+          if (replayAppDisposed || generation !== replayOperationGeneration) return;
           if (roomStatus.value !== "solo" || networkBusy.value || tutorialActive.value
             || sourceController !== controller.value || sourceEngine !== controller.value?.engine
             || sourceRevision !== gameState.value.positionRevision
@@ -5401,6 +5527,7 @@ const App = {
             throw new Error(language.value === "zh" ? "棋局刚刚发生变化，请再点一次复盘本局。" : "The match changed. Start review again.");
           }
           replayDocument.value = document;
+          replayConnectionRulesVersion.value = null;
           replayActions.value = toControllerReplayActions(document);
           replayCursor.value = replayActions.value.length;
           replaySource.value = "current";
@@ -5435,11 +5562,13 @@ const App = {
         }
         activeUtilityDeck.value = "";
       } catch (error) {
+        if (replayAppDisposed || generation !== replayOperationGeneration) return;
         const message = error?.message ?? String(error);
         if (replayMode.value) handleExitReplay();
         replayError.value = message;
       } finally {
-        replayBusy.value = false;
+        finishReplayProcessing(processing);
+        if (generation === replayOperationGeneration) replayBusy.value = false;
         if (!replayMode.value) scheduleAiMove(gameState.value);
       }
     };
@@ -5543,6 +5672,10 @@ const App = {
     const runAiComparison = async () => {
       if (aiComparisonBusy.value || !replayMode.value || !controller.value?.engine
         || (!controller.value.engine.isTopologyBoard && controller.value.engine.playerCount >= 4)) {
+        return;
+      }
+      if (controller.value.engine.replayConnectionRulesVersion) {
+        aiComparisonError.value = replayCompatibilityNotice.value;
         return;
       }
 
@@ -5668,6 +5801,12 @@ const App = {
         ? {
             MISS: "请点击棋盘上的节点。",
             INVALID_MOVE: "这里不能落子，请换一个合法节点。",
+            UNKNOWN_VERTEX: "点击位置没有对应棋盘节点，请重新点击可见节点。",
+            OCCUPIED: "这里已有节点。",
+            PROTECTION_ZONE: "这里位于敌方永久起点的相邻保护区。",
+            THREE_POINT_LIMIT: "这里会形成禁止的同色三点相邻，且没有切断敌方实线。",
+            NO_CONNECTION: "这里无法沿当前直线、阻挡和交叉规则连到己方节点。",
+            DISCONNECTED: "这一步无法保留与己方起点连通的结构。",
             SUPERKO_VIOLATION: "这个动作会重复历史局面，不能落子。",
             GAME_OVER: "本局已经结束，请重新开始。",
             ACTION_PROTOCOL_UNSUPPORTED: "当前房间不支持这种棋盘或操作，请使用新的共享房间。",
@@ -5680,6 +5819,12 @@ const App = {
         : {
             MISS: "Click a node on the board.",
             INVALID_MOVE: "That point is not a legal move.",
+            UNKNOWN_VERTEX: "The click did not identify a board node. Select a visible node again.",
+            OCCUPIED: "A node already occupies that point.",
+            PROTECTION_ZONE: "That point is in the protection zone beside an opponent's permanent root.",
+            THREE_POINT_LIMIT: "That move creates three adjacent friendly nodes without cutting an enemy line.",
+            NO_CONNECTION: "That point cannot connect to a friendly node under the current straight-path, blocking and crossing rules.",
+            DISCONNECTED: "That move cannot retain a structure connected to your roots.",
             SUPERKO_VIOLATION: "That move repeats a previous position.",
             GAME_OVER: "This match is over. Start a new one to continue.",
             ACTION_PROTOCOL_UNSUPPORTED: "This room does not support this board or action. Please use a new shared room.",
@@ -5689,7 +5834,9 @@ const App = {
             NETWORK_UNAVAILABLE: "The connection is unavailable. Try again.",
             READ_ONLY_REPLAY: "Replay mode is read-only. Exit review to play.",
           };
-      return messages[feedback?.reason] ?? (zh ? "动作没有被接受。" : "The action was not accepted.");
+      const reason = feedback?.reason === "INVALID_MOVE" && messages[feedback.detailReason]
+        ? feedback.detailReason : feedback?.reason;
+      return messages[reason] ?? (zh ? "动作没有被接受。" : "The action was not accepted.");
     };
 
     const handleActionFeedback = (feedback) => {
@@ -6341,8 +6488,14 @@ const App = {
     );
 
     const handleNetworkError = (error) => {
-      networkErrorOwner = null;
       const code = error?.message ?? String(error);
+      if (code === "BOARD_RENDER_FAILED") {
+        showLocalGameNotice(language.value === "zh"
+          ? "棋盘绘制失败，当前落子已提交。"
+          : "The board could not be drawn. The current move was committed.");
+        return;
+      }
+      networkErrorOwner = null;
       const sharedErrors = {
         ONLINE_NOT_CONFIGURED: ["服务器尚未启用微信互通。", "Shared play is not enabled on this server."],
         WEB_AUTH_NOT_CONFIGURED: ["服务器尚未启用网页账号互通。", "Web account integration is not configured."],
@@ -7534,6 +7687,9 @@ const App = {
 
     const boardHint = computed(() => {
       const texts = getAppTexts(language.value, uiStyle.value);
+      if (localGameSaveFailed.value && roomStatus.value === "solo" && !tutorialActive.value && !replayMode.value) {
+        return localGameSaveFailureMessage.value;
+      }
       if (localGameResumeNotice.value) {
         return localGameResumeNotice.value;
       }
@@ -7970,6 +8126,9 @@ const App = {
 
     onBeforeUnmount(() => {
       replayAppDisposed = true;
+      replayAbortController?.abort();
+      finishReplayProcessing();
+      currentReplayBuild = null;
       replayOperationGeneration += 1;
       invalidateReplayImport();
       replayBusy.value = false;
@@ -8036,6 +8195,11 @@ const App = {
       hintThinking,
       hintFeedback,
       localGameResumeNotice,
+      replayConnectionRulesVersion,
+      replayCompatibilityNotice,
+      localGameSaveFailed,
+      localGameSaveFailureMessage,
+      retryLocalSave: saveLocalMatch,
       localGameActions,
       replayDocument,
       replaySource,
@@ -8044,6 +8208,7 @@ const App = {
       replayPlaying,
       replayInspectorOpen,
       replayBusy,
+      replayProgress,
       replayError,
       currentReplayEvent,
       replayInspectionPoint,
@@ -8185,6 +8350,7 @@ const App = {
       handleReset,
       handleChatEmoji,
       handleExportReplay,
+      handleCancelReplayOperation,
       handleImportReplay,
       handleReplayPanelImportStart,
       handleReplayPanelImportCancel,
@@ -8341,7 +8507,7 @@ const App = {
             :hint-thinking="hintThinking"
             :hint-disabled="hintDisabled"
             :hint-feedback="hintFeedback"
-            :resume-notice="localGameResumeNotice"
+            :resume-notice="localGameSaveFailed && roomStatus === 'solo' && !tutorialActive ? localGameSaveFailureMessage : localGameResumeNotice"
             :action-feedback="actionFeedback"
             :action-feedback-tone="actionFeedbackTone"
             :emoji-options="chatEmojiOptions"
@@ -8354,6 +8520,12 @@ const App = {
             @emoji="handleChatEmoji"
             @toggle-ai-duel="toggleAiDuel"
           />
+          <div v-if="localGameSaveFailed && roomStatus === 'solo' && !tutorialActive && !replayMode" class="replay-panel-actions">
+            <button type="button" class="action-button action-button-secondary" @click="retryLocalSave">
+              {{ language === 'zh' ? '重试保存' : 'Retry save' }}
+            </button>
+          </div>
+          <p v-if="replayMode && replayCompatibilityNotice" class="help-copy" role="status">{{ replayCompatibilityNotice }}</p>
         </section>
 
 
@@ -8367,6 +8539,7 @@ const App = {
             :selected-point="replayInspectionPoint"
             :ai-comparison="aiComparison"
             :ai-comparison-busy="aiComparisonBusy"
+            :ai-comparison-unavailable="Boolean(replayConnectionRulesVersion)"
             :ai-comparison-error="aiComparisonError"
             @inspect-point="replayInspectionPoint = $event"
             @compare-ai="runAiComparison"
@@ -8486,8 +8659,10 @@ const App = {
             :can-review="roomStatus === 'solo' && !tutorialActive && !networkBusy && !!controller"
             :replay-mode="replayMode"
             :busy="replayBusy"
+            :progress="replayProgress"
             :error="replayError"
             @export="handleExportReplay"
+            @cancel-operation="handleCancelReplayOperation"
             @import-start="handleReplayPanelImportStart"
             @import-cancel="handleReplayPanelImportCancel"
             @import-error="handleReplayPanelImportError"

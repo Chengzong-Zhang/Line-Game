@@ -2967,46 +2967,61 @@ export class GameEngine {
 
     const normalizedPoint = clonePoint(point);
 
-    // Superko 快照：在落子前保存完整状态，用于违规时回滚
+    // Reuse the placement's existing grid/edge rollback copies. Placement
+    // leaves roots and resignations unchanged, and territory refresh replaces
+    // per-seat values, so those payloads can be retained by reference.
     const gridSnapshot = new Map(this.grid);
     const edgesSnapshot = Object.fromEntries(
       this.activePlayers.map((player) => [player, new Set(this._getEdges(player))]),
     );
-
-    const success = this._addNode(normalizedPoint);
-    if (!success) {
-      return this._createActionResult(false, "INVALID_MOVE");
-    }
-
-    // 结算后计算局面哈希（以对手为即将行棋方）
-    const stateHash = this._computeStateHash(this._getNextPlayer(this.currentPlayer));
-
-    if (this.historyHashes.has(stateHash)) {
-      // 全局同形再现禁手：回滚所有变更，拒绝落子
-      this.grid = gridSnapshot;
-      for (const player of this.activePlayers) {
-        this.edges[player] = edgesSnapshot[player];
+    const before = {
+      grid: gridSnapshot,
+      edges: edgesSnapshot,
+      historyHashes: this.historyHashes,
+      roots: this.roots,
+      rootActionsRemaining: this.rootActionsRemaining,
+      resignedPlayers: this.resignedPlayers,
+      currentPlayer: this.currentPlayer,
+      gameOver: this.gameOver,
+      consecutiveSkips: this.consecutiveSkips,
+      turnCount: this.turnCount,
+      positionRevision: this.positionRevision,
+      territoryStateRevision: this._territoryStateRevision,
+      territoryCacheRevision: this._territoryCacheRevision,
+      cachedTerritories: { ...this.cachedTerritories },
+    };
+    let addedStateHash = null;
+    try {
+      const success = this._addNode(normalizedPoint);
+      if (!success) {
+        return this._createActionResult(false, "INVALID_MOVE");
       }
-      return this._createActionResult(false, "SUPERKO_VIOLATION");
-    }
 
-    this.historyHashes.add(stateHash);
-    this.turnCount += 1;
-    this.positionRevision += 1;
-    this._territoryStateRevision += 1;
-    this.consecutiveSkips = 0;
-    this._switchPlayer();
-    this._checkAndAutoSkip();
-    if (!this._isReplayingBatch) {
-      // Keep terminal scoring synchronous so winner/snapshot consumers never
-      // observe a stale cache.  Non-terminal display scoring may be settled by
-      // GameController's isolated TerritoryWorker on large boards.
-      if (!this.deferTerritoryUpdates || this.gameOver) {
-        this._updateTerritories();
+      const stateHash = this._computeStateHash(this._getNextPlayer(this.currentPlayer));
+      if (this.historyHashes.has(stateHash)) {
+        this._restoreReplayState(before);
+        return this._createActionResult(false, "SUPERKO_VIOLATION");
       }
-    }
 
-    return this._createActionResult(true, null);
+      this.historyHashes.add(stateHash);
+      addedStateHash = stateHash;
+      this.turnCount += 1;
+      this.positionRevision += 1;
+      this._territoryStateRevision += 1;
+      this.consecutiveSkips = 0;
+      this._switchPlayer();
+      this._checkAndAutoSkip();
+      if (!this._isReplayingBatch) {
+        // Keep terminal scoring synchronous. Nonterminal display scoring may
+        // still be settled by the controller's isolated territory Worker.
+        if (!this.deferTerritoryUpdates || this.gameOver) this._updateTerritories();
+      }
+      return this._createActionResult(true, null);
+    } catch (error) {
+      if (addedStateHash !== null) before.historyHashes.delete(addedStateHash);
+      this._restoreReplayState(before);
+      throw error;
+    }
   }
 
   playRootAction(type, point) {

@@ -9,6 +9,8 @@ const engineUrl = dataModule(await sourceText("../GameEngine.js"));
 const { default: GameEngine, Player, TerritoryRulesVersion } = await import(engineUrl);
 const controllerSource = await sourceText("../GameController.js");
 const controllerModule = controllerSource
+  .replace(/^import \{ applyReplayConnectionRules \} from "\.\/ReplayCompatibility\.js(?:\?v=[^"]+)?";/m,
+    `import { applyReplayConnectionRules } from "${new URL("../ReplayCompatibility.js", import.meta.url).href}";`)
   .replace(/^import \{ decodeTopologyState \} from "\.\/TopologyStateCodec\.js\?v=[^"]+";/m,
     `import { decodeTopologyState } from "${dataModule("export function decodeTopologyState() { throw new Error('Unexpected topology in ordinary fixture'); }")}";`)
   .replace(/^import GameEngine, \{[^}]+\} from "\.\/GameEngine\.js\?v=[^"]+";/m,

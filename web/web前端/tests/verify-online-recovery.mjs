@@ -58,6 +58,10 @@ const topologyStateCodecStubUrl = asDataUrl(`
 const controllerSource = await readFrontendSource("GameController.js");
 const rewrittenControllerSource = controllerSource
   .replace(
+    /^import \{ applyReplayConnectionRules \} from "\.\/ReplayCompatibility\.js(?:\?v=[^"]+)?";/m,
+    `import { applyReplayConnectionRules } from "${new URL("ReplayCompatibility.js", frontendRoot).href}";`,
+  )
+  .replace(
     /^import (GameEngine, \{[^}]+\}) from "\.\/GameEngine\.js\?v=[^"]+";/m,
     `import $1 from "${engineUrl}";`,
   )

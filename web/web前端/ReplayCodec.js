@@ -2,6 +2,8 @@ import GameEngine from "./GameEngine.js?v=20261029-unified-r1";
 import { Player, PLAYER_ORDER, StartProtectionRule, resolveBoardShape } from "./GameEngine.js?v=20261029-unified-r1";
 import { startingPointSettings } from "./StartingPoints.js?v=20261029-unified-r1";
 import { decodeTopologyState } from "./TopologyStateCodec.js?v=20261029-unified-r1";
+import { applyReplayConnectionRules, CURRENT_REPLAY_CONNECTION_RULES,
+  LEGACY_REPLAY_CONNECTION_RULES } from "./ReplayCompatibility.js?v=20261112-player-feedback-r1";
 
 export const REPLAY_FORMAT = "lifeline-replay";
 export const REPLAY_SCHEMA_VERSION = 1;
@@ -9,6 +11,8 @@ export const MULTI_ROOT_REPLAY_SCHEMA_VERSION = 2;
 export const REPLAY_ENGINE_FAMILY = "web-game-engine";
 export const TOPOLOGY_REPLAY_FORMAT = "lifeline-topology-replay";
 export const TOPOLOGY_REPLAY_SCHEMA_VERSION = 1;
+const MINIGAME_TOPOLOGY_ENGINE_FAMILY = "lifeline-topology-engine";
+const TOPOLOGY_PROTOCOL_VERSION = "board-topology-v1";
 const GENESIS_EVENT_HASH = "GENESIS";
 const SUPPORTED_RULES = new Set(["territory-v1", "territory-v2", "territory-v3"]);
 const SUPPORTED_PROTECTION_RULES = new Set(Object.values(StartProtectionRule));
@@ -55,6 +59,18 @@ async function sha256(value) {
   }
   const digest = await globalThis.crypto.subtle.digest("SHA-256", bytes);
   return `sha256:${Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("")}`;
+}
+
+async function reportReplayProgress(options, completed, total) {
+  options.onProgress?.({ completed, total });
+  if ((options.onProgress || options.signal) && completed % 8 === 0) {
+    await new Promise(resolve => globalThis.setTimeout(resolve, 0));
+  }
+  if (options.signal?.aborted) {
+    const error = new Error("Replay processing was cancelled.");
+    error.name = "AbortError";
+    throw error;
+  }
 }
 
 function clonePoint(point) {
@@ -286,6 +302,7 @@ function buildTerminalSummary(engine, finalStateHash, eventCount) {
 
 export async function createReplayDocument(settings, actions = [], options = {}, hashValue = sha256) {
   if (typeof options === "function") { hashValue = options; options = {}; }
+  await reportReplayProgress(options, 0, actions.length);
   const config = normalizeSettings(settings);
   if (!isValidSettings(config)) {
     throw new Error("当前规则或玩家配置不支持导出棋谱。");
@@ -295,15 +312,17 @@ export async function createReplayDocument(settings, actions = [], options = {},
   const initialStateHash = await hashValue(initialRuleState);
   const events = [];
   let previousEventHash = GENESIS_EVENT_HASH;
+  let currentStateHash = initialStateHash;
 
   for (let index = 0; index < actions.length; index += 1) {
+    if (index) await reportReplayProgress(options, index, actions.length);
     const action = normalizeAction(actions[index]);
     if (!action) throw new Error(`第 ${index + 1} 个动作格式无效。`);
     const actor = action.player ?? engine.currentPlayer;
     if (engine.currentPlayer !== actor && action.type !== "resign") {
       throw new Error(`第 ${index + 1} 个动作不是当前玩家的动作。`);
     }
-    const preStateHash = await hashRuleState(engine, hashValue);
+    const preStateHash = currentStateHash;
     const preState = serializeRuleState(engine);
     const preSnapshot = engine.getSnapshot();
     const preTurnCount = engine.turnCount;
@@ -319,7 +338,7 @@ export async function createReplayDocument(settings, actions = [], options = {},
       actor,
       ...(["move", "root_relocate", "root_add"].includes(action.type) ? { point: clonePoint(action.point) } : {}),
       preStateHash,
-      postStateHash: await hashRuleState(engine, hashValue),
+      postStateHash: await hashValue(postState),
       preTurnCount,
       postTurnCount: engine.turnCount,
       prevEventHash: previousEventHash,
@@ -328,10 +347,11 @@ export async function createReplayDocument(settings, actions = [], options = {},
     const eventHash = await hashValue(normalizedEvent);
     events.push({ ...normalizedEvent, eventHash });
     previousEventHash = eventHash;
+    currentStateHash = normalizedEvent.postStateHash;
   }
 
-  const finalRuleState = serializeRuleState(engine);
-  const finalStateHash = await hashValue(finalRuleState);
+  await reportReplayProgress(options, actions.length, actions.length);
+  const finalStateHash = currentStateHash;
   const terminal = buildTerminalSummary(engine, finalStateHash, events.length);
   const document = {
     format: REPLAY_FORMAT,
@@ -339,7 +359,8 @@ export async function createReplayDocument(settings, actions = [], options = {},
     engineFamily: REPLAY_ENGINE_FAMILY,
     rulesVersion: config.rulesVersion,
     ...(config.protectionRule ? { protectionRule: config.protectionRule } : {}),
-    engineBuild: { id: "lifeline-web-runtime-v1", sourceHash: "unavailable" },
+    engineBuild: { id: "lifeline-web-runtime-v1", sourceHash: "unavailable",
+      connectionRulesVersion: CURRENT_REPLAY_CONNECTION_RULES },
     config,
     initialState: { stateVersion: 1, ruleState: initialRuleState, stateHash: initialStateHash },
     actions: events,
@@ -357,7 +378,7 @@ export async function createReplayDocument(settings, actions = [], options = {},
   return document;
 }
 
-export async function validateReplayDocument(document, hashValue = sha256) {
+async function validateReplayDocumentWithConnections(document, hashValue, options, connectionRulesVersion = null) {
   const fail = (reason, eventSeq = null) => ({ success: false, reason, eventSeq });
   if (!isPlainObject(document)) return fail("棋谱不是 JSON 对象。");
   if (document.format !== REPLAY_FORMAT || ![REPLAY_SCHEMA_VERSION, MULTI_ROOT_REPLAY_SCHEMA_VERSION].includes(document.schemaVersion)) return fail("棋谱版本不受支持。");
@@ -365,6 +386,7 @@ export async function validateReplayDocument(document, hashValue = sha256) {
   if (document.engineFamily !== REPLAY_ENGINE_FAMILY || !SUPPORTED_RULES.has(document.rulesVersion)
     || !SUPPORTED_PROTECTION_RULES.has(documentProtectionRule)) return fail("棋谱规则版本或引擎版本不兼容。");
   if (!isPlainObject(document.config) || !Array.isArray(document.actions) || !isPlainObject(document.initialState)) return fail("棋谱缺少必要字段。");
+  await reportReplayProgress(options, 0, document.actions.length);
   let config;
   try { config = normalizeSettings(document.config); }
   catch (_) { return fail("棋谱起点配置无效。"); }
@@ -382,18 +404,21 @@ export async function validateReplayDocument(document, hashValue = sha256) {
     catch (error) { return fail(error.message); }
   }
   const engine = new GameEngine(engineOptionsFromSettings(config));
+  applyReplayConnectionRules(engine, connectionRulesVersion);
   const initialHash = await hashRuleState(engine, hashValue);
   if (document.initialState.stateHash !== initialHash
     || canonicalize(document.initialState.ruleState) !== canonicalize(serializeRuleState(engine))) return fail("初始局面校验失败。");
   let previousEventHash = GENESIS_EVENT_HASH;
+  let currentStateHash = initialHash;
   const actions = [];
   for (const event of document.actions) {
+    if (actions.length) await reportReplayProgress(options, actions.length, document.actions.length);
     const seq = event?.seq;
     if (!isPlainObject(event) || seq !== actions.length + 1 || event.prevEventHash !== previousEventHash) return fail("事件顺序或链式哈希校验失败。", seq ?? null);
     const action = normalizeAction(event);
     if (!action || event.actor !== action.player) return fail("事件动作格式无效。", seq);
     if (action.type !== "resign" && event.actor !== engine.currentPlayer) return fail("事件行动方与当前回合不一致。", seq);
-    const expectedPre = await hashRuleState(engine, hashValue);
+    const expectedPre = currentStateHash;
     if (event.preStateHash !== expectedPre || event.preTurnCount !== engine.turnCount) return fail("动作前状态承诺不匹配。", seq);
     const preState = serializeRuleState(engine);
     const preSnapshot = engine.getSnapshot();
@@ -402,15 +427,18 @@ export async function validateReplayDocument(document, hashValue = sha256) {
     const expectedPost = await hashRuleState(engine, hashValue);
     if (event.postStateHash !== expectedPost || event.postTurnCount !== engine.turnCount) return fail("动作后状态承诺不匹配。", seq);
     const effects = buildEventEffects(preState, preSnapshot, serializeRuleState(engine), engine.getSnapshot());
+    if (!isPlainObject(event.effects)) return fail("棋谱缺少有效的事件效果校验字段。", seq);
     if (canonicalize(event.effects) !== canonicalize(effects)) return fail("事件效果与规则重放不一致。", seq);
     const eventWithoutHash = { ...event };
     delete eventWithoutHash.eventHash;
     const expectedEventHash = await hashValue(eventWithoutHash);
     if (event.eventHash !== expectedEventHash) return fail("事件哈希校验失败。", seq);
     previousEventHash = event.eventHash;
+    currentStateHash = expectedPost;
     actions.push(toControllerAction(action));
   }
-  const finalStateHash = await hashRuleState(engine, hashValue);
+  await reportReplayProgress(options, actions.length, document.actions.length);
+  const finalStateHash = currentStateHash;
   if (document.integrity?.eventCount !== actions.length || document.integrity?.finalStateHash !== finalStateHash) return fail("棋谱终局完整性校验失败。", actions.length);
   if (document.integrity?.finalEventHash !== (actions.length ? previousEventHash : null)) return fail("棋谱最终事件哈希不匹配。", actions.length);
   if (canonicalize(document.terminal) !== canonicalize(buildTerminalSummary(engine, finalStateHash, actions.length))) return fail("棋谱终局摘要与回放结果不一致。", actions.length);
@@ -430,17 +458,53 @@ export async function validateReplayDocument(document, hashValue = sha256) {
     finalStateHash,
     eventCount: actions.length,
     terminal: document.terminal ?? null,
+    ...(connectionRulesVersion ? { connectionRulesVersion } : {}),
   };
 }
 
-export async function parseAndValidateReplay(text, hashValue = sha256) {
+function supportsLegacyReplayConnections(document) {
+  const config = document?.config;
+  return document?.schemaVersion === REPLAY_SCHEMA_VERSION
+    && document.engineFamily === REPLAY_ENGINE_FAMILY
+    && ["territory-v1", "territory-v2"].includes(document.rulesVersion)
+    && document.engineBuild?.id === "lifeline-web-runtime-v1"
+    && document.engineBuild?.sourceHash === "unavailable"
+    && /^sha256:[a-f0-9]{64}$/.test(document.integrity?.canonicalDocumentHash ?? "")
+    && [2, 3].includes(config?.playerCount)
+    && (config.boardShape === undefined || config.boardShape === "triangle")
+    && config.initialPositions === undefined && config.initialRoots === undefined
+    && config.turnOrder === undefined && config.protectionRule === undefined
+    && (config.rootMode === undefined || config.rootMode === "classic")
+    && (config.rootRulesVersion === undefined || config.rootRulesVersion === "root-v1");
+}
+
+export async function validateReplayDocument(document, hashValue = sha256, options = {}) {
+  const declaredConnections = document?.engineBuild?.connectionRulesVersion;
+  if (declaredConnections !== undefined
+    && ![CURRENT_REPLAY_CONNECTION_RULES, LEGACY_REPLAY_CONNECTION_RULES].includes(declaredConnections)) {
+    return { success: false, reason: "棋谱连线规则版本不受支持。", eventSeq: null };
+  }
+  if (declaredConnections === LEGACY_REPLAY_CONNECTION_RULES) {
+    if (!supportsLegacyReplayConnections(document)) {
+      return { success: false, reason: "该棋谱配置不支持历史连线规则。", eventSeq: null };
+    }
+    return validateReplayDocumentWithConnections(document, hashValue, options, declaredConnections);
+  }
+  const current = await validateReplayDocumentWithConnections(document, hashValue, options);
+  if (current.success || declaredConnections !== undefined || !supportsLegacyReplayConnections(document)
+    || !["动作后状态承诺不匹配。", "事件效果与规则重放不一致。"].includes(current.reason)) return current;
+  const historical = await validateReplayDocumentWithConnections(document, hashValue, options, LEGACY_REPLAY_CONNECTION_RULES);
+  return historical.success ? historical : current;
+}
+
+export async function parseAndValidateReplay(text, hashValue = sha256, options = {}) {
   let document;
   try {
     document = JSON.parse(String(text));
   } catch {
     return { success: false, reason: "棋谱文件不是有效 JSON。", eventSeq: null };
   }
-  return validateReplayDocument(document, hashValue);
+  return validateReplayDocument(document, hashValue, options);
 }
 
 export function downloadReplayDocument(replayDocument, filename = "lifeline-replay.json") {
@@ -505,6 +569,7 @@ export async function createTopologyReplayDocument(options = {}, actions = []) {
   if (!isPlainObject(options) || (!options.boardDefinition && !options.compiledBoard)) {
     throw new Error("Topology replay requires a boardDefinition or compiledBoard.");
   }
+  await reportReplayProgress(options, 0, actions.length);
   await ensureTopologyGameEngineRuntime();
   const engine = new GameEngine({
     boardDefinition: options.boardDefinition,
@@ -522,15 +587,17 @@ export async function createTopologyReplayDocument(options = {}, actions = []) {
   const initialStateHash = await sha256(initialState);
   const events = [];
   let previousEventHash = GENESIS_EVENT_HASH;
+  let currentStateHash = initialStateHash;
 
   for (let index = 0; index < actions.length; index += 1) {
+    if (index) await reportReplayProgress(options, index, actions.length);
     const action = normalizeTopologyAction(actions[index], sampleIds);
     if (!action) throw new Error("Invalid topology action at " + (index + 1) + ".");
     const actor = action.player ?? engine.currentPlayer;
     if (actor !== engine.currentPlayer && action.type !== "resign") {
       throw new Error("Topology action is not owned by the current player at " + (index + 1) + ".");
     }
-    const preStateHash = await sha256(engine.encodeTopologyState());
+    const preStateHash = currentStateHash;
     const preTurnCount = engine.turnCount;
     const result = applyTopologyAction(engine, { ...action, player: actor });
     if (!result.success) throw new Error("Topology action replay failed: " + (result.reason ?? "UNKNOWN"));
@@ -548,9 +615,11 @@ export async function createTopologyReplayDocument(options = {}, actions = []) {
     const eventHash = await sha256(event);
     events.push({ ...event, eventHash });
     previousEventHash = eventHash;
+    currentStateHash = event.postStateHash;
   }
 
-  const finalStateHash = await sha256(engine.encodeTopologyState());
+  await reportReplayProgress(options, actions.length, actions.length);
+  const finalStateHash = currentStateHash;
   const document = {
     format: TOPOLOGY_REPLAY_FORMAT,
     schemaVersion: TOPOLOGY_REPLAY_SCHEMA_VERSION,
@@ -573,8 +642,115 @@ export async function createTopologyReplayDocument(options = {}, actions = []) {
   return document;
 }
 
-/** Validate a topology replay against an isolated topology engine. */
-export async function validateTopologyReplayDocument(document) {
+// Mini Game schema 1 commits the complete final state, while the Web family
+// commits every event. Verify the original family before producing a separate
+// Web navigation document. The source file keeps its original commitments.
+async function validateMinigameTopologyReplayDocument(document, options) {
+  const fail = (reason, eventSeq = null) => ({ success: false, reason, eventSeq });
+  if (document.format !== TOPOLOGY_REPLAY_FORMAT
+    || document.schemaVersion !== TOPOLOGY_REPLAY_SCHEMA_VERSION
+    || document.rulesVersion !== "surface-v1"
+    || !isPlainObject(document.config) || !isPlainObject(document.finalState)
+    || !Array.isArray(document.actions) || document.actions.length > 3000
+    || document.topologyProtocolVersion !== undefined && document.topologyProtocolVersion !== TOPOLOGY_PROTOCOL_VERSION) {
+    return fail("Mini Game topology replay format or version is unsupported.");
+  }
+  const config = document.config;
+  const players = TOPOLOGY_PLAYERS.slice(0, config.playerCount);
+  if (!Number.isInteger(config.playerCount) || config.playerCount < 2 || config.playerCount > 6
+    || !players.includes(config.startPlayer) || config.rulesVersion !== "surface-v1"
+    || config.boardShape !== undefined && config.boardShape !== "custom"
+    || config.topologyProtocolVersion !== undefined && config.topologyProtocolVersion !== TOPOLOGY_PROTOCOL_VERSION
+    || config.rootMode !== undefined && config.rootMode !== "classic"
+    || config.rootRulesVersion !== undefined && config.rootRulesVersion !== "root-v1"
+    || config.startingPointMode !== undefined && config.startingPointMode !== "default"
+    || Object.hasOwn(config, "initialRoots") || Object.hasOwn(config, "initialPositions")
+    || config.turnOrder !== undefined && (!Array.isArray(config.turnOrder) || config.turnOrder.length !== players.length
+      || new Set(config.turnOrder).size !== players.length || !config.turnOrder.every(player => players.includes(player))
+      || config.turnOrder[0] !== config.startPlayer)) {
+    return fail("Mini Game topology replay settings are invalid.");
+  }
+  try {
+    await reportReplayProgress(options, 0, document.actions.length);
+    const finalState = document.finalState;
+    const decoded = decodeTopologyState(finalState.topologyState);
+    if (decoded.contractVersion !== TOPOLOGY_PROTOCOL_VERSION
+      || finalState.boardHash !== decoded.boardHash
+      || config.boardHash !== undefined && config.boardHash !== decoded.boardHash) {
+      return fail("Mini Game topology board or protocol commitment mismatch.");
+    }
+    const sourceStateHash = await sha256(finalState.topologyState);
+    if (finalState.stateHash !== sourceStateHash) return fail("Mini Game topology final-state checksum mismatch.");
+    const boardDefinition = config.boardDefinition ?? config.compiledBoard?.definition;
+    if (!isPlainObject(boardDefinition)) return fail("Mini Game topology replay has no serialized board definition.");
+    if (config.compiledBoard !== undefined) {
+      if (!isPlainObject(config.compiledBoard) || config.compiledBoard.boardHash !== decoded.boardHash) {
+        return fail("Mini Game compiled-board commitment mismatch.");
+      }
+      // Treat serialized compiled data as a definition candidate. Rebuild its
+      // board identity instead of trusting cached adjacency or path objects.
+      await ensureTopologyGameEngineRuntime();
+      const compiledCandidate = new GameEngine({
+        boardDefinition: config.compiledBoard.definition,
+        playerCount: config.playerCount,
+        startPlayer: config.startPlayer,
+        ...(config.turnOrder !== undefined ? { turnOrder: config.turnOrder } : {}),
+        rulesVersion: config.rulesVersion,
+        deferTerritoryUpdates: true,
+      });
+      if (compiledCandidate.boardHash !== decoded.boardHash) return fail("Mini Game compiled-board definition mismatch.");
+    }
+    const sampleIds = new Set(decoded.board.sampleIds);
+    const actions = [];
+    for (let index = 0; index < document.actions.length; index++) {
+      const original = document.actions[index];
+      if (!isPlainObject(original) || Object.hasOwn(original, "point") || Object.hasOwn(original, "actor")) {
+        return fail("Mini Game topology action has an invalid canonical position or actor.", index + 1);
+      }
+      const action = normalizeTopologyAction(original, sampleIds);
+      if (!action || action.player !== null && !players.includes(action.player)
+        || action.type === "resign" && action.player === null) {
+        return fail("Mini Game topology action is invalid.", index + 1);
+      }
+      actions.push(action);
+    }
+    const navigationDocument = await createTopologyReplayDocument({
+      boardDefinition,
+      playerCount: config.playerCount,
+      startPlayer: config.startPlayer,
+      ...(config.turnOrder !== undefined ? { turnOrder: config.turnOrder } : {}),
+      rulesVersion: config.rulesVersion,
+      signal: options.signal,
+      onProgress: options.onProgress,
+    }, actions);
+    if (navigationDocument.boardHash !== decoded.boardHash
+      || navigationDocument.integrity.finalStateHash !== sourceStateHash) {
+      return fail("Mini Game topology replay does not reproduce its complete committed final state.", actions.length);
+    }
+    return {
+      success: true,
+      reason: null,
+      boardHash: decoded.boardHash,
+      actions: navigationDocument.actions.map(action => action.type === "move"
+        ? { type: "player_move", vertexId: action.vertexId }
+        : action.type === "skip" ? { type: "player_skip" } : { type: "player_resign", color: action.actor }),
+      document: navigationDocument,
+      sourceDocument: cloneJson(document),
+      finalStateHash: sourceStateHash,
+      eventCount: actions.length,
+      terminal: navigationDocument.terminal,
+    };
+  } catch (error) {
+    if (error?.name === "AbortError") throw error;
+    return fail("Mini Game topology replay validation failed: " + (error?.code ?? error?.message ?? error));
+  }
+}
+
+/** Validate a supported topology replay against an isolated topology engine. */
+export async function validateTopologyReplayDocument(document, options = {}) {
+  if (isPlainObject(document) && document.engineFamily === MINIGAME_TOPOLOGY_ENGINE_FAMILY) {
+    return validateMinigameTopologyReplayDocument(document, options);
+  }
   const fail = (reason, eventSeq = null) => ({ success: false, reason, eventSeq });
   if (!isPlainObject(document)
     || document.format !== TOPOLOGY_REPLAY_FORMAT
@@ -584,6 +760,7 @@ export async function validateTopologyReplayDocument(document) {
     || !Array.isArray(document.actions)) {
     return fail("Topology replay format or version is unsupported.");
   }
+  await reportReplayProgress(options, 0, document.actions.length);
   try {
     await ensureTopologyGameEngineRuntime();
   } catch (error) {
@@ -609,13 +786,15 @@ export async function validateTopologyReplayDocument(document) {
   } catch (error) {
     return fail("Topology initial state cannot be restored: " + (error.code ?? error.message));
   }
-  if (document.initialState.stateHash !== await sha256(engine.encodeTopologyState())) {
+  let currentStateHash = await sha256(engine.encodeTopologyState());
+  if (document.initialState.stateHash !== currentStateHash) {
     return fail("Topology initial-state commitment mismatch.");
   }
   const sampleIds = new Set(engine.getValidPositions());
   let previousEventHash = GENESIS_EVENT_HASH;
   const actions = [];
   for (const event of document.actions) {
+    if (actions.length) await reportReplayProgress(options, actions.length, document.actions.length);
     const seq = event?.seq;
     if (!isPlainObject(event) || seq !== actions.length + 1 || event.prevEventHash !== previousEventHash) {
       return fail("Topology event sequence or chain hash mismatch.", seq ?? null);
@@ -625,12 +804,13 @@ export async function validateTopologyReplayDocument(document) {
       || (action.type !== "resign" && event.actor !== engine.currentPlayer)) {
       return fail("Topology action or actor is invalid.", seq);
     }
-    if (event.preStateHash !== await sha256(engine.encodeTopologyState())
+    if (event.preStateHash !== currentStateHash
       || event.preTurnCount !== engine.turnCount) {
       return fail("Topology pre-action commitment mismatch.", seq);
     }
     const result = applyTopologyAction(engine, { ...action, player: event.actor });
-    if (!result.success || event.postStateHash !== await sha256(engine.encodeTopologyState())
+    const postStateHash = await sha256(engine.encodeTopologyState());
+    if (!result.success || event.postStateHash !== postStateHash
       || event.postTurnCount !== engine.turnCount) {
       return fail("Topology post-action commitment mismatch.", seq);
     }
@@ -638,9 +818,11 @@ export async function validateTopologyReplayDocument(document) {
     delete withoutHash.eventHash;
     if (event.eventHash !== await sha256(withoutHash)) return fail("Topology event hash mismatch.", seq);
     previousEventHash = event.eventHash;
+    currentStateHash = postStateHash;
     actions.push(action);
   }
-  const finalStateHash = await sha256(engine.encodeTopologyState());
+  await reportReplayProgress(options, actions.length, document.actions.length);
+  const finalStateHash = currentStateHash;
   if (document.integrity?.eventCount !== actions.length
     || document.integrity?.finalEventHash !== (actions.length ? previousEventHash : null)
     || document.integrity?.finalStateHash !== finalStateHash) {

@@ -35,6 +35,10 @@ async function moduleUrlWithEngine(name, startingPointsUrl = null) {
     /^import\s+([^;]+)\s+from\s+"\.\/LocalUndo\.js(?:\?v=[^"]+)?";/m,
     `import $1 from "${await moduleUrlWithEngine("LocalUndo.js")}";`,
   );
+  if (name === "AIEngine.js") rewritten = rewritten.replace(
+    /^import\s+([^;]+)\s+from\s+"\.\/RootModeSearch\.js(?:\?v=[^"]+)?";/m,
+    `import $1 from "${await moduleUrlWithEngine("RootModeSearch.js")}";`,
+  );
   assert.notEqual(rewritten, source, `${name}: GameEngine import was not rewritten`);
   return asDataUrl(rewritten);
 }
@@ -75,6 +79,10 @@ const topologyStateCodecStubUrl = asDataUrl(`
 const controllerSource = await readFrontendSource("GameController.js");
 const controllerUrl = asDataUrl(
   controllerSource
+    .replace(
+      /^import \{ applyReplayConnectionRules \} from "\.\/ReplayCompatibility\.js(?:\?v=[^"]+)?";/m,
+      `import { applyReplayConnectionRules } from "${new URL("ReplayCompatibility.js", frontendRoot).href}";`,
+    )
     .replace(
       /^import (GameEngine, \{[^}]+\}) from "\.\/GameEngine\.js(?:\?v=[^"]+)?";/m,
       `import $1 from "${engineUrl}";`,
@@ -498,6 +506,10 @@ const workerMultiplayerAiUrl = asDataUrl(`
 function rewriteWorkerSupportImports(source) {
   return source
     .replace(
+      /^import (\{[^}]+\}) from "\.\/RootTacticalOverlay\.js\?v=[^"]+";/m,
+      `import $1 from "${new URL("RootTacticalOverlay.js", frontendRoot).href}";`,
+    )
+    .replace(
       /^import (\{[^}]+\}) from "\.\/AIStateProtocol\.js\?v=[^"]+";/m,
       `import $1 from "${aiStateProtocolUrl}";`,
     )
@@ -750,6 +762,19 @@ assert.equal(replacementProbe._engineEpoch, 8);
 assert.equal(replacementProbe._validGridPoints.length, 15);
 assert.equal(invalidations, 1);
 assert.equal(cancelledTerritoryRefreshes, 1);
+
+const preservedEngine = {};
+let cancelledAfterRenderingFailure = 0;
+const failedReplacementProbe = {
+  ...replacementProbe,
+  engine: preservedEngine,
+  renderer: { invalidate: () => { throw new Error("CONTROLLED_INVALIDATION_FAILURE"); } },
+  _cancelTerritoryRefresh: () => { cancelledAfterRenderingFailure += 1; },
+};
+assert.throws(() => GameController.prototype._replaceEngine.call(failedReplacementProbe,
+  failedReplacementProbe.options.engine), /CONTROLLED_INVALIDATION_FAILURE/);
+assert.equal(failedReplacementProbe.engine, preservedEngine);
+assert.equal(cancelledAfterRenderingFailure, 0, "failed drawing preparation preserves pending work on the current match");
 
 console.log(JSON.stringify({
   legacyContract: {

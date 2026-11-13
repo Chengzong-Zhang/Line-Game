@@ -1,0 +1,66 @@
+import assert from 'node:assert/strict';
+import '../TopologyGameEngine.js?v=20261029-unified-r1';
+import GameEngine from '../GameEngine.js?v=20261029-unified-r1';
+import { createSurfacePreset } from '../BoardPresets.js';
+import { createReplayDocument, createTopologyReplayDocument } from '../ReplayCodec.js';
+const noop = () => {};
+globalThis.localStorage = { getItem: () => null, setItem: noop, removeItem: noop };
+globalThis.location = new URL('http://localhost/');
+globalThis.document = { body: { classList: { add: noop, remove: noop, toggle: noop } } };
+globalThis.addEventListener = noop;
+globalThis.removeEventListener = noop;
+globalThis.Vue = { ref: value => ({ value }), shallowRef: value => ({ value }), computed: read => ({ get value() { return read(); } }), watch: noop, nextTick: async () => {}, onMounted: noop, onBeforeUnmount: noop };
+const { default: App, topologyReplayInspectionEffects } = await import('../OnlineApp.js');
+const app = App.setup();
+app.tutorialActive.value = false;
+const regular = await createReplayDocument({ gridSize: 5, playerCount: 2, rulesVersion: 'territory-v3' }, [{ type: 'move', point: [1, 0] }]);
+const pending = app.handleImportReplay(JSON.stringify(regular));
+assert.equal(app.replayBusy.value, true);
+assert.equal(app.replayProgress.value.stage, 'verify');
+app.handleCancelReplayOperation();
+await pending;
+assert.equal(app.replayBusy.value, false);
+assert.equal(app.replayProgress.value, null);
+assert.equal(app.replayDocument.value, null);
+assert.equal(app.replayError.value, '');
+await app.handleImportReplay(JSON.stringify(regular));
+assert.equal(app.replaySource.value, 'imported');
+assert.deepEqual(app.replayDocument.value, regular);
+assert.equal(app.replayBusy.value, false);
+const earlierDocument = app.replayDocument.value;
+const cancelled = app.handleImportReplay(JSON.stringify(regular));
+app.handleCancelReplayOperation();
+await cancelled;
+assert.equal(app.replayDocument.value, earlierDocument, 'cancelling a replacement retains the earlier verified file');
+assert.equal(app.replayError.value, '');
+
+const topologySettings = { boardDefinition: createSurfacePreset('cylinder', { gridSize: 7 }), playerCount: 2, rulesVersion: 'surface-v1' };
+const engine = new GameEngine(topologySettings);
+const actions = [];
+for (let index = 0; index < 5 && !engine.gameOver; index++) {
+  const move = engine.getLegalMoves()[0];
+  assert.ok(move);
+  assert.equal(engine.playMove(move.vertexId).success, true);
+  actions.push({ type: 'move', vertexId: move.vertexId });
+}
+assert.ok(actions.length >= 3);
+const topologyReplay = await createTopologyReplayDocument(topologySettings, actions);
+const originalDocument = JSON.stringify(topologyReplay);
+const prototype = Object.getPrototypeOf(engine);
+const originalPlay = prototype.playMove;
+let playCalls = 0;
+prototype.playMove = function (...args) { playCalls++; return originalPlay.apply(this, args); };
+try {
+  for (let cursor = 1; cursor <= actions.length; cursor++) topologyReplayInspectionEffects(topologyReplay, cursor);
+  assert.equal(playCalls, actions.length, 'each inspection action is evaluated once across forward navigation');
+  playCalls = 0;
+  for (const cursor of [1, actions.length, 2, actions.length - 1]) topologyReplayInspectionEffects(topologyReplay, cursor);
+  assert.equal(playCalls, 0, 'random inspection of known steps reuses exact derived effects');
+} finally { prototype.playMove = originalPlay; }
+const effects = topologyReplayInspectionEffects(topologyReplay, 1);
+effects.territoryDelta.BLACK = 99999;
+assert.notEqual(topologyReplayInspectionEffects(topologyReplay, 1).territoryDelta.BLACK, 99999);
+assert.equal(JSON.stringify(topologyReplay), originalDocument);
+assert.match(App.components.ReplayControls.template, /playing \? copy\.pause : copy\.play/);
+assert.match(App.components.ReplayPanel.template, /cancel-operation/);
+console.log('PASS UI cancellation/retry, retained imported file, linear inspection and distinct playback labels');
