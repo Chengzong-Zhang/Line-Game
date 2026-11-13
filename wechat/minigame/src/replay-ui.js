@@ -31,7 +31,6 @@ export function drawReplayTransport(ui, state, actions, y) {
     button(id, '', x, row, width, action, { height: 44, disabled, primary });
     const cx = x + width / 2, cy = row + 22, left = icon === 'first' || icon === 'prev';
     ctx.fillStyle = disabled ? '#9b9183' : primary ? '#fff9ee' : '#2a2118';
-    if (icon === 'pause') { ctx.fillRect(cx - 7, cy - 9, 5, 18); ctx.fillRect(cx + 2, cy - 9, 5, 18); return; }
     const shift = icon === 'first' ? 3 : icon === 'last' ? -3 : 0;
     ctx.beginPath(); ctx.moveTo(cx + shift + (left ? -7 : 7), cy);
     ctx.lineTo(cx + shift + (left ? 5 : -5), cy - 9);
@@ -44,8 +43,9 @@ export function drawReplayTransport(ui, state, actions, y) {
     24 + index * (width + 8), y, width, () => actions.seek(cursor),
     state.busy || cursor < 0 || cursor > state.total || cursor === state.cursor));
   const row = y + 50, playWidth = 48, speedWidth = 54, trackX = 24 + playWidth + 8;
-  iconButton('replay-play', state.playing ? 'pause' : 'play', 24, row, playWidth, actions.toggle,
-    !state.playing && (state.busy || state.cursor >= state.total), true);
+  button('replay-play', ui.label(state.playing ? 'pauseReplay' : 'playReplay'), 24, row, playWidth,
+    actions.toggle, { height: 44, font: 12, primary: true,
+      disabled: !state.playing && (state.busy || state.cursor >= state.total) });
   seekBar('replay-timeline', state.cursor, state.total, trackX, row, w - 48 - playWidth - speedWidth - 16,
     actions.seek, state.busy || !state.total);
   button('replay-speed', `${Number((1000 / state.interval).toFixed(2))}×`, w - 24 - speedWidth, row, speedWidth,

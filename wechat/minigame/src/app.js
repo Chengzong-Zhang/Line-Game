@@ -16,6 +16,7 @@ import { MODEL_CATALOG, MULTIPLAYER_AI_CATALOG, controllerLabel } from './model-
 import { ModelAssets } from './model-assets.js';
 import { readDisplay, saveDisplay, PLAYER_COLORS, PLAYER_LABEL_KEYS } from './display.js';
 import { drawReplayPrimary, drawReplayTools, drawReplayTransport, drawBranch, drawDisplayOptions } from './replay-ui.js';
+import { topologyTerritoryExplanation } from '../../../web/web前端/TopologyTerritoryExplanation.js';
 import { replayAnalysisChoices } from './analysis-options.js';
 import { helpDocument, summarizeResult } from './help-content.js';
 import { drawReader, drawResult, drawGuideCabin, createGuideImages } from './help-ui.js';
@@ -1027,11 +1028,21 @@ export function createApp(platform, config = {}) {
       }); return;
     }
     const snapshot = session.snapshot;
-    if (!snapshot) {
+    if (!snapshot || !isOnline() && session.restorePending) {
       const error = isOnline() ? online.error || session.error : session.error;
-      wrap(error ? errorText(error, t()) : label(session.paused ? 'loadPaused' : 'thinking'), 24, top + 60, w - 48);
+      wrap(session.restorePending && error && error !== 'SAVE_READ_FAILED' ? label('saveRestoreFailure')
+        : error ? errorText(error, t()) : label(session.paused ? 'loadPaused' : 'thinking'), 24, top + 60, w - 48);
       if (!session.busy && !isOnline()) {
-        button('load-retry', label('again'), 24, top + 164, w - 48, startNew, { primary: true });
+        const readFailure = !isOnline() && (error === 'SAVE_READ_FAILED' || session.restorePending);
+        button('load-retry', label(readFailure ? 'retryLoad' : 'again'), 24, top + 164, w - 48,
+          readFailure ? async () => {
+            const current = session;
+            const restored = await current.restore();
+            if (current !== session || session.hidden || scene !== 'game' || cabin) return;
+            if (restored && !current.error) current.resume();
+            if (!restored && !current.error) current.error = 'SAVE_NOT_FOUND';
+            redraw();
+          } : startNew, { primary: true });
       }
       return;
     }
@@ -1189,7 +1200,10 @@ export function createApp(platform, config = {}) {
       if (zoomFocus) { ctx.restore(); ctx.strokeStyle = THEME.border; ctx.lineWidth = 1; ctx.strokeRect(boardRect.x, boardRect.y, boardRect.width, boardRect.height); }
     }
     if (session.saveError) {
-      wrap(label('saveError'), 24, footer - 28, w - 48, 12, '#ac554c', 2);
+      const warning = session.saveErrorCode
+        ? (language === 'en' ? `Not saved (${session.saveErrorCode}). Retry before leaving.`
+          : `尚未保存（${session.saveErrorCode}），请重试后再退出。`) : label('saveError');
+      wrap(warning, 24, footer - 28, w - 48, 12, '#ac554c', 2);
       button('save-retry', label('retrySave'), 24, footer + (replaying ? 106 : 54), session.replayIndex !== null ? boxW : w - 48, () => { session.save(); redraw(); });
     }
     if (session.replayIndex !== null) {
@@ -1241,7 +1255,7 @@ export function createApp(platform, config = {}) {
             : { type: actionMode === 'root' ? rootType : 'move', point: p }); },
         { primary: true, disabled: !canPlay() || (!passLesson && !selected) });
     }
-    if (session.replayIndex === null && !session.saveError) {
+    if (session.replayIndex === null) {
       if (lesson) {
         button('lesson-exit', label('exitLesson'), 24, footer + 54, (w - 56) / 2, exitLesson, { height: 44, font: 14 });
         button('game-menu', label('restartLesson'), 32 + (w - 56) / 2, footer + 54, (w - 56) / 2,
@@ -1263,15 +1277,19 @@ export function createApp(platform, config = {}) {
           button('resign', label('resign'), 24, footer, quarter, () => quickAction('resign'), { danger: true, disabled: !canPlay(), font: 14 });
           button('new-game', language === 'en' ? 'Reset' : '重置', 40 + quarter * 3, footer, quarter, startNew, { disabled: isOnline(), font: 14 });
         }
-        const emoteWidth = (w - 48 - 24) / 5;
-        ONLINE_EMOTES.slice(emotePage * 4, emotePage * 4 + 4).forEach((emoji, index) => button(`emote-${index}`, emoji,
-          24 + index * (emoteWidth + 6), footer + 56, emoteWidth, () => sendEmote(emoji),
-          { height: 42, font: 24, disabled: isOnline() && !online.canEmote() }));
-        button('emote-more', '···', 24 + 4 * (emoteWidth + 6), footer + 56, emoteWidth,
-          () => { emotePage = (emotePage + 1) % Math.ceil(ONLINE_EMOTES.length / 4); redraw(); }, { height: 42, font: 22 });
-        const emote = displayedEmote?.session === session && displayedEmote.settings === session.settings
-          && (!isOnline() || displayedEmote.matchId === online.room?.matchId) ? displayedEmote : null;
-        if (emote) text(`${playerLabel(emote.player)} ${emote.emoji}`, w / 2, boardRect.y + boardRect.height - 4, 20, THEME.ink, 'center');
+        // A failed save uses the second footer row for retry. The match
+        // controls above remain available, including reset and resignation.
+        if (!session.saveError) {
+          const emoteWidth = (w - 48 - 24) / 5;
+          ONLINE_EMOTES.slice(emotePage * 4, emotePage * 4 + 4).forEach((emoji, index) => button(`emote-${index}`, emoji,
+            24 + index * (emoteWidth + 6), footer + 56, emoteWidth, () => sendEmote(emoji),
+            { height: 42, font: 24, disabled: isOnline() && !online.canEmote() }));
+          button('emote-more', '···', 24 + 4 * (emoteWidth + 6), footer + 56, emoteWidth,
+            () => { emotePage = (emotePage + 1) % Math.ceil(ONLINE_EMOTES.length / 4); redraw(); }, { height: 42, font: 22 });
+          const emote = displayedEmote?.session === session && displayedEmote.settings === session.settings
+            && (!isOnline() || displayedEmote.matchId === online.room?.matchId) ? displayedEmote : null;
+          if (emote) text(`${playerLabel(emote.player)} ${emote.emoji}`, w / 2, boardRect.y + boardRect.height - 4, 20, THEME.ink, 'center');
+        }
       }
     }
     if (isOnline() && !lesson && !replaying && online.room?.settings?.undoEnabled
@@ -1296,7 +1314,7 @@ export function createApp(platform, config = {}) {
       ctx.save(); ctx.beginPath(); ctx.rect(area.x, area.y, area.width, area.height); ctx.clip();
       const content = { ...area, y: area.y - cabinScroll }; let contentHeight = area.height;
       const boardDraft = roomDraft?.settings;
-      if (active === 'board') contentHeight = drawBoardCabin(ui, content, { language, terminology,
+      if (active === 'board') contentHeight = drawBoardCabin(ui, content, { language, terminology, buildVersion: config.buildVersion,
         size: boardDraft?.gridSize ?? size, online: isOnline(), roomSetup: roomDraft?.kind,
         roomBusy: online.sending, nextGame: isOnline() && ['playing', 'finished'].includes(online.room?.status),
         hostSeatAdded: roomDraft?.hostSeatAdded,
@@ -1620,7 +1638,8 @@ export function createApp(platform, config = {}) {
     }
     const current = session, epoch = current.epoch, previousScene = scene, generation = cabinGeneration, releaseClock = current.holdClock();
     try {
-      if (current.snapshot && !current.snapshot.gameOver && current.actions.length && !await platform.confirm(label('confirmNew'))) return;
+      if ((current.restorePending || current.snapshot && !current.snapshot.gameOver && current.actions.length)
+        && !await platform.confirm(label('confirmNew'))) return;
       if (session !== current || current.epoch !== epoch || scene !== previousScene || generation !== cabinGeneration || current.hidden) return;
       if (current === localSession && current.snapshot && current.actions.length && !current.tutorial) archiveCurrent({ bestEffort: true });
       clearEmote(); invalidateContribution(); cabin = null; cabinGeneration++; selected = null; scene = 'game';
@@ -1794,6 +1813,7 @@ export function createApp(platform, config = {}) {
         const delta = effects.territoryDelta[player] || 0;
         lines.push(`${playerLabel(player)} · ${label('score')} ${result.snapshot.territories[player].area} (${delta > 0 ? '+' : ''}${delta}) · ${label('addedLinks')} ${effects.addedEdgesByPlayer[player].length}`);
       }
+      lines.push(...topologyTerritoryExplanation(result.snapshot, { language, playerName: playerLabel }));
       lines.push(`${label('clearedPoints')} ${effects.capturedPoints.length}`,
         `${label('legalPoints')} ${result.snapshot.legalMoves.length}`);
       if (effects.gameEnded) lines.push(label('result'));
@@ -1906,11 +1926,13 @@ export function createApp(platform, config = {}) {
       const payload = entry.payload;
       // Validate in isolation before replacing or archiving the current game.
       await compute('STATE', { settings: payload.session.settings, actions: payload.session.actions });
-      if (localSession.snapshot && localSession.actions.length && !await platform.confirm(label('confirmLoadReplay'))) return;
+      if ((localSession.restorePending || localSession.snapshot && localSession.actions.length)
+        && !await platform.confirm(label('confirmLoadReplay'))) return;
       check(); archiveCurrent({ bestEffort: true });
       if (localSession.replayIndex !== null) await localSession.exitReplay();
       selected = null; scene = 'game';
-      const loaded = await localSession.load(payload.session.settings, payload.session.actions, { ...payload, paused: true, autoplay: false });
+      const loaded = await localSession.load(payload.session.settings, payload.session.actions,
+        { ...payload, paused: true, autoplay: false, replacePending: true });
       if (loaded && choice === 'replay') await localSession.replay(0);
       redraw();
     });

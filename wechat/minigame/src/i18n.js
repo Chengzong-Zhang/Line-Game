@@ -54,6 +54,7 @@ export const TEXT = {
     replayImported: '棋谱已校验并加入列表，当前对局未变。点击棋谱可以复盘或继续。',
     replayCopied: '棋谱已复制。可粘贴保存为 .json 文件，在网页版导入复盘。',
     replayInvalid: '棋谱无法校验。请复制完整的 territory-v2 或 territory-v3 网页棋谱 JSON，原对局已保留。',
+    replayLegacyWebRequired: '此棋谱使用历史连接规则，请在网页版只读复盘。',
     libraryFull: '这份棋谱超出本机可用存储空间，可导出后保存。',
     archiveSkipped: '上一局未能存入棋谱库，新对局可继续。',
     libraryDamaged: '棋谱库无法校验，原记录已保留，暂时不能写入。', libraryRecovered: '已从备用记录恢复棋谱库。',
@@ -92,10 +93,14 @@ export const TEXT = {
     cancel: '暂停计算', resume: '继续对局', result: '本局结束', draw: '平局', wins: '获胜',
     nextLesson: '下一关', finishLesson: '完成教学', restartLesson: '重学本关', lessonDone: '完成了！',
     confirmNew: '开始新局将替换当前本地续局记录。', confirmResign: '确认认输并退出轮转？其他未认输玩家仍可继续；只剩一人时结算。',
-    saveError: '保存失败，请暂时不要退出。稍后可重试保存。', retrySave: '重试保存',
+    saveError: '保存失败，请暂时不要退出。稍后可重试保存。', retrySave: '重试保存', retryLoad: '重试读取',
+    saveReadFailure: '暂时无法读取本机存档，原记录已保留。请先重试读取。',
+    saveRestoreFailure: '存档尚未恢复，原记录已保留。请重试读取。',
+    saveNotFound: '本机没有找到可恢复的存档。',
     aboutText: '扩张节点会连接己方生命线，围出闭环获得领土。切断对手补给可清除失联结构。连续跳过会结算，比分以离散领土为准。\n本地对局保存在本机，不上传棋谱。实验 AI 首次使用会下载模型；好友联机在你主动进入并登录后连接。',
     onlineOff: '好友对战尚未配置服务。本地对局、教学和复盘已可使用。',
     error: '本次操作没有完成，原局已保留。请重试。', computeRetry: '计算未完成，请点击继续重试；若棋盘未出现，请重新开始。',
+    topologyLimit: '当前拓扑局面超过可处理的数据大小，请先导出棋谱再重置。（LIMIT_EXCEEDED）',
     invalid: '这里不能落子，请选择高亮的合法位置。', tutorialTarget: '请先操作教学标出的落点。',
     recovered: '已恢复上一份有效存档。', corrupt: '存档无法校验，原记录已保留。你可以开始新局。',
     blueFirst: '蓝方先手', privacy: '离线可玩 · 自动保存', score: '领土', pending: '等待对方…',
@@ -169,6 +174,7 @@ export const TEXT = {
     replayImported: 'Replay verified and added. Your current game is unchanged. Select the replay to review or continue it.',
     replayCopied: 'Replay copied. Save it as a .json file to import into the Web version.',
     replayInvalid: 'Replay could not be verified. Copy the complete territory-v2 or territory-v3 Web replay JSON. Your game is preserved.',
+    replayLegacyWebRequired: 'This replay uses historical connection rules. Open it in Web read-only review.',
     libraryFull: 'This replay exceeds the available local storage. You can export it instead.',
     archiveSkipped: 'The previous replay could not be archived. You can continue playing.',
     libraryDamaged: 'Replay library could not be verified. Original records are preserved; writing is disabled.', libraryRecovered: 'Replay library restored from its backup.',
@@ -207,10 +213,14 @@ export const TEXT = {
     cancel: 'Pause', resume: 'Continue', result: 'Game over', draw: 'Draw', wins: 'wins',
     nextLesson: 'Next lesson', finishLesson: 'Finish', restartLesson: 'Restart lesson', lessonDone: 'Well done!',
     confirmNew: 'A new game will replace your current local save.', confirmResign: 'Resign and leave the turn order? The other players continue until only one remains.',
-    saveError: 'Save failed. Please stay in the game and retry.', retrySave: 'Retry saving',
+    saveError: 'Save failed. Please stay in the game and retry.', retrySave: 'Retry saving', retryLoad: 'Retry loading',
+    saveReadFailure: 'Device saves cannot be read right now. Existing records are preserved. Retry loading.',
+    saveRestoreFailure: 'Your save has not finished loading. Existing records are preserved. Retry loading.',
+    saveNotFound: 'No recoverable save was found on this device.',
     aboutText: 'Connect your nodes to enclose territory. Cut enemy supply lines to remove disconnected pieces. Consecutive passes end the game. Scores use discrete territory.\nLocal games stay on this device. No replays are uploaded. Experimental AI downloads model data on first use. Friend rooms connect when you choose them.',
     onlineOff: 'Friend rooms need a configured server. Local play, lessons and replays are available.',
     error: 'The action failed. Your game is preserved; please retry.', computeRetry: 'Calculation did not finish. Tap Continue to retry, or start a new game if the board is missing.',
+    topologyLimit: 'This topology position exceeds the supported data size. Export the replay before resetting. (LIMIT_EXCEEDED)',
     invalid: 'That move is not legal. Choose a highlighted point.', tutorialTarget: 'Please try the highlighted lesson point.',
     recovered: 'Recovered the previous valid save.', corrupt: 'Save could not be verified. It is preserved; you can start a new game.',
     blueFirst: 'Blue plays first', privacy: 'Offline play · automatic saves', score: 'Territory', pending: 'Waiting for your friend…',
@@ -238,18 +248,22 @@ export function errorText(code, t) {
   if (code === 'INVALID_PLAY_OPTIONS' || code === 'INVALID_PLAY_PROGRESS') return t.error;
   if (code === 'HINT_DISABLED') return t.hintDisabled;
   if (code === 'HINT_LIMIT') return t.hintLimit;
+  if (code === 'REPLAY_LEGACY_CONNECTION_WEB_ONLY') return t.replayLegacyWebRequired;
   if (/REPLAY_|JSON|INVALID_SETTINGS/.test(code)) return t.replayInvalid;
   if (code === 'LIBRARY_FULL') return t.libraryFull;
   if (code === 'LIBRARY_DAMAGED') return t.libraryDamaged;
   if (code === 'CLIPBOARD_UNAVAILABLE') return t.clipboardError;
   if (code === 'TWO_PLAYER_AI_ONLY') return t.twoPlayerAI;
   if (code === 'SAVE_WRITE_FAILED') return t.saveError;
+  if (code === 'SAVE_READ_FAILED') return t.saveReadFailure;
+  if (code === 'SAVE_NOT_FOUND') return t.saveNotFound;
   if (code === 'ONLINE_NOT_CONFIGURED') return t.onlineOff;
   if (code === 'RECONNECTING') return t.reconnecting;
   if (code === 'OTHER_DEVICE') return t.otherDevice;
   if (code === 'ACCOUNT_DELETED') return t.accountDeleted;
   if (code === 'ROOM_REMOVED') return t.roomMissing;
-  if (/STATE_MISMATCH|INVALID_ROOM/.test(code)) return t.stateMismatch;
+  if (/STATE_MISMATCH|INVALID_ROOM|BOARD_HASH_MISMATCH|INVALID_TOPOLOGY_STATE|SEARCH_MUTATED_STATE/.test(code)) return t.stateMismatch;
+  if (code === 'LIMIT_EXCEEDED') return t.topologyLimit;
   if (/ROOM_NOT_FOUND|ROOM_CLOSED|ROOM_EXPIRED/.test(code)) return t.roomMissing;
   if (code === 'ROOM_FULL') return t.roomFull;
   if (code === 'ALREADY_IN_ROOM') return t.alreadyInRoom;
@@ -258,9 +272,9 @@ export function errorText(code, t) {
   if (/TIMEOUT|WORKER|CANCELLED|^STALE_AI$|^STALE_HINT$/.test(code)) return t.computeRetry;
   if (/STALE_/.test(code)) return t.stalePosition;
   if (/NETWORK|HTTP_|LOGIN|UNAUTHORIZED|BUSY|UNAVAILABLE|TOO_MANY/.test(code)) return t.onlineError;
-  if (/INVALID_MOVE|SUPERKO|INVALID_POINT/.test(code)) return t.invalid;
+  if (/INVALID_MOVE|SUPERKO|INVALID_POINT|^INVALID_TOPOLOGY_VERTEX$/.test(code)) return t.invalid;
   if (code === 'FOLLOW_HIGHLIGHT') return t.tutorialTarget;
   if (code === 'RECOVERED_BACKUP') return t.recovered;
   if (/SAVE/.test(code)) return t.corrupt;
-  return t.error;
+  return /^[A-Z][A-Z0-9_]{1,79}$/.test(code) ? `${t.error} (${code})` : t.error;
 }

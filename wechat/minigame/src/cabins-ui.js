@@ -32,6 +32,10 @@ export function drawBoardCabin(ui, area, state, actions) {
     y += 54;
   };
   const group = title => { text(title, x + 2, y + 13, 15, CABIN_COLORS.ink, 'left', 'bold'); y += 32; };
+  if (state.buildVersion) {
+    text(`${en ? 'Version' : '版本'} ${state.buildVersion}`, x + 2, y + 12, 12, CABIN_COLORS.muted);
+    y += 26;
+  }
   pair(['language', en ? 'Language · English' : '语言 · 中文', actions.language],
     ['terminology', en ? `Terms · ${state.terminology === 'war' ? 'Story' : 'Math'}` : `术语 · ${state.terminology === 'war' ? '战争' : '数学'}`, actions.terminology]);
   if (state.roomSetup) {

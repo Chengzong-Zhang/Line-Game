@@ -33,6 +33,16 @@ const native = sandbox.RulesUnderTest;
 const module = await build({ ...options, format: 'esm' });
 const sut = await import(`data:text/javascript;base64,${Buffer.from(module.outputFiles[0].text).toString('base64')}`);
 const colors = ['BLACK', 'WHITE', 'PURPLE', 'GREEN', 'ORANGE', 'CYAN'];
+function frozenReplayProjection(document, checksum = sut.checksum) {
+  const projected = plain(document);
+  assert.equal(projected.engineBuild.connectionRulesVersion, 'all-player-crawl-v2');
+  const currentDocumentHash = projected.integrity.canonicalDocumentHash;
+  projected.integrity.canonicalDocumentHash = null;
+  assert.equal(checksum(projected), currentDocumentHash, 'current document hash includes the explicit connection version');
+  delete projected.engineBuild.connectionRulesVersion;
+  projected.integrity.canonicalDocumentHash = checksum(projected);
+  return projected;
+}
 function checkpoint(engine) {
   const snapshot = engine.getSnapshot();
   // Resolved initial positions are additive in 0.11. Both independent fixtures
@@ -136,10 +146,10 @@ test('all 302 rule and snapshot checkpoints match uploaded 0.11.2, including all
   for (const count of [4,5,6]) assert.ok(cases.some(c => c.settings.playerCount === count && c.expected.states.some(s => Object.values(s.area).some(area => area > 0))), `${count}: nonzero territory witness`);
 });
 
-test('every replay preserves frozen hashes and imports through the canonical hash adapter', async () => {
+test('every replay preserves frozen rule and event hashes with verified additive connection metadata', async () => {
   for (const c of cases) {
     const document = await sut.createReplayDocument(c.settings, c.actions, sut.checksum);
-    assert.deepEqual(plain(document.integrity), c.expected.replayIntegrity, c.id);
+    assert.deepEqual(frozenReplayProjection(document).integrity, c.expected.replayIntegrity, c.id);
     assert.deepEqual(plain(document.terminal), c.expected.terminal, c.id);
     const validated = await sut.validateReplayDocument(document, sut.checksum);
     assert.equal(validated.success, true, `${c.id}: ${validated.reason}`);
@@ -153,14 +163,19 @@ test('every replay preserves frozen hashes and imports through the canonical has
   }
   for (const { id, document } of correctedFixture.documents) {
     const c = cases.find(item => item.id === id);
-    assert.deepEqual(plain(await sut.createReplayDocument(c.settings, c.actions, sut.checksum)), document, `${id}: complete reference document`);
+    const currentDocument = await sut.createReplayDocument(c.settings, c.actions, sut.checksum);
+    assert.deepEqual(frozenReplayProjection(currentDocument), document, `${id}: complete frozen reference projection`);
+    const historical = await sut.validateReplayDocument(document, sut.checksum);
+    assert.equal(historical.success, true, `${id}: frozen document remains importable`);
+    assert.equal(historical.finalStateHash, c.expected.replayIntegrity.finalStateHash);
+    assert.equal(historical.eventCount, c.actions.length);
   }
 });
 
 test('native-like rules and six-player replay round-trip without DOM, TextEncoder or WebCrypto', async () => {
   const c = cases.find(item => item.id === '6p-5-black-pass');
   const document = await native.createReplayDocument(c.settings, c.actions, native.checksum);
-  assert.deepEqual(plain(document.integrity), c.expected.replayIntegrity);
+  assert.deepEqual(frozenReplayProjection(document, native.checksum).integrity, c.expected.replayIntegrity);
   const validated = await native.validateReplayDocument(document, native.checksum);
   assert.equal(validated.success, true);
   assert.equal(native.ruleView(native.restoreGame(validated.settings, validated.actions)).stateHash, c.expected.states.at(-1).stateHash);

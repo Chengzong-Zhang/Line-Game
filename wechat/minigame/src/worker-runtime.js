@@ -21,6 +21,9 @@ import { createEmbeddedMultiplayerRuntime, isMultiplayerTierProfile } from './mu
 
 const TOPOLOGY_GENERIC_PROFILE = 'topology-generic';
 const TOPOLOGY_AI_PASS = 'PASS';
+const REPLAY_CHECKPOINT_INTERVAL = 16;
+const REPLAY_CHECKPOINT_LIMIT = 64;
+const REPLAY_CACHE_BUDGET_BYTES = 2 * 1024 * 1024;
 
 function assertLiveTopologyContext(message, engine) {
   const context = message.context;
@@ -142,6 +145,7 @@ function runTask(message, restore = restoreGame, recordAction = () => {}) {
     if (!Array.isArray(document.actions) || document.actions.length > MAX_ACTIONS) throw new Error('REPLAY_INVALID');
     return validateReplayDocument(document, checksum).then(result => {
       if (!result.success) throw new Error('REPLAY_INVALID');
+      if (result.connectionRulesVersion) throw new Error('REPLAY_LEGACY_CONNECTION_WEB_ONLY');
       const engine = restoreGame(result.settings, result.actions);
       return { settings: result.settings, actions: result.actions, ...ruleView(engine) };
     });
@@ -260,10 +264,12 @@ function plainJsonKey(value) {
   try { check(value); return JSON.stringify(value); } catch (_) { return null; }
 }
 
-export function createTaskRuntime() {
+export function createTaskRuntime(options = {}) {
   // One bounded cache belongs to this Worker realm. It contains full Superko
   // history and only reuses an engine after comparing every action in its prefix.
   let cached = null, sequence = 0;
+  const budgetBytes = Number.isSafeInteger(options.checkpointBudgetBytes) && options.checkpointBudgetBytes >= 0
+    ? options.checkpointBudgetBytes : REPLAY_CACHE_BUDGET_BYTES;
   return function execute(message) {
     const ticket = ++sequence, previous = cached;
     cached = null;
@@ -271,41 +277,137 @@ export function createTaskRuntime() {
     const restore = (settings, actions = []) => {
       validateSettings(settings);
       if (!Array.isArray(actions) || actions.length > MAX_ACTIONS) throw Error('INVALID_ACTIONS');
-      const settingsKey = plainJsonKey(settings), actionKeys = actions.map(plainJsonKey);
-      const cacheable = settingsKey !== null && actionKeys.every(key => key !== null);
+      const settingsKey = plainJsonKey(settings), actionKeys = Array.from(actions, plainJsonKey);
+      const cacheable = budgetBytes > 0 && settingsKey !== null && actionKeys.every(key => key !== null);
       let engine;
-      if (cacheable && previous && previous.settingsKey === settingsKey && previous.actionKeys.length <= actionKeys.length
-        && previous.actionKeys.every((key, index) => key === actionKeys[index])) {
+      if (!cacheable) return restoreGame(settings, actions);
+      const compatible = previous && previous.settingsKey === settingsKey
+        && actionKeys.every((key, index) => index >= previous.knownActionKeys.length || key === previous.knownActionKeys[index]);
+      const checkpoints = compatible ? new Map(previous.checkpoints) : new Map();
+      let knownActionKeys = compatible ? [...previous.knownActionKeys] : [];
+      const checkpointBytes = compatible ? previous.checkpointBytes : 0;
+      let engineBytes = compatible ? previous.engineBytes : 0;
+      let start = 0;
+      if (compatible) {
         engine = previous.engine;
-        if (previous.actionKeys.length < actionKeys.length) {
-          const result = engine.replayBatch(transaction => {
-            for (let i = previous.actionKeys.length; i < actions.length; i++) {
-              const step = applyAction(transaction, actions[i]);
-              if (!step.success) throw Error(`${step.reason}:${i + 1}`);
-            }
-            return { success: true };
-          });
-          if (!result.success) throw Error(result.reason);
+        start = previous.actionKeys.length;
+        const checkpointCursor = Math.max(-1, ...[...checkpoints.keys()].filter(cursor => cursor <= actionKeys.length));
+        if (start > actionKeys.length || checkpointCursor > start) {
+          if (checkpointCursor >= 0) {
+            start = checkpointCursor;
+            const { state, encodedBytes } = checkpoints.get(start);
+            engineBytes = encodedBytes;
+            if (engine.isTopologyBoard) engine._restoreTopologyState(state);
+            else engine._restoreReplayState(state);
+          } else {
+            engine = restoreGame(settings, []);
+            engineBytes = 0;
+            start = 0;
+          }
         }
-      } else engine = restoreGame(settings, actions);
-      if (cacheable) pending = { engine, settingsKey, actionKeys };
+      } else {
+        engine = restoreGame(settings, []);
+      }
+      const geometryBytes = compatible ? previous.geometryBytes : cacheEncodedBytes(engine.isTopologyBoard
+        ? [engine.compiledBoard, engine._viewBoard, engine.boardDefinition]
+        : [engine.validPositions, engine.positionKeys, engine.boardVertices, engine.initialPositions, engine.initialRoots]);
+      const nextCache = { engine, settingsKey, actionKeys, knownActionKeys, checkpoints, checkpointBytes,
+        geometryBytes, reservedBytes: geometryBytes + cacheEncodedBytes([settingsKey, actionKeys, knownActionKeys]) };
+      const retain = (transaction, cursor) => {
+        const entry = captureCheckpoint(transaction, budgetBytes - nextCache.reservedBytes);
+        // Reserve an additional full state for the live engine owned by the
+        // cache. An oversized engine is discarded when this request completes.
+        const stateBytes = entry?.encodedBytes ?? budgetBytes;
+        retainCheckpoint(nextCache, cursor, entry, budgetBytes, stateBytes);
+      };
+      if (!compatible || !checkpoints.size || !engineBytes) retain(engine, start);
+      else retainCheckpoint(nextCache, -1, null, budgetBytes, engineBytes);
+      if (start < actions.length) {
+        const result = engine.replayBatch(transaction => {
+          for (let index = start; index < actions.length; index++) {
+            if (index % REPLAY_CHECKPOINT_INTERVAL === 0 && !checkpoints.has(index)) {
+              retain(transaction, index);
+            }
+            const step = applyAction(transaction, actions[index]);
+            if (!step.success) throw Error(`${step.reason}:${index + 1}`);
+          }
+          return { success: true };
+        });
+        if (!result.success) throw Error(result.reason);
+      } else if (engine.hasPendingTerritoryUpdate()) {
+        // Intermediate batch checkpoints retain the complete rule state and
+        // may precede its display/score refresh. Resolve it before returning.
+        engine._updateTerritories();
+      }
+      if (actionKeys.length > knownActionKeys.length) knownActionKeys = [...actionKeys];
+      nextCache.knownActionKeys = knownActionKeys;
+      pending = nextCache;
       return engine;
     };
     const recordAction = action => {
       if (!pending) return;
       const key = plainJsonKey(action);
       if (key === null) pending = null;
-      else pending.actionKeys.push(key);
+      else {
+        const index = pending.actionKeys.length;
+        if (pending.knownActionKeys[index] !== key) {
+          pending.knownActionKeys = [...pending.actionKeys, key];
+          for (const cursor of pending.checkpoints.keys()) {
+            if (cursor > index) pending.checkpoints.delete(cursor);
+          }
+        }
+        pending.actionKeys.push(key);
+      }
     };
     const complete = result => {
       // Async model loading owns its leased engine. A later request must never
       // mutate it or allow an old completion to replace the newer cache.
-      if (ticket === sequence) cached = pending;
+      if (ticket === sequence && pending) {
+        pending.reservedBytes = pending.geometryBytes
+          + cacheEncodedBytes([pending.settingsKey, pending.actionKeys, pending.knownActionKeys]);
+        const entry = captureCheckpoint(pending.engine, budgetBytes - pending.reservedBytes);
+        if (entry) {
+          retainCheckpoint(pending, pending.actionKeys.length, entry, budgetBytes, entry.encodedBytes);
+          pending.engineBytes = entry.encodedBytes;
+          cached = pending;
+        }
+      }
       return result;
     };
     const result = runTask(message, restore, recordAction);
     return result?.then ? result.then(complete) : complete(result);
   };
+}
+
+function cacheEncodedBytes(value) {
+  return JSON.stringify(value, (_key, item) => item instanceof Map ? [...item]
+    : item instanceof Set ? [...item] : item).length * 2;
+}
+
+function captureCheckpoint(engine, availableBytes) {
+  let historyBytes = 0;
+  for (const hash of engine.historyHashes) {
+    historyBytes += hash.length * 2;
+    if (historyBytes > availableBytes) return null;
+  }
+  const state = engine.isTopologyBoard ? engine._captureTopologyState() : engine._captureReplayState();
+  const encodedBytes = cacheEncodedBytes(state);
+  return encodedBytes <= availableBytes ? { state, encodedBytes } : null;
+}
+
+function retainCheckpoint(cache, cursor, entry, budgetBytes, engineBytes) {
+  if (entry) {
+    cache.checkpointBytes -= cache.checkpoints.get(cursor)?.encodedBytes ?? 0;
+    cache.checkpoints.set(cursor, entry);
+    cache.checkpointBytes += entry.encodedBytes;
+  }
+  while (cache.checkpoints.size && (cache.checkpoints.size > REPLAY_CHECKPOINT_LIMIT
+    || cache.checkpointBytes + cache.reservedBytes + engineBytes > budgetBytes)) {
+    const oldest = [...cache.checkpoints.keys()].find(value => value !== 0)
+      ?? cache.checkpoints.keys().next().value;
+    cache.checkpointBytes -= cache.checkpoints.get(oldest).encodedBytes;
+    cache.checkpoints.delete(oldest);
+  }
 }
 
 const taskRuntime = createTaskRuntime();
@@ -336,7 +438,9 @@ export function executeTask(message) {
 
 export function handleWorkerMessage(message) {
   const success = result => ({ id: message.id, context: message.context, ok: true, result });
-  const failure = error => ({ id: message.id, context: message.context, ok: false, error: error.message || 'COMPUTE_FAILED' });
+  const failure = error => ({ id: message.id, context: message.context, ok: false,
+    error: typeof error.code === 'string' && /^[A-Z][A-Z0-9_]{1,79}$/.test(error.code)
+      ? error.code : error.message || 'COMPUTE_FAILED' });
   try {
     const result = executeTask(message);
     return result?.then ? result.then(success, failure) : success(result);
