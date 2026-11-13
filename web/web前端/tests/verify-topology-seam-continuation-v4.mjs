@@ -22,7 +22,7 @@ const to = board.rawVertexToCanonical['v:3,0'];
 assert.equal(pathKeys(board, from, to).size, 2);
 assert.deepEqual(pathKeys(board, to, from), pathKeys(board, from, to),
   'the same physical cylinder routes must connect in either direction');
-assert.equal(cylinder.topology.movementStrategy, 'simple-rays-v4');
+assert.equal(cylinder.topology.movementStrategy, 'simple-rays-v5');
 
 const legacy = structuredClone(cylinder);
 legacy.topology.movementStrategy = 'simple-rays-v3';
@@ -38,6 +38,9 @@ definitions.push(['double-torus', createDoubleTorusBoardDefinition({ gridSize: 5
   ['double-sphere', createDoubleSphereBoardDefinition({ gridSize: 5 })]);
 for (const [preset, definition] of definitions) {
   const compiled = compileBoardOrThrow(definition);
+  const v4Definition = structuredClone(definition);
+  v4Definition.topology.movementStrategy = 'simple-rays-v4';
+  const v4 = compileBoardOrThrow(v4Definition);
   const poles = new Set(compiled.specialVertices
     .filter(vertex => !vertex.manifold || (vertex.kind === 'cycle' && vertex.incidentEdgeClassCount !== 6))
     .map(vertex => vertex.id));
@@ -50,6 +53,8 @@ for (const [preset, definition] of definitions) {
       if (poles.has(a) || poles.has(b)) continue;
       assert.deepEqual(pathKeys(compiled, a, b), pathKeys(compiled, b, a),
         `${preset} physical path symmetry ${a}/${b}`);
+      assert.deepEqual(pathKeys(compiled, a, b), pathKeys(v4, a, b),
+        `${preset} v5 retains v4 geometric rays ${a}/${b}`);
       pairs++;
     }
   }
@@ -84,10 +89,10 @@ const oldSettings = { boardDefinition: legacy, rulesVersion: 'surface-v1' };
 const original = structuredClone(oldSettings);
 const nextMatch = prepareTopologyNewMatchSettings(oldSettings);
 assert.deepEqual(oldSettings, original);
-assert.equal(nextMatch.boardDefinition.topology.movementStrategy, 'simple-rays-v4');
+assert.equal(nextMatch.boardDefinition.topology.movementStrategy, 'simple-rays-v5');
 assert.notEqual(nextMatch.boardHash, legacyBoard.boardHash);
 assert.deepEqual(nextMatch.boardDefinition.startingVertices, legacyBoard.definition.startingVertices);
 
 console.log(JSON.stringify({ status: 'PASS', rows,
   coverage: ['boundary and seam-corner symmetry', 'two-node distinct routes',
-    'v3 compatibility', 'v4 state round-trip', 'new-match-only migration'] }));
+    'v3 compatibility', 'v4 state round-trip', 'v5 geometric parity', 'new-match-only migration'] }));

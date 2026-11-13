@@ -1,6 +1,6 @@
 import { compileBoard } from "./BoardCompiler.js?v=20261029-topology-round5";
 import { compareStableIdentifiers, stableStringify } from "./BoardDefinition.js?v=20261029-topology-round5";
-import { enumerateConnections, physicalPathKey } from "./BoardPaths.js?v=20261029-topology-round5";
+import { enumerateConnections, isExistingPathSegment, physicalPathKey } from "./BoardPaths.js?v=20261029-topology-round5";
 import { computeTerritory } from "./SurfaceTerritory.js?v=20261029-topology-round5";
 import { topologyStartingRoots, topologyStartingState } from "./TopologyStartingPoints.js?v=20261029-topology-round5";
 import {
@@ -625,6 +625,7 @@ export class TopologyGameEngine {
       ),
       nodesByPlayer: Object.fromEntries(this.activePlayers.map((owner) =>
         [owner, this._getPlayerNodes(owner)])),
+      pathsByPlayer: { [player]: [...this.topologyPaths[player].values()] },
     };
     return enumerateConnections(this.compiledBoard, position, vertexId, player);
   }
@@ -637,12 +638,13 @@ export class TopologyGameEngine {
       const candidates = enumerateConnections(this.compiledBoard, {
         coverageByPlayer,
         nodesByPlayer: { [player]: nodes.filter((id) => id !== source) },
+        pathsByPlayer: { [player]: [...this.topologyPaths[player].values()] },
       }, source, player);
       for (const path of candidates) {
         // The legacy crawl connects the first node in each direction.
         if (path.vertices.slice(1, -1).some((id) => nodeSet.has(id))) continue;
         if ([...this.topologyPaths[player].values()].some((existing) =>
-          ["simple-rays-v3", "simple-rays-v4"].includes(this.boardDefinition.topology.movementStrategy)
+          ["simple-rays-v3", "simple-rays-v4", "simple-rays-v5"].includes(this.boardDefinition.topology.movementStrategy)
             ? physicalPathKey(this.compiledBoard, existing) === physicalPathKey(this.compiledBoard, path)
             : samePhysicalPath(existing, path))) continue;
         this.topologyPaths[player].set(path.pathId, cloneConnection(path));
@@ -811,7 +813,10 @@ export class TopologyGameEngine {
   }
 
   _hasValidMoves(player) {
-    return this.getLegalMoves(player).length > 0;
+    for (const vertexId of this.validPositions) {
+      if (this._evaluateMove(vertexId, player).legal) return true;
+    }
+    return false;
   }
 
   _switchPlayer() {
@@ -1172,11 +1177,14 @@ export class TopologyGameEngine {
       // vertices from the compiled geometry before it can affect ownership,
       // scoring or Superko.
       assertExactCompiledConnection(this.compiledBoard, path);
-      if (["simple-rays-v2", "simple-rays-v3", "simple-rays-v4"].includes(this.compiledBoard.definition.topology.movementStrategy)) {
+      if (["simple-rays-v2", "simple-rays-v3", "simple-rays-v4", "simple-rays-v5"].includes(this.compiledBoard.definition.topology.movementStrategy)) {
         if (new Set(path.vertices).size !== path.vertices.length) throw topologyError("INVALID_LOGIC_PATH", "Self-crossing path");
         const inner = new Set(path.vertices.slice(1, -1));
         for (const other of candidatePaths[path.owner].values()) {
-          if (other.vertices.slice(1, -1).some(id => inner.has(id))) {
+          const sameLineSegment = this.compiledBoard.definition.topology.movementStrategy === "simple-rays-v5"
+            && (isExistingPathSegment(this.compiledBoard, path, [other])
+              || isExistingPathSegment(this.compiledBoard, other, [path]));
+          if (other.vertices.slice(1, -1).some(id => inner.has(id)) && !sameLineSegment) {
             throw topologyError("INVALID_LOGIC_PATH", "Crossing path interiors");
           }
         }

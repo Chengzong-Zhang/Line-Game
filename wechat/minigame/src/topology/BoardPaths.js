@@ -160,7 +160,7 @@ function buildTraversalIndex(board) {
   }
   for (const values of rawCopiesByCanonical.values()) values.sort();
   const seamExits = new Map();
-  const completeSeams = board.definition.topology.movementStrategy === "simple-rays-v4";
+  const completeSeams = ["simple-rays-v4", "simple-rays-v5"].includes(board.definition.topology.movementStrategy);
   for (const transition of board.directionTransitions ?? []) {
     for (const rule of transition.endpointTransport ?? []) {
       const sourceRawVertexId = transition.sourceFaceSide?.orientedVertices?.[rule.sourceEndpointIndex];
@@ -398,7 +398,7 @@ export function traceRay(board, position, fromVertexId, directionState) {
       });
       rawVertexId = targetRawVertexId;
       canonicalVertexId = board.rawVertexToCanonical[rawVertexId];
-      currentDirection = ["simple-rays-v3", "simple-rays-v4"].includes(board.definition.topology.movementStrategy)
+      currentDirection = ["simple-rays-v3", "simple-rays-v4", "simple-rays-v5"].includes(board.definition.topology.movementStrategy)
         ? unfoldedDirection(index, transition, currentDirection) : rule.targetEntryDirectionIndex;
       seamCrossings[seamCrossings.length - 1].targetDirectionState = currentDirection;
       continue;
@@ -449,7 +449,7 @@ function pathFingerprint(connection) {
 // different routes around a cylinder. Seam transport before the first edge is
 // merely a choice of atlas copy, not a second physical path.
 const edgeClassIndexCache = new WeakMap();
-export function physicalPathKey(board, connection) {
+function physicalEdgeClasses(board, connection) {
   let classByOccurrence = edgeClassIndexCache.get(board);
   if (!classByOccurrence) {
     classByOccurrence = new Map();
@@ -463,10 +463,32 @@ export function physicalPathKey(board, connection) {
     const id = classByOccurrence.get(occurrenceId) ?? occurrenceId;
     if (classes[classes.length - 1] !== id) classes.push(id);
   }
-  const vertices = connection.vertices ?? [];
+  return classes;
+}
+
+function physicalPathIdentity(vertices, classes) {
   const forward = JSON.stringify([vertices, classes]);
   const reverse = JSON.stringify([[...vertices].reverse(), [...classes].reverse()]);
   return forward < reverse ? forward : reverse;
+}
+
+export function physicalPathKey(board, connection) {
+  return physicalPathIdentity(connection.vertices ?? [], physicalEdgeClasses(board, connection));
+}
+
+export function isExistingPathSegment(board, connection, paths) {
+  const key = physicalPathKey(board, connection);
+  return paths.some(path => {
+    const source = path.vertices.indexOf(connection.startVertexId);
+    const target = path.vertices.indexOf(connection.endVertexId);
+    if (source <= 0 || source >= path.vertices.length - 1 || target < 0) return false;
+    const first = Math.min(source, target);
+    const last = Math.max(source, target);
+    // A physical edge can have multiple face occurrences. Normalize those
+    // duplicates before slicing one edge class per consecutive vertex pair.
+    return physicalPathIdentity(path.vertices.slice(first, last + 1),
+      physicalEdgeClasses(board, path).slice(first, last)) === key;
+  });
 }
 
 function pendingPlacementPosition(position, playerId, newVertexId) {
@@ -531,11 +553,13 @@ export function enumerateConnections(board, position, newVertexId, playerId, opt
   }
   connections.sort((left, right) => compareStableIdentifiers(left.pathId, right.pathId));
   const strategy = board.definition.topology.movementStrategy;
-  if (!["simple-rays-v2", "simple-rays-v3", "simple-rays-v4"].includes(strategy) || options.geometryOnly) return connections;
+  if (!["simple-rays-v2", "simple-rays-v3", "simple-rays-v4", "simple-rays-v5"].includes(strategy) || options.geometryOnly) return connections;
   // Version 2 prevents a new line from crossing an existing friendly line or
   // passing through another friendly node. The placement itself may be on a
   // line, including an enemy line being cut; only the interior is restricted.
   const covered = new Set(normalizedPosition.position.coverageByPlayer[playerId] ?? []);
+  const nodes = new Set(position.nodesByPlayer?.[playerId] ?? []);
+  const existingPaths = position.pathsByPlayer?.[playerId] ?? [];
   const selected = [];
   const occupied = new Set();
   const interiors = new Set();
@@ -544,11 +568,16 @@ export function enumerateConnections(board, position, newVertexId, playerId, opt
     const tail = connection.vertices.slice(1);
     const inner = connection.vertices.slice(1, -1);
     if (new Set(connection.vertices).size !== connection.vertices.length) continue;
-    if (inner.some(id => covered.has(id))) continue;
+    if (inner.some(id => covered.has(id))) {
+      // v5 can subdivide the same physical friendly route at the placement.
+      // Crossing a different route or passing another node stays prohibited.
+      if (strategy !== "simple-rays-v5" || inner.some(id => nodes.has(id))
+        || !isExistingPathSegment(board, connection, existingPaths)) continue;
+    }
     // Multiple rays from the same placement can wrap and meet again on a
     // quotient. Resolve them deterministically without creating a crossing.
     if (inner.some(id => occupied.has(id)) || interiors.has(connection.endVertexId)) continue;
-    const physicalKey = ["simple-rays-v3", "simple-rays-v4"].includes(strategy) ? physicalPathKey(board, connection) : null;
+    const physicalKey = ["simple-rays-v3", "simple-rays-v4", "simple-rays-v5"].includes(strategy) ? physicalPathKey(board, connection) : null;
     if (physicalKey != null && physicalPaths.has(physicalKey)) continue;
     selected.push(connection);
     if (physicalKey != null) physicalPaths.add(physicalKey);

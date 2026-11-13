@@ -3,10 +3,10 @@ import test from 'node:test';
 import { GameEngine, createSurfacePreset, compileBoardOrThrow } from '../src/core.js';
 import { enumerateConnections, physicalPathKey } from '../src/topology/BoardPaths.js';
 
-test('native v4 retains both cylinder routes and v3 state semantics', () => {
-  for (const strategy of ['simple-rays-v3', 'simple-rays-v4']) {
+test('native v4/v5 retain both cylinder routes and v3 state semantics', () => {
+  for (const strategy of ['simple-rays-v3', 'simple-rays-v4', 'simple-rays-v5']) {
     const definition = createSurfacePreset('cylinder', { gridSize: 5 });
-    assert.equal(definition.topology.movementStrategy, 'simple-rays-v4');
+    assert.equal(definition.topology.movementStrategy, 'simple-rays-v5');
     definition.topology.movementStrategy = strategy;
     definition.startingVertices = { BLACK: 'v:2,0', WHITE: 'v:2,4' };
     const game = new GameEngine({ boardDefinition: definition });
@@ -14,7 +14,7 @@ test('native v4 retains both cylinder routes and v3 state semantics', () => {
     assert.equal(rejected.reason, 'INVALID_MOVE');
     assert.equal(rejected.detailReason, 'OCCUPIED');
     assert.equal(game.playMove('v:3,0').success, true);
-    assert.equal(game.topologyPaths.BLACK.size, strategy === 'simple-rays-v4' ? 2 : 1);
+    assert.equal(game.topologyPaths.BLACK.size, strategy === 'simple-rays-v3' ? 1 : 2);
     const saved = game.encodeTopologyState();
     const restored = new GameEngine({ boardDefinition: definition });
     assert.equal(restored.restoreTopologyState(saved), true);

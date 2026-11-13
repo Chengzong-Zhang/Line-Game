@@ -12,9 +12,9 @@ const fail = (code, detail = '') => { const error = new Error(`${code}${detail ?
 export function prepareTopologyNewMatchSettings(settings) {
   const definition = settings?.boardDefinition;
   const strategy = definition?.topology?.movementStrategy ?? 'simple-rays-v1';
-  if (!definition || !['simple-rays-v1', 'simple-rays-v2', 'simple-rays-v3'].includes(strategy)) return settings;
+  if (!definition || !['simple-rays-v1', 'simple-rays-v2', 'simple-rays-v3', 'simple-rays-v4'].includes(strategy)) return settings;
   const candidate = JSON.parse(JSON.stringify(definition));
-  candidate.topology = { ...candidate.topology, movementStrategy: 'simple-rays-v4' };
+  candidate.topology = { ...candidate.topology, movementStrategy: 'simple-rays-v5' };
   const result = compileBoard(candidate);
   if (!result.ok) fail('INVALID_NEW_MATCH_TOPOLOGY', result.errors.map(error => `${error.code}@${error.location}`).join(', '));
   return { ...settings, boardDefinition: result.value.definition, boardHash: result.value.boardHash };
