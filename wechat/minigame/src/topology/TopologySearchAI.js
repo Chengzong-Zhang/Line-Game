@@ -43,6 +43,9 @@ export function searchTopologyMoves(engine, options = {}) {
   let firstLegalRoot = null;
   let legalEnumerationComplete = false;
   let partialIterationDiscarded = false;
+  let cutSafetyChoice = null;
+  const cutSafety = { scope: "next-actor-cuts-and-pass", examinedRoots: 0, completedRoots: 0,
+    prunedRoots: 0, replies: 0, complete: false, changed: false, terminalReplyCoverage: "cuts-and-pass-only" };
   let opponentActions = 0;
   let maxOpponentActionsOnVisitedPath = 0;
   const opponentActionCounts = new Map(players.filter(player => player !== aiPlayer
@@ -95,14 +98,17 @@ export function searchTopologyMoves(engine, options = {}) {
     // PASS is a real root/recursive choice, even when placements exist.
     return [...ordered, TOPOLOGY_AI_PASS];
   };
-  const withAction = (action, visit) => {
+  const withAction = (action, visit, allowIllegal = false) => {
     const state = engine._captureTopologyState();
     const actor = engine.currentPlayer;
     const isOpponentAction = actor !== aiPlayer;
     let counted = false;
     try {
       const result = action === TOPOLOGY_AI_PASS ? engine.skipTurn() : engine.playMove(action);
-      if (!result.success) throw new Error("Search generated an illegal topology action: " + result.reason);
+      if (!result.success) {
+        if (allowIllegal) return null;
+        throw new Error("Search generated an illegal topology action: " + result.reason);
+      }
       nodes += 1;
       if (isOpponentAction) {
         opponentActions++;
@@ -134,6 +140,69 @@ export function searchTopologyMoves(engine, options = {}) {
     return best ?? evaluate();
   };
   const sortResults = (results) => results.sort((a, b) => b.score - a.score || a.order - b.order);
+  const cutSafetyFor = (action, reference = null) => withAction(action, () => {
+    const material = () => ({ nodes: engine._getPlayerNodes(aiPlayer).length,
+      coverage: engine._coverageByPlayer()[aiPlayer].length,
+      cutPassOutcome: engine.gameOver && engine.getWinner() !== aiPlayer && engine.getWinner() !== "DRAW" ? -1 : 0 });
+    const minimum = material();
+    const guaranteedNodes = reference ? 0 : computeRootStability(engine, aiPlayer).nodeCount;
+    let witness = null;
+    // Only placement on an existing defender LINE can remove its paths in
+    // _addNode. Other legal placements preserve defender nodes/coverage.
+    // Probe those exact attacks through playMove, plus the terminal PASS.
+    // A non-cut placement may end the game through automatic skips. The
+    // outcome field covers only this frontier, not every terminal reply.
+    const replies = engine.gameOver || engine.currentPlayer === aiPlayer ? []
+      : [...engine._getPlayerLines(aiPlayer), TOPOLOGY_AI_PASS];
+    if (reference?.witness && replies.includes(reference.witness)) {
+      replies.splice(replies.indexOf(reference.witness), 1);
+      replies.unshift(reference.witness);
+    }
+    for (const reply of replies) {
+      checkBudget();
+      const after = withAction(reply, material, true);
+      if (!after) continue;
+      cutSafety.replies++;
+      if (after.nodes < minimum.nodes || after.coverage < minimum.coverage || after.cutPassOutcome < minimum.cutPassOutcome) witness = reply;
+      minimum.nodes = Math.min(minimum.nodes, after.nodes);
+      minimum.coverage = Math.min(minimum.coverage, after.coverage);
+      minimum.cutPassOutcome = Math.min(minimum.cutPassOutcome, after.cutPassOutcome);
+      if (!reference && minimum.nodes === guaranteedNodes && minimum.coverage === guaranteedNodes) {
+        // Certified nodes survive every legal reply. Reaching that floor
+        // fixes the material minima. The observed terminal outcome remains
+        // an upper bound, so replacements must fully dominate that bound.
+        return { ...minimum, witness, replyEnumerationComplete: false, materialMinimumExact: true };
+      }
+      if (reference && (minimum.nodes < reference.nodes || minimum.coverage < reference.coverage
+        || minimum.cutPassOutcome < reference.cutPassOutcome || (minimum.nodes === reference.nodes
+          && minimum.coverage === reference.coverage && minimum.cutPassOutcome === reference.cutPassOutcome))) {
+        // Minima can only decrease. This root can no longer strictly
+        // dominate the checked upper bound, even with unvisited replies.
+        return null;
+      }
+    }
+    if (reference && (minimum.nodes < reference.nodes || minimum.coverage < reference.coverage
+      || minimum.cutPassOutcome < reference.cutPassOutcome || (minimum.nodes === reference.nodes
+        && minimum.coverage === reference.coverage && minimum.cutPassOutcome === reference.cutPassOutcome))) return null;
+    return { ...minimum, witness, replyEnumerationComplete: true, materialMinimumExact: true };
+  });
+  const checkRootCutSafety = () => {
+    let safest = null;
+    for (const candidate of completed) {
+      checkBudget();
+      cutSafety.examinedRoots++;
+      const safety = cutSafetyFor(candidate.action, safest);
+      if (!safety) { cutSafety.prunedRoots++; continue; }
+      if (safety.replyEnumerationComplete) cutSafety.completedRoots++;
+      if (!safest) cutSafety.baseline = { action: candidate.action, ...safety };
+      safest = safety;
+      cutSafetyChoice = candidate;
+      cutSafety.selected = { action: candidate.action, ...safety };
+      cutSafety.changed = candidate.action !== completed[0].action;
+      if (cutSafety.examinedRoots === 1 && safety.witness === null) return;
+    }
+    cutSafety.complete = true;
+  };
   try {
     engine._isReplayingBatch = true;
     engine.deferTerritoryUpdates = true;
@@ -190,6 +259,7 @@ export function searchTopologyMoves(engine, options = {}) {
           }
           completed = sortResults(iteration);
           completedDepth = depth;
+          if (depth === 1 && maxDepth > 1 && completed[0].score < 1e8) checkRootCutSafety();
         } catch (error) {
           if (error !== LIMIT) throw error;
           budgetExceeded = true;
@@ -199,7 +269,9 @@ export function searchTopologyMoves(engine, options = {}) {
         }
       }
     }
-    const candidates = completed.length ? completed : partial;
+    const candidates = completedDepth === 1 && cutSafety.changed && cutSafetyChoice
+      ? [cutSafetyChoice, ...completed.filter(candidate => candidate !== cutSafetyChoice)]
+      : completed.length ? completed : partial;
     // A legal placement found by the complete rule generator is a safe
     // fallback. Missing/failed worker results are handled separately as errors.
     const fallback = candidates.length ? candidates : legalRoots.length
@@ -226,6 +298,7 @@ export function searchTopologyMoves(engine, options = {}) {
         fallbackReason: !completed.length ? (partial.length ? "partial-first-iteration"
           : legalRoots.length ? "legal-action-after-budget" : "no-action-before-budget") : null,
         terminalPassWin: completedDepth === 0 && completed[0]?.action === TOPOLOGY_AI_PASS,
+        cutSafety: { ...cutSafety, applied: completedDepth === 1 && cutSafety.changed },
         elapsedMs: Math.round((now() - started) * 100) / 100,
         strengthVerified: false,
       },
