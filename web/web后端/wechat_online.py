@@ -575,18 +575,31 @@ async def exchange_wechat(code, app_id, secret):
     return data["openid"]  # Intentionally discard session_key/unionid.
 
 
-# This optional predecessor is an immutable, separately packaged runtime.  The
-# fingerprint identifies only r6; neither a request nor an environment value
-# can choose a filesystem path. Missing installation keeps the existing guard.
+# Each accepted fingerprint selects a fixed directory and complete source
+# manifest for an immutable predecessor runtime. Missing installation keeps
+# the existing current-runtime guard.
 RANKED_PREDECESSOR_R6_MANIFEST_SHA256 = "be66a221143f501ecb6b20869c333558d0c6279b96c89ba36a9ccdc9060d03d7"
 RANKED_PREDECESSOR_R6_FINGERPRINT = "4d36330909bacc0f2e69657da168b01194a617536d8589048b45c26de013ab6a"
 RANKED_PREDECESSOR_R6_FILES = 266
+RANKED_PREDECESSOR_R4_MANIFEST_SHA256 = "d756e423ec1ada529b36bd146213f6d6d84253d99b1669e3a2ab210e63abdfaa"
+RANKED_PREDECESSOR_R4_FINGERPRINT = "6e8f99d6e218a33c6363d1efe1ee827954da269eee3854d61bfdc846946cf331"
+RANKED_PREDECESSOR_R4_FILES = 594
 
 
 def ranked_predecessor_validator(expected_runtime):
-    if expected_runtime != RANKED_PREDECESSOR_R6_FINGERPRINT:
+    if expected_runtime == RANKED_PREDECESSOR_R6_FINGERPRINT:
+        directory = "ranked-predecessor-r6"
+        manifest_sha256 = RANKED_PREDECESSOR_R6_MANIFEST_SHA256
+        release_id = "wechat-service-all-20261029-r6"
+        file_count = RANKED_PREDECESSOR_R6_FILES
+    elif expected_runtime == RANKED_PREDECESSOR_R4_FINGERPRINT:
+        directory = "ranked-predecessor-r4"
+        manifest_sha256 = RANKED_PREDECESSOR_R4_MANIFEST_SHA256
+        release_id = "wechat-service-all-20261030-r4"
+        file_count = RANKED_PREDECESSOR_R4_FILES
+    else:
         return None
-    base = ROOT / "ranked-predecessor-r6"
+    base = ROOT / directory
     if not base.exists() and not base.is_symlink():
         return None
     try:
@@ -596,13 +609,13 @@ def ranked_predecessor_validator(expected_runtime):
         if manifest_path.is_symlink() or not manifest_path.is_file() or tree.is_symlink() or not tree.is_dir():
             raise ValueError("BAD_PREDECESSOR")
         raw = manifest_path.read_bytes()
-        if hashlib.sha256(raw).hexdigest() != RANKED_PREDECESSOR_R6_MANIFEST_SHA256:
+        if hashlib.sha256(raw).hexdigest() != manifest_sha256:
             raise ValueError("BAD_PREDECESSOR")
         manifest = json.loads(raw)
-        if manifest.get("releaseId") != "wechat-service-all-20261029-r6" or manifest.get("kind") != "wechat-complete-runtime-release":
+        if manifest.get("releaseId") != release_id or manifest.get("kind") != "wechat-complete-runtime-release":
             raise ValueError("BAD_PREDECESSOR")
         expected = manifest.get("candidate")
-        if not isinstance(expected, dict) or len(expected) != RANKED_PREDECESSOR_R6_FILES:
+        if not isinstance(expected, dict) or len(expected) != file_count:
             raise ValueError("BAD_PREDECESSOR")
         actual = {}
         for directory, dirs, files in os.walk(tree, followlinks=False):
@@ -633,6 +646,8 @@ def ranked_predecessor_validator(expected_runtime):
 
 
 def verify_rules(settings, actions, action=None, *, ai_profile=None, ai_runtime=None, ranked_setup=None):
+    if ai_runtime is not None and (not isinstance(ai_runtime, str) or re.fullmatch(r'[a-f0-9]{64}', ai_runtime) is None):
+        fail("AI_VERSION_CHANGED", 409)
     payload = {"settings": settings, "actions": actions}
     if action is not None:
         payload["action"] = action

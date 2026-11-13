@@ -1,0 +1,162 @@
+{
+  "format": "lifeline-training-contribution",
+  "version": 1,
+  "consent": true,
+  "consent_policy": "anonymous-replay-training-v1",
+  "replay": {
+    "format": "lifeline-replay",
+    "schemaVersion": 1,
+    "engineFamily": "web-game-engine",
+    "rulesVersion": "territory-v2",
+    "engineBuild": {
+      "id": "lifeline-web-runtime-v1",
+      "sourceHash": "unavailable"
+    },
+    "config": {
+      "playerCount": 2,
+      "gridSize": 5,
+      "players": [
+        "BLACK",
+        "WHITE"
+      ],
+      "startPlayer": "BLACK",
+      "rulesVersion": "territory-v2",
+      "superko": "enforce",
+      "turnTimerEnabled": false,
+      "turnTimeLimitSeconds": 60,
+      "hintEnabled": false,
+      "hintMaxCount": 0
+    },
+    "initialState": {
+      "stateVersion": 1,
+      "ruleState": {
+        "stateVersion": 1,
+        "gridSize": 5,
+        "playerCount": 2,
+        "startPlayer": "BLACK",
+        "rulesVersion": "territory-v2",
+        "gridEntries": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            4,
+            0,
+            3
+          ]
+        ],
+        "edges": {
+          "BLACK": [],
+          "WHITE": [],
+          "PURPLE": []
+        },
+        "historyHashes": [
+          "[\"BLACK\",[],[[0,0,1],[4,0,3]],[[],[]]]"
+        ],
+        "currentPlayer": "BLACK",
+        "gameOver": false,
+        "consecutiveSkips": 0,
+        "resignedPlayers": [],
+        "turnCount": 0
+      },
+      "stateHash": "sha256:748a36f99eaa48e478017aeab4abcfe2fc2e759e33a60e5280f11e93d29355ec"
+    },
+    "actions": [
+      {
+        "seq": 1,
+        "type": "skip",
+        "actor": "BLACK",
+        "preStateHash": "sha256:748a36f99eaa48e478017aeab4abcfe2fc2e759e33a60e5280f11e93d29355ec",
+        "postStateHash": "sha256:c718c28107691628ec3dd85f5bdced0a95a3335e301fa944796b17b4829c2f28",
+        "preTurnCount": 0,
+        "postTurnCount": 0,
+        "prevEventHash": "GENESIS",
+        "effects": {
+          "capturedPoints": [],
+          "addedEdgesByPlayer": {
+            "BLACK": [],
+            "WHITE": [],
+            "PURPLE": []
+          },
+          "territoryDelta": {
+            "BLACK": 0,
+            "WHITE": 0,
+            "PURPLE": 0
+          },
+          "gameEnded": false
+        },
+        "eventHash": "sha256:ed54c1cac55d493b310ceb0230d4716d6b2c28272a6c7b9fc735b04683e540b3"
+      },
+      {
+        "seq": 2,
+        "type": "skip",
+        "actor": "WHITE",
+        "preStateHash": "sha256:c718c28107691628ec3dd85f5bdced0a95a3335e301fa944796b17b4829c2f28",
+        "postStateHash": "sha256:ca8bd1e6329f35ec5ff6d0395a3677ce6eff7e0f2c9d5538b95b56cf6ddbd42a",
+        "preTurnCount": 0,
+        "postTurnCount": 0,
+        "prevEventHash": "sha256:ed54c1cac55d493b310ceb0230d4716d6b2c28272a6c7b9fc735b04683e540b3",
+        "effects": {
+          "capturedPoints": [],
+          "addedEdgesByPlayer": {
+            "BLACK": [],
+            "WHITE": [],
+            "PURPLE": []
+          },
+          "territoryDelta": {
+            "BLACK": 0,
+            "WHITE": 0,
+            "PURPLE": 0
+          },
+          "gameEnded": true
+        },
+        "eventHash": "sha256:a5f181f0436df3816c8132110d47de258b3fcd12a16c4f04caaf9055da374cc3"
+      }
+    ],
+    "checkpoints": [],
+    "terminal": {
+      "status": "completed",
+      "reason": "all_remaining_players_skipped",
+      "lastEventSeq": 2,
+      "winner": "DRAW",
+      "scores": {
+        "BLACK": {
+          "area": 0,
+          "displayArea": 0,
+          "polygon": null
+        },
+        "WHITE": {
+          "area": 0,
+          "displayArea": 0,
+          "polygon": null
+        }
+      },
+      "resignedPlayers": [],
+      "finalStateHash": "sha256:ca8bd1e6329f35ec5ff6d0395a3677ce6eff7e0f2c9d5538b95b56cf6ddbd42a",
+      "turnCount": 0,
+      "verified": false
+    },
+    "integrity": {
+      "eventCount": 2,
+      "finalEventHash": "sha256:a5f181f0436df3816c8132110d47de258b3fcd12a16c4f04caaf9055da374cc3",
+      "finalStateHash": "sha256:ca8bd1e6329f35ec5ff6d0395a3677ce6eff7e0f2c9d5538b95b56cf6ddbd42a",
+      "canonicalDocumentHash": "sha256:dd7acca7b1066c0a1129b5268b4fe607b5182500e9b45ed1e98ddf5a08951082"
+    },
+    "extensions": {}
+  },
+  "context": {
+    "source": "synthetic-release-regression",
+    "actors": {
+      "BLACK": {
+        "kind": "human"
+      },
+      "WHITE": {
+        "kind": "human"
+      }
+    },
+    "mixedProfiles": false,
+    "hintsEnabled": false
+  }
+}

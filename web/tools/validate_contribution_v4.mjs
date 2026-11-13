@@ -12,6 +12,17 @@ const keysAre = (value, keys) => value && typeof value === 'object' && !Array.is
 const hash = value => `sha256:${createHash('sha256').update(canonicalize(value)).digest('hex')}`;
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
 
+export async function rebuildContributionReplay(document, verified) {
+  assert(verified.success && !verified.connectionRulesVersion, 'Historical connection rules are read-only.');
+  const rebuilt = await createReplayDocument(document.config, document.actions);
+  if (!Object.hasOwn(document.engineBuild ?? {}, 'connectionRulesVersion')) {
+    delete rebuilt.engineBuild.connectionRulesVersion;
+    rebuilt.integrity.canonicalDocumentHash = null;
+    rebuilt.integrity.canonicalDocumentHash = hash(rebuilt);
+  }
+  return rebuilt;
+}
+
 // Generator metadata is gameplay provenance. Only defined fields are accepted;
 // in particular arbitrary notes, account data and player names are not accepted.
 function validateGenerator(generator) {
@@ -114,7 +125,7 @@ export async function validateV4Replay(doc, context) {
     assert(config?.rulesVersion === 'territory-v3' && doc.rulesVersion === 'territory-v3', 'Unsupported rules');
     const verified = await validateReplayDocument(doc);
     assert(verified.success, 'Invalid replay');
-    const rebuilt = await createReplayDocument(config, doc.actions);
+    const rebuilt = await rebuildContributionReplay(doc, verified);
     assert(rebuilt.terminal && same(doc, rebuilt), 'Incomplete or mismatched replay');
   } else {
     // Web topology and native topology share a format/schema number but not

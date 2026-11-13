@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
-import { canonicalize, createReplayDocument, validateReplayDocument } from "../web前端/ReplayCodec.js";
+import { canonicalize, validateReplayDocument } from "../web前端/ReplayCodec.js";
 import {
   CONTRIBUTION_V2_POLICY,
   CONTRIBUTION_V2_MAX_ACTIONS,
@@ -11,7 +11,7 @@ import {
   normalizeV2Context,
   normalizeV3Context,
 } from "./training_contribution_schema.mjs";
-import { validateV4Replay } from './validate_contribution_v4.mjs';
+import { rebuildContributionReplay, validateV4Replay } from './validate_contribution_v4.mjs';
 
 const V2_PLAYERS = ["BLACK", "WHITE", "PURPLE", "GREEN", "ORANGE", "CYAN"];
 const V3_PLAYERS = [...V2_PLAYERS, "PINK", "BROWN", "LIME", "NAVY", "GOLD", "TEAL", "MAGENTA", "SLATE", "CORAL"];
@@ -51,7 +51,7 @@ export async function validateContribution(payload) {
   const verified = await validateReplayDocument(doc);
   if (!verified.success) throw new Error(verified.reason);
   // Recompute effects, actor order, winner and scores: client hashes prove consistency, not truth.
-  const rebuilt = await createReplayDocument(doc.config, doc.actions);
+  const rebuilt = await rebuildContributionReplay(doc, verified);
   if (!rebuilt.terminal || canonicalize(doc) !== canonicalize(rebuilt)) throw new Error("Replay is incomplete or differs from authoritative replay");
   const actions = rebuilt.actions.map(({ type, actor, point }) => ({ type, actor, ...(point ? { point } : {}) }));
   // Keep historical v1 IDs stable. V2 binds every canonical setting, including
