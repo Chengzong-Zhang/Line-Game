@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>LIFELINE 启动计时</title>
+<p id="progress">正在测量小盘、大盘的首次与复用 Worker。</p>
+<pre id="result"></pre>
+<script type="module">
+import { measurePlayerFeedbackStartup } from "./measure-player-feedback-startup-20261112.mjs";
+try {
+  const result = await measurePlayerFeedbackStartup({
+    onProgress: label => document.querySelector("#progress").textContent = label,
+  });
+  document.querySelector("#result").textContent = JSON.stringify(result, null, 2);
+  document.querySelector("#progress").textContent = "测量完成";
+  globalThis.startupMeasurement = result;
+} catch (error) {
+  document.querySelector("#result").textContent = error.stack ?? String(error);
+  document.querySelector("#progress").textContent = "测量失败";
+}
+</script>
+</html>
