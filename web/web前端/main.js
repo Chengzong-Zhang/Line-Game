@@ -3,7 +3,7 @@ const VUE_CDN_URLS = [
   "https://unpkg.com/vue@3/dist/vue.global.prod.js",
   "https://fastly.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js",
 ];
-const APP_ASSET_VERSION = "20261101-platform-alignment-r1";
+const APP_ASSET_VERSION = "20261112-player-feedback-r1";
 
 // main.js 只做两件事：
 // 1. 确保浏览器拿到 Vue 运行时
@@ -56,11 +56,28 @@ function showBootError(message) {
 function loadScript(url) {
   return new Promise((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = url;
-    script.async = true;
-    script.onload = () => resolve();
-    script.onerror = () => reject(new Error(`Failed to load ${url}`));
-    document.head.appendChild(script);
+    let settled = false;
+    const finish = (error) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeout);
+      script.onload = null;
+      script.onerror = null;
+      if (error) {
+        script.remove();
+        reject(error);
+      } else resolve();
+    };
+    const timeout = setTimeout(() => finish(new Error(`Runtime loading timed out for ${url}`)), 8000);
+    try {
+      script.src = url;
+      script.async = true;
+      script.onload = () => finish();
+      script.onerror = () => finish(new Error(`Failed to load ${url}`));
+      document.head.appendChild(script);
+    } catch (error) {
+      finish(error);
+    }
   });
 }
 
@@ -87,10 +104,10 @@ async function ensureVueRuntime() {
 
 async function importAppModule() {
   const candidates = [
-    new URL(`./OnlineApp.js?v=20261101-platform-alignment-r1`, import.meta.url).href,
-    new URL("./OnlineApp.js?v=20261101-platform-alignment-r1", import.meta.url).href,
-    `./OnlineApp.js?v=20261101-platform-alignment-r1`,
-    "./OnlineApp.js?v=20261101-platform-alignment-r1",
+    new URL(`./OnlineApp.js?v=20261112-player-feedback-r1`, import.meta.url).href,
+    new URL("./OnlineApp.js?v=20261112-player-feedback-r1", import.meta.url).href,
+    `./OnlineApp.js?v=20261112-player-feedback-r1`,
+    "./OnlineApp.js?v=20261112-player-feedback-r1",
   ];
   let lastError = null;
 
@@ -111,8 +128,8 @@ async function installTopologyRuntime() {
   // Renderer obtains atlas projection through the matching BoardView registry.
   // Keep both bootstrap-only imports outside legacy data-URL rule modules.
   await Promise.all([
-    import(new URL(`./TopologyGameEngine.js?v=20261101-platform-alignment-r1`, import.meta.url).href),
-    import(new URL(`./BoardView.js?v=20261101-platform-alignment-r1`, import.meta.url).href),
+    import(new URL(`./TopologyGameEngine.js?v=20261112-player-feedback-r1`, import.meta.url).href),
+    import(new URL(`./BoardView.js?v=20261112-player-feedback-r1`, import.meta.url).href),
   ]);
 }
 
