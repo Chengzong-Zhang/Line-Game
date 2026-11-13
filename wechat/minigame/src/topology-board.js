@@ -111,17 +111,25 @@ function projectedSegments(viewBoard, projected, listName) {
 
 function drawTopologyTerritory(ctx, snapshot, colors, layout) {
   if (snapshot.territoryPending) return;
-  for (const region of snapshot.displayPolygons ?? buildTopologyTerritoryDisplay(snapshot)) {
-    if (!Array.isArray(region.polygon) || region.polygon.length < 3) continue;
-    const points = region.polygon.map(coordinate => {
-      const [x, y] = axialPoint(coordinate);
-      return [x * layout.scale + layout.viewOptions.offset[0], y * layout.scale + layout.viewOptions.offset[1]];
-    });
+  const geometry = snapshot.displayPolygons ?? buildTopologyTerritoryDisplay(snapshot);
+  for (const player of PLAYER_ORDER) {
+    const regions = geometry.filter(region => region.player === player
+      && Array.isArray(region.polygon) && region.polygon.length >= 3);
+    if (!regions.length) continue;
     if (typeof ctx.save === 'function') ctx.save();
     if ('globalAlpha' in ctx) ctx.globalAlpha = 0.2;
-    ctx.fillStyle = colors[region.player] ?? '#627661'; ctx.beginPath();
-    points.forEach((point, i) => i ? ctx.lineTo(point[0], point[1]) : ctx.moveTo(point[0], point[1]));
-    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = colors[player] ?? '#627661'; ctx.beginPath();
+    // Contour clips and counted faces can overlap. One nonzero-winding fill
+    // composites their union once, matching the Web renderer's owner batches.
+    for (const region of regions) {
+      region.polygon.forEach((coordinate, index) => {
+        const [x, y] = axialPoint(coordinate);
+        const point = [x * layout.scale + layout.viewOptions.offset[0], y * layout.scale + layout.viewOptions.offset[1]];
+        if (index) ctx.lineTo(point[0], point[1]); else ctx.moveTo(point[0], point[1]);
+      });
+      ctx.closePath();
+    }
+    ctx.fill();
     if (typeof ctx.restore === 'function') ctx.restore();
   }
 }
