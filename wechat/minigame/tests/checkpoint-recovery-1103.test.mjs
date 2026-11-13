@@ -127,6 +127,9 @@ test('unknown validation failures protect the latest topology record instead of 
   try {
     await g.session.act({ type: 'move', vertexId: firstMove(g.session) });
     const latest = g.store.read().records[0], before = new Map(storage.map);
+    // Exercise a cold validation. The live game's exact verified Worker cache
+    // can otherwise avoid invoking the deliberately failed rule operation.
+    await g.scheduler.request('STATE', { settings: sut.settingsFor(5), actions: [] }, { epoch: 0 });
     const prototype = Object.getPrototypeOf(sut.restoreGame(g.session.settings)), play = prototype.playMove;
     prototype.playMove = () => { throw Error('TEMPORARY_RUNTIME_FAILURE'); };
     const restored = new sut.GameSession(g.scheduler, new sut.SaveStore(storage));
