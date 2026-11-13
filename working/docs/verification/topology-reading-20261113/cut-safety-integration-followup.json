@@ -1,0 +1,85 @@
+{
+  "status": "PASS_CUT_SAFETY_VERSIONED_FIXTURES",
+  "verifiedAt": "2026-11-13T14:30:57.187Z",
+  "rootCause": {
+    "historicalFixtureStrategy": "simple-rays-v5",
+    "newPresetDefault": "simple-rays-v6",
+    "sameOldOpeningFirstV6Failure": {
+      "sequence": 10,
+      "vertexId": "cv:22",
+      "reason": "NO_CONNECTION"
+    }
+  },
+  "fixes": [
+    "Pin the original seed-3 historical opening to v5 in both suites.",
+    "Add a separately generated, legal seed-5 v6 opening and compare guard evidence to every legal reply including PASS."
+  ],
+  "legacyContract": {
+    "shallow": "cv:12",
+    "guarded": "cv:1",
+    "minimumNodes": [
+      8,
+      8
+    ],
+    "minimumCoverage": [
+      14,
+      16
+    ]
+  },
+  "v6Contract": {
+    "shallow": "cv:8",
+    "guarded": "cv:14",
+    "minimumNodes": [
+      9,
+      10
+    ],
+    "minimumCoverage": [
+      18,
+      19
+    ],
+    "fullRepliesPerCandidate": 4,
+    "actualCompletedDepth": 1,
+    "maxNodes": 19,
+    "testDeadlineMs": 60000,
+    "completeGuard": true,
+    "fullRulesAndHistoryPreserved": true
+  },
+  "productionSources": {
+    "web/web前端/TopologySearchAI.js": {
+      "sha256": "6067a3ad2e6960a96bb5f8a501f076e78266bdddd2d7a2dba403beab2bc685c5",
+      "matchesBaseline65acdf01": true
+    },
+    "wechat/minigame/src/topology/TopologySearchAI.js": {
+      "sha256": "388bffcc166557439c21fe40f6ebd7d8524a0c6e8b6f5a246cc26e55a500b1bd",
+      "matchesBaseline65acdf01": true
+    }
+  },
+  "testBudgetScope": "The new v6 tests use a 60-second explicit deadline with a deterministic 19-node bound. Product search time and node budgets are unchanged.",
+  "commands": [
+    {
+      "command": "node web/web前端/tests/verify-topology-cut-safety-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 5359.7194,
+      "outputSha256": "dc66470fbf41272b22c22f9c1fa61f6c2bbf9e638a8a9443ea77428b133991c9",
+      "sourceSha256": "3dcf8fb1f788af934a46d1c147c9bdbcb38b7da66fc49c5d48704a1162620b61",
+      "originalSourceSha256": "204f5c1d457079e924af14d21a9b1cfac95f558a94381cd49053f28988fcf46f",
+      "assertions": {
+        "status": "PASS_TOPOLOGY_CUT_SAFETY_V1"
+      }
+    },
+    {
+      "command": "node --test wechat/minigame/tests/topology-cut-safety.test.mjs",
+      "exitCode": 0,
+      "elapsedMs": 3749.4234,
+      "outputSha256": "5ed3b0a2962be3ca97112743bbdf572fac1b4c3e4693878635388633454af66c",
+      "sourceSha256": "a8bdbac2bf68a1e153f98311bb119b8109c1f29823cad807ced1b3bb398b839e",
+      "originalSourceSha256": "2da895468ec095f336855a6f72a3fcfff256be48a30faff3363c9e1d3b4980e9",
+      "assertions": {
+        "tests": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  ]
+}

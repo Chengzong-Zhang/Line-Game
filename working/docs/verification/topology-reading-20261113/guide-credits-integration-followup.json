@@ -1,0 +1,46 @@
+{
+  "status": "PASS_CONTINUOUS_READER_PRODUCTION_BRIDGE_FOLLOWUP",
+  "checkedAt": "2026-11-13T14:28:23.596Z",
+  "source": [
+    {
+      "path": "wechat/minigame/src/help-content.js",
+      "bytes": 17751,
+      "sha256": "5aedf87c140f46b402bf77d158bb3498055b288cf54cc5e2a6a63ada2e0c7f94"
+    },
+    {
+      "path": "wechat/minigame/tests/reading-flow.test.mjs",
+      "bytes": 8816,
+      "sha256": "f5457ab6993bf01be3125ce465e7b3ba3d33e7e3136e89b128e819b4bcaf77d4"
+    },
+    {
+      "path": "wechat/minigame/tests/production-worker.test.mjs",
+      "bytes": 12390,
+      "sha256": "dc23858aa63006ca376e198f121acaae5db4a00ac18206311dea49f2298e3c87"
+    }
+  ],
+  "build": {
+    "command": "node wechat/minigame/tools/build.mjs",
+    "status": "BUILT_NOT_WECHAT_VERIFIED",
+    "totalBytes": 20710302
+  },
+  "tests": {
+    "command": "node --test --test-timeout=180000 wechat/minigame/tests/production-worker.test.mjs wechat/minigame/tests/reading-flow.test.mjs wechat/minigame/tests/help-result.test.mjs wechat/minigame/tests/reader-cache.test.mjs wechat/minigame/tests/guide-cabin.test.mjs",
+    "files": 5,
+    "tests": 26,
+    "pass": 26,
+    "fail": 0,
+    "elapsedMs": 13604.6026
+  },
+  "productionBridgeLanguages": [
+    "zh",
+    "en"
+  ],
+  "checks": [
+    "Actual production main and Worker bundles with copying bridge",
+    "Next-section and contents/return through visible Canvas labels",
+    "Credits touch scrolling reaches final contributor",
+    "Existing full play/AI/branch/settle/save/replay chain preserved",
+    "Compatibility rules and Essentials both describe chains/clusters and actual-cut-only exemption"
+  ],
+  "hostAcceptance": "REAL_WECHAT_AND_DEVICE_PENDING"
+}

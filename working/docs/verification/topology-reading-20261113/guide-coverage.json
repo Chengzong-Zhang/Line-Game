@@ -1,0 +1,212 @@
+{
+  "status": "PASS_READING_MAIN_CONTENT_COVERAGE",
+  "baseline": "65acdf01",
+  "checkedAt": "2026-11-13T14:08:47.715Z",
+  "chapters": [
+    {
+      "kind": "rulesMath",
+      "chapters": 4,
+      "sections": 33,
+      "unchangedMathBlocks": 30,
+      "unchangedCodeBlocks": 0,
+      "unchangedParagraphBlocks": 82,
+      "revisedParagraphSections": [
+        {
+          "chapter": "topology",
+          "section": "play",
+          "reason": "Explicit simple-rays-v6 friendly crossing rule and retained v1-v5 replay semantics"
+        }
+      ]
+    },
+    {
+      "kind": "whyCode",
+      "chapters": 4,
+      "sections": 30,
+      "unchangedMathBlocks": 1,
+      "unchangedCodeBlocks": 36,
+      "unchangedParagraphBlocks": 147,
+      "revisedParagraphSections": []
+    }
+  ],
+  "documents": [
+    {
+      "kind": "rulesEssential",
+      "language": "zh",
+      "oldBytes": 1721,
+      "newBytes": 3293,
+      "oldParagraphs": 3,
+      "newParagraphs": 14,
+      "images": 5,
+      "fullTechnicalChapterStructurePreserved": false,
+      "originalCreditSourceBytesPreserved": false
+    },
+    {
+      "kind": "rulesWar",
+      "language": "zh",
+      "oldBytes": 2725,
+      "newBytes": 2900,
+      "oldParagraphs": 8,
+      "newParagraphs": 12,
+      "images": 5,
+      "fullTechnicalChapterStructurePreserved": false,
+      "originalCreditSourceBytesPreserved": false
+    },
+    {
+      "kind": "rulesMath",
+      "language": "zh",
+      "oldBytes": 44803,
+      "newBytes": 45539,
+      "oldParagraphs": 62,
+      "newParagraphs": 111,
+      "images": 0,
+      "fullTechnicalChapterStructurePreserved": true,
+      "originalCreditSourceBytesPreserved": false
+    },
+    {
+      "kind": "whyCode",
+      "language": "zh",
+      "oldBytes": 63307,
+      "newBytes": 63307,
+      "oldParagraphs": 108,
+      "newParagraphs": 164,
+      "images": 0,
+      "fullTechnicalChapterStructurePreserved": true,
+      "originalCreditSourceBytesPreserved": false
+    },
+    {
+      "kind": "whyTalk",
+      "language": "zh",
+      "oldBytes": 2942,
+      "newBytes": 2942,
+      "oldParagraphs": 4,
+      "newParagraphs": 5,
+      "images": 1,
+      "fullTechnicalChapterStructurePreserved": false,
+      "originalCreditSourceBytesPreserved": false
+    },
+    {
+      "kind": "whyTheory",
+      "language": "zh",
+      "oldBytes": 2899,
+      "newBytes": 2899,
+      "oldParagraphs": 10,
+      "newParagraphs": 10,
+      "images": 0,
+      "fullTechnicalChapterStructurePreserved": false,
+      "originalCreditSourceBytesPreserved": false
+    },
+    {
+      "kind": "thanks",
+      "language": "zh",
+      "oldBytes": 1216,
+      "newBytes": 1638,
+      "oldParagraphs": 0,
+      "newParagraphs": 0,
+      "images": 0,
+      "fullTechnicalChapterStructurePreserved": false,
+      "originalCreditSourceBytesPreserved": true,
+      "currentCreditRows": 16
+    },
+    {
+      "kind": "rulesEssential",
+      "language": "en",
+      "oldBytes": 2002,
+      "newBytes": 3636,
+      "oldParagraphs": 5,
+      "newParagraphs": 18,
+      "images": 5,
+      "fullTechnicalChapterStructurePreserved": false,
+      "originalCreditSourceBytesPreserved": false
+    },
+    {
+      "kind": "rulesWar",
+      "language": "en",
+      "oldBytes": 3045,
+      "newBytes": 3269,
+      "oldParagraphs": 9,
+      "newParagraphs": 15,
+      "images": 5,
+      "fullTechnicalChapterStructurePreserved": false,
+      "originalCreditSourceBytesPreserved": false
+    },
+    {
+      "kind": "rulesMath",
+      "language": "en",
+      "oldBytes": 46026,
+      "newBytes": 46829,
+      "oldParagraphs": 73,
+      "newParagraphs": 146,
+      "images": 0,
+      "fullTechnicalChapterStructurePreserved": true,
+      "originalCreditSourceBytesPreserved": false
+    },
+    {
+      "kind": "whyCode",
+      "language": "en",
+      "oldBytes": 65870,
+      "newBytes": 65870,
+      "oldParagraphs": 122,
+      "newParagraphs": 209,
+      "images": 0,
+      "fullTechnicalChapterStructurePreserved": true,
+      "originalCreditSourceBytesPreserved": false
+    },
+    {
+      "kind": "whyTalk",
+      "language": "en",
+      "oldBytes": 3043,
+      "newBytes": 3043,
+      "oldParagraphs": 5,
+      "newParagraphs": 10,
+      "images": 1,
+      "fullTechnicalChapterStructurePreserved": false,
+      "originalCreditSourceBytesPreserved": false
+    },
+    {
+      "kind": "whyTheory",
+      "language": "en",
+      "oldBytes": 3513,
+      "newBytes": 3513,
+      "oldParagraphs": 11,
+      "newParagraphs": 16,
+      "images": 0,
+      "fullTechnicalChapterStructurePreserved": false,
+      "originalCreditSourceBytesPreserved": false
+    },
+    {
+      "kind": "thanks",
+      "language": "en",
+      "oldBytes": 1263,
+      "newBytes": 1688,
+      "oldParagraphs": 0,
+      "newParagraphs": 0,
+      "images": 0,
+      "fullTechnicalChapterStructurePreserved": false,
+      "originalCreditSourceBytesPreserved": true,
+      "currentCreditRows": 16
+    }
+  ],
+  "preservedRuleFacts": [
+    "owned nodes and link points",
+    "per-pocket enemy and true-boundary check",
+    "donut holes",
+    "single counting",
+    "displayArea versus official area",
+    "root connectivity",
+    "direct cuts and alternative routes",
+    "opening-protection asymmetry and old replay versions",
+    "three-point restriction and actual-cut-only exception",
+    "Superko and complete history",
+    "voluntary and automatic PASS, resignation, settlement"
+  ],
+  "rewording": [
+    "Bilingual Essentials and Battlefield rewritten into short topical paragraphs with concrete examples",
+    "Long prose split only at sentence boundaries with complete character preservation",
+    "Mathematical and technical equations, code and section titles preserved",
+    "Topology play prose explicitly updated for versioned v6 rules"
+  ],
+  "limits": [
+    "Coverage verifies content identity and chapter structure; human reading experience uses separate UI verification",
+    "Real WeChat host and physical device acceptance remain unverified"
+  ]
+}

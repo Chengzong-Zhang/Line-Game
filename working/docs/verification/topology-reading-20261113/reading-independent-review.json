@@ -1,0 +1,313 @@
+{
+  "status": "PASS_INDEPENDENT_READING_REVIEW",
+  "verifiedAt": "2026-11-13T14:55:48.604Z",
+  "scope": "Read-only final review after Agent C froze production sources. Independent content comparison, actual Canvas text widths, production App nonempty-state checks and in-memory native main-entry dependency closure.",
+  "webSourceHashes": {
+    "web/web前端/OnlineApp.js": "0ff18bf6f00ad63428d81765d8662a42c984f793a4d52a8f8194f22091d81d9b",
+    "web/web前端/styles.css": "9f558f843adf3d3197c4ab4fb6193c2b7559a19f264627a51916fb1c457acf4b",
+    "web/web前端/GuideContent.js": "c889d1aa790c63538de07afb5b81394ae8c250091c4572b0a155fb07e81419ac",
+    "web/web前端/GuideArticleFormat.js": "177f08d0c57e8ba82266b1e8368a8c9d548a0aa03cc31ab03cd011fb0ee93494",
+    "web/web前端/GuideImplementation.js": "92cc84fcd491e012e03523fd337a1288b2b6e0d3fe759955fade1f6bcd745531",
+    "web/web前端/GuideTopologyChapters.js": "ba52c18d05d822f098b51adea53cc25a685424cd043bcc6b81a2153b60f470a5"
+  },
+  "resolvedFinding": {
+    "area": "Continuous Mini heading font metrics",
+    "before": {
+      "phase": "before",
+      "title": "4.8 Topology does not specify straightness",
+      "rows": [
+        {
+          "text": "4.8 Topology does not specify straightness",
+          "font": "bold 19px sans-serif",
+          "actualWidth": 277.1300048828125,
+          "availableWidth": 264
+        }
+      ],
+      "clippedRows": 1,
+      "sourceHashes": {
+        "../../../wechat/minigame/src/help-ui.js": "9173be11149782958971752a5a264e43f318e06591b157896e6f5cba0abe6648",
+        "../../../wechat/minigame/src/reader-flow.js": "ba9e87958749fa7a6fe98fda1f1bec12b1bfdeddf3b91075395658b800dd5627"
+      },
+      "environment": "Actual native Canvas text measurement, production continuous layout at 320x568",
+      "at": "2026-11-13T14:44:28.047Z"
+    },
+    "after": {
+      "phase": "after",
+      "title": "4.8 Topology does not specify straightness",
+      "rows": [
+        {
+          "text": "4.8 Topology does not specify",
+          "font": "bold 19px sans-serif",
+          "actualWidth": 191.35000610351562,
+          "availableWidth": 264
+        },
+        {
+          "text": "straightness",
+          "font": "bold 19px sans-serif",
+          "actualWidth": 81.86000061035156,
+          "availableWidth": 264
+        }
+      ],
+      "clippedRows": 0,
+      "sourceHashes": {
+        "../../../wechat/minigame/src/help-ui.js": "751d2ca5673da372c41cb015fe082ee690031ed2b900004b756c3b21573003bc",
+        "../../../wechat/minigame/src/reader-flow.js": "825f4b1913314572154eb958dfcda27013ef6554943da01474f50f7c3ea22e61"
+      },
+      "environment": "Actual native Canvas text measurement, production continuous layout at 320x568",
+      "at": "2026-11-13T14:51:54.143Z"
+    },
+    "matrix": {
+      "command": "node working/tmp/topology-reading-20261113/probe-reader-widths.mjs",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "widths": [
+        320,
+        390,
+        430
+      ],
+      "documents": [
+        "rules-essential",
+        "rules-war",
+        "rules-math",
+        "why-code",
+        "credits",
+        "privacy",
+        "controls",
+        "ladder"
+      ],
+      "beforeClippedRows": 9,
+      "afterClippedRows": 0,
+      "exitCode": 0
+    },
+    "resolution": "Agent C aligned line measurement with the actual font weight and font family for continuous titles, contents labels, and compatible paged headings."
+  },
+  "content": {
+    "status": "PASS_INDEPENDENT_READING_CONTENT",
+    "at": "2026-11-13T14:50:41.107Z",
+    "baselineCommit": "65acdf01",
+    "chapters": [
+      {
+        "kind": "rulesMath",
+        "chapters": 4,
+        "sections": 33,
+        "mathBlocksPreserved": 30,
+        "codeBlocksPreserved": 0,
+        "proseBlocksPreserved": 82,
+        "versionedProseUpdates": [
+          {
+            "chapter": "topology",
+            "section": "play",
+            "oldBlockKind": "paragraph"
+          }
+        ]
+      },
+      {
+        "kind": "whyCode",
+        "chapters": 4,
+        "sections": 30,
+        "mathBlocksPreserved": 1,
+        "codeBlocksPreserved": 36,
+        "proseBlocksPreserved": 147,
+        "versionedProseUpdates": []
+      }
+    ],
+    "credits": [
+      {
+        "language": "zh",
+        "sourceSha256": "5e08ebdba3db8280cf941d66ac49db1c7b1aff0a1a8a8d6621f901d52c89fdc1",
+        "sourceBytesPreserved": true,
+        "lines": 16,
+        "fullEmbeddedFallback": true,
+        "fullNativeSourceLines": true
+      },
+      {
+        "language": "en",
+        "sourceSha256": "50b18b925325236c289fde88b5b665d99751e4367931d3b6e935263e2464013a",
+        "sourceBytesPreserved": true,
+        "lines": 16,
+        "fullEmbeddedFallback": true,
+        "fullNativeSourceLines": true
+      }
+    ]
+  },
+  "nonemptyApp": {
+    "status": "PASS_READER_NONEMPTY_APP_STATE",
+    "at": "2026-11-13T14:54:04.062Z",
+    "scope": "Production createApp and GameSession through the native compatibility test bundle with a copying Worker/API/Canvas test bridge",
+    "comparison": "Full checkpoint payload, snapshot, state hash, hint usage and replay cursor. Each newly generated capture timestamp savedAt is excluded.",
+    "rows": [
+      {
+        "language": "zh",
+        "topology": false,
+        "actions": 4,
+        "pausedForReading": true,
+        "contentsOffsetRestored": true,
+        "resizeSafe": true,
+        "completeCheckpointPreserved": true
+      },
+      {
+        "language": "zh",
+        "topology": true,
+        "actions": 4,
+        "pausedForReading": true,
+        "contentsOffsetRestored": true,
+        "resizeSafe": true,
+        "completeCheckpointPreserved": true
+      },
+      {
+        "language": "en",
+        "topology": false,
+        "actions": 4,
+        "pausedForReading": true,
+        "contentsOffsetRestored": true,
+        "resizeSafe": true,
+        "completeCheckpointPreserved": true
+      },
+      {
+        "language": "en",
+        "topology": true,
+        "actions": 4,
+        "pausedForReading": true,
+        "contentsOffsetRestored": true,
+        "resizeSafe": true,
+        "completeCheckpointPreserved": true
+      }
+    ]
+  },
+  "nativeBuildClosure": {
+    "status": "PASS_NATIVE_READER_DEPENDENCY_CLOSURE",
+    "at": "2026-11-13T14:53:10.063Z",
+    "scope": "In-memory build of production src/game.js using native compatibility plugin, es2018/minified browser IIFE and production config. Model subpackages and release packaging verified separately.",
+    "rows": [
+      {
+        "file": "wechat/minigame/src/reader-flow.js",
+        "sha256": "825f4b1913314572154eb958dfcda27013ef6554943da01474f50f7c3ea22e61",
+        "included": true
+      },
+      {
+        "file": "wechat/minigame/src/help-ui.js",
+        "sha256": "751d2ca5673da372c41cb015fe082ee690031ed2b900004b756c3b21573003bc",
+        "included": true
+      },
+      {
+        "file": "wechat/minigame/src/reader-cache.js",
+        "sha256": "da8161fae0764d63f97ae12bcc5907a6b5dfc8237863a6f9e420e00de822dbd8",
+        "included": true
+      },
+      {
+        "file": "wechat/minigame/src/app.js",
+        "sha256": "52ed33e4823f8c4c369bcb8b3d293e5668696046110409bc9fe4adf6058d534e",
+        "included": true
+      },
+      {
+        "file": "web/web前端/GuideArticleFormat.js",
+        "sha256": "177f08d0c57e8ba82266b1e8368a8c9d548a0aa03cc31ab03cd011fb0ee93494",
+        "included": true
+      },
+      {
+        "file": "web/web前端/GuideContent.js",
+        "sha256": "c889d1aa790c63538de07afb5b81394ae8c250091c4572b0a155fb07e81419ac",
+        "included": true
+      },
+      {
+        "file": "web/web前端/guide/Thanks.md",
+        "sha256": "5e08ebdba3db8280cf941d66ac49db1c7b1aff0a1a8a8d6621f901d52c89fdc1",
+        "included": true
+      },
+      {
+        "file": "web/web前端/guide/Thanks.en.md",
+        "sha256": "50b18b925325236c289fde88b5b665d99751e4367931d3b6e935263e2464013a",
+        "included": true
+      }
+    ],
+    "mainBundleBytes": 998578,
+    "mainBundleSha256": "8141dadfc4a6d19086e6840d9484057443f8a525dbed562a375553ecded234c3",
+    "inputs": 116
+  },
+  "cacheAndLifecycleReview": {
+    "singleCurrentDocumentAndLayout": true,
+    "documentDependencies": [
+      "kind",
+      "normalized language",
+      "online privacy mode"
+    ],
+    "measurementDependencies": [
+      "Canvas context identity",
+      "measureText identity",
+      "width",
+      "height",
+      "reader top",
+      "safe-area bottom",
+      "DPR",
+      "continuous/paged mode"
+    ],
+    "contentSwitchClearsLayout": true,
+    "scrollClampedToCurrentLayout": true,
+    "contentsCancelRestoresArticleOffset": true,
+    "webRouteRevisionRejectsObsoleteNextTick": true,
+    "webAssetsHaveLanguageGenerationGuard": true,
+    "webCasesReviewed": [
+      {
+        "language": "zh",
+        "width": 320,
+        "creditsStartAtFounder": true,
+        "routeReset": true,
+        "editionReset": true,
+        "languageReset": true,
+        "cancelledContentsRestoresOffset": true,
+        "topologyAnchorVisible": true,
+        "desktopSidebar": false,
+        "gameStatePreserved": true,
+        "errors": []
+      },
+      {
+        "language": "zh",
+        "width": 1440,
+        "creditsStartAtFounder": true,
+        "routeReset": true,
+        "editionReset": true,
+        "languageReset": true,
+        "cancelledContentsRestoresOffset": "Desktop uses persistent sidebar",
+        "topologyAnchorVisible": true,
+        "desktopSidebar": true,
+        "gameStatePreserved": true,
+        "errors": []
+      },
+      {
+        "language": "en",
+        "width": 320,
+        "creditsStartAtFounder": true,
+        "routeReset": true,
+        "editionReset": true,
+        "languageReset": true,
+        "cancelledContentsRestoresOffset": true,
+        "topologyAnchorVisible": true,
+        "desktopSidebar": false,
+        "gameStatePreserved": true,
+        "errors": []
+      },
+      {
+        "language": "en",
+        "width": 1440,
+        "creditsStartAtFounder": true,
+        "routeReset": true,
+        "editionReset": true,
+        "languageReset": true,
+        "cancelledContentsRestoresOffset": "Desktop uses persistent sidebar",
+        "topologyAnchorVisible": true,
+        "desktopSidebar": true,
+        "gameStatePreserved": true,
+        "errors": []
+      }
+    ],
+    "webLifecycleReport": "guide-reader-lifecycle.json"
+  },
+  "limitations": [
+    "Full release CI and platform packages are recorded by the root after this review.",
+    "Actual Canvas font measurements use the local native Canvas runtime. WeChat-host and physical-device rendering still require corresponding acceptance.",
+    "The reviewed headless lifecycle report uses local Vue and disables external MathJax CDN loading.",
+    "The nonempty-state probe excludes the fresh capture timestamp savedAt and compares all rule-bearing checkpoint data, snapshot, state hash, hint usage and replay cursor."
+  ]
+}

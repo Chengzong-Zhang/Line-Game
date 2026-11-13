@@ -1,0 +1,121 @@
+{
+  "status": "PASS_LOCAL_GUIDE_CREDITS_IMPLEMENTATION_AND_REGRESSION",
+  "checkedAt": "2026-11-13T14:10:53.142Z",
+  "baseline": "65acdf01",
+  "tests": {
+    "command": "node --test --test-timeout=180000 wechat/minigame/tests/reading-flow.test.mjs wechat/minigame/tests/guide-cabin.test.mjs wechat/minigame/tests/help-result.test.mjs wechat/minigame/tests/reader-cache.test.mjs",
+    "files": 4,
+    "tests": 23,
+    "pass": 23,
+    "fail": 0,
+    "elapsedMs": 13061.7313
+  },
+  "webChecks": [
+    "sync-implementation-guides --check",
+    "verify-guide-content",
+    "verify-guide-reading"
+  ],
+  "coverage": "guide-coverage.json",
+  "sourceHashes": [
+    {
+      "path": "web/web前端/GuideArticleFormat.js",
+      "bytes": 3272,
+      "sha256": "177f08d0c57e8ba82266b1e8368a8c9d548a0aa03cc31ab03cd011fb0ee93494"
+    },
+    {
+      "path": "web/web前端/GuideContent.js",
+      "bytes": 48008,
+      "sha256": "c889d1aa790c63538de07afb5b81394ae8c250091c4572b0a155fb07e81419ac"
+    },
+    {
+      "path": "web/web前端/GuideImplementation.js",
+      "bytes": 6468,
+      "sha256": "92cc84fcd491e012e03523fd337a1288b2b6e0d3fe759955fade1f6bcd745531"
+    },
+    {
+      "path": "web/web前端/GuideTopologyChapters.js",
+      "bytes": 48015,
+      "sha256": "ba52c18d05d822f098b51adea53cc25a685424cd043bcc6b81a2153b60f470a5"
+    },
+    {
+      "path": "web/web前端/OnlineApp.js",
+      "bytes": 398311,
+      "sha256": "cb15f8ed588eeaa4dad68849420a9f7a7173ad3149fb56e4c0733530d3022aa9"
+    },
+    {
+      "path": "web/web前端/OnlineAppI18n.js",
+      "bytes": 55709,
+      "sha256": "089efaf27bf4290434d014eb08305a87a5fa529cf840eb9f6982b125c325b6aa"
+    },
+    {
+      "path": "web/web前端/styles.css",
+      "bytes": 93950,
+      "sha256": "c7e94c5b47176be2d959839f379307fdd84f0d809b722ea494258dafed0a7d60"
+    },
+    {
+      "path": "web/web前端/guide/rule/essential rule.md",
+      "bytes": 3294,
+      "sha256": "999e13eaaac609aec4fc82827aa23d9ba1b9a7a0afd87c011548b48db177e205"
+    },
+    {
+      "path": "web/web前端/guide/rule/war rule.md",
+      "bytes": 2901,
+      "sha256": "bc9ad9cd3453985cdc05cd649ce0baa8dd16c30f773b96e4c9f30212f7ef31a8"
+    },
+    {
+      "path": "web/web前端/guide/rule/math rule.md",
+      "bytes": 45539,
+      "sha256": "11f21be85e132032f6399742f8778ccdfb40735f8e8926562ebec3baa18d6349"
+    },
+    {
+      "path": "web/web前端/guide/rule/math rule.en.md",
+      "bytes": 46829,
+      "sha256": "95a9853712c377d37cd20dc0f7bd174f45616d93ea90ed79748050d458189253"
+    },
+    {
+      "path": "wechat/minigame/src/app.js",
+      "bytes": 177777,
+      "sha256": "52ed33e4823f8c4c369bcb8b3d293e5668696046110409bc9fe4adf6058d534e"
+    },
+    {
+      "path": "wechat/minigame/src/guide-content.js",
+      "bytes": 19273,
+      "sha256": "c24d331264f70783e102b70a99520f509a3f6693c78fe18a27c0a38ecfa3c9a8"
+    },
+    {
+      "path": "wechat/minigame/src/help-ui.js",
+      "bytes": 13328,
+      "sha256": "9173be11149782958971752a5a264e43f318e06591b157896e6f5cba0abe6648"
+    },
+    {
+      "path": "wechat/minigame/src/reader-cache.js",
+      "bytes": 1342,
+      "sha256": "da8161fae0764d63f97ae12bcc5907a6b5dfc8237863a6f9e420e00de822dbd8"
+    },
+    {
+      "path": "wechat/minigame/src/reader-flow.js",
+      "bytes": 6904,
+      "sha256": "ba9e87958749fa7a6fe98fda1f1bec12b1bfdeddf3b91075395658b800dd5627"
+    },
+    {
+      "path": "wechat/minigame/tests/reading-flow.test.mjs",
+      "bytes": 8108,
+      "sha256": "1c92b46fa065aa3258c58c55682a9bd5eabb8513f7d19635f616bfaee9037aa2"
+    },
+    {
+      "path": "wechat/minigame/tests/help-result.test.mjs",
+      "bytes": 12986,
+      "sha256": "2e759280a9a99e008e3c7816b080e1ec065e3cfbb69647f1eaf6c4623fe5a2c8"
+    },
+    {
+      "path": "web/web前端/tests/verify-guide-reading.mjs",
+      "bytes": 2496,
+      "sha256": "ec130c2fbdb7cf4ac67d1be1a1d30407b7d190787ec86434e3e3645252fbc277"
+    }
+  ],
+  "limits": [
+    "Production App tests use isolated Worker/Canvas/API test doubles",
+    "Independent browser UI checks recorded separately by primary agent",
+    "Real WeChat host and physical-device acceptance pending"
+  ]
+}

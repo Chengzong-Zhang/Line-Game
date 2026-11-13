@@ -1,0 +1,308 @@
+{
+  "startedAt": "2026-11-13T14:55:16.569Z",
+  "environment": "Isolated headless Chromium. Web production entry and bundled Mini preview App with browser platform bridge.",
+  "scope": "Reading navigation, responsive layout, credit coverage, real Canvas wheel/drag input and game-state preservation.",
+  "limitations": [
+    "WeChat host and physical devices are separate acceptance.",
+    "MathJax CDN is disabled in this isolated check. Formula rendering has separate guide tests."
+  ],
+  "cases": [
+    {
+      "platform": "web",
+      "language": "zh",
+      "width": 320,
+      "height": 568,
+      "geometry": {
+        "width": 304,
+        "left": 8,
+        "right": 312,
+        "height": 533.90625,
+        "viewportWidth": 320,
+        "viewportHeight": 568,
+        "bodyFont": 16,
+        "text": 1090,
+        "pageOverflow": false
+      },
+      "chapterJumps": 4,
+      "creditsComplete": true,
+      "ruleStatePreserved": true,
+      "errors": []
+    },
+    {
+      "platform": "web",
+      "language": "en",
+      "width": 320,
+      "height": 568,
+      "geometry": {
+        "width": 304,
+        "left": 8,
+        "right": 312,
+        "height": 533.90625,
+        "viewportWidth": 320,
+        "viewportHeight": 568,
+        "bodyFont": 16,
+        "text": 3445,
+        "pageOverflow": false
+      },
+      "chapterJumps": 4,
+      "creditsComplete": true,
+      "ruleStatePreserved": true,
+      "errors": []
+    },
+    {
+      "platform": "web",
+      "language": "zh",
+      "width": 390,
+      "height": 844,
+      "geometry": {
+        "width": 374,
+        "left": 8,
+        "right": 382,
+        "height": 793.359375,
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "bodyFont": 16,
+        "text": 1090,
+        "pageOverflow": false
+      },
+      "chapterJumps": 4,
+      "creditsComplete": true,
+      "ruleStatePreserved": true,
+      "errors": []
+    },
+    {
+      "platform": "web",
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "geometry": {
+        "width": 374,
+        "left": 8,
+        "right": 382,
+        "height": 793.359375,
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "bodyFont": 16,
+        "text": 3445,
+        "pageOverflow": false
+      },
+      "chapterJumps": 4,
+      "creditsComplete": true,
+      "ruleStatePreserved": true,
+      "errors": []
+    },
+    {
+      "platform": "web",
+      "language": "zh",
+      "width": 1440,
+      "height": 900,
+      "geometry": {
+        "width": 1120,
+        "left": 160,
+        "right": 1280,
+        "height": 810,
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "bodyFont": 16,
+        "text": 1090,
+        "pageOverflow": false
+      },
+      "chapterJumps": 4,
+      "creditsComplete": true,
+      "ruleStatePreserved": true,
+      "errors": []
+    },
+    {
+      "platform": "web",
+      "language": "en",
+      "width": 1440,
+      "height": 900,
+      "geometry": {
+        "width": 1120,
+        "left": 160,
+        "right": 1280,
+        "height": 810,
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "bodyFont": 16,
+        "text": 3445,
+        "pageOverflow": false
+      },
+      "chapterJumps": 4,
+      "creditsComplete": true,
+      "ruleStatePreserved": true,
+      "errors": []
+    },
+    {
+      "platform": "mini-browser-bridge",
+      "language": "zh",
+      "width": 320,
+      "height": 568,
+      "creditsScrolledToEnd": true,
+      "visibleCreditTextRows": 81,
+      "contentsJump": true,
+      "ruleStatePreserved": true,
+      "errors": []
+    },
+    {
+      "platform": "mini-browser-bridge",
+      "language": "en",
+      "width": 320,
+      "height": 568,
+      "creditsScrolledToEnd": true,
+      "visibleCreditTextRows": 83,
+      "contentsJump": true,
+      "ruleStatePreserved": true,
+      "errors": []
+    },
+    {
+      "platform": "mini-browser-bridge",
+      "language": "zh",
+      "width": 390,
+      "height": 844,
+      "creditsScrolledToEnd": true,
+      "visibleCreditTextRows": 67,
+      "contentsJump": true,
+      "ruleStatePreserved": true,
+      "errors": []
+    },
+    {
+      "platform": "mini-browser-bridge",
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "creditsScrolledToEnd": true,
+      "visibleCreditTextRows": 71,
+      "contentsJump": true,
+      "ruleStatePreserved": true,
+      "errors": []
+    }
+  ],
+  "screenshots": [
+    {
+      "filename": "web-zh-320-rules.png",
+      "bytes": 34958,
+      "sha256": "d8eb9c2cd63ba2236bf675629153d30d4393472f2793bdd86e07d76bf855e0f1"
+    },
+    {
+      "filename": "web-zh-320-credits.png",
+      "bytes": 38517,
+      "sha256": "5852e1b29868fdd133aed13428116a2b1d57915b3382f9ff628a73078c9a9fe4"
+    },
+    {
+      "filename": "web-en-320-rules.png",
+      "bytes": 32793,
+      "sha256": "128c9b23cf22d64cefdf1f3c9b7bcec1379442fae2483732ee7f1a1abd595c2b"
+    },
+    {
+      "filename": "web-en-320-credits.png",
+      "bytes": 27668,
+      "sha256": "b74971f7fc635fc7d3fb7dd0104b03992dffecdd3bb4c7893a4b43eda4bc768a"
+    },
+    {
+      "filename": "web-zh-390-rules.png",
+      "bytes": 64231,
+      "sha256": "9d0ce3678b0b217834c3be812fa2d7b2e7d1e9772554b55df342001b81604dce"
+    },
+    {
+      "filename": "web-zh-390-credits.png",
+      "bytes": 53935,
+      "sha256": "5803ec70d687264cc49d465ff36f580e5f4b18c595bdeaca96f87c6e7f7f02ec"
+    },
+    {
+      "filename": "web-en-390-rules.png",
+      "bytes": 56065,
+      "sha256": "c116b573574b0fa62f8a42cea669895b84c4b4306b52fbf62bef1162c5400476"
+    },
+    {
+      "filename": "web-en-390-credits.png",
+      "bytes": 49774,
+      "sha256": "77133e4d392d558179fbe0e7a44978e5e2e20099d3f2e03cb079a45e2ddb4a2a"
+    },
+    {
+      "filename": "web-zh-1440-rules.png",
+      "bytes": 180558,
+      "sha256": "b677bad284921bc63747043a1b12649fb4fc4319e0fa45bc43ff0dda4cbe9edd"
+    },
+    {
+      "filename": "web-zh-1440-credits.png",
+      "bytes": 135853,
+      "sha256": "061d872e7ffaabe59bc5c24de8f4b0a1a988bf474e0144467806836b9989f1bc"
+    },
+    {
+      "filename": "web-en-1440-rules.png",
+      "bytes": 138978,
+      "sha256": "6acb48302a178e064534e5fbc303b5104a102a53294ccf7c7a5ed7aec617a99e"
+    },
+    {
+      "filename": "web-en-1440-credits.png",
+      "bytes": 129965,
+      "sha256": "ac69ca32fce9bf4bf0b2162fc17d652bea2527ae00721e138a51b913c02b4ede"
+    },
+    {
+      "filename": "mini-zh-320-credits.png",
+      "bytes": 27408,
+      "sha256": "df8a08b95e16e5c90d466812de218afff88e642b8ffe1e23720cf5c01db044bf"
+    },
+    {
+      "filename": "mini-zh-320-credits-end.png",
+      "bytes": 23239,
+      "sha256": "57164d2187ef547296efa5c8c33c9a54c731ac2eec05d32ed085edd1848ed69d"
+    },
+    {
+      "filename": "mini-zh-320-rules.png",
+      "bytes": 26510,
+      "sha256": "e817b99058547ba05e717e01bd4cb4d8ec39cb51c44f3936bdeb4efdd70c7ca8"
+    },
+    {
+      "filename": "mini-en-320-credits.png",
+      "bytes": 20833,
+      "sha256": "6207b0d5249def454710eeb954a7bcc15fc5a8720b61fe47d2814f8740ca5cdf"
+    },
+    {
+      "filename": "mini-en-320-credits-end.png",
+      "bytes": 20832,
+      "sha256": "e8818fee346134a9ac9988fce940b44f38282d220463890f3fb7c62366578f1b"
+    },
+    {
+      "filename": "mini-en-320-rules.png",
+      "bytes": 25463,
+      "sha256": "149826a33bad4a0d233f87309a2aed12697664b94f78836be4ad0b801bedc3a0"
+    },
+    {
+      "filename": "mini-zh-390-credits.png",
+      "bytes": 46810,
+      "sha256": "af0345412850cfc7dad5d158e325350648ae2f6615025fd0c12d98b8800dcfd7"
+    },
+    {
+      "filename": "mini-zh-390-credits-end.png",
+      "bytes": 34658,
+      "sha256": "e3824a565fbf4a1e5f33124e82e8a114a5ac1ee7e9736c5cf8002b32237cfa29"
+    },
+    {
+      "filename": "mini-zh-390-rules.png",
+      "bytes": 51824,
+      "sha256": "74c9e4f28baa89279e8ce560ce5bcefe04b6104ffbcd0c9d6dc35a6d40f6afe1"
+    },
+    {
+      "filename": "mini-en-390-credits.png",
+      "bytes": 39098,
+      "sha256": "39a71225a68ea9e7204aed8aead6fcff93da98db45ff9638bae5cffa5e26e34d"
+    },
+    {
+      "filename": "mini-en-390-credits-end.png",
+      "bytes": 31887,
+      "sha256": "4eb42309fc342336467813323214f0e55c77ed68a74dd4c7fe21f02e208a36c6"
+    },
+    {
+      "filename": "mini-en-390-rules.png",
+      "bytes": 43186,
+      "sha256": "21d5475794df8111c750672e70c5071e5ead1c4783eb1a83f68ba7303ef90546"
+    }
+  ],
+  "status": "PASS_ISOLATED_READING_BROWSER_ACCEPTANCE",
+  "finishedAt": "2026-11-13T14:55:32.371Z",
+  "runner": "web/tools/verify-topology-reading-browser.mjs",
+  "runnerSha256": "076341846bf2259746f16e05d8937bbc6fdc9ba26185721936644232784995e8",
+  "screenshotsDirectory": "working/tmp/topology-reading-20261113/browser-font-final"
+}

@@ -1,0 +1,257 @@
+{
+  "status": "COMPLETE_BOUNDED_GAME_UI_REFERENCE_REVIEW",
+  "retrievedAtUtc": "2026-11-13T14:39:09.671301+00:00",
+  "method": "Public Brave Search HTML discovery and direct curl HTTPS retrieval. Public image files inspected through local image viewer. No user browser or desktop control.",
+  "games": [
+    {
+      "game": "Civilization VI",
+      "sourceUrls": [
+        "https://www.gamepressure.com/sidmeierscivilization6/interface/ze92ba",
+        "https://www.gamepressure.com/sidmeierscivilization6/gfx/word/587390343.jpg"
+      ],
+      "evidenceType": "Article and viewed technology-tree screenshot",
+      "observations": [
+        "Related actions are grouped in tabs; complex UI provides filters.",
+        "Tutorial hints link to the Civilopedia; screenshot shows filter/legend area separate from main technology tree."
+      ],
+      "lifelineApplication": "Compact edition tabs and clear navigation/content hierarchy",
+      "localEvidence": [
+        {
+          "path": "working/tmp/topology-reading-20261113/ui-research/../civ-guide.html",
+          "bytes": 264135,
+          "sha256": "2192b9c9eb26604c56992124be21143cc405629828d8af3031750c1aa61cc2a6"
+        },
+        {
+          "path": "working/tmp/topology-reading-20261113/ui-research/civ-interface-1.jpg",
+          "bytes": 64422,
+          "sha256": "915e17bf0e410baee8dbed40355443dfc156048130a02cec6a372690c9da2589"
+        }
+      ]
+    },
+    {
+      "game": "Into the Breach",
+      "sourceUrls": [
+        "https://www.rockpapershotgun.com/into-the-breach-interface-design",
+        "https://assets.rockpapershotgun.com/images//2018/03/mech_breach_4-620x349.png"
+      ],
+      "evidenceType": "Developer interview and viewed game screenshot",
+      "observations": [
+        "Developers replaced confusing multi-sentence explanations with contextual animated weapon demonstrations.",
+        "Selected unit/weapon information is local to the current game situation."
+      ],
+      "lifelineApplication": "Action-oriented sentence plus existing board example/diagram",
+      "localEvidence": [
+        {
+          "path": "working/tmp/topology-reading-20261113/ui-research/../breach-ux.html",
+          "bytes": 255298,
+          "sha256": "74c0d5cd913b8c271d7881253d8c2f0a46054b4b03c0774be3ebf1356bdf63f9"
+        },
+        {
+          "path": "working/tmp/topology-reading-20261113/ui-research/breach-tooltip.png",
+          "bytes": 256607,
+          "sha256": "1459b07c343a93991776c0efed888eec739e53f2385308b85bcf17caa28cb291"
+        }
+      ]
+    },
+    {
+      "game": "Balatro",
+      "sourceUrls": [
+        "https://www.playbalatro.com/press-kit/",
+        "https://www.playbalatro.com/press-kit/Screenshots/Hand%20Levels.png",
+        "https://www.playbalatro.com/press-kit/Screenshots/Decks.png"
+      ],
+      "evidenceType": "Official press kit and two viewed game screenshots",
+      "observations": [
+        "Four short top tabs group content.",
+        "Poker-hand rows share alignment; selected hand expands one sentence and five sample cards.",
+        "Deck summary is beside primary card content."
+      ],
+      "lifelineApplication": "Short edition tabs; aligned chapter/credit rows; examples beside explanations",
+      "localEvidence": [
+        {
+          "path": "working/tmp/topology-reading-20261113/ui-research/../balatro-press.html",
+          "bytes": 270739,
+          "sha256": "e63a9ae1c257e878a160c5991885014fff897a05c8d0812eda3b330f3285e3eb"
+        },
+        {
+          "path": "working/tmp/topology-reading-20261113/ui-research/balatro-hands.png",
+          "bytes": 215930,
+          "sha256": "35c67c4d77762e644d88352e1039d6c322250a17bca62dcc131d018626cfa453"
+        },
+        {
+          "path": "working/tmp/topology-reading-20261113/ui-research/balatro-decks.png",
+          "bytes": 652007,
+          "sha256": "56ed2e26f5915426d62ca2fad8a6207f6d7d8199f28388a9edeaf9da8ae859ab"
+        }
+      ]
+    },
+    {
+      "game": "Freeciv",
+      "sourceUrls": [
+        "https://github.com/freeciv/freeciv/blob/master/client/gui-gtk-4.0/helpdlg.c"
+      ],
+      "evidenceType": "Actual public help UI source",
+      "observations": [
+        "Help topic tree and main text use separate scrolled windows.",
+        "Text wraps by word.",
+        "Back/Forward/Close and help history are implemented."
+      ],
+      "lifelineApplication": "Persistent desktop chapter navigation with independent article scroll",
+      "localEvidence": [
+        {
+          "path": "working/tmp/topology-reading-20261113/ui-research/freeciv-help-source.txt",
+          "bytes": 61803,
+          "sha256": "b860d67a1bc25f1f3ff2fa5442f4cccf5a41cff4f6524899420fd9f4e8f91d44"
+        }
+      ]
+    },
+    {
+      "game": "0 A.D.",
+      "sourceUrls": [
+        "https://github.com/0ad/0ad/blob/master/binaries/data/mods/public/gui/credits/credits.xml",
+        "https://github.com/0ad/0ad/blob/master/binaries/data/mods/public/gui/credits/credits.js"
+      ],
+      "evidenceType": "Actual public credits UI and formatting source",
+      "observations": [
+        "Left category tabs; right credits text panel; fixed Close.",
+        "Programming/art/audio/history/community and other categories have stable order.",
+        "Section/title/subtitle/name have explicit formatting hierarchy."
+      ],
+      "lifelineApplication": "Continuous role/name credits and direct role anchors",
+      "localEvidence": [
+        {
+          "path": "working/tmp/topology-reading-20261113/ui-research/0ad-credits-source.html",
+          "bytes": 1201,
+          "sha256": "934901483c9c7b7f2f768fd2dbd7685f4f0b7db879fb549b74eee9c37f7e19f6"
+        },
+        {
+          "path": "working/tmp/topology-reading-20261113/ui-research/0ad-credits-data.html",
+          "bytes": 2141,
+          "sha256": "c6dc067a1f7cce8de8446491384945cfe136e5d2172812cbac1e8d6696cd0a89"
+        }
+      ]
+    },
+    {
+      "game": "Mini Metro",
+      "sourceUrls": [
+        "https://dinopoloclub.com/press/mini-metro/",
+        "https://dinopoloclub.com/wp-content/uploads/2019/09/MM-screenshot-1-1024x576.jpg"
+      ],
+      "evidenceType": "Official press kit, credits list and viewed city-selection screenshot",
+      "observations": [
+        "Current city has clear title/preview/short description; adjacent cities are visually subdued.",
+        "Back and Play/Mode remain at stable outer positions.",
+        "Official page lists contributor roles and names."
+      ],
+      "lifelineApplication": "Give current reading content primary emphasis and keep return action stable",
+      "localEvidence": [
+        {
+          "path": "working/tmp/topology-reading-20261113/ui-research/metro-press.html",
+          "bytes": 47388,
+          "sha256": "96c9c8f260324c3307dbb292d3711d635c194897ee83904d5b809fd6c4a28fa9"
+        },
+        {
+          "path": "working/tmp/topology-reading-20261113/ui-research/metro-gameplay.jpg",
+          "bytes": 30049,
+          "sha256": "73bd0c6d5f091094ee5999ea8532cea24c8efbd2039bbdeedde5468dc4ce75e2"
+        }
+      ]
+    },
+    {
+      "game": "Monument Valley",
+      "sourceUrls": [
+        "https://joshglover94.wordpress.com/2015/12/03/monument-valley-systemui-research/",
+        "https://joshglover94.wordpress.com/wp-content/uploads/2015/12/img_2458.jpg",
+        "https://joshglover94.wordpress.com/wp-content/uploads/2015/12/img_2459.jpg"
+      ],
+      "evidenceType": "Actual-use article and four viewed phone screenshots",
+      "observations": [
+        "Photo mode has one short PINCH TO ZOOM instruction and three controls.",
+        "Chapter page uses small chapter marker, larger title and short subtitle.",
+        "Gameplay/result pages give the main scene substantial space."
+      ],
+      "lifelineApplication": "Clear title/section/body hierarchy and concise local instructions",
+      "localEvidence": [
+        {
+          "path": "working/tmp/topology-reading-20261113/ui-research/monument-study.html",
+          "bytes": 112402,
+          "sha256": "616e931e5b9119a9620eca2c9f088288a306272e52761be5b078add44cda5d7a"
+        },
+        {
+          "path": "working/tmp/topology-reading-20261113/ui-research/monument-ui-1.jpg",
+          "bytes": 95472,
+          "sha256": "80883a62a534e431ceb01353dcd05e71a4c4f23b5801b829f8608d529bed6ae8"
+        },
+        {
+          "path": "working/tmp/topology-reading-20261113/ui-research/monument-ui-2.jpg",
+          "bytes": 139135,
+          "sha256": "17c2a8ab0183d55d4bbb26e27c6fd0e700e871e2215b733c94a16b801c23fcef"
+        },
+        {
+          "path": "working/tmp/topology-reading-20261113/ui-research/monument-ui-3.jpg",
+          "bytes": 119884,
+          "sha256": "9c6c6113b570cda4746a60d98528e8cf8632697eadb3d34f5562bc34d9507722"
+        },
+        {
+          "path": "working/tmp/topology-reading-20261113/ui-research/monument-ui-4.jpg",
+          "bytes": 125503,
+          "sha256": "cccc9b5ae6198ec4c505d85cbe106b7c639e89ad0b13b567f01fc53c6b5c382e"
+        }
+      ]
+    },
+    {
+      "game": "Lichess",
+      "sourceUrls": [
+        "https://lichess.org/learn",
+        "https://github.com/lichess-org/lila/blob/master/ui/learn/src/run/runView.ts"
+      ],
+      "evidenceType": "Public Learn entry and actual run-view source",
+      "observations": [
+        "Learn navigation separates Chess basics, Practice, Coordinates and Study.",
+        "Run-view source separates chapter side area, board, title/subtitle, goal and progress/results."
+      ],
+      "lifelineApplication": "Connect a rule to its current example and practice action while preserving reading position",
+      "localEvidence": [
+        {
+          "path": "working/tmp/topology-reading-20261113/ui-research/lichess-learn.html",
+          "bytes": 14058,
+          "sha256": "e47b87e137e7394ab3f563cd004bf38e1a6134a6869cd29762965de195b416d1"
+        },
+        {
+          "path": "working/tmp/topology-reading-20261113/ui-research/lichess-learn-source.txt",
+          "bytes": 2489,
+          "sha256": "3cff035931473cc390adbca5b3ae76c85a1607c441073944d1736e3cbec69778"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "games": 8,
+    "gamesWithViewedScreenshots": 5,
+    "gamesWithPublicUISource": 3
+  },
+  "observedFontMetrics": null,
+  "limits": [
+    "Screen references have different platforms and image sizes. No font-family or pixel-size measurement was claimed.",
+    "Civilization VI screenshot is a technology tree, Mini Metro screenshot is a city selector, and Monument Valley screenshots are title/result/photo/chapter views. Their help/credits layouts were not inferred from those screenshots.",
+    "Freeciv, 0 A.D. and Lichess interactions were checked in actual public UI source, without running these game clients."
+  ],
+  "retrievalFailures": [
+    {
+      "provider": "Firecrawl",
+      "error": "Insufficient credits; requests were not executed; switched to independent public HTTP retrieval."
+    },
+    {
+      "provider": "Game UI Database / Interface In Game",
+      "error": "Public endpoint returned challenge pages; no interaction/bypass used."
+    },
+    {
+      "provider": "Wesnoth HelpSystem",
+      "error": "Page contains no article text; excluded from the eight game references."
+    }
+  ],
+  "recommendations": [
+    "Persistent desktop chapter sidebar with current chapter tracking; compact mobile contents and article scroll.",
+    "Concrete action sentences plus existing board examples; continuous role/name credits with complete original contributor content."
+  ]
+}

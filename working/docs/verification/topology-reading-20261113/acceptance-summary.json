@@ -1,0 +1,101 @@
+{
+  "status": "PASS_LOCAL_WEB_AND_MINI_IMPLEMENTATION",
+  "verifiedAt": "2026-11-13T15:00:54.959Z",
+  "baseline": "65acdf01",
+  "sourceHead": "8f88a0afd1ed1c7428ee0cd12d8c3d414aa1883e",
+  "sourceFilesReverified": 859,
+  "web": {
+    "checks": 115,
+    "excludedEntries": 4,
+    "initialFailures": 1,
+    "seriallyRecovered": 1,
+    "sourceStable": true,
+    "receipt": "web-full-regression-r3.json"
+  },
+  "mini": {
+    "tests": 785,
+    "files": 127,
+    "skipped": 0,
+    "sourceStable": true,
+    "receipt": "mini-full-regression-r3.json",
+    "buildManifestSha256": "28b17a75ac59093c18b0b10b233d50f0fd56b4c9f334ebe92466cb15d955131a",
+    "outputs": 33,
+    "packageBytes": 20710397,
+    "mainPackageBytes": 2556581
+  },
+  "browser": {
+    "cases": 10,
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "webWidths": [
+      320,
+      390,
+      1440
+    ],
+    "miniWidths": [
+      320,
+      390
+    ],
+    "receipt": "browser-acceptance.json",
+    "environment": "Isolated headless browser and native App browser bridge"
+  },
+  "mathjax": {
+    "webCases": 6,
+    "receipt": "mathjax-browser-acceptance.json",
+    "actualTypesetting": true
+  },
+  "contentCoverage": "guide-coverage.json",
+  "independentReviews": [
+    "independent-topology-review.json",
+    "reading-independent-review.json"
+  ],
+  "uiReferences": {
+    "games": 8,
+    "receipt": "game-ui-references.json"
+  },
+  "movementStrategyForNewGames": "simple-rays-v6",
+  "legacyVersionsPreserved": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5"
+  ],
+  "originalReplayCommitments": {
+    "A151": "PASS_WEB_AND_MINI_PRODUCTION_WORKER",
+    "B41": "PASS_WEB_AND_MINI_PRODUCTION_WORKER"
+  },
+  "screenshots": [
+    {
+      "file": "screenshots/web-zh-1440-rules.png",
+      "bytes": 180558,
+      "sha256": "b677bad284921bc63747043a1b12649fb4fc4319e0fa45bc43ff0dda4cbe9edd"
+    },
+    {
+      "file": "screenshots/web-zh-1440-credits.png",
+      "bytes": 135853,
+      "sha256": "061d872e7ffaabe59bc5c24de8f4b0a1a988bf474e0144467806836b9989f1bc"
+    },
+    {
+      "file": "screenshots/mini-zh-390-rules.png",
+      "bytes": 51824,
+      "sha256": "74c9e4f28baa89279e8ce560ce5bcefe04b6104ffbcd0c9d6dc35a6d40f6afe1"
+    },
+    {
+      "file": "screenshots/mini-zh-390-credits.png",
+      "bytes": 46810,
+      "sha256": "af0345412850cfc7dad5d158e325350648ae2f6615025fd0c12d98b8800dcfd7"
+    }
+  ],
+  "externalRelease": {
+    "webDeployed": false,
+    "miniUploaded": false,
+    "experienceConfigured": false,
+    "submittedForReview": false,
+    "published": false
+  },
+  "wechatHostAcceptance": "NOT_VERIFIED",
+  "physicalDeviceAcceptance": "NOT_VERIFIED"
+}

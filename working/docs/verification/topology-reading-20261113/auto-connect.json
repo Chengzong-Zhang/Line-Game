@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "baselineCommit": "65acdf01",
+  "verifiedAt": "2026-11-13T14:05:09.734Z",
+  "scope": "Shared/Web and native Node engine entry points. WeChat host and physical devices are separate acceptance stages.",
+  "sourceHashes": {
+    "web/web前端/BoardDefinition.js": "b1d6cb616cee5d080d9035f3dee255ce89cd3ec7fff15511ddeb6f90721459d0",
+    "wechat/minigame/src/topology/BoardDefinition.js": "3c437198acf605aa2a97693166d206d50d68972e601ed0eadd1e2a1de3a43114",
+    "web/web前端/BoardEditor.js": "0e5a020618a5cb2243db0c082ca0376bf1929a0829eccfd178e81c73e7c4bfd8",
+    "wechat/minigame/src/topology/BoardEditor.js": "4e34ff0c160965452d2f30924bf5a86ba7434f123a777377bba853d29af09040",
+    "web/web前端/BoardPaths.js": "6234f303fd1eb7263ea2694c638aa83f95fd428ae6178d9a78c934ed72a8618f",
+    "wechat/minigame/src/topology/BoardPaths.js": "905ca13fdcbad7ee21183fbc3ecb19c2a28abb79b29c40220f01bf1979bd3f0d",
+    "web/web前端/BoardPresets.js": "a8edc9e63e1109b0b623462768df4ff6b0291b86906de6d64331433b9c78011b",
+    "wechat/minigame/src/topology/BoardPresets.js": "e639179e7ba8bbc4cf3007b176e2832ea8cd0312848c8aac332a12e2e0db4c56",
+    "web/web前端/TopologyGameEngine.js": "036001b31e7dcde4eb60389dbb3b82fead723b9121e2e2ee6a6c068ad6a85bdb",
+    "wechat/minigame/src/topology/TopologyGameEngine.js": "efbccbe76c0ab3d6a79fea19ef140d05b4282dc4680f0ee6369d7f72573cac4b",
+    "web/web前端/TopologyStartingPoints.js": "f58053b8cd2885594128a60c1273694e281faff7c3304c54b55aa8a5726d4321",
+    "wechat/minigame/src/topology/TopologyStartingPoints.js": "6e5f2c4e95afab26829aae40d16dd91e1c3f0c26d69b5880763477846774a7c0"
+  },
+  "sourceBytesUnchanged": true,
+  "tests": [
+    {
+      "command": "node web/web前端/tests/verify-topology-autoconnect-v6.mjs",
+      "exitCode": 0,
+      "elapsedMs": 3117,
+      "outputSha256": "b201f88a89649bb2c58eb359ce6d052ccec5f23d365e359adfe903a3c0d815e7"
+    },
+    {
+      "command": "node --test wechat/minigame/tests/topology-autoconnect-v6.test.mjs wechat/minigame/tests/topology-own-line-v5.test.mjs wechat/minigame/tests/topology-seam-v4.test.mjs",
+      "exitCode": 0,
+      "elapsedMs": 3546,
+      "outputSha256": "113013258cbe1d0f1e3613d0f272dd98d189ebec1b965e8b71f89f03c76b7c3c"
+    },
+    {
+      "command": "node web/web前端/tests/verify-board-paths-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 208,
+      "outputSha256": "93ab6f2ce3e274d176cd0ed1cecf7b98bd5198aff04485acf0bc35d4a8d56e8a"
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-round4-paths.mjs",
+      "exitCode": 0,
+      "elapsedMs": 755,
+      "outputSha256": "f20276bc6daebef6d9cf13892caeb08d87f7907499ab9c02042c8902d86dea78"
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-own-line-insertion-v5.mjs",
+      "exitCode": 0,
+      "elapsedMs": 2239,
+      "outputSha256": "c693c2db6b0741f3219ad0763e5f9cbec5d6e2ec7d62a6268e31ddec1cfcf8de"
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-new-match-version.mjs",
+      "exitCode": 0,
+      "elapsedMs": 838,
+      "outputSha256": "9745c3fff1144a12442aa47920230d012ee2807a9cf682a1818658dc940e9ea0"
+    },
+    {
+      "command": "node web/web前端/tests/verify-random-surface-version-compat-v4.mjs",
+      "exitCode": 0,
+      "elapsedMs": 471,
+      "outputSha256": "dd737f70350bb8fda54255ebe7b38290cf71c5cb0d40d3d03e5604c52dd45820"
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-seam-continuation-v4.mjs",
+      "exitCode": 0,
+      "elapsedMs": 1218,
+      "outputSha256": "146ce85a0fd0775984ec55ebcc92b4c578072cf8e3f95ed32e1091772d41059e"
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-round3-poles.mjs",
+      "exitCode": 0,
+      "elapsedMs": 3781,
+      "outputSha256": "f992777477f6b3e5f39457ca64d175bc49e4828f19cec2482ccb3e73a4c3deb0"
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-state-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 193,
+      "outputSha256": "67ee6ed8fbdf820ab35f42de2803d3978652bfc8cb12a07117a12162af8c80f0"
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-round2-roots.mjs",
+      "exitCode": 0,
+      "elapsedMs": 2741,
+      "outputSha256": "e1abdf5e92770afc9fca8d4670534208d8d3d9bb8bfbb9eae55a6e323da356ea"
+    },
+    {
+      "command": "node working/tmp/topology-reading-20261113/verify-v5-prefix-parity.mjs",
+      "exitCode": 0,
+      "elapsedMs": 25884,
+      "outputSha256": "3998efd1c88ba9f0bc532e99342ff4ebd71b474439a4d2a1d5420645c165cbc0"
+    }
+  ],
+  "historicalParity": {
+    "status": "PASS_V5_PRE_FIX_COMPLETE_STATE_PARITY",
+    "prefixes": 40,
+    "presets": [
+      "torus",
+      "mobius",
+      "klein-bottle"
+    ],
+    "capturedInputSha256": "3d2013c8f2bb5746cd50013e980d14783dc0c250b0422c61f0a8368be55fc3fd"
+  }
+}

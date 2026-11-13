@@ -1,0 +1,309 @@
+{
+  "status": "PASS_INDEPENDENT_TOPOLOGY_REVIEW",
+  "verifiedAt": "2026-11-13T14:08:24.499Z",
+  "scope": "Code review plus exact legacy baseline comparisons, bounded current v6 state invariants and original player replay validation through both real production Worker entries.",
+  "resolvedFinding": {
+    "area": "v6 restore physical alias uniqueness",
+    "finding": "Multiple exact atlas descriptions can identify one physical ray. v6 runtime filters aliases and restore must reject a duplicate physical route with a distinct pathId.",
+    "resolution": "Agent A added a v6-only owner plus full physicalPathKey set guard and a two-platform adversarial alias regression. v1-v5 restore branches remain unchanged.",
+    "verification": {
+      "webCommand": "node web/web前端/tests/verify-topology-autoconnect-v6.mjs",
+      "webExitCode": 0,
+      "miniCommand": "node --test wechat/minigame/tests/topology-autoconnect-v6.test.mjs",
+      "miniExitCode": 0,
+      "forgedAliasRejected": true,
+      "activeStatePreserved": true
+    }
+  },
+  "legacyBaseline": {
+    "status": "PASS_INDEPENDENT_V6_AND_LEGACY_BASELINE_CHECK",
+    "verifiedAt": "2026-11-13T14:06:57.634Z",
+    "baselineCommit": "65acdf01",
+    "baselineOverlayFiles": [
+      "BoardDefinition.js",
+      "BoardEditor.js",
+      "BoardPaths.js",
+      "BoardPresets.js",
+      "TopologyGameEngine.js",
+      "TopologyStartingPoints.js"
+    ],
+    "sourceHashesBefore": {
+      "BoardDefinition.js": "b1d6cb616cee5d080d9035f3dee255ce89cd3ec7fff15511ddeb6f90721459d0",
+      "BoardEditor.js": "0e5a020618a5cb2243db0c082ca0376bf1929a0829eccfd178e81c73e7c4bfd8",
+      "BoardPaths.js": "6234f303fd1eb7263ea2694c638aa83f95fd428ae6178d9a78c934ed72a8618f",
+      "BoardPresets.js": "a8edc9e63e1109b0b623462768df4ff6b0291b86906de6d64331433b9c78011b",
+      "TopologyGameEngine.js": "036001b31e7dcde4eb60389dbb3b82fead723b9121e2e2ee6a6c068ad6a85bdb",
+      "TopologyStartingPoints.js": "f58053b8cd2885594128a60c1273694e281faff7c3304c54b55aa8a5726d4321"
+    },
+    "sourceHashesAfter": {
+      "BoardDefinition.js": "b1d6cb616cee5d080d9035f3dee255ce89cd3ec7fff15511ddeb6f90721459d0",
+      "BoardEditor.js": "0e5a020618a5cb2243db0c082ca0376bf1929a0829eccfd178e81c73e7c4bfd8",
+      "BoardPaths.js": "6234f303fd1eb7263ea2694c638aa83f95fd428ae6178d9a78c934ed72a8618f",
+      "BoardPresets.js": "a8edc9e63e1109b0b623462768df4ff6b0291b86906de6d64331433b9c78011b",
+      "TopologyGameEngine.js": "036001b31e7dcde4eb60389dbb3b82fead723b9121e2e2ee6a6c068ad6a85bdb",
+      "TopologyStartingPoints.js": "f58053b8cd2885594128a60c1273694e281faff7c3304c54b55aa8a5726d4321"
+    },
+    "baselineBundleSha256": "ba64c146391225132a6e1d15d91aac1438a35bbe5d6ffb224aafdb5088cad621",
+    "legacy": [
+      {
+        "version": 1,
+        "preset": "torus",
+        "legalMovesAndCompleteStatesMatchBaseline": true,
+        "turnCount": 5
+      },
+      {
+        "version": 1,
+        "preset": "cylinder",
+        "legalMovesAndCompleteStatesMatchBaseline": true,
+        "turnCount": 5
+      },
+      {
+        "version": 1,
+        "preset": "mobius",
+        "legalMovesAndCompleteStatesMatchBaseline": true,
+        "turnCount": 5
+      },
+      {
+        "version": 2,
+        "preset": "torus",
+        "legalMovesAndCompleteStatesMatchBaseline": true,
+        "turnCount": 5
+      },
+      {
+        "version": 2,
+        "preset": "cylinder",
+        "legalMovesAndCompleteStatesMatchBaseline": true,
+        "turnCount": 5
+      },
+      {
+        "version": 2,
+        "preset": "mobius",
+        "legalMovesAndCompleteStatesMatchBaseline": true,
+        "turnCount": 5
+      },
+      {
+        "version": 3,
+        "preset": "torus",
+        "legalMovesAndCompleteStatesMatchBaseline": true,
+        "turnCount": 5
+      },
+      {
+        "version": 3,
+        "preset": "cylinder",
+        "legalMovesAndCompleteStatesMatchBaseline": true,
+        "turnCount": 5
+      },
+      {
+        "version": 3,
+        "preset": "mobius",
+        "legalMovesAndCompleteStatesMatchBaseline": true,
+        "turnCount": 5
+      },
+      {
+        "version": 4,
+        "preset": "torus",
+        "legalMovesAndCompleteStatesMatchBaseline": true,
+        "turnCount": 5
+      },
+      {
+        "version": 4,
+        "preset": "cylinder",
+        "legalMovesAndCompleteStatesMatchBaseline": true,
+        "turnCount": 5
+      },
+      {
+        "version": 4,
+        "preset": "mobius",
+        "legalMovesAndCompleteStatesMatchBaseline": true,
+        "turnCount": 5
+      },
+      {
+        "version": 5,
+        "preset": "torus",
+        "legalMovesAndCompleteStatesMatchBaseline": true,
+        "turnCount": 5
+      },
+      {
+        "version": 5,
+        "preset": "cylinder",
+        "legalMovesAndCompleteStatesMatchBaseline": true,
+        "turnCount": 5
+      },
+      {
+        "version": 5,
+        "preset": "mobius",
+        "legalMovesAndCompleteStatesMatchBaseline": true,
+        "turnCount": 5
+      }
+    ],
+    "v6": [
+      {
+        "preset": "torus",
+        "turnCount": 8,
+        "physicalPaths": 14,
+        "uniquePhysicalPaths": true,
+        "noSelfCrossing": true,
+        "enemyBlocking": true,
+        "allNodesRooted": true,
+        "exactRestore": true,
+        "failedRestoreAtomic": true
+      },
+      {
+        "preset": "cylinder",
+        "turnCount": 8,
+        "physicalPaths": 7,
+        "uniquePhysicalPaths": true,
+        "noSelfCrossing": true,
+        "enemyBlocking": true,
+        "allNodesRooted": true,
+        "exactRestore": true,
+        "failedRestoreAtomic": true
+      },
+      {
+        "preset": "mobius",
+        "turnCount": 8,
+        "physicalPaths": 11,
+        "uniquePhysicalPaths": true,
+        "noSelfCrossing": true,
+        "enemyBlocking": true,
+        "allNodesRooted": true,
+        "exactRestore": true,
+        "failedRestoreAtomic": true
+      },
+      {
+        "preset": "klein-bottle",
+        "turnCount": 8,
+        "physicalPaths": 13,
+        "uniquePhysicalPaths": true,
+        "noSelfCrossing": true,
+        "enemyBlocking": true,
+        "allNodesRooted": true,
+        "exactRestore": true,
+        "failedRestoreAtomic": true
+      },
+      {
+        "preset": "cone",
+        "turnCount": 8,
+        "physicalPaths": 7,
+        "uniquePhysicalPaths": true,
+        "noSelfCrossing": true,
+        "enemyBlocking": true,
+        "allNodesRooted": true,
+        "exactRestore": true,
+        "failedRestoreAtomic": true
+      },
+      {
+        "preset": "sphere",
+        "turnCount": 8,
+        "physicalPaths": 9,
+        "uniquePhysicalPaths": true,
+        "noSelfCrossing": true,
+        "enemyBlocking": true,
+        "allNodesRooted": true,
+        "exactRestore": true,
+        "failedRestoreAtomic": true
+      },
+      {
+        "preset": "tetrahedron",
+        "turnCount": 8,
+        "physicalPaths": 9,
+        "uniquePhysicalPaths": true,
+        "noSelfCrossing": true,
+        "enemyBlocking": true,
+        "allNodesRooted": true,
+        "exactRestore": true,
+        "failedRestoreAtomic": true
+      }
+    ],
+    "command": "node working/tmp/topology-reading-20261113/review-v6-state-invariants.mjs"
+  },
+  "originalPlayerReplays": {
+    "command": "node working/tmp/topology-reading-20261113/verify-original-replay-workers.mjs",
+    "scope": "Current production Web replay validation Worker and native-compatible Mini production Worker entry, in real Node worker_threads. No UI or repeated performance scenarios.",
+    "startedAt": "2026-11-13T14:03:52.544Z",
+    "finishedAt": "2026-11-13T14:06:05.071Z",
+    "sourceHashesBefore": {
+      "web/web前端/BoardDefinition.js": "b1d6cb616cee5d080d9035f3dee255ce89cd3ec7fff15511ddeb6f90721459d0",
+      "web/web前端/BoardPaths.js": "6234f303fd1eb7263ea2694c638aa83f95fd428ae6178d9a78c934ed72a8618f",
+      "web/web前端/TopologyGameEngine.js": "036001b31e7dcde4eb60389dbb3b82fead723b9121e2e2ee6a6c068ad6a85bdb",
+      "web/web前端/ReplayCodec.js": "dbb711488830cfe5dff9f98a02b7b834bc9862d5a82c12e05e90817aa1921486",
+      "web/web前端/ReplayValidationWorker.js": "4f6e46e92a1ef2fee9a9491544fad1a960eda1cfcafc4425685995f6191ed2f7",
+      "wechat/minigame/src/topology/BoardDefinition.js": "3c437198acf605aa2a97693166d206d50d68972e601ed0eadd1e2a1de3a43114",
+      "wechat/minigame/src/topology/BoardPaths.js": "905ca13fdcbad7ee21183fbc3ecb19c2a28abb79b29c40220f01bf1979bd3f0d",
+      "wechat/minigame/src/topology/TopologyGameEngine.js": "efbccbe76c0ab3d6a79fea19ef140d05b4282dc4680f0ee6369d7f72573cac4b",
+      "wechat/minigame/src/workers/index.js": "ca22fa5105581db1b77e84d38fe6cc80bc25e2f5800eb68f88faa129e0d3b042",
+      "wechat/minigame/src/worker-runtime.js": "3f8e63d02d47499356feb1b78bbc95c210645fe89a7f62b551d46892542cab6b"
+    },
+    "sourceHashesAfter": {
+      "web/web前端/BoardDefinition.js": "b1d6cb616cee5d080d9035f3dee255ce89cd3ec7fff15511ddeb6f90721459d0",
+      "web/web前端/BoardPaths.js": "6234f303fd1eb7263ea2694c638aa83f95fd428ae6178d9a78c934ed72a8618f",
+      "web/web前端/TopologyGameEngine.js": "036001b31e7dcde4eb60389dbb3b82fead723b9121e2e2ee6a6c068ad6a85bdb",
+      "web/web前端/ReplayCodec.js": "dbb711488830cfe5dff9f98a02b7b834bc9862d5a82c12e05e90817aa1921486",
+      "web/web前端/ReplayValidationWorker.js": "4f6e46e92a1ef2fee9a9491544fad1a960eda1cfcafc4425685995f6191ed2f7",
+      "wechat/minigame/src/topology/BoardDefinition.js": "3c437198acf605aa2a97693166d206d50d68972e601ed0eadd1e2a1de3a43114",
+      "wechat/minigame/src/topology/BoardPaths.js": "905ca13fdcbad7ee21183fbc3ecb19c2a28abb79b29c40220f01bf1979bd3f0d",
+      "wechat/minigame/src/topology/TopologyGameEngine.js": "efbccbe76c0ab3d6a79fea19ef140d05b4282dc4680f0ee6369d7f72573cac4b",
+      "wechat/minigame/src/workers/index.js": "ca22fa5105581db1b77e84d38fe6cc80bc25e2f5800eb68f88faa129e0d3b042",
+      "wechat/minigame/src/worker-runtime.js": "3f8e63d02d47499356feb1b78bbc95c210645fe89a7f62b551d46892542cab6b"
+    },
+    "sourceBytesUnchanged": true,
+    "miniWorkerBundleSha256": "f741bf9e4c170fa74e4d080a1ef00c7adf2a2ffa6e828dcb0908da5a37ae26bc",
+    "rows": [
+      {
+        "platform": "Web",
+        "label": "A",
+        "events": 151,
+        "inputSha256": "b460deab970731ddfae34fa315ca11640e3c3969e47838e278eb1919bbad5119",
+        "movementStrategy": "simple-rays-v3",
+        "strictAllEventCommitments": true,
+        "finalStateHash": "sha256:a4f12948c8767eac0042996367cf69e26f3e24b24d810b31c0e279bc59c9c46b",
+        "cacheBytes": 2552688,
+        "elapsedMs": 57711.0156,
+        "status": "PASS_ORIGINAL_FULL_COMMITMENTS",
+        "progressMessages": 152
+      },
+      {
+        "platform": "Mini",
+        "label": "A",
+        "events": 151,
+        "inputSha256": "b460deab970731ddfae34fa315ca11640e3c3969e47838e278eb1919bbad5119",
+        "movementStrategy": "simple-rays-v3",
+        "strictAllEventCommitments": true,
+        "finalStateHash": "sha256:a4f12948c8767eac0042996367cf69e26f3e24b24d810b31c0e279bc59c9c46b",
+        "elapsedMs": 66933.7283,
+        "status": "PASS_ORIGINAL_FULL_COMMITMENTS",
+        "progressMessages": 152
+      },
+      {
+        "platform": "Web",
+        "label": "B",
+        "events": 41,
+        "inputSha256": "0c037b49ac5d32fc123d2e7c685d9416c7ba1c34ef3ba50a6902ff53e1727afc",
+        "movementStrategy": "simple-rays-v3",
+        "strictAllEventCommitments": true,
+        "finalStateHash": "sha256:a564f845890bf77a35df56dd28aad628c8352253f0f73b2446d1dc69aad3f59e",
+        "cacheBytes": 314270,
+        "elapsedMs": 3541.5852000000014,
+        "status": "PASS_ORIGINAL_FULL_COMMITMENTS",
+        "progressMessages": 42
+      },
+      {
+        "platform": "Mini",
+        "label": "B",
+        "events": 41,
+        "inputSha256": "0c037b49ac5d32fc123d2e7c685d9416c7ba1c34ef3ba50a6902ff53e1727afc",
+        "movementStrategy": "simple-rays-v3",
+        "strictAllEventCommitments": true,
+        "finalStateHash": "sha256:a564f845890bf77a35df56dd28aad628c8352253f0f73b2446d1dc69aad3f59e",
+        "elapsedMs": 3929.4459999999817,
+        "status": "PASS_ORIGINAL_FULL_COMMITMENTS",
+        "progressMessages": 42
+      }
+    ]
+  },
+  "reviewBoundaries": [
+    "Bounded deterministic cases cover 15 legacy comparisons and seven v6 surface fixtures.",
+    "Strict validation preserves the two original v3 replay commitments and histories.",
+    "WeChat host, physical devices, authenticated live cross-client play and unrestricted map/action exploration remain outside this review."
+  ]
+}

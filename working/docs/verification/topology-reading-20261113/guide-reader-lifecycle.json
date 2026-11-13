@@ -1,0 +1,135 @@
+{
+  "status": "PASS_READER_LIFECYCLE_REAL_BROWSER",
+  "checkedAt": "2026-11-13T14:41:01.251Z",
+  "before": {
+    "status": "FAIL_READER_LIFECYCLE_REAL_BROWSER",
+    "error": "Switching from the last mathematics chapter to credits must start at the top"
+  },
+  "after": {
+    "startedAt": "2026-11-13T14:39:45.584Z",
+    "environment": "Isolated headless Chromium and the Web production entry",
+    "scope": "Reader route, subedition, language, topology direct link and same-article contents lifecycle",
+    "cases": [
+      {
+        "language": "zh",
+        "width": 320,
+        "creditsStartAtFounder": true,
+        "routeReset": true,
+        "editionReset": true,
+        "languageReset": true,
+        "cancelledContentsRestoresOffset": true,
+        "topologyAnchorVisible": true,
+        "desktopSidebar": false,
+        "gameStatePreserved": true,
+        "errors": []
+      },
+      {
+        "language": "zh",
+        "width": 1440,
+        "creditsStartAtFounder": true,
+        "routeReset": true,
+        "editionReset": true,
+        "languageReset": true,
+        "cancelledContentsRestoresOffset": "Desktop uses persistent sidebar",
+        "topologyAnchorVisible": true,
+        "desktopSidebar": true,
+        "gameStatePreserved": true,
+        "errors": []
+      },
+      {
+        "language": "en",
+        "width": 320,
+        "creditsStartAtFounder": true,
+        "routeReset": true,
+        "editionReset": true,
+        "languageReset": true,
+        "cancelledContentsRestoresOffset": true,
+        "topologyAnchorVisible": true,
+        "desktopSidebar": false,
+        "gameStatePreserved": true,
+        "errors": []
+      },
+      {
+        "language": "en",
+        "width": 1440,
+        "creditsStartAtFounder": true,
+        "routeReset": true,
+        "editionReset": true,
+        "languageReset": true,
+        "cancelledContentsRestoresOffset": "Desktop uses persistent sidebar",
+        "topologyAnchorVisible": true,
+        "desktopSidebar": true,
+        "gameStatePreserved": true,
+        "errors": []
+      }
+    ],
+    "limitations": [
+      "External CDN requests blocked; local Vue supplied and MathJax disabled",
+      "Real WeChat and device acceptance recorded separately"
+    ],
+    "topologyDiagnostic": {
+      "scrollTop": 17677,
+      "anchorPresent": true,
+      "activeEdition": "数学视角\n图论、博弈论与强化学习视角",
+      "language": "zh-CN",
+      "activeEntry": "rules",
+      "headings": [
+        {
+          "id": "第一章-数学",
+          "title": "第一章 数学"
+        },
+        {
+          "id": "第二章-算法",
+          "title": "第二章 算法"
+        },
+        {
+          "id": "第三章-ai",
+          "title": "第三章 AI"
+        },
+        {
+          "id": "rulesMath-topology",
+          "title": "第四章 拓扑棋盘：三角剖分与代数拓扑"
+        }
+      ]
+    },
+    "status": "PASS_READER_LIFECYCLE_REAL_BROWSER",
+    "finishedAt": "2026-11-13T14:39:54.054Z"
+  },
+  "source": [
+    {
+      "path": "web/web前端/OnlineApp.js",
+      "bytes": 401477,
+      "sha256": "0ff18bf6f00ad63428d81765d8662a42c984f793a4d52a8f8194f22091d81d9b"
+    },
+    {
+      "path": "web/web前端/styles.css",
+      "bytes": 95425,
+      "sha256": "9f558f843adf3d3197c4ab4fb6193c2b7559a19f264627a51916fb1c457acf4b"
+    },
+    {
+      "path": "web/tools/verify-guide-reader-lifecycle.mjs",
+      "bytes": 9482,
+      "sha256": "0ca7d9db9e469c6f51537828e8f3523183ff7e889ad8601cdbdfbe38ec262535"
+    }
+  ],
+  "checks": [
+    "verify-guide-content PASS",
+    "verify-guide-reading PASS",
+    "sync-implementation-guides --check PASS"
+  ],
+  "designReferences": [
+    {
+      "url": "https://www.gamepressure.com/sidmeierscivilization6/interface/ze92ba",
+      "applied": "Grouped entry and detailed reference navigation"
+    },
+    {
+      "url": "https://www.rockpapershotgun.com/into-the-breach-interface-design",
+      "applied": "Short contextual explanation and concrete examples"
+    },
+    {
+      "url": "https://www.playbalatro.com/press-kit/",
+      "applied": "Compact tabs and consistent text hierarchy"
+    }
+  ],
+  "designDecision": "Persistent desktop chapter sidebar and compact mobile contents adapted to existing warm-paper/dark-green style"
+}

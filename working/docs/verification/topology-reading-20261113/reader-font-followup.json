@@ -1,0 +1,102 @@
+{
+  "status": "PASS_READER_FONT_WEIGHT_FAMILY_AND_WIDTH_FOLLOWUP",
+  "checkedAt": "2026-11-13T14:55:32.577Z",
+  "node": "v22.22.3",
+  "fontContract": "weight + size + sans-serif, Emoji, matching the production App text renderer",
+  "before": {
+    "path": "working/tmp/topology-reading-20261113/reader-font-before.tap",
+    "sha256": "8dd1a37b653fbc82be390f433759d3a11b7acf61d5043e560153f16a79924247",
+    "tests": 3,
+    "pass": 0,
+    "fail": 3,
+    "skipped": 0,
+    "elapsedMs": 31907.7048
+  },
+  "after": {
+    "path": "working/tmp/topology-reading-20261113/reader-font-after.tap",
+    "sha256": "c6066c2c85b98721460a2943ddf615bde77099cdd9419a61d5f8677f186616ec",
+    "tests": 3,
+    "pass": 3,
+    "fail": 0,
+    "skipped": 0,
+    "elapsedMs": 33399.7957
+  },
+  "regression": {
+    "path": "working/tmp/topology-reading-20261113/reader-font-regressions.tap",
+    "sha256": "7e3eda197db0410ce3256b8a41f8a145867bc38d0d5c29f232acb885198223d9",
+    "tests": 26,
+    "pass": 26,
+    "fail": 0,
+    "skipped": 0,
+    "elapsedMs": 13335.5464
+  },
+  "source": [
+    {
+      "path": "wechat/minigame/src/help-ui.js",
+      "bytes": 13419,
+      "sha256": "751d2ca5673da372c41cb015fe082ee690031ed2b900004b756c3b21573003bc"
+    },
+    {
+      "path": "wechat/minigame/src/reader-flow.js",
+      "bytes": 6953,
+      "sha256": "825f4b1913314572154eb958dfcda27013ef6554943da01474f50f7c3ea22e61"
+    },
+    {
+      "path": "wechat/minigame/tests/reader-font-metrics.test.mjs",
+      "bytes": 4241,
+      "sha256": "baf13f6973706f8b0bda7ef305b9062a4572989949d9847a78b2d9b749961861"
+    }
+  ],
+  "webFrozen": [
+    {
+      "path": "web/web前端/OnlineApp.js",
+      "sha256": "0ff18bf6f00ad63428d81765d8662a42c984f793a4d52a8f8194f22091d81d9b",
+      "unchanged": true
+    },
+    {
+      "path": "web/web前端/styles.css",
+      "sha256": "9f558f843adf3d3197c4ab4fb6193c2b7559a19f264627a51916fb1c457acf4b",
+      "unchanged": true
+    }
+  ],
+  "actualCanvas": {
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "widths": [
+      320,
+      390,
+      430
+    ],
+    "documents": 9,
+    "layoutCases": 54,
+    "checks": [
+      "body/title actual font width fits clip",
+      "contents actual font width fits clip",
+      "every non-whitespace character retained",
+      "diagram count retained"
+    ]
+  },
+  "build": {
+    "status": "BUILT_NOT_WECHAT_VERIFIED",
+    "bytes": 20710397,
+    "files": 33,
+    "entryFiles": [
+      {
+        "path": "game.js",
+        "bytes": 998578,
+        "sha256": "8141dadfc4a6d19086e6840d9484057443f8a525dbed562a375553ecded234c3"
+      },
+      {
+        "path": "workers/index.js",
+        "bytes": 653562,
+        "sha256": "3591823d403b7db6fcf4d2ef6d0bcdefa0beac72621dee0cb585e9d98289e37a"
+      }
+    ]
+  },
+  "limits": [
+    "Real Canvas check uses the local @napi-rs/canvas runtime",
+    "WeChat host and physical device acceptance remain pending"
+  ]
+}

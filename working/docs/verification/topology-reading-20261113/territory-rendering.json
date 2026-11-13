@@ -1,0 +1,132 @@
+{
+  "status": "PASS_TERRITORY_OWNER_UNIFORMITY",
+  "verifiedAt": "2026-11-13T13:57:08.470Z",
+  "scope": "Production native Canvas draw and Web/native geometry tests. WeChat host and physical devices remain unverified.",
+  "baselineCommit": "65acdf01",
+  "source": {
+    "path": "wechat/minigame/src/topology-board.js",
+    "beforeSha256": "e6d6e03bdcd9eed1b6dfeac1bf950514041d6a683b22adcea11269a7558adc8a",
+    "afterSha256": "fba2985b503fea822246f259de98771abf7a5ba4169bc6d16308975f6e7eaade"
+  },
+  "fixture": {
+    "preset": "torus",
+    "width": 8,
+    "height": 8,
+    "movementStrategy": "simple-rays-v5",
+    "roots": {
+      "BLACK": "v:1,1",
+      "WHITE": "v:2,2"
+    },
+    "actions": [
+      {
+        "type": "move",
+        "vertexId": "v:5,1"
+      },
+      {
+        "type": "skip"
+      },
+      {
+        "type": "move",
+        "vertexId": "v:1,5"
+      }
+    ],
+    "formalArea": 61,
+    "displayPieces": 221
+  },
+  "snapshotUnchanged": true,
+  "pixelComparison": [
+    {
+      "phase": "before",
+      "sampledFaces": 112,
+      "coverageCounts": [
+        1,
+        2
+      ],
+      "interiorColors": [
+        "215,228,246,255",
+        "183,206,239,255"
+      ],
+      "screenshot": {
+        "path": "screenshots/territory-mini-before.png",
+        "bytes": 140440,
+        "sha256": "938d41700f5642fa874c45872a47ac3e591ded8f88e84c59ce32cbc0b6c2d1b5"
+      }
+    },
+    {
+      "phase": "after",
+      "sampledFaces": 112,
+      "coverageCounts": [
+        1,
+        2
+      ],
+      "interiorColors": [
+        "215,228,246,255"
+      ],
+      "screenshot": {
+        "path": "screenshots/territory-mini-after.png",
+        "bytes": 134374,
+        "sha256": "8473d0a3106a536f50c4253522a8f3fdfb4e9c4ee300dc9ec1fa87750f903b8e"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "command": "node --test tests/topology-territory-uniformity.test.mjs",
+      "cwd": "wechat/minigame",
+      "before": {
+        "tests": 2,
+        "failed": 2
+      },
+      "after": {
+        "tests": 2,
+        "passed": 2,
+        "skipped": 0,
+        "exitCode": 0
+      }
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-territory-uniformity.mjs",
+      "exitCode": 0,
+      "actualCanvasPixels": true,
+      "coverage": [
+        "torus61",
+        "notch/hole",
+        "sphere seam triangle",
+        "tetrahedron seam triangle",
+        "Web owner fill batches",
+        "identical native/Web display geometry",
+        "identical native/Web 3D cells",
+        "snapshot immutability"
+      ]
+    },
+    {
+      "command": "node --test tests/topology-territory-uniformity.test.mjs tests/topology-software-surface-cache.test.mjs tests/topology-surface-software.test.mjs tests/topology-canvas-setup.test.mjs tests/topology-ui.test.mjs tests/topology-runtime.test.mjs tests/topology-worker-markers.test.mjs",
+      "cwd": "wechat/minigame",
+      "tests": 20,
+      "passed": 20,
+      "skipped": 0,
+      "exitCode": 0,
+      "elapsedMs": 9286.35
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-round3-territory.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-round4-territory.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-surface-visual-v1.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-controller-render-v1.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-atlas-visual-v1.mjs",
+      "exitCode": 0
+    }
+  ]
+}
