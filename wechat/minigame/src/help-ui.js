@@ -1,9 +1,10 @@
 import { GUIDE_EDITIONS, GUIDE_ASSETS } from './guide-assets.js';
 import { PLAYER_COLORS } from './display.js';
+import { readerFlowLayout as measureReaderFlow, drawFlowReader } from './reader-flow.js';
 
 // No ellipsis: the reader measures every line and carries overflow to a new page.
-export function readingLines(ctx, text, width, font = 16) {
-  ctx.font = `${font}px sans-serif`;
+export function readingLines(ctx, text, width, font = 16, weight = 'normal') {
+  ctx.font = `${weight} ${font}px sans-serif, Emoji`;
   const lines = [];
   for (const paragraph of String(text).split(/\r?\n/)) {
     let line = '';
@@ -34,7 +35,7 @@ export function paginateHelp(ctx, sections, width, height, font = 16, lineHeight
         entries = []; used = 0;
       };
       for (const entry of section.entries) {
-        const lines = readingLines(ctx, entry.title, width - 20, font);
+        const lines = readingLines(ctx, entry.title, width - 20, font, entry.level === 2 ? 'bold' : 'normal');
         const entryHeight = Math.max(44, lines.length * lineHeight + 12);
         if (used && used + entryHeight > height) flush();
         entries.push({ ...entry, lines, height: entryHeight });
@@ -62,11 +63,15 @@ export function paginateHelp(ctx, sections, width, height, font = 16, lineHeight
 export function readerLayout(ui, sections) {
   const footer = ui.metrics.height - ui.metrics.bottom - 160;
   // Reserve enough space for the full heading, including long translated chapter names.
-  const titleLines = Math.max(1, ...sections.map(section => readingLines(ui.ctx, section.title, ui.metrics.width - 48, 19).length));
+  const titleLines = Math.max(1, ...sections.map(section => readingLines(ui.ctx, section.title, ui.metrics.width - 48, 19, 'bold').length));
   const metadataY = ui.top + Math.max(57, (titleLines - 1) * 24 + 28);
   const y = metadataY + 31, font = ui.language === 'en' ? 16 : 17, lineHeight = font + 9;
   return { y, footer, font, lineHeight, metadataY,
     pages: paginateHelp(ui.ctx, sections, ui.metrics.width - 64, footer - y - 16, font, lineHeight) };
+}
+
+export function readerFlowLayout(ui, sections, kind) {
+  return measureReaderFlow(ui, sections, kind, readingLines);
 }
 
 // One decoded image per original illustration; callbacks cannot redraw a disposed app.
@@ -122,13 +127,15 @@ export function drawGuideCabin(ui, state, actions, area) {
 }
 
 export function drawReader(ui, state, actions) {
+  if (state.continuous) return drawFlowReader(ui, state, actions, state.layout,
+    guideLabel(state.kind, ui.language, ui.label(`help-${state.kind}`)), readingLines);
   const { metrics: { width: w }, top, text, rect, button, label } = ui;
   const { pages, footer: textFooter, y, font, lineHeight, metadataY } = state.layout || readerLayout(ui, state.sections), page = Math.max(0, Math.min(pages.length - 1, state.page));
   const current = pages[page];
   if (!current) return;
   // The caption page already has a practice link. Give its diagram that row's space.
   const footer = current.image ? textFooter + 51 : textFooter;
-  readingLines(ui.ctx, current.title, w - 48, 19).forEach((line, i) =>
+  readingLines(ui.ctx, current.title, w - 48, 19, 'bold').forEach((line, i) =>
     text(line, 24, top + i * 24, 19, '#244d3d', 'left', 'bold'));
   text(`${page + 1} / ${pages.length}`, w - 24, metadataY, 13, '#738476', 'right');
   text(guideLabel(state.kind, ui.language, label(`help-${state.kind}`)), 24, metadataY, 13, '#738476');

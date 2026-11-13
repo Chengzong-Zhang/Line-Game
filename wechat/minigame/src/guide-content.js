@@ -94,6 +94,18 @@ function essentialSections(lang) {
 
 function warSections(lang) {
   const blocks = parseGuideMarkdown(lang === 'zh' ? warZh : getGuideMarkdown('rulesWar', 'en'));
+  if (blocks.some(block => block.type === 'callout')) {
+    const sections = [];
+    let current = { id: 'war-0', title: lang === 'zh' ? '指挥官，欢迎' : 'Welcome, Commander', paragraphs: [] };
+    for (const block of blocks) {
+      if (block.type === 'callout') {
+        if (current.paragraphs.length) sections.push(current);
+        current = { id: `war-${sections.length}`, title: block.text.replace(/[【】]/g, ''), paragraphs: [] };
+      } else if (block.type !== 'image' && block.text) current.paragraphs.push(blockText(block));
+    }
+    if (current.paragraphs.length) sections.push(current);
+    return [...sections, ...['start', 'playable', 'triangle', 'cut1', 'cut2'].map(id => imageSection(id, lang))];
+  }
   const paragraphs = blocks.filter(block => block.type !== 'image' && block.text).map(blockText);
   // The Web story used geometric "area", a tightened outline and no-move ending.
   // Replace those passages with the current territory-v3 contract.
@@ -141,7 +153,7 @@ export function guideDocument(kind, language) {
       image: { ...GUIDE_ASSETS.find(asset => asset.id === 'three-balance') } });
     return sections;
   }
-  if (kind === 'rules-essential') return [...multiplayerGuideSections(lang), ...essentialSections(lang)];
+  if (kind === 'rules-essential') return [...essentialSections(lang), ...multiplayerGuideSections(lang)];
   if (kind === 'rules-war') return [...multiplayerGuideSections(lang), ...warSections(lang)];
 
   return null;

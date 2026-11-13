@@ -22,8 +22,8 @@ const RULES = {
       '双人三角棋盘采用非对称起步保护：先手的初始点不设禁区，后手初始点旁的有效相邻位置仍受保护，先手不能在那里落子。双人菱形默认使用两枚 60 度锐角顶点；三人及以上菱形没有默认起点，只能随机或自定义。菱形、六边形或三人及以上棋盘保护每一方实际初始点旁的所有有效相邻位置。随机和自定义起点按实际邻点判断；直接切线也不例外。',
     ]],
     ['triangle', '三点限制', [
-      '不能主动摆出三个节点两两紧挨的最小三角形。',
-      '例外是这一步直接落在敌方连线上进行切断；此时可豁免三点限制，其他合法性规则仍需满足。',
+      '不能主动形成由三个己方节点构成的相邻链或簇。直线三连、折线三连和最小三角形都可能触发这项限制。',
+      '只有本次落子实际切断敌方连线时，才豁免三点限制。起点保护、连接要求和同形禁手仍需满足。',
     ], 3],
     ['repetition', '同形禁手', [
       '不能用落子把全局节点与连线恢复到本局历史中已出现过的状态，避免双方反复切断、无限循环。',
@@ -52,8 +52,8 @@ const RULES = {
       "Two-player triangular games use asymmetric opening protection: the first player's starting node has no protected zone, while every valid neighbor of the second player's start remains protected from the first player. A two-player diamond defaults to the two 60-degree acute vertices. Diamonds with three or more players have no default starts and require random or custom ones. Diamond, hexagonal and games with three or more players protect every side's actual starting-node neighbors. Random and custom starts use their actual neighbors, and a direct cut does not bypass protection.",
     ]],
     ['triangle', 'Three-point limit', [
-      'You cannot voluntarily form the smallest triangle of three mutually adjacent nodes.',
-      'A move placed directly on an enemy link to cut it is exempt from this formation limit. All other legality rules still apply.',
+      'You cannot actively form an adjacent chain or cluster of three friendly nodes. Straight chains, bent chains and the smallest triangle can all trigger this limit.',
+      'Only a placement that actually cuts an enemy link bypasses this formation limit. Opening protection, connectivity and Superko still apply.',
     ], 3],
     ['repetition', 'No repeating positions', [
       'A placement cannot recreate a global node-and-link state already reached in this game. This prevents endless cut-and-recut loops.',

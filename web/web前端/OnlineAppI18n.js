@@ -385,7 +385,7 @@ const ZH_TEXTS = Object.freeze({
   guideRuleSimpleSubtitle: "最短时间上手规则",
   guideRuleWarTitle: "比喻版",
   guideRuleWarSubtitle: "用战争故事来理解",
-  guideRuleMathTitle: "抽象废话版",
+  guideRuleMathTitle: "数学视角",
   guideRuleMathSubtitle: "图论、博弈论与强化学习视角",
   guideTopologyTitle: "拓扑棋盘",
   guideTopologySubtitle: "接缝、真实边界与曲面对局",

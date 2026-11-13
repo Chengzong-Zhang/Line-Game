@@ -79,7 +79,8 @@ function dialog(title, { items, input = false, cancel = true } = {}) {
   });
 }
 const platform = {
-  canvas, metrics: () => ({ width, height, dpr: Math.min(devicePixelRatio, 2), top: 28, bottom: 24 }),
+  canvas, metrics: () => ({ width, height, dpr: Math.min(devicePixelRatio, 2),
+    top: 68, bottom: 24, capsuleTop: 28, capsuleHeight: 32, capsuleLeft: width - 102 }),
   storage: { get: (key) => localStorage.getItem(key), set: (key, value) => localStorage.setItem(key, value) },
   readClipboard: async () => {
     try { return await navigator.clipboard.readText(); } catch (_) { throw new Error('CLIPBOARD_UNAVAILABLE'); }

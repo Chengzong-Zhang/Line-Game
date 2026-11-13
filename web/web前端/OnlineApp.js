@@ -2914,8 +2914,11 @@ const GuideReaderModal = {
     },
     initialKey: { type: String, default: "" },
   },
-  setup(props) {
+  setup(props, { emit }) {
     const activeSubKey = ref("");
+    const readerElement = ref(null), contentsElement = ref(null), readerLayoutElement = ref(null);
+    const currentChapterId = ref("");
+    let returnFocus = null, contentsReturnScroll = null, readingRevision = 0, routedSubKey = null;
     const activeReadableEntry = computed(() => {
       const subEntries = props.entry?.subEntries ?? [];
       if (!subEntries.length) {
@@ -2925,7 +2928,76 @@ const GuideReaderModal = {
     });
     const displayBlocks = computed(() => buildGuideDisplayBlocks(activeReadableEntry.value?.blocks ?? []));
     const chapterLinks = computed(() => getGuideChapterLinks(displayBlocks.value));
-    const goToChapter = (id) => document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "auto" });
+    const isCredits = computed(() => props.entry?.key === "thanks");
+    const updateCurrentChapter = () => {
+      const layout = readerLayoutElement.value;
+      if (!layout) return;
+      const threshold = layout.getBoundingClientRect().top + 96;
+      let current = chapterLinks.value[0]?.id ?? "";
+      for (const chapter of chapterLinks.value) {
+        const heading = document.getElementById(chapter.id);
+        if (heading && heading.getBoundingClientRect().top <= threshold) current = chapter.id;
+      }
+      if (layout.scrollTop + layout.clientHeight >= layout.scrollHeight - 2) current = chapterLinks.value.at(-1)?.id ?? current;
+      currentChapterId.value = current;
+    };
+    const resetReadingPosition = (anchor = null) => {
+      const revision = ++readingRevision;
+      contentsReturnScroll = null;
+      nextTick(() => {
+        if (!props.entry || revision !== readingRevision) return;
+        if (readerLayoutElement.value) readerLayoutElement.value.scrollTop = 0;
+        if (contentsElement.value) contentsElement.value.open = false;
+        if (anchor) document.getElementById(anchor)?.scrollIntoView({ block: "start", behavior: "auto" });
+        updateCurrentChapter();
+      });
+    };
+    const goToChapter = (id) => {
+      const revision = ++readingRevision;
+      contentsReturnScroll = null;
+      if (globalThis.innerWidth <= 720 && contentsElement.value) contentsElement.value.open = false;
+      nextTick(() => {
+        if (revision !== readingRevision) return;
+        const target = document.getElementById(id);
+        target?.focus?.({ preventScroll: true });
+        target?.scrollIntoView({ block: "start", behavior: "auto" });
+        updateCurrentChapter();
+      });
+    };
+    const openContents = () => {
+      const contents = contentsElement.value;
+      if (!contents) return;
+      const layout = readerElement.value?.querySelector(".guide-reader-layout");
+      const revision = ++readingRevision;
+      if (contents.open) {
+        const previousScroll = contentsReturnScroll;
+        contents.open = false;
+        contentsReturnScroll = null;
+        nextTick(() => {
+          if (revision === readingRevision && layout && previousScroll != null) layout.scrollTop = previousScroll;
+        });
+      } else {
+        contentsReturnScroll = layout?.scrollTop ?? 0;
+        contents.open = true;
+        contents.scrollIntoView({ block: "start", behavior: "auto" });
+        contents.querySelector("summary")?.focus();
+      }
+    };
+    const handleReaderKey = (event) => {
+      if (event.key === "Escape") { event.preventDefault(); emit("close"); return; }
+      if (event.key !== "Tab") return;
+      const elements = [...(readerElement.value?.querySelectorAll("button:not(:disabled), a[href], summary, [tabindex='0']") ?? [])]
+        .filter(element => element.getClientRects().length);
+      const first = elements[0], last = elements[elements.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    };
+    watch(() => props.entry?.key, (value, previous) => {
+      if (value && !previous) {
+        returnFocus = document.activeElement;
+        nextTick(() => readerElement.value?.querySelector(".guide-close-button")?.focus());
+      } else if (!value) returnFocus?.focus?.();
+    });
 
     const typesetGuideMath = () => {
       nextTick?.(() => {
@@ -2939,20 +3011,25 @@ const GuideReaderModal = {
       });
     };
 
-    watch(() => [props.entry?.key, props.initialKey], () => {
-      const requested = props.initialKey === "rules-math-topology" ? "rules-math" : props.initialKey;
-      activeSubKey.value = props.entry?.subEntries?.some(item => item.key === requested) ? requested : (props.entry?.subEntries?.[0]?.key ?? "");
-      typesetGuideMath();
-      if (props.initialKey === "rules-math-topology") nextTick?.(() => document.getElementById("rulesMath-topology")?.scrollIntoView?.({ block: "start" }));
-    }, { immediate: true });
+    watch(() => [props.entry?.key, props.initialKey, props.language], (destination, previous) => {
+      const routeChanged = !previous || destination[0] !== previous[0] || destination[1] !== previous[1];
+      const requested = routeChanged
+        ? props.initialKey === "rules-math-topology" ? "rules-math" : props.initialKey
+        : activeSubKey.value;
+      const nextSubKey = props.entry?.subEntries?.some(item => item.key === requested)
+        ? requested : (props.entry?.subEntries?.[0]?.key ?? "");
+      if (activeSubKey.value !== nextSubKey) { routedSubKey = nextSubKey; activeSubKey.value = nextSubKey; }
+      resetReadingPosition(routeChanged && props.initialKey === "rules-math-topology" ? "rulesMath-topology" : null);
+    }, { immediate: true, flush: "post" });
 
-    watch(activeSubKey, () => {
-      typesetGuideMath();
-    });
+    watch(activeSubKey, value => {
+      if (value === routedSubKey) { routedSubKey = null; return; }
+      resetReadingPosition();
+    }, { flush: "post" });
 
     watch(displayBlocks, () => {
       typesetGuideMath();
-    });
+    }, { flush: "post" });
 
     return {
       activeReadableEntry,
@@ -2960,6 +3037,14 @@ const GuideReaderModal = {
       displayBlocks,
       chapterLinks,
       goToChapter,
+      isCredits,
+      readerElement,
+      contentsElement,
+      readerLayoutElement,
+      currentChapterId,
+      updateCurrentChapter,
+      openContents,
+      handleReaderKey,
       formatGuideDisplayMath,
       highlightGuideCode,
       texts: computed(() => getAppTexts(props.language, props.uiStyle)),
@@ -2967,21 +3052,21 @@ const GuideReaderModal = {
   },
   template: `
     <transition name="fade">
-      <div v-if="entry" class="guide-overlay" role="dialog" aria-modal="true" @click.self="$emit('close')">
-        <div class="guide-reader">
+      <div v-if="entry" class="guide-overlay" role="dialog" aria-modal="true" aria-labelledby="guide-reader-title" @keydown="handleReaderKey" @click.self="$emit('close')">
+        <div ref="readerElement" class="guide-reader" :class="{ 'guide-reader-credits': isCredits }">
           <div class="guide-reader-top">
             <div>
-              <h2>{{ entry.title }}</h2>
-              <p v-if="activeReadableEntry?.subtitle || entry.subtitle" class="guide-reader-subtitle">
-                {{ activeReadableEntry?.subtitle || entry.subtitle }}
-              </p>
+              <h2 id="guide-reader-title">{{ entry.title }}</h2>
             </div>
-            <button type="button" class="action-button action-button-ghost guide-close-button" @click="$emit('close')">
-              {{ texts.guideCloseAction }}
-            </button>
+            <div class="guide-reader-actions">
+              <button v-if="chapterLinks.length > 1" type="button" class="guide-header-action" @click="openContents">{{ language === 'zh' ? '目录' : 'Contents' }}</button>
+              <button type="button" class="action-button action-button-ghost guide-close-button" :aria-label="texts.guideCloseAction" @click="$emit('close')">
+                {{ language === 'zh' ? '关闭' : 'Close' }}
+              </button>
+            </div>
           </div>
 
-          <div class="guide-reader-layout">
+          <div ref="readerLayoutElement" class="guide-reader-layout" :class="{ 'has-chapters': chapterLinks.length > 1 }" @scroll.passive="updateCurrentChapter">
             <div v-if="entry.subEntries?.length" class="guide-sub-tabs" role="tablist" :aria-label="entry.title">
               <button
                 v-for="subEntry in entry.subEntries"
@@ -2997,18 +3082,25 @@ const GuideReaderModal = {
                 <span>{{ subEntry.subtitle }}</span>
               </button>
             </div>
-            <details v-if="chapterLinks.length > 1" :key="activeReadableEntry?.key" class="guide-chapter-contents">
-              <summary>{{ language === 'zh' ? '文章目录' : 'Contents' }} · {{ chapterLinks.length }}</summary>
+            <details v-if="chapterLinks.length > 1" ref="contentsElement" :key="activeReadableEntry?.key" class="guide-chapter-contents">
+              <summary @click.prevent="openContents">{{ language === 'zh' ? '文章目录' : 'Contents' }} · {{ chapterLinks.length }}</summary>
               <nav class="guide-chapter-nav" :aria-label="language === 'zh' ? '文章目录' : 'Article contents'">
                 <button v-for="chapter in chapterLinks" :key="chapter.id" type="button" @click="goToChapter(chapter.id)"><GuideInlineText :tokens="chapter.tokens" /></button>
               </nav>
             </details>
-            <div class="guide-reader-body">
+            <nav v-if="chapterLinks.length > 1" class="guide-chapter-sidebar" :aria-label="language === 'zh' ? '文章目录' : 'Article contents'">
+              <p>{{ language === 'zh' ? '文章目录' : 'Contents' }}</p>
+              <button v-for="chapter in chapterLinks" :key="chapter.id" type="button"
+                :class="{ 'is-current': currentChapterId === chapter.id }"
+                :aria-current="currentChapterId === chapter.id ? 'location' : undefined"
+                @click="goToChapter(chapter.id)"><GuideInlineText :tokens="chapter.tokens" /></button>
+            </nav>
+            <div class="guide-reader-body" :class="{ 'guide-credits-body': isCredits }">
               <template v-for="(block, index) in displayBlocks" :key="(activeReadableEntry?.key || entry.key) + '-' + index">
-                <h3 v-if="block.type === 'heading1'" :id="block.id" class="guide-block-heading-xl"><GuideInlineText :tokens="block.tokens" /></h3>
-                <h4 v-else-if="block.type === 'heading2'" :id="block.id" class="guide-block-heading"><GuideInlineText :tokens="block.tokens" /></h4>
-                <h5 v-else-if="block.type === 'heading3'" :id="block.id" class="guide-block-subheading"><GuideInlineText :tokens="block.tokens" /></h5>
-                <h5 v-else-if="block.type === 'callout'" class="guide-block-callout"><GuideInlineText :tokens="block.tokens" /></h5>
+                <h3 v-if="block.type === 'heading1'" :id="block.id" tabindex="-1" class="guide-block-heading-xl"><GuideInlineText :tokens="block.tokens" /></h3>
+                <h4 v-else-if="block.type === 'heading2'" :id="block.id" tabindex="-1" class="guide-block-heading"><GuideInlineText :tokens="block.tokens" /></h4>
+                <h5 v-else-if="block.type === 'heading3'" :id="block.id" tabindex="-1" class="guide-block-subheading"><GuideInlineText :tokens="block.tokens" /></h5>
+                <h5 v-else-if="block.type === 'callout'" :id="block.id" tabindex="-1" class="guide-block-callout"><GuideInlineText :tokens="block.tokens" /></h5>
                 <blockquote v-else-if="block.type === 'quote'" class="guide-block-quote">
                   <p><GuideInlineText :tokens="block.tokens" /></p>
                 </blockquote>
@@ -8315,6 +8407,7 @@ const App = {
       handleSharedPasswordSubmit, cancelSharedPassword,
       guideDockBadge,
       activeGuideEntry,
+      activeGuideKey,
       ruleGuideEntry,
       topologyGuideEntry,
       whyGuideEntry,

@@ -177,7 +177,16 @@ test('help and result UI fit compact and large screens in both languages; save a
           assert.equal(app.getScene(), 'reader', `${language}/${width}/${kind}`);
           geometry(app, width, height, top); assert.ok(++pages < 100);
           const nextPage = app.getButtons().find(b => b.id === 'reader-next');
-          assert.ok(nextPage, `${language}/${width}/${kind}: rendered page navigation`);
+          if (kind === 'credits') {
+            assert.equal(nextPage, undefined, 'credits use continuous reading');
+            const x = width / 2, y = height / 2;
+            p.callbacks.start({ touches: [{ clientX: x, clientY: y }] });
+            p.callbacks.move({ touches: [{ clientX: x, clientY: y - 50000 }] });
+            p.callbacks.end({ touches: [], changedTouches: [{ clientX: x, clientY: y - 50000 }] });
+            await render(); geometry(app, width, height, top);
+            break;
+          }
+          assert.ok(nextPage, `${language}/${width}/${kind}: rendered section navigation`);
           if (nextPage.disabled) break;
           await tap('reader-next');
         }

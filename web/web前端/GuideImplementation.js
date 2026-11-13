@@ -1,6 +1,6 @@
 import { MATH_CHAPTERS } from './GuideMathChapters.js?v=20261029-unified-r1';
 import { TECHNICAL_CHAPTERS } from './GuideTechnicalChapters.js?v=20261029-unified-r1';
-import { blockText, blockMarkdown, guideHeadingId } from './GuideArticleFormat.js?v=20261029-unified-r1';
+import { blockText, blockMarkdown, guideHeadingId, guideReadingParagraphs } from './GuideArticleFormat.js?v=20261029-unified-r1';
 
 export function guideChapters(kind = 'rulesMath') {
   return kind === 'whyCode' ? TECHNICAL_CHAPTERS : MATH_CHAPTERS;
@@ -10,7 +10,7 @@ function intro(kind, lang) {
   const code = kind === 'whyCode';
   return {
     id: `${kind}-intro`, level: 1,
-    title: lang === 'zh' ? code ? 'Code：LIFELINE 算法技术报告' : '抽象废话版：LIFELINE 的形式模型与理论分析'
+    title: lang === 'zh' ? code ? 'Code：LIFELINE 算法技术报告' : '数学视角：LIFELINE 的形式模型与理论分析'
       : code ? 'Code: LIFELINE Algorithm Report' : 'LIFELINE: Formal Model and Theory',
     paragraphs: lang === 'zh' ? [
       code ? '摘要：本报告按数学、算法、AI、拓扑棋盘四大章组织。重点是数据结构、执行顺序、伪代码、源码摘录、复杂度与实现边界；让读者能从一条规则追踪到实际函数及返回值。'
@@ -30,13 +30,16 @@ function intro(kind, lang) {
 
 export function implementationSections(kind = 'rulesMath', language = 'zh') {
   const lang = language === 'en' ? 'en' : 'zh';
-  const sections = [intro(kind, lang)];
+  const introduction = intro(kind, lang);
+  introduction.paragraphs = introduction.paragraphs.flatMap(guideReadingParagraphs);
+  const sections = [introduction];
   for (const chapter of guideChapters(kind)) {
     sections.push({ id: `${kind}-${chapter.id}`, title: chapter.title[lang], level: 2,
-      paragraphs: [blockText(chapter.overview, lang)] });
+      paragraphs: guideReadingParagraphs(blockText(chapter.overview, lang)) });
     for (const section of chapter.sections) sections.push({
       id: `${kind}-${chapter.id}-${section.id}`, title: section.title[lang], level: 3,
-      paragraphs: section.blocks.map(block => blockText(block, lang)),
+      paragraphs: section.blocks.flatMap(block => block.kind === 'paragraph'
+        ? guideReadingParagraphs(blockText(block, lang)) : [blockText(block, lang)]),
     });
   }
   return sections;

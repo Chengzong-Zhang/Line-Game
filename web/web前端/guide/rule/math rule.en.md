@@ -330,7 +330,11 @@ Choose the shape after players, first player and size. Topology reveals presets,
 
 Draw boundary adds closed contours with even-odd interior and holes. Gluing selects two boundary unit edges and their directions. Solid lines are real boundaries; numbered dashed arrows pair seams. Adding contours after gluing revalidates pairs and preserves only those still valid; an internal edge is not silently cut. Full JSON tools are collapsed. A double torus uses front and back charts of one board.
 
-Noncrossing triangular-direction play, the three-point restriction and actual-cut exception, protection, disconnection and Superko still apply. A pole may have several actual sectors: an incoming line stops there and a new line may leave through any actual sector. Replay and import retain the complete definition, paths, roots, actor and history; failed validation cannot replace an active match.
+Triangular-direction connections, the three-point restriction and actual-cut exception, protection, disconnection and Superko still apply. A pole may have several actual sectors. An incoming line stops there and a new line may leave through any actual sector. Replay and import retain the complete definition, paths, roots, actor and history. Failed validation cannot replace an active match.
+
+New games use simple-rays-v6. A ray may pass through existing friendly link points, and friendly links created by the same placement may cross. Every connection allowed by those rules is retained. A crossing remains a link point until a player actually places a node there. Enemy elements block rays, the first friendly node ends a ray, and a point cannot link to itself. Replays recorded under v1–v5 keep their original crossing and path restrictions.
+
+For example, when two friendly links cross at an unplayed grid point, each still traces its own complete route to a root. Distinct physical routes between the same pair of endpoints can coexist. A legal enemy placement on a shared link point cuts every route through it, followed by removal of structures with no surviving path to any permanent root.
 
 ### 4.2 Triangles, cells and quotient spaces
 

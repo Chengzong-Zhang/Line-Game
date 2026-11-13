@@ -157,6 +157,7 @@ export function createApp(platform, config = {}) {
   let inspection = null, keepBranchPlayers = false;
   let replaySeekDraft = null;
   let readerReturn = 'guide', readerKind = 'rules', readerPage = 0, helpGeneration = 0;
+  let readerContents = false, readerArticleScroll = 0;
   const readerCache = createReaderCache(helpDocument);
   let friendsGeneration = 0, visibilityGeneration = 0, appVisible = true;
   let roomRetryCode = null, roomFeedbackPending = false;
@@ -931,15 +932,26 @@ export function createApp(platform, config = {}) {
       }); return;
     }
     if (scene === 'reader') {
-      drawReader(ui, { ...readerCache.get(ui, readerKind, online.enabled), kind: readerKind, page: readerPage,
+      const reading = drawReader(ui, { ...readerCache.get(ui, readerKind, online.enabled, true), kind: readerKind, page: readerPage,
+        continuous: true, scroll: cabinScroll, contents: readerContents,
         canPractice: canPractice(), onlineEnabled: online.enabled, deleting: online.deleting,
         returnLabel: readerReturn === 'battle' ? 'backToBattle' : readerReturn === 'display' ? 'back' : 'backToGuide' }, {
         page: value => { readerPage = value; redraw(); },
+        scroll: value => { cabinScroll = value; redraw(); },
+        contents: value => {
+          if (value) { readerArticleScroll = cabinScroll; cabinScroll = 0; }
+          else cabinScroll = readerArticleScroll;
+          readerContents = value; redraw();
+        },
+        jump: value => { readerContents = false; cabinScroll = value; redraw(); },
         practice: async index => {
           if (!canPractice() || session.hidden) return;
           invalidateContribution(); scene = 'game'; selected = null; await session.tutorialLevel(index); redraw();
         }, back: () => { helpGeneration++; if (readerReturn === 'display') { scene = 'display'; redraw(); } else openCabin(readerReturn); }, deleteAccount,
-      }); return;
+      });
+      scrollArea = reading.viewport; scrollMax = reading.maxScroll;
+      if (cabinScroll !== reading.scroll) { cabinScroll = reading.scroll; redraw(); }
+      return;
     }
     if (scene === 'result') {
       const result = isOnline() && online.room?.rankedForfeit ? { forfeited: true, winner: null, reason: 'resignation',
@@ -2066,7 +2078,7 @@ export function createApp(platform, config = {}) {
     if (session.hidden) return;
     readerCache.clear();
     helpGeneration++; pauseForPanel(); cabin = null; cabinGeneration++; readerReturn = previous;
-    readerKind = kind; readerPage = 0; scene = 'reader'; redraw();
+    readerKind = kind; readerPage = 0; cabinScroll = 0; readerContents = false; readerArticleScroll = 0; scene = 'reader'; redraw();
   }
   async function deleteAccount() {
     if (!online.enabled || online.deleting || session.hidden || scene !== 'reader' || readerKind !== 'privacy') return;

@@ -1,5 +1,5 @@
 import { implementationMarkdown } from "./GuideImplementation.js?v=20261029-unified-r1";
-import { guideHeadingId, isGuideAnchorId } from "./GuideArticleFormat.js?v=20261029-unified-r1";
+import { guideHeadingId, isGuideAnchorId, guideReadingParagraphs } from "./GuideArticleFormat.js?v=20261029-unified-r1";
 
 const WHY_TALK_ZH = `# Talk：扩张、防守与破绽
 
@@ -144,44 +144,76 @@ The long formalization dated 2026-08-26 is preserved as a historical rule snapsh
 const GUIDE_MARKDOWN = Object.freeze({
   zh: Object.freeze({
     rulesEssential: `【胜利条件】
-玩家轮流在三角网格落子。己方节点和连线经过的格点直接计入领土；由己方点线隔开、不接触真实边界且不含敌方元素的每个空腔也计入，包括甜甜圈形状的内孔；含敌方元素的空腔不计。无需形成单一闭环；开链和单线仍按己方点数计分。同一格点只算一次。显示轮廓（displayArea）仅用于展示，不决定正式分数；最终格点数多者获胜。
+先记住一件事。连好自己的线，保护它回到起点的路，再去争取更多领土。
+
+玩家轮流在三角网格落子。己方节点和连线经过的格点直接计入领土，不要求闭合。同一格点只算一次。
+
+围出空腔时，每个空腔单独判断。由己方点线隔开、不接触真实边界且不含敌方元素的安全空腔也计分，包括甜甜圈形状的内孔。含敌方元素的空腔不计。开链、单线和多个分开的区域都按这套规则计算，无需形成单一闭环。
+
+例如，你有两个节点，一条线还经过三个格点，这五个格点都计分。后来又围出一块安全空腔，就把空腔中的格点加入；已经算过的格点继续只算一次。
+
+显示轮廓（displayArea）仅用于展示，不决定正式分数。结算比较领土格点数，分数最高的未认输玩家获胜；最高分相同则平局。
 ![可落子区域示意](./guide-images/可以走的区域png.png)
 
 【核心机制】
-沿三角网格直线可见、且符合阻挡与禁交叉规则的己方节点会自动连线，不要求两点相邻。盘面结构必须沿实际存在的逻辑边连回己方任一起点。玩家可合法落子于敌方连线上将其切断；失去所有起点连通路径的敌方节点与线立即清除。粘合边两侧显示的是同一棋位，直线跨缝后按接缝方向继续。
+落子后，沿三角网格直线可见、且符合阻挡与禁交叉规则的己方节点会自动连线。两点可以隔得很远。整片结构需要沿实际存在的逻辑边，连回己方任一起点。
+
+想进攻时，可以合法落在敌方连线上把它切断。切断后，失去所有起点连通路径的敌方节点与线立即清除。还有另一条路回到起点的部分会保留。
+
+例如，起点 A 只通过 A—B—C 连到前线。A—B 被切断，B、C 就会失联；给 C 补上一条绕回 A 的路，可以保护这段结构。
+
+在拓扑棋盘上，粘合边两侧显示的是同一棋位。直线跨缝后按接缝方向继续，可以沿这条路线寻找另一侧的节点。新局允许同色线经过或交叉，交叉处保留为线点，实际落子后才成为节点；单点不能连接自己。具体拓扑规则可直接跳到数学文章和代码说明的第四章。
 ![切断示意一](./guide-images/切断1.png)
 ![切断示意二](./guide-images/切断2.png)
 
 【限制规则】
-首先是起步保护：受保护起点的距离 1 实际邻点禁止敌方落子。新局中，双人普通三角棋盘的先手没有禁区；其他情况保留保护。旧棋谱按保存的规则版本解释。
+先看起步保护。受保护起点的距离 1 实际邻点禁止敌方落子。双人普通三角棋盘的新局中，先手没有禁区；其他情况保留保护。随机、自定义起点按各自的实际邻点判断。直接切线也要遵守起点保护。旧棋谱按保存的规则版本解释。
 ![起点限制示意](./guide-images/起点限制.png)
 
-其次是三点限制：禁止主动形成三个己方节点构成的相邻链或簇，不仅限于小三角形；只有本次落子实际切断敌方连线时才豁免。
+再看三点限制。不能主动形成三个己方节点构成的相邻链或簇，直线三连、折线三连和小三角形都可能触发。只有本次落子实际切断敌方连线时，才豁免这项限制；连接、起点保护和同形禁手继续检查。
 ![三点限制示意](./guide-images/三点限制.png)
 
-最后是同形禁手，禁止任何会使全局节点与连线状态恢复至历史重复局面的落子，以防止双方陷入无限互相切断的死循环`,
+最后检查同形禁手。一次落子完成后，全局节点与连线状态不能恢复到本局已经出现过的局面。这能避免双方无限互相切断。即使画面看起来相同，之前的行动历史也可能使合法落点不同。
+
+【跳过与结算】
+你可以主动跳过；没有合法落点时会自动跳过。所有仍在场的玩家连续各跳过一次后，按正式领土结算。中途有人落子，就重新计算连续跳过次数。
+
+认输后退出行动顺序，其余玩家继续。只剩一方时，该方立即获胜。`,
     rulesWar: `最高指挥官，欢迎来到这片由点与线交织的三角阵地。
 
-常言道，兵马未动，粮草先行。在这片残酷的战场上，如果你前方的部队失去了和总基地的联系，就会因为断水断粮而直接在棋盘上溃散消失。这是你在接下来的指挥中最需要牢记的铁律。
+【先守住回家的路】
+前线部队需要沿补给线连回己方任一大本营。唯一的回家路线被切断，失联的节点和线就会从棋盘上清除。安排下一步时，先看看哪一段连接最需要保护。
 
-仔细观察你眼前的这片三角战场，它形似二战时期的苏德战场，从狭窄的波德平原一路向广阔的东欧平原延伸。这种特殊的地形里隐藏着这场战争最本质的战略张力：越靠近你的大本营，战线越窄，虽然极易防守，但你能掌控的领土也十分可怜；而越向战场中央挺进，天地越广阔，圈占的领土越大，但拉长的防线也会暴露出致命的破绽。你越想激进进攻，破绽就越多；越想保守防御，就越容易被对方死死围住。是稳扎稳打，还是狂飙突进，全在你的一念之间。
+【扩张需要照看更长的防线】
+三角战场像从狭窄的波德平原展开到广阔东欧平原的苏德战场。靠近大本营，补给路短、容易守，能掌控的空间也小。向中央推进，领土机会更多，防线随之拉长。
 
-起点的禁区像大本营的卫队：敌方不能落在受保护起点距离 1 的实际邻点。双人普通三角棋盘的新局中，先手没有这层禁区，其他情况保留；旧战报仍按原规则重放。
+每占一个前线点，都值得顺手检查两件事。它怎样连回大本营？对手下一手能切在哪里？稳扎稳打和快速推进，都要为连接留下后手。
+
+【大本营的保护】
+受保护起点距离 1 的实际邻点属于禁区，敌方不能落子。双人普通三角棋盘的新局中，先手没有禁区，其他情况保留保护。随机与自定义起点按实际邻点判断，直接切线也要遵守保护。旧战报按保存版本重放。
 ![起点限制示意](./guide-images/起点限制.png)
 
-随着战役打响，各方轮流占据网格点。新兵只能沿三角网格直线建立合法、无遮挡且不交叉的补给线，前线必须沿实际补给线连回己方任一大本营。
+【派兵与自动连线】
+各方轮流占据网格点。新点沿三角网格直线，向可见的己方节点建立合法、无遮挡且不交叉的补给线。整片前线需要沿实际补给线连回己方任一大本营。
 ![可落子区域示意](./guide-images/可以走的区域png.png)
 
-你的终极目标是尽可能扩大安全领土。士兵所在格点和补给线经过的格点始终计分，不要求闭合。己方点线隔开且不接触真实边界的安全空腔也计分；多个空腔和甜甜圈内孔分别计算，含敌军的空腔不计。同一格点只算一次。填色保留凸包与收紧轮廓，再裁剪到实际棋盘范围，排除外部与孔洞；单根补给线不铺领土色。显示轮廓（displayArea）仅用于展示，不决定正式分数。
+【怎样计算安全领土】
+己方节点和补给线经过的格点始终计分，不要求闭合。同一格点只算一次。每个安全空腔单独判断，己方点线隔开、不接触真实边界且没有敌方元素的空腔也计分，包括甜甜圈形状的内孔。含敌军的空腔不计。
 
-在这场鏖战中，你不能主动把三个己方士兵排成紧挨着的链或簇；这项限制不只针对小三角形。
+你可以有多块分开的领土。先保证连接稳固，再观察能否增加一块安全区域。单根补给线按它经过的格点计分，显示时不铺成一片面。填色轮廓会裁剪到实际棋盘范围，保留孔洞和真实外部。
+
+显示轮廓（displayArea）仅用于展示，不决定正式分数。结算看领土格点数。
+
+【阵型与切断】
+三个己方士兵不能主动排成紧挨着的链或簇，这包括直线、折线和小三角形。
 ![三点限制示意](./guide-images/三点限制.png)
 
-但是战场瞬息万变，如果你这一步是直接踩在敌军的补给线上，狠狠切断了他们的粮草，那就相当于抢夺了敌方的物资。这说明该地段战况极其激烈，此时你就可以打破常规，不受不能拥挤的限制，大举集结兵力发起猛攻。
+如果这一步直接踩在敌方补给线上，并且实际切断它，就可豁免三点限制。其他合法性条件仍需满足。切线后，敌军若失去全部回家路径，就会溃散；如果还有另一条补给线，则可继续留在前线。
 ![切断示意一](./guide-images/切断1.png)
 ![切断示意二](./guide-images/切断2.png)
 
-当仍在场的玩家连续各跳过一回合时，按正式领土格点结算；若只剩一方仍在场，则该方获胜。去吧，指挥官，愿你的防线坚不可摧。`,
+【收兵与结算】
+想暂时按兵不动，可以主动跳过。所有仍在场的玩家连续各跳过一次后，按正式领土格点结算；有人落子就重新计数。认输后退出轮转。只剩一方仍在场时，该方立即获胜。去吧，指挥官，愿你的防线坚不可摧。`,
     rulesMath: implementationMarkdown("rulesMath", "zh"),
     topologyGuide: implementationMarkdown("rulesMath", "zh"),
     whyTalk: WHY_TALK_ZH,
@@ -191,57 +223,92 @@ const GUIDE_MARKDOWN = Object.freeze({
     thanks: `创始人：zcz
 愿景启发：Harmony（第一个帮我做出初始程序的人；没有 Harmony，这个游戏的程序化进程可能会无限期搁置）, zem（第一个认为这个游戏高度程序化、可以编程实现的人）, jhd（和我上课下棋做早期测试，帮我完善了三点限制）, dya（他先手一步封喉，促使我提出了起点处禁区的概念）, yhx（下午大课间经常和我下棋，帮我完善了领土不能穿越的规则）, wy（早期测试）, zz（早期测试）, lzh（早期测试）
 产品经理：Gemini(3.1Pro), zcz
-算法工程师：zcz, Claude code(Opus4.6/Opus4.7/Sonnet4.6), hmy, LeoYan
+游戏算法工程师：zcz, Claude code(Opus4.6/Opus4.7/Sonnet4.6), Harmony, LeoYan
+AI算法工程师: zcz, Codex(GPT5.5/GPT6.1-sol/GPT6-astra), Claude code(Sonnet4.6)
+AI实验工程师：zcz, Codex(GPT6.1-sol/GPT5.6-sol/GPT5.6-terra/GPT5.6-luna/GPT6-astra/GPT6-luna)
 理论分析：zcz， GPT5.5(deep reasearch), Gemini(3.1Pro)
-前端开发工程师：Codex(GPT5.4/GPT5.5), Claude code(Sonnet4.6), zcz
+前端开发工程师：Codex(GPT5.4/GPT5.5/GPT6.1-sol/GPT6-sol/GPT6-astra/GPT6-luna), Claude code(Sonnet4.6), zcz
 后端开发工程师：Codex(GPT5.4), Claude code(Sonnet4.6), zcz
 提示词工程师：zcz, Gemini(3.1Pro/3.1Thinking)
-UI设计师：zcz, Codex(GPT5.4)
-UE设计师：zcz, LeoYan, Codex(GPT5.4), Pigeon
-运维工程师：Codex(GPT5.4), zcz, Claude code(Sonnet4.6)
-测试工程师：zcz, LeoYan, Pigeon, Rainy
+UI设计师：zcz, Codex(GPT5.4/GPT6.1-sol/GPT6-sol/GPT6-astra/GPT6-luna)
+UE设计师：zcz, LeoYan, Codex(GPT5.4/GPT6.1-sol/GPT6-sol/GPT6-astra/GPT6-luna), Pigeon
+运维工程师：Codex(GPT5.4/GPT6.1-sol), zcz, Claude code(Sonnet4.6)
+测试工程师：zcz, LeoYan, Pigeon, Rainy, Codex(GPT6.1-sol/GPT6-sol/GPT6-luna)
+审计员：zcz, Codex(GPT5.6-luna/GPT6-sol/GPT6.1-sol)
 内测用户：Mandy, zfp, smy, zzd, slz, zxy, Orange, Puppy, yxy, hmy, RobinTian, zjy, wyc, fjh, lh, O, lhh, lhr, jhd`,
   }),
   en: Object.freeze({
     rulesEssential: `【Victory Condition】
-Players take turns placing nodes on a triangular grid. Your nodes and link points always count. Every enemy-free pocket separated by friendly points and not touching a true boundary also counts, including the inner hole of a donut-shaped structure; pockets containing an enemy are excluded. No single closed loop is required; an open chain or single line still scores its owned points. Each point counts once. The displayed outline (displayArea) is for presentation and does not determine the official score. The higher total wins.
+Start by keeping your links connected to a starting node. Once that route is secure, look for more territory.
+
+Players take turns placing nodes on a triangular grid. Your nodes and link points always count. No single closed loop is required. Each point counts once.
+
+Every enemy-free pocket separated by friendly points and not touching a true boundary counts. Multiple pockets are evaluated separately, including the inner hole of a donut-shaped structure. Pockets containing an enemy are excluded. Open chains and lone links still score their owned points.
+
+For example, two nodes with three intermediate link points score five points. If you later enclose a safe pocket, add its points, counting any point already included only once.
+
+The displayed outline (displayArea) is for presentation and does not determine the official score. The highest territory score among players who have not resigned wins at settlement. Equal highest scores draw.
 ![Playable area example](./guide-images/可以走的区域png.png)
 
-【Core Mechanic】
-Friendly nodes connect along legal straight triangular-grid paths subject to blocking and crossing rules; endpoints need not be adjacent. Structures must connect through actual logical links to at least one friendly root. A legal move on an enemy link cuts it; enemy nodes and links that lose every route to their roots are removed. Copies on glued boundaries represent the same position, and a path continues across a seam using its direction transform.
+【Core Mechanism】
+After a placement, friendly nodes visible along a grid line connect automatically when blocking and crossing rules allow it. The endpoints can be far apart. Every surviving structure needs a route through actual logical links to at least one friendly starting node.
+
+To attack, make a legal placement on an enemy link to cut it. Enemy nodes and links with no remaining route to any starting node are removed. Another intact route can keep them alive.
+
+Suppose starting node A reaches the front only through A—B—C. Cutting A—B disconnects B and C. An additional route from C back to A can protect that structure.
+
+On a topology board, the two copies of a glued edge represent the same position. A straight route continues in the direction carried by the seam. Follow it to find nodes across that seam. In new games, friendly links may pass through or cross one another. A crossing remains a link point until a node is placed there; a point cannot link to itself. Chapter four of the mathematical and Code articles explains the topology rules in full.
 ![Cut example one](./guide-images/切断1.png)
 ![Cut example two](./guide-images/切断2.png)
 
-【Restriction Rules】
-First, opening protection forbids enemy moves on the actual distance-one neighbors of a protected root. In new two-player games on the ordinary triangular board, the first player has no protected zone; other configurations retain protection. Old replays keep their saved rule version.
+【Restrictions】
+Check opening protection first. Opponents cannot place on valid distance-one neighbors of a protected starting node. In a new two-player ordinary triangular game, the first player has no protected zone. Other setups keep protection. Random and custom starts use their actual neighbors. Direct cuts must also respect protection. Old replays retain their saved rule version.
 ![Starting-point restriction](./guide-images/起点限制.png)
 
-Second, you may not voluntarily create an adjacent chain or cluster of three friendly nodes; the restriction is not limited to small triangles. It is waived only when this move actually cuts an enemy link.
+Then check the three-point limit. A placement cannot actively form an adjacent chain or cluster of three friendly nodes. Straight chains, bent chains and the smallest triangle can all trigger it. Only a placement that actually cuts an enemy link bypasses this limit. Connectivity, opening protection and Superko still apply.
 ![Three-point restriction](./guide-images/三点限制.png)
 
-Third, there is a superko-style repetition ban: any move that recreates a previously seen global node-and-link state is illegal, preventing endless cut-and-recut loops.`,
-    rulesWar: `Commander, welcome to this triangular theater woven from points and lines.
+Finally, check Superko. A placement cannot recreate a global node-and-link state already reached in this game. This prevents endless cut-and-recut cycles. Positions that look identical may have different legal moves because their histories differ.
 
-There is an old rule of war: supply must move before the army does. On this battlefield, if your forward troops lose contact with headquarters, they collapse from the board at once. That is the iron law you must remember above all else.
+【Passing and settlement】
+You may pass voluntarily. Having no legal move causes an automatic pass. All remaining players passing consecutively once each settles territory. Any placement resets that count.
 
-Look carefully at the shape of this battlefield. It resembles a front that opens from a narrow approach into a wide plain. That geometry creates the deepest tension in the game: the closer you stay to home base, the easier your line is to defend, but the less land you can truly control. The farther you push toward the center, the larger the territory you may claim, but the longer your line becomes, and the more weak points you expose. The more aggressively you expand, the more cracks you create. The more cautiously you turtle, the easier it is for your opponent to box you in. Whether you advance steadily or charge forward recklessly is always your call.
+A player who resigns leaves the turn order. The others continue. When only one player remains, that player wins immediately.`,
+    rulesWar: `Commander, welcome to a triangular battlefield woven from points and lines.
 
-The protected zone is your headquarters' guard: enemies cannot occupy the actual distance-one neighbors of a protected root. The first player has no such zone in a new two-player game on the ordinary triangular board; other configurations retain it. Old battle records keep their saved rules.
+【Keep a route home】
+Every front needs an intact supply route to at least one friendly headquarters. Cut its last route and the disconnected nodes and links disappear. Before advancing, check which link needs protection most.
+
+【Expansion stretches the front】
+The triangular field opens like the Eastern Front, from the narrow Polish plain toward the wider East European plain. Near headquarters, supply is short and easier to defend, with little room to control. Advancing toward the center creates more territorial opportunities and a longer front to watch.
+
+For each new forward position, ask how it reaches headquarters and where the opponent can cut next. Both steady development and rapid advances need a follow-up that protects their links.
+
+【Protecting headquarters】
+Opponents cannot enter valid distance-one neighbors of a protected starting node. In a new two-player ordinary triangular game, the first player has no protected zone. Other setups keep protection. Random and custom starts use their actual neighbors, and direct cuts must respect protection. Old battle reports retain their saved rule version.
 ![Starting-point restriction](./guide-images/起点限制.png)
 
-As the campaign unfolds, players take turns occupying grid points. Supply lines follow legal straight triangular-grid paths, subject to blocking and crossing rules. Every front must connect through actual supply lines to at least one friendly headquarters.
+【Deploy and connect】
+Players take turns occupying grid points. New positions automatically establish legal, unobstructed, non-crossing supply lines to visible friendly nodes along grid directions. Every front must reach at least one headquarters through actual supply links.
 ![Playable area example](./guide-images/可以走的区域png.png)
 
-Your ultimate objective is to expand secure territory. Your troops and supply lines always count their grid points. Enemy-free pockets separated by friendly structures and not touching a true boundary also count; multiple pockets and donut holes are evaluated separately, while a pocket containing an enemy is excluded. No loop is required to score owned points. Each point counts once. Shading keeps the hull and tightened outlines, then clips them to the board, excluding its exterior and removed holes; a single supply line receives no territory fill. The displayed outline (displayArea) is for presentation and does not determine the official score.
+【Counting secure territory】
+Your troops and supply lines always count their grid points. No closed loop is required. Each point counts once. Every enemy-free pocket cut off by friendly points and not touching a true boundary counts, including the inner hole of a donut-shaped structure. Multiple pockets are evaluated separately. Pockets containing an enemy are excluded.
 
-You cannot voluntarily crowd three friendly soldiers into an adjacent chain or cluster; this restriction is not limited to small triangles.
+You may hold several separate regions. Secure their supply routes, then look for another safe pocket. A lone line scores the points it crosses and receives no area ribbon. Display outlines are clipped to the actual board, preserving holes and the true exterior.
+
+The displayed outline (displayArea) is for presentation and does not determine the official score. Settlement uses territory points.
+
+【Formations and cuts】
+Do not actively crowd three friendly nodes into an adjacent chain or cluster. Straight chains, bent chains and the smallest triangle can all trigger this limit.
 ![Three-point restriction](./guide-images/三点限制.png)
 
-But the battlefield changes instantly. If your move lands directly on an enemy supply line and cuts it, that is treated as a decisive tactical strike. In such a fierce moment, normal crowding restrictions are waived and concentrated force becomes legal.
+A move that lands directly on an enemy supply line and actually cuts it may bypass the three-point limit. All other legality checks remain. An enemy front with no route home collapses; an alternative supply route can keep it alive.
 ![Cut example one](./guide-images/切断1.png)
 ![Cut example two](./guide-images/切断2.png)
 
-When all surviving players pass consecutively, the game is settled by official territory points. If only one player remains, that player wins. Go on, Commander. May your lines hold.`,
+【Stand down and settle】
+You may pass to hold position. Once all remaining players pass consecutively once each, territory points decide the result. Any placement resets the count. Resigned players leave the turn order; a sole remaining player wins immediately. Go on, Commander. May your lines hold.`,
     rulesMath: implementationMarkdown("rulesMath", "en"),
     topologyGuide: implementationMarkdown("rulesMath", "en"),
     whyTalk: WHY_TALK_EN,
@@ -251,15 +318,18 @@ When all surviving players pass consecutively, the game is settled by official t
     thanks: `Founder: zcz
 Vision Spark: Harmony (the first person who helped build an initial program; without Harmony, the game's software path might have stalled indefinitely), zem (the first person who believed the game was highly programmable and could be implemented), jhd (an early class-time playtest partner who helped refine the three-point restriction), dya (whose first-move throat-cut prompted the starting-zone restriction), yhx (a frequent afternoon-break playtest partner who helped refine the rule that territory cannot be crossed), wy (early testing), zz (early testing), lzh (early testing)
 Product Lead: Gemini(3.1Pro), zcz
-Algorithm Engineers: zcz, Claude code(Opus4.6/Opus4.7/Sonnet4.6), hmy, LeoYan
+Game Algorithm Engineers: zcz, Claude code(Opus4.6/Opus4.7/Sonnet4.6), hmy, LeoYan
+AI Algorithm Engineers: zcz, Codex(GPT5.5/GPT6.1-sol/GPT6-astra), Claude code(Sonnet4.6)
+AI Experiment Engineers: zcz, Codex(GPT6.1-sol/GPT5.6-sol/GPT5.6-terra/GPT5.6-luna/GPT6-astra/GPT6-luna)
 Theoretical Analysis: zcz, GPT5.5(deep reasearch), Gemini(3.1Pro)
-Frontend Engineers: Codex(GPT5.4/GPT5.5), Claude code(Sonnet4.6), zcz
+Frontend Engineers: Codex(GPT5.4/GPT5.5/GPT6.1-sol/GPT6-sol/GPT6-astra/GPT6-luna), Claude code(Sonnet4.6), zcz
 Backend Engineers: Codex(GPT5.4), Claude code(Sonnet4.6), zcz
 Prompt Engineers: zcz, Gemini(3.1Pro/3.1Thinking)
-UI Designers: zcz, Codex(GPT5.4)
-UX Designers: zcz, LeoYan, Codex(GPT5.4), Pigeon
-Operations Engineers: Codex(GPT5.4), zcz, Claude code(Sonnet4.6)
-Test Engineers: zcz, LeoYan, Pigeon, Rainy
+UI Designers: zcz, Codex(GPT5.4/GPT6.1-sol/GPT6-sol/GPT6-astra/GPT6-luna)
+UX Designers: zcz, LeoYan, Codex(GPT5.4/GPT6.1-sol/GPT6-sol/GPT6-astra/GPT6-luna), Pigeon
+Operations Engineers: Codex(GPT5.4/GPT6.1-sol), zcz, Claude code(Sonnet4.6)
+Test Engineers: zcz, LeoYan, Pigeon, Rainy, Codex(GPT6.1-sol/GPT6-sol/GPT6-luna)
+Auditors: zcz, Codex(GPT5.6-luna/GPT6-sol/GPT6.1-sol)
 Beta Testers: Mandy, zfp, smy, zzd, slz, zxy, Orange, Puppy, yxy, hmy, RobinTian, zjy, wyc, fjh, lh, O, lhh, lhr, jhd`,
   }),
 });
@@ -590,7 +660,7 @@ export function parseGuideMarkdown(raw) {
     if (!paragraphLines.length) {
       return;
     }
-    blocks.push(createTextBlock("paragraph", paragraphLines.join(" ")));
+    blocks.push(...guideReadingParagraphs(paragraphLines.join(" ")).map(text => createTextBlock("paragraph", text)));
     paragraphLines.length = 0;
   };
 
@@ -735,7 +805,7 @@ export function parseGuideMarkdown(raw) {
     }
     if (/^【.+】$/.test(trimmed)) {
       flushParagraph(paragraphLines);
-      blocks.push(createTextBlock("callout", trimmed));
+      blocks.push(createTextBlock("callout", trimmed, { id: guideHeadingId(trimmed.replace(/[【】]/g, '')) }));
       index += 1;
       continue;
     }
