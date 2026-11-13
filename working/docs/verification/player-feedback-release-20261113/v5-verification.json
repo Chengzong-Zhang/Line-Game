@@ -1,0 +1,247 @@
+{
+  "scope": "Versioned v5 own-line insertion regression from an anonymized synthetic torus opening. Original player documents remain ignored local inputs.",
+  "runs": [
+    {
+      "recordedAtUtc": "2026-11-13T10:15:49.086512+00:00",
+      "stage": "before-v5-support",
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-topology-own-line-insertion-v5.mjs",
+      "testSha256": "c84159e20e0bc607e095c7662f92babdf411bf0c0ef9148d9f2068ee78f617f4",
+      "exitCode": 1,
+      "reason": "INVALID_BOARD_DEFINITION: UNSUPPORTED_MOVEMENT_STRATEGY@topology.movementStrategy"
+    },
+    {
+      "recordedAtUtc": "2026-11-13T10:15:51.326097+00:00",
+      "stage": "v5-geometry-accepted-before-insertion-fix",
+      "command": "node --unhandled-rejections=strict web\\web前端\\tests\\verify-topology-own-line-insertion-v5.mjs",
+      "testSha256": "c84159e20e0bc607e095c7662f92babdf411bf0c0ef9148d9f2068ee78f617f4",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: v5 midpoint 2,2\n\nfalse !== true\n\n    at file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/tests/verify-topology-own-line-insertion-v5.mjs:52:10\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.22.3\n"
+    },
+    {
+      "recordedAtUtc": "2026-11-13T10:16:31.638885+00:00",
+      "stage": "v5-existing-physical-line-segment-fix",
+      "command": "node --unhandled-rejections=strict web\\web前端\\tests\\verify-topology-own-line-insertion-v5.mjs",
+      "testSha256": "c84159e20e0bc607e095c7662f92babdf411bf0c0ef9148d9f2068ee78f617f4",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: v5 midpoint 2,2\n\nfalse !== true\n\n    at file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/tests/verify-topology-own-line-insertion-v5.mjs:52:10\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.22.3\n"
+    },
+    {
+      "recordedAtUtc": "2026-11-13T10:17:50.552172+00:00",
+      "stage": "v5-normalized-physical-edge-segments",
+      "command": "node --unhandled-rejections=strict web\\web前端\\tests\\verify-topology-own-line-insertion-v5.mjs",
+      "testSha256": "c84159e20e0bc607e095c7662f92babdf411bf0c0ef9148d9f2068ee78f617f4",
+      "exitCode": 0,
+      "stdout": "PASS v5 own-line insertion, exact legality/highlighting/commit, v3/v4 compatibility and crossing guards\n",
+      "stderr": ""
+    }
+  ],
+  "latestRegression": {
+    "recordedAtUtc": "2026-11-13T10:26:38.842841+00:00",
+    "stage": "v5-web-and-native-regressions",
+    "sourceHashes": {
+      "web/web前端/BoardPaths.js": "18193d52b3fdea9a0e2d9f18b30e02b5e1d25e146f3659e81a74513888cb3975",
+      "web/web前端/BoardDefinition.js": "62335542182d0af2fbd192dd187d2341d9530564d9eae086e7b884b23e7c7639",
+      "web/web前端/BoardPresets.js": "35aa204313e5a89b1432c94ca81ee3e328872d54a975f93ee769e7b7397d9118",
+      "web/web前端/BoardEditor.js": "33c9dd7900288be37e63238a794590e4c15d43a5157909a1386ed7e7a1b6f1ad",
+      "web/web前端/TopologyGameEngine.js": "ab7e9440d06ae3c5c7c75cc29971c3316c480421f15025ea474ea362d4243c58",
+      "web/web前端/TopologyStartingPoints.js": "b97bb6eb7b05fd07492601558aa116a837fc8c53e618d4969a45ea2317dfdeab",
+      "web/web前端/RandomSurfaceBoard.js": "758844769b844513b7946a9037988db2b8b9fda65d7530e6f2c2a249039c9d24",
+      "wechat/minigame/src/topology/BoardPaths.js": "5cf841950f568fcc1c9f0298706552c811e25744fbcc547256e6a4ad55331b68",
+      "wechat/minigame/src/topology/BoardDefinition.js": "bd7a0c1dd7e3fe6d6e545a9363ab4a4fdb089c53e059bcd24b0de1a61aedf91e",
+      "wechat/minigame/src/topology/BoardPresets.js": "419157f397b5c14cd26d4a12e1b378202bb6da879049aa2f0f5baa2f5d0ecd4c",
+      "wechat/minigame/src/topology/BoardEditor.js": "b77151a89a7e45f35807f0a5d6828e5861a3137c9d3f13d28534cd78df736c9e",
+      "wechat/minigame/src/topology/TopologyGameEngine.js": "75a7d1c04e86a6c502f6eb2a05060262c4505540401b92e6a2c888380650806c",
+      "wechat/minigame/src/topology/TopologyStartingPoints.js": "b4a98a915342a624e0ef60f9e860bc72135e95b402f7c9d79d1120b1026db269",
+      "wechat/minigame/src/topology/RandomSurfaceBoard.js": "3c2f0733fa6e6651d18e5ea76877c9a6cccf65740e9cb25e62bd8a1d0328a12c"
+    },
+    "tests": [
+      {
+        "command": "node --unhandled-rejections=strict web/web前端/tests/verify-topology-own-line-insertion-v5.mjs",
+        "exitCode": 0,
+        "elapsedMs": 2131.99,
+        "testSha256": "43d0a92066657f40d7cb7a5f2167548ee2b966f8ee5c260b9195474d57f8b3d2",
+        "stdout": "PASS v5 own-line insertion, exact legality/highlighting/commit, v3/v4 compatibility and crossing guards",
+        "stderr": ""
+      },
+      {
+        "command": "node --unhandled-rejections=strict web/web前端/tests/verify-topology-seam-continuation-v4.mjs",
+        "exitCode": 0,
+        "elapsedMs": 1359.3,
+        "testSha256": "182ae4401533133018ba7e237ef43b3d95d5401ff3a6effe925893be788bd6ff",
+        "stdout": "{\"status\":\"PASS\",\"rows\":[{\"preset\":\"cylinder\",\"pairs\":190,\"poles\":0},{\"preset\":\"torus\",\"pairs\":120,\"poles\":0},{\"preset\":\"mobius\",\"pairs\":190,\"poles\":0},{\"preset\":\"klein-bottle\",\"pairs\":120,\"poles\":0},{\"preset\":\"sphere\",\"pairs\":15,\"poles\":4},{\"preset\":\"tetrahedron\",\"pairs\":15,\"poles\":4},{\"preset\":\"cone\",\"pairs\":36,\"poles\":1},{\"preset\":\"double-torus\",\"pairs\":153,\"poles\":10},{\"preset\":\"double-sphere\",\"pairs\":435,\"poles\":4}],\"coverage\":[\"boundary and seam-corner symmetry\",\"two-node distinct routes\",\"v3 compatibility\",\"v4 state round-trip\",\"v5 geometric parity\",\"new-match-only migration\"]}",
+        "stderr": ""
+      },
+      {
+        "command": "node --unhandled-rejections=strict web/web前端/tests/verify-random-surface-version-compat-v4.mjs",
+        "exitCode": 0,
+        "elapsedMs": 523.81,
+        "testSha256": "d817656426b23843b85c2dee1989a037ce85daa15ecd6f9451ff500709ec8c10",
+        "stdout": "PASS all nine generator-v4 categories preserve frozen seeds and upgrade only at a fresh match",
+        "stderr": ""
+      },
+      {
+        "command": "node --unhandled-rejections=strict web/web前端/tests/verify-topology-new-match-version.mjs",
+        "exitCode": 0,
+        "elapsedMs": 842.09,
+        "testSha256": "571d5ccea88a6d33d60908fd6e9b9d946902b0f310789b33024ac3c8f3461b79",
+        "stdout": "PASS: v1/v2 old state and replay stay intact; explicit fresh match upgrades rules and preserves geometry and roots",
+        "stderr": ""
+      },
+      {
+        "command": "node --unhandled-rejections=strict web/web前端/tests/verify-topology-app-persistence-v1.mjs",
+        "exitCode": 1,
+        "elapsedMs": 31265.55,
+        "testSha256": "8852a5262b0e9489516affb316f6661343272c2ef50f14d18e42a64e9790e166",
+        "stdout": "",
+        "stderr": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/tests/verify-topology-app-persistence-v1.mjs:326:8 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.22.3"
+      },
+      {
+        "command": "node --unhandled-rejections=strict web/web前端/tests/verify-topology-rule-parity-v1.mjs",
+        "exitCode": 0,
+        "elapsedMs": 801.96,
+        "testSha256": "961aee1dc46e5a23365955bd81797e3819a68869f3f8e4474dba7b2c1b2e9ec2",
+        "stdout": "{\"status\":\"PASS\",\"planarMoves\":16,\"planarAttacks\":6,\"coverage\":[\"planar legacy parity including a cut and crawl\",\"blocking and straight complete paths\",\"three-node exception requires a real enemy cut\",\"disconnected cleanup\",\"surface start protection and atlas copies\"]}",
+        "stderr": ""
+      },
+      {
+        "command": "node --unhandled-rejections=strict web/web前端/tests/verify-topology-state-v1.mjs",
+        "exitCode": 0,
+        "elapsedMs": 183.78,
+        "testSha256": "379f9341e88ef2e433741f0f9ab75197bb8d65276313df117b22949d67639d6c",
+        "stdout": "{\"status\":\"PASS\",\"format\":\"lifeline-topology-state\",\"coverage\":[\"full canonical state round-trip\",\"multiple same-endpoint path IDs\",\"board hash and definition tamper rejection\",\"state limits and no silent schema repair\",\"caller input immutability\"]}",
+        "stderr": ""
+      },
+      {
+        "command": "node --unhandled-rejections=strict web/web前端/tests/verify-topology-persistence-v1.mjs",
+        "exitCode": 0,
+        "elapsedMs": 374.41,
+        "testSha256": "e7f4960950e162d50506e02a25c4e34e91927430b868da07968b35e6b120fea0",
+        "stdout": "{\"status\":\"PASS\",\"coverage\":[\"complete topology state save and isolated restore\",\"tampered import preserves active match\",\"forged logical paths must reproduce compiled rays\",\"separate topology local-session storage\",\"canonical vertex action replay and terminal verification\"]}",
+        "stderr": ""
+      },
+      {
+        "command": "node --unhandled-rejections=strict web/web前端/tests/verify-topology-round3-poles.mjs",
+        "exitCode": 0,
+        "elapsedMs": 3794.89,
+        "testSha256": "82c6db2aff364b9a270537061df6eb5f9d370afa6f7f88567122cd8e650f63d1",
+        "stdout": "round3 poles and paths: PASS (5-15 sizes, links, boundaries, all pole exits, no turn through pole, seam-coincident geometry, v1/v2 crossing, cut and restoration)",
+        "stderr": ""
+      },
+      {
+        "command": "node --unhandled-rejections=strict web/web前端/tests/verify-player-feedback-replay-fixtures.mjs",
+        "exitCode": 0,
+        "elapsedMs": 563.64,
+        "testSha256": "7b5c05962afb1862e17940df58cdf0f9e1571bd4a60639c2bdb526cd938b3122",
+        "stdout": "PASS three importable synthetic replays preserve v3/v4 path counts and the 61-point territory decomposition",
+        "stderr": ""
+      }
+    ],
+    "native": {
+      "command": "node --test --test-timeout=180000 wechat/minigame/tests/topology-own-line-v5.test.mjs wechat/minigame/tests/topology-seam-v4.test.mjs wechat/minigame/tests/topology-runtime.test.mjs wechat/minigame/tests/topology-native-utf8.test.mjs wechat/minigame/tests/topology-round5-adapter.test.mjs",
+      "exitCode": 0,
+      "elapsedMs": 1645.33,
+      "stdout": "TAP version 13\n# Subtest: topology creation and state round trip work without the browser TextEncoder global\nok 1 - topology creation and state round trip work without the browser TextEncoder global\n  ---\n  duration_ms: 904.0881\n  type: 'test'\n  ...\n# Subtest: native v5 inserts into a long own line and restores its exact paths/history\nok 2 - native v5 inserts into a long own line and restores its exact paths/history\n  ---\n  duration_ms: 1073.8069\n  type: 'test'\n  ...\n# Subtest: v4 random topology uses the requested player count and freezes all random roots\nok 3 - v4 random topology uses the requested player count and freezes all random roots\n  ---\n  duration_ms: 281.319\n  type: 'test'\n  ...\n# Subtest: topology worker returns searched canonical actions and discloses completed depth\nok 4 - topology worker returns searched canonical actions and discloses completed depth\n  ---\n  duration_ms: 318.7889\n  type: 'test'\n  ...\n# Subtest: double-surface presets retain their 3D geometry and roots\nok 5 - double-surface presets retain their 3D geometry and roots\n  ---\n  duration_ms: 268.1785\n  type: 'test'\n  ...\n# Subtest: topology replay reports actual score and edge changes\nok 6 - topology replay reports actual score and edge changes\n  ---\n  duration_ms: 46.4675\n  type: 'test'\n  ...\n# Subtest: native F2 algebra matches the Web implementation without BigInt syntax\nok 7 - native F2 algebra matches the Web implementation without BigInt syntax\n  ---\n  duration_ms: 69.9945\n  type: 'test'\n  ...\n# Subtest: vendored topology runtime registers before a surface-v1 GameEngine is created\nok 8 - vendored topology runtime registers before a surface-v1 GameEngine is created\n  ---\n  duration_ms: 132.7617\n  type: 'test'\n  ...\n# Subtest: native v4/v5 retain both cylinder routes and v3 state semantics\nok 9 - native v4/v5 retain both cylinder routes and v3 state semantics\n  ---\n  duration_ms: 180.2056\n  type: 'test'\n  ...\n# Subtest: native nonorientable seam corners have symmetric physical routes\nok 10 - native nonorientable seam corners have symmetric physical routes\n  ---\n  duration_ms: 25.1816\n  type: 'test'\n  ...\n# Subtest: native placements roll back failures after rule mutation, scoring and snapshot publication\nok 11 - native placements roll back failures after rule mutation, scoring and snapshot publication\n  ---\n  duration_ms: 72.6312\n  type: 'test'\n  ...\n1..11\n# tests 11\n# suites 0\n# pass 11\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1539.0456",
+      "stderr": ""
+    },
+    "sourceStable": true,
+    "status": "FAIL_OR_CHANGED"
+  },
+  "nativeMirrorParity": {
+    "method": "Canonical/native diff compared against 9472c4a6, ignoring import cache-query tokens and line endings. Existing PortableUtf8, PortableClone and Array.at adaptations retain their complete original diff.",
+    "modules": [
+      {
+        "module": "BoardPaths.js",
+        "platformAdaptationDiffPreserved": true,
+        "adaptationDifferenceLines": 2,
+        "unexpectedDifferences": []
+      },
+      {
+        "module": "BoardDefinition.js",
+        "platformAdaptationDiffPreserved": true,
+        "adaptationDifferenceLines": 6,
+        "unexpectedDifferences": []
+      },
+      {
+        "module": "BoardPresets.js",
+        "platformAdaptationDiffPreserved": true,
+        "adaptationDifferenceLines": 0,
+        "unexpectedDifferences": []
+      },
+      {
+        "module": "BoardEditor.js",
+        "platformAdaptationDiffPreserved": true,
+        "adaptationDifferenceLines": 1,
+        "unexpectedDifferences": []
+      },
+      {
+        "module": "TopologyGameEngine.js",
+        "platformAdaptationDiffPreserved": true,
+        "adaptationDifferenceLines": 0,
+        "unexpectedDifferences": []
+      },
+      {
+        "module": "TopologyStartingPoints.js",
+        "platformAdaptationDiffPreserved": true,
+        "adaptationDifferenceLines": 0,
+        "unexpectedDifferences": []
+      },
+      {
+        "module": "RandomSurfaceBoard.js",
+        "platformAdaptationDiffPreserved": true,
+        "adaptationDifferenceLines": 0,
+        "unexpectedDifferences": []
+      }
+    ],
+    "status": "PASS"
+  },
+  "workerHarnessFollowup": {
+    "recordedAtUtc": "2026-11-13T10:33:26.647051+00:00",
+    "command": "node --unhandled-rejections=strict web/web前端/tests/verify-topology-app-persistence-v1.mjs",
+    "testSha256": "33a0ae3365f5d1fd00d48105f9e32b92731ffd5e6cdbe548228ad420fc1b9bfc",
+    "exitCode": 0,
+    "stdout": "{\"status\":\"PASS\",\"coverage\":[\"persisted topology local session automatically restores through direct full-state restore\",\"startPlayer, board hash, canonical state, history, action IDs and local undo controls round-trip\",\"starting tutorial from a live topology game preserves the same state\",\"tampered direct restore keeps the tutorial board and raw save without legacy fallback\",\"saved topology draft preference reloads as a pending custom board\",\"5-point torus restores settings, exact board, two actions and players; old or inconsistent metadata cannot rebuild it\"],\"scope\":\"Node/mock-Vue integration only; it does not replace browser Canvas, real localStorage, or two-client WebSocket acceptance.\"}",
+    "stderr": "",
+    "reason": "Real Node Worker adapter replaces the obsolete silent Worker test stub; existing topology state/marker/restore assertions retained."
+  },
+  "originalReplayBStrictAfterV5": {
+    "recordedAtUtc": "2026-11-13T10:44:54.451Z",
+    "sourceHashes": {
+      "BoardDefinition.js": "62335542182d0af2fbd192dd187d2341d9530564d9eae086e7b884b23e7c7639",
+      "BoardPaths.js": "18193d52b3fdea9a0e2d9f18b30e02b5e1d25e146f3659e81a74513888cb3975",
+      "TopologyGameEngine.js": "ab7e9440d06ae3c5c7c75cc29971c3316c480421f15025ea474ea362d4243c58",
+      "ReplayCodec.js": "dbb711488830cfe5dff9f98a02b7b834bc9862d5a82c12e05e90817aa1921486"
+    },
+    "sourceStable": true,
+    "inputSha256": "0c037b49ac5d32fc123d2e7c685d9416c7ba1c34ef3ba50a6902ff53e1727afc",
+    "success": true,
+    "reason": null,
+    "finalStateHash": "sha256:a564f845890bf77a35df56dd28aad628c8352253f0f73b2446d1dc69aad3f59e",
+    "elapsedMs": 2258.4043
+  },
+  "finalStatus": "PASS_SCOPED_V5_RULES_AND_NATIVE_MIRRORS",
+  "finalSourceHashes": {
+    "web/web前端/BoardPaths.js": "18193d52b3fdea9a0e2d9f18b30e02b5e1d25e146f3659e81a74513888cb3975",
+    "web/web前端/BoardDefinition.js": "62335542182d0af2fbd192dd187d2341d9530564d9eae086e7b884b23e7c7639",
+    "web/web前端/BoardPresets.js": "35aa204313e5a89b1432c94ca81ee3e328872d54a975f93ee769e7b7397d9118",
+    "web/web前端/BoardEditor.js": "33c9dd7900288be37e63238a794590e4c15d43a5157909a1386ed7e7a1b6f1ad",
+    "web/web前端/TopologyGameEngine.js": "ab7e9440d06ae3c5c7c75cc29971c3316c480421f15025ea474ea362d4243c58",
+    "web/web前端/TopologyStartingPoints.js": "b97bb6eb7b05fd07492601558aa116a837fc8c53e618d4969a45ea2317dfdeab",
+    "web/web前端/RandomSurfaceBoard.js": "758844769b844513b7946a9037988db2b8b9fda65d7530e6f2c2a249039c9d24",
+    "wechat/minigame/src/topology/BoardPaths.js": "5cf841950f568fcc1c9f0298706552c811e25744fbcc547256e6a4ad55331b68",
+    "wechat/minigame/src/topology/BoardDefinition.js": "bd7a0c1dd7e3fe6d6e545a9363ab4a4fdb089c53e059bcd24b0de1a61aedf91e",
+    "wechat/minigame/src/topology/BoardPresets.js": "419157f397b5c14cd26d4a12e1b378202bb6da879049aa2f0f5baa2f5d0ecd4c",
+    "wechat/minigame/src/topology/BoardEditor.js": "b77151a89a7e45f35807f0a5d6828e5861a3137c9d3f13d28534cd78df736c9e",
+    "wechat/minigame/src/topology/TopologyGameEngine.js": "75a7d1c04e86a6c502f6eb2a05060262c4505540401b92e6a2c888380650806c",
+    "wechat/minigame/src/topology/TopologyStartingPoints.js": "b4a98a915342a624e0ef60f9e860bc72135e95b402f7c9d79d1120b1026db269",
+    "wechat/minigame/src/topology/RandomSurfaceBoard.js": "3c2f0733fa6e6651d18e5ea76877c9a6cccf65740e9cb25e62bd8a1d0328a12c"
+  },
+  "finalSourceMatchesRegression": true,
+  "fixture": {
+    "path": "fixtures/F05-own-line-insertion-v5.json",
+    "synthetic": true,
+    "events": 6,
+    "sha256": "02cca85ff2e6742ae9c58481c199952198eefd107009c707d097ff061ebe6b8a"
+  }
+}

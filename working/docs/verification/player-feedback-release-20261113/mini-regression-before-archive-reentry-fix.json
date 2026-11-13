@@ -1,0 +1,274 @@
+{
+  "startedAtUtc": "2026-11-13T11:26:12.476Z",
+  "filesBefore": {
+    "wechat/minigame/src/app.js": {
+      "sha256": "7644e8f4d1def3babf6af026fd977a539786b0dbf967f2d6b4d407539eb900eb",
+      "bytes": 176525
+    },
+    "wechat/minigame/src/session.js": {
+      "sha256": "ccb026f553ff84e3fa399603aee3f73adb3203bde675408e0a881c38d0ea7948",
+      "bytes": 37062
+    },
+    "wechat/minigame/src/screens.js": {
+      "sha256": "970e64a8c50db9391cebf426401b72589dd34225184181f2a9d56411c06c4481",
+      "bytes": 15238
+    },
+    "wechat/minigame/src/i18n.js": {
+      "sha256": "ea4e9e92ac429ffc863b6fdb1f3bc4244829ee16497002a51fbf88c072984dd4",
+      "bytes": 34994
+    },
+    "wechat/minigame/src/scheduler.js": {
+      "sha256": "fa5dda82608eaa7a72ab7666b3d5af8f4be636cd4912f857a94f185bfb474784",
+      "bytes": 7085
+    },
+    "wechat/minigame/src/worker-runtime.js": {
+      "sha256": "a9115ed4c3ba28060727c9982eb33bcd510079f169253fbb1e8fd638689e7f54",
+      "bytes": 32006
+    },
+    "wechat/minigame/src/state.js": {
+      "sha256": "c2c3ed6176bc8974c3dd1145008c687f13d158f743ae6ebc77a42ad74c2c3f47",
+      "bytes": 20374
+    },
+    "wechat/minigame/src/storage.js": {
+      "sha256": "c3e2b58c523623d5676738a762951be8728e758324d1586981a9f87eb82ad804",
+      "bytes": 10559
+    },
+    "wechat/minigame/src/library.js": {
+      "sha256": "717586ff8c49200fb14e02cf0014a6f91d9a40a0287b5d9e474b2113d351b5f0",
+      "bytes": 13178
+    },
+    "wechat/minigame/src/workers/index.js": {
+      "sha256": "ca22fa5105581db1b77e84d38fe6cc80bc25e2f5800eb68f88faa129e0d3b042",
+      "bytes": 535
+    },
+    "wechat/minigame/compat/web/ReplayCodec.js": {
+      "sha256": "6b9bcc8e390d96df09f23aec9164bc154cacc48c4746d42553c7c7d4e84aa075",
+      "bytes": 43466
+    },
+    "wechat/minigame/compat/web/manifest.json": {
+      "sha256": "ece8b1bc54b12f8c2c611996ab22bcd01541a613e255a6fb3964ad9f604d2f01",
+      "bytes": 11235
+    },
+    "web/web前端/ReplayCodec.js": {
+      "sha256": "dbb711488830cfe5dff9f98a02b7b834bc9862d5a82c12e05e90817aa1921486",
+      "bytes": 43747
+    },
+    "wechat/minigame/src/topology/BoardDefinition.js": {
+      "sha256": "bd7a0c1dd7e3fe6d6e545a9363ab4a4fdb089c53e059bcd24b0de1a61aedf91e",
+      "bytes": 26031
+    },
+    "web/web前端/BoardDefinition.js": {
+      "sha256": "62335542182d0af2fbd192dd187d2341d9530564d9eae086e7b884b23e7c7639",
+      "bytes": 26013
+    },
+    "wechat/minigame/src/topology/BoardEditor.js": {
+      "sha256": "b77151a89a7e45f35807f0a5d6828e5861a3137c9d3f13d28534cd78df736c9e",
+      "bytes": 14421
+    },
+    "web/web前端/BoardEditor.js": {
+      "sha256": "33c9dd7900288be37e63238a794590e4c15d43a5157909a1386ed7e7a1b6f1ad",
+      "bytes": 14350
+    },
+    "wechat/minigame/src/topology/BoardPaths.js": {
+      "sha256": "5cf841950f568fcc1c9f0298706552c811e25744fbcc547256e6a4ad55331b68",
+      "bytes": 27410
+    },
+    "web/web前端/BoardPaths.js": {
+      "sha256": "18193d52b3fdea9a0e2d9f18b30e02b5e1d25e146f3659e81a74513888cb3975",
+      "bytes": 27392
+    },
+    "wechat/minigame/src/topology/BoardPresets.js": {
+      "sha256": "419157f397b5c14cd26d4a12e1b378202bb6da879049aa2f0f5baa2f5d0ecd4c",
+      "bytes": 10924
+    },
+    "web/web前端/BoardPresets.js": {
+      "sha256": "35aa204313e5a89b1432c94ca81ee3e328872d54a975f93ee769e7b7397d9118",
+      "bytes": 10919
+    },
+    "wechat/minigame/src/topology/TopologyGameEngine.js": {
+      "sha256": "75a7d1c04e86a6c502f6eb2a05060262c4505540401b92e6a2c888380650806c",
+      "bytes": 53195
+    },
+    "web/web前端/TopologyGameEngine.js": {
+      "sha256": "ab7e9440d06ae3c5c7c75cc29971c3316c480421f15025ea474ea362d4243c58",
+      "bytes": 53165
+    },
+    "wechat/minigame/src/topology/TopologySearchAI.js": {
+      "sha256": "388bffcc166557439c21fe40f6ebd7d8524a0c6e8b6f5a246cc26e55a500b1bd",
+      "bytes": 15403
+    },
+    "web/web前端/TopologySearchAI.js": {
+      "sha256": "6067a3ad2e6960a96bb5f8a501f076e78266bdddd2d7a2dba403beab2bc685c5",
+      "bytes": 15365
+    },
+    "wechat/minigame/src/topology/TopologyStartingPoints.js": {
+      "sha256": "b4a98a915342a624e0ef60f9e860bc72135e95b402f7c9d79d1120b1026db269",
+      "bytes": 7665
+    },
+    "web/web前端/TopologyStartingPoints.js": {
+      "sha256": "b97bb6eb7b05fd07492601558aa116a837fc8c53e618d4969a45ea2317dfdeab",
+      "bytes": 7655
+    }
+  },
+  "scope": "Complete Mini Node regression suite plus production build. Native platform APIs use test bridges. Browser, WeChat host and device interaction require their own acceptance.",
+  "earlierFullRun": {
+    "tests": 757,
+    "pass": 751,
+    "fail": 6,
+    "elapsedMs": 71179.02,
+    "outputSha256": "532c894a551a70db217553c72c5ed37a6d8a18f18377f95dcaf8c9ea13ad1f8e",
+    "sourceHashesCaptured": false,
+    "followup": "Ordinary library replay opening fixed by dispatching its isolated STATE task. Checkpoint fault injection now targets the latest-slot VALIDATE_SAVE task. First-STATE background test waits for an actual STATE task. PASS-discipline failures are investigated separately."
+  },
+  "build": {
+    "command": "node tools/build.mjs",
+    "exitCode": 0,
+    "elapsedMs": 819.714,
+    "status": "BUILT_NOT_WECHAT_VERIFIED",
+    "bytes": 20690823,
+    "fileCount": 33,
+    "outputSha256": "73f169036456036bed958bbc013b297b9c9ed9868c58781dc19f285ffe032155",
+    "entryFiles": [
+      {
+        "path": "game.js",
+        "bytes": 982477,
+        "sha256": "f5403a860d43e6de7eaf1c9f251e7d7fccfdc197e451dbae8840ba5ef671b1e8"
+      },
+      {
+        "path": "game.json",
+        "bytes": 474,
+        "sha256": "02b60661390a75feb4b027d8ad349988564fc9d4c760338b7e66670bd31ae810"
+      },
+      {
+        "path": "workers/index.js",
+        "bytes": 650319,
+        "sha256": "a4b05ded8c267bbec399ef134710d709f37597c81f59765620d91968ff434d04"
+      }
+    ]
+  },
+  "tests": {
+    "command": "node --stack-trace-limit=0 --test --test-timeout=180000 tests/*.test.mjs",
+    "files": 122,
+    "exitCode": 0,
+    "elapsedMs": 67739.025,
+    "outputSha256": "8feabe7f8f3e30cfb2aefba4d9c7600c2e7440b4577b5319332e62813848f947",
+    "tests": 758,
+    "pass": 758,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "failures": []
+  },
+  "filesAfter": {
+    "wechat/minigame/src/app.js": {
+      "sha256": "7644e8f4d1def3babf6af026fd977a539786b0dbf967f2d6b4d407539eb900eb",
+      "bytes": 176525
+    },
+    "wechat/minigame/src/session.js": {
+      "sha256": "ccb026f553ff84e3fa399603aee3f73adb3203bde675408e0a881c38d0ea7948",
+      "bytes": 37062
+    },
+    "wechat/minigame/src/screens.js": {
+      "sha256": "970e64a8c50db9391cebf426401b72589dd34225184181f2a9d56411c06c4481",
+      "bytes": 15238
+    },
+    "wechat/minigame/src/i18n.js": {
+      "sha256": "ea4e9e92ac429ffc863b6fdb1f3bc4244829ee16497002a51fbf88c072984dd4",
+      "bytes": 34994
+    },
+    "wechat/minigame/src/scheduler.js": {
+      "sha256": "fa5dda82608eaa7a72ab7666b3d5af8f4be636cd4912f857a94f185bfb474784",
+      "bytes": 7085
+    },
+    "wechat/minigame/src/worker-runtime.js": {
+      "sha256": "a9115ed4c3ba28060727c9982eb33bcd510079f169253fbb1e8fd638689e7f54",
+      "bytes": 32006
+    },
+    "wechat/minigame/src/state.js": {
+      "sha256": "c2c3ed6176bc8974c3dd1145008c687f13d158f743ae6ebc77a42ad74c2c3f47",
+      "bytes": 20374
+    },
+    "wechat/minigame/src/storage.js": {
+      "sha256": "c3e2b58c523623d5676738a762951be8728e758324d1586981a9f87eb82ad804",
+      "bytes": 10559
+    },
+    "wechat/minigame/src/library.js": {
+      "sha256": "717586ff8c49200fb14e02cf0014a6f91d9a40a0287b5d9e474b2113d351b5f0",
+      "bytes": 13178
+    },
+    "wechat/minigame/src/workers/index.js": {
+      "sha256": "ca22fa5105581db1b77e84d38fe6cc80bc25e2f5800eb68f88faa129e0d3b042",
+      "bytes": 535
+    },
+    "wechat/minigame/compat/web/ReplayCodec.js": {
+      "sha256": "6b9bcc8e390d96df09f23aec9164bc154cacc48c4746d42553c7c7d4e84aa075",
+      "bytes": 43466
+    },
+    "wechat/minigame/compat/web/manifest.json": {
+      "sha256": "ece8b1bc54b12f8c2c611996ab22bcd01541a613e255a6fb3964ad9f604d2f01",
+      "bytes": 11235
+    },
+    "web/web前端/ReplayCodec.js": {
+      "sha256": "dbb711488830cfe5dff9f98a02b7b834bc9862d5a82c12e05e90817aa1921486",
+      "bytes": 43747
+    },
+    "wechat/minigame/src/topology/BoardDefinition.js": {
+      "sha256": "bd7a0c1dd7e3fe6d6e545a9363ab4a4fdb089c53e059bcd24b0de1a61aedf91e",
+      "bytes": 26031
+    },
+    "web/web前端/BoardDefinition.js": {
+      "sha256": "62335542182d0af2fbd192dd187d2341d9530564d9eae086e7b884b23e7c7639",
+      "bytes": 26013
+    },
+    "wechat/minigame/src/topology/BoardEditor.js": {
+      "sha256": "b77151a89a7e45f35807f0a5d6828e5861a3137c9d3f13d28534cd78df736c9e",
+      "bytes": 14421
+    },
+    "web/web前端/BoardEditor.js": {
+      "sha256": "33c9dd7900288be37e63238a794590e4c15d43a5157909a1386ed7e7a1b6f1ad",
+      "bytes": 14350
+    },
+    "wechat/minigame/src/topology/BoardPaths.js": {
+      "sha256": "5cf841950f568fcc1c9f0298706552c811e25744fbcc547256e6a4ad55331b68",
+      "bytes": 27410
+    },
+    "web/web前端/BoardPaths.js": {
+      "sha256": "18193d52b3fdea9a0e2d9f18b30e02b5e1d25e146f3659e81a74513888cb3975",
+      "bytes": 27392
+    },
+    "wechat/minigame/src/topology/BoardPresets.js": {
+      "sha256": "419157f397b5c14cd26d4a12e1b378202bb6da879049aa2f0f5baa2f5d0ecd4c",
+      "bytes": 10924
+    },
+    "web/web前端/BoardPresets.js": {
+      "sha256": "35aa204313e5a89b1432c94ca81ee3e328872d54a975f93ee769e7b7397d9118",
+      "bytes": 10919
+    },
+    "wechat/minigame/src/topology/TopologyGameEngine.js": {
+      "sha256": "75a7d1c04e86a6c502f6eb2a05060262c4505540401b92e6a2c888380650806c",
+      "bytes": 53195
+    },
+    "web/web前端/TopologyGameEngine.js": {
+      "sha256": "ab7e9440d06ae3c5c7c75cc29971c3316c480421f15025ea474ea362d4243c58",
+      "bytes": 53165
+    },
+    "wechat/minigame/src/topology/TopologySearchAI.js": {
+      "sha256": "388bffcc166557439c21fe40f6ebd7d8524a0c6e8b6f5a246cc26e55a500b1bd",
+      "bytes": 15403
+    },
+    "web/web前端/TopologySearchAI.js": {
+      "sha256": "6067a3ad2e6960a96bb5f8a501f076e78266bdddd2d7a2dba403beab2bc685c5",
+      "bytes": 15365
+    },
+    "wechat/minigame/src/topology/TopologyStartingPoints.js": {
+      "sha256": "b4a98a915342a624e0ef60f9e860bc72135e95b402f7c9d79d1120b1026db269",
+      "bytes": 7665
+    },
+    "web/web前端/TopologyStartingPoints.js": {
+      "sha256": "b97bb6eb7b05fd07492601558aa116a837fc8c53e618d4969a45ea2317dfdeab",
+      "bytes": 7655
+    }
+  },
+  "sourceBytesUnchanged": true,
+  "status": "PASS_MINI_BUILD_AND_FULL_NODE_REGRESSION"
+}

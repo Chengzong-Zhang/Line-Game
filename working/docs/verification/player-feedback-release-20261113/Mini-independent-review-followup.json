@@ -1,0 +1,34 @@
+{
+  "status": "PASS_REVIEWED_SCOPE",
+  "recordedAtUtc": "2026-11-13T11:41:07.610Z",
+  "sourceHashes": {
+    "wechat/minigame/src/state.js": "5b2792a3e28352d7570eb3275aeec0f183158ca15879274aaa92dd08e3c14fcb",
+    "wechat/minigame/src/worker-runtime.js": "7d294c1d84fe40c1a549afc63644536e0f6e1ccd8ece71c5310ea0920ff62c8e",
+    "wechat/minigame/tests/pass-discipline-v2.test.mjs": "1a3e2c07e6b899a30f75fea07d34b664ac0cc2a7b692762fc98c5661c8e54a66",
+    "wechat/minigame/tests/pass-discipline-v3.test.mjs": "99d92d2562d9f0e57a73a683b4d6375d9359119e54a10c7b7c50fe8d422cb0fc"
+  },
+  "review": {
+    "scope": "Worker-internal options.restore for VALIDATE_SAVE complete-prefix reuse",
+    "conclusion": "No additional confirmed blocker",
+    "checks": [
+      "restore hook is constructed internally and not sourced from payload options",
+      "canonical settings and actions are normalized before restore",
+      "cache compares every settings/actions prefix item",
+      "cold or mismatched prefix creates a fresh engine and replays all actions",
+      "full Superko history is reconstructed per checkpoint",
+      "board, state hash, optional complete snapshot and metadata validations remain active"
+    ]
+  },
+  "passTestFollowup": {
+    "actualFailedFile": "wechat/minigame/tests/pass-discipline-v2.test.mjs",
+    "case": "seed-71059-seat-PURPLE/17",
+    "initialActual": "complete lifeline-ai-pass-discipline-v2 witness",
+    "initialExpected": "lifeline-ai-pass-discipline-v3 schema",
+    "diagnosis": "Wall-clock V3 quick-proof expiry may use its unchanged complete V2 structural fallback",
+    "changedProduction": false,
+    "command": "node --test wechat/minigame/tests/pass-discipline-v2.test.mjs",
+    "passed": 12,
+    "failed": 0,
+    "scope": "Real-clock V2/V3 complete witnesses or strictly identified incomplete budget expiry, controlled-clock fixed V3 certificates, explicit expiry, complete state checks"
+  }
+}

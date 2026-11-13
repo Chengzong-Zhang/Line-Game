@@ -1,0 +1,56 @@
+{
+  "environment": "Windows, ChatGPT in-app Chromium, visible Canvas at 1280x720",
+  "origin": "http://127.0.0.1:18963/",
+  "scope": "Actual browser UI, original files selected through the native file chooser",
+  "original151": {
+    "fileSha256": "b460deab970731ddfae34fa315ca11640e3c3969e47838e278eb1919bbad5119",
+    "strictImport": true,
+    "observedCursors": [
+      0,
+      151,
+      150,
+      75,
+      151
+    ],
+    "exitRestoredOriginalUI": true
+  },
+  "original41": {
+    "fileSha256": "0c037b49ac5d32fc123d2e7c685d9416c7ba1c34ef3ba50a6902ff53e1727afc",
+    "strictImport": true,
+    "cancelNew151ImportPreserves41": true,
+    "observedCursors": [
+      0,
+      41,
+      40,
+      0,
+      41,
+      0
+    ],
+    "playToEnd": true,
+    "playPause": true,
+    "exitRestoredOriginalUI": true
+  },
+  "controls": {
+    "singleNextStep": true,
+    "seekProgressVisible": true,
+    "cancelVisible": true,
+    "exitAvailableDuringSeek": true
+  },
+  "consoleWarnError": [],
+  "limits": [
+    "Browser elapsed time was not instrumented. Node Worker timing has separate receipts.",
+    "Browser UI restoration was observed. Complete encoded-state equality has separate production App/Worker tests.",
+    "This origin is a local acceptance build. Public deployment is recorded separately."
+  ],
+  "source": {
+    "web/web前端/OnlineApp.js": "e644a0c083a0c160e0fcb83ff150b91f3cd2d64e4e1928fb08ffe0aaeaed1a0e",
+    "web/web前端/GameController.js": "7bb91a66240d8f1466a02b81e829a430a78ffd5d0a1aeb7de8a15cb28c6a8d3d",
+    "web/web前端/ReplayValidationSession.js": "40be0dda4024a12b4ba55be4e93829b6022fe789ecc8580c0a9383d05cbbd21c",
+    "web/web前端/ReplayValidationWorker.js": "4f6e46e92a1ef2fee9a9491544fad1a960eda1cfcafc4425685995f6191ed2f7",
+    "web/web前端/ReplayCodec.js": "dbb711488830cfe5dff9f98a02b7b834bc9862d5a82c12e05e90817aa1921486"
+  },
+  "screenshots": {
+    "web-original-151-end.jpg": "72eaade9a47e1276e41f8fef746cf56e7f05d02745ea6b393337b4ddde76724c",
+    "web-original-41-step40.jpg": "bcb2607b117ebf255dfc72b8684cee8907b25743178307bf6d8d3fe63a2d8199"
+  }
+}

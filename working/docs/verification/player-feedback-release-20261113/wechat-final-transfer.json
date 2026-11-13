@@ -1,0 +1,69 @@
+{
+  "status": "CODE_UPLOADED_EXPERIENCE_NOT_CONFIGURED",
+  "verifiedAt": "2026-11-13T13:22:07.516Z",
+  "method": "Official miniprogram-ci 2.1.31 SDK through wechat/ci/transfer.mjs",
+  "computerUse": false,
+  "version": "0.14.4",
+  "candidateId": "0.14.4-6540655cae92-jtg3pc",
+  "candidateReceiptSha256": "949d8a4a40d04c40ce4760b6638252d58b329bedc2686188a8eaec8eac310bff",
+  "candidateManifestSha256": "6540655cae92d1f58e3ca10653f02376ef941f12382704127247907d7444c3d0",
+  "profile": "online",
+  "config": {
+    "apiBase": "https://lifelinegame.cn",
+    "onlineEnabled": true,
+    "workerTimeoutMs": 15000
+  },
+  "files": 35,
+  "packageBytes": 20694790,
+  "mainPackageBytes": 2540974,
+  "robot": 2,
+  "uploadFinishedAt": "2026-11-13T13:19:34.617Z",
+  "previewFinishedAt": "2026-11-13T13:21:04.233Z",
+  "officialPackageInfo": [
+    {
+      "name": "/models/dqn/",
+      "size": 3025461
+    },
+    {
+      "name": "/models/gail/",
+      "size": 3027513
+    },
+    {
+      "name": "/models/gan/",
+      "size": 3027513
+    },
+    {
+      "name": "/models/ppo/",
+      "size": 3027513
+    },
+    {
+      "name": "/models/research/",
+      "size": 3020433
+    },
+    {
+      "name": "/models/sac/",
+      "size": 3025461
+    },
+    {
+      "name": "__APP__",
+      "size": 1888468
+    },
+    {
+      "name": "__FULL__",
+      "size": 20042362
+    }
+  ],
+  "candidateFilesReverified": true,
+  "uploadAndPreviewInputsIdentical": true,
+  "previewQr": {
+    "path": "working/local_artifacts/player-feedback-release-20261113/wechat-transfers/preview-0.14.4-2z1Ao3/preview-qr.jpg",
+    "file": "preview-qr.jpg",
+    "bytes": 46350,
+    "sha256": "bdeb6d5bac33557a9d1bfcba9487d6211a5731bc1844388a4eb6348c53e1ba60"
+  },
+  "deviceAcceptance": "NOT_VERIFIED",
+  "experienceVersionConfigured": false,
+  "submittedForReview": false,
+  "published": false,
+  "priorFailedUploadReceipt": "working/local_artifacts/player-feedback-release-20261113/wechat-transfers/upload-0.14.4-VPIF28/receipt.json"
+}

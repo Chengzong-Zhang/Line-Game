@@ -1,0 +1,70 @@
+{
+  "status": "PASS_READ_ONLY_EXPLICIT_TCP_COUNTER_GATE",
+  "recordedAtUtc": "2026-11-13T11:31:06.115071+00:00",
+  "source": {
+    "web/tools/legacy_websocket_drain.py": {
+      "sha256": "230f921ea913fe89b0b9c42b74510caad6eb1dcccc1123a15bed6219babf2af3",
+      "bytes": 10021
+    },
+    "web/tools/activate_legacy_player_feedback_release.py": {
+      "sha256": "606041c783a75f1509b66424a51c259b5e1f91b4c143440a5b8c30039e27119e",
+      "bytes": 9032
+    },
+    "web/tests/test_legacy_player_feedback_release.py": {
+      "sha256": "f5fffd2c09432180cc51bb152cd3769ea031480aca134e726621d1bacda9b891",
+      "bytes": 11230
+    }
+  },
+  "readOnlyServerCheck": {
+    "unit": "lifeline-game.service",
+    "before": {
+      "established8000": 15,
+      "active8000": 0,
+      "inertPublicTcp": 15,
+      "unknownTcpCounters": 0
+    },
+    "duringHealthHttpProbe": {
+      "established8000": 16,
+      "active8000": 1,
+      "inertPublicTcp": 15,
+      "unknownTcpCounters": 0
+    },
+    "healthProbeReceivedAndSentCountersPositive": true,
+    "afterProbeClosed": {
+      "established8000": 15,
+      "active8000": 0,
+      "inertPublicTcp": 15,
+      "unknownTcpCounters": 0
+    }
+  },
+  "counterSource": "Linux NETLINK_SOCK_DIAG / INET_DIAG_INFO TCP_INFO. Exact uint64 bytes_received and bytes_sent are required. Missing text fields from ss are not used as zero.",
+  "inertContract": "Only a globally-routable public peer with both explicit byte counters equal to zero is inert. Loopback, private peers, nonzero counters, missing counters and ambiguous decoding remain active or fail the check.",
+  "negativeRegressions": [
+    "Nonzero received or sent bytes",
+    "Loopback and private peers",
+    "Missing or truncated TCP_INFO counters",
+    "Truncated/duplicate/misaligned attributes",
+    "Interrupted, truncated, foreign or erroneous Netlink replies"
+  ],
+  "redEvidence": {
+    "failed": 9,
+    "passed": 7,
+    "reason": "New gate functions absent before correction"
+  },
+  "latestFocusedRegressions": {
+    "command": "C:/Users/zcz/anaconda3/python.exe -m pytest -q web/tests/test_legacy_player_feedback_release.py",
+    "passed": 26,
+    "exitCode": 0
+  },
+  "roomCountLimitation": "The running legacy server exposes no authoritative room-count endpoint. A disconnected room may remain in memory for300seconds. Aggregate TCP counters are the connected-client drain check.",
+  "remoteWrites": false,
+  "remoteRestartOrConfigChange": false,
+  "reviewState": "Awaiting root cross-review before final package and activation",
+  "combinedServiceRegressions": {
+    "command": "C:/Users/zcz/anaconda3/python.exe -m pytest -q web/tests/test_legacy_player_feedback_release.py web/tests/test_player_feedback_service_release.py web/tests/test_ranked_predecessor_r4_bridge.py web/tests/test_ranked_predecessor_bridge.py web/tests/test_collector_no_copy_release.py",
+    "passed": 57,
+    "exitCode": 0,
+    "skipped": 1,
+    "elapsedSeconds": 57.57
+  }
+}

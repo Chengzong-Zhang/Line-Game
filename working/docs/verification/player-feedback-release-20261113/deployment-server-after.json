@@ -1,0 +1,260 @@
+{
+  "startedAtEpoch": 1794573440.5653126,
+  "scope": "Read-only file/process/HTTPS checks and isolated synthetic Node routing. No user rows queried.",
+  "scriptSha256": "e74608ed8384dc595f323cdf5036a68e3847927ba1e962ecbb87bf8ec3d58f14",
+  "checks": {
+    "collectorSource": {
+      "actualFiles": 243,
+      "declaredFiles": 243,
+      "missing": 0,
+      "extra": 0,
+      "changed": 0,
+      "completeMatch": true,
+      "treeSha256": "643be7c9ce6f2e35c03312853213dabd5cd93fa5ebb78d99329b53038ea67f15",
+      "manifestSha256": "a8c321dcea6491401bfb4b9ad241582845789d5b4d66b8b18a27469f4f90b3ef"
+    },
+    "sharedSource": {
+      "actualFiles": 1191,
+      "declaredFiles": 1191,
+      "missing": 0,
+      "extra": 0,
+      "changed": 0,
+      "completeMatch": true,
+      "treeSha256": "e85bb1cabd5da9c12991f330983f5863ef47692c2619b24e7259ad31565adf21",
+      "manifestSha256": "e768e4090285706763a32c74f5f7f705fc2a6fa25e440b9ed70804426f69b418"
+    },
+    "legacySource": {
+      "completeMatch": true,
+      "files": 5,
+      "manifestSha256": "a74f7451efc7b7b119b14d6472627b8e4ed64126bbbaf7ecaeb336b0f7c62801",
+      "sourceSha256": {
+        "web/web后端/server.py": "e6a79b2335642575eb469662dce9674f0ebc07fbb5a5c913c9388ac4745f4145",
+        "web/tools/online_bot_bridge.mjs": "07a3a1857bb02d6f1417df552e9dca1c95991a6cc93cb092ddfe57194fafdeea",
+        "web/web后端/board_validation.py": "d062d42321c8a20655205e3021fe747bdd2259220864c8fb98762414090ef545",
+        "web/tools/online_bot_runtime.mjs": "12ce9cab9149cdaa9b78a00b5d210be85868ff3a1660bf3e6a6ba9592edf389e",
+        "web/tools/generate_online_roots.mjs": "23926499797e4cc694e68765ddea9bc2b00e8707fe814146420d6fcff8cb6076"
+      }
+    },
+    "collectorActivation": {
+      "sha256": "3af1be7ad1597c6ff973d84d067d815ed9544cb83f5704b4d671f4c252187d55",
+      "status": "ACTIVATED_COLLECTOR_UNIFIED_RELEASE",
+      "databaseRestored": false,
+      "manifestSha256": "a8c321dcea6491401bfb4b9ad241582845789d5b4d66b8b18a27469f4f90b3ef",
+      "productionDatabaseCopied": false
+    },
+    "sharedActivation": {
+      "sha256": "91fd5ac6c821bc190eed3cfb46c05c3c590cab86fda99062020aa7ff95f7af01",
+      "status": "ACTIVATED_SERVICE_RELEASE",
+      "databaseRestored": false,
+      "releaseId": "wechat-service-all-20261113-r1",
+      "runtimeFiles": 1191
+    },
+    "legacyActivation": {
+      "sha256": "8e9660d1edcd1ab9d6d674047c8cbd67a624aef76e3ea12bc0acf68999d3c86b",
+      "status": "ACTIVATED_LEGACY_FIVE_FILE_RELEASE",
+      "databaseRestored": false,
+      "manifestSha256": "a74f7451efc7b7b119b14d6472627b8e4ed64126bbbaf7ecaeb336b0f7c62801"
+    },
+    "webActivation": {
+      "sha256": "8b6073247e60bb7dafe5a17064d072ad8569bd8f571e65c81e59ac67c23fe7da",
+      "status": "ATOMIC_SWITCH_OK",
+      "databaseRestored": null
+    },
+    "webSource": {
+      "completeDeclaredMatch": true,
+      "actualFiles": 271,
+      "declaredFiles": 266,
+      "manifestSha256": "6fbc01283e92c185f1d61ded254a8cae77718f5902e98ebb7b63b5c735e0cf64",
+      "treeSha256": "2d9fa29ccfa71236c47a54a44a17bcb86a1764d40ed63ad38e1aa826e7cf6d2f",
+      "releaseId": "web-player-feedback-20261113-r1",
+      "assetVersion": "20261113-player-feedback-r1",
+      "sourceCommit": "5e2ee4bd9b166b7a30691a23173d7a4dcd900282",
+      "activationTreeMatch": true,
+      "legacyRootWorkerGraphIsolated": false
+    },
+    "sharedDatabase": {
+      "device": 64514,
+      "inode": 1053174,
+      "baselineIdentityUnchanged": true,
+      "runningProcessConfiguredPathMatches": true
+    },
+    "sharedNode": {
+      "runningProcessConfiguredPathMatches": true,
+      "sha256": "fde6a4bf8d0562f7751d1a2d6cb9b417c4cfe107bbcb0aa3e9a24e125e348f48",
+      "version": "v22.23.3"
+    },
+    "collectorDatabase": {
+      "device": 64514,
+      "inode": 1179987,
+      "baselineIdentityUnchanged": true,
+      "runningProcessConfiguredPathMatches": true
+    },
+    "collectorNode": {
+      "runningProcessConfiguredPathMatches": true,
+      "sha256": "fde6a4bf8d0562f7751d1a2d6cb9b417c4cfe107bbcb0aa3e9a24e125e348f48",
+      "version": "v22.23.3"
+    },
+    "legacyDatabase": {
+      "device": 64514,
+      "inode": 685015,
+      "baselineIdentityUnchanged": true,
+      "runningProcessConfiguredPathMatches": true
+    },
+    "rankedRoutes": {
+      "method": "Execute selected AST definitions from the exact live module without importing its service/DB initialization. Nodes read only synthetic empty positions.",
+      "liveModuleSha256": "c9a0e968606e6e0ee6c41a14efd7db3894bb65cf5ba93159ace26a0df2e08f96",
+      "rows": [
+        {
+          "version": "r4",
+          "runtimeFingerprint": "6e8f99d6e218a33c6363d1efe1ee827954da269eee3854d61bfdc846946cf331",
+          "completePinnedSourceRoute": true,
+          "realSyntheticState": true,
+          "realSyntheticGreedy": true
+        },
+        {
+          "version": "r6",
+          "runtimeFingerprint": "4d36330909bacc0f2e69657da168b01194a617536d8589048b45c26de013ab6a",
+          "completePinnedSourceRoute": true,
+          "realSyntheticState": true,
+          "realSyntheticGreedy": true
+        }
+      ],
+      "strictRejections": [
+        "malformed",
+        "unknown-valid-shape"
+      ]
+    },
+    "publicHttps": {
+      "legacy": {
+        "status": "ok",
+        "sensitiveFilterReady": true
+      },
+      "shared": {
+        "enabled": true,
+        "rulesVersion": "territory-v3",
+        "supportedRulesVersions": [
+          "territory-v2",
+          "territory-v3",
+          "surface-v1"
+        ],
+        "topologyProtocols": [
+          "board-topology-v1"
+        ],
+        "rootRulesVersions": [
+          "root-v1",
+          "root-v2"
+        ],
+        "accountProfile": true,
+        "webLogin": true,
+        "webAuthMode": "password",
+        "roomSettings": true,
+        "undoVoting": true,
+        "ladder": "ladder-v3-conservative"
+      },
+      "collector": {
+        "enabled": true,
+        "supported_versions": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "consent_policy": "anonymous-replay-training-v1"
+      }
+    },
+    "nginx": {
+      "sha256": "4672066678b5d9039a631784ca0911a3e9833ed90fb6f01c014ee06b9d354c33",
+      "originalConfigurationRestored": true
+    },
+    "taskTimersDiscovered": {},
+    "services": {
+      "lifeline-game.service": {
+        "MainPID": "214150",
+        "ExecMainStartTimestamp": "Fri 2026-11-13 20:21:06 CST",
+        "ExecMainStatus": "0",
+        "WorkingDirectory": "/home/ubuntu/line-game/web/web后端",
+        "User": "ubuntu",
+        "Id": "lifeline-game.service",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "lifeline-wechat.service": {
+        "MainPID": "212548",
+        "ExecMainStartTimestamp": "Fri 2026-11-13 20:15:09 CST",
+        "ExecMainStatus": "0",
+        "WorkingDirectory": "/home/ubuntu/line-game/.deploy-artifacts/wechat-service-20261021/release",
+        "User": "ubuntu",
+        "Id": "lifeline-wechat.service",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "lifeline-training-contributions.service": {
+        "MainPID": "206727",
+        "ExecMainStartTimestamp": "Fri 2026-11-13 19:55:16 CST",
+        "ExecMainStatus": "0",
+        "WorkingDirectory": "/home/ubuntu/line-game/.deploy-artifacts/collector-v2-current-sync-20261023-r2/service/web/backend",
+        "User": "ubuntu",
+        "Id": "lifeline-training-contributions.service",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "nginx.service": {
+        "MainPID": "1293063",
+        "ExecMainStartTimestamp": "Sun 2026-04-26 10:49:55 CST",
+        "ExecMainStatus": "0",
+        "WorkingDirectory": "",
+        "User": "",
+        "Id": "nginx.service",
+        "ActiveState": "active",
+        "SubState": "running"
+      }
+    },
+    "sourceStableDuringIndependentVerification": {
+      "collector": true,
+      "shared": true,
+      "legacy": true,
+      "web": true
+    }
+  },
+  "status": "PASS_INDEPENDENT_READ_ONLY_DEPLOYMENT_CHECK",
+  "finishedAtEpoch": 1794573451.8423567,
+  "drainRestoration": {
+    "timers": {
+      "lifeline-feedback-ws-drain-20261113-r1.timer": {
+        "Id": "lifeline-feedback-ws-drain-20261113-r1.timer",
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead"
+      },
+      "lifeline-feedback-ws-drain-20261113-r2.timer": {
+        "Id": "lifeline-feedback-ws-drain-20261113-r2.timer",
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead"
+      }
+    },
+    "drains": {
+      "legacy-ws-drain": {
+        "receiptSha256": "a4cc07cc4bdfb2bfd0dda70269b8e0a5eda3e8f82aab6bb0f0281599b45e3623",
+        "status": "RESTORED_ORIGINAL_UPGRADE_ENTRY",
+        "beforeSha256": "4672066678b5d9039a631784ca0911a3e9833ed90fb6f01c014ee06b9d354c33",
+        "afterSha256": "256ad649df98922b68bff021ea0911faaff8f931c85606b2dbea56ff52b27cb5",
+        "restoredAtEpoch": 1794572005.1304126
+      },
+      "legacy-ws-drain-r2": {
+        "receiptSha256": "e496997a7b0ce7e2d77417b4d4608693ddc674ada0db2e6bfdc0e7468a06d8b7",
+        "status": "RESTORED_ORIGINAL_UPGRADE_ENTRY",
+        "beforeSha256": "4672066678b5d9039a631784ca0911a3e9833ed90fb6f01c014ee06b9d354c33",
+        "afterSha256": "256ad649df98922b68bff021ea0911faaff8f931c85606b2dbea56ff52b27cb5",
+        "lastConnectionCheck": {
+          "established8000": 15,
+          "active8000": 0,
+          "inertPublicTcp": 15,
+          "unknownTcpCounters": 0
+        },
+        "lastConnectionCheckAtEpoch": 1794572466.039228,
+        "restoredAtEpoch": 1794572470.9605217
+      }
+    }
+  }
+}

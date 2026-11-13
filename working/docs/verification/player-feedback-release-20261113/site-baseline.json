@@ -1,0 +1,191 @@
+{
+  "status": "READ_ONLY_CURRENT_BASELINE",
+  "recorded_at_epoch": 1794563361.887619,
+  "frontend": {
+    "path": "/home/ubuntu/line-game/web/web前端",
+    "tree_sha256": "157dd306ffd6ad47824167d463c6c20e039a328f0e1e203862de0f247955864a",
+    "file_count": 267,
+    "manifest_sha256": "c536148945796aa14bb191c9388ff47b80fb2f466d116224b12da866cd976457",
+    "release_id": "web-alignment-20261031-local",
+    "asset_version": "20261031-alignment-local",
+    "commit": null,
+    "declared_files": 257,
+    "declared_changed": [],
+    "unlisted_files": [
+      "TopologySetup.js",
+      "TopologySetupPanel.js",
+      "assets/research-ai/hex-player-policy-v1.training-receipt.json",
+      "assets/research-ai/three-player-policy-v1.training-receipt.json",
+      "assets/research-ai/three-player-policy-v2.training-receipt.json",
+      "assets/research-ai/three-player-policy-v3.json",
+      "assets/research-ai/three-player-policy-v3.training-receipt.json",
+      "platform/TutorialHost.js",
+      "platform/runtime.js"
+    ]
+  },
+  "nginx": {
+    "path": "/etc/nginx/conf.d/lifeline.conf",
+    "sha256": "4672066678b5d9039a631784ca0911a3e9833ed90fb6f01c014ee06b9d354c33",
+    "mapped_rows": 108,
+    "mapped_modules": 54,
+    "tokens": [
+      "20261029-unified-r1",
+      "20261030-topology-fix-r2"
+    ],
+    "prefixes": [
+      "frozen-workers/web-topology-fix-20261030-r2"
+    ],
+    "exact_root_map_present": true
+  },
+  "health": {
+    "game": {
+      "status": "ok"
+    },
+    "shared": {
+      "enabled": true,
+      "rulesVersion": "territory-v3",
+      "supportedRulesVersions": [
+        "territory-v2",
+        "territory-v3",
+        "surface-v1"
+      ],
+      "topologyProtocols": [
+        "board-topology-v1"
+      ],
+      "boardHashSchema": "board-hash-v1",
+      "rootRulesVersions": [
+        "root-v1",
+        "root-v2"
+      ],
+      "accountProfile": true,
+      "webLogin": true,
+      "webAuthMode": "password",
+      "roomSettings": true,
+      "undoVoting": true
+    },
+    "collector": {
+      "enabled": true,
+      "supported_versions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "consent_policy": "anonymous-replay-training-v1"
+    }
+  },
+  "services": {
+    "lifeline-game.service": {
+      "MainPID": "3746613",
+      "ExecMainStartTimestamp": "Thu 2026-10-29 23:33:58 CST",
+      "ExecMainStatus": "0",
+      "WorkingDirectory": "/home/ubuntu/line-game/web/web后端",
+      "User": "ubuntu",
+      "Id": "lifeline-game.service",
+      "ActiveState": "active",
+      "SubState": "running",
+      "FragmentPath": "/etc/systemd/system/lifeline-game.service"
+    },
+    "lifeline-wechat.service": {
+      "MainPID": "3931782",
+      "ExecMainStartTimestamp": "Fri 2026-10-30 12:28:36 CST",
+      "ExecMainStatus": "0",
+      "WorkingDirectory": "/home/ubuntu/line-game/.deploy-artifacts/wechat-service-20261021/release",
+      "User": "ubuntu",
+      "Id": "lifeline-wechat.service",
+      "ActiveState": "active",
+      "SubState": "running",
+      "FragmentPath": "/etc/systemd/system/lifeline-wechat.service"
+    },
+    "lifeline-training-contributions.service": {
+      "MainPID": "3930305",
+      "ExecMainStartTimestamp": "Fri 2026-10-30 12:25:23 CST",
+      "ExecMainStatus": "0",
+      "WorkingDirectory": "/home/ubuntu/line-game/.deploy-artifacts/collector-v2-current-sync-20261023-r2/service/web/backend",
+      "User": "ubuntu",
+      "Id": "lifeline-training-contributions.service",
+      "ActiveState": "active",
+      "SubState": "running",
+      "FragmentPath": "/etc/systemd/system/lifeline-training-contributions.service"
+    },
+    "nginx.service": {
+      "MainPID": "1293063",
+      "ExecMainStartTimestamp": "Sun 2026-04-26 10:49:55 CST",
+      "ExecMainStatus": "0",
+      "WorkingDirectory": "",
+      "User": "",
+      "Id": "nginx.service",
+      "ActiveState": "active",
+      "SubState": "running",
+      "FragmentPath": "/lib/systemd/system/nginx.service"
+    }
+  },
+  "shared": {
+    "path": "/home/ubuntu/line-game/.deploy-artifacts/wechat-service-20261021/release",
+    "file_count": 594,
+    "tree_sha256": "635fc76048431bc0cd292108cb0516f83c1b7cb3549b02caf4f8da4bbd7985a8",
+    "verified_manifest": {
+      "path": "/home/ubuntu/line-game/.deploy-artifacts/wechat-service-all-20261030-r4-transport/bundle/release-manifest.json",
+      "sha256": "d756e423ec1ada529b36bd146213f6d6d84253d99b1669e3a2ab210e63abdfaa",
+      "kind": "wechat-complete-runtime-release",
+      "releaseId": "wechat-service-all-20261030-r4",
+      "supportedVersions": null,
+      "candidate_count": 594,
+      "live_matches_candidate": true,
+      "changed_count": 0,
+      "missing_count": 0,
+      "extra_count": 0
+    }
+  },
+  "collector": {
+    "path": "/home/ubuntu/line-game/.deploy-artifacts/collector-v2-current-sync-20261023-r2/service",
+    "file_count": 231,
+    "tree_sha256": "1fc3cc1794a2dbe673d2bb9ec67b81c0f6b807b1ae5c9633006b90329365ad47",
+    "verified_manifest": {
+      "path": "/home/ubuntu/line-game/.deploy-artifacts/collector-turn-order-plan-20261030-a/candidate-r3/manifest.json",
+      "sha256": "8afb8f4a89073002b69c65e2844232f3c1a7d70f9dea1b3e94e983ba7f222d4f",
+      "kind": "collector-unified-release-v1",
+      "releaseId": null,
+      "supportedVersions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "candidate_count": 231,
+      "live_matches_candidate": true,
+      "changed_count": 0,
+      "missing_count": 0,
+      "extra_count": 0
+    }
+  },
+  "database_file_identity": {
+    "shared": {
+      "path": "/var/lib/lifeline-wechat/wechat.sqlite3",
+      "device": 64514,
+      "inode": 1053174
+    },
+    "collector": {
+      "path": "/home/ubuntu/line-game-data/training-contributions-v1/contributions.sqlite3",
+      "device": 64514,
+      "inode": 1179987
+    }
+  },
+  "shared_runtime_fingerprint": "6e8f99d6e218a33c6363d1efe1ee827954da269eee3854d61bfdc846946cf331",
+  "shared_room_aggregate_snapshot": {
+    "unexpired": 0,
+    "active": 0,
+    "activeRankedR4": 0,
+    "activeRankedR6": 0,
+    "schema": 6
+  },
+  "legacy_source_baseline": {
+    "web/web后端/server.py": "781d729d8e53a1b5b9f7d73561451bb4c9aac4c1278926a914738eed37684542",
+    "web/web后端/board_validation.py": "61e1a10401b44a941f482183771f6baf7814febdce01be86098f503acf7b13e4",
+    "web/tools/online_bot_bridge.mjs": "07a3a1857bb02d6f1417df552e9dca1c95991a6cc93cb092ddfe57194fafdeea",
+    "web/tools/online_bot_runtime.mjs": "12ce9cab9149cdaa9b78a00b5d210be85868ff3a1660bf3e6a6ba9592edf389e",
+    "web/tools/generate_online_roots.mjs": null,
+    "web/package.json": "d02836298858858f52f01f58c6afc45f02db04d86adad0fb3bba92ed1abb53f0"
+  },
+  "scope": "Current runtime identities and anonymous aggregate snapshot. Source bytes and synthetic rollback fixtures stay in the ignored task directory."
+}

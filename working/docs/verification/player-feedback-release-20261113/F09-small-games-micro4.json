@@ -1,0 +1,101 @@
+{
+  "status": "PASS_TWO_COMPLETE_SMALL_GAMES",
+  "scope": "Two color-swapped complete-game diagnostics on one fixed small board, no strength-admission inference.",
+  "budgetMs": 150,
+  "requestedDepth": 3,
+  "totalLimitMs": 60000,
+  "actionCap": 100,
+  "sourceHashes": {
+    "web/web前端/TopologySearchAI.js": "6067a3ad2e6960a96bb5f8a501f076e78266bdddd2d7a2dba403beab2bc685c5",
+    "web/web前端/TopologyGameEngine.js": "ab7e9440d06ae3c5c7c75cc29971c3316c480421f15025ea474ea362d4243c58",
+    "web/web前端/BoardPaths.js": "18193d52b3fdea9a0e2d9f18b30e02b5e1d25e146f3659e81a74513888cb3975",
+    "working/tmp/player-feedback-release-20261113/player-original/candidate-9472c4a6/web/web前端/TopologySearchAI.js": "51939508209e633d1cdd48236a2651e1d86b75db1bdc55a7f52ff496c413afa9"
+  },
+  "games": [
+    {
+      "candidateColor": "BLACK",
+      "boardHash": "731045d5835161d21d50885597ed6fb5f70b9fd8056b327aa39ef7e26713969d",
+      "initialStateHash": "sha256:32daab97b96e549d6663f9cdf61e9d92a479a41227adb893f938be2db4372a38",
+      "status": "natural-terminal",
+      "actions": 4,
+      "explicitPasses": 1,
+      "winner": "WHITE",
+      "areas": {
+        "BLACK": 4,
+        "WHITE": 5
+      },
+      "peakSingleActionMaterialLoss": {
+        "BLACK": {
+          "nodes": 0,
+          "coverage": 0
+        },
+        "WHITE": {
+          "nodes": 0,
+          "coverage": 0
+        }
+      },
+      "completedDepthCounts": {
+        "candidate": {
+          "2": 1
+        },
+        "baseline": {
+          "0": 1,
+          "2": 2
+        }
+      },
+      "cutOverrides": 0,
+      "maxDecisionMs": 152,
+      "elapsedMs": 540.7364,
+      "rawSha256": "cee3562fbbd71cd33d60e0557467b08e1caaec6263f6e2d68e70b4c3b7f8fb3f",
+      "sourcePreservedEveryDecision": true,
+      "everyActionCanonicallyAccepted": true
+    },
+    {
+      "candidateColor": "WHITE",
+      "boardHash": "731045d5835161d21d50885597ed6fb5f70b9fd8056b327aa39ef7e26713969d",
+      "initialStateHash": "sha256:32daab97b96e549d6663f9cdf61e9d92a479a41227adb893f938be2db4372a38",
+      "status": "natural-terminal",
+      "actions": 4,
+      "explicitPasses": 1,
+      "winner": "WHITE",
+      "areas": {
+        "BLACK": 4,
+        "WHITE": 5
+      },
+      "peakSingleActionMaterialLoss": {
+        "BLACK": {
+          "nodes": 0,
+          "coverage": 0
+        },
+        "WHITE": {
+          "nodes": 0,
+          "coverage": 0
+        }
+      },
+      "completedDepthCounts": {
+        "candidate": {
+          "0": 1,
+          "2": 2
+        },
+        "baseline": {
+          "2": 1
+        }
+      },
+      "cutOverrides": 0,
+      "maxDecisionMs": 151.43,
+      "elapsedMs": 527.9762000000001,
+      "rawSha256": "3b538fd98b5d42207907b772151f9bcf1c375ad9ea11e4113a16ca87e73ca0fe",
+      "sourcePreservedEveryDecision": true,
+      "everyActionCanonicallyAccepted": true
+    }
+  ],
+  "recordedAtUtc": "2026-11-13T11:15:23.985Z",
+  "sourceHashesAfter": {
+    "web/web前端/TopologySearchAI.js": "6067a3ad2e6960a96bb5f8a501f076e78266bdddd2d7a2dba403beab2bc685c5",
+    "web/web前端/TopologyGameEngine.js": "ab7e9440d06ae3c5c7c75cc29971c3316c480421f15025ea474ea362d4243c58",
+    "web/web前端/BoardPaths.js": "18193d52b3fdea9a0e2d9f18b30e02b5e1d25e146f3659e81a74513888cb3975",
+    "working/tmp/player-feedback-release-20261113/player-original/candidate-9472c4a6/web/web前端/TopologySearchAI.js": "51939508209e633d1cdd48236a2651e1d86b75db1bdc55a7f52ff496c413afa9"
+  },
+  "sourceStable": true,
+  "totalElapsedMs": 1125.2369
+}

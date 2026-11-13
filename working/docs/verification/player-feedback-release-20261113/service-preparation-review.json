@@ -1,0 +1,88 @@
+{
+  "status": "PREPARED_FOR_ROOT_CROSS_REVIEW",
+  "base_commit": "9472c4a69d1436b9dc2f1ef3791497df43c4de92",
+  "source_sha256": {
+    "web/web后端/wechat_online.py": "c9a0e968606e6e0ee6c41a14efd7db3894bb65cf5ba93159ace26a0df2e08f96",
+    "web/tools/validate_contribution.mjs": "bf39dbdad46da8830e85633519e70933f64cc2c9f7e26c7f509ddd440d85782a",
+    "web/tools/validate_contribution_v4.mjs": "dbe86dbabdfeaa881d304a3cca2229dc8697a639da29e3e5f80fea9c56954c4f",
+    "web/tools/activate_legacy_player_feedback_release.py": "606041c783a75f1509b66424a51c259b5e1f91b4c143440a5b8c30039e27119e",
+    "web/tools/legacy_websocket_drain.py": "230f921ea913fe89b0b9c42b74510caad6eb1dcccc1123a15bed6219babf2af3",
+    "web/tools/prepare_player_feedback_service_release.py": "2df6256f368f93783b9c04e7feaa369a1d368a03970888b68141da5793d03d33",
+    "web/tools/verify_player_feedback_service_release.py": "7998209320d2e5ba394f99d2d81e11d7d2703e15e86281c48a4a776093816d3b",
+    "wechat/tools/activate_player_feedback_service_release.py": "6b983391d1f4c890b11629725a6ee9f5e7aae00887fc353c9272adfff1c9fe11",
+    "wechat/tools/player_feedback_rollback_scan.py": "634182471ba50c835c778eb64dd680dbfe2a5de7d5135a97f84b5b98f05370e4",
+    "web/tests/test_ranked_predecessor_r4_bridge.py": "435d4dece134582bda76d9681b3e40e184146a71c0afa4d94063e1ba0b400322",
+    "web/tests/test_player_feedback_service_release.py": "6865c569a93fbb2f706e31785a15d88e7fa8253609b0a75743ffede2ddd1e10c",
+    "web/tests/test_legacy_player_feedback_release.py": "f5fffd2c09432180cc51bb152cd3769ea031480aca134e726621d1bacda9b891",
+    "web/web前端/tests/verify-contribution-connection-version-compatibility.mjs": "03702275ee206abe2ca6527c9bbffbbdb02562b7728f6a7425956d81d73cfa2d",
+    "web/web前端/tests/fixtures/contribution-current-connections-unversioned-r4.json": "8fa98f0d2690ef40bb86763627739aef56394229911397e3d289aaf3540a47b3"
+  },
+  "source_scope": "Strict contribution metadata compatibility, fixed r4/r6 ranked dispatch, current-baseline service tools and exact legacy upgrade drain",
+  "regressions": [
+    {
+      "command": "C:/Users/zcz/anaconda3/python.exe -m pytest -q web/tests/test_legacy_player_feedback_release.py web/tests/test_player_feedback_service_release.py web/tests/test_ranked_predecessor_r4_bridge.py web/tests/test_ranked_predecessor_bridge.py web/tests/test_collector_no_copy_release.py",
+      "exit_code": 0,
+      "pass": 57,
+      "skipped": 1,
+      "elapsed_seconds": 57.57,
+      "skip_reason": "Windows symbolic link creation unavailable. Separate hard-link check passed.",
+      "existing_dependency_warning": "Starlette TestClient deprecated httpx transport warning"
+    },
+    {
+      "command": "C:/Users/zcz/anaconda3/python.exe -m pytest -q web/tests/test_player_feedback_service_release.py",
+      "exit_code": 0,
+      "pass": 11
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-contribution-connection-version-compatibility.mjs",
+      "exit_code": 0,
+      "status": "PASS old actual export/current/protocol4/consent/schema/tamper/actor-only rejection"
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-contribution-explicit-consent.mjs",
+      "exit_code": 0,
+      "status": "PASS default-off, preserved queue, explicit new-policy opt-in and root-v2 exclusion"
+    },
+    {
+      "command": "node --test web/web前端/tests/training-contribution-v3.test.mjs",
+      "exit_code": 0,
+      "matrix_cases": 66,
+      "forgery_rejections": 4,
+      "privacy_rejections": 4
+    }
+  ],
+  "red_evidence": {
+    "r4_dispatch": "7 failed, 2 passed before route support",
+    "runtime_shape": "6 failed before early malformed-runtime rejection",
+    "old_contribution": "Actual captured old Codec export rejected by full-document rebuild before additive metadata projection",
+    "legacy_counter_gate": "9 failed, 7 passed before new explicit-counter gate"
+  },
+  "legacy_old_test": {
+    "file": "web/web前端/tests/verify-training-contribution.mjs",
+    "observed": "Fails its existing default-on expectation against the current default-off explicit-consent contract",
+    "product_consent_behavior": "Preserved and checked by verify-contribution-explicit-consent.mjs"
+  },
+  "actual_old_export_provenance": {
+    "collector_manifest_sha256": "8afb8f4a89073002b69c65e2844232f3c1a7d70f9dea1b3e94e983ba7f222d4f",
+    "codec_sha256": "4350feb52195f3c0fc14a1af37ec0804f04b39809134954159754af282ffd2ee",
+    "document_hash": "sha256:dd7acca7b1066c0a1129b5268b4fe607b5182500e9b45ed1e98ddf5a08951082",
+    "synthetic_actions": 2
+  },
+  "draft_only_preparation": {
+    "local_verification": "working/tmp/player-feedback-release-20261113/service-template-draft2/local-verification.json",
+    "collector_files": 243,
+    "shared_files": 1190,
+    "ranked_r4_r6_real_node_state_and_greedy": "PASS",
+    "legacy_template_manifest": "3d607072e3eeae1f87a1ad282cc0a756b5ba9bf475347f56c1bcc346a519028b",
+    "draft_receipt_issue": "Windows Git output decoding corrected to explicit UTF-8. Final package regenerates after source freeze."
+  },
+  "next_binding": "Root cross-review and a fresh final source-bound package precede remote preflight and activation.",
+  "legacy_connection_gate": {
+    "evidence": "legacy-connection-gate.json",
+    "active8000": 0,
+    "inertPublicTcp": 15,
+    "explicitCounterPositiveControl": "PASS",
+    "missingCountersBlock": true,
+    "focusedTestsPassed": 26
+  }
+}

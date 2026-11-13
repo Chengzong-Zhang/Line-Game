@@ -1,0 +1,298 @@
+{
+  "startedAtUtc": "2026-11-13T11:34:25.282Z",
+  "scope": "Production native Worker entry bundled by native-build with the reviewed compatibility plugin, executed in a real Node worker_threads Worker. This measures protocol and main-thread responsiveness. WeChat host, storage APIs and device rendering are outside this harness.",
+  "command": "node working/tmp/player-feedback-release-20261113/player-original/native-real-worker-flow.mjs --skip-cold-A",
+  "filesBefore": {
+    "wechat/minigame/src/worker-runtime.js": {
+      "sha256": "8c8227f2340716642b1597f8099a31a878440b5b15a09081fee26369cefe5974",
+      "bytes": 32062
+    },
+    "wechat/minigame/src/state.js": {
+      "sha256": "c2c3ed6176bc8974c3dd1145008c687f13d158f743ae6ebc77a42ad74c2c3f47",
+      "bytes": 20374
+    },
+    "wechat/minigame/src/storage.js": {
+      "sha256": "c3e2b58c523623d5676738a762951be8728e758324d1586981a9f87eb82ad804",
+      "bytes": 10559
+    },
+    "wechat/minigame/src/library.js": {
+      "sha256": "717586ff8c49200fb14e02cf0014a6f91d9a40a0287b5d9e474b2113d351b5f0",
+      "bytes": 13178
+    },
+    "wechat/minigame/src/scheduler.js": {
+      "sha256": "fa5dda82608eaa7a72ab7666b3d5af8f4be636cd4912f857a94f185bfb474784",
+      "bytes": 7085
+    }
+  },
+  "relatedSourcesBefore": {
+    "wechat/minigame/src/workers/index.js": {
+      "sha256": "ca22fa5105581db1b77e84d38fe6cc80bc25e2f5800eb68f88faa129e0d3b042",
+      "bytes": 535
+    },
+    "wechat/minigame/src/topology/TopologySearchAI.js": {
+      "sha256": "388bffcc166557439c21fe40f6ebd7d8524a0c6e8b6f5a246cc26e55a500b1bd",
+      "bytes": 15403
+    },
+    "web/web\u524d\u7aef/TopologySearchAI.js": {
+      "sha256": "6067a3ad2e6960a96bb5f8a501f076e78266bdddd2d7a2dba403beab2bc685c5",
+      "bytes": 15365
+    },
+    "wechat/minigame/src/topology/TopologyGameEngine.js": {
+      "sha256": "75a7d1c04e86a6c502f6eb2a05060262c4505540401b92e6a2c888380650806c",
+      "bytes": 53195
+    },
+    "web/web\u524d\u7aef/TopologyGameEngine.js": {
+      "sha256": "ab7e9440d06ae3c5c7c75cc29971c3316c480421f15025ea474ea362d4243c58",
+      "bytes": 53165
+    },
+    "web/web\u524d\u7aef/ReplayCodec.js": {
+      "sha256": "dbb711488830cfe5dff9f98a02b7b834bc9862d5a82c12e05e90817aa1921486",
+      "bytes": 43747
+    },
+    "wechat/minigame/compat/web/ReplayCodec.js": {
+      "sha256": "6b9bcc8e390d96df09f23aec9164bc154cacc48c4746d42553c7c7d4e84aa075",
+      "bytes": 43466
+    }
+  },
+  "replays": [
+    {
+      "label": "A",
+      "inputSha256": "b460deab970731ddfae34fa315ca11640e3c3969e47838e278eb1919bbad5119",
+      "events": 151,
+      "stages": [
+        {
+          "stage": "cancel",
+          "firstCompletedProgressMs": 570.3296,
+          "completed": 1,
+          "elapsedMs": 15.985500000000002,
+          "noStaleSuccessfulFinal": true
+        },
+        {
+          "stage": "import",
+          "elapsedMs": 68672.52369999999,
+          "progressMessages": 152,
+          "completeEncodedHash": "sha256:a4f12948c8767eac0042996367cf69e26f3e24b24d810b31c0e279bc59c9c46b",
+          "completeStateMatchesOriginalCommitment": true,
+          "completeEncodedBytesUtf8": 986055,
+          "historyHashCount": 151
+        },
+        {
+          "stage": "state",
+          "cursor": 0,
+          "elapsedMs": 112.01300000000629,
+          "completeEncodedHash": "sha256:d9fe895080c345dcdebec4c61a7e0476bc8d6fa04054680fe47939ce6b2ea93d",
+          "completeStateMatchesOriginalCommitment": true,
+          "completeEncodedBytesUtf8": 21188,
+          "historyHashCount": 1
+        },
+        {
+          "stage": "state",
+          "cursor": 151,
+          "elapsedMs": 872.8791000000056,
+          "completeEncodedHash": "sha256:a4f12948c8767eac0042996367cf69e26f3e24b24d810b31c0e279bc59c9c46b",
+          "completeStateMatchesOriginalCommitment": true,
+          "completeEncodedBytesUtf8": 986055,
+          "historyHashCount": 151
+        },
+        {
+          "stage": "state",
+          "cursor": 150,
+          "elapsedMs": 851.5910000000003,
+          "completeEncodedHash": "sha256:4f28267528791e834c16589febdc50ee2c3429e49674767c7a90551d90a776b3",
+          "completeStateMatchesOriginalCommitment": true,
+          "completeEncodedBytesUtf8": 985936,
+          "historyHashCount": 151
+        },
+        {
+          "stage": "state",
+          "cursor": 75,
+          "elapsedMs": 4122.892899999992,
+          "completeEncodedHash": "sha256:a31f728761a25d21cb8268354ce00a03d1660c6282ef8c5f34fda8ba9c183aa5",
+          "completeStateMatchesOriginalCommitment": true,
+          "completeEncodedBytesUtf8": 325969,
+          "historyHashCount": 76
+        },
+        {
+          "stage": "state",
+          "cursor": 151,
+          "elapsedMs": 939.4401000000071,
+          "completeEncodedHash": "sha256:a4f12948c8767eac0042996367cf69e26f3e24b24d810b31c0e279bc59c9c46b",
+          "completeStateMatchesOriginalCommitment": true,
+          "completeEncodedBytesUtf8": 986055,
+          "historyHashCount": 151
+        },
+        {
+          "stage": "export",
+          "elapsedMs": 937.1902999999875,
+          "originalDocumentPreserved": true,
+          "canonicalDocumentHash": "sha256:b351b512ac6f7b6cb995cf1e18f6d2067888d0855de03bce13ea6241bf9f923c"
+        }
+      ],
+      "coldValidation": {
+        "receipt": "native-real-worker-after-final-state-before-final-worker.json",
+        "basis": "Fresh Worker cold validation completed with the final state.js guard and complete original commitment. Root reviewed the subsequent Worker delta as two progress calls guarded by engine.isTopologyBoard, which is true on this topology path.",
+        "elapsedMs": 69704.90810000002,
+        "freshWorker": true,
+        "topologySnapshotOmitted": true,
+        "completeActionsPreserved": true,
+        "completeEncodedHash": "sha256:a4f12948c8767eac0042996367cf69e26f3e24b24d810b31c0e279bc59c9c46b",
+        "completeStateMatchesOriginalCommitment": true,
+        "historyHashCount": 151,
+        "testedWorkerSha256": "a9115ed4c3ba28060727c9982eb33bcd510079f169253fbb1e8fd638689e7f54",
+        "testedFinalStateSha256": "c2c3ed6176bc8974c3dd1145008c687f13d158f743ae6ebc77a42ad74c2c3f47"
+      },
+      "status": "PASS_NATIVE_REAL_WORKER_ORIGINAL_REPLAY"
+    },
+    {
+      "label": "B",
+      "inputSha256": "0c037b49ac5d32fc123d2e7c685d9416c7ba1c34ef3ba50a6902ff53e1727afc",
+      "events": 41,
+      "stages": [
+        {
+          "stage": "cancel",
+          "firstCompletedProgressMs": 427.281799999997,
+          "completed": 1,
+          "elapsedMs": 6.761899999997695,
+          "noStaleSuccessfulFinal": true
+        },
+        {
+          "stage": "import",
+          "elapsedMs": 3167.3304999999964,
+          "progressMessages": 42,
+          "completeEncodedHash": "sha256:a564f845890bf77a35df56dd28aad628c8352253f0f73b2446d1dc69aad3f59e",
+          "completeStateMatchesOriginalCommitment": true,
+          "completeEncodedBytesUtf8": 118232,
+          "historyHashCount": 39
+        },
+        {
+          "stage": "state",
+          "cursor": 0,
+          "elapsedMs": 54.73990000000049,
+          "completeEncodedHash": "sha256:39b9cb72beb26baf1e86584fecaf6ad968895cf0c14ab94674ea2996eb7c878f",
+          "completeStateMatchesOriginalCommitment": true,
+          "completeEncodedBytesUtf8": 12107,
+          "historyHashCount": 1
+        },
+        {
+          "stage": "state",
+          "cursor": 41,
+          "elapsedMs": 69.82910000000265,
+          "completeEncodedHash": "sha256:a564f845890bf77a35df56dd28aad628c8352253f0f73b2446d1dc69aad3f59e",
+          "completeStateMatchesOriginalCommitment": true,
+          "completeEncodedBytesUtf8": 118232,
+          "historyHashCount": 39
+        },
+        {
+          "stage": "state",
+          "cursor": 40,
+          "elapsedMs": 75.9210000000021,
+          "completeEncodedHash": "sha256:2fe7beef34a2a72d40025e30ecfef5849cf8734be2f5ad4621ee09430f2dd515",
+          "completeStateMatchesOriginalCommitment": true,
+          "completeEncodedBytesUtf8": 118135,
+          "historyHashCount": 39
+        },
+        {
+          "stage": "state",
+          "cursor": 20,
+          "elapsedMs": 514.1964999999909,
+          "completeEncodedHash": "sha256:1d997e8fa94d53f0c4b6c202a8210cee68a296bc2484e4fefad7362f20c694f7",
+          "completeStateMatchesOriginalCommitment": true,
+          "completeEncodedBytesUtf8": 53160,
+          "historyHashCount": 21
+        },
+        {
+          "stage": "state",
+          "cursor": 41,
+          "elapsedMs": 70.14879999999539,
+          "completeEncodedHash": "sha256:a564f845890bf77a35df56dd28aad628c8352253f0f73b2446d1dc69aad3f59e",
+          "completeStateMatchesOriginalCommitment": true,
+          "completeEncodedBytesUtf8": 118232,
+          "historyHashCount": 39
+        },
+        {
+          "stage": "export",
+          "elapsedMs": 90.65579999999318,
+          "originalDocumentPreserved": true,
+          "canonicalDocumentHash": "sha256:7fe9c4a9ea6f77804737a89c07197c185c0321e7582e0c73c906352e13ba249e"
+        },
+        {
+          "stage": "cold-validate-save",
+          "elapsedMs": 2172.541599999997,
+          "progressMessages": 42,
+          "freshWorker": true,
+          "topologySnapshotOmitted": true,
+          "completeActionsPreserved": true,
+          "completeEncodedHash": "sha256:a564f845890bf77a35df56dd28aad628c8352253f0f73b2446d1dc69aad3f59e",
+          "completeStateMatchesOriginalCommitment": true,
+          "completeEncodedBytesUtf8": 118232,
+          "historyHashCount": 39
+        }
+      ],
+      "status": "PASS_NATIVE_REAL_WORKER_ORIGINAL_REPLAY"
+    }
+  ],
+  "workerBundle": {
+    "sha256": "2c53990384e11a8a985df795366a2e77000f58e2732a5d56085a8d37b2a40774",
+    "sourceEntry": "wechat/minigame/src/workers/index.js",
+    "buildAdapter": "wechat/minigame/tools/native-build.mjs"
+  },
+  "status": "PASS_NATIVE_REAL_WORKER_ORIGINAL_FILES",
+  "maxMainThreadHeartbeatGapMs": 50.84789999999339,
+  "mainThreadHeartbeatTicks": 2766,
+  "filesAfter": {
+    "wechat/minigame/src/worker-runtime.js": {
+      "sha256": "8c8227f2340716642b1597f8099a31a878440b5b15a09081fee26369cefe5974",
+      "bytes": 32062
+    },
+    "wechat/minigame/src/state.js": {
+      "sha256": "c2c3ed6176bc8974c3dd1145008c687f13d158f743ae6ebc77a42ad74c2c3f47",
+      "bytes": 20374
+    },
+    "wechat/minigame/src/storage.js": {
+      "sha256": "c3e2b58c523623d5676738a762951be8728e758324d1586981a9f87eb82ad804",
+      "bytes": 10559
+    },
+    "wechat/minigame/src/library.js": {
+      "sha256": "717586ff8c49200fb14e02cf0014a6f91d9a40a0287b5d9e474b2113d351b5f0",
+      "bytes": 13178
+    },
+    "wechat/minigame/src/scheduler.js": {
+      "sha256": "fa5dda82608eaa7a72ab7666b3d5af8f4be636cd4912f857a94f185bfb474784",
+      "bytes": 7085
+    }
+  },
+  "relatedSourcesAfter": {
+    "wechat/minigame/src/workers/index.js": {
+      "sha256": "ca22fa5105581db1b77e84d38fe6cc80bc25e2f5800eb68f88faa129e0d3b042",
+      "bytes": 535
+    },
+    "wechat/minigame/src/topology/TopologySearchAI.js": {
+      "sha256": "388bffcc166557439c21fe40f6ebd7d8524a0c6e8b6f5a246cc26e55a500b1bd",
+      "bytes": 15403
+    },
+    "web/web\u524d\u7aef/TopologySearchAI.js": {
+      "sha256": "6067a3ad2e6960a96bb5f8a501f076e78266bdddd2d7a2dba403beab2bc685c5",
+      "bytes": 15365
+    },
+    "wechat/minigame/src/topology/TopologyGameEngine.js": {
+      "sha256": "75a7d1c04e86a6c502f6eb2a05060262c4505540401b92e6a2c888380650806c",
+      "bytes": 53195
+    },
+    "web/web\u524d\u7aef/TopologyGameEngine.js": {
+      "sha256": "ab7e9440d06ae3c5c7c75cc29971c3316c480421f15025ea474ea362d4243c58",
+      "bytes": 53165
+    },
+    "web/web\u524d\u7aef/ReplayCodec.js": {
+      "sha256": "dbb711488830cfe5dff9f98a02b7b834bc9862d5a82c12e05e90817aa1921486",
+      "bytes": 43747
+    },
+    "wechat/minigame/compat/web/ReplayCodec.js": {
+      "sha256": "6b9bcc8e390d96df09f23aec9164bc154cacc48c4746d42553c7c7d4e84aa075",
+      "bytes": 43466
+    }
+  },
+  "ownedSourcesUnchangedDuringHarness": true,
+  "changedRelatedSources": [],
+  "finishedAtUtc": "2026-11-13T11:35:49.614Z",
+  "sourceBindingScope": "Recorded protocol run with worker-runtime 8c8227f2. Subsequent VALIDATE_SAVE prefix-cache reuse and application idle-worker lifetime changes are validated by the final real application A/B run, separately owned by replay_performance."
+}

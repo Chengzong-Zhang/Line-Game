@@ -1,0 +1,150 @@
+{
+  "status": "PASS_B_APP_REAL_WORKER",
+  "scope": "Production Mini App/session handlers with Canvas and native platform stubs. Production workers/index.js runs in real Node worker_threads through the reviewed native-build adapters. WeChat host and device rendering require separate acceptance.",
+  "command": "node working/tmp/player-feedback-release-20261113/player-original/native9-app-flow.mjs B",
+  "filesBefore": {
+    "wechat/minigame/src/app.js": {
+      "sha256": "92373f09e029c012b99ae0bfc3b7c93b1f0d0aae2fdd5842f1f4b3f53065671f",
+      "bytes": 176998
+    },
+    "wechat/minigame/src/session.js": {
+      "sha256": "16c9a0dcef3e5ed4ed22d9410805a7bfdeb23518a68d2275dd77144a2bd0e05d",
+      "bytes": 37105
+    },
+    "wechat/minigame/src/screens.js": {
+      "sha256": "970e64a8c50db9391cebf426401b72589dd34225184181f2a9d56411c06c4481",
+      "bytes": 15238
+    },
+    "wechat/minigame/src/i18n.js": {
+      "sha256": "ea4e9e92ac429ffc863b6fdb1f3bc4244829ee16497002a51fbf88c072984dd4",
+      "bytes": 34994
+    },
+    "wechat/minigame/src/scheduler.js": {
+      "sha256": "fa5dda82608eaa7a72ab7666b3d5af8f4be636cd4912f857a94f185bfb474784",
+      "bytes": 7085
+    },
+    "wechat/minigame/src/worker-runtime.js": {
+      "sha256": "7d294c1d84fe40c1a549afc63644536e0f6e1ccd8ece71c5310ea0920ff62c8e",
+      "bytes": 31984
+    },
+    "wechat/minigame/src/state.js": {
+      "sha256": "5b2792a3e28352d7570eb3275aeec0f183158ca15879274aaa92dd08e3c14fcb",
+      "bytes": 20655
+    },
+    "wechat/minigame/src/storage.js": {
+      "sha256": "c3e2b58c523623d5676738a762951be8728e758324d1586981a9f87eb82ad804",
+      "bytes": 10559
+    },
+    "wechat/minigame/src/library.js": {
+      "sha256": "717586ff8c49200fb14e02cf0014a6f91d9a40a0287b5d9e474b2113d351b5f0",
+      "bytes": 13178
+    }
+  },
+  "stages": [
+    {
+      "stage": "app-import",
+      "elapsedMs": 3275.845,
+      "maxMainThreadHeartbeatGapMs": 55.293
+    },
+    {
+      "stage": "app-export",
+      "elapsedMs": 114.968,
+      "maxMainThreadHeartbeatGapMs": 31.339
+    },
+    {
+      "stage": "app-open-replay",
+      "elapsedMs": 2546.199,
+      "maxMainThreadHeartbeatGapMs": 2302.925
+    },
+    {
+      "stage": "app-seek-0",
+      "elapsedMs": 72.252,
+      "maxMainThreadHeartbeatGapMs": 70.395
+    },
+    {
+      "stage": "app-seek-41",
+      "elapsedMs": 80.897,
+      "maxMainThreadHeartbeatGapMs": 28.743
+    },
+    {
+      "stage": "app-seek-40",
+      "elapsedMs": 2121.888,
+      "maxMainThreadHeartbeatGapMs": 2117.159
+    },
+    {
+      "stage": "app-seek-20",
+      "elapsedMs": 2158.02,
+      "maxMainThreadHeartbeatGapMs": 2155.611
+    },
+    {
+      "stage": "app-seek-41",
+      "elapsedMs": 523.207,
+      "maxMainThreadHeartbeatGapMs": 521.902
+    },
+    {
+      "stage": "app-exit-replay",
+      "elapsedMs": 10.564,
+      "maxMainThreadHeartbeatGapMs": 10.541
+    }
+  ],
+  "workerBundleSha256": "ca6f85d0fc391d066b1bfbb2b2d2999933e3dbdd91742d21918c1d3f079626ea",
+  "inputSha256": "0c037b49ac5d32fc123d2e7c685d9416c7ba1c34ef3ba50a6902ff53e1727afc",
+  "events": 41,
+  "finalStateHash": "sha256:a564f845890bf77a35df56dd28aad628c8352253f0f73b2446d1dc69aad3f59e",
+  "originalLiveGamePreservedDuringImport": true,
+  "sourceTextExportExact": true,
+  "replayExitRestoresImportedCompleteState": true,
+  "maxMainThreadHeartbeatGapMs": 2302.925,
+  "requests": [
+    "STATE",
+    "STATE",
+    "IMPORT_REPLAY",
+    "EXPORT_REPLAY",
+    "VALIDATE_SAVE",
+    "STATE",
+    "STATE",
+    "STATE",
+    "STATE",
+    "STATE",
+    "STATE"
+  ],
+  "filesAfter": {
+    "wechat/minigame/src/app.js": {
+      "sha256": "92373f09e029c012b99ae0bfc3b7c93b1f0d0aae2fdd5842f1f4b3f53065671f",
+      "bytes": 176998
+    },
+    "wechat/minigame/src/session.js": {
+      "sha256": "16c9a0dcef3e5ed4ed22d9410805a7bfdeb23518a68d2275dd77144a2bd0e05d",
+      "bytes": 37105
+    },
+    "wechat/minigame/src/screens.js": {
+      "sha256": "970e64a8c50db9391cebf426401b72589dd34225184181f2a9d56411c06c4481",
+      "bytes": 15238
+    },
+    "wechat/minigame/src/i18n.js": {
+      "sha256": "ea4e9e92ac429ffc863b6fdb1f3bc4244829ee16497002a51fbf88c072984dd4",
+      "bytes": 34994
+    },
+    "wechat/minigame/src/scheduler.js": {
+      "sha256": "fa5dda82608eaa7a72ab7666b3d5af8f4be636cd4912f857a94f185bfb474784",
+      "bytes": 7085
+    },
+    "wechat/minigame/src/worker-runtime.js": {
+      "sha256": "7d294c1d84fe40c1a549afc63644536e0f6e1ccd8ece71c5310ea0920ff62c8e",
+      "bytes": 31984
+    },
+    "wechat/minigame/src/state.js": {
+      "sha256": "5b2792a3e28352d7570eb3275aeec0f183158ca15879274aaa92dd08e3c14fcb",
+      "bytes": 20655
+    },
+    "wechat/minigame/src/storage.js": {
+      "sha256": "c3e2b58c523623d5676738a762951be8728e758324d1586981a9f87eb82ad804",
+      "bytes": 10559
+    },
+    "wechat/minigame/src/library.js": {
+      "sha256": "717586ff8c49200fb14e02cf0014a6f91d9a40a0287b5d9e474b2113d351b5f0",
+      "bytes": 13178
+    }
+  },
+  "sourceBytesUnchanged": true
+}

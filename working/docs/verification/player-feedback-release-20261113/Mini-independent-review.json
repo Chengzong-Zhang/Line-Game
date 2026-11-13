@@ -1,0 +1,24 @@
+{
+  "status": "PASS_REVIEWED_SCOPE",
+  "reproducedBefore": {
+    "accepted": true,
+    "suppliedHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "computedHash": "sha256:a8d85bf156c9bfb8382aae16ebd4f6d33132902146a4002a79f5ae9e5422787b"
+  },
+  "after": {
+    "rejected": true,
+    "code": "TOPOLOGY_STATE_MISMATCH"
+  },
+  "sourceHashes": {
+    "app.js": "92373f09e029c012b99ae0bfc3b7c93b1f0d0aae2fdd5842f1f4b3f53065671f",
+    "session.js": "ccb026f553ff84e3fa399603aee3f73adb3203bde675408e0a881c38d0ea7948",
+    "storage.js": "c3e2b58c523623d5676738a762951be8728e758324d1586981a9f87eb82ad804",
+    "library.js": "717586ff8c49200fb14e02cf0014a6f91d9a40a0287b5d9e474b2113d351b5f0",
+    "state.js": "c2c3ed6176bc8974c3dd1145008c687f13d158f743ae6ebc77a42ad74c2c3f47",
+    "scheduler.js": "fa5dda82608eaa7a72ab7666b3d5af8f4be636cd4912f857a94f185bfb474784",
+    "worker-runtime.js": "a9115ed4c3ba28060727c9982eb33bcd510079f169253fbb1e8fd638689e7f54",
+    "workers/index.js": "ca22fa5105581db1b77e84d38fe6cc80bc25e2f5800eb68f88faa129e0d3b042"
+  },
+  "recordedAtUtc": "2026-11-13T11:29:31.261Z",
+  "scope": "Independent read-only review of Mini app/session/storage/library/state/scheduler/runtime/worker boundary. No additional confirmed blocker in the reviewed paths. Source changed during the broader review, final hashes bind this receipt."
+}

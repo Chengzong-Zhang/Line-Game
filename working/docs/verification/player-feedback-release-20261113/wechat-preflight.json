@@ -1,0 +1,100 @@
+{
+  "status": "PASS_LOCAL_RELEASE_PREFLIGHT",
+  "checkedAtUtc": "2026-11-13T09:51:17.885Z",
+  "sourceCommit": "9472c4a6",
+  "candidateId": "0.14.4-f5363a166d81-1KGmRa",
+  "candidateReceiptSha256": "9f0da1e55a3c87459d4e022278d2adca6a586d46144373db6949a9a703cae7b8",
+  "version": "0.14.4",
+  "profile": "online",
+  "config": {
+    "apiBase": "https://lifelinegame.cn",
+    "onlineEnabled": true,
+    "workerTimeoutMs": 15000
+  },
+  "files": 35,
+  "mainPackageBytes": 2425963,
+  "totalPackageBytes": 20579779,
+  "sourceInputs": 219,
+  "nativeCompatibilityOverrides": 27,
+  "sourceManifestFiles": 85,
+  "sourceManifestMismatches": [],
+  "candidateInputMismatches": [],
+  "offlineDistPreserved": true,
+  "importantSourceHashes": {
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "web/web前端/ReplayCodec.js": "c1100d926e7666a6e77f8faa56c5ee32156777af3984ab2ee13607cb2cea1fc6",
+    "web/web前端/ReplayCompatibility.js": "98f4ecbfba0322c683128803d81e7e885946ab2232f34e4092b36d738fcfbcbb",
+    "web/web前端/TopologyGameEngine.js": "6666c6d3b3bd0385c4054d7e9b61b44a5c5a412d11a19be86d861bb7820f3958",
+    "web/web前端/TopologyTerritoryExplanation.js": "1a1e37a5709f7e302de5af1973e39c5d86355997640760323c9fa1196052c1ad",
+    "wechat/minigame/compat/web/GameEngine.js": "2289324d4644e216733520b062001077dcdced193098630e85fd274b7be4d7c6",
+    "wechat/minigame/compat/web/ReplayCodec.js": "8d5281359e3a2bf63e4e5c628458bfefd4817bf55c0391924f88b8fc5afc0e20",
+    "wechat/minigame/src/topology/GameEngine.js": "38a28b05a41a71034dc4a556d6139b57eea8ca644f9c0d299fa6edc3536e67fc",
+    "wechat/minigame/src/topology/TopologyGameEngine.js": "785a8fe5f0c0a67933b9930ea1a2d58d3a0b87c8a400136a01d8f74c9b10b7b6"
+  },
+  "checks": [
+    {
+      "command": "node --test --test-concurrency=1 --test-timeout=180000 wechat/minigame/tests/online-candidate.test.mjs wechat/minigame/tests/candidate-review-boundaries.test.mjs",
+      "exitCode": 0,
+      "passed": 5,
+      "failed": 0,
+      "elapsedMs": 12128.6693
+    },
+    {
+      "command": "prepareCandidate({online:true,apiBase:lifelinegame.cn,terminalAdmission:combined-admission-v5-r2.json})",
+      "exitCode": 0,
+      "elapsedMs": 2315.6767999999997,
+      "reproducibleDoubleBuild": true
+    },
+    {
+      "command": "node wechat/ci/transfer.mjs plan --online --candidate <frozenCandidate>",
+      "exitCode": 0,
+      "status": "PLAN_ONLY_NO_KEY_READ_NO_NETWORK"
+    }
+  ],
+  "credentials": {
+    "matchingAppIdKeyFilePresent": true,
+    "keyContentsRead": false,
+    "validity": "NOT_VERIFIED"
+  },
+  "tools": {
+    "node": "C:/Program Files/nodejs/node.exe",
+    "npm": "C:/Program Files/nodejs/npm.cmd",
+    "sdkPackage": "working/tmp/publication-20261101/ci-isolated/wechat/ci/node_modules/miniprogram-ci",
+    "sdkVersion": "2.1.31",
+    "safeLocalRunner": "working/tmp/player-feedback-release-20261113/run-wechat-transfer.mjs",
+    "developerToolsCli": "NOT_FOUND_IN_INSPECTED_COMMON_PATHS_OR_UNINSTALL_ENTRIES"
+  },
+  "channelStages": {
+    "uploaded": "NOT_RUN",
+    "experienceVersionConfigured": "NOT_VERIFIED",
+    "submittedForReview": "NOT_RUN",
+    "reviewApproved": "NOT_VERIFIED",
+    "published": "NOT_RUN",
+    "physicalDevice": "NOT_RUN"
+  },
+  "officialSources": [
+    {
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/devtools/ci.html",
+      "retrieved": true,
+      "status": 200
+    },
+    {
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/framework/quickstart/release.html",
+      "retrieved": true,
+      "status": 200
+    }
+  ],
+  "apiResearch": {
+    "sdkSupports": [
+      "preview",
+      "upload"
+    ],
+    "currentRepositorySupports": [
+      "plan",
+      "preview",
+      "upload"
+    ],
+    "reviewAndPublishRoute": "Authenticated official WeChat management UI. No verified configured Open Platform review/publish API integration found.",
+    "openPlatformDocumentation": "Previously known and guessed current audit/release routes returned not found. Do not use unverified routes or private management endpoints."
+  }
+}

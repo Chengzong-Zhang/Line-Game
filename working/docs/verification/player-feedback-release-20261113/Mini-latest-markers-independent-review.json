@@ -1,0 +1,85 @@
+{
+  "recordedAtUtc": "2026-11-13T11:52:02.220Z",
+  "scope": "Independent synthetic metadata oracle using legacy latest-move replay and complete rule hashes",
+  "sourceHashes": {
+    "state.js": "fbe3cb3e26fe8bd736677c06c893ae24e0fbcc45e3be92b8bc5c7461117a1af3",
+    "worker-runtime.js": "2de2214932c73a70d39aa32629162f34f1150cbca09b6672d8f738d7e3708320",
+    "topology-latest-moves.js": "5a025b6f7fa81b2022027d9b89b0fc9cc6d22068c9fca27e55f824632287bc32",
+    "app.js": "bafc4e67dffa3f7078debebd6f417fee5bbeed4a53dad314afd768719a64211a",
+    "session.js": "16c9a0dcef3e5ed4ed22d9410805a7bfdeb23518a68d2275dd77144a2bd0e05d"
+  },
+  "cases": [
+    {
+      "name": "cylinder cuts and checkpoint-like rewinds",
+      "status": "PASS",
+      "detail": {
+        "cursors": [
+          0,
+          3,
+          4,
+          2,
+          4,
+          1,
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "name": "explicit PASS and non-current resignation",
+      "status": "PASS"
+    },
+    {
+      "name": "full Superko and markers across cursor16 rewind",
+      "status": "PASS"
+    },
+    {
+      "name": "actorless three-seat non-default turn order",
+      "status": "PASS"
+    },
+    {
+      "name": "automatic PASS clears the surviving last node",
+      "status": "PASS"
+    },
+    {
+      "name": "native import and compact save validation retain markers",
+      "status": "PASS"
+    },
+    {
+      "name": "strict Web import adopts complete display history",
+      "status": "PASS"
+    },
+    {
+      "name": "AI speculation preserves metadata along with rules",
+      "status": "PASS"
+    },
+    {
+      "name": "failed action and batch preserve accepted metadata",
+      "status": "PASS"
+    }
+  ],
+  "sourceHashesAfter": {
+    "state.js": "fbe3cb3e26fe8bd736677c06c893ae24e0fbcc45e3be92b8bc5c7461117a1af3",
+    "worker-runtime.js": "2de2214932c73a70d39aa32629162f34f1150cbca09b6672d8f738d7e3708320",
+    "topology-latest-moves.js": "5a025b6f7fa81b2022027d9b89b0fc9cc6d22068c9fca27e55f824632287bc32",
+    "app.js": "bafc4e67dffa3f7078debebd6f417fee5bbeed4a53dad314afd768719a64211a",
+    "session.js": "16c9a0dcef3e5ed4ed22d9410805a7bfdeb23518a68d2275dd77144a2bd0e05d"
+  },
+  "sourceStable": true,
+  "status": "PASS",
+  "review": {
+    "status": "PASS_REVIEWED_SCOPE",
+    "findings": [],
+    "reviewed": [
+      "WeakMap state-capture/restore keeps display metadata outside encoded rules",
+      "replayBatch seeds the transaction and publishes markers only after a successful batch",
+      "actual no-move probes clear implicit PASS markers",
+      "failed actions, batches and search restore complete rule state and display metadata",
+      "checkpoints retain and budget exact marker copies",
+      "2D and 3D consume supplied metadata including an authoritative empty object",
+      "legacy snapshots retain their old tracker fallback"
+    ],
+    "command": "node working/tmp/player-feedback-release-20261113/player-original/verify-worker-latest-oracle.mjs",
+    "scope": "Synthetic Node/runtime independent review and oracle checks. Actual original A/B App heartbeat acceptance is recorded separately."
+  }
+}

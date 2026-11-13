@@ -1,0 +1,112 @@
+{
+  "status": "FAIL_NATIVE_ORIGINAL_REPLAY_SEEK_PERFORMANCE",
+  "scope": "Production native workers/index.js through native-build reviewed adapters in a real Node worker_threads Worker. Full state commitments checked independently.",
+  "inputSha256": "b460deab970731ddfae34fa315ca11640e3c3969e47838e278eb1919bbad5119",
+  "events": 151,
+  "productionBundleSha256": "a4f3c6fb7fd24cbce8d1f80c9f3cbeb24f64073635fe2733601fa0f458dc6509",
+  "sourceIdentityAtCutoff": {
+    "wechat/minigame/src/worker-runtime.js": {
+      "sha256": "80792a771d670118724741431486df64a644cfc810a2e77a354afa030644ed68",
+      "bytes": 30789
+    },
+    "wechat/minigame/src/state.js": {
+      "sha256": "f9e05fddeedc5801ecf5ee01773455bd3af6e0fc0cd49748bd1c50a1c9d6d8f2",
+      "bytes": 20189
+    },
+    "wechat/minigame/src/storage.js": {
+      "sha256": "c3e2b58c523623d5676738a762951be8728e758324d1586981a9f87eb82ad804",
+      "bytes": 10559
+    },
+    "wechat/minigame/src/library.js": {
+      "sha256": "717586ff8c49200fb14e02cf0014a6f91d9a40a0287b5d9e474b2113d351b5f0",
+      "bytes": 13178
+    },
+    "wechat/minigame/src/scheduler.js": {
+      "sha256": "fa5dda82608eaa7a72ab7666b3d5af8f4be636cd4912f857a94f185bfb474784",
+      "bytes": 7085
+    }
+  },
+  "completedStages": [
+    {
+      "atUtc": "2026-11-13T11:16:02.003Z",
+      "label": "A",
+      "stage": "cancel",
+      "firstCompletedProgressMs": 538.7278999999999,
+      "completed": 1,
+      "elapsedMs": 19.028299999999945,
+      "noStaleSuccessfulFinal": true
+    },
+    {
+      "atUtc": "2026-11-13T11:17:15.137Z",
+      "label": "A",
+      "stage": "import",
+      "elapsedMs": 73116.0857,
+      "progressMessages": 152,
+      "completeEncodedHash": "sha256:a4f12948c8767eac0042996367cf69e26f3e24b24d810b31c0e279bc59c9c46b",
+      "completeStateMatchesOriginalCommitment": true,
+      "historyHashCount": 151
+    },
+    {
+      "atUtc": "2026-11-13T11:17:15.305Z",
+      "label": "A",
+      "stage": "state",
+      "cursor": 0,
+      "elapsedMs": 162.19749999999476,
+      "completeEncodedHash": "sha256:d9fe895080c345dcdebec4c61a7e0476bc8d6fa04054680fe47939ce6b2ea93d",
+      "completeStateMatchesOriginalCommitment": true,
+      "historyHashCount": 1
+    },
+    {
+      "atUtc": "2026-11-13T11:18:18.037Z",
+      "label": "A",
+      "stage": "state",
+      "cursor": 151,
+      "elapsedMs": 62717.943400000004,
+      "completeEncodedHash": "sha256:a4f12948c8767eac0042996367cf69e26f3e24b24d810b31c0e279bc59c9c46b",
+      "completeStateMatchesOriginalCommitment": true,
+      "historyHashCount": 151
+    },
+    {
+      "atUtc": "2026-11-13T11:19:33.140Z",
+      "label": "A",
+      "stage": "state",
+      "cursor": 150,
+      "elapsedMs": 75079.82940000002,
+      "completeEncodedHash": "sha256:4f28267528791e834c16589febdc50ee2c3429e49674767c7a90551d90a776b3",
+      "completeStateMatchesOriginalCommitment": true,
+      "historyHashCount": 151
+    },
+    {
+      "atUtc": "2026-11-13T11:19:48.485Z",
+      "label": "A",
+      "stage": "state",
+      "cursor": 75,
+      "elapsedMs": 15295.279600000009,
+      "completeEncodedHash": "sha256:a31f728761a25d21cb8268354ce00a03d1660c6282ef8c5f34fda8ba9c183aa5",
+      "completeStateMatchesOriginalCommitment": true,
+      "historyHashCount": 76
+    }
+  ],
+  "stoppedAfterSlowSeek": true,
+  "unexecutedStages": [
+    "final second seek151",
+    "export",
+    "cold VALIDATE_SAVE",
+    "B41 flow"
+  ],
+  "stopReason": "Root requested preserving evidence and stopping after further seek over10s. A150 took75.080s and A75 took15.295s.",
+  "mainThreadHeartbeatMeasurement": "Not retained when the controlled harness process was stopped. Final corrected run will record it.",
+  "isolatedCacheSizing": {
+    "scope": "Isolated diagnostic bundle only. Production files unchanged. Capture at final IMPORT adopt.",
+    "productionBundleSha256": "a4f3c6fb7fd24cbce8d1f80c9f3cbeb24f64073635fe2733601fa0f458dc6509",
+    "inputSha256": "b460deab970731ddfae34fa315ca11640e3c3969e47838e278eb1919bbad5119",
+    "elapsedMs": 70912.8689,
+    "maxMainThreadHeartbeatGapMs": 49.10770000000048,
+    "geometryBytes": 893978,
+    "metadataBytes": 89564,
+    "capturedStateBytes": 1944792,
+    "encodedTopologyStateBytes": 1972110,
+    "historyBytes": 1622568,
+    "historyCount": 151
+  }
+}

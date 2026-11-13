@@ -1,0 +1,17 @@
+{
+  "recordedAtUtc": "2026-11-13T10:21:58.159500+00:00",
+  "status": "REPRODUCED_BEFORE_FIX",
+  "command": "node --test --test-timeout=30000 tests/native-topology-file-feedback.test.mjs",
+  "cwd": "wechat/minigame",
+  "exitCode": 1,
+  "failure": "Verified native topology replay import completed with zero library entries and the operation-failed notice. Expected one entry. The current game was preserved.",
+  "sourceHashes": {
+    "wechat/minigame/src/app.js": "d96538309e03de141acf4d9d5f97bc2ca5a0538eafcd04e85d96357f1f13738e",
+    "wechat/minigame/src/storage.js": "d91651257ca39945e084efe75a3e9fc054b56f7c61b46c52e5590f609bd5b098",
+    "wechat/minigame/src/library.js": "8d709920004f773677f04c99a1a0cff463240d76be40ce48d6b215dd2dde07c4",
+    "wechat/minigame/src/session.js": "68e1e758fa3ae6ff3e41c36b27dc46a68dbc2e080cb97c27309d937753c8e455",
+    "wechat/minigame/src/scheduler.js": "d09dfc804579c660fbd3f4803b10277faa7b4eb6c10c72acf63cd3b715f1e5b8",
+    "wechat/minigame/src/state.js": "220107f2ad57655b8ad54e4c58b17af61364c154ef6a8fe927ff327369567736",
+    "wechat/minigame/src/worker-runtime.js": "a338bafab7d5b7c883901f098ec4daee4f735a250ec37cd4e9af38a1daac2e68"
+  }
+}

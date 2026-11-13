@@ -1,0 +1,106 @@
+{
+  "status": "PASS_FINAL_SERVICE_DELTA_PREPARED_LOCAL",
+  "recordedAtUtc": "2026-11-13T12:06:37.810329+00:00",
+  "changedFiles": 6,
+  "deletedFiles": 0,
+  "beforeFiles": 2429,
+  "afterFiles": 2430,
+  "beforeInventorySha256": "fbcd88f34420d79748d65207e81affe38792d6a95d1b1e3c9580825123dc4a53",
+  "afterInventorySha256": "ebfc61fd93c4d231011b2ff04f569bb9be55318521f18cb17e26195e9215f844",
+  "baseCommit": "5e2ee4bd9b166b7a30691a23173d7a4dcd900282",
+  "targetCommit": "9aef2ada3fde764e6f8eff224582c755910e9b86",
+  "archive": "C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line game/working/tmp/player-feedback-release-20261113/services-delta-r2/services-delta.zip",
+  "archiveSha256": "e022f6e85eb9c10bc93113a795fc77ff5639a6bd1749ccc027a6732490a9926e",
+  "archiveBytes": 282069,
+  "baseArchiveSha256": "fea2a863a776960876b05a771fbbbaf627ac9a5d2862cf62bcc33189832a9c5f",
+  "components": {
+    "collector": {
+      "beforeFiles": 968,
+      "afterFiles": 968,
+      "changes": 0
+    },
+    "shared": {
+      "beforeFiles": 1194,
+      "afterFiles": 1195,
+      "changes": 4
+    },
+    "legacy": {
+      "beforeFiles": 254,
+      "afterFiles": 254,
+      "changes": 0
+    },
+    "tools": {
+      "beforeFiles": 11,
+      "afterFiles": 11,
+      "changes": 0
+    }
+  },
+  "changes": {
+    "local-verification.json": {
+      "before": {
+        "sha256": "e2819377e03cfa6c5b9a7166fc600df2286e2472d996212348703b4e556c0565",
+        "bytes": 797
+      },
+      "after": {
+        "sha256": "7b87954e194b9774682e41d2d49eea1af5e52950e4bd188fe8c32ce6e4249f64",
+        "bytes": 797
+      }
+    },
+    "preparation.json": {
+      "before": {
+        "sha256": "6087e0497830959fea0af1751e665729cf45c58b7ab43088b1e5b1409bebf72d",
+        "bytes": 2515
+      },
+      "after": {
+        "sha256": "4dac0e2ec95f98d56990b47bd87961d80a2dc7413b0814985de818f668e21e08",
+        "bytes": 2515
+      }
+    },
+    "shared/release-manifest.json": {
+      "before": {
+        "sha256": "9953b4784b5e95ae15d675c50350c1da3f801afdc3bbdcb486dd6c911694cee9",
+        "bytes": 262187
+      },
+      "after": {
+        "sha256": "e768e4090285706763a32c74f5f7f705fc2a6fa25e440b9ed70804426f69b418",
+        "bytes": 262308
+      }
+    },
+    "shared/service/wechat/minigame/src/state.js": {
+      "before": {
+        "sha256": "5b2792a3e28352d7570eb3275aeec0f183158ca15879274aaa92dd08e3c14fcb",
+        "bytes": 20655
+      },
+      "after": {
+        "sha256": "fbe3cb3e26fe8bd736677c06c893ae24e0fbcc45e3be92b8bc5c7461117a1af3",
+        "bytes": 20907
+      }
+    },
+    "shared/service/wechat/minigame/src/topology-latest-moves.js": {
+      "before": null,
+      "after": {
+        "sha256": "5a025b6f7fa81b2022027d9b89b0fc9cc6d22068c9fca27e55f824632287bc32",
+        "bytes": 3457
+      }
+    },
+    "shared/service/wechat/minigame/src/worker-runtime.js": {
+      "before": {
+        "sha256": "7d294c1d84fe40c1a549afc63644536e0f6e1ccd8ece71c5310ea0920ff62c8e",
+        "bytes": 31984
+      },
+      "after": {
+        "sha256": "3f8e63d02d47499356feb1b78bbc95c210645fe89a7f62b551d46892542cab6b",
+        "bytes": 32844
+      }
+    }
+  },
+  "deletions": [],
+  "sharedManifestSha256": "e768e4090285706763a32c74f5f7f705fc2a6fa25e440b9ed70804426f69b418",
+  "collectorManifestSha256": "a8c321dcea6491401bfb4b9ad241582845789d5b4d66b8b18a27469f4f90b3ef",
+  "legacyManifestSha256": "a74f7451efc7b7b119b14d6472627b8e4ed64126bbbaf7ecaeb336b0f7c62801",
+  "applierSha256": "37c5c01894c207bc2d2029d6df599b0545e34d1027497a2553823ede8411a852",
+  "allowedRemoteStage": "/home/ubuntu/line-game/.deploy-artifacts/player-feedback-release-20261113-r1/services",
+  "generatedPreservedContract": "Only ordinary stage tools/__pycache__/*.pyc whose corresponding tool source is exactly unchanged between r1/r2 are retained in place and hash-checked before and after. Other extras stop application.",
+  "selfTests": "PASS changed/new/exact deletion, partial resume, idempotence, traversal, unknown bytes/file protection, unchanged-source cache preservation, changed-source cache rejection and corrupted payload/unproved deletion rejection.",
+  "remoteState": "Local preparation and read-only stage cache classification complete. Root applies delta and runs complete service preflight."
+}

@@ -1,0 +1,107 @@
+{
+  "startedAtUtc": "2026-11-13T11:13:59.896Z",
+  "sourceHashes": {
+    "web/web前端/TopologySearchAI.js": "6067a3ad2e6960a96bb5f8a501f076e78266bdddd2d7a2dba403beab2bc685c5",
+    "wechat/minigame/src/topology/TopologySearchAI.js": "388bffcc166557439c21fe40f6ebd7d8524a0c6e8b6f5a246cc26e55a500b1bd"
+  },
+  "runs": [
+    {
+      "command": [
+        "node",
+        "web/web前端/tests/verify-topology-cut-safety-v1.mjs",
+        "working/tmp/player-feedback-release-20261113/player-original/candidate-9472c4a6/web/web前端/TopologySearchAI.js"
+      ],
+      "expectedFailure": true,
+      "exitCode": 1,
+      "passed": true,
+      "elapsedMs": 1504.2966999999999,
+      "output": "file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/tests/verify-topology-cut-safety-v1.mjs:28\r\nassert.equal(guarded.searchInfo.cutSafety.applied, true);\r\n                                          ^\r\n\r\nTypeError: Cannot read properties of undefined (reading 'applied')\r\n    at file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/tests/verify-topology-cut-safety-v1.mjs:28:43\r\n\r\nNode.js v22.22.3\r\n"
+    },
+    {
+      "command": [
+        "node",
+        "web/web前端/tests/verify-topology-cut-safety-v1.mjs"
+      ],
+      "expectedFailure": false,
+      "exitCode": 0,
+      "passed": true,
+      "elapsedMs": 3281.3891999999996,
+      "output": "{\"status\":\"PASS_TOPOLOGY_CUT_SAFETY_V1\",\"baseline\":{\"nodes\":8,\"coverage\":14,\"replies\":4},\"selected\":{\"nodes\":8,\"coverage\":16,\"replies\":5},\"guarded\":{\"algorithm\":\"bounded-max-n-v1\",\"completedDepth\":1,\"requestedDepth\":3,\"nodes\":21,\"maxOpponentActionsOnVisitedPath\":1,\"maxOpponentRoundsOnVisitedPath\":1,\"rootCount\":5,\"evaluatedRoots\":5,\"budgetExceeded\":true,\"legalEnumerationComplete\":true,\"partialIterationDiscarded\":false,\"selective\":false,\"fallback\":false,\"fallbackReason\":null,\"terminalPassWin\":false,\"cutSafety\":{\"scope\":\"next-actor-cuts-and-pass\",\"examinedRoots\":5,\"completedRoots\":2,\"prunedRoots\":3,\"replies\":11,\"complete\":true,\"changed\":true,\"terminalReplyCoverage\":\"cuts-and-pass-only\",\"baseline\":{\"action\":\"cv:12\",\"nodes\":8,\"coverage\":14,\"cutPassOutcome\":0,\"witness\":\"cv:4\",\"replyEnumerationComplete\":true,\"materialMinimumExact\":true},\"selected\":{\"action\":\"cv:1\",\"nodes\":8,\"coverage\":16,\"cutPassOutcome\":0,\"witness\":\"cv:4\",\"replyEnumerationComplete\":true,\"materialMinimumExact\":true},\"applied\":true},\"elapsedMs\":629.57,\"strengthVerified\":false},\"deeperCompletedDepth\":2,\"nonCutTerminalOutsideFrontier\":true,\"sourcePreserved\":true}\n"
+    },
+    {
+      "command": [
+        "node",
+        "web/web前端/tests/verify-topology-ai-v1.mjs"
+      ],
+      "expectedFailure": false,
+      "exitCode": 0,
+      "passed": true,
+      "elapsedMs": 159.61470000000008,
+      "output": "{\"status\":\"PASS\",\"coverage\":[\"concave and closed-surface graph adapters\",\"canonical graph distance and stable candidate order\",\"explicit PASS and JSON-only state\",\"board hash, revision, player and legal-move request guards\",\"legacy fixed-shape route rejection\"]}\n"
+    },
+    {
+      "command": [
+        "node",
+        "web/web前端/tests/verify-topology-app-ai-result-v1.mjs"
+      ],
+      "expectedFailure": false,
+      "exitCode": 0,
+      "passed": true,
+      "elapsedMs": 3491.2961000000005,
+      "output": "verify-topology-app-ai-result-v1: PASS (route mismatch, empty result, illegal vertex, rejected move, canonical move, stale result)\n"
+    },
+    {
+      "command": [
+        "node",
+        "web/web前端/tests/verify-topology-worker-isolation-v1.mjs"
+      ],
+      "expectedFailure": false,
+      "exitCode": 0,
+      "passed": true,
+      "elapsedMs": 280.7493000000013,
+      "output": "{\"status\":\"PASS\",\"coverage\":[\"topology hint serializes canonical state and renders canonical vertex IDs\",\"boardHash and revision stale hint responses are rejected\",\"topology territory cancels pending legacy worker work and uses exact canonical calculation\"],\"scope\":\"The current product intentionally performs surface territory synchronously; this does not claim a separate topology TerritoryWorker implementation.\"}\n"
+    },
+    {
+      "command": [
+        "node",
+        "web/web前端/tests/verify-root-stability.mjs"
+      ],
+      "expectedFailure": false,
+      "exitCode": 0,
+      "passed": true,
+      "elapsedMs": 375.85000000000036,
+      "output": "PASS: sufficient permanent-root certificates, path dependencies, multiple roots and all legal replies across ordinary/topology boards.\n"
+    },
+    {
+      "command": [
+        "node",
+        "web/web前端/tests/verify-topology-move-atomicity-feedback.mjs"
+      ],
+      "expectedFailure": false,
+      "exitCode": 0,
+      "passed": true,
+      "elapsedMs": 791.3258000000005,
+      "output": "{\"status\":\"PASS_TOPOLOGY_MOVE_ATOMICITY\",\"cases\":12,\"rows\":[{\"preset\":\"sphere\",\"stage\":\"_addNode\",\"rollback\":true,\"retry\":true},{\"preset\":\"sphere\",\"stage\":\"_updateTerritories\",\"rollback\":true,\"retry\":true},{\"preset\":\"sphere\",\"stage\":\"getSnapshot\",\"rollback\":true,\"retry\":true},{\"preset\":\"torus\",\"stage\":\"_addNode\",\"rollback\":true,\"retry\":true},{\"preset\":\"torus\",\"stage\":\"_updateTerritories\",\"rollback\":true,\"retry\":true},{\"preset\":\"torus\",\"stage\":\"getSnapshot\",\"rollback\":true,\"retry\":true},{\"preset\":\"klein-bottle\",\"stage\":\"_addNode\",\"rollback\":true,\"retry\":true},{\"preset\":\"klein-bottle\",\"stage\":\"_updateTerritories\",\"rollback\":true,\"retry\":true},{\"preset\":\"klein-bottle\",\"stage\":\"getSnapshot\",\"rollback\":true,\"retry\":true},{\"preset\":\"cylinder\",\"stage\":\"_addNode\",\"rollback\":true,\"retry\":true},{\"preset\":\"cylinder\",\"stage\":\"_updateTerritories\",\"rollback\":true,\"retry\":true},{\"preset\":\"cylinder\",\"stage\":\"getSnapshot\",\"rollback\":true,\"retry\":true}]}\n"
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "wechat/minigame/tests/topology-cut-safety.test.mjs",
+        "wechat/minigame/tests/topology-state-worker.test.mjs",
+        "wechat/minigame/tests/topology-round5-adapter.test.mjs"
+      ],
+      "expectedFailure": false,
+      "exitCode": 0,
+      "passed": true,
+      "elapsedMs": 3178.8332999999984,
+      "output": "TAP version 13\n# Subtest: native topology shallow choice uses completed cut replies and restores the full state\nok 1 - native topology shallow choice uses completed cut replies and restores the full state\n  ---\n  duration_ms: 1223.0332\n  type: 'test'\n  ...\n# Subtest: v4 random topology uses the requested player count and freezes all random roots\nok 2 - v4 random topology uses the requested player count and freezes all random roots\n  ---\n  duration_ms: 274.6897\n  type: 'test'\n  ...\n# Subtest: topology worker returns searched canonical actions and discloses completed depth\nok 3 - topology worker returns searched canonical actions and discloses completed depth\n  ---\n  duration_ms: 321.3293\n  type: 'test'\n  ...\n# Subtest: double-surface presets retain their 3D geometry and roots\nok 4 - double-surface presets retain their 3D geometry and roots\n  ---\n  duration_ms: 325.656\n  type: 'test'\n  ...\n# Subtest: topology replay reports actual score and edge changes\nok 5 - topology replay reports actual score and edge changes\n  ---\n  duration_ms: 62.4809\n  type: 'test'\n  ...\n# Subtest: native F2 algebra matches the Web implementation without BigInt syntax\nok 6 - native F2 algebra matches the Web implementation without BigInt syntax\n  ---\n  duration_ms: 103.9138\n  type: 'test'\n  ...\n# Subtest: surface-v1 state uses a canonical topology board and rejects coordinate moves\nok 7 - surface-v1 state uses a canonical topology board and rejects coordinate moves\n  ---\n  duration_ms: 110.507\n  type: 'test'\n  ...\n# Subtest: surface-v1 normalization refuses a mismatched board hash and legacy roots\nok 8 - surface-v1 normalization refuses a mismatched board hash and legacy roots\n  ---\n  duration_ms: 12.0126\n  type: 'test'\n  ...\n# Subtest: topology session and replay round trips commit board, state and actions together\nok 9 - topology session and replay round trips commit board, state and actions together\n  ---\n  duration_ms: 344.9664\n  type: 'test'\n  ...\n# Subtest: topology Worker AI uses only the generic graph route and returns vertexId actions\nok 10 - topology Worker AI uses only the generic graph route and returns vertexId actions\n  ---\n  duration_ms: 2008.7392\n  type: 'test'\n  ...\n# Subtest: topology live Worker tasks fail closed on stale board identity or revision\nok 11 - topology live Worker tasks fail closed on stale board identity or revision\n  ---\n  duration_ms: 51.6938\n  type: 'test'\n  ...\n# Subtest: legacy territory-v3 state and coordinate actions remain valid\nok 12 - legacy territory-v3 state and coordinate actions remain valid\n  ---\n  duration_ms: 19.3511\n  type: 'test'\n  ...\n1..12\n# tests 12\n# suites 0\n# pass 12\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 3074.7685\n"
+    }
+  ],
+  "sourceHashesAfter": {
+    "web/web前端/TopologySearchAI.js": "6067a3ad2e6960a96bb5f8a501f076e78266bdddd2d7a2dba403beab2bc685c5",
+    "wechat/minigame/src/topology/TopologySearchAI.js": "388bffcc166557439c21fe40f6ebd7d8524a0c6e8b6f5a246cc26e55a500b1bd"
+  },
+  "sourceStable": true,
+  "status": "PASS"
+}

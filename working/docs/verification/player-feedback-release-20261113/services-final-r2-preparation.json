@@ -1,0 +1,44 @@
+{
+  "status": "PREPARED_LOCAL_ONLY",
+  "commit": "9aef2ada3fde764e6f8eff224582c755910e9b86",
+  "workspaceDirty": true,
+  "captureSha256": "5b072861a6d056831b128c074df5e90e826c7c460d9cfc0a37a0fc08f89c8a5b",
+  "collector": {
+    "manifestSha256": "a8c321dcea6491401bfb4b9ad241582845789d5b4d66b8b18a27469f4f90b3ef",
+    "runtimeFiles": 243,
+    "rollbackManifestSha256": "65bf4b64486c75d62f0b156dad9fa53ddcae181d535ded7a296e5ceef40a7e63",
+    "previousManifestSha256": "8afb8f4a89073002b69c65e2844232f3c1a7d70f9dea1b3e94e983ba7f222d4f",
+    "productionDatabaseCopied": false
+  },
+  "shared": {
+    "manifestSha256": "e768e4090285706763a32c74f5f7f705fc2a6fa25e440b9ed70804426f69b418",
+    "runtimeFiles": 1191,
+    "previousManifestSha256": "d756e423ec1ada529b36bd146213f6d6d84253d99b1669e3a2ab210e63abdfaa",
+    "rankedPredecessors": [
+      "r4",
+      "r6"
+    ],
+    "productionDatabaseCopied": false
+  },
+  "legacy": {
+    "manifestSha256": "a74f7451efc7b7b119b14d6472627b8e4ed64126bbbaf7ecaeb336b0f7c62801",
+    "existingFiles": 4,
+    "addedFiles": 1,
+    "baselineSha256": "592bbd763a94576b72e29eb309292e2926f132d1fd2037934cea31295d64537f",
+    "databaseRestored": false
+  },
+  "toolchainSha256": {
+    "activate_collector_no_copy_release.py": "f7677ba3d95a36d616cfb0e7f61ddf6cf2ab1dd3c85348304eb2106e761c7a29",
+    "activate_collector_unified_release.py": "26e8df6d97bfdb24ccd486a11d45ffb2aa48359c0d2e4b1083f9492454477fa4",
+    "activate_legacy_player_feedback_release.py": "606041c783a75f1509b66424a51c259b5e1f91b4c143440a5b8c30039e27119e",
+    "activate_legacy_release.py": "beb5d521dd756bd7d8bc8ad8c7626c44cc7155a04d94712c1eb9b0227e40b59c",
+    "activate_legacy_unified_release.py": "61b8bd409a870a86cb67ae35069a560df326b1e4875185cca871fe3f63faa07b",
+    "activate_player_feedback_service_release.py": "6b983391d1f4c890b11629725a6ee9f5e7aae00887fc353c9272adfff1c9fe11",
+    "activate_profile_service_live.py": "0af020007957f534846068c97fb4c58e7a557752777c5cde63540e9584034878",
+    "activate_service_schema6_r6_release.py": "5e85762c4a5d678653d7b6ea9a93746a1838d744c449ad91aa12bbc6ddccd13b",
+    "atomic_frontend_release.py": "49525fe31720e5abcaaa26a4aea2b957cc58ca177dec8c72a8f65cea0fec0fe4",
+    "legacy_websocket_drain.py": "230f921ea913fe89b0b9c42b74510caad6eb1dcccc1123a15bed6219babf2af3",
+    "player_feedback_rollback_scan.py": "634182471ba50c835c778eb64dd680dbfe2a5de7d5135a97f84b5b98f05370e4"
+  },
+  "sharedReleaseId": "wechat-service-all-20261113-r1"
+}

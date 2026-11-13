@@ -1,0 +1,24 @@
+{
+  "status": "PASS_FINAL_LOCAL_SERVICE_BUNDLE",
+  "recordedAtUtc": "2026-11-13T11:43:42.983736+00:00",
+  "sourceCommit": "5e2ee4bd9b166b7a30691a23173d7a4dcd900282",
+  "workspaceDirty": true,
+  "workspaceDirtyScopeFromRoot": "Subsequent tests and documentation, with production source frozen at5e2ee4bd.",
+  "archive": {
+    "path": "working/tmp/player-feedback-release-20261113/services-final-r1/services.zip",
+    "sha256": "fea2a863a776960876b05a771fbbbaf627ac9a5d2862cf62bcc33189832a9c5f",
+    "bytes": 302092228,
+    "files": 2429,
+    "preparationInputsExcluded": true
+  },
+  "manifests": {
+    "collector": "a8c321dcea6491401bfb4b9ad241582845789d5b4d66b8b18a27469f4f90b3ef",
+    "collectorRollback": "65bf4b64486c75d62f0b156dad9fa53ddcae181d535ded7a296e5ceef40a7e63",
+    "shared": "9953b4784b5e95ae15d675c50350c1da3f801afdc3bbdcb486dd6c911694cee9",
+    "legacy": "a74f7451efc7b7b119b14d6472627b8e4ed64126bbbaf7ecaeb336b0f7c62801"
+  },
+  "archiveReceipt": "services-final-r1-archive.json",
+  "verificationReceipt": "services-final-r1-verification.json",
+  "preparationReceipt": "services-final-r1-preparation.json",
+  "remoteState": "Prepared locally. Remote preflight, staging and activation are root-owned."
+}

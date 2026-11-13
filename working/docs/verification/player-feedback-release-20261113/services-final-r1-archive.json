@@ -1,0 +1,15 @@
+{
+  "status": "PASS_LOCAL_SERVICE_PREPARATION",
+  "sharedManifestSha256": "9953b4784b5e95ae15d675c50350c1da3f801afdc3bbdcb486dd6c911694cee9",
+  "collectorManifestSha256": "a8c321dcea6491401bfb4b9ad241582845789d5b4d66b8b18a27469f4f90b3ef",
+  "collectorRollbackManifestSha256": "65bf4b64486c75d62f0b156dad9fa53ddcae181d535ded7a296e5ceef40a7e63",
+  "sharedFiles": 1190,
+  "collectorFiles": 243,
+  "rankedR4Fingerprint": "6e8f99d6e218a33c6363d1efe1ee827954da269eee3854d61bfdc846946cf331",
+  "rankedR6Fingerprint": "4d36330909bacc0f2e69657da168b01194a617536d8589048b45c26de013ab6a",
+  "verificationScope": "Prepared local source and synthetic fixture identity, before remote service preflight",
+  "legacyManifestSha256": "a74f7451efc7b7b119b14d6472627b8e4ed64126bbbaf7ecaeb336b0f7c62801",
+  "archiveSha256": "fea2a863a776960876b05a771fbbbaf627ac9a5d2862cf62bcc33189832a9c5f",
+  "archiveBytes": 302092228,
+  "archiveFiles": 2429
+}

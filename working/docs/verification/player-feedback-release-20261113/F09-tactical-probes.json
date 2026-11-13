@@ -1,0 +1,719 @@
+{
+  "recordedAtUtc": "2026-11-13T10:48:06.737293+00:00",
+  "scope": "Bounded probes on actual old-v3 player-B full prefixes, not identification of the original AI profile or a strength admission.",
+  "inputSha256": "0c037b49ac5d32fc123d2e7c685d9416c7ba1c34ef3ba50a6902ff53e1727afc",
+  "originalAiProfileKnown": false,
+  "searchProtocol": {
+    "timeLimitMs": 3000,
+    "maxDepth": 3,
+    "stabilityWeights": [
+      100,
+      1000
+    ],
+    "actions": "complete legal move roots plus PASS"
+  },
+  "sources": [
+    {
+      "label": "candidate-9472c4a6",
+      "sourceHashes": {
+        "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+        "TopologyGameEngine.js": "6666c6d3b3bd0385c4054d7e9b61b44a5c5a412d11a19be86d861bb7820f3958",
+        "BoardPaths.js": "17f04dcdd5198145ec0a6a3a4b45c9377739fecddcd3caa3257c2db30b08d5ff",
+        "TopologySearchAI.js": "51939508209e633d1cdd48236a2651e1d86b75db1bdc55a7f52ff496c413afa9",
+        "RootStability.js": "d67771e865d1921acbf4b03f3ae9562b98aa4a4f63de1c2449bb62a2139d547c",
+        "EncirclementFeatures.js": "0ace3dce6716b94902b9a76c1c5c2739f74461692c3761e91716de6183ba4f0a"
+      }
+    },
+    {
+      "label": "current-performance-fixed",
+      "sourceHashes": {
+        "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+        "TopologyGameEngine.js": "ab7e9440d06ae3c5c7c75cc29971c3316c480421f15025ea474ea362d4243c58",
+        "BoardPaths.js": "18193d52b3fdea9a0e2d9f18b30e02b5e1d25e146f3659e81a74513888cb3975",
+        "TopologySearchAI.js": "51939508209e633d1cdd48236a2651e1d86b75db1bdc55a7f52ff496c413afa9",
+        "RootStability.js": "d67771e865d1921acbf4b03f3ae9562b98aa4a4f63de1c2449bb62a2139d547c",
+        "EncirclementFeatures.js": "0ace3dce6716b94902b9a76c1c5c2739f74461692c3761e91716de6183ba4f0a"
+      }
+    }
+  ],
+  "sourceStable": true,
+  "searchRows": [
+    {
+      "source": "candidate-9472c4a6",
+      "cursor": 26,
+      "originalActionSeq": 27,
+      "stabilityWeight": 100,
+      "stateHash": "sha256:65e3d72bf60653b1ccd8fbf9d56c54e1bba57716133c556c072894541244a832",
+      "move": {
+        "type": "move",
+        "point": "cv:53",
+        "vertexId": "cv:53",
+        "score": 211
+      },
+      "searchInfo": {
+        "algorithm": "bounded-max-n-v1",
+        "completedDepth": 1,
+        "requestedDepth": 3,
+        "nodes": 51,
+        "maxOpponentActionsOnVisitedPath": 1,
+        "maxOpponentRoundsOnVisitedPath": 1,
+        "rootCount": 13,
+        "evaluatedRoots": 13,
+        "budgetExceeded": true,
+        "legalEnumerationComplete": true,
+        "partialIterationDiscarded": true,
+        "selective": false,
+        "fallback": false,
+        "fallbackReason": null,
+        "terminalPassWin": false,
+        "elapsedMs": 3020.29,
+        "strengthVerified": false
+      },
+      "immediateAreaGain": 4,
+      "immediateNodeGain": 1,
+      "replyEvaluation": {
+        "complete": true,
+        "responseCount": 20,
+        "before": {
+          "nodes": 11,
+          "coverage": 23,
+          "area": 23,
+          "paths": 11
+        },
+        "worst": {
+          "actor": "WHITE",
+          "move": {
+            "type": "move",
+            "vertexId": "cv:5"
+          },
+          "nodeLoss": 9,
+          "coverageLoss": 21,
+          "areaLoss": 21,
+          "pathLoss": 10,
+          "after": {
+            "nodes": 2,
+            "coverage": 2,
+            "area": 2,
+            "paths": 1
+          }
+        }
+      }
+    },
+    {
+      "source": "candidate-9472c4a6",
+      "cursor": 26,
+      "originalActionSeq": 27,
+      "stabilityWeight": 1000,
+      "stateHash": "sha256:65e3d72bf60653b1ccd8fbf9d56c54e1bba57716133c556c072894541244a832",
+      "move": {
+        "type": "move",
+        "point": "cv:53",
+        "vertexId": "cv:53",
+        "score": 2011
+      },
+      "searchInfo": {
+        "algorithm": "bounded-max-n-v1",
+        "completedDepth": 1,
+        "requestedDepth": 3,
+        "nodes": 66,
+        "maxOpponentActionsOnVisitedPath": 1,
+        "maxOpponentRoundsOnVisitedPath": 1,
+        "rootCount": 13,
+        "evaluatedRoots": 13,
+        "budgetExceeded": true,
+        "legalEnumerationComplete": true,
+        "partialIterationDiscarded": true,
+        "selective": false,
+        "fallback": false,
+        "fallbackReason": null,
+        "terminalPassWin": false,
+        "elapsedMs": 3030.78,
+        "strengthVerified": false
+      },
+      "immediateAreaGain": 4,
+      "immediateNodeGain": 1,
+      "replyEvaluation": {
+        "complete": true,
+        "responseCount": 20,
+        "before": {
+          "nodes": 11,
+          "coverage": 23,
+          "area": 23,
+          "paths": 11
+        },
+        "worst": {
+          "actor": "WHITE",
+          "move": {
+            "type": "move",
+            "vertexId": "cv:5"
+          },
+          "nodeLoss": 9,
+          "coverageLoss": 21,
+          "areaLoss": 21,
+          "pathLoss": 10,
+          "after": {
+            "nodes": 2,
+            "coverage": 2,
+            "area": 2,
+            "paths": 1
+          }
+        }
+      }
+    },
+    {
+      "source": "candidate-9472c4a6",
+      "cursor": 38,
+      "originalActionSeq": 39,
+      "stabilityWeight": 100,
+      "stateHash": "sha256:62358befef6d990a91a9dbe11ab0e0ed1d0aab7b08d9ea02a0e2d4a752d84446",
+      "move": {
+        "type": "move",
+        "point": "cv:36",
+        "vertexId": "cv:36",
+        "score": -24792
+      },
+      "searchInfo": {
+        "algorithm": "bounded-max-n-v1",
+        "completedDepth": 1,
+        "requestedDepth": 3,
+        "nodes": 38,
+        "maxOpponentActionsOnVisitedPath": 1,
+        "maxOpponentRoundsOnVisitedPath": 1,
+        "rootCount": 9,
+        "evaluatedRoots": 9,
+        "budgetExceeded": true,
+        "legalEnumerationComplete": true,
+        "partialIterationDiscarded": true,
+        "selective": false,
+        "fallback": false,
+        "fallbackReason": null,
+        "terminalPassWin": false,
+        "elapsedMs": 3018.78,
+        "strengthVerified": false
+      },
+      "immediateAreaGain": 2,
+      "immediateNodeGain": 1,
+      "replyEvaluation": {
+        "complete": true,
+        "responseCount": 9,
+        "before": {
+          "nodes": 8,
+          "coverage": 12,
+          "area": 12,
+          "paths": 7
+        },
+        "worst": {
+          "actor": "WHITE",
+          "move": {
+            "type": "move",
+            "vertexId": "cv:7"
+          },
+          "nodeLoss": 6,
+          "coverageLoss": 10,
+          "areaLoss": 10,
+          "pathLoss": 6,
+          "after": {
+            "nodes": 2,
+            "coverage": 2,
+            "area": 2,
+            "paths": 1
+          }
+        }
+      }
+    },
+    {
+      "source": "candidate-9472c4a6",
+      "cursor": 38,
+      "originalActionSeq": 39,
+      "stabilityWeight": 1000,
+      "stateHash": "sha256:62358befef6d990a91a9dbe11ab0e0ed1d0aab7b08d9ea02a0e2d4a752d84446",
+      "move": {
+        "type": "move",
+        "point": "cv:36",
+        "vertexId": "cv:36",
+        "score": -22992
+      },
+      "searchInfo": {
+        "algorithm": "bounded-max-n-v1",
+        "completedDepth": 1,
+        "requestedDepth": 3,
+        "nodes": 35,
+        "maxOpponentActionsOnVisitedPath": 1,
+        "maxOpponentRoundsOnVisitedPath": 1,
+        "rootCount": 9,
+        "evaluatedRoots": 9,
+        "budgetExceeded": true,
+        "legalEnumerationComplete": true,
+        "partialIterationDiscarded": true,
+        "selective": false,
+        "fallback": false,
+        "fallbackReason": null,
+        "terminalPassWin": false,
+        "elapsedMs": 3001.18,
+        "strengthVerified": false
+      },
+      "immediateAreaGain": 2,
+      "immediateNodeGain": 1,
+      "replyEvaluation": {
+        "complete": true,
+        "responseCount": 9,
+        "before": {
+          "nodes": 8,
+          "coverage": 12,
+          "area": 12,
+          "paths": 7
+        },
+        "worst": {
+          "actor": "WHITE",
+          "move": {
+            "type": "move",
+            "vertexId": "cv:7"
+          },
+          "nodeLoss": 6,
+          "coverageLoss": 10,
+          "areaLoss": 10,
+          "pathLoss": 6,
+          "after": {
+            "nodes": 2,
+            "coverage": 2,
+            "area": 2,
+            "paths": 1
+          }
+        }
+      }
+    },
+    {
+      "source": "current-performance-fixed",
+      "cursor": 26,
+      "originalActionSeq": 27,
+      "stabilityWeight": 100,
+      "stateHash": "sha256:65e3d72bf60653b1ccd8fbf9d56c54e1bba57716133c556c072894541244a832",
+      "move": {
+        "type": "move",
+        "point": "cv:53",
+        "vertexId": "cv:53",
+        "score": 211
+      },
+      "searchInfo": {
+        "algorithm": "bounded-max-n-v1",
+        "completedDepth": 1,
+        "requestedDepth": 3,
+        "nodes": 53,
+        "maxOpponentActionsOnVisitedPath": 1,
+        "maxOpponentRoundsOnVisitedPath": 1,
+        "rootCount": 13,
+        "evaluatedRoots": 13,
+        "budgetExceeded": true,
+        "legalEnumerationComplete": true,
+        "partialIterationDiscarded": true,
+        "selective": false,
+        "fallback": false,
+        "fallbackReason": null,
+        "terminalPassWin": false,
+        "elapsedMs": 3016.43,
+        "strengthVerified": false
+      },
+      "immediateAreaGain": 4,
+      "immediateNodeGain": 1,
+      "replyEvaluation": {
+        "complete": true,
+        "responseCount": 20,
+        "before": {
+          "nodes": 11,
+          "coverage": 23,
+          "area": 23,
+          "paths": 11
+        },
+        "worst": {
+          "actor": "WHITE",
+          "move": {
+            "type": "move",
+            "vertexId": "cv:5"
+          },
+          "nodeLoss": 9,
+          "coverageLoss": 21,
+          "areaLoss": 21,
+          "pathLoss": 10,
+          "after": {
+            "nodes": 2,
+            "coverage": 2,
+            "area": 2,
+            "paths": 1
+          }
+        }
+      }
+    },
+    {
+      "source": "current-performance-fixed",
+      "cursor": 26,
+      "originalActionSeq": 27,
+      "stabilityWeight": 1000,
+      "stateHash": "sha256:65e3d72bf60653b1ccd8fbf9d56c54e1bba57716133c556c072894541244a832",
+      "move": {
+        "type": "move",
+        "point": "cv:53",
+        "vertexId": "cv:53",
+        "score": 2011
+      },
+      "searchInfo": {
+        "algorithm": "bounded-max-n-v1",
+        "completedDepth": 1,
+        "requestedDepth": 3,
+        "nodes": 51,
+        "maxOpponentActionsOnVisitedPath": 1,
+        "maxOpponentRoundsOnVisitedPath": 1,
+        "rootCount": 13,
+        "evaluatedRoots": 13,
+        "budgetExceeded": true,
+        "legalEnumerationComplete": true,
+        "partialIterationDiscarded": true,
+        "selective": false,
+        "fallback": false,
+        "fallbackReason": null,
+        "terminalPassWin": false,
+        "elapsedMs": 3025.56,
+        "strengthVerified": false
+      },
+      "immediateAreaGain": 4,
+      "immediateNodeGain": 1,
+      "replyEvaluation": {
+        "complete": true,
+        "responseCount": 20,
+        "before": {
+          "nodes": 11,
+          "coverage": 23,
+          "area": 23,
+          "paths": 11
+        },
+        "worst": {
+          "actor": "WHITE",
+          "move": {
+            "type": "move",
+            "vertexId": "cv:5"
+          },
+          "nodeLoss": 9,
+          "coverageLoss": 21,
+          "areaLoss": 21,
+          "pathLoss": 10,
+          "after": {
+            "nodes": 2,
+            "coverage": 2,
+            "area": 2,
+            "paths": 1
+          }
+        }
+      }
+    },
+    {
+      "source": "current-performance-fixed",
+      "cursor": 38,
+      "originalActionSeq": 39,
+      "stabilityWeight": 100,
+      "stateHash": "sha256:62358befef6d990a91a9dbe11ab0e0ed1d0aab7b08d9ea02a0e2d4a752d84446",
+      "move": {
+        "type": "move",
+        "point": "cv:36",
+        "vertexId": "cv:36",
+        "score": -24792
+      },
+      "searchInfo": {
+        "algorithm": "bounded-max-n-v1",
+        "completedDepth": 1,
+        "requestedDepth": 3,
+        "nodes": 29,
+        "maxOpponentActionsOnVisitedPath": 1,
+        "maxOpponentRoundsOnVisitedPath": 1,
+        "rootCount": 9,
+        "evaluatedRoots": 9,
+        "budgetExceeded": true,
+        "legalEnumerationComplete": true,
+        "partialIterationDiscarded": true,
+        "selective": false,
+        "fallback": false,
+        "fallbackReason": null,
+        "terminalPassWin": false,
+        "elapsedMs": 3013.75,
+        "strengthVerified": false
+      },
+      "immediateAreaGain": 2,
+      "immediateNodeGain": 1,
+      "replyEvaluation": {
+        "complete": true,
+        "responseCount": 9,
+        "before": {
+          "nodes": 8,
+          "coverage": 12,
+          "area": 12,
+          "paths": 7
+        },
+        "worst": {
+          "actor": "WHITE",
+          "move": {
+            "type": "move",
+            "vertexId": "cv:7"
+          },
+          "nodeLoss": 6,
+          "coverageLoss": 10,
+          "areaLoss": 10,
+          "pathLoss": 6,
+          "after": {
+            "nodes": 2,
+            "coverage": 2,
+            "area": 2,
+            "paths": 1
+          }
+        }
+      }
+    },
+    {
+      "source": "current-performance-fixed",
+      "cursor": 38,
+      "originalActionSeq": 39,
+      "stabilityWeight": 1000,
+      "stateHash": "sha256:62358befef6d990a91a9dbe11ab0e0ed1d0aab7b08d9ea02a0e2d4a752d84446",
+      "move": {
+        "type": "move",
+        "point": "cv:36",
+        "vertexId": "cv:36",
+        "score": -22992
+      },
+      "searchInfo": {
+        "algorithm": "bounded-max-n-v1",
+        "completedDepth": 1,
+        "requestedDepth": 3,
+        "nodes": 31,
+        "maxOpponentActionsOnVisitedPath": 1,
+        "maxOpponentRoundsOnVisitedPath": 1,
+        "rootCount": 9,
+        "evaluatedRoots": 9,
+        "budgetExceeded": true,
+        "legalEnumerationComplete": true,
+        "partialIterationDiscarded": true,
+        "selective": false,
+        "fallback": false,
+        "fallbackReason": null,
+        "terminalPassWin": false,
+        "elapsedMs": 3038.3,
+        "strengthVerified": false
+      },
+      "immediateAreaGain": 2,
+      "immediateNodeGain": 1,
+      "replyEvaluation": {
+        "complete": true,
+        "responseCount": 9,
+        "before": {
+          "nodes": 8,
+          "coverage": 12,
+          "area": 12,
+          "paths": 7
+        },
+        "worst": {
+          "actor": "WHITE",
+          "move": {
+            "type": "move",
+            "vertexId": "cv:7"
+          },
+          "nodeLoss": 6,
+          "coverageLoss": 10,
+          "areaLoss": 10,
+          "pathLoss": 6,
+          "after": {
+            "nodes": 2,
+            "coverage": 2,
+            "area": 2,
+            "paths": 1
+          }
+        }
+      }
+    }
+  ],
+  "oneReplyOracle": {
+    "scope": "Exhaustive legal move/PASS roots and one legal opponent move/PASS reply on two full original v3 prefixes. A local tactical comparison, without a game-strength claim.",
+    "sourceHashes": {
+      "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "TopologyGameEngine.js": "ab7e9440d06ae3c5c7c75cc29971c3316c480421f15025ea474ea362d4243c58",
+      "BoardPaths.js": "18193d52b3fdea9a0e2d9f18b30e02b5e1d25e146f3659e81a74513888cb3975",
+      "TopologySearchAI.js": "51939508209e633d1cdd48236a2651e1d86b75db1bdc55a7f52ff496c413afa9"
+    },
+    "sourceStable": true,
+    "cases": [
+      {
+        "cursor": 26,
+        "rootCount": 13,
+        "responseCount": 194,
+        "complete": true,
+        "originalStatePreserved": true,
+        "roots": [
+          {
+            "move": {
+              "type": "move",
+              "vertexId": "cv:53"
+            },
+            "post": {
+              "nodes": 11,
+              "coverage": 23,
+              "area": 23,
+              "areaMargin": 0,
+              "paths": 11,
+              "terminal": false,
+              "winner": null
+            },
+            "responseCount": 20,
+            "complete": true,
+            "worstNodeReply": {
+              "reply": {
+                "type": "move",
+                "vertexId": "cv:5"
+              },
+              "nodeLoss": 9,
+              "coverageLoss": 21,
+              "areaLoss": 21,
+              "after": {
+                "nodes": 2,
+                "coverage": 2,
+                "area": 2,
+                "areaMargin": -54,
+                "paths": 1,
+                "terminal": false,
+                "winner": null
+              }
+            },
+            "worstAreaMargin": -56
+          },
+          {
+            "move": {
+              "type": "move",
+              "vertexId": "cv:62"
+            },
+            "post": {
+              "nodes": 11,
+              "coverage": 22,
+              "area": 22,
+              "areaMargin": -5,
+              "paths": 10,
+              "terminal": false,
+              "winner": null
+            },
+            "responseCount": 14,
+            "complete": true,
+            "worstNodeReply": {
+              "reply": {
+                "type": "move",
+                "vertexId": "cv:5"
+              },
+              "nodeLoss": 8,
+              "coverageLoss": 17,
+              "areaLoss": 17,
+              "after": {
+                "nodes": 3,
+                "coverage": 5,
+                "area": 5,
+                "areaMargin": -45,
+                "paths": 2,
+                "terminal": false,
+                "winner": null
+              }
+            },
+            "worstAreaMargin": -45
+          },
+          {
+            "move": {
+              "type": "move",
+              "vertexId": "cv:63"
+            },
+            "post": {
+              "nodes": 11,
+              "coverage": 21,
+              "area": 21,
+              "areaMargin": -6,
+              "paths": 10,
+              "terminal": false,
+              "winner": null
+            },
+            "responseCount": 14,
+            "complete": true,
+            "worstNodeReply": {
+              "reply": {
+                "type": "move",
+                "vertexId": "cv:5"
+              },
+              "nodeLoss": 8,
+              "coverageLoss": 17,
+              "areaLoss": 17,
+              "after": {
+                "nodes": 3,
+                "coverage": 4,
+                "area": 4,
+                "areaMargin": -46,
+                "paths": 2,
+                "terminal": false,
+                "winner": null
+              }
+            },
+            "worstAreaMargin": -46
+          }
+        ],
+        "allWorstAreaMargins": [
+          -56,
+          -48,
+          -46,
+          -45
+        ]
+      },
+      {
+        "cursor": 38,
+        "rootCount": 9,
+        "responseCount": 86,
+        "complete": true,
+        "originalStatePreserved": true,
+        "roots": [
+          {
+            "move": {
+              "type": "move",
+              "vertexId": "cv:36"
+            },
+            "post": {
+              "nodes": 8,
+              "coverage": 12,
+              "area": 12,
+              "areaMargin": -25,
+              "paths": 7,
+              "terminal": false,
+              "winner": null
+            },
+            "responseCount": 9,
+            "complete": true,
+            "worstNodeReply": {
+              "reply": {
+                "type": "move",
+                "vertexId": "cv:7"
+              },
+              "nodeLoss": 6,
+              "coverageLoss": 10,
+              "areaLoss": 10,
+              "after": {
+                "nodes": 2,
+                "coverage": 2,
+                "area": 2,
+                "areaMargin": -58,
+                "paths": 1,
+                "terminal": false,
+                "winner": null
+              }
+            },
+            "worstAreaMargin": -58
+          }
+        ],
+        "allWorstAreaMargins": [
+          -58
+        ]
+      }
+    ]
+  },
+  "conclusions": [
+    "Raising stabilityWeight from 100 to 1000 selected the same action at both actual prefixes in both source variants.",
+    "At cursor 26, cv62 has lower maximum one-reply node loss and a better worst official-area margin than the current cv53 choice across the exhaustive one-reply action domains.",
+    "At cursor 38, every legal root has the same worst area margin of -58. The PASS node-loss count omits the placement node and must not be interpreted as a better final structure.",
+    "These are bounded local probes. No game-strength improvement or new production policy is established."
+  ]
+}

@@ -1,0 +1,569 @@
+{
+  "status": "SOURCE_CHANGED_DURING_PROBE",
+  "scope": "Original old-v3 full prefixes, fixed 3000 ms request budget, requested depth 3. Exact complete next-opponent move/PASS audits are separate from the bounded search and scoped cut frontier.",
+  "inputSha256": "0c037b49ac5d32fc123d2e7c685d9416c7ba1c34ef3ba50a6902ff53e1727afc",
+  "sourceHashes": {
+    "web/web前端/TopologySearchAI.js": "4ad92b990aed5c9eff6dac26687f1199d81f47507936ee1f13027e6872b97b6c",
+    "wechat/minigame/src/topology/TopologySearchAI.js": "954bfc82b13689e180e65aef2768bcb9bdbe75df696bfbf6759b2d23d91e5240",
+    "web/web前端/TopologyGameEngine.js": "ab7e9440d06ae3c5c7c75cc29971c3316c480421f15025ea474ea362d4243c58",
+    "web/web前端/BoardPaths.js": "18193d52b3fdea9a0e2d9f18b30e02b5e1d25e146f3659e81a74513888cb3975",
+    "web/web前端/AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+    "wechat/minigame/src/worker-runtime.js": "c755430d1762d3c289c452ebfefbc10f0eb40265027aa5390ae951c15c3c66f0"
+  },
+  "rows": [
+    {
+      "cursor": 26,
+      "route": "web-direct",
+      "stateHash": "sha256:65e3d72bf60653b1ccd8fbf9d56c54e1bba57716133c556c072894541244a832",
+      "choice": {
+        "type": "move",
+        "point": "cv:62",
+        "vertexId": "cv:62",
+        "score": -4789
+      },
+      "searchInfo": {
+        "algorithm": "bounded-max-n-v1",
+        "completedDepth": 1,
+        "requestedDepth": 3,
+        "nodes": 47,
+        "maxOpponentActionsOnVisitedPath": 1,
+        "maxOpponentRoundsOnVisitedPath": 1,
+        "rootCount": 13,
+        "evaluatedRoots": 13,
+        "budgetExceeded": true,
+        "legalEnumerationComplete": true,
+        "partialIterationDiscarded": true,
+        "selective": false,
+        "fallback": false,
+        "fallbackReason": null,
+        "terminalPassWin": false,
+        "cutSafety": {
+          "scope": "next-actor-cuts-and-pass",
+          "examinedRoots": 10,
+          "completedRoots": 2,
+          "prunedRoots": 7,
+          "replies": 24,
+          "complete": false,
+          "changed": true,
+          "terminalReplyCoverage": "cuts-and-pass-only",
+          "baseline": {
+            "action": "cv:53",
+            "nodes": 2,
+            "coverage": 2,
+            "cutPassOutcome": 0,
+            "witness": "cv:5"
+          },
+          "selected": {
+            "action": "cv:62",
+            "nodes": 3,
+            "coverage": 5,
+            "cutPassOutcome": 0,
+            "witness": "cv:5"
+          },
+          "applied": true
+        },
+        "elapsedMs": 3000.81,
+        "strengthVerified": false
+      },
+      "requestElapsedMs": 3002.6191999999996,
+      "statePreserved": true,
+      "exactImmediateReplyAudit": {
+        "complete": true,
+        "replyCount": 14,
+        "post": {
+          "nodes": 11,
+          "coverage": 22
+        },
+        "minNodes": 3,
+        "minCoverage": 5,
+        "minMargin": -45,
+        "worstNodeLoss": 8,
+        "worstCoverageLoss": 17
+      }
+    },
+    {
+      "cursor": 26,
+      "route": "web-worker-handler",
+      "stateHash": "sha256:65e3d72bf60653b1ccd8fbf9d56c54e1bba57716133c556c072894541244a832",
+      "choice": {
+        "type": "move",
+        "point": "cv:62",
+        "vertexId": "cv:62",
+        "score": -4789
+      },
+      "searchInfo": {
+        "algorithm": "bounded-max-n-v1",
+        "completedDepth": 1,
+        "requestedDepth": 3,
+        "nodes": 45,
+        "maxOpponentActionsOnVisitedPath": 1,
+        "maxOpponentRoundsOnVisitedPath": 1,
+        "rootCount": 13,
+        "evaluatedRoots": 13,
+        "budgetExceeded": true,
+        "legalEnumerationComplete": true,
+        "partialIterationDiscarded": true,
+        "selective": false,
+        "fallback": false,
+        "fallbackReason": null,
+        "terminalPassWin": false,
+        "cutSafety": {
+          "scope": "next-actor-cuts-and-pass",
+          "examinedRoots": 9,
+          "completedRoots": 2,
+          "prunedRoots": 6,
+          "replies": 23,
+          "complete": false,
+          "changed": true,
+          "terminalReplyCoverage": "cuts-and-pass-only",
+          "baseline": {
+            "action": "cv:53",
+            "nodes": 2,
+            "coverage": 2,
+            "cutPassOutcome": 0,
+            "witness": "cv:5"
+          },
+          "selected": {
+            "action": "cv:62",
+            "nodes": 3,
+            "coverage": 5,
+            "cutPassOutcome": 0,
+            "witness": "cv:5"
+          },
+          "applied": true
+        },
+        "elapsedMs": 2955.17,
+        "strengthVerified": false
+      },
+      "requestElapsedMs": 3040.6197999999995,
+      "statePreserved": true,
+      "exactImmediateReplyAudit": {
+        "complete": true,
+        "replyCount": 14,
+        "post": {
+          "nodes": 11,
+          "coverage": 22
+        },
+        "minNodes": 3,
+        "minCoverage": 5,
+        "minMargin": -45,
+        "worstNodeLoss": 8,
+        "worstCoverageLoss": 17
+      }
+    },
+    {
+      "cursor": 26,
+      "route": "native-direct",
+      "stateHash": "sha256:65e3d72bf60653b1ccd8fbf9d56c54e1bba57716133c556c072894541244a832",
+      "choice": {
+        "type": "move",
+        "point": "cv:62",
+        "vertexId": "cv:62",
+        "score": -4789
+      },
+      "searchInfo": {
+        "algorithm": "bounded-max-n-v1",
+        "completedDepth": 1,
+        "requestedDepth": 3,
+        "nodes": 49,
+        "maxOpponentActionsOnVisitedPath": 1,
+        "maxOpponentRoundsOnVisitedPath": 1,
+        "rootCount": 13,
+        "evaluatedRoots": 13,
+        "budgetExceeded": true,
+        "legalEnumerationComplete": true,
+        "partialIterationDiscarded": true,
+        "selective": false,
+        "fallback": false,
+        "fallbackReason": null,
+        "terminalPassWin": false,
+        "cutSafety": {
+          "scope": "next-actor-cuts-and-pass",
+          "examinedRoots": 11,
+          "completedRoots": 2,
+          "prunedRoots": 8,
+          "replies": 25,
+          "complete": false,
+          "changed": true,
+          "terminalReplyCoverage": "cuts-and-pass-only",
+          "baseline": {
+            "action": "cv:53",
+            "nodes": 2,
+            "coverage": 2,
+            "cutPassOutcome": 0,
+            "witness": "cv:5"
+          },
+          "selected": {
+            "action": "cv:62",
+            "nodes": 3,
+            "coverage": 5,
+            "cutPassOutcome": 0,
+            "witness": "cv:5"
+          },
+          "applied": true
+        },
+        "elapsedMs": 3019.04,
+        "strengthVerified": false
+      },
+      "requestElapsedMs": 3020.0375999999997,
+      "statePreserved": true,
+      "exactImmediateReplyAudit": {
+        "complete": true,
+        "replyCount": 14,
+        "post": {
+          "nodes": 11,
+          "coverage": 22
+        },
+        "minNodes": 3,
+        "minCoverage": 5,
+        "minMargin": -45,
+        "worstNodeLoss": 8,
+        "worstCoverageLoss": 17
+      }
+    },
+    {
+      "cursor": 26,
+      "route": "native-worker-handler",
+      "stateHash": "sha256:65e3d72bf60653b1ccd8fbf9d56c54e1bba57716133c556c072894541244a832",
+      "choice": {
+        "type": "move",
+        "vertexId": "cv:53",
+        "score": 211
+      },
+      "searchInfo": {
+        "algorithm": "bounded-max-n-v1",
+        "completedDepth": 1,
+        "requestedDepth": 3,
+        "nodes": 23,
+        "maxOpponentActionsOnVisitedPath": 1,
+        "maxOpponentRoundsOnVisitedPath": 1,
+        "rootCount": 13,
+        "evaluatedRoots": 13,
+        "budgetExceeded": true,
+        "legalEnumerationComplete": true,
+        "partialIterationDiscarded": true,
+        "selective": false,
+        "fallback": false,
+        "fallbackReason": null,
+        "terminalPassWin": false,
+        "cutSafety": {
+          "scope": "next-actor-cuts-and-pass",
+          "examinedRoots": 1,
+          "completedRoots": 0,
+          "prunedRoots": 0,
+          "replies": 9,
+          "complete": false,
+          "changed": false,
+          "terminalReplyCoverage": "cuts-and-pass-only",
+          "applied": false
+        },
+        "elapsedMs": 1860.58,
+        "strengthVerified": false
+      },
+      "requestElapsedMs": 3321.151399999999,
+      "statePreserved": true,
+      "exactImmediateReplyAudit": {
+        "complete": true,
+        "replyCount": 20,
+        "post": {
+          "nodes": 11,
+          "coverage": 23
+        },
+        "minNodes": 2,
+        "minCoverage": 2,
+        "minMargin": -56,
+        "worstNodeLoss": 9,
+        "worstCoverageLoss": 21
+      }
+    },
+    {
+      "cursor": 38,
+      "route": "web-direct",
+      "stateHash": "sha256:62358befef6d990a91a9dbe11ab0e0ed1d0aab7b08d9ea02a0e2d4a752d84446",
+      "choice": {
+        "type": "move",
+        "point": "cv:36",
+        "vertexId": "cv:36",
+        "score": -24792
+      },
+      "searchInfo": {
+        "algorithm": "bounded-max-n-v1",
+        "completedDepth": 1,
+        "requestedDepth": 3,
+        "nodes": 27,
+        "maxOpponentActionsOnVisitedPath": 1,
+        "maxOpponentRoundsOnVisitedPath": 1,
+        "rootCount": 9,
+        "evaluatedRoots": 9,
+        "budgetExceeded": true,
+        "legalEnumerationComplete": true,
+        "partialIterationDiscarded": true,
+        "selective": false,
+        "fallback": false,
+        "fallbackReason": null,
+        "terminalPassWin": false,
+        "cutSafety": {
+          "scope": "next-actor-cuts-and-pass",
+          "examinedRoots": 8,
+          "completedRoots": 1,
+          "prunedRoots": 6,
+          "replies": 10,
+          "complete": false,
+          "changed": false,
+          "terminalReplyCoverage": "cuts-and-pass-only",
+          "baseline": {
+            "action": "cv:36",
+            "nodes": 2,
+            "coverage": 2,
+            "cutPassOutcome": 0,
+            "witness": "cv:7"
+          },
+          "selected": {
+            "action": "cv:36",
+            "nodes": 2,
+            "coverage": 2,
+            "cutPassOutcome": 0,
+            "witness": "cv:7"
+          },
+          "applied": false
+        },
+        "elapsedMs": 3000.45,
+        "strengthVerified": false
+      },
+      "requestElapsedMs": 3000.698199999999,
+      "statePreserved": true,
+      "exactImmediateReplyAudit": {
+        "complete": true,
+        "replyCount": 9,
+        "post": {
+          "nodes": 8,
+          "coverage": 12
+        },
+        "minNodes": 2,
+        "minCoverage": 2,
+        "minMargin": -58,
+        "worstNodeLoss": 6,
+        "worstCoverageLoss": 10
+      }
+    },
+    {
+      "cursor": 38,
+      "route": "web-worker-handler",
+      "stateHash": "sha256:62358befef6d990a91a9dbe11ab0e0ed1d0aab7b08d9ea02a0e2d4a752d84446",
+      "choice": {
+        "type": "move",
+        "point": "cv:36",
+        "vertexId": "cv:36",
+        "score": -24792
+      },
+      "searchInfo": {
+        "algorithm": "bounded-max-n-v1",
+        "completedDepth": 1,
+        "requestedDepth": 3,
+        "nodes": 27,
+        "maxOpponentActionsOnVisitedPath": 1,
+        "maxOpponentRoundsOnVisitedPath": 1,
+        "rootCount": 9,
+        "evaluatedRoots": 9,
+        "budgetExceeded": true,
+        "legalEnumerationComplete": true,
+        "partialIterationDiscarded": true,
+        "selective": false,
+        "fallback": false,
+        "fallbackReason": null,
+        "terminalPassWin": false,
+        "cutSafety": {
+          "scope": "next-actor-cuts-and-pass",
+          "examinedRoots": 8,
+          "completedRoots": 1,
+          "prunedRoots": 6,
+          "replies": 10,
+          "complete": false,
+          "changed": false,
+          "terminalReplyCoverage": "cuts-and-pass-only",
+          "baseline": {
+            "action": "cv:36",
+            "nodes": 2,
+            "coverage": 2,
+            "cutPassOutcome": 0,
+            "witness": "cv:7"
+          },
+          "selected": {
+            "action": "cv:36",
+            "nodes": 2,
+            "coverage": 2,
+            "cutPassOutcome": 0,
+            "witness": "cv:7"
+          },
+          "applied": false
+        },
+        "elapsedMs": 2980.4,
+        "strengthVerified": false
+      },
+      "requestElapsedMs": 3024.9084000000003,
+      "statePreserved": true,
+      "exactImmediateReplyAudit": {
+        "complete": true,
+        "replyCount": 9,
+        "post": {
+          "nodes": 8,
+          "coverage": 12
+        },
+        "minNodes": 2,
+        "minCoverage": 2,
+        "minMargin": -58,
+        "worstNodeLoss": 6,
+        "worstCoverageLoss": 10
+      }
+    },
+    {
+      "cursor": 38,
+      "route": "native-direct",
+      "stateHash": "sha256:62358befef6d990a91a9dbe11ab0e0ed1d0aab7b08d9ea02a0e2d4a752d84446",
+      "choice": {
+        "type": "move",
+        "point": "cv:36",
+        "vertexId": "cv:36",
+        "score": -24792
+      },
+      "searchInfo": {
+        "algorithm": "bounded-max-n-v1",
+        "completedDepth": 1,
+        "requestedDepth": 3,
+        "nodes": 31,
+        "maxOpponentActionsOnVisitedPath": 1,
+        "maxOpponentRoundsOnVisitedPath": 1,
+        "rootCount": 9,
+        "evaluatedRoots": 9,
+        "budgetExceeded": true,
+        "legalEnumerationComplete": true,
+        "partialIterationDiscarded": true,
+        "selective": false,
+        "fallback": false,
+        "fallbackReason": null,
+        "terminalPassWin": false,
+        "cutSafety": {
+          "scope": "next-actor-cuts-and-pass",
+          "examinedRoots": 9,
+          "completedRoots": 1,
+          "prunedRoots": 8,
+          "replies": 12,
+          "complete": true,
+          "changed": false,
+          "terminalReplyCoverage": "cuts-and-pass-only",
+          "baseline": {
+            "action": "cv:36",
+            "nodes": 2,
+            "coverage": 2,
+            "cutPassOutcome": 0,
+            "witness": "cv:7"
+          },
+          "selected": {
+            "action": "cv:36",
+            "nodes": 2,
+            "coverage": 2,
+            "cutPassOutcome": 0,
+            "witness": "cv:7"
+          },
+          "applied": false
+        },
+        "elapsedMs": 3029.9,
+        "strengthVerified": false
+      },
+      "requestElapsedMs": 3029.9657000000007,
+      "statePreserved": true,
+      "exactImmediateReplyAudit": {
+        "complete": true,
+        "replyCount": 9,
+        "post": {
+          "nodes": 8,
+          "coverage": 12
+        },
+        "minNodes": 2,
+        "minCoverage": 2,
+        "minMargin": -58,
+        "worstNodeLoss": 6,
+        "worstCoverageLoss": 10
+      }
+    },
+    {
+      "cursor": 38,
+      "route": "native-worker-handler",
+      "stateHash": "sha256:62358befef6d990a91a9dbe11ab0e0ed1d0aab7b08d9ea02a0e2d4a752d84446",
+      "choice": {
+        "type": "move",
+        "vertexId": "cv:36",
+        "score": -24792
+      },
+      "searchInfo": {
+        "algorithm": "bounded-max-n-v1",
+        "completedDepth": 1,
+        "requestedDepth": 3,
+        "nodes": 15,
+        "maxOpponentActionsOnVisitedPath": 1,
+        "maxOpponentRoundsOnVisitedPath": 1,
+        "rootCount": 9,
+        "evaluatedRoots": 9,
+        "budgetExceeded": true,
+        "legalEnumerationComplete": true,
+        "partialIterationDiscarded": true,
+        "selective": false,
+        "fallback": false,
+        "fallbackReason": null,
+        "terminalPassWin": false,
+        "cutSafety": {
+          "scope": "next-actor-cuts-and-pass",
+          "examinedRoots": 2,
+          "completedRoots": 1,
+          "prunedRoots": 0,
+          "replies": 4,
+          "complete": false,
+          "changed": false,
+          "terminalReplyCoverage": "cuts-and-pass-only",
+          "baseline": {
+            "action": "cv:36",
+            "nodes": 2,
+            "coverage": 2,
+            "cutPassOutcome": 0,
+            "witness": "cv:7"
+          },
+          "selected": {
+            "action": "cv:36",
+            "nodes": 2,
+            "coverage": 2,
+            "cutPassOutcome": 0,
+            "witness": "cv:7"
+          },
+          "applied": false
+        },
+        "elapsedMs": 1575.93,
+        "strengthVerified": false
+      },
+      "requestElapsedMs": 3197.904800000004,
+      "statePreserved": true,
+      "exactImmediateReplyAudit": {
+        "complete": true,
+        "replyCount": 9,
+        "post": {
+          "nodes": 8,
+          "coverage": 12
+        },
+        "minNodes": 2,
+        "minCoverage": 2,
+        "minMargin": -58,
+        "worstNodeLoss": 6,
+        "worstCoverageLoss": 10
+      }
+    }
+  ],
+  "recordedAtUtc": "2026-11-13T11:09:57.868Z",
+  "sourceHashesAfter": {
+    "web/web前端/TopologySearchAI.js": "4ad92b990aed5c9eff6dac26687f1199d81f47507936ee1f13027e6872b97b6c",
+    "wechat/minigame/src/topology/TopologySearchAI.js": "954bfc82b13689e180e65aef2768bcb9bdbe75df696bfbf6759b2d23d91e5240",
+    "web/web前端/TopologyGameEngine.js": "ab7e9440d06ae3c5c7c75cc29971c3316c480421f15025ea474ea362d4243c58",
+    "web/web前端/BoardPaths.js": "18193d52b3fdea9a0e2d9f18b30e02b5e1d25e146f3659e81a74513888cb3975",
+    "web/web前端/AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+    "wechat/minigame/src/worker-runtime.js": "0f1767b00bca05dd10125db662174808f54b0abcf0dbd6fe732fa2ee526eec69"
+  },
+  "sourceStable": false
+}

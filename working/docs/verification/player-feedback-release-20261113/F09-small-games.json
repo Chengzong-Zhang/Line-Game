@@ -1,0 +1,120 @@
+{
+  "status": "PASS_TWO_COMPLETE_SMALL_GAMES",
+  "scope": "Two color-swapped complete-game diagnostics on one fixed small board, no strength-admission inference.",
+  "budgetMs": 150,
+  "boardDimensions": {
+    "width": 6,
+    "height": 6
+  },
+  "requestedDepth": 3,
+  "totalLimitMs": 60000,
+  "actionCap": 100,
+  "sourceHashes": {
+    "web/web前端/TopologySearchAI.js": "6067a3ad2e6960a96bb5f8a501f076e78266bdddd2d7a2dba403beab2bc685c5",
+    "web/web前端/TopologyGameEngine.js": "ab7e9440d06ae3c5c7c75cc29971c3316c480421f15025ea474ea362d4243c58",
+    "web/web前端/BoardPaths.js": "18193d52b3fdea9a0e2d9f18b30e02b5e1d25e146f3659e81a74513888cb3975",
+    "working/tmp/player-feedback-release-20261113/player-original/candidate-9472c4a6/web/web前端/TopologySearchAI.js": "51939508209e633d1cdd48236a2651e1d86b75db1bdc55a7f52ff496c413afa9"
+  },
+  "games": [
+    {
+      "candidateColor": "BLACK",
+      "boardHash": "cdbf00b0a2e3531f00e20411bf66d045809eab7d2ebd2bb0b519ea92d5b0400f",
+      "initialStateHash": "sha256:9ead7cd4ea97784c1c747d2d230f8498ce75598dae937dfb8be2181a7f7afb77",
+      "status": "natural-terminal",
+      "actions": 16,
+      "explicitPasses": 0,
+      "winner": "DRAW",
+      "areas": {
+        "BLACK": 10,
+        "WHITE": 10
+      },
+      "peakSingleActionMaterialLoss": {
+        "BLACK": {
+          "nodes": 2,
+          "coverage": 4
+        },
+        "WHITE": {
+          "nodes": 2,
+          "coverage": 8
+        }
+      },
+      "completedDepthCounts": {
+        "candidate": {
+          "1": 7
+        },
+        "baseline": {
+          "1": 9
+        }
+      },
+      "cutOverrides": 1,
+      "maxDecisionMs": 158.25,
+      "elapsedMs": 3157.0404,
+      "rawSha256": "399285d3c867623bc4338d6bbadfccbc9f9a6507cee2a4a8835e961b46ebd471",
+      "sourcePreservedEveryDecision": true,
+      "everyActionCanonicallyAccepted": true,
+      "separateReplayAudit": {
+        "status": "PASS",
+        "preAndPostHashesChecked": 16,
+        "terminal": true,
+        "finalStateHash": "sha256:f959132fcf503fbc10e25a795090e2016bd5e28d01df0419257d6f912fbd07b0",
+        "winner": "DRAW"
+      }
+    },
+    {
+      "candidateColor": "WHITE",
+      "boardHash": "cdbf00b0a2e3531f00e20411bf66d045809eab7d2ebd2bb0b519ea92d5b0400f",
+      "initialStateHash": "sha256:9ead7cd4ea97784c1c747d2d230f8498ce75598dae937dfb8be2181a7f7afb77",
+      "status": "natural-terminal",
+      "actions": 27,
+      "explicitPasses": 0,
+      "winner": "WHITE",
+      "areas": {
+        "BLACK": 8,
+        "WHITE": 23
+      },
+      "peakSingleActionMaterialLoss": {
+        "BLACK": {
+          "nodes": 2,
+          "coverage": 6
+        },
+        "WHITE": {
+          "nodes": 1,
+          "coverage": 4
+        }
+      },
+      "completedDepthCounts": {
+        "candidate": {
+          "0": 2,
+          "1": 11
+        },
+        "baseline": {
+          "0": 4,
+          "1": 10
+        }
+      },
+      "cutOverrides": 1,
+      "maxDecisionMs": 174.78,
+      "elapsedMs": 5877.9303,
+      "rawSha256": "e289f0d83be925deb44ed8f3e7f534cc99d649fbdf171aaa46e6a7db312dedf6",
+      "sourcePreservedEveryDecision": true,
+      "everyActionCanonicallyAccepted": true,
+      "separateReplayAudit": {
+        "status": "PASS",
+        "preAndPostHashesChecked": 27,
+        "terminal": true,
+        "finalStateHash": "sha256:3435e0fb44bc0aec1c8667e75b1aef54b6f59e5d1b4e1f6357c16aeb6d13fba4",
+        "winner": "WHITE"
+      }
+    }
+  ],
+  "recordedAtUtc": "2026-11-13T11:15:42.264Z",
+  "sourceHashesAfter": {
+    "web/web前端/TopologySearchAI.js": "6067a3ad2e6960a96bb5f8a501f076e78266bdddd2d7a2dba403beab2bc685c5",
+    "web/web前端/TopologyGameEngine.js": "ab7e9440d06ae3c5c7c75cc29971c3316c480421f15025ea474ea362d4243c58",
+    "web/web前端/BoardPaths.js": "18193d52b3fdea9a0e2d9f18b30e02b5e1d25e146f3659e81a74513888cb3975",
+    "working/tmp/player-feedback-release-20261113/player-original/candidate-9472c4a6/web/web前端/TopologySearchAI.js": "51939508209e633d1cdd48236a2651e1d86b75db1bdc55a7f52ff496c413afa9"
+  },
+  "sourceStable": true,
+  "totalElapsedMs": 9116.2685,
+  "verificationCommand": "node working/tmp/player-feedback-release-20261113/player-original/audit-small-games.mjs"
+}

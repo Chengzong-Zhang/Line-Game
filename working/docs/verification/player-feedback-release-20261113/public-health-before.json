@@ -1,0 +1,31 @@
+{
+  "api/health": {
+    "status": "ok",
+    "sensitiveFilterReady": true
+  },
+  "api/wechat/status": {
+    "enabled": true,
+    "supportedRulesVersions": [
+      "territory-v2",
+      "territory-v3",
+      "surface-v1"
+    ],
+    "accountProfile": true,
+    "webLogin": true,
+    "rootRulesVersions": [
+      "root-v1",
+      "root-v2"
+    ],
+    "ladder": "ladder-v3-conservative",
+    "webAuthMode": "password"
+  },
+  "api/training/contributions/status": {
+    "enabled": true,
+    "supported_versions": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}
