@@ -8,7 +8,16 @@ import { loadLocalGameSession } from "../LocalGameSession.js";
 const values = new Map(), timers = new Map(), workers = [], watchers = [], unmounts = [];
 const noop = () => {};
 let timerId = 0;
-globalThis.setTimeout = (callback, delay) => { const id = ++timerId; timers.set(id, { callback, delay }); return id; };
+let allowReplayYield = false;
+globalThis.setTimeout = (callback, delay) => {
+  const id = ++timerId;
+  timers.set(id, { callback, delay });
+  if (delay === 0 && allowReplayYield) queueMicrotask(() => {
+    const timer = timers.get(id);
+    if (timer) { timers.delete(id); timer.callback(); }
+  });
+  return id;
+};
 globalThis.clearTimeout = (id) => timers.delete(id);
 globalThis.localStorage = { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)), removeItem: (key) => values.delete(key) };
 globalThis.location = new URL("http://localhost:18021/");
@@ -18,7 +27,8 @@ globalThis.Vue = {
   ref: (value) => ({ value }), shallowRef: (value) => ({ value }),
   computed: (read) => ({ get value() { return read(); } }),
   watch: (source, callback) => watchers.push({ source, callback }),
-  nextTick: async () => {}, onMounted: noop, onBeforeUnmount: (callback) => unmounts.push(callback),
+  nextTick: (callback) => Promise.resolve().then(callback),
+  onMounted: noop, onBeforeUnmount: (callback) => unmounts.push(callback),
 };
 globalThis.Worker = class {
   constructor() { workers.push(this); this.messages = []; }
@@ -67,7 +77,9 @@ try {
     const saved = loadLocalGameSession();
     assert.equal(saved.settings.boardShape, boardShape);
     assert.deepEqual(saved.settings.initialPositions, points);
-    await app.handleStartReplay();
+    allowReplayYield = true;
+    try { await app.handleStartReplay(); }
+    finally { allowReplayYield = false; }
     assert.equal(app.replayMode.value, true);
     app.handleSeekReplay(0);
     assert.deepEqual(controller.engine.initialPositions, points);

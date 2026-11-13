@@ -212,11 +212,15 @@ async function realFixtureChecks(runtimeModule, easySpec) {
       `${modelId}: direct gate must not promote the lower-capture chain witness`);
     assertRestored(engine, before, `chain-gate/${modelId}`);
     const runtime = await runtimeModule.loadMultiplayerRuntime(modelId, engine);
+    const policyMove = runtime.ai.getTopMoves(engine, engine.currentPlayer, 1,
+      { passDisciplinePrechecked: true })[0];
     const move = runtime.ai.getTopMoves(engine, engine.currentPlayer, 1)[0];
     assert.ok(move); assert.equal(samePoint(move.point, chainPoint), false,
       `${modelId}: defense gate must not force the lower-capture chain witness`);
-    assert.equal(move.point, null); assert.equal(move.evaluation, "canonical-terminal-unique-win",
-      "The existing unique terminal PASS gate stays ahead of defense ranking");
+    assert.ok(Array.isArray(policyMove.point), "The chain witness retains the current placement policy");
+    assert.deepEqual(move, policyMove, "A possible terminal PASS must not replace a policy placement");
+    assert.equal(runtime.ai.lastSearch.passDiscipline.status, "placement-policy-preserved");
+    assert.equal(engine._evaluateMove(move.point, engine.currentPlayer).legal, true);
     assertRestored(engine, before, `chain/${modelId}`);
   }
   return rows;

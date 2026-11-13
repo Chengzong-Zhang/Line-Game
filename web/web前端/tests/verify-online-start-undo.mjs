@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
-import { NetworkManager } from "../NetworkManager.js?v=20261025-room1";
-import CrossPlatformNetwork from "../CrossPlatformNetwork.js?v=20261025-room1";
+// Prototype stubs must target the same module URLs imported by OnlineApp.
+import { NetworkManager } from "../NetworkManager.js?v=20261101-platform-alignment-r1";
+import CrossPlatformNetwork from "../CrossPlatformNetwork.js?v=20261101-platform-alignment-r1";
 import { sharedRoomPayload } from "../SharedRoomClient.js?v=20261025-room1";
 import { normalizeGameSettings } from "../OnlineAppState.js?v=20261025-room1";
+import { roomSettingsFromBoard } from "../OnlineRoomSettings.js?v=20261029-unified-r1";
 
 const noop = () => {};
 globalThis.localStorage = { getItem: () => null, setItem: noop, removeItem: noop };
@@ -34,6 +36,7 @@ const starts = { BLACK: [4, 0], WHITE: [0, 4] };
 app.updateStartingPoints({ startingPointMode: "custom", initialPositions: starts });
 await app.handleCreateRoom();
 assert.equal(calls.shared.length, 1, `create failed: ${app.networkError?.value}`);
+assert.equal(calls.created.length, 0, "new rooms must use the shared authoritative route");
 assert.deepEqual(calls.shared[0].initialPositions, starts);
 assert.equal(calls.shared[0].boardShape, "hexagon");
 
@@ -53,7 +56,12 @@ assert.equal(calls.shared.length, 2);
 assert.equal(calls.shared[1].botCount, 1);
 assert.equal(calls.shared[1].startingPointMode, "random");
 assert.deepEqual(calls.shared[1].initialPositions, { BLACK: [8, 4], WHITE: [4, 8] });
-assert.equal(normalizeGameSettings({ playerCount: 2, botCount: 1 }).botCount, 1);
+const canonicalBotSettings = roomSettingsFromBoard(
+  normalizeGameSettings(calls.shared[1]),
+  calls.shared[1].playerSetup,
+);
+assert.equal(canonicalBotSettings.botCount, 1);
+assert.equal(canonicalBotSettings.playerSetup.WHITE.choice, "greedy");
 const botPayload = sharedRoomPayload({
   code: "ABCDEFGH", player: "BLACK", status: "playing", revision: 2,
   settings: calls.shared[1], bots: ["WHITE"],

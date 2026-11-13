@@ -66,7 +66,7 @@ for (const playerCount of [4, 5, 6]) {
   assert.equal(contribution.queue.length, 0, "hex games must stay out of the triangular training inbox");
   await assert.rejects(validateContribution({
     format: "lifeline-training-contribution", version: 1, consent: true,
-    consent_policy: "anonymous-replay-training-v1", replay: completed,
+    consent_policy: "anonymous-replay-training-v1", replay: completed, context: null,
   }), /dimensions/);
 
   const invalidPlayers = structuredClone(replay);

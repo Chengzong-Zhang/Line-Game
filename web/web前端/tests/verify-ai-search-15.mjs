@@ -14,12 +14,23 @@ async function readFrontendSource(name) {
 }
 
 const engineUrl = asDataUrl(await readFrontendSource("GameEngine.js"));
-const aiSource = await readFrontendSource("AIEngine.js");
-const aiModuleSource = aiSource.replace(
+const rootModeSource = await readFrontendSource("RootModeSearch.js");
+const rootModeModuleSource = rootModeSource.replace(
   /^import\s+([^;]+)\s+from\s+"\.\/GameEngine\.js(?:\?v=[^"]+)?";/m,
   `import $1 from "${engineUrl}";`,
 );
-assert.notEqual(aiModuleSource, aiSource, "AIEngine must import GameEngine through a cache-busted URL");
+assert.notEqual(rootModeModuleSource, rootModeSource, "RootModeSearch must share the isolated GameEngine");
+const aiSource = await readFrontendSource("AIEngine.js");
+const aiEngineModuleSource = aiSource.replace(
+  /^import\s+([^;]+)\s+from\s+"\.\/GameEngine\.js(?:\?v=[^"]+)?";/m,
+  `import $1 from "${engineUrl}";`,
+);
+assert.notEqual(aiEngineModuleSource, aiSource, "AIEngine must import GameEngine through a cache-busted URL");
+const aiModuleSource = aiEngineModuleSource.replace(
+  /^import\s+([^;]+)\s+from\s+"\.\/RootModeSearch\.js(?:\?v=[^"]+)?";/m,
+  `import $1 from "${asDataUrl(rootModeModuleSource)}";`,
+);
+assert.notEqual(aiModuleSource, aiEngineModuleSource, "AIEngine must load the isolated RootModeSearch dependency");
 
 const { GameEngine, TerritoryRulesVersion } = await import(engineUrl);
 const { MinimaxAI, saveState } = await import(asDataUrl(aiModuleSource));

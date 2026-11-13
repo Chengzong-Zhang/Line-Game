@@ -5,7 +5,7 @@ import Renderer from '../Renderer.js?v=20261025-defense15';
 import { randomInitialPositions } from '../StartingPoints.js';
 
 const noop = () => {};
-const totals = { actions: 0, automaticPasses: 0, resignations: 0, rollbackCases: 0 };
+const totals = { actions: 0, automaticPasses: 0, resignations: 0, rollbackCases: 0, presentationFailures: 0 };
 
 for (let playerCount = 2; playerCount <= PLAYER_ORDER.length; playerCount += 1) {
   const settings = {
@@ -91,15 +91,30 @@ for (let playerCount = 2; playerCount <= PLAYER_ORDER.length; playerCount += 1) 
   assert.deepEqual(controller.getGameState().lastMoves, previousState.lastMoves);
   totals.rollbackCases += 1;
 
-  controller.renderer.render = () => { throw new Error('injected render failure'); };
+  controller.renderer.invalidate = () => { throw new Error('injected pre-publication failure'); };
   assert.equal(controller.restoreMatchState({ settings, actions: [] }).success, false);
   assert.equal(controller.engine, previousEngine);
   assert.deepEqual(controller.getGameState().lastAction, previousState.lastAction);
   assert.deepEqual(controller.getGameState().lastMoves, previousState.lastMoves);
   totals.rollbackCases += 1;
+
+  const errors = [];
+  controller.networkErrorListener = error => errors.push(error);
+  controller.renderer.invalidate = noop;
+  controller.renderer.render = () => { throw new Error('injected render failure'); };
+  assert.equal(controller.restoreMatchState({ settings, actions: [] }).success, true,
+    'a drawing failure preserves the committed replay');
+  assert.notEqual(controller.engine, previousEngine);
+  assert.equal(controller.getGameState().lastAction, null);
+  assert.deepEqual(controller.getGameState().lastMoves, {}, 'the empty replay clears previous markers');
+  assert.equal(controller._presentationFailure.engine, controller.engine);
+  assert.equal(errors.length, 1);
+  assert.equal(errors[0].code, 'BOARD_RENDER_FAILED');
+  totals.presentationFailures += 1;
 }
 
 assert.ok(totals.automaticPasses > 0, 'fixtures must reach real automatic passes');
 assert.ok(totals.resignations > 0, 'fixtures must include resignations');
-assert.equal(totals.rollbackCases, 2 * (PLAYER_ORDER.length - 1), 'both replay and render failures covered for every supported seat count');
+assert.equal(totals.rollbackCases, 2 * (PLAYER_ORDER.length - 1), 'both replay and pre-publication failures covered for every supported seat count');
+assert.equal(totals.presentationFailures, PLAYER_ORDER.length - 1, 'drawing failures preserve committed markers for every supported seat count');
 console.log(`PASS: latest moves across 2..${PLAYER_ORDER.length} seats; ${JSON.stringify(totals)}`);

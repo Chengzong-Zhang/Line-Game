@@ -139,8 +139,8 @@ for (const reflected of [false, true]) {
       return reflected ? [8 - p[0], p[0] + p[1] - 4] : p;
     };
     const vertices = getBoardVertices(5, 6);
-    const playerMap = Object.fromEntries(PLAYER_ORDER.map((player, index) => [
-      player, PLAYER_ORDER[vertices.findIndex((point) => key(point) === key(transform(vertices[index])))],
+    const playerMap = Object.fromEntries(original.activePlayers.map((player, index) => [
+      player, original.activePlayers[vertices.findIndex((point) => key(point) === key(transform(vertices[index])))],
     ]));
     const transformed = create();
     for (const action of prefix) {
@@ -149,7 +149,7 @@ for (const reflected of [false, true]) {
       transformed.currentPlayer = playerMap[action.player];
       assert.equal(transformed.playMove(transform(action.point)).success, true);
     }
-    for (const player of PLAYER_ORDER) {
+    for (const player of original.activePlayers) {
       assert.equal(
         transformed._computeTerritory(playerMap[player]).area,
         original._computeTerritory(player).area,

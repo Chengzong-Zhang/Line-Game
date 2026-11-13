@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 import { GameEngine } from "../GameEngine.js?v=20261025-room1";
 import { saveState } from "../AIEngine.js?v=20261025-room1";
 import { isolatedSearchEngine } from "../MultiplayerSearch.js?v=20261025-room1";
+import { PASS_DISCIPLINE_CONTRACT } from "../AIPassDiscipline.js";
+import { applyPassDiscipline } from "../AIPassDisciplineV4.js";
 
 const originalFetch = globalThis.fetch;
 globalThis.fetch = async input => new Response(await readFile(fileURLToPath(input instanceof URL ? input : new URL(input))));
@@ -65,10 +67,31 @@ try {
       assert.ok(winning.getLegalMoves(player).length > 0, "PASS gate must be voluntary");
       const beforeWin = saveState(winning);
       const winningRuntime = await loadMultiplayerRuntime(modelId, winning);
+      const policyMoves = winningRuntime.ai.getTopMoves(winning, player, 5, { passDisciplinePrechecked: true });
       const winningMoves = winningRuntime.ai.getTopMoves(winning, player, 5);
-      assert.deepEqual(winningMoves, [{ type: "pass", point: null, score: 1, prior: 1, visits: 1,
-        evaluation: "canonical-terminal-unique-win" }]);
-      assert.equal(winningRuntime.ai.lastSearch.algorithm, "canonical-terminal-unique-win");
+      assert.ok(winningMoves.length > 0);
+      assert.match(PASS_DISCIPLINE_CONTRACT.terminalPass, /winning alone never bypasses the policy/);
+      if (Array.isArray(policyMoves[0].point)) {
+        assert.deepEqual(winningMoves, policyMoves,
+          "A possible terminal win must preserve the policy's existing placement ranking");
+        assert.equal(winningRuntime.ai.lastSearch.passDiscipline.status, "placement-policy-preserved");
+      } else if (Array.isArray(winningMoves[0].point)) {
+        const receipt = winningRuntime.ai.lastSearch.passDiscipline;
+        assert.equal(receipt.status, "safe-profitable-expansion");
+        assert.equal(receipt.complete, true);
+        assert.deepEqual(receipt.witness.point, winningMoves[0].point);
+        assert.ok(receipt.witness.minimumReplyAreaLowerBound > receipt.witness.beforeArea);
+      } else assert.deepEqual(winningMoves, policyMoves, "An uncertified alternative preserves an explicit policy PASS");
+      for (const move of winningMoves) {
+        assert.ok(move.point === null || winning._evaluateMove(move.point, player).legal,
+          "The product ranking contains only explicit PASS or canonical legal placements");
+      }
+      const explicitPass = [{ type: "pass", point: null, score: 0, visits: 1 }];
+      const expiredProof = applyPassDiscipline(winning, explicitPass,
+        { player, topN: 1, timeMs: 0, maxNodes: 0 });
+      assert.deepEqual(expiredProof.moves, explicitPass,
+        "Proof exhaustion preserves a real policy PASS without inventing a placement certificate");
+      assert.notEqual(expiredProof.receipt.status, "safe-profitable-expansion");
       assert.deepEqual(saveState(winning), beforeWin, "Winning PASS analysis must preserve source state");
 
       const draw = drawFixture(playerCount, rulesVersion);
@@ -79,11 +102,19 @@ try {
       assert.equal(terminalDraw.getWinner(), "DRAW");
       const beforeDraw = saveState(draw);
       const drawRuntime = await loadMultiplayerRuntime(modelId, draw);
+      const drawPolicy = drawRuntime.ai.getTopMoves(draw, draw.currentPlayer, 1,
+        { passDisciplinePrechecked: true }).slice(0, 1);
       const drawMoves = drawRuntime.ai.getTopMoves(draw, draw.currentPlayer, 1);
       assert.equal(drawMoves.length, 1);
-      assert.ok(Array.isArray(drawMoves[0].point), "A draw must fall through to the original placement policy");
+      if (Array.isArray(drawPolicy[0].point)) assert.deepEqual(drawMoves, drawPolicy,
+        "A terminal draw also preserves the original placement policy");
+      else if (drawMoves[0].point !== null) {
+        assert.equal(drawRuntime.ai.lastSearch.passDiscipline.status, "safe-profitable-expansion");
+        assert.equal(drawRuntime.ai.lastSearch.passDiscipline.complete, true);
+      } else assert.deepEqual(drawMoves, drawPolicy);
       assert.deepEqual(saveState(draw), beforeDraw, "Rejected PASS gate must preserve source state");
-      cases.push({ rulesVersion, playerCount, modelId, uniqueWinningPass: true, drawFallsThrough: true });
+      cases.push({ rulesVersion, playerCount, modelId, terminalWinVerified: true,
+        placementPolicyPreserved: Array.isArray(policyMoves[0].point), proofTimeoutPreservesPass: true });
     }
   }
   console.log(JSON.stringify({ status: "PASS_MULTIPLAYER_SAFE_PASS", cases: cases.length }));

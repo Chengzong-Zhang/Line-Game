@@ -18,9 +18,10 @@ import { CONCAVE_GAP_DEFINITION } from "./fixtures/board-topology-v1-fixtures.mj
  *
  *  1. OnlineAppState must preserve a valid surface-v1/custom map verbatim;
  *     normalising it as a legacy triangle silently changes the game.
- *  2. OnlineApp must call validateTopologyRoomSnapshot before applyRoomPayload
- *     can assign roomInfo, and must retain map identity in the reconnect
- *     session settings.
+ *  2. Direct room snapshots must pass validateTopologyRoomSnapshot before
+ *     applyRoomPayload can assign roomInfo. Versioned room snapshots must pass
+ *     the same preflight before entering the prepare/commit coordinator.
+ *     Reconnect session settings must retain map identity.
  *  3. The application must explicitly give its topology capability to the
  *     NetworkManager, rather than relying on an incidental default.
  *
@@ -119,11 +120,34 @@ const topologyStartsGuard = /isTopologyGameSettings\(normalized\)|normalized\.bo
 check(legacyStartsCall < 0 || Boolean(topologyStartsGuard),
   "OnlineApp must bypass legacy startingPointSettings for canonical topology start IDs before configuring the controller.");
 
+const directSnapshotStart = appSource.indexOf("const applyDirectRoomSnapshot =");
+const directSnapshotEnd = appSource.indexOf("const ensureLegacyActionSync =", directSnapshotStart);
+const directSnapshotSource = directSnapshotStart >= 0 && directSnapshotEnd > directSnapshotStart
+  ? appSource.slice(directSnapshotStart, directSnapshotEnd)
+  : "";
+const directPreflight = directSnapshotSource.indexOf("validateTopologyRoomSnapshot(");
+const directPayloadCommit = directSnapshotSource.indexOf("applyRoomPayload(");
+check(directPreflight >= 0 && directPreflight < directPayloadCommit
+  && /if\s*\(!topologyPreflight\.ok\)\s*\{[\s\S]*?return false;/.test(
+    directSnapshotSource.slice(directPreflight, directPayloadCommit),
+  ),
+  "Direct room snapshots must reject invalid topology before applyRoomPayload can change roomInfo.");
+
 const applySnapshotStart = appSource.indexOf("const applyRoomSnapshot =");
-const applyRoomPayloadCall = appSource.indexOf("applyRoomPayload(", applySnapshotStart);
-const topologyPreflight = appSource.indexOf("validateTopologyRoomSnapshot(", applySnapshotStart);
-check(topologyPreflight > applySnapshotStart && topologyPreflight < applyRoomPayloadCall,
-  "OnlineApp must validate a topology room snapshot before applyRoomPayload can change roomInfo.");
+const applySnapshotEnd = appSource.indexOf("const joinLegacyRoom =", applySnapshotStart);
+const applySnapshotSource = applySnapshotStart >= 0 && applySnapshotEnd > applySnapshotStart
+  ? appSource.slice(applySnapshotStart, applySnapshotEnd)
+  : "";
+check(/if\s*\(networkManager\.serverAuthoritative\)\s*return applyDirectRoomSnapshot\(payload, resetController\)/.test(applySnapshotSource)
+  && /if\s*\(protocol === "legacy"\)\s*return applyDirectRoomSnapshot\(payload, resetController\)/.test(applySnapshotSource),
+  "Shared and legacy snapshots must route through the direct topology preflight.");
+const versionedPreflight = applySnapshotSource.indexOf("validateTopologyRoomSnapshot(");
+const versionedPrepareCommit = applySnapshotSource.indexOf("coordinator.acceptRoomSnapshot(");
+check(versionedPreflight >= 0 && versionedPreflight < versionedPrepareCommit
+  && /if\s*\(!preflight\.ok\)\s*\{[\s\S]*?return false;/.test(
+    applySnapshotSource.slice(versionedPreflight, versionedPrepareCommit),
+  ),
+  "Versioned snapshots must reject invalid topology before coordinator prepare/commit.");
 check(/import\s*\{[^}]*validateTopologyRoomSnapshot[^}]*\}\s*from\s*["']\.\/OnlineRoomSync\.js/.test(appSource),
   "OnlineApp must import validateTopologyRoomSnapshot from OnlineRoomSync.");
 
