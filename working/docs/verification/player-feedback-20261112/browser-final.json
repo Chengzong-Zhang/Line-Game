@@ -1,0 +1,58 @@
+{
+  "capturedAtUtc": "2026-11-13T08:42:19.989658+00:00",
+  "status": "PASS_SCOPED_BROWSER_ACCEPTANCE",
+  "sourceManifest": "source-manifest-final.json",
+  "sourceManifestSha256": "e428ab8c31bfdec4c174834c9f2ec4adc32297698426fee64c22dd9eda24cbcc",
+  "browser": "ChatGPT in-app browser, Chromium 157, Windows 10",
+  "actualViewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "finalOrigin": "http://127.0.0.1:18962/",
+  "previousOrigin": "http://127.0.0.1:18961/",
+  "finalOriginChecks": [
+    "Fresh-origin first-run tutorial loaded and skipped through visible UI",
+    "Anonymous original native topology protocol-4 replay verified all 9 steps, opened review and navigated last/first/next",
+    "Anonymous original ordinary protocol-1 replay verified all 77 steps, historical rule notice visible, navigated 37 then 38 then 77",
+    "Historical ordinary replay candidate AI comparison disabled, exit restored original unstarted ordinary game",
+    "Synthetic F06 three-step torus replay verified and navigated to end, visible 21+3+37=61 equation and excluded enemy area 3",
+    "Browser console returned no warnings or errors after final navigation",
+    "Final playable tab marked as deliverable"
+  ],
+  "previousOriginChecks": [
+    "AI opening, reload restoration, highlighted legal point submission",
+    "PASS and natural settlement, Blue 4 Red 2",
+    "Synthetic topology import, first/last/timeline navigation, analysis cancellation through navigation, playback label and exit restoring original one-step game",
+    "Export completed to local Downloads/lifeline-replay (8).json"
+  ],
+  "startupReceipt": "startup-browser-final.json",
+  "limitations": [
+    "No original reported stuck-move replay or device correlation",
+    "Original Edge failure and real phone/WeChat runtime remain unverified",
+    "Requested 390x844 viewport override did not alter actual viewport, so no real responsive viewport acceptance claimed",
+    "Historical actor-only ordinary replay is Web read-only and AI analysis unavailable",
+    "Backend healthy/zero-error findings do not establish absence or cause of reported failures"
+  ],
+  "screenshots": [
+    {
+      "path": "screenshots/web-completed-game.jpg",
+      "bytes": 36095,
+      "sha256": "2d32c13adcc56094d9e162433f978ff962bf2495431b2ad1132529bd209a9c3c"
+    },
+    {
+      "path": "screenshots/web-legacy-replay.jpg",
+      "bytes": 94275,
+      "sha256": "20beff92d0758f086966c8b2e2b950d1a843c898b977c71628bec44fa7d421f5"
+    },
+    {
+      "path": "screenshots/web-territory-61.jpg",
+      "bytes": 96179,
+      "sha256": "991dc3312f7a9edfe94f3bb564e4395c4579fd38653e023f23e69dd2c93cedb9"
+    },
+    {
+      "path": "screenshots/web-territory-61-equation.jpg",
+      "bytes": 101483,
+      "sha256": "1f3daba82340f02c12c88a451008561fdd74fadb88cf1f5d63a83587bc6bf54f"
+    }
+  ]
+}

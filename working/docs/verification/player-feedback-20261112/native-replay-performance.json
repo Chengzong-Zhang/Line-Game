@@ -1,0 +1,92 @@
+{
+  "measuredAt": "2026-11-12T12:39:59.901Z",
+  "baselineRef": "ba666b1b",
+  "node": "v22.22.3",
+  "cpu": "AMD Ryzen 9 8945HS w/ Radeon 780M Graphics",
+  "sourceSha256": {
+    "baseline": "c79871a8b9a90d523cbbedf1b4d5a193a5035d78471a34ceacc53dcb78efa2b7",
+    "current": "ce9d6bcc58c68403333e2088c23dd911aa30043d5ee364885f6894adb1a8cac9"
+  },
+  "fixture": {
+    "settings": {
+      "gridSize": 9,
+      "playerCount": 3,
+      "startPlayer": "BLACK",
+      "rulesVersion": "territory-v3",
+      "turnTimerEnabled": false,
+      "turnTimeLimitSeconds": 60,
+      "hintEnabled": true,
+      "hintMaxCount": 3
+    },
+    "actionCount": 32,
+    "actionGenerator": "legal[(turn*7+3)%legal.length]",
+    "inputSha256": "316a802523e79582b1dde90a5c52587b595df64b52f275557e3c09e52cfd0c12",
+    "cursors": [
+      24,
+      23,
+      24,
+      10,
+      32,
+      1,
+      0,
+      20,
+      19,
+      32
+    ]
+  },
+  "scope": "Node bundled native Worker runtime with actual rules; all outputs checked against fresh replay; renderer/host transport excluded",
+  "measurements": {
+    "baseline": {
+      "samples": [
+        {
+          "elapsedMs": 175.8871999999999,
+          "playedActions": 133
+        },
+        {
+          "elapsedMs": 185.23750000000018,
+          "playedActions": 133
+        },
+        {
+          "elapsedMs": 171.48500000000013,
+          "playedActions": 133
+        },
+        {
+          "elapsedMs": 179.8506000000002,
+          "playedActions": 133
+        },
+        {
+          "elapsedMs": 164.1608000000001,
+          "playedActions": 133
+        }
+      ],
+      "p50Ms": 175.8871999999999,
+      "worstMs": 185.23750000000018
+    },
+    "current": {
+      "samples": [
+        {
+          "elapsedMs": 142.45960000000014,
+          "playedActions": 66
+        },
+        {
+          "elapsedMs": 118.50690000000031,
+          "playedActions": 66
+        },
+        {
+          "elapsedMs": 148.0010000000002,
+          "playedActions": 66
+        },
+        {
+          "elapsedMs": 136.46860000000015,
+          "playedActions": 66
+        },
+        {
+          "elapsedMs": 137.9281000000001,
+          "playedActions": 66
+        }
+      ],
+      "p50Ms": 137.9281000000001,
+      "worstMs": 148.0010000000002
+    }
+  }
+}

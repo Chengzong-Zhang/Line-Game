@@ -1,0 +1,437 @@
+{
+  "capturedAtUtc": "2026-11-13T08:19:46.663610+00:00",
+  "baseRef": "ba666b1b",
+  "branch": "codex/player-feedback-20261112",
+  "scope": "Actual frozen candidate source bytes, including new source/test files before staged commits. Documentation and generated runtime binaries excluded.",
+  "files": [
+    {
+      "path": "web/tests/test_player_feedback_topology_versions.py",
+      "sha256": "b7bd90d07556aa144d5c89ac456ceaa68a856c41aa652e813954acff4d5da79d",
+      "bytes": 4334
+    },
+    {
+      "path": "web/web前端/AIWorker.js",
+      "sha256": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+      "bytes": 19113
+    },
+    {
+      "path": "web/web前端/BoardDefinition.js",
+      "sha256": "1657bbb2f564ab860a8a61f123474afd45619000705d21d480e740c6a40925b6",
+      "bytes": 25979
+    },
+    {
+      "path": "web/web前端/BoardEditor.js",
+      "sha256": "01ffd590600ef132c96be69546b2063deedba9fc01da10b2572e271103c93815",
+      "bytes": 14350
+    },
+    {
+      "path": "web/web前端/BoardPaths.js",
+      "sha256": "17f04dcdd5198145ec0a6a3a4b45c9377739fecddcd3caa3257c2db30b08d5ff",
+      "bytes": 25942
+    },
+    {
+      "path": "web/web前端/BoardPresets.js",
+      "sha256": "f42acb88a35027d353910e93d9a464c264892f2f1e64f822c5d5188054f18374",
+      "bytes": 10919
+    },
+    {
+      "path": "web/web前端/GameController.js",
+      "sha256": "01a2eb318d9eb29b455bbd55a513322052f4f43a5326d239d8694b3bcd50fc5e",
+      "bytes": 114673
+    },
+    {
+      "path": "web/web前端/GameEngine.js",
+      "sha256": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "bytes": 131157
+    },
+    {
+      "path": "web/web前端/HintWorkerSession.js",
+      "sha256": "66df13d42a0f845bf39fc6a628fab1583f6b8ebf20e78e4c109fec1fbb3d0f24",
+      "bytes": 5541
+    },
+    {
+      "path": "web/web前端/OnlineApp.js",
+      "sha256": "69ed4ad65b164238ad9fd15be303f06f9c217e5bb60d2d18f6aafb5b14791e21",
+      "bytes": 390150
+    },
+    {
+      "path": "web/web前端/RandomSurfaceBoard.js",
+      "sha256": "758844769b844513b7946a9037988db2b8b9fda65d7530e6f2c2a249039c9d24",
+      "bytes": 15697
+    },
+    {
+      "path": "web/web前端/ReplayCodec.js",
+      "sha256": "c1100d926e7666a6e77f8faa56c5ee32156777af3984ab2ee13607cb2cea1fc6",
+      "bytes": 43118
+    },
+    {
+      "path": "web/web前端/ReplayCompatibility.js",
+      "sha256": "98f4ecbfba0322c683128803d81e7e885946ab2232f34e4092b36d738fcfbcbb",
+      "bytes": 1123
+    },
+    {
+      "path": "web/web前端/TerritoryWorkerPool.js",
+      "sha256": "3a6d2bf62f78e85983704a79421971df10d18f558f2b94ae4b8178318f19e23e",
+      "bytes": 8279
+    },
+    {
+      "path": "web/web前端/TerritoryWorkerSession.js",
+      "sha256": "7ffd87ef217c3835f003b7b5f795f4bf7cc5be28e103152b60f05855625ac199",
+      "bytes": 5381
+    },
+    {
+      "path": "web/web前端/TopologyGameEngine.js",
+      "sha256": "6666c6d3b3bd0385c4054d7e9b61b44a5c5a412d11a19be86d861bb7820f3958",
+      "bytes": 52579
+    },
+    {
+      "path": "web/web前端/TopologyStartingPoints.js",
+      "sha256": "db4b9754ce8324cf8c3a29b042400ad6e4e09dc372cdb1f5354b525e18368dc1",
+      "bytes": 7637
+    },
+    {
+      "path": "web/web前端/TopologyTerritoryExplanation.js",
+      "sha256": "1a1e37a5709f7e302de5af1973e39c5d86355997640760323c9fa1196052c1ad",
+      "bytes": 2539
+    },
+    {
+      "path": "web/web前端/index.html",
+      "sha256": "29f00bc2bc2daabb0c1d86ce7814d8ffb09878202bd9b2b92319974a089a8f84",
+      "bytes": 1055
+    },
+    {
+      "path": "web/web前端/main.js",
+      "sha256": "ee4576d067f250588c30769e97bf7b08eb6576f6e257c2522a138aea2fc88598",
+      "bytes": 5214
+    },
+    {
+      "path": "web/web前端/tests/fixtures/minimax-defense.json",
+      "sha256": "0f4a8301e0b4fa90fdb5750a8bcc8056ab6fdf56d47747bfc4b255f5564c3d42",
+      "bytes": 3269
+    },
+    {
+      "path": "web/web前端/tests/fixtures/replay-legacy-actor-crawl-v1.json",
+      "sha256": "4ba24196160af8fe7fdbc2560c6a6348f25fe2afe0189a14ab6cd52e157771d0",
+      "bytes": 28905
+    },
+    {
+      "path": "web/web前端/tests/measure-player-feedback-startup-20261112.html",
+      "sha256": "a81c2b51594df348e3f7ca304757c60395958eaf720dee8bca869a2da29df0de",
+      "bytes": 842
+    },
+    {
+      "path": "web/web前端/tests/measure-player-feedback-startup-20261112.mjs",
+      "sha256": "10044ef6d58646b00f3af99eeadd0463dc0a56fc8706b9c5ece26a4291fdf684",
+      "bytes": 7429
+    },
+    {
+      "path": "web/web前端/tests/measure-replay-feedback-20261112.mjs",
+      "sha256": "298095dc8f34f0af5c1b362bc7e59cda384e2247c59dd580d2a69a5dd3f8a37d",
+      "bytes": 6149
+    },
+    {
+      "path": "web/web前端/tests/player-feedback-startup-worker-20261112.mjs",
+      "sha256": "4cd661c1cbcf126a5306f0fae84a40a0107bf1568a57417d6ede73f82064278e",
+      "bytes": 502
+    },
+    {
+      "path": "web/web前端/tests/verify-bootstrap-recovery-feedback.mjs",
+      "sha256": "4c97d10fde3c44b39cd7231b17c48e6fa54fa16f08b7a778f943fddf980c24eb",
+      "bytes": 1803
+    },
+    {
+      "path": "web/web前端/tests/verify-classic-move-atomicity-feedback.mjs",
+      "sha256": "3298e2f39ecd947ec6429c5f2fa78c8ca3a4dcd936dbc633e25a80205bcf56f7",
+      "bytes": 3495
+    },
+    {
+      "path": "web/web前端/tests/verify-controller-presentation-failure-feedback.mjs",
+      "sha256": "8c5c38c02021f1530a1ef1b951a7f2fb5098b5b1e5037b4d7f95787c27b5be5c",
+      "bytes": 2875
+    },
+    {
+      "path": "web/web前端/tests/verify-legacy-replay-compatibility-feedback.mjs",
+      "sha256": "947bf2a34094fe664c9671e6f0b01d1cd4a33e58b74175f69064f678c68d79ee",
+      "bytes": 3598
+    },
+    {
+      "path": "web/web前端/tests/verify-legacy-replay-ui-feedback.mjs",
+      "sha256": "14c9e7ddf202873b1f457c7023e4b721b7e5ea613b1223db367347cfb21d58ae",
+      "bytes": 7172
+    },
+    {
+      "path": "web/web前端/tests/verify-local-ai-session.mjs",
+      "sha256": "32f62fa279cc145bdd71437c788ca48ce80b45dbe61d41fc428043caebe1fc45",
+      "bytes": 24801
+    },
+    {
+      "path": "web/web前端/tests/verify-local-save-failure-feedback.mjs",
+      "sha256": "b2d2430a8ff5d8418cdc9634459073266d52cc1cf4285841eb85aad2f0b6f9b4",
+      "bytes": 6197
+    },
+    {
+      "path": "web/web前端/tests/verify-multiplayer-safe-pass.mjs",
+      "sha256": "fdac9a6653c4196f84d2fec5bc978a9cb8507a1edb3dc678b5c5304a5b85cc3e",
+      "bytes": 6817
+    },
+    {
+      "path": "web/web前端/tests/verify-multiplayer-standard-defense.mjs",
+      "sha256": "a1b50be00762fa966c2bc61fd012fc00aea2ea0610f11560f26e77e9c84eee80",
+      "bytes": 20468
+    },
+    {
+      "path": "web/web前端/tests/verify-online-action-coordinator.mjs",
+      "sha256": "bdaa6c3f72a4c7cd778f61457d2702733326af0d7a0a2a88a6575f57a7ea9c56",
+      "bytes": 52004
+    },
+    {
+      "path": "web/web前端/tests/verify-online-recovery.mjs",
+      "sha256": "498e7bb6b463ad863202535c101923a8b57f253dba4fa4a0a4fd47f9160ac2a1",
+      "bytes": 36346
+    },
+    {
+      "path": "web/web前端/tests/verify-player-feedback-ai-games-20261112.mjs",
+      "sha256": "ae0aa4851d860f7ad2b7da35f8e612dbd941111d11f886a532d5d90daf2fcff1",
+      "bytes": 7006
+    },
+    {
+      "path": "web/web前端/tests/verify-player-feedback-replay-fixtures.mjs",
+      "sha256": "7b5c05962afb1862e17940df58cdf0f9e1571bd4a60639c2bdb526cd938b3122",
+      "bytes": 2324
+    },
+    {
+      "path": "web/web前端/tests/verify-random-surface-version-compat-v4.mjs",
+      "sha256": "ff34269aaca2ebaecdb8115e5ab668efaf4b336492b4ca088db20b1f0d4d87ad",
+      "bytes": 1899
+    },
+    {
+      "path": "web/web前端/tests/verify-replay-navigation-feedback.mjs",
+      "sha256": "48b9348a671c48434b57e9a5fd287acc256e5952d9ab31aee67bcf373c9e4458",
+      "bytes": 10981
+    },
+    {
+      "path": "web/web前端/tests/verify-replay-processing-feedback.mjs",
+      "sha256": "4625e1637ac5f63aee93ba3f21b25110db79e8f2c072b46748136460e66f9539",
+      "bytes": 1848
+    },
+    {
+      "path": "web/web前端/tests/verify-replay-ui-processing-feedback.mjs",
+      "sha256": "64bfec8077ba059aaed3a0e2f15b910e4df68b231d73b8dab9f3e6b38a8c9642",
+      "bytes": 3965
+    },
+    {
+      "path": "web/web前端/tests/verify-territory-explanation-feedback.mjs",
+      "sha256": "f8623bcfaff4f7d14ad2092e3ec37ce7aba76044a8ade5d9d9d3143470e2945c",
+      "bytes": 1493
+    },
+    {
+      "path": "web/web前端/tests/verify-territory-v2.mjs",
+      "sha256": "68f059ec09c34201b68fa566c49f19387ebd531f790c79b2a513bfdbcbedbd43",
+      "bytes": 31305
+    },
+    {
+      "path": "web/web前端/tests/verify-territory-worker.mjs",
+      "sha256": "4cac31e1ddb013f821f40a27e3660c53690cf5d316c6519788dc1010930831f1",
+      "bytes": 26230
+    },
+    {
+      "path": "web/web前端/tests/verify-topology-app-persistence-v1.mjs",
+      "sha256": "49edfbf163ed294a3d6e1b2ac3b70a53d47cc0d06cedb6d760e451df04614b00",
+      "bytes": 24962
+    },
+    {
+      "path": "web/web前端/tests/verify-topology-move-atomicity-feedback.mjs",
+      "sha256": "36da79ae57cbf93a5a2cc8ebfb9b0a0496db35535ae3be34eeba4c29e7d9b646",
+      "bytes": 1645
+    },
+    {
+      "path": "web/web前端/tests/verify-topology-move-reasons-v1.mjs",
+      "sha256": "f302c01f28e1f1f4c9ba5d8b0cd78becbd59729d039b494603250669460dda44",
+      "bytes": 2429
+    },
+    {
+      "path": "web/web前端/tests/verify-topology-native-replay-import-feedback.mjs",
+      "sha256": "08d0ed03d699c85c0cb4c90ff8d89a58775b61838a26aa1ad8e63f939d40a784",
+      "bytes": 9961
+    },
+    {
+      "path": "web/web前端/tests/verify-topology-new-match-version.mjs",
+      "sha256": "14f96790ccf9ccd797cf82fc8a30633708a06420881ab2432c9aebeea8baf54c",
+      "bytes": 3133
+    },
+    {
+      "path": "web/web前端/tests/verify-topology-round3-poles.mjs",
+      "sha256": "7c8c5c147c2a8066a3df7c7e15ba0a7de7e911d0482bb1ed5b6a1354f029d3e9",
+      "bytes": 6380
+    },
+    {
+      "path": "web/web前端/tests/verify-topology-round3-territory.mjs",
+      "sha256": "3ebed1cedbf8ffce10403355e3f5309da5a61fb90d10ed574ccfa11cf1bbb6b4",
+      "bytes": 11045
+    },
+    {
+      "path": "web/web前端/tests/verify-topology-seam-continuation-v4.mjs",
+      "sha256": "159991f498504ab5d3973344512a7d8a375bf597a8d22f771b0cd9e8ca79dffd",
+      "bytes": 5170
+    },
+    {
+      "path": "web/web前端/tests/verify-topology-territory-breakdown-v1.mjs",
+      "sha256": "7ab056d1b1b4a2d3752503b6a0a2f9e3af596b401c14422b924aaa2f279bdc8c",
+      "bytes": 3014
+    },
+    {
+      "path": "web/web前端/tests/verify-worker-pool-stale-watchdog-feedback.mjs",
+      "sha256": "310218a6c468a696c9f29baf7dff651c22c7da86c73cdd2c94992cb48eea514c",
+      "bytes": 2263
+    },
+    {
+      "path": "web/web前端/tests/verify-worker-session-recovery-20261112.mjs",
+      "sha256": "b3f9d468e8e12087420cdb0f5672f8eedd8de0136565b3f79f8984bfd9b36ce0",
+      "bytes": 7107
+    },
+    {
+      "path": "wechat/minigame/compat/web/GameEngine.js",
+      "sha256": "2289324d4644e216733520b062001077dcdced193098630e85fd274b7be4d7c6",
+      "bytes": 131180
+    },
+    {
+      "path": "wechat/minigame/compat/web/ReplayCodec.js",
+      "sha256": "8d5281359e3a2bf63e4e5c628458bfefd4817bf55c0391924f88b8fc5afc0e20",
+      "bytes": 42978
+    },
+    {
+      "path": "wechat/minigame/compat/web/manifest.json",
+      "sha256": "d3d9a2f9b32c96e39d466401c1a5eb87a66f0f7f19293507ce942bdf7d54c6d1",
+      "bytes": 11218
+    },
+    {
+      "path": "wechat/minigame/package-lock.json",
+      "sha256": "052b1294fb5a000a956a5bad3b509d3d84d231fc80f60000fd345f87389c0b70",
+      "bytes": 15516
+    },
+    {
+      "path": "wechat/minigame/package.json",
+      "sha256": "3ed13df100077bcaaebef5efa236b993da5337bf60c0f167c4a5b7dd4712aa69",
+      "bytes": 741
+    },
+    {
+      "path": "wechat/minigame/src/app.js",
+      "sha256": "d96538309e03de141acf4d9d5f97bc2ca5a0538eafcd04e85d96357f1f13738e",
+      "bytes": 172703
+    },
+    {
+      "path": "wechat/minigame/src/cabins-ui.js",
+      "sha256": "45d0b54a0aa651bb21f41a3855c974f86d823d3a2dd71513caf2bcd9a13691bd",
+      "bytes": 21308
+    },
+    {
+      "path": "wechat/minigame/src/game.js",
+      "sha256": "58d45e21586895c99cad1e61ae28cfee0bb7266a4e992f7d50609456a6c5f334",
+      "bytes": 211
+    },
+    {
+      "path": "wechat/minigame/src/i18n.js",
+      "sha256": "eef3b9535cdbbbf7d6bafe168c64a924fce8a9d36c85768283684915096fd342",
+      "bytes": 34915
+    },
+    {
+      "path": "wechat/minigame/src/replay-ui.js",
+      "sha256": "317adf2bd6c1ea27856a2f88ffb79dd00e020fc67b52f1131eb586c17508540f",
+      "bytes": 5602
+    },
+    {
+      "path": "wechat/minigame/src/session.js",
+      "sha256": "68e1e758fa3ae6ff3e41c36b27dc46a68dbc2e080cb97c27309d937753c8e455",
+      "bytes": 33568
+    },
+    {
+      "path": "wechat/minigame/src/storage.js",
+      "sha256": "d91651257ca39945e084efe75a3e9fc054b56f7c61b46c52e5590f609bd5b098",
+      "bytes": 7701
+    },
+    {
+      "path": "wechat/minigame/src/topology/BoardDefinition.js",
+      "sha256": "13073e1b528896fb55b84f86504eae28dc7fb0b4c2eeb3fe5bfef3df14dbb4b4",
+      "bytes": 25997
+    },
+    {
+      "path": "wechat/minigame/src/topology/BoardEditor.js",
+      "sha256": "8f97280230d02378f9bae5fcde7885d3c62ed8c83821b8a63bdd966304f7bdcf",
+      "bytes": 14421
+    },
+    {
+      "path": "wechat/minigame/src/topology/BoardPaths.js",
+      "sha256": "0cae7803ab56e345ee7a50cf2aed7331d870aaa105d93b885c153bd993fdb17d",
+      "bytes": 25960
+    },
+    {
+      "path": "wechat/minigame/src/topology/BoardPresets.js",
+      "sha256": "46e478f87e7cf10717d61e0f91fdafc6a7afb029455e154ef65feaeeaa834bb2",
+      "bytes": 10924
+    },
+    {
+      "path": "wechat/minigame/src/topology/RandomSurfaceBoard.js",
+      "sha256": "3c2f0733fa6e6651d18e5ea76877c9a6cccf65740e9cb25e62bd8a1d0328a12c",
+      "bytes": 15727
+    },
+    {
+      "path": "wechat/minigame/src/topology/TopologyGameEngine.js",
+      "sha256": "785a8fe5f0c0a67933b9930ea1a2d58d3a0b87c8a400136a01d8f74c9b10b7b6",
+      "bytes": 52609
+    },
+    {
+      "path": "wechat/minigame/src/topology/TopologyStartingPoints.js",
+      "sha256": "f84cbaee66b21727edb9192566cd251acf18c01a2434a2cc6cd15526bbf1b2e3",
+      "bytes": 7647
+    },
+    {
+      "path": "wechat/minigame/src/worker-runtime.js",
+      "sha256": "a338bafab7d5b7c883901f098ec4daee4f735a250ec37cd4e9af38a1daac2e68",
+      "bytes": 24092
+    },
+    {
+      "path": "wechat/minigame/tests/checkpoint-recovery-1103.test.mjs",
+      "sha256": "f576f699d1d5934c2658ffaf794de121b4ba6be40dcfcb943b0c2401d3701e40",
+      "bytes": 23011
+    },
+    {
+      "path": "wechat/minigame/tests/measure-replay-checkpoints-feedback.mjs",
+      "sha256": "4a19d19e06ed81a31c02c7fa1ba750208bf1b709f99c928aa33463f30710c50c",
+      "bytes": 4217
+    },
+    {
+      "path": "wechat/minigame/tests/replay-checkpoints-feedback.test.mjs",
+      "sha256": "4f223b271f5cf43058d61d19ad3ee3aabbdd71e654e549d0fcbf45354cde8417",
+      "bytes": 5498
+    },
+    {
+      "path": "wechat/minigame/tests/replay-legacy-web-only-feedback.test.mjs",
+      "sha256": "69c7f2bea3ad2b9cb161f23854c4ddba71b2784eb820a17d4dcc48230548349d",
+      "bytes": 1584
+    },
+    {
+      "path": "wechat/minigame/tests/replay-play-label-feedback.test.mjs",
+      "sha256": "e43814a4f22f9bb45e81c7f842d36edb1a982302609a9762a6884187410b2acb",
+      "bytes": 1181
+    },
+    {
+      "path": "wechat/minigame/tests/topology-game-controls-1103.test.mjs",
+      "sha256": "d1bb9de5078f5fcdc6e01ffd7409b86821b25c853ee78547d7605d412272b0ad",
+      "bytes": 6211
+    },
+    {
+      "path": "wechat/minigame/tests/topology-seam-v4.test.mjs",
+      "sha256": "f957e21e1f2cf625cf19658c5052d5461858e0f21aab686a6eec518a95a6fdd1",
+      "bytes": 2649
+    },
+    {
+      "path": "wechat/minigame/tools/check-checkpoint-recovery-browser.mjs",
+      "sha256": "6bd9f2fdb885a6b5d66cf86f51a845dfd65899e3d4a62c83b8ba7055f537cbfa",
+      "bytes": 8925
+    }
+  ],
+  "nativeBuildManifest": "mini-build-final.json",
+  "nativeBuildManifestSha256": "4c95c6601e1ba2e227fa1ed2f24506c5f18ac2d2ad01459e68919f3fbf698dff",
+  "nativeRuntimeFiles": 33,
+  "nativeInputFiles": 210
+}

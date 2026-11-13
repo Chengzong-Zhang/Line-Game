@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "runtime": "v22.22.3",
+  "test_file_count": 118,
+  "product_source_manifest_sha256": "e428ab8c31bfdec4c174834c9f2ec4adc32297698426fee64c22dd9eda24cbcc",
+  "supplemental_test_hash_receipt": "native-supplemental-test-hashes.json",
+  "runs": [
+    {
+      "kind": "initial-full",
+      "command": "node --test --test-concurrency=2 --test-timeout=180000 tests/*.test.mjs",
+      "exit_code": 1,
+      "counts": {
+        "tests": 747,
+        "suites": 0,
+        "pass": 744,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 219601.5738
+      },
+      "started_at_utc": "2026-11-13T08:35:39.717Z",
+      "finished_at_utc": "2026-11-13T08:39:19.45Z",
+      "local_receipt": "working/tmp/player-feedback-20261112/native-initial-run.json"
+    },
+    {
+      "kind": "scoped-after-resolution",
+      "command": "node --test --test-concurrency=2 --test-timeout=180000 tests/multiplayer-rules-codec.test.mjs tests/service-package.test.mjs",
+      "exit_code": 0,
+      "counts": {
+        "tests": 10.0,
+        "suites": 0.0,
+        "pass": 10.0,
+        "fail": 0.0,
+        "cancelled": 0.0,
+        "skipped": 0.0,
+        "todo": 0.0,
+        "duration_ms": 15966.0413
+      },
+      "started_at_utc": "2026-11-13T08:41:33.598188Z",
+      "finished_at_utc": "2026-11-13T08:41:50.1990974Z",
+      "local_receipt": "working/tmp/player-feedback-20261112/native-supplemental-run.json"
+    },
+    {
+      "kind": "final-clean-full",
+      "command": "node --test --test-concurrency=2 --test-timeout=180000 tests/*.test.mjs",
+      "exit_code": 0,
+      "counts": {
+        "tests": 747,
+        "suites": 0,
+        "pass": 747,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 233108.5859
+      },
+      "started_at_utc": "2026-11-13T08:44:06.621Z",
+      "finished_at_utc": "2026-11-13T08:47:59.852Z",
+      "local_receipt": "working/tmp/player-feedback-20261112/native-final-run.json"
+    }
+  ],
+  "initial_failures": [
+    {
+      "file": "wechat/minigame/tests/multiplayer-rules-codec.test.mjs",
+      "count": 2,
+      "reason": "Explicit connectionRulesVersion metadata changed the complete document commitment. Event and final-state commitments matched the frozen references.",
+      "resolution": "Test-only projection verifies current explicit metadata and hash, then exactly reproduces the original frozen document and imports the original document."
+    },
+    {
+      "file": "wechat/minigame/tests/service-package.test.mjs",
+      "count": 1,
+      "reason": "Local manifest-bound multiplayer-ultimate-v1.f32 asset was absent.",
+      "resolution": "Root restored the existing 252684-byte asset after SHA-256 verification. Details are in local-service-model-asset.json."
+    }
+  ],
+  "frozen_fixtures_unchanged": {
+    "wechat/minigame/tests/fixtures/multiplayer-r4-rules-v1.json": true,
+    "wechat/minigame/tests/fixtures/six-player-area-r4-v1.json": true,
+    "wechat/minigame/tests/fixtures/multiplayer-uploaded-0112-v1.json": true
+  },
+  "final_compat_manifest_sha256": "d3d9a2f9b32c96e39d466401c1a5eb87a66f0f7f19293507ce942bdf7d54c6d1",
+  "verification_scope": "Node native product regression suite; actual WeChat host and device acceptance are tracked separately."
+}

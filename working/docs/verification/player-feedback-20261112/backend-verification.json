@@ -1,0 +1,52 @@
+{
+  "recordedAt": "2026-11-13T07:32:25.140Z",
+  "python": "C:/Users/zcz/anaconda3/python.exe",
+  "versions": {
+    "python": "3.13.5",
+    "pytest": "8.3.4",
+    "fastapi": "0.135.3"
+  },
+  "scope": "local in-memory ConnectionManager and scripted /ws endpoint, temporary file configuration and task-scoped DB environment",
+  "databasePath": "working/tmp/player-feedback-20261112/backend/test-game.db",
+  "contributionDirectory": "working/tmp/player-feedback-20261112/backend/contributions",
+  "commands": [
+    {
+      "command": "C:/Users/zcz/anaconda3/python.exe -m pytest -q -p no:cacheprovider web/tests/test_topology_settings.py web/tests/test_topology_server_integration.py web/tests/test_topology_websocket_protocol.py web/tests/test_legacy_worker_routing.py web/tests/test_online_start_undo.py web/tests/test_start_protection_settings.py web/tests/test_diamond_room_settings.py",
+      "exitCode": 0,
+      "passed": 44,
+      "warnings": 4,
+      "elapsedSeconds": 10.52
+    },
+    {
+      "command": "C:/Users/zcz/anaconda3/python.exe -m pytest -q -p no:cacheprovider web/tests/test_player_feedback_topology_versions.py",
+      "exitCode": 0,
+      "passed": 4,
+      "warnings": 4,
+      "elapsedSeconds": 2.79
+    }
+  ],
+  "sourceHashes": {
+    "web/web后端/server.py": "e6a79b2335642575eb469662dce9674f0ebc07fbb5a5c913c9388ac4745f4145",
+    "web/web后端/board_validation.py": "d062d42321c8a20655205e3021fe747bdd2259220864c8fb98762414090ef545",
+    "web/web后端/database.py": "f5c85896a50f620f7c4b3965ccda69252636ae024e93b9285091b39e2d023edf",
+    "web/tools/configure_legacy_worker_routing.py": "76f4ae22403be0bac742dc4fd43a45fe1403d38195bf5af35c6ec19ceb96ca24",
+    "web/tests/test_topology_settings.py": "f74637703b5465dfc5127c7f1b791d52d0566b0353d8612b593f97c3573f4153",
+    "web/tests/test_topology_server_integration.py": "0b1b9da9edf10e054f199c48f921c3bd4fb55f189712f250f41b6f6be3ef6b1e",
+    "web/tests/test_topology_websocket_protocol.py": "2a10f7e632978f179e44b11996d8d94ce890ce4a4e97b4c5233298c5a9cb3e22",
+    "web/tests/test_legacy_worker_routing.py": "0b06b3b108899467c3ba735b2fc316f9b15200782c092db28337e75b95c7b086",
+    "web/tests/test_online_start_undo.py": "bd0067d469001425b3f763bbb24f5a4b07cbf787f17f79e9e8760caad0d0ce0f",
+    "web/tests/test_start_protection_settings.py": "4ed95fede9fba8ab66f119edbec36381a2afcd1cc764e2ad7c25c22e0e20126b",
+    "web/tests/test_diamond_room_settings.py": "e2df4ea109dacd6dd1fe8dc4b4a27180778f5676cdb6a36f3935251fab5f2c0a",
+    "web/tests/test_player_feedback_topology_versions.py": "b7bd90d07556aa144d5c89ac456ceaa68a856c41aa652e813954acff4d5da79d",
+    "working/docs/verification/player-feedback-20261112/fixtures/F03-cylinder-corner-simple-rays-v3.json": "ac49001d6dd9ae6660e66629bbdc38c5358cd3243ed29ec2945d6b1de0686681",
+    "working/docs/verification/player-feedback-20261112/fixtures/F03-cylinder-corner-simple-rays-v4.json": "2d2fcb6f85a94b46c9e195651f462f67b7c5e88f80648953b9b8cbe3fe5a8e79",
+    "working/docs/verification/player-feedback-20261112/fixtures/F06-torus-territory-61-v4.json": "48c937e527260cace81a99aff3b1728951cea7e17108f24b3115eda1a3e05955"
+  },
+  "rawLogHashes": {
+    "working/tmp/player-feedback-20261112/backend/baseline-pytest.txt": "1b0215218e6d8a02b15c52f7d11daf6f01c9d0b03e189a0b67bf2fc15eab1c04",
+    "working/tmp/player-feedback-20261112/backend/versioned-pytest.txt": "83af10def8532d3316b7efbd76069d0aaa6fffc06e360c74c47600e2038f29c6"
+  },
+  "status": "PASS",
+  "passed": 48,
+  "sourceCodeChanges": []
+}

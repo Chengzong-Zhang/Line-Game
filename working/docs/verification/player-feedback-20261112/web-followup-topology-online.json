@@ -1,0 +1,81 @@
+{
+  "recordedAtUtc": "2026-11-13T08:47:38.309247+00:00",
+  "scope": "Follow-up of two full Web matrix failures, preserving existing application behavior assertions. Test harness changes only.",
+  "sourceManifest": "source-manifest-final.json",
+  "productionSourceHashes": {
+    "web/web前端/OnlineApp.js": "69ed4ad65b164238ad9fd15be303f06f9c217e5bb60d2d18f6aafb5b14791e21",
+    "web/web前端/CrossPlatformNetwork.js": "6b533dcdbde3c78ede387cec5dfb6c33ed18fb88a8fe04fac78b40352d40d97e",
+    "web/web前端/OnlineRoomSync.js": "10bd41fd53d1e66a48a1762c5353c5c5d6f4098bc01b1d78728a3034dbe508e1",
+    "web/web前端/OnlineActionSyncCoordinator.js": "1bb62ffed43c28ddaecb984db6a90ba4f08b3aed255952cee41df5a91851c346"
+  },
+  "before": [
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-topology-online-app-entry-v1.mjs",
+      "testSha256": "088a0703c8741065cd4937f6c785873d57e10658fc3074b275dd35acbccfc1df",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: OnlineApp must validate a topology room snapshot before applyRoomPayload can change roomInfo.\n+ actual - expected\n\n+ [\n+   'OnlineApp must validate a topology room snapshot before applyRoomPayload can change roomInfo.'\n+ ]\n- []\n\n    at file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/tests/verify-topology-online-app-entry-v1.mjs:136:8 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: [\n    'OnlineApp must validate a topology room snapshot before applyRoomPayload can change roomInfo.'\n  ],\n  expected: [],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.22.3"
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-online-start-undo.mjs",
+      "testSha256": "00e0b42976219c38d74a734747da4421fa8e6f26a6050b7423b8f31989c4e2bd",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: create failed: Network upload is outside this check\n\n0 !== 1\n\n    at file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/tests/verify-online-start-undo.mjs:36:8 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 0,\n  expected: 1,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.22.3"
+    }
+  ],
+  "after": {
+    "recordedAtUtc": "2026-11-13T08:49:17.257919+00:00",
+    "tests": [
+      {
+        "command": "node --unhandled-rejections=strict web/web前端/tests/verify-topology-online-app-entry-v1.mjs",
+        "testSha256": "2e7d4e27e8be4b261e8379b248c1e957c5e622ded88f33adeae4c9c3fa616432",
+        "exitCode": 0,
+        "stdout": "{\"status\":\"PASS\",\"contract\":\"board-topology-online-app-entry-v1\",\"coverage\":[\"surface-v1 custom settings preserve canonical board identity\",\"preset, seeded random, draft, seam and JSON setup events mount in the application\",\"room snapshot preflight precedes roomInfo commit\",\"reconnect session retains boardDefinition and boardHash\",\"application explicitly negotiates board-topology-v1 capability\"]}",
+        "stderr": ""
+      },
+      {
+        "command": "node --unhandled-rejections=strict web/web前端/tests/verify-online-start-undo.mjs",
+        "testSha256": "e5adeb10722c9981df5f82ea7e813d1243f4d0675a537c832ff3a0edab3020b1",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/tests/verify-online-start-undo.mjs:58:8 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 0,\n  expected: 1,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.22.3"
+      }
+    ],
+    "productionSourcesUnchanged": true,
+    "testChanges": [
+      "Static snapshot wiring follows direct and versioned preflight paths, retaining reject-before-commit checks.",
+      "Network prototype mocks share OnlineApp module URL identity, retaining creation/settings/start/undo assertions."
+    ]
+  },
+  "final": {
+    "recordedAtUtc": "2026-11-13T08:50:34.765621+00:00",
+    "tests": [
+      {
+        "command": "node --unhandled-rejections=strict web/web前端/tests/verify-topology-online-app-entry-v1.mjs",
+        "testSha256": "2e7d4e27e8be4b261e8379b248c1e957c5e622ded88f33adeae4c9c3fa616432",
+        "exitCode": 0,
+        "stdout": "{\"status\":\"PASS\",\"contract\":\"board-topology-online-app-entry-v1\",\"coverage\":[\"surface-v1 custom settings preserve canonical board identity\",\"preset, seeded random, draft, seam and JSON setup events mount in the application\",\"room snapshot preflight precedes roomInfo commit\",\"reconnect session retains boardDefinition and boardHash\",\"application explicitly negotiates board-topology-v1 capability\"]}",
+        "stderr": ""
+      },
+      {
+        "command": "node --unhandled-rejections=strict web/web前端/tests/verify-online-start-undo.mjs",
+        "testSha256": "542a33aadd77d194e013d7481edf46915fc2d8ec7a9d7b70fe17afc3a2b5709c",
+        "exitCode": 0,
+        "stdout": "verify-online-start-undo: PASS (create, room update, online voting controls)",
+        "stderr": ""
+      }
+    ],
+    "productionSourcesUnchanged": true,
+    "additionalReadOnlySourceHashes": {
+      "web/web前端/OnlineAppState.js": "70f9599890c0ec9bc033b91bbe685b9a5928af7defffa0fe32f8e81b962fd313",
+      "web/web前端/OnlineRoomSettings.js": "16b53c20f867abd2aeaac97865a07becf4eea338a100754565d531fb492fc8aa"
+    },
+    "additionalTestCorrection": "Legacy scalar botCount normalization already limits bots to playerCount>=3 at ba666b1b. Shared two-player room bot count is derived from explicit playerSetup. The canonical shared path continues to require one Greedy bot.",
+    "status": "PASS",
+    "allTestsPassed": true,
+    "testHashesCurrent": true,
+    "receiptCheckedAtUtc": "2026-11-13T08:52:59.655942+00:00"
+  },
+  "sourceManifestSha256": "e428ab8c31bfdec4c174834c9f2ec4adc32297698426fee64c22dd9eda24cbcc"
+}

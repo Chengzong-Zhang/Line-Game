@@ -1,0 +1,53 @@
+{
+  "scope": "Supplemental native codec test update after product source freeze",
+  "product_source_manifest_sha256": "e428ab8c31bfdec4c174834c9f2ec4adc32297698426fee64c22dd9eda24cbcc",
+  "test_path": "wechat/minigame/tests/multiplayer-rules-codec.test.mjs",
+  "initial_test_sha256": "720cd67673426293827a031625fd98cc19fba542ee059d511ad8908f47d67feb",
+  "supplemental_test_sha256": "a244fb48c328d3c7744b91e9455f9b62a828d7a16e134a8fe4294beebb353ab7",
+  "frozen_fixture_sha256": {
+    "wechat/minigame/tests/fixtures/multiplayer-r4-rules-v1.json": "4b8f53b25fb971a97649b1f76eca69d142cf5cd41a44d7eeddce760741ccd490",
+    "wechat/minigame/tests/fixtures/six-player-area-r4-v1.json": "a9b650290d7d06c0370b77894af106b30886295e368b71128a15cadd13b3ff2b",
+    "wechat/minigame/tests/fixtures/multiplayer-uploaded-0112-v1.json": "7211e98a59410bb40b0946f95cd27c0b2fb43ea369b6f2880515f6a49a5b7188"
+  },
+  "frozen_fixtures_unchanged": {
+    "wechat/minigame/tests/fixtures/multiplayer-r4-rules-v1.json": true,
+    "wechat/minigame/tests/fixtures/six-player-area-r4-v1.json": true,
+    "wechat/minigame/tests/fixtures/multiplayer-uploaded-0112-v1.json": true
+  },
+  "assertions": [
+    "Explicit all-player-crawl-v2 metadata and its full current document hash are verified",
+    "Removing exactly the additive connectionRulesVersion field and recalculating the document hash reproduces the complete frozen historical document",
+    "All frozen event, final-state, terminal and document commitments are retained",
+    "Frozen historical documents remain independently importable"
+  ],
+  "review": {
+    "reviewers": [
+      "root",
+      "replay_performance"
+    ],
+    "status": "PASS",
+    "scope": "Read-only review of the test-only diff",
+    "findings": [
+      "Current explicit connection version and complete document hash verified before projection",
+      "Projection removes exactly one additive metadata field and recomputes the historical document commitment",
+      "Frozen fixture bytes and event/final-state/terminal comparisons retained",
+      "Original historical documents additionally validated; native checksum path reviewed"
+    ],
+    "remaining_blockers": []
+  },
+  "scoped_rerun": {
+    "command": "node --test --test-concurrency=2 --test-timeout=180000 tests/multiplayer-rules-codec.test.mjs tests/service-package.test.mjs",
+    "exit_code": 0,
+    "counts": {
+      "tests": 10.0,
+      "suites": 0.0,
+      "pass": 10.0,
+      "fail": 0.0,
+      "cancelled": 0.0,
+      "skipped": 0.0,
+      "todo": 0.0,
+      "duration_ms": 15966.0413
+    },
+    "local_receipt": "working/tmp/player-feedback-20261112/native-supplemental-run.json"
+  }
+}

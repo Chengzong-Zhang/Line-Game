@@ -1,0 +1,118 @@
+{
+  "capturedAtUtc": "2026-11-13T09:03:29.703608+00:00",
+  "baseManifest": "source-manifest-final.json",
+  "baseManifestSha256": "e428ab8c31bfdec4c174834c9f2ec4adc32297698426fee64c22dd9eda24cbcc",
+  "codeCommit": "6210b009297388dbb1506b75dfd72f75d05e33c5",
+  "frozenFilesMatched": 85,
+  "additionalTestFiles": [
+    {
+      "path": "web/web前端/tests/verify-ai-search-15.mjs",
+      "sha256": "ce663650d4cb97bfb3bb6d82aa872bf0e06efb49e3be419de2f769490d0b34b7",
+      "bytes": 5834,
+      "gitBlobSha256": "ce663650d4cb97bfb3bb6d82aa872bf0e06efb49e3be419de2f769490d0b34b7",
+      "scope": "Test-only harness or contract update after product-source freeze"
+    },
+    {
+      "path": "web/web前端/tests/verify-hex-replay-session.mjs",
+      "sha256": "c78f35769dc98b0aff37c47af0a5c2707de402ef9cd5e5fead2813c6d76de3c3",
+      "bytes": 4193,
+      "gitBlobSha256": "c78f35769dc98b0aff37c47af0a5c2707de402ef9cd5e5fead2813c6d76de3c3",
+      "scope": "Test-only harness or contract update after product-source freeze"
+    },
+    {
+      "path": "web/web前端/tests/verify-hexagon-engine.mjs",
+      "sha256": "516aa02ea205075712dba25604379ea532e496cc7f039e741737abb4411750b3",
+      "bytes": 10165,
+      "gitBlobSha256": "516aa02ea205075712dba25604379ea532e496cc7f039e741737abb4411750b3",
+      "scope": "Test-only harness or contract update after product-source freeze"
+    },
+    {
+      "path": "web/web前端/tests/verify-latest-moves-automatic.mjs",
+      "sha256": "6a8e76c4a792536a65d9f518c258166d55137e196bba961b95ddcd78c22cabc9",
+      "bytes": 6057,
+      "gitBlobSha256": "6a8e76c4a792536a65d9f518c258166d55137e196bba961b95ddcd78c22cabc9",
+      "scope": "Test-only harness or contract update after product-source freeze"
+    },
+    {
+      "path": "web/web前端/tests/verify-online-start-undo.mjs",
+      "sha256": "542a33aadd77d194e013d7481edf46915fc2d8ec7a9d7b70fe17afc3a2b5709c",
+      "bytes": 5851,
+      "gitBlobSha256": "542a33aadd77d194e013d7481edf46915fc2d8ec7a9d7b70fe17afc3a2b5709c",
+      "scope": "Test-only harness or contract update after product-source freeze"
+    },
+    {
+      "path": "web/web前端/tests/verify-starting-point-session.mjs",
+      "sha256": "0f130ce70122052d27d76d32a5e44b0ac901488cfc72c93778caad7559eb79ae",
+      "bytes": 9662,
+      "gitBlobSha256": "0f130ce70122052d27d76d32a5e44b0ac901488cfc72c93778caad7559eb79ae",
+      "scope": "Test-only harness or contract update after product-source freeze"
+    },
+    {
+      "path": "web/web前端/tests/verify-topology-online-app-entry-v1.mjs",
+      "sha256": "2e7d4e27e8be4b261e8379b248c1e957c5e622ded88f33adeae4c9c3fa616432",
+      "bytes": 8994,
+      "gitBlobSha256": "2e7d4e27e8be4b261e8379b248c1e957c5e622ded88f33adeae4c9c3fa616432",
+      "scope": "Test-only harness or contract update after product-source freeze"
+    },
+    {
+      "path": "web/web前端/tests/verify-worker-terminal-winning-pass.mjs",
+      "sha256": "56260e4b38acb0f6313e9c815a6bedf1816d130640c9d20446643c3415da49ec",
+      "bytes": 14356,
+      "gitBlobSha256": "56260e4b38acb0f6313e9c815a6bedf1816d130640c9d20446643c3415da49ec",
+      "scope": "Test-only harness or contract update after product-source freeze"
+    },
+    {
+      "path": "wechat/minigame/tests/multiplayer-rules-codec.test.mjs",
+      "sha256": "a244fb48c328d3c7744b91e9455f9b62a828d7a16e134a8fe4294beebb353ab7",
+      "bytes": 18918,
+      "gitBlobSha256": "a244fb48c328d3c7744b91e9455f9b62a828d7a16e134a8fe4294beebb353ab7",
+      "scope": "Test-only harness or contract update after product-source freeze"
+    }
+  ],
+  "totalSourceTestConfigFiles": 94,
+  "gitLineEndingNormalizations": [
+    {
+      "path": "web/web前端/tests/measure-replay-feedback-20261112.mjs",
+      "worktreeSha256": "298095dc8f34f0af5c1b362bc7e59cda384e2247c59dd580d2a69a5dd3f8a37d",
+      "gitBlobSha256": "292ec2ec9c2d139a900ddd1f3975cb86400d1e14bda2c71eede7a758b76651ac",
+      "difference": "CRLF worktree bytes normalized to LF by existing Git attributes"
+    },
+    {
+      "path": "web/web前端/tests/verify-replay-navigation-feedback.mjs",
+      "worktreeSha256": "48b9348a671c48434b57e9a5fd287acc256e5952d9ab31aee67bcf373c9e4458",
+      "gitBlobSha256": "cb65a7f0d3e01aac7d758015a8db8d3a8689067c333151d317e4cf3b905bce96",
+      "difference": "CRLF worktree bytes normalized to LF by existing Git attributes"
+    },
+    {
+      "path": "web/web前端/tests/verify-replay-processing-feedback.mjs",
+      "worktreeSha256": "4625e1637ac5f63aee93ba3f21b25110db79e8f2c072b46748136460e66f9539",
+      "gitBlobSha256": "4ce28047456e1f27a8fcb41f19d2353bfc5e84e8e75941ba2bdf1e4f991bef8c",
+      "difference": "CRLF worktree bytes normalized to LF by existing Git attributes"
+    },
+    {
+      "path": "web/web前端/tests/verify-replay-ui-processing-feedback.mjs",
+      "worktreeSha256": "64bfec8077ba059aaed3a0e2f15b910e4df68b231d73b8dab9f3e6b38a8c9642",
+      "gitBlobSha256": "2c350be23c704fbc4be58f2c75e2ff1bd63105bdc21b0ff1873a3796606f3d8c",
+      "difference": "CRLF worktree bytes normalized to LF by existing Git attributes"
+    },
+    {
+      "path": "web/web前端/tests/verify-topology-native-replay-import-feedback.mjs",
+      "worktreeSha256": "08d0ed03d699c85c0cb4c90ff8d89a58775b61838a26aa1ad8e63f939d40a784",
+      "gitBlobSha256": "166d038d9d4d7130daaaeb0dcaf578b2afb8225fcb2e9edac72ec58e4ea2b614",
+      "difference": "CRLF worktree bytes normalized to LF by existing Git attributes"
+    },
+    {
+      "path": "wechat/minigame/tests/measure-replay-checkpoints-feedback.mjs",
+      "worktreeSha256": "4a19d19e06ed81a31c02c7fa1ba750208bf1b709f99c928aa33463f30710c50c",
+      "gitBlobSha256": "9b61a18d66e7fe74785eae359eb9c965d8d52b85f7f6a210f53f00dc9d14fd13",
+      "difference": "CRLF worktree bytes normalized to LF by existing Git attributes"
+    },
+    {
+      "path": "wechat/minigame/tests/replay-checkpoints-feedback.test.mjs",
+      "worktreeSha256": "4f223b271f5cf43058d61d19ad3ee3aabbdd71e654e549d0fcbf45354cde8417",
+      "gitBlobSha256": "0c9696702323c226a978fdab46e3ff129eed6e6546e43197cd9a12fefaf00321",
+      "difference": "CRLF worktree bytes normalized to LF by existing Git attributes"
+    }
+  ],
+  "scope": "Post-test supplement. Original source snapshot and historical measurements remain unchanged. Product-source files and all native build inputs match the frozen snapshot."
+}

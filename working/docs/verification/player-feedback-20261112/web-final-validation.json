@@ -1,0 +1,1785 @@
+{
+  "status": "PASS",
+  "verifiedAtUtc": "2026-11-13T09:04:39.967Z",
+  "node": "v22.22.3",
+  "scope": "Final integration Node functional scripts. Initial concurrency two. Follow-up scripts serial. Browser, device and published-service acceptance are recorded separately.",
+  "summary": {
+    "initialInvocations": 112,
+    "initialPassed": 99,
+    "initialFailed": 13,
+    "functionalScripts": 107,
+    "functionalPassed": 107,
+    "startupProbes": 1,
+    "startupProbePassed": 1,
+    "excludedEntries": 4,
+    "remainingFunctionalFailures": []
+  },
+  "manifestAudit": {
+    "checkedAt": "2026-11-13T09:04:39.967Z",
+    "manifestSha256": "e428ab8c31bfdec4c174834c9f2ec4adc32297698426fee64c22dd9eda24cbcc",
+    "files": 85,
+    "mismatch": [],
+    "status": "PASS"
+  },
+  "currentTestHashMismatches": [],
+  "startupProbeInterpretation": "The initial matrix also ran one startup probe. Published startup timing uses startup-node-final.json and startup-browser-final.json from the separate idle runs.",
+  "sourceManifestPreserved": true,
+  "cases": [
+    {
+      "name": "measure-player-feedback-startup-20261112.mjs",
+      "scope": "startup-probe",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/measure-player-feedback-startup-20261112.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "10044ef6d58646b00f3af99eeadd0463dc0a56fc8706b9c5ece26a4291fdf684",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 14948.48,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "measure-replay-feedback-20261112.mjs",
+      "scope": "excluded-entry",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/measure-replay-feedback-20261112.mjs\"",
+      "status": "EXCLUDED_DIRECT_ENTRY",
+      "sourceSha256": "298095dc8f34f0af5c1b362bc7e59cda384e2247c59dd580d2a69a5dd3f8a37d",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 1,
+          "elapsedMs": 115.661,
+          "status": "FAIL"
+        }
+      ],
+      "diagnosis": "Support measurement entry requires an input replay and output receipt. This no-argument attempt did not measure replay performance."
+    },
+    {
+      "name": "player-feedback-startup-worker-20261112.mjs",
+      "scope": "excluded-entry",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/player-feedback-startup-worker-20261112.mjs\"",
+      "status": "EXCLUDED_DIRECT_ENTRY",
+      "sourceSha256": "4cd661c1cbcf126a5306f0fae84a40a0107bf1568a57417d6ede73f82064278e",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 1,
+          "elapsedMs": 111.538,
+          "status": "FAIL"
+        }
+      ],
+      "diagnosis": "Worker helper requires the Worker self environment and is not a direct Node verification entry."
+    },
+    {
+      "name": "verify-bootstrap-recovery-feedback.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-bootstrap-recovery-feedback.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "4c97d10fde3c44b39cd7231b17c48e6fa54fa16f08b7a778f943fddf980c24eb",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 108.019,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-classic-move-atomicity-feedback.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-classic-move-atomicity-feedback.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "3298e2f39ecd947ec6429c5f2fa78c8ca3a4dcd936dbc633e25a80205bcf56f7",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 327.374,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-controller-presentation-failure-feedback.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-controller-presentation-failure-feedback.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "8c5c38c02021f1530a1ef1b951a7f2fb5098b5b1e5037b4d7f95787c27b5be5c",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 223.892,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-legacy-replay-compatibility-feedback.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-legacy-replay-compatibility-feedback.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "947bf2a34094fe664c9671e6f0b01d1cd4a33e58b74175f69064f678c68d79ee",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 3846.363,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-legacy-replay-ui-feedback.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-legacy-replay-ui-feedback.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "14c9e7ddf202873b1f457c7023e4b721b7e5ea613b1223db367347cfb21d58ae",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 1229.272,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-local-save-failure-feedback.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-local-save-failure-feedback.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "b2d2430a8ff5d8418cdc9634459073266d52cc1cf4285841eb85aad2f0b6f9b4",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 2269.826,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-player-feedback-ai-games-20261112.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-player-feedback-ai-games-20261112.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "ae0aa4851d860f7ad2b7da35f8e612dbd941111d11f886a532d5d90daf2fcff1",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 2601.183,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-player-feedback-replay-fixtures.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-player-feedback-replay-fixtures.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "7b5c05962afb1862e17940df58cdf0f9e1571bd4a60639c2bdb526cd938b3122",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 800.559,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-replay-navigation-feedback.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-replay-navigation-feedback.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "48b9348a671c48434b57e9a5fd287acc256e5952d9ab31aee67bcf373c9e4458",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 7313.973,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-replay-processing-feedback.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-replay-processing-feedback.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "4625e1637ac5f63aee93ba3f21b25110db79e8f2c072b46748136460e66f9539",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 229.871,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-replay-ui-processing-feedback.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-replay-ui-processing-feedback.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "64bfec8077ba059aaed3a0e2f15b910e4df68b231d73b8dab9f3e6b38a8c9642",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 929.363,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-territory-explanation-feedback.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-territory-explanation-feedback.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "f8623bcfaff4f7d14ad2092e3ec37ce7aba76044a8ade5d9d9d3143470e2945c",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 109.266,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-move-atomicity-feedback.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-move-atomicity-feedback.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "36da79ae57cbf93a5a2cc8ebfb9b0a0496db35535ae3be34eeba4c29e7d9b646",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 812.519,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-native-replay-import-feedback.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-native-replay-import-feedback.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "08d0ed03d699c85c0cb4c90ff8d89a58775b61838a26aa1ad8e63f939d40a784",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 1152.08,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-worker-pool-stale-watchdog-feedback.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-worker-pool-stale-watchdog-feedback.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "310218a6c468a696c9f29baf7dff651c22c7da86c73cdd2c94992cb48eea514c",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 107.055,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-worker-session-recovery-20261112.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-worker-session-recovery-20261112.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "b3f9d468e8e12087420cdb0f5672f8eedd8de0136565b3f79f8984bfd9b36ce0",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 114.336,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-replay-codec.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-replay-codec.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "2f3638b512e2d3545619383f8862db2497ffaeaee3ea774b50dcd38bd18c456c",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 243.437,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-hex-replay-session.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-hex-replay-session.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "c78f35769dc98b0aff37c47af0a5c2707de402ef9cd5e5fead2813c6d76de3c3",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 522.394,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-local-game-session.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-local-game-session.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "84ef4f28063bfc450db6d8278458f4905bef686d56b56f8c7dc3b4973bc577e6",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 143.759,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-local-ai-session.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-local-ai-session.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "32f62fa279cc145bdd71437c788ca48ce80b45dbe61d41fc428043caebe1fc45",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 589.084,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-local-undo.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-local-undo.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "d926c60affb0f0b53d7154bfa44205670c6908807abc8b9daeb6d0e2402bb284",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 2051.527,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-local-player-setup.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-local-player-setup.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "28cab67395eb3189bd20baaa7642320aae60470679637e69741ec0b149d28443",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 148.01,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-starting-points.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-starting-points.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "13fee7900663338a089e434f10611a1a0bf8e9ec18d0c565caef028b97d3acf1",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 2005.641,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-starting-point-session.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-starting-point-session.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "0f130ce70122052d27d76d32a5e44b0ac901488cfc72c93778caad7559eb79ae",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 13,
+          "elapsedMs": 422.004,
+          "status": "FAIL"
+        },
+        {
+          "attempt": 2,
+          "exitCode": 1,
+          "elapsedMs": 874.003,
+          "status": "FAIL"
+        },
+        {
+          "attempt": 3,
+          "exitCode": 0,
+          "elapsedMs": 832.281,
+          "status": "PASS"
+        }
+      ],
+      "diagnosis": "Stale timer mock withheld ReplayCodec zero-delay yields. The nextTick mock also ignored the callback that releases syncingRemoteSettings. Root corrected nextTick. Complete original assertions pass after both test-only fixes."
+    },
+    {
+      "name": "verify-ai-comparison.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-ai-comparison.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "d9049007108650b648c86c0f0ef01f4b3e342b1ba89b7ab03d082055a0cbcef9",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 708.052,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-hint-worker.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-hint-worker.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "eb6c2e8d5f544f564103238829a65eea61acfa7ec05bfb9e0ae1585d1cad5291",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 136.537,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-latest-moves.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-latest-moves.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "890e87efe9a9f36354a46328953e1433ad823e0809882834bb187a12e40749bd",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 321.126,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-latest-moves-automatic.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-latest-moves-automatic.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "6a8e76c4a792536a65d9f518c258166d55137e196bba961b95ddcd78c22cabc9",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 1,
+          "elapsedMs": 244.666,
+          "status": "FAIL"
+        },
+        {
+          "attempt": 2,
+          "exitCode": 0,
+          "elapsedMs": 2427.944,
+          "status": "PASS"
+        }
+      ],
+      "diagnosis": "The old test expected rollback after an isolated drawing failure. The pre-publication failure still checks rollback. Added drawing-failure checks confirm committed replay state and cleared latest markers across 2..15 seats."
+    },
+    {
+      "name": "verify-territory-v2.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-territory-v2.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "68f059ec09c34201b68fa566c49f19387ebd531f790c79b2a513bfdbcbedbd43",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 1872.683,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-territory-v3.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-territory-v3.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "d6b1e0f649a628addadfc741fface476b38852e7a95dcc475ba004abfac6e740",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 375.483,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-territory-v3-hard-worker.mjs",
+      "scope": "excluded-entry",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-territory-v3-hard-worker.mjs\"",
+      "status": "EXCLUDED_DIRECT_ENTRY",
+      "sourceSha256": "0d07c99f90e2bd3a4b3842934f509c1dfddf9e9252e177d0eb4e3e32baef21dd",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 1,
+          "elapsedMs": 125.051,
+          "status": "FAIL"
+        }
+      ],
+      "diagnosis": "Verification requires a fresh hard-worker build directory and receipt path. Those inputs were not supplied to this direct matrix entry."
+    },
+    {
+      "name": "verify-territory-worker.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-territory-worker.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "4cac31e1ddb013f821f40a27e3660c53690cf5d316c6519788dc1010930831f1",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 1791.146,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-territory-pool.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-territory-pool.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "880d7c029daaee470eaae1600cce0a50b315029fcb30339c9522bf12e82017bc",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 610.121,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-board-shapes.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-board-shapes.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "ad9c665bb2c64c064b7d5a46955c878d3e109971e57e1cb90fd6f132cbee907f",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 3780.582,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-hexagon-engine.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-hexagon-engine.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "516aa02ea205075712dba25604379ea532e496cc7f039e741737abb4411750b3",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 1,
+          "elapsedMs": 873.602,
+          "status": "FAIL"
+        },
+        {
+          "attempt": 2,
+          "exitCode": 0,
+          "elapsedMs": 2303.586,
+          "status": "PASS"
+        }
+      ],
+      "diagnosis": "The six-seat D6 fixture iterated the global roster after it expanded to fifteen seats. The mapping and score checks now use the six active fixture seats."
+    },
+    {
+      "name": "verify-diamond-board.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-diamond-board.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "84f3e59f765d5897d8474d8a135c243f29627405cf33db1f8a989eb54b52bef4",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 784.22,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-fifteen-players.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-fifteen-players.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "1b1d50a5afe5c16f9893fc2e44bd9f96197fc8c25f941d31e5ad642429a08388",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 4429.851,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-unified-player-shapes.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-unified-player-shapes.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "f292556f62c3e4b9fb8d396b2535f74860949c6a10b1305b49a018acb79fc83d",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 443.476,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-start-protection-rule.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-start-protection-rule.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "8a4bd5ec4cad93a850e2be6befc832cdf612408c82db63b194d27f016ba6bf6b",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 273.996,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-tutorial.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-tutorial.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "b8bdb15274e927eabb8b63a1f5ef87aeac08f94ba4c7f19463f4ebbbe9605136",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 208.432,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-tutorial-session.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-tutorial-session.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "e5dd9a8c6a82e5feb358d70547c590911aff1877f12fefbc238ec5ae0c8cb066",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 844.898,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-root-actions.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-root-actions.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "7a81ec40409e0ff600037c4e2402287e444f14e942991b7a229815b6adbb55ef",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 177.521,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-root-action-ui.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-root-action-ui.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "9f00d8d72c833457b02ba624131c361450d61b5da6c560b1cfe67a6e3666969d",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 244.692,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-root-action-session.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-root-action-session.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "b201fc9a40726b3d8ecf8cd7eebcda49dff90434fea19fddd29730333b2af109",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 163.435,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-root-action-online.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-root-action-online.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "2f75b3a29d9fec40157caf724639197df12a89df298977ae3a2da7dd2b44fc6a",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 206.711,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-root-action-ai.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-root-action-ai.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "71930a253edbc4118a411f01287f0c3774053fd9ea79fcd8ea2b9dd5ed1b03e1",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 482.753,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-root-ai-deadline.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-root-ai-deadline.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "a4162ab43a38bcbf14d159ffc5047f32a943ca11867b22c0f58f4913dbc77396",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 182.935,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-root-stability.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-root-stability.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "2d0d5dcdf011a5a25db7fb12e885c0f5b863ba3ad3486cf7f5c2eaa8ef17a32a",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 606.792,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-turn-order-setup.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-turn-order-setup.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "e5da6070153620b52b42d0c9f69db56b98d6ac30a86dcb2bb5d72ad2949fba7e",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 1,
+          "elapsedMs": 130.861,
+          "status": "FAIL"
+        },
+        {
+          "attempt": 2,
+          "exitCode": 0,
+          "elapsedMs": 768.469,
+          "status": "PASS",
+          "environment": {
+            "LIFELINE_TEST_VUE_PACKAGE": "C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line game/working/tmp/player-feedback-20261112/vue-test-deps/package.json"
+          }
+        }
+      ],
+      "diagnosis": "The local checkout lacked the Vue package. The existing test injection hook used isolated Vue 3.5.44 matching the desktop and mobile lockfiles. Product configuration and test source were unchanged."
+    },
+    {
+      "name": "verify-turn-order-hard-worker.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-turn-order-hard-worker.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "f111cde4e8afc43ee88257f4843f53904ea3eac151a31c2a5d6c9c4cf73effb3",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 944.948,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-online-action-coordinator.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-online-action-coordinator.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "bdaa6c3f72a4c7cd778f61457d2702733326af0d7a0a2a88a6575f57a7ea9c56",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 420.854,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-online-action-sync.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-online-action-sync.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "a1bfeaebdfc6ac008999db1d264a7e89bf793b7ba1cecbc541e4840bae01a981",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 147.042,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-online-recovery.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-online-recovery.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "498e7bb6b463ad863202535c101923a8b57f253dba4fa4a0a4fd47f9160ac2a1",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 537.902,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-online-start-undo.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-online-start-undo.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "542a33aadd77d194e013d7481edf46915fc2d8ec7a9d7b70fe17afc3a2b5709c",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 1,
+          "elapsedMs": 354.315,
+          "status": "FAIL"
+        },
+        {
+          "attempt": 2,
+          "exitCode": 0,
+          "elapsedMs": 333.224,
+          "status": "PASS"
+        }
+      ],
+      "diagnosis": "Stale network mock module identity and two-player legacy scalar bot-count expectation were aligned with the current canonical shared-room path. Original creation, room update and voting assertions pass."
+    },
+    {
+      "name": "verify-online-room-settings.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-online-room-settings.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "c2d81c6bc753db6153aadd86692c3ceb73eb9d2919465f2e9a51ff8fb73c30e9",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 860.917,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-online-bot-bridge.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-online-bot-bridge.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "644d2df1326df560af97dcaaacf12ad65542728e3335fbd14ae29accab0db401",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 680.22,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-online-bot-node-crypto.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-online-bot-node-crypto.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "3472d29e1353bcd6f5556395a3c8efe4ddd7b5b0c48307b5e18fd623b51a3d7c",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 308.943,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-hex-online-bot-bridge.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-hex-online-bot-bridge.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "1e58ad9fad3dd10dc1da5f275a471e9833a9b28c940fef2f83fdb1036e8fa417",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 781.201,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-diamond-online-bot-bridge.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-diamond-online-bot-bridge.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "65123db65362244ff34ddb2069c2648b39d2d1b13fbb8168f210c9d5ddc6f4d3",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 571.648,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-network-action-protocol.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-network-action-protocol.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "07cfdae28e21b846418d140f11aab84cc9dfdf591b118f9d19305a86425b16e8",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 217.308,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-network-connect-lifecycle.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-network-connect-lifecycle.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "dc49c81383add1efc0b0b8a51db05eb38e82c19430653508898f71ad8293b79f",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 176.584,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-shared-topology-room.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-shared-topology-room.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "aab274a205608c92ff67109424f7bc807d8141217989e369ffaab47d5b9bfbba",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 325.132,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-shared-authoritative-pointer.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-shared-authoritative-pointer.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "b71e8cbf5709ed1b353d99812ef2cbb05f3e7b02252951bc1063e8c84d1a8ec9",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 257.514,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-shared-service-responses.mjs",
+      "scope": "excluded-entry",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-shared-service-responses.mjs\"",
+      "status": "EXCLUDED_DIRECT_ENTRY",
+      "sourceSha256": "ecac6d3f8f35c27e109190c06be173ab388735c2353b3689462ae1fc57a32f7a",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 1,
+          "elapsedMs": 144.706,
+          "status": "FAIL"
+        }
+      ],
+      "diagnosis": "Verification requires two sanitized real-service room fixtures. Those inputs were not supplied to this direct matrix entry."
+    },
+    {
+      "name": "verify-shared-turn-order.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-shared-turn-order.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "2888470ddcec3fdefe11b710b53fd47e1ccb04e666ecea87340bde7c1eff12fb",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 1233.263,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-ai-control-flow.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-ai-control-flow.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "60f92125a7fe829cc9399af501131189868f8df76040e8e34d63839642e0782a",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 583.402,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-ai-duel.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-ai-duel.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "b8f6ec7db91120fe68f49a6458a5305ffb8cb4a140ef436ac554d300151e1c49",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 458.365,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-ai-budget-worker-r5.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-ai-budget-worker-r5.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "5579bf30be0b8043e68fa19f2baa59a31104c443ab9bdf026ecc5b587052265d",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 3366.992,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-classic-minimax-complete-iterations.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-classic-minimax-complete-iterations.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "3d02ca64f3093dcecc607ca9a9491f3a5667906d2406f46771a98539aefd8ae4",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 1043.322,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-minimax-defense.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-minimax-defense.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "df0bbaf09468744b7fda7ddb8229f4afa4ca5bc9183a9ca0f3296e17c5a76097",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 6992.365,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-minimax-defense-invariants.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-minimax-defense-invariants.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "84e288496f7071f8a0fdfe6df7d3cb96b7e863a0570217a682ee9e0edaf0a621",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 514.694,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-minimax-offensive-cut-chain.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-minimax-offensive-cut-chain.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "715dad746af95758499bda149fb17e4516dc7e8ff2d8068637c1e19ed83ce988",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 277.272,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-minimax-voluntary-pass.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-minimax-voluntary-pass.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "1a1bd6e11ae5604a01ceb4e56f9356db26b96ad715ee4d722e45d38df744da85",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 316.228,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-multiplayer-safe-pass.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-multiplayer-safe-pass.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "fdac9a6653c4196f84d2fec5bc978a9cb8507a1edb3dc678b5c5304a5b85cc3e",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 1787.71,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-multiplayer-standard-defense.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-multiplayer-standard-defense.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "a1b50be00762fa966c2bc61fd012fc00aea2ea0610f11560f26e77e9c84eee80",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 1,
+          "elapsedMs": 593.434,
+          "status": "FAIL"
+        },
+        {
+          "attempt": 2,
+          "exitCode": 0,
+          "elapsedMs": 4842.486,
+          "status": "PASS"
+        }
+      ],
+      "diagnosis": "The first concurrent matrix hit the existing 60 ms defense deadline-preservation path. The unchanged test passed all sixteen strict-defense cases when rerun serially after native completion."
+    },
+    {
+      "name": "verify-worker-terminal-winning-pass.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-worker-terminal-winning-pass.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "56260e4b38acb0f6313e9c815a6bedf1816d130640c9d20446643c3415da49ec",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 1,
+          "elapsedMs": 357.513,
+          "status": "FAIL"
+        },
+        {
+          "attempt": 2,
+          "exitCode": 0,
+          "elapsedMs": 1070.013,
+          "status": "PASS"
+        }
+      ],
+      "diagnosis": "The exception injection patched a different GameEngine URL identity from the Worker. A single test import-token correction restores the complete exception, deadline, PASS and state-preservation checks."
+    },
+    {
+      "name": "verify-ai-search-15.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-ai-search-15.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "ce663650d4cb97bfb3bb6d82aa872bf0e06efb49e3be419de2f769490d0b34b7",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 1,
+          "elapsedMs": 157.784,
+          "status": "FAIL"
+        },
+        {
+          "attempt": 2,
+          "exitCode": 0,
+          "elapsedMs": 4315.677,
+          "status": "PASS"
+        }
+      ],
+      "diagnosis": "The isolated data-module loader omitted the real RootModeSearch dependency. Both modules now share the same isolated GameEngine. Exact ranking, 22 legal scans and zero speculative snapshots pass unchanged."
+    },
+    {
+      "name": "verify-defensive-training-v1.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-defensive-training-v1.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "5081e2f7983ff0784823d18e4268e12094f116418f8c158981b400c7a3f54c90",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 1492.832,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-frozen-hard-worker.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-frozen-hard-worker.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "ea06f46de7043c10a9c41af40a88a3f108d52e6ca19519c5a235cd8374487d6a",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 340.064,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-hard-progress-bundle-r5.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-hard-progress-bundle-r5.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "c81ace06cf95c3faf66c1ae9060b710f4e9eb7c5f9590c56da4ecede8a2f45d9",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 331.199,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-board-definition-v1.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-board-definition-v1.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "cd19ddbcc35aee22b1450dc3253fe03b01ab1ea5e7b6273199b05ce8858fa558",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 171.615,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-board-topology-v1.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-board-topology-v1.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "b12fb5ceef6e24b69c010e541276ca5b90a411da241f1d6bff5ba538be4767eb",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 212.518,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-board-paths-v1.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-board-paths-v1.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "d04c2d5efb817cc212c6eab0137ed67b59a6b1b506c92bdecca61f74417a199a",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 171.28,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-product-surface-presets.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-product-surface-presets.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "a2beb45faadb8696f86c4282d1439b1f524e2670ae9cacd833e2c6169124d014",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 815.227,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-random-surface-v4.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-random-surface-v4.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "84e2de22942c11716489018443e0736b47903174ef905b091b4b1af3b9b5525d",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 56962.155,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-random-surface-version-compat-v4.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-random-surface-version-compat-v4.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "ff34269aaca2ebaecdb8115e5ab668efaf4b336492b4ca088db20b1f0d4d87ad",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 496.332,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-state-v1.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-state-v1.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "379f9341e88ef2e433741f0f9ab75197bb8d65276313df117b22949d67639d6c",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 187.612,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-persistence-v1.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-persistence-v1.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "e7f4960950e162d50506e02a25c4e34e91927430b868da07968b35e6b120fea0",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 447.166,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-new-match-version.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-new-match-version.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "14f96790ccf9ccd797cf82fc8a30633708a06420881ab2432c9aebeea8baf54c",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 1211.879,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-app-lifecycle-v1.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-app-lifecycle-v1.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "f7452e759ba51ab810137785819360f9414624d5970677b9b162597f0f1847f9",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 293.717,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-app-persistence-v1.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-app-persistence-v1.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "49edfbf163ed294a3d6e1b2ac3b70a53d47cc0d06cedb6d760e451df04614b00",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 3652.81,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-app-ai-result-v1.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-app-ai-result-v1.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "4b9dab29eebd614b4c17c2ab7c0168c3069b26787e5d5f1527fa4b7ff5f7cd20",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 3262.44,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-controller-render-v1.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-controller-render-v1.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "388a0ceef5cf8743e1a07551b4b0361445644f6227311e802b1976156a5c3926",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 2227.66,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-worker-isolation-v1.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-worker-isolation-v1.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "0b45df525b94e4df06b27d0fc2c12c463561d43567952da16b4046077ff41cac",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 249.83,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-move-reasons-v1.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-move-reasons-v1.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "f302c01f28e1f1f4c9ba5d8b0cd78becbd59729d039b494603250669460dda44",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 632.093,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-round3-opening.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-round3-opening.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "547361771571e53e658a4f74483ae47f3f3cbb4ca17b0cfa9ddc213516d951b0",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 894.581,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-round3-poles.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-round3-poles.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "7c8c5c147c2a8066a3df7c7e15ba0a7de7e911d0482bb1ed5b6a1354f029d3e9",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 4779.894,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-round3-poles-worker.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-round3-poles-worker.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "a9c96858fba7407bc01a5607efdda753ff0ebaef93f08a09d862ebfcf4c37b28",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 606.476,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-round3-territory.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-round3-territory.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "3ebed1cedbf8ffce10403355e3f5309da5a61fb90d10ed574ccfa11cf1bbb6b4",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 951.511,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-round4-paths.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-round4-paths.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "3ef741c07e375a4455494520f7b1ad343cdc784f0914879678ff7044929e2140",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 629.974,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-round4-territory.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-round4-territory.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "088237b51cf769941cbdb87e487921009b44085fe633c8847ccd99df24db6365",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 1277.066,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-round5-replay-ui.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-round5-replay-ui.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "c09552e30b9bd63f47d95869c7b0f85fdd5411094596a3a90d835d117c77cd7b",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 737.923,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-seam-continuation-v4.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-seam-continuation-v4.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "159991f498504ab5d3973344512a7d8a375bf597a8d22f771b0cd9e8ca79dffd",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 905.303,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-territory-breakdown-v1.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-territory-breakdown-v1.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "7ab056d1b1b4a2d3752503b6a0a2f9e3af596b401c14422b924aaa2f279bdc8c",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 462.409,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-branch-triangle.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-branch-triangle.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "5ee50339b2fc38dd111a423d6fa6835c4dcd62f8d706fff3ec1d857b48aafe9d",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 1295.537,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-online-v1.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-online-v1.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "523203c5869a525ddd1d6ffb4ac397d07effc87dd0ad5731bf773500a831eba7",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 188.558,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-online-app-entry-v1.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-online-app-entry-v1.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "2e7d4e27e8be4b261e8379b248c1e957c5e622ded88f33adeae4c9c3fa616432",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 1,
+          "elapsedMs": 184.917,
+          "status": "FAIL"
+        },
+        {
+          "attempt": 2,
+          "exitCode": 0,
+          "elapsedMs": 151.371,
+          "status": "PASS"
+        }
+      ],
+      "diagnosis": "The source-wiring assertion assumed the older direct snapshot path. It now follows the existing direct and versioned preflight paths, retaining reject-before-commit checks."
+    },
+    {
+      "name": "verify-topology-round2-roots.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-round2-roots.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "8591b09318342936ce95935235140c003f7a2afa7d5dd804b12b4e0132218a59",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 3563.046,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "verify-topology-rule-parity-v1.mjs",
+      "scope": "functional-script",
+      "command": "node --unhandled-rejections=strict \"web/web前端/tests/verify-topology-rule-parity-v1.mjs\"",
+      "status": "PASS",
+      "sourceSha256": "961aee1dc46e5a23365955bd81797e3819a68869f3f8e4474dba7b2c1b2e9ec2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exitCode": 0,
+          "elapsedMs": 1028.187,
+          "status": "PASS"
+        }
+      ]
+    }
+  ]
+}

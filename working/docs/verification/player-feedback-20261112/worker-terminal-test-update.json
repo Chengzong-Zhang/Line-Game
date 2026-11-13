@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "command": "node --unhandled-rejections=strict web/web前端/tests/verify-worker-terminal-winning-pass.mjs",
+  "exit_code": 0,
+  "wall_duration_seconds": 1.7084621,
+  "test_path": "web/web前端/tests/verify-worker-terminal-winning-pass.mjs",
+  "initial_test_sha256": "d01e2eddd092e5f06093abb014ae29b9e3c97e6e157c528402c45832777a9e2a",
+  "supplemental_test_sha256": "56260e4b38acb0f6313e9c815a6bedf1816d130640c9d20446643c3415da49ec",
+  "initial_failure": "exception: original policy must survive PASS probe failure",
+  "diagnosis": "The test patched GameEngine?v=20261025-room1 while the Worker constructed the separate Node module GameEngine?v=20261029-unified-r1. Both query identities were already present in ba666b1b.",
+  "change": "Aligned only the test GameEngine import query with the actual Worker module.",
+  "preserved_checks": [
+    "v2/v3 winning, drawing, ordinary, losing and terminal PASS cases",
+    "Injected exception and bounded deadline fallback",
+    "Greedy, MCTS, legacy neural PUCT and multiplayer p3-p6 routes",
+    "Incompatible route rejection before PASS",
+    "Exactly one multiplayer PASS probe and READY ordering",
+    "Serialized input and source-state preservation"
+  ],
+  "observed_result": {
+    "status": "PASS_WORKER_TERMINAL_WINNING_PASS",
+    "rules": [
+      "territory-v2",
+      "territory-v3"
+    ],
+    "routes": [
+      "greedy",
+      "mcts",
+      "legacy-neural-puct",
+      "multiplayer-easy-p3-p6"
+    ],
+    "multiplayerPassProbes": 4,
+    "readySeenDuringPassProbe": false,
+    "sourceStatePreserved": true
+  },
+  "review": {
+    "root_approval": "Test-only import identity alignment approved",
+    "change_scope": "Single GameEngine import query alignment, with the complete original assertions executed successfully",
+    "independent_reviewer": "replay_performance",
+    "independent_review_status": "PASS",
+    "independent_findings": "Actual Worker module identity matches the one-line test import. Complete exception and PASS assertions remain."
+  }
+}

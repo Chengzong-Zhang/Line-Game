@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "command": "node web/web前端/tests/measure-player-feedback-startup-20261112.mjs --budget-ms=3000",
+  "runtime": "Node v22.22.3 win32",
+  "hostModuleLoadMs": 75.05,
+  "budgetMs": 3000,
+  "requestedDepth": 3,
+  "playerCount": 2,
+  "rulesVersion": "surface-v1",
+  "input": "fresh torus preset with standard starting roots",
+  "model": "topology-generic untrained search, model initialization 0ms",
+  "rows": [
+    {"gridSize":5,"cache":"first Worker request","samples":16,"definitionMs":3.79,"compileMs":19.35,"engineInitializeMs":14.95,"serializeMs":11.3,"serializedBytes":4697,"decodeValidateMs":12.05,"restoreValidateMs":7.74,"isolatedSearchMs":590.11,"workerStartupMs":105.49,"workerModuleLoadMs":23.07,"postMessageMs":0.27,"workerRoundTripMs":629.43,"workerComputeMs":623.64,"resultSubmitMs":18.04,"completedDepth":3,"workerReportedSearchMs":542.05},
+    {"gridSize":5,"cache":"warm same Worker","samples":16,"definitionMs":1.9,"compileMs":4.81,"engineInitializeMs":5.2,"serializeMs":7.22,"serializedBytes":4697,"decodeValidateMs":6.13,"restoreValidateMs":5.05,"isolatedSearchMs":531.96,"workerStartupMs":0,"workerModuleLoadMs":0,"postMessageMs":0.12,"workerRoundTripMs":403.62,"workerComputeMs":401.64,"resultSubmitMs":8.19,"completedDepth":3,"workerReportedSearchMs":389.27},
+    {"gridSize":15,"cache":"first Worker request","samples":196,"definitionMs":39.34,"compileMs":38.22,"engineInitializeMs":37.77,"serializeMs":34.23,"serializedBytes":33351,"decodeValidateMs":44.74,"restoreValidateMs":33.69,"isolatedSearchMs":3000.32,"workerStartupMs":89.55,"workerModuleLoadMs":22.67,"postMessageMs":0.45,"workerRoundTripMs":3003.51,"workerComputeMs":3001.9,"resultSubmitMs":167.23,"completedDepth":1,"workerReportedSearchMs":2788.3},
+    {"gridSize":15,"cache":"warm same Worker","samples":196,"definitionMs":27.04,"compileMs":27.39,"engineInitializeMs":33.6,"serializeMs":24.82,"serializedBytes":33351,"decodeValidateMs":28.53,"restoreValidateMs":28.79,"isolatedSearchMs":3000.55,"workerStartupMs":0,"workerModuleLoadMs":0,"postMessageMs":0.68,"workerRoundTripMs":3003.23,"workerComputeMs":3000.63,"resultSubmitMs":194.6,"completedDepth":1,"workerReportedSearchMs":2893.48}
+  ],
+  "allReturnedActionsApplied": true,
+  "measurementScope": "Isolated stage probes and real Node module Worker round trips. No Canvas paint, neural models, browser HTTP cold-cache or original player replay. Single bounded sample per condition, no tail-latency claim."
+}

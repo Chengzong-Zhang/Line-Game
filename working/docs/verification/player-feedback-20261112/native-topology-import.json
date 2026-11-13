@@ -1,0 +1,39 @@
+{
+  "sample": "server-protocol-4",
+  "sourceEngineFamily": "lifeline-topology-engine",
+  "sourceSchemaVersion": 1,
+  "rulesVersion": "surface-v1",
+  "actions": 9,
+  "sourceSha256": "f019b0d38192ed18e7230b038eaf77d98b27b2d3335c34f2dc86bcb310bde87b",
+  "baselineRef": "ba666b1b",
+  "baselineVerdict": {
+    "success": false,
+    "reason": "Topology replay format or version is unsupported.",
+    "eventSeq": null
+  },
+  "currentVerdict": {
+    "success": true,
+    "sourceStateHash": "sha256:01d1ac3ede5fc45f96d02066959b668b24f3499d1d2868f5343a1eb0b00cd6bd",
+    "navigationStateHash": "sha256:01d1ac3ede5fc45f96d02066959b668b24f3499d1d2868f5343a1eb0b00cd6bd",
+    "navigationEngineFamily": "web-game-engine",
+    "sourcePreserved": true
+  },
+  "productionUi": {
+    "eventCount": 9,
+    "finalStateHash": "sha256:01d1ac3ede5fc45f96d02066959b668b24f3499d1d2868f5343a1eb0b00cd6bd",
+    "boardHash": "3439ecb6a21c2bc7f3d6ff6e9690255610afa1587c923e45e5dbdf8ae1b8ca88",
+    "originalMatchRestored": true
+  },
+  "elapsedMs": 1726.1662999999999,
+  "sourceFiles": {
+    "ReplayCodec": "f34eae291f044e15ee76e3ce5834985fcb74b3bbfc4e829579186f68503aa454",
+    "nativeState": "220107f2ad57655b8ad54e4c58b17af61364c154ef6a8fe927ff327369567736"
+  },
+  "nativeVerdict": {
+    "success": true,
+    "actions": 9,
+    "stateHash": "sha256:01d1ac3ede5fc45f96d02066959b668b24f3499d1d2868f5343a1eb0b00cd6bd",
+    "boardHash": "3439ecb6a21c2bc7f3d6ff6e9690255610afa1587c923e45e5dbdf8ae1b8ca88",
+    "gameOver": true
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "status": "PREPARED",
+  "version": "3.5.44",
+  "package_file": "working/tmp/player-feedback-20261112/vue-test-deps/package.json",
+  "source_lock": "working/platform-hosts/mobile/package-lock.json",
+  "desktop_lock_agrees": true,
+  "vue_integrity": "sha512-dvvmaOCG7lAMkJTPqPwWeGMsPS6DIsFsfZDUgBp9V6mHf9b3+/wyVwYR4Es+WV6uJC0FKRxp81Obcq0ZwUcGFQ==",
+  "installed_integrity_matches_source": true,
+  "isolated_dependency_sha256": {
+    "package.json": "9f1a534cafbc9c82ee078fb179fe379cec91802f327ad481384e250c807fa231",
+    "package-lock.json": "a298ae968753d8d6312b37fe1ba5b7bb7bc5fbe0de46e8ef22746cdb7f23ab43",
+    "node_modules/vue/package.json": "94139d37af28f8cd4bbfe2902d4e07fe920f786de8a0f35086aee1060243502e",
+    "node_modules/vue/index.js": "a5287f6056bc5c2c569d318063ee043f55a0d323fa7262f64456d58fd574f928",
+    "node_modules/vue/dist/vue.cjs.js": "eb3339d8985eead22b612a7e67429d7ec1b144b476c29c17dfc10140ed9933fe"
+  },
+  "install_command": "npm install --prefix working/tmp/player-feedback-20261112/vue-test-deps --save-exact --ignore-scripts --no-audit --no-fund vue@3.5.44",
+  "test_execution_owner": "replay_performance"
+}

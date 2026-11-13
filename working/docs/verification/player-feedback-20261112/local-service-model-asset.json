@@ -1,0 +1,7 @@
+{
+  "status": "EXISTING_MANIFEST_VERIFIED_MODEL_READY_LOCAL",
+  "path": "web/web\u524d\u7aef/assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32",
+  "bytes": 252684,
+  "sha256": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a",
+  "scope": "Existing local multiplayer asset restored for isolated service-package verification. No training or policy promotion."
+}

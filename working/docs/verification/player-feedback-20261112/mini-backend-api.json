@@ -1,0 +1,87 @@
+{
+  "recorded_at_utc": "2026-11-13T08:09:10.741009+00:00",
+  "source_service": "lifeline-wechat.service",
+  "window": {
+    "start": "2026-11-07",
+    "end": "2026-11-13"
+  },
+  "credentials_present": true,
+  "authentication": {
+    "errcode": 0,
+    "status": "ok"
+  },
+  "client_versions": {
+    "errcode": 0,
+    "status": "ok",
+    "groups": []
+  },
+  "errors": {
+    "errcode": 0,
+    "status": "ok",
+    "total_patterns": 0,
+    "sampled_patterns": 0,
+    "patterns": []
+  },
+  "feedback": {
+    "errcode": 0,
+    "status": "ok",
+    "total_records": 0,
+    "sampled_records": 0,
+    "sample_window_records": 0,
+    "sample_date_min": null,
+    "sample_date_max": null,
+    "type_counts_in_sample_window": {},
+    "signal_counts_in_sample_window": {}
+  },
+  "status": "official_readonly_queries_completed",
+  "account_binding": {
+    "configured_app_id_present": true,
+    "project_config_matches": [
+      {
+        "source": "candidate/wechat/minigame/project.config.json",
+        "matches": true
+      },
+      {
+        "source": "worktree:wechat-topology-fix-20261030/wechat/minigame/project.config.json",
+        "matches": true
+      },
+      {
+        "source": "worktree:wechat-minigame/wechat/minigame/project.config.json",
+        "matches": true
+      }
+    ]
+  },
+  "historical_errors": {
+    "recorded_at_utc": "2026-11-13T08:12:17.461410+00:00",
+    "authentication": {
+      "errcode": 0,
+      "status": "ok"
+    },
+    "windows": [
+      {
+        "start": "2026-10-15",
+        "end": "2026-11-13",
+        "inclusive_days": 30,
+        "errcode": 0,
+        "status": "ok",
+        "total_patterns": 0,
+        "sampled_patterns": 0,
+        "patterns": []
+      }
+    ]
+  },
+  "client_version_schema_check": {
+    "recorded_at_utc": "2026-11-13T08:16:58.423809+00:00",
+    "authentication": {
+      "errcode": 0,
+      "status": "ok"
+    },
+    "client_versions": {
+      "errcode": 0,
+      "status": "ok",
+      "cvlist_present": true,
+      "cvlist_is_array": true,
+      "cvlist_length": 0
+    }
+  }
+}

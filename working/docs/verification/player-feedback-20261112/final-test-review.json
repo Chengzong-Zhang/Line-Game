@@ -1,0 +1,32 @@
+{
+  "status": "PASS_READONLY_REVIEW",
+  "reviewer": "async_recovery",
+  "recorded_at_utc": "2026-11-13T08:59:30.9711788Z",
+  "scope": "Read-only review of four test diffs, their owning runtime contracts, and ai.md",
+  "test_sha256": {
+    "web/web前端/tests/verify-online-start-undo.mjs": "542a33aadd77d194e013d7481edf46915fc2d8ec7a9d7b70fe17afc3a2b5709c",
+    "web/web前端/tests/verify-topology-online-app-entry-v1.mjs": "2e7d4e27e8be4b261e8379b248c1e957c5e622ded88f33adeae4c9c3fa616432",
+    "web/web前端/tests/verify-multiplayer-safe-pass.mjs": "fdac9a6653c4196f84d2fec5bc978a9cb8507a1edb3dc678b5c5304a5b85cc3e",
+    "web/web前端/tests/verify-multiplayer-standard-defense.mjs": "a1b50be00762fa966c2bc61fd012fc00aea2ea0610f11560f26e77e9c84eee80"
+  },
+  "conclusions": [
+    {
+      "file": "web/web前端/tests/verify-online-start-undo.mjs",
+      "finding": "Network prototype stubs use the actual OnlineApp import identities. Shared creation remains asserted and the test additionally rejects the legacy route. Bot seat normalization follows the production roomSettingsFromBoard contract. Existing room update, bot identity, undo quota and vote assertions remain."
+    },
+    {
+      "file": "web/web前端/tests/verify-topology-online-app-entry-v1.mjs",
+      "finding": "Direct shared and legacy snapshots must reach topology preflight and an invalid-result return before payload commit. Versioned snapshots must reject invalid preflight before coordinator prepare/commit. Original runtime canonical board and reconnect identity checks remain."
+    },
+    {
+      "file": "web/web前端/tests/verify-multiplayer-safe-pass.mjs",
+      "finding": "Updated expectations match the existing production V4 PASS discipline. Existing policy placement ranking is compared exactly. A promoted alternative requires a complete strict native-area gain certificate. Explicit PASS is preserved on exhausted proof budget. Legality, canonical terminal outcomes and complete source state remain checked."
+    },
+    {
+      "file": "web/web前端/tests/verify-multiplayer-standard-defense.mjs",
+      "finding": "The obsolete terminal-PASS override expectation is replaced by exact preservation of the existing policy placement, legality and passDiscipline status. Strict defense dominance, actual reply simulations, lower-capture chain filtering and source isolation retain their original assertions."
+    }
+  ],
+  "blockers": [],
+  "runtime_checks": "Execution receipts are supplied by root and the test authors. This review covers source and contract inspection."
+}

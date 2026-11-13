@@ -1,0 +1,75 @@
+{
+  "recordedAtUtc": "2026-11-13T09:04:39.967Z",
+  "originalManifest": "source-manifest-final.json",
+  "originalManifestSha256": "e428ab8c31bfdec4c174834c9f2ec4adc32297698426fee64c22dd9eda24cbcc",
+  "originalManifestUnchanged": true,
+  "scope": "Authorized legacy test harness and fixture corrections after the source manifest freeze. Frozen product source remains covered by the unchanged manifest.",
+  "files": [
+    {
+      "path": "web/web前端/tests/verify-hex-replay-session.mjs",
+      "bytes": 4193,
+      "sha256": "c78f35769dc98b0aff37c47af0a5c2707de402ef9cd5e5fead2813c6d76de3c3",
+      "originalTestSha256": "8e1293268277eddd10db2267599a82d3ffb8be99180f23e3ded764c36caf547f",
+      "reason": "Added required context:null to the contribution fixture so the preserved dimensions-rejection assertion reaches its intended schema stage.",
+      "finalStatus": "PASS"
+    },
+    {
+      "path": "web/web前端/tests/verify-hexagon-engine.mjs",
+      "bytes": 10165,
+      "sha256": "516aa02ea205075712dba25604379ea532e496cc7f039e741737abb4411750b3",
+      "originalTestSha256": "3197e6a5d2cfe432eeef85857dbce2436d07106f9434d50a4290ad42efcabdfd",
+      "reason": "The six-seat D6 fixture iterated the global roster after it expanded to fifteen seats. The mapping and score checks now use the six active fixture seats.",
+      "finalStatus": "PASS"
+    },
+    {
+      "path": "web/web前端/tests/verify-starting-point-session.mjs",
+      "bytes": 9662,
+      "sha256": "0f130ce70122052d27d76d32a5e44b0ac901488cfc72c93778caad7559eb79ae",
+      "originalTestSha256": "5bbf095afa9082c5296e0c709f9eed46bc51b1a362ceef9866606585f5ac63c2",
+      "reason": "Stale timer mock withheld ReplayCodec zero-delay yields. The nextTick mock also ignored the callback that releases syncingRemoteSettings. Root corrected nextTick. Complete original assertions pass after both test-only fixes.",
+      "author": "replay_performance timer mock and root nextTick callback",
+      "independentReview": "replay_performance reviewed root nextTick callback fix against the production callback contract and reran the complete script",
+      "finalStatus": "PASS"
+    },
+    {
+      "path": "web/web前端/tests/verify-ai-search-15.mjs",
+      "bytes": 5834,
+      "sha256": "ce663650d4cb97bfb3bb6d82aa872bf0e06efb49e3be419de2f769490d0b34b7",
+      "originalTestSha256": "c58361b2a7a87ba9e139ea801d37a1bb861cf70fdb029ce3896efc7abe71cbf6",
+      "reason": "The isolated data-module loader omitted the real RootModeSearch dependency. Both modules now share the same isolated GameEngine. Exact ranking, 22 legal scans and zero speculative snapshots pass unchanged.",
+      "finalStatus": "PASS"
+    },
+    {
+      "path": "web/web前端/tests/verify-latest-moves-automatic.mjs",
+      "bytes": 6057,
+      "sha256": "6a8e76c4a792536a65d9f518c258166d55137e196bba961b95ddcd78c22cabc9",
+      "originalTestSha256": "54222fa0f6a4f45231092b27a2778cd5e5d5f2138755d5e66becaac1bda87312",
+      "reason": "The old test expected rollback after an isolated drawing failure. The pre-publication failure still checks rollback. Added drawing-failure checks confirm committed replay state and cleared latest markers across 2..15 seats.",
+      "finalStatus": "PASS"
+    },
+    {
+      "path": "web/web前端/tests/verify-online-start-undo.mjs",
+      "bytes": 5851,
+      "sha256": "542a33aadd77d194e013d7481edf46915fc2d8ec7a9d7b70fe17afc3a2b5709c",
+      "originalTestSha256": "00e0b42976219c38d74a734747da4421fa8e6f26a6050b7423b8f31989c4e2bd",
+      "reason": "Stale network mock module identity and two-player legacy scalar bot-count expectation were aligned with the current canonical shared-room path. Original creation, room update and voting assertions pass.",
+      "finalStatus": "PASS"
+    },
+    {
+      "path": "web/web前端/tests/verify-topology-online-app-entry-v1.mjs",
+      "bytes": 8994,
+      "sha256": "2e7d4e27e8be4b261e8379b248c1e957c5e622ded88f33adeae4c9c3fa616432",
+      "originalTestSha256": "088a0703c8741065cd4937f6c785873d57e10658fc3074b275dd35acbccfc1df",
+      "reason": "The source-wiring assertion assumed the older direct snapshot path. It now follows the existing direct and versioned preflight paths, retaining reject-before-commit checks.",
+      "finalStatus": "PASS"
+    },
+    {
+      "path": "web/web前端/tests/verify-worker-terminal-winning-pass.mjs",
+      "bytes": 14356,
+      "sha256": "56260e4b38acb0f6313e9c815a6bedf1816d130640c9d20446643c3415da49ec",
+      "originalTestSha256": "d01e2eddd092e5f06093abb014ae29b9e3c97e6e157c528402c45832777a9e2a",
+      "reason": "The exception injection patched a different GameEngine URL identity from the Worker. A single test import-token correction restores the complete exception, deadline, PASS and state-preservation checks.",
+      "finalStatus": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "recordedAt": "2026-11-12T12:42:42.598Z",
+  "reviewer": "topology_rules",
+  "sourceHashes": {
+    "web/web前端/AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+    "web/web前端/HintWorkerSession.js": "66df13d42a0f845bf39fc6a628fab1583f6b8ebf20e78e4c109fec1fbb3d0f24",
+    "web/web前端/TerritoryWorkerSession.js": "7ffd87ef217c3835f003b7b5f795f4bf7cc5be28e103152b60f05855625ac199",
+    "web/web前端/TerritoryWorkerPool.js": "3a6d2bf62f78e85983704a79421971df10d18f558f2b94ae4b8178318f19e23e",
+    "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "web/web前端/GameController.js": "bd3e0adb94a6beba1e986de62153218185e0014c9bade8caa0a5dd57e11a8de9",
+    "web/web前端/OnlineApp.js": "9c9fc445c0f01304f1c2f6ff0f76e288a1f5d2c19247b39a53df90763a9ff09a",
+    "web/web前端/TopologyGameEngine.js": "6666c6d3b3bd0385c4054d7e9b61b44a5c5a412d11a19be86d861bb7820f3958"
+  },
+  "sourceStable": true,
+  "tests": [
+    {
+      "command": "node web/web前端/tests/verify-worker-session-recovery-20261112.mjs",
+      "exitCode": 0,
+      "output": "{\"status\":\"PASS\",\"scope\":\"controlled Worker boundaries on production sessions\",\"cases\":[\"silent watchdog\",\"message decode failure\",\"late result isolation\",\"single settlement\",\"fresh request\",\"cancel cleanup\",\"live territory pool decode failure\",\"progress callback failure\",\"replacement epoch isolation\"]}",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-worker-pool-stale-watchdog-feedback.mjs",
+      "exitCode": 0,
+      "output": "PASS warm territory slots reject stale watchdog callbacks after a completed seat",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-hint-worker.mjs",
+      "exitCode": 0,
+      "output": "{\n  \"oneShotWorkerLifecycle\": true,\n  \"requestGuardFields\": [\n    \"requestId\",\n    \"engineIdentity\",\n    \"positionRevision\",\n    \"rulesVersion\",\n    \"currentPlayer\"\n  ],\n  \"terminalPaths\": [\n    \"result\",\n    \"empty\",\n    \"error\",\n    \"worker-error\",\n    \"post-message-error\",\n    \"invalid-protocol\",\n    \"stale\",\n    \"cancelled\"\n  ],\n  \"duplicateTerminalIgnored\": true,\n  \"lateResultIsolation\": true\n}",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-territory-worker.mjs",
+      "exitCode": 0,
+      "output": "{\n  \"oneShotTerritoryWorker\": true,\n  \"requestGuardFields\": [\n    \"requestId\",\n    \"engineIdentity\",\n    \"positionRevision\",\n    \"rulesVersion\",\n    \"currentPlayer\",\n    \"territoryStateRevision\",\n    \"gameOver\",\n    \"workerEchoes\"\n  ],\n  \"terminalPaths\": [\n    \"result\",\n    \"stale\",\n    \"cancelled\",\n    \"worker-error\",\n    \"worker-message-error\",\n    \"post-message-error\",\n    \"protocol-error\",\n    \"duplicate-terminal-ignored\"\n  ],\n  \"parityFixtures\": [\n    \"two-player-15-midgame\",\n    \"three-player-15-midgame\"\n  ],\n  \"controllerIntegration\": [\n    \"15x15-default-deferred\",\n    \"accepted-result-fingerprint-render\",\n    \"stale-result-no-render\"\n  ],\n  \"terminalSnapshotRegression\": [\n    \"skip\",\n    \"resign\"\n  ],\n  \"executionBoundary\": \"actual Worker module under a Node self shim; no browser Worker-thread or canvas timing coverage\"\n}",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-territory-pool.mjs",
+      "exitCode": 0,
+      "output": "{\"status\":\"PASS\",\"duplicateSyncs\":30,\"queuedRevisions\":40,\"currentOnlyProgress\":true,\"warmReuse\":true,\"reset\":true,\"errorRecovery\":true,\"timeout\":true,\"staleFields\":true,\"duplicateLateReply\":true}\n{\"status\":\"PASS\",\"exactSubsetReplies\":51,\"rules\":[\"v1\",\"v2\",\"v3\"],\"shapes\":[\"triangle\",\"hexagon\"]}",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-local-ai-session.mjs",
+      "exitCode": 0,
+      "output": "PASS live AI budget fallback, history mismatch, reset, undo, replay, room transition and late result\nverify-local-ai-session: PASS (explicit start, AI PASS application, red first, independent models/depths/seeds, saved roles/pause, swap cancellation, replay restoration, reset, new-rule contribution exclusion)",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-classic-move-atomicity-feedback.mjs",
+      "exitCode": 0,
+      "output": "{\"status\":\"PASS_CLASSIC_MOVE_ATOMICITY\",\"cases\":19,\"scope\":\"real controller placement entry, root-v1/v2, complete history/cache rollback, prior PASS, deferred and terminal scoring\"}",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-move-atomicity-feedback.mjs",
+      "exitCode": 0,
+      "output": "{\"status\":\"PASS_TOPOLOGY_MOVE_ATOMICITY\",\"cases\":12,\"rows\":[{\"preset\":\"sphere\",\"stage\":\"_addNode\",\"rollback\":true,\"retry\":true},{\"preset\":\"sphere\",\"stage\":\"_updateTerritories\",\"rollback\":true,\"retry\":true},{\"preset\":\"sphere\",\"stage\":\"getSnapshot\",\"rollback\":true,\"retry\":true},{\"preset\":\"torus\",\"stage\":\"_addNode\",\"rollback\":true,\"retry\":true},{\"preset\":\"torus\",\"stage\":\"_updateTerritories\",\"rollback\":true,\"retry\":true},{\"preset\":\"torus\",\"stage\":\"getSnapshot\",\"rollback\":true,\"retry\":true},{\"preset\":\"klein-bottle\",\"stage\":\"_addNode\",\"rollback\":true,\"retry\":true},{\"preset\":\"klein-bottle\",\"stage\":\"_updateTerritories\",\"rollback\":true,\"retry\":true},{\"preset\":\"klein-bottle\",\"stage\":\"getSnapshot\",\"rollback\":true,\"retry\":true},{\"preset\":\"cylinder\",\"stage\":\"_addNode\",\"rollback\":true,\"retry\":true},{\"preset\":\"cylinder\",\"stage\":\"_updateTerritories\",\"rollback\":true,\"retry\":true},{\"preset\":\"cylinder\",\"stage\":\"getSnapshot\",\"rollback\":true,\"retry\":true}]}",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-controller-presentation-failure-feedback.mjs",
+      "exitCode": 0,
+      "output": "PASS committed controller placements retain their state publication after a rendering failure",
+      "stderr": ""
+    }
+  ],
+  "scope": "independent source review and controlled failures on production engine/controller/worker-session entry points; synthetic delayed callbacks",
+  "followup": {
+    "recordedAt": "2026-11-12T12:45:40.653Z",
+    "changedSources": [
+      "web/web前端/TerritoryWorkerPool.js",
+      "web/web前端/GameController.js"
+    ],
+    "reason": "pool callbacks release queued seats through a same-epoch finally guard",
+    "tests": [
+      {
+        "command": "node web/web前端/tests/verify-worker-session-recovery-20261112.mjs",
+        "exitCode": 0,
+        "output": "{\"status\":\"PASS\",\"scope\":\"controlled Worker boundaries on production sessions\",\"cases\":[\"silent watchdog\",\"message decode failure\",\"late result isolation\",\"single settlement\",\"fresh request\",\"cancel cleanup\",\"live territory pool decode failure\",\"progress callback failure\",\"replacement epoch isolation\"]}",
+        "stderr": ""
+      },
+      {
+        "command": "node web/web前端/tests/verify-worker-pool-stale-watchdog-feedback.mjs",
+        "exitCode": 0,
+        "output": "PASS warm territory slots reject stale watchdog callbacks after a completed seat",
+        "stderr": ""
+      },
+      {
+        "command": "node web/web前端/tests/verify-territory-pool.mjs",
+        "exitCode": 0,
+        "output": "{\"status\":\"PASS\",\"duplicateSyncs\":30,\"queuedRevisions\":40,\"currentOnlyProgress\":true,\"warmReuse\":true,\"reset\":true,\"errorRecovery\":true,\"timeout\":true,\"staleFields\":true,\"duplicateLateReply\":true}\n{\"status\":\"PASS\",\"exactSubsetReplies\":51,\"rules\":[\"v1\",\"v2\",\"v3\"],\"shapes\":[\"triangle\",\"hexagon\"]}",
+        "stderr": ""
+      },
+      {
+        "command": "node web/web前端/tests/verify-controller-presentation-failure-feedback.mjs",
+        "exitCode": 0,
+        "output": "PASS committed controller placements retain their state publication after a rendering failure",
+        "stderr": ""
+      },
+      {
+        "command": "node web/web前端/tests/verify-local-ai-session.mjs",
+        "exitCode": 0,
+        "output": "PASS live AI budget fallback, history mismatch, reset, undo, replay, room transition and late result\nverify-local-ai-session: PASS (explicit start, AI PASS application, red first, independent models/depths/seeds, saved roles/pause, swap cancellation, replay restoration, reset, new-rule contribution exclusion)",
+        "stderr": ""
+      }
+    ],
+    "sourceStable": false
+  },
+  "finalSourceBinding": {
+    "recordedAt": "2026-11-13T08:21:38.930247+00:00",
+    "sourceManifest": "working/docs/verification/player-feedback-20261112/source-manifest-final.json",
+    "sourceManifestSha256": "e428ab8c31bfdec4c174834c9f2ec4adc32297698426fee64c22dd9eda24cbcc",
+    "nativeBuildManifest": "working/docs/verification/player-feedback-20261112/mini-build-final.json",
+    "nativeBuildManifestSha256": "4c95c6601e1ba2e227fa1ed2f24506c5f18ac2d2ad01459e68919f3fbf698dff",
+    "sourceHashes": {
+      "web/web前端/AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+      "web/web前端/HintWorkerSession.js": "66df13d42a0f845bf39fc6a628fab1583f6b8ebf20e78e4c109fec1fbb3d0f24",
+      "web/web前端/TerritoryWorkerSession.js": "7ffd87ef217c3835f003b7b5f795f4bf7cc5be28e103152b60f05855625ac199",
+      "web/web前端/TerritoryWorkerPool.js": "3a6d2bf62f78e85983704a79421971df10d18f558f2b94ae4b8178318f19e23e",
+      "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+      "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "web/web前端/GameController.js": "01a2eb318d9eb29b455bbd55a513322052f4f43a5326d239d8694b3bcd50fc5e",
+      "web/web前端/OnlineApp.js": "69ed4ad65b164238ad9fd15be303f06f9c217e5bb60d2d18f6aafb5b14791e21",
+      "web/web前端/TopologyGameEngine.js": "6666c6d3b3bd0385c4054d7e9b61b44a5c5a412d11a19be86d861bb7820f3958"
+    },
+    "sourceStable": true,
+    "sourceStableScope": "Consecutive read-only hashes agree. Covered files match the frozen final manifest; supplemental unchanged tracked inputs match the original independent review.",
+    "sourceManifestMatchedPaths": [
+      "web/web前端/AIWorker.js",
+      "web/web前端/HintWorkerSession.js",
+      "web/web前端/TerritoryWorkerSession.js",
+      "web/web前端/TerritoryWorkerPool.js",
+      "web/web前端/GameEngine.js",
+      "web/web前端/GameController.js",
+      "web/web前端/OnlineApp.js",
+      "web/web前端/TopologyGameEngine.js"
+    ],
+    "supplementalUnchangedTrackedPaths": [
+      "web/web前端/AIStateProtocol.js"
+    ],
+    "changedSinceOriginalReview": [
+      "web/web前端/GameController.js",
+      "web/web前端/OnlineApp.js"
+    ],
+    "historicalMeasurementsPreserved": true,
+    "finalIntegratedTestReceipt": "working/docs/verification/player-feedback-20261112/integration-final.json",
+    "finalIntegratedTestsOwner": "root"
+  }
+}

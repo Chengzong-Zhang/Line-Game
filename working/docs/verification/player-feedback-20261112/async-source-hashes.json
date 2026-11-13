@@ -1,0 +1,24 @@
+{
+  "source_sha256": {
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "web/web前端/GameController.js": "01a2eb318d9eb29b455bbd55a513322052f4f43a5326d239d8694b3bcd50fc5e",
+    "web/web前端/AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+    "web/web前端/HintWorkerSession.js": "66df13d42a0f845bf39fc6a628fab1583f6b8ebf20e78e4c109fec1fbb3d0f24",
+    "web/web前端/TerritoryWorkerSession.js": "7ffd87ef217c3835f003b7b5f795f4bf7cc5be28e103152b60f05855625ac199",
+    "web/web前端/TerritoryWorkerPool.js": "3a6d2bf62f78e85983704a79421971df10d18f558f2b94ae4b8178318f19e23e",
+    "web/web前端/OnlineApp.js": "69ed4ad65b164238ad9fd15be303f06f9c217e5bb60d2d18f6aafb5b14791e21",
+    "web/web前端/ReplayCompatibility.js": "98f4ecbfba0322c683128803d81e7e885946ab2232f34e4092b36d738fcfbcbb",
+    "web/web前端/ReplayCodec.js": "c1100d926e7666a6e77f8faa56c5ee32156777af3984ab2ee13607cb2cea1fc6",
+    "wechat/minigame/src/worker-runtime.js": "a338bafab7d5b7c883901f098ec4daee4f735a250ec37cd4e9af38a1daac2e68",
+    "wechat/minigame/src/i18n.js": "eef3b9535cdbbbf7d6bafe168c64a924fce8a9d36c85768283684915096fd342"
+  },
+  "scope": "final frozen async recovery, Web save and historical replay compatibility source identity; shared files include integrated changes by other owners",
+  "previous_integration_sha256": {
+    "web/web前端/GameController.js": "4f1cbeeb773f6ea6296637b0d4ad55742542ec6be071b75d74f885542c512423"
+  },
+  "measurement_binding": {
+    "historical_file": "startup-node.json",
+    "historical_scope": "Earlier bounded Node startup samples were captured before the final ordinary/topology atomicity patches and final integrated source freeze, as recorded in async.md",
+    "final_source_binding": "The source_sha256 entries in this receipt identify the final candidate and do not retroactively bind the earlier startup samples. Final candidate timings are recorded separately by the main agent."
+  }
+}

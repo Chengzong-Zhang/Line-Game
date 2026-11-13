@@ -1,0 +1,250 @@
+{
+  "recordedAt": "2026-11-12T12:38:18.434Z",
+  "scope": "Node engine and mock integration; 1274 synthetic path pairs; original player replay unavailable",
+  "node": "v22.22.3",
+  "platform": "win32",
+  "arch": "x64",
+  "cpu": "AMD Ryzen 9 8945HS w/ Radeon 780M Graphics",
+  "baseCommit": "ba666b1b",
+  "sourceHashes": {
+    "web/web前端/BoardPaths.js": "17f04dcdd5198145ec0a6a3a4b45c9377739fecddcd3caa3257c2db30b08d5ff",
+    "wechat/minigame/src/topology/BoardPaths.js": "0cae7803ab56e345ee7a50cf2aed7331d870aaa105d93b885c153bd993fdb17d",
+    "web/web前端/BoardDefinition.js": "1657bbb2f564ab860a8a61f123474afd45619000705d21d480e740c6a40925b6",
+    "wechat/minigame/src/topology/BoardDefinition.js": "13073e1b528896fb55b84f86504eae28dc7fb0b4c2eeb3fe5bfef3df14dbb4b4",
+    "web/web前端/BoardPresets.js": "f42acb88a35027d353910e93d9a464c264892f2f1e64f822c5d5188054f18374",
+    "wechat/minigame/src/topology/BoardPresets.js": "46e478f87e7cf10717d61e0f91fdafc6a7afb029455e154ef65feaeeaa834bb2",
+    "web/web前端/BoardEditor.js": "01ffd590600ef132c96be69546b2063deedba9fc01da10b2572e271103c93815",
+    "wechat/minigame/src/topology/BoardEditor.js": "8f97280230d02378f9bae5fcde7885d3c62ed8c83821b8a63bdd966304f7bdcf",
+    "web/web前端/TopologyGameEngine.js": "6666c6d3b3bd0385c4054d7e9b61b44a5c5a412d11a19be86d861bb7820f3958",
+    "wechat/minigame/src/topology/TopologyGameEngine.js": "785a8fe5f0c0a67933b9930ea1a2d58d3a0b87c8a400136a01d8f74c9b10b7b6",
+    "web/web前端/TopologyStartingPoints.js": "db4b9754ce8324cf8c3a29b042400ad6e4e09dc372cdb1f5354b525e18368dc1",
+    "wechat/minigame/src/topology/TopologyStartingPoints.js": "f84cbaee66b21727edb9192566cd251acf18c01a2434a2cc6cd15526bbf1b2e3",
+    "web/web前端/RandomSurfaceBoard.js": "758844769b844513b7946a9037988db2b8b9fda65d7530e6f2c2a249039c9d24",
+    "wechat/minigame/src/topology/RandomSurfaceBoard.js": "3c2f0733fa6e6651d18e5ea76877c9a6cccf65740e9cb25e62bd8a1d0328a12c"
+  },
+  "sourceStable": true,
+  "tests": [
+    {
+      "command": "node web/web前端/tests/verify-topology-seam-continuation-v4.mjs",
+      "exitCode": 0,
+      "elapsedMs": 681,
+      "output": "{\"status\":\"PASS\",\"rows\":[{\"preset\":\"cylinder\",\"pairs\":190,\"poles\":0},{\"preset\":\"torus\",\"pairs\":120,\"poles\":0},{\"preset\":\"mobius\",\"pairs\":190,\"poles\":0},{\"preset\":\"klein-bottle\",\"pairs\":120,\"poles\":0},{\"preset\":\"sphere\",\"pairs\":15,\"poles\":4},{\"preset\":\"tetrahedron\",\"pairs\":15,\"poles\":4},{\"preset\":\"cone\",\"pairs\":36,\"poles\":1},{\"preset\":\"double-torus\",\"pairs\":153,\"poles\":10},{\"preset\":\"double-sphere\",\"pairs\":435,\"poles\":4}],\"coverage\":[\"boundary and seam-corner symmetry\",\"two-node distinct routes\",\"v3 compatibility\",\"v4 state round-trip\",\"new-match-only migration\"]}",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-move-reasons-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 520,
+      "output": "PASS topology move details use actual placement checks, agree with legal moves, and preserve state",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-move-atomicity-feedback.mjs",
+      "exitCode": 0,
+      "elapsedMs": 677,
+      "output": "{\"status\":\"PASS_TOPOLOGY_MOVE_ATOMICITY\",\"cases\":12,\"rows\":[{\"preset\":\"sphere\",\"stage\":\"_addNode\",\"rollback\":true,\"retry\":true},{\"preset\":\"sphere\",\"stage\":\"_updateTerritories\",\"rollback\":true,\"retry\":true},{\"preset\":\"sphere\",\"stage\":\"getSnapshot\",\"rollback\":true,\"retry\":true},{\"preset\":\"torus\",\"stage\":\"_addNode\",\"rollback\":true,\"retry\":true},{\"preset\":\"torus\",\"stage\":\"_updateTerritories\",\"rollback\":true,\"retry\":true},{\"preset\":\"torus\",\"stage\":\"getSnapshot\",\"rollback\":true,\"retry\":true},{\"preset\":\"klein-bottle\",\"stage\":\"_addNode\",\"rollback\":true,\"retry\":true},{\"preset\":\"klein-bottle\",\"stage\":\"_updateTerritories\",\"rollback\":true,\"retry\":true},{\"preset\":\"klein-bottle\",\"stage\":\"getSnapshot\",\"rollback\":true,\"retry\":true},{\"preset\":\"cylinder\",\"stage\":\"_addNode\",\"rollback\":true,\"retry\":true},{\"preset\":\"cylinder\",\"stage\":\"_updateTerritories\",\"rollback\":true,\"retry\":true},{\"preset\":\"cylinder\",\"stage\":\"getSnapshot\",\"rollback\":true,\"retry\":true}]}",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-territory-breakdown-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 355,
+      "output": "PASS cached territory breakdown sums to official weighted area, excludes enemy components, and deduplicates atlas copies",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-random-surface-version-compat-v4.mjs",
+      "exitCode": 0,
+      "elapsedMs": 410,
+      "output": "PASS all nine generator-v4 categories preserve frozen seeds and upgrade only at a fresh match",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-new-match-version.mjs",
+      "exitCode": 0,
+      "elapsedMs": 1015,
+      "output": "PASS: v1/v2 old state and replay stay intact; explicit fresh match upgrades rules and preserves geometry and roots",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-app-persistence-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 3138,
+      "output": "{\"status\":\"PASS\",\"coverage\":[\"persisted topology local session automatically restores through direct full-state restore\",\"startPlayer, board hash, canonical state, history, action IDs and local undo controls round-trip\",\"starting tutorial from a live topology game preserves the same state\",\"tampered direct restore keeps the tutorial board and raw save without legacy fallback\",\"saved topology draft preference reloads as a pending custom board\",\"5-point torus restores settings, exact board, two actions and players; old or inconsistent metadata cannot rebuild it\"],\"scope\":\"Node/mock-Vue integration only; it does not replace browser Canvas, real localStorage, or two-client WebSocket acceptance.\"}",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-persistence-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 374,
+      "output": "{\"status\":\"PASS\",\"coverage\":[\"complete topology state save and isolated restore\",\"tampered import preserves active match\",\"forged logical paths must reproduce compiled rays\",\"separate topology local-session storage\",\"canonical vertex action replay and terminal verification\"]}",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-state-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 144,
+      "output": "{\"status\":\"PASS\",\"format\":\"lifeline-topology-state\",\"coverage\":[\"full canonical state round-trip\",\"multiple same-endpoint path IDs\",\"board hash and definition tamper rejection\",\"state limits and no silent schema repair\",\"caller input immutability\"]}",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-round3-poles.mjs",
+      "exitCode": 0,
+      "elapsedMs": 3576,
+      "output": "round3 poles and paths: PASS (5-15 sizes, links, boundaries, all pole exits, no turn through pole, seam-coincident geometry, v1/v2 crossing, cut and restoration)",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-round3-opening.mjs",
+      "exitCode": 0,
+      "elapsedMs": 686,
+      "output": "PASS isolated topology opening admission, atomic rejection, bilingual feedback, playable 5/2 and 9/4, exact custom roots",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-rule-parity-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 778,
+      "output": "{\"status\":\"PASS\",\"planarMoves\":16,\"planarAttacks\":6,\"coverage\":[\"planar legacy parity including a cut and crawl\",\"blocking and straight complete paths\",\"three-node exception requires a real enemy cut\",\"disconnected cleanup\",\"surface start protection and atlas copies\"]}",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-round4-paths.mjs",
+      "exitCode": 0,
+      "elapsedMs": 483,
+      "output": "PASS: seam alias dedup, distinct cylinder routes, pre-fix state restore, tetrahedron/sphere paired edge projections",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-round4-territory.mjs",
+      "exitCode": 0,
+      "elapsedMs": 1026,
+      "output": "PASS: clipped notch and hole, actual sphere/tetrahedron actions, face witnesses, winding, and 2D/3D ownership",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-round3-territory.mjs",
+      "exitCode": 0,
+      "elapsedMs": 878,
+      "output": "PASS: open contours, missing face, seam locality, line, enemy and unchanged scores",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-board-topology-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 200,
+      "output": "{\"status\":\"PASS\",\"coverage\":[\"concave no-jump topology\",\"nonadjacent seam and reversed endpoint map\",\"inverse plus face-side direction transports\",\"parallel same/reversed seam exits enter target face interiors\",\"cylinder/mobius/torus/klein invariants\",\"non-manifold edge rejection\",\"disconnected butterfly vertex-link classification\"]}",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-algebra.mjs",
+      "exitCode": 0,
+      "elapsedMs": 708,
+      "output": "PASS: F2 chain condition, absolute/relative homology, surface classification, nonseparating cycles and parallel edges.",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-controller-render-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 1631,
+      "output": "{\"status\":\"PASS\",\"coverage\":[\"legacy triangle layout remains coordinate-based\",\"concave topology bypasses legacy layout\",\"canonical topology hit and off-board rejection\",\"controller retains canonical vertex IDs\",\"CSS-scaled canvas pointer retains canonical topology IDs\",\"Mobius seam path is chart-segmented without a long chord\"]}\nPASS double-torus chart switching, canonical hits, visible paths and immutable state\nPASS double-sphere chart switching and canonical hits; legacy sphere unchanged",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-topology-online-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 170,
+      "output": "{\"status\":\"PASS\",\"contract\":\"board-topology-online-v1\",\"coverage\":[\"topology capability negotiation on create join and settings updates\",\"legacy coordinate moves remain stable\",\"topology vertexId and boardHash moves are explicit\",\"missing capability definition hash protocol and replay-action mismatches fail closed\",\"invalid snapshots cannot replace the active controller board\"]}",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-random-board-v2.mjs",
+      "exitCode": 0,
+      "elapsedMs": 221,
+      "output": "random board: PASS (v4 default, explicit v1/v2/v3, determinism and compiler metadata)",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-player-feedback-replay-fixtures.mjs",
+      "exitCode": 0,
+      "output": "PASS three importable synthetic replays preserve v3/v4 path counts and the 61-point territory decomposition",
+      "stderr": ""
+    }
+  ],
+  "native": {
+    "command": "node --test wechat/minigame/tests/topology-seam-v4.test.mjs wechat/minigame/tests/topology-runtime.test.mjs wechat/minigame/tests/topology-native-utf8.test.mjs wechat/minigame/tests/topology-round5-adapter.test.mjs wechat/minigame/tests/topology-game-controls-1103.test.mjs",
+    "exitCode": 0,
+    "tests": 15,
+    "pass": 15,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "scope": "Node native topology runtime, worker adapter, and controls; WeChat host and device acceptance recorded separately"
+  },
+  "replayFixtures": [
+    {
+      "file": "working/docs/verification/player-feedback-20261112/fixtures/F03-cylinder-corner-simple-rays-v3.json",
+      "bytes": 5144,
+      "sha256": "ac49001d6dd9ae6660e66629bbdc38c5358cd3243ed29ec2945d6b1de0686681",
+      "synthetic": true
+    },
+    {
+      "file": "working/docs/verification/player-feedback-20261112/fixtures/F03-cylinder-corner-simple-rays-v4.json",
+      "bytes": 5144,
+      "sha256": "2d2fcb6f85a94b46c9e195651f462f67b7c5e88f80648953b9b8cbe3fe5a8e79",
+      "synthetic": true
+    },
+    {
+      "file": "working/docs/verification/player-feedback-20261112/fixtures/F06-torus-territory-61-v4.json",
+      "bytes": 13993,
+      "sha256": "48c937e527260cace81a99aff3b1728951cea7e17108f24b3115eda1a3e05955",
+      "synthetic": true
+    }
+  ],
+  "finalSourceBinding": {
+    "recordedAt": "2026-11-13T08:21:38.941709+00:00",
+    "sourceManifest": "working/docs/verification/player-feedback-20261112/source-manifest-final.json",
+    "sourceManifestSha256": "e428ab8c31bfdec4c174834c9f2ec4adc32297698426fee64c22dd9eda24cbcc",
+    "nativeBuildManifest": "working/docs/verification/player-feedback-20261112/mini-build-final.json",
+    "nativeBuildManifestSha256": "4c95c6601e1ba2e227fa1ed2f24506c5f18ac2d2ad01459e68919f3fbf698dff",
+    "sourceHashes": {
+      "web/web前端/BoardPaths.js": "17f04dcdd5198145ec0a6a3a4b45c9377739fecddcd3caa3257c2db30b08d5ff",
+      "wechat/minigame/src/topology/BoardPaths.js": "0cae7803ab56e345ee7a50cf2aed7331d870aaa105d93b885c153bd993fdb17d",
+      "web/web前端/BoardDefinition.js": "1657bbb2f564ab860a8a61f123474afd45619000705d21d480e740c6a40925b6",
+      "wechat/minigame/src/topology/BoardDefinition.js": "13073e1b528896fb55b84f86504eae28dc7fb0b4c2eeb3fe5bfef3df14dbb4b4",
+      "web/web前端/BoardPresets.js": "f42acb88a35027d353910e93d9a464c264892f2f1e64f822c5d5188054f18374",
+      "wechat/minigame/src/topology/BoardPresets.js": "46e478f87e7cf10717d61e0f91fdafc6a7afb029455e154ef65feaeeaa834bb2",
+      "web/web前端/BoardEditor.js": "01ffd590600ef132c96be69546b2063deedba9fc01da10b2572e271103c93815",
+      "wechat/minigame/src/topology/BoardEditor.js": "8f97280230d02378f9bae5fcde7885d3c62ed8c83821b8a63bdd966304f7bdcf",
+      "web/web前端/TopologyGameEngine.js": "6666c6d3b3bd0385c4054d7e9b61b44a5c5a412d11a19be86d861bb7820f3958",
+      "wechat/minigame/src/topology/TopologyGameEngine.js": "785a8fe5f0c0a67933b9930ea1a2d58d3a0b87c8a400136a01d8f74c9b10b7b6",
+      "web/web前端/TopologyStartingPoints.js": "db4b9754ce8324cf8c3a29b042400ad6e4e09dc372cdb1f5354b525e18368dc1",
+      "wechat/minigame/src/topology/TopologyStartingPoints.js": "f84cbaee66b21727edb9192566cd251acf18c01a2434a2cc6cd15526bbf1b2e3",
+      "web/web前端/RandomSurfaceBoard.js": "758844769b844513b7946a9037988db2b8b9fda65d7530e6f2c2a249039c9d24",
+      "wechat/minigame/src/topology/RandomSurfaceBoard.js": "3c2f0733fa6e6651d18e5ea76877c9a6cccf65740e9cb25e62bd8a1d0328a12c"
+    },
+    "sourceStable": true,
+    "sourceStableScope": "Consecutive read-only hashes agree. Covered files match the frozen final manifest; supplemental unchanged tracked inputs match the original independent review.",
+    "sourceManifestMatchedPaths": [
+      "web/web前端/BoardPaths.js",
+      "wechat/minigame/src/topology/BoardPaths.js",
+      "web/web前端/BoardDefinition.js",
+      "wechat/minigame/src/topology/BoardDefinition.js",
+      "web/web前端/BoardPresets.js",
+      "wechat/minigame/src/topology/BoardPresets.js",
+      "web/web前端/BoardEditor.js",
+      "wechat/minigame/src/topology/BoardEditor.js",
+      "web/web前端/TopologyGameEngine.js",
+      "wechat/minigame/src/topology/TopologyGameEngine.js",
+      "web/web前端/TopologyStartingPoints.js",
+      "wechat/minigame/src/topology/TopologyStartingPoints.js",
+      "web/web前端/RandomSurfaceBoard.js",
+      "wechat/minigame/src/topology/RandomSurfaceBoard.js"
+    ],
+    "supplementalUnchangedTrackedPaths": [],
+    "changedSinceOriginalReview": [],
+    "historicalMeasurementsPreserved": true,
+    "finalIntegratedTestReceipt": "working/docs/verification/player-feedback-20261112/integration-final.json",
+    "finalIntegratedTestsOwner": "root"
+  }
+}

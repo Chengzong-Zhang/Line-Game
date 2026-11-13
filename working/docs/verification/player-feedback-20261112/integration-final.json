@@ -1,0 +1,238 @@
+{
+  "capturedAtUtc": "2026-11-13T09:05:02.423712+00:00",
+  "status": "PASS_SCOPED_LOCAL_INTEGRATION",
+  "branch": "codex/player-feedback-20261112",
+  "baseRef": "ba666b1b",
+  "codeCommit": "6210b009297388dbb1506b75dfd72f75d05e33c5",
+  "scope": "Player feedback local source, Web/native logic, build and browser acceptance. Original player incidents and device acceptance have the explicit limits below.",
+  "sourceIntegrity": {
+    "frozenFilesMatched": 85,
+    "supplementalTestFilesMatched": 9,
+    "totalTaskSourceTestConfigFiles": 94,
+    "miniBuildInputsMatched": 210,
+    "miniRuntimeOutputsMatched": 33,
+    "nativeCompatibilityOverridesVerified": 27,
+    "mismatches": [],
+    "method": "Actual file bytes checked with hashlib.sha256 after final testing. Existing Git line-ending normalization of seven test/tool files is recorded in the supplemental manifest."
+  },
+  "web": {
+    "status": "PASS",
+    "functionalScripts": 107,
+    "startupProbePassed": 1,
+    "excludedDirectEntries": 4,
+    "remainingFunctionalFailures": [],
+    "receipt": "web-final-validation.json",
+    "commandPattern": "node --unhandled-rejections=strict web/web前端/tests/<script>.mjs",
+    "invocationDetails": "Per-script exact commands, required Vue environment, all first attempts and serial follow-ups are recorded in the receipt."
+  },
+  "native": {
+    "status": "PASS",
+    "files": 118,
+    "tests": 747,
+    "passed": 747,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "command": "node --test --test-concurrency=2 --test-timeout=180000 tests/*.test.mjs",
+    "cwd": "wechat/minigame",
+    "receipt": "native-final-validation.json",
+    "initialFailureDisposition": "Two additive-metadata test assertions and one missing existing local model asset were resolved. Initial/scoped/final runs and untouched frozen fixtures are retained."
+  },
+  "backend": {
+    "passed": 48,
+    "receipt": "backend-verification.json",
+    "scope": "local in-memory ConnectionManager and scripted /ws endpoint, temporary file configuration and task-scoped DB environment",
+    "sourceBinding": "Backend product source stayed unchanged. Four new tests read the frozen v3/v4 synthetic replay definitions."
+  },
+  "browser": {
+    "status": "PASS_SCOPED_BROWSER_ACCEPTANCE",
+    "receipt": "browser-final.json",
+    "origin": "http://127.0.0.1:18962/",
+    "actualViewport": "1280x720",
+    "finalTab": "F06 final position with visible boundary and score equation"
+  },
+  "miniBuild": {
+    "status": "BUILT_NOT_WECHAT_VERIFIED",
+    "version": "0.14.4",
+    "sourceInputs": 210,
+    "runtimeOutputs": 33,
+    "mainPackageBytes": 2425918,
+    "totalBytes": 20579734,
+    "onlineEnabled": false,
+    "apiBase": "",
+    "receipt": "mini-build-final.json"
+  },
+  "performanceBinding": {
+    "receiptFiles": [
+      "replay-performance-final.json",
+      "native-replay-performance-final.json",
+      "startup-node-final.json",
+      "startup-browser-final.json"
+    ],
+    "sourceManifest": "source-manifest-final.json",
+    "bindingTiming": "Post-run final integration binding. Replay receipts captured their module hashes. Startup receipts did not capture contemporaneous source hashes, and this receipt binds their preserved output bytes to the subsequently frozen candidate without claiming an automatic measurement-time hash capture.",
+    "commands": [
+      "node web/web前端/tests/measure-player-feedback-startup-20261112.mjs --budget-ms=3000",
+      "node web/web前端/tests/measure-replay-feedback-20261112.mjs \"C:/Users/zcz/Downloads/lifeline-topology-replay (1).json\" working/docs/verification/player-feedback-20261112/replay-performance-final.json",
+      "node wechat/minigame/tests/measure-replay-checkpoints-feedback.mjs working/docs/verification/player-feedback-20261112/native-replay-performance-final.json"
+    ],
+    "browserProbeUrl": "http://127.0.0.1:18962/tests/measure-player-feedback-startup-20261112.html",
+    "inputAvailability": "The private historical 11-step replay remains local. Its content hash is in the replay receipt. Synthetic regression fixtures are versioned."
+  },
+  "localPreview": {
+    "url": "http://127.0.0.1:18962/",
+    "healthUrl": "http://127.0.0.1:18962/api/health",
+    "healthStatus": "ok",
+    "taskOwnedPid": 53364,
+    "previousTaskPreview18961Stopped": true,
+    "databaseScope": "Task-scoped ignored database"
+  },
+  "productDecision": "Keep current territory scoring and add actual boundary/component explanations, as selected by the user.",
+  "limitations": [
+    "Original player stuck-move, seam-point, final-move and AI-defeat records are not correlated with the available anonymous history.",
+    "Original Edge failure, real phone/WeChat runtime, effective mobile viewport and two-client network play remain unverified.",
+    "Historical actor-only ordinary replays are Web read-only. AI analysis is unavailable, and native import provides explicit Web guidance.",
+    "No new search policy or model strength improvement has been established in this task. Fixed tactics and five synthetic completed games cover their stated scope.",
+    "The local Mini package uses onlineEnabled=false and an empty apiBase.",
+    "Four directly invoked support/input-driven entries were excluded from the Web no-argument matrix. Their identities and reasons are in web-final-validation.json.",
+    "Startup observations use one first/warm Worker sample per board. Large-board completed depth was 1 within the 3000ms budget."
+  ],
+  "externalExecution": {
+    "gitPush": false,
+    "serverDeploymentOrRestart": false,
+    "wechatUploadOrPublication": false,
+    "longTraining": false
+  },
+  "commits": [
+    {
+      "commit": "b32091b5",
+      "subject": "fix(topology): version reciprocal seam paths and preserve rule transactions"
+    },
+    {
+      "commit": "1d5ee1b7",
+      "subject": "fix(web): recover bootstrap when runtime downloads stall"
+    },
+    {
+      "commit": "1fac8ace",
+      "subject": "fix(workers): recover silent jobs and reject stale watchdog callbacks"
+    },
+    {
+      "commit": "b06f5273",
+      "subject": "fix(web): preserve match state and accelerate verified replay"
+    },
+    {
+      "commit": "435ca684",
+      "subject": "fix(wechat): integrate checkpoint recovery and bounded replay navigation"
+    },
+    {
+      "commit": "7c4127c0",
+      "subject": "test(feedback): add startup replay and complete-game verification tools"
+    },
+    {
+      "commit": "6210b009",
+      "subject": "test(web): align integration probes with current runtime contracts"
+    }
+  ],
+  "receiptBindings": [
+    {
+      "path": "source-manifest-final.json",
+      "sha256": "e428ab8c31bfdec4c174834c9f2ec4adc32297698426fee64c22dd9eda24cbcc",
+      "bytes": 16049
+    },
+    {
+      "path": "source-manifest-supplemental-final.json",
+      "sha256": "3c2d7f9be85f9a6465a48fb336eb929f308272ac4bbb0c6f7c1d43d3d7200d51",
+      "bytes": 6458
+    },
+    {
+      "path": "web-final-validation.json",
+      "sha256": "ee679a5c241cbcb073d387027689b05deeba0aef71bd8ad7705f6387ccc2cdd8",
+      "bytes": 59234
+    },
+    {
+      "path": "web-supplemental-test-hashes.json",
+      "sha256": "d39defb6c5ae17870b807ad8d0181c9d3e1193c1ad42dd60463bbc957b1cd131",
+      "bytes": 4821
+    },
+    {
+      "path": "native-final-validation.json",
+      "sha256": "3c9c2e07674153e4e94c3004e1a9e97cfbc021dbda46db81f33504db1feeae0a",
+      "bytes": 3404
+    },
+    {
+      "path": "native-supplemental-test-hashes.json",
+      "sha256": "0cae099614aca97b27097443869a7c7536b2ffb48194017d7bb24a53f6d0a772",
+      "bytes": 2706
+    },
+    {
+      "path": "backend-verification.json",
+      "sha256": "f046e4e9e7a646737f53131764fcb9d4c8f0b32bf68ed008632492aef6725026",
+      "bytes": 3511
+    },
+    {
+      "path": "browser-final.json",
+      "sha256": "4f811ccc5bb51dd8a7cd9a08c2b6f572e3302afa702e8c54f7c2fec04bf8a6b6",
+      "bytes": 2891
+    },
+    {
+      "path": "mini-build-final.json",
+      "sha256": "4c95c6601e1ba2e227fa1ed2f24506c5f18ac2d2ad01459e68919f3fbf698dff",
+      "bytes": 39447
+    },
+    {
+      "path": "replay-performance-final.json",
+      "sha256": "cdb7ce685c87765af060511a2d9d0d9b011a2d80fcbb47758dd503a70798a2d8",
+      "bytes": 3664
+    },
+    {
+      "path": "native-replay-performance-final.json",
+      "sha256": "400165df73f0971e3557ed5eb1b1613a5bf8685d1560dce60c8e1fd82a7d2fcd",
+      "bytes": 2238
+    },
+    {
+      "path": "startup-node-final.json",
+      "sha256": "d1a75411f46d497dee553768ba9804e0f49fe73ea2f47c5504e2b0be3ef926d0",
+      "bytes": 3692
+    },
+    {
+      "path": "startup-browser-final.json",
+      "sha256": "3dd31ad0bd9a7f5ae282286d6acbcee6330ece47caf2e242a71e4f073faee5cf",
+      "bytes": 3767
+    },
+    {
+      "path": "local-model-assets.json",
+      "sha256": "36ed97f67c2fde558e9f08e205640c78733533d616506bb934c3dc45783e4da9",
+      "bytes": 4591
+    },
+    {
+      "path": "local-service-model-asset.json",
+      "sha256": "b302f5bb0d5bf61bd63b1d5a812346885d3c32c817d53ba231bf54b53a2aca21",
+      "bytes": 396
+    },
+    {
+      "path": "final-test-review.json",
+      "sha256": "82d00d6f133d4c210cad93bf1b73dca5d30cdf59bbe46347ce55ad2c556d8e74",
+      "bytes": 2597
+    },
+    {
+      "path": "worker-terminal-test-update.json",
+      "sha256": "67b84d771453b13e4cde12d84e045465c6ab9d1639ab019b0000cb6af0254d6b",
+      "bytes": 2077
+    },
+    {
+      "path": "vue-test-dependency.json",
+      "sha256": "716315cfd67afaa6d6c10c8ac7edb5093b45a811d267824620eb4c1d04fd3863",
+      "bytes": 1155
+    },
+    {
+      "path": "web-followup-topology-online.json",
+      "sha256": "020c059027f65258ffeeaa125d3a8d8bac2befb0821a9204a06c28d7143319b1",
+      "bytes": 6427
+    },
+    {
+      "path": "mini-backend-api.json",
+      "sha256": "c85a9d20bfd70248ed319c5604316ad0d65bd0b8d1f61a3b8e68eb5ef73eac0c",
+      "bytes": 2121
+    }
+  ]
+}
