@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
+import { installReplayValidationWorkerForTests } from './fixtures/replay-validation-node-worker.mjs';
 import '../TopologyGameEngine.js?v=20261029-unified-r1';
 import GameEngine from '../GameEngine.js?v=20261029-unified-r1';
 import { createSurfacePreset } from '../BoardPresets.js';
 import { createReplayDocument, createTopologyReplayDocument } from '../ReplayCodec.js';
 const noop = () => {};
+installReplayValidationWorkerForTests();
 globalThis.localStorage = { getItem: () => null, setItem: noop, removeItem: noop };
 globalThis.location = new URL('http://localhost/');
 globalThis.document = { body: { classList: { add: noop, remove: noop, toggle: noop } } };

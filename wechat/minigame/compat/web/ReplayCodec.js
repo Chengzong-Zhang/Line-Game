@@ -1,3 +1,4 @@
+import { checksum as nativeReplayChecksum } from "../../wechat/minigame/src/integrity.js";
 import GameEngine from "./GameEngine.js";
 import { Player, PLAYER_ORDER, StartProtectionRule, resolveBoardShape } from "./GameEngine.js";
 import { startingPointSettings } from "./StartingPoints.js";
@@ -53,18 +54,14 @@ export function canonicalize(value) {
 }
 
 async function sha256(value) {
-  const bytes = new TextEncoder().encode(canonicalize(value));
-  if (!globalThis.crypto?.subtle) {
-    throw new Error("SHA-256 is unavailable in this browser.");
-  }
-  const digest = await globalThis.crypto.subtle.digest("SHA-256", bytes);
-  return `sha256:${Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("")}`;
+  return nativeReplayChecksum(value);
 }
 
-async function reportReplayProgress(options, completed, total) {
+async function reportReplayProgress(options, completed, total, yieldEvery = 8) {
   options.onProgress?.({ completed, total });
-  if ((options.onProgress || options.signal) && completed % 8 === 0) {
-    await new Promise(resolve => globalThis.setTimeout(resolve, 0));
+  if ((options.onProgress || options.signal) && completed % yieldEvery === 0) {
+    if (typeof globalThis.setTimeout === "function") await new Promise(resolve => globalThis.setTimeout(resolve, 0));
+    else await Promise.resolve();
   }
   if (options.signal?.aborted) {
     const error = new Error("Replay processing was cancelled.");
@@ -532,20 +529,28 @@ function normalizeTopologyAction(action, sampleIds) {
 }
 
 function applyTopologyAction(engine, action) {
-  if (action.type === "move") return engine.playMove(action.vertexId);
-  if (action.type === "skip") return engine.skipTurn();
-  return engine.resignPlayer(action.player ?? engine.currentPlayer);
+  // These isolated rule replays verify encoded state rather than UI snapshots.
+  // Reuse the batch contract so each action avoids a second full legal scan.
+  const previousBatch = engine._isReplayingBatch;
+  engine._isReplayingBatch = true;
+  try {
+    if (action.type === "move") return engine.playMove(action.vertexId);
+    if (action.type === "skip") return engine.skipTurn();
+    return engine.resignPlayer(action.player ?? engine.currentPlayer);
+  } finally {
+    engine._isReplayingBatch = previousBatch;
+  }
 }
 
 function topologyTerminal(engine, finalStateHash, eventCount) {
-  const snapshot = engine.getSnapshot();
-  if (!snapshot.gameOver) return null;
+  if (!engine.gameOver) return null;
+  const winner = engine.getWinner();
   return {
     status: "completed",
-    reason: snapshot.resignedPlayers?.length ? "resignation" : "all_remaining_players_skipped",
+    reason: engine.resignedPlayers.size ? "resignation" : "all_remaining_players_skipped",
     lastEventSeq: eventCount,
-    winner: snapshot.winner ?? null,
-    scores: Object.fromEntries(Object.entries(snapshot.territories ?? {}).map(([player, territory]) => [
+    winner: winner ?? null,
+    scores: Object.fromEntries(Object.entries(engine.getScoreboard()).map(([player, territory]) => [
       player,
       { area: territory.area },
     ])),
@@ -569,7 +574,7 @@ export async function createTopologyReplayDocument(options = {}, actions = []) {
   if (!isPlainObject(options) || (!options.boardDefinition && !options.compiledBoard)) {
     throw new Error("Topology replay requires a boardDefinition or compiledBoard.");
   }
-  await reportReplayProgress(options, 0, actions.length);
+  await reportReplayProgress(options, 0, actions.length, 1);
   await ensureTopologyGameEngineRuntime();
   const engine = new GameEngine({
     boardDefinition: options.boardDefinition,
@@ -585,12 +590,13 @@ export async function createTopologyReplayDocument(options = {}, actions = []) {
   const sampleIds = new Set(engine.getValidPositions());
   const initialState = engine.encodeTopologyState();
   const initialStateHash = await sha256(initialState);
+  options.onValidatedState?.(engine, 0, null);
   const events = [];
   let previousEventHash = GENESIS_EVENT_HASH;
   let currentStateHash = initialStateHash;
 
   for (let index = 0; index < actions.length; index += 1) {
-    if (index) await reportReplayProgress(options, index, actions.length);
+    if (index) await reportReplayProgress(options, index, actions.length, 1);
     const action = normalizeTopologyAction(actions[index], sampleIds);
     if (!action) throw new Error("Invalid topology action at " + (index + 1) + ".");
     const actor = action.player ?? engine.currentPlayer;
@@ -616,9 +622,10 @@ export async function createTopologyReplayDocument(options = {}, actions = []) {
     events.push({ ...event, eventHash });
     previousEventHash = eventHash;
     currentStateHash = event.postStateHash;
+    options.onValidatedState?.(engine, events.length, events[events.length - 1]);
   }
 
-  await reportReplayProgress(options, actions.length, actions.length);
+  await reportReplayProgress(options, actions.length, actions.length, 1);
   const finalStateHash = currentStateHash;
   const document = {
     format: TOPOLOGY_REPLAY_FORMAT,
@@ -722,6 +729,7 @@ async function validateMinigameTopologyReplayDocument(document, options) {
       rulesVersion: config.rulesVersion,
       signal: options.signal,
       onProgress: options.onProgress,
+      onValidatedState: options.onValidatedState,
     }, actions);
     if (navigationDocument.boardHash !== decoded.boardHash
       || navigationDocument.integrity.finalStateHash !== sourceStateHash) {
@@ -760,7 +768,7 @@ export async function validateTopologyReplayDocument(document, options = {}) {
     || !Array.isArray(document.actions)) {
     return fail("Topology replay format or version is unsupported.");
   }
-  await reportReplayProgress(options, 0, document.actions.length);
+  await reportReplayProgress(options, 0, document.actions.length, 1);
   try {
     await ensureTopologyGameEngineRuntime();
   } catch (error) {
@@ -790,11 +798,12 @@ export async function validateTopologyReplayDocument(document, options = {}) {
   if (document.initialState.stateHash !== currentStateHash) {
     return fail("Topology initial-state commitment mismatch.");
   }
+  options.onValidatedState?.(engine, 0, null);
   const sampleIds = new Set(engine.getValidPositions());
   let previousEventHash = GENESIS_EVENT_HASH;
   const actions = [];
   for (const event of document.actions) {
-    if (actions.length) await reportReplayProgress(options, actions.length, document.actions.length);
+    if (actions.length) await reportReplayProgress(options, actions.length, document.actions.length, 1);
     const seq = event?.seq;
     if (!isPlainObject(event) || seq !== actions.length + 1 || event.prevEventHash !== previousEventHash) {
       return fail("Topology event sequence or chain hash mismatch.", seq ?? null);
@@ -820,8 +829,9 @@ export async function validateTopologyReplayDocument(document, options = {}) {
     previousEventHash = event.eventHash;
     currentStateHash = postStateHash;
     actions.push(action);
+    options.onValidatedState?.(engine, actions.length, event);
   }
-  await reportReplayProgress(options, actions.length, document.actions.length);
+  await reportReplayProgress(options, actions.length, document.actions.length, 1);
   const finalStateHash = currentStateHash;
   if (document.integrity?.eventCount !== actions.length
     || document.integrity?.finalEventHash !== (actions.length ? previousEventHash : null)

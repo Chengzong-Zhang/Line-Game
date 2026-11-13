@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { installReplayValidationWorkerForTests } from './fixtures/replay-validation-node-worker.mjs';
 import { createHash } from 'node:crypto';
 import '../TopologyGameEngine.js?v=20261029-unified-r1';
 import GameEngine from '../GameEngine.js?v=20261029-unified-r1';
@@ -64,6 +65,7 @@ console.log('PASS native topology board/checksum/history/path/actor commitments,
 // Exercise the production Web import/review/seek/exit handlers with the Mini
 // envelope. Lifecycle and drawing are stubbed, while controller/rules stay real.
 const noop = () => {};
+installReplayValidationWorkerForTests();
 globalThis.localStorage = { getItem: () => null, setItem: noop, removeItem: noop };
 globalThis.location = new URL('http://localhost/');
 globalThis.document = { body: { classList: { add: noop, remove: noop, toggle: noop } } };
@@ -96,10 +98,16 @@ export async function exerciseNativeReplayImport(document) {
   await app.handleStartReplay('imported');
   assert.equal(app.replayMode.value, true, app.replayError.value);
   const total = document.actions.length;
+  const verifiedDocument = app.replayDocument.value;
+  const cancelledSeek = app.handleSeekReplay(total);
+  app.handleCancelReplayOperation();
+  await cancelledSeek;
+  assert.equal(app.replayCursor.value, 0, 'cancelled navigation keeps the last installed position');
   for (const cursor of [total, 0, Math.min(1, total), Math.floor(total / 2), total]) {
-    app.handleSeekReplay(cursor);
+    await app.handleSeekReplay(cursor);
     assert.equal(app.replayCursor.value, cursor, app.replayError.value);
   }
+  assert.equal(app.replayDocument.value, verifiedDocument, 'navigation can restart its Worker for the same verified document');
   const actualFinal = hash(app.controller.value.engine.encodeTopologyState());
   assert.equal(actualFinal, document.finalState.stateHash);
   const effects = topologyReplayInspectionEffects(app.replayDocument.value, total);

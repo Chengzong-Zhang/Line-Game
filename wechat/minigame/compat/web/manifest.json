@@ -119,10 +119,10 @@
       "reason": "Native inference avoids browser URL at startup while keeping manifest loading lazy."
     },
     "web/web前端/ReplayCodec.js": {
-      "canonicalSha256": "c1100d926e7666a6e77f8faa56c5ee32156777af3984ab2ee13607cb2cea1fc6",
+      "canonicalSha256": "dbb711488830cfe5dff9f98a02b7b834bc9862d5a82c12e05e90817aa1921486",
       "override": "wechat/minigame/compat/web/ReplayCodec.js",
-      "overrideSha256": "8d5281359e3a2bf63e4e5c628458bfefd4817bf55c0391924f88b8fc5afc0e20",
-      "reason": "Shared strict replay validation, progress and versioned import compatibility with native cache-query adaptation."
+      "overrideSha256": "6b9bcc8e390d96df09f23aec9164bc154cacc48c4746d42553c7c7d4e84aa075",
+      "reason": "Strict shared replay commitments and validated-state progress callbacks, with native portable SHA-256 and cache-query adaptation."
     },
     "web/web前端/LocalAIModes.js": {
       "canonicalSha256": "ed858d1c0efa38dfba45a5302902adb25214f113434becc905c8fd2bd87af564",

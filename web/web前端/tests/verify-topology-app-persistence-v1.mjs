@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { installReplayValidationWorkerForTests } from "./fixtures/replay-validation-node-worker.mjs";
 
 // This exercises OnlineApp's actual tutorial-return orchestration.  The
 // controller and topology engine are real; Vue, Canvas and browser storage are
@@ -30,6 +31,7 @@ globalThis.Worker = class {
   postMessage() {}
   terminate() {}
 };
+installReplayValidationWorkerForTests();
 
 const [
   { default: App },
@@ -324,7 +326,7 @@ const liveLastAction = structuredClone(controller.lastAction);
 const liveLastMoves = structuredClone(controller.lastMoves);
 await app.handleStartReplay();
 assert.equal(app.replayMode.value, true);
-app.handleSeekReplay(0);
+await app.handleSeekReplay(0);
 assert.equal(app.replayCursor.value, 0);
 app.handleExitReplay();
 assert.equal(app.replayMode.value, false, "exit review restores the active topology match");
@@ -376,7 +378,7 @@ globalThis.location = new URL('http://localhost:8876/');
 // Render the actual topology replay event in both timeline and inspector.
 await app.handleStartReplay();
 assert.equal(app.replayMode.value, true);
-app.handleSeekReplay(1);
+await app.handleSeekReplay(1);
 const replayEvent = app.currentReplayEvent.value;
 assert.equal(replayEvent.type, "move");
 assert.equal(typeof replayEvent.vertexId, "string");
@@ -388,7 +390,7 @@ const inspector = App.components.ReplayInspectorPanel.setup({ language: "zh", ev
 assert.ok(inspector.eventSummary.value.includes(replayEvent.vertexId));
 const ordinary = App.components.ReplayControls.setup({ ...controlProps, event: { type: "move", actor: "BLACK", point: [2, 3] } });
 assert.ok(ordinary.summary.value.includes("(2, 3)"), "ordinary replay coordinates remain unchanged");
-app.handleSeekReplay(0);
+await app.handleSeekReplay(0);
 app.handleExitReplay();
 assert.equal(app.replayMode.value, false, "terminal topology game also exits review");
 assert.deepEqual(controller.engine.encodeTopologyState(), terminalState);
@@ -406,7 +408,7 @@ assert.equal(await oldApp.handleControllerReady(oldController),true);
 assert.deepEqual(oldController.engine.encodeTopologyState(),oldEncoded);
 await oldApp.handleStartReplay();
 assert.equal(oldApp.replayMode.value,true);
-oldApp.handleSeekReplay(0);
+await oldApp.handleSeekReplay(0);
 oldApp.handleExitReplay();
 assert.deepEqual(oldController.engine.encodeTopologyState(),oldEncoded);
 assert.deepEqual(oldController.engine.getTopologyRuleState().logicPaths.map(path=>path.pathId),oldPathIds);
@@ -414,11 +416,11 @@ const rootsBeforeNew = structuredClone(oldController.engine.initialRoots);
 oldApp.updateLocalPlayer({color:'BLACK',patch:{choice:'human'}});
 oldApp.updateLocalPlayer({color:'WHITE',patch:{choice:'human'}});
 assert.equal(await oldApp.startLocalMatch(),true);
-assert.equal(oldController.engine.boardDefinition.topology.movementStrategy,'simple-rays-v4');
+assert.equal(oldController.engine.boardDefinition.topology.movementStrategy,'simple-rays-v5');
 assert.notEqual(oldController.engine.boardHash,oldEncoded.boardHash);
 assert.deepEqual(oldController.engine.initialRoots,rootsBeforeNew);
 assert.equal(oldApp.selectedTopologyHash.value,oldController.engine.boardHash);
-assert.equal(oldApp.selectedTopologyDefinition.value.topology.movementStrategy,'simple-rays-v4');
+assert.equal(oldApp.selectedTopologyDefinition.value.topology.movementStrategy,'simple-rays-v5');
 assert.equal(loadTopologyLocalGameSession().boardHash,oldController.engine.boardHash);
 
 // Real app save/reload path: a 5-point torus retains its setup identity,

@@ -2296,6 +2296,54 @@ export class GameController {
     };
   }
 
+  captureLiveReplayState(snapshot) {
+    const saved = { engine: this.engine, options: this.options.engine, points: this._validGridPoints,
+      lastAction: this._cloneLastAction(), lastMoves: this._cloneLastMoves(),
+      actionIndex: this._lastServerActionIndex, snapshot };
+    return () => {
+      this._cancelTerritoryRefresh();
+      this.engine = saved.engine; this.options.engine = saved.options; this._validGridPoints = saved.points;
+      this._engineEpoch += 1;
+      this.lastAction = saved.lastAction; this.lastMoves = saved.lastMoves;
+      this._lastServerActionIndex = saved.actionIndex;
+      this.renderer.invalidate(); this._updateLargeBoardClass();
+      this._syncSnapshot(saved.snapshot, { forceRender: true, scheduleTerritory: false });
+      return { success: true, state: this._buildGameState(saved.snapshot) };
+    };
+  }
+
+  // Called only by ReplayValidationSession.install after its private WeakSet
+  // recognizes a response from the current, strictly validated Worker realm.
+  restoreVerifiedTopologyReplayState(state) {
+    if (!this.readOnlyMode || this.multiplayerEnabled || !state?.snapshot?.isTopologyBoard
+      || state.snapshot.boardHash !== state.settings?.boardHash
+      || state.snapshot.positionRevision !== state.ruleState?.positionRevision) {
+      return { success: false, reason: "REPLAY_WORKER_STATE_INVALID" };
+    }
+    const previous = { engine: this.engine, options: this.options.engine, points: this._validGridPoints,
+      epoch: this._engineEpoch, lastAction: this._cloneLastAction(), lastMoves: this._cloneLastMoves() };
+    try {
+      const options = { ...state.settings, deferTerritoryUpdates: false,
+        ...(this.engine.isTopologyBoard && this.engine.boardHash === state.settings.boardHash
+          ? { compiledBoard: this.engine.compiledBoard } : {}) };
+      const candidate = this._createEngine(options);
+      candidate._restoreTopologyState(state.ruleState);
+      if (candidate.boardHash !== state.snapshot.boardHash || candidate.currentPlayer !== state.snapshot.currentPlayer) {
+        throw new Error("REPLAY_WORKER_STATE_INVALID");
+      }
+      this._cancelTerritoryRefresh();
+      this.engine = candidate; this.options.engine = options; this._validGridPoints = candidate.getValidPositions();
+      this._engineEpoch += 1; this.lastAction = state.lastAction; this.lastMoves = { ...state.lastMoves };
+      this.renderer.invalidate(); this._updateLargeBoardClass();
+      this._syncSnapshot(state.snapshot, { forceRender: true, scheduleTerritory: false });
+      return { success: true, state: this._buildGameState(state.snapshot) };
+    } catch (error) {
+      this.engine = previous.engine; this.options.engine = previous.options; this._validGridPoints = previous.points;
+      this._engineEpoch = previous.epoch; this.lastAction = previous.lastAction; this.lastMoves = previous.lastMoves;
+      return { success: false, reason: error.message };
+    }
+  }
+
   /**
    * Restore a complete, isolated topology-state document.
    *
