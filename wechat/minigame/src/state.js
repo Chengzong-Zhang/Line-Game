@@ -3,6 +3,7 @@ import { GameEngine, PLAYER_ORDER, serializeRuleState, resolveBoardShape, resolv
   compileBoard, decodeTopologyState, BOARD_TOPOLOGY_CONTRACT_VERSION } from './core.js';
 import { checksum } from './integrity.js';
 import { normalizePlayOptions } from './play-options.js';
+import { trackTopologyLatestMoves, topologyLatestMoves } from './topology-latest-moves.js';
 
 export const RULES = 'territory-v3';
 export const LEGACY_PROTECTION_RULE = 'symmetric-v1';
@@ -255,6 +256,7 @@ export function restoreGame(settings, actions = [], options = {}) {
   const normalized = validateSettings(withoutInactiveProtectionRule(settings));
   if (!Array.isArray(actions) || actions.length > MAX_ACTIONS) throw new Error('INVALID_ACTIONS');
   const engine = new GameEngine({ ...normalized, deferTerritoryUpdates: false });
+  trackTopologyLatestMoves(engine);
   options.onValidatedState?.(engine, 0, null);
   options.onProgress?.({ completed: 0, total: actions.length });
   if (actions.length) {
@@ -276,6 +278,8 @@ export function ruleView(engine) {
   if (engine.isTopologyBoard) {
     const topologyState = engine.encodeTopologyState();
     const snapshot = engine.getSnapshot();
+    const latestMoves = topologyLatestMoves(engine);
+    if (latestMoves !== undefined) snapshot.latestMoves = latestMoves;
     return { snapshot, ruleState: topologyState, topologyState, boardHash: engine.boardHash,
       topologyProtocolVersion: TOPOLOGY_PROTOCOL_VERSION, stateHash: checksum(topologyState) };
   }

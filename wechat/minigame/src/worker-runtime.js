@@ -3,7 +3,7 @@ import { applyPassDiscipline } from '../../../web/web前端/AIPassDisciplineV4.j
 import { BudgetedMinimaxAI } from '../../../web/web前端/BudgetedMinimaxAI.js';
 import { multiplayerClock } from '../../../web/web前端/MultiplayerClock.js';
 import { searchTopologyMoves } from './topology/TopologySearchAI.js';
-import { GreedyAI, MinimaxAI, createReplayDocument, validateReplayDocument, buildEventEffects,
+import { GreedyAI, MinimaxAI, canonicalize, createReplayDocument, validateReplayDocument, buildEventEffects,
   decodeTopologyState,
   TOPOLOGY_AI_ROUTE, TOPOLOGY_AI_ADAPTER_VERSION, buildTopologyAIState,
   rankTopologyCandidates, validateTopologyAIRequest } from './core.js';
@@ -15,6 +15,8 @@ import { restoreGame, ruleView, applyAction, validateSettings, MAX_ACTIONS,
 import { validateTopologyReplayDocument as validateWebTopologyReplay } from '../../../web/web前端/ReplayCodec.js';
 import { validateTopologyMetadata } from './storage.js';
 import { checksum } from './integrity.js';
+import { trackTopologyLatestMoves, restoreTopologyLatestMoves, topologyLatestMoves } from './topology-latest-moves.js';
+import { buildTopologyTerritoryDisplay } from './topology/TerritoryDisplay.js';
 import { modelForProfile, multiplayerModelForProfile } from './model-catalog.js';
 import { checkedModelBytes } from './model-assets.js';
 import { createResearchModel, NeuralPUCTAI } from '../../../web/web前端/ResearchAI.js';
@@ -28,6 +30,13 @@ const TOPOLOGY_AI_PASS = 'PASS';
 const REPLAY_CHECKPOINT_INTERVAL = 16;
 const REPLAY_CHECKPOINT_LIMIT = 64;
 const REPLAY_CACHE_BUDGET_BYTES = 6 * 1024 * 1024;
+
+function computedRuleView(engine) {
+  const view = ruleView(engine);
+  if (engine.isTopologyBoard) view.snapshot.displayPolygons = view.snapshot.territoryPending
+    ? [] : buildTopologyTerritoryDisplay(view.snapshot);
+  return view;
+}
 
 function assertLiveTopologyContext(message, engine) {
   const context = message.context;
@@ -154,7 +163,7 @@ async function importTopologyReplay(text, document, hooks) {
     });
     ({ settings, actions } = checked);
   }
-  const view = ruleView(engine);
+  const view = computedRuleView(engine);
   const session = topologySessionFromComputedState(settings, actions, view);
   hooks.adopt(settings, actions, engine);
   hooks.rememberSource(text, session);
@@ -177,7 +186,7 @@ function runTask(message, restore = restoreGame, recordAction = () => {}, hooks 
       if (!result.success) throw new Error(result.reason);
       recordAction(action);
     }
-    const after = ruleView(engine);
+    const after = computedRuleView(engine);
     return { cursor, actor, action, stateHash: after.stateHash, snapshot: after.snapshot,
       ...(after.topologyState ? { topologyState: after.topologyState, boardHash: after.boardHash,
         topologyProtocolVersion: after.topologyProtocolVersion } : {}),
@@ -210,7 +219,7 @@ function runTask(message, restore = restoreGame, recordAction = () => {}, hooks 
       onProgress: hooks.progress,
     });
     validateTopologyMetadata(saved, session.settings);
-    const view = ruleView(engine);
+    const view = computedRuleView(engine);
     if (saved.session.stateHash !== undefined && saved.session.stateHash !== view.stateHash) {
       throw new Error('TOPOLOGY_STATE_MISMATCH');
     }
@@ -240,17 +249,17 @@ function runTask(message, restore = restoreGame, recordAction = () => {}, hooks 
       topologyProtocolVersion: session.topologyProtocolVersion, config: session.settings, actions: session.actions,
       finalState: { boardHash: session.boardHash, stateHash: session.stateHash, topologyState: session.topologyState } };
   }
-  if (kind === 'STATE') return ruleView(engine);
+  if (kind === 'STATE') return computedRuleView(engine);
   if (kind === 'TERRITORY') {
     if (engine.isTopologyBoard) assertLiveTopologyContext(message, engine);
-    return ruleView(engine);
+    return computedRuleView(engine);
   }
   if (kind === 'APPLY') {
     if (engine.isTopologyBoard) assertLiveTopologyContext(message, engine);
     const result = applyAction(engine, payload.action);
     if (!result.success) throw new Error(result.reason);
     recordAction(payload.action);
-    return ruleView(engine);
+    return computedRuleView(engine);
   }
   if (kind === 'AI' || kind === 'HINT' || kind === 'ANALYZE') {
     if (engine.gameOver) throw new Error('GAME_OVER');
@@ -343,7 +352,7 @@ function plainJsonKey(value) {
     if (Object.getOwnPropertySymbols(item).length) throw Error('UNCACHEABLE');
     seen.delete(item);
   };
-  try { check(value); return JSON.stringify(value); } catch (_) { return null; }
+  try { check(value); return canonicalize(value); } catch (_) { return null; }
 }
 
 export function createTaskRuntime(options = {}) {
@@ -361,6 +370,7 @@ export function createTaskRuntime(options = {}) {
     const verifiedHistory = { values: [], indexes: new Map(), bytes: 4 };
     let verifiedCheckpointBytes = 0;
     const validatedState = (engine, cursor) => {
+      trackTopologyLatestMoves(engine);
       if (cursor % REPLAY_CHECKPOINT_INTERVAL !== 0 && cursor < hooks.total - 1) return;
       const entry = captureCheckpoint(engine, budgetBytes, verifiedHistory);
       if (!entry) return;
@@ -416,7 +426,10 @@ export function createTaskRuntime(options = {}) {
             const entry = checkpoints.get(start);
             const state = { ...entry.state, historyHashes: new Set(entry.state.historyHashes.map(index => history.values[index])) };
             engineBytes = entry.engineBytes;
-            if (engine.isTopologyBoard) engine._restoreTopologyState(state);
+            if (engine.isTopologyBoard) {
+              engine._restoreTopologyState(state);
+              restoreTopologyLatestMoves(engine, entry.latestMoves);
+            }
             else engine._restoreReplayState(state);
           } else {
             engine = restoreGame(settings, []);
@@ -507,21 +520,22 @@ function cacheEncodedBytes(value) {
 
 function captureCheckpoint(engine, availableBytes, history) {
   const state = engine.isTopologyBoard ? engine._captureTopologyState() : engine._captureReplayState();
-  const engineBytes = cacheEncodedBytes(state);
+  const latestMoves = topologyLatestMoves(engine);
+  const engineBytes = cacheEncodedBytes({ state, ...(latestMoves === undefined ? {} : { latestMoves }) });
   if (engineBytes + history.bytes > availableBytes) return null;
   const hashes = [...state.historyHashes], additions = hashes.filter(hash => !history.indexes.has(hash));
   const addedBytes = additions.reduce((bytes, hash) => bytes + cacheEncodedBytes(hash) + 2, 0);
   const firstNewIndex = history.values.length;
   const newIndexes = new Map(additions.map((hash, index) => [hash, firstNewIndex + index]));
   state.historyHashes = hashes.map(hash => history.indexes.get(hash) ?? newIndexes.get(hash));
-  const encodedBytes = cacheEncodedBytes(state);
+  const encodedBytes = cacheEncodedBytes({ state, ...(latestMoves === undefined ? {} : { latestMoves }) });
   if (encodedBytes + engineBytes + history.bytes + addedBytes > availableBytes) return null;
   for (const hash of additions) {
     history.indexes.set(hash, history.values.length);
     history.values.push(hash);
   }
   history.bytes += addedBytes;
-  return { state, encodedBytes, engineBytes };
+  return { state, ...(latestMoves === undefined ? {} : { latestMoves }), encodedBytes, engineBytes };
 }
 
 function retainCheckpoint(cache, cursor, entry, budgetBytes, engineBytes) {

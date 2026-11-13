@@ -111,7 +111,7 @@ function projectedSegments(viewBoard, projected, listName) {
 
 function drawTopologyTerritory(ctx, snapshot, colors, layout) {
   if (snapshot.territoryPending) return;
-  for (const region of buildTopologyTerritoryDisplay(snapshot)) {
+  for (const region of snapshot.displayPolygons ?? buildTopologyTerritoryDisplay(snapshot)) {
     if (!Array.isArray(region.polygon) || region.polygon.length < 3) continue;
     const points = region.polygon.map(coordinate => {
       const [x, y] = axialPoint(coordinate);

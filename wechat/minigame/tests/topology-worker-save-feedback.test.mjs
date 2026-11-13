@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sut, plain, memoryStorage, fakeWorker } from './helpers.mjs';
+import { sut, plain, wireClone, memoryStorage, fakeWorker } from './helpers.mjs';
 Error.stackTraceLimit = 0;
 
 function topologyPayload() {
@@ -145,6 +145,11 @@ test('opening an already verified topology save reuses only its exact complete a
     const checked = await run({ kind: 'VALIDATE_SAVE', payload: { payload }, context: {} });
     assert.equal(played, 0, 'the exact previously rules-checked complete prefix is reused');
     assert.equal(checked.stateHash, imported.stateHash);
+    const exported = await run(wireClone({ kind: 'EXPORT_REPLAY', payload: {
+      settings, actions, sourceReplay: JSON.stringify(document),
+    }, context: {} }));
+    assert.deepEqual(exported, document);
+    assert.equal(played, 0, 'native IPC object-key ordering preserves exact prefix reuse');
     const changed = plain(payload);
     changed.session.actions[0].vertexId = 'unknown-vertex';
     await assert.rejects(async () => run({ kind: 'VALIDATE_SAVE', payload: { payload: changed }, context: {} }), /INVALID_TOPOLOGY_VERTEX/);

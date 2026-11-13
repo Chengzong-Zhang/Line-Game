@@ -186,7 +186,7 @@ export function buildSurfaceCells(snapshot, subdivisions = 3, lastMoves = {}) {
   const coordinates = [...copies.values()].map((c) => c.coordinate);
   if (!coordinates.length) return { surface, cells: [], nodes: [], lines: [] };
   const bounds = { minX: Math.min(...coordinates.map((p) => p[0])), maxX: Math.max(...coordinates.map((p) => p[0])), minY: Math.min(...coordinates.map((p) => p[1])), maxY: Math.max(...coordinates.map((p) => p[1])) };
-  const polygons = snapshot.territoryPending ? [] : buildTopologyTerritoryDisplay(snapshot);
+  const polygons = snapshot.territoryPending ? [] : snapshot.displayPolygons ?? buildTopologyTerritoryDisplay(snapshot);
   const cells = [];
   for (const face of view.faces ?? []) {
     const points = (face.copyIds ?? []).map((id) => copies.get(id));

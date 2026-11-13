@@ -509,7 +509,7 @@ export function createApp(platform, config = {}) {
   }
 
   const surfaceLatestMoves = snapshot => display.lastMove && !session.tutorial
-    ? latestMoveTracker(session.settings, session.actions, snapshot, session.replayIndex ?? session.actions.length) : {};
+    ? snapshot.latestMoves ?? latestMoveTracker(session.settings, session.actions, snapshot, session.replayIndex ?? session.actions.length) : {};
   function openSurface3D() {
     const snapshot = session.snapshot;
     if (!isTopologySnapshot(snapshot)) return;
@@ -1202,7 +1202,7 @@ export function createApp(platform, config = {}) {
     }
     if (topologyBoard) {
       drawTopologyBoard(ctx, snapshot, layout, { selected, hint: session.hintPoint, target: session.tutorial?.done ? null : target,
-        lastMoves: lesson ? {} : latestMoveTracker(session.settings, session.actions, snapshot, session.replayIndex ?? session.actions.length),
+        lastMoves: lesson ? {} : snapshot.latestMoves ?? latestMoveTracker(session.settings, session.actions, snapshot, session.replayIndex ?? session.actions.length),
         effects: visibleInspection()?.effects,
         display: lesson ? { ...display, legalMoves: true, territories: true } : display });
       button('topology-3d', '3D', boardRect.x + boardRect.width - 50, boardRect.y + 5, 44, openSurface3D, { height: 34, font: 12 });
