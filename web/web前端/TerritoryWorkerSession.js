@@ -33,11 +33,12 @@ export function applyTerritoryWorkerResult({
  * reset, recovered, or subsequently played position.
  */
 export class OneShotTerritoryWorker {
-  constructor(createWorker) {
+  constructor(createWorker, { timeoutMs = 60000 } = {}) {
     if (typeof createWorker !== "function") {
       throw new TypeError("OneShotTerritoryWorker requires a worker factory.");
     }
     this.createWorker = createWorker;
+    this.timeoutMs = timeoutMs;
     this.requestSequence = 0;
     this.active = null;
   }
@@ -52,8 +53,10 @@ export class OneShotTerritoryWorker {
     }
 
     this.active = null;
+    globalThis.clearTimeout(active.timer);
     active.worker.onmessage = null;
     active.worker.onerror = null;
+    active.worker.onmessageerror = null;
     active.worker.terminate();
 
     try {
@@ -159,6 +162,14 @@ export class OneShotTerritoryWorker {
         this._settle(active, "error", event);
       }
     };
+    worker.onmessageerror = () => {
+      this._settle(active, "error", new Error("Territory worker response could not be decoded."));
+    };
+    if (this.timeoutMs > 0) {
+      active.timer = globalThis.setTimeout(() => {
+        this._settle(active, "error", new Error("Territory worker timed out."));
+      }, this.timeoutMs);
+    }
 
     try {
       worker.postMessage({

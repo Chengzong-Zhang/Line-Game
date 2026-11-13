@@ -73,11 +73,12 @@ export function applyHintWorkerResult({
 }
 
 export class OneShotHintWorker {
-  constructor(createWorker) {
+  constructor(createWorker, { timeoutMs = 15000 } = {}) {
     if (typeof createWorker !== "function") {
       throw new TypeError("OneShotHintWorker requires a worker factory.");
     }
     this.createWorker = createWorker;
+    this.timeoutMs = timeoutMs;
     this.requestSequence = 0;
     this.active = null;
   }
@@ -92,8 +93,10 @@ export class OneShotHintWorker {
     }
 
     this.active = null;
+    globalThis.clearTimeout(active.timer);
     active.worker.onmessage = null;
     active.worker.onerror = null;
+    active.worker.onmessageerror = null;
     active.worker.terminate();
 
     try {
@@ -180,6 +183,14 @@ export class OneShotHintWorker {
         this._settle(active, "error", event);
       }
     };
+    worker.onmessageerror = () => {
+      this._settle(active, "error", new Error("Hint worker response could not be decoded."));
+    };
+    if (this.timeoutMs > 0) {
+      active.timer = globalThis.setTimeout(() => {
+        this._settle(active, "error", new Error("Hint worker timed out."));
+      }, this.timeoutMs);
+    }
 
     try {
       worker.postMessage({

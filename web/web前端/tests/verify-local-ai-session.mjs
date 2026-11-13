@@ -14,7 +14,16 @@ const workers = [];
 const uploads = [];
 const noop = () => {};
 let timerSequence = 0;
-globalThis.setTimeout = (callback, delay) => { const id = ++timerSequence; timers.set(id, { callback, delay }); return id; };
+let allowReplayYield = false;
+globalThis.setTimeout = (callback, delay) => {
+  const id = ++timerSequence;
+  timers.set(id, { callback, delay });
+  if (delay === 0 && allowReplayYield) queueMicrotask(() => {
+    const timer = timers.get(id);
+    if (timer) { timers.delete(id); timer.callback(); }
+  });
+  return id;
+};
 globalThis.clearTimeout = (id) => timers.delete(id);
 globalThis.localStorage = { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)), removeItem: (key) => values.delete(key) };
 globalThis.location = new URL("http://localhost:8876/");
@@ -41,6 +50,11 @@ globalThis.Worker = class {
 };
 const { default: App } = await import("../OnlineApp.js");
 const app = App.setup();
+async function startReplay() {
+  allowReplayYield = true;
+  try { return await app.handleStartReplay(); }
+  finally { allowReplayYield = false; }
+}
 const settings = { playerCount: 2, gridSize: 5, startPlayer: "BLACK", rulesVersion: "territory-v2", hintEnabled: false };
 const controller = Object.assign(Object.create(GameController.prototype), {
   canvas: { style: {}, setAttribute: noop }, options: { engine: settings }, engine: new GameEngine(settings),
@@ -167,7 +181,7 @@ try {
   app.toggleAiDuel();
   const liveState = ruleState();
   const liveActions = JSON.stringify(app.localGameActions.value);
-  await app.handleStartReplay();
+  await startReplay();
   assert.equal(app.replayMode.value, true);
   app.handleSeekReplay(0);
   assert.notEqual(ruleState(), liveState);
@@ -381,7 +395,7 @@ try {
   await configure({ choice: "minimax", depth: 4 }, { choice: "minimax", depth: 2 });
   const beforeReplayMove = nextRequest(); reply(beforeReplayMove);
   budgetRequest = nextRequest(); progress = beginProgress(budgetRequest);
-  await app.handleStartReplay();
+  await startReplay();
   assert.equal(app.replayMode.value, true);
   const replayAfterProgress = ruleState();
   budgetRequest.worker.onmessage({ data: progressMessage(budgetRequest, "PROGRESS", progress.point) });
@@ -396,6 +410,32 @@ try {
   progress.timeout[1].callback();
   assert.equal(ruleState(), joinedAfterProgress, "leaving solo play rejects old progress");
   app.roomStatus.value = "solo";
+  // Use the actual publisher for root-v2. A dropped final RESULT models a
+  // Worker that stalls after its first rule-checked candidate was sent.
+  app.selectedStartingPoints.value = { rootMode: "add" };
+  await configure({ choice: "minimax", depth: 4 }, { choice: "human" });
+  budgetRequest = nextRequest();
+  assert.equal(budgetRequest.message.serializedState.rootRulesVersion, "root-v2");
+  const rootRevision = controller.engine.positionRevision;
+  const previousSelf = globalThis.self;
+  const publishedProgress = [];
+  globalThis.self = { postMessage: message => {
+    if (message.type === "PROGRESS") publishedProgress.push(message);
+    if (["READY", "PROGRESS"].includes(message.type)) budgetRequest.worker.onmessage({ data: message });
+  } };
+  try {
+    await import("../AIWorker.js?verify-root-progress-20261112");
+    await globalThis.self.onmessage({ data: { ...budgetRequest.message, depth: 1, timeLimitMs: 100 } });
+  } finally { globalThis.self = previousSelf; }
+  assert.ok(publishedProgress.length > 0, "the real root-v2 Worker must publish a legal placement");
+  const rootTimeout = [...timers].find(([, timer]) => timer.delay === 3300);
+  assert.ok(rootTimeout, "the real READY message must arm the decision watchdog");
+  timers.delete(rootTimeout[0]); rootTimeout[1].callback();
+  assert.equal(controller.engine.positionRevision, rootRevision + 1,
+    "root-v2 must retain the actual Worker's legal progress candidate at the deadline");
+  assert.equal(app.aiDuelPaused.value, false, "a verified root-v2 fallback keeps the match playable");
+  assert.equal(budgetRequest.worker.terminated, true);
+  app.selectedStartingPoints.value = {};
   console.log("PASS live AI budget fallback, history mismatch, reset, undo, replay, room transition and late result");
   console.log("verify-local-ai-session: PASS (explicit start, AI PASS application, red first, independent models/depths/seeds, saved roles/pause, swap cancellation, replay restoration, reset, new-rule contribution exclusion)");
 } finally {

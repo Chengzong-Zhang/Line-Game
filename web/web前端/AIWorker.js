@@ -307,7 +307,9 @@ self.onmessage = async (event) => {
         positionRevision: serializedState.positionRevision ?? 0,
         rulesVersion: serializedState.rulesVersion,
         protectionRule: serializedState.protectionRule,
-        currentPlayer: serializedState.currentPlayer, modelInfo,
+        currentPlayer: serializedState.currentPlayer,
+        rootStateIdentity: serializedState.rootStateIdentity,
+        modelInfo,
         moves: [bestProgress],
         searchInfo: { complete: false, fallback: true, fallbackReason: reason } });
     };

@@ -73,6 +73,7 @@ export class TerritoryWorkerPool {
     clearTimeout(slot.timer);
     slot.worker.onmessage = null;
     slot.worker.onerror = null;
+    slot.worker.onmessageerror = null;
     slot.worker.terminate();
     slot.job = null;
   }
@@ -140,18 +141,23 @@ export class TerritoryWorkerPool {
     active.territories[job.player] = response.territories[job.player];
     const result = { ...response, requestId: request.requestId,
       territories: { ...active.territories } };
-    if (Object.keys(active.territories).length === request.engine.activePlayers.length) {
-      this.active = null;
-      active.onResult(result);
-      active.onFinish({ status: "result", requestId: request.requestId });
-    } else active.onProgress(result);
-    this._pump();
+    try {
+      if (Object.keys(active.territories).length === request.engine.activePlayers.length) {
+        this.active = null;
+        try { active.onResult(result); }
+        finally { active.onFinish({ status: "result", requestId: request.requestId }); }
+      } else active.onProgress(result);
+    } finally {
+      // Presentation callbacks cannot strand the next queued seat. A callback
+      // may replace this request, whose start() owns pumping the new epoch.
+      if (this.active === active) this._pump();
+    }
   }
 
   _pump() {
     const active = this.active;
     if (!active || !matches(active.getCurrentEngine(), active.request)) return;
-    while (active.queued.length) {
+    while (this.active === active && active.queued.length) {
       let slot = this.slots.find(candidate => !candidate.job);
       if (!slot) {
         const limit = Math.min(this.size, active.request.engine.activePlayers.length);
@@ -168,12 +174,16 @@ export class TerritoryWorkerPool {
         this.slots.push(slot);
         slot.worker.onmessage = event => this._receive(slot, event.data);
         slot.worker.onerror = error => this._fail(slot, error);
+        slot.worker.onmessageerror = () => this._fail(slot, new Error("Territory worker response could not be decoded."));
       }
       const player = active.queued.shift();
       const id = `${active.request.requestId}:${player}`;
-      slot.job = { active, player, id };
+      const job = { active, player, id };
+      slot.job = job;
       if (this.timeoutMs > 0) {
-        slot.timer = setTimeout(() => this._fail(slot, new Error("Territory worker timed out.")), this.timeoutMs);
+        slot.timer = setTimeout(() => {
+          if (slot.job === job) this._fail(slot, new Error("Territory worker timed out."));
+        }, this.timeoutMs);
       }
       try {
         slot.worker.postMessage({ ...active.message, players: [player], requestId: id,

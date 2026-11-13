@@ -10,6 +10,7 @@ import {
   applyTerritoryWorkerResult,
 } from "../TerritoryWorkerSession.js?v=20260910c";
 import { GameController } from "../GameController.js?v=20260910c";
+import { Renderer } from "../Renderer.js";
 import { TERRITORY_V2_HOT_PATH_FIXTURES } from "./territory-v2-fixtures.mjs";
 
 class FakeWorker {
@@ -154,6 +155,22 @@ function createControllerProbe(engine) {
     fallbacks.push(target);
   };
   return { controller, workers, renders, fallbacks };
+}
+
+function createTerritoryRenderProbe() {
+  const painted = [];
+  const noop = () => {};
+  const renderer = Object.assign(Object.create(Renderer.prototype), {
+    canvas: { width: 100, height: 100 }, ctx: { clearRect: noop },
+    _lastRenderFingerprint: "", _staticCtx: null, cacheBoardPaths: false,
+    resize: noop, _computeLayout: () => ({}), _getStaticLayerKey: () => "territory-test",
+    _collectBoardData: () => ({ nodes: {} }), _ensureStaticLayer: noop,
+    _drawBackground: noop, _drawGridSkeleton: noop, _drawSegments: noop,
+    _drawTerritories: snapshot => painted.push(structuredClone(snapshot.territories)),
+    _drawProtectionZones: noop, _drawLegalMoves: noop, _drawNodes: noop,
+    _drawStartingPoints: noop, _drawLastAction: noop, _drawInspectionOverlay: noop, _drawHint: noop,
+  });
+  return { renderer, painted, draw: snapshot => Renderer.prototype._doRender.call(renderer, snapshot) };
 }
 
 // Cache application is intentionally delegated to GameEngine, so a result can
@@ -445,7 +462,7 @@ for (const errorMode of ["worker-message", "worker-event", "protocol", "request-
 }
 
 // Controller integration: a current worker result writes the revision-checked
-// cache and forces a render, while a response made stale by the next board
+// cache and reaches drawing through the renderer fingerprint, while a stale
 // position has no rendering or scoring side effect.
 {
   const fixture = TERRITORY_V2_HOT_PATH_FIXTURES.find(
@@ -457,6 +474,9 @@ for (const errorMode of ["worker-message", "worker-event", "protocol", "request-
   reference._updateTerritories();
   const territories = reference.getScoreboard();
   const { controller, workers, renders, fallbacks } = createControllerProbe(source);
+  const renderProbe = createTerritoryRenderProbe();
+  renderProbe.draw(source.getSnapshot());
+  const pendingFingerprint = renderProbe.renderer._lastRenderFingerprint;
 
   GameController.prototype._scheduleTerritoryRefresh.call(controller);
   assert.equal(workers.length, 1, "pending 15x15 board starts one worker");
@@ -470,7 +490,13 @@ for (const errorMode of ["worker-message", "worker-event", "protocol", "request-
   assert.deepEqual(source.getScoreboard(), territories, "controller applies exact worker territories");
   assert.equal(renders.length, 1, "current worker result rerenders once");
   assert.equal(renders[0].snapshot.territoryPending, false, "accepted result clears the renderer pending state");
-  assert.equal(renders[0].options.forceRender, true, "worker result bypasses the old render fingerprint");
+  renderProbe.draw(renders[0].snapshot);
+  assert.notEqual(renderProbe.renderer._lastRenderFingerprint, pendingFingerprint,
+    "the real renderer fingerprint changes when exact territory settles at the same position");
+  assert.equal(renderProbe.painted.length, 2, "the exact result reaches the actual territory draw path");
+  assert.deepEqual(renderProbe.painted.at(-1), territories, "the draw path receives the accepted exact territories");
+  renderProbe.draw(renders[0].snapshot);
+  assert.equal(renderProbe.painted.length, 2, "an identical settled snapshot keeps render deduplication");
   assert.equal(renders[0].options.scheduleTerritory, false, "accepted result does not start a duplicate worker");
   assert.deepEqual(fallbacks, [], "successful worker result needs no fallback");
 
@@ -664,7 +690,7 @@ console.log(JSON.stringify({
   parityFixtures: ["two-player-15-midgame", "three-player-15-midgame"],
   controllerIntegration: [
     "15x15-default-deferred",
-    "accepted-result-forced-render",
+    "accepted-result-fingerprint-render",
     "stale-result-no-render",
   ],
   terminalSnapshotRegression: ["skip", "resign"],
