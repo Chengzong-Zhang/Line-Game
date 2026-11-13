@@ -6,7 +6,7 @@ import { enumerateConnections, physicalPathKey } from '../src/topology/BoardPath
 test('native v4/v5 retain both cylinder routes and v3 state semantics', () => {
   for (const strategy of ['simple-rays-v3', 'simple-rays-v4', 'simple-rays-v5']) {
     const definition = createSurfacePreset('cylinder', { gridSize: 5 });
-    assert.equal(definition.topology.movementStrategy, 'simple-rays-v5');
+    assert.equal(definition.topology.movementStrategy, 'simple-rays-v6');
     definition.topology.movementStrategy = strategy;
     definition.startingVertices = { BLACK: 'v:2,0', WHITE: 'v:2,4' };
     const game = new GameEngine({ boardDefinition: definition });

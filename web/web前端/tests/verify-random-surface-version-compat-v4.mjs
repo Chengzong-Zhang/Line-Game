@@ -24,7 +24,7 @@ for (const [index, category, hash] of frozen) {
   const before = structuredClone(generated);
   const settings = prepareTopologyNewMatchSettings({ boardDefinition: generated.definition });
   assert.deepEqual(generated, before);
-  assert.equal(settings.boardDefinition.topology.movementStrategy, 'simple-rays-v5');
+  assert.equal(settings.boardDefinition.topology.movementStrategy, 'simple-rays-v6');
   assert.notEqual(settings.boardHash, hash);
 }
 console.log('PASS all nine generator-v4 categories preserve frozen seeds and upgrade only at a fresh match');

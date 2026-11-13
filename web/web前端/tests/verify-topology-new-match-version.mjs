@@ -23,7 +23,7 @@ for (const strategy of ['simple-rays-v1','simple-rays-v2']) {
     initialPositions:structuredClone(game.initialPositions),startPlayer:'BLACK'};
   const candidate = prepareTopologyNewMatchSettings(settings);
   assert.deepEqual(definition,oldDefinition, 'upgrade must not change saved/selected old definition');
-  assert.equal(candidate.boardDefinition.topology.movementStrategy,'simple-rays-v5');
+  assert.equal(candidate.boardDefinition.topology.movementStrategy,'simple-rays-v6');
   assert.equal(candidate.boardHash,compileBoardOrThrow(candidate.boardDefinition).boardHash);
   assert.notEqual(candidate.boardHash,game.boardHash);
   const canonicalOld = compileBoardOrThrow(oldDefinition).definition;
@@ -40,7 +40,7 @@ for (const strategy of ['simple-rays-v1','simple-rays-v2']) {
 }
 
 const modern = {boardDefinition:createSurfacePreset('cylinder',{gridSize:5})};
-assert.equal(prepareTopologyNewMatchSettings(modern),modern,'current v5 definition is not rewritten');
+assert.equal(prepareTopologyNewMatchSettings(modern),modern,'current v6 definition is not rewritten');
 assert.throws(()=>prepareTopologyNewMatchSettings({boardDefinition:{topology:{movementStrategy:'simple-rays-v2'}}}),
   /INVALID_NEW_MATCH_TOPOLOGY/);
 console.log('PASS: v1/v2 old state and replay stay intact; explicit fresh match upgrades rules and preserves geometry and roots');

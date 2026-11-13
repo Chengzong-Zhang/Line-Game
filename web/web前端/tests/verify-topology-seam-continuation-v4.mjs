@@ -22,7 +22,7 @@ const to = board.rawVertexToCanonical['v:3,0'];
 assert.equal(pathKeys(board, from, to).size, 2);
 assert.deepEqual(pathKeys(board, to, from), pathKeys(board, from, to),
   'the same physical cylinder routes must connect in either direction');
-assert.equal(cylinder.topology.movementStrategy, 'simple-rays-v5');
+assert.equal(cylinder.topology.movementStrategy, 'simple-rays-v6');
 
 const legacy = structuredClone(cylinder);
 legacy.topology.movementStrategy = 'simple-rays-v3';
@@ -54,7 +54,7 @@ for (const [preset, definition] of definitions) {
       assert.deepEqual(pathKeys(compiled, a, b), pathKeys(compiled, b, a),
         `${preset} physical path symmetry ${a}/${b}`);
       assert.deepEqual(pathKeys(compiled, a, b), pathKeys(v4, a, b),
-        `${preset} v5 retains v4 geometric rays ${a}/${b}`);
+        `${preset} v6 retains v4 geometric rays ${a}/${b}`);
       pairs++;
     }
   }
@@ -89,7 +89,7 @@ const oldSettings = { boardDefinition: legacy, rulesVersion: 'surface-v1' };
 const original = structuredClone(oldSettings);
 const nextMatch = prepareTopologyNewMatchSettings(oldSettings);
 assert.deepEqual(oldSettings, original);
-assert.equal(nextMatch.boardDefinition.topology.movementStrategy, 'simple-rays-v5');
+assert.equal(nextMatch.boardDefinition.topology.movementStrategy, 'simple-rays-v6');
 assert.notEqual(nextMatch.boardHash, legacyBoard.boardHash);
 assert.deepEqual(nextMatch.boardDefinition.startingVertices, legacyBoard.definition.startingVertices);
 

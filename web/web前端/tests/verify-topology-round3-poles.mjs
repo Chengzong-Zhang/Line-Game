@@ -26,7 +26,7 @@ if (process.argv.includes('--fixtures-json')) {
 
 for (const n of [5,6,7,8,9,10,11,12,13,14,15]) for(const name of ['cone','sphere']) {
   const definition=createSurfacePreset(name,{gridSize:n}), board=compile(definition);
-  assert.equal(definition.topology.movementStrategy,'simple-rays-v5');
+  assert.equal(definition.topology.movementStrategy,'simple-rays-v6');
   assert.equal(board.eulerCharacteristic,name==='cone'?1:2);
   assert.equal(board.boundaryComponents.length,name==='cone'?1:0);
   assert.ok(board.vertexLinks.every(link=>link.manifold));
@@ -85,5 +85,5 @@ for(const [owner,start,end] of [['BLACK',at(4,1),at(0,1)],['WHITE',at(2,2),at(2,
 }
 game._rebuildTopology(); assert.equal(game._checkThreePointLimitation(at(2,1),'WHITE'),false);
 assert.equal(game._addNode(at(2,1),'WHITE'),true);assert.equal(game.topologyPaths.BLACK.size,0);
-for(const d of fixtures) assert.equal(d.topology.movementStrategy,d.generator ? 'simple-rays-v3' : 'simple-rays-v5');
+for(const d of fixtures) assert.equal(d.topology.movementStrategy,d.generator ? 'simple-rays-v3' : 'simple-rays-v6');
 console.log('round3 poles and paths: PASS (5-15 sizes, links, boundaries, all pole exits, no turn through pole, seam-coincident geometry, v1/v2 crossing, cut and restoration)');

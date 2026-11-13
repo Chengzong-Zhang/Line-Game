@@ -13,7 +13,9 @@ const { searchTopologyMoves } = await import(searchUrl);
 // replay data and retains the complete accepted-action/Superko history.
 const opening = ['cv:16', 'cv:29', 'cv:15', 'cv:33', 'cv:13', 'cv:19', 'cv:7', 'cv:25',
   'cv:28', 'cv:22', 'cv:3', 'cv:17', 'cv:26', 'cv:2', 'cv:27', 'cv:21', 'cv:23', 'cv:8', 'cv:20', 'cv:14'];
-const engine = new GameEngine({ boardDefinition: createTorusBoardDefinition({ width: 6, height: 6 }),
+const historicalDefinition = createTorusBoardDefinition({ width: 6, height: 6 });
+historicalDefinition.topology.movementStrategy = 'simple-rays-v5';
+const engine = new GameEngine({ boardDefinition: historicalDefinition,
   playerCount: 2, deferTerritoryUpdates: true });
 engine._isReplayingBatch = true;
 for (const point of opening) assert.equal(engine.playMove(point).success, true);
@@ -37,25 +39,27 @@ assert.deepEqual(engine.encodeTopologyState(), original, 'bounded cut probes res
 
 // Compare the reduced cut frontier with every legal move and PASS. Empty
 // placements and opponent own-line insertions preserve defender material.
-const minima = action => {
-  engine._isReplayingBatch = true;
-  const source = engine._captureTopologyState();
+const minima = (game, action) => {
+  const player = game.currentPlayer;
+  const originalBatch = game._isReplayingBatch;
+  game._isReplayingBatch = true;
+  const source = game._captureTopologyState();
   try {
-    assert.equal(engine.playMove(action).success, true);
-    const post = engine._captureTopologyState();
-    const replies = [...engine.getLegalMoves().map(move => move.vertexId), 'PASS'];
-    let nodes = engine._getPlayerNodes('BLACK').length;
-    let coverage = engine._coverageByPlayer().BLACK.length;
+    assert.equal(game.playMove(action).success, true);
+    const post = game._captureTopologyState();
+    const replies = [...game.getLegalMoves().map(move => move.vertexId), 'PASS'];
+    let nodes = game._getPlayerNodes(player).length;
+    let coverage = game._coverageByPlayer()[player].length;
     for (const reply of replies) {
-      engine._restoreTopologyState(post);
-      assert.equal((reply === 'PASS' ? engine.skipTurn() : engine.playMove(reply)).success, true);
-      nodes = Math.min(nodes, engine._getPlayerNodes('BLACK').length);
-      coverage = Math.min(coverage, engine._coverageByPlayer().BLACK.length);
+      game._restoreTopologyState(post);
+      assert.equal((reply === 'PASS' ? game.skipTurn() : game.playMove(reply)).success, true);
+      nodes = Math.min(nodes, game._getPlayerNodes(player).length);
+      coverage = Math.min(coverage, game._coverageByPlayer()[player].length);
     }
     return { nodes, coverage, replies: replies.length };
-  } finally { engine._restoreTopologyState(source); engine._isReplayingBatch = false; }
+  } finally { game._restoreTopologyState(source); game._isReplayingBatch = originalBatch; }
 };
-const baseline = minima('cv:12'), selected = minima('cv:1');
+const baseline = minima(engine, 'cv:12'), selected = minima(engine, 'cv:1');
 assert.deepEqual({ nodes: baseline.nodes, coverage: baseline.coverage }, { nodes: 8, coverage: 14 });
 assert.deepEqual({ nodes: selected.nodes, coverage: selected.coverage }, { nodes: 8, coverage: 16 });
 assert.deepEqual(engine.encodeTopologyState(), original);
@@ -70,6 +74,36 @@ assert.equal(limited.searchInfo.cutSafety.applied, false);
 assert.equal(engine._evaluateMove(limited.moves[0].vertexId).legal, true);
 assert.deepEqual(engine.encodeTopologyState(), original);
 assert.equal(Object.hasOwn(engine, '_hasValidMoves'), false);
+
+// A separately generated seed-5 opening uses the new crossing semantics.
+// Its node-bounded guard finishes before a partial second search iteration.
+const v6Definition = createTorusBoardDefinition({ width: 6, height: 6 });
+v6Definition.topology.movementStrategy = 'simple-rays-v6';
+const v6 = new GameEngine({ boardDefinition: v6Definition, playerCount: 2, deferTerritoryUpdates: true });
+v6._isReplayingBatch = true;
+for (const point of ['cv:12', 'cv:9', 'cv:33', 'cv:7', 'cv:21', 'cv:13', 'cv:3', 'cv:16',
+  'cv:1', 'cv:34', 'cv:19', 'cv:2', 'cv:22', 'cv:28', 'cv:15', 'cv:23', 'cv:25', 'cv:24', 'cv:10', 'cv:20']) {
+  assert.equal(v6.playMove(point).success, true);
+}
+v6._isReplayingBatch = false;
+const v6Original = v6.encodeTopologyState();
+const v6Shallow = searchTopologyMoves(v6, { maxDepth: 1, timeLimitMs: 5000, deadline: performance.now() + 60000 });
+assert.equal(v6Shallow.moves[0].vertexId, 'cv:8');
+const v6Guarded = searchTopologyMoves(v6, { maxDepth: 3, maxNodes: 19,
+  timeLimitMs: 5000, deadline: performance.now() + 60000 });
+assert.equal(v6Guarded.searchInfo.completedDepth, 1);
+assert.equal(v6Guarded.searchInfo.cutSafety.applied, true);
+assert.equal(v6Guarded.searchInfo.cutSafety.complete, true);
+assert.equal(v6Guarded.moves[0].vertexId, 'cv:14');
+const v6Baseline = minima(v6, 'cv:8'), v6Selected = minima(v6, 'cv:14');
+assert.deepEqual(v6Baseline, { nodes: 9, coverage: 18, replies: 4 });
+assert.deepEqual(v6Selected, { nodes: 10, coverage: 19, replies: 4 });
+assert.equal(v6Guarded.searchInfo.cutSafety.baseline.nodes, v6Baseline.nodes);
+assert.equal(v6Guarded.searchInfo.cutSafety.baseline.coverage, v6Baseline.coverage);
+assert.equal(v6Guarded.searchInfo.cutSafety.selected.nodes, v6Selected.nodes);
+assert.equal(v6Guarded.searchInfo.cutSafety.selected.coverage, v6Selected.coverage);
+assert.deepEqual(v6.encodeTopologyState(), v6Original);
+assert.equal(Object.hasOwn(v6, '_hasValidMoves'), false);
 
 // A legal non-cut placement can itself trigger automatic-skip termination.
 // The tactical receipt explicitly limits terminal checks to cuts and PASS.
@@ -90,4 +124,5 @@ assert.equal(terminal.consecutiveSkips, 2);
 
 console.log(JSON.stringify({ status: 'PASS_TOPOLOGY_CUT_SAFETY_V1', baseline, selected,
   guarded: guarded.searchInfo, deeperCompletedDepth: deeper.searchInfo.completedDepth,
+  v6: { baseline: v6Baseline, selected: v6Selected, guarded: v6Guarded.searchInfo },
   nonCutTerminalOutsideFrontier: true, sourcePreserved: true }));

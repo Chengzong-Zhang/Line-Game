@@ -115,10 +115,10 @@ assert.equal(nearest.some(connection => connection.endVertexId === id(2, 3)), tr
 for (const old of oldBoards) {
   const original = structuredClone(old);
   const fresh = prepareTopologyNewMatchSettings({ boardDefinition: old.boardDefinition, boardHash: old.boardHash });
-  assert.equal(fresh.boardDefinition.topology.movementStrategy, 'simple-rays-v5');
+  assert.equal(fresh.boardDefinition.topology.movementStrategy, 'simple-rays-v6');
   assert.notEqual(fresh.boardHash, old.boardHash);
   assert.deepEqual(old, original, 'fresh-match upgrade preserves the old saved state');
   compileBoardOrThrow(fresh.boardDefinition);
 }
-assert.equal(createSurfacePreset('torus', { gridSize: 5 }).topology.movementStrategy, 'simple-rays-v5');
+assert.equal(createSurfacePreset('torus', { gridSize: 5 }).topology.movementStrategy, 'simple-rays-v6');
 console.log('PASS v5 own-line insertion, exact legality/highlighting/commit, v3/v4 compatibility and crossing guards');

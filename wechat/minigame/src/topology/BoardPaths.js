@@ -160,7 +160,7 @@ function buildTraversalIndex(board) {
   }
   for (const values of rawCopiesByCanonical.values()) values.sort();
   const seamExits = new Map();
-  const completeSeams = ["simple-rays-v4", "simple-rays-v5"].includes(board.definition.topology.movementStrategy);
+  const completeSeams = ["simple-rays-v4", "simple-rays-v5", "simple-rays-v6"].includes(board.definition.topology.movementStrategy);
   for (const transition of board.directionTransitions ?? []) {
     for (const rule of transition.endpointTransport ?? []) {
       const sourceRawVertexId = transition.sourceFaceSide?.orientedVertices?.[rule.sourceEndpointIndex];
@@ -398,7 +398,7 @@ export function traceRay(board, position, fromVertexId, directionState) {
       });
       rawVertexId = targetRawVertexId;
       canonicalVertexId = board.rawVertexToCanonical[rawVertexId];
-      currentDirection = ["simple-rays-v3", "simple-rays-v4", "simple-rays-v5"].includes(board.definition.topology.movementStrategy)
+      currentDirection = ["simple-rays-v3", "simple-rays-v4", "simple-rays-v5", "simple-rays-v6"].includes(board.definition.topology.movementStrategy)
         ? unfoldedDirection(index, transition, currentDirection) : rule.targetEntryDirectionIndex;
       seamCrossings[seamCrossings.length - 1].targetDirectionState = currentDirection;
       continue;
@@ -553,6 +553,21 @@ export function enumerateConnections(board, position, newVertexId, playerId, opt
   }
   connections.sort((left, right) => compareStableIdentifiers(left.pathId, right.pathId));
   const strategy = board.definition.topology.movementStrategy;
+  if (strategy === "simple-rays-v6" && !options.geometryOnly) {
+    // Each ray ends at its first friendly node. Friendly line coverage and
+    // other rays from this placement can intersect without suppressing a
+    // connection. Enemy coverage was already enforced by traceRay above.
+    const nodes = new Set(ownTargets);
+    const physicalPaths = new Set();
+    return connections.filter(connection => {
+      if (new Set(connection.vertices).size !== connection.vertices.length
+        || connection.vertices.slice(1, -1).some(id => nodes.has(id))) return false;
+      const key = physicalPathKey(board, connection);
+      if (physicalPaths.has(key)) return false;
+      physicalPaths.add(key);
+      return true;
+    });
+  }
   if (!["simple-rays-v2", "simple-rays-v3", "simple-rays-v4", "simple-rays-v5"].includes(strategy) || options.geometryOnly) return connections;
   // Version 2 prevents a new line from crossing an existing friendly line or
   // passing through another friendly node. The placement itself may be on a

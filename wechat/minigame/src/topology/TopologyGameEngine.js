@@ -644,7 +644,7 @@ export class TopologyGameEngine {
         // The legacy crawl connects the first node in each direction.
         if (path.vertices.slice(1, -1).some((id) => nodeSet.has(id))) continue;
         if ([...this.topologyPaths[player].values()].some((existing) =>
-          ["simple-rays-v3", "simple-rays-v4", "simple-rays-v5"].includes(this.boardDefinition.topology.movementStrategy)
+          ["simple-rays-v3", "simple-rays-v4", "simple-rays-v5", "simple-rays-v6"].includes(this.boardDefinition.topology.movementStrategy)
             ? physicalPathKey(this.compiledBoard, existing) === physicalPathKey(this.compiledBoard, path)
             : samePhysicalPath(existing, path))) continue;
         this.topologyPaths[player].set(path.pathId, cloneConnection(path));
@@ -1168,6 +1168,7 @@ export class TopologyGameEngine {
       }
     }
     const candidatePaths = Object.fromEntries(this.activePlayers.map((player) => [player, new Map()]));
+    const physicalPaths = new Set();
     for (const path of ruleState.logicPaths) {
       if (!this.activePlayers.includes(path.owner) || candidatePaths[path.owner].has(path.pathId)) {
         throw topologyError("INVALID_LOGIC_PATH", path.pathId);
@@ -1177,8 +1178,15 @@ export class TopologyGameEngine {
       // vertices from the compiled geometry before it can affect ownership,
       // scoring or Superko.
       assertExactCompiledConnection(this.compiledBoard, path);
-      if (["simple-rays-v2", "simple-rays-v3", "simple-rays-v4", "simple-rays-v5"].includes(this.compiledBoard.definition.topology.movementStrategy)) {
+      if (this.compiledBoard.definition.topology.movementStrategy === "simple-rays-v6") {
+        const physicalKey = path.owner + "|" + physicalPathKey(this.compiledBoard, path);
+        if (physicalPaths.has(physicalKey)) throw topologyError("INVALID_LOGIC_PATH", "Duplicate physical path");
+        physicalPaths.add(physicalKey);
+      }
+      if (["simple-rays-v2", "simple-rays-v3", "simple-rays-v4", "simple-rays-v5", "simple-rays-v6"].includes(this.compiledBoard.definition.topology.movementStrategy)) {
         if (new Set(path.vertices).size !== path.vertices.length) throw topologyError("INVALID_LOGIC_PATH", "Self-crossing path");
+      }
+      if (["simple-rays-v2", "simple-rays-v3", "simple-rays-v4", "simple-rays-v5"].includes(this.compiledBoard.definition.topology.movementStrategy)) {
         const inner = new Set(path.vertices.slice(1, -1));
         for (const other of candidatePaths[path.owner].values()) {
           const sameLineSegment = this.compiledBoard.definition.topology.movementStrategy === "simple-rays-v5"

@@ -199,7 +199,7 @@ function endpointMapIsValid(endpointMap) {
 export function createBoardDraft(options = {}) {
   const topology = {
     family: options.topology?.family ?? "planar",
-    movementStrategy: options.topology?.movementStrategy ?? "simple-rays-v5",
+    movementStrategy: options.topology?.movementStrategy ?? "simple-rays-v6",
     territoryStrategy: options.topology?.territoryStrategy ?? "surface-discrete-v1",
     specialVertexPolicy: options.topology?.specialVertexPolicy ?? "stop",
   };
