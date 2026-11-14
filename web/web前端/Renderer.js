@@ -6,6 +6,8 @@ import {
   getBoardPositions,
   isBoardPoint,
 } from "./GameEngine.js?v=20261029-unified-r1";
+import { GEOMETRIC_RENDERER_THEME, PRESENTATION_TOKENS } from './PresentationTokens.js?v=20261114-geometric-space-r1';
+import { normalizeBoardPresentation, drawBoardDrafting, drawBoardSelection } from './BoardPresentation.js?v=20261114-geometric-space-r1';
 
 const SQRT3_OVER_2 = Math.sqrt(3) / 2;
 const TOPOLOGY_BOARD_VIEW_RUNTIME = Symbol.for("lifeline.topology-board-view-runtime.v1");
@@ -58,6 +60,8 @@ const DEFAULT_THEME = Object.freeze({
 const PLAYER_THEME_KEYS = Object.freeze({
   BLACK: "blue", WHITE: "red", PURPLE: "purple",
   GREEN: "green", ORANGE: "orange", CYAN: "cyan",
+  PINK: 'pink', BROWN: 'brown', LIME: 'lime', NAVY: 'navy',
+  GOLD: 'gold', TEAL: 'teal', MAGENTA: 'magenta', SLATE: 'slate', CORAL: 'coral',
 });
 
 const NODE_PLAYERS = new Map(PLAYER_ORDER.map((player) => [PointState[`${player}_NODE`], player]));
@@ -111,7 +115,17 @@ export class Renderer {
       throw new Error("2D canvas context is not available.");
     }
 
-    this.theme = { ...DEFAULT_THEME, ...(options.theme ?? {}) };
+    this.theme = { ...DEFAULT_THEME, ...GEOMETRIC_RENDERER_THEME, ...(options.theme ?? {}) };
+    this.presentation = normalizeBoardPresentation(options.presentation);
+    this._motionPreference = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+    this._onMotionPreference = () => {
+      if (this._motionPreference?.matches && this._animationFrameId !== null) {
+        globalThis.cancelAnimationFrame(this._animationFrameId);
+        this._animationFrameId = null;
+      }
+      if (this.hintPoint) this.setHintPoint(this.hintPoint);
+    };
+    this._motionPreference?.addEventListener?.('change', this._onMotionPreference);
     this.minCssWidth = options.minCssWidth ?? 220;
     this.minCssHeight = options.minCssHeight ?? 180;
     this.defaultCssWidth = options.defaultCssWidth ?? 960;
@@ -196,6 +210,7 @@ export class Renderer {
   }
 
   destroy() {
+    this._motionPreference?.removeEventListener?.('change', this._onMotionPreference);
     if (this._resizeObserver) {
       this._resizeObserver.disconnect();
     }
@@ -225,6 +240,23 @@ export class Renderer {
     this._renderCaches?.clear();
     this._territoryPaths?.clear();
     this._boardPaths?.clear();
+  }
+
+  setPresentation(value = {}) {
+    this.presentation = normalizeBoardPresentation(value);
+    this._staticLayerKey = '';
+    this._lastRenderFingerprint = '';
+    if (this._animationFrameId !== null) {
+      globalThis.cancelAnimationFrame(this._animationFrameId);
+      this._animationFrameId = null;
+    }
+    if (this.lastSnapshot) this.render(this.lastSnapshot, { force: true });
+    if (this.hintPoint) this.setHintPoint(this.hintPoint);
+  }
+
+  _hintMotionEnabled() {
+    return this.presentation?.motion !== 'reduced' && !this._motionPreference?.matches
+      && this.presentation?.decorationLevel !== 'off';
   }
 
   invalidate() {
@@ -589,6 +621,8 @@ export class Renderer {
     ctx.fillStyle = this.theme.background;
     ctx.fillRect(0, 0, layout.cssWidth, layout.cssHeight);
 
+    drawBoardDrafting(ctx, { width: layout.cssWidth, height: layout.cssHeight }, this.presentation);
+
     // Atlas guide edges only join copies that occur in the same chart. A seam
     // is an identification marker, never a visible chord through the atlas.
     ctx.strokeStyle = this.theme.guideLine;
@@ -672,6 +706,7 @@ export class Renderer {
       this._lastMeasuredDpr ?? 1,
       projection.viewBoard,
       this.theme,
+      this.presentation,
     ]);
     if (this._staticLayerKey === key) return true;
     this._drawTopologyStatic(this._staticCtx, projection, layout);
@@ -832,13 +867,7 @@ export class Renderer {
     const radius = layout.pointRadius + Math.max(8, layout.scale * 0.18);
     for (const copy of this._topologyCopiesForVertex(projection, id)) {
       ctx.save();
-      ctx.strokeStyle = "rgba(218, 151, 36, 0.98)";
-      ctx.fillStyle = "rgba(255, 226, 117, 0.2)";
-      ctx.lineWidth = Math.max(2.5, layout.lineWidth * 0.65);
-      ctx.beginPath();
-      ctx.arc(copy.x, copy.y, radius, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
+      drawBoardSelection(ctx, [copy.x, copy.y], radius);
       ctx.restore();
     }
   }
@@ -893,6 +922,7 @@ export class Renderer {
       this.layout.cssWidth,
       this.layout.cssHeight,
       this.layout.scale,
+      JSON.stringify(this.presentation),
     ].join(":");
     if (!options.force && fingerprint === this._lastRenderFingerprint) return;
     this._lastRenderFingerprint = fingerprint;
@@ -935,7 +965,7 @@ export class Renderer {
     if (!this._hintCtx && this.lastSnapshot) {
       this.render(this.lastSnapshot);
     }
-    if (this._animationFrameId === null) {
+    if (this._animationFrameId === null && this._hintMotionEnabled?.() !== false) {
       this._animationFrameId = globalThis.requestAnimationFrame((timestamp) => {
         this._renderHintAnimation(timestamp);
       });
@@ -963,6 +993,10 @@ export class Renderer {
   _renderHintAnimation(timestamp) {
     this._animationFrameId = null;
     if (!this.hintPoint || !this.lastSnapshot) {
+      return;
+    }
+    if (this._hintMotionEnabled?.() === false) {
+      this._renderHintLayer();
       return;
     }
 
@@ -1150,6 +1184,7 @@ export class Renderer {
       layout.offsetY,
       Math.round((this._lastMeasuredDpr || 1) * 10),
       JSON.stringify(this.theme),
+      JSON.stringify(this.presentation),
     ].join(":");
   }
 
@@ -1180,6 +1215,8 @@ export class Renderer {
 
     ctx.fillStyle = this.theme.background;
     ctx.fillRect(0, 0, layout.cssWidth, layout.cssHeight);
+
+    drawBoardDrafting(ctx, { width: layout.cssWidth, height: layout.cssHeight }, this.presentation);
 
     const expandedCorners = this._getExpandedBoardCorners(layout);
 
@@ -1604,13 +1641,7 @@ export class Renderer {
       const [x, y] = this._gridToPixel(selectedPoint[0], selectedPoint[1], layout);
       const radius = layout.pointRadius + Math.max(8, layout.scale * 0.18);
       ctx.save();
-      ctx.strokeStyle = "rgba(218, 151, 36, 0.98)";
-      ctx.fillStyle = "rgba(255, 226, 117, 0.2)";
-      ctx.lineWidth = Math.max(2.5, layout.lineWidth * 0.65);
-      ctx.beginPath();
-      ctx.arc(x, y, radius, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
+      drawBoardSelection(ctx, [x, y], radius);
       ctx.restore();
     }
   }
@@ -1634,17 +1665,18 @@ export class Renderer {
     }
 
     const { x, y } = this.getPointPixelCoordinates(this.hintPoint);
-    const pulse = (Math.sin(this._hintPulsePhase * Math.PI * 2) + 1) * 0.5;
+    const pulse = this._hintMotionEnabled?.() !== false ? (Math.sin(this._hintPulsePhase * Math.PI * 2) + 1) * 0.5 : 0.5;
     const radius = layout.scale * (0.25 + pulse * 0.15);
     const ctx = targetCtx;
 
     ctx.save();
     ctx.beginPath();
     ctx.arc(x, y, radius, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(255, 215, 0, 0.7)";
+    ctx.fillStyle = 'rgba(74, 168, 255, 0.12)';
     ctx.fill();
-    ctx.strokeStyle = "rgba(255, 165, 0, 0.9)";
+    ctx.strokeStyle = PRESENTATION_TOKENS.board.preview;
     ctx.lineWidth = 2;
+    ctx.setLineDash?.(PRESENTATION_TOKENS.board.previewDash);
     ctx.stroke();
     ctx.restore();
   }

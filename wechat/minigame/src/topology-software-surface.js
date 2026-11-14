@@ -1,4 +1,6 @@
 import { DEFAULT_SURFACE_PALETTE, NEUTRAL_SURFACE_COLOR, surfaceShadow } from './topology/TopologySurface3D.js';
+import { PRESENTATION_TOKENS } from '../../../web/web前端/PresentationTokens.js';
+import { normalizeBoardPresentation, drawBoardDrafting } from '../../../web/web前端/BoardPresentation.js';
 
 // Native Mini Game canvases cannot reliably copy a WebGL offscreen surface to
 // the 2D screen canvas. Rasterize into a 2D surface instead. Depth is tested per
@@ -7,14 +9,14 @@ export function createSoftwareSurfaceRenderer(canvas) {
   let ctx;
   try { ctx = canvas?.getContext('2d'); } catch (_) { return null; }
   if (!ctx || typeof ctx.createImageData !== 'function' || typeof ctx.putImageData !== 'function') return null;
-  let image = null, depth = null;
+  let image = null, depth = null, backgroundMarks = null, backgroundKey = '';
   const rgb = (value, shade = 0) => {
     const match = /^#([\da-f]{3}|[\da-f]{6})$/i.exec(value || '');
     const hex = match ? (match[1].length === 3 ? [...match[1]].map(c => c + c).join('') : match[1]) : '998f7d';
     return [0, 2, 4].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - shade)));
   };
   return {
-    draw(data, width, height, rotate, zoom = 1, palette = {}, dpr = 1) {
+    draw(data, width, height, rotate, zoom = 1, palette = {}, dpr = 1, presentation = {}) {
       width = Math.max(1, Math.floor(width)); height = Math.max(1, Math.floor(height));
       if (canvas.width !== width) canvas.width = width;
       if (canvas.height !== height) canvas.height = height;
@@ -23,8 +25,29 @@ export function createSoftwareSurfaceRenderer(canvas) {
         depth = new Float32Array(width * height);
       }
       const pixels = image.data;
+      const pixelWords = new Uint32Array(pixels.buffer, pixels.byteOffset, pixels.byteLength / 4);
       depth.fill(-Infinity);
-      for (let i = 0; i < pixels.length; i += 4) { pixels[i] = 246; pixels[i + 1] = 241; pixels[i + 2] = 232; pixels[i + 3] = 255; }
+      const backgroundColor = new Uint8Array([...rgb(PRESENTATION_TOKENS.board.background), 255]);
+      const backgroundWord = new Uint32Array(backgroundColor.buffer)[0];
+      const level = normalizeBoardPresentation(presentation).decorationLevel;
+      const nextBackgroundKey = `${width}:${height}:${level}`;
+      if (backgroundKey !== nextBackgroundKey) {
+        if (typeof ctx.getImageData === 'function') {
+          ctx.fillStyle = PRESENTATION_TOKENS.board.background;
+          ctx.fillRect(0, 0, width, height);
+          drawBoardDrafting(ctx, { width, height }, presentation);
+          const rgba = ctx.getImageData(0, 0, width, height).data;
+          const words = new Uint32Array(rgba.buffer, rgba.byteOffset, rgba.byteLength / 4);
+          const marks = [];
+          for (let index = 0; index < words.length; index++) if (words[index] !== backgroundWord) marks.push(index, words[index]);
+          backgroundMarks = Uint32Array.from(marks);
+        } else {
+          backgroundMarks = new Uint32Array(0);
+        }
+        backgroundKey = nextBackgroundKey;
+      }
+      pixelWords.fill(backgroundWord);
+      for (let mark = 0; mark < backgroundMarks.length; mark += 2) pixelWords[backgroundMarks[mark]] = backgroundMarks[mark + 1];
       const scale = Math.min(width, height) * 0.3 * zoom;
       const colors = new Map();
       const colorFor = (value, shade = 0) => {
@@ -74,7 +97,7 @@ export function createSoftwareSurfaceRenderer(canvas) {
       for (const line of data.lines) {
         if (line.points.some(p => !p)) continue;
         const points = line.points.map(p => project(p, line.player ? 0.004 : 0.002));
-        const color = colorFor(palette[line.player]?.line ?? DEFAULT_SURFACE_PALETTE[line.player]?.line ?? '#655b4b');
+        const color = colorFor(palette[line.player]?.line ?? DEFAULT_SURFACE_PALETTE[line.player]?.line ?? PRESENTATION_TOKENS.board.guidePoint);
         const steps = Math.max(1, Math.ceil(Math.hypot(points[1][0] - points[0][0], points[1][1] - points[0][1]) * 1.5));
         for (let i = 0; i <= steps; i++) {
           const t = i / steps;
@@ -84,13 +107,17 @@ export function createSoftwareSurfaceRenderer(canvas) {
         }
       }
       for (const node of data.nodes) if (node.point && node.latest)
-        disc(project(node.point, 0.006), (node.start ? 8.5 : 6.5) * dpr, colorFor('#fffdf7'));
+        disc(project(node.point, 0.0059), (node.start ? 10 : 8) * dpr, colorFor(PRESENTATION_TOKENS.board.outline));
       for (const node of data.nodes) if (node.point) {
-        disc(project(node.point, 0.0061), (node.start ? 6 : 4) * dpr,
+        disc(project(node.point, 0.006), (node.start ? 8 : 6) * dpr, colorFor(PRESENTATION_TOKENS.interaction.separator));
+        if (node.start) disc(project(node.point, 0.0061), 7 * dpr, colorFor(PRESENTATION_TOKENS.board.outline));
+      }
+      for (const node of data.nodes) if (node.point) {
+        disc(project(node.point, 0.0062), (node.start ? 6 : 4) * dpr,
           colorFor(palette[node.player]?.node ?? DEFAULT_SURFACE_PALETTE[node.player]?.node ?? '#3a3125'));
       }
       ctx.putImageData(image, 0, 0);
     },
-    destroy() { image = null; depth = null; },
+    destroy() { image = null; depth = null; backgroundMarks = null; backgroundKey = ''; },
   };
 }

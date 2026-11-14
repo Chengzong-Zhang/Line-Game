@@ -9,6 +9,7 @@ import { createSoftwareSurfaceRenderer } from '../src/topology-software-surface.
 import { createTopologySetup, useTopologyPreset } from '../src/topology-setup.js';
 import { uiHarness } from './ui-harness.mjs';
 import { until } from './helpers.mjs';
+import { PRESENTATION_TOKENS } from '../../../web/web前端/PresentationTokens.js';
 
 const settings = { boardDefinition: createCylinderBoardDefinition({width:4,height:4}), rulesVersion:'surface-v1', playerCount:2 };
 const moves = ['cv:1','cv:2','cv:4','cv:8'].map(vertexId => ({type:'move',vertexId}));
@@ -46,7 +47,7 @@ test('2D marks all copies of a canonical seam node, respects the display switch 
   const e=new GameEngine(settings); const layout=layoutTopologyBoard(e.getSnapshot(),{x:0,y:0,width:420,height:300});
   const entry=[...layout.copiesByCanonicalVertex].find(([,copies])=>copies.length>1); assert.ok(entry);
   const [id,copies]=entry; const s=e.getSnapshot();s.boardStates[id]=1;
-  const draw=options=>{const calls=[], ctx=new Proxy({}, {get:(target,name)=>name in target?target[name]:(...args)=>{if(name==='stroke')calls.push(ctx.strokeStyle);},set:(target,name,value)=>(target[name]=value,true)}); drawTopologyBoard(ctx,s,layout,{...options,display:{territories:false,legalMoves:false,...options.display}});return calls.filter(color=>color==='#fffdf7').length;};
+  const draw=options=>{const calls=[], ctx=new Proxy({}, {get:(target,name)=>name in target?target[name]:(...args)=>{if(name==='stroke')calls.push(ctx.strokeStyle);},set:(target,name,value)=>(target[name]=value,true)}); drawTopologyBoard(ctx,s,layout,{...options,display:{territories:false,legalMoves:false,...options.display}});return calls.filter(color=>color===PRESENTATION_TOKENS.board.outline).length;};
   const baseline=draw({lastMoves:{},display:{lastMove:false}});
   assert.equal(draw({lastMoves:{BLACK:id}})-baseline,copies.length);
   assert.equal(draw({lastMoves:{BLACK:id},display:{lastMove:false}}),baseline);
@@ -66,24 +67,25 @@ test('3D data labels canonical copies and software renderer paints a visible rin
   const renderer=createSoftwareSurfaceRenderer(canvas);
   renderer.draw({cells:[],lines:[],nodes:[{point:[0,0,1],player:'BLACK',latest:true}]},32,32,p=>p,1,{},1);
   const pixel=(x,y)=>Array.from(pixels.slice((y*32+x)*4,(y*32+x)*4+3));
-  assert.deepEqual(pixel(21,16),[255,253,247]);assert.notDeepEqual(pixel(16,16),[255,253,247]);
+  const ring = [0xe2, 0xee, 0xff];
+  assert.deepEqual(pixel(23,16),ring);assert.notDeepEqual(pixel(16,16),ring);
 });
 
-test('WebGL renderer draws a white ring before the colored node', () => {
+test('WebGL renderer draws the latest ring and separator before the colored node', () => {
   const colors=[],sizes=[]; const gl=new Proxy({COMPILE_STATUS:1,LINK_STATUS:2,POINTS:3,TRIANGLES:4,LINES:5,
     getShaderParameter:()=>true,getProgramParameter:()=>true,getAttribLocation:()=>0,getUniformLocation:(_,name)=>name,
     createShader:()=>({}),createProgram:()=>({}),createBuffer:()=>({}),uniform4fv:(_,v)=>colors.push(v),uniform1f:(name,v)=>{if(name==='pointSize')sizes.push(v);}},
     {get:(target,name)=>name in target?target[name]:(()=>{})});
   const renderer=createDepthRenderer({getContext:()=>gl});assert.ok(renderer);
-  renderer.draw({cells:[],lines:[],nodes:[{point:[0,0,1],player:'BLACK',latest:true}]},100,100,p=>p,1,{},1);
-  assert.deepEqual(sizes,[13,8]);assert.ok(colors[0][0]>.99 && colors[0][1]>.98);
+  renderer.draw({cells:[],lines:[],nodes:[{point:[0,0,1],player:'BLACK',latest:true}]},100,100,p=>p,1,{},1,{decorationLevel:'off'});
+  assert.deepEqual(sizes,[16,12,8]);assert.deepEqual(colors[0],[0xe2/255,0xee/255,1,1]);
 });
 
 
 test('native topology game renders and restores markers through replay and undo', async () => {
   let count=0; const styles={};
   const ctx=new Proxy({measureText:text=>({width:String(text).length*8})}, {
-    get:(target,name)=>name in target?target[name]:(...args)=>{if(name==='stroke' && styles.strokeStyle==='#fffdf7') count++;},
+    get:(target,name)=>name in target?target[name]:(...args)=>{if(name==='stroke' && [PRESENTATION_TOKENS.board.outline,'#fffdf7'].includes(styles.strokeStyle)) count++;},
     set:(target,name,value)=>(styles[name]=value,target[name]=value,true),
   });
   const h=uiHarness({canvas:{getContext:()=>ctx}});

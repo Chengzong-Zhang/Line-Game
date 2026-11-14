@@ -2,18 +2,13 @@ import { createSurfacePreset } from "./BoardPresets.js?v=20261029-topology-round
 import { projectPath } from "./BoardView.js?v=20261029-topology-round5";
 import { buildTopologyTerritoryDisplay, pointInDisplayPolygon } from "./TerritoryDisplay.js?v=20261029-topology-round5";
 import { createDoubleTorusBoardDefinition, createDoubleSphereBoardDefinition } from "./RandomSurfaceBoard.js?v=20261029-topology-round5";
+import { GEOMETRIC_SURFACE_PALETTE, PRESENTATION_TOKENS } from '../../../../web/web前端/PresentationTokens.js?v=20261114-geometric-space-r1';
+import { normalizeBoardPresentation, drawBoardDrafting } from '../../../../web/web前端/BoardPresentation.js?v=20261114-geometric-space-r1';
 
 // Node and line colors match Renderer.js. Surface colors use the same hues
 // at higher opacity so curved front faces visibly occlude the back of a board.
-export const DEFAULT_SURFACE_PALETTE = Object.freeze({
-  BLACK: { node: "#2b6fff", line: "#1f4fba", surface: "#85aaf1" },
-  WHITE: { node: "#e44b4b", line: "#a83434", surface: "#ed9595" },
-  PURPLE: { node: "#8b5cf6", line: "#6d28d9", surface: "#b49aeb" },
-  GREEN: { node: "#22965a", line: "#166b3d", surface: "#83c49f" },
-  ORANGE: { node: "#e79824", line: "#a8620d", surface: "#ecc07f" },
-  CYAN: { node: "#16a6b6", line: "#087785", surface: "#83cbd0" },
-});
-export const NEUTRAL_SURFACE_COLOR = "#ded3bf";
+export const DEFAULT_SURFACE_PALETTE = Object.freeze(GEOMETRIC_SURFACE_PALETTE);
+export const NEUTRAL_SURFACE_COLOR = PRESENTATION_TOKENS.board.neutralSurface;
 const SUPPORTED = new Set(["cylinder", "torus", "mobius", "tetrahedron", "cone", "sphere"]);
 const lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 
@@ -281,16 +276,27 @@ export function createDepthRenderer(canvas) {
       return [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).concat(1);
     };
     return {
-      draw(data, width, height, rotate, zoom, palette, dpr) {
-        gl.viewport(0, 0, width, height); gl.clearColor(0.965, 0.945, 0.91, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      draw(data, width, height, rotate, zoom, palette = {}, dpr = 1, presentation = {}) {
+        gl.viewport(0, 0, width, height); gl.clearColor(...rgba(PRESENTATION_TOKENS.board.background)); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         const scale = Math.min(width, height) * 0.6 * zoom;
         const transform = (p, lift = 0) => { const q = rotate(p); return [q[0] * scale / width, q[1] * scale / height, -(q[2] + lift) / 4]; };
         const draw = (points, mode, fill, pointSize = 1, shade = 0) => {
           const tint = rgba(fill).map((channel, index) => index === 3 ? channel : channel * (1 - shade));
           gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(points.flat()), gl.STREAM_DRAW); gl.uniform4fv(color, tint); gl.uniform1f(size, pointSize); gl.uniform1f(pointMode, mode === gl.POINTS ? 1 : 0); gl.drawArrays(mode, 0, points.length);
         };
-        const faceGroups = new Map(), lineGroups = new Map(), pointGroups = new Map();
+        const faceGroups = new Map(), lineGroups = new Map(), ownedLineGroups = new Map(), pointGroups = new Map();
         const append = (groups, key, points) => { const group = groups.get(key) ?? []; group.push(...points); groups.set(key, group); };
+        const decorationLevel = normalizeBoardPresentation(presentation).decorationLevel;
+        if (decorationLevel !== 'off') {
+          const marks = [];
+          for (const [x, y, sx, sy] of [[-.92, -.92, 1, 1], [.92, -.92, -1, 1], [-.92, .92, 1, -1], [.92, .92, -1, -1]]) {
+            marks.push([x, y + sy * .08, .99], [x, y, .99], [x, y, .99], [x + sx * .08, y, .99]);
+          }
+          if (decorationLevel === 'full') for (let x = -.75; x < .9; x += .15) {
+            marks.push([x, -.92, .99], [x, -.90, .99], [x, .92, .99], [x, .90, .99]);
+          }
+          draw(marks, gl.LINES, PRESENTATION_TOKENS.board.decoration);
+        }
         for (const cell of data.cells) {
           if (cell.points.some(p => !p)) continue;
           const p = cell.points.map(v => transform(v));
@@ -301,16 +307,34 @@ export function createDepthRenderer(canvas) {
         for (const [key, points] of faceGroups) { const [fill, shade] = JSON.parse(key); draw(points, gl.TRIANGLES, fill, 1, shade); }
         for (const line of data.lines) {
           if (line.points.some(p => !p)) continue;
-          const fill = palette[line.player]?.line ?? DEFAULT_SURFACE_PALETTE[line.player]?.line ?? '#655b4b';
-          const key = JSON.stringify([fill, Boolean(line.player)]);
-          append(lineGroups, key, line.points.map(p => transform(p, line.player ? 0.004 : 0.002)));
+          const fill = palette[line.player]?.line ?? DEFAULT_SURFACE_PALETTE[line.player]?.line ?? PRESENTATION_TOKENS.board.guidePoint;
+          const points = line.points.map(p => transform(p, line.player ? 0.004 : 0.002));
+          if (line.player) {
+            // WebGL implementations commonly clamp lineWidth to one pixel.
+            // Screen-space triangles preserve a visible real connection width.
+            const [a, b] = points, dx = (b[0] - a[0]) * width, dy = (b[1] - a[1]) * height;
+            const length = Math.hypot(dx, dy);
+            if (length > 1e-8) {
+              const ox = -dy / length * 2 * dpr / width, oy = dx / length * 2 * dpr / height;
+              const p = [a[0] + ox, a[1] + oy, a[2]], q = [a[0] - ox, a[1] - oy, a[2]];
+              const r = [b[0] + ox, b[1] + oy, b[2]], s = [b[0] - ox, b[1] - oy, b[2]];
+              append(ownedLineGroups, fill, [p, q, r, q, s, r]);
+            }
+          } else append(lineGroups, fill, points);
         }
-        for (const [key, points] of lineGroups) { const [fill, owned] = JSON.parse(key); gl.lineWidth(owned ? Math.max(2, 2 * dpr) : 1); draw(points, gl.LINES, fill); }
+        gl.lineWidth(1);
+        for (const [fill, points] of lineGroups) draw(points, gl.LINES, fill);
+        for (const [fill, points] of ownedLineGroups) draw(points, gl.TRIANGLES, fill);
         for (const node of data.nodes) if (node.point && node.latest)
-          draw([transform(node.point, 0.006)], gl.POINTS, '#fffdf7', (node.start ? 17 : 13) * dpr);
+          draw([transform(node.point, 0.0059)], gl.POINTS, PRESENTATION_TOKENS.board.outline, (node.start ? 20 : 16) * dpr);
+        for (const node of data.nodes) if (node.point) {
+          const size = (node.start ? 16 : 12) * dpr;
+          draw([transform(node.point, 0.006)], gl.POINTS, PRESENTATION_TOKENS.interaction.separator, size);
+          if (node.start) draw([transform(node.point, 0.0061)], gl.POINTS, PRESENTATION_TOKENS.board.outline, size - 2 * dpr);
+        }
         for (const node of data.nodes) if (node.point) {
           const key = JSON.stringify([palette[node.player]?.node ?? DEFAULT_SURFACE_PALETTE[node.player]?.node ?? '#3a3125', Boolean(node.start)]);
-          append(pointGroups, key, [transform(node.point, 0.006)]);
+          append(pointGroups, key, [transform(node.point, 0.0062)]);
         }
         for (const [key, points] of pointGroups) { const [fill, start] = JSON.parse(key); draw(points, gl.POINTS, fill, (start ? 12 : 8) * dpr); }
       },
@@ -325,30 +349,41 @@ export function mountTopologySurface3D(container, snapshot, options = {}) {
   wrapper.style.cssText = "width:100%;max-width:620px;margin:auto;color:inherit;text-align:center";
   const label = document.createElement("p");
   const canvas = document.createElement("canvas");
-  canvas.style.cssText = "display:block;width:100%;height:clamp(220px,48vw,380px);touch-action:none;border-radius:12px;background:#f6f1e8";
+  canvas.style.cssText = `display:block;width:100%;height:clamp(220px,48vw,380px);touch-action:none;border-radius:6px;background:${PRESENTATION_TOKENS.board.background}`;
   canvas.tabIndex = 0;
   const button = document.createElement("button");
   button.type = "button";
   button.className = "action-button action-button-secondary";
-  button.style.cssText = "margin:8px;padding:8px 14px;min-height:40px";
+  button.style.cssText = "margin:8px;padding:8px 14px;min-height:44px";
   const zoomOut = document.createElement("button"), zoomIn = document.createElement("button");
+  const resetView = document.createElement('button');
+  resetView.type = 'button';
+  resetView.className = 'action-button action-button-secondary';
+  resetView.style.cssText = 'margin:8px;padding:8px 14px;min-height:44px';
   zoomOut.type = zoomIn.type = "button";
   zoomOut.className = zoomIn.className = "action-button action-button-secondary";
-  zoomOut.style.cssText = zoomIn.style.cssText = "margin:8px;padding:8px 14px;min-height:40px";
-  wrapper.append(label, canvas, zoomOut, button, zoomIn);
+  zoomOut.style.cssText = zoomIn.style.cssText = "margin:8px;padding:8px 14px;min-height:44px";
+  wrapper.append(label, canvas, zoomOut, button, zoomIn, resetView);
   container.append(wrapper);
   const depthRenderer = createDepthRenderer(canvas);
   const ctx = depthRenderer ? null : canvas.getContext("2d");
   const motion = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null;
   let language = String(options.language ?? "zh").toLowerCase().startsWith("en") ? "en" : "zh";
   let palette = options.palette ?? {};
-  let paused = Boolean(motion?.matches), data, yaw = 0.45, pitch = initialSurfacePitch(snapshot?.boardDefinition), zoom = 1, frame = 0, drag = null, destroyed = false;
-  const updateButton = () => { button.textContent = language === "en" ? (paused ? "Start rotation" : "Pause rotation") : (paused ? "开始自动旋转" : "暂停自动旋转"); };
+  let presentation = normalizeBoardPresentation(options.presentation);
+  let geometryKey = '';
+  let paused = options.autoRotate !== true || Boolean(motion?.matches) || presentation.motion === 'reduced', data, yaw = 0.45, pitch = initialSurfacePitch(snapshot?.boardDefinition), zoom = 1, frame = 0, drag = null, destroyed = false;
+  const updateButton = () => {
+    button.textContent = language === 'en' ? (paused ? 'Start rotation' : 'Pause rotation') : (paused ? '开始自动旋转' : '暂停自动旋转');
+    button.disabled = Boolean(motion?.matches) || presentation.motion === 'reduced';
+    button.title = button.disabled ? (language === 'en' ? 'Reduced motion is enabled. Drag to rotate the view.' : '已启用减少动态效果，可拖动旋转视角。') : '';
+  };
   const updateLabels = () => {
     const english = language === "en";
     canvas.setAttribute("aria-label", english ? "Rotatable topology board. Drag or use arrow keys to rotate; use the wheel or buttons to zoom." : "可旋转拓扑棋盘，拖动或方向键旋转，滚轮或加减按钮缩放");
     zoomOut.textContent = english ? "Zoom out −" : "缩小 −";
     zoomIn.textContent = english ? "Zoom in +" : "放大 +";
+    resetView.textContent = english ? 'Reset view' : '复位视角';
     label.textContent = data.surface.kind === "atlas"
       ? (english ? "Unfolded face map (no verified 3D surface for this board; a Klein bottle immersion in 3D self-intersects)" : "展开面片图（此棋盘没有可确认的三维曲面模型；克莱因瓶的三维浸入会自交）")
       : (english ? ({ cylinder: "Cylinder", torus: "Torus", mobius: "Möbius strip", tetrahedron: "Tetrahedron", cone: "Cone", sphere: "Sphere", 'double-torus': 'Double torus', 'double-sphere': 'Sphere' })[data.surface.kind] + " · Drag to rotate; use the wheel to zoom" : ({ cylinder: "圆柱", torus: "环面", mobius: "莫比乌斯带", tetrahedron: "三角锥", cone: "圆锥", sphere: "球面", 'double-torus': '双环面', 'double-sphere': '球面' })[data.surface.kind] + " · 拖动旋转，滚轮缩放");
@@ -364,8 +399,11 @@ export function mountTopologySurface3D(container, snapshot, options = {}) {
     const rect = canvas.getBoundingClientRect(), dpr = Math.min(globalThis.devicePixelRatio || 1, 2);
     const width = Math.max(1, Math.round(rect.width * dpr)), height = Math.max(1, Math.round(rect.height * dpr));
     if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
-    if (depthRenderer) { depthRenderer.draw(data, width, height, rotate, zoom, palette, dpr); return; }
+    if (depthRenderer) { depthRenderer.draw(data, width, height, rotate, zoom, palette, dpr, presentation); return; }
     ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = PRESENTATION_TOKENS.board.background;
+    ctx.fillRect(0, 0, width, height);
+    drawBoardDrafting(ctx, { width, height }, presentation, { orbital: data.surface.kind !== 'atlas' });
     const scale = Math.min(width, height) * 0.30 * zoom;
     const project = (p) => [width / 2 + p[0] * scale, height / 2 - p[1] * scale];
     const items = data.cells.map((cell) => {
@@ -386,7 +424,7 @@ export function mountTopologySurface3D(container, snapshot, options = {}) {
       if (cell.line) {
         const points = cell.rotated.map(project);
         ctx.beginPath(); ctx.moveTo(...points[0]); ctx.lineTo(...points[1]);
-        ctx.strokeStyle = colors?.line ?? "rgba(80, 67, 49, 0.42)";
+        ctx.strokeStyle = colors?.line ?? PRESENTATION_TOKENS.board.guidePoint;
         ctx.lineWidth = cell.player ? Math.max(2 * dpr, scale * 0.025) : Math.max(0.7, dpr);
         ctx.lineCap = "round"; ctx.stroke();
         continue;
@@ -394,8 +432,8 @@ export function mountTopologySurface3D(container, snapshot, options = {}) {
       if (cell.node) {
         const point = project(cell.point);
         ctx.beginPath(); ctx.arc(point[0], point[1], Math.max(3 * dpr, scale * 0.035), 0, 2 * Math.PI);
-        ctx.fillStyle = colors?.node ?? "#3a3125"; ctx.fill(); ctx.strokeStyle = "#3a3125"; ctx.lineWidth = dpr; ctx.stroke();
-        if (cell.start) { ctx.beginPath(); ctx.arc(point[0], point[1], Math.max(5 * dpr, scale * 0.055), 0, 2 * Math.PI); ctx.strokeStyle = colors?.node ?? "#3a3125"; ctx.lineWidth = 1.5 * dpr; ctx.stroke(); }
+        ctx.fillStyle = colors?.node ?? PRESENTATION_TOKENS.board.outline; ctx.fill(); ctx.strokeStyle = PRESENTATION_TOKENS.interaction.separator; ctx.lineWidth = 2 * dpr; ctx.stroke();
+        if (cell.start) { ctx.beginPath(); ctx.arc(point[0], point[1], Math.max(5 * dpr, scale * 0.055), 0, 2 * Math.PI); ctx.strokeStyle = PRESENTATION_TOKENS.board.outline; ctx.lineWidth = 1.5 * dpr; ctx.stroke(); }
         continue;
       }
       const points = cell.rotated.map(project);
@@ -408,15 +446,47 @@ export function mountTopologySurface3D(container, snapshot, options = {}) {
       if (shadow > 0) { ctx.fillStyle = `rgba(24, 29, 38, ${shadow.toFixed(3)})`; ctx.fill(); }
     }
   };
-  const animate = () => { if (destroyed) return; if (!paused && !drag) { yaw += 0.004; draw(); } frame = requestAnimationFrame(animate); };
-  const onDown = (event) => { drag = [event.clientX, event.clientY]; canvas.setPointerCapture?.(event.pointerId); };
-  const onMove = (event) => { if (!drag) return; yaw += (event.clientX - drag[0]) * 0.01; pitch = Math.max(-1.5, Math.min(1.5, pitch + (event.clientY - drag[1]) * 0.01)); drag = [event.clientX, event.clientY]; draw(); };
-  const onUp = () => { drag = null; };
+  const animate = () => { frame = 0; if (destroyed || paused || document.hidden) return; if (!drag) { yaw += 0.004; draw(); } frame = requestAnimationFrame(animate); };
+  const pointers = new Map();
+  let pinchDistance = null;
+  const pointerDistance = () => {
+    const [a, b] = [...pointers.values()];
+    return a && b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : null;
+  };
+  const onDown = (event) => {
+    pointers.set(event.pointerId, [event.clientX, event.clientY]);
+    pinchDistance = pointerDistance();
+    drag = [event.clientX, event.clientY]; canvas.setPointerCapture?.(event.pointerId);
+  };
+  const onMove = (event) => {
+    if (!drag || !pointers.has(event.pointerId)) return;
+    pointers.set(event.pointerId, [event.clientX, event.clientY]);
+    const distance = pointerDistance();
+    if (distance != null) {
+      if (pinchDistance > 0) zoom = Math.max(0.5, Math.min(2.5, zoom * distance / pinchDistance));
+      pinchDistance = distance;
+    } else {
+      yaw += (event.clientX - drag[0]) * 0.01;
+      pitch = Math.max(-1.5, Math.min(1.5, pitch + (event.clientY - drag[1]) * 0.01));
+    }
+    drag = [event.clientX, event.clientY]; draw();
+  };
+  const onUp = (event) => {
+    pointers.delete(event.pointerId); pinchDistance = pointerDistance();
+    drag = pointers.size ? [...pointers.values()][0] : null;
+  };
   const onWheel = (event) => { event.preventDefault(); zoom = Math.max(0.5, Math.min(2.5, zoom * Math.exp(-event.deltaY * 0.001))); draw(); };
-  const onClick = () => { paused = !paused; updateButton(); draw(); };
+  const onClick = () => { if (motion?.matches || presentation.motion === 'reduced') return; paused = !paused; updateButton(); draw(); if (!paused && !frame) frame = requestAnimationFrame(animate); };
+  const onReset = () => { yaw = 0.45; pitch = initialSurfacePitch(snapshot?.boardDefinition); zoom = 1; draw(); };
+  resetView.addEventListener('click', onReset);
   const onZoomOut = () => { zoom = Math.max(0.5, zoom / 1.2); draw(); };
   const onZoomIn = () => { zoom = Math.min(2.5, zoom * 1.2); draw(); };
-  const onMotionChange = (event) => { if (event.matches) { paused = true; updateButton(); draw(); } };
+  const onMotionChange = (event) => { if (event.matches) paused = true; updateButton(); draw(); };
+  const onVisibilityChange = () => {
+    if (document.hidden && frame) { cancelAnimationFrame(frame); frame = 0; }
+    else if (!document.hidden && !paused && !destroyed && !frame) frame = requestAnimationFrame(animate);
+  };
+  document.addEventListener?.('visibilitychange', onVisibilityChange);
   const onKey = (event) => {
     if (event.key === "ArrowLeft") yaw -= 0.12;
     else if (event.key === "ArrowRight") yaw += 0.12;
@@ -424,20 +494,50 @@ export function mountTopologySurface3D(container, snapshot, options = {}) {
     else if (event.key === "ArrowDown") pitch = Math.min(1.5, pitch + 0.12);
     else if (event.key === "+" || event.key === "=") onZoomIn();
     else if (event.key === "-") onZoomOut();
+    else if (event.key === 'Home' || event.key === '0') onReset();
     else return;
     event.preventDefault(); draw();
   };
-  canvas.addEventListener("pointerdown", onDown); canvas.addEventListener("pointermove", onMove); canvas.addEventListener("pointerup", onUp); canvas.addEventListener("pointercancel", onUp); canvas.addEventListener("wheel", onWheel, { passive: false }); canvas.addEventListener("keydown", onKey); button.addEventListener("click", onClick); zoomOut.addEventListener("click", onZoomOut); zoomIn.addEventListener("click", onZoomIn); motion?.addEventListener?.("change", onMotionChange);
+  canvas.addEventListener("pointerdown", onDown); canvas.addEventListener("pointermove", onMove); canvas.addEventListener("pointerup", onUp); canvas.addEventListener("pointercancel", onUp); canvas.addEventListener("lostpointercapture", onUp); canvas.addEventListener("wheel", onWheel, { passive: false }); canvas.addEventListener("keydown", onKey); button.addEventListener("click", onClick); zoomOut.addEventListener("click", onZoomOut); zoomIn.addEventListener("click", onZoomIn); motion?.addEventListener?.("change", onMotionChange);
   const observer = typeof ResizeObserver === "function" ? new ResizeObserver(draw) : null;
   observer?.observe(canvas);
   if (!observer) globalThis.addEventListener?.("resize", draw);
   const update = (next, nextOptions = {}) => {
     if (nextOptions.language != null) language = String(nextOptions.language).toLowerCase().startsWith("en") ? "en" : "zh";
     if (nextOptions.palette != null) palette = nextOptions.palette;
-    data = buildSurfaceCells(next);
+    if (nextOptions.presentation != null) {
+      presentation = normalizeBoardPresentation(nextOptions.presentation);
+      if (presentation.motion === 'reduced') paused = true;
+    }
+    snapshot = next;
+    const nextGeometryKey = JSON.stringify([next?.boardDefinition, next?.topology, next?.boardStates, next?.topologyPaths,
+      next?.territories, next?.territoryPending, next?.initialRoots, next?.initialPositions, next?.displayPolygons]);
+    if (nextGeometryKey !== geometryKey) {
+      data = buildSurfaceCells(next);
+      geometryKey = nextGeometryKey;
+    }
     updateLabels();
     draw();
   };
-  updateButton(); update(snapshot); frame = requestAnimationFrame(animate);
-  return { backend: depthRenderer ? 'webgl-depth' : 'canvas-approximate', update, destroy() { destroyed = true; depthRenderer?.destroy(); cancelAnimationFrame(frame); observer?.disconnect(); if (!observer) globalThis.removeEventListener?.("resize", draw); motion?.removeEventListener?.("change", onMotionChange); canvas.removeEventListener("pointerdown", onDown); canvas.removeEventListener("pointermove", onMove); canvas.removeEventListener("pointerup", onUp); canvas.removeEventListener("pointercancel", onUp); canvas.removeEventListener("wheel", onWheel); canvas.removeEventListener("keydown", onKey); button.removeEventListener("click", onClick); zoomOut.removeEventListener("click", onZoomOut); zoomIn.removeEventListener("click", onZoomIn); wrapper.remove(); } };
+  updateButton(); update(snapshot);
+  if (!paused) frame = requestAnimationFrame(animate);
+  return {
+    backend: depthRenderer ? 'webgl-depth' : 'canvas-approximate', update,
+    destroy() {
+      destroyed = true;
+      depthRenderer?.destroy();
+      if (frame) cancelAnimationFrame(frame);
+      observer?.disconnect();
+      if (!observer) globalThis.removeEventListener?.('resize', draw);
+      document.removeEventListener?.('visibilitychange', onVisibilityChange);
+      motion?.removeEventListener?.('change', onMotionChange);
+      canvas.removeEventListener('pointerdown', onDown); canvas.removeEventListener('pointermove', onMove);
+      canvas.removeEventListener('pointerup', onUp); canvas.removeEventListener('pointercancel', onUp); canvas.removeEventListener('lostpointercapture', onUp);
+      canvas.removeEventListener('wheel', onWheel); canvas.removeEventListener('keydown', onKey);
+      button.removeEventListener('click', onClick);
+      zoomOut.removeEventListener('click', onZoomOut); zoomIn.removeEventListener('click', onZoomIn);
+      resetView.removeEventListener('click', onReset);
+      pointers.clear(); wrapper.remove();
+    },
+  };
 }

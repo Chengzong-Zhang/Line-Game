@@ -8,6 +8,8 @@ import { GameEngine } from '../src/core.js';
 import { createSurfacePreset } from '../src/topology/BoardPresets.js';
 import { buildTopologyTerritoryDisplay, pointInDisplayPolygon } from '../src/topology/TerritoryDisplay.js';
 import { layoutTopologyBoard, drawTopologyBoard } from '../src/topology-board.js';
+import { PLAYER_COLORS } from '../src/display.js';
+import { PRESENTATION_TOKENS } from '../../../web/web前端/PresentationTokens.js';
 
 function torusSnapshot() {
   const definition = createSurfacePreset('torus', { width: 8, height: 8 });
@@ -57,9 +59,14 @@ test('native topology Canvas pixels are uniform across single and duplicate face
   const snapshot = torusSnapshot();
   const pieces = buildTopologyTerritoryDisplay(snapshot);
   const copies = new Map(snapshot.topology.viewBoard.pointCopies.map(copy => [copy.id, copy]));
-  for (const [width, height] of [[1000, 700], [700, 1000]]) {
+  for (const [width, height] of [[1000, 700], [700, 1000]]) for (const background of ['#ffffff', PRESENTATION_TOKENS.board.background]) {
     const canvas = createCanvas(width, height), ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, width, height);
+    ctx.fillStyle = background; ctx.fillRect(0, 0, width, height);
+    const reference = createCanvas(1, 1), referenceContext = reference.getContext('2d');
+    referenceContext.fillStyle = background; referenceContext.fillRect(0, 0, 1, 1);
+    referenceContext.globalAlpha = 0.2; referenceContext.fillStyle = PLAYER_COLORS.BLACK;
+    referenceContext.fillRect(0, 0, 1, 1);
+    const expected = [...referenceContext.getImageData(0, 0, 1, 1).data].join(',');
     const layout = layoutTopologyBoard(snapshot, { x: 0, y: 0, width, height });
     drawTopologyBoard(ctx, snapshot, layout, { display: { legalMoves: false } });
     const pixels = new Set(), coverage = new Set();
@@ -73,6 +80,6 @@ test('native topology Canvas pixels are uniform across single and duplicate face
       coverage.add(matches.length);
     }
     assert(coverage.has(1) && coverage.has(2), 'sample both single and overlapping coverage away from path boundaries');
-    assert.deepEqual([...pixels], ['215,228,246,255'], 'duplicate pieces cannot darken a territory interior');
+    assert.deepEqual([...pixels], [expected], 'every single/duplicate interior has exactly one shared-palette fill at the specified opacity');
   }
 });

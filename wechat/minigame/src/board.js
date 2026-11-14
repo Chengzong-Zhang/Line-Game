@@ -1,5 +1,7 @@
 import { DEFAULT_DISPLAY, PLAYER_COLORS, PLAYER_CONTRAST_COLORS } from './display.js';
 import { getBoardPositions, getBoardVertices, isBoardPoint, resolveBoardShape, resolveInitialPositions, PLAYER_ORDER } from './core.js';
+import { PRESENTATION_TOKENS } from '../../../web/web前端/PresentationTokens.js';
+import { drawBoardDrafting, drawBoardSelection } from '../../../web/web前端/BoardPresentation.js';
 export const COLORS = PLAYER_COLORS;
 const CONTRAST_COLORS = PLAYER_CONTRAST_COLORS, SQRT3_OVER_2 = Math.sqrt(3) / 2;
 const NODE_PLAYERS = Object.fromEntries(PLAYER_ORDER.map((player, index) => [2 * index + 1, player]));
@@ -152,8 +154,12 @@ export function drawBoard(ctx, snapshot, layout, { selected, hint, target, block
   const geometry = screenGeometry(layout), corners = geometry.vertices;
   const point = p => toScreen(p, layout);
   ctx.beginPath(); corners.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
-  ctx.closePath(); ctx.fillStyle = '#fffaf1'; ctx.fill();
-  ctx.beginPath(); ctx.strokeStyle = '#dfd1bb'; ctx.lineWidth = 1;
+  ctx.closePath(); ctx.fillStyle = PRESENTATION_TOKENS.board.fill; ctx.fill();
+  ctx.strokeStyle = PRESENTATION_TOKENS.board.stroke; ctx.lineWidth = 1; ctx.stroke();
+  const xs = corners.map(p => p[0]), ys = corners.map(p => p[1]);
+  drawBoardDrafting(ctx, { x: Math.min(...xs) - 18, y: Math.min(...ys) - 18,
+    width: Math.max(...xs) - Math.min(...xs) + 36, height: Math.max(...ys) - Math.min(...ys) + 36 }, display.presentation);
+  ctx.beginPath(); ctx.strokeStyle = PRESENTATION_TOKENS.board.grid; ctx.lineWidth = 1;
   for (const [a, b] of geometry.edges) { ctx.moveTo(...a); ctx.lineTo(...b); }
   ctx.stroke();
   for (const player of snapshot.players) {
@@ -200,6 +206,12 @@ export function drawBoard(ctx, snapshot, layout, { selected, hint, target, block
         if (player === 'GREEN') { stroke(ctx, [[p[0] - 3, p[1]], [p[0] + 3, p[1]]], '#fffdf7', 1.5); stroke(ctx, [[p[0], p[1] - 3], [p[0], p[1] + 3]], '#fffdf7', 1.5); }
         if (player === 'ORANGE') stroke(ctx, [[p[0] - 2, p[1] - 2], [p[0] + 2, p[1] - 2], [p[0] + 2, p[1] + 2], [p[0] - 2, p[1] + 2], [p[0] - 2, p[1] - 2]], '#fffdf7', 1.5);
         if (player === 'CYAN') { stroke(ctx, [[p[0] - 2, p[1] - 2], [p[0] + 2, p[1] + 2]], '#fffdf7', 1.5); stroke(ctx, [[p[0] + 2, p[1] - 2], [p[0] - 2, p[1] + 2]], '#fffdf7', 1.5); }
+        if (PLAYER_ORDER.indexOf(player) >= 6) {
+          ctx.save(); ctx.fillStyle = PRESENTATION_TOKENS.interaction.separator;
+          ctx.font = `bold ${Math.max(6, r * 1.25)}px sans-serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(String(PLAYER_ORDER.indexOf(player) + 1), p[0], p[1]); ctx.restore();
+        }
       }
     }
   }));
@@ -219,10 +231,10 @@ export function drawBoard(ctx, snapshot, layout, { selected, hint, target, block
     ctx.fillStyle = '#fffef9'; ctx.fillRect(x - r, y - r, r * 2, r * 2);
     ctx.strokeStyle = '#244d3d'; ctx.lineWidth = 1; ctx.strokeRect(x - r, y - r, r * 2, r * 2);
   }
-  for (const [p, color] of [[hint, '#6f974b'], [target, '#cda04d'], [selected, '#244d3d']]) {
+  for (const [p, pending] of [[hint, true], [target, true], [selected, false]]) {
     if (!p) continue;
     const [x, y] = point(p), radius = Math.max(8, Math.min(16, layout.spacing * 0.34));
-    ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.lineWidth = 2.5; ctx.strokeStyle = color; ctx.stroke();
+    drawBoardSelection(ctx, [x, y], radius, { pending });
   }
   if (blocked) {
     const [x, y] = point(blocked), r = 5;

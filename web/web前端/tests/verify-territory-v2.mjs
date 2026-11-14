@@ -39,6 +39,10 @@ async function moduleUrlWithEngine(name, startingPointsUrl = null) {
     /^import\s+([^;]+)\s+from\s+"\.\/RootModeSearch\.js(?:\?v=[^"]+)?";/m,
     `import $1 from "${await moduleUrlWithEngine("RootModeSearch.js")}";`,
   );
+  if (name === "Renderer.js") rewritten = rewritten.replace(
+    /from '(.\/(?:PresentationTokens|BoardPresentation)\.js(?:\?v=[^']+)?)'/g,
+    (_match, relative) => `from '${new URL(relative, frontendRoot).href}'`,
+  );
   assert.notEqual(rewritten, source, `${name}: GameEngine import was not rewritten`);
   return asDataUrl(rewritten);
 }

@@ -178,10 +178,11 @@ assert.ok(inspectId);
 const inspectOps = [];
 const inspectRenderer = makeTopologyRenderer(inspectOps);
 inspectRenderer.render({ ...inspectSnapshot, inspectionOverlay: { selectedPoint: inspectId } }, { _immediate: true, skipResize: true, force: true });
-const selectedStrokes = inspectOps.filter(op => op.name === 'stroke' && op.strokeStyle === 'rgba(218, 151, 36, 0.98)');
+const selectedStrokes = inspectOps.filter(op => op.name === 'stroke' && op.strokeStyle === '#b3deff');
 assert.equal(selectedStrokes.length, inspectMultiplicities.get(inspectId), 'every canonical copy receives a selection ring');
-const selectionLines = inspectOps.filter(op => op.name === 'lineTo' && op.strokeStyle === 'rgba(218, 151, 36, 0.98)');
-assert.equal(selectionLines.length, 0, 'selection adds no connecting line');
+const selectionLines = inspectOps.filter(op => op.name === 'lineTo' && op.strokeStyle === '#b3deff');
+assert.equal(selectionLines.length, inspectMultiplicities.get(inspectId) * 4, 'each copy has four short operation marks');
+assert.ok(selectionLines.every(op => Math.hypot(op.args[0] - op.args[2][0], op.args[1] - op.args[2][1]) <= 4.001), 'selection adds no connecting line');
 
 const concaveController = Object.assign(Object.create(GameController.prototype), {
   engine: concaveEngine,

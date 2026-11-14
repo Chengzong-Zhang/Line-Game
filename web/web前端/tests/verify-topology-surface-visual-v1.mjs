@@ -4,6 +4,7 @@ import { GameEngine } from "../GameEngine.js";
 import { createSurfacePreset } from "../BoardPresets.js";
 import { projectPath } from "../BoardView.js";
 import { identifySurface, surfacePosition, buildSurfaceCells, DEFAULT_SURFACE_PALETTE, NEUTRAL_SURFACE_COLOR, surfaceShadow, initialSurfacePitch } from "../TopologySurface3D.js";
+import { GEOMETRIC_SURFACE_PALETTE, PRESENTATION_TOKENS } from '../PresentationTokens.js';
 
 const near = (a, b) => assert.ok(a.every((v, i) => Math.abs(v - b[i]) < 1e-9), `${a} != ${b}`);
 assert.equal(initialSurfacePitch(createSurfacePreset("torus")), 0.8);
@@ -61,10 +62,10 @@ const uniqueEdges = new Set(view.faces.flatMap((face) => face.copyIds.map((copy,
 assert.equal(model.lines.filter((line) => !line.player).length, uniqueEdges.size * 4, "only actual triangle edges are grid lines");
 assert.ok(model.nodes.some((node) => node.player === "BLACK" && node.start), "real BLACK_NODE state and start ring");
 assert.ok(model.nodes.some((node) => node.player === "WHITE" && node.start), "real WHITE_NODE state and start ring");
-assert.equal(DEFAULT_SURFACE_PALETTE.BLACK.line, "#1f4fba");
-assert.equal(DEFAULT_SURFACE_PALETTE.WHITE.surface, "#ed9595");
-assert.equal(DEFAULT_SURFACE_PALETTE.BLACK.surface, "#85aaf1");
-assert.equal(NEUTRAL_SURFACE_COLOR, "#ded3bf");
+assert.equal(DEFAULT_SURFACE_PALETTE.BLACK.line, GEOMETRIC_SURFACE_PALETTE.BLACK.line);
+assert.equal(DEFAULT_SURFACE_PALETTE.WHITE.surface, GEOMETRIC_SURFACE_PALETTE.WHITE.surface);
+assert.equal(DEFAULT_SURFACE_PALETTE.BLACK.surface, GEOMETRIC_SURFACE_PALETTE.BLACK.surface);
+assert.equal(NEUTRAL_SURFACE_COLOR, PRESENTATION_TOKENS.board.neutralSurface);
 const front = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]];
 const sideways = [[0, 0, 0], [0, 1, 0], [0, 1, 1], [0, 0, 1]];
 assert.notEqual(surfaceShadow(front), surfaceShadow(sideways), "different normals receive different light");
@@ -113,7 +114,7 @@ try {
   viewer.update(seamSnapshot, { palette: { BLACK: { node: "#123456", line: "#abcdef", territory: "#999999" } } });
   assert.ok(styles.includes("#123456") && styles.includes("#abcdef"), "custom palette applies to nodes and lines");
   viewer.destroy();
-  assert.equal(cancelled, 42);
+  assert.equal(cancelled, null, 'a static reduced-motion viewer allocates no rotation frame');
   assert.equal(canvas.events.size, 0);
   assert.equal(media.listener, null);
   assert.equal(container.children[0].removed, true);

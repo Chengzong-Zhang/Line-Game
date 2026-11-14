@@ -72,7 +72,7 @@ export function chooseSeamDirection(state, direction) {
 }
 
 export const TopologyGraphicEditor = {
-  props: { draft: { type: Object, required: true }, language: String, disabled: Boolean, message: String, gridSize: { type: Number, default: 9 } },
+  props: { draft: { type: Object, required: true }, language: String, disabled: Boolean, message: String, presentation: Object, gridSize: { type: Number, default: 9 } },
   emits: ["vertex", "close", "undo", "reset", "seam", "new-ring", "delete-ring"],
   setup(props, { emit }) {
     const { ref, computed, watch } = globalThis.Vue;
@@ -178,10 +178,12 @@ export const TopologyGraphicEditor = {
         <button type="button" class="action-button action-button-secondary" :disabled="disabled || mode !== 'glue' || !currentDirectionEdge" @click="direction(-1)">{{ zh ? '反转方向' : 'Reverse' }}</button>
       </div>
       <svg class="topology-editor-canvas" viewBox="0 0 480 300" preserveAspectRatio="none" role="img" :aria-label="zh ? '三角点阵地图编辑器' : 'Triangular lattice map editor'" @pointerdown.prevent="start" @pointermove.prevent="move" @pointerup="stop" @pointercancel="stop" @lostpointercapture="stop">
+        <path v-if="presentation?.decorationLevel !== 'off'" d="M8,24 V8 H24 M456,8 H472 V24 M472,276 V292 H456 M24,292 H8 V276" fill="none" stroke="var(--board-decoration, #334f6c)" stroke-width="1" pointer-events="none" aria-hidden="true" />
         <defs><marker id="topology-editor-arrow" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="currentColor" /></marker></defs>
         <line v-for="line in gridLines" :key="line.key" :x1="line.a[0]" :y1="line.a[1]" :x2="line.b[0]" :y2="line.b[1]" class="topology-editor-grid" />
         <circle v-for="point in points" :key="point.x + ',' + point.y" :cx="point.p[0]" :cy="point.p[1]" r="2.2" class="topology-editor-dot" />
         <g v-for="segment in segments" :key="segment.key">
+          <line v-if="segment.selected" :x1="segment.a[0]" :y1="segment.a[1]" :x2="segment.b[0]" :y2="segment.b[1]" stroke="var(--background-deep, #040811)" stroke-width="8" pointer-events="none" aria-hidden="true" />
           <line :x1="segment.a[0]" :y1="segment.a[1]" :x2="segment.b[0]" :y2="segment.b[1]" :class="['topology-editor-edge', { glued: segment.pair, selected: segment.selected }]" :marker-end="segment.pair || segment.directionPreview ? 'url(#topology-editor-arrow)' : null" />
           <template v-if="segment.pair"><text :x="(segment.a[0]+segment.b[0])/2" :y="(segment.a[1]+segment.b[1])/2 - 5" class="topology-editor-label">{{ segment.pair }}</text></template>
         </g>

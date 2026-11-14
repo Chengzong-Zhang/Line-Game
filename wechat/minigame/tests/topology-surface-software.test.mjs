@@ -53,6 +53,12 @@ test('3D UI falls back to an actual 2D canvas and supports pause, drag, pinch, w
     const before = h.app.session.stateHash;
     await h.render(); await h.tap('topology-3d');
     assert.ok(draws.at(-1)?.colored > 500, 'the composited secondary canvas contains a surface');
+    const staticCount = draws.length;
+    await new Promise(resolve => setTimeout(resolve, 250));
+    assert.equal(draws.length, staticCount, 'surface starts in a static view');
+    await h.tap('surface-pause');
+    await new Promise(resolve => setTimeout(resolve, 100));
+    assert.ok(draws.length > staticCount, 'explicit rotation control starts animation');
     await h.tap('surface-pause');
     const pausedCount = draws.length;
     await new Promise(resolve => setTimeout(resolve, 250));

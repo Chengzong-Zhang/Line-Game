@@ -143,7 +143,8 @@ test('board display choices and inspected effects alter only pixels, keep target
   assert.deepEqual(operations.filter(op => op[0] === 'fillText').map(op => op[1]), ['1', '2'], 'Root badges remain visible when dense coordinates are hidden');
   assert.equal(operations.some(op => op[0] === 'strokeRect'), false);
   assert.equal(operations.some(op => op[0] === 'fillStyle' && String(op[1]).endsWith('25')), false);
-  assert.ok(operations.some(op => op[0] === 'strokeStyle' && op[1] === '#cda04d'), 'Teaching/selected markers remain visible');
+  assert.ok(operations.some(op => op[0] === 'strokeStyle' && op[1] === '#eaf2ff'), 'Pending teaching targets retain a neutral outline');
+  assert.ok(operations.some(op => op[0] === 'setLineDash' && op[1].join(',') === '6,4'), 'Pending targets retain a broken outline independent of player identity');
   assert.deepEqual(snapshot, before);
 });
 

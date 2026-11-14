@@ -1,6 +1,8 @@
 import { hitTestBoard, projectBoard, projectPath } from './core.js';
 import { PLAYER_COLORS, PLAYER_CONTRAST_COLORS } from './display.js';
 import { buildTopologyTerritoryDisplay } from './topology/TerritoryDisplay.js';
+import { PRESENTATION_TOKENS } from '../../../web/web前端/PresentationTokens.js';
+import { drawBoardDrafting, drawBoardSelection } from '../../../web/web前端/BoardPresentation.js';
 
 // This adapter deliberately consumes the immutable topology view model rather
 // than reconstructing topology from Canvas pixels.  A point copy is only a
@@ -218,9 +220,11 @@ export function drawTopologyBoard(ctx, snapshot, layout, {
   const canonicalCopies = layout.copiesByCanonicalVertex ?? canonicalMap(projected);
   const scale = layout.scale;
 
+  drawBoardDrafting(ctx, layout.rect, display.presentation);
+
   // 1. Guide edges are only chart-local geometry, never a rule source.
   for (const { points } of projectedSegments(viewBoard, projected, 'displayEdges')) {
-    drawPolyline(ctx, points, '#d8cfbd', Math.max(0.7, scale * 0.028));
+    drawPolyline(ctx, points, PRESENTATION_TOKENS.board.grid, Math.max(0.7, scale * 0.028));
   }
   // 2. Discrete territory comes from the canonical score output.
   if (display.territories !== false) drawTopologyTerritory(ctx, snapshot, colors, layout);
@@ -239,7 +243,7 @@ export function drawTopologyBoard(ctx, snapshot, layout, {
   }
   // 4. Real boundaries are the unglued edges, not the screen cut.
   for (const segment of projected.boundarySegments) {
-    drawPolyline(ctx, [segment.from, segment.to], '#9f6946', Math.max(1.2, scale * 0.055));
+    drawPolyline(ctx, [segment.from, segment.to], PRESENTATION_TOKENS.board.stroke, Math.max(1.2, scale * 0.055));
   }
   // 5. Seam arrows make endpoint pairings visible without changing movement.
   for (const [seamIndex, marker] of projected.seamMarkers.entries()) {
@@ -247,16 +251,16 @@ export function drawTopologyBoard(ctx, snapshot, layout, {
     for (const offset of [0, 2]) {
       const a = marker.anchors[offset]?.point, b = marker.anchors[offset + 1]?.point;
       if (!a || !b) continue;
-      drawPolyline(ctx, [a, b], '#8a5a9b', Math.max(1.2, scale * 0.05), [4, 3]);
+      drawPolyline(ctx, [a, b], '#bd9aff', Math.max(1.2, scale * 0.05), [4, 3]);
       if (typeof ctx.fillText === 'function') {
-        ctx.fillStyle = '#6d397b'; ctx.font = `${Math.max(10, Math.min(15, scale * 0.25))}px sans-serif`;
+        ctx.fillStyle = '#bd9aff'; ctx.font = `${Math.max(10, Math.min(15, scale * 0.25))}px sans-serif`;
         ctx.fillText(String(seamIndex + 1), (a[0] + b[0]) / 2 + 3, (a[1] + b[1]) / 2 - 3);
       }
     }
     for (let index = 0; index < 2; index += 1) {
       const from = marker.anchors[index]?.point;
       const to = marker.anchors[2 + endpointMap[index]]?.point;
-      if (from && to) drawArrow(ctx, from, to, '#8a5a9b', Math.max(1, scale * 0.04));
+      if (from && to) drawArrow(ctx, from, to, '#bd9aff', Math.max(1, scale * 0.04));
     }
   }
   // 6. Legal moves are canonical ID-labelled engine results.
@@ -274,17 +278,22 @@ export function drawTopologyBoard(ctx, snapshot, layout, {
       drawDisc(ctx, [copy.x, copy.y], Math.max(3.5, scale * 0.14), colors[player] ?? '#244d3d', '#fffdf7');
     }
   }
+  const roots = snapshot.topology?.startingRoots ?? snapshot.initialRoots ?? {};
+  for (const [player, ids] of Object.entries(roots)) for (const id of Array.isArray(ids) ? ids : [ids]) {
+    for (const copy of canonicalCopies.get(id) ?? []) drawRing(ctx, [copy.x, copy.y], Math.max(6, scale * 0.21), colors[player]);
+  }
   // 8. Rings are visual affordances over all chart copies of the same point.
   const marked = lastMoves ? Object.entries(lastMoves).filter(([player, id]) => snapshot.players?.includes(player)
     && !(snapshot.resignedPlayers ?? []).includes(player)
     && snapshot.boardStates?.[id] === PLAYER_ORDER.indexOf(player) * 2 + 1).map(([, id]) => id) : [lastMove];
-  const rings = [...(display.lastMove === false ? [] : marked.map(id => [id, '#fffdf7'])),
-    [hint, '#6f974b'], [target, '#cda04d'], [selected, '#244d3d']];
-  for (const [value, color] of rings) {
+  for (const value of display.lastMove === false ? [] : marked) {
+    for (const copy of canonicalCopies.get(identifier(value)) ?? []) drawRing(ctx, [copy.x, copy.y], Math.max(7, scale * 0.27), PRESENTATION_TOKENS.board.outline);
+  }
+  for (const [value, pending] of [[hint, true], [target, true], [selected, false]]) {
     const vertexId = identifier(value);
     if (!vertexId) continue;
     for (const copy of canonicalCopies.get(vertexId) ?? []) {
-      drawRing(ctx, [copy.x, copy.y], Math.max(7, scale * 0.27), color);
+      drawBoardSelection(ctx, [copy.x, copy.y], Math.max(7, scale * 0.27), { pending });
     }
   }
   return layout;
@@ -348,16 +357,17 @@ export function drawTopologyDraft(ctx, draft, layout, { selectedIndex = null, pr
     for (const point of layout.gridPoints) {
       for (const [dq, dr] of [[1, 0], [0, 1], [1, -1]]) {
         const next = grid.get(`${point.coordinate[0] + dq},${point.coordinate[1] + dr}`);
-        if (next) drawPolyline(ctx, [[point.x, point.y], [next.x, next.y]], '#ded5c5', 0.8);
+        if (next) drawPolyline(ctx, [[point.x, point.y], [next.x, next.y]], PRESENTATION_TOKENS.board.grid, 0.8);
       }
-      drawDisc(ctx, [point.x, point.y], Math.max(1.5, Math.min(3, layout.scale * 0.075)), '#a69c8c');
+      drawDisc(ctx, [point.x, point.y], Math.max(1.5, Math.min(3, layout.scale * 0.075)), PRESENTATION_TOKENS.board.guidePoint);
     }
   }
   const points = layout.points.map((point) => [point.x, point.y]);
-  if (points.length > 1) drawPolyline(ctx, points, '#244d3d', Math.max(1.5, layout.scale * 0.06));
-  if (layout.closed && points.length > 2) drawPolyline(ctx, [points[points.length - 1], points[0]], '#244d3d', Math.max(1.5, layout.scale * 0.06));
+  if (points.length > 1) drawPolyline(ctx, points, PRESENTATION_TOKENS.interaction.accent, Math.max(1.5, layout.scale * 0.06));
+  if (layout.closed && points.length > 2) drawPolyline(ctx, [points[points.length - 1], points[0]], PRESENTATION_TOKENS.interaction.accent, Math.max(1.5, layout.scale * 0.06));
   for (const point of layout.points) {
-    drawDisc(ctx, [point.x, point.y], Math.max(3, layout.scale * 0.12), point.index === selectedIndex ? '#cda04d' : '#fffdf7', '#244d3d');
+    drawDisc(ctx, [point.x, point.y], Math.max(3, layout.scale * 0.12), PRESENTATION_TOKENS.board.outline, PRESENTATION_TOKENS.interaction.separator);
+    if (point.index === selectedIndex) drawBoardSelection(ctx, [point.x, point.y], Math.max(7, layout.scale * 0.22));
   }
   if (Array.isArray(previewCoordinate) && previewCoordinate.length === 2 && previewCoordinate.every(Number.isFinite)) {
     const [rawX, rawY] = axialPoint(previewCoordinate);
