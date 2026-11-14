@@ -1,0 +1,1552 @@
+{
+  "schema": "lifeline-geometric-space-ui-v1",
+  "date": "2026-11-14",
+  "status": "LOCAL_FUNCTIONAL_ACCEPTANCE_PASSED_PERFORMANCE_LIMITS_RECORDED",
+  "baselineCommit": "0d3e9e04be9f3b96fdc4f3e2418e05d8c6bdf77a",
+  "runtimeCommit": "279b5d75ecbb79aed9b13f1f7faafe6f1b71dd71",
+  "branch": "codex/geometric-space-ui-20261114",
+  "runtimeSourceHashes": {
+    "web/web前端/BoardPresentation.js": "8e1befca0e3edb09c277027973f13b11472e4ff869e81a38e71d089e041a6dc2",
+    "web/web前端/GameController.js": "efcda283e107f81df5818386ce65343fb45b98380e850d810ac54df0bc2db33d",
+    "web/web前端/LocalPlayerSetup.js": "2882e9178c5f9ee504d349dad281f99ac45558d0abc11eda962c3c9247368817",
+    "web/web前端/OnlineApp.js": "cb769222cfcb3925a0e80b0fff20e59a8738aedd7efb7cd0f8eb05d3fdcfc860",
+    "web/web前端/OnlineAppI18n.js": "f19526ba0bf646e139b57937261770e44cd0eaf9ee739f88fb1815ff3fc76bb7",
+    "web/web前端/PlayerPalette.js": "b84ab5a8300eeb1b4ffda73bb29ecd4efa1abf9279713ca49fe76971c6ce97b6",
+    "web/web前端/PresentationTokens.js": "681defe92831cda029a62654745eb41752e0fd08a294040036ad84539d12d69e",
+    "web/web前端/Renderer.js": "50f560b3d50392f65bb3449e8e930f29b0e4b4f4d0133fa37187c9776e0d8dd2",
+    "web/web前端/StartingPointSetup.js": "9e058e2a963c16b8fdd33f039607e027f359461bec8867af8ff4f7c997a357c6",
+    "web/web前端/TopologyGraphicEditor.js": "14720fabde1f77c69e5eed576933997e8b08df3cfed7911948b2b3361623728d",
+    "web/web前端/TopologySurface3D.js": "41f7427392010a4f37bf2fa0245959c2bb1e052e9bd32b9b5e08c7fd3dfb2b73",
+    "web/web前端/TurnOrderSetup.js": "83093e3c4dffc4b46454f926d8e71e804ef600bcadeb0a8d6a7a8309f9877596",
+    "web/web前端/WebPresentation.js": "8916aa30be6473592107f5599c29979680dd1affba85c7e2dab40d2142629135",
+    "web/web前端/index.html": "12cf5d8f9ddcaf2021d1902a27d898b43cdde2d460edc164878400ef1dccdc2c",
+    "web/web前端/main.js": "4ad4f12a26a8468ac4978d6ff6b8a579a533dcc11a024e0d64fcede869747f9e",
+    "web/web前端/styles.css": "21d8e2981947b34fe2071af7dcad718a0c52a40eb511172a2fb83b0b6c1198b8",
+    "wechat/minigame/preview/host.js": "4808a355e5c020fc8a0eae50a971e30c3aca4a101f2c292d2c27ec4268104297",
+    "wechat/minigame/preview/index.html": "7b38f7d39fa37080212aa74430bfbb7138e5dbafc1364028f4b117e552aaa75b",
+    "wechat/minigame/src/app.js": "cf9c1f0c0ee6099a6c5ab4783c4efa6741c6e060cfc5795e7c929fc6de7432dc",
+    "wechat/minigame/src/board-editor-ui.js": "28e87fe468adb8d250de238f784a94c96c5084bccb52cf4bf60b2e8c096747b5",
+    "wechat/minigame/src/board.js": "d79978f46ac7c7e0edc1acf4f0299c25837cb25e267b9b1c551a2ac3adac6b70",
+    "wechat/minigame/src/cabins-ui.js": "98aecf6da8d9491dd1991ecdda284ded192d8ecc17c704a3b4a2e475e7cd9d12",
+    "wechat/minigame/src/display.js": "8158a9a4a7b29b0b2f06e954dad83b8e1384e218e96fb5c694d8aa0bd45b1275",
+    "wechat/minigame/src/help-ui.js": "1af4787f422fb063ab28e3b6850dbb492010c97cc2186d1222c2a25c969908c7",
+    "wechat/minigame/src/ladder.js": "0c88f4f11abf43f434842d07b1ccf7543783a4293c7fdc374bdd2f4161898741",
+    "wechat/minigame/src/presentation-ui.js": "ea841d227a1e9c79de51d07719e3a3b2747b38b2898cc85106a5c92ddefe0606",
+    "wechat/minigame/src/reader-flow.js": "1e4fd2e7ae76d384a2d37aa6a4064f3c58763178b77b8a380f6be2e85f7eea2a",
+    "wechat/minigame/src/replay-ui.js": "1843a77e2eb34c1a7f51bd23187cf0909bf013ed95204a3e1897c7d89324e11f",
+    "wechat/minigame/src/screens.js": "dd5283205d97ef7661461cf29834d52e464be250f50b35bba770827490967c32",
+    "wechat/minigame/src/topology-board.js": "b992c21ee42f3f6f33721cd5b638312f34ba0330b4ae4abd07ac6a0f6efd6b66",
+    "wechat/minigame/src/topology-software-surface.js": "9af6de00f490631f6f844d8770e0efba40b533eb4438bff8368dd1cc30e310f6",
+    "wechat/minigame/src/topology/TopologySurface3D.js": "b163222d836d573a1671f04a014c34d013a2a22c1d62036e58fd30acda6b521d",
+    "wechat/minigame/src/turn-order-ui.js": "68001636734820e6ef370e99e88f0ac595d6317a416efc7a5f5018630328d9a2",
+    "wechat/minigame/src/user-info-platform.js": "013fb145fa68d2b43ddf81f75d828f71c64ffdac295038d82c88fa24d4661cd7"
+  },
+  "unchangedRuleSources": {
+    "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "TopologyGameEngine.js": "036001b31e7dcde4eb60389dbb3b82fead723b9121e2e2ee6a6c068ad6a85bdb",
+    "BoardView.js": "4c817883f8d5ff296e80f2ac9b202affb2435a5498e1e5fbbb695a260b144bd8",
+    "TopologyStateCodec.js": "46d1fb42ef8d52c06b1c3c92f06a27155402ef489cad95975621e770d8dfaa59",
+    "ReplayCodec.js": "dbb711488830cfe5dff9f98a02b7b834bc9862d5a82c12e05e90817aa1921486"
+  },
+  "miniSuite": {
+    "tests": 788,
+    "passed": 788,
+    "failed": 0,
+    "skipped": 0,
+    "elapsedMs": 67273.8236,
+    "evidence": {
+      "file": "working/tmp/geometric-space-ui-20261114/mini-full-test-final.log",
+      "sha256": "7f52af880def33b0f1c0b3b9b0d9f32b9beabecb3e0a9ddca82f4049634b5d9b"
+    }
+  },
+  "webScripts": [
+    {
+      "test": "verify-replay-codec.mjs",
+      "exitCode": 0,
+      "elapsedMs": 342
+    },
+    {
+      "test": "verify-player-feedback-replay-fixtures.mjs",
+      "exitCode": 0,
+      "elapsedMs": 632
+    },
+    {
+      "test": "verify-local-game-session.mjs",
+      "exitCode": 0,
+      "elapsedMs": 158
+    },
+    {
+      "test": "verify-local-undo.mjs",
+      "exitCode": 0,
+      "elapsedMs": 2287
+    },
+    {
+      "test": "verify-online-recovery.mjs",
+      "exitCode": 0,
+      "elapsedMs": 576
+    },
+    {
+      "test": "verify-ai-control-flow.mjs",
+      "exitCode": 0,
+      "elapsedMs": 568
+    },
+    {
+      "test": "verify-territory-v2.mjs",
+      "exitCode": 0,
+      "elapsedMs": 1847
+    },
+    {
+      "test": "verify-territory-v3.mjs",
+      "exitCode": 0,
+      "elapsedMs": 391
+    },
+    {
+      "test": "verify-topology-state-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 195
+    },
+    {
+      "test": "verify-topology-rule-parity-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 851
+    },
+    {
+      "test": "verify-topology-autoconnect-v6.mjs",
+      "exitCode": 0,
+      "elapsedMs": 3654
+    },
+    {
+      "test": "verify-topology-round4-paths.mjs",
+      "exitCode": 0,
+      "elapsedMs": 619
+    },
+    {
+      "test": "verify-topology-round3-poles.mjs",
+      "exitCode": 0,
+      "elapsedMs": 3937
+    },
+    {
+      "test": "verify-topology-territory-uniformity.mjs",
+      "exitCode": 0,
+      "elapsedMs": 3008
+    },
+    {
+      "test": "verify-topology-move-atomicity-feedback.mjs",
+      "exitCode": 0,
+      "elapsedMs": 945
+    },
+    {
+      "test": "verify-board-presentation-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 8757
+    },
+    {
+      "test": "verify-web-presentation.mjs",
+      "exitCode": 0,
+      "elapsedMs": 148
+    },
+    {
+      "test": "verify-topology-surface-visual-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 529
+    },
+    {
+      "test": "verify-topology-controller-render-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 1838
+    },
+    {
+      "test": "verify-topology-graphic-editor-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 732
+    },
+    {
+      "test": "verify-topology-atlas-visual-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 138
+    },
+    {
+      "test": "verify-topology-guide-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 163
+    },
+    {
+      "test": "verify-guide-content.mjs",
+      "exitCode": 0,
+      "elapsedMs": 226
+    },
+    {
+      "test": "verify-guide-reading.mjs",
+      "exitCode": 0,
+      "elapsedMs": 187
+    },
+    {
+      "test": "verify-guide-asset-fallback.mjs",
+      "exitCode": 0,
+      "elapsedMs": 175
+    },
+    {
+      "test": "verify-topology-app-lifecycle-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 331
+    },
+    {
+      "test": "verify-topology-app-persistence-v1.mjs",
+      "exitCode": 0,
+      "elapsedMs": 4208
+    },
+    {
+      "test": "verify-fifteen-players.mjs",
+      "exitCode": 0,
+      "elapsedMs": 4730
+    },
+    {
+      "test": "verify-unified-player-shapes.mjs",
+      "exitCode": 0,
+      "elapsedMs": 448
+    },
+    {
+      "test": "verify-local-player-setup.mjs",
+      "exitCode": 0,
+      "elapsedMs": 155
+    }
+  ],
+  "backend": {
+    "passed": 48,
+    "warnings": 4,
+    "evidence": {
+      "file": "working/tmp/geometric-space-ui-20261114/backend-tests.log",
+      "sha256": "41bd9efb3c5ac149875e461557519af5197bb7643fcc35fff29058c3d9fec9db"
+    }
+  },
+  "browser": {
+    "version": "157.0.8103.78",
+    "status": "PASS_ISOLATED_BROWSER",
+    "sourceChangedDuringCheck": [],
+    "sourceInputCount": 229,
+    "cases": [
+      {
+        "platform": "web",
+        "width": 1440,
+        "height": 900,
+        "language": "zh",
+        "initializedMs": 905.1192000000001,
+        "renderMedianMs": 0.19999999925494194,
+        "renderP95Ms": 0.599999999627471,
+        "heapBytes": 16281498,
+        "viewportOverflow": false,
+        "canvas": {
+          "width": 1086,
+          "height": 510
+        },
+        "samples": 80,
+        "ruleStatePreserved": true,
+        "topologyDirectChapter": true,
+        "preferences": {
+          "levels": [
+            "quiet",
+            "off",
+            "full"
+          ],
+          "motion": "reduced",
+          "persistedAfterReload": true,
+          "fullRuleStatePreserved": true
+        },
+        "matchFlow": {
+          "realCanvasMoves": 2,
+          "inputToTwoFramesMs": [
+            35.19999999925494,
+            27.800000000745058
+          ],
+          "restoredFullState": true,
+          "passToResult": true,
+          "replayExport": true,
+          "replaySeekAndExit": true
+        },
+        "keyboardFocus": {
+          "tag": "BUTTON",
+          "name": "中"
+        },
+        "passwordForm": {
+          "inputDriver": "REAL_BROWSER_DOM",
+          "service": "EXPLICIT_SYNTHETIC_HTTP_RESPONSES",
+          "wrongPasswordRetry": true,
+          "realFormSubmissions": 2,
+          "passwordCleared": true,
+          "passwordAbsentFromStorage": true
+        },
+        "errors": []
+      },
+      {
+        "platform": "web",
+        "width": 390,
+        "height": 844,
+        "language": "zh",
+        "initializedMs": 583.2065000000002,
+        "renderMedianMs": 0.19999999925494194,
+        "renderP95Ms": 0.8000000007450581,
+        "heapBytes": 16545898,
+        "viewportOverflow": false,
+        "canvas": {
+          "width": 364,
+          "height": 444
+        },
+        "samples": 80,
+        "ruleStatePreserved": true,
+        "topologyDirectChapter": true,
+        "preferences": {
+          "levels": [
+            "quiet",
+            "off",
+            "full"
+          ],
+          "motion": "reduced",
+          "persistedAfterReload": true,
+          "fullRuleStatePreserved": true
+        },
+        "matchFlow": {
+          "realCanvasMoves": 2,
+          "inputToTwoFramesMs": [
+            28.59999999962747,
+            30.200000001117587
+          ],
+          "restoredFullState": true,
+          "passToResult": true,
+          "replayExport": true,
+          "replaySeekAndExit": true
+        },
+        "keyboardFocus": {
+          "tag": "BUTTON",
+          "name": "中"
+        },
+        "passwordForm": {
+          "inputDriver": "REAL_BROWSER_DOM",
+          "service": "EXPLICIT_SYNTHETIC_HTTP_RESPONSES",
+          "wrongPasswordRetry": true,
+          "realFormSubmissions": 2,
+          "passwordCleared": true,
+          "passwordAbsentFromStorage": true
+        },
+        "errors": []
+      },
+      {
+        "platform": "web",
+        "width": 320,
+        "height": 568,
+        "language": "en",
+        "initializedMs": 577.1844000000001,
+        "renderMedianMs": 0.19999999925494194,
+        "renderP95Ms": 0.5,
+        "heapBytes": 20515290,
+        "viewportOverflow": false,
+        "canvas": {
+          "width": 294,
+          "height": 220
+        },
+        "samples": 80,
+        "ruleStatePreserved": true,
+        "topologyDirectChapter": true,
+        "preferences": {
+          "levels": [
+            "quiet",
+            "off",
+            "full"
+          ],
+          "motion": "reduced",
+          "persistedAfterReload": true,
+          "fullRuleStatePreserved": true
+        },
+        "matchFlow": {
+          "realCanvasMoves": 2,
+          "inputToTwoFramesMs": [
+            29.299999998882413,
+            29.700000001117587
+          ],
+          "restoredFullState": true,
+          "passToResult": true,
+          "replayExport": true,
+          "replaySeekAndExit": true
+        },
+        "keyboardFocus": {
+          "tag": "BUTTON",
+          "name": "中"
+        },
+        "passwordForm": {
+          "inputDriver": "REAL_BROWSER_DOM",
+          "service": "EXPLICIT_SYNTHETIC_HTTP_RESPONSES",
+          "wrongPasswordRetry": true,
+          "realFormSubmissions": 2,
+          "passwordCleared": true,
+          "passwordAbsentFromStorage": true
+        },
+        "errors": []
+      },
+      {
+        "platform": "mini",
+        "width": 390,
+        "height": 844,
+        "language": "zh",
+        "initializedMs": 221.0398000000023,
+        "renderMedianMs": 0.900000000372529,
+        "renderP95Ms": 1.599999999627471,
+        "samples": 40,
+        "heapBytes": 6405236,
+        "buttons": 15,
+        "ruleStatePreserved": true,
+        "matchFlow": {
+          "humanFixture": {
+            "size": 5,
+            "players": 2
+          },
+          "realCanvasSelectAndConfirm": 2,
+          "restoredRuleHash": true,
+          "passToResult": true,
+          "replayAndExit": true,
+          "preferences": {
+            "levels": [
+              "quiet",
+              "off",
+              "full"
+            ],
+            "motion": "reduced",
+            "ruleStatePreserved": true,
+            "persistedAfterReload": true
+          }
+        },
+        "errors": []
+      },
+      {
+        "platform": "mini",
+        "width": 320,
+        "height": 568,
+        "language": "en",
+        "initializedMs": 235.82200000000012,
+        "renderMedianMs": 1.5,
+        "renderP95Ms": 3.099999999627471,
+        "samples": 40,
+        "heapBytes": 6570107,
+        "buttons": 16,
+        "ruleStatePreserved": true,
+        "matchFlow": {
+          "humanFixture": {
+            "size": 5,
+            "players": 2
+          },
+          "realCanvasSelectAndConfirm": 2,
+          "restoredRuleHash": true,
+          "passToResult": true,
+          "replayAndExit": true,
+          "preferences": {
+            "levels": [
+              "quiet",
+              "off",
+              "full"
+            ],
+            "motion": "reduced",
+            "ruleStatePreserved": true,
+            "persistedAfterReload": true
+          }
+        },
+        "errors": []
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "web-zh-1440-lobby.png",
+        "bytes": 128435,
+        "sha256": "956f00c681a2332255476cbf654a13c06d3779bac3cf0df3f387eea6cb1be6b9"
+      },
+      {
+        "file": "web-zh-1440-setup.png",
+        "bytes": 97474,
+        "sha256": "343622ef2e389e1226854a3537c6cd8fadc1b39dbb04bb4c9291722339124cec"
+      },
+      {
+        "file": "web-zh-1440-game.png",
+        "bytes": 92820,
+        "sha256": "a2c687665f200ef9699c673b5e53a35c9fb9b89d6d804b9579391dc62b5ad2d0"
+      },
+      {
+        "file": "web-zh-1440-rules-essential.png",
+        "bytes": 121383,
+        "sha256": "37663699453b4e328f3dc65342e28386bd1134525f47a075187d56758e5a2a1c"
+      },
+      {
+        "file": "web-zh-1440-thanks.png",
+        "bytes": 95194,
+        "sha256": "7c3ac54c49e91053354243cf380a0e044dcaeb0fef9df2f97355e3f15dc2cfa1"
+      },
+      {
+        "file": "web-zh-1440-result.png",
+        "bytes": 93658,
+        "sha256": "1bb5d0d4599612acc3101cefb772fe94d13bad364923d68342d4287340df0cc6"
+      },
+      {
+        "file": "web-zh-1440-replay.png",
+        "bytes": 92420,
+        "sha256": "82ef096bbe35a3e33c976ef34112ccc2aa493a84d9379ad830748819c053e961"
+      },
+      {
+        "file": "web-zh-1440-network-form.png",
+        "bytes": 67258,
+        "sha256": "112bf7613a06815ec5b1f94f2abbb589322475a0df17c4286adfe4412820a5d6"
+      },
+      {
+        "file": "web-zh-390-lobby.png",
+        "bytes": 38763,
+        "sha256": "1eda5a925e4fbe648a6369cc63fdb608ddcccff6518d271e750973c523d24902"
+      },
+      {
+        "file": "web-zh-390-setup.png",
+        "bytes": 25607,
+        "sha256": "3026931f1a675ffcad394d86006114aaa8d60d2a06b83a25850fed7ec2379e86"
+      },
+      {
+        "file": "web-zh-390-game.png",
+        "bytes": 38359,
+        "sha256": "fccf0fef1b01eab72fb3df0553cd4b7140a54426ff14a542548157f04fc34071"
+      },
+      {
+        "file": "web-zh-390-rules-essential.png",
+        "bytes": 51715,
+        "sha256": "f9daf5801295769baf05d7853eb60f43ff7e8ee95088b6cd4915246147f2e1c9"
+      },
+      {
+        "file": "web-zh-390-thanks.png",
+        "bytes": 43009,
+        "sha256": "d892cc38cd490eedcba8412663fe4a722d6c6c88fc1bb93c88e78a89f8226ad7"
+      },
+      {
+        "file": "web-zh-390-result.png",
+        "bytes": 41510,
+        "sha256": "d542f4a208f4b2d52cf5142b2e6f556f1ce209696c33373a47ae0a75691b080c"
+      },
+      {
+        "file": "web-zh-390-replay.png",
+        "bytes": 39137,
+        "sha256": "39790de8a05060f65c8381e5a0a59cdec5e8bea80f75360ef48ba6bcba1a3ed5"
+      },
+      {
+        "file": "web-zh-390-network-form.png",
+        "bytes": 39852,
+        "sha256": "66451988fa8f7e33dca2595a19d2a82c076601d47969867b53ecc8bbbf1ac126"
+      },
+      {
+        "file": "web-en-320-lobby.png",
+        "bytes": 22750,
+        "sha256": "22eeb453b9a160e78e323a294ba5dccca7054f2f282f8873652a27e897a7a41a"
+      },
+      {
+        "file": "web-en-320-setup.png",
+        "bytes": 16768,
+        "sha256": "eecfde2063ad4780d9f895e340d704f0a4abf2d37b7fdd4901386b2173506ba1"
+      },
+      {
+        "file": "web-en-320-game.png",
+        "bytes": 22228,
+        "sha256": "b4c2b79d33131b19a6a75fef5bf58cf697506c0f8a2e5a9e74c70d4fd78fa789"
+      },
+      {
+        "file": "web-en-320-rules-essential.png",
+        "bytes": 23101,
+        "sha256": "037863ec9e3a15fb75d0a06439491bfd1aa97ac763aa83b603b2e3769563cf08"
+      },
+      {
+        "file": "web-en-320-thanks.png",
+        "bytes": 19472,
+        "sha256": "222486b399dc0c7f106aeaf66025cb5de44f0d86efff5a68051c57658e4331d0"
+      },
+      {
+        "file": "web-en-320-result.png",
+        "bytes": 25683,
+        "sha256": "b041dc84265ad5f639d358fff81b62b1d8a8f2baec029707630f106412bfa104"
+      },
+      {
+        "file": "web-en-320-replay.png",
+        "bytes": 23638,
+        "sha256": "ae9cbf6ef2da9062c61514684ac6a1b842204daaffd2d2115708e71b0b930bd4"
+      },
+      {
+        "file": "web-en-320-network-form.png",
+        "bytes": 19782,
+        "sha256": "acdd2790a001a80d0fb290f3d6873d4963917c5ef9a694cd1d529b177a9e868a"
+      },
+      {
+        "file": "mini-zh-390-game.png",
+        "bytes": 42565,
+        "sha256": "b686ae9d3eafcacc22b1684e833075477016c5b91ce5b512a0c3e29f76c8f289"
+      },
+      {
+        "file": "mini-zh-390-setup.png",
+        "bytes": 38070,
+        "sha256": "5ec61c784875caad43168191f524e04c1c5c0ccf419c87de92f8a348aaef81aa"
+      },
+      {
+        "file": "mini-zh-390-guide.png",
+        "bytes": 30046,
+        "sha256": "9a86a6578c66aadff95fd5c741d1db0f019b8404a7efe79ebb88e19d78a44a6e"
+      },
+      {
+        "file": "mini-zh-390-thanks.png",
+        "bytes": 48564,
+        "sha256": "954de1d33d04484c41836ffff241df280b3b4901486ad12f66e8465094b22e03"
+      },
+      {
+        "file": "mini-zh-390-result.png",
+        "bytes": 43415,
+        "sha256": "345c29d6f3625e9e4ecd02bdf0828dc4a12c525953a355a294877411e36d375a"
+      },
+      {
+        "file": "mini-zh-390-replay.png",
+        "bytes": 42879,
+        "sha256": "5fb511f9d744d25702343079ffbe70d49c38ce779032785e6e83d7089b29f201"
+      },
+      {
+        "file": "mini-en-320-game.png",
+        "bytes": 36692,
+        "sha256": "a7e353c3126fa234f2ad1b49cdd96263fd83fcd99dccb3502cfe0460728134a4"
+      },
+      {
+        "file": "mini-en-320-setup.png",
+        "bytes": 23451,
+        "sha256": "44e4df04f4e99c9e490c5ebb2a63a87d4580a6dbf1e035439f184d6c06337b96"
+      },
+      {
+        "file": "mini-en-320-guide.png",
+        "bytes": 22406,
+        "sha256": "0db2b63ccf29a6f80fbc91311aa6d5ad3412be358cea4544136f76739cb78c03"
+      },
+      {
+        "file": "mini-en-320-thanks.png",
+        "bytes": 21519,
+        "sha256": "36fb302adbd6cf3f8825e621101a2a69afaa1c5ad74b2e92b8009c1fb9cbe2dd"
+      },
+      {
+        "file": "mini-en-320-result.png",
+        "bytes": 34807,
+        "sha256": "38e2868cc8aa93fe3205347beb05746fa0a3d5620feef86749bfcba03b3750d9"
+      },
+      {
+        "file": "mini-en-320-replay.png",
+        "bytes": 29885,
+        "sha256": "0bfafcea4c8b6b435bd38e111dd475e60e5739f3695f3843cb76e321143a1b81"
+      }
+    ],
+    "receipt": {
+      "file": "working/tmp/geometric-space-ui-20261114/after/receipt.json",
+      "sha256": "3dd3afe6dcace2529cfdd8ebf7d532c2bb7a83d811c51d5073acc784320a49ea"
+    }
+  },
+  "beforeBrowser": {
+    "cases": [
+      {
+        "platform": "web",
+        "width": 1440,
+        "height": 900,
+        "language": "zh",
+        "initializedMs": 1960.1069000000002,
+        "renderMedianMs": 0.30000000074505806,
+        "renderP95Ms": 1.7999999998137355,
+        "heapBytes": 15135802,
+        "viewportOverflow": false,
+        "canvas": {
+          "width": 1406,
+          "height": 763
+        },
+        "samples": 80,
+        "ruleStatePreserved": true,
+        "topologyDirectChapter": true,
+        "preferences": null,
+        "matchFlow": {
+          "realCanvasMoves": 2,
+          "inputToTwoFramesMs": [
+            54.90000000037253,
+            39.59999999962747
+          ],
+          "restoredFullState": true,
+          "passToResult": true,
+          "replayExport": true,
+          "replaySeekAndExit": true
+        },
+        "keyboardFocus": {
+          "tag": "BUTTON",
+          "name": "棋盘舱"
+        },
+        "errors": []
+      },
+      {
+        "platform": "web",
+        "width": 390,
+        "height": 844,
+        "language": "zh",
+        "initializedMs": 1161.8691999999992,
+        "renderMedianMs": 0.2999999998137355,
+        "renderP95Ms": 0.5,
+        "heapBytes": 14698910,
+        "viewportOverflow": false,
+        "canvas": {
+          "width": 376,
+          "height": 631
+        },
+        "samples": 80,
+        "ruleStatePreserved": true,
+        "topologyDirectChapter": true,
+        "preferences": null,
+        "matchFlow": {
+          "realCanvasMoves": 2,
+          "inputToTwoFramesMs": [
+            52.59999999962747,
+            38.299999999813735
+          ],
+          "restoredFullState": true,
+          "passToResult": true,
+          "replayExport": true,
+          "replaySeekAndExit": true
+        },
+        "keyboardFocus": {
+          "tag": "BUTTON",
+          "name": "棋盘舱"
+        },
+        "errors": []
+      },
+      {
+        "platform": "web",
+        "width": 320,
+        "height": 568,
+        "language": "en",
+        "initializedMs": 1191.8335999999981,
+        "renderMedianMs": 0.2999999998137355,
+        "renderP95Ms": 0.7999999998137355,
+        "heapBytes": 14848014,
+        "viewportOverflow": false,
+        "canvas": {
+          "width": 306,
+          "height": 355
+        },
+        "samples": 80,
+        "ruleStatePreserved": true,
+        "topologyDirectChapter": true,
+        "preferences": null,
+        "matchFlow": {
+          "realCanvasMoves": 2,
+          "inputToTwoFramesMs": [
+            37.299999999813735,
+            40
+          ],
+          "restoredFullState": true,
+          "passToResult": true,
+          "replayExport": true,
+          "replaySeekAndExit": true
+        },
+        "keyboardFocus": {
+          "tag": "BUTTON",
+          "name": "Board Deck"
+        },
+        "errors": []
+      },
+      {
+        "platform": "mini",
+        "width": 390,
+        "height": 844,
+        "language": "zh",
+        "initializedMs": 342.5702999999994,
+        "renderMedianMs": 0.7999999998137355,
+        "renderP95Ms": 1.1000000005587935,
+        "samples": 40,
+        "heapBytes": 6181346,
+        "buttons": 15,
+        "ruleStatePreserved": true,
+        "matchFlow": {
+          "humanFixture": {
+            "size": 5,
+            "players": 2
+          },
+          "realCanvasSelectAndConfirm": 2,
+          "restoredRuleHash": true,
+          "passToResult": true,
+          "replayAndExit": true,
+          "preferences": {}
+        },
+        "errors": []
+      },
+      {
+        "platform": "mini",
+        "width": 320,
+        "height": 568,
+        "language": "en",
+        "initializedMs": 449.8197,
+        "renderMedianMs": 0.8999999994412065,
+        "renderP95Ms": 1.099999999627471,
+        "samples": 40,
+        "heapBytes": 6358849,
+        "buttons": 16,
+        "ruleStatePreserved": true,
+        "matchFlow": {
+          "humanFixture": {
+            "size": 5,
+            "players": 2
+          },
+          "realCanvasSelectAndConfirm": 2,
+          "restoredRuleHash": true,
+          "passToResult": true,
+          "replayAndExit": true,
+          "preferences": {}
+        },
+        "errors": []
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "web-zh-1440-lobby.png",
+        "bytes": 200016,
+        "sha256": "ee8fdbb9e2d5f72b9f8e4f077d88c2d99f99339c5c18bd53a1436d5e0d2779b3"
+      },
+      {
+        "file": "web-zh-1440-setup.png",
+        "bytes": 404590,
+        "sha256": "9dde37a1c33d634ab9cd4a8a83d01a4b0a42113b6ca1a8d2bb57e09662873a68"
+      },
+      {
+        "file": "web-zh-1440-game.png",
+        "bytes": 197319,
+        "sha256": "abc4cee83f84744b2a1ca1e8f4369e11025a39adfc5741794758e4f46582a4ec"
+      },
+      {
+        "file": "web-zh-1440-rules-essential.png",
+        "bytes": 179596,
+        "sha256": "281dfe5ba7d350960676f5412ef159b5d7e3372c48adad905a2d93c243d99d28"
+      },
+      {
+        "file": "web-zh-1440-thanks.png",
+        "bytes": 135734,
+        "sha256": "fc298b2904dacb949ab8b10c05a7898968ab73f6febd68e99f588fdd23dee8c6"
+      },
+      {
+        "file": "web-zh-1440-result.png",
+        "bytes": 221279,
+        "sha256": "458252a15c3f8d7064e067ce95b00794b959c8480245bd94fa3e1f7925f54ec7"
+      },
+      {
+        "file": "web-zh-1440-replay.png",
+        "bytes": 449272,
+        "sha256": "f93e5f8c47a5f18d68d54399d570829bb1a6e1b9ba1fed273b33728ce190d36d"
+      },
+      {
+        "file": "web-zh-390-lobby.png",
+        "bytes": 96257,
+        "sha256": "4727098022d5df24d082f906e9bbb1d4b0722e5e8a82a97f86b9ca034895a15f"
+      },
+      {
+        "file": "web-zh-390-setup.png",
+        "bytes": 105617,
+        "sha256": "215abfb654920283ba2d19ce0d31347ad697320258968a19609958b13e2bfcac"
+      },
+      {
+        "file": "web-zh-390-game.png",
+        "bytes": 93425,
+        "sha256": "1be2bc5bcec9d883e5f8e995023deecf4ece3ec806a504a04d6b09c33154c990"
+      },
+      {
+        "file": "web-zh-390-rules-essential.png",
+        "bytes": 64370,
+        "sha256": "7933fc7c9d67f8c7202a00b26f6807f2d3cd7098ae0bbf756ca359c86480887f"
+      },
+      {
+        "file": "web-zh-390-thanks.png",
+        "bytes": 54774,
+        "sha256": "8856600d5cb2744572982761e1a9ec096696ef33105b8dee8283395862148787"
+      },
+      {
+        "file": "web-zh-390-result.png",
+        "bytes": 132889,
+        "sha256": "66f0f3852f200027eda762aaff1ea2b8cd7dc42c352ec3da5a38b0deaeef2f51"
+      },
+      {
+        "file": "web-zh-390-replay.png",
+        "bytes": 97747,
+        "sha256": "0f307e74f2e21b383afe9b21f72073dca2492115ee953e62b64d6555f7086abc"
+      },
+      {
+        "file": "web-en-320-lobby.png",
+        "bytes": 80863,
+        "sha256": "cd6404c13591f5e0ff585790ac54833c0b402ace8b9c9fa6b4d550cc85aca774"
+      },
+      {
+        "file": "web-en-320-setup.png",
+        "bytes": 75084,
+        "sha256": "ebc10f7d799b9fc41f689a9729f2cfcaa0d1d426c17bc36a1620782fd377be40"
+      },
+      {
+        "file": "web-en-320-game.png",
+        "bytes": 78529,
+        "sha256": "30cd760195f8fe5c7130631f34b1db9e89e612e38d07c635aa1ac274de730f09"
+      },
+      {
+        "file": "web-en-320-rules-essential.png",
+        "bytes": 32995,
+        "sha256": "c5cd4ddebc25d22ee44aed6d35a8de6e13c4bcb72bc069996b2c3e3d4c7b5954"
+      },
+      {
+        "file": "web-en-320-thanks.png",
+        "bytes": 28475,
+        "sha256": "beab71ab10373cce8c17ec42e69121d77685e09f1f95c93469f2dd9043227c63"
+      },
+      {
+        "file": "web-en-320-result.png",
+        "bytes": 83336,
+        "sha256": "236380faf16bc88bcf4eea54529d5d81e71e951eccfbcc5425e8860af2adc8db"
+      },
+      {
+        "file": "web-en-320-replay.png",
+        "bytes": 77608,
+        "sha256": "ffed250e5088ca95c4f4ab45b0739d3f7d5fbc5e9f04b2fd0a4eccdf04355b33"
+      },
+      {
+        "file": "mini-zh-390-game.png",
+        "bytes": 37149,
+        "sha256": "c8c10f33c81cc8677936dbda1db12a399303ae666862a869fb427098c7c0d497"
+      },
+      {
+        "file": "mini-zh-390-setup.png",
+        "bytes": 34910,
+        "sha256": "5522748971096001f4c282d015faa845f0da441f765b6921b627238e7e49160c"
+      },
+      {
+        "file": "mini-zh-390-guide.png",
+        "bytes": 29766,
+        "sha256": "4a47b64c1f0c29861af0aeeb252e3c30b8235d5de5debc46f45f51336538552b"
+      },
+      {
+        "file": "mini-zh-390-thanks.png",
+        "bytes": 46810,
+        "sha256": "af0345412850cfc7dad5d158e325350648ae2f6615025fd0c12d98b8800dcfd7"
+      },
+      {
+        "file": "mini-zh-390-result.png",
+        "bytes": 38558,
+        "sha256": "a69c43a82005030960c78e8e65a5100739da13ec7ce6d0e8ee6adecf046ec1af"
+      },
+      {
+        "file": "mini-zh-390-replay.png",
+        "bytes": 37681,
+        "sha256": "c35743dcbacff6529cc39872c186abe1effdeb6f5b55210bad82a8fe76a4455a"
+      },
+      {
+        "file": "mini-en-320-game.png",
+        "bytes": 33766,
+        "sha256": "81d7f0f9d4f28aa9cdae5eb6c9582df89d30450ceb868912daeeaa0bc25263ab"
+      },
+      {
+        "file": "mini-en-320-setup.png",
+        "bytes": 20137,
+        "sha256": "cd924ec7f9a6814b52ea47736afdcaeb9cfc18e9b263e98aa9bf4d628745d8c4"
+      },
+      {
+        "file": "mini-en-320-guide.png",
+        "bytes": 22177,
+        "sha256": "94d1211a79c3d0b4b9c88c0948f403e39fda16a95fbd626021c828e3e951cf8f"
+      },
+      {
+        "file": "mini-en-320-thanks.png",
+        "bytes": 20833,
+        "sha256": "6207b0d5249def454710eeb954a7bcc15fc5a8720b61fe47d2814f8740ca5cdf"
+      },
+      {
+        "file": "mini-en-320-result.png",
+        "bytes": 31843,
+        "sha256": "ee8bf5b4103478ac2ec999bebe7ff9ab8f742bce382a45e480a7cc02b6aedb54"
+      },
+      {
+        "file": "mini-en-320-replay.png",
+        "bytes": 26983,
+        "sha256": "ec246730c1e39c9fd3bd6f7afe25e75a4b968c8ef4729f40a99bd3773c94ce63"
+      }
+    ],
+    "receipt": {
+      "file": "working/tmp/geometric-space-ui-20261114/before/receipt.json",
+      "sha256": "4cdb05b1898078f754a67e475207e1197caa56840888fb625551c9766d014f22"
+    }
+  },
+  "readingBrowser": {
+    "status": "PASS_ISOLATED_READING_BROWSER_ACCEPTANCE",
+    "cases": 10,
+    "screenshots": 24,
+    "receipt": {
+      "file": "working/tmp/geometric-space-ui-20261114/reading-final/receipt.json",
+      "sha256": "111364347612ea7a6e2829d38583d3cf6ecda036f65801a024a9070d59587472"
+    }
+  },
+  "nativeBoardFlow": {
+    "status": "PASS_OFFLINE_NATIVE_HOST_BOARD_FLOW",
+    "browser": "157.0.8103.78",
+    "sameDistAsMiniBuild": true,
+    "pageErrors": [],
+    "nativeWxCallsMocked": true,
+    "deviceVerified": false,
+    "checks": [
+      "native createWxPlatform and real Worker",
+      "inline topology selection",
+      "selection preserves active game",
+      "shared reset starts saved surface",
+      "resign and reset are drawn",
+      "no account/network calls"
+    ],
+    "screenshots": [
+      "board-panel.png",
+      "topology-inline.png",
+      "topology-game.png"
+    ]
+  },
+  "nativeRecovery": {
+    "status": "PASS_BROWSER_CHECKPOINT_RECOVERY",
+    "version": "0.14.4",
+    "browser": "157.0.8103.78",
+    "scope": "Production offline bundles; real Canvas and browser Workers; simulated native wx storage/lifecycle/faults; fresh isolated profile.",
+    "deviceVerified": false,
+    "realCrashReproduced": false,
+    "finalTurn": 4,
+    "finalStateHash": "sha256:6cee25131724523a02bdcdd23322982507246a90d7987ab63cb2602a2504a19e",
+    "checks": [
+      "two moves, background/foreground and a new page/Worker preserve identical checkpoints and complete hash",
+      "save-validation failure preserves newest record through background; retry validates and restores three moves without an empty/older STATE",
+      "native read failure offers retry loading and restores exactly the same three moves",
+      "interrupted fourth write recovers last complete third move, repairs redundancy and persists the next move across another new Worker"
+    ],
+    "hashes": {
+      "game.js": "337bfdbddd027a993bbde802438dcc2f235beb7a1ada16a32cc6991cac83248e",
+      "workers/index.js": "3591823d403b7db6fcf4d2ef6d0bcdefa0beac72621dee0cb585e9d98289e37a",
+      "build-manifest.json": "414d8f2de16cded423ba922aff3ada8a255718c38e1e871b91086aca2762b4dd"
+    },
+    "errors": [],
+    "screenshots": [
+      "retry-loading.png",
+      "restored-four-moves.png"
+    ]
+  },
+  "pairedPerformance": {
+    "baseline": "0d3e9e04",
+    "node": "v22.22.3",
+    "platform": "win32",
+    "backend": "@napi-rs/canvas",
+    "warmup": 3,
+    "rounds": 24,
+    "order": "alternating baseline/candidate",
+    "width3d": 320,
+    "height3d": 320,
+    "sourceHashes": {
+      "wechat/minigame/src/board.js": {
+        "baseline": "6a678e7b2ef8b3b4c8382710d2daeb9a45108c9737ae214725ccb325a6185e9b",
+        "candidate": "d79978f46ac7c7e0edc1acf4f0299c25837cb25e267b9b1c551a2ac3adac6b70"
+      },
+      "wechat/minigame/src/display.js": {
+        "baseline": "8fda724ab7499024cdc2874cb1d73b78a6af99cfb964810f69c08cfd2a55ead6",
+        "candidate": "8158a9a4a7b29b0b2f06e954dad83b8e1384e218e96fb5c694d8aa0bd45b1275"
+      },
+      "wechat/minigame/src/topology-software-surface.js": {
+        "baseline": "5e4a7a25cb165a7325796ed19807e23d8284c6221c68d633b1de90d09bb9addd",
+        "candidate": "9af6de00f490631f6f844d8770e0efba40b533eb4438bff8368dd1cc30e310f6"
+      },
+      "wechat/minigame/src/topology/TopologySurface3D.js": {
+        "baseline": "3ae03d3ec4ad893736dd5c187d9d1e2f4817955801aa8ea1d50c54f5b7b1a194",
+        "candidate": "b163222d836d573a1671f04a014c34d013a2a22c1d62036e58fd30acda6b521d"
+      },
+      "web/web前端/PresentationTokens.js": {
+        "baseline": null,
+        "candidate": "681defe92831cda029a62654745eb41752e0fd08a294040036ad84539d12d69e"
+      },
+      "web/web前端/BoardPresentation.js": {
+        "baseline": null,
+        "candidate": "8e1befca0e3edb09c277027973f13b11472e4ff869e81a38e71d089e041a6dc2"
+      }
+    },
+    "softwareWorkingBuffersBytes": {
+      "baseline": 819200,
+      "candidateCore": 819200,
+      "candidateDecoration": "sparse cached Uint32 index/color pairs; size follows fixed perimeter marks"
+    },
+    "results": [
+      {
+        "name": "mini-2d-N15-15players",
+        "gridSize": 15,
+        "players": 15,
+        "points": 631,
+        "edges": 64,
+        "territoryEnabled": true,
+        "initialMs": [
+          23.925099999998565,
+          22.073100000001432
+        ],
+        "snapshotSha256": "762858610e79811acfbde777db51ea855b39d566278ffbd164aa330cb0ae724e",
+        "baseline": {
+          "medianMs": 5.570000000001528,
+          "p95Ms": 7.128699999999299
+        },
+        "candidate": {
+          "medianMs": 5.53979999999865,
+          "p95Ms": 6.542699999999968
+        }
+      },
+      {
+        "name": "mini-hit-N15-15players",
+        "hitsPerSample": 100,
+        "baseline": {
+          "medianMs": 4.693200000001525,
+          "p95Ms": 6.777299999999741
+        },
+        "candidate": {
+          "medianMs": 4.6679000000003725,
+          "p95Ms": 6.4223000000001775
+        }
+      },
+      {
+        "name": "software-torus-N15-rotate-zoom",
+        "gridSize": 15,
+        "cells": 10584,
+        "lines": 4200,
+        "nodes": 4,
+        "geometryMs": 2381.6278999999977,
+        "initialMs": [
+          119.45060000000012,
+          96.31810000000041
+        ],
+        "territoryEnabled": true,
+        "areas": {
+          "BLACK": {
+            "area": 160,
+            "displayArea": 160
+          },
+          "WHITE": {
+            "area": 1,
+            "displayArea": 1
+          }
+        },
+        "snapshotSha256": "6358892f98af86f86c78fd82336869c2b0ccbd35c9200075a52ae17e5a87e083",
+        "baseline": {
+          "medianMs": 35.76250000000073,
+          "p95Ms": 40.33400000000256
+        },
+        "candidate": {
+          "medianMs": 38.572299999999814,
+          "p95Ms": 70.39329999999973
+        }
+      },
+      {
+        "name": "software-torus-N15-quiet",
+        "gridSize": 15,
+        "baseline": {
+          "medianMs": 35.58329999999842,
+          "p95Ms": 43.915100000001985
+        },
+        "candidate": {
+          "medianMs": 34.7497000000003,
+          "p95Ms": 37.91400000000067
+        }
+      },
+      {
+        "name": "software-torus-N15-off",
+        "gridSize": 15,
+        "baseline": {
+          "medianMs": 34.328999999997905,
+          "p95Ms": 39.44180000000051
+        },
+        "candidate": {
+          "medianMs": 33.95340000000215,
+          "p95Ms": 40.37449999999808
+        }
+      },
+      {
+        "name": "software-double-torus-N15-rotate-zoom",
+        "gridSize": 15,
+        "cells": 21060,
+        "lines": 8184,
+        "nodes": 23,
+        "geometryMs": 5178.241600000001,
+        "initialMs": [
+          147.6513999999952,
+          159.35579999999754
+        ],
+        "territoryEnabled": true,
+        "areas": {
+          "BLACK": {
+            "area": 36,
+            "displayArea": 36
+          },
+          "WHITE": {
+            "area": 61,
+            "displayArea": 61
+          }
+        },
+        "snapshotSha256": "99e4ac4b1977d4227caa85393b9695af4e0e3d19a8439ce2e9b19539e06a3216",
+        "baseline": {
+          "medianMs": 59.85809999999765,
+          "p95Ms": 74.91109999999753
+        },
+        "candidate": {
+          "medianMs": 68.03270000000339,
+          "p95Ms": 76.73249999999825
+        }
+      },
+      {
+        "name": "software-double-torus-N15-quiet",
+        "gridSize": 15,
+        "baseline": {
+          "medianMs": 55.61680000000342,
+          "p95Ms": 78.12979999999516
+        },
+        "candidate": {
+          "medianMs": 64.30320000000211,
+          "p95Ms": 85.71510000000126
+        }
+      },
+      {
+        "name": "software-double-torus-N15-off",
+        "gridSize": 15,
+        "baseline": {
+          "medianMs": 54.52880000000005,
+          "p95Ms": 71.65759999999864
+        },
+        "candidate": {
+          "medianMs": 53.720900000000256,
+          "p95Ms": 86.42629999999917
+        }
+      }
+    ]
+  },
+  "pairedPerformanceReproduction": {
+    "baseline": "0d3e9e04",
+    "node": "v22.22.3",
+    "platform": "win32",
+    "backend": "@napi-rs/canvas",
+    "warmup": 3,
+    "rounds": 24,
+    "order": "alternating baseline/candidate",
+    "width3d": 320,
+    "height3d": 320,
+    "sourceHashes": {
+      "wechat/minigame/src/board.js": {
+        "baseline": "6a678e7b2ef8b3b4c8382710d2daeb9a45108c9737ae214725ccb325a6185e9b",
+        "candidate": "d79978f46ac7c7e0edc1acf4f0299c25837cb25e267b9b1c551a2ac3adac6b70"
+      },
+      "wechat/minigame/src/display.js": {
+        "baseline": "8fda724ab7499024cdc2874cb1d73b78a6af99cfb964810f69c08cfd2a55ead6",
+        "candidate": "8158a9a4a7b29b0b2f06e954dad83b8e1384e218e96fb5c694d8aa0bd45b1275"
+      },
+      "wechat/minigame/src/topology-software-surface.js": {
+        "baseline": "5e4a7a25cb165a7325796ed19807e23d8284c6221c68d633b1de90d09bb9addd",
+        "candidate": "9af6de00f490631f6f844d8770e0efba40b533eb4438bff8368dd1cc30e310f6"
+      },
+      "wechat/minigame/src/topology/TopologySurface3D.js": {
+        "baseline": "3ae03d3ec4ad893736dd5c187d9d1e2f4817955801aa8ea1d50c54f5b7b1a194",
+        "candidate": "b163222d836d573a1671f04a014c34d013a2a22c1d62036e58fd30acda6b521d"
+      },
+      "web/web前端/PresentationTokens.js": {
+        "baseline": null,
+        "candidate": "681defe92831cda029a62654745eb41752e0fd08a294040036ad84539d12d69e"
+      },
+      "web/web前端/BoardPresentation.js": {
+        "baseline": null,
+        "candidate": "8e1befca0e3edb09c277027973f13b11472e4ff869e81a38e71d089e041a6dc2"
+      }
+    },
+    "softwareWorkingBuffersBytes": {
+      "baseline": 819200,
+      "candidateCore": 819200,
+      "candidateDecoration": "sparse cached Uint32 index/color pairs; size follows fixed perimeter marks"
+    },
+    "results": [
+      {
+        "name": "mini-2d-N15-15players",
+        "gridSize": 15,
+        "players": 15,
+        "points": 631,
+        "edges": 64,
+        "territoryEnabled": true,
+        "initialMs": [
+          22.46049999999923,
+          23.097200000000157
+        ],
+        "snapshotSha256": "762858610e79811acfbde777db51ea855b39d566278ffbd164aa330cb0ae724e",
+        "baseline": {
+          "medianMs": 3.7146000000011554,
+          "p95Ms": 6.3770999999997
+        },
+        "candidate": {
+          "medianMs": 3.51759999999922,
+          "p95Ms": 6.404899999999543
+        }
+      },
+      {
+        "name": "mini-hit-N15-15players",
+        "hitsPerSample": 100,
+        "baseline": {
+          "medianMs": 4.238299999999072,
+          "p95Ms": 5.6327000000001135
+        },
+        "candidate": {
+          "medianMs": 4.388700000001336,
+          "p95Ms": 6.531600000000253
+        }
+      },
+      {
+        "name": "software-torus-N15-rotate-zoom",
+        "gridSize": 15,
+        "cells": 10584,
+        "lines": 4200,
+        "nodes": 4,
+        "geometryMs": 2891.235999999999,
+        "initialMs": [
+          103.11069999999745,
+          87.67410000000018
+        ],
+        "territoryEnabled": true,
+        "areas": {
+          "BLACK": {
+            "area": 160,
+            "displayArea": 160
+          },
+          "WHITE": {
+            "area": 1,
+            "displayArea": 1
+          }
+        },
+        "snapshotSha256": "6358892f98af86f86c78fd82336869c2b0ccbd35c9200075a52ae17e5a87e083",
+        "baseline": {
+          "medianMs": 36.151300000001356,
+          "p95Ms": 46.358400000000984
+        },
+        "candidate": {
+          "medianMs": 37.27140000000145,
+          "p95Ms": 58.60259999999835
+        }
+      },
+      {
+        "name": "software-torus-N15-quiet",
+        "gridSize": 15,
+        "baseline": {
+          "medianMs": 36.519899999999325,
+          "p95Ms": 52.840400000000955
+        },
+        "candidate": {
+          "medianMs": 37.602999999999156,
+          "p95Ms": 47.44120000000112
+        }
+      },
+      {
+        "name": "software-torus-N15-off",
+        "gridSize": 15,
+        "baseline": {
+          "medianMs": 35.67989999999918,
+          "p95Ms": 46.80320000000211
+        },
+        "candidate": {
+          "medianMs": 36.56029999999737,
+          "p95Ms": 53.64549999999872
+        }
+      },
+      {
+        "name": "software-double-torus-N15-rotate-zoom",
+        "gridSize": 15,
+        "cells": 21060,
+        "lines": 8184,
+        "nodes": 23,
+        "geometryMs": 4749.025900000001,
+        "initialMs": [
+          129.4412999999986,
+          84.52369999999792
+        ],
+        "territoryEnabled": true,
+        "areas": {
+          "BLACK": {
+            "area": 36,
+            "displayArea": 36
+          },
+          "WHITE": {
+            "area": 61,
+            "displayArea": 61
+          }
+        },
+        "snapshotSha256": "99e4ac4b1977d4227caa85393b9695af4e0e3d19a8439ce2e9b19539e06a3216",
+        "baseline": {
+          "medianMs": 50.63549999999668,
+          "p95Ms": 77.28399999999965
+        },
+        "candidate": {
+          "medianMs": 52.0627999999997,
+          "p95Ms": 70.47720000000118
+        }
+      },
+      {
+        "name": "software-double-torus-N15-quiet",
+        "gridSize": 15,
+        "baseline": {
+          "medianMs": 59.04899999999907,
+          "p95Ms": 85.93560000000434
+        },
+        "candidate": {
+          "medianMs": 63.54910000000382,
+          "p95Ms": 92.16279999999824
+        }
+      },
+      {
+        "name": "software-double-torus-N15-off",
+        "gridSize": 15,
+        "baseline": {
+          "medianMs": 63.51260000000184,
+          "p95Ms": 72.04809999999998
+        },
+        "candidate": {
+          "medianMs": 62.57530000000406,
+          "p95Ms": 74.31869999999617
+        }
+      }
+    ]
+  },
+  "packageBytes": {
+    "baseline": {
+      "mainPackageBytes": 2556629,
+      "totalBytes": 20710445,
+      "runtimeBytes": 20670720
+    },
+    "candidate": {
+      "mainPackageBytes": 2567863,
+      "totalBytes": 20721679,
+      "runtimeBytes": 20681666
+    },
+    "delta": {
+      "mainPackageBytes": 11234,
+      "totalBytes": 11234,
+      "runtimeBytes": 10946
+    }
+  },
+  "offlineCandidate": {
+    "id": "0.14.4-414d8f2de16c-j7DMDY",
+    "profile": "offline",
+    "version": "0.14.4",
+    "packageBytes": 20721679,
+    "files": 35,
+    "receipt": {
+      "file": "local_artifacts/wechat-candidates/0.14.4-414d8f2de16c-j7DMDY/candidate.json",
+      "sha256": "0606346d8cb0ceed7f8f02b1afc18472ab8b3dfc10ecc5a1d35612782a409e70"
+    },
+    "status": "PREPARED_LOCAL_NOT_UPLOADED",
+    "verified": "PASS_CANDIDATE_FILES"
+  },
+  "onlineIntegration": {
+    "status": "PASS_COMPILED_VM_LOCAL_HTTP_WS",
+    "scenarioStatus": "PASS_COMPILED_UI_LOCAL_HTTP_WS",
+    "checks": [
+      "cold launch immediately draws playable board",
+      "declining account consent sends no login or network",
+      "explicit consent reaches real fixture login and account endpoint",
+      "consent persists the packaged HTTPS origin and notice version",
+      "friend entry reuses explicit account consent",
+      "native room setup enables undo and reserves a human Web seat",
+      "drawn room setup creates eight character shared room",
+      "room creator is Mini BLACK",
+      "standalone password mode refuses a correctly signed default-key legacy JWT",
+      "deployed Web password callback receives real 401 for incorrect password",
+      "synthetic legacy account joins Mini room through standalone password verifier",
+      "deployed r2 adapter selects password mode and exchanges credentials without old JWT",
+      "Mini visible point and confirmation reach Web with matching state hash",
+      "online rule reader remains visible while Web move is verified",
+      "real Web controller move reaches compiled Mini Worker with matching state hash",
+      "top return from rules retains the same room and live socket",
+      "visible Mini undo approval rewinds the Web requesters last placement",
+      "undo usage and authoritative history agree",
+      "Web controller can replay the placement after accepted undo",
+      "foreground restores the same authoritative position",
+      "visible skip button sends authoritative pass",
+      "consecutive passes settle identically in both clients",
+      "top return from result details preserves the online finished match",
+      "top return from replay tools preserves online replay cursor and connection",
+      "exit replay restores authoritative finished room before rematch",
+      "visible rematch resets both clients after both votes",
+      "visible resign with confirmation settles both clients",
+      "visible Mini departure preserves the remaining Web result",
+      "visible leave closes room and detaches transport",
+      "deployed r2 binding request uses the shared password session",
+      "optional account UI binds to synthetic legacy Web profile",
+      "account UI unlink restores distinct identities",
+      "standalone verifier still accepts synthetic legacy password after link and unlink",
+      "binding and unbinding each request a fresh password session",
+      "adapter never automatically exchanges the old weak JWT",
+      "shared client storage contains neither fixture password nor authentication tokens",
+      "all Mini requests mapped to loopback",
+      "no hidden runtime or Web peer errors",
+      "no attempted external transport"
+    ],
+    "canvasTaps": 30,
+    "canvasSwipes": 6,
+    "miniRequests": 15,
+    "webRequests": 20,
+    "webSnapshots": 26,
+    "fixtureProcessStopped": true,
+    "scenarioProcessStopped": true,
+    "fixtureDatabasesRemoved": true,
+    "cleanup": {
+      "before": {
+        "timers": 0,
+        "workers": 1,
+        "sockets": 0,
+        "requests": 0
+      },
+      "terminatedWorkers": 1,
+      "closedSockets": 2,
+      "settledRequests": 15,
+      "remaining": {
+        "timers": 0,
+        "workers": 0,
+        "sockets": 0,
+        "requests": 0
+      }
+    },
+    "blocked": 0,
+    "errors": [],
+    "result": {
+      "file": "working/tmp/geometric-space-ui-20261114/online-integration-run13/result.json",
+      "sha256": "365cac0e976dd118d990cc6c7d57a4039789f8be194cc508a9c55bd2e6ad7c5d"
+    },
+    "scenario": {
+      "file": "working/tmp/geometric-space-ui-20261114/online-integration-run13/scenario.json",
+      "sha256": "ed4bc4c941343c4dd26c0ee44830307965fdc8c56a0449f7e62ceb39de655703"
+    },
+    "candidateHashes": {
+      "main": "bc7536e38a0517076193f9582a2ab3222a9e12b2d2cd4d39a6d6a0f4d0555a44",
+      "worker": "3591823d403b7db6fcf4d2ef6d0bcdefa0beac72621dee0cb585e9d98289e37a",
+      "manifest": "cc5f8fd9f7e5a0427cded36aa1ffe8f8c7925fbf5c02c314be797bec633283cb"
+    },
+    "webBundleSha256": "ac20f8ca4743856f5eb6ef9b05ad136d558eb58e6a79ad7bd80e252e2f074295"
+  },
+  "channels": {
+    "source": "COMMITTED_LOCAL",
+    "githubPush": "NOT_PERFORMED",
+    "webActivation": "NOT_PERFORMED",
+    "wechatUpload": "NOT_PERFORMED",
+    "experienceVersion": "NOT_VERIFIED",
+    "wechatHost": "NOT_VERIFIED",
+    "physicalDevice": "NOT_VERIFIED",
+    "review": "NOT_SUBMITTED",
+    "publicRelease": "NOT_PERFORMED"
+  },
+  "onlineCandidate": {
+    "id": "0.14.4-cc5f8fd9f7e5-1ozQ4M",
+    "status": "PREPARED_LOCAL_NOT_UPLOADED",
+    "profile": "online",
+    "packageBytes": 20721724,
+    "files": 35,
+    "receipt": {
+      "file": "working/tmp/geometric-space-ui-20261114/online-candidates/0.14.4-cc5f8fd9f7e5-1ozQ4M/candidate.json",
+      "sha256": "4f9f83071e8765b4560f2760aa934c452fbaab853c6ffcd682590e7fd3fcaf0f"
+    },
+    "verified": "PASS_CANDIDATE_FILES"
+  },
+  "verificationSourceHashes": {
+    "web/tools/verify-geometric-space-ui-browser.mjs": "16881a4010e7d2a310fbdbc1349a55e3ea7cb564e76a540ad0802b15e8311826",
+    "web/tools/verify-geometric-space-review-browser.mjs": "b714187a5946db52409961b13140f372998408be96d7b2897b051f270c1f3249",
+    "web/tools/measure-geometric-presentation.mjs": "dab6304ff780c6ef4e38db377a94b3ab25d60fc07fb8862ad8f54b8381c19192",
+    "wechat/minigame/tools/check-checkpoint-recovery-browser.mjs": "5ea0cf1e059ae651ee7769ceb12eccca9615f6ee143162e1d7d98b1907c6c947",
+    "wechat/minigame/tests/compiled-online-e2e.mjs": "02f72735c0d951eafa6ae22c67f7b72ad73e9ab43460e323792445e4778e9d6e",
+    "wechat/minigame/tests/compiled-online-harness.mjs": "af7961e4aacbd272dae0dce32a0b11db0b5b06791be6434ddbe9bbc6ccce0924",
+    "wechat/minigame/tests/compiled-online-runner.py": "050b209b2afa39606363d37b82c82c43650845f992b298116a66e0d7ce703ddf"
+  }
+}
