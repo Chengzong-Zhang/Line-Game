@@ -49,7 +49,7 @@ test('color order blocks drag a non-rotational four-player order into the next g
     const initialOrder = ['BLACK', 'WHITE', 'PURPLE', 'GREEN'];
     assert.ok(initialOrder.every(player => h.app.getButtons().some(button => button.id === `order-${player}`)),
       'each participant has a direct touch region for its color block');
-    for (const tint of ['#d3e1f6', '#f7ddda', '#e5dbfd', '#cee4da'])
+    for (const tint of ['#1f2839', '#392321', '#2e2739', '#1e3227'])
       assert.ok(fills.includes(tint), `the order strip draws the player color block ${tint}`);
 
     // 3 -> 1 -> 4 -> 2; this is not a rotation of the original seat order.

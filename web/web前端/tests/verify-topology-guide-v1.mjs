@@ -14,6 +14,7 @@ for (const language of ['zh', 'en']) {
 }
 const app = fs.readFileSync(new URL('../OnlineApp.js', import.meta.url), 'utf8');
 assert.match(app, /entryKey === "topology" \? "rules-math-topology"/);
-assert.match(app, /getElementById\("rulesMath-topology"\)/);
+assert.match(app, /resetReadingPosition\(routeChanged && props.initialKey === "rules-math-topology" \? "rulesMath-topology" : null\)/);
+assert.match(app, /getElementById\(anchor\)/);
 assert.doesNotMatch(app, /v-if="topologyEntry"/);
 console.log('verify-topology-guide-v1: PASS (bilingual topology chapter, legacy alias, unique anchor and direct entry)');

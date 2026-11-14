@@ -1,8 +1,10 @@
+import { PLAYER_PALETTE } from "./PlayerPalette.js?v=20261114-geometric-space-r1";
+import { applyPresentationTokens, drawBrandShell, loadPresentationPreferences, resolvePresentation, savePresentationPreferences } from "./WebPresentation.js?v=20261114-geometric-space-r1";
 import { MultiplayerWarmupSession } from "./MultiplayerAIWarmup.js?v=20261029-unified-r1";
 import { topologyTerritoryExplanation } from "./TopologyTerritoryExplanation.js?v=20261112-player-feedback-r1";
 import { createLocalAIWorker } from "./LocalAIWorkerFactory.js?v=20261029-unified-r1";
-import GameController from "./GameController.js?v=20261101-platform-alignment-r1";
-import Renderer from "./Renderer.js?v=20261029-unified-r1";
+import GameController from "./GameController.js?v=20261114-geometric-space-r1";
+import Renderer from "./Renderer.js?v=20261114-geometric-space-r1";
 import GameEngine, { Player, PointState } from "./GameEngine.js?v=20261029-unified-r1";
 import { captureWorkerRequest, isWorkerResultForRequest, serializeEngineState } from "./AIStateProtocol.js?v=20261029-unified-r1";
 import { RESEARCH_FAMILIES, TRANSFER_SEEDS, researchProfile } from "./ResearchAIOptions.js?v=20261029-unified-r1";
@@ -50,7 +52,7 @@ import {
   UI_STYLE_STORAGE_KEY,
   UI_STYLE_ACADEMIC,
   localizeErrorMessage as localizeAppErrorMessage,
-} from "./OnlineAppI18n.js?v=20261029-unified-r1";
+} from "./OnlineAppI18n.js?v=20261114-geometric-space-r1";
 import { ensureGuideRuleImages, getGuideMarkdown, loadGuideMarkdownAssets, parseGuideMarkdown } from "./GuideContent.js?v=20261101-guide-alignment";
 import { getGuideChapterLinks } from "./GuideArticleFormat.js?v=20261031-guide-reading";
 import {
@@ -82,9 +84,9 @@ import {
 import { TrainingContribution, ContributionPanel, supportsContributionActors } from "./TrainingContribution.js?v=20261029-unified-r1";
 import { localAIPlayer, localMatchActors, localMatchMode, localPlayerProfile, normalizeLocalPlayers, normalizeLocalPlayerDraft, prepareLocalPlayersForNewMatch, supportsRootModeAI, loadLocalMatchPreferences, persistLocalMatchPreferences } from "./LocalAIModes.js?v=20261029-unified-r1";
 import { roomSettingsFromBoard, normalizeRoomPlayerSetup } from "./OnlineRoomSettings.js?v=20261029-unified-r1";
-import LocalPlayerSetup from "./LocalPlayerSetup.js?v=20261031-turn-order";
-import TurnOrderSetup, { resizeTurnOrder } from "./TurnOrderSetup.js?v=20261031-turn-order";
-import StartingPointSetup from "./StartingPointSetup.js?v=20261029-unified-r1";
+import LocalPlayerSetup from "./LocalPlayerSetup.js?v=20261114-geometric-space-r1";
+import TurnOrderSetup, { resizeTurnOrder } from "./TurnOrderSetup.js?v=20261114-geometric-space-r1";
+import StartingPointSetup from "./StartingPointSetup.js?v=20261114-geometric-space-r1";
 import TopologyStartingPointSetup, { topologyDefaultDefinition } from "./TopologyStartingPointSetup.js?v=20261029-unified-r1";
 import { createTopologyStartingDefinition, prepareTopologyNewMatchSettings } from "./TopologyStartingPoints.js?v=20261029-unified-r1";
 import { randomInitialPositions, randomInitialRoots, requiresExplicitStartingPoints, startingPointSettings } from "./StartingPoints.js?v=20261029-unified-r1";
@@ -94,9 +96,9 @@ import { compileBoard } from "./BoardCompiler.js?v=20261029-unified-r1";
 import { createProductSurfacePreset as createSurfacePreset, PRODUCT_SURFACE_PRESETS } from "./ProductSurfacePresets.js?v=20261030-topology-fix";
 import { generateBoard, randomBoardGeometrySignature } from "./RandomBoard.js?v=20261029-unified-r1";
 import { TOPOLOGY_AI_ROUTE } from "./TopologyAIAdapter.js?v=20261029-unified-r1";
-import { TopologyGraphicEditor } from "./TopologyGraphicEditor.js?v=20261029-unified-r1";
+import { TopologyGraphicEditor } from "./TopologyGraphicEditor.js?v=20261114-geometric-space-r1";
 import { SharedLadderPanel } from "./SharedLadder.js?v=20261029-unified-r1";
-import { mountTopologySurface3D } from "./TopologySurface3D.js?v=20261029-unified-r1";
+import { mountTopologySurface3D } from "./TopologySurface3D.js?v=20261114-geometric-space-r1";
 import { TOPOLOGY_TUTORIAL_STEPS, topologyTutorialText } from "./TopologyTutorial.js?v=20261029-unified-r1";
 import {
   addBoundaryVertex,
@@ -382,14 +384,9 @@ function readPayloadMatchPhase(payload, fallbackPhase) {
     ?? fallbackPhase;
 }
 
-const PLAYER_ACCENT_CLASS = Object.freeze({
-  [Player.BLACK]: "player-accent-blue",
-  [Player.WHITE]: "player-accent-red",
-  [Player.PURPLE]: "player-accent-purple",
-  [Player.GREEN]: "player-accent-green",
-  [Player.ORANGE]: "player-accent-orange",
-  [Player.CYAN]: "player-accent-cyan",
-});
+const PLAYER_ACCENT_CLASS = Object.freeze(Object.fromEntries(
+  Object.entries(PLAYER_PALETTE).map(([player, entry]) => [player, `player-accent-${entry.accent}`]),
+));
 
 function getPlayerAccentClass(player) {
   return PLAYER_ACCENT_CLASS[player] ?? "";
@@ -566,7 +563,9 @@ const ScorePanel = {
         props.uiStyle,
       )
     ));
-    const localRoleLabel = computed(() => formatAppPlayerName(props.session.color, props.language, props.uiStyle));
+    const localRoleLabel = computed(() => isOnlineMatch.value
+      ? formatAppPlayerName(props.session.color, props.language, props.uiStyle)
+      : (props.language === "zh" ? "同机对局" : "Shared device"));
     const winnerLabel = computed(() => formatGameWinner(
       props.gameState.winner,
       activePlayers.value,
@@ -597,7 +596,7 @@ const ScorePanel = {
         const accent = getPlayerAccentClass(player).replace("player-accent-", "");
         return {
           ...namedCard,
-          label: texts.value[`${accent}Territory`],
+          label: texts.value[`${accent}Territory`] ?? `${namedCard.name}${texts.value.territorySuffix}`,
           value: scores?.[player],
           className: `score-card-${accent}`,
         };
@@ -647,7 +646,7 @@ const ScorePanel = {
 
       <dl class="meta-list">
         <div>
-          <dt>{{ texts.yourSide }}</dt>
+          <dt>{{ session.roomId ? texts.yourSide : (language === 'zh' ? '参与方式' : 'Play mode') }}</dt>
           <dd>{{ localRoleLabel }}</dd>
         </div>
         <div>
@@ -1004,6 +1003,7 @@ const TopologySetupPanel = {
     definition: { type: Object, default: null },
     boardHash: { type: String, default: "" },
     source: { type: String, default: "" },
+    presentation: { type: Object, default: () => ({}) },
     message: { type: String, default: "" },
     seed: { type: String, default: "surface-1" },
     draft: { type: Object, required: true },
@@ -1094,7 +1094,7 @@ const TopologySetupPanel = {
 
         <details class="local-player-advanced">
           <summary>{{ zh ? '自定义地图' : 'Custom map' }}</summary>
-          <TopologyGraphicEditor :draft="draft" :language="language" :grid-size="gridSize" :message="message" :disabled="locked || busy"
+          <TopologyGraphicEditor :presentation="presentation" :draft="draft" :language="language" :grid-size="gridSize" :message="message" :disabled="locked || busy"
             @vertex="$emit('draft-add', $event)" @close="$emit('draft-close')"
             @undo="$emit('draft-undo')" @reset="$emit('draft-reset')" @seam="$emit('draft-add-seam', $event)"
             @new-ring="$emit('draft-new-ring')" @delete-ring="$emit('draft-delete-ring', $event)" />
@@ -1719,7 +1719,9 @@ const ControlPanel = {
       <p class="action-feedback" :class="actionFeedback ? 'is-' + actionFeedbackTone : 'is-empty'" aria-live="polite">
         {{ actionFeedback }}
       </p>
-      <div v-if="emojiOptions.length" class="chat-emoji-toolbar" role="group" aria-label="chat emoji">
+      <details v-if="emojiOptions.length" class="chat-emoji-disclosure">
+        <summary>{{ language === 'zh' ? '表情互动' : 'Reactions' }}</summary>
+        <div class="chat-emoji-toolbar" role="group" :aria-label="language === 'zh' ? '对局表情' : 'Match reactions'">
         <button
           v-for="emoji in emojiOptions"
           :key="emoji.content"
@@ -1731,7 +1733,8 @@ const ControlPanel = {
         >
           {{ emoji.content }}
         </button>
-      </div>
+        </div>
+      </details>
     </section>
   `,
 };
@@ -2416,12 +2419,12 @@ const TutorialCard = {
 };
 
 const TopologySurfacePreview = {
-  props: { snapshot: { type: Object, required: true }, language: String },
+  props: { snapshot: { type: Object, required: true }, language: String, presentation: { type: Object, default: () => ({}) } },
   setup(props) {
     const host = ref(null);
     let surface = null;
-    onMounted(() => { surface = mountTopologySurface3D(host.value, props.snapshot, { language: props.language }); });
-    watch(() => [props.snapshot, props.language], ([snapshot, language]) => surface?.update(snapshot, { language }));
+    onMounted(() => { surface = mountTopologySurface3D(host.value, props.snapshot, { language: props.language, presentation: props.presentation }); });
+    watch(() => [props.snapshot, props.language, props.presentation], ([snapshot, language, presentation]) => surface?.update(snapshot, { language, presentation }), { deep: true });
     onBeforeUnmount(() => { surface?.destroy(); surface = null; });
     return { host };
   },
@@ -2430,25 +2433,28 @@ const TopologySurfacePreview = {
 
 const TopologySurfaceExpandable = {
   components: { TopologySurfacePreview },
-  props: { snapshot: { type: Object, required: true }, language: String },
+  props: { snapshot: { type: Object, required: true }, language: String, presentation: { type: Object, default: () => ({}) } },
   setup() { return { opened: ref(false) }; },
   template: `<details class="topology-live-preview" @toggle="opened = $event.target.open">
     <summary>{{ language === 'zh' ? '查看曲面与领地' : 'View surface and territory' }}</summary>
-    <TopologySurfacePreview v-if="opened" :snapshot="snapshot" :language="language" />
+    <TopologySurfacePreview v-if="opened" :snapshot="snapshot" :language="language" :presentation="presentation" />
   </details>`,
 };
 
 const SettlementBoardPreview = {
   name: "SettlementBoardPreview",
-  props: { snapshot: { type: Object, required: true }, language: { type: String, required: true } },
+  props: { snapshot: { type: Object, required: true }, language: { type: String, required: true }, presentation: { type: Object, default: () => ({}) } },
   setup(props) {
     const canvas = ref(null);
     let renderer = null;
     onMounted(() => {
-      renderer = new Renderer(canvas.value, { minCssWidth: 1, minCssHeight: 1 });
+      renderer = new Renderer(canvas.value, { minCssWidth: 1, minCssHeight: 1, presentation: props.presentation });
       renderer.render(props.snapshot);
     });
-    watch(() => props.snapshot, (snapshot) => { if (renderer && snapshot?.boardMatrix) renderer.render(snapshot); });
+    watch(() => [props.snapshot, props.presentation], ([snapshot, presentation]) => {
+      renderer?.setPresentation(presentation);
+      if (renderer && snapshot?.boardMatrix) renderer.render(snapshot);
+    }, { deep: true });
     onBeforeUnmount(() => { renderer?.destroy(); renderer = null; });
     return { canvas };
   },
@@ -2488,6 +2494,7 @@ const ResultModal = {
       type: Array,
       default: () => [],
     },
+    presentation: { type: Object, default: () => ({}) },
     overlayResult: {
       type: Object,
       default: null,
@@ -2637,8 +2644,8 @@ const ResultModal = {
             </template>
           </p>
           <p v-else class="result-summary">{{ summary }}</p>
-          <TopologySurfacePreview v-if="gameState.isTopologyBoard" :snapshot="gameState.snapshot" :language="language" />
-          <SettlementBoardPreview v-else-if="gameState.gameOver && gameState.snapshot?.boardMatrix" :snapshot="gameState.snapshot" :language="language" />
+          <TopologySurfacePreview v-if="gameState.isTopologyBoard" :snapshot="gameState.snapshot" :language="language" :presentation="presentation" />
+          <SettlementBoardPreview v-else-if="gameState.gameOver && gameState.snapshot?.boardMatrix" :snapshot="gameState.snapshot" :language="language" :presentation="presentation" />
           <button
             class="action-button action-button-primary"
             :disabled="overlayResult ? false : !allowReset"
@@ -2898,7 +2905,7 @@ const GuideReaderModal = {
   components: {
     GuideInlineText,
   },
-  emits: ["close"],
+  emits: ["close", "update:language"],
   props: {
     entry: {
       type: Object,
@@ -2926,9 +2933,15 @@ const GuideReaderModal = {
       }
       return subEntries.find((item) => item.key === activeSubKey.value) ?? subEntries[0];
     });
-    const displayBlocks = computed(() => buildGuideDisplayBlocks(activeReadableEntry.value?.blocks ?? []));
-    const chapterLinks = computed(() => getGuideChapterLinks(displayBlocks.value));
     const isCredits = computed(() => props.entry?.key === "thanks");
+    const displayBlocks = computed(() => buildGuideDisplayBlocks(activeReadableEntry.value?.blocks ?? [])
+      .map((block, index) => isCredits.value && block.type === "meta"
+        ? { ...block, id: `thanks-section-${index}` } : block));
+    const chapterLinks = computed(() => isCredits.value
+      ? displayBlocks.value.filter(block => block.type === "meta").map(block => ({
+          id: block.id, tokens: [{ type: "text", text: block.label }],
+        }))
+      : getGuideChapterLinks(displayBlocks.value));
     const updateCurrentChapter = () => {
       const layout = readerLayoutElement.value;
       if (!layout) return;
@@ -2984,7 +2997,7 @@ const GuideReaderModal = {
       }
     };
     const handleReaderKey = (event) => {
-      if (event.key === "Escape") { event.preventDefault(); emit("close"); return; }
+      if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); emit("close"); return; }
       if (event.key !== "Tab") return;
       const elements = [...(readerElement.value?.querySelectorAll("button:not(:disabled), a[href], summary, [tabindex='0']") ?? [])]
         .filter(element => element.getClientRects().length);
@@ -2996,7 +3009,12 @@ const GuideReaderModal = {
       if (value && !previous) {
         returnFocus = document.activeElement;
         nextTick(() => readerElement.value?.querySelector(".guide-close-button")?.focus());
-      } else if (!value) returnFocus?.focus?.();
+      } else if (!value) nextTick(() => {
+        if (props.entry) return;
+        const target = returnFocus?.isConnected && returnFocus.matches?.('button, a[href], input, select, textarea, summary, [tabindex="0"]')
+          ? returnFocus : document.querySelector('.dock-launcher-guide');
+        target?.focus?.();
+      });
     });
 
     const typesetGuideMath = () => {
@@ -3059,6 +3077,7 @@ const GuideReaderModal = {
               <h2 id="guide-reader-title">{{ entry.title }}</h2>
             </div>
             <div class="guide-reader-actions">
+              <button type="button" class="guide-language-action" :aria-label="language === 'zh' ? 'Switch to English' : '切换为中文'" @click="$emit('update:language', language === 'zh' ? 'en' : 'zh')">{{ language === 'zh' ? 'EN' : '中' }}</button>
               <button v-if="chapterLinks.length > 1" type="button" class="guide-header-action" @click="openContents">{{ language === 'zh' ? '目录' : 'Contents' }}</button>
               <button type="button" class="action-button action-button-ghost guide-close-button" :aria-label="texts.guideCloseAction" @click="$emit('close')">
                 {{ language === 'zh' ? '关闭' : 'Close' }}
@@ -3141,7 +3160,7 @@ const GuideReaderModal = {
                     <figcaption v-if="image.alt" class="guide-block-figcaption">{{ image.alt }}</figcaption>
                   </figure>
                 </div>
-                <div v-else-if="block.type === 'meta'" class="guide-block-meta">
+                <div v-else-if="block.type === 'meta'" :id="block.id" tabindex="-1" class="guide-block-meta">
                   <span class="guide-block-meta-label">{{ block.label }}</span>
                   <p class="guide-block-meta-value"><GuideInlineText :tokens="block.tokens" /></p>
                 </div>
@@ -3246,6 +3265,31 @@ const UtilityModal = {
       default: "",
     },
   },
+  setup(props, { emit }) {
+    const modalElement = ref(null);
+    let returnFocus = null;
+    watch(() => props.visible, (visible) => {
+      if (visible) {
+        returnFocus = globalThis.document?.activeElement;
+        nextTick(() => modalElement.value?.querySelector('.utility-close')?.focus());
+      } else nextTick(() => {
+        if (props.visible) return;
+        const target = returnFocus?.isConnected && returnFocus.matches?.('button, a[href], input, select, textarea, summary, [tabindex="0"]')
+          ? returnFocus : document.querySelector('.header-settings');
+        target?.focus?.();
+      });
+    });
+    const handleModalKey = (event) => {
+      if (event.key !== 'Tab') return;
+      const controls = [...(modalElement.value?.querySelectorAll('button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href], summary, [tabindex="0"]') ?? [])]
+        .filter(element => element.getClientRects().length);
+      const first = controls[0];
+      const last = controls.at(-1);
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    };
+    return { modalElement, handleModalKey };
+  },
   template: `
     <transition name="fade">
       <div
@@ -3254,9 +3298,11 @@ const UtilityModal = {
         :class="'utility-overlay-' + variant"
         role="dialog"
         aria-modal="true"
+        :aria-label="title"
+        @keydown="handleModalKey"
         @click.self="$emit('close')"
       >
-        <div class="utility-modal" :class="'utility-modal-' + variant">
+        <div ref="modalElement" class="utility-modal" :class="'utility-modal-' + variant">
           <div class="utility-header">
             <div class="utility-head-copy">
               <h2>{{ title }}</h2>
@@ -3385,6 +3431,26 @@ function createGuideEntries(language = "zh", uiStyle = "casual", guideMarkdownOv
   ];
 }
 
+const GeometricBrand = {
+  props: { presentation: { type: Object, default: () => ({}) } },
+  setup(props) {
+    const canvas = ref(null);
+    let observer = null;
+    const draw = () => { if (canvas.value) drawBrandShell(canvas.value, props.presentation); };
+    onMounted(() => {
+      draw();
+      if (globalThis.ResizeObserver) {
+        observer = new ResizeObserver(draw);
+        observer.observe(canvas.value);
+      }
+    });
+    watch(() => props.presentation, draw, { deep: true });
+    onBeforeUnmount(() => observer?.disconnect());
+    return { canvas };
+  },
+  template: `<canvas ref="canvas" class="geometric-brand-shell" aria-hidden="true"></canvas>`,
+};
+
 const BoardCanvas = {
   name: "BoardCanvas",
   props: {
@@ -3415,6 +3481,7 @@ const BoardCanvas = {
     inputLocked: { type: Boolean, default: false },
     playerCount: { type: Number, default: 2 },
     boardShape: { type: String, default: "triangle" },
+    presentation: { type: Object, default: () => ({}) },
   },
   emits: ["state-change", "controller-ready"],
   setup(props, { emit }) {
@@ -3427,13 +3494,17 @@ const BoardCanvas = {
 
     onMounted(() => {
       controller = new GameController(canvasRef.value, {
-        renderer: { topInset: 52 },
+        renderer: { topInset: 24, presentation: props.presentation },
         onStateChange: handleStateChange,
       });
       emit("controller-ready", controller);
       controller.init();
       controller.setInspectionOverlay(props.inspectionOverlay);
     });
+
+    watch(() => props.presentation, (presentation) => {
+      controller?.renderer?.setPresentation(presentation);
+    }, { deep: true });
 
     watch(() => props.inspectionOverlay, (overlay) => {
       controller?.setInspectionOverlay(overlay);
@@ -3464,9 +3535,9 @@ const BoardCanvas = {
             :aria-disabled="inputLocked ? 'true' : 'false'"
             :aria-busy="aiThinking ? 'true' : 'false'"
           ></canvas>
-          <slot name="tools"></slot>
         </div>
       </div>
+      <slot name="tools"></slot>
       <div class="chat-emoji-layer" aria-live="polite" aria-atomic="false">
         <div
           v-for="burst in emojiBursts"
@@ -3532,6 +3603,7 @@ const App = {
     ResultModal,
     TopologySurfacePreview,
     TopologySurfaceExpandable,
+    GeometricBrand,
     ReplayPanel,
     ReplayControls,
     ReplayInspectorPanel,
@@ -3735,6 +3807,29 @@ const App = {
     const actionFeedbackScope = ref(null);
     const language = ref(getAppInitialLanguage());
     const uiStyle = ref(getAppInitialUiStyle());
+    applyPresentationTokens();
+    const presentationPreferences = ref(loadPresentationPreferences());
+    const motionMedia = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const systemReducedMotion = ref(Boolean(motionMedia?.matches));
+    const lowCostDevice = (globalThis.navigator?.hardwareConcurrency > 0 && globalThis.navigator.hardwareConcurrency <= 2)
+      || (globalThis.navigator?.deviceMemory > 0 && globalThis.navigator.deviceMemory <= 2)
+      || Boolean(globalThis.navigator?.connection?.saveData);
+    const presentation = computed(() => resolvePresentation(presentationPreferences.value, {
+      reducedMotion: systemReducedMotion.value, lowCost: lowCostDevice,
+    }));
+    const presentationSaveFailed = ref(false);
+    watch(presentationPreferences, (preferences) => {
+      presentationSaveFailed.value = !savePresentationPreferences(preferences);
+    }, { deep: true });
+    watch(presentation, (profile) => {
+      const root = globalThis.document?.documentElement;
+      if (!root?.dataset) return;
+      root.dataset.decoration = profile.decorationLevel;
+      root.dataset.motion = profile.motion;
+    }, { immediate: true });
+    const handleSystemMotion = (event) => { systemReducedMotion.value = event.matches; };
+    onMounted(() => motionMedia?.addEventListener?.("change", handleSystemMotion));
+    onBeforeUnmount(() => motionMedia?.removeEventListener?.("change", handleSystemMotion));
     const guideMarkdownOverrides = ref({});
     // Declare this explicitly instead of relying on NetworkManager's default:
     // reconnects must negotiate the same topology capability as new rooms.
@@ -4427,7 +4522,7 @@ const App = {
       if (!pending) scheduleAiMove(gameState.value);
     });
     const handleBoardShapeChange = (shape) => {
-      if (!['triangle', 'hexagon', 'custom'].includes(shape) || settingsLocked.value) return;
+      if (!['triangle', 'diamond', 'hexagon', 'custom'].includes(shape) || settingsLocked.value) return;
       if (shape === "custom") {
         if (selectedPlayerCount.value > 6) {
           selectedPlayerCount.value = 6;
@@ -8350,6 +8445,7 @@ const App = {
     });
 
     return {
+      presentation, presentationPreferences, presentationSaveFailed,
       auth,
       authBusy,
       authError,
@@ -8555,10 +8651,24 @@ const App = {
   },
   template: `
     <main class="app-shell app-shell-focus">
+      <header class="command-header">
+        <div class="command-brand">
+          <span class="lifeline-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div><p class="brand-wordmark">LIFELINE</p><h1>{{ getTexts(language, uiStyle).heroTitle }}</h1></div>
+        </div>
+        <div class="command-header-actions">
+          <div class="header-language" role="group" :aria-label="language === 'zh' ? '语言' : 'Language'">
+            <button type="button" :aria-pressed="language === 'zh'" @click="language = 'zh'">中</button>
+            <button type="button" :aria-pressed="language === 'en'" @click="language = 'en'">EN</button>
+          </div>
+          <button type="button" class="header-settings" @click="handleOpenUtilityDeck('display')">{{ language === 'zh' ? '显示设置' : 'Display' }}</button>
+        </div>
+      </header>
       <section class="stage-layout" :class="{ 'is-replay': replayMode, 'has-replay-inspector': replayMode && replayInspectorOpen }">
         <section class="board-column" :class="{ 'has-tutorial': tutorialActive }">
           <header class="stage-heading">
-            <h1 class="stage-title">{{ getTexts(language, uiStyle).heroTitle }}</h1>
+            <div class="workspace-label"><span class="workspace-dot" aria-hidden="true"></span><h2>{{ replayMode ? (language === 'zh' ? '棋谱复盘' : 'Replay') : tutorialActive ? (language === 'zh' ? '新手引导' : 'Tutorial') : roomStatus !== 'solo' ? (language === 'zh' ? '联机对局' : 'Online match') : localSetupPending ? (language === 'zh' ? '准备棋盘' : 'Prepare your board') : (language === 'zh' ? '本地对局' : 'Local match') }}</h2></div>
+            <span class="workspace-turn">{{ language === 'zh' ? '回合' : 'TURN' }} {{ String(gameState.turnCount ?? 0).padStart(2, '0') }}</span>
           </header>
 
           <TutorialCard
@@ -8573,7 +8683,10 @@ const App = {
             @guide="finishTutorialToGuide"
           />
 
+          <ScorePanel v-if="!localSetupPending || tutorialActive || replayMode || roomStatus !== 'solo'" class="board-score-strip" :game-state="gameState" :session="session" :room-players="roomInfo.players" :language="language" :ui-style="uiStyle" />
+
           <BoardCanvas
+            :presentation="presentation"
             :player-count="gameState.playerCount"
             :board-shape="gameState.boardShape"
             :language="language"
@@ -8629,7 +8742,7 @@ const App = {
             </button>
           </div>
 
-          <TopologySurfaceExpandable v-if="gameState.isTopologyBoard" :snapshot="gameState.snapshot" :language="language" />
+          <TopologySurfaceExpandable v-if="gameState.isTopologyBoard" :snapshot="gameState.snapshot" :language="language" :presentation="presentation" />
 
           <section v-if="!replayMode && gameState.legalRootActions?.length" class="panel panel-subtle root-action-panel" aria-live="polite">
             <strong>{{ language === 'zh' ? (gameState.rootMode === 'relocate' ? '迁移起点（占一回合）' : '增设起点（占一回合）') : (gameState.rootMode === 'relocate' ? 'Relocate root (uses the turn)' : 'Add root (uses the turn)') }}</strong>
@@ -8714,6 +8827,25 @@ const App = {
         </section>
 
 
+        <aside class="mission-rail" :aria-label="language === 'zh' ? '对局信息与入口' : 'Match information and navigation'">
+          <section v-if="localSetupPending && !tutorialActive && !replayMode && roomStatus === 'solo'" class="mission-launch panel">
+            <GeometricBrand :presentation="presentation" />
+            <h2>{{ language === 'zh' ? '从一点，连成世界。' : 'A point. A line. A world.' }}</h2>
+            <p>{{ language === 'zh' ? '建立连接，守住生命线，围合你的领土。' : 'Build connections, defend your lifelines, and enclose territory.' }}</p>
+            <button type="button" class="action-button action-button-primary" @click="handleOpenUtilityDeck('board')">{{ language === 'zh' ? '设置本地 / 人机对局' : 'Set up local / AI match' }} <span aria-hidden="true">↗</span></button>
+            <button type="button" class="action-button action-button-secondary" :disabled="resetDisabled" @click="startLocalMatch">{{ language === 'zh' ? '按当前设置开始' : 'Start with current setup' }}</button>
+          </section>
+          <ScorePanel v-else class="mission-score" :game-state="gameState" :session="session" :room-players="roomInfo.players" :language="language" :ui-style="uiStyle" :status-text="statusText" />
+          <section class="mission-navigation panel">
+            <h2>{{ language === 'zh' ? '探索生命线' : 'Explore Lifeline' }}</h2>
+            <button type="button" @click="handleOpenUtilityDeck('network')"><span>{{ language === 'zh' ? '联机大厅' : 'Online lobby' }}</span><span aria-hidden="true">↗</span></button>
+            <button type="button" @click="handleOpenUtilityDeck('board')"><span>{{ language === 'zh' ? '棋盘设置与棋谱' : 'Board setup & replays' }}</span><span aria-hidden="true">↗</span></button>
+            <button type="button" @click="startTutorial"><span>{{ language === 'zh' ? '新手引导' : 'Learn to play' }}</span><span aria-hidden="true">↗</span></button>
+            <button type="button" @click="handleOpenUtilityDeck('guide')"><span>{{ language === 'zh' ? '规则与设计指南' : 'Rules & design guide' }}</span><span aria-hidden="true">↗</span></button>
+            <button type="button" @click="handleOpenGuideEntry('thanks')"><span>{{ language === 'zh' ? '致谢' : 'Acknowledgements' }}</span><span aria-hidden="true">↗</span></button>
+          </section>
+        </aside>
+
         <details v-if="replayMode" class="replay-detail replay-details-fold" @toggle="replayInspectorOpen = $event.target.open">
           <summary>{{ language === 'zh' ? '着法与分析' : 'Moves and analysis' }}</summary>
           <ReplayInspectorPanel
@@ -8731,6 +8863,26 @@ const App = {
           />
         </details>
       </section>
+
+      <UtilityModal variant="display" :visible="activeUtilityDeck === 'display'" :title="language === 'zh' ? '显示设置' : 'Display settings'" :close-label="language === 'zh' ? '关闭显示设置' : 'Close display settings'" @close="handleCloseUtilityDeck">
+        <section class="display-preferences">
+          <label for="decoration-level">{{ language === 'zh' ? '空间装饰' : 'Spatial decoration' }}</label>
+          <select id="decoration-level" class="input-field" v-model="presentationPreferences.decorationLevel">
+            <option value="auto">{{ language === 'zh' ? '自动 · 适应设备' : 'Automatic · adapt to device' }}</option>
+            <option value="full">{{ language === 'zh' ? '完整 · 网格与刻度' : 'Full · grid and drafting marks' }}</option>
+            <option value="quiet">{{ language === 'zh' ? '简洁 · 降低装饰开销' : 'Quiet · reduced decoration cost' }}</option>
+            <option value="off">{{ language === 'zh' ? '关闭装饰' : 'Decoration off' }}</option>
+          </select>
+          <label for="motion-level">{{ language === 'zh' ? '动态效果' : 'Motion' }}</label>
+          <select id="motion-level" class="input-field" v-model="presentationPreferences.motion">
+            <option value="auto">{{ language === 'zh' ? '跟随系统' : 'Follow system' }}</option>
+            <option value="full">{{ language === 'zh' ? '完整' : 'Full' }}</option>
+            <option value="reduced">{{ language === 'zh' ? '减少动态效果' : 'Reduced motion' }}</option>
+          </select>
+          <p class="help-copy">{{ language === 'zh' ? '自动模式会在低性能设备或省流量模式下使用简洁装饰。' : 'Automatic mode uses quiet decoration on low-performance devices or when data saving is enabled.' }}</p>
+          <p v-if="presentationSaveFailed" class="error-copy" role="status">{{ language === 'zh' ? '当前浏览器无法保存显示偏好，本次设置已生效。' : 'Your display settings are active. This browser could not save them for your next visit.' }}</p>
+        </section>
+      </UtilityModal>
 
       <UtilityModal
         variant="board"
@@ -8798,6 +8950,7 @@ const App = {
             :player-count="selectedPlayerCount"
             :definition="selectedTopologyDefinition"
             :board-hash="selectedTopologyHash"
+            :presentation="presentation"
             :source="selectedTopologySource"
             :message="topologySetupMessage"
             :seed="topologyRandomSeed"
@@ -8977,6 +9130,7 @@ const App = {
       <GuideReaderModal
         :entry="activeGuideEntry"
         :initial-key="activeGuideKey"
+        @update:language="language = $event"
         :language="language"
         :ui-style="uiStyle"
         @close="handleCloseGuideEntry"
@@ -8989,6 +9143,7 @@ const App = {
         :allow-reset="resultResetAllowed"
         :session="session"
         :room-players="roomInfo.players"
+        :presentation="presentation"
         :overlay-result="overlayResult"
         :visible="showClosePrompt"
         :reset-label="resetLabel"

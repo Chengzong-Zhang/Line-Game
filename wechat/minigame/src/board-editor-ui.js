@@ -100,23 +100,23 @@ export function renderBoardEditor(ctx, rect, setup, options = {}) {
   if (canClip) ctx.save();
   try {
     if (canClip) { ctx.beginPath(); ctx.rect(rect.x, rect.y, rect.width, rect.height); ctx.clip(); }
-    for (const p of layout.gridPoints) dot(p, '#b6ac99', Math.max(1, Math.min(2.5, layout.scale * 0.06)));
-    layout.contourPoints.forEach((ring, index) => line(ring, index === layout.selectedRing ? '#c58c32' : '#315843', 2, true));
-    line(layout.path, '#315843', 2);
+    for (const p of layout.gridPoints) dot(p, '#657f9f', Math.max(1, Math.min(2.5, layout.scale * 0.06)));
+    layout.contourPoints.forEach((ring, index) => line(ring, index === layout.selectedRing ? '#4aa8ff' : '#a6b6cc', 2, true));
+    line(layout.path, '#a6b6cc', 2);
     for (const [index, seam] of layout.seams.entries()) {
       for (const [side, e] of seam.edges.entries()) {
-        line([e.a, e.b], '#a156ab', 4);
+        line([e.a, e.b], '#bd9aff', 4);
         // Matching endpoint colours show whether the two sides are reversed.
-        const colors = side === 0 || seam.endpointMap?.[0] === 0 ? ['#d58a23', '#397fbe'] : ['#397fbe', '#d58a23'];
+        const colors = side === 0 || seam.endpointMap?.[0] === 0 ? ['#ffc06c', '#6c9fff'] : ['#6c9fff', '#ffc06c'];
         dot(e.a, colors[0], 3); dot(e.b, colors[1], 3);
         if (typeof ctx.fillText === 'function') {
-          ctx.fillStyle = '#693b78'; ctx.font = '12px sans-serif';
+          ctx.fillStyle = '#bd9aff'; ctx.font = '12px sans-serif';
           ctx.fillText(String(index + 1), (e.a.x + e.b.x) / 2 + 3, (e.a.y + e.b.y) / 2 - 3);
         }
       }
     }
-    for (const e of layout.edges) if (layout.selectedEdges.includes(e.id)) line([e.a, e.b], '#cf8b26', 4);
-    for (const p of layout.points) if (p.owner) dot(p, PLAYER_COLORS[p.owner] ?? '#315843', Math.max(4, Math.min(8, layout.scale * 0.18)));
+    for (const e of layout.edges) if (layout.selectedEdges.includes(e.id)) line([e.a, e.b], '#4aa8ff', 4);
+    for (const p of layout.points) if (p.owner) dot(p, PLAYER_COLORS[p.owner] ?? '#a6b6cc', Math.max(4, Math.min(8, layout.scale * 0.18)));
   } finally { if (canClip) ctx.restore(); }
   return layout;
 }

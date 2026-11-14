@@ -3,7 +3,7 @@ const VUE_CDN_URLS = [
   "https://unpkg.com/vue@3/dist/vue.global.prod.js",
   "https://fastly.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js",
 ];
-const APP_ASSET_VERSION = "20261112-player-feedback-r1";
+const APP_ASSET_VERSION = "20261114-geometric-space-r1";
 
 // main.js 只做两件事：
 // 1. 确保浏览器拿到 Vue 运行时
@@ -29,28 +29,29 @@ function showBootError(message) {
   const mentionsVue = /vue/i.test(normalizedMessage);
   const copy = language === "zh"
     ? {
-      eyebrow: "TriAxis",
+      eyebrow: "LIFELINE",
       title: "页面启动失败",
       body: mentionsVue
         ? "前端运行时没有成功加载，通常是浏览器没有拿到 Vue 运行库。"
         : "前端入口模块没有成功加载，通常是静态资源没有更新、路径失效，或服务器没有返回最新文件。",
     }
     : {
-      eyebrow: "TriAxis",
+      eyebrow: "LIFELINE",
       title: "Page Failed To Start",
       body: mentionsVue
         ? "The frontend runtime did not load successfully. Usually the browser failed to fetch the Vue runtime."
         : "The frontend entry module did not load successfully. Usually the static asset path is stale, the file was not deployed, or the server did not return the latest file.",
     };
 
-  mountPoint.innerHTML = `
-    <section style="max-width:720px;margin:48px auto;padding:24px 28px;border:1px solid rgba(95,70,40,.18);border-radius:24px;background:#fffaf0;color:#3f3426;font:16px/1.6 Georgia, serif;box-shadow:0 20px 60px rgba(74,54,31,.08);">
-      <p style="margin:0 0 8px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#8d7557;">${copy.eyebrow}</p>
-      <h1 style="margin:0 0 12px;font-size:32px;">${copy.title}</h1>
-      <p style="margin:0 0 10px;">${copy.body}</p>
-      <p style="margin:0;">${message}</p>
-    </section>
-  `;
+  mountPoint.replaceChildren();
+  const section = document.createElement("section");
+  section.className = "boot-error";
+  for (const [tag, value] of [["p", copy.eyebrow], ["h1", copy.title], ["p", copy.body], ["p", normalizedMessage]]) {
+    const element = document.createElement(tag);
+    element.textContent = value;
+    section.appendChild(element);
+  }
+  mountPoint.appendChild(section);
 }
 
 function loadScript(url) {
@@ -104,10 +105,10 @@ async function ensureVueRuntime() {
 
 async function importAppModule() {
   const candidates = [
-    new URL(`./OnlineApp.js?v=20261112-player-feedback-r1`, import.meta.url).href,
-    new URL("./OnlineApp.js?v=20261112-player-feedback-r1", import.meta.url).href,
-    `./OnlineApp.js?v=20261112-player-feedback-r1`,
-    "./OnlineApp.js?v=20261112-player-feedback-r1",
+    new URL(`./OnlineApp.js?v=20261114-geometric-space-r1`, import.meta.url).href,
+    new URL("./OnlineApp.js?v=20261114-geometric-space-r1", import.meta.url).href,
+    `./OnlineApp.js?v=20261114-geometric-space-r1`,
+    "./OnlineApp.js?v=20261114-geometric-space-r1",
   ];
   let lastError = null;
 
@@ -128,8 +129,8 @@ async function installTopologyRuntime() {
   // Renderer obtains atlas projection through the matching BoardView registry.
   // Keep both bootstrap-only imports outside legacy data-URL rule modules.
   await Promise.all([
-    import(new URL(`./TopologyGameEngine.js?v=20261112-player-feedback-r1`, import.meta.url).href),
-    import(new URL(`./BoardView.js?v=20261112-player-feedback-r1`, import.meta.url).href),
+    import(new URL(`./TopologyGameEngine.js?v=20261114-geometric-space-r1`, import.meta.url).href),
+    import(new URL(`./BoardView.js?v=20261114-geometric-space-r1`, import.meta.url).href),
   ]);
 }
 

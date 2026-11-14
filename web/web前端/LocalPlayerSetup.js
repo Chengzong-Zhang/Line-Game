@@ -1,5 +1,5 @@
 import { PLAYER_ORDER } from "./GameEngine.js?v=20261029-unified-r1";
-import { PLAYER_PALETTE, playerLabel } from "./PlayerPalette.js?v=20261029-unified-r1";
+import { PLAYER_PALETTE, playerLabel } from "./PlayerPalette.js?v=20261114-geometric-space-r1";
 import { LOCAL_LAB_MODELS, localPlayerChoices, usesGenericBoardAI, normalizeLocalPlayers } from "./LocalAIModes.js?v=20261029-unified-r1";
 import { RESEARCH_FAMILIES } from "./ResearchAIOptions.js?v=20261029-unified-r1";
 import { normalizeRoomPlayerSetup } from "./OnlineRoomSettings.js?v=20261029-unified-r1";

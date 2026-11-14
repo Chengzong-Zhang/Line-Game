@@ -1,3 +1,5 @@
+import { MINI_THEME } from '../../../web/web前端/PresentationTokens.js';
+
 const API_TIMEOUT_MS = 10000;
 const ANONYMOUS_NAMES = new Set(['微信用户', '微信使用者', '匿名用户', '匿名使用者', '匿名', 'wechat user', 'weixin user', 'anonymous']);
 
@@ -48,8 +50,8 @@ function buttonStyle(bounds) {
     const left = bounds?.left ?? bounds?.x, top = bounds?.top ?? bounds?.y;
     const width = bounds?.width ?? bounds?.w, height = bounds?.height ?? bounds?.h;
     if (![left, top, width, height].every(Number.isFinite) || left < 0 || top < 0 || width <= 0 || height <= 0) return null;
-    return { left, top, width, height, lineHeight: height, backgroundColor: '#f2e8d5', color: '#22474b',
-      textAlign: 'center', fontSize: Math.min(14, Math.max(11, height * 0.36)), borderRadius: 10 };
+    return { left, top, width, height, lineHeight: height, backgroundColor: MINI_THEME.white, color: MINI_THEME.ink,
+      textAlign: 'center', fontSize: Math.min(14, Math.max(11, height * 0.36)), borderRadius: 4 };
   } catch (_) { return null; }
 }
 

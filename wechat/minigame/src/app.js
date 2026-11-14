@@ -44,7 +44,10 @@ import { createTopologySetup, addTopologyBoundaryVertex, extendTopologyBoundary,
 import { createTopologyEditorLegacyDefinition, startTopologyBoundaryRing, deleteTopologyBoundaryRing,
   removeTopologySeam, setTopologyRootAtVertex, topologyEditorRootsByCoordinate } from './topology-setup.js';
 
-const THEME = { background: '#f4ede1', ink: '#2a2118', muted: '#695749', border: '#dfd1bb', white: '#fff9ee' };
+import { MINI_THEME, PRESENTATION_TOKENS } from '../../../web/web前端/PresentationTokens.js';
+import { drawPresentationBackdrop, presentationPanelPath, drawPanelCorners } from './presentation-ui.js';
+
+const THEME = MINI_THEME;
 
 export function createApp(platform, config = {}) {
   const canvas = platform.canvas, ctx = canvas.getContext('2d');
@@ -77,7 +80,7 @@ export function createApp(platform, config = {}) {
   const topologyPreviewCache = new WeakMap();
   let topologyPreviewLayout = null, topologyRandomCounter = 0;
   let surface3dCanvas = null, surface3dRenderer = null, surface3dData = null, surface3dRect = null, surface3dYaw = 0.45, surface3dPitch = -0.3, surface3dZoom = 1;
-  let surface3dPaused = false, surface3dTimer = null, surface3dSoftware = false, surface3dDrawKey = null;
+  let surface3dPaused = true, surface3dTimer = null, surface3dSoftware = false, surface3dDrawKey = null;
   const draftSettings = () => selectedTopologyDefinition()
     ? { gridSize: size, playerCount, turnOrder: currentTurnOrder(null), startPlayer, boardShape: 'custom', rootMode: 'classic', rulesVersion: 'surface-v1',
       boardDefinition: selectedTopologyDefinition(), boardHash: topologySetup?.boardHash || session.settings?.boardHash,
@@ -515,7 +518,7 @@ export function createApp(platform, config = {}) {
     const snapshot = session.snapshot;
     if (!isTopologySnapshot(snapshot)) return;
     pauseForPanel();
-    clearTimeout(surface3dTimer); surface3dTimer = null; surface3dPaused = false; surface3dSoftware = false;
+    clearTimeout(surface3dTimer); surface3dTimer = null; surface3dPaused = true; surface3dSoftware = false;
     try {
       surface3dCanvas = platform.createWebGLCanvas?.(512, 512) || null;
       surface3dRenderer = surface3dCanvas && createDepthRenderer(surface3dCanvas);
@@ -566,10 +569,10 @@ export function createApp(platform, config = {}) {
   }
   function redraw() { if (frame === null) frame = platform.frame(() => {
     frame = null; draw(); syncUserInfoControl();
-    if (scene === 'topology-3d' && surface3dRenderer && !surface3dPaused && appVisible && !disposed && surface3dTimer === null) {
+    if (scene === 'topology-3d' && surface3dRenderer && !surface3dPaused && display.presentation.motion !== 'reduced' && appVisible && !disposed && surface3dTimer === null) {
       surface3dTimer = setTimeout(() => {
         surface3dTimer = null;
-        if (scene === 'topology-3d' && !surface3dPaused && appVisible && !disposed) { surface3dYaw += 0.035; redraw(); }
+        if (scene === 'topology-3d' && !surface3dPaused && display.presentation.motion !== 'reduced' && appVisible && !disposed) { surface3dYaw += 0.035; redraw(); }
       }, surface3dSoftware ? 100 : 32);
     }
   }); }
@@ -609,13 +612,28 @@ export function createApp(platform, config = {}) {
     return Math.min(max, lines.length) * (font + 6);
   }
   function rect(x, y, w, h, radius = 14, fill = THEME.white) {
-    ctx.beginPath(); ctx.moveTo(x + radius, y); ctx.lineTo(x + w - radius, y); ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
-    ctx.lineTo(x + w, y + h - radius); ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
-    ctx.lineTo(x + radius, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - radius); ctx.lineTo(x, y + radius);
-    ctx.quadraticCurveTo(x, y, x + radius, y); ctx.fillStyle = fill; ctx.fill();
+    if (radius >= Math.min(w, h) / 2 && w === h) {
+      ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, w / 2, 0, Math.PI * 2);
+    } else if (radius > 8) {
+      const r = Math.min(6, w / 2, h / 2);
+      ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+    } else presentationPanelPath(ctx, x, y, w, h, Math.min(radius, 6));
+    ctx.fillStyle = fill; ctx.fill();
+    if (h >= 32 && w >= 60) {
+      ctx.strokeStyle = THEME.border; ctx.lineWidth = 1; ctx.stroke();
+    }
   }
   function button(id, title, x, y, w, action, { primary = false, disabled = false, height = 48, font = language === 'en' ? 14 : 16, danger = false } = {}) {
-    rect(x, y, w, height, 13, disabled ? '#e7dfd0' : primary ? '#244d3d' : danger ? '#f8e8e2' : clipArea ? '#f3ecdf' : THEME.white);
+    const pressed = !disabled && startTouch && !startTouch.moved
+      && startTouch.x >= x && startTouch.x <= x + w && startTouch.y >= y && startTouch.y <= y + height;
+    const state = PRESENTATION_TOKENS.states[disabled ? 'disabled' : pressed ? 'pressed' : primary ? 'primary' : danger ? 'error' : 'default'];
+    rect(x, y, w, height, 6, state.fill);
+    ctx.strokeStyle = state.stroke; ctx.lineWidth = primary ? 1.5 : 1; ctx.stroke();
+    if (primary && !disabled && display.presentation.decorationLevel !== 'off')
+      drawPanelCorners(ctx, x + 2, y + 2, w - 4, height - 4, state.stroke);
     ctx.font = `${font}px sans-serif, Emoji`;
     const textWidth = w - (id.startsWith('cabin-') ? 6 : 14);
     const lines = []; let line = '';
@@ -630,19 +648,19 @@ export function createApp(platform, config = {}) {
     }
     lines.slice(0, 2).forEach((value, index) => text(value, x + w / 2,
       y + height / 2 + (Math.min(2, lines.length) === 2 ? (index - 0.5) * (font + 3) : 0), font,
-      disabled ? '#9b9183' : primary ? '#fff9ee' : danger ? '#a43730' : THEME.ink, 'center'));
+      state.text, 'center'));
     if (!clipArea || y >= clipArea.y && y + height <= clipArea.y + clipArea.height) buttons.push({ id, x, y, width: w, height, action, disabled });
   }
   function slider(id, title, value, min, max, x, y, width, change, disabled = false) {
-    text(`${title} · ${value}`, x, y + 9, 14, disabled ? '#9b9183' : THEME.ink);
+    text(`${title} · ${value}`, x, y + 9, 14, disabled ? '#8194ae' : THEME.ink);
     const trackX = x + 50, trackWidth = width - 100;
     button(`${id}-decrease`, '−', x, y + 20, 42, () => change(Math.max(min, value - 1)),
       { height: 42, disabled: disabled || value <= min, font: 22 });
     button(`${id}-increase`, '+', x + width - 42, y + 20, 42, () => change(Math.min(max, value + 1)),
       { height: 42, disabled: disabled || value >= max, font: 22 });
-    rect(trackX, y + 38, trackWidth, 5, 2, '#dfd1bb');
+    rect(trackX, y + 38, trackWidth, 5, 2, '#2d405a');
     const knob = trackX + 12 + (trackWidth - 24) * (value - min) / (max - min);
-    rect(knob - 11, y + 29, 22, 22, 11, disabled ? '#bdb4a6' : '#2a2118');
+    rect(knob - 11, y + 29, 22, 22, 11, disabled ? '#4d6788' : '#eaf2ff');
     const item = { id, x: trackX, y: y + 20, width: trackWidth, height: 42, disabled,
       action: () => {}, set: point => change(Math.max(min, Math.min(max, Math.round(min + (point - trackX - 12) / (trackWidth - 24) * (max - min))))) };
     if (!clipArea || item.y >= clipArea.y && item.y + item.height <= clipArea.y + clipArea.height) { buttons.push(item); sliders.push(item); }
@@ -655,7 +673,7 @@ export function createApp(platform, config = {}) {
       { height: 44, font: 12, primary: enabled, disabled });
     button(id, active ? `${numberEditing.text || ' '}│` : String(field.value), x + left, y, width - left,
       onFocus, { height: 44, font: 18, disabled });
-    if (active && numberEditing.error) text(numberEditing.error, x + width, y + 47, 10, '#a43730', 'right');
+    if (active && numberEditing.error) text(numberEditing.error, x + width, y + 47, 10, '#ff938d', 'right');
   }
   function orderStrip(options) {
     const result = drawTurnOrderStrip({ text, rect }, options);
@@ -669,7 +687,7 @@ export function createApp(platform, config = {}) {
     text(`${shown} / ${max}`, x + width / 2, y + 10, 11, THEME.muted, 'center');
     rect(x + 12, y + 29, trackWidth, 4, 2, THEME.border);
     const knob = x + 12 + trackWidth * shown / Math.max(1, max);
-    rect(knob - 9, y + 22, 18, 18, 9, disabled ? '#bdb4a6' : THEME.ink);
+    rect(knob - 9, y + 22, 18, 18, 9, disabled ? '#4d6788' : THEME.ink);
     const item = { id, x, y, width, height: 44, disabled, action: () => {},
       set: point => { replaySeekDraft = Math.max(0, Math.min(max, Math.round((point - x - 12) / trackWidth * max))); redraw(); },
       commit: () => { const cursor = replaySeekDraft; replaySeekDraft = null; if (cursor !== null) change(cursor); } };
@@ -689,7 +707,7 @@ export function createApp(platform, config = {}) {
       ctx.save(); ctx.beginPath(); ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2); ctx.clip();
       ctx.drawImage(avatarEntry.image, x, y, size, size); ctx.restore(); return;
     }
-    ctx.fillStyle = '#8d8578'; ctx.beginPath(); ctx.arc(x + size / 2, y + size * .35, size * .15, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#8194ae'; ctx.beginPath(); ctx.arc(x + size / 2, y + size * .35, size * .15, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(x + size / 2, y + size * .75, size * .27, Math.PI, Math.PI * 2); ctx.fill();
   }
   function header() {
@@ -709,12 +727,13 @@ export function createApp(platform, config = {}) {
     }
     const { width: w, height: h, dpr } = metrics;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = THEME.background; ctx.fillRect(0, 0, w, h);
+    drawPresentationBackdrop(ctx, w, h, display.presentation);
     buttons = []; sliders = []; orderRegions = []; scrollArea = null; clipArea = null; layout = null; boardRect = null; baseLayout = null; const navTop = header(), top = navTop + ((scene === 'game' || scene === 'home') ? 52 : 0);
-    const ui = { metrics, top, text, rect, wrap, button, slider, numberField, orderStrip, seekBar, label, ctx, language, guideImages };
+    const ui = { metrics, top, text, rect, wrap, button, slider, numberField, orderStrip, seekBar, label, ctx, language, guideImages, presentation: display.presentation };
     const cabinUi = { ...ui, top: navTop };
     if (scene === 'topology-3d') {
       text(surface3dData?.surface?.kind === 'atlas' ? (language === 'en' ? 'Unfolded atlas' : '展开面片图') : (language === 'en' ? '3D surface' : '三维曲面'), 24, top, 21, THEME.ink, 'left', 'bold');
-      const side = Math.max(100, Math.min(w - 48, h - metrics.bottom - top - 273));
+      const side = Math.max(100, Math.min(w - 48, h - metrics.bottom - top - 277));
       surface3dRect = { x: 24, y: top + 25, width: side, height: side };
       if (surface3dRenderer && surface3dData) {
         try {
@@ -723,9 +742,9 @@ export function createApp(platform, config = {}) {
             return [a, y * Math.cos(surface3dPitch) - b * Math.sin(surface3dPitch), y * Math.sin(surface3dPitch) + b * Math.cos(surface3dPitch)];
           };
           const renderSize = surface3dSoftware ? 320 : 512;
-          const key = [surface3dYaw, surface3dPitch, surface3dZoom, renderSize, 1].join(':');
+          const key = [surface3dYaw, surface3dPitch, surface3dZoom, renderSize, 1, display.presentation.decorationLevel, display.presentation.motion].join(':');
           if (surface3dDrawKey?.data !== surface3dData || surface3dDrawKey?.renderer !== surface3dRenderer || surface3dDrawKey?.key !== key) {
-            surface3dRenderer.draw(surface3dData, renderSize, renderSize, rotate, surface3dZoom, {}, 1);
+            surface3dRenderer.draw(surface3dData, renderSize, renderSize, rotate, surface3dZoom, {}, 1, display.presentation);
             surface3dDrawKey = { data: surface3dData, renderer: surface3dRenderer, key };
           }
           ctx.drawImage(surface3dCanvas, 24, top + 25, side, side);
@@ -736,15 +755,15 @@ export function createApp(platform, config = {}) {
       }
       if (!surface3dRenderer) wrap(language === 'en' ? '3D preview is unavailable on this device. The atlas board remains playable.' : '此设备暂时无法显示三维预览，仍可使用展开棋盘继续对局。', 24, top + 45, w - 48, 14, THEME.muted, 4);
       const rowY = top + side + 38, half = (w - 56) / 2;
-      button('surface-left', language === 'en' ? 'Rotate left' : '向左旋转', 24, rowY, half, () => { surface3dYaw -= 0.3; redraw(); }, { height: 40 });
-      button('surface-right', language === 'en' ? 'Rotate right' : '向右旋转', 32 + half, rowY, half, () => { surface3dYaw += 0.3; redraw(); }, { height: 40 });
-      button('surface-up', language === 'en' ? 'Tilt up' : '向上旋转', 24, rowY + 48, half, () => { surface3dPitch = Math.max(-1.5, surface3dPitch - 0.3); redraw(); }, { height: 40 });
-      button('surface-down', language === 'en' ? 'Tilt down' : '向下旋转', 32 + half, rowY + 48, half, () => { surface3dPitch = Math.min(1.5, surface3dPitch + 0.3); redraw(); }, { height: 40 });
-      button('surface-minus', '−', 24, rowY + 96, half, () => { surface3dZoom = Math.max(0.4, surface3dZoom / 1.2); redraw(); }, { height: 40 });
-      button('surface-plus', '+', 32 + half, rowY + 96, half, () => { surface3dZoom = Math.min(2.5, surface3dZoom * 1.2); redraw(); }, { height: 40 });
-      button('surface-pause', language === 'en' ? (surface3dPaused ? 'Auto rotate' : 'Pause rotation') : (surface3dPaused ? '自动旋转' : '暂停旋转'), 24, rowY + 144, w - 48,
-        () => { surface3dPaused = !surface3dPaused; redraw(); }, { height: 40 });
-      button('surface-back', language === 'en' ? 'Back to board' : '返回棋盘', 24, rowY + 192, w - 48, () => { clearTimeout(surface3dTimer); surface3dTimer = null; surface3dRenderer?.destroy(); surface3dRenderer = null; surface3dCanvas = null; surface3dData = null; scene = 'game'; redraw(); }, { height: 40 });
+      button('surface-left', language === 'en' ? 'Rotate left' : '向左旋转', 24, rowY, half, () => { surface3dYaw -= 0.3; redraw(); }, { height: 44 });
+      button('surface-right', language === 'en' ? 'Rotate right' : '向右旋转', 32 + half, rowY, half, () => { surface3dYaw += 0.3; redraw(); }, { height: 44 });
+      button('surface-up', language === 'en' ? 'Tilt up' : '向上旋转', 24, rowY + 48, half, () => { surface3dPitch = Math.max(-1.5, surface3dPitch - 0.3); redraw(); }, { height: 44 });
+      button('surface-down', language === 'en' ? 'Tilt down' : '向下旋转', 32 + half, rowY + 48, half, () => { surface3dPitch = Math.min(1.5, surface3dPitch + 0.3); redraw(); }, { height: 44 });
+      button('surface-minus', '−', 24, rowY + 96, half, () => { surface3dZoom = Math.max(0.4, surface3dZoom / 1.2); redraw(); }, { height: 44 });
+      button('surface-plus', '+', 32 + half, rowY + 96, half, () => { surface3dZoom = Math.min(2.5, surface3dZoom * 1.2); redraw(); }, { height: 44 });
+      button('surface-pause', display.presentation.motion === 'reduced' ? (language === 'en' ? 'Reduced motion' : '已减少动态效果') : language === 'en' ? (surface3dPaused ? 'Auto rotate' : 'Pause rotation') : (surface3dPaused ? '自动旋转' : '暂停旋转'), 24, rowY + 144, w - 48,
+        () => { surface3dPaused = !surface3dPaused; redraw(); }, { height: 44, disabled: display.presentation.motion === 'reduced' });
+      button('surface-back', language === 'en' ? 'Back to board' : '返回棋盘', 24, rowY + 192, w - 48, () => { clearTimeout(surface3dTimer); surface3dTimer = null; surface3dRenderer?.destroy(); surface3dRenderer = null; surface3dCanvas = null; surface3dData = null; scene = 'game'; redraw(); }, { height: 44 });
       return;
     }
     if (scene === 'starts') {
@@ -780,7 +799,7 @@ export function createApp(platform, config = {}) {
         { selected: startPoint, target: startDraft[startSeat], display: { ...display, coordinates: true } });
       if (zoomFocus) ctx.restore();
       const duplicate = startPoint && seats.some(player => player !== startSeat && startDraft[player].every((v, i) => v === startPoint[i]));
-      if (duplicate) text(label('startPointOccupied'), w / 2, footer - 12, 13, '#a43730', 'center');
+      if (duplicate) text(label('startPointOccupied'), w / 2, footer - 12, 13, '#ff938d', 'center');
       if (startPreviewRandom) button('starts-shuffle', language === 'en' ? 'Shuffle again' : '再随机一组', 24, footer, w - 48,
         () => { try { shuffleStartPreview(); } catch (error) { void platform.message(errorText(error.message, t())); } }, { height: 44, primary: true });
       else button('start-point-confirm', `${label('confirmStart')} · ${playerLabel(startSeat)}`, 24, footer, w - 48,
@@ -816,7 +835,7 @@ export function createApp(platform, config = {}) {
           : editorTool === 'root' ? (en ? 'Choose a colour, then tap a point. Your saved board changes only after Save.' : '选择颜色后点图放置起点；保存后仅更新下局配置。')
             : editorTool === 'seam' ? (en ? 'Tap two boundary edges to pair them; tap a paired edge to remove its seam.' : '点选两条边后添加接缝；点已有接缝可移除。')
               : (en ? 'Tap corners along grid lines; tap the first point to close a contour.' : '沿格线点选轮廓转角，点回起点闭合，可添加多个边界。'));
-      wrap(hint, 24, top + 31, w - 48, 12, editorMessage || setup.errors?.length ? '#a43730' : THEME.muted, 2);
+      wrap(hint, 24, top + 31, w - 48, 12, editorMessage || setup.errors?.length ? '#ff938d' : THEME.muted, 2);
       ['contour', 'seam', 'root'].forEach((tool, i) => button(`editor-tool-${tool}`, en ? ['Contours', 'Seams', 'Starts'][i] : ['轮廓', '粘边', '起点'][i],
         24 + i * (third + 8), top + 66, third, () => { editorTool = tool; editorMoveFrom = null; editorMessage = ''; redraw(); },
         { height: 38, font: 13, primary: editorTool === tool, disabled: source.playerCount > 6 && tool !== 'root' }));
@@ -1108,7 +1127,7 @@ export function createApp(platform, config = {}) {
       const scoreY = top + (multiScore ? Math.floor(scoreIndex / 3) * 48 : 0);
       if (multiScore) scoreX = 16 + (scoreIndex % 3) * (scoreWidth + scoreGap);
       if (player === null) {
-        rect(scoreX, top, roundWidth, 44, 12, '#eae0cf');
+        rect(scoreX, top, roundWidth, 44, 12, '#142237');
         text(`${label('turn')} ${roundNumber}`, scoreX + roundWidth / 2, top + 22, 14, THEME.ink, 'center');
         scoreX += roundWidth + scoreGap; continue;
       }
@@ -1186,7 +1205,7 @@ export function createApp(platform, config = {}) {
       const botNotice = failedRoomBot() ? (language === 'en' ? 'AI could not move. Reconnect to retry.' : 'AI 暂未完成行动，请重新连接重试。')
         : botResult?.fallback ? (language === 'en' ? 'AI used a fallback legal action this turn.' : 'AI 本回合使用了备用合法行动。') : '';
       if (!compactReplayTools) wrap(error ? errorText(error, t()) : emoteMessage || botNotice || archiveNotice || (replayActionLabel ? `${label('lastAction')} · ${label(replayActionLabel)}` : help), 24, statusTop + (replaying ? 146 : 96), w - 48, compact ? 13 : 14,
-        error ? '#ac554c' : THEME.muted, visibleInspection() ? 2 : 1);
+        error ? '#ff938d' : THEME.muted, visibleInspection() ? 2 : 1);
       if ((lastAction || clockVisible) && !error && !visibleInspection() && !replaying) {
         const actionLabel = { move: 'played', skip: 'passed', resign: 'resigned' }[lastType];
         text([actionLabel ? `${label('lastAction')} · ${label(actionLabel)}` : '', clockLabel].filter(Boolean).join(' · '),
@@ -1229,7 +1248,7 @@ export function createApp(platform, config = {}) {
       const warning = session.saveErrorCode
         ? (language === 'en' ? `Not saved (${session.saveErrorCode}). Retry before leaving.`
           : `尚未保存（${session.saveErrorCode}），请重试后再退出。`) : label('saveError');
-      wrap(warning, 24, footer - 28, w - 48, 12, '#ac554c', 2);
+      wrap(warning, 24, footer - 28, w - 48, 12, '#ff938d', 2);
       button('save-retry', label('retrySave'), 24, footer + (replaying ? 106 : 54), session.replayIndex !== null ? boxW : w - 48, () => { session.save(); redraw(); });
     }
     if (session.replayIndex !== null) {
@@ -1450,7 +1469,7 @@ export function createApp(platform, config = {}) {
       if (active === 'battle' && roomFeedbackPending) { roomFeedbackPending = false; cabinScroll = scrollMax; redraw(); }
       if (cabinScroll > scrollMax) { cabinScroll = scrollMax; redraw(); }
       if (scrollMax) { const track = area.height - 8, thumb = Math.max(24, track * area.height / contentHeight);
-        rect(area.x + area.width + 5, area.y + 4 + (track - thumb) * cabinScroll / scrollMax, 3, thumb, 1, '#c4b28f'); }
+        rect(area.x + area.width + 5, area.y + 4 + (track - thumb) * cabinScroll / scrollMax, 3, thumb, 1, '#4d6788'); }
     }
   }
   function clearEmote() {
@@ -2210,6 +2229,8 @@ export function createApp(platform, config = {}) {
       editorPan: scene === 'board-editor' && editorZoom > 1 && inBoard(p.clientX, p.clientY) ? { ...editorPan } : null,
       focus: zoomFocus && inBoard(p.clientX, p.clientY) ? [...zoomFocus] : null, layout } : null;
     if (startTouch?.cabin === 'battle' && startTouch.scroll !== null) userInfoControl?.hide();
+    if (startTouch && buttons.some(item => !item.disabled && p.clientX >= item.x && p.clientX <= item.x + item.width
+      && p.clientY >= item.y && p.clientY <= item.y + item.height)) redraw();
   });
   platform.touchMove((event) => {
     const touch = startTouch;

@@ -24,8 +24,8 @@ function beginNumberInput({ value, onInput, onConfirm, onBlur }) {
   input.autocomplete = 'off'; input.maxLength = 3; input.value = String(value ?? '');
   input.setAttribute('aria-label', '数字设置 / Number setting'); input.__onBlur = onBlur;
   Object.assign(input.style, { position: 'fixed', zIndex: '10000', left: '50%', bottom: '12px', transform: 'translateX(-50%)',
-    width: 'min(260px, calc(100vw - 32px))', height: '48px', padding: '8px 14px', borderRadius: '12px',
-    border: '1px solid #c9d4c1', background: '#fffef9', color: '#244d3d', font: '18px system-ui', boxShadow: '0 8px 32px #244d3d44' });
+    width: 'min(260px, calc(100vw - 32px))', height: '48px', padding: '8px 14px', borderRadius: '4px',
+    border: '1px solid #4d6788', background: '#142237', color: '#eaf2ff', font: '18px system-ui', boxShadow: '0 8px 32px #02060ecc' });
   numberInput = input;
   input.oninput = () => { if (generation === numberKeyboardGeneration) onInput?.(input.value); };
   input.onkeydown = event => {

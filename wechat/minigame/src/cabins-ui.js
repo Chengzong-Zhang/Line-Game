@@ -3,7 +3,8 @@ import { requiresExplicitStartingPoints } from './core.js';
 import { PLAYER_LABEL_KEYS } from './display.js';
 import { drawLadder } from './ladder.js';
 import { drawTurnOrderStrip } from './turn-order-ui.js';
-export const CABIN_COLORS = { ink: '#2a2118', muted: '#695749', panel: '#fff9ee', gold: '#c69a4b' };
+import { drawSphereGeometry, drawPanelCorners } from './presentation-ui.js';
+export const CABIN_COLORS = { ink: '#eaf2ff', muted: '#a6b6cc', panel: '#142237', gold: '#4aa8ff' };
 export function cabinGeometry(metrics, top) {
   const dock = { x: 16, y: top, width: metrics.width - 32, height: 42 };
   const panel = { x: 12, y: top + 52, width: metrics.width - 24, height: metrics.height - metrics.bottom - top - 60 };
@@ -17,8 +18,10 @@ export function drawCabinDock(ui, active, actions) {
 }
 export function drawCabinFrame(ui, active, close) {
   const { panel } = cabinGeometry(ui.metrics, ui.top);
-  ui.ctx.fillStyle = '#f4ede1'; ui.ctx.fillRect(0, panel.y - 4, ui.metrics.width, ui.metrics.height - panel.y + 4);
-  ui.rect(panel.x, panel.y, panel.width, panel.height, 20, '#fff9ee');
+  ui.ctx.fillStyle = '#070d18'; ui.ctx.fillRect(0, panel.y - 4, ui.metrics.width, ui.metrics.height - panel.y + 4);
+  ui.rect(panel.x, panel.y, panel.width, panel.height, 20, '#142237');
+  if (ui.presentation?.decorationLevel !== 'off') drawPanelCorners(ui.ctx, panel.x + 3, panel.y + 3, panel.width - 6, panel.height - 6);
+  if (active === 'board') drawSphereGeometry(ui.ctx, panel.x + panel.width - 151, panel.y + 26, 12, ui.presentation);
   ui.text(ui.label(`cabin-${active}`), panel.x + 18, panel.y + 25, 19, CABIN_COLORS.ink, 'left', 'bold');
   ui.button('cabin-close', ui.label('backToBoard'), panel.x + panel.width - 108, panel.y + 7, 98, close, { height: 38, font: 14 });
   return { x: panel.x + 16, y: panel.y + 57, width: panel.width - 32, height: panel.height - 69 };
@@ -68,7 +71,7 @@ export function drawBoardCabin(ui, area, state, actions) {
   y += ui.wrap(en ? 'Tap a colour, then drag to reorder. Swipe up or down to scroll.' : '点选颜色后拖动排序；直接上下滑动可滚动面板。', x, y + 3, area.width, 12, CABIN_COLORS.muted, 2) + 10;
   if (state.invalidTurnOrder) {
     y += ui.wrap(en ? 'The turn order is invalid. Restore the default order to continue.' : '行动顺序无效，请恢复默认顺序后继续。',
-      x, y, area.width, 13, '#a43730', 2) + 8;
+      x, y, area.width, 13, '#ff938d', 2) + 8;
     button('turn-order-reset', en ? 'Restore default order' : '恢复默认顺序', x, y, area.width, actions.resetTurnOrder,
       { height: 38, font: 13, disabled: typeof actions.resetTurnOrder !== 'function' }); y += 46;
   }
@@ -186,7 +189,7 @@ export function drawBattleCabin(ui, area, state, actions) {
     item[2], { height: 44, font: 14, disabled: Boolean(item[3]), danger: Boolean(item[4]) })); y += 54; };
   text(en ? 'WeChat account' : '微信账号', area.x, y + 10, 16, CABIN_COLORS.ink, 'left', 'bold'); y += 34;
   if (state.account) {
-    ui.rect(area.x, y, area.width, 72, 14, '#f2eadc');
+    ui.rect(area.x, y, area.width, 72, 14, '#142237');
     actions.avatar?.(area.x + 12, y + 10, 50);
     y += wrap(state.account.displayName || (en ? 'Player' : '玩家'), area.x + 76, y + 23, area.width - 90, 17, CABIN_COLORS.ink, 2) + 55;
     pair(['profile-name', en ? 'Edit nickname' : '修改昵称', actions.editName, state.busy],
@@ -223,7 +226,7 @@ export function drawBattleCabin(ui, area, state, actions) {
       actions.retry, { height: 44, font: 14, disabled: !state.enabled || state.busy }); y += 54; }
     if (state.savedCode) pair(['resume-room', label('resumeRoom'), actions.resume, !state.enabled || state.busy]);
   }
-  if (state.message) y += wrap(state.message, area.x, y + 8, area.width, 14, '#a43730', 4) + 18;
+  if (state.message) y += wrap(state.message, area.x, y + 8, area.width, 14, '#ff938d', 4) + 18;
   if (!state.enabled) y += wrap(label('onlineOff'), area.x, y + 8, area.width, 14, CABIN_COLORS.muted, 3) + 18;
   return y - area.y;
 }

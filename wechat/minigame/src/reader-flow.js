@@ -27,9 +27,9 @@ export function readerFlowLayout(ui, sections, kind, readingLines) {
     const entryHeight = Math.max(48, lines.length * 26 + 16);
     contentsRows.push({ ...anchor, lines, y: contentsY, height: entryHeight });
     contentsY += entryHeight + 8;
-    addText(section.title, credits ? 13 : section.level === 2 ? 21 : 19, credits ? '#876c41' : '#244d3d', 'bold', 8);
+    addText(section.title, credits ? 13 : section.level === 2 ? 21 : 19, credits ? '#4aa8ff' : '#eaf2ff', 'bold', 8);
     for (const paragraph of section.paragraphs) {
-      for (const part of guideReadingParagraphs(paragraph)) addText(part, font, '#302d26', 'normal', 14);
+      for (const part of guideReadingParagraphs(paragraph)) addText(part, font, '#eaf2ff', 'normal', 14);
     }
     if (section.image) {
       const imageHeight = Math.min(420, textWidth * 0.88);
@@ -53,17 +53,17 @@ export function drawFlowReader(ui, state, actions, layout, title, readingLines) 
   for (let i = 0; i < anchors.length; i++) if (anchors[i].offset <= scroll + 12) index = i;
   const current = anchors[index];
   ui.text(contents ? (ui.language === 'en' ? 'Contents' : '目录') : title,
-    24, ui.top + 4, credits ? 27 : 23, '#244d3d', 'left', 'bold');
-  ui.text(ui.language === 'en' ? 'Scroll to read' : '上下滑动阅读', 24, ui.top + 36, 12, '#756c5c');
-  if (maxScroll) ui.text(`${Math.round(scroll / maxScroll * 100)}%`, width - 24, ui.top + 36, 12, '#756c5c', 'right');
-  ui.rect(20, viewport.y - 8, width - 40, viewport.height + 8, 12, '#fffdf8');
+    24, ui.top + 4, credits ? 27 : 23, '#eaf2ff', 'left', 'bold');
+  ui.text(ui.language === 'en' ? 'Scroll to read' : '上下滑动阅读', 24, ui.top + 36, 12, '#a6b6cc');
+  if (maxScroll) ui.text(`${Math.round(scroll / maxScroll * 100)}%`, width - 24, ui.top + 36, 12, '#a6b6cc', 'right');
+  ui.rect(20, viewport.y - 8, width - 40, viewport.height + 8, 12, '#0e1929');
   ui.ctx.save(); ui.ctx.beginPath(); ui.ctx.rect(viewport.x, viewport.y, viewport.width, viewport.height); ui.ctx.clip();
   if (contents) {
     for (const entry of layout.contentsRows) {
       const y = viewport.y + entry.y - scroll;
       if (y < viewport.y || y + entry.height > viewport.y + viewport.height) continue;
       ui.button(`reader-section-${entry.id}`, '', 32, y, width - 64, () => actions.jump(entry.offset), { height: entry.height });
-      entry.lines.forEach((line, i) => ui.text(line, 44, y + 20 + i * 26, 16, '#244d3d', 'left', entry.level === 2 ? 'bold' : 'normal'));
+      entry.lines.forEach((line, i) => ui.text(line, 44, y + 20 + i * 26, 16, '#eaf2ff', 'left', entry.level === 2 ? 'bold' : 'normal'));
     }
   } else {
     for (const row of layout.rows) {
@@ -81,14 +81,14 @@ export function drawFlowReader(ui, state, actions, layout, title, readingLines) 
       } else {
         const message = loaded?.status === 'loading' ? (ui.language === 'en' ? 'Loading diagram…' : '图示加载中…')
           : (ui.language === 'en' ? 'Diagram unavailable. The full explanation is above.' : '图示暂不可用，上方保留完整说明。');
-        readingLines(ui.ctx, message, row.width, 15).forEach((line, i) => ui.text(line, row.x, y + 24 + i * 25, 15, '#756c5c'));
+        readingLines(ui.ctx, message, row.width, 15).forEach((line, i) => ui.text(line, row.x, y + 24 + i * 25, 15, '#a6b6cc'));
       }
     }
   }
   ui.ctx.restore();
   if (maxScroll) {
     const track = viewport.height - 8, thumb = Math.max(24, track * viewport.height / contentHeight);
-    ui.rect(width - 26, viewport.y + 4 + (track - thumb) * scroll / maxScroll, 3, thumb, 1, '#c4b28f');
+    ui.rect(width - 26, viewport.y + 4 + (track - thumb) * scroll / maxScroll, 3, thumb, 1, '#4d6788');
   }
   if (!credits && !contents) {
     const half = (width - 60) / 2;

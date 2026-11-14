@@ -1,5 +1,6 @@
+import { PLAYER_PALETTE } from "./PlayerPalette.js?v=20261114-geometric-space-r1";
 import { PLAYER_ORDER } from './GameEngine.js?v=20261029-unified-r1';
-import { formatPlayerName } from './OnlineAppI18n.js?v=20261029-unified-r1';
+import { formatPlayerName } from './OnlineAppI18n.js?v=20261114-geometric-space-r1';
 
 // Missing legacy order follows the engine's canonical cyclic seat order.
 export function resizeTurnOrder(order, count, starter) {
@@ -16,7 +17,6 @@ export function moveTurnOrder(order, from, to) {
     || from < 0 || to < 0 || from >= order.length || to >= order.length) throw new Error('INVALID_TURN_ORDER');
   const result = [...order]; const [item] = result.splice(from, 1); result.splice(to, 0, item); return result;
 }
-const COLORS = ['#2476ac','#c45548','#8a56a1','#3a885e','#ce7a32','#24919a','#c25f8d','#805d48','#729532','#354d8a','#a67a16','#238378','#a34a91','#6b7583','#cc745a'];
 export default {
   name: 'TurnOrderSetup',
   props: { order: { type:Array, required:true }, language: { type:String, required:true }, uiStyle: { type:String, required:true }, locked: Boolean },
@@ -24,7 +24,7 @@ export default {
   data() { return { dragging: null }; },
   methods: {
     playerName(player) { return formatPlayerName(player, this.language, this.uiStyle); },
-    color(player) { return COLORS[PLAYER_ORDER.indexOf(player)] ?? '#555'; },
+    color(player) { return PLAYER_PALETTE[player]?.color ?? '#8194ae'; },
     move(from,to) { if (!this.locked && to >= 0 && to < this.order.length && from !== to) this.$emit('change', moveTurnOrder(this.order,from,to)); },
     drop(index) { if (this.dragging !== null) this.move(this.dragging,index); this.dragging = null; },
   },

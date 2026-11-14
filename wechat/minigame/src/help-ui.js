@@ -112,7 +112,7 @@ const guideLabel = (kind, lang, fallback) =>
 // Embeds into the game's four-cabin workspace without owning navigation or match state.
 export function drawGuideCabin(ui, state, actions, area) {
   const { text, button } = ui, en = ui.language === 'en'; let y = area.y;
-  const group = title => { text(title, area.x, y + 12, 17, '#2a2118', 'left', 'bold'); y += 36; };
+  const group = title => { text(title, area.x, y + 12, 17, '#eaf2ff', 'left', 'bold'); y += 36; };
   const item = (id, title, kind, primary = false) => { button(id, title, area.x, y, area.width,
     () => actions.select(kind), { height: 44, font: 15, primary }); y += 52; };
   group(en ? 'Rules' : '规则');
@@ -136,9 +136,9 @@ export function drawReader(ui, state, actions) {
   // The caption page already has a practice link. Give its diagram that row's space.
   const footer = current.image ? textFooter + 51 : textFooter;
   readingLines(ui.ctx, current.title, w - 48, 19, 'bold').forEach((line, i) =>
-    text(line, 24, top + i * 24, 19, '#244d3d', 'left', 'bold'));
-  text(`${page + 1} / ${pages.length}`, w - 24, metadataY, 13, '#738476', 'right');
-  text(guideLabel(state.kind, ui.language, label(`help-${state.kind}`)), 24, metadataY, 13, '#738476');
+    text(line, 24, top + i * 24, 19, '#eaf2ff', 'left', 'bold'));
+  text(`${page + 1} / ${pages.length}`, w - 24, metadataY, 13, '#a6b6cc', 'right');
+  text(guideLabel(state.kind, ui.language, label(`help-${state.kind}`)), 24, metadataY, 13, '#a6b6cc');
   rect(20, y - 16, w - 40, footer - y + 2, 14);
   if (current.entries) {
     let entryY = y - 8;
@@ -147,7 +147,7 @@ export function drawReader(ui, state, actions) {
       button(`reader-section-${entry.target}`, '', 32, entryY, w - 64,
         () => { if (target >= 0) actions.page(target); }, { height: entry.height, disabled: target < 0 });
       entry.lines.forEach((line, index) => text(line, 42, entryY + 6 + lineHeight / 2 + index * lineHeight,
-        font, '#244d3d', 'left', entry.level === 2 ? 'bold' : 'normal'));
+        font, '#eaf2ff', 'left', entry.level === 2 ? 'bold' : 'normal'));
       entryY += entry.height + 6;
     }
   } else if (current.image) {
@@ -162,9 +162,9 @@ export function drawReader(ui, state, actions) {
     } else {
       const status = loaded?.status === 'loading' ? (ui.language === 'en' ? 'Loading diagram…' : '图示加载中…')
         : (ui.language === 'en' ? 'Diagram unavailable. The preceding page explains the rule.' : '图示暂不可用，前一页保留完整规则说明。');
-      readingLines(ui.ctx, status, w - 64, font).forEach((line, i) => text(line, 32, y + i * lineHeight, font, '#738476'));
+      readingLines(ui.ctx, status, w - 64, font).forEach((line, i) => text(line, 32, y + i * lineHeight, font, '#a6b6cc'));
     }
-  } else current.lines.forEach((line, i) => text(line, 32, y + i * lineHeight, font, '#244d3d'));
+  } else current.lines.forEach((line, i) => text(line, 32, y + i * lineHeight, font, '#eaf2ff'));
   const half = (w - 60) / 2;
   button('reader-prev', label('previousPage'), 24, footer, half, () => actions.page(page - 1), { height: 44, disabled: page === 0 });
   button('reader-next', label('nextPage'), 36 + half, footer, half, () => actions.page(page + 1), { height: 44, disabled: page + 1 >= pages.length });
@@ -184,8 +184,8 @@ export function drawResult(ui, state, actions) {
   const { metrics: { width: w, height: h, bottom }, top, text, rect, wrap, button, label } = ui;
   const { result, playerLabel } = state, compact = h - bottom - top < 470;
   text(result.forfeited ? (ui.language === 'en' ? 'AI challenge forfeited' : 'AI 挑战已认输') : result.winner === 'DRAW' ? label('draw') : `${playerLabel(result.winner)} ${label('wins')}`,
-    24, top, 25, '#244d3d', 'left', 'bold');
-  text(label('resultScoreUnits'), 24, top + 34, 12, '#738476');
+    24, top, 25, '#eaf2ff', 'left', 'bold');
+  text(label('resultScoreUnits'), 24, top + 34, 12, '#a6b6cc');
   const columns = result.rows.length >= 4 ? 2 : 1;
   const step = compact ? 50 : 68, cardHeight = compact ? 44 : 58, cardWidth = (w - 48 - (columns - 1) * 8) / columns;
   const pageSize = result.rows.length > 6 ? compact ? 4 : 6 : result.rows.length;
@@ -193,20 +193,20 @@ export function drawResult(ui, state, actions) {
   const visibleRows = result.rows.slice(page * pageSize, (page + 1) * pageSize);
   visibleRows.forEach((row, index) => {
     const x = 24 + (index % columns) * (cardWidth + 8), y = top + 61 + Math.floor(index / columns) * step;
-    rect(x, y, cardWidth, cardHeight, 13, row.winner ? '#e2ecdd' : '#fffef9');
+    rect(x, y, cardWidth, cardHeight, 13, row.winner ? '#183757' : '#142237');
     const color = PLAYER_COLORS[row.player];
     text(playerLabel(row.player), x + 12, y + (compact ? 14 : 20), columns > 1 ? 14 : 16, color, 'left', 'bold');
-    text(label(row.resigned ? columns > 1 ? 'resignedShort' : 'resultResigned' : row.winner ? 'wins' : 'resultCounted'), x + 12, y + (compact ? 32 : 42), 11, '#738476');
-    text(row.area, x + cardWidth - 12, y + cardHeight / 2, columns > 1 ? 21 : 24, row.resigned ? '#738476' : '#244d3d', 'right', 'bold');
+    text(label(row.resigned ? columns > 1 ? 'resignedShort' : 'resultResigned' : row.winner ? 'wins' : 'resultCounted'), x + 12, y + (compact ? 32 : 42), 11, '#a6b6cc');
+    text(row.area, x + cardWidth - 12, y + cardHeight / 2, columns > 1 ? 21 : 24, row.resigned ? '#a6b6cc' : '#eaf2ff', 'right', 'bold');
   });
-  wrap(result.forfeited ? (ui.language === 'en' ? 'Recorded as a loss against every AI. Remaining AI are not assigned a winner.' : '本次挑战按负于所有 AI 结算；其余 AI 不判定相互名次。') : label(`result-${result.reason}`), 24, top + 76 + Math.ceil(visibleRows.length / columns) * step, w - 48, 12, '#738476', compact ? 4 : 5);
+  wrap(result.forfeited ? (ui.language === 'en' ? 'Recorded as a loss against every AI. Remaining AI are not assigned a winner.' : '本次挑战按负于所有 AI 结算；其余 AI 不判定相互名次。') : label(`result-${result.reason}`), 24, top + 76 + Math.ceil(visibleRows.length / columns) * step, w - 48, 12, '#a6b6cc', compact ? 4 : 5);
   const half = (w - 60) / 2, footer = h - bottom - 108;
   if (pages > 1) {
     button('result-page-prev', label('previousPage'), 24, footer - 44, 84, () => actions.page(page - 1), { height: 36, font: 12, disabled: page <= 0 });
-    text(`${page + 1} / ${pages}`, w / 2, footer - 26, 13, '#738476', 'center');
+    text(`${page + 1} / ${pages}`, w / 2, footer - 26, 13, '#a6b6cc', 'center');
     button('result-page-next', label('nextPage'), w - 108, footer - 44, 84, () => actions.page(page + 1), { height: 36, font: 12, disabled: page >= pages - 1 });
   }
-  if (state.ladderText) wrap(state.ladderText, 24, footer - 42, w - 48, 13, '#8b6427', 2);
+  if (state.ladderText) wrap(state.ladderText, 24, footer - 42, w - 48, 13, '#ffd083', 2);
   button('result-replay', label('replay'), 24, footer, half, actions.replay, { primary: true });
   button('result-save', label('saveResult'), 36 + half, footer, half, actions.save, { disabled: state.online });
   button('result-back', label('backToReplay'), 24, footer + 54, w - 48, actions.back);

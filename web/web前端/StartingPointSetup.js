@@ -1,6 +1,6 @@
 import { getBoardPositions, PLAYER_ORDER, resolveInitialPositions, resolveInitialRoots, RootMode } from "./GameEngine.js?v=20261029-unified-r1";
 import { randomInitialPositions, randomInitialRoots, requiresExplicitStartingPoints, STARTING_POINT_MODES } from "./StartingPoints.js?v=20261029-unified-r1";
-import { PLAYER_PALETTE, playerLabel } from "./PlayerPalette.js?v=20261029-unified-r1";
+import { PLAYER_PALETTE, playerLabel } from "./PlayerPalette.js?v=20261114-geometric-space-r1";
 
 const COLORS = ["#2473bd", "#cc4852", "#9654b5", "#368655", "#d87825", "#168d9c"];
 

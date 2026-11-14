@@ -47,12 +47,12 @@ export function drawLadder(ui, area, state, actions) {
   const en = ui.language === 'en', x = area.x, width = area.width, half = (width - 8) / 2;
   let y = area.y;
   const row = (a, b) => { [a, b].forEach((v, i) => v && ui.button(v[0], v[1], x + i * (half + 8), y, half, v[2], { height: 44, font: en ? 12 : 14, disabled: Boolean(v[3]), primary: Boolean(v[4]) })); y += 54; };
-  ui.text(en ? 'Ladders' : '天梯榜', x, y + 10, 17, '#2a2118', 'left', 'bold'); y += 30;
+  ui.text(en ? 'Ladders' : '天梯榜', x, y + 10, 17, '#eaf2ff', 'left', 'bold'); y += 30;
   row(['ladder-ai', en ? 'AI ladder' : 'AI 榜', () => actions.load('ai'), !state.enabled, state.kind === 'ai'],
     ['ladder-human', en ? 'Human ladder' : '人类榜', () => actions.load('human'), !state.enabled, state.kind === 'human']);
   row(['ladder-start-ai', en ? 'Play ranked AI' : '开始 AI 排位', actions.start, !state.enabled || state.online || state.busy],
     ['ladder-rules', en ? 'Scoring rules' : '积分规则', actions.rules]);
-  const paragraph = (value, color = '#695749') => { y += ui.wrap(value, x, y + 8, width, 13, color, 6) + 18; };
+  const paragraph = (value, color = '#a6b6cc') => { y += ui.wrap(value, x, y + 8, width, 13, color, 6) + 18; };
   paragraph(en ? 'Set seats, board and AI in the Board cabin before starting.' : '在棋盘舱设置人数、棋盘和 AI，再开始排位。');
   const receiptText = ladderResultText(state.result, state.player, ui.language);
   if (receiptText && (!state.kind || state.kind === state.result.board)) paragraph(receiptText);
@@ -60,14 +60,14 @@ export function drawLadder(ui, area, state, actions) {
   else if (!state.kind) paragraph(en ? 'One rated match to join. Rank by skill minus uncertainty.' : '一局有效对局即可上榜，按实力的保守估计排名。');
   else {
     if (state.loading) paragraph(en ? 'Loading standings…' : '正在加载榜单…');
-    else if (state.error) paragraph(en ? 'Cannot load standings. Refresh to retry; your results are saved on the server.' : '暂时无法读取榜单，请刷新重试；已结算成绩保存在服务器。', '#a43730');
+    else if (state.error) paragraph(en ? 'Cannot load standings. Refresh to retry; your results are saved on the server.' : '暂时无法读取榜单，请刷新重试；已结算成绩保存在服务器。', '#ff938d');
     const data = state.data;
     if (data) {
       const summary = entry => en ? `${entry.games} played · ${Math.round(entry.winRate * 100)}% wins · ${entry.draws} draws · ${entry.ratedGames} rated`
         : `${entry.games} 局 · 胜率 ${Math.round(entry.winRate * 100)}% · ${entry.draws} 平 · ${entry.ratedGames} 计分`;
       const own = data.me;
       paragraph(en ? `Your conservative score · ${own.points} · ${own.rank ? `#${own.rank}` : 'Unranked'}${own.provisional ? ' · provisional' : ''}\n${summary(own)}`
-        : `我的保守分 ${own.points} · ${own.rank ? `第 ${own.rank} 名` : '尚未上榜'}${own.provisional ? ' · 暂定' : ''}\n${summary(own)}`, '#2a2118');
+        : `我的保守分 ${own.points} · ${own.rank ? `第 ${own.rank} 名` : '尚未上榜'}${own.provisional ? ' · 暂定' : ''}\n${summary(own)}`, '#eaf2ff');
       if (own.rating != null) paragraph(en ? `Skill estimate: ${own.rating} · uncertainty RD: ${own.ratingDeviation}` : `实力估计 ${own.rating} · 不确定性 RD ${own.ratingDeviation}`);
       if (own.interval) paragraph(en ? `Estimated 95% range: ${own.interval.join('–')}` : `约 95% 估计范围：${own.interval.join('–')} 分`);
       if (data.aiOpponents?.length) paragraph((en ? 'Recent AI skill estimates (not ladder scores): ' : '最近对手的实力估计（非榜单分）：') + data.aiOpponents.map(bot => {
@@ -76,13 +76,13 @@ export function drawLadder(ui, area, state, actions) {
       }).join(' · '));
       if (!data.entries.length) paragraph(en ? 'No ranked players yet. Complete one rated match to join.' : '暂时还没有上榜玩家，完成一局有效计分对局即可上榜。');
       for (const entry of data.entries) {
-        ui.rect(x, y, width, 83, 12, entry.isMe ? '#eee0c4' : '#f4ede1');
-        ui.text(`#${entry.rank}`, x + 10, y + 20, 14, '#695749');
+        ui.rect(x, y, width, 83, 12, entry.isMe ? '#183757' : '#070d18');
+        ui.text(`#${entry.rank}`, x + 10, y + 20, 14, '#a6b6cc');
         let name = String(entry.displayName);
         while (name.length > 1 && ui.ctx.measureText(name).width > width - 138) name = name.slice(0, -1);
-        ui.text(name, x + 52, y + 20, 14, '#2a2118');
-        ui.text(`${entry.points}`, x + width - 10, y + 20, 15, '#8b6427', 'right', 'bold');
-        ui.wrap(summary(entry), x + 10, y + 47, width - 20, 12, '#695749', 2); y += 92;
+        ui.text(name, x + 52, y + 20, 14, '#eaf2ff');
+        ui.text(`${entry.points}`, x + width - 10, y + 20, 15, '#ffd083', 'right', 'bold');
+        ui.wrap(summary(entry), x + 10, y + 47, width - 20, 12, '#a6b6cc', 2); y += 92;
       }
       row(['ladder-previous', en ? 'Previous' : '上一页', () => actions.load(state.kind, Math.max(0, data.offset - 20)), data.offset === 0],
         ['ladder-next', en ? 'Next' : '下一页', () => actions.load(state.kind, data.offset + 20), !data.hasMore]);

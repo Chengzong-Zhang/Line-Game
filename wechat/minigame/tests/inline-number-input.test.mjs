@@ -1,3 +1,4 @@
+import { PLAYER_COLORS } from '../src/display.js';
 import assert from 'node:assert/strict';
 import { createNumberKeyboard } from '../src/inline-number-input.js';
 import { drawTurnOrderStrip, turnOrderRegions } from '../src/turn-order-ui.js';
@@ -53,7 +54,7 @@ const drawn = [];
 const rendered = drawTurnOrderStrip({ rect: (...args) => drawn.push(['rect', ...args]), text: (...args) => drawn.push(['text', ...args]) },
   { players: ['BLACK', 'WHITE'], order: ['WHITE', 'BLACK'], labels: { BLACK: 'Blue', WHITE: 'Red' }, x: 0, y: 0, width: 220 });
 assert.equal(rendered.regions[0].player, 'WHITE');
-assert.equal(rendered.regions[0].color, '#d96356');
+assert.equal(rendered.regions[0].color, PLAYER_COLORS.WHITE);
 assert.equal(rendered.height, 42);
 assert.ok(drawn.length > 0);
 

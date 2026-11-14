@@ -1,10 +1,10 @@
 import { PLAYER_COLORS, PLAYER_CONTRAST_COLORS } from './display.js';
 
-function tint(color, amount = 0.78) {
+function tint(color, amount = 0.18) {
   const hex = color.startsWith('#') ? color.slice(1) : color;
   const values = [0, 2, 4].map(offset => Number.parseInt(hex.slice(offset, offset + 2), 16));
-  if (values.some(value => !Number.isFinite(value))) return '#f2eadc';
-  return `#${values.map(value => Math.round(value + (255 - value) * amount).toString(16).padStart(2, '0')).join('')}`;
+  if (values.some(value => !Number.isFinite(value))) return '#142237';
+  return `#${values.map(value => Math.round(14 + (value - 14) * amount).toString(16).padStart(2, '0')).join('')}`;
 }
 
 export function turnOrderRegions({ players = [], order = players, x, y, width, columns = 6, gap = 6,
@@ -28,7 +28,7 @@ export function drawTurnOrderStrip(ui, options = {}) {
   const regions = turnOrderRegions(options);
   const { text, rect } = ui;
   for (const region of regions) {
-    rect(region.x, region.y, region.width, region.height, 11, options.disabled ? '#e7dfd0' : tint(region.color));
+    rect(region.x, region.y, region.width, region.height, 11, options.disabled ? '#101a29' : tint(region.color));
     if (ui.ctx && region.player === 'WHITE') {
       ui.ctx.strokeStyle = '#fff'; ui.ctx.lineWidth = 2;
       ui.ctx.strokeRect(region.x + 1, region.y + 1, region.width - 2, region.height - 2);
@@ -38,7 +38,7 @@ export function drawTurnOrderStrip(ui, options = {}) {
       ui.ctx.strokeRect(region.x + 1, region.y + 1, region.width - 2, region.height - 2);
     }
     text(String(region.order), region.x + region.width / 2, region.y + region.height / 2,
-      Math.min(16, region.width < 42 ? 12 : 15), options.disabled ? '#9b9183' : region.contrast, 'center', 'bold');
+      Math.min(16, region.width < 42 ? 12 : 15), options.disabled ? '#8194ae' : region.contrast, 'center', 'bold');
   }
   const rows = regions.length ? Math.floor((regions.length - 1) / Math.max(1, Math.min(options.columns || 6, options.players?.length || 1))) + 1 : 0;
   return { height: rows * (options.tileHeight || 42) + Math.max(0, rows - 1) * (options.gap ?? 6), regions };

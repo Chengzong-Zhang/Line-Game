@@ -1,5 +1,5 @@
 import GameEngine, { Player, StartProtectionRule, TerritoryRulesVersion, PLAYER_ORDER, getBoardPositions, resolveBoardShape } from "./GameEngine.js?v=20261029-unified-r1";
-import Renderer from "./Renderer.js?v=20261029-unified-r1";
+import Renderer from "./Renderer.js?v=20261114-geometric-space-r1";
 import { ServerEvent } from "./NetworkManager.js?v=20261101-platform-alignment-r1";
 import { serializeEngineState } from "./AIStateProtocol.js?v=20261029-unified-r1";
 import {

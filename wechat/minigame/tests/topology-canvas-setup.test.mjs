@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { PLAYER_COLORS } from '../src/display.js';
+import { PRESENTATION_TOKENS } from '../../../web/web前端/PresentationTokens.js';
 import {
   GameEngine,
   TopologyRulesVersion,
@@ -91,11 +93,11 @@ test('topology Canvas draws guides, territory, paths, real boundaries, seams and
   drawTopologyBoard(ctx, snapshot, layout, { selected: first, hint: second, lastMove: first });
   const strokeColors = ctx.operations.filter(([kind]) => kind === 'stroke').map(([, color]) => color);
   const fillColors = ctx.operations.filter(([kind]) => kind === 'fill').map(([, color]) => color);
-  assert.ok(strokeColors.includes('#d8cfbd'), 'guide edges');
-  assert.ok(strokeColors.includes('#9f6946'), 'real boundary');
-  assert.ok(strokeColors.includes('#8a5a9b'), 'seam arrows');
-  assert.ok(strokeColors.includes('#3578d4'), 'logical paths');
-  assert.ok(fillColors.includes('#3578d4'), 'territory/node paint');
+  assert.ok(strokeColors.includes(PRESENTATION_TOKENS.board.grid), 'guide edges');
+  assert.ok(strokeColors.includes(PRESENTATION_TOKENS.board.stroke), 'real boundary');
+  assert.ok(strokeColors.includes('#bd9aff'), 'seam arrows');
+  assert.ok(strokeColors.includes(PLAYER_COLORS.BLACK), 'logical paths');
+  assert.ok(fillColors.includes(PLAYER_COLORS.BLACK), 'territory/node paint');
   assert.ok(ctx.operations.some(([kind]) => kind === 'arc'), 'nodes and affordance rings');
 });
 

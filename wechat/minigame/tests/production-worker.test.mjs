@@ -156,8 +156,9 @@ for (const language of ['zh', 'en']) {
       assert.equal(saves()[0].payload.mode, 'human');
       await tapLabel(TEXT[language]['cabin-board']);
       await scrollLabel(TEXT[language].displayOptions);
-      await until(() => texts.some(item => item.text === TEXT[language]['display-coordinates']));
-      await tapLabel(TEXT[language]['display-coordinates']);
+      const coordinatesOffLabel = `${TEXT[language]['display-coordinates']} · ${TEXT[language].disabled}`;
+      await until(() => renderedLabel(coordinatesOffLabel));
+      await tapLabel(coordinatesOffLabel);
       await until(() => JSON.parse(storage.get('lifeline-wx-display-v1') || '{}').coordinates === true);
       tap(texts.filter(item => item.text === TEXT[language].back).at(-1));
       await new Promise(resolve => setTimeout(resolve,16));

@@ -1,3 +1,4 @@
+import { PLAYER_PALETTE } from "./PlayerPalette.js?v=20261114-geometric-space-r1";
 import { Player } from "./GameEngine.js?v=20261029-unified-r1";
 import { ALL_PLAYERS } from "./OnlineAppState.js?v=20261029-unified-r1";
 
@@ -964,6 +965,10 @@ export function formatPlayerName(player, language = "zh", uiStyle = UI_STYLE_CAS
     return academic ? (language === "en" ? `Node ${academicName}` : `节点 ${academicName}`)
       : (language === "en" ? english : chinese);
   }
+  const paletteEntry = PLAYER_PALETTE[player];
+  if (paletteEntry) return academic
+    ? (language === "en" ? `Node ${paletteEntry.number}` : `节点 ${paletteEntry.number}`)
+    : paletteEntry[language === "en" ? "english" : "chinese"];
   return texts.unassigned;
 }
 
