@@ -15,10 +15,10 @@ const now = () => Date.now();
 const FORBIDDEN_GLOBALS = ['URL', 'URLSearchParams', 'fetch', 'WebSocket', 'document', 'window',
   'crypto', 'TextEncoder', 'TextDecoder', 'process', 'require', 'Buffer'];
 const HTTP_ROUTES = [
-  ['GET', /^\/api\/wechat\/(?:status|account)$/],
+  ['GET', /^\/api\/wechat\/(?:status|account|rooms\/current)$/],
   ['POST', /^\/api\/wechat\/(?:login|account\/(?:link|unlink|delete|profile)|rooms|rooms\/join)$/],
   ['GET', /^\/api\/wechat\/rooms\/[A-Z2-9]{8}$/],
-  ['POST', /^\/api\/wechat\/rooms\/[A-Z2-9]{8}\/(?:ready|leave|rematch|actions)$/],
+  ['POST', /^\/api\/wechat\/rooms\/[A-Z2-9]{8}\/(?:ready|leave|rematch|actions|undo)$/],
 ];
 
 function checkedLoopback(value) {
@@ -602,6 +602,14 @@ export async function createCompiledOnlineHarness({
     emit('touchstart', { touches: [point], changedTouches: [point], timeStamp: now() });
     emit('touchend', { touches: [], changedTouches: [point], timeStamp: now() });
   };
+  const swipe = (from, to) => {
+    assert.ok(!disposed && [from.x, from.y, to.x, to.y].every(Number.isFinite), 'Swipe requires active, finite canvas coordinates');
+    trace.touches.push({ kind: 'swipe', from: copy(from), to: copy(to), frameId: trace.frames.at(-1)?.id, at: now() });
+    const point = ({ x, y }) => ({ identifier: 1, clientX: x, clientY: y, pageX: x, pageY: y });
+    emit('touchstart', { touches: [point(from)], changedTouches: [point(from)], timeStamp: now() });
+    emit('touchmove', { touches: [point(to)], changedTouches: [point(to)], timeStamp: now() + 20 });
+    emit('touchend', { touches: [], changedTouches: [point(to)], timeStamp: now() + 40 });
+  };
   const lifecycle = {
     hide() { trace.lifecycle.push({ type: 'hide', at: now() }); emit('hide'); },
     show(options = launchOptions) { trace.lifecycle.push({ type: 'show', at: now() }); emit('show', options); },
@@ -649,7 +657,7 @@ export async function createCompiledOnlineHarness({
   } catch (error) { await dispose(); throw error; }
   return {
     candidateId: source.candidate.candidateId, config: copy(source.config), hashes: { ...source.hashes },
-    trace, storage, modal, actionSheet, login, lifecycle, tap, waitFor, dispose,
+    trace, storage, modal, actionSheet, login, lifecycle, tap, swipe, waitFor, dispose,
     get texts() { return copy(currentTexts); },
     get arcs() { return copy(currentArcs); },
     get frames() { return copy(trace.frames); },

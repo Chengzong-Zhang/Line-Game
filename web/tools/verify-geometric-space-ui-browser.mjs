@@ -259,6 +259,50 @@ async function verifyMiniMatchFlow(page, label) {
   return { humanFixture: { size: 5, players: 2 }, realCanvasSelectAndConfirm: 2, restoredRuleHash: true,
     passToResult: true, replayAndExit: true, preferences };
 }
+async function verifyWebPasswordForm(page, label) {
+  let attempts = 0;
+  const fixturePassword = 'synthetic-ui-password';
+  await page.route('**/api/wechat/**', async route => {
+    const pathname = new URL(route.request().url()).pathname;
+    const respond = (body, status = 200) => route.fulfill({ status, json: body });
+    if (pathname.endsWith('/status')) return respond({ enabled: true, webLogin: true, webAuthMode: 'password', passwordLogin: true });
+    if (pathname.endsWith('/login/password-session')) {
+      attempts++;
+      const input = route.request().postDataJSON();
+      if (input.password !== fixturePassword) return respond({ detail: 'LOGIN_FAILED' }, 401);
+      assert.equal(input.username, 'ui-fixture');
+      return respond({ protocol: 1, token: 'synthetic-ui-session', expiresIn: 3600, account: { uid: 'ui-fixture', displayName: 'UI fixture' } });
+    }
+    if (pathname.endsWith('/account/link-code')) return respond({ code: 'UIFIXTURE', expiresIn: 300 });
+    return respond({ detail: 'ISOLATED_UI_FIXTURE_ROUTE' }, 404);
+  });
+  await page.evaluate(() => localStorage.setItem('triaxis-auth', JSON.stringify({ username: 'ui-fixture', token: 'synthetic-web-ui-token' })));
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => document.querySelector('#app')?._vnode?.component?.proxy?.controller?.engine);
+  await page.evaluate(() => {
+    const vm = document.querySelector('#app')._vnode.component.proxy;
+    vm.handleClosePrompt(); vm.handleOpenUtilityDeck('network');
+  });
+  const launch = page.getByRole('button', { name: /生成一次性绑定码|Generate one-time code/ });
+  await launch.click();
+  const input = page.locator('#shared-password-input');
+  await input.waitFor({ state: 'visible' });
+  assert.equal(await page.locator('#shared-password-username').inputValue(), 'ui-fixture');
+  await input.fill('incorrect-ui-fixture');
+  await input.press('Enter');
+  await page.waitForFunction(() => Boolean(document.querySelector('#app')._vnode.component.proxy.sharedPasswordError));
+  assert.equal(await input.inputValue(), '');
+  await input.fill(fixturePassword);
+  await input.press('Enter');
+  await page.waitForFunction(() => document.querySelector('#app')._vnode.component.proxy.accountLinkCode === 'UIFIXTURE');
+  assert.equal(await input.count(), 0);
+  assert.equal(attempts, 2);
+  const stored = await page.evaluate(() => Object.values(localStorage).join(''));
+  assert(!stored.includes(fixturePassword) && !stored.includes('incorrect-ui-fixture'));
+  await capture(page, `${label}-network-form`);
+  return { inputDriver: 'REAL_BROWSER_DOM', service: 'EXPLICIT_SYNTHETIC_HTTP_RESPONSES', wrongPasswordRetry: true,
+    realFormSubmissions: attempts, passwordCleared: true, passwordAbsentFromStorage: true };
+}
 try {
   for (const [width, height, language] of [[1440, 900, 'zh'], [390, 844, 'zh'], [320, 568, 'en']]) {
     const context = await contextFor(width, height, language);
@@ -324,7 +368,9 @@ try {
     const focus = await page.evaluate(() => ({ tag: document.activeElement.tagName, name: document.activeElement.getAttribute('aria-label') || document.activeElement.innerText?.slice(0, 80) }));
     assert.notEqual(focus.tag, 'BODY');
     assert.deepEqual(errors, []);
-    report.cases.push({ platform: 'web', width, height, language, initializedMs, ...metrics, ruleStatePreserved: preserved, topologyDirectChapter: true, preferences, matchFlow, keyboardFocus: focus, errors });
+    const passwordForm = upgradedSource ? await verifyWebPasswordForm(page, `web-${language}-${width}`) : null;
+    assert.deepEqual(errors, []);
+    report.cases.push({ platform: 'web', width, height, language, initializedMs, ...metrics, ruleStatePreserved: preserved, topologyDirectChapter: true, preferences, matchFlow, keyboardFocus: focus, passwordForm, errors });
     await context.close();
   }
   for (const [width, height, language] of [[390, 844, 'zh'], [320, 568, 'en']]) {

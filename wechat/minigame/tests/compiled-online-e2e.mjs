@@ -109,8 +109,23 @@ try {
   const tap = async text => {
     // Observe the actual drawn enabled colour; a label can remain visible while
     // its action is disabled during Worker processing or room readiness.
-    const enabled = (value, item) => value === text && item.color !== '#9b9183';
-    await mini.waitText(enabled); mini.tapText(enabled);
+    const enabled = (value, item) => (text instanceof RegExp ? (text.lastIndex = 0, text.test(value)) : value === text)
+      && !['#9b9183', '#8194ae'].includes(item.color);
+    const positions = [];
+    for (let attempt = 0; attempt < 12; attempt++) {
+      const item = await mini.waitText(enabled);
+      positions.push(item.y);
+      const visibleContent = item.y >= 180 && item.y <= 780;
+      const fixedControl = item.y < 180 && ['对战舱', '指南舱', '返回棋盘'].includes(text)
+        || text === '退出复盘' && item.y <= 810;
+      if (visibleContent || fixedControl) {
+        mini.tap(item); return;
+      }
+      const frameId = mini.frames.at(-1).id;
+      mini.swipe({ x: 195, y: item.y > 780 ? 680 : 280 }, { x: 195, y: item.y > 780 ? 280 : 680 });
+      await mini.waitFor(() => mini.frames.at(-1).id > frameId, { label: `scroll to ${text}` });
+    }
+    throw new Error(`Control could not be scrolled into view: ${text}; positions=${JSON.stringify(positions)}`);
   };
   const modal = async pattern => {
     await wait(() => mini.modal.pending.length, `modal ${pattern}`);
@@ -161,30 +176,36 @@ try {
   await mini.waitText('确认落子');
   await wait(() => mini.arcs.some(arc => arc.radius === 2.4), 'initial legal dots');
   check('cold launch immediately draws playable board', mini.trace.logins.length === 0 && mini.trace.requests.length === 0);
-  await tap('对战舱'); await tap('微信账号');
+  await tap('对战舱'); await tap('微信登录');
   await modal(/联机服务：https:\/\/lifelinegame\.cn/);
   const denial = await mini.modal.respond({ confirm: false });
   assert.equal(denial.delivered, true);
   await wait(() => mini.modal.pending.length === 0, 'consent rejected');
   check('declining account consent sends no login or network', mini.trace.logins.length === 0 && mini.trace.requests.length === 0);
 
-  await tap('微信账号'); await modal(/联机服务：https:\/\/lifelinegame\.cn/);
+  await tap('微信登录'); await modal(/联机服务：https:\/\/lifelinegame\.cn/);
   await mini.modal.respond({ confirm: true });
-  await modal(/微信账号已登录/);
+  await wait(() => Boolean(accountResult('/account')), 'signed-in account redraw');
   check('explicit consent reaches real fixture login and account endpoint',
     mini.trace.logins.length === 1 && Boolean(accountResult('/account')));
-  await mini.modal.respond({ confirm: true });
-  await sheet('关联已有网页版账号'); await mini.actionSheet.respond({ cancel: true });
+  await mini.waitText('刷新账号');
   const consent = JSON.parse(mini.storage.get('lifeline-wx-online-consent-v2'));
   check('consent persists the packaged HTTPS origin and notice version',
-    consent.origin === 'https://lifelinegame.cn' && consent.version === '2026-10-21.1');
-  await tap('好友对战'); await sheet('创建房间');
+    consent.origin === 'https://lifelinegame.cn' && consent.version === '2026-10-26.ladder3');
+  await tap('创建房间');
   check('friend entry reuses explicit account consent', mini.modal.pending.length === 0);
-  await mini.actionSheet.respond('创建房间');
+  await mini.waitText(/房主占第一个真人席位/);
+  await tap(/^红方 · /);
+  await sheet('真人'); await mini.actionSheet.respond('真人');
+  await mini.waitText('红方 · 真人');
+  await tap(/^○\s+悔棋/);
+  await tap('创建房间');
   await mini.waitText('我准备好了');
   await wait(() => latestRoom()?.status === 'waiting', 'created room socket snapshot');
+  check('native room setup enables undo and reserves a human Web seat', latestRoom().settings.undoEnabled === true
+    && !latestRoom().bots?.includes('WHITE'));
   const code = latestRoom().code;
-  check('drawn friend menu creates eight character shared room', /^[A-Z2-9]{8}$/.test(code));
+  check('drawn room setup creates eight character shared room', /^[A-Z2-9]{8}$/.test(code));
   check('room creator is Mini BLACK', latestRoom().player === 'BLACK');
 
   const loginResponse = await webFetch(args.origin + '/api/login', {
@@ -239,6 +260,21 @@ try {
   check('top return from rules retains the same room and live socket',
     mini.trace.sockets.length === readingSocketCount && !mini.trace.sockets.at(-1).closed);
 
+  // The requester owns the fixed rewind target. Mini approves using its drawn
+  // voting control, then the Web controller replays its removed placement.
+  const beforeUndo = network.shared.room.stateHash;
+  await network.sendUndo(true);
+  await wait(() => latestRoom()?.undo?.pending && network.shared.room?.undo?.pending, 'undo vote reaches both clients');
+  await tap('同意悔棋');
+  await synchronized(1, 'visible Mini undo approval rewinds the Web requesters last placement');
+  check('undo usage and authoritative history agree', network.shared.room.undo.usedCount === 1
+    && !network.shared.room.undo.pending && network.shared.room.actions.length === 1
+    && controller.engine.getSnapshot().currentPlayer === 'WHITE');
+  await wait(() => network.canAct(), 'Web turn after undo');
+  assert.equal(controller._processPointer(0, 0).pending, true);
+  await synchronized(2, 'Web controller can replay the placement after accepted undo');
+  assert.equal(network.shared.room.stateHash, beforeUndo, 'same actions restore the exact complete rule state');
+
   // Native lifecycle events close/reopen actual loopback sockets and preserve state.
   const socketCount = mini.trace.sockets.length, preservedHash = network.shared.room.stateHash;
   mini.lifecycle.hide();
@@ -258,7 +294,7 @@ try {
   await synchronized(4, 'top return from result details preserves the online finished match');
   const finishedResponse = workerResponse();
   await tap('复盘'); await mini.waitText('复盘 · 0 / 4');
-  await tap('更多'); await tap('返回棋盘');
+  await tap('复盘导航'); await tap('返回棋盘');
   await mini.waitText('复盘 · 0 / 4');
   check('top return from replay tools preserves online replay cursor and connection',
     !mini.trace.sockets.at(-1).closed && network.shared.room.seq === 4);
@@ -276,8 +312,13 @@ try {
   assert.equal(network.shared.room.winner, 'WHITE');
   await tap('对战舱'); await tap('结束房间'); await modal(/结束房间/);
   await mini.modal.respond({ confirm: true });
-  await wait(() => network.shared.room?.status === 'closed', 'room closed for Web');
+  await wait(() => network.shared.room?.status === 'finished' && !network.shared.room?.members.BLACK,
+    'Mini departure releases its seat and preserves the remaining Web match');
   await wait(() => mini.trace.sockets.every(socket => socket.closed), 'leaving detaches Mini socket');
+  check('visible Mini departure preserves the remaining Web result', network.shared.room.winner === 'WHITE'
+    && network.shared.room.seq === 1 && Boolean(network.shared.room.members.WHITE));
+  const closed = await network.shared.command('leave');
+  assert.equal(closed.status, 'closed', 'last human departure closes the room');
   await network.leaveRoom();
   check('visible leave closes room and detaches transport');
   await mini.waitText('确认落子');
@@ -289,23 +330,20 @@ try {
     const linkRequest = webTrace.requests.filter(item => item.path.endsWith('/account/link-code')).at(-1);
     check('deployed r2 binding request uses the shared password session', linkRequest?.authentication === 'shared-or-other' && linkRequest.status === 200);
   }
-  await tap('对战舱'); await tap('微信账号'); await modal(/微信账号已登录/);
-  await mini.modal.respond({ confirm: true }); await sheet('关联已有网页版账号');
-  await mini.actionSheet.respond('关联已有网页版账号');
+  await tap('对战舱'); await tap('关联网页账号');
   await modal(/一次性绑定码/); await mini.modal.respond({ confirm: true, content: link.code });
   await modal(/将这个微信身份/); await mini.modal.respond({ confirm: true });
-  await modal(/账号关联已更新/); await mini.modal.respond({ confirm: true });
+  await wait(() => Boolean(accountResult('/account/link')), 'account link response redraw');
   const linked = accountResult('/account/link');
   await network.shared.authenticate(true);
   check(passwordMode ? 'optional account UI binds to synthetic legacy Web profile'
     : 'optional account UI binds to original Web profile',
     linked?.account?.linkedWeb && network.shared.account.uid === linked.account.uid
       && network.shared.account.displayName === 'web-friend');
-  await tap('微信账号'); await modal(/已关联网页版账号：web-friend/);
-  await mini.modal.respond({ confirm: true }); await sheet('解除网页版账号关联');
-  await mini.actionSheet.respond('解除网页版账号关联');
+  await mini.waitText('已关联 · web-friend');
+  await tap('解除网页关联');
   await modal(/解除关联后/); await mini.modal.respond({ confirm: true });
-  await modal(/账号关联已更新/); await mini.modal.respond({ confirm: true });
+  await wait(() => Boolean(accountResult('/account/unlink')), 'account unlink response redraw');
   const unlinked = accountResult('/account/unlink');
   await network.shared.authenticate(true);
   check('account UI unlink restores distinct identities',
@@ -342,6 +380,8 @@ try {
   if (mini) {
     // Persist compact observations, never the fixture tokens or one-time code.
     report.transport = { miniLogins: mini.trace.logins.length,
+      canvasTaps: mini.trace.touches.filter(item => item.kind !== 'swipe').length,
+      canvasSwipes: mini.trace.touches.filter(item => item.kind === 'swipe').length,
       miniRequests: mini.trace.requests.map(item => ({ path: new URL(item.url).pathname,
         method: item.method, status: item.statusCode, settled: item.settled })),
       miniSockets: mini.trace.sockets.map(item => ({ closed: item.closed, events: item.events.map(event => event.type) })),
