@@ -1,0 +1,1902 @@
+{
+  "status": "PASS_INDEPENDENT_PUBLIC_WEB_HASHES",
+  "checkedAtEpoch": 1794654990.4879868,
+  "elapsedSeconds": 87.77240085601807,
+  "releaseId": "web-geometric-space-20261114-r1",
+  "resourceCount": 269,
+  "manifestCheckedSeparately": true,
+  "matches": 270,
+  "failures": [],
+  "files": [
+    {
+      "path": "AIEngine.js",
+      "status": 200,
+      "bytes": 45152,
+      "sha256": "ceb0bb90198d468260665d10c4c4fd5ba1dbbbb39479e65d86ce299505dc4d2f",
+      "matches": true
+    },
+    {
+      "path": "AIPassDiscipline.js",
+      "status": 200,
+      "bytes": 13391,
+      "sha256": "e326a7bfdb0c410643f9291140facc98b091752063a18bf27f7a0e5c19ad47e2",
+      "matches": true
+    },
+    {
+      "path": "AIPassDisciplineV2.js",
+      "status": 200,
+      "bytes": 12329,
+      "sha256": "f5e5754bf15c1fa91f6f0755dae23a2acd351208968336db3dde5671574fa406",
+      "matches": true
+    },
+    {
+      "path": "AIPassDisciplineV3.js",
+      "status": 200,
+      "bytes": 8467,
+      "sha256": "6d428bc36020217e7603577f072e8e12781244556322adbeab95905b3752df97",
+      "matches": true
+    },
+    {
+      "path": "AIPassDisciplineV4.js",
+      "status": 200,
+      "bytes": 12310,
+      "sha256": "d4a77540984f9be59e573d7ce0749bd8200b8ecf46ed57298da416760bd2e1c4",
+      "matches": true
+    },
+    {
+      "path": "AIStateProtocol.js",
+      "status": 200,
+      "bytes": 6200,
+      "sha256": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+      "matches": true
+    },
+    {
+      "path": "AIWorker.js",
+      "status": 200,
+      "bytes": 19230,
+      "sha256": "3817023fc41f2c4af03d8f050fdb4b7f7e9a1eb3bdbe07d1db1a5fc4ba989acf",
+      "matches": true
+    },
+    {
+      "path": "app.js",
+      "status": 200,
+      "bytes": 163,
+      "sha256": "b13bf07df4d8f8bd5377aa0b3b235a3fa679a83077926b22408442c1c0951ee2",
+      "matches": true
+    },
+    {
+      "path": "assets/beian.png",
+      "status": 200,
+      "bytes": 1403,
+      "sha256": "8dfecad0dfcb3dc584f2c2447943eefb1fd65a058856eb0611e2c56ddc4c1fe1",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/dqn-all-sizes-e2000.f32",
+      "status": 200,
+      "bytes": 3025380,
+      "sha256": "16f50c330ad7cc239cfb0b2334538817c7c0d6cf4c01f6048b05c9ee4a9466eb",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/gail-all-sizes.f32",
+      "status": 200,
+      "bytes": 3027432,
+      "sha256": "5951e4e3f057893275df6f44543f3747cd4275a616d52a5b8355e51760faea71",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/gan-all-sizes.f32",
+      "status": 200,
+      "bytes": 3027432,
+      "sha256": "63629d0027afb8ff2fdbc3e773be420c062361b315741d8371e47818c4ec30e5",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/grid-gnn-d14-s20260825-g200.f32",
+      "status": 200,
+      "bytes": 250932,
+      "sha256": "92cc45bb2a3a6a56c896098c1e843a136587a9aaf07381fbf1d00ebb4fd02dfa",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/hex-player-policy-v1.json",
+      "status": 200,
+      "bytes": 3321,
+      "sha256": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/hex-player-policy-v1.training-receipt.json",
+      "status": 200,
+      "bytes": 3840,
+      "sha256": "60dc0d22edcbbc41aad88cbe12eda54e6847f2805b1b504a74c95ae34d671adf",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/hex-player-search-v5.json",
+      "status": 200,
+      "bytes": 1828,
+      "sha256": "e19d45b26e5fb7e2783e392993622bede692838043a9cb4d5af91d170f8448b5",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/manifest.json",
+      "status": 200,
+      "bytes": 19606,
+      "sha256": "a6148b97ffe2175d1f42fbff3f273f29899e4f7587840ff7734a2d04f0af2dfa",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/model-free-manifest.json",
+      "status": 200,
+      "bytes": 10204,
+      "sha256": "4a2dc25e4d2c1a70823c5f6280355c5af5a0e751ebba96845530cb84d316be6c",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/multiplayer-v1/easy.json",
+      "status": 200,
+      "bytes": 3925,
+      "sha256": "575f5cf1cf8c29210e4eb1e16845f09279ba8076d6a18474732b4659dd2b4e69",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/multiplayer-v1/manifest.json",
+      "status": 200,
+      "bytes": 15312,
+      "sha256": "d7560db53483ab9ee2a7c423509142924545f1679ec35201b369e3b91fe161a0",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32",
+      "status": 200,
+      "bytes": 252684,
+      "sha256": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/padded-cnn-d14-s20260825-g200.f32",
+      "status": 200,
+      "bytes": 251472,
+      "sha256": "cea913f58d1694926fb6710ca355bf6d41e5a6c49b991af87b836ae26d43bf1f",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/ppo-all-sizes-e2000.f32",
+      "status": 200,
+      "bytes": 3027432,
+      "sha256": "af41359ca0ee00b3be86a2f5b9363a513af942f6cfa0c50f31cb0f252c86de85",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/sac-all-sizes-e2000.f32",
+      "status": 200,
+      "bytes": 3025380,
+      "sha256": "63a1b80b456427a2545a31ff9af209fdde1f9cf8d41ae6984f36c09c116932bd",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/three-player-policy-v1.json",
+      "status": 200,
+      "bytes": 2354,
+      "sha256": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/three-player-policy-v1.training-receipt.json",
+      "status": 200,
+      "bytes": 2394,
+      "sha256": "97fd8f7de56606b1b78c68c6cb892533f6e34aa71ed15a49220f52e73c570463",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/three-player-policy-v2.json",
+      "status": 200,
+      "bytes": 3973,
+      "sha256": "00fc241c500dfd01ff85b5e2a4f1907cc5a9d8307d68bb78be64b0aad129f56e",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/three-player-policy-v2.training-receipt.json",
+      "status": 200,
+      "bytes": 3344,
+      "sha256": "b7a88c0d48efcf259f858e77b12a65ee1e40efa958c5278b96cec5cfd7ae5c78",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/three-player-policy-v3.json",
+      "status": 200,
+      "bytes": 4192,
+      "sha256": "1335fdaaedc227a8176696b720b2e93827fef4baed79790630c59fbe5a3e08b9",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/three-player-policy-v3.training-receipt.json",
+      "status": 200,
+      "bytes": 3736,
+      "sha256": "cb0e92fa03abff7b70ee9ab8492fc5ae819e8bd717079d599a25d503f0351b86",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/three-player-search-v4-round12.json",
+      "status": 200,
+      "bytes": 3032,
+      "sha256": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/topology-gnn-d14-s20260825-g200.f32",
+      "status": 200,
+      "bytes": 252684,
+      "sha256": "de7f1a4c9c204d0f88598f5d7d92e180e291060b11cc711c8f9e786207cf34d0",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/transfer-v1/export-receipt.json",
+      "status": 200,
+      "bytes": 34147,
+      "sha256": "22192615d1d9e07873f0712bd932ddae58bd562400c5cb7aa960007b5f93ca69",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/transfer-v1/grid-gnn-transfer-v1-seed2026092201.f32",
+      "status": 200,
+      "bytes": 250932,
+      "sha256": "e0b82a1736521fb967afb7861ba1fcc697b505990d5b6391abb8318dbef42a0b",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/transfer-v1/grid-gnn-transfer-v1-seed2026092202.f32",
+      "status": 200,
+      "bytes": 250932,
+      "sha256": "5db4b00462d8e30d2d293adf554da3e0e6b4cde6d40d3f82b590b23fa267000b",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/transfer-v1/grid-gnn-transfer-v1-seed2026092203.f32",
+      "status": 200,
+      "bytes": 250932,
+      "sha256": "67079d1d6108732cddfeecf74840ae63505488af052e068ab1a83bf96c56bf87",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/transfer-v1/manifest.json",
+      "status": 200,
+      "bytes": 81104,
+      "sha256": "8c46031730fa746e2b1b5f091d5e140384619070fb36013bb650b8d026291e22",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/transfer-v1/padded-cnn-transfer-v1-seed2026092201.f32",
+      "status": 200,
+      "bytes": 251472,
+      "sha256": "416ee1a88f092ab514dd40c8a22604a761a20b223409eaaef64f61c691108242",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/transfer-v1/padded-cnn-transfer-v1-seed2026092202.f32",
+      "status": 200,
+      "bytes": 251472,
+      "sha256": "cd36fdd3a96e78066475fb67056fa179bf7765028fbf9e4db7a172857b134af3",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/transfer-v1/padded-cnn-transfer-v1-seed2026092203.f32",
+      "status": 200,
+      "bytes": 251472,
+      "sha256": "ee60f6d279941c78af999c6d051d514bf90f09b9478272d8557d482bb24dd07c",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/transfer-v1/topology-gnn-transfer-v1-seed2026092201.f32",
+      "status": 200,
+      "bytes": 252684,
+      "sha256": "0235947ee5a3eb6aa36627da06270e0854f3ece5c2b509d6a4f85d830a54f5ba",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/transfer-v1/topology-gnn-transfer-v1-seed2026092202.f32",
+      "status": 200,
+      "bytes": 252684,
+      "sha256": "4c424c0f0ac19724d7fa51741d199bd780781d7063b325671fe9197f6b6abc9b",
+      "matches": true
+    },
+    {
+      "path": "assets/research-ai/transfer-v1/topology-gnn-transfer-v1-seed2026092203.f32",
+      "status": 200,
+      "bytes": 252684,
+      "sha256": "5a8f6f4ed6954c5dda131c16403f2f2c680edefffc050d19f2cab25850dcc84b",
+      "matches": true
+    },
+    {
+      "path": "BoardCompiler.js",
+      "status": 200,
+      "bytes": 6606,
+      "sha256": "c019f84f2ce764d77b92c81fd06554be6b0652a69294121c79a47f5afbf28064",
+      "matches": true
+    },
+    {
+      "path": "BoardDefinition.js",
+      "status": 200,
+      "bytes": 26047,
+      "sha256": "b1d6cb616cee5d080d9035f3dee255ce89cd3ec7fff15511ddeb6f90721459d0",
+      "matches": true
+    },
+    {
+      "path": "BoardEditor.js",
+      "status": 200,
+      "bytes": 14350,
+      "sha256": "0e5a020618a5cb2243db0c082ca0376bf1929a0829eccfd178e81c73e7c4bfd8",
+      "matches": true
+    },
+    {
+      "path": "BoardPathProjection.js",
+      "status": 200,
+      "bytes": 796,
+      "sha256": "df421046829e47b7e12a762f25f1489cecb84e1005c960412dc857c2ebd8b075",
+      "matches": true
+    },
+    {
+      "path": "BoardPaths.js",
+      "status": 200,
+      "bytes": 28169,
+      "sha256": "e2774f6b2bff3c14f65dcce3a7a9ef7c23cf62190c9f1b53665752566b25b5f8",
+      "matches": true
+    },
+    {
+      "path": "BoardPresentation.js",
+      "status": 200,
+      "bytes": 3576,
+      "sha256": "8e1befca0e3edb09c277027973f13b11472e4ff869e81a38e71d089e041a6dc2",
+      "matches": true
+    },
+    {
+      "path": "BoardPresets.js",
+      "status": 200,
+      "bytes": 10927,
+      "sha256": "6b5f22e4d5ae3ceb14e7a81951a2647e9b9b2ebf23fd3e8f5344d9bc79a378ac",
+      "matches": true
+    },
+    {
+      "path": "BoardTopology.js",
+      "status": 200,
+      "bytes": 17894,
+      "sha256": "74734f15ccc7aae8a1867a3fffd646ccb7de840c72b59c1a73cd16c051340d88",
+      "matches": true
+    },
+    {
+      "path": "BoardView.js",
+      "status": 200,
+      "bytes": 11436,
+      "sha256": "7b6c07fb6e369a6f55b011728c8f3b4d52dff42cfc82857be497350a5fbfc540",
+      "matches": true
+    },
+    {
+      "path": "BudgetedMinimaxAI.js",
+      "status": 200,
+      "bytes": 9825,
+      "sha256": "c3cc9f92335011e5156b8fb309b27e7dc0e47ed1b28185c342f0c5e75bf282a4",
+      "matches": true
+    },
+    {
+      "path": "CrossPlatformNetwork.js",
+      "status": 200,
+      "bytes": 8350,
+      "sha256": "2cb3a186e7bce2cab55de8a5bbcb4c011134c919803df1ada65808eed38be19a",
+      "matches": true
+    },
+    {
+      "path": "DefensiveTrainingTeacher.js",
+      "status": 200,
+      "bytes": 12155,
+      "sha256": "ef9a0b11ada10983d812593fd96a65faa4521c888f01339c1a5af57c1d750b41",
+      "matches": true
+    },
+    {
+      "path": "EncirclementFeatures.js",
+      "status": 200,
+      "bytes": 3194,
+      "sha256": "4b369fabb3bc736acaec9702a303b1aa6f9d76847baa0b07dd29e8ab1a36d3e4",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/AIEngine.js",
+      "status": 200,
+      "bytes": 45136,
+      "sha256": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/AIPassDiscipline.js",
+      "status": 200,
+      "bytes": 13359,
+      "sha256": "8b47e07ffd435bcc2967e226fb2021f359f96cd93ddf35634f8e0dc83b210d46",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/AIPassDisciplineV2.js",
+      "status": 200,
+      "bytes": 12222,
+      "sha256": "37cdba921d3113713b28b142dfb9ccd58842335f9f54c4aa4870b7e0c30b3be5",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/AIPassDisciplineV3.js",
+      "status": 200,
+      "bytes": 8435,
+      "sha256": "2bc7dba6a9b0ba5d86687f441dfaf893adff6b19e5d2e7948e9bfe0fd2dac31c",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/AIPassDisciplineV4.js",
+      "status": 200,
+      "bytes": 12262,
+      "sha256": "9e9e33bc0ceead8648da2a53dac37293aebc228b5cf5c35598e4a9855d7d29a4",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/AIStateProtocol.js",
+      "status": 200,
+      "bytes": 6121,
+      "sha256": "027a5bfc2f26905e115d5572df363fbec043b59a5861b2701c882bcff5841436",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/AIWorker.js",
+      "status": 200,
+      "bytes": 18536,
+      "sha256": "9cffe7027de06a35fc33104f19d978f1057e2c7929b14ebb629e510f86163126",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/dqn-all-sizes-e2000.f32",
+      "status": 200,
+      "bytes": 3025380,
+      "sha256": "16f50c330ad7cc239cfb0b2334538817c7c0d6cf4c01f6048b05c9ee4a9466eb",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/gail-all-sizes.f32",
+      "status": 200,
+      "bytes": 3027432,
+      "sha256": "5951e4e3f057893275df6f44543f3747cd4275a616d52a5b8355e51760faea71",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/gan-all-sizes.f32",
+      "status": 200,
+      "bytes": 3027432,
+      "sha256": "63629d0027afb8ff2fdbc3e773be420c062361b315741d8371e47818c4ec30e5",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/grid-gnn-d14-s20260825-g200.f32",
+      "status": 200,
+      "bytes": 250932,
+      "sha256": "92cc45bb2a3a6a56c896098c1e843a136587a9aaf07381fbf1d00ebb4fd02dfa",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/hex-player-policy-v1.json",
+      "status": 200,
+      "bytes": 3321,
+      "sha256": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/hex-player-search-v5.json",
+      "status": 200,
+      "bytes": 1828,
+      "sha256": "e19d45b26e5fb7e2783e392993622bede692838043a9cb4d5af91d170f8448b5",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/manifest.json",
+      "status": 200,
+      "bytes": 19606,
+      "sha256": "a6148b97ffe2175d1f42fbff3f273f29899e4f7587840ff7734a2d04f0af2dfa",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/model-free-manifest.json",
+      "status": 200,
+      "bytes": 10204,
+      "sha256": "4a2dc25e4d2c1a70823c5f6280355c5af5a0e751ebba96845530cb84d316be6c",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/multiplayer-v1/easy.json",
+      "status": 200,
+      "bytes": 3925,
+      "sha256": "575f5cf1cf8c29210e4eb1e16845f09279ba8076d6a18474732b4659dd2b4e69",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/multiplayer-v1/manifest.json",
+      "status": 200,
+      "bytes": 15312,
+      "sha256": "d7560db53483ab9ee2a7c423509142924545f1679ec35201b369e3b91fe161a0",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32",
+      "status": 200,
+      "bytes": 252684,
+      "sha256": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/padded-cnn-d14-s20260825-g200.f32",
+      "status": 200,
+      "bytes": 251472,
+      "sha256": "cea913f58d1694926fb6710ca355bf6d41e5a6c49b991af87b836ae26d43bf1f",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/ppo-all-sizes-e2000.f32",
+      "status": 200,
+      "bytes": 3027432,
+      "sha256": "af41359ca0ee00b3be86a2f5b9363a513af942f6cfa0c50f31cb0f252c86de85",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/sac-all-sizes-e2000.f32",
+      "status": 200,
+      "bytes": 3025380,
+      "sha256": "63a1b80b456427a2545a31ff9af209fdde1f9cf8d41ae6984f36c09c116932bd",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/three-player-policy-v1.json",
+      "status": 200,
+      "bytes": 2354,
+      "sha256": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/three-player-policy-v2.json",
+      "status": 200,
+      "bytes": 3973,
+      "sha256": "00fc241c500dfd01ff85b5e2a4f1907cc5a9d8307d68bb78be64b0aad129f56e",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/three-player-search-v4-round12.json",
+      "status": 200,
+      "bytes": 3032,
+      "sha256": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/topology-gnn-d14-s20260825-g200.f32",
+      "status": 200,
+      "bytes": 252684,
+      "sha256": "de7f1a4c9c204d0f88598f5d7d92e180e291060b11cc711c8f9e786207cf34d0",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/transfer-v1/export-receipt.json",
+      "status": 200,
+      "bytes": 34147,
+      "sha256": "22192615d1d9e07873f0712bd932ddae58bd562400c5cb7aa960007b5f93ca69",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/transfer-v1/grid-gnn-transfer-v1-seed2026092201.f32",
+      "status": 200,
+      "bytes": 250932,
+      "sha256": "e0b82a1736521fb967afb7861ba1fcc697b505990d5b6391abb8318dbef42a0b",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/transfer-v1/grid-gnn-transfer-v1-seed2026092202.f32",
+      "status": 200,
+      "bytes": 250932,
+      "sha256": "5db4b00462d8e30d2d293adf554da3e0e6b4cde6d40d3f82b590b23fa267000b",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/transfer-v1/grid-gnn-transfer-v1-seed2026092203.f32",
+      "status": 200,
+      "bytes": 250932,
+      "sha256": "67079d1d6108732cddfeecf74840ae63505488af052e068ab1a83bf96c56bf87",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/transfer-v1/manifest.json",
+      "status": 200,
+      "bytes": 81104,
+      "sha256": "8c46031730fa746e2b1b5f091d5e140384619070fb36013bb650b8d026291e22",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/transfer-v1/padded-cnn-transfer-v1-seed2026092201.f32",
+      "status": 200,
+      "bytes": 251472,
+      "sha256": "416ee1a88f092ab514dd40c8a22604a761a20b223409eaaef64f61c691108242",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/transfer-v1/padded-cnn-transfer-v1-seed2026092202.f32",
+      "status": 200,
+      "bytes": 251472,
+      "sha256": "cd36fdd3a96e78066475fb67056fa179bf7765028fbf9e4db7a172857b134af3",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/transfer-v1/padded-cnn-transfer-v1-seed2026092203.f32",
+      "status": 200,
+      "bytes": 251472,
+      "sha256": "ee60f6d279941c78af999c6d051d514bf90f09b9478272d8557d482bb24dd07c",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/transfer-v1/topology-gnn-transfer-v1-seed2026092201.f32",
+      "status": 200,
+      "bytes": 252684,
+      "sha256": "0235947ee5a3eb6aa36627da06270e0854f3ece5c2b509d6a4f85d830a54f5ba",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/transfer-v1/topology-gnn-transfer-v1-seed2026092202.f32",
+      "status": 200,
+      "bytes": 252684,
+      "sha256": "4c424c0f0ac19724d7fa51741d199bd780781d7063b325671fe9197f6b6abc9b",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/assets/research-ai/transfer-v1/topology-gnn-transfer-v1-seed2026092203.f32",
+      "status": 200,
+      "bytes": 252684,
+      "sha256": "5a8f6f4ed6954c5dda131c16403f2f2c680edefffc050d19f2cab25850dcc84b",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/BoardCompiler.js",
+      "status": 200,
+      "bytes": 6590,
+      "sha256": "80cbbb446c8e92385f9317d1f3679578909a8f66fc9e1c684c58a2e269e7facd",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/BoardDefinition.js",
+      "status": 200,
+      "bytes": 25945,
+      "sha256": "c2fd427642ee56cb80d3267fd6ba0235917bbedfa34b0b31790886b35613d9d1",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/BoardPaths.js",
+      "status": 200,
+      "bytes": 22599,
+      "sha256": "ad868d746c835a34c43084111e6736f48ddfd1b8318bca6f0ffd39bccd93aa7b",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/BoardTopology.js",
+      "status": 200,
+      "bytes": 17886,
+      "sha256": "d47c0b6cae86b060866ae47aa780836cfa0c2031d817d47bc80dc43de320ab29",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/EncirclementFeatures.js",
+      "status": 200,
+      "bytes": 3186,
+      "sha256": "0ace3dce6716b94902b9a76c1c5c2739f74461692c3761e91716de6183ba4f0a",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/GameEngine.js",
+      "status": 200,
+      "bytes": 129628,
+      "sha256": "83663d85e2f5373d6818c467b82e2fc3c502cecb7a9c6136cf025a5927da9f0a",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/HexFastSearchAI.js",
+      "status": 200,
+      "bytes": 10285,
+      "sha256": "34f314cf463cabc0d4e1789ba633af5e9241ea0e7b1cf5a97b1f7fd2c8df6480",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/HexPlayerAI.js",
+      "status": 200,
+      "bytes": 8945,
+      "sha256": "fd86ad0216dd547aaaf18ea8806e678e6a4483c1581b007e1e4fb79dce6b3e90",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/HexPlayerRuntime.js",
+      "status": 200,
+      "bytes": 3585,
+      "sha256": "a9eb1756099688f27bbd978382bb7d43097b56051de817c489b57aed19e1aaf4",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/HexSearchOptions.js",
+      "status": 200,
+      "bytes": 433,
+      "sha256": "d82c0402a70156f38ce9504301bb01919c400a594aecaec831a1bb7cfb771f2d",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/LearnedPassPolicy.js",
+      "status": 200,
+      "bytes": 1870,
+      "sha256": "080a4e3b2813fde4bfcd61a0d1bfac66e630015237c907dc0dc85c2c51345eca",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/ModelFreeAI.js",
+      "status": 200,
+      "bytes": 6353,
+      "sha256": "ce35499d10afe9e9c582b9970930e70eb093786b4d1c302b40077f6e390ecf5d",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/MultiplayerAIWarmup.js",
+      "status": 200,
+      "bytes": 3487,
+      "sha256": "4a9f5955841e03a41e5bbecc594ae67e4b60663a90180265d96d89547a12e494",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/MultiplayerClock.js",
+      "status": 200,
+      "bytes": 500,
+      "sha256": "9cc62a1da3400222c41b07d128fba047f2a57688f13bf42ef3620d66e8d9df80",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/MultiplayerHardAIWorker.bundle.manifest.json",
+      "status": 200,
+      "bytes": 3985,
+      "sha256": "4486151acaffbd983d19b24ea8afd2befd7207b4a0f6eedb9edf432cba7f20ea",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/MultiplayerHardAIWorker.bundle.mjs",
+      "status": 200,
+      "bytes": 585741,
+      "sha256": "50c99eee18447cc0cf0f39ce848c651bed0ff3adb4078c817fc0f31db3b2b445",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/MultiplayerHardFallback.js",
+      "status": 200,
+      "bytes": 9172,
+      "sha256": "ae52648389e104504e43bf8867230e361ed0ed61a00d2667da8f82ff7c67e1ee",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/MultiplayerHardResources.js",
+      "status": 200,
+      "bytes": 3049,
+      "sha256": "b3d33b750f6b8ee9582bb5a70a11e277f867486a40fb85d4fd9e7726f734972d",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/MultiplayerHardRollout.js",
+      "status": 200,
+      "bytes": 21273,
+      "sha256": "ba4933d6e0e83a84dd22a03f452749cfe7f612b4a59a68c1168cd921f0e4489d",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/MultiplayerHardRuntime.js",
+      "status": 200,
+      "bytes": 24767,
+      "sha256": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/MultiplayerHardValue.js",
+      "status": 200,
+      "bytes": 5769,
+      "sha256": "914f5ead2349aae7d3af3893af76dc3451a508bdfe58527181efbf19f291a874",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/MultiplayerHardWorkerEntry.js",
+      "status": 200,
+      "bytes": 2366,
+      "sha256": "a7a91c17a4ce109a5dc0bd9c85c399ebcd82ac7394d6b1c0049029d6e3f28e8d",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/MultiplayerHardWorkerRuntime.js",
+      "status": 200,
+      "bytes": 602,
+      "sha256": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/MultiplayerModel.js",
+      "status": 200,
+      "bytes": 7401,
+      "sha256": "11c6d2ce65b35e13a3270870fd5d749ffd44c95c68f1dd7554fcec0514eaa2fa",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/MultiplayerNativeGeometry.js",
+      "status": 200,
+      "bytes": 3485,
+      "sha256": "d44282472047387b682e5cb51ff19b0744f2cf3b2aabc3d4ea5079ad7b5d6c66",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/MultiplayerRollout.js",
+      "status": 200,
+      "bytes": 19835,
+      "sha256": "03b20326fd36b9d5e5cc9a2c4a754aab62aaf73b9b860066b7b013610bab3c67",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/MultiplayerRuntime.js",
+      "status": 200,
+      "bytes": 14184,
+      "sha256": "9f3e4c4079a1ba690f2542cdda7ecef7f9363b48dfa0d5f123a3a74ce5a23258",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/MultiplayerSearch.js",
+      "status": 200,
+      "bytes": 32609,
+      "sha256": "67dd92fd1551d1fee4456daaaed3b3f6f1bcd89e4bbe38e28eb7a8e7bb9d6503",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/MultiplayerStandardDefense.js",
+      "status": 200,
+      "bytes": 6348,
+      "sha256": "432bc42f2ca8015be00ab11fcada36b895314e6575794a9bfbfc2f0999d0b663",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/MultiplayerUltimateAdmission.js",
+      "status": 200,
+      "bytes": 5563,
+      "sha256": "cc182005d5b74ca9fc0e4cecbe33222d65a547dbbf438318de93a30eeb0bb6a8",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/PassTrainedPolicies.js",
+      "status": 200,
+      "bytes": 3671,
+      "sha256": "7cffa86a9a85eb7723e8512280a02bd413e36488bca96d851ee10d6aa1d2e5e9",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/PassTrainedPolicyData.js",
+      "status": 200,
+      "bytes": 9235,
+      "sha256": "422bdec5bf500d54036a4afb9b16e5501c20f4f2880cc20f87706ccf5023a1db",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/PortableClone.js",
+      "status": 200,
+      "bytes": 1815,
+      "sha256": "310b384f34795b3d0626a7019fbc83ff2557e4deb0c5e52ae414625e3d68e3c7",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/predecessor-release-manifest.json",
+      "status": 200,
+      "bytes": 23067,
+      "sha256": "376e599578f59e2dc96b625749f694173a596e2621969a03076f5425ed5579f5",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/ResearchAI.js",
+      "status": 200,
+      "bytes": 24423,
+      "sha256": "bb805b7cf7baa0fced539e77e5482554217984a9cbf881b18adc7fe6cb0bffd8",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/RootModeSearch.js",
+      "status": 200,
+      "bytes": 55220,
+      "sha256": "df89d89667f9f9b4f1180178c127c168d0b0434148d68d7a4852d651300b1671",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/RootStability.js",
+      "status": 200,
+      "bytes": 4077,
+      "sha256": "d67771e865d1921acbf4b03f3ae9562b98aa4a4f63de1c2449bb62a2139d547c",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/RootTacticalOverlay.js",
+      "status": 200,
+      "bytes": 4740,
+      "sha256": "291499bab12f616fe96c01d35588cbebae66c15888bbe3e184d4c2fab2f4e574",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/SurfaceTerritory.js",
+      "status": 200,
+      "bytes": 5469,
+      "sha256": "7ee91ee7e06142f1caab3b7c4188af96b84059170cb3ab5c7e7d2620b61b5f3d",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/ThreePlayerAI.js",
+      "status": 200,
+      "bytes": 6651,
+      "sha256": "276d57f2e0ff1da3e76c53c86430e53c4b1edcf116accd04c08d2871f4b2540c",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/ThreePlayerModels.js",
+      "status": 200,
+      "bytes": 3888,
+      "sha256": "a7a89a48fdbe73567bc5f7fd2b8bfefa409791855b01bfb27b01f6470e7c0301",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/ThreePlayerRuntime.js",
+      "status": 200,
+      "bytes": 3147,
+      "sha256": "c718c914c7e7cb13da9996ff311c0d29a44f8717e1619a225ee87a3fe6c9845d",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/ThreePlayerSearchAI.js",
+      "status": 200,
+      "bytes": 7280,
+      "sha256": "2765648725ffff6961083491af3a2f8297f6d819dea36c7a458557a6cf4f8f3f",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/ThreePlayerSearchOptions.js",
+      "status": 200,
+      "bytes": 522,
+      "sha256": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/TopologyAIAdapter.js",
+      "status": 200,
+      "bytes": 13875,
+      "sha256": "9cabbe9513b0b65d02cc070587a6ff9ce7989122d45edb511b380522a1a41a1e",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/TopologyGameEngine.js",
+      "status": 200,
+      "bytes": 49376,
+      "sha256": "f8612cd6082bb385a5114b0057aa82e0238e2fbe5b5f55246daed783da65e673",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/TopologySearchAI.js",
+      "status": 200,
+      "bytes": 10927,
+      "sha256": "51939508209e633d1cdd48236a2651e1d86b75db1bdc55a7f52ff496c413afa9",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/TopologyStartingPoints.js",
+      "status": 200,
+      "bytes": 7619,
+      "sha256": "d6bdd3b0f55a41ea75b1ebb6cd861b09421334cc17191f4b64f213addc09b380",
+      "matches": true
+    },
+    {
+      "path": "frozen-workers/web-topology-fix-20261030-r2/TopologyStateCodec.js",
+      "status": 200,
+      "bytes": 20834,
+      "sha256": "8a656a5cc4949bd442d710bc943c0c49e630388d1dad7b5e0cdbd7da09ee5fd2",
+      "matches": true
+    },
+    {
+      "path": "GameController.js",
+      "status": 200,
+      "bytes": 120447,
+      "sha256": "f13fd82b05066c7e70887577a6baf4a4f5caec6f10286c203d4aa68db8fc4dd1",
+      "matches": true
+    },
+    {
+      "path": "GameEngine.js",
+      "status": 200,
+      "bytes": 131157,
+      "sha256": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "matches": true
+    },
+    {
+      "path": "guide/guide-images/三人制衡.jpg",
+      "status": 200,
+      "bytes": 75654,
+      "sha256": "f764ae3428ce942964729b2fd30850b46a96df2b70282af8652fd52c977a863e",
+      "matches": true
+    },
+    {
+      "path": "guide/guide-images/三点限制.png",
+      "status": 200,
+      "bytes": 141728,
+      "sha256": "481e28f13a32dac2ab8b91d320cf20ade246eb513d8f09c5eb047536bb7e0d13",
+      "matches": true
+    },
+    {
+      "path": "guide/guide-images/切断1.png",
+      "status": 200,
+      "bytes": 181936,
+      "sha256": "a02817f967e9b2dc2103c04fbc0fb1cbbd4630d574bdd3b61a8e6aba24cf2d1f",
+      "matches": true
+    },
+    {
+      "path": "guide/guide-images/切断2.png",
+      "status": 200,
+      "bytes": 180003,
+      "sha256": "9bc0d8f3c1b4acca5ac36a13f1d696a9c08971f0d308f2525ef35053bd08bbb9",
+      "matches": true
+    },
+    {
+      "path": "guide/guide-images/可以走的区域png.png",
+      "status": 200,
+      "bytes": 153674,
+      "sha256": "5085eeede1c51b2c79fd062d306f854b96259190e53d1850b89c9ebe2eab3b35",
+      "matches": true
+    },
+    {
+      "path": "guide/guide-images/起点限制.png",
+      "status": 200,
+      "bytes": 129899,
+      "sha256": "243f8eb898e011d08eadd9fa13d2f5f922c385d04e82a569a0ec36c787144a24",
+      "matches": true
+    },
+    {
+      "path": "guide/interesting/deep-research-report.md",
+      "status": 200,
+      "bytes": 2245,
+      "sha256": "b123c3adfbb24111ee0e2c1b745471b10429412503d59ec196a830dec298c360",
+      "matches": true
+    },
+    {
+      "path": "guide/interesting/Talk is Cheap, Show Me the Code.md",
+      "status": 200,
+      "bytes": 32007,
+      "sha256": "923a047f2e82842dd686d269a6d023dceb53c900034d75cee85f6592b15534a8",
+      "matches": true
+    },
+    {
+      "path": "guide/interesting/Theory-M.tex",
+      "status": 200,
+      "bytes": 14015,
+      "sha256": "9703204c5252d3cb7f62ecb7cd89fec034b84c1d542f442f4c451ba19a485565",
+      "matches": true
+    },
+    {
+      "path": "guide/interesting/Theory.md",
+      "status": 200,
+      "bytes": 2225,
+      "sha256": "e6d779d198f3dd31e4a91b77552704fd1a4a2ddfb56c1459b2f1b1a1cd60ac10",
+      "matches": true
+    },
+    {
+      "path": "guide/interesting/verify-superko-history-divergence.mjs",
+      "status": 200,
+      "bytes": 15607,
+      "sha256": "d8bebdb802623195a09f5935c2afb963b9868a95ee6a45b95e5c2a70e176b056",
+      "matches": true
+    },
+    {
+      "path": "guide/interesting/verify-theory-counterexamples.mjs",
+      "status": 200,
+      "bytes": 12429,
+      "sha256": "3891112a19e55348dd4e2e5f30818f7df017772131fa2409fba36966bd1ce65f",
+      "matches": true
+    },
+    {
+      "path": "guide/interesting/why this.md",
+      "status": 200,
+      "bytes": 462,
+      "sha256": "db4310ce3dc1e73baca1d0c73c3689ddd6736e866c4f794ddfa01a70acaa6adc",
+      "matches": true
+    },
+    {
+      "path": "guide/interesting/why-code.en.md",
+      "status": 200,
+      "bytes": 65870,
+      "sha256": "00600adecb2cba31984a8a6a4e8b82f30e7390be7aac44b69b977162719c08f3",
+      "matches": true
+    },
+    {
+      "path": "guide/interesting/why-code.zh.md",
+      "status": 200,
+      "bytes": 63307,
+      "sha256": "602a269af42c9f4cb3ddb096a5bb3ae55a0e36d8e488ac309890d8f9261ed86c",
+      "matches": true
+    },
+    {
+      "path": "guide/interesting/why-talk.en.md",
+      "status": 200,
+      "bytes": 3475,
+      "sha256": "452b5c426824e32dbaeac3a46c07f78b7ae5dc4fae9665ffaa80a29e30013b9f",
+      "matches": true
+    },
+    {
+      "path": "guide/interesting/why-talk.zh.md",
+      "status": 200,
+      "bytes": 2943,
+      "sha256": "6c1534645c2b1dea1cc9b0b2f753feae54b529489c1a40e39c8a48d485a0fea2",
+      "matches": true
+    },
+    {
+      "path": "guide/interesting/why-theory.20260826.en.md",
+      "status": 200,
+      "bytes": 125800,
+      "sha256": "440268bf5eb76e32cb4ddc6f3e51f0d863fd6db6ed816e33c40bd448fa4f0a4d",
+      "matches": true
+    },
+    {
+      "path": "guide/interesting/why-theory.20260826.zh.md",
+      "status": 200,
+      "bytes": 102970,
+      "sha256": "645c3e1a43d538e81b98780da2142b6cac3414a78088ff204dfe072b4d56537f",
+      "matches": true
+    },
+    {
+      "path": "guide/interesting/why-theory.cn.md",
+      "status": 200,
+      "bytes": 102970,
+      "sha256": "645c3e1a43d538e81b98780da2142b6cac3414a78088ff204dfe072b4d56537f",
+      "matches": true
+    },
+    {
+      "path": "guide/interesting/why-theory.en.md",
+      "status": 200,
+      "bytes": 3513,
+      "sha256": "00f0739d181ce57105158cf8fdf2e4db3f96d0f3675582c9b0b1608f1d982d5b",
+      "matches": true
+    },
+    {
+      "path": "guide/interesting/why-theory.zh.md",
+      "status": 200,
+      "bytes": 2899,
+      "sha256": "e1d769eab980717d1f2084fba86d71c44b80f8f02ea4fddd83b5db126ddc8633",
+      "matches": true
+    },
+    {
+      "path": "guide/rule/essential rule.md",
+      "status": 200,
+      "bytes": 3294,
+      "sha256": "999e13eaaac609aec4fc82827aa23d9ba1b9a7a0afd87c011548b48db177e205",
+      "matches": true
+    },
+    {
+      "path": "guide/rule/math rule.en.md",
+      "status": 200,
+      "bytes": 46829,
+      "sha256": "95a9853712c377d37cd20dc0f7bd174f45616d93ea90ed79748050d458189253",
+      "matches": true
+    },
+    {
+      "path": "guide/rule/math rule.md",
+      "status": 200,
+      "bytes": 45539,
+      "sha256": "11f21be85e132032f6399742f8778ccdfb40735f8e8926562ebec3baa18d6349",
+      "matches": true
+    },
+    {
+      "path": "guide/rule/war rule.md",
+      "status": 200,
+      "bytes": 2901,
+      "sha256": "bc9ad9cd3453985cdc05cd649ce0baa8dd16c30f773b96e4c9f30212f7ef31a8",
+      "matches": true
+    },
+    {
+      "path": "guide/Thanks.en.md",
+      "status": 200,
+      "bytes": 1689,
+      "sha256": "50b18b925325236c289fde88b5b665d99751e4367931d3b6e935263e2464013a",
+      "matches": true
+    },
+    {
+      "path": "guide/Thanks.md",
+      "status": 200,
+      "bytes": 1640,
+      "sha256": "5e08ebdba3db8280cf941d66ac49db1c7b1aff0a1a8a8d6621f901d52c89fdc1",
+      "matches": true
+    },
+    {
+      "path": "GuideArticleFormat.js",
+      "status": 200,
+      "bytes": 3272,
+      "sha256": "177f08d0c57e8ba82266b1e8368a8c9d548a0aa03cc31ab03cd011fb0ee93494",
+      "matches": true
+    },
+    {
+      "path": "GuideContent.js",
+      "status": 200,
+      "bytes": 48024,
+      "sha256": "5e46e4cf65de98feff1e8d7a5e6dad565b07b9d335eb0a0f86838a72983f40a5",
+      "matches": true
+    },
+    {
+      "path": "GuideImplementation.js",
+      "status": 200,
+      "bytes": 6492,
+      "sha256": "52b2dc123e48c027370df250512d45aa80b11fd60d73f96e8e96fcfa6acfa02c",
+      "matches": true
+    },
+    {
+      "path": "GuideImplementationNotes.js",
+      "status": 200,
+      "bytes": 63868,
+      "sha256": "5a7b4d4e55c8cb59ea0662b06511e7fe9f515d5dfbd4122aa4c20da2b472db02",
+      "matches": true
+    },
+    {
+      "path": "GuideMathChapters.js",
+      "status": 200,
+      "bytes": 49904,
+      "sha256": "ea976f7707f4c9896a62b1e1c8ecedfa200a257e84c7e9a0d296496e43d8505c",
+      "matches": true
+    },
+    {
+      "path": "GuideTechnicalChapters.js",
+      "status": 200,
+      "bytes": 44900,
+      "sha256": "2acc301ae60cbd96f4924dc9fd0e92cdbcbb3d992f17f29aebaf18c7c112bb80",
+      "matches": true
+    },
+    {
+      "path": "GuideTopologyChapters.js",
+      "status": 200,
+      "bytes": 48023,
+      "sha256": "97766994f4d6ae687e1a8112c800771dab446ffff6b1c9e12d2e457ed95e86e1",
+      "matches": true
+    },
+    {
+      "path": "HexFastSearchAI.js",
+      "status": 200,
+      "bytes": 10309,
+      "sha256": "1eec00efb0bc4abbd79c5cf252397bc7e235a308e6c0a555d7bf506951d1cb6c",
+      "matches": true
+    },
+    {
+      "path": "HexPlayerAI.js",
+      "status": 200,
+      "bytes": 8953,
+      "sha256": "3e57d11651f1fdc38591e50453377a7f33b0fce7350a8712ea67f36ec6bcf8ad",
+      "matches": true
+    },
+    {
+      "path": "HexPlayerRuntime.js",
+      "status": 200,
+      "bytes": 3609,
+      "sha256": "a0403f85297413c26f392910f615a96386088ca8a7e34c887d724f7b7f27dc8d",
+      "matches": true
+    },
+    {
+      "path": "HexSearchAI.js",
+      "status": 200,
+      "bytes": 9478,
+      "sha256": "cb02d72d1adaf2608087b92a3cf39991b97cc1cdd73567b65429bb61eb0afd07",
+      "matches": true
+    },
+    {
+      "path": "HexSearchOptions.js",
+      "status": 200,
+      "bytes": 433,
+      "sha256": "d82c0402a70156f38ce9504301bb01919c400a594aecaec831a1bb7cfb771f2d",
+      "matches": true
+    },
+    {
+      "path": "HintWorkerSession.js",
+      "status": 200,
+      "bytes": 5549,
+      "sha256": "640f703a49f2f602c26925f382e489ee04b050754028c25ead7db714f9acebfa",
+      "matches": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 1083,
+      "sha256": "12cf5d8f9ddcaf2021d1902a27d898b43cdde2d460edc164878400ef1dccdc2c",
+      "matches": true
+    },
+    {
+      "path": "LearnedPassPolicy.js",
+      "status": 200,
+      "bytes": 1870,
+      "sha256": "080a4e3b2813fde4bfcd61a0d1bfac66e630015237c907dc0dc85c2c51345eca",
+      "matches": true
+    },
+    {
+      "path": "LocalAIModes.js",
+      "status": 200,
+      "bytes": 11963,
+      "sha256": "5e516998a4c6a6479ca9e119cae79b8f9a469ce99453cf64d26a1fbcaf042843",
+      "matches": true
+    },
+    {
+      "path": "LocalAIWorkerFactory.js",
+      "status": 200,
+      "bytes": 1921,
+      "sha256": "f3c4ed2d87304a2046d0828f938b2d79e5112a038a45de61fc50285009b5b75f",
+      "matches": true
+    },
+    {
+      "path": "LocalGameSession.js",
+      "status": 200,
+      "bytes": 16667,
+      "sha256": "b66170fde54185e55780079b03718d7f9241926c68f8434f81eca78036d1df08",
+      "matches": true
+    },
+    {
+      "path": "LocalPlayerSetup.js",
+      "status": 200,
+      "bytes": 12231,
+      "sha256": "75c2689dbde1d2cdc320ae2527f43d9e96d6e606418fe13f4388636d71ff56b0",
+      "matches": true
+    },
+    {
+      "path": "LocalUndo.js",
+      "status": 200,
+      "bytes": 4412,
+      "sha256": "c8fb66b639e2d93e6ca42a722a143bd81e65ffc89d6d59e97a178155c2c40b35",
+      "matches": true
+    },
+    {
+      "path": "main.js",
+      "status": 200,
+      "bytes": 5192,
+      "sha256": "4ad4f12a26a8468ac4978d6ff6b8a579a533dcc11a024e0d64fcede869747f9e",
+      "matches": true
+    },
+    {
+      "path": "ModelFreeAI.js",
+      "status": 200,
+      "bytes": 6353,
+      "sha256": "ce35499d10afe9e9c582b9970930e70eb093786b4d1c302b40077f6e390ecf5d",
+      "matches": true
+    },
+    {
+      "path": "MultiplayerAIWarmup.js",
+      "status": 200,
+      "bytes": 3495,
+      "sha256": "512ff5eba0f633bb6fd76c834c32a1b1b3ff36300b835b1a731687bacc25f7b8",
+      "matches": true
+    },
+    {
+      "path": "MultiplayerClock.js",
+      "status": 200,
+      "bytes": 500,
+      "sha256": "9cc62a1da3400222c41b07d128fba047f2a57688f13bf42ef3620d66e8d9df80",
+      "matches": true
+    },
+    {
+      "path": "MultiplayerHardAIWorker.bundle.manifest.json",
+      "status": 200,
+      "bytes": 3985,
+      "sha256": "4486151acaffbd983d19b24ea8afd2befd7207b4a0f6eedb9edf432cba7f20ea",
+      "matches": true
+    },
+    {
+      "path": "MultiplayerHardAIWorker.bundle.mjs",
+      "status": 200,
+      "bytes": 585741,
+      "sha256": "50c99eee18447cc0cf0f39ce848c651bed0ff3adb4078c817fc0f31db3b2b445",
+      "matches": true
+    },
+    {
+      "path": "MultiplayerHardFallback.js",
+      "status": 200,
+      "bytes": 9196,
+      "sha256": "257bfd94420f38748545d29aeb605a3885e233725ef2fb3391bef6ad18006093",
+      "matches": true
+    },
+    {
+      "path": "MultiplayerHardResources.js",
+      "status": 200,
+      "bytes": 3081,
+      "sha256": "0548769ff1d25fdaaf702e17a6738fafaaafcbd3cc079d2728bd96ea368ead49",
+      "matches": true
+    },
+    {
+      "path": "MultiplayerHardRollout.js",
+      "status": 200,
+      "bytes": 21305,
+      "sha256": "d7b26cc2ff56882ff8e6b318663d62a72f15966353c454e86662ebc422411d5f",
+      "matches": true
+    },
+    {
+      "path": "MultiplayerHardRuntime.js",
+      "status": 200,
+      "bytes": 24823,
+      "sha256": "9f900b371db234af9a5f2abfb3ffc2f991f656ac894a1ea3aabf5ef8253fa32e",
+      "matches": true
+    },
+    {
+      "path": "MultiplayerHardValue.js",
+      "status": 200,
+      "bytes": 5769,
+      "sha256": "914f5ead2349aae7d3af3893af76dc3451a508bdfe58527181efbf19f291a874",
+      "matches": true
+    },
+    {
+      "path": "MultiplayerHardWorkerEntry.js",
+      "status": 200,
+      "bytes": 2398,
+      "sha256": "9c6b55924e076d7efb1cff377ce926431d215ef873b299653eaf8efc883ca4c4",
+      "matches": true
+    },
+    {
+      "path": "MultiplayerHardWorkerRuntime.js",
+      "status": 200,
+      "bytes": 618,
+      "sha256": "c8a0c618c75e024f6284f0aedef705ec7abda631a4c810e5c46c8211cbdb4172",
+      "matches": true
+    },
+    {
+      "path": "MultiplayerModel.js",
+      "status": 200,
+      "bytes": 7409,
+      "sha256": "25fd0932c5d74420612678405c47f520eb91227735eb23b41682a7a4c57d13c0",
+      "matches": true
+    },
+    {
+      "path": "MultiplayerNativeGeometry.js",
+      "status": 200,
+      "bytes": 3493,
+      "sha256": "65f1c1016001ebf86f6762df5a5d6acd4967bc3e38afd75b220c16c221e1d980",
+      "matches": true
+    },
+    {
+      "path": "MultiplayerRollout.js",
+      "status": 200,
+      "bytes": 19859,
+      "sha256": "1fba622f3a13cbb1e93eda26503212041702cc07caecaa958784041070a85300",
+      "matches": true
+    },
+    {
+      "path": "MultiplayerRuntime.js",
+      "status": 200,
+      "bytes": 14296,
+      "sha256": "2b25e191928c5c182cfe6f4d2cbee921a0632fb63a07d25ebc97b1fa53c95e5c",
+      "matches": true
+    },
+    {
+      "path": "MultiplayerSearch.js",
+      "status": 200,
+      "bytes": 32724,
+      "sha256": "a7d6a319103327f24d13244401e5a59536c5a4480e2036c6b6a0abd64242a623",
+      "matches": true
+    },
+    {
+      "path": "MultiplayerStandardDefense.js",
+      "status": 200,
+      "bytes": 6356,
+      "sha256": "c87d869f404da70bdcead86b87f8e00f184e5a8dd8d9a08c9128b7471559b254",
+      "matches": true
+    },
+    {
+      "path": "MultiplayerUltimateAdmission.js",
+      "status": 200,
+      "bytes": 5563,
+      "sha256": "cc182005d5b74ca9fc0e4cecbe33222d65a547dbbf438318de93a30eeb0bb6a8",
+      "matches": true
+    },
+    {
+      "path": "NetworkManager.js",
+      "status": 200,
+      "bytes": 32229,
+      "sha256": "c6f4af3b627974f2279659775e7e3408bdc6afd18d6be593ab27a368bc9f3701",
+      "matches": true
+    },
+    {
+      "path": "OnlineActionSync.js",
+      "status": 200,
+      "bytes": 36754,
+      "sha256": "61ddb0125c47b15795e7172794ca01ce8722a54e6b7662f6e0a82bfdd5bfcf0f",
+      "matches": true
+    },
+    {
+      "path": "OnlineActionSyncCoordinator.js",
+      "status": 200,
+      "bytes": 33430,
+      "sha256": "1bb62ffed43c28ddaecb984db6a90ba4f08b3aed255952cee41df5a91851c346",
+      "matches": true
+    },
+    {
+      "path": "OnlineApp.js",
+      "status": 200,
+      "bytes": 423229,
+      "sha256": "8cbea02ef8a5f1de24d8f4fca7aafa718b9614fe83b656e1eb628f437a47f08a",
+      "matches": true
+    },
+    {
+      "path": "OnlineAppI18n.js",
+      "status": 200,
+      "bytes": 57138,
+      "sha256": "faaefdce39f00cdb4c5f74981f6fe49632706c798e8500c9dcf8253185baf1f0",
+      "matches": true
+    },
+    {
+      "path": "OnlineAppState.js",
+      "status": 200,
+      "bytes": 11003,
+      "sha256": "81b3a7903106e584ae124cee522b823e48f29aafb814ca775c4079b5b5941772",
+      "matches": true
+    },
+    {
+      "path": "OnlineRoomSettings.js",
+      "status": 200,
+      "bytes": 6551,
+      "sha256": "2770187eb00c53de515ee6a4bf1cf8bef5986cdc831d7ad7658c85fa340b2719",
+      "matches": true
+    },
+    {
+      "path": "OnlineRoomSync.js",
+      "status": 200,
+      "bytes": 7685,
+      "sha256": "10bd41fd53d1e66a48a1762c5353c5c5d6f4098bc01b1d78728a3034dbe508e1",
+      "matches": true
+    },
+    {
+      "path": "PassOpportunityTrainingTeacher.js",
+      "status": 200,
+      "bytes": 13369,
+      "sha256": "6152f73ced8a7d4c03de7516d04125c8450788ea67ebd61d2ac9e497c59c4f43",
+      "matches": true
+    },
+    {
+      "path": "PassTrainedPolicies.js",
+      "status": 200,
+      "bytes": 3679,
+      "sha256": "49876771c360919ed4fea157944e3eb8d7a592cc970673a8cdac1af9320b57a9",
+      "matches": true
+    },
+    {
+      "path": "PassTrainedPolicyData.js",
+      "status": 200,
+      "bytes": 9235,
+      "sha256": "422bdec5bf500d54036a4afb9b16e5501c20f4f2880cc20f87706ccf5023a1db",
+      "matches": true
+    },
+    {
+      "path": "PlayerPalette.js",
+      "status": 200,
+      "bytes": 1101,
+      "sha256": "f11283ed2021970624cab58e4ba1f2e54d4446b9e52abe50a98835bb3a783191",
+      "matches": true
+    },
+    {
+      "path": "PortableClone.js",
+      "status": 200,
+      "bytes": 1815,
+      "sha256": "310b384f34795b3d0626a7019fbc83ff2557e4deb0c5e52ae414625e3d68e3c7",
+      "matches": true
+    },
+    {
+      "path": "PresentationTokens.js",
+      "status": 200,
+      "bytes": 8705,
+      "sha256": "681defe92831cda029a62654745eb41752e0fd08a294040036ad84539d12d69e",
+      "matches": true
+    },
+    {
+      "path": "ProductSurfacePresets.js",
+      "status": 200,
+      "bytes": 831,
+      "sha256": "97375f2b04d929cafed8f7e71300ce36fac7bd95a81852b48103affb27e6fbea",
+      "matches": true
+    },
+    {
+      "path": "RandomBoard.js",
+      "status": 200,
+      "bytes": 12666,
+      "sha256": "efa267890351a165fd569b0c853f44a4c85fc8348b5961cc5e9ad975409490c4",
+      "matches": true
+    },
+    {
+      "path": "RandomSurfaceBoard.js",
+      "status": 200,
+      "bytes": 15745,
+      "sha256": "bc844d8c4a39e36c4befd494fec8f3b0b28aef05aefd5f6c3fe4036628b13eea",
+      "matches": true
+    },
+    {
+      "path": "Renderer.js",
+      "status": 200,
+      "bytes": 72582,
+      "sha256": "bc43483cd642658c45c4336375dd0cd903d31860d6d8259364d77d39bc72fd33",
+      "matches": true
+    },
+    {
+      "path": "ReplayCodec.js",
+      "status": 200,
+      "bytes": 43787,
+      "sha256": "ba8358dbeee51c943a93798a4cfda3488bbd048ca10f552b346bfa765faa46ef",
+      "matches": true
+    },
+    {
+      "path": "ReplayCompatibility.js",
+      "status": 200,
+      "bytes": 1123,
+      "sha256": "98f4ecbfba0322c683128803d81e7e885946ab2232f34e4092b36d738fcfbcbb",
+      "matches": true
+    },
+    {
+      "path": "ReplayValidationSession.js",
+      "status": 200,
+      "bytes": 5224,
+      "sha256": "1f770c470210f4ea89baadd216139bd68287926f47271010ee9845a3f2f34632",
+      "matches": true
+    },
+    {
+      "path": "ReplayValidationWorker.js",
+      "status": 200,
+      "bytes": 9316,
+      "sha256": "ded3d58a5753ed1c960490ff0131d1fce968bd5c0aa61c5e17760bbef5fbbdf3",
+      "matches": true
+    },
+    {
+      "path": "ResearchAI.js",
+      "status": 200,
+      "bytes": 24439,
+      "sha256": "6b6cf466be1c41d7a5b45014735b9cb877882a611ec141e1324d46526ba278c7",
+      "matches": true
+    },
+    {
+      "path": "ResearchAIOptions.js",
+      "status": 200,
+      "bytes": 1599,
+      "sha256": "0cc5e27993622422a9a5b77bf95750992d26e1fe1a7a26782d53606f3709fa1e",
+      "matches": true
+    },
+    {
+      "path": "RootModeSearch.js",
+      "status": 200,
+      "bytes": 55228,
+      "sha256": "9e9a9caa6ed9431e3e461142243b414f4e835d9cc93b335ee9f249bb2cc2479f",
+      "matches": true
+    },
+    {
+      "path": "RootStability.js",
+      "status": 200,
+      "bytes": 4077,
+      "sha256": "d67771e865d1921acbf4b03f3ae9562b98aa4a4f63de1c2449bb62a2139d547c",
+      "matches": true
+    },
+    {
+      "path": "RootTacticalOverlay.js",
+      "status": 200,
+      "bytes": 4756,
+      "sha256": "081cd77c8540e439b40e231c5def2b6f69722d189c8f684bad2ae65ded0de649",
+      "matches": true
+    },
+    {
+      "path": "SharedLadder.js",
+      "status": 200,
+      "bytes": 7102,
+      "sha256": "36cbf439fdc54deb6d34241ba39d3e5a218bbdba7384ac5ec0884c99e735d616",
+      "matches": true
+    },
+    {
+      "path": "SharedLadderSession.js",
+      "status": 200,
+      "bytes": 5286,
+      "sha256": "8616bd09207a1ce53510333ade6338a1c8f9ebfb234588881f10456a1c463011",
+      "matches": true
+    },
+    {
+      "path": "SharedRoomClient.js",
+      "status": 200,
+      "bytes": 23465,
+      "sha256": "2da4cff7ab12a3498652c64efcedbf802c4a1c558dcee5250327127ee8e24631",
+      "matches": true
+    },
+    {
+      "path": "StartingPoints.js",
+      "status": 200,
+      "bytes": 4326,
+      "sha256": "2b20743addf03a5be2ce48060a2a270f12a0d7847c2a9acba39c0950afb939ff",
+      "matches": true
+    },
+    {
+      "path": "StartingPointSetup.js",
+      "status": 200,
+      "bytes": 14727,
+      "sha256": "d08fccf1c8a197fb3bf3915177469f93b1fcaaa15987b422bd5c569e7eb41263",
+      "matches": true
+    },
+    {
+      "path": "styles.css",
+      "status": 200,
+      "bytes": 128972,
+      "sha256": "21d8e2981947b34fe2071af7dcad718a0c52a40eb511172a2fb83b0b6c1198b8",
+      "matches": true
+    },
+    {
+      "path": "SurfaceTerritory.js",
+      "status": 200,
+      "bytes": 5469,
+      "sha256": "7ee91ee7e06142f1caab3b7c4188af96b84059170cb3ab5c7e7d2620b61b5f3d",
+      "matches": true
+    },
+    {
+      "path": "TerritoryDisplay.js",
+      "status": 200,
+      "bytes": 20872,
+      "sha256": "88b29b9076e5ee045d9200bb684e6f8d9a603293a3a003ba709ea2d97fe37554",
+      "matches": true
+    },
+    {
+      "path": "TerritoryWorker.js",
+      "status": 200,
+      "bytes": 4092,
+      "sha256": "c8f025e04e2c4e3a4a9e5ca809355f57c6af451b6bf9bf457197f5a256439df3",
+      "matches": true
+    },
+    {
+      "path": "TerritoryWorkerPool.js",
+      "status": 200,
+      "bytes": 8287,
+      "sha256": "437a30a69fecbc68c4ebeac7848da4dc85b1b9afca28c609b1c04a13ae59a5d6",
+      "matches": true
+    },
+    {
+      "path": "TerritoryWorkerSession.js",
+      "status": 200,
+      "bytes": 5389,
+      "sha256": "0e678ad940a8dd8b7fdb1a810ba22c3beee66ebf50311092da2a7639b672bc6c",
+      "matches": true
+    },
+    {
+      "path": "ThreePlayerAI.js",
+      "status": 200,
+      "bytes": 6659,
+      "sha256": "e49b522118a201a1f011a1eeefaf63c18e413eca59e86a8eef637ebf558bce61",
+      "matches": true
+    },
+    {
+      "path": "ThreePlayerModels.js",
+      "status": 200,
+      "bytes": 3896,
+      "sha256": "2012bda2cc27f231c31367bb6a38942c1f4f280bbc61d87ad4c7271e6c27cc45",
+      "matches": true
+    },
+    {
+      "path": "ThreePlayerRuntime.js",
+      "status": 200,
+      "bytes": 3171,
+      "sha256": "6456ec014a2cb5d6ae49aa7eca061f19c1cc5f7875bf39a4642389a673b958d9",
+      "matches": true
+    },
+    {
+      "path": "ThreePlayerSearchAI.js",
+      "status": 200,
+      "bytes": 7304,
+      "sha256": "a16fa19434f6ab79cfa2406f7821b2abb23fcce30201a7d78e36e31379008e1e",
+      "matches": true
+    },
+    {
+      "path": "ThreePlayerSearchOptions.js",
+      "status": 200,
+      "bytes": 522,
+      "sha256": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+      "matches": true
+    },
+    {
+      "path": "TopologyAIAdapter.js",
+      "status": 200,
+      "bytes": 13883,
+      "sha256": "348d09aec0048e9fa875ffc7446d02bde9d1985ce83995e2ea486ed22af48272",
+      "matches": true
+    },
+    {
+      "path": "TopologyAlgebra.js",
+      "status": 200,
+      "bytes": 8646,
+      "sha256": "e25df5fca2a9ebdb6de8b590b9423a9415d406e97819d13a319705026508c770",
+      "matches": true
+    },
+    {
+      "path": "TopologyGameEngine.js",
+      "status": 200,
+      "bytes": 53788,
+      "sha256": "e4e5fd9f845e62f8f446948f87c08ac1a56ff3c9ab1d4d3aa6368942529da3e9",
+      "matches": true
+    },
+    {
+      "path": "TopologyGraphicEditor.js",
+      "status": 200,
+      "bytes": 15460,
+      "sha256": "9042fa7369248e71abcd86770a3c484745af204eada0bc8c22f66629e7c7509d",
+      "matches": true
+    },
+    {
+      "path": "TopologySearchAI.js",
+      "status": 200,
+      "bytes": 15389,
+      "sha256": "628a72f7d8f43a0a34379f06308f513431ba94df12944f6d408757dbdaa58db7",
+      "matches": true
+    },
+    {
+      "path": "TopologyStartingPoints.js",
+      "status": 200,
+      "bytes": 7689,
+      "sha256": "1f11f859a1d37a0a8133118fcb05341eb59565b924a79a8bb4daf2f2a593d48e",
+      "matches": true
+    },
+    {
+      "path": "TopologyStartingPointSetup.js",
+      "status": 200,
+      "bytes": 8561,
+      "sha256": "1ac041a6126e69f6b689088ed408fb0752b2a76def674f2efcc78de555b105b1",
+      "matches": true
+    },
+    {
+      "path": "TopologyStateCodec.js",
+      "status": 200,
+      "bytes": 21389,
+      "sha256": "7effc54005a7e483ae6cc7d00b1a95999ada28d50c3fba5dc9ee662964419bb7",
+      "matches": true
+    },
+    {
+      "path": "TopologySurface3D.js",
+      "status": 200,
+      "bytes": 35227,
+      "sha256": "7250ab28757db52758983881035037bde2717327d8d2a8742ec9f7027285a7b4",
+      "matches": true
+    },
+    {
+      "path": "TopologyTerritoryExplanation.js",
+      "status": 200,
+      "bytes": 2539,
+      "sha256": "1a1e37a5709f7e302de5af1973e39c5d86355997640760323c9fa1196052c1ad",
+      "matches": true
+    },
+    {
+      "path": "TopologyTutorial.js",
+      "status": 200,
+      "bytes": 3803,
+      "sha256": "8547fe12700b275b698dad7c224d0c6e01bef04ab2d550d347383bac5bcc04a5",
+      "matches": true
+    },
+    {
+      "path": "TrainingContribution.js",
+      "status": 200,
+      "bytes": 13090,
+      "sha256": "eeb549e9732aa0e3fcdc0be84fd526aa0b731ad0bf3ae175361f1c88f17d48c2",
+      "matches": true
+    },
+    {
+      "path": "TurnOrderSetup.js",
+      "status": 200,
+      "bytes": 3412,
+      "sha256": "44cb81b4b8857756dbde5867aff5ba250456664856f684dafe86aaea5a84eab7",
+      "matches": true
+    },
+    {
+      "path": "TutorialRunner.js",
+      "status": 200,
+      "bytes": 10000,
+      "sha256": "868d2bf4f002438428554836ce78eb1553bb59979bbb6185b9671a1c7674bf68",
+      "matches": true
+    },
+    {
+      "path": "WebPresentation.js",
+      "status": 200,
+      "bytes": 5835,
+      "sha256": "8916aa30be6473592107f5599c29979680dd1affba85c7e2dab40d2142629135",
+      "matches": true
+    },
+    {
+      "path": "release-manifest.json",
+      "status": 200,
+      "bytes": 38032,
+      "sha256": "0907c06681f362d413f558a3146aae2b3eda7f50d6d2e8209f76fdcc74cb3c48",
+      "matches": true
+    }
+  ]
+}

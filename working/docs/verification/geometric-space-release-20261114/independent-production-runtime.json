@@ -1,0 +1,252 @@
+{
+  "checkedAtEpoch": 1794654980.715452,
+  "runtimes": {
+    "shared": {
+      "root": "/home/ubuntu/line-game/.deploy-artifacts/wechat-service-20261021/release",
+      "releaseId": "wechat-service-all-20261114-r1",
+      "files": 2383,
+      "manifestSha256": "7ff0a015656f9f4547cf18757067cceda9b1468483c2cbe9919949502e9862cd",
+      "expectedManifestSha256": "7ff0a015656f9f4547cf18757067cceda9b1468483c2cbe9919949502e9862cd",
+      "mismatches": []
+    },
+    "collector": {
+      "root": "/home/ubuntu/line-game/.deploy-artifacts/collector-v2-current-sync-20261023-r2/service",
+      "releaseId": null,
+      "files": 243,
+      "manifestSha256": "137a9c8ded08eee6bc38be884e351005ffedafaf7f16b38e03a25407bf2f3ad3",
+      "expectedManifestSha256": "137a9c8ded08eee6bc38be884e351005ffedafaf7f16b38e03a25407bf2f3ad3",
+      "mismatches": []
+    },
+    "web": {
+      "root": "/home/ubuntu/line-game/web/web前端",
+      "releaseId": "web-geometric-space-20261114-r1",
+      "files": 269,
+      "manifestSha256": "0907c06681f362d413f558a3146aae2b3eda7f50d6d2e8209f76fdcc74cb3c48",
+      "mismatches": [],
+      "extraFiles": [
+        "TopologySetup.js",
+        "TopologySetupPanel.js",
+        "platform/TutorialHost.js",
+        "platform/runtime.js"
+      ],
+      "extraFileHashes": {
+        "TopologySetup.js": "3890d8fb159fcd6ed4459c09477716a2c7c496ca2085bd671b0cb238f5b1ba54",
+        "TopologySetupPanel.js": "6d9c9eedc375c4978983ca2dcc0a82426013d815d22c81fa91dd3589ee19d8c7",
+        "platform/TutorialHost.js": "e66cd1bd948324752f78782155a2e69098d50a8f1c88fdde8afa502bdd86afa7",
+        "platform/runtime.js": "cc8592897ce576ee3cf3ecb72e081d9dbb8fd54214596d4abbe72e20c8865edb"
+      }
+    }
+  },
+  "databases": {
+    "/var/lib/lifeline-wechat/wechat.sqlite3": {
+      "device": 64514,
+      "inode": 1053174
+    },
+    "/home/ubuntu/line-game-data/training-contributions-v1/contributions.sqlite3": {
+      "device": 64514,
+      "inode": 1179987
+    },
+    "/tmp/line-game/game.db": {
+      "device": 64514,
+      "inode": 685015
+    }
+  },
+  "services": {
+    "lifeline-game.service": {
+      "MainPID": "214150",
+      "WorkingDirectory": "/home/ubuntu/line-game/web/web后端",
+      "ActiveState": "active",
+      "SubState": "running",
+      "processCwd": "/home/ubuntu/line-game/web/web后端"
+    },
+    "lifeline-wechat.service": {
+      "MainPID": "526773",
+      "WorkingDirectory": "/home/ubuntu/line-game/.deploy-artifacts/wechat-service-20261021/release",
+      "ActiveState": "active",
+      "SubState": "running",
+      "processCwd": "/home/ubuntu/line-game/.deploy-artifacts/wechat-service-20261021/release"
+    },
+    "lifeline-training-contributions.service": {
+      "MainPID": "527274",
+      "WorkingDirectory": "/home/ubuntu/line-game/.deploy-artifacts/collector-v2-current-sync-20261023-r2/service/web/backend",
+      "ActiveState": "active",
+      "SubState": "running",
+      "processCwd": "/home/ubuntu/line-game/.deploy-artifacts/collector-v2-current-sync-20261023-r2/service/web/backend"
+    },
+    "nginx.service": {
+      "MainPID": "1293063",
+      "WorkingDirectory": "",
+      "ActiveState": "active",
+      "SubState": "running",
+      "processCwd": "NOT_READABLE"
+    }
+  },
+  "receipts": {
+    "shared": {
+      "status": "ACTIVATED_SERVICE_RELEASE",
+      "releaseId": "wechat-service-all-20261114-r1",
+      "databaseRestored": false,
+      "runtimeFiles": 2383
+    },
+    "collector": {
+      "status": "ACTIVATED_COLLECTOR_UNIFIED_RELEASE",
+      "databaseRestored": false,
+      "productionDatabaseCopied": false,
+      "manifestSha256": "137a9c8ded08eee6bc38be884e351005ffedafaf7f16b38e03a25407bf2f3ad3"
+    },
+    "web": {
+      "status": "ATOMIC_SWITCH_OK",
+      "release_id": "web-geometric-space-20261114-r1"
+    }
+  },
+  "health": {
+    "shared": {
+      "enabled": true,
+      "protocol": 1,
+      "rulesVersion": "territory-v3",
+      "supportedRulesVersions": [
+        "territory-v2",
+        "territory-v3",
+        "surface-v1"
+      ],
+      "rootRulesVersions": [
+        "root-v1",
+        "root-v2"
+      ],
+      "playerCounts": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "ladder": "ladder-v3-conservative",
+      "availableFields": [
+        "accountLinking",
+        "accountProfile",
+        "accounts",
+        "boardHashSchema",
+        "enabled",
+        "ladder",
+        "mixedPlayerRooms",
+        "passwordLogin",
+        "pendingRoomSettings",
+        "playerCounts",
+        "protectionRule",
+        "protocol",
+        "roomSettings",
+        "rootRulesVersions",
+        "rulesVersion",
+        "supportedRulesVersions",
+        "timedTurns",
+        "topologyProtocols",
+        "undoVoting",
+        "webAuthMode",
+        "webLogin"
+      ]
+    },
+    "public-shared": {
+      "enabled": true,
+      "protocol": 1,
+      "rulesVersion": "territory-v3",
+      "supportedRulesVersions": [
+        "territory-v2",
+        "territory-v3",
+        "surface-v1"
+      ],
+      "rootRulesVersions": [
+        "root-v1",
+        "root-v2"
+      ],
+      "playerCounts": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "ladder": "ladder-v3-conservative",
+      "availableFields": [
+        "accountLinking",
+        "accountProfile",
+        "accounts",
+        "boardHashSchema",
+        "enabled",
+        "ladder",
+        "mixedPlayerRooms",
+        "passwordLogin",
+        "pendingRoomSettings",
+        "playerCounts",
+        "protectionRule",
+        "protocol",
+        "roomSettings",
+        "rootRulesVersions",
+        "rulesVersion",
+        "supportedRulesVersions",
+        "timedTurns",
+        "topologyProtocols",
+        "undoVoting",
+        "webAuthMode",
+        "webLogin"
+      ]
+    }
+  },
+  "liveRoutes": {
+    "scope": "Exact module AST and actual Node executables, synthetic positions, no service/DB initialization",
+    "moduleSha256": "7cba5fe41ee1e5303485dd1e83971c429add1842d8021f679f17d472c1e16c69",
+    "routes": [
+      {
+        "version": "R4",
+        "fingerprint": "6e8f99d6e218a33c6363d1efe1ee827954da269eee3854d61bfdc846946cf331",
+        "exactRoute": true,
+        "state": true,
+        "greedyAiAction": true
+      },
+      {
+        "version": "R6",
+        "fingerprint": "4d36330909bacc0f2e69657da168b01194a617536d8589048b45c26de013ab6a",
+        "exactRoute": true,
+        "state": true,
+        "greedyAiAction": true
+      },
+      {
+        "version": "20261113",
+        "fingerprint": "02fa411013b297d1712dc745a02b9b6909892ac296df00e636e008d89515e568",
+        "exactRoute": true,
+        "state": true,
+        "greedyAiAction": true
+      }
+    ],
+    "currentRankedSetupFingerprint": "2ac7f22aa48075d5f0ea72a6fff3dd0cd1f6abbe8003c9e4d9cf6b5b6ffd56d0",
+    "unknownRuntimeRejections": 2,
+    "v6Shared": {
+      "initialState": true,
+      "authoritativeApply": true,
+      "terminalReplay": true
+    },
+    "v6Collector": true,
+    "status": "PASS_THREE_PREDECESSORS_CURRENT_RANKED_AND_V6_CORE"
+  },
+  "baselineDatabaseIdentityMatches": true,
+  "preservedFrontendExtrasMatchBaseline": true,
+  "frontendManifestMatchesFrozenCandidate": true,
+  "status": "PASS_INDEPENDENT_LIVE_RUNTIME_AUDIT"
+}

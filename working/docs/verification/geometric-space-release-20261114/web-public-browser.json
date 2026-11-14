@@ -1,0 +1,280 @@
+{
+  "releaseId": "web-geometric-space-20261114-r1",
+  "assetVersion": "20261114-geometric-space-r1",
+  "baseUrl": "https://lifelinegame.cn/",
+  "browser": "157.0.8103.78",
+  "network": "Actual public HTTPS and external CDNs, no request interception",
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "language": "zh",
+      "realCanvasMoves": 2,
+      "fullSavedStateRestored": true,
+      "preferencesRestored": true,
+      "focusReturn": true,
+      "guidePreservedState": true,
+      "passToResult": true,
+      "exportedReplaySeekAndExit": true,
+      "v6TopologyStartAndResult": true,
+      "topologyReplayWorkerImport": true,
+      "screenshots": [
+        {
+          "file": "web-1440-lobby.png",
+          "sha256": "56ae416e1715d5b5b1d857b1f090de1aa13406a4fa789fb65c0cc98ce9919a38",
+          "bytes": 132702
+        },
+        {
+          "file": "web-1440-game.png",
+          "sha256": "fe7a91ac866ab444c97e1a50819fe41fe7f22b25caa01c980801d6830896f460",
+          "bytes": 103175
+        },
+        {
+          "file": "web-1440-result.png",
+          "sha256": "4485c9bfbb7a4ed69e2cd02e33949867722430d296586025d301d8da20a43b06",
+          "bytes": 105225
+        },
+        {
+          "file": "web-1440-replay.png",
+          "sha256": "8edc94d629d7e146b8a1a22503a92d94ddfc180e416ee01692a25b2fa5b90822",
+          "bytes": 98987
+        },
+        {
+          "file": "web-1440-topology-replay.png",
+          "sha256": "34e820711fcd43939eb7ee905b9593ef8fbbbf9ba4bb003c4cdd6c3e1a7ff7ea",
+          "bytes": 134701
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "language": "zh",
+      "realCanvasMoves": 2,
+      "fullSavedStateRestored": true,
+      "preferencesRestored": true,
+      "focusReturn": true,
+      "guidePreservedState": true,
+      "passToResult": true,
+      "exportedReplaySeekAndExit": true,
+      "v6TopologyStartAndResult": true,
+      "topologyReplayWorkerImport": true,
+      "screenshots": [
+        {
+          "file": "web-390-lobby.png",
+          "sha256": "456f71d3364ef250f0604b988f4288bbf04d24bb9fe6f848bd737f81cd38ad0b",
+          "bytes": 74198
+        },
+        {
+          "file": "web-390-game.png",
+          "sha256": "72360467f2d3787600fb26140d687a040112d606dcf70c35ec3fdc637a6a12ab",
+          "bytes": 54746
+        },
+        {
+          "file": "web-390-result.png",
+          "sha256": "8073b4b923961a4fc72d9ab6c223f6d567945a29938a6f0f42dfd470a2a7fa88",
+          "bytes": 55098
+        },
+        {
+          "file": "web-390-replay.png",
+          "sha256": "eb7c8840928957a471ba156823c6d21e59634d00a4eaf336519dbd0a8f6c3470",
+          "bytes": 54356
+        },
+        {
+          "file": "web-390-topology-replay.png",
+          "sha256": "059716bd190c99697b924be31922de4a52d1b34039168ec97203f344263e70db",
+          "bytes": 68355
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "language": "en",
+      "realCanvasMoves": 2,
+      "fullSavedStateRestored": true,
+      "preferencesRestored": true,
+      "focusReturn": true,
+      "guidePreservedState": true,
+      "passToResult": true,
+      "exportedReplaySeekAndExit": true,
+      "v6TopologyStartAndResult": true,
+      "topologyReplayWorkerImport": true,
+      "screenshots": [
+        {
+          "file": "web-320-lobby.png",
+          "sha256": "6ca55df7b10a89b236992fbccb0af22bbb4fbccbd805e457583eb13071dc79fe",
+          "bytes": 59347
+        },
+        {
+          "file": "web-320-game.png",
+          "sha256": "981ade318764e3436b7bb4ffbf78185053cd075d32933ab5ba36f9ce595c6b0d",
+          "bytes": 40199
+        },
+        {
+          "file": "web-320-result.png",
+          "sha256": "6eac6972f99f03f6d90a6f2f18fa20281a1150e10b77168326a0fc5605977a92",
+          "bytes": 44785
+        },
+        {
+          "file": "web-320-replay.png",
+          "sha256": "65835bd3755d6ae54523cd5e75eacfd53834eeaf02cfe726737678fc6c690efc",
+          "bytes": 40848
+        },
+        {
+          "file": "web-320-topology-replay.png",
+          "sha256": "ea859b5327f566ff0a82e62ccfe166323b0c723cf633518afb9aaa1cae3f103b",
+          "bytes": 62222
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": []
+    }
+  ],
+  "status": "PASS_PUBLIC_REAL_BROWSER_UI_STATE_REPLAY_AND_RESOURCE_HASHES",
+  "hashedResponseCount": 551,
+  "uniqueRuntimeFileHashes": {
+    "index.html": "12cf5d8f9ddcaf2021d1902a27d898b43cdde2d460edc164878400ef1dccdc2c",
+    "main.js": "4ad4f12a26a8468ac4978d6ff6b8a579a533dcc11a024e0d64fcede869747f9e",
+    "styles.css": "21d8e2981947b34fe2071af7dcad718a0c52a40eb511172a2fb83b0b6c1198b8",
+    "BoardView.js": "7b6c07fb6e369a6f55b011728c8f3b4d52dff42cfc82857be497350a5fbfc540",
+    "TopologyGameEngine.js": "e4e5fd9f845e62f8f446948f87c08ac1a56ff3c9ab1d4d3aa6368942529da3e9",
+    "TerritoryDisplay.js": "88b29b9076e5ee045d9200bb684e6f8d9a603293a3a003ba709ea2d97fe37554",
+    "BoardPathProjection.js": "df421046829e47b7e12a762f25f1489cecb84e1005c960412dc857c2ebd8b075",
+    "BoardCompiler.js": "c019f84f2ce764d77b92c81fd06554be6b0652a69294121c79a47f5afbf28064",
+    "TopologyStartingPoints.js": "1f11f859a1d37a0a8133118fcb05341eb59565b924a79a8bb4daf2f2a593d48e",
+    "BoardDefinition.js": "b1d6cb616cee5d080d9035f3dee255ce89cd3ec7fff15511ddeb6f90721459d0",
+    "SurfaceTerritory.js": "7ee91ee7e06142f1caab3b7c4188af96b84059170cb3ab5c7e7d2620b61b5f3d",
+    "BoardPaths.js": "e2774f6b2bff3c14f65dcce3a7a9ef7c23cf62190c9f1b53665752566b25b5f8",
+    "TopologyStateCodec.js": "7effc54005a7e483ae6cc7d00b1a95999ada28d50c3fba5dc9ee662964419bb7",
+    "BoardTopology.js": "74734f15ccc7aae8a1867a3fffd646ccb7de840c72b59c1a73cd16c051340d88",
+    "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "OnlineApp.js": "8cbea02ef8a5f1de24d8f4fca7aafa718b9614fe83b656e1eb628f437a47f08a",
+    "TopologyTerritoryExplanation.js": "1a1e37a5709f7e302de5af1973e39c5d86355997640760323c9fa1196052c1ad",
+    "PlayerPalette.js": "f11283ed2021970624cab58e4ba1f2e54d4446b9e52abe50a98835bb3a783191",
+    "MultiplayerAIWarmup.js": "512ff5eba0f633bb6fd76c834c32a1b1b3ff36300b835b1a731687bacc25f7b8",
+    "LocalAIWorkerFactory.js": "f3c4ed2d87304a2046d0828f938b2d79e5112a038a45de61fc50285009b5b75f",
+    "ResearchAIOptions.js": "0cc5e27993622422a9a5b77bf95750992d26e1fe1a7a26782d53606f3709fa1e",
+    "Renderer.js": "bc43483cd642658c45c4336375dd0cd903d31860d6d8259364d77d39bc72fd33",
+    "WebPresentation.js": "8916aa30be6473592107f5599c29979680dd1affba85c7e2dab40d2142629135",
+    "CrossPlatformNetwork.js": "2cb3a186e7bce2cab55de8a5bbcb4c011134c919803df1ada65808eed38be19a",
+    "OnlineAppState.js": "81b3a7903106e584ae124cee522b823e48f29aafb814ca775c4079b5b5941772",
+    "OnlineAppI18n.js": "faaefdce39f00cdb4c5f74981f6fe49632706c798e8500c9dcf8253185baf1f0",
+    "GuideContent.js": "5e46e4cf65de98feff1e8d7a5e6dad565b07b9d335eb0a0f86838a72983f40a5",
+    "GuideArticleFormat.js": "177f08d0c57e8ba82266b1e8368a8c9d548a0aa03cc31ab03cd011fb0ee93494",
+    "TutorialRunner.js": "868d2bf4f002438428554836ce78eb1553bb59979bbb6185b9671a1c7674bf68",
+    "HintWorkerSession.js": "640f703a49f2f602c26925f382e489ee04b050754028c25ead7db714f9acebfa",
+    "LocalGameSession.js": "b66170fde54185e55780079b03718d7f9241926c68f8434f81eca78036d1df08",
+    "TrainingContribution.js": "eeb549e9732aa0e3fcdc0be84fd526aa0b731ad0bf3ae175361f1c88f17d48c2",
+    "LocalAIModes.js": "5e516998a4c6a6479ca9e119cae79b8f9a469ce99453cf64d26a1fbcaf042843",
+    "OnlineRoomSettings.js": "2770187eb00c53de515ee6a4bf1cf8bef5986cdc831d7ad7658c85fa340b2719",
+    "LocalPlayerSetup.js": "75c2689dbde1d2cdc320ae2527f43d9e96d6e606418fe13f4388636d71ff56b0",
+    "TurnOrderSetup.js": "44cb81b4b8857756dbde5867aff5ba250456664856f684dafe86aaea5a84eab7",
+    "StartingPointSetup.js": "d08fccf1c8a197fb3bf3915177469f93b1fcaaa15987b422bd5c569e7eb41263",
+    "TopologyStartingPointSetup.js": "1ac041a6126e69f6b689088ed408fb0752b2a76def674f2efcc78de555b105b1",
+    "StartingPoints.js": "2b20743addf03a5be2ce48060a2a270f12a0d7847c2a9acba39c0950afb939ff",
+    "LocalUndo.js": "c8fb66b639e2d93e6ca42a722a143bd81e65ffc89d6d59e97a178155c2c40b35",
+    "ProductSurfacePresets.js": "97375f2b04d929cafed8f7e71300ce36fac7bd95a81852b48103affb27e6fbea",
+    "RandomBoard.js": "efa267890351a165fd569b0c853f44a4c85fc8348b5961cc5e9ad975409490c4",
+    "TopologyAIAdapter.js": "348d09aec0048e9fa875ffc7446d02bde9d1985ce83995e2ea486ed22af48272",
+    "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+    "TopologyGraphicEditor.js": "9042fa7369248e71abcd86770a3c484745af204eada0bc8c22f66629e7c7509d",
+    "TopologySurface3D.js": "7250ab28757db52758983881035037bde2717327d8d2a8742ec9f7027285a7b4",
+    "TopologyTutorial.js": "8547fe12700b275b698dad7c224d0c6e01bef04ab2d550d347383bac5bcc04a5",
+    "BoardEditor.js": "0e5a020618a5cb2243db0c082ca0376bf1929a0829eccfd178e81c73e7c4bfd8",
+    "OnlineActionSync.js": "61ddb0125c47b15795e7172794ca01ce8722a54e6b7662f6e0a82bfdd5bfcf0f",
+    "OnlineActionSyncCoordinator.js": "1bb62ffed43c28ddaecb984db6a90ba4f08b3aed255952cee41df5a91851c346",
+    "PresentationTokens.js": "681defe92831cda029a62654745eb41752e0fd08a294040036ad84539d12d69e",
+    "OnlineRoomSync.js": "10bd41fd53d1e66a48a1762c5353c5c5d6f4098bc01b1d78728a3034dbe508e1",
+    "BoardPresentation.js": "8e1befca0e3edb09c277027973f13b11472e4ff869e81a38e71d089e041a6dc2",
+    "GuideImplementation.js": "52b2dc123e48c027370df250512d45aa80b11fd60d73f96e8e96fcfa6acfa02c",
+    "ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+    "SharedLadder.js": "36cbf439fdc54deb6d34241ba39d3e5a218bbdba7384ac5ec0884c99e735d616",
+    "BoardPresets.js": "6b5f22e4d5ae3ceb14e7a81951a2647e9b9b2ebf23fd3e8f5344d9bc79a378ac",
+    "GuideMathChapters.js": "ea976f7707f4c9896a62b1e1c8ecedfa200a257e84c7e9a0d296496e43d8505c",
+    "GuideTechnicalChapters.js": "2acc301ae60cbd96f4924dc9fd0e92cdbcbb3d992f17f29aebaf18c7c112bb80",
+    "SharedLadderSession.js": "8616bd09207a1ce53510333ade6338a1c8f9ebfb234588881f10456a1c463011",
+    "GuideTopologyChapters.js": "97766994f4d6ae687e1a8112c800771dab446ffff6b1c9e12d2e457ed95e86e1",
+    "GuideImplementationNotes.js": "5a7b4d4e55c8cb59ea0662b06511e7fe9f515d5dfbd4122aa4c20da2b472db02",
+    "NetworkManager.js": "c6f4af3b627974f2279659775e7e3408bdc6afd18d6be593ab27a368bc9f3701",
+    "SharedRoomClient.js": "2da4cff7ab12a3498652c64efcedbf802c4a1c558dcee5250327127ee8e24631",
+    "RandomSurfaceBoard.js": "bc844d8c4a39e36c4befd494fec8f3b0b28aef05aefd5f6c3fe4036628b13eea",
+    "TopologyAlgebra.js": "e25df5fca2a9ebdb6de8b590b9423a9415d406e97819d13a319705026508c770",
+    "ReplayCodec.js": "ba8358dbeee51c943a93798a4cfda3488bbd048ca10f552b346bfa765faa46ef",
+    "ReplayCompatibility.js": "98f4ecbfba0322c683128803d81e7e885946ab2232f34e4092b36d738fcfbcbb",
+    "GameController.js": "f13fd82b05066c7e70887577a6baf4a4f5caec6f10286c203d4aa68db8fc4dd1",
+    "TerritoryWorkerSession.js": "0e678ad940a8dd8b7fdb1a810ba22c3beee66ebf50311092da2a7639b672bc6c",
+    "TerritoryWorkerPool.js": "437a30a69fecbc68c4ebeac7848da4dc85b1b9afca28c609b1c04a13ae59a5d6",
+    "assets/beian.png": "8dfecad0dfcb3dc584f2c2447943eefb1fd65a058856eb0611e2c56ddc4c1fe1",
+    "guide/interesting/why-theory.zh.md": "e1d769eab980717d1f2084fba86d71c44b80f8f02ea4fddd83b5db126ddc8633",
+    "guide/rule/essential rule.md": "999e13eaaac609aec4fc82827aa23d9ba1b9a7a0afd87c011548b48db177e205",
+    "guide/rule/war rule.md": "bc9ad9cd3453985cdc05cd649ce0baa8dd16c30f773b96e4c9f30212f7ef31a8",
+    "guide/interesting/why-talk.zh.md": "6c1534645c2b1dea1cc9b0b2f753feae54b529489c1a40e39c8a48d485a0fea2",
+    "guide/Thanks.md": "5e08ebdba3db8280cf941d66ac49db1c7b1aff0a1a8a8d6621f901d52c89fdc1",
+    "guide/rule/math rule.md": "11f21be85e132032f6399742f8778ccdfb40735f8e8926562ebec3baa18d6349",
+    "guide/interesting/why-code.zh.md": "602a269af42c9f4cb3ddb096a5bb3ae55a0e36d8e488ac309890d8f9261ed86c",
+    "ReplayValidationSession.js": "1f770c470210f4ea89baadd216139bd68287926f47271010ee9845a3f2f34632",
+    "ReplayValidationWorker.js": "ded3d58a5753ed1c960490ff0131d1fce968bd5c0aa61c5e17760bbef5fbbdf3",
+    "guide/Thanks.en.md": "50b18b925325236c289fde88b5b665d99751e4367931d3b6e935263e2464013a",
+    "guide/interesting/why-talk.en.md": "452b5c426824e32dbaeac3a46c07f78b7ae5dc4fae9665ffaa80a29e30013b9f",
+    "guide/interesting/why-theory.en.md": "00f0739d181ce57105158cf8fdf2e4db3f96d0f3675582c9b0b1608f1d982d5b",
+    "guide/interesting/why-code.en.md": "00600adecb2cba31984a8a6a4e8b82f30e7390be7aac44b69b977162719c08f3",
+    "guide/rule/math rule.en.md": "95a9853712c377d37cd20dc0f7bd174f45616d93ea90ed79748050d458189253"
+  },
+  "chromeTextBodyBOMNormalizationCount": 18,
+  "externalResources": [
+    {
+      "url": "https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_AMS-Regular.woff",
+      "status": 200
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Regular.woff",
+      "status": 200
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Bold.woff",
+      "status": 200
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff",
+      "status": 200
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff",
+      "status": 200
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Size1-Regular.woff",
+      "status": 200
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Size2-Regular.woff",
+      "status": 200
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Size3-Regular.woff",
+      "status": 200
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Size4-Regular.woff",
+      "status": 200
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Zero.woff",
+      "status": 200
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js",
+      "status": 200
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js",
+      "status": 200
+    }
+  ],
+  "rawReceiptSha256": "3273fa8309ecd8044ee71d4d3cef7a49bc28dab2c10c19ccd35627c17fc4f2ca"
+}

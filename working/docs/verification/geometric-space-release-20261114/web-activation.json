@@ -1,0 +1,272 @@
+{
+  "status": "PASS_WEB_ACTIVATION_REQUIRED_SERVICES_AND_PUBLIC_BROWSER",
+  "sourceFrontendCommit": "beea1ab881d514c4c57c12af058aca2d2c19a9fe",
+  "sourceBackendRouteCommit": "e083881c339ad61e423d44cf43e3514475165de0",
+  "sourceHashes": {
+    "web/web后端/wechat_online.py": "7cba5fe41ee1e5303485dd1e83971c429add1842d8021f679f17d472c1e16c69",
+    "web/tools/activate_geometric_service_release.py": "7f8dce4e1998a8c4ca4a0ca49bd7847eb93a49ace4ba2372fac12ccdbcaf3362",
+    "web/tools/geometric_service_rollback_scan.py": "8c6deb9480f393d987918bdbeae6a04bb0e9d52c71aea9da9f8f4926093bf15e",
+    "web/tools/prepare_geometric_service_release.py": "223016d95d8feb2d8cd918ba31d2601d3778c208c297371a2f94cbc2ae266230",
+    "web/tools/stage_geometric_service_release.py": "ccc4b5bf3b357e9ffb6d60405a867959cdec832fc540e06a1641aeabd715fd73",
+    "web/tools/verify_geometric_service_release.py": "856d4082f03fba3669e7e534745d4832cf3e71cba65353f83785cabbd7fb32ac",
+    "web/tools/verify-geometric-space-public-browser.mjs": "1736382edd2f10ec3c67db10bc1eacb4b7e1259d9f705ed989dac81d8c80300c",
+    "web/tests/test_geometric_service_release.py": "d4d9efca868e502dc0e8266c5ccd1a7318b5ec4601b3f632a7e879a57f8b0793"
+  },
+  "frontendManifestSha256": "0907c06681f362d413f558a3146aae2b3eda7f50d6d2e8209f76fdcc74cb3c48",
+  "frontendBundle": {
+    "release_id": "web-geometric-space-20261114-r1",
+    "asset_version": "20261114-geometric-space-r1",
+    "archive_sha256": "e76eed47de11ba2009747c5a386169730f7e6f37356328a35a036932dfca7254",
+    "archive_bytes": 36422038,
+    "overlay_file_count": 269,
+    "source_bytes": 43068410
+  },
+  "frontendBaseline": {
+    "baselineRelease": "web-player-feedback-20261113-r1",
+    "baselineCommit": "5e2ee4bd9b166b7a30691a23173d7a4dcd900282",
+    "sourceCommit": "beea1ab881d514c4c57c12af058aca2d2c19a9fe",
+    "baselineFullTreeSha256": "2d9fa29ccfa71236c47a54a44a17bcb86a1764d40ed63ad38e1aa826e7cf6d2f",
+    "baselineManifestSha256": "6fbc01283e92c185f1d61ded254a8cae77718f5902e98ebb7b63b5c735e0cf64",
+    "baselineDeclaredHashesMatch": true,
+    "cacheNormalizedBaselineSourceDrift": [],
+    "added": [
+      "BoardPresentation.js",
+      "PresentationTokens.js",
+      "WebPresentation.js"
+    ],
+    "changedBeyondCache": [
+      "BoardDefinition.js",
+      "BoardEditor.js",
+      "BoardPaths.js",
+      "BoardPresets.js",
+      "guide/rule/essential rule.md",
+      "guide/rule/math rule.en.md",
+      "guide/rule/math rule.md",
+      "guide/rule/war rule.md",
+      "GuideArticleFormat.js",
+      "GuideContent.js",
+      "GuideImplementation.js",
+      "GuideTopologyChapters.js",
+      "main.js",
+      "OnlineApp.js",
+      "OnlineAppI18n.js",
+      "PlayerPalette.js",
+      "Renderer.js",
+      "styles.css",
+      "TopologyGameEngine.js",
+      "TopologyGraphicEditor.js",
+      "TopologyStartingPoints.js",
+      "TopologySurface3D.js",
+      "TurnOrderSetup.js"
+    ],
+    "unchangedBeyondCacheCount": 243,
+    "preservedFilesOutsideOverlay": [
+      "TopologySetup.js",
+      "TopologySetupPanel.js",
+      "platform/TutorialHost.js",
+      "platform/runtime.js",
+      "release-manifest.json"
+    ],
+    "frozenWorkerGraphUnchanged": true,
+    "rootWorkerBundleUnchanged": true
+  },
+  "services": {
+    "status": "PASS_ACTIVE_SERVICE_FILES_AND_DATABASE_IDENTITIES",
+    "databases": {
+      "/var/lib/lifeline-wechat/wechat.sqlite3": {
+        "device": 64514,
+        "inode": 1053174
+      },
+      "/home/ubuntu/line-game-data/training-contributions-v1/contributions.sqlite3": {
+        "device": 64514,
+        "inode": 1179987
+      },
+      "/tmp/line-game/game.db": {
+        "device": 64514,
+        "inode": 685015
+      }
+    },
+    "services": {
+      "lifeline-game.service": {
+        "MainPID": "214150",
+        "ExecMainStartTimestamp": "Fri 2026-11-13 20:21:06 CST",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "lifeline-wechat.service": {
+        "MainPID": "526773",
+        "ExecMainStartTimestamp": "Sat 2026-11-14 19:10:18 CST",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "lifeline-training-contributions.service": {
+        "MainPID": "527274",
+        "ExecMainStartTimestamp": "Sat 2026-11-14 19:11:30 CST",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "nginx.service": {
+        "MainPID": "1293063",
+        "ExecMainStartTimestamp": "Sun 2026-04-26 10:49:55 CST",
+        "ActiveState": "active",
+        "SubState": "running"
+      }
+    },
+    "runtimeHashes": {
+      ".deploy-artifacts/wechat-service-20261021/release": {
+        "fileCount": 2383,
+        "treeSha256": "09bb94416a0d2d00cdfb45e6f80541e9c1d013128695a223d5d1a17eea2c6f8e"
+      },
+      ".deploy-artifacts/collector-v2-current-sync-20261023-r2/service": {
+        "fileCount": 243,
+        "treeSha256": "48389adaedea00c82e2913b48731486ea52b0919fbf672115c7dbafba4ea037a"
+      }
+    },
+    "receipts": {
+      "shared": {
+        "status": "ACTIVATED_SERVICE_RELEASE",
+        "databaseRestored": false,
+        "frontendModified": false,
+        "accountProfile": true,
+        "releaseId": "wechat-service-all-20261114-r1",
+        "runtimeFiles": 2383
+      },
+      "collector": {
+        "status": "ACTIVATED_COLLECTOR_UNIFIED_RELEASE",
+        "databaseRestored": false,
+        "productionDatabaseCopied": false,
+        "manifestSha256": "137a9c8ded08eee6bc38be884e351005ffedafaf7f16b38e03a25407bf2f3ad3",
+        "previousRuntime": "/home/ubuntu/line-game/.deploy-artifacts/geometric-collector-20261114-r1/activate/staged-runtime",
+        "supportedVersions": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "web": {
+        "status": "ATOMIC_SWITCH_OK",
+        "release_id": "web-geometric-space-20261114-r1",
+        "commit": "beea1ab881d514c4c57c12af058aca2d2c19a9fe",
+        "overlay_files": 269,
+        "archive_sha256": "e76eed47de11ba2009747c5a386169730f7e6f37356328a35a036932dfca7254",
+        "live_tree_sha256": "2d9fa29ccfa71236c47a54a44a17bcb86a1764d40ed63ad38e1aa826e7cf6d2f",
+        "candidate_tree_sha256": "d85ec62fa38cb3f3089f936f875c06e62b71e90edb1ec6acee142931b1acc389",
+        "time_utc_epoch": 1794654751.7685645,
+        "rollback": "/home/ubuntu/line-game/.deploy-artifacts/web-geometric-space-20261114-r1.rollback-web前端",
+        "active_tree_sha256": "d85ec62fa38cb3f3089f936f875c06e62b71e90edb1ec6acee142931b1acc389",
+        "rollback_tree_sha256": "2d9fa29ccfa71236c47a54a44a17bcb86a1764d40ed63ad38e1aa826e7cf6d2f"
+      },
+      "webPrepared": {
+        "status": "PREPARED_NOT_ACTIVE",
+        "release_id": "web-geometric-space-20261114-r1",
+        "commit": "beea1ab881d514c4c57c12af058aca2d2c19a9fe",
+        "overlay_files": 269,
+        "archive_sha256": "e76eed47de11ba2009747c5a386169730f7e6f37356328a35a036932dfca7254",
+        "live_tree_sha256": "2d9fa29ccfa71236c47a54a44a17bcb86a1764d40ed63ad38e1aa826e7cf6d2f",
+        "candidate_tree_sha256": "d85ec62fa38cb3f3089f936f875c06e62b71e90edb1ec6acee142931b1acc389",
+        "time_utc_epoch": 1794654715.5516078
+      }
+    }
+  },
+  "serviceManifests": {
+    "sharedManifestSha256": "7ff0a015656f9f4547cf18757067cceda9b1468483c2cbe9919949502e9862cd",
+    "collectorManifestSha256": "137a9c8ded08eee6bc38be884e351005ffedafaf7f16b38e03a25407bf2f3ad3",
+    "collectorRollbackManifestSha256": "554a470bc546196cfe1b98f3ae2dc6a0189afd6b2ea4a06efcca19f56ec72be6",
+    "sharedPreviousManifestSha256": "e768e4090285706763a32c74f5f7f705fc2a6fa25e440b9ed70804426f69b418",
+    "collectorPreviousManifestSha256": "a8c321dcea6491401bfb4b9ad241582845789d5b4d66b8b18a27469f4f90b3ef"
+  },
+  "requiredSharedChanges": [
+    "web/web前端/BoardDefinition.js",
+    "web/web前端/BoardPaths.js",
+    "web/web前端/TopologyGameEngine.js",
+    "web/web前端/TopologyStartingPoints.js",
+    "web/web后端/wechat_online.py",
+    "wechat/minigame/src/topology/BoardDefinition.js",
+    "wechat/minigame/src/topology/BoardEditor.js",
+    "wechat/minigame/src/topology/BoardPaths.js",
+    "wechat/minigame/src/topology/BoardPresets.js",
+    "wechat/minigame/src/topology/TopologyGameEngine.js",
+    "wechat/minigame/src/topology/TopologyStartingPoints.js"
+  ],
+  "requiredCollectorChanges": [
+    "web/web前端/BoardDefinition.js",
+    "web/web前端/BoardPaths.js",
+    "web/web前端/TopologyGameEngine.js",
+    "web/web前端/TopologyStartingPoints.js"
+  ],
+  "sharedNewPredecessorFiles": 1192,
+  "serviceStageDelta": {
+    "sha256": "7458c485f7a634e173f7c9a1c6b931cc3d78cff9096ffe671950ad1d46a494cd",
+    "bytes": 464498,
+    "files": 3390,
+    "reusedFiles": 3362,
+    "uniqueNewPayloads": 19
+  },
+  "serviceCoreVerification": {
+    "scope": "Exact module AST and actual Node executables, synthetic positions, no service/DB initialization",
+    "moduleSha256": "7cba5fe41ee1e5303485dd1e83971c429add1842d8021f679f17d472c1e16c69",
+    "routes": [
+      {
+        "version": "R4",
+        "fingerprint": "6e8f99d6e218a33c6363d1efe1ee827954da269eee3854d61bfdc846946cf331",
+        "exactRoute": true,
+        "state": true,
+        "greedyAiAction": true
+      },
+      {
+        "version": "R6",
+        "fingerprint": "4d36330909bacc0f2e69657da168b01194a617536d8589048b45c26de013ab6a",
+        "exactRoute": true,
+        "state": true,
+        "greedyAiAction": true
+      },
+      {
+        "version": "20261113",
+        "fingerprint": "02fa411013b297d1712dc745a02b9b6909892ac296df00e636e008d89515e568",
+        "exactRoute": true,
+        "state": true,
+        "greedyAiAction": true
+      }
+    ],
+    "currentRankedSetupFingerprint": "2ac7f22aa48075d5f0ea72a6fff3dd0cd1f6abbe8003c9e4d9cf6b5b6ffd56d0",
+    "unknownRuntimeRejections": 2,
+    "v6Shared": {
+      "initialState": true,
+      "authoritativeApply": true,
+      "terminalReplay": true
+    },
+    "v6Collector": true,
+    "status": "PASS_THREE_PREDECESSORS_CURRENT_RANKED_AND_V6_CORE"
+  },
+  "publicVerification": {
+    "status": "PASS_PUBLIC_HASH_AND_HEALTH",
+    "files": 269,
+    "rawReceiptSha256": "0a38ae5eb1decc13ad9aac18fd2998e6ce95e95688822c35590c15ee81db3e14"
+  },
+  "browserVerification": {
+    "status": "PASS_PUBLIC_REAL_BROWSER_UI_STATE_REPLAY_AND_RESOURCE_HASHES",
+    "cases": 3,
+    "hashedResponses": 551,
+    "uniqueRuntimeFiles": 86,
+    "utf8BomOmittedByChromeResponses": 18,
+    "screenshots": 15,
+    "rawReceiptSha256": "3273fa8309ecd8044ee71d4d3cef7a49bc28dab2c10c19ccd35627c17fc4f2ca"
+  },
+  "regression": {
+    "passed": 47,
+    "skipped": 1,
+    "warnings": 1,
+    "skippedReason": "Windows cannot create the symbolic link used by one existing route fixture",
+    "warning": "Existing FastAPI TestClient / Starlette httpx deprecation"
+  },
+  "recoveredPreparationIssues": [
+    "Windows Path string representation rejected before isolated stage creation, corrected to POSIX serialization in a new delta",
+    "Created the new Collector run parent after initialization rejected its absent parent, before acquiring the transaction lock",
+    "Browser verifier now records Chrome UTF-8 BOM omission and waits for modal removal before Canvas input"
+  ],
+  "scope": "Public isolated browser local-human games, complete raw resource hashes and synthetic authoritative state probes",
+  "pending": [
+    "Real-account cross-platform match acceptance in the WeChat channel workflow"
+  ]
+}
