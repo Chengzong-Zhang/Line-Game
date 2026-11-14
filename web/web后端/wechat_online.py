@@ -584,6 +584,9 @@ RANKED_PREDECESSOR_R6_FILES = 266
 RANKED_PREDECESSOR_R4_MANIFEST_SHA256 = "d756e423ec1ada529b36bd146213f6d6d84253d99b1669e3a2ab210e63abdfaa"
 RANKED_PREDECESSOR_R4_FINGERPRINT = "6e8f99d6e218a33c6363d1efe1ee827954da269eee3854d61bfdc846946cf331"
 RANKED_PREDECESSOR_R4_FILES = 594
+RANKED_PREDECESSOR_20261113_MANIFEST_SHA256 = "e768e4090285706763a32c74f5f7f705fc2a6fa25e440b9ed70804426f69b418"
+RANKED_PREDECESSOR_20261113_FINGERPRINT = "02fa411013b297d1712dc745a02b9b6909892ac296df00e636e008d89515e568"
+RANKED_PREDECESSOR_20261113_FILES = 1191
 
 
 def ranked_predecessor_validator(expected_runtime):
@@ -597,6 +600,11 @@ def ranked_predecessor_validator(expected_runtime):
         manifest_sha256 = RANKED_PREDECESSOR_R4_MANIFEST_SHA256
         release_id = "wechat-service-all-20261030-r4"
         file_count = RANKED_PREDECESSOR_R4_FILES
+    elif expected_runtime == RANKED_PREDECESSOR_20261113_FINGERPRINT:
+        directory = "ranked-predecessor-20261113"
+        manifest_sha256 = RANKED_PREDECESSOR_20261113_MANIFEST_SHA256
+        release_id = "wechat-service-all-20261113-r1"
+        file_count = RANKED_PREDECESSOR_20261113_FILES
     else:
         return None
     base = ROOT / directory
