@@ -40,7 +40,7 @@ async function open(fault = null) {
         const w = create(entry), post = w.postMessage, on = w.onMessage, requests = new Map();
         w.postMessage = message => { requests.set(message.id, message.kind); post(message); };
         w.onMessage = listener => on(message => {
-          if (checkpointFault === 'load' && requests.get(message.id) === 'STATE')
+          if (checkpointFault === 'load' && ['STATE', 'VALIDATE_SAVE'].includes(requests.get(message.id)))
             listener({ ...message, ok: false, result: undefined, error: 'UNEXPECTED_COMPUTE' });
           else listener(message);
         });
@@ -111,7 +111,8 @@ try {
   assert.equal((await state(3)).stateHash, third.stateHash);
   assert.deepEqual(await records(), threeSlots);
   assert.ok((await trace()).tasks.filter(t => t.kind === 'STATE').every(t => t.payload.actions.length === 3));
-  checks.push('runtime load failure preserves newest record through background; retry loads three moves without an empty/older STATE');
+  assert.ok((await trace()).tasks.some(t => t.kind === 'VALIDATE_SAVE' && t.payload.payload.session.actions.length === 3));
+  checks.push('save-validation failure preserves newest record through background; retry validates and restores three moves without an empty/older STATE');
 
   await page.close(); await open('read'); await pending();
   assert.deepEqual(await records(), threeSlots);
