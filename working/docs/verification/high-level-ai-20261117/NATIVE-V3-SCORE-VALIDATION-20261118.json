@@ -1,0 +1,35 @@
+{
+  "schema": "lifeline-native-v3-score-validation-v1",
+  "disposition": "isolated-candidate-not-admitted",
+  "observedUtc": "2026-11-17T21:08:54.587Z",
+  "reportedExecutionContext": { "serial": true, "externalLimitSecondsPerCommand": 120, "dataPilotStopped": true },
+  "checks": [
+    { "command": "node web/web前端/tests/verify-native-v3-score-20261118.mjs", "exitCode": 0, "timedOut": false, "seconds": 0.4509869, "receiptSha256": "b59a098a7716d77f060541d1e25e614e175bbd5c74b93afad723356c633843c8" },
+    { "command": "node web/tools/calibrate-native-v3-score-20261118.mjs", "exitCode": 0, "timedOut": false, "seconds": 2.7498997, "receiptSha256": "fc543fcbc7f710abe5d45549abac9ac0f304fc0c8de3ae1b61d7de579b82be07" }
+  ],
+  "scope": "Two-player triangle territory-v3 classic; legal 5-grid regression and four preselected native g11 states. The four direct scores matched official full-update area for both players.",
+  "callerStateAssertions": "Regression compares _captureReplayState plus flood-fill epoch and four scratch arrays around helper. Calibration compares _captureReplayState around helper and derived solver, not all engine properties.",
+  "candidateBudget": { "timeMs": 100, "maxNodes": 5000, "maxRootActions": 4 },
+  "referenceBudget": { "timeMs": 500, "maxNodes": 15000, "plyLimit": 256 },
+  "cases": [
+    { "stateHash": "41208b5e0400d3961821774d396b1206caa94f6722f9058f8ca8d83f24c959e9", "areas": { "BLACK": 9, "WHITE": 21 }, "candidateStatus": "incomplete", "candidateNodes": 13, "referenceStatus": "unknown", "referenceNodes": 151 },
+    { "stateHash": "57d770e67bc730e340140368dac815e457500ebba56da7868bf3c9ba1903f14a", "areas": { "BLACK": 3, "WHITE": 26 }, "candidateStatus": "incomplete", "candidateNodes": 23, "referenceStatus": "unknown", "referenceNodes": 130 },
+    { "stateHash": "cc6919008abd78b2c54759d41b956e10e8662eb0bc7f902bc73aac05f6a4b2fc", "areas": { "BLACK": 48, "WHITE": 2 }, "candidateStatus": "incomplete", "candidateNodes": 26, "referenceStatus": "unknown", "referenceNodes": 217 },
+    { "stateHash": "4fd5e1b4c1a8d61fd5b50ce942cacbd2ff5d13d511796858aa265c1e2592dbc3", "areas": { "BLACK": 48, "WHITE": 5 }, "candidateStatus": "incomplete", "candidateNodes": 32, "referenceStatus": "unknown", "referenceNodes": 208 }
+  ],
+  "sourceSha256": {
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "web/web前端/ExactEndgame.js": "aec4f7444bed85d3b0612adbf158416ed044df4b50aba27febf56acff5507463",
+    "web/web前端/NativeV3Score.js": "384b673e0536be9496528fbb975689b859b0cbf622dff5420e96fafb3c2c4ad1",
+    "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+    "web/tools/defensive-training-data-v1.mjs": "97a7c8f5ed82002135e32ee152c48459d6a401be8ba707e8d8eb638431b33e4b",
+    "web/web前端/tests/verify-native-v3-score-20261118.mjs": "86412e46ad37103ba81590ca946a3841e0cad16a8eb43ef4bd22d567fe8a0bfd",
+    "web/tools/calibrate-native-v3-score-20261118.mjs": "8a467c593bbef2bca9b4438d4524c55d836676942872ae58b69e16fee84da201"
+  },
+  "selectedStatesSha256": "b9b3c7f678060d949db7b6c6409e88e843815bcbaf635210286bb4f1089f79af",
+  "derivedModuleSha256": "9f9c29a8ebfc5ab2aba75f73d9a85eca40afba45882630facd3bd85f75e74528",
+  "rawResult": "working/tmp/high-level-ai-20261117/endgame-g11/native-score-L9TOg7/result.json",
+  "rawResultSha256": "377d11bd0d568a4a95705cd3557f8978e5fc25e1741b5c639960036522b9339d",
+  "rawReceiptsDirectory": "working/tmp/high-level-ai-20261117/native-score-checks-72be0bb8261041e7a3da4547056b6039",
+  "limits": ["No completed exact root values to compare.", "Unpruned reference uses the same rules engine.", "No performance, strength, product-routing or device claim."]
+}
