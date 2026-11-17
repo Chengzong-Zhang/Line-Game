@@ -2,6 +2,7 @@ import { readFile, readdir, mkdir, rename } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { Worker } from "node:worker_threads";
+import { validRelationProfile, prepareRelationAssets, relationDecision, verifyRelationReplay } from "./relation-arena-adapter-20261118.mjs";
 import { GameEngine } from "../web前端/GameEngine.js";
 import {
   serializeEngineState,
@@ -229,7 +230,7 @@ async function decision(game, profile, id, timeoutMs, start, neuralAssets = null
     await w.terminate();
   }
 }
-export async function sources(config = null) {
+export async function sources(config = null, preparedRelation = null) {
   const seen = new Set();
   async function visit(path) {
     path = resolve(path);
@@ -238,7 +239,7 @@ export async function sources(config = null) {
     const text = await readFile(path, "utf8");
     // v1 retains its original static traversal. v2 also binds literal dynamic imports.
     const pattern = ["lifeline-baseline-arena-v2", "lifeline-baseline-arena-v3-openings",
-      "lifeline-baseline-arena-v4-protection"].includes(config?.schema)
+      "lifeline-baseline-arena-v4-protection", "lifeline-baseline-arena-v5-relation"].includes(config?.schema)
       ? /(?:\bfrom\s*|\bimport\s*\(?\s*)(["'])(\.{1,2}\/[^"']+)\1/g
       : /(?:\bfrom\s*|\bimport\s*)(["'])(\.{1,2}\/[^"']+)\1/g;
     for (const match of text.matchAll(pattern))
@@ -249,18 +250,22 @@ export async function sources(config = null) {
     "web/web前端/AIWorker.js",
   ])
     await visit(resolve(root, path));
+  if (config?.schema === "lifeline-baseline-arena-v5-relation")
+    await visit(resolve(root, "web/tools/relation-arena-worker-20261118.mjs"));
   if (["lifeline-baseline-arena-v2", "lifeline-baseline-arena-v3-openings",
-      "lifeline-baseline-arena-v4-protection"].includes(config?.schema)) {
+      "lifeline-baseline-arena-v4-protection", "lifeline-baseline-arena-v5-relation"].includes(config?.schema)) {
     const assets = await prepareNeuralAssets(config);
     for (const url of Object.keys(assets.allow)) seen.add(fileURLToPath(url));
   }
   seen.add(resolve(root, "web/package.json"));
   seen.add(process.execPath);
-  return Object.fromEntries(
+  const files = Object.fromEntries(
     await Promise.all(
       [...seen].sort().map(async (f) => [f, sha(await readFile(f))]),
     ),
   );
+  return config?.schema === "lifeline-baseline-arena-v5-relation"
+    ? { ...files, ...(preparedRelation ?? await prepareRelationAssets(config)).sourceHashes } : files;
 }
 // Validate complete manifest bytes, selected asset hashes and tensor layout before
 // allowing any fetch; include both research manifests because the loader reads both.
@@ -348,10 +353,12 @@ export async function main(args) {
     !Array.isArray(value) &&
     Object.keys(value).every((k) => keys.includes(k));
   const fixtureFlag = args.includes("--fixture");
-  const v4 = config.schema === "lifeline-baseline-arena-v4-protection";
+  const v5 = config.schema === "lifeline-baseline-arena-v5-relation";
+  const v4 = config.schema === "lifeline-baseline-arena-v4-protection" || v5;
   const v3 = config.schema === "lifeline-baseline-arena-v3-openings" || v4;
   const v2 = config.schema === "lifeline-baseline-arena-v2" || v3;
   const validProfile = (p) => {
+    if (p?.strategy === "relation-policy-g11-v1") return v5 && validRelationProfile(p);
     if (
       !allowed(
         p,
@@ -401,14 +408,14 @@ export async function main(args) {
       ...(fixtureFlag ? ["fixture", "fixtureDelayMs"] : []),
     ]) ||
     !["lifeline-baseline-arena-v1", "lifeline-baseline-arena-v2",
-      "lifeline-baseline-arena-v3-openings", "lifeline-baseline-arena-v4-protection"].includes(config.schema) ||
+      "lifeline-baseline-arena-v3-openings", "lifeline-baseline-arena-v4-protection", "lifeline-baseline-arena-v5-relation"].includes(config.schema) ||
     !allowed(config.settings, [...Object.keys(settings), ...(v4 ? ["protectionRule"] : [])]) ||
     Object.keys(config.settings).length !== Object.keys(settings).length + (v4 ? 1 : 0) ||
     (v4 && config.settings.protectionRule !== "duel-first-unprotected-v1") ||
     Object.entries(settings).some(
       ([key, value]) => config.settings[key] !== value,
     ) ||
-    fixture !== fixtureFlag ||
+    fixture !== fixtureFlag || (v5 && fixture) ||
     (fixture &&
       (!Number.isInteger(config.fixtureDelayMs ?? 0) ||
         (config.fixtureDelayMs ?? 0) < 0 ||
@@ -423,6 +430,8 @@ export async function main(args) {
     !Array.isArray(config.profiles) ||
     (v3 ? config.profiles.length < 2 || config.profiles.length > 6 : config.profiles.length !== 2) ||
     !config.profiles.every(validProfile) ||
+    (v5 && (!config.profiles.some(p => p.strategy === "relation-policy-g11-v1")
+      || config.profiles.some(p => p.strategy === "relation-policy-g11-v1" && p.timeLimitMs !== config.timeoutMs))) ||
     !Number.isInteger(config.maxPlies) ||
     config.maxPlies < 1 ||
     config.maxPlies > 1000 ||
@@ -489,7 +498,8 @@ export async function main(args) {
       environment: { NODE_OPTIONS: null, NODE_PATH: null },
     };
     const neuralAssets = v2 ? await prepareNeuralAssets(config) : null;
-    const sourceHashes = await sources(config);
+    const relationAssets = v5 ? await prepareRelationAssets(config) : null;
+    const sourceHashes = await sources(config, relationAssets);
     identity = digest({ configHash: sha(raw), sourceHashes, runtime });
     let previous;
     try {
@@ -546,6 +556,10 @@ export async function main(args) {
       const replayed = makeGame(g.actions, (game, action) => {
         const profile = config.profiles[action.profileIndex];
         if (!v2 || fixture) return;
+        if (v5 && profile?.strategy === "relation-policy-g11-v1") {
+          verifyRelationReplay(game, action, `${g.id}-${g.actions.indexOf(action)}`, action.profileIndex, relationAssets);
+          return;
+        }
         const worker = action.workerEvidence;
         const index = g.actions.indexOf(action), expectedId = `${g.id}-${index}`;
         const req = worker?.request, result = worker?.result;
@@ -694,6 +708,9 @@ export async function main(args) {
               workerMs: 0,
               validationMs: 0,
             }
+          : v5 && profile.strategy === "relation-policy-g11-v1"
+            ? await relationDecision(game, profile, index, `${g.id}-${g.actions.length}`,
+              config.timeoutMs, decisionStarted, relationAssets)
           : await decision(
               game,
               profile,
@@ -773,13 +790,14 @@ export async function main(args) {
       profiles: config.profiles,
       responseTimeoutMs: config.timeoutMs,
       responseLimitScope:
-        "state preparation to Worker response; synchronous acceptance is measured but not forcibly interruptible",
+        v5 ? "state preparation to Worker response (including fresh relation candidate load); synchronous acceptance is measured but not forcibly interruptible"
+          : "state preparation to Worker response; synchronous acceptance is measured but not forcibly interruptible",
       actionsAcceptedAfterResponseBudget: cp.games
         .flatMap((g) => g.actions)
         .filter((a) => !a.acceptedWithinResponseBudget).length,
       ...(v2 ? { loadingScope: "fresh Worker and cold model load on every decision; included in response timeout" } : {}),
       effectiveDecisionMs: config.profiles.map((p) =>
-        Math.max(25, Math.min(5000, p.timeLimitMs)),
+        v5 && p.strategy === "relation-policy-g11-v1" ? p.timeLimitMs : Math.max(25, Math.min(5000, p.timeLimitMs)),
       ),
       counts: Object.fromEntries(
         [

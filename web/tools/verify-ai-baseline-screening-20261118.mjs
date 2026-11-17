@@ -11,6 +11,7 @@ import {
   isWorkerResultForRequest,
 } from "../web前端/AIStateProtocol.js";
 import { sources } from "./run-ai-baseline-arena-20261117.mjs";
+import { prepareRelationAssets, verifyRelationReplay } from "./relation-arena-adapter-20261118.mjs";
 
 const args = process.argv.slice(2);
 function argument(name) {
@@ -26,7 +27,8 @@ const checkpointRaw = await readFile(argument("--checkpoint"));
 const checkpoint = JSON.parse(checkpointRaw);
 const { integrity, ...checkpointBody } = checkpoint;
 assert.equal(integrity, digest(checkpointBody), "checkpoint seal");
-const v4 = config.schema === "lifeline-baseline-arena-v4-protection";
+const v5 = config.schema === "lifeline-baseline-arena-v5-relation";
+const v4 = config.schema === "lifeline-baseline-arena-v4-protection" || v5;
 assert.ok(v4 || config.schema === "lifeline-baseline-arena-v3-openings");
 if (v4) assert.equal(config.settings.protectionRule, "duel-first-unprotected-v1");
 assert.equal(process.execArgv.length, 0);
@@ -39,7 +41,8 @@ const runtime = {
   arch: process.arch,
   environment: { NODE_OPTIONS: null, NODE_PATH: null },
 };
-const sourceHashes = await sources(config);
+const relationAssets = v5 ? await prepareRelationAssets(config) : null;
+const sourceHashes = await sources(config, relationAssets);
 assert.equal(checkpoint.identity, digest({
   configHash: hash(configRaw), sourceHashes, runtime,
 }), "configuration/source identity");
@@ -118,6 +121,9 @@ for (const [index, entry] of checkpoint.games.entries()) {
       const evidence = action.workerEvidence;
       const request = evidence?.request;
       const requestId = `${entry.id}-${actionIndex}`;
+      if (v5 && profile.strategy === "relation-policy-g11-v1") {
+        verifyRelationReplay(game, action, requestId, action.profileIndex, relationAssets);
+      } else {
       const expected = captureWorkerRequest(game, requestId);
       assert.equal(request?.requestId, requestId);
       assert.equal(request.aiPlayer, game.currentPlayer);
@@ -158,6 +164,7 @@ for (const [index, entry] of checkpoint.games.entries()) {
         for (const [url, sha256] of allowed) {
           assert.ok(model.fetched.some(file => file.url === url && file.sha256 === sha256));
         }
+      }
       }
     }
     const result = action.type === "move" ? game.playMove(action.point)

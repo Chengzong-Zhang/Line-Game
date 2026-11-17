@@ -1,0 +1,7 @@
+# Final relation kill fixture static review
+
+Read-only review on 2026-11-18 of `web/tools/verify-relation-arena-kill-recovery-20261118.mjs`, SHA-256 `68bbb9dfa901bd502ba1721e8418566f3a84b0b5d5fac5d7cfd7c847b8175687`. No fixture, model, search or game was run. No blocking defect was found in the reviewed changes.
+
+The revised fixture uses a Minimax depth-4/5-second opponent to give a larger in-flight window. It checks the launch and active supervisor identity, required command-line path fields and creation time, then verifies creation time and terminates through the same native Windows process handle. A vanished or replaced worker fails rather than targeting a new process. It checks preservation of the previously durable action prefix and opening, the failed attempt's receipt, automatic completion after restart, unit accounting and native replay.
+
+The main wait for supervisor completion and the STOP cleanup wait are bounded by the remaining fixture budget; the supervised job has its own absolute start +95-second deadline. The script also relies on an external hard limit for cases such as a blocked runtime or operating-system call. Failure to find an in-flight worker is a failed or inconclusive fixture, not evidence of recovery. The original unasserted orphan-file construction has been removed and no orphan-isolation conclusion is made. These are source-level observations only; a future real-candidate execution must supply the actual outcome.
