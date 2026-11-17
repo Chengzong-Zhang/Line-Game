@@ -1,0 +1,8 @@
+{
+  "formatter": "prettier@3.6.2",
+  "scope": "readability formatting after calibration; execution source archived byte-for-byte",
+  "path": "web/tools/calibrate-high-level-ai-20261117.mjs",
+  "executionSourcePath": "working/tmp/high-level-ai-20261117/calibration-v1/executed-source.mjs",
+  "executionSourceSha256": "8d0c64a3705ddf1a253e9ef72013236f7c1a22b4bf84d5d02291528b846371f5",
+  "formattedSourceSha256": "60058fd80bd5e45a17e0bb6bcb2520238f1ca2deeab4b01b4b0fefe3488e770b"
+}

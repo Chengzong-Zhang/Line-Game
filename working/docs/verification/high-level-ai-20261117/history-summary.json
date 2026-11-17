@@ -1,0 +1,38 @@
+{
+  "base": "6739adbc01fda9b4c213051547b86b6545b62bbe",
+  "branch": "codex/high-level-ai-20261117",
+  "git": {
+    "reachable_commits": 760,
+    "ref_counts": {
+      "heads": 71,
+      "remotes": 9,
+      "tags": 1,
+      "codex": 37,
+      "original": 3,
+      "stash": 1
+    },
+    "earliest_author_date": "2026-04-10T09:45:02+08:00",
+    "latest_author_date": "2026-11-17T20:48:34+08:00",
+    "limitations": "local reachable refs only; snapshots and rewritten duplicates included"
+  },
+  "pull_requests": {
+    "state": "all",
+    "pages": 1,
+    "count": 1,
+    "pr": 1,
+    "files_pages": 18,
+    "files": 1722,
+    "commits": 74,
+    "open_to_merge_seconds": 36365,
+    "additions": 275659,
+    "deletions": 23408,
+    "pr_event_workflow_runs": 0,
+    "ci_duration": "unknown"
+  },
+  "leaf_shortcut": {
+    "current": "AIEngine.js:93-103,755,776",
+    "witness": "086: terminal state and value differ; both roots win",
+    "counterexample": "004 no causal effect under single-factor normalization"
+  },
+  "scope": "read-only git/API and report writing; no games, tests, training or deployment"
+}

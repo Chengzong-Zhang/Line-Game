@@ -1,0 +1,27 @@
+{
+  "schema": "lifeline-first-principles-readonly-evidence-v1",
+  "date": "2026-11-17",
+  "head": "6739adbc",
+  "product_source_commit": "1a88186d",
+  "activity": "Static source inspection and prior receipt review only; no new training, data generation, computation experiments, admission or release.",
+  "target": {"players": 2, "board": "triangle", "edge": 11, "points": 66, "total_move_seconds_max": 10, "mobile": "iPhone 18 Pro Max; prefer local offline", "training_hardware": "RTX 4060 Laptop, 8188 MiB total memory", "training_budget": "short calibration then at most approximately 8 hours", "expansion_order": ["two-player triangle", "two-player rhombus and hexagon", "multiplayer triangle, hexagon and rhombus", "random multi-root triangle, rhombus and hexagon", "two-player topology", "random multi-root topology"]},
+  "assets": [
+    {"path": "web/web前端/DefensiveTrainingTeacher.js", "sha256": "83b3194ccfa2452257db26106198a0bcfc2513942e6ee90fe03e6acfabcfabfe", "finding": "Full legal roots with PASS, independent full-window values, finite-depth lexicographic paranoid minimax, no label on incomplete budget."},
+    {"path": "web/tools/defensive-training-data-v1.mjs", "sha256": "ee3e8389bd06b21ad9ffc2020edc9896b0c8b394d2f428bd7b805922ee34eef8", "finding": "Full-state source and legal checks, unit-level sealed samples and hash identity, incomplete status and exit 78."},
+    {"path": "web/tools/train-defensive-policy-v1.mjs", "sha256": "2c9a643a859bf14e6d18d7c1735583e751291aba6992eaa3c994cf9a6009a561", "finding": "17-feature linear candidate, whole-position training/validation, deterministic full-batch updates; output not strength verified or admitted."},
+    {"path": "web/web前端/AIEngine.js", "sha256": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615", "finding": "Placement leaf shortcut suppresses auto-skip; independent prior bounded fixture demonstrates altered terminal state but not lost outcome in that fixture."},
+    {"path": "web/web前端/ModelFreeAI.js", "sha256": "ce35499d10afe9e9c582b9970930e70eb093786b4d1c302b40077f6e390ecf5d", "finding": "Two-player browser model uses grid/current player/coordinates/size/pass count and current native legal mask, without full history or explicit logical-edge encoding."},
+    {"path": "web/tools/supervise-three-player-job.mjs", "sha256": "a4f05cb802ad9479faae0e7121bce0ad66bc81f56fe5bbdeaa4d33e0bb63fe8c", "finding": "Frozen job identity, process guard and bounded retry; status whitelist does not include data compiler NO_LABEL_INCOMPLETE_SEARCH; integration consequence requires test."}
+  ],
+  "prior_evidence": [
+    {"path": "working/docs/verification/ai-root-cause-20261117/FINAL.md", "scope": "Two causal local fixes; no training; no demonstrated overall strength increase; existing exact endgame max 55 points excludes g11."},
+    {"path": "working/docs/verification/ai-root-cause-20261117/leaf-causality.md", "scope": "086 actual terminal-state and choice difference but both referenced actions win; 004 leaf normalization did not change outcome."},
+    {"path": "working/docs/verification/ai-reliability-20261117/D-performance.md", "scope": "15 tiny, nonrepresentative 500 ms teacher probes: 4 COMPLETE, 11 NO_LABEL; not a throughput or g11 estimate. Actor-round coverage not independently established."},
+    {"path": "working/docs/verification/defensive-training-20261025.md", "scope": "Versioned data and candidate recovery checks in bounded fixtures, no production training or strength claim."},
+    {"path": "working/docs/verification/ai-reliability-20261117/E-sources.md", "scope": "Prior primary-source literature access and game/compute limitations; no project-specific performance extrapolation."}
+  ],
+  "unverified_risks": ["Nonterminal skip then regained mobility may invalidate per-opponent two-action interpretation despite completed ply receipt; needs path-by-path witness.", "Lexicographic retained nodes may prefer a terminal-losing move over a necessary sacrifice beyond finite horizon; requires native replay and independent full terminal oracle.", "NO_LABEL is likely nonrandom by stage and branching; no g11 stratified measurements exist in this audit.", "Supervisor/compiler status mismatch is a static finding, not an executed integration failure.", "Full-state rule parity, model export, 10-second user-visible hard bound, offline loading and physical iPhone performance remain unverified."],
+  "protocol_boundary": "Real terminal outcomes or self-play/MCTS targets used to train a product candidate require an explicit owner decision on new protocol and current product training contract; no automatic exception or promotion.",
+  "new_tests_run": [],
+  "hardware_observation": "nvidia-smi reports NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, driver 555.97. Separate read-only probe supplied by the lead: rl310 Python 3.10.20, torch 2.7.1+cu118, CUDA available; 32 GB physical memory. End-to-end throughput not measured."
+}

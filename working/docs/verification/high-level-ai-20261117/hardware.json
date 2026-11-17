@@ -1,0 +1,45 @@
+{
+  "schema": "lifeline-local-training-environment-v1",
+  "date": "2026-11-17",
+  "scope": "Read-only environment discovery and CUDA availability, no throughput or training result",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "nvidiaSmiMemoryMiB": 8188,
+    "torchTotalMemoryBytes": 8585216000,
+    "driver": "555.97",
+    "observedMemoryUsedMiB": 2087,
+    "observedUtilizationPercent": 12
+  },
+  "cpu": {
+    "name": "AMD Ryzen 9 8945HS w/ Radeon 780M Graphics",
+    "cores": 8,
+    "logicalProcessors": 16,
+    "physicalMemoryGiB": 31.29
+  },
+  "usableTrainingEnvironment": {
+    "pythonExecutable": "C:/Users/zcz/anaconda3/envs/rl310/python.exe",
+    "python": "3.10.20",
+    "torch": "2.7.1+cu118",
+    "cudaBuild": "11.8",
+    "cudaAvailable": true
+  },
+  "defaultShellEnvironment": {
+    "pythonExecutable": "C:/msys64/mingw64/bin/python.exe",
+    "python": "3.12.11",
+    "torchAvailable": false,
+    "node": "v22.22.3"
+  },
+  "ownerPreferences": {
+    "firstWindowHoursMaximum": 8,
+    "calibrationFirst": true,
+    "primaryPhone": "iPhone 18 Pro Max",
+    "offlinePhonePriority": true,
+    "maximumDecisionSeconds": 10,
+    "primaryBoard": "two-player triangle gridSize=11, 66 vertices"
+  },
+  "limitations": [
+    "GPU utilization is one observation and does not establish availability for an entire run",
+    "CUDA availability is not a workload, training, recovery, inference or strength benchmark",
+    "The phone configuration is owner supplied and has not been tested in this task"
+  ]
+}

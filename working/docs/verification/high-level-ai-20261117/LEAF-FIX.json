@@ -1,0 +1,162 @@
+{
+  "schema": "native-leaf-transition-fix-v1",
+  "baseCommit": "6739adbc01fda9b4c213051547b86b6545b62bbe",
+  "baseOriginalAiSha256": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+  "candidateAiSha256": "ab0419d7ca214b29394bcf6a1af613d59381fd42feec8a90051d92da248df2dd",
+  "gameSha256": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+  "testSha256": "3cc4fd3a60d76f6f90a450ba7977aa732f782402ce8a5d87c4dfe372f9be4f10",
+  "measurements": {
+    "baseline-cost.json": {
+      "inputSha256": "c327531abaecc8affb882942da3e32a8ce2df59dbce51d970343ff77f0fd3653",
+      "stateHash": "86823133d848f7b1411dfc3bdf053434ea7635ea31cab8a95d686acb455cab71",
+      "aiSha256": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+      "gameSha256": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "depth": 2,
+      "budgetMs": 1000,
+      "elapsedMs": 1002.6907,
+      "search": {
+        "algorithm": "minimax",
+        "depth": 2,
+        "requestedDepth": 2,
+        "completedDepth": 0,
+        "partial": true,
+        "evaluatedRoots": 4,
+        "exactRoots": 4
+      },
+      "moves": [
+        {
+          "point": [
+            3,
+            5
+          ],
+          "score": -434
+        }
+      ],
+      "unchanged": true
+    },
+    "candidate-cost.json": {
+      "inputSha256": "c327531abaecc8affb882942da3e32a8ce2df59dbce51d970343ff77f0fd3653",
+      "stateHash": "86823133d848f7b1411dfc3bdf053434ea7635ea31cab8a95d686acb455cab71",
+      "aiSha256": "e4ea793c5e3b279e30eee5ce8fcdf6ee024f6848b20a9321791394ba61e4d594",
+      "gameSha256": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "depth": 2,
+      "budgetMs": 1000,
+      "elapsedMs": 1011.3959,
+      "search": {
+        "algorithm": "minimax",
+        "depth": 2,
+        "requestedDepth": 2,
+        "completedDepth": 0,
+        "partial": true,
+        "evaluatedRoots": 3,
+        "exactRoots": 3
+      },
+      "moves": [
+        {
+          "point": [
+            3,
+            4
+          ],
+          "score": -490
+        }
+      ],
+      "unchanged": true
+    },
+    "baseline-8000.json": {
+      "inputSha256": "c327531abaecc8affb882942da3e32a8ce2df59dbce51d970343ff77f0fd3653",
+      "stateHash": "86823133d848f7b1411dfc3bdf053434ea7635ea31cab8a95d686acb455cab71",
+      "aiSha256": "2f052908e911e02d9bc7f247e85804521926ba7291693bcb4d6087166b3f9cb1",
+      "gameSha256": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "depth": 2,
+      "budgetMs": 8000,
+      "elapsedMs": 2828.512,
+      "search": {
+        "algorithm": "minimax",
+        "depth": 2,
+        "requestedDepth": 2,
+        "completedDepth": 2,
+        "partial": false,
+        "evaluatedRoots": 12,
+        "exactRoots": 12
+      },
+      "moves": [
+        {
+          "point": [
+            2,
+            7
+          ],
+          "score": -396.5
+        }
+      ],
+      "unchanged": true
+    },
+    "candidate-8000.json": {
+      "inputSha256": "c327531abaecc8affb882942da3e32a8ce2df59dbce51d970343ff77f0fd3653",
+      "stateHash": "86823133d848f7b1411dfc3bdf053434ea7635ea31cab8a95d686acb455cab71",
+      "aiSha256": "e4ea793c5e3b279e30eee5ce8fcdf6ee024f6848b20a9321791394ba61e4d594",
+      "gameSha256": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "depth": 2,
+      "budgetMs": 8000,
+      "elapsedMs": 2910.8903,
+      "search": {
+        "algorithm": "minimax",
+        "depth": 2,
+        "requestedDepth": 2,
+        "completedDepth": 2,
+        "partial": false,
+        "evaluatedRoots": 12,
+        "exactRoots": 12
+      },
+      "moves": [
+        {
+          "point": [
+            2,
+            7
+          ],
+          "score": -396.5
+        }
+      ],
+      "unchanged": true
+    },
+    "candidate-cleanup-8000.json": {
+      "inputSha256": "c327531abaecc8affb882942da3e32a8ce2df59dbce51d970343ff77f0fd3653",
+      "stateHash": "86823133d848f7b1411dfc3bdf053434ea7635ea31cab8a95d686acb455cab71",
+      "aiSha256": "ab0419d7ca214b29394bcf6a1af613d59381fd42feec8a90051d92da248df2dd",
+      "gameSha256": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "depth": 2,
+      "budgetMs": 8000,
+      "elapsedMs": 3142.8103,
+      "search": {
+        "algorithm": "minimax",
+        "depth": 2,
+        "requestedDepth": 2,
+        "completedDepth": 2,
+        "partial": false,
+        "evaluatedRoots": 12,
+        "exactRoots": 12
+      },
+      "moves": [
+        {
+          "point": [
+            2,
+            7
+          ],
+          "score": -396.5
+        }
+      ],
+      "unchanged": true
+    }
+  },
+  "baselineModuleNote": "For 8000ms baseline copy only import specifiers were changed to file URLs targeting the same checkout; baseOriginalAiSha256 identifies original source.",
+  "red": "baseline failed same-actor transition [2,2]: WHITE/0 rather than native BLACK/1",
+  "green": "native state and value comparisons passed, root and recursive search",
+  "limits": [
+    "One local Node CPU sample per condition; not iPhone or strength validation.",
+    "Greedy retains shortcut and can miss terminal status; MCTS placements use native transition.",
+    "004 causal conclusion is unchanged."
+  ],
+  "rootRed": "baseline temporary import-rewritten module and test reordered to check root first: [0,4] nonterminal WHITE/0 versus native terminal BLACK/2",
+  "preCleanupCandidateAiSha256": "e4ea793c5e3b279e30eee5ce8fcdf6ee024f6848b20a9321791394ba61e4d594",
+  "cleanup": "Removed unused applyMinimaxAction skipLeafAutoSkip parameter and forwarded argument; default false behavior unchanged; prior timings remain attached to their original source hash.",
+  "cacheRegression": "Terminal native getWinner and discrete area refresh exercised in root and recursive search with success and injected post-score exception; compare complete _captureReplayState, replay flag, territory revisions and caches; auto-skip exception likewise."
+}

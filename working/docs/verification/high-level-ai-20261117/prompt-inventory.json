@@ -1,0 +1,475 @@
+{
+  "scan_root": "C:\\coding\\py\\line game",
+  "scan_method": "rg --files and rg -l over md/txt; default ignore rules, no --follow; filename/content markers plus named targets",
+  "exclusions": [
+    "!.git",
+    "!node_modules",
+    "!working/tmp",
+    "!working/local_artifacts",
+    "!local_artifacts",
+    "!**/dist/**",
+    "!**/build/**",
+    "!**/.venv/**",
+    "!**/__pycache__/**"
+  ],
+  "scanned_md_txt": 577,
+  "content_marker_hits": 26,
+  "records": 47,
+  "distinct_sha256": 47,
+  "same_sha256_groups": [],
+  "missing": [],
+  "records_detail": [
+    {
+      "path": "C:\\coding\\py\\line game\\core algorithm\\AI\\README.md",
+      "sha256": "f830bf63ef77bf02a4cd44b1175cf72202da3d3995bf85b88e26306bc9dff075",
+      "bytes": 1375,
+      "selection": [
+        "targeted"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\core algorithm\\AI\\minimax_ai_plan.md",
+      "sha256": "aaf729c8870102ee4b4fb07fd8c9ee448d473fba393b3200ae7411af00ffef3d",
+      "bytes": 29041,
+      "selection": [
+        "content-marker",
+        "targeted",
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\core algorithm\\algorithm-requirements.md",
+      "sha256": "9ee8545d853e6bf5149317fb9db34293f314c0d1562eb37c70978c249ff4be95",
+      "bytes": 15473,
+      "selection": [
+        "filename",
+        "targeted"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\research\\iclr2027\\autodl\\d18_v3_runtime_requirements.lock.txt",
+      "sha256": "8476a85f5dfd94751bdd645358e481a5d108ba4cbad80c47c98c8f83370edae5",
+      "bytes": 73,
+      "selection": [
+        "filename"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\research\\iclr2027\\experiments\\size_transfer_v1\\AI_EXECUTION_PROMPT.md",
+      "sha256": "7c2f27557485d72e73049abad3917fd0915b2fc68ce581758d2167992db1bc4e",
+      "bytes": 5228,
+      "selection": [
+        "filename",
+        "content-marker",
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\research\\iclr2027\\requirements-d14-d16-win-cu118.lock.txt",
+      "sha256": "380cab994906a45f60fba3a4c00f818f3724070666dfeef737f3f5a0e1a5d272",
+      "bytes": 761,
+      "selection": [
+        "filename"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\guide\\Thanks.md",
+      "sha256": "5e08ebdba3db8280cf941d66ac49db1c7b1aff0a1a8a8d6621f901d52c89fdc1",
+      "bytes": 1640,
+      "selection": [
+        "content-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web后端\\requirements.txt",
+      "sha256": "5666ca441e7c5901af486e235cb0ea58a8f5bad8043684cec495656571ff576c",
+      "bytes": 118,
+      "selection": [
+        "filename"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\docs\\README.md",
+      "sha256": "281b227b73a2ab7b85c88901540d032c301f76ffc9b9e7fd1064efa936b4a961",
+      "bytes": 1979,
+      "selection": [
+        "content-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\docs\\archive\\web\\AI功能实现提示词.md",
+      "sha256": "34f5688aebb2af614d23b7a0bb4dc09ad76a5d61fd61063ac6795264eeed0497",
+      "bytes": 19900,
+      "selection": [
+        "filename",
+        "content-marker",
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\docs\\archive\\web\\新的需求.md",
+      "sha256": "31712b572b559f8c734d33ce9a337dad45cb60a6c1a05743c0e163b19ca965b7",
+      "bytes": 3255,
+      "selection": [
+        "filename",
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\docs\\maintenance\\REPOSITORY_LAYOUT_20261014.md",
+      "sha256": "ec373342b0a68e79d7c72ed8bae43b5d5577f8af2f30f60520472b9ef1c5839b",
+      "bytes": 1542,
+      "selection": [
+        "content-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\docs\\plans\\LIFELINE_LANDING_PLAYBOOK_20261022.md",
+      "sha256": "f582e386c3cd005438f77a165a51796640cae5a0e0dfde6472aef15a268d81ee",
+      "bytes": 66487,
+      "selection": [
+        "content-marker",
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\docs\\web\\architecture.md",
+      "sha256": "0febda5ba49d7e3a36d0c0e6de022181bfc2dfa93c0af958218f21ac6af357f0",
+      "bytes": 4157,
+      "selection": [
+        "content-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\skills\\lifeline-dev\\SKILL.md",
+      "sha256": "e5e47439de1e1cf2e1d4aa96188c8d07d3908a041cbf723518fb483903ed878a",
+      "bytes": 9381,
+      "selection": [
+        "content-marker",
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\skills\\lifeline-dev\\references\\research-workflow.md",
+      "sha256": "81c7cc37a3f27dd8723c3d8a3297e02c89f1ea252b19ddee11790e873d5fef17",
+      "bytes": 8840,
+      "selection": [
+        "content-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\skills\\lifeline-dev\\references\\user-intent.md",
+      "sha256": "e9a744cabf25c28e938450e5c195dee8181b5f1fbe2195debf992ce2712e0fda",
+      "bytes": 5673,
+      "selection": [
+        "content-marker",
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\task\\alignment-20261031\\DELIVERY.md",
+      "sha256": "d097feaa86a2616af14a905507d27b7e2fdc7826137bc99a3238fe9ac255ebfb",
+      "bytes": 8578,
+      "selection": [
+        "content-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\task\\alignment-20261031\\EXECUTION-PROMPT.md",
+      "sha256": "303585814bb89bfc2347d029fd38d307ffa9e5209dbad3c52c695571e44e1856",
+      "bytes": 19774,
+      "selection": [
+        "filename",
+        "content-marker",
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\task\\alignment-20261031\\PLAN.md",
+      "sha256": "8e90f8cf46396e2e5688f769fd51ed1bd96da12df9bca55c7feb617952b179f8",
+      "bytes": 2170,
+      "selection": [
+        "content-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\task\\board-topology-20261026\\REPAIR-PROMPT-20261029.md",
+      "sha256": "6c1894b94535037183ff2684737a4f99182084e02bd5ffd5ee01037f972112ae",
+      "bytes": 12384,
+      "selection": [
+        "filename",
+        "content-marker",
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\task\\board-topology-20261026\\REPAIR-RESULT-20261029.md",
+      "sha256": "8524575f0833c14e9e1fdd23bc0f6e010732a60a9e52ab55e779f97e4d25a18e",
+      "bytes": 8334,
+      "selection": [
+        "content-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\task\\board-topology-20261026\\ROUND2-PROMPT-20261029.md",
+      "sha256": "b9bc5afa3080abe992f472484e1fd267e521ee6b726ad99884c2b2912fdb3789",
+      "bytes": 9810,
+      "selection": [
+        "filename",
+        "content-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\task\\board-topology-20261026\\ROUND2-RESULT-20261029.md",
+      "sha256": "f260ad1733e9bb39a86d3ced63d9963b43d790c0886523637937a33ac79c7cb6",
+      "bytes": 9511,
+      "selection": [
+        "content-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\task\\board-topology-20261026\\ROUND3-PROMPT-20261029.md",
+      "sha256": "49fd18628c7c9186a7dde2e7c95207b98db1a8f1d15ade057838f3ca96194e6a",
+      "bytes": 10504,
+      "selection": [
+        "filename",
+        "content-marker",
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\task\\board-topology-20261026\\ROUND4-PROMPT-20261029.md",
+      "sha256": "945adcfb551daa426bcb89d2e5286e2d8ce0e29307948860ae94fcbb66c6d4f7",
+      "bytes": 8146,
+      "selection": [
+        "filename",
+        "content-marker",
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\task\\board-topology-20261026\\ROUND4-RESULT-20261029.md",
+      "sha256": "c690d4ecd54f065c4281258beb3f57365c64c87e6d197b2d9159eea27e2ddbfb",
+      "bytes": 8084,
+      "selection": [
+        "content-marker",
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\task\\board-topology-20261026\\ROUND5-PROMPT-20261029.md",
+      "sha256": "2eab1cc066dd28f1474c13d11019b44ce90e3d842259d5efc5bf0c9c4c31e33d",
+      "bytes": 11709,
+      "selection": [
+        "filename",
+        "content-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\task\\board-topology-20261026\\START-HERE.md",
+      "sha256": "1650ceb61830e4a0bbfbcfc6242976a55f20cf2d3c83421bb2f8ee92f317b669",
+      "bytes": 4362,
+      "selection": [
+        "content-marker",
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\task\\board-topology-20261026\\UNIFIED-RELEASE-PROMPT-20261029.md",
+      "sha256": "bc53b32ff37d50362d9fce8e176b3614af640b5bf9ddf8313ff2d6bafc19d2f0",
+      "bytes": 14174,
+      "selection": [
+        "filename",
+        "content-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\task\\board-topology-20261026\\plan.md",
+      "sha256": "0efae713c4c39c963279f7a9772f6d6b3c35be2b3b9f274af68f280f798686a6",
+      "bytes": 17409,
+      "selection": [
+        "content-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\task\\multi-start\\plan.md",
+      "sha256": "4a0c3f141ea48882c7ae52f016d67940f2a4725f5e65cc68e8b4c7498f92d253",
+      "bytes": 19529,
+      "selection": [
+        "targeted"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\task\\wechat-topology-fix-20261030\\REPAIR-PROMPT.md",
+      "sha256": "6876ba86aeea8baf4bae94ae3424373c428cfe63f12c9eea619f4aa8efde0071",
+      "bytes": 9911,
+      "selection": [
+        "filename",
+        "content-marker",
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\docs\\verification\\ai-root-cause-20261117\\FINAL.md",
+      "sha256": "b78435d57ee544806282667e9ec323e36817febf2ef2cf879c54b321703f7c97",
+      "bytes": 7958,
+      "selection": [
+        "recent-required"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\task\\ai-root-cause-20261117\\EXECUTION-PROMPT.md",
+      "sha256": "8ccf631c9cd246197b1cbe1331268390bf5312dbf6a16a723ed2365efc55ab33",
+      "bytes": 4174,
+      "selection": [
+        "recent-required"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\skills\\lifeline-dev\\references\\ai-performance.md",
+      "sha256": "506c03672ce43347e2e5c2436392c37916604b2bf22d740199f0c4b4ecec010b",
+      "bytes": 7212,
+      "selection": [
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\skills\\lifeline-dev\\references\\platform-sync.md",
+      "sha256": "c02f6aaae143a77776054f70e713cf7012b079563cf1e2405c33282ac746dbc6",
+      "bytes": 12081,
+      "selection": [
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\task\\board-topology-20261026\\ROUND5-RESULT-20261029.md",
+      "sha256": "eed205904a89ea1a5f1de31de73e2dfdfcdfc062dff10db3c6159168aa3834ed",
+      "bytes": 11262,
+      "selection": [
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\docs\\platforms\\LIFELINE_ANDROID_HARMONYOS_PLAN_20261013.md",
+      "sha256": "7446a1410d0f03793996471410f66729f5f7e2a2883ac633d3a2f1ce485bf3d2",
+      "bytes": 26959,
+      "selection": [
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\docs\\plans\\ultimate-ai-20261025\\plan.md",
+      "sha256": "1fb291d17ded66864043cb96a8cee1f3320225ed713438e2a32e27780afc3166",
+      "bytes": 23423,
+      "selection": [
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\docs\\platforms\\LIFELINE_STEAM_PLAN_20261013.md",
+      "sha256": "586822121674f5c92a5ae94a61ad160744d6bf9c5f1457910e2dd5afe008bdf6",
+      "bytes": 26812,
+      "selection": [
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\research\\iclr2027\\D17_D19_PROTOCOL.md",
+      "sha256": "98a55ca40006639bd572d83071d0d5535d4e1a17f71050e7e7444edc6dab9726",
+      "bytes": 14570,
+      "selection": [
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\research\\iclr2027\\D19_V2_SAME_OBSERVATION_MASK_AUDIT_20260907.md",
+      "sha256": "b38774da5cc2cfa4d776dedbaedd001dddb4dc81e01c4bd6c864d37f547b0703",
+      "bytes": 5221,
+      "selection": [
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\docs\\product\\LIFELINE_TUTORIAL_SPEC.md",
+      "sha256": "7ad131ceb90afb49c0ccdec01e345768c1ae1a3a48c3da4aa0d23aadc6968b4b",
+      "bytes": 23109,
+      "selection": [
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\docs\\verification\\ai-improvement-round2-20261021\\NEURAL_CONFIRMATION_PROTOCOL.md",
+      "sha256": "1e2b4329aa6fe325e848f12f9da17d45cb9baaafb46e14f351d80c188857a9fc",
+      "bytes": 4015,
+      "selection": [
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\docs\\verification\\hex-ai-posttrain-v2-continuation\\BUDGET_EXTENSION.md",
+      "sha256": "262a923cbacb12a285102a84b28edfd801c55ac5d0b214a04f30da510359f483",
+      "bytes": 2318,
+      "selection": [
+        "instruction-marker"
+      ],
+      "reading": "full"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\working\\docs\\verification\\topology-round4-20261029\\paths-review.md",
+      "sha256": "93c357e7842975eb3d4738661b1b7e80dacaccf7b3abe6382c8026ff2346bd91",
+      "bytes": 6205,
+      "selection": [
+        "instruction-marker"
+      ],
+      "reading": "full"
+    }
+  ],
+  "limitations": "All 47 selected files read in full. Root scan remains heuristic and excludes ignored files, links/junction targets and independent worktrees; Git/PR history is a separate audit.",
+  "instruction_marker_hits": 26,
+  "full_read_count": 47
+}

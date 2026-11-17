@@ -1,0 +1,551 @@
+{
+  "schema": "lifeline-g11-calibration-v1",
+  "base": "6739adbc01fda9b4c213051547b86b6545b62bbe",
+  "settings": {
+    "gridSize": 11,
+    "playerCount": 2,
+    "boardShape": "triangle",
+    "rulesVersion": "territory-v3",
+    "rootMode": "classic"
+  },
+  "seeds": [
+    11017,
+    11018,
+    11019
+  ],
+  "prefixes": [
+    0,
+    8,
+    24,
+    48
+  ],
+  "teacherBudget": {
+    "timeMs": 1000,
+    "maxNodes": 100000
+  },
+  "worker": {
+    "requestMs": 10000,
+    "externalMs": 11000,
+    "depths": [
+      2,
+      4
+    ],
+    "internalClampMs": 5000
+  },
+  "sourceHashes": {
+    "web/tools/calibrate-high-level-ai-20261117.mjs": "8d0c64a3705ddf1a253e9ef72013236f7c1a22b4bf84d5d02291528b846371f5",
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "web/web前端/AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+    "web/web前端/AIWorker.js": "cb0589c6f1eeb49814ed00a5cd439c12d00a2282cfb76050f0795f17c3e58d61",
+    "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+    "web/web前端/DefensiveTrainingTeacher.js": "83b3194ccfa2452257db26106198a0bcfc2513942e6ee90fe03e6acfabcfabfe",
+    "web/web前端/MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3"
+  },
+  "states": [
+    {
+      "id": "seed-11017-ply-0",
+      "seed": 11017,
+      "target": 0,
+      "actualPrefix": 0,
+      "terminal": false,
+      "stateHash": "e1eb98093e5fa7843caafe40ffa6b1f20a0fc01284038245d487c3c1956f1122",
+      "rootActions": 19
+    },
+    {
+      "id": "seed-11017-ply-8",
+      "seed": 11017,
+      "target": 8,
+      "actualPrefix": 8,
+      "terminal": false,
+      "stateHash": "7477f31af7bd33b6e97885510b3312896280cc066ead47fcfe1357a3c5745789",
+      "rootActions": 29
+    },
+    {
+      "id": "seed-11017-ply-24",
+      "seed": 11017,
+      "target": 24,
+      "actualPrefix": 24,
+      "terminal": false,
+      "stateHash": "86823133d848f7b1411dfc3bdf053434ea7635ea31cab8a95d686acb455cab71",
+      "rootActions": 12
+    },
+    {
+      "id": "seed-11017-ply-48",
+      "seed": 11017,
+      "target": 48,
+      "actualPrefix": 43,
+      "terminal": true,
+      "stateHash": "7d71623b67c6186978a712cac88c4c060d33943c6a8a40ed02510808d8381492",
+      "rootActions": 0
+    },
+    {
+      "id": "seed-11018-ply-0",
+      "seed": 11018,
+      "target": 0,
+      "actualPrefix": 0,
+      "terminal": false,
+      "stateHash": "e1eb98093e5fa7843caafe40ffa6b1f20a0fc01284038245d487c3c1956f1122",
+      "rootActions": 19
+    },
+    {
+      "id": "seed-11018-ply-8",
+      "seed": 11018,
+      "target": 8,
+      "actualPrefix": 8,
+      "terminal": false,
+      "stateHash": "8be3a2612867705d8eccd52fb7c0d82d490ce30a778d8ba01a634e9242a25ab0",
+      "rootActions": 37
+    },
+    {
+      "id": "seed-11018-ply-24",
+      "seed": 11018,
+      "target": 24,
+      "actualPrefix": 24,
+      "terminal": false,
+      "stateHash": "22b3e234fbef53a489e23e15528df3085316b9b7040753809df1297c7a651966",
+      "rootActions": 28
+    },
+    {
+      "id": "seed-11018-ply-48",
+      "seed": 11018,
+      "target": 48,
+      "actualPrefix": 48,
+      "terminal": false,
+      "stateHash": "bdf574f3d5fa032e55630462694dc09d9cd208ea661d0a4c5708be812d7b2e09",
+      "rootActions": 6
+    },
+    {
+      "id": "seed-11019-ply-0",
+      "seed": 11019,
+      "target": 0,
+      "actualPrefix": 0,
+      "terminal": false,
+      "stateHash": "e1eb98093e5fa7843caafe40ffa6b1f20a0fc01284038245d487c3c1956f1122",
+      "rootActions": 19
+    },
+    {
+      "id": "seed-11019-ply-8",
+      "seed": 11019,
+      "target": 8,
+      "actualPrefix": 8,
+      "terminal": false,
+      "stateHash": "ebace0c2e7257ef7da567560af7bd7a02e7c9318d452afbcad58529bce987bb6",
+      "rootActions": 35
+    },
+    {
+      "id": "seed-11019-ply-24",
+      "seed": 11019,
+      "target": 24,
+      "actualPrefix": 24,
+      "terminal": false,
+      "stateHash": "8a4c830afbed63fe91293318a8abd68821cd98477b2d2d4033d27e74b4c488ea",
+      "rootActions": 25
+    },
+    {
+      "id": "seed-11019-ply-48",
+      "seed": 11019,
+      "target": 48,
+      "actualPrefix": 48,
+      "terminal": false,
+      "stateHash": "83d6699450f721ec3e38bf4118527e039398a8e3c36292a12a9febdc74190498",
+      "rootActions": 3
+    }
+  ],
+  "teacher": [
+    {
+      "id": "seed-11017-ply-0",
+      "stateHash": "e1eb98093e5fa7843caafe40ffa6b1f20a0fc01284038245d487c3c1956f1122",
+      "rootActions": 19,
+      "wallMs": 1006.1482000000015,
+      "status": "NO_LABEL_INCOMPLETE_SEARCH",
+      "search": {
+        "complete": false,
+        "timedOut": true,
+        "completedDepth": 0,
+        "requestedDepth": 4,
+        "requiredDepth": 4,
+        "nodes": 2875,
+        "cutoffs": 144,
+        "maxReachedPly": 4,
+        "rootActionsCompleted": 2,
+        "candidateCap": null,
+        "includesPass": true,
+        "allRootScoresExact": false,
+        "algorithm": "defensive-full-action-paranoid-minimax",
+        "elapsedMs": 1000.1580999999987
+      },
+      "unchanged": true,
+      "error": null
+    },
+    {
+      "id": "seed-11017-ply-8",
+      "stateHash": "7477f31af7bd33b6e97885510b3312896280cc066ead47fcfe1357a3c5745789",
+      "rootActions": 29,
+      "wallMs": 1000.9881999999998,
+      "status": "NO_LABEL_INCOMPLETE_SEARCH",
+      "search": {
+        "complete": false,
+        "timedOut": true,
+        "completedDepth": 0,
+        "requestedDepth": 4,
+        "requiredDepth": 4,
+        "nodes": 1790,
+        "cutoffs": 80,
+        "maxReachedPly": 4,
+        "rootActionsCompleted": 0,
+        "candidateCap": null,
+        "includesPass": true,
+        "allRootScoresExact": false,
+        "algorithm": "defensive-full-action-paranoid-minimax",
+        "elapsedMs": 1000.1609999999964
+      },
+      "unchanged": true,
+      "error": null
+    },
+    {
+      "id": "seed-11017-ply-24",
+      "stateHash": "86823133d848f7b1411dfc3bdf053434ea7635ea31cab8a95d686acb455cab71",
+      "rootActions": 12,
+      "wallMs": 1001.0666999999994,
+      "status": "NO_LABEL_INCOMPLETE_SEARCH",
+      "search": {
+        "complete": false,
+        "timedOut": true,
+        "completedDepth": 0,
+        "requestedDepth": 4,
+        "requiredDepth": 4,
+        "nodes": 974,
+        "cutoffs": 67,
+        "maxReachedPly": 4,
+        "rootActionsCompleted": 1,
+        "candidateCap": null,
+        "includesPass": true,
+        "allRootScoresExact": false,
+        "algorithm": "defensive-full-action-paranoid-minimax",
+        "elapsedMs": 1000.1120999999985
+      },
+      "unchanged": true,
+      "error": null
+    },
+    {
+      "id": "seed-11018-ply-0",
+      "stateHash": "e1eb98093e5fa7843caafe40ffa6b1f20a0fc01284038245d487c3c1956f1122",
+      "rootActions": 19,
+      "wallMs": 1001.1345000000001,
+      "status": "NO_LABEL_INCOMPLETE_SEARCH",
+      "search": {
+        "complete": false,
+        "timedOut": true,
+        "completedDepth": 0,
+        "requestedDepth": 4,
+        "requiredDepth": 4,
+        "nodes": 3233,
+        "cutoffs": 150,
+        "maxReachedPly": 4,
+        "rootActionsCompleted": 2,
+        "candidateCap": null,
+        "includesPass": true,
+        "allRootScoresExact": false,
+        "algorithm": "defensive-full-action-paranoid-minimax",
+        "elapsedMs": 1000.1527999999998
+      },
+      "unchanged": true,
+      "error": null
+    },
+    {
+      "id": "seed-11018-ply-8",
+      "stateHash": "8be3a2612867705d8eccd52fb7c0d82d490ce30a778d8ba01a634e9242a25ab0",
+      "rootActions": 37,
+      "wallMs": 1000.9943999999996,
+      "status": "NO_LABEL_INCOMPLETE_SEARCH",
+      "search": {
+        "complete": false,
+        "timedOut": true,
+        "completedDepth": 0,
+        "requestedDepth": 4,
+        "requiredDepth": 4,
+        "nodes": 1929,
+        "cutoffs": 99,
+        "maxReachedPly": 4,
+        "rootActionsCompleted": 0,
+        "candidateCap": null,
+        "includesPass": true,
+        "allRootScoresExact": false,
+        "algorithm": "defensive-full-action-paranoid-minimax",
+        "elapsedMs": 1000.1074999999983
+      },
+      "unchanged": true,
+      "error": null
+    },
+    {
+      "id": "seed-11018-ply-24",
+      "stateHash": "22b3e234fbef53a489e23e15528df3085316b9b7040753809df1297c7a651966",
+      "rootActions": 28,
+      "wallMs": 1001.5577999999987,
+      "status": "NO_LABEL_INCOMPLETE_SEARCH",
+      "search": {
+        "complete": false,
+        "timedOut": true,
+        "completedDepth": 0,
+        "requestedDepth": 4,
+        "requiredDepth": 4,
+        "nodes": 972,
+        "cutoffs": 253,
+        "maxReachedPly": 4,
+        "rootActionsCompleted": 5,
+        "candidateCap": null,
+        "includesPass": true,
+        "allRootScoresExact": false,
+        "algorithm": "defensive-full-action-paranoid-minimax",
+        "elapsedMs": 1000.4048000000003
+      },
+      "unchanged": true,
+      "error": null
+    },
+    {
+      "id": "seed-11018-ply-48",
+      "stateHash": "bdf574f3d5fa032e55630462694dc09d9cd208ea661d0a4c5708be812d7b2e09",
+      "rootActions": 6,
+      "wallMs": 1001.4642999999996,
+      "status": "NO_LABEL_INCOMPLETE_SEARCH",
+      "search": {
+        "complete": false,
+        "timedOut": true,
+        "completedDepth": 0,
+        "requestedDepth": 4,
+        "requiredDepth": 4,
+        "nodes": 432,
+        "cutoffs": 8,
+        "maxReachedPly": 4,
+        "rootActionsCompleted": 1,
+        "candidateCap": null,
+        "includesPass": true,
+        "allRootScoresExact": false,
+        "algorithm": "defensive-full-action-paranoid-minimax",
+        "elapsedMs": 1000.3672999999981
+      },
+      "unchanged": true,
+      "error": null
+    },
+    {
+      "id": "seed-11019-ply-0",
+      "stateHash": "e1eb98093e5fa7843caafe40ffa6b1f20a0fc01284038245d487c3c1956f1122",
+      "rootActions": 19,
+      "wallMs": 1000.650999999998,
+      "status": "NO_LABEL_INCOMPLETE_SEARCH",
+      "search": {
+        "complete": false,
+        "timedOut": true,
+        "completedDepth": 0,
+        "requestedDepth": 4,
+        "requiredDepth": 4,
+        "nodes": 2961,
+        "cutoffs": 146,
+        "maxReachedPly": 4,
+        "rootActionsCompleted": 2,
+        "candidateCap": null,
+        "includesPass": true,
+        "allRootScoresExact": false,
+        "algorithm": "defensive-full-action-paranoid-minimax",
+        "elapsedMs": 1000.1003999999994
+      },
+      "unchanged": true,
+      "error": null
+    },
+    {
+      "id": "seed-11019-ply-8",
+      "stateHash": "ebace0c2e7257ef7da567560af7bd7a02e7c9318d452afbcad58529bce987bb6",
+      "rootActions": 35,
+      "wallMs": 1000.7448000000004,
+      "status": "NO_LABEL_INCOMPLETE_SEARCH",
+      "search": {
+        "complete": false,
+        "timedOut": true,
+        "completedDepth": 0,
+        "requestedDepth": 4,
+        "requiredDepth": 4,
+        "nodes": 1863,
+        "cutoffs": 142,
+        "maxReachedPly": 4,
+        "rootActionsCompleted": 0,
+        "candidateCap": null,
+        "includesPass": true,
+        "allRootScoresExact": false,
+        "algorithm": "defensive-full-action-paranoid-minimax",
+        "elapsedMs": 1000.188299999998
+      },
+      "unchanged": true,
+      "error": null
+    },
+    {
+      "id": "seed-11019-ply-24",
+      "stateHash": "8a4c830afbed63fe91293318a8abd68821cd98477b2d2d4033d27e74b4c488ea",
+      "rootActions": 25,
+      "wallMs": 1001.2867000000006,
+      "status": "NO_LABEL_INCOMPLETE_SEARCH",
+      "search": {
+        "complete": false,
+        "timedOut": true,
+        "completedDepth": 0,
+        "requestedDepth": 4,
+        "requiredDepth": 4,
+        "nodes": 849,
+        "cutoffs": 141,
+        "maxReachedPly": 4,
+        "rootActionsCompleted": 7,
+        "candidateCap": null,
+        "includesPass": true,
+        "allRootScoresExact": false,
+        "algorithm": "defensive-full-action-paranoid-minimax",
+        "elapsedMs": 1000.6887000000024
+      },
+      "unchanged": true,
+      "error": null
+    },
+    {
+      "id": "seed-11019-ply-48",
+      "stateHash": "83d6699450f721ec3e38bf4118527e039398a8e3c36292a12a9febdc74190498",
+      "rootActions": 3,
+      "wallMs": 212.6962999999996,
+      "status": "COMPLETE_LABEL",
+      "search": {
+        "complete": true,
+        "timedOut": false,
+        "completedDepth": 4,
+        "requestedDepth": 4,
+        "requiredDepth": 4,
+        "nodes": 42,
+        "cutoffs": 1,
+        "maxReachedPly": 4,
+        "rootActionsCompleted": 3,
+        "candidateCap": null,
+        "includesPass": true,
+        "allRootScoresExact": true,
+        "algorithm": "defensive-full-action-paranoid-minimax",
+        "elapsedMs": 211.58459999999832
+      },
+      "unchanged": true,
+      "error": null
+    },
+    {
+      "id": "seed-11017-ply-48",
+      "status": "not-run-terminal-or-prefix-short"
+    }
+  ],
+  "workers": [
+    {
+      "id": "seed-11017-ply-0-d2",
+      "stateHash": "e1eb98093e5fa7843caafe40ffa6b1f20a0fc01284038245d487c3c1956f1122",
+      "depth": 2,
+      "wallMs": 449.3578000000001,
+      "status": "result",
+      "identity": true,
+      "legal": true,
+      "unchanged": true,
+      "searchStats": {
+        "algorithm": "minimax",
+        "depth": 2,
+        "requestedDepth": 2,
+        "completedDepth": 2,
+        "partial": false,
+        "evaluatedRoots": 19,
+        "exactRoots": 19
+      },
+      "progressCount": 3,
+      "move": {
+        "point": [
+          0,
+          9
+        ],
+        "score": -43
+      }
+    },
+    {
+      "id": "seed-11017-ply-0-d4",
+      "stateHash": "e1eb98093e5fa7843caafe40ffa6b1f20a0fc01284038245d487c3c1956f1122",
+      "depth": 4,
+      "wallMs": 5094.4807,
+      "status": "result",
+      "identity": true,
+      "legal": true,
+      "unchanged": true,
+      "searchStats": {
+        "algorithm": "minimax",
+        "depth": 4,
+        "requestedDepth": 4,
+        "completedDepth": 0,
+        "partial": true,
+        "evaluatedRoots": 2,
+        "exactRoots": 2
+      },
+      "progressCount": 3,
+      "move": {
+        "point": [
+          2,
+          0
+        ],
+        "score": -84
+      }
+    },
+    {
+      "id": "seed-11017-ply-24-d2",
+      "stateHash": "86823133d848f7b1411dfc3bdf053434ea7635ea31cab8a95d686acb455cab71",
+      "depth": 2,
+      "wallMs": 3848.9258999999993,
+      "status": "result",
+      "identity": true,
+      "legal": true,
+      "unchanged": true,
+      "searchStats": {
+        "algorithm": "minimax",
+        "depth": 2,
+        "requestedDepth": 2,
+        "completedDepth": 2,
+        "partial": false,
+        "evaluatedRoots": 12,
+        "exactRoots": 12
+      },
+      "progressCount": 13,
+      "move": {
+        "point": [
+          2,
+          7
+        ],
+        "score": -396.5
+      }
+    },
+    {
+      "id": "seed-11017-ply-24-d4",
+      "stateHash": "86823133d848f7b1411dfc3bdf053434ea7635ea31cab8a95d686acb455cab71",
+      "depth": 4,
+      "wallMs": 5102.5885,
+      "status": "result",
+      "identity": true,
+      "legal": true,
+      "unchanged": true,
+      "searchStats": {
+        "algorithm": "minimax",
+        "depth": 4,
+        "requestedDepth": 4,
+        "completedDepth": 0,
+        "partial": true,
+        "evaluatedRoots": 0,
+        "exactRoots": 0,
+        "decisionSource": "verified-progress-fallback"
+      },
+      "progressCount": 1,
+      "move": {
+        "point": [
+          4,
+          1
+        ],
+        "score": null,
+        "type": "move"
+      }
+    }
+  ],
+  "limitations": [
+    "Calibration only; Node local CPU does not establish iPhone latency or strength. Teacher incomplete outputs are not labels. Worker clamps requested 10000ms to 5000ms internally."
+  ],
+  "elapsedMs": 25540.6395
+}
