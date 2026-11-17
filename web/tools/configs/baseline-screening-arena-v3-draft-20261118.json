@@ -1,0 +1,212 @@
+{
+  "schema": "lifeline-baseline-arena-v3-openings",
+  "description": "Draft 20-game serial screening; pilot only, no admission or strength ranking",
+  "settings": {
+    "gridSize": 11,
+    "playerCount": 2,
+    "boardShape": "triangle",
+    "rulesVersion": "territory-v3",
+    "rootMode": "classic",
+    "deferTerritoryUpdates": true
+  },
+  "profiles": [
+    {
+      "strategy": "model-free",
+      "modelId": "dqn-all-sizes-e2000",
+      "timeLimitMs": 5000
+    },
+    {
+      "strategy": "model-free",
+      "modelId": "sac-all-sizes-e2000",
+      "timeLimitMs": 5000
+    },
+    {
+      "strategy": "model-free",
+      "modelId": "ppo-all-sizes-e2000",
+      "timeLimitMs": 5000
+    },
+    {
+      "strategy": "model-free",
+      "modelId": "gail-all-sizes",
+      "timeLimitMs": 5000
+    },
+    {
+      "strategy": "model-free",
+      "modelId": "gan-all-sizes",
+      "timeLimitMs": 5000
+    },
+    {
+      "strategy": "minimax",
+      "depth": 3,
+      "timeLimitMs": 5000
+    }
+  ],
+  "timeoutMs": 10000,
+  "maxPlies": 200,
+  "openings": [
+    {
+      "id": "a",
+      "actions": [
+        {
+          "type": "move",
+          "actor": "BLACK",
+          "point": [
+            1,
+            0
+          ]
+        },
+        {
+          "type": "move",
+          "actor": "WHITE",
+          "point": [
+            9,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "actions": [
+        {
+          "type": "move",
+          "actor": "BLACK",
+          "point": [
+            2,
+            0
+          ]
+        },
+        {
+          "type": "move",
+          "actor": "WHITE",
+          "point": [
+            8,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "id": "opening-a-black-3-white-5",
+      "openingId": "a",
+      "blackProfileIndex": 3,
+      "whiteProfileIndex": 5
+    },
+    {
+      "id": "opening-a-black-5-white-3",
+      "openingId": "a",
+      "blackProfileIndex": 5,
+      "whiteProfileIndex": 3
+    },
+    {
+      "id": "opening-b-black-0-white-5",
+      "openingId": "b",
+      "blackProfileIndex": 0,
+      "whiteProfileIndex": 5
+    },
+    {
+      "id": "opening-b-black-5-white-0",
+      "openingId": "b",
+      "blackProfileIndex": 5,
+      "whiteProfileIndex": 0
+    },
+    {
+      "id": "opening-a-black-2-white-5",
+      "openingId": "a",
+      "blackProfileIndex": 2,
+      "whiteProfileIndex": 5
+    },
+    {
+      "id": "opening-a-black-5-white-2",
+      "openingId": "a",
+      "blackProfileIndex": 5,
+      "whiteProfileIndex": 2
+    },
+    {
+      "id": "opening-b-black-1-white-5",
+      "openingId": "b",
+      "blackProfileIndex": 1,
+      "whiteProfileIndex": 5
+    },
+    {
+      "id": "opening-b-black-5-white-1",
+      "openingId": "b",
+      "blackProfileIndex": 5,
+      "whiteProfileIndex": 1
+    },
+    {
+      "id": "opening-a-black-4-white-5",
+      "openingId": "a",
+      "blackProfileIndex": 4,
+      "whiteProfileIndex": 5
+    },
+    {
+      "id": "opening-a-black-5-white-4",
+      "openingId": "a",
+      "blackProfileIndex": 5,
+      "whiteProfileIndex": 4
+    },
+    {
+      "id": "opening-b-black-3-white-5",
+      "openingId": "b",
+      "blackProfileIndex": 3,
+      "whiteProfileIndex": 5
+    },
+    {
+      "id": "opening-b-black-5-white-3",
+      "openingId": "b",
+      "blackProfileIndex": 5,
+      "whiteProfileIndex": 3
+    },
+    {
+      "id": "opening-a-black-0-white-5",
+      "openingId": "a",
+      "blackProfileIndex": 0,
+      "whiteProfileIndex": 5
+    },
+    {
+      "id": "opening-a-black-5-white-0",
+      "openingId": "a",
+      "blackProfileIndex": 5,
+      "whiteProfileIndex": 0
+    },
+    {
+      "id": "opening-b-black-2-white-5",
+      "openingId": "b",
+      "blackProfileIndex": 2,
+      "whiteProfileIndex": 5
+    },
+    {
+      "id": "opening-b-black-5-white-2",
+      "openingId": "b",
+      "blackProfileIndex": 5,
+      "whiteProfileIndex": 2
+    },
+    {
+      "id": "opening-a-black-1-white-5",
+      "openingId": "a",
+      "blackProfileIndex": 1,
+      "whiteProfileIndex": 5
+    },
+    {
+      "id": "opening-a-black-5-white-1",
+      "openingId": "a",
+      "blackProfileIndex": 5,
+      "whiteProfileIndex": 1
+    },
+    {
+      "id": "opening-b-black-4-white-5",
+      "openingId": "b",
+      "blackProfileIndex": 4,
+      "whiteProfileIndex": 5
+    },
+    {
+      "id": "opening-b-black-5-white-4",
+      "openingId": "b",
+      "blackProfileIndex": 5,
+      "whiteProfileIndex": 4
+    }
+  ]
+}

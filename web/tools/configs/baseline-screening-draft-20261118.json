@@ -1,0 +1,146 @@
+{
+  "schema": "lifeline-baseline-screening-proposal-v1",
+  "status": "DRAFT_NOT_AUTHORIZED_TO_LAUNCH",
+  "source_commit_before_arena_extension": "5cd6a3bc22aa59f67b3dc1253299af59596a2a74",
+  "scope": "bounded screening only; not strength ranking or product admission",
+  "maximum_concurrent_jobs": 1,
+  "total_wall_seconds": 3600,
+  "absolute_deadline": "to be frozen once at actual launch and shared by all jobs and resumes",
+  "response_timeout_ms": 10000,
+  "actual_worker_decision_budget_ms": 5000,
+  "timeout_scope": "state preparation through Worker response; synchronous acceptance is timed separately and cannot be forcibly interrupted",
+  "max_post_prefix_actions": 200,
+  "settings": {
+    "gridSize": 11,
+    "playerCount": 2,
+    "boardShape": "triangle",
+    "rulesVersion": "territory-v3",
+    "rootMode": "classic",
+    "deferTerritoryUpdates": true
+  },
+  "openings": [
+    {
+      "id": "a",
+      "actions": [
+        {
+          "type": "move",
+          "actor": "BLACK",
+          "point": [
+            1,
+            0
+          ]
+        },
+        {
+          "type": "move",
+          "actor": "WHITE",
+          "point": [
+            9,
+            0
+          ]
+        }
+      ],
+      "native_state_sha256": "016c2da3bc2cde1df023a5a4e1f253820351baa10a76bcf5eb7ac7f6da2a032d"
+    },
+    {
+      "id": "b",
+      "actions": [
+        {
+          "type": "move",
+          "actor": "BLACK",
+          "point": [
+            2,
+            0
+          ]
+        },
+        {
+          "type": "move",
+          "actor": "WHITE",
+          "point": [
+            8,
+            0
+          ]
+        }
+      ],
+      "native_state_sha256": "60ec9030e710cc9c35cf5cd5bed1eca410e5097a156d7c3863258ce210aca4e9"
+    }
+  ],
+  "models": [
+    {
+      "id": "dqn-all-sizes-e2000",
+      "asset_sha256": "16f50c330ad7cc239cfb0b2334538817c7c0d6cf4c01f6048b05c9ee4a9466eb"
+    },
+    {
+      "id": "sac-all-sizes-e2000",
+      "asset_sha256": "63a1b80b456427a2545a31ff9af209fdde1f9cf8d41ae6984f36c09c116932bd"
+    },
+    {
+      "id": "ppo-all-sizes-e2000",
+      "asset_sha256": "af41359ca0ee00b3be86a2f5b9363a513af942f6cfa0c50f31cb0f252c86de85"
+    },
+    {
+      "id": "gail-all-sizes",
+      "asset_sha256": "5951e4e3f057893275df6f44543f3747cd4275a616d52a5b8355e51760faea71"
+    },
+    {
+      "id": "gan-all-sizes",
+      "asset_sha256": "63629d0027afb8ff2fdbc3e773be420c062361b315741d8371e47818c4ec30e5"
+    }
+  ],
+  "opponent": {
+    "strategy": "minimax",
+    "depth": 3,
+    "timeLimitMs": 5000
+  },
+  "model_profile": {
+    "strategy": "model-free",
+    "timeLimitMs": 5000
+  },
+  "pair_order": [
+    [
+      "a",
+      "gail-all-sizes"
+    ],
+    [
+      "b",
+      "dqn-all-sizes-e2000"
+    ],
+    [
+      "a",
+      "ppo-all-sizes-e2000"
+    ],
+    [
+      "b",
+      "sac-all-sizes-e2000"
+    ],
+    [
+      "a",
+      "gan-all-sizes"
+    ],
+    [
+      "b",
+      "gail-all-sizes"
+    ],
+    [
+      "a",
+      "dqn-all-sizes-e2000"
+    ],
+    [
+      "b",
+      "ppo-all-sizes-e2000"
+    ],
+    [
+      "a",
+      "sac-all-sizes-e2000"
+    ],
+    [
+      "b",
+      "gan-all-sizes"
+    ]
+  ],
+  "required_gates": [
+    "independent review of modified runner and verifier",
+    "supervised interruption/recovery fixture on final code",
+    "one supervised run: freeze absolute deadline and full scheduled game list",
+    "independent replay and separate failure/truncation reporting"
+  ]
+}

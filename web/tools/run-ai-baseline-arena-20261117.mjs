@@ -26,8 +26,23 @@ const settings = {
   deferTerritoryUpdates: true,
 };
 const digest = (v) => sha(JSON.stringify(v));
-function makeGame(actions = [], inspect = () => {}) {
+function prepareOpening(opening) {
   const game = new GameEngine(settings);
+  game._isReplayingBatch = true;
+  const steps = [];
+  for (const action of opening.actions) {
+    if (game.gameOver || action.actor !== game.currentPlayer) throw Error("Invalid opening actor or terminal prefix");
+    const before = digest(serializeEngineState(game));
+    const result = action.type === "move" ? game.playMove(action.point) : game.skipTurn();
+    if (!result?.success) throw Error("Illegal opening action");
+    steps.push({ ...action, before, after: digest(serializeEngineState(game)) });
+  }
+  if (game.gameOver) throw Error("Terminal opening is not allowed");
+  const state = serializeEngineState(game);
+  return { game, proof: { id: opening.id, steps, state, stateHash: digest(state) } };
+}
+function makeGame(actions = [], inspect = () => {}, opening = null) {
+  const game = opening ? prepareOpening(opening).game : new GameEngine(settings);
   game._isReplayingBatch = true;
   for (const a of actions) {
     if (
@@ -220,7 +235,7 @@ export async function sources(config = null) {
     seen.add(path);
     const text = await readFile(path, "utf8");
     // v1 retains its original static traversal. v2 also binds literal dynamic imports.
-    const pattern = config?.schema === "lifeline-baseline-arena-v2"
+    const pattern = ["lifeline-baseline-arena-v2", "lifeline-baseline-arena-v3-openings"].includes(config?.schema)
       ? /(?:\bfrom\s*|\bimport\s*\(?\s*)(["'])(\.{1,2}\/[^"']+)\1/g
       : /(?:\bfrom\s*|\bimport\s*)(["'])(\.{1,2}\/[^"']+)\1/g;
     for (const match of text.matchAll(pattern))
@@ -231,7 +246,7 @@ export async function sources(config = null) {
     "web/web前端/AIWorker.js",
   ])
     await visit(resolve(root, path));
-  if (config?.schema === "lifeline-baseline-arena-v2") {
+  if (["lifeline-baseline-arena-v2", "lifeline-baseline-arena-v3-openings"].includes(config?.schema)) {
     const assets = await prepareNeuralAssets(config);
     for (const url of Object.keys(assets.allow)) seen.add(fileURLToPath(url));
   }
@@ -329,7 +344,8 @@ export async function main(args) {
     !Array.isArray(value) &&
     Object.keys(value).every((k) => keys.includes(k));
   const fixtureFlag = args.includes("--fixture");
-  const v2 = config.schema === "lifeline-baseline-arena-v2";
+  const v3 = config.schema === "lifeline-baseline-arena-v3-openings";
+  const v2 = config.schema === "lifeline-baseline-arena-v2" || v3;
   const validProfile = (p) => {
     if (
       !allowed(
@@ -376,9 +392,10 @@ export async function main(args) {
       "profiles",
       "timeoutMs",
       "maxPlies",
+      ...(v3 ? ["openings", "schedule"] : []),
       ...(fixtureFlag ? ["fixture", "fixtureDelayMs"] : []),
     ]) ||
-    !["lifeline-baseline-arena-v1", "lifeline-baseline-arena-v2"].includes(config.schema) ||
+    !["lifeline-baseline-arena-v1", "lifeline-baseline-arena-v2", "lifeline-baseline-arena-v3-openings"].includes(config.schema) ||
     !allowed(config.settings, Object.keys(settings)) ||
     Object.keys(config.settings).length !== Object.keys(settings).length ||
     Object.entries(settings).some(
@@ -389,8 +406,15 @@ export async function main(args) {
       (!Number.isInteger(config.fixtureDelayMs ?? 0) ||
         (config.fixtureDelayMs ?? 0) < 0 ||
         (config.fixtureDelayMs ?? 0) > 1000)) ||
+    (v3 && (!Array.isArray(config.openings) || config.openings.length < 1 || config.openings.length > 2 ||
+      new Set(config.openings.map(o => o?.id)).size !== config.openings.length ||
+      config.openings.some(o => !allowed(o, ["id", "actions"]) || !/^[a-z0-9-]{1,32}$/.test(o.id ?? "") ||
+        !Array.isArray(o.actions) || o.actions.length < 1 || o.actions.length > 4 ||
+        o.actions.some(a => !allowed(a, ["type", "actor", "point"]) || !["BLACK", "WHITE"].includes(a.actor) ||
+          !["move", "pass"].includes(a.type) || (a.type === "pass" ? a.point !== null :
+            !Array.isArray(a.point) || a.point.length !== 2 || !a.point.every(Number.isInteger)))))) ||
     !Array.isArray(config.profiles) ||
-    config.profiles.length !== 2 ||
+    (v3 ? config.profiles.length < 2 || config.profiles.length > 6 : config.profiles.length !== 2) ||
     !config.profiles.every(validProfile) ||
     !Number.isInteger(config.maxPlies) ||
     config.maxPlies < 1 ||
@@ -400,6 +424,28 @@ export async function main(args) {
     config.timeoutMs > 10000
   )
     throw Error("Invalid arena configuration");
+  const openingProofs = v3 ? config.openings.map(prepareOpening).map(x => x.proof) : [];
+  if (v3 && new Set(openingProofs.map(x => x.stateHash)).size !== openingProofs.length) throw Error("Duplicate opening states");
+  if (v3 && config.schedule === undefined && config.profiles.length !== 2) {
+    throw Error("An explicit schedule is required for more than two profiles");
+  }
+  const derivedPlan = v3 ? config.openings.flatMap(o => [0, 1].map(seat => ({
+    id: `opening-${o.id}-seat-${seat}`, openingId: o.id, blackProfileIndex: seat, whiteProfileIndex: 1-seat,
+  }))) : null;
+  if (v3 && config.schedule !== undefined && (!Array.isArray(config.schedule) || config.schedule.length < 1 || config.schedule.length > 100 ||
+      config.schedule.some(g => !allowed(g, ["id", "openingId", "blackProfileIndex", "whiteProfileIndex"]) ||
+        !config.openings.some(o => o.id === g.openingId) ||
+        !Number.isInteger(g.blackProfileIndex) || !Number.isInteger(g.whiteProfileIndex) ||
+        g.blackProfileIndex < 0 || g.whiteProfileIndex < 0 || g.blackProfileIndex >= config.profiles.length ||
+        g.whiteProfileIndex >= config.profiles.length || g.blackProfileIndex === g.whiteProfileIndex ||
+        g.id !== `opening-${g.openingId}-black-${g.blackProfileIndex}-white-${g.whiteProfileIndex}`) ||
+      new Set(config.schedule.map(g => g.id)).size !== config.schedule.length)) throw Error("Invalid game schedule");
+  const plan = v3 ? (config.schedule ?? derivedPlan) : null;
+  const plannedGames = v3 ? plan.length : 2;
+  const openingFor = i => v3 ? config.openings.find(o => o.id === plan[i].openingId) : null;
+  const proofFor = i => openingProofs.find(o => o.id === plan[i].openingId);
+  const profileFor = (i, actor) => v3 ? (actor === "BLACK" ? plan[i].blackProfileIndex : plan[i].whiteProfileIndex) : (actor === "BLACK" ? i : 1-i);
+  const gameId = i => v3 ? plan[i].id : `paired-${i}`;
   const maxNew = Number(opt("--max-new-units", "1000000"));
   if (!Number.isInteger(maxNew) || maxNew < 0)
     throw Error("Invalid max-new-units");
@@ -476,13 +522,14 @@ export async function main(args) {
     if (
       cp.identity !== identity ||
       !Array.isArray(cp.games) ||
-      cp.games.length > 2
+      cp.games.length > plannedGames
     )
       throw Error("Source/config drift or corrupt checkpoint");
     let count = 0,
       live = null;
     for (const [i, g] of cp.games.entries()) {
-      if (g.id !== `paired-${i}` || !Array.isArray(g.actions))
+      if (g.id !== gameId(i) || !Array.isArray(g.actions) ||
+          (v3 && digest(g.opening) !== digest(proofFor(i))))
         throw Error("Corrupt game index");
       const replayed = makeGame(g.actions, (game, action) => {
         const profile = config.profiles[action.profileIndex];
@@ -516,11 +563,11 @@ export async function main(args) {
             (profile.strategy === "model-free" && result.modelInfo !== null)) {
           throw Error("Corrupt neural action evidence");
         }
-      });
+      }, openingFor(i));
       if (
         g.actions.length > config.maxPlies ||
         g.actions.some(
-          (a, n) => a.profileIndex !== (a.actor === "BLACK" ? i : 1 - i),
+          (a, n) => a.profileIndex !== (profileFor(i, a.actor)),
         )
       )
         throw Error("Corrupt action profile");
@@ -582,11 +629,11 @@ export async function main(args) {
         identity,
         progress_units: cp.units,
         completed_games: cp.games.filter((g) => g.result).length,
-        planned_games: 2,
+        planned_games: plannedGames,
       });
     };
     let newUnits = 0;
-    while (cp.games.filter((g) => g.result).length < 2) {
+    while (cp.games.filter((g) => g.result).length < plannedGames) {
       for (const [name, status] of [
         ["STOP", "STOPPED"],
         ["PAUSE", "PAUSED"],
@@ -605,9 +652,10 @@ export async function main(args) {
       }
       let g = cp.games.at(-1);
       if (!g || g.result) {
-        g = { id: `paired-${cp.games.length}`, actions: [], result: null };
+        const index = cp.games.length;
+        g = { id: gameId(index), ...(v3 ? { opening: proofFor(index) } : {}), actions: [], result: null };
         cp.games.push(g);
-        live = makeGame();
+        live = makeGame([], () => {}, openingFor(index));
       }
       const game = live;
       if (game.gameOver || g.actions.length >= config.maxPlies) {
@@ -616,8 +664,7 @@ export async function main(args) {
           : { status: "truncated" };
       } else {
         const actor = game.currentPlayer,
-          index =
-            actor === "BLACK" ? cp.games.length - 1 : 1 - (cp.games.length - 1),
+          index = profileFor(cp.games.length - 1, actor),
           profile = config.profiles[index];
         const decisionStarted = performance.now();
         const before = digest(serializeEngineState(game));
@@ -709,7 +756,8 @@ export async function main(args) {
         actions: g.actions.length,
         result: g.result,
       })),
-      profileSeats: "paired seat swap",
+      profileSeats: v3 ? (config.schedule ? "explicit scheduled seats" : "opening-specific paired seat swap") : "paired seat swap",
+      ...(v3 ? { plannedGames, schedule: plan, openings: openingProofs.map(({ id, stateHash, steps }) => ({ id, stateHash, prefixActionCount: steps.length })) } : {}),
       profiles: config.profiles,
       responseTimeoutMs: config.timeoutMs,
       responseLimitScope:
