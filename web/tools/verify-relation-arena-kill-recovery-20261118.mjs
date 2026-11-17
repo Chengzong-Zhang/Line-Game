@@ -94,7 +94,7 @@ try {
   assert.equal(current.identity, launch.identity); assert.equal(current.deadline_epoch_ms, workerDeadline);
   // Check required command fields and OS creation time. Open a native process
   // handle, recheck its creation time, and terminate through that same handle.
-  const nativeKill = `using System;using System.ComponentModel;using System.Runtime.InteropServices;using System.Runtime.InteropServices.ComTypes;public static class RelationFixtureProcess {`
+  const nativeKill = `using System;using System.ComponentModel;using System.Runtime.InteropServices;using FILETIME=System.Runtime.InteropServices.ComTypes.FILETIME;public static class RelationFixtureProcess {`
     + `[DllImport("kernel32.dll",SetLastError=true)]static extern IntPtr OpenProcess(uint a,bool b,int p);`
     + `[DllImport("kernel32.dll",SetLastError=true)]static extern bool GetProcessTimes(IntPtr h,out FILETIME c,out FILETIME e,out FILETIME k,out FILETIME u);`
     + `[DllImport("kernel32.dll",SetLastError=true)]static extern bool TerminateProcess(IntPtr h,uint c);`
