@@ -1,0 +1,1128 @@
+{
+  "schema": "lifeline-defensive-campaign-validation-v1",
+  "suite": {
+    "command": "node web/tools/verify-defensive-data-campaign-v1.mjs",
+    "exit_code": 0,
+    "status": "PASS",
+    "suite_wall_clock_ms": null,
+    "wall_clock_note": "Not independently measured; tool initially yielded after 10.0046475 seconds, which is not total runtime.",
+    "first_worker_start_ms": 1794946095457,
+    "last_worker_exit_ms": 1794946141721,
+    "worker_receipt_span_ms": 46264,
+    "process_cleanup": "The suite asserted that recorded fixture host, guardian and worker PIDs had exited; missing exit receipts are skipped by that check."
+  },
+  "source_sha256": {
+    "web/tools/defensive-data-campaign-v1.mjs": "a7d0a3441893e887fe8f754d0e59139ff00fefd543722f27730022ef3ace15e7",
+    "web/tools/verify-defensive-data-campaign-v1.mjs": "b7da421162e8984862548d422099431cc0d79433fe53f2bcc6f3fcbd8e39209a",
+    "web/tools/defensive-training-data-v1.mjs": "97a7c8f5ed82002135e32ee152c48459d6a401be8ba707e8d8eb638431b33e4b",
+    "web/web前端/DefensiveTrainingTeacher.js": "c86e350ab406bf6f759e1b15f8fed398dbe31de8d58791556ede0e8f430d1b16",
+    "web/tools/supervise-three-player-job.mjs": "b786735c9b8e4d87900116fe17f75f18b8e946c3aaaa0233576b9e2ae65452b6",
+    "web/tools/train-defensive-policy-v1.mjs": "178fa0869b13cb94f8c24cf7e4d045cd8e0a723af0d71a5c0bc24c626584d72b",
+    "web/tools/windows-job-guardian-20261117.ps1": "22d5070a7a106772768a5ea8ee231563f7b1d8b5206094d1d3ef93e9d3a3dd82",
+    "web/tools/supervise-ai-experiment-20261117.mjs": "c9aa523fdd126331060015470b327d59543f0ee38d5473c5712e5cb0d64cba2e",
+    "web/package.json": "d02836298858858f52f01f58c6afc45f02db04d86adad0fb3bba92ed1abb53f0"
+  },
+  "fixture_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-fixture-9pxmIX",
+  "cases": [
+    {
+      "name": "clean-control",
+      "run_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-fixture-9pxmIX\\clean-control",
+      "job_sha256": "d0f056fb5bf6822adc72994f69069f721693999534d3f20ac28f54969ff9444b",
+      "plan_sha256": "8486972098ddf1d0e7ff6261b22ca7cf3fed72427c6a655618d5a461ecca411d",
+      "input_sha256": "badc115548212c3835cb3e05627bcec5acd8ca10275941808428432fb73ef870",
+      "supervisor_identity": "1d2cbdc2c16194349cee9d041f163e075cd77ae7bea57dfb59eebb5f6220a360",
+      "identity_matches_current_source": true,
+      "supervisor_state_seal_valid": true,
+      "supervisor_status": "COMPLETE",
+      "supervisor_error": null,
+      "attempts": 1,
+      "progress_status": "COMPLETE",
+      "campaign_outcome": "TARGET_MET_DATASET_READY_NOT_TRAINED",
+      "progress_units": 3,
+      "checkpoint_seal_valid": true,
+      "campaign_identity": "237e15331c36f65bdd332df6967f1fdcbe5560fe96afe2bb039ad191c6a93bdf",
+      "dataset": {
+        "manifest_sha256": "de62cccadf4b4092e8dc94d68cf186019bf52aa7e98d80f67758b89f1cec77b5",
+        "identity": "46f15ce6f55eac91bd824eb4c6bb2c05746f378570a335fc54076f55b46f049d",
+        "count": 2
+      },
+      "outcomes": [
+        {
+          "index": 0,
+          "id": "train",
+          "split": "train",
+          "kind": "QUALIFIED",
+          "reason": null,
+          "attempts": 1,
+          "sample_sha256": "2b35729d270984ba2ef46680495cab91d9b740b09dbd5a8d27a26d8cf8c43353",
+          "receipt_sha256": "ece314f359884955351aa2d9e0fccfadae79ecca944bb3d82f0360202ba6d23a",
+          "qualification": {
+            "method": "frozen_producer_completed_source_bound_check",
+            "manifest_sha256": "068d3433cc60a0c70c4a1c2549374d262f38dedaf8e4649c029bb08d85c13695",
+            "checkpoint_sha256": "2b1f35b08be282fe8535d14fbacf9218dd91386e518f075f5630208b6e3e2011",
+            "progress_sha256": "a39217ab50e13c341358288ff7009fdd1379147e6ac4b474b903c3ba42eae0f9",
+            "producer_progress": "COMPLETE"
+          },
+          "attempt_history": [
+            {
+              "attempt": 1,
+              "started_epoch_ms": 1794946107160,
+              "outcome": "PRODUCER_EXIT_0",
+              "finished_epoch_ms": 1794946107409
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "id": "miss",
+          "split": "validation",
+          "kind": "NO_LABEL",
+          "reason": "NODE_BUDGET",
+          "attempts": 1,
+          "sample_sha256": null,
+          "receipt_sha256": "b3c18c08446da4de15a2836b608971ba540d9f9649205787807b7120684256fb",
+          "qualification": null,
+          "attempt_history": [
+            {
+              "attempt": 1,
+              "started_epoch_ms": 1794946107572,
+              "outcome": "PRODUCER_EXIT_78",
+              "finished_epoch_ms": 1794946107765
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "id": "validation",
+          "split": "validation",
+          "kind": "QUALIFIED",
+          "reason": null,
+          "attempts": 1,
+          "sample_sha256": "ad908bd0abd5fd0e1ae8962c4d673e850ba3c8fc0660383d4556e62564bc0915",
+          "receipt_sha256": "af97b3ae5f365e296848e1d14518f73daa56ec6ba58d0758880d924aa40820da",
+          "qualification": {
+            "method": "frozen_producer_completed_source_bound_check",
+            "manifest_sha256": "4d31fbcbb0310d8acd0c0916db0a50900329aa03b17552dff6da1afaa0ac7ce9",
+            "checkpoint_sha256": "861676140cd016f7aad7fc03b85e76c0cac9a9f26b8688069d884e846f79f88d",
+            "progress_sha256": "4bfccf80a6d54e60f7d5bf1c985f55a0ef1c645fdd6a86366a3e4efcbcd833d4",
+            "producer_progress": "COMPLETE"
+          },
+          "attempt_history": [
+            {
+              "attempt": 1,
+              "started_epoch_ms": 1794946107918,
+              "outcome": "PRODUCER_EXIT_0",
+              "finished_epoch_ms": 1794946108089
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "WORKER_START",
+          "time_epoch_ms": 1794946104780,
+          "attempt": 1,
+          "code": null
+        },
+        {
+          "type": "WORKER_EXIT",
+          "time_epoch_ms": 1794946108698,
+          "attempt": 1,
+          "code": 0
+        },
+        {
+          "type": "COMPLETE",
+          "time_epoch_ms": 1794946108704,
+          "attempt": null,
+          "code": null
+        }
+      ],
+      "exits": [
+        {
+          "file": "worker-1.exit.json",
+          "attempt": 1,
+          "exit_code": 0,
+          "signal": null,
+          "cancelled": null,
+          "host_pid": 24472,
+          "guardian_pid": 55804,
+          "worker_pid": 54880,
+          "started_epoch_ms": 1794946106441,
+          "finished_epoch_ms": 1794946108611,
+          "worker_elapsed_ms": 2170
+        }
+      ]
+    },
+    {
+      "name": "complete-after-miss",
+      "run_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-fixture-9pxmIX\\complete-after-miss",
+      "job_sha256": "8e0c82fd37f09d09a87cf2ddd17441467344d01c752e83f749661e564c17c939",
+      "plan_sha256": "3325809b9605020abcc37303ea6f64a03837ca0a79fc61932be330e43024b3d9",
+      "input_sha256": "badc115548212c3835cb3e05627bcec5acd8ca10275941808428432fb73ef870",
+      "supervisor_identity": "e5e13b0c68dc8ed46463a3f6e2a43f6d543e3ba7e48aef1e362130f20edb7d81",
+      "identity_matches_current_source": true,
+      "supervisor_state_seal_valid": true,
+      "supervisor_status": "FATAL",
+      "supervisor_error": "Worker rejected corrupt or changed evidence.",
+      "attempts": 4,
+      "progress_status": "COMPLETE",
+      "campaign_outcome": "TARGET_MET_DATASET_READY_NOT_TRAINED",
+      "progress_units": 3,
+      "checkpoint_seal_valid": true,
+      "campaign_identity": "61f0542901502c96f9303eb812925a46c75b4af819988f1f6f38e35007a556d1",
+      "dataset": {
+        "manifest_sha256": "86a98a44962bee8a2fba48c07e1f31704052f25d920e6a96543ad960fb3b7629",
+        "identity": "18b41b0ba9a16a1a822ddca13b5c998834bc7cceb68220532e5ac6f54bc24d59",
+        "count": 2
+      },
+      "outcomes": [
+        {
+          "index": 0,
+          "id": "train",
+          "split": "train",
+          "kind": "QUALIFIED",
+          "reason": null,
+          "attempts": 1,
+          "sample_sha256": "371af42547758fb075624908f1f558e244d331e60f54c7a034c3ae4d06f47452",
+          "receipt_sha256": "7ff69093600a95bf6d828dea275682cbeea7b7857d0525776b785de5a7162809",
+          "qualification": {
+            "method": "frozen_producer_completed_source_bound_check",
+            "manifest_sha256": "051015b34183efa6658727e2cb4d7256809d37d173d9e15e90d354d553cf27b7",
+            "checkpoint_sha256": "73362c2f796cbc401d8834ab46ca80451320c3f01e81980be782969a437ae003",
+            "progress_sha256": "a39217ab50e13c341358288ff7009fdd1379147e6ac4b474b903c3ba42eae0f9",
+            "producer_progress": "COMPLETE"
+          },
+          "attempt_history": [
+            {
+              "attempt": 1,
+              "started_epoch_ms": 1794946096165,
+              "outcome": "PRODUCER_EXIT_0",
+              "finished_epoch_ms": 1794946096422
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "id": "miss",
+          "split": "validation",
+          "kind": "NO_LABEL",
+          "reason": "NODE_BUDGET",
+          "attempts": 1,
+          "sample_sha256": null,
+          "receipt_sha256": "9b5efbb8d44554ad70e3d646fc622d533329feb2b8b9e0fb510965ca64982d0c",
+          "qualification": null,
+          "attempt_history": [
+            {
+              "attempt": 1,
+              "started_epoch_ms": 1794946099407,
+              "outcome": "PRODUCER_EXIT_78",
+              "finished_epoch_ms": 1794946099592
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "id": "validation",
+          "split": "validation",
+          "kind": "QUALIFIED",
+          "reason": null,
+          "attempts": 1,
+          "sample_sha256": "d7a6c51f6b8f883de619bcd406a3034990106824dc6c5592445955f035ff5ce0",
+          "receipt_sha256": "582c2bf44d81edf8590b27f8a981427b2853a13569df35ad24380fe762cd4ea2",
+          "qualification": {
+            "method": "frozen_producer_completed_source_bound_check",
+            "manifest_sha256": "e0ac59955ddad17df240cf3cfad694387544676e2c363783b3b1760d8bc5049e",
+            "checkpoint_sha256": "78e6dab9209c2f5089cb1044696de506734c736aae398a5f64b4464145468dc6",
+            "progress_sha256": "4bfccf80a6d54e60f7d5bf1c985f55a0ef1c645fdd6a86366a3e4efcbcd833d4",
+            "producer_progress": "COMPLETE"
+          },
+          "attempt_history": [
+            {
+              "attempt": 1,
+              "started_epoch_ms": 1794946099739,
+              "outcome": "PRODUCER_EXIT_0",
+              "finished_epoch_ms": 1794946099974
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "PAUSED",
+          "time_epoch_ms": 1794946093199,
+          "attempt": null,
+          "code": null
+        },
+        {
+          "type": "EXPLICIT_RESUME",
+          "time_epoch_ms": 1794946093619,
+          "attempt": null,
+          "code": null
+        },
+        {
+          "type": "WORKER_START",
+          "time_epoch_ms": 1794946093763,
+          "attempt": 1,
+          "code": null
+        },
+        {
+          "type": "WORKER_EXIT",
+          "time_epoch_ms": 1794946096698,
+          "attempt": 1,
+          "code": 1
+        },
+        {
+          "type": "WORKER_START",
+          "time_epoch_ms": 1794946096955,
+          "attempt": 2,
+          "code": null
+        },
+        {
+          "type": "WORKER_EXIT",
+          "time_epoch_ms": 1794946100509,
+          "attempt": 2,
+          "code": 0
+        },
+        {
+          "type": "COMPLETE",
+          "time_epoch_ms": 1794946100514,
+          "attempt": null,
+          "code": null
+        },
+        {
+          "type": "EXPLICIT_RESUME",
+          "time_epoch_ms": 1794946101173,
+          "attempt": null,
+          "code": null
+        },
+        {
+          "type": "WORKER_START",
+          "time_epoch_ms": 1794946101318,
+          "attempt": 3,
+          "code": null
+        },
+        {
+          "type": "WORKER_EXIT",
+          "time_epoch_ms": 1794946104199,
+          "attempt": 3,
+          "code": 0
+        },
+        {
+          "type": "COMPLETE",
+          "time_epoch_ms": 1794946104205,
+          "attempt": null,
+          "code": null
+        },
+        {
+          "type": "EXPLICIT_RESUME",
+          "time_epoch_ms": 1794946138990,
+          "attempt": null,
+          "code": null
+        },
+        {
+          "type": "WORKER_START",
+          "time_epoch_ms": 1794946139145,
+          "attempt": 4,
+          "code": null
+        },
+        {
+          "type": "WORKER_EXIT",
+          "time_epoch_ms": 1794946141814,
+          "attempt": 4,
+          "code": 78
+        },
+        {
+          "type": "FATAL",
+          "time_epoch_ms": 1794946141819,
+          "attempt": null,
+          "code": null
+        }
+      ],
+      "exits": [
+        {
+          "file": "worker-1.exit.json",
+          "attempt": 1,
+          "exit_code": 1,
+          "signal": null,
+          "cancelled": null,
+          "host_pid": 33164,
+          "guardian_pid": 50032,
+          "worker_pid": 32280,
+          "started_epoch_ms": 1794946095457,
+          "finished_epoch_ms": 1794946096630,
+          "worker_elapsed_ms": 1173
+        },
+        {
+          "file": "worker-2.exit.json",
+          "attempt": 2,
+          "exit_code": 0,
+          "signal": null,
+          "cancelled": null,
+          "host_pid": 30824,
+          "guardian_pid": 56124,
+          "worker_pid": 50900,
+          "started_epoch_ms": 1794946098661,
+          "finished_epoch_ms": 1794946100486,
+          "worker_elapsed_ms": 1825
+        },
+        {
+          "file": "worker-3.exit.json",
+          "attempt": 3,
+          "exit_code": 0,
+          "signal": null,
+          "cancelled": null,
+          "host_pid": 47708,
+          "guardian_pid": 38120,
+          "worker_pid": 40968,
+          "started_epoch_ms": 1794946103050,
+          "finished_epoch_ms": 1794946104153,
+          "worker_elapsed_ms": 1103
+        },
+        {
+          "file": "worker-4.exit.json",
+          "attempt": 4,
+          "exit_code": 78,
+          "signal": null,
+          "cancelled": null,
+          "host_pid": 39468,
+          "guardian_pid": 10140,
+          "worker_pid": 49320,
+          "started_epoch_ms": 1794946140930,
+          "finished_epoch_ms": 1794946141721,
+          "worker_elapsed_ms": 791
+        }
+      ],
+      "worker_error_first_line": "Error: Previously verified campaign sample or input changed"
+    },
+    {
+      "name": "duplicate-splits",
+      "run_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-fixture-9pxmIX\\duplicate-splits",
+      "job_sha256": "33f882933aadc6d8308f6714bf2628d23418b2038e5dd6fb8e00928eab051b4d",
+      "plan_sha256": "67334ff194597fccabf1886bc61a0be0e06ddba6b8b59620f9438ebf8d3d11b2",
+      "input_sha256": "998ff8303a7503bcab2061706e048646b85b5a133da2c029b739eb11414a9e9f",
+      "supervisor_identity": "eeec340397e02d115ac070dbdde99e4006cdbf9c76b52a7954fc60a183d422dd",
+      "identity_matches_current_source": true,
+      "supervisor_state_seal_valid": true,
+      "supervisor_status": "FATAL",
+      "supervisor_error": "Worker rejected corrupt or changed evidence.",
+      "attempts": 1,
+      "progress_status": null,
+      "campaign_outcome": null,
+      "progress_units": null,
+      "checkpoint_seal_valid": null,
+      "campaign_identity": null,
+      "dataset": null,
+      "outcomes": [],
+      "events": [
+        {
+          "type": "WORKER_START",
+          "time_epoch_ms": 1794946133462,
+          "attempt": 1,
+          "code": null
+        },
+        {
+          "type": "WORKER_EXIT",
+          "time_epoch_ms": 1794946135491,
+          "attempt": 1,
+          "code": 78
+        },
+        {
+          "type": "FATAL",
+          "time_epoch_ms": 1794946135494,
+          "attempt": null,
+          "code": null
+        }
+      ],
+      "exits": [
+        {
+          "file": "worker-1.exit.json",
+          "attempt": 1,
+          "exit_code": 78,
+          "signal": null,
+          "cancelled": null,
+          "host_pid": 17816,
+          "guardian_pid": 44588,
+          "worker_pid": 39480,
+          "started_epoch_ms": 1794946135206,
+          "finished_epoch_ms": 1794946135421,
+          "worker_elapsed_ms": 215
+        }
+      ],
+      "worker_error_first_line": "Error: Duplicate full state in campaign inputs"
+    },
+    {
+      "name": "late-supervisor-deadline",
+      "run_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-fixture-9pxmIX\\late-supervisor-deadline",
+      "job_sha256": "8655a2563b85c2ac575b3b2f39df7aabb19d993644133fc97b45af8f10526e7d",
+      "plan_sha256": "97367c0201ddfd275ad6f2b55a877c6e179ddb24b99fff60e0e6c143b38db726",
+      "input_sha256": "69f119d4bfe4c8597e38946b48b1073302dad7abf6d3de686eb69563a7573621",
+      "supervisor_identity": "f444411046880a4419147f9e494da9b789b598c4c47cbcf494bc891965d73c3d",
+      "identity_matches_current_source": true,
+      "supervisor_state_seal_valid": true,
+      "supervisor_status": "FATAL",
+      "supervisor_error": "Worker rejected corrupt or changed evidence.",
+      "attempts": 1,
+      "progress_status": null,
+      "campaign_outcome": null,
+      "progress_units": null,
+      "checkpoint_seal_valid": null,
+      "campaign_identity": null,
+      "dataset": null,
+      "outcomes": [],
+      "events": [
+        {
+          "type": "WORKER_START",
+          "time_epoch_ms": 1794946136063,
+          "attempt": 1,
+          "code": null
+        },
+        {
+          "type": "WORKER_EXIT",
+          "time_epoch_ms": 1794946137980,
+          "attempt": 1,
+          "code": 78
+        },
+        {
+          "type": "FATAL",
+          "time_epoch_ms": 1794946137984,
+          "attempt": null,
+          "code": null
+        }
+      ],
+      "exits": [
+        {
+          "file": "worker-1.exit.json",
+          "attempt": 1,
+          "exit_code": 78,
+          "signal": null,
+          "cancelled": null,
+          "host_pid": 19100,
+          "guardian_pid": 47864,
+          "worker_pid": 17292,
+          "started_epoch_ms": 1794946137751,
+          "finished_epoch_ms": 1794946137957,
+          "worker_elapsed_ms": 206
+        }
+      ],
+      "worker_error_first_line": "Error: Campaign supervisor job must bind an equal or earlier absolute deadline"
+    },
+    {
+      "name": "manifest-progress-gap",
+      "run_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-fixture-9pxmIX\\manifest-progress-gap",
+      "job_sha256": "0722f4e70d48ce26c892aacb1d444eabbebca701cf9918d4fd1e2438de7e59a9",
+      "plan_sha256": "0cdee8c74f525c1d7fd0298783da0a949314c4acb98ed1691f0f454954aa57e2",
+      "input_sha256": "69f119d4bfe4c8597e38946b48b1073302dad7abf6d3de686eb69563a7573621",
+      "supervisor_identity": "3c451123f67d84bac6dec000c5ee5b4eb17b0ae35eff3f67a83c007668348e0d",
+      "identity_matches_current_source": true,
+      "supervisor_state_seal_valid": true,
+      "supervisor_status": "COMPLETE",
+      "supervisor_error": null,
+      "attempts": 2,
+      "progress_status": "COMPLETE",
+      "campaign_outcome": "TARGET_MET_DATASET_READY_NOT_TRAINED",
+      "progress_units": 2,
+      "checkpoint_seal_valid": true,
+      "campaign_identity": "6e00f7eae822f5283856fa5de326741f9a6c7fd930931faa04ae70c3ccc80d67",
+      "dataset": {
+        "manifest_sha256": "2170052237ad10475df1016a3c88420acb3e5adf185fa1fa4c17d336fd707f10",
+        "identity": "d82708a6003e5157592ae39fa01bf891b16b02124775d18f09d98c41322477b8",
+        "count": 2
+      },
+      "outcomes": [
+        {
+          "index": 0,
+          "id": "train",
+          "split": "train",
+          "kind": "QUALIFIED",
+          "reason": null,
+          "attempts": 2,
+          "sample_sha256": "0dca0e131d42e0824d9f871efe1752efddc75729138792db68ef9f143853130c",
+          "receipt_sha256": "d8f5b07eacdaec89d5f2dd7d20ea629d1c574153f5ee3046d85f97e0e31d195c",
+          "qualification": {
+            "method": "frozen_producer_completed_source_bound_check",
+            "manifest_sha256": "f552004519a0b37522ac86ee79535ab7befc4ee676749b995d6e3f6e1fec58ec",
+            "checkpoint_sha256": "e0752eece5cfba90abbb2cf1317e282237b01d208678d05fde091b410a3c0aef",
+            "progress_sha256": "a39217ab50e13c341358288ff7009fdd1379147e6ac4b474b903c3ba42eae0f9",
+            "producer_progress": "COMPLETE"
+          },
+          "attempt_history": [
+            {
+              "attempt": 1,
+              "started_epoch_ms": 1794946118970,
+              "outcome": "INTERRUPTED_OR_UNKNOWN",
+              "observed_epoch_ms": 1794946122240
+            },
+            {
+              "attempt": 2,
+              "started_epoch_ms": 1794946122240,
+              "outcome": "PRODUCER_RECOVERY_EXIT_0",
+              "finished_epoch_ms": 1794946122398
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "id": "validation",
+          "split": "validation",
+          "kind": "QUALIFIED",
+          "reason": null,
+          "attempts": 1,
+          "sample_sha256": "fba3294240a0731fd6466372dbd1e5eddea0920fcbb74281564b0cce7d18d870",
+          "receipt_sha256": "41786fd5b7deac1b9cf678708016f79c869eb99c86566d9fe6d361254db96069",
+          "qualification": {
+            "method": "frozen_producer_completed_source_bound_check",
+            "manifest_sha256": "a5d8f284a5e1026db27eb8d3ed56b9540e2038852db9d34cd9b852cad895d8ae",
+            "checkpoint_sha256": "5cee499fb3399c7ad3d41e443928ce14062129d536d20256676875ed8452eb15",
+            "progress_sha256": "4bfccf80a6d54e60f7d5bf1c985f55a0ef1c645fdd6a86366a3e4efcbcd833d4",
+            "producer_progress": "COMPLETE"
+          },
+          "attempt_history": [
+            {
+              "attempt": 1,
+              "started_epoch_ms": 1794946122422,
+              "outcome": "PRODUCER_EXIT_0",
+              "finished_epoch_ms": 1794946122615
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "WORKER_START",
+          "time_epoch_ms": 1794946116487,
+          "attempt": 1,
+          "code": null
+        },
+        {
+          "type": "WORKER_EXIT",
+          "time_epoch_ms": 1794946119358,
+          "attempt": 1,
+          "code": 1
+        },
+        {
+          "type": "WORKER_START",
+          "time_epoch_ms": 1794946119631,
+          "attempt": 2,
+          "code": null
+        },
+        {
+          "type": "WORKER_EXIT",
+          "time_epoch_ms": 1794946123180,
+          "attempt": 2,
+          "code": 0
+        },
+        {
+          "type": "COMPLETE",
+          "time_epoch_ms": 1794946123185,
+          "attempt": null,
+          "code": null
+        }
+      ],
+      "exits": [
+        {
+          "file": "worker-1.exit.json",
+          "attempt": 1,
+          "exit_code": 1,
+          "signal": null,
+          "cancelled": null,
+          "host_pid": 47656,
+          "guardian_pid": 53148,
+          "worker_pid": 38388,
+          "started_epoch_ms": 1794946118223,
+          "finished_epoch_ms": 1794946119260,
+          "worker_elapsed_ms": 1037
+        },
+        {
+          "file": "worker-2.exit.json",
+          "attempt": 2,
+          "exit_code": 0,
+          "signal": null,
+          "cancelled": null,
+          "host_pid": 37028,
+          "guardian_pid": 7868,
+          "worker_pid": 56316,
+          "started_epoch_ms": 1794946121365,
+          "finished_epoch_ms": 1794946123130,
+          "worker_elapsed_ms": 1765
+        }
+      ]
+    },
+    {
+      "name": "missing-committed-manifest",
+      "run_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-fixture-9pxmIX\\missing-committed-manifest",
+      "job_sha256": "658d55bd601b410c02ed0422ede423d8cbb2d7abbe9ba26f2bbc039b85f8905c",
+      "plan_sha256": "5e1ca5fa143fe3c5a3704f1647e8f915cae490e7676059dfda7bd6479590f3c8",
+      "input_sha256": "69f119d4bfe4c8597e38946b48b1073302dad7abf6d3de686eb69563a7573621",
+      "supervisor_identity": "5bce99bfc4d172c2abdd143b27d7c07f22926fc63207f86a75d3f46f11e4d936",
+      "identity_matches_current_source": true,
+      "supervisor_state_seal_valid": true,
+      "supervisor_status": "FATAL",
+      "supervisor_error": "Worker rejected corrupt or changed evidence.",
+      "attempts": 2,
+      "progress_status": "RUNNING",
+      "campaign_outcome": null,
+      "progress_units": 0,
+      "checkpoint_seal_valid": true,
+      "campaign_identity": "55555b48befa3b29592c4b91beb008b32487f2c75c47706dadc30c7e1fc0e513",
+      "dataset": null,
+      "outcomes": [],
+      "events": [
+        {
+          "type": "WORKER_START",
+          "time_epoch_ms": 1794946123781,
+          "attempt": 1,
+          "code": null
+        },
+        {
+          "type": "WORKER_EXIT",
+          "time_epoch_ms": 1794946126547,
+          "attempt": 1,
+          "code": 1
+        },
+        {
+          "type": "WORKER_START",
+          "time_epoch_ms": 1794946126800,
+          "attempt": 2,
+          "code": null
+        },
+        {
+          "type": "WORKER_EXIT",
+          "time_epoch_ms": 1794946129443,
+          "attempt": 2,
+          "code": 78
+        },
+        {
+          "type": "FATAL",
+          "time_epoch_ms": 1794946129448,
+          "attempt": null,
+          "code": null
+        }
+      ],
+      "exits": [
+        {
+          "file": "worker-1.exit.json",
+          "attempt": 1,
+          "exit_code": 1,
+          "signal": null,
+          "cancelled": null,
+          "host_pid": 10436,
+          "guardian_pid": 5684,
+          "worker_pid": 38712,
+          "started_epoch_ms": 1794946125465,
+          "finished_epoch_ms": 1794946126473,
+          "worker_elapsed_ms": 1008
+        },
+        {
+          "file": "worker-2.exit.json",
+          "attempt": 2,
+          "exit_code": 78,
+          "signal": null,
+          "cancelled": null,
+          "host_pid": 45584,
+          "guardian_pid": 57640,
+          "worker_pid": 49148,
+          "started_epoch_ms": 1794946128464,
+          "finished_epoch_ms": 1794946129389,
+          "worker_elapsed_ms": 925
+        }
+      ],
+      "worker_error_first_line": "Error: Completed producer is missing its committed manifest"
+    },
+    {
+      "name": "partial",
+      "run_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-fixture-9pxmIX\\partial",
+      "job_sha256": "9c717e11ddd385479206f0578e9d5e1a554848e719897e2ad923e9e5110d4326",
+      "plan_sha256": "390cbb04b0fe287f4e97df8c2538ec5bd25f73a85322ab3eb9508c649d848ec8",
+      "input_sha256": "8ad956f85189f8521a32b7a60d0a4e98654dc0be91fdcbdd0eb7e42188e00fc6",
+      "supervisor_identity": "ecde066db998c938ad286f2bab515bb77d427c6bb0e10e54e5efd0a34d8d3d9d",
+      "identity_matches_current_source": true,
+      "supervisor_state_seal_valid": true,
+      "supervisor_status": "STOPPED",
+      "supervisor_error": null,
+      "attempts": 2,
+      "progress_status": "STOPPED",
+      "campaign_outcome": "PLAN_EXHAUSTED_PARTIAL",
+      "progress_units": 2,
+      "checkpoint_seal_valid": true,
+      "campaign_identity": "5949bf8602edf2b2e6380ad437dfd31bd01f2b0bec63dc15955709dac7948d6f",
+      "dataset": null,
+      "outcomes": [
+        {
+          "index": 0,
+          "id": "train",
+          "split": "train",
+          "kind": "QUALIFIED",
+          "reason": null,
+          "attempts": 1,
+          "sample_sha256": "e19dac29d8373df3f526914922a83930fb042932ad831d18b96dbb501ab96cde",
+          "receipt_sha256": "fbc0b373f79d1443a8e14d749e81225895d69d84967afa9a7150a6991451b478",
+          "qualification": {
+            "method": "frozen_producer_completed_source_bound_check",
+            "manifest_sha256": "8fce4868ee16d065c2ea6d1ae99f1d91e01597924a48fcb9212bf5e9a742dc21",
+            "checkpoint_sha256": "76f321c25c7069b53b9929bf8f1aadcfd2dc3aae3bc8b2eaeface6a06db19da8",
+            "progress_sha256": "a39217ab50e13c341358288ff7009fdd1379147e6ac4b474b903c3ba42eae0f9",
+            "producer_progress": "COMPLETE"
+          },
+          "attempt_history": [
+            {
+              "attempt": 1,
+              "started_epoch_ms": 1794946111891,
+              "outcome": "PRODUCER_EXIT_0",
+              "finished_epoch_ms": 1794946112153
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "id": "miss",
+          "split": "validation",
+          "kind": "NO_LABEL",
+          "reason": "NODE_BUDGET",
+          "attempts": 1,
+          "sample_sha256": null,
+          "receipt_sha256": "a1121cd68b1277507a4f0bab2937d74bd31613d13d64781c96d84865dfa82875",
+          "qualification": null,
+          "attempt_history": [
+            {
+              "attempt": 1,
+              "started_epoch_ms": 1794946112315,
+              "outcome": "PRODUCER_EXIT_78",
+              "finished_epoch_ms": 1794946112517
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "WORKER_START",
+          "time_epoch_ms": 1794946109458,
+          "attempt": 1,
+          "code": null
+        },
+        {
+          "type": "WORKER_EXIT",
+          "time_epoch_ms": 1794946112782,
+          "attempt": 1,
+          "code": 75
+        },
+        {
+          "type": "STOPPED",
+          "time_epoch_ms": 1794946112787,
+          "attempt": null,
+          "code": null
+        },
+        {
+          "type": "EXPLICIT_RESUME",
+          "time_epoch_ms": 1794946113206,
+          "attempt": null,
+          "code": null
+        },
+        {
+          "type": "WORKER_START",
+          "time_epoch_ms": 1794946113353,
+          "attempt": 2,
+          "code": null
+        },
+        {
+          "type": "WORKER_EXIT",
+          "time_epoch_ms": 1794946115914,
+          "attempt": 2,
+          "code": 75
+        },
+        {
+          "type": "STOPPED",
+          "time_epoch_ms": 1794946115937,
+          "attempt": null,
+          "code": null
+        }
+      ],
+      "exits": [
+        {
+          "file": "worker-1.exit.json",
+          "attempt": 1,
+          "exit_code": 75,
+          "signal": null,
+          "cancelled": null,
+          "host_pid": 40224,
+          "guardian_pid": 59932,
+          "worker_pid": 44988,
+          "started_epoch_ms": 1794946111155,
+          "finished_epoch_ms": 1794946112723,
+          "worker_elapsed_ms": 1568
+        },
+        {
+          "file": "worker-2.exit.json",
+          "attempt": 2,
+          "exit_code": 75,
+          "signal": null,
+          "cancelled": null,
+          "host_pid": 39076,
+          "guardian_pid": 59224,
+          "worker_pid": 31732,
+          "started_epoch_ms": 1794946115082,
+          "finished_epoch_ms": 1794946115875,
+          "worker_elapsed_ms": 793
+        }
+      ]
+    },
+    {
+      "name": "stop-before-work",
+      "run_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-fixture-9pxmIX\\stop-before-work",
+      "job_sha256": "921d945e42640cbd4ab9a080ae158c489118180e4407a66e5a4c2fffdae42a76",
+      "plan_sha256": "625f004f76e3843ced273f1d8706cc91cfb6c47387a365f57ea33826ab6bf981",
+      "input_sha256": "69f119d4bfe4c8597e38946b48b1073302dad7abf6d3de686eb69563a7573621",
+      "supervisor_identity": "ea58520d621c4a286e58384000a46ef58c18e69241f95d1adac51b8ab416c843",
+      "identity_matches_current_source": true,
+      "supervisor_state_seal_valid": true,
+      "supervisor_status": "STOPPED",
+      "supervisor_error": null,
+      "attempts": 0,
+      "progress_status": null,
+      "campaign_outcome": null,
+      "progress_units": null,
+      "checkpoint_seal_valid": null,
+      "campaign_identity": null,
+      "dataset": null,
+      "outcomes": [],
+      "events": [
+        {
+          "type": "STOPPED",
+          "time_epoch_ms": 1794946138566,
+          "attempt": null,
+          "code": null
+        }
+      ],
+      "exits": []
+    },
+    {
+      "name": "verification-unknown",
+      "run_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-fixture-9pxmIX\\verification-unknown",
+      "job_sha256": "361f0e990bc1fd2e410f11f4b8d550a823fa989431c77444fb4bc2b23a888862",
+      "plan_sha256": "3fba95ece58305587552c311a08f22e3a1e75b0ec20f88ace885dfc263f91d55",
+      "input_sha256": "69f119d4bfe4c8597e38946b48b1073302dad7abf6d3de686eb69563a7573621",
+      "supervisor_identity": "1bcd6bb7c01081bd373d29463d82cd12ca9c1ea99de7633531e7750269a83c6e",
+      "identity_matches_current_source": true,
+      "supervisor_state_seal_valid": true,
+      "supervisor_status": "STOPPED",
+      "supervisor_error": null,
+      "attempts": 1,
+      "progress_status": "STOPPED",
+      "campaign_outcome": "PLAN_EXHAUSTED_PARTIAL",
+      "progress_units": 2,
+      "checkpoint_seal_valid": true,
+      "campaign_identity": "46ef33c873a4196ab16780e6c3e06deb49b0a35e136b5e8d65c430c21ffdca36",
+      "dataset": null,
+      "outcomes": [
+        {
+          "index": 0,
+          "id": "train",
+          "split": "train",
+          "kind": "VERIFY_BUDGET_UNKNOWN",
+          "reason": "VERIFICATION_BUDGET_UNKNOWN",
+          "attempts": 1,
+          "sample_sha256": null,
+          "receipt_sha256": "4fe927a755052d2b3ac2f35d7917a53dc1fd48fe84d3a37bd683e8b96fca7d91",
+          "qualification": null,
+          "attempt_history": [
+            {
+              "attempt": 1,
+              "started_epoch_ms": 1794946132468,
+              "outcome": "VERIFICATION_BUDGET_UNKNOWN",
+              "finished_epoch_ms": 1794946132605
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "id": "validation",
+          "split": "validation",
+          "kind": "VERIFY_BUDGET_UNKNOWN",
+          "reason": "VERIFICATION_BUDGET_UNKNOWN",
+          "attempts": 1,
+          "sample_sha256": null,
+          "receipt_sha256": "f36a33e0140afa46ee87cfc02a117bfcad287c3da4b95fcb4011208ea137696d",
+          "qualification": null,
+          "attempt_history": [
+            {
+              "attempt": 1,
+              "started_epoch_ms": 1794946132616,
+              "outcome": "VERIFICATION_BUDGET_UNKNOWN",
+              "finished_epoch_ms": 1794946132719
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "WORKER_START",
+          "time_epoch_ms": 1794946130051,
+          "attempt": 1,
+          "code": null
+        },
+        {
+          "type": "WORKER_EXIT",
+          "time_epoch_ms": 1794946132879,
+          "attempt": 1,
+          "code": 75
+        },
+        {
+          "type": "STOPPED",
+          "time_epoch_ms": 1794946132883,
+          "attempt": null,
+          "code": null
+        }
+      ],
+      "exits": [
+        {
+          "file": "worker-1.exit.json",
+          "attempt": 1,
+          "exit_code": 75,
+          "signal": null,
+          "cancelled": null,
+          "host_pid": 37268,
+          "guardian_pid": 59684,
+          "worker_pid": 54704,
+          "started_epoch_ms": 1794946131736,
+          "finished_epoch_ms": 1794946132799,
+          "worker_elapsed_ms": 1063
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "manifest-progress-gap is a synthetic equivalent on-disk state created after producer completion then a hard-killed campaign worker, not an exact live interruption between producer writes.",
+    "PAUSE and STOP were set before work started, not during an active label.",
+    "Deadline test rejects a supervisor absolute deadline one millisecond later than the plan; it does not test elapsed-deadline interruption.",
+    "fixture-only small board and mixed v2/v3 states do not constitute a product g11 training run.",
+    "The complete-after-miss final FATAL status is caused by an intentionally corrupted sample in the final negative test; do not reuse this fixture as a dataset."
+  ],
+  "reported_by_parent": {
+    "outcomes": [
+      "QUALIFIED",
+      "NO_LABEL",
+      "QUALIFIED"
+    ],
+    "completed": 2,
+    "interruptedReceiptAdopted": true,
+    "cleanRecoveredParity": true,
+    "manifestProgressGapRecovered": true,
+    "missingCommittedManifest": "FATAL",
+    "exhaustedPartial": true,
+    "verification": "UNKNOWN_NOT_CORRUPT",
+    "duplicate": "FATAL",
+    "lateDeadline": "FATAL",
+    "corruptSample": "FATAL",
+    "processesGone": true,
+    "sampleHash": "371af42547758fb075624908f1f558e244d331e60f54c7a034c3ae4d06f47452"
+  },
+  "pilot_proposal": {
+    "status": "NOT_FROZEN_NOT_EXTRACTED_NOT_LAUNCHED",
+    "source_run": "working/tmp/high-level-ai-20261117/arena/screening-v2-duel-M1UPbq",
+    "checkpoint_sha256": "4515c01a39662ff84378fba1df526bd5d7ac51e2c4e66c792815a1275cce9e2e",
+    "native_replay_report_sha256": "eab8ec89f2ab40a078230cd5061046fdeccb2ef666afc144bcdbec16d880154e",
+    "source_job_sha256": "97cb6c8d917d27a24ab7d80b213ffde2bf00b7256a6e1024dd6833b994224295",
+    "source_summary_sha256": "82b5d3fc6ab105dfbd1eb0998e797507abbd9587c390ec21ada5f1eeccfea5f7",
+    "selected": [
+      {
+        "split": "train",
+        "game_id": "opening-a-black-3-white-5",
+        "accepted_actions_after_opening": 2,
+        "next_recorded_actor": "BLACK",
+        "recorded_state_sha256": "85277358ad2a49487555712a2dc2374b9f67c9f03a87ace921e0b9feb174f"
+      },
+      {
+        "split": "train",
+        "game_id": "opening-a-black-5-white-3",
+        "accepted_actions_after_opening": 5,
+        "next_recorded_actor": "WHITE",
+        "recorded_state_sha256": "519bac02744b0d5f5fc22727bac412a8321b5e43ecc7cfd2508f63c2949f3ee0"
+      },
+      {
+        "split": "train",
+        "game_id": "opening-b-black-0-white-5",
+        "accepted_actions_after_opening": 3,
+        "next_recorded_actor": "WHITE",
+        "recorded_state_sha256": "8f7142f4c3a4d5be0a5128eacc8c761a4466c70f5643aa152497f1e4c64ce58c"
+      },
+      {
+        "split": "train",
+        "game_id": "opening-b-black-5-white-0",
+        "accepted_actions_after_opening": 6,
+        "next_recorded_actor": "BLACK",
+        "recorded_state_sha256": "8c9b16feb2868d99c3716687f09c035a638e1ab843bad4becefc4b2e8124100b"
+      },
+      {
+        "split": "validation",
+        "game_id": "opening-a-black-4-white-5",
+        "accepted_actions_after_opening": 7,
+        "next_recorded_actor": "WHITE",
+        "recorded_state_sha256": "a62bb3f891882eab6012a9d88029548e0c5a1cd94dab8111c48446d49f3d8bc4"
+      },
+      {
+        "split": "validation",
+        "game_id": "opening-a-black-5-white-4",
+        "accepted_actions_after_opening": 6,
+        "next_recorded_actor": "BLACK",
+        "recorded_state_sha256": "f18da16154ab64906e182a029768f9844647d071bd2ef4f5fe2d4285ab417c15"
+      },
+      {
+        "split": "validation",
+        "game_id": "opening-b-black-3-white-5",
+        "accepted_actions_after_opening": 11,
+        "next_recorded_actor": "WHITE",
+        "recorded_state_sha256": "74b86b1a842e7776dc8ca42df77be3bccc5ac6adc47cb613d9d6cd6e7e911fd9"
+      },
+      {
+        "split": "validation",
+        "game_id": "opening-b-black-5-white-3",
+        "accepted_actions_after_opening": 20,
+        "next_recorded_actor": "BLACK",
+        "recorded_state_sha256": "095d8eed7e77612a5a8231931531681620557c38419cd7ab991825b46137eecf"
+      }
+    ],
+    "targets": {
+      "train": 4,
+      "validation": 4
+    },
+    "proposed_limits": {
+      "maxNodes": 1000000,
+      "timeMs": 30000,
+      "maxVerificationNodes": 1000000,
+      "verificationTimeMs": 45000,
+      "outer_absolute_minutes": 15
+    },
+    "limitations": [
+      "Selected states have not been independently extracted or replayed in this task.",
+      "Split by opening plus profile pairing; positions remain correlated and do not guarantee independent generalization.",
+      "Every recorded after hash matched the next recorded before hash in the read-only inspection.",
+      "Existing completed train-left-root must not be recomputed; cross-run import is not implemented.",
+      "Producer plus verification budget proposal is not a runtime or yield prediction; B preparation and fitting are outside this pilot."
+    ]
+  },
+  "producer_source_closure": {
+    "sha256": {
+      "web/tools/defensive-training-data-v1.mjs": "97a7c8f5ed82002135e32ee152c48459d6a401be8ba707e8d8eb638431b33e4b",
+      "web/web前端/DefensiveTrainingTeacher.js": "c86e350ab406bf6f759e1b15f8fed398dbe31de8d58791556ede0e8f430d1b16",
+      "web/web前端/DefensiveReplyCoverage.js": "b4e8e976814ca0d112543de957381c027686d03cdf3a4ba51a2d8a74528d7de9",
+      "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "web/web前端/AIEngine.js": "ab0419d7ca214b29394bcf6a1af613d59381fd42feec8a90051d92da248df2dd",
+      "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+      "web/web前端/MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+      "web/web前端/MultiplayerNativeGeometry.js": "d44282472047387b682e5cb51ff19b0744f2cf3b2aabc3d4ea5079ad7b5d6c66",
+      "web/web前端/MultiplayerHardValue.js": "914f5ead2349aae7d3af3893af76dc3451a508bdfe58527181efbf19f291a874",
+      "web/web前端/MultiplayerClock.js": "9cc62a1da3400222c41b07d128fba047f2a57688f13bf42ef3620d66e8d9df80",
+      "web/web前端/RootModeSearch.js": "df89d89667f9f9b4f1180178c127c168d0b0434148d68d7a4852d651300b1671",
+      "web/web前端/ResearchAI.js": "bb805b7cf7baa0fced539e77e5482554217984a9cbf881b18adc7fe6cb0bffd8",
+      "web/tools/training-policy-v1.mjs": "1200571b911371992366ec21a3a5216811964a6a7204e5a8a8baf192bbfb460d",
+      "web/tools/neural-posttraining-data-v2.mjs": "8550db664fc57ce0e3a84b8123801c0657f1238aef4202d329546eebeb016827"
+    },
+    "current_source_matches": true,
+    "qualification_version": "actual-replies-alpha-beta-visited-v3"
+  },
+  "node_executable": {
+    "path": "C:\\Program Files\\nodejs\\node.exe",
+    "sha256": "780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b",
+    "version": "v22.22.3",
+    "platform": "win32"
+  }
+}
