@@ -1,0 +1,399 @@
+{
+  "schema": "lifeline-independent-checkpoint-state-parity-v1",
+  "observedUtc": "2026-11-17T20:30:50.547Z",
+  "status": "PASS",
+  "sourceHashes": {
+    "web/tools/verify_neural_checkpoint_state_20261118.py": "f957f71fe233299e18155b5ac89d95f9dd46b45411af34ebe4c7e7b9655eee8b",
+    "web/tools/verify-neural-checkpoint-state-20261118.mjs": "13165fef1ce59d391add393d4cd2a9ec80c8891bc7c3b499e63e491d3224a5e5"
+  },
+  "commandPattern": "node web/tools/verify-neural-checkpoint-state-20261118.mjs --pair <baseline-cpu|baseline-cuda|final-cpu> --run-root <new-absolute-working/tmp-dir> --python C:/Users/zcz/anaconda3/envs/rl310/python.exe; then supervise-ai-experiment-20261117.mjs --job <run>/job.json",
+  "rows": [
+    {
+      "pair": "baseline-cpu",
+      "runRoot": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\neural-state-comparison-20261118\\run-53ac6e8ce34d491486fbc3454c8b6da3\\baseline-cpu",
+      "result": {
+        "checker_sha256": "f957f71fe233299e18155b5ac89d95f9dd46b45411af34ebe4c7e7b9655eee8b",
+        "comparison": "recursive exact types, tensor dtype/shape/layout/grad and torch.equal",
+        "environment": {
+          "map_location": "cpu",
+          "python": "3.10.20",
+          "torch": "2.7.1+cu118"
+        },
+        "fields": {
+          "cpu_rng": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 1,
+            "tensors": 1
+          },
+          "cuda_rng": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 1,
+            "tensors": 0
+          },
+          "generator_rng": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 1,
+            "tensors": 1
+          },
+          "identity": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 1,
+            "tensors": 0
+          },
+          "model": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 59,
+            "tensors": 20
+          },
+          "optimizer": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 118,
+            "tensors": 60
+          },
+          "step": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 1,
+            "tensors": 0
+          }
+        },
+        "identity": "80d9e5d0c3f4f81567029ebd055606c0acee707d4579e7704cc03970bc8d573f",
+        "left": {
+          "identity": "56dedfd001bd7f420bd0c7667407c99fa7731bb1483b4405113407e347e2108e",
+          "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-neural-fixtures\\run-ea20ff43c5a240f5acaaac7e23da76b3\\clean\\neural-checkpoint.json",
+          "payload_sha256": "029fb2728ab7f2b1000975d6d915319e6e62b1d38a853f5a12406d6cca2c8005",
+          "sha256": "e21afda3ef79f1f88ae73e7d8efa2d61a754c984c07a552fe0383d39f80bf137",
+          "step": 3
+        },
+        "negative_controls": {
+          "generator_rng_byte_alteration": {
+            "examples": [
+              "generator_rng: tensor values differ under torch.equal"
+            ],
+            "mismatch_count": 1,
+            "rejected": true
+          },
+          "optimizer_tensor_alteration": {
+            "examples": [
+              "optimizer['state'][0]['exp_avg']: tensor values differ under torch.equal"
+            ],
+            "mismatch_count": 1,
+            "rejected": true
+          },
+          "original_state_unchanged": {
+            "equal": true,
+            "nodes": 183,
+            "tensors": 82
+          }
+        },
+        "pair": "baseline-cpu",
+        "python_sha256": "ab4eea482338433355b60533c0f4af111a0ca21b392b4c4a4db35077de21eda6",
+        "right": {
+          "identity": "56dedfd001bd7f420bd0c7667407c99fa7731bb1483b4405113407e347e2108e",
+          "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-neural-fixtures\\run-ea20ff43c5a240f5acaaac7e23da76b3\\direct-cpu-kill\\neural-checkpoint.json",
+          "payload_sha256": "44fb8788597a719bb95430c58812f62137cb7b2c71876503fbc5c3429023ca3f",
+          "sha256": "101e5a0b099d4740bf2d839f6f6e9666c09627862c0774deec0d40281626261a",
+          "step": 3
+        },
+        "schema": "lifeline-neural-checkpoint-state-comparison-v1",
+        "scope": "final saved checkpoints; no training, teacher replay, game or strength evaluation",
+        "status": "EQUAL"
+      },
+      "files": {
+        "job.json": "bc5fa81dcef1561e792b6c68f9def3cdc4e0ad0f3d4ec02a009080cc186f2a6d",
+        "comparison.json": "2671bbee2c02c9e8696cc16949291cb4cb3ef558a85b55b3a4d9f37576adf357",
+        "supervisor-state.json": "5136b8dd96f0d900212154b6ff509a59cf6619b2f0f636b8dc371c9b7317ce27",
+        "progress.json": "faeffa3e80ffc32ac1a2d878e50d98975a7729f15be0ebcd4d6bd240943ec13c",
+        "worker-1.launch.json": "f3c36502760dccf6b094172088b1a6f7ef335e2263ff69a75404cf8fb166c3db",
+        "worker-1.exit.json": "d1f614ca1ba02e67fc4097cddb3be94ca2e7f1c3a52f274aacf7b89c6c00adc8",
+        "worker-1.guardian.json": "6f73c44642c694ab0312e5880d5d7484b99381839e3d012e771de685a94c7daf"
+      },
+      "execution": {
+        "supervisorPid": 51888,
+        "attempt": 1,
+        "host_pid": 59640,
+        "guardian_pid": 54888,
+        "worker_pid": 41160,
+        "started_epoch_ms": 1794947379456,
+        "identity": "22f050cc83e1bc37d288f47613b956d025a431df44e4ff271d7d6732cfc211ff",
+        "exit_code": 0,
+        "signal": null,
+        "cancelled": null,
+        "finished_epoch_ms": 1794947384987
+      }
+    },
+    {
+      "pair": "baseline-cuda",
+      "runRoot": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\neural-state-comparison-20261118\\run-53ac6e8ce34d491486fbc3454c8b6da3\\baseline-cuda",
+      "result": {
+        "checker_sha256": "f957f71fe233299e18155b5ac89d95f9dd46b45411af34ebe4c7e7b9655eee8b",
+        "comparison": "recursive exact types, tensor dtype/shape/layout/grad and torch.equal",
+        "environment": {
+          "map_location": "cpu",
+          "python": "3.10.20",
+          "torch": "2.7.1+cu118"
+        },
+        "fields": {
+          "cpu_rng": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 1,
+            "tensors": 1
+          },
+          "cuda_rng": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 2,
+            "tensors": 1
+          },
+          "generator_rng": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 1,
+            "tensors": 1
+          },
+          "identity": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 1,
+            "tensors": 0
+          },
+          "model": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 59,
+            "tensors": 20
+          },
+          "optimizer": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 118,
+            "tensors": 60
+          },
+          "step": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 1,
+            "tensors": 0
+          }
+        },
+        "identity": "dc23e52109b919dbec77dc96e74d3d30b8b7227e32c68e75c26986a267d2a55f",
+        "left": {
+          "identity": "f78d36a0b65ed50dff9558a8f4b8f0cdba64ae12c1ddb9cc8b9312603555f6d1",
+          "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-neural-fixtures\\run-ea20ff43c5a240f5acaaac7e23da76b3\\cuda-clean\\neural-checkpoint.json",
+          "payload_sha256": "cf08c82de33c86fe7e902ab4456bffd57fa358b2c6c31e523d6bda3d0ccd1adc",
+          "sha256": "655f77da3aec5fc3c694ca753185da875a38735e1d740df2874fd9852cce3be4",
+          "step": 3
+        },
+        "negative_controls": {
+          "generator_rng_byte_alteration": {
+            "examples": [
+              "generator_rng: tensor values differ under torch.equal"
+            ],
+            "mismatch_count": 1,
+            "rejected": true
+          },
+          "optimizer_tensor_alteration": {
+            "examples": [
+              "optimizer['state'][0]['exp_avg']: tensor values differ under torch.equal"
+            ],
+            "mismatch_count": 1,
+            "rejected": true
+          },
+          "original_state_unchanged": {
+            "equal": true,
+            "nodes": 184,
+            "tensors": 83
+          }
+        },
+        "pair": "baseline-cuda",
+        "python_sha256": "ab4eea482338433355b60533c0f4af111a0ca21b392b4c4a4db35077de21eda6",
+        "right": {
+          "identity": "f78d36a0b65ed50dff9558a8f4b8f0cdba64ae12c1ddb9cc8b9312603555f6d1",
+          "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-neural-fixtures\\run-ea20ff43c5a240f5acaaac7e23da76b3\\direct-cuda-kill\\neural-checkpoint.json",
+          "payload_sha256": "a6bbf1e72d217e85ffa71d4401a88c1dc15a7066cd1be9675479573f78135120",
+          "sha256": "bb6c41ad501f79db3056c7ae28c2d5bb1df3d1e5ead90757810d0126fbb63cff",
+          "step": 3
+        },
+        "schema": "lifeline-neural-checkpoint-state-comparison-v1",
+        "scope": "final saved checkpoints; no training, teacher replay, game or strength evaluation",
+        "status": "EQUAL"
+      },
+      "files": {
+        "job.json": "fe58442222696b9caa53900750dbf9a70d4f22e26b7eb4c1c3a53cb37e245a31",
+        "comparison.json": "9e47a4bf1720321e94d4e6604c159daf2a2c9f5e7ef15eacd75d9f60ba59fc1e",
+        "supervisor-state.json": "60ab2fbc87137c3ac38c46b95065b28207b2d8fd2ab3b4949343cde60db13cb0",
+        "progress.json": "34e9c0b5b05262d5ed93f4b6674173c3188a45de9142f378b637f1a8f9bf4512",
+        "worker-1.launch.json": "c147c061ff15b46b59356004b3951b1e7eb0bd7c3e3248678bccde5581ca8402",
+        "worker-1.exit.json": "8b29185c078fedb4578932bc027df76d8c6ee8de70765319130deda236329aea",
+        "worker-1.guardian.json": "3a101176861bec00e9583525722da992d55d6ba39717e4c8a40efdcb2d1f575b"
+      },
+      "execution": {
+        "supervisorPid": 59276,
+        "attempt": 1,
+        "host_pid": 48596,
+        "guardian_pid": 55740,
+        "worker_pid": 29384,
+        "started_epoch_ms": 1794947387438,
+        "identity": "3280d0ae48a2b453c9a2e2a5ba05b8471c603dd5e605ed8fe2fe7336af65b1fd",
+        "exit_code": 0,
+        "signal": null,
+        "cancelled": null,
+        "finished_epoch_ms": 1794947392744
+      }
+    },
+    {
+      "pair": "final-cpu",
+      "runRoot": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\neural-state-comparison-20261118\\run-53ac6e8ce34d491486fbc3454c8b6da3\\final-cpu",
+      "result": {
+        "checker_sha256": "f957f71fe233299e18155b5ac89d95f9dd46b45411af34ebe4c7e7b9655eee8b",
+        "comparison": "recursive exact types, tensor dtype/shape/layout/grad and torch.equal",
+        "environment": {
+          "map_location": "cpu",
+          "python": "3.10.20",
+          "torch": "2.7.1+cu118"
+        },
+        "fields": {
+          "cpu_rng": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 1,
+            "tensors": 1
+          },
+          "cuda_rng": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 1,
+            "tensors": 0
+          },
+          "generator_rng": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 1,
+            "tensors": 1
+          },
+          "identity": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 1,
+            "tensors": 0
+          },
+          "model": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 59,
+            "tensors": 20
+          },
+          "optimizer": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 118,
+            "tensors": 60
+          },
+          "step": {
+            "equal": true,
+            "examples": [],
+            "mismatch_count": 0,
+            "nodes": 1,
+            "tensors": 0
+          }
+        },
+        "identity": "47804c838ae7c769f03e19a86ac5cc1accd289e6d2a652f9786dedd55daf8d92",
+        "left": {
+          "identity": "31b89ac2d9e90836659528621daf4a38b4f41ca0c38e00c7f8d670abb0e28777",
+          "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-neural-fixtures\\final-source-f15802bead794d478ae91d6e76363f13\\clean\\neural-checkpoint.json",
+          "payload_sha256": "b32017526ddf743a89e9f8a23bfe59382a8ccd46268c8f112abe11dc1bed912a",
+          "sha256": "3f768a7e09056322897bb14de40adc694546a45ac22bee04c5f14ec6fbdb7f07",
+          "step": 3
+        },
+        "negative_controls": {
+          "generator_rng_byte_alteration": {
+            "examples": [
+              "generator_rng: tensor values differ under torch.equal"
+            ],
+            "mismatch_count": 1,
+            "rejected": true
+          },
+          "optimizer_tensor_alteration": {
+            "examples": [
+              "optimizer['state'][0]['exp_avg']: tensor values differ under torch.equal"
+            ],
+            "mismatch_count": 1,
+            "rejected": true
+          },
+          "original_state_unchanged": {
+            "equal": true,
+            "nodes": 183,
+            "tensors": 82
+          }
+        },
+        "pair": "final-cpu",
+        "python_sha256": "ab4eea482338433355b60533c0f4af111a0ca21b392b4c4a4db35077de21eda6",
+        "right": {
+          "identity": "31b89ac2d9e90836659528621daf4a38b4f41ca0c38e00c7f8d670abb0e28777",
+          "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-neural-fixtures\\final-source-f15802bead794d478ae91d6e76363f13\\direct-cpu-kill\\neural-checkpoint.json",
+          "payload_sha256": "c6dc0c5709345734275bc40032583c816c6921ca4d207d3a7a596a9b931d3962",
+          "sha256": "867de742a954ca3e10dd8aa6c79fd8eb6a868e795ab9ce694ef41d7548467238",
+          "step": 3
+        },
+        "schema": "lifeline-neural-checkpoint-state-comparison-v1",
+        "scope": "final saved checkpoints; no training, teacher replay, game or strength evaluation",
+        "status": "EQUAL"
+      },
+      "files": {
+        "job.json": "ab472bcf2efa2d67929394f1690e67f0fda5eb7a79d423613d8a1fb3426ce759",
+        "comparison.json": "36cd48743ee8cd3c59f43d2f3cf1d2a415a9efed30ec58cabc673a3a0b48fc58",
+        "supervisor-state.json": "de9573e44ba1027fcf36f020c4dbc11555001d48f31be2450d2cfcd3cf12cc1d",
+        "progress.json": "f053c21d7947c7f35b5274fe18bd4c69d45585ace956c478eb5261e264a3984d",
+        "worker-1.launch.json": "328c5f7d2a3352d535cb0200b724da16d969a073178200b7e48aec483eef7be4",
+        "worker-1.exit.json": "fd4544f5ec421a2beef0dd2c6ac6521d4396245d9503e94bd182928ea0db3dd3",
+        "worker-1.guardian.json": "0ba5ccec74579cf08dfc208dcb3469f415ce76099c66d2da43eb1a9dc9d58a99"
+      },
+      "execution": {
+        "supervisorPid": 40864,
+        "attempt": 1,
+        "host_pid": 43144,
+        "guardian_pid": 25184,
+        "worker_pid": 30208,
+        "started_epoch_ms": 1794947395165,
+        "identity": "1f9a42a708bf2b385d87775ad969e80cfeff6010a5e187403b9b44fe449f2635",
+        "exit_code": 0,
+        "signal": null,
+        "cancelled": null,
+        "finished_epoch_ms": 1794947400493
+      }
+    }
+  ],
+  "limits": [
+    "Only final saved checkpoints of the listed g5 fitting fixtures are compared.",
+    "This supplements, without changing, the earlier 29-stage and nine-stage evidence.",
+    "No re-training, teacher replay, product strength, browser or phone validation.",
+    "CUDA tensors are loaded to CPU for state-content comparison; prior GPU training/recovery ran on the 4060."
+  ]
+}
