@@ -34,6 +34,10 @@
 | 教师实际轮次 | teacher_actual_rounds_audit，gpt-6.1-terra/xhigh | ACTUAL-ROUNDS-AUDIT 及本地最小诊断 | 原生前缀与内部插桩确认非终局四 ply 仅一次对手行动却出完成标签，未修改现行协议 |
 | 现有对手路由 | existing_ai_route_audit，gpt-6.1-terra/high | EXISTING-AI-ROUTES.md/json | 已核对正常 UI/Worker 入口和十七个现存神经权重来源，兼容和棋力待验 |
 | 真实 pilot 与独立重放 | Sol 启动监督，final_arena_supervision_review，gpt-6.1-terra/xhigh | 冻结协议、PILOT-RESULT、原生逐行动 verifier | 两局自然终局，五十八行动核验通过，六十持久单元，一次启动零异常，双方各执黑胜一局 |
+| 神经模型兼容与数值对照 | neural_compatibility_probes，gpt-6.1-terra/high | 兼容 probe、Python/F32 对照与归档源码 | 十七模型五状态检查，发现三个家族激活差异，修后25/25最高动作一致，efdc4385 |
+| 激活函数修复 | Sol 总控 | ModelFreeAI、新解析回归和五项入口回归 | 按当前Python家族定义选择Tanh/ReLU，未知家族拒绝，efdc4385 |
+| 神经 arena v2 | neural_arena_extension，gpt-6.1-terra/high | v2 runner、受限加载、证据校验和恢复测试 | LF最终直接/真实强杀恢复均通过，2attempt/16actions/18units，ea07e693 |
+| 神经评估反方 | neural_evaluation_review，gpt-6.1-terra/xhigh | 两版独立复审、具体pilot启动审查、正常引擎重放 | 四局自然终局、一百八十行动独立核验通过，串行与来源通过，结果限校准 |
 | 提示词、三版方案和整合 | Sol 总控 | 本表、EXECUTION-PROMPT.md、THREE-OPTIONS.md、硬件与摘要 | 详细版本已写，已向用户呈交三方案选择及 v2 具体资格差异 |
 
 实际最多三个子 agent 活动，无递归派生。共享核心当前只读，原入口目录只读保护。原始扫描、PR 元数据和校准状态放本地 ignored scratch。

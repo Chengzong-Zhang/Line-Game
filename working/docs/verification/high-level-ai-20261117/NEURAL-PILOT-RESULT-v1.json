@@ -1,0 +1,389 @@
+{
+  "schema": "lifeline-neural-g11-pilot-independent-verification-v1",
+  "status": "VERIFIED_FOUR_TERMINAL",
+  "checked_at": "2026-11-17T16:24:00.852Z",
+  "elapsed_ms": 1159.0611,
+  "scope": "Web Worker g11 compatibility and cost pilot; no strength admission or training claim",
+  "protocol_sha256": "36dc9ec04a7d5f0a892cd5d5c4137a02cf646b6bb1de4ad8837b2823018ad457",
+  "verifier_sha256": "310d426efa6f2a11ce17e6d35e507269344e1c7fa69be0083c1b74641f5f34c0",
+  "source_commit": "ea07e693122dec9e27bd898617f7d5447e37a21d",
+  "serial_timing": "verified",
+  "deadline": "2026-11-17T16:24:48.156Z",
+  "planned_games": 4,
+  "terminal_games": 4,
+  "completed_game_results": 4,
+  "durable_units": 184,
+  "runs": [
+    {
+      "name": "gail",
+      "operational_status": "COMPLETE",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "signal": null,
+          "cancelled": null,
+          "started_epoch_ms": 1794931995822,
+          "finished_epoch_ms": 1794932198199,
+          "launch_sha256": "d3e24176cae287a3f3ae7355ad1a7fee8f3dac2b68091a05cb9c3002bd2e49cc",
+          "exit_sha256": "9cd1bf48be4363dc5b5ff8641a1009ad33ea8b26d28524dec66a2d570a932e0c"
+        }
+      ],
+      "games": [
+        {
+          "id": "paired-0",
+          "actions": 52,
+          "status": "terminal",
+          "outcome": {
+            "area": {
+              "BLACK": 36,
+              "WHITE": 8
+            },
+            "leaders": [
+              "BLACK"
+            ]
+          },
+          "seats": {
+            "BLACK": {
+              "strategy": "model-free",
+              "modelId": "gail-all-sizes",
+              "timeLimitMs": 5000
+            },
+            "WHITE": {
+              "strategy": "minimax",
+              "depth": 3,
+              "timeLimitMs": 5000
+            }
+          }
+        },
+        {
+          "id": "paired-1",
+          "actions": 67,
+          "status": "terminal",
+          "outcome": {
+            "area": {
+              "BLACK": 5,
+              "WHITE": 43
+            },
+            "leaders": [
+              "WHITE"
+            ]
+          },
+          "seats": {
+            "BLACK": {
+              "strategy": "minimax",
+              "depth": 3,
+              "timeLimitMs": 5000
+            },
+            "WHITE": {
+              "strategy": "model-free",
+              "modelId": "gail-all-sizes",
+              "timeLimitMs": 5000
+            }
+          }
+        }
+      ],
+      "action_count": 119,
+      "completed_games": 2,
+      "decision_sources": {
+        "worker-result-unspecified": 117,
+        "native-terminal-winning-pass": 2
+      },
+      "tactical_statuses": {
+        "preserved-no-dominance": 77,
+        "selected-verified-improvement": 15,
+        "preserved-budget-or-unsupported-position": 19,
+        "not-applicable": 8
+      },
+      "progress_reasons": {
+        "first-legal-action-not-policy": 59,
+        "partial-policy-candidate": 58
+      },
+      "response_ms": {
+        "n": 119,
+        "p50": 244.9208000000217,
+        "p95": 5092.982100000023,
+        "max": 5103.498200000002,
+        "method": "nearest-rank"
+      },
+      "accepted_ms": {
+        "n": 119,
+        "p50": 266.14610000001267,
+        "p95": 5113.624300000003,
+        "max": 5152.294399999999,
+        "method": "nearest-rank"
+      },
+      "profile_metadata": [
+        {
+          "profile": {
+            "strategy": "model-free",
+            "modelId": "gail-all-sizes",
+            "timeLimitMs": 5000
+          },
+          "actions": 61,
+          "search_partial": {
+            "not-reported": 59,
+            "complete": 2
+          },
+          "search_algorithms": {
+            "not-reported": 59,
+            "native-terminal-winning-pass": 2
+          },
+          "decision_sources": {
+            "worker-result-unspecified": 59,
+            "native-terminal-winning-pass": 2
+          },
+          "tactical_statuses": {
+            "preserved-no-dominance": 40,
+            "selected-verified-improvement": 14,
+            "preserved-budget-or-unsupported-position": 3,
+            "not-applicable": 4
+          },
+          "progress_reasons": {
+            "first-legal-action-not-policy": 59
+          },
+          "completed_simulations": {}
+        },
+        {
+          "profile": {
+            "strategy": "minimax",
+            "depth": 3,
+            "timeLimitMs": 5000
+          },
+          "actions": 58,
+          "search_partial": {
+            "complete": 42,
+            "partial": 16
+          },
+          "search_algorithms": {
+            "minimax": 58
+          },
+          "decision_sources": {
+            "worker-result-unspecified": 58
+          },
+          "tactical_statuses": {
+            "preserved-no-dominance": 37,
+            "preserved-budget-or-unsupported-position": 16,
+            "selected-verified-improvement": 1,
+            "not-applicable": 4
+          },
+          "progress_reasons": {
+            "partial-policy-candidate": 58
+          },
+          "completed_simulations": {}
+        }
+      ],
+      "after_response_budget": 0,
+      "anomalies": [],
+      "identity": {
+        "supervisor": "af578839fb5fe2586f3bb67f7d4fbc9cdc5e548c282d9ed0bec2d2a2f5f5344f",
+        "worker": "3cb61fa5ba64aa03cd5555da82f009360e0b94cc602b2328168b75bf742748a8"
+      },
+      "evidence_sha256": {
+        "job": "16deea44de82180288fc2259d546a58025bbf770be53f64bfe7a3491435ff6b0",
+        "config": "12e4c312b0438ba43e90c995321fdbbf3616b1679dc3bc0820f18ad5c0ab998a",
+        "supervisor": "65a0b7f4d8cdc88d8d7f8af14986a03daf8d8987d7910a0f7adc1ae6bff4269e",
+        "events": "9b0decdd35679e699b4a326a94a07ca2d46e0db1a34adeea4e31e25e69855880",
+        "summary": "6d01f52f4f6cf898cc4372a0f11e56107232798740420863fd2ee08c7e121ab8",
+        "checkpoint": "38b92b0b4b8846f5b9c2a5d42814c71e3d212b27c80975f661b7ad1d99d0219e",
+        "progress": "767e310757b701c6027df4f5f69bba474039c9936eb109fd4df425cc781d520a"
+      },
+      "abnormal_exits": 0,
+      "attempt_count": 1,
+      "durable_units": 121
+    },
+    {
+      "name": "topology",
+      "operational_status": "COMPLETE",
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "signal": null,
+          "cancelled": null,
+          "started_epoch_ms": 1794932300578,
+          "finished_epoch_ms": 1794932427131,
+          "launch_sha256": "078645d2882f9db9463201d215af27a162ae8bcfee4960e3d0a701588c41a62d",
+          "exit_sha256": "44b86d101b5c190e193cde911ef728ecc1fff353b02522c2972ba1b16d7f8c07"
+        }
+      ],
+      "games": [
+        {
+          "id": "paired-0",
+          "actions": 17,
+          "status": "terminal",
+          "outcome": {
+            "area": {
+              "BLACK": 5,
+              "WHITE": 44
+            },
+            "leaders": [
+              "WHITE"
+            ]
+          },
+          "seats": {
+            "BLACK": {
+              "strategy": "neural-puct",
+              "modelId": "topology-gnn-transfer-v1-seed2026092201",
+              "simulations": 16,
+              "cPuct": 1.5,
+              "timeLimitMs": 5000
+            },
+            "WHITE": {
+              "strategy": "minimax",
+              "depth": 3,
+              "timeLimitMs": 5000
+            }
+          }
+        },
+        {
+          "id": "paired-1",
+          "actions": 44,
+          "status": "terminal",
+          "outcome": {
+            "area": {
+              "BLACK": 32,
+              "WHITE": 19
+            },
+            "leaders": [
+              "BLACK"
+            ]
+          },
+          "seats": {
+            "BLACK": {
+              "strategy": "minimax",
+              "depth": 3,
+              "timeLimitMs": 5000
+            },
+            "WHITE": {
+              "strategy": "neural-puct",
+              "modelId": "topology-gnn-transfer-v1-seed2026092201",
+              "simulations": 16,
+              "cPuct": 1.5,
+              "timeLimitMs": 5000
+            }
+          }
+        }
+      ],
+      "action_count": 61,
+      "completed_games": 2,
+      "decision_sources": {
+        "worker-result-unspecified": 59,
+        "native-terminal-winning-pass": 2
+      },
+      "tactical_statuses": {
+        "preserved-no-dominance": 44,
+        "preserved-budget-or-unsupported-position": 11,
+        "not-applicable": 5,
+        "selected-verified-improvement": 1
+      },
+      "progress_reasons": {
+        "partial-policy-candidate": 59
+      },
+      "response_ms": {
+        "n": 61,
+        "p50": 592.2237000000023,
+        "p95": 5105.617299999998,
+        "max": 5145.0484,
+        "method": "nearest-rank"
+      },
+      "accepted_ms": {
+        "n": 61,
+        "p50": 620.903999999995,
+        "p95": 5124.816500000001,
+        "max": 5163.066900000005,
+        "method": "nearest-rank"
+      },
+      "profile_metadata": [
+        {
+          "profile": {
+            "strategy": "neural-puct",
+            "modelId": "topology-gnn-transfer-v1-seed2026092201",
+            "simulations": 16,
+            "cPuct": 1.5,
+            "timeLimitMs": 5000
+          },
+          "actions": 29,
+          "search_partial": {
+            "complete": 29
+          },
+          "search_algorithms": {
+            "neural-puct": 29
+          },
+          "decision_sources": {
+            "worker-result-unspecified": 29
+          },
+          "tactical_statuses": {
+            "preserved-no-dominance": 25,
+            "not-applicable": 3,
+            "selected-verified-improvement": 1
+          },
+          "progress_reasons": {
+            "partial-policy-candidate": 29
+          },
+          "completed_simulations": {
+            "16": 29
+          }
+        },
+        {
+          "profile": {
+            "strategy": "minimax",
+            "depth": 3,
+            "timeLimitMs": 5000
+          },
+          "actions": 32,
+          "search_partial": {
+            "complete": 23,
+            "partial": 9
+          },
+          "search_algorithms": {
+            "minimax": 30,
+            "native-terminal-winning-pass": 2
+          },
+          "decision_sources": {
+            "worker-result-unspecified": 30,
+            "native-terminal-winning-pass": 2
+          },
+          "tactical_statuses": {
+            "preserved-no-dominance": 19,
+            "preserved-budget-or-unsupported-position": 11,
+            "not-applicable": 2
+          },
+          "progress_reasons": {
+            "partial-policy-candidate": 30
+          },
+          "completed_simulations": {}
+        }
+      ],
+      "after_response_budget": 0,
+      "anomalies": [],
+      "identity": {
+        "supervisor": "6cadecbcb8e9fe99e22369cac4531d5b993fb1cf8b8c6707b271366cc7d107b7",
+        "worker": "0072e922dfb1f27fc3f0483aed3c5c8f4ac113520cdd89c5683770966ed217af"
+      },
+      "evidence_sha256": {
+        "job": "33506297f0fdb2565fe65ee36b370ed4d983046ca16155e03a086fa08ff4a387",
+        "config": "5e9a11d827780de77864130ac9e1b21807cfdf46da46b2f9bc660b342d595ef2",
+        "supervisor": "d383410cb5828dc57720d80080152b4dc9094b6a6d58764234674eb0eb6b9f6d",
+        "events": "42308ad51d60470fcd7fc8acea885c026bd0539f846f0b4d200cb2518200ee8a",
+        "summary": "3ac14499493582b87d81af1d2b378d2121140627014ce3efdf12b73e1696348a",
+        "checkpoint": "67642921a69dbfc4a1dba1d5184759f0cf62326a0e73b52ed37db10e87f828c9",
+        "progress": "db80dbc481754f0592eca7187ee48f95709e6433d4aa1cb5a10ecb092d49bbb4"
+      },
+      "abnormal_exits": 0,
+      "attempt_count": 1,
+      "durable_units": 63
+    }
+  ],
+  "anomalies": [],
+  "limitations": [
+    "Repeated same-opening seat swap is not independent training seeds or generalization evidence",
+    "Worker includes terminal PASS, possible partial/fallback and tactical overlay",
+    "Model-free identity is a controlled loading-chain receipt, not a Worker modelInfo echo",
+    "Current-model numerical parity uses Web-captured inputs; historical checkpoint training source and independent encoder parity remain unverified",
+    "Browser/device latency, WeChat compatibility and product admission are outside this trial"
+  ],
+  "verification_command": "node web/tools/verify-ai-neural-g11-pilot-20261118-v1.mjs",
+  "verification_exit_code": 0,
+  "verification_wall_ms": 1618
+}

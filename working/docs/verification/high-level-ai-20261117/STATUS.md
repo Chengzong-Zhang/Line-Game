@@ -1,6 +1,6 @@
 # 高水平 AI Goal 当前阶段成果
 
-Goal 保持 active。已交付详细问题清单、执行提示词和三版方案，完成局部修复、可靠性工程及首次两局真实 g11 筛错试验。当前尚无本 Goal 训练并通过棋力验收的新模型，手机真机和真人盲测仍待完成。
+Goal 保持 active。已交付详细问题清单、执行提示词和三版方案，完成局部修复、可靠性工程、首轮两局经典 AI 试验，以及后续四局神经模型完整对局校准。当前尚无本 Goal 训练并通过棋力验收的新模型，手机真机和真人盲测仍待完成。
 
 ## 调查与提示词
 
@@ -8,9 +8,9 @@ Goal 保持 active。已交付详细问题清单、执行提示词和三版方�
 
 已核实 RTX 4060 Laptop 约 8GB、32GB 系统内存及 rl310 的 PyTorch/CUDA。首期双人三角边长 11，手机为 iPhone 18 Pro Max，离线优先，电脑更强档，单步十秒，先校准后首夜最多约八小时。
 
-`working/task/high-level-ai-20261117/EXECUTION-PROMPT.md` 为持续执行提示词，`CURRENT-PROBLEMS.md` 详细列二十项问题、根因证据和执行依赖。`THREE-OPTIONS.md` 与 `TRAINING-PROTOCOL-v2-DRAFT.md` 保存三版方案、反方及协议差异。
+`working/task/high-level-ai-20261117/EXECUTION-PROMPT.md` 为持续执行提示词，`CURRENT-PROBLEMS.md` 逐项列问题、根因证据和执行依赖，新增的激活函数缺陷为第 21 项。`THREE-OPTIONS.md` 与 `TRAINING-PROTOCOL-v2-DRAFT.md` 保存三版方案、反方及协议差异。
 
-静态核对双人的十二个 research 和五个 model-free 权重均在声明路径存在且 SHA 匹配，详见 `EXISTING-AI-ROUTES.md`。当前 g11/v3 兼容、数值和棋力仍待实测。
+双人的十二个 research 和五个 model-free 已完成五种 g11/v3 状态的兼容试验，七十项通过，十五项为三个旧 Research 模型缺一般 PASS 的既有能力限制。五个 model-free 另做同权重、同输入的 Python/Web 对照，识别并修复三个家族的激活差异。各报告分别记录兼容、数值和对局证据。
 
 ## 已提交修复与验证
 
@@ -19,6 +19,8 @@ Goal 保持 active。已交付详细问题清单、执行提示词和三版方�
 - `98899225` 保存 Greedy 审计。六组 g5、三十个候选的无截止评分和排序相同，撤回将该捷径列为已证实缺陷的判断。LF 提交字节另行复验通过，见 `GREEDY-COMMITTED-BYTES.json`。
 - `3ef62657` 修复 Windows host 死亡遗留 worker，使用 Job Object、原子绑定和精确创建 FILETIME，固定截止恢复及二十五项演练通过，136 个记录 PID 均退出。
 - `9d4d5032` 增加逐行动持久化 g11 arena、完整状态重放、缺 checkpoint 拒绝、来源绑定和分段计时。最终直接 fixture 8.040 秒、监督恢复 9.212 秒均退出 0，独立 Terra 对原六项问题复审。
+- `efdc4385` 将 Web PPO/GAIL/GAN 的两层激活按当前 Python 定义改为 Tanh，DQN/SAC 按其 ReLU 定义执行。修后 25/25 个样本的最高合法先验动作与当前 Python 参考一致，最大先验误差约 3.81e-7。五项正常入口回归通过。
+- `ea07e693` 接入神经 arena v2，绑定动态依赖、清单、选定权重及实际加载证据。最终 LF 配置上的直接恢复与真实神经进程强杀恢复均通过，后者两次尝试完成十六个行动及十八个单元，完整持久前缀保持一致。
 
 前阶段三十一项 Node 回归及本轮四项针对性回归均通过。微型拟合和确定性恢复 fixture 的范围保留在各自报告中。
 
@@ -29,6 +31,16 @@ Goal 保持 active。已交付详细问题清单、执行提示词和三版方�
 两局均自然终局，共五十八个行动和两个结果单元，监督 COMPLETE，一次启动，零异常退出。第一局 Minimax 执黑，离散 area 54 比 3 获胜，第二局 Greedy 执黑，22 比 13 获胜。无超时、非法动作、错误或动作数截断，未记录接受耗时超过本次响应预算。独立原生重放和最终收据见 `PILOT-RESULT-v1.md/json`。
 
 这是一对确定性起点，双方都含公共战术覆盖。后续最强基线和棋力结论需要更多独立对手与开局。
+
+## 2026-11-18 四局神经模型校准
+
+新协议为 `NEURAL-PILOT-PROTOCOL-v1.json`，在同一十五分钟绝对窗口内串行执行 GAIL 对 Minimax depth 3、指定默认种子的 topology GNN transfer 对 Minimax depth 3，各交换座位两局。
+
+四局均自然终局，共一百八十个行动和四个结果单元。GAIL 分别以黑方 36 比 8、白方 43 比 5 获胜。topology GNN 两局均负于 Minimax depth 3，比分按黑白分别为 5 比 44、32 比 19。两组各一次运行、零异常退出，八个登记进程均已退出。
+
+独立复核器在正常 GameEngine 路径上重放全部行动，核验来源、历史、模型加载、结果和串行时序通过。最终聚合、分段计时与执行命令见 `NEURAL-PILOT-RESULT-v1.md/json`。这些是已看过的确定性起点，样本不足以确定最强、解释修复的胜率因果效应或支持产品准入。
+
+激活修复按当前训练/导出代码定义执行，九月原 checkpoint 的训练源码版本尚未证实。同输入数值对照未检验 Python/Web 独立编码器等价，本轮验证范围为当前 Web 入口。
 
 ## 新确认的教师资格缺口
 
