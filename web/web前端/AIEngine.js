@@ -84,12 +84,9 @@ function restoreState(engine, snapshot) {
 }
 
 function applyMoveForAI(engine, point, skipLeafAutoSkip = false) {
-  // At a heuristic leaf, automatic-skip normalization only changes turn
-  // bookkeeping.  evaluate() reads the board, edges, Superko history, and
-  // resignations, none of which depend on that normalization.  Avoid the
-  // expensive "does the next player have any move?" full-board probe there.
-  // Non-leaf transitions still run the canonical normalization because their
-  // currentPlayer/gameOver state determines subsequent Minimax branches.
+  // The shortcut remains limited to Greedy's existing heuristic-only path.
+  // Minimax must run the native transition: automatic skips can change the
+  // actor or finish the game, requiring exact terminal scoring.
   const originalAutoSkip = skipLeafAutoSkip ? engine._checkAndAutoSkip : null;
   if (skipLeafAutoSkip) {
     engine._checkAndAutoSkip = () => {};
@@ -105,14 +102,13 @@ function applyMoveForAI(engine, point, skipLeafAutoSkip = false) {
   }
 }
 
-function applyMinimaxAction(engine, point, skipLeafAutoSkip = false) {
+function applyMinimaxAction(engine, point) {
   // PASS is legal in every non-terminal position, even when placements remain.
   // Use the canonical transition so consecutive skips, automatic skips and the
-  // terminal boundary stay identical to a real game. The leaf shortcut above
-  // is safe only for placements because a pass changes turn bookkeeping.
+  // terminal boundary stay identical to a real game.
   return point === null
     ? engine.skipTurn().success
-    : applyMoveForAI(engine, point, skipLeafAutoSkip);
+    : applyMoveForAI(engine, point);
 }
 
 function fastTerritoryBFS(engine, player) {
@@ -752,7 +748,7 @@ class MinimaxAI {
         this._checkDeadline?.();
         const snapshot = saveState(engine);
         try {
-          const applied = applyMinimaxAction(engine, point, depth === 1);
+          const applied = applyMinimaxAction(engine, point);
           if (applied) {
             const value = this.minimax(engine, depth - 1, alpha, beta, aiPlayer);
             bestValue = Math.max(bestValue, value);
@@ -773,7 +769,7 @@ class MinimaxAI {
       this._checkDeadline?.();
       const snapshot = saveState(engine);
       try {
-        const applied = applyMinimaxAction(engine, point, depth === 1);
+        const applied = applyMinimaxAction(engine, point);
         if (applied) {
           const value = this.minimax(engine, depth - 1, alpha, beta, aiPlayer);
           bestValue = Math.min(bestValue, value);
@@ -870,7 +866,7 @@ class MinimaxAI {
         if (clock() >= deadline) { incomplete = true; break; }
         const snapshot = saveState(engine);
         try {
-          const applied = applyMinimaxAction(engine, point, this.depth <= 1);
+          const applied = applyMinimaxAction(engine, point);
           if (applied) {
             // At depth 1 the leaf already prices this exact exposure. Deeper
             // searches also get a conservative preference at the real choice;
