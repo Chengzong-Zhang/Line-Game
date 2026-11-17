@@ -11,3 +11,7 @@ PASS 边界：classic Greedy 自身只枚举落点，不以 PASS 作为候选；
 终局旧启发式并不使用真实赢家/离散面积，选择质量可能存在问题，但这与是否执行 auto-skip 是不同假设；本实验未评价其棋力，且 terminal 例只有一个落点。也不能把已覆盖样例称为全局形式化证明。
 
 来源：AIEngine.js SHA-256 `ab0419d7ca214b29394bcf6a1af613d59381fd42feec8a90051d92da248df2dd`；GameEngine.js `ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4`；测试文件 `85028436687e9ba454fc98a774f5d32396205ec8170631f3ff6e4d2e19bb9e0a`。
+
+## 提交字节复验
+
+上面的测试 SHA 对应首次执行时的 CRLF 工作字节。提交 `98899225` 按仓库规范保存 LF，测试 SHA 为 `5ebf9cb8e13e7ac2a8b85e1a93f53db9b7ff0e7b5569b9e11e4ecf40630b13eb`。总控将工作文件规范化到相同 LF 字节，确认与 Git blob 完全相等，并以相同命令重跑退出 0，约 0.35 秒。AIEngine 源码 SHA 保持上述值。补充收据见 `GREEDY-COMMITTED-BYTES.json`，首次工作源码及日志保留本地，结论范围继续按原审计读取。

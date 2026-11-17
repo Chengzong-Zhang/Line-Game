@@ -1,0 +1,125 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-17T15:25:55.001Z",
+  "elapsed_ms": 919.4924000000001,
+  "units": 60,
+  "action_count": 58,
+  "games": [
+    {
+      "id": "paired-0",
+      "actions": 12,
+      "area": {
+        "BLACK": 54,
+        "WHITE": 3
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "seats": {
+        "BLACK": "minimax",
+        "WHITE": "greedy"
+      }
+    },
+    {
+      "id": "paired-1",
+      "actions": 46,
+      "area": {
+        "BLACK": 22,
+        "WHITE": 13
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "seats": {
+        "BLACK": "greedy",
+        "WHITE": "minimax"
+      }
+    }
+  ],
+  "response_ms": {
+    "method": "nearest-rank",
+    "n": 58,
+    "p50": 256.41989999999896,
+    "p95": 2060.4579999999987,
+    "max": 2588.1493999999984
+  },
+  "acceptance_ms": {
+    "method": "nearest-rank",
+    "n": 58,
+    "p50": 285.70839999999953,
+    "p95": 2072.865099999999,
+    "max": 2602.7949999999983
+  },
+  "accepted_after_response_budget": 0,
+  "evidence_sha256": {
+    "job": "a61985878b449aadb0cee52b550c2d358ca7e1434e262420eab930d1481cfd19",
+    "checkpoint": "00c3843158293db2347827b5bdfe94b04070403c7174302c0e4d2ea4e9f00c51",
+    "summary": "90f3b1a577c5b1812d41d7e38c54c0dd3de6a13896aae07a60396d66cbdea9fe",
+    "progress": "edbd373752c70b13739837123ba124cfb641927e938ef36aa3e23cd7b64de3d5",
+    "supervisor": "4a90f109730cd77b9d677808f1adc5002cfa9a548f143b15e8124dcc3e918446",
+    "events": "724d9a9af035a806d84695b895ac86da4c352ab64ed7c8f8839981bbe18813a0"
+  },
+  "identities": {
+    "worker": "5b51a5cb67551d647a5c5002025b7922c4a5b31927e9289b0e627925b199a2aa",
+    "supervisor": "6afb408281fb1afe70cf50cb7b90738186095c10f70fb0bdb2cc02c29ccf1202"
+  },
+  "pids": {
+    "supervisor": 58140,
+    "host": 52348,
+    "guardian": 6968,
+    "worker": 44572
+  },
+  "verifier": {
+    "command": "node web/tools/verify-ai-baseline-pilot-20261117.mjs",
+    "sha256": "6e5784d38f9772015011fe7ab5496c4d4c50348a9787886fcd77625b214750f9",
+    "exit_code": 0,
+    "measured_internal_ms": 919.4924000000001,
+    "outer_wall_seconds_approx": 1.9
+  },
+  "observed_wall": {
+    "start_event": "2026-11-17T15:22:05.14Z",
+    "finish_event": "2026-11-17T15:22:45.182Z",
+    "elapsed_ms": 40042,
+    "definition": "WORKER_START to COMPLETE supervisor events; includes host/guardian startup and completion handling; excludes supervisor preparation",
+    "worker_launch": "2026-11-17T15:22:07.141Z",
+    "worker_finished": "2026-11-17T15:22:44.936Z",
+    "worker_elapsed_ms": 37795
+  },
+  "pid_audit": {
+    "checked_at": "2026-11-17T15:26:39.261Z",
+    "source": "240 JSON files in current Windows recovery and pilot roots",
+    "recorded_unique_pids": 140,
+    "live_matching_original_processes": 0,
+    "reused_pids": [
+      {
+        "pid": 41192,
+        "current": "msedge.exe",
+        "created_at": "2026-11-17T15:25:51.461Z",
+        "original_finished_at": "2026-11-17T15:10:22.551Z"
+      },
+      {
+        "pid": 58772,
+        "current": "chrome.exe",
+        "created_at": "2026-11-17T15:26:13.201Z",
+        "original_finished_at": "2026-11-17T15:10:37.941Z"
+      }
+    ],
+    "live_matching_pilot_or_test_command_lines": 0,
+    "scope": "Only recorded IDs and matching command lines; cannot establish all unrelated process ancestry."
+  },
+  "scope": "Two deterministic seat-swapped g11 games with tactical overlay; no training, device test, strength admission, or general strength claim.",
+  "local_full_replay": {
+    "path": "working/tmp/high-level-ai-20261117/arena/g11-pilot-20261117-v1/independent-replay-v1.json",
+    "sha256": "41bed9a3b82055f53bdbcb33efb23f1e3507b56e576de337d1719db442e98f34",
+    "ignored_by_git": true
+  },
+  "verifier_final": {
+    "command": "node web/tools/verify-ai-baseline-pilot-20261117.mjs",
+    "sha256": "9774d56ccc8057afd8869ae72a7dd2df67df27dfb74e5a3056cabcba80a4c498",
+    "exit_code": 0,
+    "wall_ms": 1210.3222,
+    "internal_ms": 906.377,
+    "timeout_limit_ms": 5000,
+    "output_matches_first_replay": true
+  }
+}

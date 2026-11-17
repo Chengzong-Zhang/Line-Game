@@ -21,6 +21,19 @@
 | 方案独立反方 | three_options_adversary，gpt-6.1-terra/xhigh | PLAN-REVIEW.md | 完成并推动修正共享初始状态、授权边界、失败计分和推荐证据级别 |
 | 原生叶修复 | native_leaf_fix，gpt-6.1-terra/high | AIEngine.js、新回归及 LEAF-FIX 报告 | 根/递归红绿、完整缓存正常/异常恢复、六项回归完成，提交 787db4d3 |
 | 叶修复独立复核 | training_first_principles，gpt-6.1-terra/xhigh | LEAF-REVIEW.md | 最终 ab0419 源码及测试身份复核，限定范围无阻断 |
+| Greedy 转移审计 | greedy_transition_audit，gpt-6.1-terra/high | 新诊断回归、GREEDY-AUDIT | 六组、三十候选无截止评分与排序一致，撤回已证实缺陷判断，提交 98899225 |
+| 训练状态与适用域 | training_state_contract，gpt-6.1-terra/xhigh | 教师域检查、数据状态恢复及新回归 | 修复动态根/配额恢复及错域标签消费，提交 535018a2 |
+| 消费完整性 | training_consumer_integrity，gpt-6.1-terra/high | 拟合器数据加载、新回归、CONSUMER-INTEGRITY | 完整加载器红绿、来源/路径/split 校验与微型恢复通过，提交 535018a2 |
+| 训练边界独立审查 | training_boundary_review，gpt-6.1-terra/xhigh | TRAINING-STATE-REVIEW、CONSUMER-REVIEW | 限定修复无阻断，保留 manifest、来源闭包及实际轮次限制 |
+| 监督基础适配 | experiment_supervision，gpt-6.1-terra/high | 通用监督入口、恢复测试和初始报告 | 初始十六项漏测 host 死亡，后续独立反例发现活动孤儿 worker，旧证据保留 |
+| Windows 进程树修复 | windows_job_lifecycle，gpt-6.1-terra/xhigh | supervisor、guardian、生命周期回归 | Job Object、精确 FILETIME 及固定预算恢复二十五项通过，提交 3ef62657 |
+| g11 对局管道 | arena_baselines，gpt-6.1-terra/high | arena、配置、直接与监督集成回归 | 逐行动提交、原生恢复、缺 checkpoint 拒绝及计时，提交 9d4d5032 |
+| 对局恢复反方 | arena_recovery_review，gpt-6.1-terra/xhigh | ARENA-RECOVERY-REVIEW | 指出六项阻断，推动缺进度、host、预算、计时、失败语义及身份修复 |
+| 最终对局集成 | arena_final_integration，gpt-6.1-terra/high | arena timeout 边界与最终集成收据 | 最终 direct 8.040 秒、supervisor 9.212 秒均退出 0，二次尝试保留六个完成单元 |
+| 最终独立复审 | final_arena_supervision_review，gpt-6.1-terra/xhigh | FINAL-ARENA-SUPERVISION-REVIEW、启动 job 审查 | 精确进程创建身份及 timeout 收据再次反方修正，两局筛错源码门有条件通过 |
+| 教师实际轮次 | teacher_actual_rounds_audit，gpt-6.1-terra/xhigh | ACTUAL-ROUNDS-AUDIT 及本地最小诊断 | 原生前缀与内部插桩确认非终局四 ply 仅一次对手行动却出完成标签，未修改现行协议 |
+| 现有对手路由 | existing_ai_route_audit，gpt-6.1-terra/high | EXISTING-AI-ROUTES.md/json | 已核对正常 UI/Worker 入口和十七个现存神经权重来源，兼容和棋力待验 |
+| 真实 pilot 与独立重放 | Sol 启动监督，final_arena_supervision_review，gpt-6.1-terra/xhigh | 冻结协议、PILOT-RESULT、原生逐行动 verifier | 两局自然终局，五十八行动核验通过，六十持久单元，一次启动零异常，双方各执黑胜一局 |
 | 提示词、三版方案和整合 | Sol 总控 | 本表、EXECUTION-PROMPT.md、THREE-OPTIONS.md、硬件与摘要 | 详细版本已写，已向用户呈交三方案选择及 v2 具体资格差异 |
 
 实际最多三个子 agent 活动，无递归派生。共享核心当前只读，原入口目录只读保护。原始扫描、PR 元数据和校准状态放本地 ignored scratch。
@@ -29,6 +42,8 @@
 
 全提示词覆盖、g11 初校准和三方案反方审查已完成。用户正在选择路线，选择 C 时一次明确未来产品候选的 v2 目标资格、深度/轮次及生成/拟合入口差异，随后落实适用约定和实现。授权内纯非产品研究和所有路线共用工程可先推进，不能借研究命名绕开产品用途约束。
 
-训练、强度、手机实机与准入分别验收，当前尚未启动新训练。目标尚未完成。
+训练、强度、手机实机与准入分别验收，当前尚未启动真实新候选训练。两步微型拟合属于回归 fixture。目标尚未完成。
 
 总控在最终叶修复字节上复跑前轮完整 31 项 Node 回归，全部通过，42.453 秒，收据 `regressions-after-leaf-v1.json`。另有新增叶转换测试通过。真实手机、当前候选浏览器和总体棋力尚未验证。
+
+总控另串行复跑 Greedy、根状态、消费者完整性和现有教师四项回归，全部退出 0，见 `TARGETED-REGRESSIONS-v1.json`。Greedy 测试的初次执行使用 CRLF 工作字节，提交规范化为 LF，随后已在与 Git blob 完全一致的 LF 字节上复跑通过，见 `GREEDY-COMMITTED-BYTES.json`。旧测试源码和结果均留本地。

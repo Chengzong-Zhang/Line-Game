@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { GameEngine } from '../../web/web前端/GameEngine.js';
+import { saveState, restoreState } from '../../web/web前端/AIEngine.js?v=20261029-unified-r1';
+import { defensiveTrainingLabel } from '../../web/web前端/DefensiveTrainingTeacher.js';
+const prefix = [['BLACK',[1,0]],['WHITE',[0,4]],['BLACK',[1,2]],['WHITE',[3,0]]];
+const e=new GameEngine({gridSize:5,playerCount:2,boardShape:'triangle',rulesVersion:'territory-v3',deferTerritoryUpdates:true});
+e._isReplayingBatch=true;
+for (const [actor,point] of prefix) { assert.equal(e.currentPlayer,actor); assert.equal(e.playMove(point).success,true); }
+assert.equal(e.currentPlayer,'BLACK'); assert.equal(e.gameOver,false);
+const deadline=Date.now()+3000; let witness=null, timed=false, leaves=0;
+function visit(path) {
+  if(Date.now()>deadline){timed=true;return;}
+  if(e.gameOver)return;
+  if(path.length===4){leaves++; if(path.filter(x=>x.actor==='WHITE').length<2) witness=path; return;}
+  const moves=[...e.getLegalMoves(e.currentPlayer).map(x=>x.point),null];
+  for(const point of moves){const state=saveState(e), actor=e.currentPlayer;
+    const out=point===null?e.skipTurn():e.playMove(point); assert.equal(out.success,true);
+    const row={actor,point,afterActor:e.currentPlayer,afterSkips:e.consecutiveSkips,afterGameOver:e.gameOver};
+    visit([...path,row]); restoreState(e,state); if(witness||timed)return;
+  }
+}
+visit([]);
+const result=defensiveTrainingLabel(e,{depth:4,pruning:false,maxNodes:10000,timeMs:8000});
+const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
+console.log(JSON.stringify({prefix,witness,timed,leaves,teacher:{status:result.status,search:result.search,legalActionKeys:result.label?.legalActionKeys},hashes:{teacher:hash('web/web前端/DefensiveTrainingTeacher.js'),engine:hash('web/web前端/GameEngine.js')}},null,2));

@@ -1,0 +1,111 @@
+{
+  "baseHash": "9adc8bbd904cf617a78fa2de05eaf225b1308f12865cedb0b9c51d774f57ee37",
+  "derivedHash": "09aca3eebc10b7c2580111fbcaf6175cb8915e6af46f28113f26872c71457180",
+  "prefix": [
+    [
+      "BLACK",
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      "WHITE",
+      [
+        0,
+        4
+      ]
+    ],
+    [
+      "BLACK",
+      [
+        1,
+        2
+      ]
+    ],
+    [
+      "WHITE",
+      [
+        3,
+        0
+      ]
+    ]
+  ],
+  "witness": [
+    {
+      "actor": "BLACK",
+      "point": null,
+      "afterActor": "WHITE",
+      "afterSkips": 1,
+      "afterGameOver": false
+    },
+    {
+      "actor": "WHITE",
+      "point": [
+        1,
+        3
+      ],
+      "afterActor": "BLACK",
+      "afterSkips": 0,
+      "afterGameOver": false
+    },
+    {
+      "actor": "BLACK",
+      "point": [
+        0,
+        2
+      ],
+      "afterActor": "BLACK",
+      "afterSkips": 1,
+      "afterGameOver": false
+    },
+    {
+      "actor": "BLACK",
+      "point": [
+        2,
+        2
+      ],
+      "afterActor": "BLACK",
+      "afterSkips": 1,
+      "afterGameOver": false
+    }
+  ],
+  "shortNonterminalLeaves": 1,
+  "baseline": {
+    "status": "COMPLETE_LABEL",
+    "search": {
+      "complete": true,
+      "timedOut": false,
+      "completedDepth": 4,
+      "requestedDepth": 4,
+      "requiredDepth": 4,
+      "nodes": 167,
+      "cutoffs": 0,
+      "maxReachedPly": 4,
+      "rootActionsCompleted": 6,
+      "candidateCap": null,
+      "includesPass": true,
+      "allRootScoresExact": true,
+      "algorithm": "defensive-full-action-paranoid-minimax"
+    }
+  },
+  "instrumented": {
+    "status": "COMPLETE_LABEL",
+    "search": {
+      "complete": true,
+      "timedOut": false,
+      "completedDepth": 4,
+      "requestedDepth": 4,
+      "requiredDepth": 4,
+      "nodes": 167,
+      "cutoffs": 0,
+      "maxReachedPly": 4,
+      "rootActionsCompleted": 6,
+      "candidateCap": null,
+      "includesPass": true,
+      "allRootScoresExact": true,
+      "algorithm": "defensive-full-action-paranoid-minimax"
+    }
+  },
+  "sameMovesAndSearchExceptElapsed": true
+}

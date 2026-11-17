@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { GameEngine } from '../../web/web前端/GameEngine.js';
+import { defensiveTrainingLabel as baseline } from '../../web/web前端/DefensiveTrainingTeacher.js';
+const basePath='web/web前端/DefensiveTrainingTeacher.js';
+const source=readFileSync(basePath,'utf8');
+const baseHash=createHash('sha256').update(source).digest('hex');
+assert.equal(baseHash,'9adc8bbd904cf617a78fa2de05eaf225b1308f12865cedb0b9c51d774f57ee37');
+let derived=source.replaceAll('from "./','from "../../web/web前端/');
+function edit(oldText,newText){assert.equal(derived.split(oldText).length,2,`unexpected source match: ${oldText}`);derived=derived.replace(oldText,newText);}
+edit('const TIMEOUT = Symbol("defensive teacher budget");','export const auditLeaves = [];\nconst TIMEOUT = Symbol("defensive teacher budget");');
+edit('budget(); return { damagingReplies: trace.damagingReplies + Number(damaged), attackPoints };','budget(); return { damagingReplies: trace.damagingReplies + Number(damaged), attackPoints, auditPath: [...trace.auditPath, { actor: current, point, afterActor: engine.currentPlayer, afterSkips: engine.consecutiveSkips, afterGameOver: engine.gameOver }] };');
+edit('if (!remaining || engine.gameOver) return measure(trace);','if (!remaining || engine.gameOver) { if (!remaining && !engine.gameOver && trace.auditPath.filter(row => row.actor !== actor).length < 2) auditLeaves.push(trace.auditPath); return measure(trace); }');
+edit('{ damagingReplies: 0, attackPoints: [] }','{ damagingReplies: 0, attackPoints: [], auditPath: [] }');
+writeFileSync('working/tmp/actual-rounds-teacher-instrumented.mjs',derived);
+const {defensiveTrainingLabel: instrumented,auditLeaves}=await import('./actual-rounds-teacher-instrumented.mjs');
+const prefix=[['BLACK',[1,0]],['WHITE',[0,4]],['BLACK',[1,2]],['WHITE',[3,0]]];
+const e=new GameEngine({gridSize:5,playerCount:2,boardShape:'triangle',rulesVersion:'territory-v3',deferTerritoryUpdates:true});e._isReplayingBatch=true;
+for(const [actor,point] of prefix){assert.equal(e.currentPlayer,actor);assert.equal(e.playMove(point).success,true);}
+const settings={depth:4,pruning:false,maxNodes:10000,timeMs:8000};
+const original=baseline(e,settings), observed=instrumented(e,settings);
+assert.equal(original.status,'COMPLETE_LABEL');assert.equal(observed.status,'COMPLETE_LABEL');
+assert.deepEqual(original.label.moves,observed.label.moves);
+assert.deepEqual(original.label.legalActionKeys,observed.label.legalActionKeys);
+const clean=x=>{const {elapsedMs,...other}=x;return other;};assert.deepEqual(clean(original.search),clean(observed.search));
+const expected=[['BLACK',null],['WHITE',[1,3]],['BLACK',[0,2]],['BLACK',[2,2]]];
+const witness=auditLeaves.find(path=>JSON.stringify(path.map(x=>[x.actor,x.point]))===JSON.stringify(expected));
+assert.ok(witness,'original witness must be visited by instrumented teacher');
+console.log(JSON.stringify({baseHash,derivedHash:createHash('sha256').update(derived).digest('hex'),prefix,witness,shortNonterminalLeaves:auditLeaves.length,baseline:{status:original.status,search:clean(original.search)},instrumented:{status:observed.status,search:clean(observed.search)},sameMovesAndSearchExceptElapsed:true},null,2));
