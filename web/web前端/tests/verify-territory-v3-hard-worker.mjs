@@ -1,5 +1,5 @@
 // Proves the emitted Hard Worker contains the current V3 scoring source and
-// accepts a territory-v3 request through the production worker route.
+// accepts a territory-v3 request through that emitted build artifact.
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -7,7 +7,6 @@ import { pathToFileURL, fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import GameEngine from "../GameEngine.js?v=20261025-room1";
 import { serializeEngineState } from "../AIStateProtocol.js?v=20261025-room1";
-import { createLocalAIWorker, localAIWorkerRoute } from "../LocalAIWorkerFactory.js?v=20261025-room1";
 
 const [buildName, receiptName] = process.argv.slice(2);
 assert(buildName && receiptName, "Expected a fresh build directory and receipt path");
@@ -29,17 +28,7 @@ assert.equal(sha(await readFile(buildReceipt.output.path)), manifest.bundleSha25
 
 const context = { rulesVersion: "territory-v3", playerCount: 4, gridSize: 5, boardShape: "hexagon" };
 const profile = { strategy: "multiplayer", modelId: "multiplayer-hard-v1" };
-const route = localAIWorkerRoute(context, [profile]);
-assert.equal(route.kind, "native-hard-bundle");
-assert.equal(route.url.searchParams.get("v"), "20261025-room1");
-assert.equal(route.url.pathname, pathToFileURL(buildReceipt.output.path).pathname);
-
-class CapturedWorker {
-  constructor(url, options) { this.url = new URL(url); this.options = options; }
-}
-const captured = createLocalAIWorker(context, [profile], CapturedWorker);
-assert.equal(captured.url.href, route.url.href);
-assert.deepEqual(captured.options, { type: "module" });
+const route = { kind: "emitted-hard-artifact", url: pathToFileURL(buildReceipt.output.path) };
 
 const originalFetch = globalThis.fetch;
 const originalSelf = globalThis.self;
@@ -97,17 +86,17 @@ try {
 
   const receipt = {
     schema: "lifeline-territory-v3-hard-worker-verification-v1",
-    status: "PASS_V3_HARD_WORKER_SOURCE_AND_ROUTE",
+    status: "PASS_V3_HARD_WORKER_BUILD_AND_REQUEST",
     bundleSha256: manifest.bundleSha256,
     currentGameEngineSha256: sha(engineBytes),
     route: { kind: route.kind, url: route.url.href },
     request: { rulesVersion: state.rulesVersion, playerCount: context.playerCount,
       gridSize: context.gridSize, replyType: reply.type, returnedMoves: reply.moves.length,
       terminalEvaluation: reply.modelInfo.terminalEvaluation },
-    checks: ["manifest GameEngine hash equals current source", "captured production route targets emitted bundle",
+    checks: ["manifest GameEngine hash equals current source", "request directly targets hash-verified emitted bundle",
       "actual emitted Worker listener returns a V3 Hard result"],
     limits: ["Controlled Node Worker shim with file-backed assets; no browser timing or playing-strength claim.",
-      "Current-score parity is established by the separate main-thread scoring fixture; this worker request verifies source identity and V3 route execution."]
+      "Current-score parity is established by the separate main-thread scoring fixture; this worker request verifies emitted source identity and V3 execution. Current production routing is verified separately."]
   };
   await writeFile(resolve(receiptName), JSON.stringify(receipt, null, 2) + "\n", { flag: "wx" });
   console.log(JSON.stringify({ status: receipt.status, bundleSha256: receipt.bundleSha256,

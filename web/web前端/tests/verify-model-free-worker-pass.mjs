@@ -5,7 +5,7 @@ import { GameEngine } from "../GameEngine.js?v=20261025-room1";
 import { serializeEngineState } from "../AIStateProtocol.js?v=20261025-room1";
 
 const workerSource = await readFile(new URL("../AIWorker.js?v=20261025-room1", import.meta.url), "utf8");
-assert.match(workerSource, /import\("\.\/ModelFreeAI\.js\?v=20261025-room1"\)/);
+assert.match(workerSource, /import\("\.\/ModelFreeAI\.js\?v=20261029-unified-r1"\)/);
 assert.doesNotMatch(workerSource, /ModelFreeAI\.js\?v=20261020-three1/);
 
 const tensors = [
@@ -52,7 +52,7 @@ try {
   });
   assert.ok(messages[0].moves[0].prior > 0.99);
   console.log(JSON.stringify({ status: "PASS_MODEL_FREE_WORKER_ROUTE", passPrior: messages[0].moves[0].prior,
-    cacheIdentity: "20261024-model-free-pass2" }));
+    cacheIdentity: "20261029-unified-r1" }));
 } finally {
   globalThis.fetch = originalFetch;
   if (originalSelf === undefined) delete globalThis.self;

@@ -6,7 +6,7 @@ import { localAIWorkerRoute } from "../LocalAIWorkerFactory.js";
 import { isolatedSearchEngine } from "../MultiplayerSearch.js";
 import { serializeEngineState, captureWorkerRequest, isWorkerResultForRequest } from "../AIStateProtocol.js";
 
-// Exercise the emitted bundle's entry, not the source Worker. File-backed
+// Exercise the production source Worker entry. File-backed
 // fetch emulates app assets; this is not a browser scheduling measurement.
 const bundleUrl = new URL("../MultiplayerHardWorkerEntry.js", import.meta.url);
 const originalFetch = globalThis.fetch, originalSelf = globalThis.self, listeners = [], messages = [];
@@ -27,7 +27,7 @@ try {
   const game = new GameEngine({ playerCount: 4, gridSize: 5, rulesVersion: "territory-v3", startPlayer: order[0], turnOrder: order });
   const profiles = [{strategy: "multiplayer", modelId: "multiplayer-hard-v1"}];
   assert.equal(localAIWorkerRoute(game, profiles).kind, "native-hard-source-turn-order");
-  assert.equal(localAIWorkerRoute(new GameEngine({ playerCount: 4, gridSize: 5, rulesVersion: "territory-v3" }), profiles).kind, "native-hard-bundle");
+  assert.equal(localAIWorkerRoute(new GameEngine({ playerCount: 4, gridSize: 5, rulesVersion: "territory-v3" }), profiles).kind, "native-hard-source");
   const isolated = isolatedSearchEngine(game); assert.deepEqual(isolated.turnOrder, order);
   assert.equal(isolated._getNextPlayer("PURPLE"), "BLACK");
   const before = game._captureReplayState(), requestId = "hard-progress-r5";
@@ -37,7 +37,7 @@ try {
     topN: 2, enableProgress: true, timeLimitMs: 3000 }, stopImmediatePropagation() {} });
   let timer;
   const result = await Promise.race([final, new Promise((_, reject) => {
-    timer = setTimeout(() => reject(Error("bundle request timed out")), 10000);
+    timer = setTimeout(() => reject(Error("source Worker request timed out")), 10000);
   })]);
   clearTimeout(timer);
   assert.equal(result.type, "RESULT", result.message);

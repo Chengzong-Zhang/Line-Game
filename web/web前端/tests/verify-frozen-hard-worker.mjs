@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { GameEngine } from "../GameEngine.js";
-import { localAIWorkerRoute } from "../LocalAIWorkerFactory.js";
 import { serializeEngineState, captureWorkerRequest, isWorkerResultForRequest } from "../AIStateProtocol.js";
 
 // File-backed emulation validates the actual frozen entry and its model paths;
@@ -10,8 +9,8 @@ import { serializeEngineState, captureWorkerRequest, isWorkerResultForRequest } 
 const playerCount = Number(process.argv[2] || 4);
 assert.ok([3, 4].includes(playerCount));
 const game = new GameEngine({ playerCount, gridSize: 5, rulesVersion: "territory-v3" });
-const route = localAIWorkerRoute(game, [{ strategy: "multiplayer", modelId: "multiplayer-hard-v1" }]);
-assert.equal(route.kind, "native-hard-bundle");
+// Historical archive only: this is not the current production route.
+const route = { url: new URL("../frozen-workers/web-topology-fix-20261030-r2/MultiplayerHardAIWorker.bundle.mjs", import.meta.url) };
 assert.match(route.url.pathname, /\/frozen-workers\/web-topology-fix-20261030-r2\/MultiplayerHardAIWorker\.bundle\.mjs$/);
 const savedFetch = globalThis.fetch, savedSelf = globalThis.self, messages = [], listeners = [];
 let done;

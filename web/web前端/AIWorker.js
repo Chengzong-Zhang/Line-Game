@@ -45,11 +45,12 @@ function canonicalTerminalWinningPass(engine, player, now = () => performance.no
     if (!result.success || !isolated.gameOver) return null;
     if (now() >= deadline) return null;
     GameEngine.prototype._updateTerritories.call(isolated);
-    if (now() >= deadline) return null;
+    // Native scoring is synchronous. Once it completes, retain its exact
+    // winning result even when that call crossed the soft probe deadline.
     const bestArea = Math.max(...remaining.map((candidate) => isolated.cachedTerritories[candidate].area));
     const winners = remaining.filter((candidate) => isolated.cachedTerritories[candidate].area === bestArea);
     const winner = isolated.getWinner();
-    if (now() >= deadline || winners.length !== 1 || winners[0] !== player || winner !== player) return null;
+    if (winners.length !== 1 || winners[0] !== player || winner !== player) return null;
     return { point: null, type: "pass", score: 1_000_000 };
   } catch (_) {
     return null;
@@ -257,7 +258,7 @@ self.onmessage = async (event) => {
       const model = await loadModelFreeModel(event.data?.modelId);
       ai = new ModelFreeAI(model);
     } else if (strategy === "multiplayer") {
-      const { loadMultiplayerRuntime } = serializedState.turnOrder !== undefined && event.data?.modelId === "multiplayer-hard-v1"
+      const { loadMultiplayerRuntime } = event.data?.modelId === "multiplayer-hard-v1"
         ? await import("./MultiplayerHardWorkerRuntime.js?v=20261030-turn-order-r1")
         : await import("./MultiplayerRuntime.js?v=20261029-unified-r1");
       const runtime = await loadMultiplayerRuntime(event.data?.modelId, engine);
@@ -339,7 +340,46 @@ self.onmessage = async (event) => {
     const tactical = exactWinningPass || topN <= 0 || engine.rootRulesVersion === "root-v2"
       ? { moves: rankedMoves, receipt: { status: "not-applicable", complete: false } }
       : applyRootTacticalOverlay(engine, aiPlayer, rankedMoves, { deadline: overlayDeadline });
-    const moves = tactical.moves.slice(0, Math.max(0, Math.floor(topN)));
+    rankedMoves = tactical.moves;
+    let endgameInfo = null;
+    // Spend only the remaining request budget. An incomplete terminal tree
+    // preserves the completed policy ranking.
+    if (!exactWinningPass && !usedProgressFallback && topN > 0 && strategy === "minimax"
+        && engine.playerCount === 2 && engine.boardShape === "triangle"
+        && engine.rulesVersion === "territory-v3" && engine.rootMode === "classic"
+        && engine.validPositions.length <= 55 && rankedMoves.length
+        && ai.lastSearch?.partial === false) {
+      try {
+        const { solveExactEndgame } = await import("./ExactEndgame.js?v=20261117-endgame-r1");
+        const solved = solveExactEndgame(engine, { player: aiPlayer, deadline: decisionDeadline });
+        const { roots, ...summary } = solved;
+        endgameInfo = summary;
+        if (solved.status === "complete") {
+          const key = point => point === null ? "PASS" : point.join(",");
+          const baselineOrder = new Map(rankedMoves.map((move, index) => [key(move.point), index]));
+          const baseline = roots.find(root => key(root.point) === key(rankedMoves[0].point));
+          if (!baseline) throw new Error("Completed policy action is absent from the exact legal roots.");
+          const nativeOrder = new Map(roots.map((root, index) => [key(root.point), rankedMoves.length + index]));
+          const ordered = [...roots].sort((left, right) => right.value - left.value
+            || (baselineOrder.get(key(left.point)) ?? nativeOrder.get(key(left.point)))
+              - (baselineOrder.get(key(right.point)) ?? nativeOrder.get(key(right.point))));
+          const exactMoves = ordered.map(root => ({ point: root.point,
+            ...(root.point === null ? { type: "pass" } : {}), score: root.value * 1_000_000,
+            scoreSource: "exact-terminal-outcome" }));
+          const placements = exactMoves.filter(move => move.point !== null);
+          const nextMoves = exactMoves[0].point === null ? [exactMoves[0], ...placements] : placements;
+          const nextInfo = { ...summary, rootActionsCompleted: roots.length, includesPass: true,
+            allRootValuesExact: true, baselineOutcome: baseline.value,
+            selectedOutcome: ordered[0].value,
+            decisionChanged: key(ordered[0].point) !== key(baseline.point) };
+          rankedMoves = nextMoves;
+          endgameInfo = nextInfo;
+        }
+      } catch (error) {
+        endgameInfo = { status: "error", reason: error instanceof Error ? error.message : String(error) };
+      }
+    }
+    const moves = rankedMoves.slice(0, Math.max(0, Math.floor(topN)));
     self.postMessage({
       type: "RESULT",
       requestId,
@@ -351,9 +391,14 @@ self.onmessage = async (event) => {
       rootStateIdentity: serializedState.rootStateIdentity,
       moves,
       modelInfo,
-      tacticalInfo: tactical.receipt,
-      ...(ai.lastSearch || usedProgressFallback ? { searchStats: {
-        ...(ai.lastSearch ?? {}),
+      tacticalInfo: { ...tactical.receipt,
+        ...(endgameInfo?.status === "complete" ? { finalSelection: "exact-terminal-outcome" } : {}) },
+      ...(exactWinningPass || ai.lastSearch || usedProgressFallback ? { searchStats: {
+        ...(exactWinningPass
+          ? { algorithm: "native-terminal-winning-pass", complete: true, partial: false }
+          : ai.lastSearch ?? {}),
+        ...(endgameInfo ? { exactEndgame: endgameInfo } : {}),
+        ...(endgameInfo?.status === "complete" ? { decisionSource: "exact-terminal-outcome" } : {}),
         ...(usedProgressFallback ? { partial: true, decisionSource: "verified-progress-fallback" } : {}),
       } } : {}),
     });
