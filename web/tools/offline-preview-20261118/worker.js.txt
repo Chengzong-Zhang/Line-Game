@@ -1,0 +1,75 @@
+/* Generated preview only. The immutable list is inserted by the builder. */
+const VERSION = __VERSION__;
+const FILES = __FILES__;
+const scope = new URL(self.registration.scope);
+const META = `lifeline-offline-preview-meta-${VERSION}-${scope.href}`;
+const pointerURL = new URL('.offline-cache-pointer', scope).href;
+const pendingURL = new URL('.offline-cache-pending', scope).href;
+const expected = new Map(FILES.map((file) => [new URL(file.path, scope).href, file]));
+const hex = (buffer) => Array.from(new Uint8Array(buffer), (v) => v.toString(16).padStart(2, '0')).join('');
+async function pointer(key) {
+  const response = await (await caches.open(META)).match(key);
+  if (!response) throw new Error('Offline cache is not committed');
+  return response.text();
+}
+async function activeCache() { return caches.open(await pointer(pointerURL)); }
+async function validate(cache) {
+  for (const file of FILES) {
+    const response = await cache.match(new URL(file.path, scope).href);
+    if (!response) throw new Error(`Missing resource: ${file.path}`);
+    const bytes = await response.arrayBuffer();
+    if (bytes.byteLength !== file.size || hex(await crypto.subtle.digest('SHA-256', bytes)) !== file.sha256) throw new Error(`Corrupt resource: ${file.path}`);
+  }
+}
+self.addEventListener('install', (event) => event.waitUntil((async () => {
+  // New, isolated cache: never delete a cache serving an active worker.
+  const stage = `lifeline-offline-preview-stage-${VERSION}-${scope.href}-${crypto.randomUUID()}`;
+  try {
+    const cache = await caches.open(stage);
+    for (const file of FILES) {
+      const url = new URL(file.path, scope);
+      const response = await fetch(url, { cache: 'no-store', credentials: 'same-origin', redirect: 'error' });
+      if (!response.ok || response.type === 'opaque') throw new Error(`Fetch failed: ${file.path}`);
+      const bytes = await response.clone().arrayBuffer();
+      if (bytes.byteLength !== file.size || hex(await crypto.subtle.digest('SHA-256', bytes)) !== file.sha256) throw new Error(`Integrity mismatch: ${file.path}`);
+      await cache.put(url.href, response);
+    }
+    await validate(cache);
+    await (await caches.open(META)).put(pendingURL, new Response(stage));
+    await self.skipWaiting();
+  } catch (error) {
+    await caches.delete(stage);
+    throw error;
+  }
+})()));
+self.addEventListener('activate', (event) => event.waitUntil((async () => {
+  const stage = await pointer(pendingURL);
+  await validate(await caches.open(stage));
+  // A single cache entry is the commit pointer, updated only after full validation.
+  const meta = await caches.open(META);
+  await meta.put(pointerURL, new Response(stage));
+  await self.clients.claim();
+})()));
+self.addEventListener('message', (event) => {
+  if (event.data?.type === 'OFFLINE_PREVIEW_STATUS' && event.ports[0]) {
+    event.waitUntil((async () => {
+      await validate(await activeCache());
+      event.ports[0].postMessage({ ready: true, version: VERSION, count: FILES.length });
+    })().catch(() => event.ports[0].postMessage({ ready: false, version: VERSION })));
+  }
+});
+self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
+  if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
+  if (event.request.method !== 'GET') return;
+  url.search = ''; url.hash = '';
+  if (url.pathname === scope.pathname) url.pathname += 'index.html';
+  const file = expected.get(url.href);
+  event.respondWith((async () => {
+    if (!file) return new Response('This resource is not in the offline preview.', { status: 404 });
+    try {
+      const response = await (await activeCache()).match(url.href);
+      return response || new Response('Offline preview resource missing; reinstall required.', { status: 503 });
+    } catch (_) { return new Response('Offline preview is not committed.', { status: 503 }); }
+  })());
+});

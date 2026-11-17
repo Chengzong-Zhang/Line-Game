@@ -1,0 +1,38 @@
+(() => {
+  const badge = document.createElement('div');
+  badge.setAttribute('role', 'status');
+  badge.style.cssText = 'position:fixed;right:8px;bottom:8px;z-index:2147483647;max-width:75vw;padding:6px 10px;border-radius:6px;background:#243529;color:white;font:13px sans-serif';
+  badge.textContent = '离线资源正在准备；请保持页面开启，暂勿操作，完成后页面将自动刷新。';
+  document.body.appendChild(badge);
+  const fail = () => { badge.textContent = '离线资源尚未就绪；请检查连接与存储后重新加载。'; };
+  if (!('serviceWorker' in navigator) || !globalThis.isSecureContext) { fail(); return; }
+  const workerURL = new URL('./offline-worker.js', location.href).href;
+  const controlledAtStart = navigator.serviceWorker.controller?.scriptURL === workerURL;
+  (async () => {
+    let active = controlledAtStart ? navigator.serviceWorker.controller : null;
+    if (!active) {
+      const registration = await navigator.serviceWorker.register('./offline-worker.js', { scope: './' });
+      active = registration.active || await new Promise((resolve, reject) => {
+      const worker = registration.installing || registration.waiting;
+      if (!worker) { reject(new Error('No installing worker')); return; }
+      const timer = setTimeout(() => reject(new Error('Install timeout')), 120000);
+      const check = () => {
+        if (worker.state === 'activated') { clearTimeout(timer); resolve(worker); }
+        else if (worker.state === 'redundant') { clearTimeout(timer); reject(new Error('Install failed')); }
+      };
+      worker.addEventListener('statechange', check); check();
+      });
+    }
+    const result = await new Promise((resolve, reject) => {
+      const channel = new MessageChannel();
+      const timer = setTimeout(() => reject(new Error('Status timeout')), 120000);
+      channel.port1.onmessage = ({ data }) => { clearTimeout(timer); resolve(data); };
+      active.postMessage({ type: 'OFFLINE_PREVIEW_STATUS' }, [channel.port2]);
+    });
+    if (!result.ready || result.version !== new URL('./', location.href).pathname.split('/').filter(Boolean).pop()) throw new Error('Unexpected worker version');
+    // Initial navigation could have loaded while the worker was still installing.
+    // Reload under its control before reporting a ready, coherent application.
+    if (!controlledAtStart) { location.reload(); return; }
+    badge.textContent = '离线资源已就绪（仅限已打包资源）';
+  })().catch(fail);
+})();
