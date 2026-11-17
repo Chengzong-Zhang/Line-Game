@@ -57,9 +57,11 @@
 
 2026-11-18 最新执行：总控已完成 v4 产品 duel 二十局及原生重放，Terra xhigh `offline_budget_adversary` 从 raw 独立聚合；20 自然终局、420 行动，四登记进程退出。Terra xhigh `neural_distillation_b` 独占六文件，完成 B 关系策略及源码/数据准备/模型/Adam/RNG 的恢复实现；总控实测 29 阶段通过，含 CPU 与 4060 两次尝试的更新后真实进程树中断恢复、Unicode 与封口负例。首次 gbk 解码失败保留，新目录重跑通过。Terra xhigh `teacher_reply_coverage` 独占 campaign 两文件，独立反方推动证据写入边界、保护域、deadline、属性排序去重及验证成本修正；总控 suite 已退出 0，三输入结果为合格/无标签/合格，clean/recovered 对照、manifest/progress 缺口、损坏/缺失拒绝通过。以上均无新 g11 产品训练或棋力准入。
 
-当前真实数据只有旧校准的一条合格 g11 标签，没有完整生产数据集。下一步先冻结代表性产品规则采样 pilot，测所有尝试分母、生成/复核/准备/拟合总成本，再安排最多八小时的一晚。A/B 继续执行，C 新目标的待答选择不阻塞 B。过程测试、训练、棋力、手机、真人和发布分别出证据。
+当前真实数据为旧校准一条及新八状态pilot三条合格g11 shard，均没有完整生产数据集。新pilot已8/8尝试、3合格/5无标签、train1/4/validation2/4，正确终止为部分结果，无拟合。真实在途STOP/PAUSE/绝对deadline演练已通过，登记进程退出。A/B继续执行，C新目标的待答选择不阻塞B。过程测试、训练、棋力、手机、真人和发布分别出证据。
 
-后续定向补证：总控复现一般consumer仅对象key重排便可跨split泄漏，`7ab9b15c` 修复，最终入口九阶段准备/CPU真实恢复及campaign全重跑（49.742秒）通过；旧29阶段仍绑定a0065ab2。Terra xhigh新增独立状态比较器，总控在三组已保存CPU/CUDA/最终CPU checkpoint上直接比较模型、Adam、所有适用RNG和计数器，全字段相等；Adam tensor与generator字节内存负例均拒绝，`f67670a6`。登记进程均退出。八个g11前缀只是下一波静态采样计划，未提取/未启动；campaign在途停止与真实绝对截止演练尚待补，不能宣称已获八小时长任务验收。
+后续定向补证：总控复现一般consumer仅对象key重排便可跨split泄漏，`7ab9b15c`修复，最终入口九阶段准备/CPU真实恢复及campaign全重跑（49.742秒）通过；旧29阶段仍绑定a0065ab2。Terra xhigh新增独立状态比较器，总控在三组已保存CPU/CUDA/最终CPU checkpoint上直接比较模型、Adam、所有适用RNG和计数器，全字段相等；Adam tensor与generator字节内存负例均拒绝，`f67670a6`。八状态提取/pilot和在途控制的后续实测分别见`713c1f07`。CPU profile与前缀诊断为`316e1979`，隔离计分候选与四局unknown为`0c4628d9`；完整g11几何诊断与真实教师接入单独按新字节验收。
+
+本波继续实际使用三个Terra：`teacher_reply_coverage` xhigh负责受限教师几何缓存及回归，后续负责隔离v5关系候选评估；`offline_budget_adversary` xhigh独立审查几何语义、corpus、首夜启动和评估；`standard_corpus` high负责389状态池、单campaign及fit准备器。root独占CPU/GPU窗口、来源冻结、提交和实际执行。教师完整g11+七项相关回归通过，提交`7a544a8c`；候选池实际准备完成，首夜v2数据已开始交错32/8。v1路径身份差异已停止并由`f84f419a`修复，v2独立前后身份核对通过，统一start1794952388343及4/6/8h截止未延长。最新状态读实际进度，不把启动当训练结果。
 
 全提示词覆盖、g11 初校准和三方案反方审查已完成。用户正在选择路线，选择 C 时一次明确未来产品候选的 v2 目标资格、深度/轮次及生成/拟合入口差异，随后落实适用约定和实现。授权内纯非产品研究和所有路线共用工程可先推进，不能借研究命名绕开产品用途约束。
 

@@ -1,12 +1,22 @@
 # 高水平 AI Goal 当前阶段成果
 
-Goal 保持 active。已交付 28 项问题清单、详细执行提示词和三版方案，完成局部修复、可靠性工程、早期经典/神经 pilot、两轮各二十局的规则分开筛选，以及桌面隔离预览的停源恢复与对战功能验证。当前尚无本 Goal 训练并通过棋力验收的新模型，手机真机和真人盲测仍待完成。
+Goal 保持 active。已交付问题清单、详细执行提示词和三版方案，完成局部修复、可靠性工程、早期经典/神经 pilot、两轮各二十局的规则分开筛选，以及桌面隔离预览的停源恢复与对战功能验证。问题清单已增至 30 项。当前尚无本 Goal 训练并通过棋力验收的新模型，手机真机和真人盲测仍待完成。
 
 本次产品 duel 筛选已完整结束，20/20 原生终局、420 行动、440 持久单元，独立原生重放通过，四个登记进程均退出；响应/接受最大约 5230/5254 ms，属于本机 Node Worker 范围。DQN、SAC、PPO、GAIL、GAN 各对 Minimax3 四局的胜/平/负为 0/0/4、0/0/4、1/0/3、2/0/2、0/0/4。两个手选开局不能认定总体最强。完整来源及结果见 `BASELINE-SCREENING-PROTOCOL-v2-DUEL.json`、`BASELINE-SCREENING-RESULT-v2-DUEL.json` 和独立报告。
 
 产品规则合格教师校准实际保存一条 g11 标签，第二条预算不足，没有完整数据集或拟合；旧监督错误现场保留，后续 `28eef343` 已修其状态识别。B 关系神经候选已完成 29 个 g5 基础阶段、最终消费者入口九阶段准备/恢复，以及三组实际 checkpoint 逐字段对照；模型、Adam、CPU/CUDA/独立采样 RNG 和 step/identity 均相等，内存负例正确拒绝。continuous campaign 已提交 `143f2a5d`，最终源码 suite 49.742 秒通过。一般消费者对象键重排的跨 split 泄漏已在 `7ab9b15c` 修复；它改变源码身份，旧缓存保留在旧版本，未跨身份恢复。
 
-新证据分别为 `NEURAL-B-VALIDATION-20261118.md/json`、`CONSUMER-CANONICAL-FINAL-VALIDATION-20261118.md/json`、`NEURAL-CHECKPOINT-STATE-PARITY-20261118.md/json`、`DATA-CAMPAIGN-VALIDATION-20261118.md/json`。均是小盘工程核验。长采样前仍须补在途 STOP/PAUSE 与实际绝对截止终止；下一轮八个产品 g11 前缀仅有静态计划，尚未提取/启动。真实训练、棋力、手机和准入继续分别记录。
+新证据分别为 `NEURAL-B-VALIDATION-20261118.md/json`、`CONSUMER-CANONICAL-FINAL-VALIDATION-20261118.md/json`、`NEURAL-CHECKPOINT-STATE-PARITY-20261118.md/json`、`DATA-CAMPAIGN-VALIDATION-20261118.md/json`。这些是小盘工程核验。随后真实活动 g11 的 STOP/PAUSE、resume 和绝对 deadline 已实际通过，见 `DATA-CAMPAIGN-INFLIGHT-VALIDATION-20261118.md/json`，登记进程全部退出。
+
+八个产品 g11 前缀已经提取并完成真实采样：8/8 尝试、3 合格、5 TIME_BUDGET/NO_LABEL，train 1/4、validation 2/4，正确结束为 `PLAN_EXHAUSTED_PARTIAL`，无完整数据集或拟合。worker 290.027 秒、冻结至退出 377.815 秒，原始完成与失败分母均保留，详见 `PRODUCT-TEACHER-PILOT-RESULT-v1-20261118.md/json`。旧校准一条和本轮三条不可合称已完成生产数据集。
+
+CPU profile 已定位原生读取、估值及连通遍历的成本。边几何缓存完整 g11 隔离 ABBA 对照四遍全根/target/稳定收据相等，11702 节点、35 根、depth4；只有一个完整局面，不能推出普遍产率或棋力收益。原始失败 signed-zero 比较与修正保留，详见 `DEFENSIVE-GEOMETRY-FULL-G11-RESULT-20261118.md/json`。真实教师受限安装仍单独验收。末局放宽 55→66 及直接官方 v3 计分候选均未使四真实 g11 局面完成求解，`NativeV3Score` 未接入产品。
+
+较大无标签池的原生提取回归通过且已实际准备：460 前缀、71 排除、389 唯一完整状态，train329/validation60，固定开发验证组 a-4/b-4。它不是盲测或标签集。受限教师几何缓存已经接入并通过完整g11及七项相关生成/消费/恢复检查，见`GEOMETRY-INTEGRATION-VALIDATION-20261118.md/json`，提交`7a544a8c`。
+
+首夜单个serial campaign已实际开始，固定32train+8validation、split交错，运行目录`working/tmp/high-level-ai-20261117/night-standard-g11-20261118-v2`。统一起点北京时间2026-11-18 05:53:08.343，数据/拟合/总截止09:53/11:53/13:53（精确毫秒见协议）。第一次v1启动独立核对发现Windows配置路径拼写导致预期identity不一致，root已STOPPED、0提交但1个搜索已开始，原现场保留；`f84f419a`修复后v2实际身份与预期`65867121…`一致，独立Terra核对38来源/389映射通过。不能把RUNNING当完成，最新进度须读实际checkpoint/progress。
+
+阶段协议为`NIGHT-STANDARD-G11-PROTOCOL-v1-20261118.md`，启动审查见`NIGHT-CAMPAIGN-LAUNCH-REVIEW-20261118.md/json`。数据完成后另冻结独立fit job，g11前向与新评估adapter恢复通过后再做16局开发对局；总体最多八小时。尚无GPU拟合、新候选棋力或手机证据。
 
 ## 调查与提示词
 
@@ -14,7 +24,7 @@ Goal 保持 active。已交付 28 项问题清单、详细执行提示词和三�
 
 已核实 RTX 4060 Laptop 约 8GB、32GB 系统内存及 rl310 的 PyTorch/CUDA。首期双人三角边长 11，手机为 iPhone 18 Pro Max，离线优先，电脑更强档，单步十秒，先校准后首夜最多约八小时。
 
-`working/task/high-level-ai-20261117/EXECUTION-PROMPT.md` 为持续执行提示词，`CURRENT-PROBLEMS.md` 逐项列 28 项问题、根因证据和执行依赖。最新条目包含评估保护规则、旧 Python 训练计分域、困难输入阻塞采样及真实神经恢复缺口。`THREE-OPTIONS.md` 与 `TRAINING-PROTOCOL-v2-DRAFT.md` 保存三版方案、反方及协议差异。
+`working/task/high-level-ai-20261117/EXECUTION-PROMPT.md` 为持续执行提示词，`CURRENT-PROBLEMS.md` 逐项列30项问题、根因证据和执行依赖。最新条目包含评估保护规则、旧Python训练计分域、困难输入阻塞采样、真实神经恢复、g11标签成本及末局门限诊断。`THREE-OPTIONS.md` 与 `TRAINING-PROTOCOL-v2-DRAFT.md` 保存三版方案、反方及协议差异。
 
 双人的十二个 research 和五个 model-free 已完成五种 g11/v3 状态的兼容试验，七十项通过，十五项为三个旧 Research 模型缺一般 PASS 的既有能力限制。五个 model-free 另做同权重、同输入的 Python/Web 对照，识别并修复三个家族的激活差异。各报告分别记录兼容、数值和对局证据。
 

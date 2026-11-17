@@ -1,0 +1,75 @@
+{
+  "schema": "lifeline-night-campaign-launch-independent-review-v1",
+  "observed_utc": "2026-11-17T21:58:03.268Z",
+  "scope": "Read-only hashes and metadata; no teacher/model was started by this review. RUNNING is not completion.",
+  "v1": {
+    "run_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v1",
+    "status": "STOPPED",
+    "expected_identity": "65ff1f897e61e2d6d0a3fe7c5953939123f73830dc51cc0e7cdb6918e1015ff8",
+    "actual_identity": "b64694cd7c06c6c4f9da5203ced04b9584b063755d5a1ae0dfc12c415d504508",
+    "job_sha256": "b99af8f68abb16b2b5d55abf71fb708817bee08266956155e4eb19f9e6b16290",
+    "difference": {
+      "frozen_key": "C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line game/working/tmp/high-level-ai-20261117/night-standard-g11-20261118-v1-config.json",
+      "supervisor_resolved_key": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v1-config.json",
+      "same_normalized_path": true,
+      "same_file_hash": true
+    },
+    "ready_binding_valid": true,
+    "completed_units": 0,
+    "active_attempt_started": 1,
+    "recorded_pids": [
+      12600,
+      49528,
+      54668,
+      56104
+    ],
+    "pid_query_utc": "2026-11-17T21:57:13.816Z",
+    "recorded_pids_absent": true
+  },
+  "v2": {
+    "run_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2",
+    "state_at_observation": "RUNNING",
+    "attempt": 1,
+    "expected_identity": "6586712134c952a856d5e1cfad6eb41e44fbf10873e46448676f993ea963b7a1",
+    "actual_identity": "6586712134c952a856d5e1cfad6eb41e44fbf10873e46448676f993ea963b7a1",
+    "identity_files_match": true,
+    "job_sha256": "fc09ee6659e2c1a452867f9825008ec7d248c982a1ba11cf8ceb0d3e404b4eb6",
+    "plan_sha256": "c589822296b518ad32523798f63c79c1e5d19f929d24c52e862a2c079e4bed5b",
+    "input_sha256": "b4e07ee14526a816d7f2502e39566b3af11876bdc4577415414aed025658b03d",
+    "preparation_sha256": "14a1270621f7eb3911abfbc4e6fb3b97d11513048bbb63cf0ae72dd1e4fbe996",
+    "ready_sha256": "08400c0fcee4ea80a621f4d9d2274cad1987ebc03c773ab1268cc019e24d18ee",
+    "source_files_checked": 38,
+    "source_hash_mismatches": 0,
+    "ready_binding_valid": true,
+    "input_count": 389,
+    "input_split": {
+      "train": 329,
+      "validation": 60
+    },
+    "mapping_rows_independently_compared_to_source_cohorts": 389,
+    "first_25_splits": "TTTTVTTTTVTTTTVTTTTVTTTTV",
+    "targets": {
+      "train": 32,
+      "validation": 8
+    },
+    "limits": {
+      "maxNodes": 1000000,
+      "timeMs": 30000,
+      "maxVerificationNodes": 1000000,
+      "verificationTimeMs": 45000
+    },
+    "start_epoch_ms": 1794952388343,
+    "data_deadline_epoch_ms": 1794966788343,
+    "fit_target_deadline_epoch_ms": 1794973988343,
+    "total_deadline_epoch_ms": 1794981188343,
+    "worker_launch": {
+      "attempt": 1,
+      "host_pid": 48028,
+      "guardian_pid": 33872,
+      "worker_pid": 54428,
+      "started_epoch_ms": 1794952554772,
+      "identity": "6586712134c952a856d5e1cfad6eb41e44fbf10873e46448676f993ea963b7a1"
+    },
+    "markers_present": []
+  }
+}
