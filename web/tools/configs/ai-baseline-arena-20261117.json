@@ -1,0 +1,25 @@
+{
+  "schema": "lifeline-baseline-arena-v1",
+  "description": "Two-game screening only, seat swapped; no strength claim",
+  "profiles": [
+    {
+      "strategy": "minimax",
+      "depth": 2,
+      "timeLimitMs": 5000
+    },
+    {
+      "strategy": "greedy",
+      "timeLimitMs": 5000
+    }
+  ],
+  "timeoutMs": 10000,
+  "maxPlies": 200,
+  "settings": {
+    "gridSize": 11,
+    "playerCount": 2,
+    "boardShape": "triangle",
+    "rulesVersion": "territory-v3",
+    "rootMode": "classic",
+    "deferTerritoryUpdates": true
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "lifeline-arena-baselines-verification-v1",
+  "status": "fixture-and-supervised-recovery-passed-no-real-games",
+  "settings": {
+    "size": 11,
+    "board": "triangle",
+    "points": 66,
+    "players": 2,
+    "rules": "territory-v3",
+    "root": "classic"
+  },
+  "limitations": [
+    "deterministic PASS fixture; no real Worker strategy game executed",
+    "two-game pilot is not strength evidence",
+    "source closure excludes unreachable dynamic model, topology and <=55 point endgame routes",
+    "no browser or device latency measurement"
+  ],
+  "prior_revision": {
+    "checks": [
+      {
+        "command": "node web/tools/verify-ai-baseline-arena-20261117.mjs",
+        "exit": 0,
+        "elapsed_ms": 6807,
+        "external_timeout_seconds": 30
+      },
+      {
+        "command": "node web/tools/verify-ai-baseline-supervisor-20261117.mjs",
+        "exit": 0,
+        "elapsed_ms": 8428,
+        "external_timeout_seconds": 30,
+        "attempts": 2,
+        "abnormal_exits": 1,
+        "progress_units": 6
+      }
+    ],
+    "source_sha256": {
+      "web/tools/run-ai-baseline-arena-20261117.mjs": "365067f13e39048703b333f0ede24bf3a235c841ec112ca9f8012a089a7f3081",
+      "web/tools/configs/ai-baseline-arena-20261117.json": "c2eb0626a8a14eefd1cfff6918ee6ba494f4ff9075caf548704520839498e5a2",
+      "web/tools/verify-ai-baseline-arena-20261117.mjs": "d1da3bebc69af5b92ec1c24ee56dfb317b887548a4951db7f2adcb34be8fac16",
+      "web/tools/verify-ai-baseline-supervisor-20261117.mjs": "60d9a23953192ea783ead6352af1d80391c1644df73497f6485e041db750f349",
+      "web/tools/supervise-ai-experiment-20261117.mjs": "c9aa523fdd126331060015470b327d59543f0ee38d5473c5712e5cb0d64cba2e",
+      "web/tools/supervise-three-player-job.mjs": "5a8aa705163a291dd4e7f083b21bdf95559ed83d4c215f685d750e199487266e",
+      "web/tools/windows-job-guardian-20261117.ps1": "b5ceb0a8d6acc7d631012e9f93f8b4e8a2e2d092c4b887537496aa4b04b16a48"
+    },
+    "fixture_receipts": [
+      "lifeline-arena-fixture-ss98ED",
+      "arena-kill-wry4Le"
+    ],
+    "raw_receipts": "working/tmp/high-level-ai-20261117/arena/final-integration-20261117/",
+    "checks_revision": "prior source_sha256; subsequent timeout semantics and Windows supervisor changes require retest"
+  },
+  "checks": [
+    {
+      "command": "node web/tools/verify-ai-baseline-arena-20261117.mjs",
+      "exit": 0,
+      "elapsed_ms": 8040,
+      "external_timeout_seconds": 30
+    },
+    {
+      "command": "node web/tools/verify-ai-baseline-supervisor-20261117.mjs",
+      "exit": 0,
+      "elapsed_ms": 9212,
+      "external_timeout_seconds": 30,
+      "attempts": 2,
+      "abnormal_exits": 1,
+      "progress_units": 6
+    }
+  ],
+  "source_sha256": {
+    "web/tools/run-ai-baseline-arena-20261117.mjs": "6f3b3f3b80630658302ded5c0813782d0c7694a2ac88390cd456e95ece9fda3b",
+    "web/tools/configs/ai-baseline-arena-20261117.json": "c2eb0626a8a14eefd1cfff6918ee6ba494f4ff9075caf548704520839498e5a2",
+    "web/tools/verify-ai-baseline-arena-20261117.mjs": "4ab8d8f891fce7e0425fbc4c60badaf651b882f5bd5cf9bc0d7c5ef940e73fc9",
+    "web/tools/verify-ai-baseline-supervisor-20261117.mjs": "60d9a23953192ea783ead6352af1d80391c1644df73497f6485e041db750f349",
+    "web/tools/supervise-ai-experiment-20261117.mjs": "c9aa523fdd126331060015470b327d59543f0ee38d5473c5712e5cb0d64cba2e",
+    "web/tools/supervise-three-player-job.mjs": "177db73fdb778f2e25589a0f98d6e70b6b7bee7b4a070451518306b039f1d325",
+    "web/tools/windows-job-guardian-20261117.ps1": "22d5070a7a106772768a5ea8ee231563f7b1d8b5206094d1d3ef93e9d3a3dd82"
+  },
+  "fixture_receipts": [
+    "lifeline-arena-fixture-RFutC2",
+    "arena-kill-8ojNVn"
+  ],
+  "raw_receipts": "working/tmp/high-level-ai-20261117/arena/final-integration-v2-20261117/"
+}
