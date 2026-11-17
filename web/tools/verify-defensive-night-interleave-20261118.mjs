@@ -1,7 +1,8 @@
 // Synthetic ordering/deduplication only; no native replay, teacher or training.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { interleave } from './prepare-defensive-night-campaign-20261118.mjs';
+import { resolve } from 'node:path';
+import { interleave, supervisorIdentityPaths } from './prepare-defensive-night-campaign-20261118.mjs';
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const sorted = v => Array.isArray(v) ? v.map(sorted) : v && typeof v === 'object'
   ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sorted(v[k])])) : v;
@@ -32,5 +33,16 @@ altered[3][0].canonical_state_sha256 = hash(sorted(duplicated[3][0].state));
 assert.throws(() => interleave(duplicated, altered), /Duplicate state/);
 const invalid = structuredClone(metadata); invalid[0][0].state_sha256 = '0'.repeat(64);
 assert.throws(() => interleave(cohorts, invalid), /metadata mismatch/);
+// Supervisor normalizes every configured path using job.cwd before inserting
+// object keys; an absolute forward-slash path must not retain its raw spelling.
+const fixtureCwd = resolve('.'), configPath = resolve(fixtureCwd, 'config.json').replaceAll('\\', '/');
+const fixtureJob = { cwd: fixtureCwd, identity_files: [configPath, resolve(fixtureCwd, 'ready.json'), configPath] };
+const implicit = [resolve(fixtureCwd, 'supervisor.mjs')];
+const paths = supervisorIdentityPaths(fixtureJob, implicit);
+const expectedPaths = [...implicit, ...fixtureJob.identity_files.map(p => resolve(fixtureJob.cwd, p))];
+assert.deepEqual(paths, expectedPaths);
+const entries = list => { const out = {}; for (const path of list) out[path] = `hash:${resolve(path)}`; return out; };
+assert.equal(JSON.stringify(entries(paths)), JSON.stringify(entries(expectedPaths)));
+if (process.platform === 'win32') assert.notEqual(configPath, paths[1]);
 console.log(JSON.stringify({ status: 'PASS_SYNTHETIC_INTERLEAVE_ONLY', counts: result.counts,
   teacher_calls: 0, native_replay: false, training: false }));

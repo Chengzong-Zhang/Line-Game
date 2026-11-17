@@ -1,0 +1,9 @@
+# Night campaign supervisor identity path mismatch
+
+The first frozen run `working/tmp/high-level-ai-20261117/night-standard-g11-20261118-v1` was stopped after the expected identity `65ff1f897e61e2d6d0a3fe7c5953939123f73830dc51cc0e7cdb6918e1015ff8` differed from supervisor identity `b64694cd7c06c6c4f9da5203ced04b9584b063755d5a1ae0dfc12c415d504508`. The owner reported the worker had reached RUNNING but had committed zero units. Preserve that run and its original evidence.
+
+A read-only Node diagnostic reconstructed `loadJob`'s ordered identity dictionary and reproduced the actual identity. The sole key difference was the config path: the preparer used its original `C:/...` spelling, whereas the supervisor applies `resolve(job.cwd, path)` and uses `C:\...`. Common-key file hashes agreed. The independently read frozen-ready hash agreed in both dictionaries: `6e82617964b8f673ff5354928c0bb139025a208ff731b6351d1cd333f9efe78c`. This was a JSON object-key spelling mismatch, not a ready-file hash mismatch.
+
+The preparer now resolves each configured identity path in the same order and with the same rule as `loadJob` before inserting keys; repeated resolved keys retain normal JavaScript object overwrite semantics. `node web/tools/verify-defensive-night-interleave-20261118.mjs` exited 0 and covers the Windows separator and duplicate-key case as well as synthetic input ordering; it does not call the teacher or fit a model. The fixed preparer hash observed after the change was `40110f4107830dc9e1e71ba0de5a3dc11d9b6558596ff321bbe98a53dd4ec4dc`; the regression hash was `635cc32a7658104bb871cf57c0b910840ba6e7dd522fcf1a322d572e391a5170`.
+
+Any subsequent freeze must use a new run directory, the original configuration and start time, the unchanged common absolute deadline, and an independent comparison against the supervisor's actual identity. The previous run is not a successful data collection or fit.

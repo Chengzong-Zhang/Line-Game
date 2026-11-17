@@ -24,6 +24,8 @@ const ordered = v => Array.isArray(v) ? v.map(ordered) : v && typeof v === 'obje
 const norm = p => process.platform === 'win32' ? resolve(p).toLowerCase() : resolve(p);
 const within = (p, parent) => norm(p).startsWith(`${norm(parent)}${sep}`);
 const unseal = value => { const { integrity, ...body } = value ?? {}; check(integrity === digest(body), 'Invalid preparation seal'); return body; };
+// Match loadJob's ordered key construction, including repeated normalized keys.
+export const supervisorIdentityPaths = (job, implicit) => [...implicit, ...job.identity_files.map(p => resolve(job.cwd, p))];
 async function hashes(paths) {
   const out = {};
   for (const path of [...new Set(paths)].sort()) out[path] = sha(await readFile(path));
@@ -139,7 +141,7 @@ async function prepare(corpusDir, outputDir, configPath) {
     plan_sha256: sha(planBytes), job_sha256: sha(jobBytes), preparation_sha256: sha(preparationBytes) });
   const powershell = resolve(process.env.SystemRoot, 'System32/WindowsPowerShell/v1.0/powershell.exe');
   const supervisorFiles = {};
-  for (const p of [supervisor, guardian, powershell, process.execPath, ...identityFiles])
+  for (const p of supervisorIdentityPaths(job, [supervisor, guardian, powershell, process.execPath]))
     supervisorFiles[p] = norm(p) === norm(readyPath) ? sha(readyBytes) : sha(await readFile(p));
   const expectedIdentity = digest({ raw_job_sha256: sha(jobBytes), identity_files: supervisorFiles });
   const launch = { schema: 'lifeline-night-campaign-launch-identity-v1', expected_supervisor_identity: expectedIdentity,
