@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-17T17:06:54.185Z",
+  "source_sha256": {
+    "web/web前端/OnlineApp.js": "47fe747739a72f5bffcbd018e88ad20898d59d1ae3ef80b18690ff206f63e506",
+    "web/web前端/LocalAITiming.js": "6107a242381caf97d6a9b73de8a5c0098d6ac1e6b172243e121ff69b2fa6e3d5",
+    "web/tools/build-ai-offline-preview-20261118.mjs": "45188e4e48586dfdc77d2cb88a602e3dc7a2799403f4967629a9f98fbe998d31",
+    "web/tools/offline-preview-20261118/worker.js.txt": "d5fd633faa9a698c55696f70c3417abf87e66fb5f5e5808dc74dede4fad6ab17",
+    "web/tools/offline-preview-20261118/status.js.txt": "859255a0fb412306f53a9329d0a2d91143bccbb3347da49773477a482948385e"
+  },
+  "rows": [
+    {
+      "path": "web/web前端/tests/verify-local-ai-session.mjs",
+      "sha256": "81763daf957e0286f883c8590fbecdcf78317364c3945d161565c4669be0aa32",
+      "exit_code": 0,
+      "wall_ms": 704.8565,
+      "error": null
+    },
+    {
+      "path": "web/web前端/tests/verify-ai-result-compatibility-20261117.mjs",
+      "sha256": "015f7896dd838715391bd21dff01662dd64a654485202f115a4c1144972e5ce9",
+      "exit_code": 0,
+      "wall_ms": 1006.836,
+      "error": null
+    },
+    {
+      "path": "web/web前端/tests/verify-worker-session-recovery-20261112.mjs",
+      "sha256": "b3f9d468e8e12087420cdb0f5672f8eedd8de0136565b3f79f8984bfd9b36ce0",
+      "exit_code": 0,
+      "wall_ms": 133.50220000000013,
+      "error": null
+    },
+    {
+      "path": "web/web前端/tests/verify-offline-preview-20261118.mjs",
+      "sha256": "2758e8727567a0123be7f9e66ae073c8730813fe3f92cf2cf63ba70635ada363",
+      "exit_code": 0,
+      "wall_ms": 161.60339999999997,
+      "error": null
+    }
+  ]
+}

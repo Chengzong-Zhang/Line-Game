@@ -1,5 +1,6 @@
 import { PLAYER_PALETTE } from "./PlayerPalette.js?v=20261114-geometric-space-r1";
 import { applyPresentationTokens, drawBrandShell, loadPresentationPreferences, resolvePresentation, savePresentationPreferences } from "./WebPresentation.js?v=20261114-geometric-space-r1";
+import { createLocalAiBudget, localAiExpired, localAiNow, localAiWatchdogDelay } from "./LocalAITiming.js?v=20261118-total-deadline-r1";
 import { MultiplayerWarmupSession } from "./MultiplayerAIWarmup.js?v=20261029-unified-r1";
 import { topologyTerritoryExplanation } from "./TopologyTerritoryExplanation.js?v=20261112-player-feedback-r1";
 import { createLocalAIWorker } from "./LocalAIWorkerFactory.js?v=20261029-unified-r1";
@@ -3997,6 +3998,7 @@ const App = {
     let aiRequestSequence = 0;
     let activeAiRequestId = null;
     let activeAiRequest = null;
+    let aiTurnBudget = null;
     const hintWorkerSession = new OneShotHintWorker(
       () => new Worker(new URL("./AIWorker.js?v=20261029-unified-r1", import.meta.url), { type: "module" }),
     );
@@ -4046,12 +4048,39 @@ const App = {
       && !controller.value?.multiplayerEnabled
     );
 
-    const armAiTimeout = (requestId, loading, delay) => {
+    const getAiTurnBudget = (state) => {
+      const engine = controller.value?.engine;
+      if (!engine || !canRunLocalAI(state) || getAiPlayer(state) !== state?.currentPlayer
+          || engine.currentPlayer !== state.currentPlayer || engine.positionRevision !== state.positionRevision) return null;
+      if (!aiTurnBudget || aiTurnBudget.engine !== engine || aiTurnBudget.revision !== engine.positionRevision
+          || aiTurnBudget.player !== engine.currentPlayer) {
+        aiTurnBudget = { ...createLocalAiBudget(), engine, revision: engine.positionRevision, player: engine.currentPlayer };
+      }
+      return aiTurnBudget;
+    };
+
+    // Opt in with ?aiTiming=1. Timings contain no position, moves or player data.
+    const aiTimingEnabled = new URLSearchParams(globalThis.location?.search ?? "").get("aiTiming") === "1";
+    const logAiTiming = (stage, budget, extra = {}) => {
+      if (aiTimingEnabled && budget) console.info("[local-ai-timing]", { stage, elapsedMs: Math.round(localAiNow() - budget.startedAt), ...extra });
+    };
+    const pauseExpiredAi = (budget) => {
+      logAiTiming("deadline-paused", budget);
+      terminateAiWorker();
+      aiDuelPaused.value = true;
+      saveLocalMatch();
+      showLocalGameNotice(getAppTexts(language.value, uiStyle.value).localAiThinkingTimeout);
+    };
+    const armAiTimeout = (requestId, loading, decision = false) => {
       if (aiTimeoutId !== null) globalThis.clearTimeout(aiTimeoutId);
       aiTimeoutId = globalThis.setTimeout(() => {
         if (activeAiRequestId !== requestId) return;
         const request = activeAiRequest, progress = request?.progress, worker = aiWorker;
         const engine = controller.value?.engine;
+        if (request && localAiExpired(request.budget)) {
+          pauseExpiredAi(request.budget);
+          return;
+        }
         if (!loading && worker && request?.ready && progress
             && isWorkerResultForRequest(engine, request, progress)
             && request.profileSignature === JSON.stringify(selectedAiProfile())
@@ -4059,6 +4088,7 @@ const App = {
           const previousRevision = engine.positionRevision;
           // Reuse the ordinary RESULT path, including the final legality and
           // identity checks. Terminate the still-computing Worker afterwards.
+          logAiTiming("decision-fallback", request.budget);
           worker.onmessage({ data: { ...progress, type: "RESULT" } });
           if (aiWorker === worker) { worker.terminate(); aiWorker = null; }
           if (engine.positionRevision !== previousRevision) {
@@ -4068,12 +4098,13 @@ const App = {
           }
           return;
         }
+        logAiTiming("watchdog-paused", request?.budget);
         terminateAiWorker();
         aiDuelPaused.value = true;
         saveLocalMatch();
         const texts = getAppTexts(language.value, uiStyle.value);
         showLocalGameNotice(loading ? texts.localAiLoadingTimeout : texts.localAiThinkingTimeout);
-      }, delay);
+      }, localAiWatchdogDelay(activeAiRequest.budget, decision));
     };
 
     const ensureAiWorker = () => {
@@ -4098,9 +4129,11 @@ const App = {
                 || !isWorkerResultForRequest(controller.value?.engine, request, event.data)
                 || request.profileSignature !== JSON.stringify(selectedAiProfile())
                 || !canRunLocalAI() || getAiPlayer() !== event.data.currentPlayer) return;
+            if (localAiExpired(request.budget)) { pauseExpiredAi(request.budget); return; }
             request.ready = true;
+            logAiTiming("ready", request.budget);
             aiLoading.value = false;
-            armAiTimeout(request.requestId, false, 3300);
+            armAiTimeout(request.requestId, false, true);
             return;
           }
           if (event.data?.type === "PROGRESS") {
@@ -4122,11 +4155,12 @@ const App = {
           }
           // A result cannot bypass this request's loading/identity handshake.
           if (event.data.type === "RESULT" && activeAiRequest?.strategy === "multiplayer" && !activeAiRequest.ready) return;
+          const request = activeAiRequest;
+          if (request && localAiExpired(request.budget)) { pauseExpiredAi(request.budget); return; }
           if (aiTimeoutId !== null) {
             globalThis.clearTimeout(aiTimeoutId);
             aiTimeoutId = null;
           }
-          const request = activeAiRequest;
           activeAiRequestId = null;
           activeAiRequest = null;
 
@@ -4140,6 +4174,7 @@ const App = {
               && sourceStillCurrent && profileStillCurrent;
             if (!mayApplyResult) {
               if (event.data.type === "ERROR" && sourceStillCurrent && profileStillCurrent && canRunLocalAI()) {
+                logAiTiming("worker-error", request?.budget);
                 console.error(`AI worker failed: ${event.data.message}`);
                 const side = gameState.value.currentPlayer;
                 const fallback = activeLocalSettings.value.playerCount === 2 && activeLocalSettings.value.boardShape === "triangle" && activeLocalPlayers.value[side].choice !== "minimax";
@@ -4154,6 +4189,8 @@ const App = {
                 showLocalGameNotice(event.data.code?.startsWith("ULTIMATE_") ? texts.localUltimateUnavailable
                   : texts.localAiFailure(formatAppPlayerName(side, language.value, uiStyle.value), fallback));
                 saveLocalMatch();
+                // getAiTurnBudget reuses the same engine/revision/actor deadline,
+                // including if a settings watcher restarts this scheduled retry.
                 if (fallback) scheduleAiMove(gameState.value);
               }
               return;
@@ -4170,7 +4207,11 @@ const App = {
                   || event.data.boardHash !== controller.value.engine.boardHash)) {
               throw new Error("拓扑 AI 返回的棋盘身份或路由不一致。");
             }
+            const requireAiTime = () => {
+              if (localAiExpired(request.budget)) throw new Error("AI_TOTAL_DEADLINE_EXPIRED");
+            };
             const applyAiPass = () => {
+              requireAiTime();
               const passResult = controller.value.skipTurn();
               if (!passResult?.success) {
                 throw new Error(`AI PASS 未能应用：${passResult?.reason ?? "UNKNOWN"}`);
@@ -4189,17 +4230,20 @@ const App = {
                   || !controller.value.engine._evaluateMove(vertexId, aiPlayer).legal) {
                   throw new Error("AI 返回非法拓扑动作。");
                 }
+                requireAiTime();
                 const moveResult = controller.value._applyMove(vertexId);
                 if (!moveResult?.success) throw new Error(`拓扑 AI 落子未能应用：${moveResult?.reason ?? "UNKNOWN"}`);
               }
               else if (["root_relocate", "root_add"].includes(move.type)
                 && Array.isArray(move.point) && move.point.length === 2 && move.point.every(Number.isInteger)
                 && controller.value.engine._validateRootAction(move.type.replace(/^root_/, ""), move.point, aiPlayer) == null) {
+                requireAiTime();
                 const result = controller.value._applyRootAction(move.type.replace(/^root_/, ""), move.point, aiPlayer);
                 if (!result.success) throw new Error(`AI 起点操作未能应用：${result.reason ?? "UNKNOWN"}`);
               }
               else if (Array.isArray(move.point) && move.point.length === 2 && move.point.every(Number.isInteger)
                 && controller.value.engine._evaluateMove(move.point, aiPlayer).legal) {
+                requireAiTime();
                 const moveResult = controller.value._applyMove(move.point);
                 if (!moveResult?.success) throw new Error(`AI 落子未能应用：${moveResult?.reason ?? "UNKNOWN"}`);
               }
@@ -4214,6 +4258,12 @@ const App = {
               // preserving that forced-PASS interface.
               applyAiPass();
             }
+            logAiTiming("result-applied", request.budget, { fallback: Boolean(event.data.searchInfo?.fallback || event.data.searchInfo?.fallbackReason || event.data.searchStats?.partial) });
+            // Two animation callbacks mark a subsequent paint opportunity, not a
+            // guarantee that deferred territory rendering has fully completed.
+            if (aiTimingEnabled && typeof globalThis.requestAnimationFrame === "function") {
+              globalThis.requestAnimationFrame(() => globalThis.requestAnimationFrame(() => logAiTiming("two-animation-frames", request.budget)));
+            }
             if (event.data.searchStats?.partial || event.data.searchInfo?.fallbackReason === "partial-policy-candidate"
                 || event.data.searchInfo?.fallbackReason === "first-legal-action-not-policy") {
               showLocalGameNotice(language.value === "zh"
@@ -4221,6 +4271,7 @@ const App = {
                 : "AI time budget reached; this move came from an incomplete search.");
             }
           } catch (error) {
+            logAiTiming(error?.message === "AI_TOTAL_DEADLINE_EXPIRED" ? "deadline-paused" : "result-failed", request?.budget);
             console.error("AI result could not be applied.", error);
             terminateAiWorker();
             aiDuelPaused.value = true;
@@ -4242,6 +4293,7 @@ const App = {
             aiWorker = null;
             return;
           }
+          logAiTiming("worker-failed", activeAiRequest?.budget);
           console.error("AI worker failed.", event);
           terminateAiWorker();
           aiDuelPaused.value = true;
@@ -4276,6 +4328,9 @@ const App = {
       }
 
       aiThinking.value = true;
+      const budget = getAiTurnBudget(state);
+      if (!budget) { aiThinking.value = false; return; }
+      logAiTiming("scheduled", budget);
       aiScheduleId = globalThis.setTimeout(() => {
         aiScheduleId = null;
         const nextAiPlayer = getAiPlayer();
@@ -4288,6 +4343,7 @@ const App = {
           return;
         }
 
+        if (localAiExpired(budget)) { pauseExpiredAi(budget); return; }
         try {
           const worker = ensureAiWorker();
           if (!worker) {
@@ -4298,17 +4354,18 @@ const App = {
           activeAiRequestId = requestId;
           const profile = selectedAiProfile(nextAiPlayer);
           activeAiRequest = { ...captureWorkerRequest(controller.value.engine, requestId), profileSignature: JSON.stringify(profile),
-            strategy: profile.strategy, modelId: profile.modelId, ready: false };
+            strategy: profile.strategy, modelId: profile.modelId, ready: false, budget };
           aiLoading.value = profile.strategy === "multiplayer";
-          // Every Worker request must have a total bound. Multiplayer replaces
-          // this loading bound with its shorter decision bound after READY;
-          // two-player and legacy workers have no READY handshake, so this is
-          // also their protection against an endless "thinking" state.
-          armAiTimeout(requestId, profile.strategy === "multiplayer", 15000);
+          // The total deadline starts before scheduling; READY may shorten it
+          // but cannot extend it. This does not bound synchronous rendering.
+          armAiTimeout(requestId, profile.strategy === "multiplayer");
+          const serializedState = serializeEngineState(controller.value.engine);
+          if (localAiExpired(budget)) { pauseExpiredAi(budget); return; }
+          logAiTiming("request-sent", budget);
           worker.postMessage({
             type: "COMPUTE",
             requestId,
-            serializedState: serializeEngineState(controller.value.engine),
+            serializedState,
             aiPlayer: nextAiPlayer,
             ...profile,
             enableProgress: profile.strategy !== "topology-generic",
@@ -4581,6 +4638,7 @@ const App = {
     const toggleAiDuel = () => {
       if (selectedAiMode.value === "none" || localSetupPending.value || roomStatus.value !== "solo" || tutorialActive.value || replayMode.value || gameState.value.gameOver) return;
       aiDuelPaused.value = !aiDuelPaused.value;
+      if (!aiDuelPaused.value) aiTurnBudget = null; // explicit user retry
       terminateAiWorker();
       saveLocalMatch();
       if (!aiDuelPaused.value) scheduleAiMove(gameState.value);
@@ -5199,6 +5257,7 @@ const App = {
         terminateAiWorker();
         cancelHintRequest();
         stoppedSearch = true;
+        aiTurnBudget = null; // a new match gets a new turn budget
         // Construct the candidate first. A rejected configuration must not
         // erase the saved match or replace its active player/settings metadata.
         const nextState = controller.value.setGameConfig(nextSettings, true);
@@ -6353,6 +6412,7 @@ const App = {
         return networkManager.sendUndo(true).then(() => true).catch((error) => { handleNetworkError(error); return false; });
       }
       const plan = undoPlan.value;
+      aiTurnBudget = null; // undo changes the position and starts a new attempt
       const actions = localGameActions.value.slice(0, plan.actionIndex);
       terminateAiWorker();
       cancelHintRequest();
@@ -7286,6 +7346,8 @@ const App = {
     };
 
     const handleStateChange = (nextState) => {
+      // Capture the AI turn before persistence and other synchronous work.
+      getAiTurnBudget(nextState);
       cancelHintRequest();
       clearActiveHint();
       gameState.value = nextState;

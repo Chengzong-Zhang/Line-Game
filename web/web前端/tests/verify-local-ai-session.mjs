@@ -125,7 +125,7 @@ try {
   const minimaxPass = nextRequest();
   assert.equal(minimaxPass.message.aiPlayer, "BLACK");
   assert.equal(minimaxPass.message.strategy, "minimax");
-  assert.ok([...timers.values()].some((timer) => timer.delay === 15000),
+  assert.ok([...timers.values()].some((timer) => timer.delay <= 10000 && timer.delay > 9000),
     "two-player Worker requests must have a total timeout");
   assert.ok(controller.engine.getLegalMoves("BLACK").length > 0,
     "the local-session PASS witness must retain legal placements");
@@ -316,7 +316,7 @@ try {
   assert.equal(app.activeLocalPlayers.value.WHITE.choice, "ai-medium", "identity failure preserves the selected strategy");
   app.toggleAiDuel();
   const timedOut = nextRequest();
-  const deadline = [...timers].find(([, timer]) => timer.delay === 15000);
+  const deadline = [...timers].find(([, timer]) => timer.delay <= 10000 && timer.delay > 9000);
   assert.ok(deadline, "three-player inference must have a bounded timeout");
   timers.delete(deadline[0]); deadline[1].callback();
   const beforeTimeoutReply = ruleState();
@@ -436,6 +436,55 @@ try {
   assert.equal(app.aiDuelPaused.value, false, "a verified root-v2 fallback keeps the match playable");
   assert.equal(budgetRequest.worker.terminated, true);
   app.selectedStartingPoints.value = {};
+  // Fake monotonic time exercises deadline decisions even if timer callbacks are delayed.
+  const realPerformance = globalThis.performance;
+  let fakeNow = 1000;
+  Object.defineProperty(globalThis, "performance", { configurable: true, value: { now: () => fakeNow } });
+  try {
+    await configure({ choice: "minimax", depth: 2 }, { choice: "human" });
+    const queued = [...timers].find(([, timer]) => timer.delay <= 400);
+    assert.ok(queued);
+    const queueRevision = controller.engine.positionRevision;
+    fakeNow += 10000;
+    timers.delete(queued[0]); queued[1].callback();
+    assert.equal(controller.engine.positionRevision, queueRevision, "expired queue cannot execute an action");
+    assert.equal(app.aiDuelPaused.value, true);
+    app.toggleAiDuel();
+    const capped = nextRequest();
+    fakeNow += 9900;
+    capped.worker.onmessage({ data: progressMessage(capped, "READY") });
+    const point = controller.engine.getLegalMoves(capped.message.aiPlayer)[0].point;
+    capped.worker.onmessage({ data: progressMessage(capped, "PROGRESS", point) });
+    const totalTimer = [...timers].find(([, timer]) => timer.delay === 100);
+    assert.ok(totalTimer, "late READY cannot extend the absolute deadline");
+    const beforeCapped = controller.engine.positionRevision;
+    fakeNow += 100;
+    timers.delete(totalTimer[0]); totalTimer[1].callback();
+    assert.equal(controller.engine.positionRevision, beforeCapped, "expired progress is not played");
+    assert.equal(app.aiDuelPaused.value, true);
+    app.toggleAiDuel();
+    const late = nextRequest();
+    const beforeLate = controller.engine.positionRevision;
+    fakeNow += 10000;
+    reply(late);
+    assert.equal(controller.engine.positionRevision, beforeLate, "a result delivered after deadline is rejected even before its timer runs");
+    assert.equal(app.aiDuelPaused.value, true);
+    await configure({ choice: "gail" }, { choice: "human" });
+    const failedLate = nextRequest();
+    fakeNow += 9000;
+    console.error = () => {};
+    try {
+      failedLate.worker.onmessage({ data: { ...progressMessage(failedLate, "ERROR"), message: "synthetic load failure" } });
+    } finally { console.error = originalConsoleError; }
+    const fallback = nextRequest();
+    assert.equal(fallback.message.strategy, "minimax");
+    assert.ok([...timers.values()].some((timer) => timer.delay === 1000), "automatic model fallback retains the original turn deadline");
+    const beforeFallback = controller.engine.positionRevision;
+    fakeNow += 1000;
+    reply(fallback);
+    assert.equal(controller.engine.positionRevision, beforeFallback, "automatic fallback cannot apply after the original deadline");
+    assert.equal(app.aiDuelPaused.value, true);
+  } finally { Object.defineProperty(globalThis, "performance", { configurable: true, value: realPerformance }); }
   console.log("PASS live AI budget fallback, history mismatch, reset, undo, replay, room transition and late result");
   console.log("verify-local-ai-session: PASS (explicit start, AI PASS application, red first, independent models/depths/seeds, saved roles/pause, swap cancellation, replay restoration, reset, new-rule contribution exclusion)");
 } finally {
