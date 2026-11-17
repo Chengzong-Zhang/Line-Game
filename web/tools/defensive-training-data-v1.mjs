@@ -97,19 +97,15 @@ export function assertSourceBoundDefensiveSample(value, { maxVerificationNodes =
   "Defensive label actor/rules/seats disagree with its source state");
   const legal = [...engine.getLegalMoves().map(move => key(move.point)), "PASS"].sort();
   check(JSON.stringify([...value.label.legalActionKeys].sort()) === JSON.stringify(legal), "Defensive label actions disagree with canonical legality");
-  const claimed = value.label.search.coverage;
+  const claimed = value.label.search;
   check(Number.isInteger(maxVerificationNodes) && maxVerificationNodes >= 0
     && Number.isFinite(verificationTimeMs) && verificationTimeMs >= 0
-    && claimed.nodes <= maxVerificationNodes, "Reply coverage verification budget insufficient");
-  const replay = defensiveTrainingLabel(engine, { depth: claimed.depth,
-    maxNodes: maxVerificationNodes, pruning: value.label.search.pruning,
+    && claimed.nodes <= maxVerificationNodes, "Reply search verification budget insufficient");
+  const replay = defensiveTrainingLabel(engine, { depth: claimed.requestedDepth, maxPly: claimed.maxPly,
+    maxNodes: maxVerificationNodes, pruning: claimed.pruning,
     timeMs: Math.max(0, verificationTimeMs - (performance.now() - started)) });
   check(replay.status === "COMPLETE_LABEL", "Defensive label verification budget insufficient or unknown");
-  const verified = replay.search.coverage;
-  const stable = ({ elapsedMs, ...coverage }) => coverage;
-  check(JSON.stringify(stable(verified)) === JSON.stringify(stable(claimed)),
-    "Defensive label reply coverage disagrees with native source replay");
-  const stableSearch = ({ elapsedMs, coverage, ...search }) => search;
+  const stableSearch = ({ elapsedMs, ...search }) => search;
   check(JSON.stringify(stableSearch(replay.search)) === JSON.stringify(stableSearch(value.label.search)),
     "Defensive label search receipt disagrees with native source replay");
   const values = label => label.moves.map(({ point, value, target }) => ({ point, value, target }));

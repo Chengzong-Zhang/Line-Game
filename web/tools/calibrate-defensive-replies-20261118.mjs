@@ -61,6 +61,14 @@ for (const id of selected) {
     maxReachedPly: result.search.maxReachedPly,
     nodes: result.search.nodes,
     completedRoots: result.search.rootActionsCompleted,
+    incompleteReason: result.search.incompleteReason ?? null,
+    evidenceScope: result.search.visited?.scope ?? 'full-tree-coverage',
+    cutoffs: result.search.cutoffs,
+    visitedNonterminalLeaves: result.search.visited?.nonterminalLeaves ?? null,
+    visitedTerminalLeaves: result.search.visited?.terminalLeaves ?? null,
+    visitedNonterminalMinActions: result.search.visited?.nonterminalMinActions ?? null,
+    visitedTerminalMinActions: result.search.visited?.terminalMinActions ?? null,
+    twoRoundWitnessLength: result.search.visited?.twoRoundWitness?.actions.length ?? null,
     coverageStatus: result.search.coverage?.status ?? null,
     coverageNodes: result.search.coverage?.nodes ?? 0,
     coverageMaxPly: result.search.coverage?.observed.maxReachedPly ?? null,
@@ -75,7 +83,7 @@ for (const [name, digest] of Object.entries(sourceHashes)) {
   assert.equal(sha(await readFile(resolve(root, name))), digest, 'Calibration source drift');
 }
 const report = {
-  schema: 'lifeline-defensive-actual-replies-calibration-v1',
+  schema: 'lifeline-defensive-actual-replies-calibration-v2',
   sourceCommit: execFileSync('git', ['-C', root, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
   sourceHashes,
   selected,

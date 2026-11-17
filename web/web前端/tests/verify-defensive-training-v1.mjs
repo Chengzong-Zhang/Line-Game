@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, relative, resolve } from "node:path";
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { GameEngine } from "../GameEngine.js";
 import { serializeEngineState } from "../AIStateProtocol.js";
 import { saveState } from "../AIEngine.js";
 import { assertCompletedTrainingLabel, compareDefensiveValues, defensiveTrainingLabel,
   requiredTrainingDepth, rootConnectedAttackChain } from "../DefensiveTrainingTeacher.js";
-import { nativeReplySearchEngine } from "../DefensiveReplyCoverage.js";
+import { auditDefensiveReplyCoverage, nativeReplySearchEngine } from "../DefensiveReplyCoverage.js";
 import { fastPolicyCandidates } from "../MultiplayerSearch.js";
 import { assertSourceBoundDefensiveSample, defensiveDataMain, engineFromTrainingState, SOURCES } from "../../tools/defensive-training-data-v1.mjs";
 import { defensiveTrainMain, loadDefensiveDataset } from "../../tools/train-defensive-policy-v1.mjs";
@@ -17,6 +17,13 @@ import { dataMain as retiredDataMain } from "../../tools/neural-posttraining-dat
 import { dataMain as retiredDataMainV2 } from "../../tools/neural-posttraining-data-v2.mjs";
 
 const PREFIX = [[2, 0], [3, 1], [0, 1], [0, 4]];
+// Load the accepted frozen v2 teacher from Git without altering its source or
+// importing its data. Resolve its three relative imports to the same engine.
+let previousSource = execFileSync("git", ["show", "a41f5773673d2290db1cbbab2e282fb83ac1b77a:web/web前端/DefensiveTrainingTeacher.js"],
+  { cwd: root, encoding: "utf8" });
+for (const name of ["GameEngine.js?v=20261029-unified-r1", "AIEngine.js?v=20261029-unified-r1", "DefensiveReplyCoverage.js"])
+  previousSource = previousSource.replace(`"./${name}"`, JSON.stringify(new URL(`../${name}`, import.meta.url).href));
+const previousTeacher = (await import(`data:text/javascript;base64,${Buffer.from(previousSource).toString("base64")}`)).defensiveTrainingLabel;
 // Every current static or literal dynamic relative import must be in the
 // manually maintained dataset source list. Node built-ins are outside it.
 for (const path of SOURCES) {
@@ -62,9 +69,41 @@ const extended = defensiveTrainingLabel(counterexample, { maxNodes: 10000, timeM
 const extendedFull = defensiveTrainingLabel(counterexample, { maxNodes: 10000, timeMs: 5000, pruning: false });
 assert.equal(extended.status, "COMPLETE_LABEL");
 assert.equal(extendedFull.status, "COMPLETE_LABEL");
-assert.ok(extended.search.coverage.observed.maxReachedPly > 4);
-assert.ok(extended.search.coverage.observed.nonterminalMinActions.WHITE >= 2);
+const independent = auditDefensiveReplyCoverage(counterexample, { depth: 4, extendUntilReplies: true,
+  maxNodes: 10000, timeMs: 5000 });
+assert.equal(independent.complete, true);
+assert.ok(independent.observed.maxReachedPly > 4);
+assert.ok(independent.observed.nonterminalMinActions.WHITE >= 2);
+assert.ok(extended.search.cutoffs > 0, "The production search must actually prune a branch");
+assert.ok(extended.search.nodes < independent.nodes - 1, "No unpruned coverage is run before the value search");
+assert.equal(Object.hasOwn(extended.search, "coverage"), false);
+assert.ok(extended.search.visited.firstCutoff.skippedActions > 0);
+assert.ok(compareDefensiveValues(extended.search.visited.firstCutoff.alpha, extended.search.visited.firstCutoff.beta) >= 0);
+const witnessReplay = nativeReplySearchEngine(counterexample), witnessCounts = { BLACK: 0, WHITE: 0 };
+for (const { actor, point } of extended.search.visited.twoRoundWitness.actions) {
+  assert.equal(witnessReplay.currentPlayer, actor);
+  assert.equal((point === null ? witnessReplay.skipTurn() : witnessReplay.playMove(point)).success, true);
+  witnessCounts[actor]++;
+}
+assert.deepEqual(witnessCounts, extended.search.visited.twoRoundWitness.counts);
+assert.equal(witnessReplay.gameOver, extended.search.visited.twoRoundWitness.terminal);
+assert.ok(witnessCounts.WHITE >= 2);
+const previous = previousTeacher(counterexample, { maxNodes: 10000, timeMs: 5000 });
+assert.equal(previous.status, "COMPLETE_LABEL");
+assert.deepEqual(extended.label.moves, previous.label.moves, "The new search preserves the frozen v2 horizon values");
 assert.deepEqual(extended.label.moves, extendedFull.label.moves);
+const exactNodeBudget = defensiveTrainingLabel(counterexample, { maxNodes: extended.search.nodes, timeMs: 5000 });
+assert.equal(exactNodeBudget.status, "COMPLETE_LABEL");
+assert.deepEqual(exactNodeBudget.label.moves, extended.label.moves);
+const oneNodeShort = defensiveTrainingLabel(counterexample, { maxNodes: extended.search.nodes - 1, timeMs: 5000 });
+assert.equal(oneNodeShort.status, "NO_LABEL_INCOMPLETE_SEARCH");
+assert.equal(oneNodeShort.search.incompleteReason, "NODE_BUDGET");
+assert.deepEqual(serializeEngineState(counterexample), counterexampleBefore);
+const cappedSearch = defensiveTrainingLabel(counterexample, { maxNodes: 10000, timeMs: 5000,
+  pruning: false, maxPly: 4 });
+assert.equal(cappedSearch.status, "NO_LABEL_INCOMPLETE_SEARCH");
+assert.equal(cappedSearch.search.incompleteReason, "PLY_LIMIT");
+assert.equal(cappedSearch.label, null);
 assert.deepEqual(serializeEngineState(counterexample), counterexampleBefore);
 // Native complete games ending before the three-action floor cannot receive a label.
 const endgamePath = [[1, 0], [2, 0], [0, 2], [1, 1], [1, 2], [0, 4], [1, 3], [3, 1]];
@@ -77,7 +116,7 @@ for (const length of [7, 8]) {
   assert.equal(terminalResult.status, "NO_LABEL_INSUFFICIENT_ACTUAL_DEPTH");
   assert.equal(terminalResult.label, null);
   assert.equal(terminalResult.search.timedOut, false);
-  assert.equal(terminalResult.search.coverage.observed.maxReachedPly, 9 - length);
+  assert.equal(terminalResult.search.maxReachedPly, 9 - length);
   assert.deepEqual(saveState(endgame), before);
 }
 const passed = position("territory-v3", []);
@@ -93,7 +132,7 @@ const maximum = Math.max(...afterPass.activePlayers.map(player => afterPass.cach
 const expectedOutcome = actorArea < maximum ? -1
   : afterPass.activePlayers.filter(player => afterPass.cachedTerritories[player].area === maximum).length === 1 ? 1 : 0;
 assert.equal(passSearch.label.moves.find(move => move.point === null).value[0], expectedOutcome);
-assert.equal(passSearch.search.coverage.observed.minTerminalPly, 1);
+assert.equal(passSearch.search.visited.minTerminalPly, 1);
 const skipThree = new GameEngine({ gridSize: 5, playerCount: 3, boardShape: "triangle",
   rulesVersion: "territory-v3", deferTerritoryUpdates: true });
 skipThree._isReplayingBatch = true;
@@ -107,7 +146,8 @@ assert.equal(skipBranch.currentPlayer, "WHITE", "Automatic BLACK skip is not an 
 const skipLabel = defensiveTrainingLabel(skipThree, { maxNodes: 10000, timeMs: 5000 });
 const skipFull = defensiveTrainingLabel(skipThree, { maxNodes: 10000, timeMs: 5000, pruning: false });
 assert.equal(skipLabel.status, "COMPLETE_LABEL");
-assert.equal(skipLabel.search.coverage.observed.terminalMinActions.BLACK, 0);
+assert.equal(skipLabel.search.visited.nonterminalLeaves, 0, "This native multiplayer fixture reaches only terminal visited leaves");
+assert.equal(skipLabel.search.visited.terminalMinActions.BLACK, 0);
 assert.deepEqual(skipLabel.label.moves, skipFull.label.moves);
 assert.deepEqual(serializeEngineState(skipThree), skipBefore);
 for (const rulesVersion of ["territory-v2", "territory-v3"]) {
@@ -118,8 +158,9 @@ for (const rulesVersion of ["territory-v2", "territory-v3"]) {
   assert.equal(result.status, "COMPLETE_LABEL");
   assert.equal(result.search.completedDepth, 4);
   assert.ok(result.search.maxReachedPly >= 4);
-  assert.equal(result.search.coverage.complete, true);
-  assert.equal(result.search.coverage.observed.nonterminalInsufficientLeaves, 0);
+  assert.equal(result.search.visited.scope, "visited-leaves-and-pruned-bounds");
+  assert.ok(result.search.visited.twoRoundWitness.counts.WHITE >= 2);
+  if (result.search.visited.nonterminalMinActions) assert.ok(result.search.visited.nonterminalMinActions.WHITE >= 2);
   assert.equal(result.search.rootActionsCompleted, engine.getLegalMoves().length + 1);
   assert.equal(result.search.candidateCap, null);
   assert.deepEqual(result.label.moves[0].point, [2, 1], "The complete teacher must choose the real rooted cut-chain setup");
@@ -128,6 +169,9 @@ for (const rulesVersion of ["territory-v2", "territory-v3"]) {
   assert.deepEqual(saveState(engine), before, "Teacher changed source board, edges, history or cached score");
   const exhaustive = defensiveTrainingLabel(engine, { maxNodes: 10000, timeMs: 5000, pruning: false });
   assert.deepEqual(exhaustive.label.moves, result.label.moves, "Alpha-beta must preserve every exact root action vector");
+  const frozen = previousTeacher(engine, { maxNodes: 10000, timeMs: 5000 });
+  assert.equal(frozen.status, "COMPLETE_LABEL");
+  assert.deepEqual(frozen.label.moves, result.label.moves, "Frozen v2 and v3 must agree on exact root vectors");
   const incomplete = defensiveTrainingLabel(engine, { maxNodes: 4, timeMs: 5000 });
   assert.equal(incomplete.status, "NO_LABEL_INCOMPLETE_SEARCH");
   assert.equal(incomplete.label, null);
@@ -149,21 +193,26 @@ for (const rulesVersion of ["territory-v2", "territory-v3"]) {
     : sourceFeatures.get(move.point.join(","))), Number(move.point === null)]; });
   bound.sourceStateHash = sha(JSON.stringify(bound.sourceState));
   assertSourceBoundDefensiveSample(bound);
+  assertSourceBoundDefensiveSample(bound, { maxVerificationNodes: result.search.nodes, verificationTimeMs: 5000 });
+  assert.throws(() => assertSourceBoundDefensiveSample(bound,
+    { maxVerificationNodes: result.search.nodes - 1, verificationTimeMs: 5000 }), /budget insufficient/);
   const forged = structuredClone(bound);
-  if (forged.label.search.coverage.observed.nonterminalMinActions) {
-    forged.label.search.coverage.observed.nonterminalMinActions.WHITE++;
-    assert.throws(() => assertSourceBoundDefensiveSample(forged), /coverage disagrees/);
+  if (forged.label.search.visited.nonterminalMinActions) {
+    forged.label.search.visited.nonterminalMinActions.WHITE++;
+    assert.throws(() => assertSourceBoundDefensiveSample(forged), /search receipt disagrees/);
   }
   const forgedValues = structuredClone(bound);
   forgedValues.label.moves.forEach(move => { move.value[0]++; });
   assert.throws(() => assertSourceBoundDefensiveSample(forgedValues), /root values disagree/);
   const forgedDepth = structuredClone(bound);
-  forgedDepth.label.search.maxReachedPly = Math.max(forgedDepth.label.search.maxReachedPly,
-    forgedDepth.label.search.coverage.observed.maxReachedPly) + 1;
+  forgedDepth.label.search.maxReachedPly++;
   assert.throws(() => assertSourceBoundDefensiveSample(forgedDepth), /search receipt disagrees/);
   const forgedNodes = structuredClone(bound);
   forgedNodes.label.search.nodes++;
   assert.throws(() => assertSourceBoundDefensiveSample(forgedNodes), /search receipt disagrees/);
+  const forgedWitness = structuredClone(bound);
+  forgedWitness.label.search.visited.twoRoundWitness.actions.at(-1).point = [99, 99];
+  assert.throws(() => assertSourceBoundDefensiveSample(forgedWitness), /search receipt disagrees/);
   const forgedFeatures = structuredClone(bound);
   forgedFeatures.label.moves[0].features[0]++;
   assert.throws(() => assertSourceBoundDefensiveSample(forgedFeatures), /features disagree/);
