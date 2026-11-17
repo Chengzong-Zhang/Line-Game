@@ -1,0 +1,416 @@
+{
+  "schema": "lifeline-consumer-canonical-final-source-validation-v1",
+  "observedUtc": "2026-11-17T20:23:43.697Z",
+  "scope": "Object-key-order split fix plus final-source g5 integration and campaign regressions; no strength claim",
+  "fitterSha256": "b129e86cd01980918c59e2c293acd8de0c2d43f8bbac41960f0955b20f90f78f",
+  "testSha256": "e12bdff7a33f5fbaf0a9d12e8d4ff45cadd32239a63202f8027583ebc90d2731",
+  "red": {
+    "status": "REPRODUCED_DUPLICATE_ACCEPTANCE",
+    "sourceData": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-neural-fixtures\\run-ea20ff43c5a240f5acaaac7e23da76b3\\data",
+    "originalManifestSha256": "9bf170f9efe0d6af7e1423772887cb4db474f03d6ac351133dc48724c2299f4a",
+    "runRoot": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\consumer-canonical-split\\case-MxxgCa",
+    "originalStateHash": "e00c3106aefb3f8504ab6fcc958b5cd878f90acebcf98615c23a4aa2b8d86e4a",
+    "reorderedStateHash": "3b4bbcebeacef81cd46614ba65656bf8ee3e66a5299274ac842608f09f153487",
+    "accepted": true,
+    "error": null,
+    "scope": "Full qualified loader; object-key order only. Array/set semantic equivalence is outside this fixture."
+  },
+  "green": {
+    "status": "PASS_DUPLICATE_REJECTED",
+    "sourceData": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-neural-fixtures\\run-ea20ff43c5a240f5acaaac7e23da76b3\\data",
+    "originalManifestSha256": "9bf170f9efe0d6af7e1423772887cb4db474f03d6ac351133dc48724c2299f4a",
+    "runRoot": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\consumer-canonical-split\\case-xqQ2Ud",
+    "originalStateHash": "e00c3106aefb3f8504ab6fcc958b5cd878f90acebcf98615c23a4aa2b8d86e4a",
+    "reorderedStateHash": "3b4bbcebeacef81cd46614ba65656bf8ee3e66a5299274ac842608f09f153487",
+    "accepted": false,
+    "error": "The same full position cannot enter both train and validation",
+    "scope": "Full qualified loader; object-key order only. Array/set semantic equivalence is outside this fixture."
+  },
+  "otherRegressions": [
+    {
+      "test": "verify-defensive-consumer-integrity-20261117.mjs canonical-final-20261118-run1 expect-reject",
+      "exit": 0,
+      "seconds": 1.4014457
+    },
+    {
+      "test": "verify-defensive-training-v1.mjs",
+      "exit": 0,
+      "seconds": 4.8981268
+    }
+  ],
+  "integration": {
+    "runRoot": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-neural-fixtures\\final-source-f15802bead794d478ae91d6e76363f13",
+    "stages": [
+      {
+        "stage": "setup",
+        "status": "COMPLETE",
+        "attempts": 1,
+        "units": 1,
+        "files": {
+          "job.json": "838984fb1cb25149acde96caf11e1c0b9a551eb018dc11441e36dfec9b521403",
+          "progress.json": "1b9c5435a083103cbf704df1e2146ec2def14cd4ba5f368003f8b7980da17f71",
+          "stage-result.json": "37071349f0280eec4c8ee8ad1fdea622fba0c6bf037fa500acef28e568b2b9fa",
+          "supervisor-state.json": "d44eb12f96125818b84b3c0d6aec7e46e45f1b8e569a846c5ccfefb156c3881f",
+          "worker-1.exit.json": "80d109a1129137247be62ff2967469b2d2d5c4ff9046de62acf1eff11a7c1af4",
+          "worker-1.guardian.json": "f5a547683359e4e477d55123d63d9d2630bd0f85ae7a0b9296b656780d1add84",
+          "worker-1.launch.json": "911aa836f8da808487c3bbea0be737301b7308850cb45b1e93be8b08514efdc9"
+        }
+      },
+      {
+        "stage": "prepare-crash",
+        "status": "COMPLETE",
+        "attempts": 1,
+        "units": 1,
+        "files": {
+          "job.json": "85bb01281b56add97fffd7b01adf2ceb2093e86becda8593f236c9dc986d5f73",
+          "progress.json": "6e8c975f305b0ee9ef507378a0ad314bd58a1c8adea379a87cbb7adfa9fb7942",
+          "stage-result.json": "dc43d6d5914f07b58b32e79864f080fdf45141f1664a5f2426082c2df54f955a",
+          "supervisor-state.json": "c1bf2888557d56be07f1787e7fce9b581d53e2436ecc4b8f88b08a9cfdc8dcce",
+          "worker-1.exit.json": "badfdfabc0f29eb5dd818193e885ce9e4f03e7da080bc204d93825adada90141",
+          "worker-1.guardian.json": "0c4525f358d85bb1e25b5a8150e12af2f39931fbc56f8d5b0f788d395932851b",
+          "worker-1.launch.json": "3d785aa77f58017d8f226eb3837612bac1e72965368fc8d629aaef87644703ef"
+        }
+      },
+      {
+        "stage": "prepare-recover",
+        "status": "COMPLETE",
+        "attempts": 1,
+        "units": 1,
+        "files": {
+          "job.json": "6695ceb1cfbd162c8a8a2c82722b75452f3941cfb01f2d46321ef6fb97d32548",
+          "progress.json": "0741d595005da042a153df4c6b6ecaddad11fb6f15ec650fed96dcb37ff08abf",
+          "stage-result.json": "5e90c22f6fef33eb90c6597a99c92f9c4ba41aeb7d0d8e91ad9080df628d744f",
+          "supervisor-state.json": "a49dbe203e76b205986bc778b993216ff37fce9ad756331edf0af20fca407d30",
+          "worker-1.exit.json": "f8f4220f428527b406f865e593c1b20d5ead17f7366ab6791bfc44335a6d8d00",
+          "worker-1.guardian.json": "d3c0cb5a94d8d0225066234c5717d9c8adb00cd42edcc6a16a49a38945f1cd4f",
+          "worker-1.launch.json": "1de83cca4c9167d0aca073c6843d4e081ef79d0c5e2f4e83f2623da616263577"
+        }
+      },
+      {
+        "stage": "neural-start",
+        "status": "COMPLETE",
+        "attempts": 1,
+        "units": 1,
+        "files": {
+          "job.json": "976f9d90ccf4037f83f7f7e4935313bc158a95d98895f40d77e1c7985becd312",
+          "progress.json": "8cb338dd129001be72963aa1cbbe05f2ecfae7e0bf515e671379cada78762b87",
+          "stage-result.json": "18c9351f70c3d8217f4d75e73a224444df790ad74ca7b04234674ec1e600c546",
+          "supervisor-state.json": "ad89d4bdfcb59c753f1fdebbd8149e13b0e010d374332e469e084cac4bb9577d",
+          "worker-1.exit.json": "acb7ea078e379d312249cc43a1d783df366acb0263fa2b1d9f8fd91f62ca3c3d",
+          "worker-1.guardian.json": "f3e144ef117d834ed29e37f643f30cf57965a61383ae11a4bd15efee6dc77f03",
+          "worker-1.launch.json": "496ee148dc8b7f3ba05e2252b05029f0d180872e469509465d0d9fce36c57a7d"
+        }
+      },
+      {
+        "stage": "neural-resume",
+        "status": "COMPLETE",
+        "attempts": 1,
+        "units": 1,
+        "files": {
+          "job.json": "69c475e07ec2dca54917e55b5aa96d386cb612d7c4a9e03e06e815a41603c5cb",
+          "progress.json": "e57be32895ca25003ef80907d2437d6470c5ee04805995e0b902ef06e0305c4c",
+          "stage-result.json": "80e2826afbe030a501147ab404defec4966abc6cc1b6353adc3b50f833561fd5",
+          "supervisor-state.json": "a301575863156c0fd133b733e4e0d05571b2cbdb832deb6d577c7e86225728c8",
+          "worker-1.exit.json": "8d0c63263dd9a5d9ff9d8dcc51e275cb74c75daa83fb58a039aa6c7ad76f199e",
+          "worker-1.guardian.json": "3980d08b3b69cdf0bdb75090a51bb48783225fdfa83666c7a5c4dda0e6e03703",
+          "worker-1.launch.json": "eb106be6ae71d9af69a5557f9cbf4b8d406e90561db73bc53f1728411b80e80e"
+        }
+      },
+      {
+        "stage": "neural-clean",
+        "status": "COMPLETE",
+        "attempts": 1,
+        "units": 1,
+        "files": {
+          "job.json": "b9b88e71a5a209435a87e29fefb32086708ee7354b27b2cb73fc908dfa308adf",
+          "progress.json": "025e958bada947242212e9889762412484810e131a3a0cbe1917fecffc243562",
+          "stage-result.json": "1853d22907118ddc43c9abad0d3c08b0f5cff90511c44278fd9a29c8982f32d9",
+          "supervisor-state.json": "41265c130452bc99b632ab997e5ff20ca2e655dae9c76f8d1de64853738369b1",
+          "worker-1.exit.json": "201957da91c516559608d3fb25f10a7a59af5aceda40bb3a3eaa2ee4b2e2a8ec",
+          "worker-1.guardian.json": "47f274e52fbeb85800f6966dae6bf551410538ef9ad416573a90e037dedce0d6",
+          "worker-1.launch.json": "ee7193f2064781e4627eda4906679abab76089a96986cf51839685430d5568bb"
+        }
+      },
+      {
+        "stage": "neural-compare",
+        "status": "COMPLETE",
+        "attempts": 1,
+        "units": 1,
+        "files": {
+          "job.json": "b1fe8bc2a66878b1c0cb587a0399efed6cc688e54318de361619cdb6bd725353",
+          "progress.json": "f1501f3eb7c62383acf22e574ac8a4f2012d68d615234496c18e53c0e7027ef4",
+          "stage-result.json": "b1fb10024cc072666ffa20837affa8a76ea82f9aa861884655e5164ec81adbd3",
+          "supervisor-state.json": "63214ab96529e5191fdff29688e8b486185a03c0f91c400f4ee606b34f4e42ca",
+          "worker-1.exit.json": "b897b1fea85f4abf61dee0929f56b7ea4a778a10fd683ab1b05551971e5f3bcd",
+          "worker-1.guardian.json": "eb5d66b29b1f077185a92bf745fca2d978edf7ff4eb5715b2670857c8c336f53",
+          "worker-1.launch.json": "a50a3343ef9d905590d31c5459cd63c593d27b8e69e90f0fee29c07947208c19"
+        }
+      },
+      {
+        "stage": "direct-cpu-kill",
+        "status": "COMPLETE",
+        "attempts": 2,
+        "units": 5,
+        "files": {
+          "job.json": "b7759de3d028a4d6ff7cabd287131df227e291d73bc094f08be7a65b45965c0f",
+          "progress.json": "8dbe276f1950e2b7c9edb5b95e1324aef00acf8741af2c9b9acb4e1c01e23f5a",
+          "supervisor-state.json": "20792b2df5c6f5c28528ad71d98d4bdce695d4025770080d3bfe65fd1e87e82d",
+          "worker-1.exit.json": "38b1ca11c69b3299e8c69a5111f391d042849f7d54c2aa8c88da55b419820410",
+          "worker-1.guardian.json": "52afbb2dc19b819b6dcac8823b43ff2d54ecb1e61094c8d7952080fcd5131d91",
+          "worker-1.launch.json": "caebd2aa2ac25e4cd4fe2043a108c001b0ddfe5070f58e6889db337789b18c0f",
+          "worker-2.exit.json": "b92b0cb5c698a474ac47ee033628669f536459f2d381cdd2d5e58d3c7c8a10af",
+          "worker-2.guardian.json": "180a7adb27520bef4755f0059d7d214f263f3df055b73ca488461fa511cf41fc",
+          "worker-2.launch.json": "01d4fc4d23956f3181cf55d802d33a9810c9c57ba75e400b64788360391229d0"
+        }
+      },
+      {
+        "stage": "direct-cpu-compare",
+        "status": "COMPLETE",
+        "attempts": 1,
+        "units": 1,
+        "files": {
+          "job.json": "1d94667ad92fe55a6bd6ab45d440c09ac21581f9595647fc362e7cf88b5f5b6e",
+          "progress.json": "1ca1a04cb4f1297e4d30aae6bc9d9f3f981a95f3f68bf947d98f184a3b65c33e",
+          "stage-result.json": "df16cfafcf21d84895f31eaa47eecb7ec2e69e06087ffd1d64e3f0b0d48e2962",
+          "supervisor-state.json": "ac127c001f142798a721b02abfdbcc5cb697ec89b893740ddaf8dd8820f99dbd",
+          "worker-1.exit.json": "d4fc7a6ec08e21c4aa50f1abdce0b7f8876ae3955c6f5921984eade50c9c9e80",
+          "worker-1.guardian.json": "0e2cbd8f417e7ff61000fb65164fb8cd9fc0d27eb7e89d9d82e3e17a3913bd08",
+          "worker-1.launch.json": "ee74c1e3e9a85596e75f2957661e616a7893f91373af84a3424f0d86fc0d1f8f"
+        }
+      }
+    ],
+    "candidateSha256": "b2061488df8a399e95bdb40587cb17fe78e7a0810362a1fedacfdb2508c71ff2",
+    "fitReceiptSha256": "91a84ca7b02aad964772861d6e50ad7b8bae92ccf176e5a33254c2d233e027c7",
+    "candidateEqualsClean": true,
+    "registeredRoles": [
+      {
+        "stage": "setup",
+        "role": "host_pid",
+        "pid": 48028
+      },
+      {
+        "stage": "setup",
+        "role": "guardian_pid",
+        "pid": 21344
+      },
+      {
+        "stage": "setup",
+        "role": "worker_pid",
+        "pid": 53936
+      },
+      {
+        "stage": "setup",
+        "role": "supervisor_pid",
+        "pid": 36924
+      },
+      {
+        "stage": "prepare-crash",
+        "role": "host_pid",
+        "pid": 52820
+      },
+      {
+        "stage": "prepare-crash",
+        "role": "guardian_pid",
+        "pid": 34792
+      },
+      {
+        "stage": "prepare-crash",
+        "role": "worker_pid",
+        "pid": 41352
+      },
+      {
+        "stage": "prepare-crash",
+        "role": "supervisor_pid",
+        "pid": 37804
+      },
+      {
+        "stage": "prepare-recover",
+        "role": "host_pid",
+        "pid": 22840
+      },
+      {
+        "stage": "prepare-recover",
+        "role": "guardian_pid",
+        "pid": 47004
+      },
+      {
+        "stage": "prepare-recover",
+        "role": "worker_pid",
+        "pid": 47608
+      },
+      {
+        "stage": "prepare-recover",
+        "role": "supervisor_pid",
+        "pid": 16252
+      },
+      {
+        "stage": "neural-start",
+        "role": "host_pid",
+        "pid": 57624
+      },
+      {
+        "stage": "neural-start",
+        "role": "guardian_pid",
+        "pid": 49496
+      },
+      {
+        "stage": "neural-start",
+        "role": "worker_pid",
+        "pid": 3256
+      },
+      {
+        "stage": "neural-start",
+        "role": "supervisor_pid",
+        "pid": 59336
+      },
+      {
+        "stage": "neural-resume",
+        "role": "host_pid",
+        "pid": 55768
+      },
+      {
+        "stage": "neural-resume",
+        "role": "guardian_pid",
+        "pid": 56804
+      },
+      {
+        "stage": "neural-resume",
+        "role": "worker_pid",
+        "pid": 7064
+      },
+      {
+        "stage": "neural-resume",
+        "role": "supervisor_pid",
+        "pid": 51092
+      },
+      {
+        "stage": "neural-clean",
+        "role": "host_pid",
+        "pid": 37764
+      },
+      {
+        "stage": "neural-clean",
+        "role": "guardian_pid",
+        "pid": 55860
+      },
+      {
+        "stage": "neural-clean",
+        "role": "worker_pid",
+        "pid": 32172
+      },
+      {
+        "stage": "neural-clean",
+        "role": "supervisor_pid",
+        "pid": 32904
+      },
+      {
+        "stage": "neural-compare",
+        "role": "host_pid",
+        "pid": 18376
+      },
+      {
+        "stage": "neural-compare",
+        "role": "guardian_pid",
+        "pid": 2136
+      },
+      {
+        "stage": "neural-compare",
+        "role": "worker_pid",
+        "pid": 7088
+      },
+      {
+        "stage": "neural-compare",
+        "role": "supervisor_pid",
+        "pid": 46440
+      },
+      {
+        "stage": "direct-cpu-kill",
+        "role": "host_pid",
+        "pid": 1292
+      },
+      {
+        "stage": "direct-cpu-kill",
+        "role": "guardian_pid",
+        "pid": 8556
+      },
+      {
+        "stage": "direct-cpu-kill",
+        "role": "worker_pid",
+        "pid": 240
+      },
+      {
+        "stage": "direct-cpu-kill",
+        "role": "host_pid",
+        "pid": 49320
+      },
+      {
+        "stage": "direct-cpu-kill",
+        "role": "guardian_pid",
+        "pid": 36100
+      },
+      {
+        "stage": "direct-cpu-kill",
+        "role": "worker_pid",
+        "pid": 45236
+      },
+      {
+        "stage": "direct-cpu-kill",
+        "role": "supervisor_pid",
+        "pid": 31900
+      },
+      {
+        "stage": "direct-cpu-compare",
+        "role": "host_pid",
+        "pid": 45740
+      },
+      {
+        "stage": "direct-cpu-compare",
+        "role": "guardian_pid",
+        "pid": 44360
+      },
+      {
+        "stage": "direct-cpu-compare",
+        "role": "worker_pid",
+        "pid": 48904
+      },
+      {
+        "stage": "direct-cpu-compare",
+        "role": "supervisor_pid",
+        "pid": 36028
+      }
+    ]
+  },
+  "campaign": {
+    "command": "node web/tools/verify-defensive-data-campaign-v1.mjs",
+    "exit_code": 0,
+    "seconds": 49.7420392,
+    "result": {
+      "status": "PASS",
+      "outcomes": [
+        "QUALIFIED",
+        "NO_LABEL",
+        "QUALIFIED"
+      ],
+      "completedSamples": 2,
+      "interruptedReceiptAdopted": true,
+      "cleanRecoveredParity": true,
+      "manifestProgressGapRecovered": true,
+      "missingCommittedManifest": "FATAL",
+      "exhaustedIsPartial": true,
+      "verificationBudget": "UNKNOWN_NOT_CORRUPT",
+      "duplicateSplit": "FATAL",
+      "lateDeadline": "FATAL",
+      "corruptSample": "FATAL",
+      "processesGone": true,
+      "fixtureRoot": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-fixture-CwTjGr",
+      "sampleHash": "10c862234133c7f44018c82f95b9c2d7d0effc4cd7e4b412ee5044966293edc9"
+    },
+    "fitter_sha256": "b129e86cd01980918c59e2c293acd8de0c2d43f8bbac41960f0955b20f90f78f"
+  },
+  "limits": [
+    "Objects canonicalized for duplicate detection; array order retained, no full semantic-equivalence claim.",
+    "Earlier 29 CPU/CUDA stages remain bound to a0065ab2, not overwritten by this final-source follow-up.",
+    "Old training checkpoints reject this changed fitter source identity.",
+    "No new production g11 candidate, mobile or strength acceptance."
+  ]
+}

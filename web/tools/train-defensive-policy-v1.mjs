@@ -47,10 +47,18 @@ export async function readDefensiveSample(directory, manifest, record) {
 }
 export function checkDefensiveSplits(samples) {
   const splitHashes = new Map();
+  // Identity hashes preserve original evidence bytes. Split isolation instead
+  // ignores JSON object-key order; arrays retain their declared order.
+  const ordered = value => Array.isArray(value) ? value.map(ordered)
+    : value && typeof value === "object"
+      ? Object.fromEntries(Object.keys(value).sort().map(key => [key, ordered(value[key])])) : value;
   for (const value of samples) {
-    check(!splitHashes.has(value.sourceStateHash) || splitHashes.get(value.sourceStateHash) === value.split,
+    check(value.sourceState && typeof value.sourceState === "object" && !Array.isArray(value.sourceState),
+      "Missing full state in defensive dataset");
+    const position = sha(JSON.stringify(ordered(value.sourceState)));
+    check(!splitHashes.has(position) || splitHashes.get(position) === value.split,
       "The same full position cannot enter both train and validation");
-    splitHashes.set(value.sourceStateHash, value.split);
+    splitHashes.set(position, value.split);
   }
   check(samples.some(row => row.split === "train") && samples.some(row => row.split === "validation"), "Whole-position train/validation splits are required");
 }
