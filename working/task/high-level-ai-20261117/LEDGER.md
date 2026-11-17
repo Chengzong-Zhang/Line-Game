@@ -48,10 +48,18 @@
 | 教师实际轮次修复 | teacher_reply_coverage，gpt-6.1-terra/xhigh | 新coverage模块、教师、生成消费入口与回归 | 非终局延伸、自定义根、根值/特征/收据重算与来源闭包，四项最终回归通过 |
 | 教师正确性与证明成本反方 | offline_budget_adversary，gpt-6.1-terra/xhigh | TEACHER-REPLY-FIX-REVIEW、PROOF-AND-COST-REVIEW | 找出并推动三个实际完整性缺口修复，撤回终局审批和生产强制完整遍历的过强解释 |
 | 修后 g11 教师校准 | 总控 | calibrate-defensive-replies、REPLY-CALIBRATION-v1 | 四固定状态各五秒，0/4标签，均覆盖阶段预算耗尽，继续评估证明成本 |
+| 显式赛程与独立筛选 | offline_browser_path，gpt-6.1-terra/high | arena v3、开局/强杀/独立重放测试、冻结20局配置 | 真模型强杀恢复8.33秒、独立重放0.91秒通过，5048c659；单run监督筛选已启动 |
+| 模型输入和训练域审计 | offline_browser_path，gpt-6.1-terra/high | ENCODER-CONTRACT-AUDIT、v4保护规则设计 | 找到arena与产品默认保护规则差异、Python与Web v3计分差异，独立编码数值待测 |
 
 实际最多三个子 agent 活动，无递归派生。共享核心当前只读，原入口目录只读保护。原始扫描、PR 元数据和校准状态放本地 ignored scratch。
 
 ## 后续依赖
+
+2026-11-18 最新执行：总控已完成 v4 产品 duel 二十局及原生重放，Terra xhigh `offline_budget_adversary` 从 raw 独立聚合；20 自然终局、420 行动，四登记进程退出。Terra xhigh `neural_distillation_b` 独占六文件，完成 B 关系策略及源码/数据准备/模型/Adam/RNG 的恢复实现；总控实测 29 阶段通过，含 CPU 与 4060 两次尝试的更新后真实进程树中断恢复、Unicode 与封口负例。首次 gbk 解码失败保留，新目录重跑通过。Terra xhigh `teacher_reply_coverage` 独占 campaign 两文件，独立反方推动证据写入边界、保护域、deadline、属性排序去重及验证成本修正；总控 suite 已退出 0，三输入结果为合格/无标签/合格，clean/recovered 对照、manifest/progress 缺口、损坏/缺失拒绝通过。以上均无新 g11 产品训练或棋力准入。
+
+当前真实数据只有旧校准的一条合格 g11 标签，没有完整生产数据集。下一步先冻结代表性产品规则采样 pilot，测所有尝试分母、生成/复核/准备/拟合总成本，再安排最多八小时的一晚。A/B 继续执行，C 新目标的待答选择不阻塞 B。过程测试、训练、棋力、手机、真人和发布分别出证据。
+
+后续定向补证：总控复现一般consumer仅对象key重排便可跨split泄漏，`7ab9b15c` 修复，最终入口九阶段准备/CPU真实恢复及campaign全重跑（49.742秒）通过；旧29阶段仍绑定a0065ab2。Terra xhigh新增独立状态比较器，总控在三组已保存CPU/CUDA/最终CPU checkpoint上直接比较模型、Adam、所有适用RNG和计数器，全字段相等；Adam tensor与generator字节内存负例均拒绝，`f67670a6`。登记进程均退出。八个g11前缀只是下一波静态采样计划，未提取/未启动；campaign在途停止与真实绝对截止演练尚待补，不能宣称已获八小时长任务验收。
 
 全提示词覆盖、g11 初校准和三方案反方审查已完成。用户正在选择路线，选择 C 时一次明确未来产品候选的 v2 目标资格、深度/轮次及生成/拟合入口差异，随后落实适用约定和实现。授权内纯非产品研究和所有路线共用工程可先推进，不能借研究命名绕开产品用途约束。
 
