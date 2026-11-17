@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { assertCompletedTrainingLabel, DEFENSIVE_TRAINING_CONTRACT } from "../web前端/DefensiveTrainingTeacher.js";
 import { atomic, lease, readJson, root, sealed, sha, unseal } from "./neural-posttraining-data-v2.mjs";
-import { assertSourceBoundDefensiveSample } from "./defensive-training-data-v1.mjs";
+import { assertSourceBoundDefensiveSample, SOURCES } from "./defensive-training-data-v1.mjs";
 
 const check = (condition, message) => { if (!condition) throw new Error(message); };
 export async function loadDefensiveDataset(directory) {
@@ -13,10 +13,20 @@ export async function loadDefensiveDataset(directory) {
   check(manifest.schema === "lifeline-defensive-training-dataset-v1"
     && manifest.status === "COMPLETE_DATA_NOT_TRAINED" && manifest.contract?.schema === DEFENSIVE_TRAINING_CONTRACT.schema,
   "New training rejects old shallow/rollout-only datasets; compile defensive depth>=3 labels first");
-  for (const [path, hash] of Object.entries(manifest.source_hashes))
-    check(sha(await readFile(resolve(root, path))) === hash, `Defensive dataset source drift: ${path}`);
-  const samples = [], seen = new Set();
+  const hashFormat = value => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
+  check(hashFormat(manifest.identity) && hashFormat(manifest.input_sha256) && manifest.minimumCompletedDepth === 3,
+    "Invalid defensive dataset identity or protocol metadata");
+  check(manifest.source_hashes && typeof manifest.source_hashes === "object" && !Array.isArray(manifest.source_hashes)
+    && Object.keys(manifest.source_hashes).length === SOURCES.length
+    && SOURCES.every(path => Object.hasOwn(manifest.source_hashes, path) && hashFormat(manifest.source_hashes[path])),
+  "Invalid defensive dataset source list or hashes");
+  for (const path of SOURCES)
+    check(sha(await readFile(resolve(root, path))) === manifest.source_hashes[path], `Defensive dataset source drift: ${path}`);
+  check(Array.isArray(manifest.samples), "Invalid defensive dataset samples");
+  const samples = [], seen = new Set(), splitHashes = new Map();
   for (const record of manifest.samples) {
+    check(record && typeof record.id === "string" && /^[-a-zA-Z0-9_]{1,100}$/.test(record.id)
+      && record.path === `samples/${record.id}.json` && hashFormat(record.sha256), "Invalid defensive sample record");
     const path = resolve(directory, record.path);
     check(path.startsWith(`${resolve(directory)}/`) || path.startsWith(`${resolve(directory)}\\`), "Dataset path escapes run root");
     check(!seen.has(record.id), "Duplicate defensive sample ID"); seen.add(record.id);
@@ -25,6 +35,9 @@ export async function loadDefensiveDataset(directory) {
     check(value.identity === manifest.identity && value.id === record.id && value.split === record.split
       && ["train", "validation"].includes(value.split), "Defensive sample identity/split mismatch");
     assertSourceBoundDefensiveSample(value);
+    check(!splitHashes.has(value.sourceStateHash) || splitHashes.get(value.sourceStateHash) === value.split,
+      "The same full position cannot enter both train and validation");
+    splitHashes.set(value.sourceStateHash, value.split);
     check(value.label.moves.every(move => Array.isArray(move.features) && move.features.length === 17
       && move.features.every(Number.isFinite) && move.features[16] === Number(move.point === null)), "Incomplete defensive action features");
     samples.push(value);

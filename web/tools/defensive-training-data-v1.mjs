@@ -4,17 +4,49 @@ import { readFile, mkdir, rename, readdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GameEngine } from "../web前端/GameEngine.js";
-import { deserializeEngineEdges } from "../web前端/AIStateProtocol.js";
+import { deserializeEngineEdges, getRootStateIdentity, restoreEngineRootState } from "../web前端/AIStateProtocol.js";
 import { fastPolicyCandidates } from "../web前端/MultiplayerSearch.js";
-import { DEFENSIVE_TRAINING_CONTRACT, defensiveTrainingLabel, assertCompletedTrainingLabel } from "../web前端/DefensiveTrainingTeacher.js";
+import { DEFENSIVE_TRAINING_CONTRACT, defensiveTrainingLabel, assertCompletedTrainingLabel,
+  assertDefensiveTrainingSourceScope } from "../web前端/DefensiveTrainingTeacher.js";
 import { atomic, lease, readJson, root, sealed, sha, unseal } from "./neural-posttraining-data-v2.mjs";
 
-const SOURCES = ["web/tools/defensive-training-data-v1.mjs", "web/web前端/DefensiveTrainingTeacher.js",
+export const SOURCES = ["web/tools/defensive-training-data-v1.mjs", "web/web前端/DefensiveTrainingTeacher.js",
   "web/web前端/GameEngine.js", "web/web前端/AIEngine.js", "web/web前端/AIStateProtocol.js",
   "web/web前端/MultiplayerSearch.js", "web/web前端/MultiplayerNativeGeometry.js",
   "web/web前端/MultiplayerHardValue.js", "web/tools/neural-posttraining-data-v2.mjs"];
 const check = (condition, message) => { if (!condition) throw new Error(message); };
 const key = point => point === null ? "PASS" : point.join(",");
+function restoreValidatedRootState(engine, state) {
+  const hasRoots = state.roots !== undefined, hasQuota = state.rootActionsRemaining !== undefined;
+  check(hasRoots === hasQuota && (engine.rootRulesVersion === "root-v1" || hasRoots),
+    "Invalid root state: roots and quotas must be complete");
+  if (hasRoots) {
+    const record = value => value && typeof value === "object" && !Array.isArray(value)
+      && Object.keys(value).length === engine.activePlayers.length
+      && engine.activePlayers.every(player => Object.hasOwn(value, player));
+    check(record(state.roots) && record(state.rootActionsRemaining), "Invalid root state: incomplete players");
+    for (const player of engine.activePlayers) {
+      const roots = state.roots[player], quota = state.rootActionsRemaining[player];
+      check(Array.isArray(roots) && roots.every(point => Array.isArray(point) && point.length === 2
+        && point.every(Number.isInteger) && engine.isValidPosition(point))
+        && new Set(roots.map(key)).size === roots.length && quota && typeof quota === "object"
+        && !Array.isArray(quota) && Object.keys(quota).length === 2
+        && [0, 1].includes(quota.add) && [0, 1].includes(quota.relocate), "Invalid root state: coordinates or quota");
+      const initial = engine.initialRoots[player], same = JSON.stringify(roots) === JSON.stringify(initial);
+      const initialKey = key(initial[0]);
+      const valid = engine.rootMode === "classic" || engine.rootMode === "fixed-double"
+        ? same && quota.add === 0 && quota.relocate === 0
+        : engine.rootMode === "add" ? quota.relocate === 0
+          && (quota.add === 1 ? same : roots.length === 2 && roots.some(point => key(point) === initialKey))
+          : engine.rootMode === "relocate" && quota.add === 0 && roots.length === 1
+            && (quota.relocate === 1 ? same : !same);
+      check(valid, "Invalid root state: mode, roots and quotas disagree");
+    }
+    restoreEngineRootState(engine, state);
+  }
+  check(state.rootStateIdentity === undefined || state.rootStateIdentity === getRootStateIdentity(engine),
+    "Invalid root state identity");
+}
 export function engineFromTrainingState(state) {
   check(state && Array.isArray(state.gridEntries) && Array.isArray(state.historyHashes)
     && state.historyHashes.length > 0 && Array.isArray(state.activePlayers)
@@ -39,6 +71,7 @@ export function engineFromTrainingState(state) {
   engine.historyHashes = new Set(state.historyHashes);
   engine.currentPlayer = state.currentPlayer;
   engine.resignedPlayers = new Set(state.resignedPlayers);
+  restoreValidatedRootState(engine, state);
   engine.consecutiveSkips = state.consecutiveSkips;
   engine.gameOver = state.gameOver;
   engine.turnCount = state.turnCount;
@@ -49,6 +82,7 @@ export function engineFromTrainingState(state) {
   return engine;
 }
 export function assertSourceBoundDefensiveSample(value) {
+  assertDefensiveTrainingSourceScope(value?.sourceState);
   assertCompletedTrainingLabel(value.label);
   check(value.sourceStateHash === sha(JSON.stringify(value.sourceState)), "Defensive label source state hash mismatch");
   const engine = engineFromTrainingState(value.sourceState);
@@ -119,6 +153,7 @@ export async function defensiveDataMain(args) {
         assertSourceBoundDefensiveSample(value);
         bytes = await readFile(resolve(runRoot, path));
       } else {
+        assertDefensiveTrainingSourceScope(plan.state);
         const engine = engineFromTrainingState(plan.state), result = defensiveTrainingLabel(engine, settings);
         if (!result.label) {
           await atomic(resolve(runRoot, "incomplete-search.json"), { identity, sampleId: plan.id, ...result });

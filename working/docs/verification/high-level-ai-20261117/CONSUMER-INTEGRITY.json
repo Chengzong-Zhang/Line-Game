@@ -1,0 +1,21 @@
+{
+  "base_commit": "381d30035d639d6688d19b6726c986a95cafd3c6",
+  "status": "PASS_BOUNDED_FIXTURE_ONLY",
+  "before": {
+    "train-defensive-policy-v1.mjs": "2c9a643a859bf14e6d18d7c1735583e751291aba6992eaa3c994cf9a6009a561",
+    "defensive-training-data-v1.mjs": "419e6d893d092d444e65991997101691f88ca1cf39739e3a53928a31f30792ad",
+    "DefensiveTrainingTeacher.js": "9adc8bbd904cf617a78fa2de05eaf225b1308f12865cedb0b9c51d774f57ee37",
+    "verify-training-state-fix-20261117.mjs": "53965a0d8e19e3862ef585eda97f1c67a1a56c9b623b1e69ce3f71393893447c"
+  },
+  "after": {
+    "train-defensive-policy-v1.mjs": "154ad2728178c15688e6fc2b4fe8f77317caa86605b4757d040b5e362373df68",
+    "defensive-training-data-v1.mjs": "25708e1c5bd3664ea9b060da3288f9b1fe91a0b2212a8ec89cd5f1dae03f1ad5",
+    "DefensiveTrainingTeacher.js": "9adc8bbd904cf617a78fa2de05eaf225b1308f12865cedb0b9c51d774f57ee37",
+    "verify-training-state-fix-20261117.mjs": "3b3ca08e7161505a811673742855f68b4ddd82663e5059b170a02fd1b1e85844",
+    "verify-defensive-consumer-integrity-20261117.mjs": "3bcf9fb0b332151d4240cb976e00bfc914efdaa2e849fa3d14ef6ecaf13eac52"
+  },
+  "red_accepted": ["empty_sources", "missing_source", "missing_identity", "bad_identity", "bad_input_hash", "cross_split_duplicate", "noncanonical_sample_path"],
+  "red_rejected": ["bad_source_hash"],
+  "green_rejected": ["empty_sources", "missing_source", "bad_source_hash", "missing_identity", "bad_identity", "bad_input_hash", "cross_split_duplicate", "noncanonical_sample_path"],
+  "limitations": ["identity cannot be recomputed from existing manifest", "input bytes unavailable to loader", "fixture evidence does not assert current real datasets are corrupt", "no strength or admission evidence"]
+}

@@ -1,0 +1,30 @@
+{
+  "status": "BOUNDED_DIAGNOSTIC_ONLY",
+  "date": "2026-11-17",
+  "head": "381d30035d639d6688d19b6726c986a95cafd3c6",
+  "verification": {
+    "command": "node web/web前端/tests/verify-training-state-audit-20261117.mjs",
+    "outer_timeout_ms": 15000,
+    "observed_tool_wall_seconds": 1.22,
+    "exit_code": 0,
+    "teacher_max_nodes": 10000,
+    "teacher_time_ms": 5000,
+    "settings": {"gridSize": 5, "playerCount": 2, "boardShape": "triangle", "rulesVersion": "territory-v3"},
+    "native_placement_prefix": [[2, 0], [3, 1], [0, 1], [0, 4]]
+  },
+  "results": {
+    "classic": {"roundtrip_serialized_equal": true, "custom_flag_original": false, "custom_flag_restored": true, "current_hash_equal": true, "legal_placements": 3, "all_legal_one_step_states_equal": true, "completed_depth": 4},
+    "root_v2": {"teacher_rejected_before_search": true, "teacher_error": "Optimized multiplayer search does not support multi-root state.", "sample_binding_checker_accepted_constructed_cross_domain_sample": true, "root_actions_missing_from_constructed_label": 2, "modes_tested": ["add", "relocate"], "action_target": [2, 0], "roots_and_quota_roundtrip_equal": false, "history_array_equal": true, "current_hash_equal": false, "post_pass_original_root_actions": 0, "post_pass_restored_root_actions": 2, "restore_helper_roundtrip_equal_in_fixture": true},
+    "topology": "serialized shape fails training-state input preconditions by source inspection; not runtime tested"
+  },
+  "limitations": ["No full dataset loader execution in this audit.", "Constructed mismatch does not establish historical data contamination.", "One classic fixture does not prove all classic configurations.", "Restoring root state alone does not implement root-v2 teacher support."],
+  "sha256": {
+    "web/web前端/tests/verify-training-state-audit-20261117.mjs": "b973e3019b663e6cce2a2c10bbcb0d9ca86223ef50fbba1dd4393bd5c47691c5",
+    "web/web前端/DefensiveTrainingTeacher.js": "83b3194ccfa2452257db26106198a0bcfc2513942e6ee90fe03e6acfabcfabfe",
+    "web/tools/defensive-training-data-v1.mjs": "ee3e8389bd06b21ad9ffc2020edc9896b0c8b394d2f428bd7b805922ee34eef8",
+    "web/web前端/MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+    "web/tools/train-defensive-policy-v1.mjs": "2c9a643a859bf14e6d18d7c1735583e751291aba6992eaa3c994cf9a6009a561"
+  }
+}

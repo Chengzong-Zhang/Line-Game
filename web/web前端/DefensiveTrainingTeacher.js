@@ -18,6 +18,11 @@ export const DEFENSIVE_TRAINING_CONTRACT = Object.freeze({
 const key = point => point === null ? "PASS" : point.join(",");
 const check = (condition, message) => { if (!condition) throw new Error(message); };
 const TIMEOUT = Symbol("defensive teacher budget");
+export function assertDefensiveTrainingSourceScope(source) {
+  check(source && !source.isTopologyBoard && (source.rootMode ?? "classic") === "classic"
+    && (source.rootRulesVersion ?? "root-v1") === "root-v1",
+  "Defensive training v1 supports only classic root-v1 coordinate boards");
+}
 export function compareDefensiveValues(a, b) {
   for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i];
   return 0;
@@ -84,6 +89,7 @@ export function assertCompletedTrainingLabel(label) {
 
 export function defensiveTrainingLabel(source, { depth = requiredTrainingDepth(source),
   maxNodes = 100000, timeMs = 10000, now = () => performance.now(), pruning = true } = {}) {
+  assertDefensiveTrainingSourceScope(source);
   const requiredDepth = requiredTrainingDepth(source);
   check(!source.gameOver && ["territory-v2", "territory-v3"].includes(source.rulesVersion)
     && Number.isInteger(depth) && depth >= requiredDepth && depth <= 64,

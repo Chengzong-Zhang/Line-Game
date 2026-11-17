@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+import { GameEngine } from '../GameEngine.js';
+import { serializeEngineState, restoreEngineRootState } from '../AIStateProtocol.js';
+import { defensiveTrainingLabel } from '../DefensiveTrainingTeacher.js';
+import { engineFromTrainingState, assertSourceBoundDefensiveSample } from '../../tools/defensive-training-data-v1.mjs';
+import { sha } from '../../tools/neural-posttraining-data-v2.mjs';
+
+const settings = { gridSize: 5, playerCount: 2, boardShape: 'triangle', rulesVersion: 'territory-v3', deferTerritoryUpdates: true };
+const prefix = [[2, 0], [3, 1], [0, 1], [0, 4]];
+const state = engine => serializeEngineState(engine);
+const moves = engine => engine.getLegalMoves().map(x => x.point.join(',')).sort();
+const roots = engine => engine.getLegalRootActions().map(x => `${x.type}:${x.point.join(',')}`).sort();
+function build(rootMode = 'classic') {
+  const engine = new GameEngine({ ...settings, rootMode }); engine._isReplayingBatch = true;
+  for (const point of prefix) assert.equal(engine.playMove(point).success, true, `${rootMode} ${point}`);
+  return engine;
+}
+const classic = build(), saved = state(classic), recovered = engineFromTrainingState(saved);
+assert.deepEqual(state(recovered), saved);
+assert.notEqual(classic.hasCustomInitialRoots, recovered.hasCustomInitialRoots);
+assert.deepEqual(moves(recovered), moves(classic));
+assert.deepEqual(roots(recovered), roots(classic));
+assert.equal(recovered._computeStateHash(recovered.currentPlayer), classic._computeStateHash(classic.currentPlayer));
+for (const point of classic.getLegalMoves().map(x => x.point)) {
+  const a = engineFromTrainingState(saved), b = build();
+  assert.equal(a.playMove(point).success, b.playMove(point).success);
+  assert.deepEqual(state(a), state(b));
+}
+const classicLabel = defensiveTrainingLabel(classic, { maxNodes: 10000, timeMs: 5000 });
+assert.equal(classicLabel.status, 'COMPLETE_LABEL');
+const report = { classic: { stateEqual: true, customFlagOriginal: classic.hasCustomInitialRoots,
+  customFlagRestored: recovered.hasCustomInitialRoots, legalPlacementCount: moves(classic).length,
+  allLegalOneStepTransitionsEqual: true, completedDepth: classicLabel.search.completedDepth }, modes: {} };
+for (const mode of ['add', 'relocate']) {
+  const source = build(mode), before = state(source), legalRootActions = source.getLegalRootActions();
+  assert.ok(legalRootActions.length > 0, `${mode} needs native legal root action`);
+  let teacherError = null;
+  try { defensiveTrainingLabel(source, { maxNodes: 10000, timeMs: 5000 }); }
+  catch (error) { teacherError = error.message; }
+  assert.match(teacherError ?? '', /does not support multi-root state/);
+  const candidate = { sourceState: before, sourceStateHash: sha(JSON.stringify(before)), label: structuredClone(classicLabel.label) };
+  let consumerAccepted = false, consumerError = null;
+  try { assertSourceBoundDefensiveSample(candidate); consumerAccepted = true; }
+  catch (error) { consumerError = error.message; }
+  const action = legalRootActions[0]; assert.equal(source.playRootAction(action.type, action.point).success, true);
+  const after = state(source), restored = engineFromTrainingState(after), repaired = engineFromTrainingState(after);
+  restoreEngineRootState(repaired, after);
+  assert.deepEqual(state(repaired), after);
+  assert.notDeepEqual(state(restored).roots, after.roots);
+  assert.notDeepEqual(state(restored).rootActionsRemaining, after.rootActionsRemaining);
+  const sourceHash = source._computeStateHash(source.currentPlayer), restoredHash = restored._computeStateHash(restored.currentPlayer);
+  assert.notEqual(sourceHash, restoredHash);
+  const actorBefore = source.currentPlayer;
+  assert.equal(source.skipTurn().success, true); assert.equal(restored.skipTurn().success, true);
+  assert.equal(source.currentPlayer, restored.currentPlayer);
+  report.modes[mode] = { teacherError, sourceActions: legalRootActions, consumerAccepted, consumerError,
+    action, rootsAfter: after.roots, rootsRestored: state(engineFromTrainingState(after)).roots,
+    remainingAfter: after.rootActionsRemaining, remainingRestored: state(engineFromTrainingState(after)).rootActionsRemaining,
+    historyEqual: JSON.stringify(after.historyHashes) === JSON.stringify(state(engineFromTrainingState(after)).historyHashes),
+    currentPositionHashEqual: false, actorAfterAction: actorBefore,
+    legalRootsAfterPassOriginal: roots(source), legalRootsAfterPassRestored: roots(restored),
+    placementsAfterPassOriginal: moves(source), placementsAfterPassRestored: moves(restored),
+    restoreHelperRoundTripEqual: true };
+}
+console.log(JSON.stringify(report, null, 2));

@@ -1,0 +1,19 @@
+{
+  "status": "BOUNDED_REGRESSION_PASS",
+  "date": "2026-11-17",
+  "baseline_head": "381d30035d639d6688d19b6726c986a95cafd3c6",
+  "tests": [
+    {"command": "node web/web前端/tests/verify-training-state-fix-20261117.mjs", "phase": "before_fix", "exit_code": 1, "expected": "14 failing checks", "outer_timeout_ms": 15000, "observed_tool_wall_seconds": 1.05},
+    {"command": "node web/web前端/tests/verify-training-state-fix-20261117.mjs", "phase": "after_fix", "exit_code": 0, "passed_checks": 18, "outer_timeout_ms": 15000, "observed_tool_wall_seconds": 1.02},
+    {"command": "node web/web前端/tests/verify-defensive-training-v1.mjs", "phase": "after_fix", "exit_code": 0, "outer_timeout_ms": 25000, "observed_tool_wall_seconds": 2.19, "status": "PASS_BOUNDED_TEACHER_AND_RECOVERY_ONLY"}
+  ],
+  "verified": ["classic-root-v1-explicit-domain", "sealed-root-v2-dataset-rejected-by-complete-loader", "native-add-relocate-roundtrip-and-next-pass", "root-state-identity-and-structure-rejection", "classic-legacy-fallback", "classic-v2-v3-teacher-data-loader-tiny-fitter"],
+  "limitations": ["Bounded fixtures only; not proof of reachability for arbitrary state.", "No root-v2 training support or production strength verification.", "Previous source-hash-bound evidence is not rewritten."],
+  "source_sha256_after": {
+    "web/web前端/DefensiveTrainingTeacher.js": "9adc8bbd904cf617a78fa2de05eaf225b1308f12865cedb0b9c51d774f57ee37",
+    "web/tools/defensive-training-data-v1.mjs": "419e6d893d092d444e65991997101691f88ca1cf39739e3a53928a31f30792ad",
+    "web/web前端/tests/verify-training-state-fix-20261117.mjs": "53965a0d8e19e3862ef585eda97f1c67a1a56c9b623b1e69ce3f71393893447c"
+  },
+  "line_endings": "LF",
+  "diff_check": "PASS"
+}
