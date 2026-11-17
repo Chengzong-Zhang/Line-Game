@@ -11,3 +11,7 @@
 启动前门槛：审阅最终 runner 与 verifier，配置及权重哈希与预期一致；冻结 supervisor wrapper、其 source closure、Node 和 Windows guardian 身份；以新 run 目录创建单个 job 并在启动前设置不可延长的绝对截止、去重、STOP/PAUSE、有限重启和无进展退出。已完成短演练包括：v3 显式赛程/开局/篡改拒绝，旧 v1/v2 恢复，以及 v3 真实 DQN/Minimax2 短进程强杀和恢复。后者两局均截断，8 动作 checkpoint 经独立 verifier 重新播放通过，并非强度结果。该 job 若与演练源码/资产不同，必须重新核对受影响门槛。
 
 原始轨迹、checkpoint 和详日志留在本地忽略目录；结束后以独立规则重放检查全部已完成动作、状态历史、模型加载和终局，单列运行状态与科学验证状态，并保留统一截止与已完成/失败/未完成的分母。浏览器和手机表现不在本协议的 Node Worker pilot 范围内。
+
+## 运行期间核实的保护规则
+
+独立编码审计确认，本冻结 runner 使用裸 `new GameEngine(settings)`，其默认保护规则为 `symmetric-v1`。序列化协议有意省略此默认字段，缺省由当前冻结引擎、Worker 和身份协议解释为 symmetric。普通本地双人三角经 GameController 创建时默认 `duel-first-unprotected-v1`。因此本轮二十局作为明确的对称保护对照，保持原协议、配置和来源原字节。产品默认规则另以显式 protectionRule 的新版本配对验证。该差异由源码证据确定，具体输局的因果解释仍需相应对照。

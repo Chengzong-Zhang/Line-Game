@@ -32,3 +32,9 @@
 | `web/tools/verify-ai-baseline-scheduled-supervisor-20261118.mjs` | `3a09d83fbbcbefee1eb0d1f0db6279d5db45a8b6996c43111913f514ed49f731` |
 
 相对初稿 runner 补充：多于两个 profile 时必须显式 schedule，避免未列 profile 被默认计划静默遗漏。作者报告最终字节上 v3 真实 DQN/Minimax2 Worker、原生前缀与指定赛程的监督强杀恢复退出 0（8.33 秒，实际完成两局均按配置截断），开局/映射 fixture、v1 恢复、v2 真实 Worker 恢复均退出 0。本人未重复运行这些测试。该短演练不是 20 局自然完成或棋力比较；真实 v3 checkpoint 的独立 verifier 重放与正式监督 job 身份仍待单独收据。
+
+## 启动前冻结 job 复核
+
+最终 checkout HEAD `5048c6598322241dbe40ab205042feb476df67a9`。本人只读核对 `BASELINE-SCREENING-PROTOCOL-v1.json` 与本地 `screening-v1-43RVjF/job.json`：嵌入的 job 与实际 JSON 对象一致；66 项 `sourceHashes` 均重新计算 SHA-256 匹配，全部包含于 job 的 68 项 `identity_files`，不包含防守教师、coverage 或产品造数入口。现行 config 与协议内对象一致，SHA-256 为 `fa1033b8b08d4ede858021af1cac2a30503bf3089f85d63fd4a5f28420a35f5c`。20 项赛程恰为五个既有模型对 Minimax3、两个开局、双方换座各一次。
+
+job 使用统一绝对截止 `1794943619434`（2026-11-17 19:26:59.434 UTC），max wall 和 worker wall 均 3600 秒，配置有限重试；核对时距截止约 58 分钟，不会因后续重启延长。job 文件 SHA-256 `870ec36429a846774bad9718092aa56e6a12375a7876794ae77f4e2cf9b8f16d`。作者报告真实 v3 DQN/Minimax2 强杀恢复 checkpoint 经独立 verifier 退出 0、0.91 秒，8 动作、10 单元、两局截断；本复核未复跑。当前没有新发现的启动静态阻断，可按已冻结范围启动监督 pilot；是否真正启动、完成或达到截止须以现场独立监督/结果收据为准。

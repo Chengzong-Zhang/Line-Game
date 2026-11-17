@@ -1,0 +1,22 @@
+{
+  "schema": "lifeline-baseline-screening-launch-v1",
+  "observedUtc": "2026-11-17T18:34:04.853Z",
+  "runRoot": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\arena\\screening-v1-43RVjF",
+  "supervisorPid": 34016,
+  "observedSupervisorCommand": "node supervise-three-player-job.mjs --job C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\arena\\screening-v1-43RVjF\\job.json",
+  "observedStatus": "RUNNING",
+  "supervisorStateSha256": "20c72679afd1169123111aafdcd98f30f7b4c5de172ba7834bb5b06feda5f80e",
+  "supervisorIdentity": "af9c29d7a7b92164d0cbb1d1fb18fd897e61127380ac1710b94f0a361ffe5d33",
+  "workerIdentity": "a9ec8226d61b3c4383f883874252fce48bab359de3bc1bc8d5c20fbcf97cf593",
+  "attempts": 1,
+  "abnormalExits": 0,
+  "fixedDeadlineEpochMs": 1794943619434,
+  "progressAtObservation": {
+    "status": "RUNNING",
+    "identity": "a9ec8226d61b3c4383f883874252fce48bab359de3bc1bc8d5c20fbcf97cf593",
+    "progress_units": 145,
+    "completed_games": 8,
+    "planned_games": 20
+  },
+  "scope": "Launch and progress observation only. Completion requires terminal supervisor receipt and independent replay."
+}

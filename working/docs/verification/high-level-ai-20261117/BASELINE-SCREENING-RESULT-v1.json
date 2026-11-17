@@ -1,0 +1,514 @@
+{
+  "schema": "lifeline-symmetric-screening-result-v1",
+  "scope": "20-game 2-opening paired-seat local Worker screening; symmetric-v1 protection control, not product-duel default, no strength admission",
+  "source_commit": "5048c6598322241dbe40ab205042feb476df67a9",
+  "config_sha256": "fa1033b8b08d4ede858021af1cac2a30503bf3089f85d63fd4a5f28420a35f5c",
+  "hashes": {
+    "job.json": "870ec36429a846774bad9718092aa56e6a12375a7876794ae77f4e2cf9b8f16d",
+    "checkpoint.json": "06508469f1698850db82461e230e1f62bbf26b68589504036f2d1abdc68fad90",
+    "summary.json": "f981efd6ef969836f2acc8b428de82c99a9889676c704f6157d1d77a96144872",
+    "progress.json": "2ed2f8224353aee8bd39914732c66e4c04e3f3953d97c3c913f687e07513b799",
+    "supervisor-state.json": "202834cc5b512a332f779d0ee5f490c36354b6625415fe9865ada62ae0e6aae9",
+    "worker-1.guardian.json": "3bc2f59512e967a24a1ff511923eaa2a16e45ad2b9777bc842df380f5cecaffa",
+    "worker-1.launch.json": "9676e635f1c7bb5651ad240370434f0fa6d96fb0ef6489e892e8129acd3684d0",
+    "worker-1.exit.json": "1649618e076b40e73f64089ae5e650db916b8c21c277fd7d701e0fc083345430",
+    "native-replay-verification.json": "d9d82e9cfc2c4a44f97186a9af636d3720f67a9eaa04d288ce0dbd2f92d18530"
+  },
+  "protocol_sha256": "81ee610b78b143b3aa51c460aada30505b19e504f4ff5808447165f2a02d493b",
+  "source_hashes_frozen_match_summary_and_replay": true,
+  "source_count": 66,
+  "current_source_drift_after_replay": [
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\run-ai-baseline-arena-20261117.mjs",
+      "frozen_sha256": "eb2421e15b54718a71ae62ceab3ba608043b476c9660ed3771d37076dade0ad1",
+      "current_sha256": "9d918fd909bb1a898daeb31dd6167ae6e229915ab9f66b59b265eae91c5a998e"
+    }
+  ],
+  "process_audit": {
+    "checked_utc": "2026-11-17T18:50:22.282334+00:00",
+    "method": "CIM and Get-Process read-only",
+    "registered_pids_checked_absent": [
+      34016,
+      48256,
+      32188,
+      57492
+    ]
+  },
+  "execution": {
+    "supervisor_status": "COMPLETE",
+    "attempts": 1,
+    "abnormal_exits": 0,
+    "worker_exit_code": 0,
+    "start_utc": "2026-11-17T18:28:49.068000+00:00",
+    "finish_utc": "2026-11-17T18:44:13.161000+00:00",
+    "duration_seconds": 924.093,
+    "deadline_utc": "2026-11-17T19:26:59.434000+00:00",
+    "games": 20,
+    "natural_terminal": 20,
+    "worker_actions": 423,
+    "progress_units": 443,
+    "other_terminal_statuses": {
+      "terminal": 20,
+      "truncated": 0,
+      "timeout": 0,
+      "error": 0,
+      "identity-error": 0,
+      "no-result": 0,
+      "illegal": 0
+    }
+  },
+  "replay": {
+    "status": "PASS",
+    "checkpoint_hash_matches": true,
+    "scope": "read-only native replay and file identity; no browser or model evaluation",
+    "performed_by": "root; independently executed project native verifier, not this reviewer"
+  },
+  "model_results": [
+    {
+      "id": "dqn-all-sizes-e2000",
+      "games": 4,
+      "wins": 0,
+      "draws": 0,
+      "losses": 4,
+      "opening": {
+        "a": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        },
+        "b": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        }
+      },
+      "actions": 25,
+      "native_winning_pass": 0,
+      "partial_search": 0,
+      "partial_field_absent": 25,
+      "progress_messages_seen": 25,
+      "tactical_status": {
+        "preserved-no-dominance": 19,
+        "selected-verified-improvement": 5,
+        "not-applicable": 1
+      }
+    },
+    {
+      "id": "sac-all-sizes-e2000",
+      "games": 4,
+      "wins": 1,
+      "draws": 0,
+      "losses": 3,
+      "opening": {
+        "a": {
+          "wins": 1,
+          "draws": 0,
+          "losses": 1
+        },
+        "b": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        }
+      },
+      "actions": 45,
+      "native_winning_pass": 1,
+      "partial_search": 0,
+      "partial_field_absent": 44,
+      "progress_messages_seen": 44,
+      "tactical_status": {
+        "preserved-no-dominance": 30,
+        "preserved-budget-or-unsupported-position": 2,
+        "selected-verified-improvement": 5,
+        "not-applicable": 8
+      }
+    },
+    {
+      "id": "ppo-all-sizes-e2000",
+      "games": 4,
+      "wins": 1,
+      "draws": 0,
+      "losses": 3,
+      "opening": {
+        "a": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        },
+        "b": {
+          "wins": 1,
+          "draws": 0,
+          "losses": 1
+        }
+      },
+      "actions": 48,
+      "native_winning_pass": 1,
+      "partial_search": 0,
+      "partial_field_absent": 47,
+      "progress_messages_seen": 47,
+      "tactical_status": {
+        "preserved-no-dominance": 29,
+        "selected-verified-improvement": 11,
+        "not-applicable": 7,
+        "preserved-budget-or-unsupported-position": 1
+      }
+    },
+    {
+      "id": "gail-all-sizes",
+      "games": 4,
+      "wins": 2,
+      "draws": 0,
+      "losses": 2,
+      "opening": {
+        "a": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        },
+        "b": {
+          "wins": 2,
+          "draws": 0,
+          "losses": 0
+        }
+      },
+      "actions": 57,
+      "native_winning_pass": 2,
+      "partial_search": 0,
+      "partial_field_absent": 55,
+      "progress_messages_seen": 55,
+      "tactical_status": {
+        "preserved-no-dominance": 44,
+        "selected-verified-improvement": 5,
+        "not-applicable": 6,
+        "preserved-budget-or-unsupported-position": 2
+      }
+    },
+    {
+      "id": "gan-all-sizes",
+      "games": 4,
+      "wins": 0,
+      "draws": 0,
+      "losses": 4,
+      "opening": {
+        "a": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        },
+        "b": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        }
+      },
+      "actions": 29,
+      "native_winning_pass": 0,
+      "partial_search": 0,
+      "partial_field_absent": 29,
+      "progress_messages_seen": 29,
+      "tactical_status": {
+        "selected-verified-improvement": 6,
+        "preserved-no-dominance": 15,
+        "not-applicable": 8
+      }
+    }
+  ],
+  "games": [
+    {
+      "id": "opening-a-black-3-white-5",
+      "model": "gail-all-sizes",
+      "opening": "a",
+      "model_color": "BLACK",
+      "model_result": "losses",
+      "area": {
+        "BLACK": 2,
+        "WHITE": 47
+      },
+      "worker_actions": 11
+    },
+    {
+      "id": "opening-a-black-5-white-3",
+      "model": "gail-all-sizes",
+      "opening": "a",
+      "model_color": "WHITE",
+      "model_result": "losses",
+      "area": {
+        "BLACK": 40,
+        "WHITE": 2
+      },
+      "worker_actions": 10
+    },
+    {
+      "id": "opening-b-black-0-white-5",
+      "model": "dqn-all-sizes-e2000",
+      "opening": "b",
+      "model_color": "BLACK",
+      "model_result": "losses",
+      "area": {
+        "BLACK": 9,
+        "WHITE": 22
+      },
+      "worker_actions": 19
+    },
+    {
+      "id": "opening-b-black-5-white-0",
+      "model": "dqn-all-sizes-e2000",
+      "opening": "b",
+      "model_color": "WHITE",
+      "model_result": "losses",
+      "area": {
+        "BLACK": 43,
+        "WHITE": 9
+      },
+      "worker_actions": 16
+    },
+    {
+      "id": "opening-a-black-2-white-5",
+      "model": "ppo-all-sizes-e2000",
+      "opening": "a",
+      "model_color": "BLACK",
+      "model_result": "losses",
+      "area": {
+        "BLACK": 2,
+        "WHITE": 32
+      },
+      "worker_actions": 21
+    },
+    {
+      "id": "opening-a-black-5-white-2",
+      "model": "ppo-all-sizes-e2000",
+      "opening": "a",
+      "model_color": "WHITE",
+      "model_result": "losses",
+      "area": {
+        "BLACK": 52,
+        "WHITE": 6
+      },
+      "worker_actions": 14
+    },
+    {
+      "id": "opening-b-black-1-white-5",
+      "model": "sac-all-sizes-e2000",
+      "opening": "b",
+      "model_color": "BLACK",
+      "model_result": "losses",
+      "area": {
+        "BLACK": 4,
+        "WHITE": 26
+      },
+      "worker_actions": 21
+    },
+    {
+      "id": "opening-b-black-5-white-1",
+      "model": "sac-all-sizes-e2000",
+      "opening": "b",
+      "model_color": "WHITE",
+      "model_result": "losses",
+      "area": {
+        "BLACK": 41,
+        "WHITE": 7
+      },
+      "worker_actions": 16
+    },
+    {
+      "id": "opening-a-black-4-white-5",
+      "model": "gan-all-sizes",
+      "opening": "a",
+      "model_color": "BLACK",
+      "model_result": "losses",
+      "area": {
+        "BLACK": 12,
+        "WHITE": 43
+      },
+      "worker_actions": 20
+    },
+    {
+      "id": "opening-a-black-5-white-4",
+      "model": "gan-all-sizes",
+      "opening": "a",
+      "model_color": "WHITE",
+      "model_result": "losses",
+      "area": {
+        "BLACK": 47,
+        "WHITE": 2
+      },
+      "worker_actions": 12
+    },
+    {
+      "id": "opening-b-black-3-white-5",
+      "model": "gail-all-sizes",
+      "opening": "b",
+      "model_color": "BLACK",
+      "model_result": "wins",
+      "area": {
+        "BLACK": 27,
+        "WHITE": 19
+      },
+      "worker_actions": 50
+    },
+    {
+      "id": "opening-b-black-5-white-3",
+      "model": "gail-all-sizes",
+      "opening": "b",
+      "model_color": "WHITE",
+      "model_result": "wins",
+      "area": {
+        "BLACK": 21,
+        "WHITE": 29
+      },
+      "worker_actions": 43
+    },
+    {
+      "id": "opening-a-black-0-white-5",
+      "model": "dqn-all-sizes-e2000",
+      "opening": "a",
+      "model_color": "BLACK",
+      "model_result": "losses",
+      "area": {
+        "BLACK": 2,
+        "WHITE": 23
+      },
+      "worker_actions": 11
+    },
+    {
+      "id": "opening-a-black-5-white-0",
+      "model": "dqn-all-sizes-e2000",
+      "opening": "a",
+      "model_color": "WHITE",
+      "model_result": "losses",
+      "area": {
+        "BLACK": 47,
+        "WHITE": 2
+      },
+      "worker_actions": 10
+    },
+    {
+      "id": "opening-b-black-2-white-5",
+      "model": "ppo-all-sizes-e2000",
+      "opening": "b",
+      "model_color": "BLACK",
+      "model_result": "wins",
+      "area": {
+        "BLACK": 28,
+        "WHITE": 4
+      },
+      "worker_actions": 36
+    },
+    {
+      "id": "opening-b-black-5-white-2",
+      "model": "ppo-all-sizes-e2000",
+      "opening": "b",
+      "model_color": "WHITE",
+      "model_result": "losses",
+      "area": {
+        "BLACK": 42,
+        "WHITE": 7
+      },
+      "worker_actions": 28
+    },
+    {
+      "id": "opening-a-black-1-white-5",
+      "model": "sac-all-sizes-e2000",
+      "opening": "a",
+      "model_color": "BLACK",
+      "model_result": "losses",
+      "area": {
+        "BLACK": 9,
+        "WHITE": 36
+      },
+      "worker_actions": 25
+    },
+    {
+      "id": "opening-a-black-5-white-1",
+      "model": "sac-all-sizes-e2000",
+      "opening": "a",
+      "model_color": "WHITE",
+      "model_result": "wins",
+      "area": {
+        "BLACK": 18,
+        "WHITE": 26
+      },
+      "worker_actions": 31
+    },
+    {
+      "id": "opening-b-black-4-white-5",
+      "model": "gan-all-sizes",
+      "opening": "b",
+      "model_color": "BLACK",
+      "model_result": "losses",
+      "area": {
+        "BLACK": 6,
+        "WHITE": 31
+      },
+      "worker_actions": 16
+    },
+    {
+      "id": "opening-b-black-5-white-4",
+      "model": "gan-all-sizes",
+      "opening": "b",
+      "model_color": "WHITE",
+      "model_result": "losses",
+      "area": {
+        "BLACK": 42,
+        "WHITE": 9
+      },
+      "worker_actions": 13
+    }
+  ],
+  "action_sources": {
+    "model_free_combined": {
+      "actions": 204,
+      "partial_missing": 200,
+      "progress_messages_seen": 200,
+      "tactical_preserved-no-dominance": 137,
+      "tactical_selected-verified-improvement": 32,
+      "tactical_not-applicable": 30,
+      "passes": 7,
+      "partial_false": 4,
+      "native_winning_pass": 4,
+      "tactical_preserved-budget-or-unsupported-position": 5
+    },
+    "minimax": {
+      "actions": 219,
+      "passes": 19,
+      "partial_true": 81,
+      "partial_false": 138,
+      "partial_missing": 0,
+      "native_winning_pass": 16,
+      "progress_messages_seen": 203,
+      "tactical_preserved-no-dominance": 104,
+      "tactical_preserved-budget-or-unsupported-position": 92,
+      "tactical_not-applicable": 22,
+      "tactical_selected-verified-improvement": 1
+    },
+    "note": "Counts reflect recorded status fields; lastProgress presence is not evidence of adoption. Missing partial field means unknown, not complete. Tactical status may affect raw model choices."
+  },
+  "timing_ms": {
+    "sample_count": 423,
+    "returned_p50": 212.15429999993648,
+    "returned_p95": 5096.057099999976,
+    "returned_max": 5111.545599999954,
+    "returned_over_10000": 0,
+    "accepted_p50": 224.62150000000838,
+    "accepted_p95": 5111.6821,
+    "accepted_max": 5141.907899999991,
+    "accepted_over_10000": 0
+  },
+  "limitations": [
+    "two hand-selected deterministic openings; 4 games/model and one fixed opponent; not a general strength ranking",
+    "symmetric-v1 is omitted in serialized states by contract and bound to frozen engine default; differs from product duel-first-unprotected-v1",
+    "CPU Worker response and synchronous acceptance, not browser display or iPhone timing",
+    "model-free checkpoints train-version provenance and Python/Web independent encoding not fully established; no loss causality inferred",
+    "no external publication, training, user blind test or product admission implied"
+  ],
+  "frozen_blob_checks": {
+    "web/tools/run-ai-baseline-arena-20261117.mjs": {
+      "frozen_git_blob_sha256": "eb2421e15b54718a71ae62ceab3ba608043b476c9660ed3771d37076dade0ad1",
+      "working_tree_sha256_at_audit": "9d918fd909bb1a898daeb31dd6167ae6e229915ab9f66b59b265eae91c5a998e"
+    },
+    "web/tools/verify-ai-baseline-screening-20261118.mjs": {
+      "frozen_git_blob_sha256": "83c002ba5ba1e7f9aabc0021feef6af88a4d15a8de99d2a63354392d1f78590e",
+      "working_tree_sha256_at_audit": "2c245e3e87b2c9cb9c84da61a81818316b215c63049c14af41308f259781ac62"
+    }
+  }
+}
