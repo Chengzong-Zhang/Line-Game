@@ -1,0 +1,149 @@
+{
+  "status": "PASS_BOUNDED_FIXTURES_WITH_OPEN_PID_REUSE_RISK",
+  "real_training_started": false,
+  "cases": [
+    {
+      "case": "actual-worker-kill",
+      "pass": true,
+      "attempts": 2,
+      "no_completed_units_repeated": true
+    },
+    {
+      "case": "actual-host-kill-cleans-descendant-and-resumes",
+      "pass": true,
+      "old_worker": 32368,
+      "old_descendant": 41188
+    },
+    {
+      "case": "actual-guardian-kill-cleans-descendant-and-resumes",
+      "pass": true,
+      "old_worker": 46592,
+      "old_descendant": 33172
+    },
+    {
+      "case": "actual-worker-kill-cleans-descendant-and-resumes",
+      "pass": true,
+      "old_worker": 1308,
+      "old_descendant": 32636
+    },
+    {
+      "case": "startup-host-kill-leaves-no-live-guardian-or-worker",
+      "pass": true
+    },
+    {
+      "case": "startup-guardian-kill-bounded-recovery",
+      "pass": true
+    },
+    {
+      "case": "actual-supervisor-kill-and-restart",
+      "pass": true,
+      "orphan_worker_alive": false,
+      "orphan_exit_receipt": "not-written-before-process-tree-exit"
+    },
+    {
+      "case": "duplicate-supervisor-rejected",
+      "pass": true
+    },
+    {
+      "case": "PAUSE-explicit-resume",
+      "pass": true,
+      "preserved_units": 3
+    },
+    {
+      "case": "STOP-explicit-resume",
+      "pass": true,
+      "preserved_units": 3
+    },
+    {
+      "case": "incremental-budget-yields",
+      "pass": true
+    },
+    {
+      "case": "corrupt-fatal-without-retry",
+      "pass": true
+    },
+    {
+      "case": "drift-fatal-without-retry",
+      "pass": true
+    },
+    {
+      "case": "semantic-corrupt-fatal-without-retry",
+      "pass": true
+    },
+    {
+      "case": "absolute-deadline-never-extended-on-resume",
+      "pass": true
+    },
+    {
+      "case": "no-progress-bounded-retry",
+      "pass": true,
+      "attempts": 2
+    },
+    {
+      "case": "hard-wall-budget",
+      "pass": true
+    },
+    {
+      "case": "hard-deadline-cleans-live-worker-and-descendant",
+      "pass": true
+    },
+    {
+      "case": "python-worker-contract",
+      "pass": true
+    },
+    {
+      "case": "python-guardian-kill-cleans-descendant-and-resumes",
+      "pass": true
+    },
+    {
+      "case": "detached-survives-launcher",
+      "pass": true
+    },
+    {
+      "case": "fixture-partial-write-isolated",
+      "pass": true
+    },
+    {
+      "case": "clean-versus-resumed-equivalence",
+      "pass": true
+    },
+    {
+      "case": "completed-checkpoint-revalidated-without-rerun",
+      "pass": true
+    }
+  ],
+  "operating_system": "win32",
+  "node": "v22.22.3",
+  "files": {
+    "web/tools/supervise-ai-experiment-20261117.mjs": "c9aa523fdd126331060015470b327d59543f0ee38d5473c5712e5cb0d64cba2e",
+    "web/tools/supervise-three-player-job.mjs": "5a8aa705163a291dd4e7f083b21bdf95559ed83d4c215f685d750e199487266e",
+    "web/tools/windows-job-guardian-20261117.ps1": "b5ceb0a8d6acc7d631012e9f93f8b4e8a2e2d092c4b887537496aa4b04b16a48",
+    "C:\\Program Files\\nodejs\\node.exe": "780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b",
+    "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe": "d8f182560210d43baaf767d482ad1dc1207372522e91413b9d5e515a875e552d",
+    "web/web前端/tests/fixtures/supervised-job-worker.mjs": "9df6d885462f4bb6cdcb83331838edaa24e311d75055762e774d80bef9133648",
+    "web/web前端/tests/verify-ai-experiment-recovery-20261117.mjs": "af3b335541a688d44dd97fcc91a1758af8487b5e5dd4213f6e34c2a7b825ee06"
+  },
+  "scope": "OS leases, killed worker/supervisor, atomic deterministic fixture recovery, explicit pause/stop, corruption/source drift, retry and wall bounds; not real trainer/arena recovery; derived fixture tests partial-write isolation; actual workers must separately verify it.",
+  "artifact_directory": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\tmp\\high-level-ai-20261117\\recovery\\1794927721284",
+  "independent_review": "BLOCKED_PENDING_EXACT_HOST_CREATION_IDENTITY",
+  "verification_command": "node web/web前端/tests/verify-ai-experiment-recovery-20261117.mjs",
+  "exit_code": 0,
+  "elapsed_seconds_approx": 65,
+  "outer_timeout_seconds": 115,
+  "pid_audit": {
+    "recorded_unique_pids": 136,
+    "fixture_processes_found": 0,
+    "note": "One recorded numeric PID was briefly reused by conhost; it later disappeared and was not touched."
+  },
+  "limitations": [
+    "A PID may be reused between inherited-parent PID query and OpenProcess; same-image validation and nonce do not prove process creation identity. This blocks admission.",
+    "Node and PowerShell executable hashes are checked at each attempt and approximately every 10 seconds during execution; source and config checks run each supervisor poll.",
+    "PowerShell Add-Type compiler, .NET assemblies, Windows components, Python runtime and other transitive job dependencies are not automatically frozen by these hashes.",
+    "Fixtures do not establish actual arena or training checkpoint/recovery correctness, real-time deadlines, login recovery, or product strength."
+  ],
+  "previous_runs": {
+    "initial": "working/tmp/high-level-ai-20261117/recovery/1794927061663 (failed because the fixture retained a child reference; evidence preserved)",
+    "second": "working/tmp/high-level-ai-20261117/recovery/1794927332050 (23 passed; superseded by additional assertions)",
+    "third": "working/tmp/high-level-ai-20261117/recovery/1794927721284 (24 passed, still subject to open PID identity risk)"
+  }
+}

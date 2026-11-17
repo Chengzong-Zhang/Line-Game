@@ -1,0 +1,99 @@
+{
+  "status": "PASS_GENERIC_SUPERVISOR_FIXTURES",
+  "real_training_started": false,
+  "cases": [
+    {
+      "case": "actual-worker-kill",
+      "pass": true,
+      "attempts": 2,
+      "no_completed_units_repeated": true
+    },
+    {
+      "case": "actual-supervisor-kill-and-restart",
+      "pass": true,
+      "orphan_worker_alive": false,
+      "orphan_exit_receipt": "not-written-before-process-tree-exit"
+    },
+    {
+      "case": "duplicate-supervisor-rejected",
+      "pass": true
+    },
+    {
+      "case": "PAUSE-explicit-resume",
+      "pass": true,
+      "preserved_units": 3
+    },
+    {
+      "case": "STOP-explicit-resume",
+      "pass": true,
+      "preserved_units": 3
+    },
+    {
+      "case": "incremental-budget-yields",
+      "pass": true
+    },
+    {
+      "case": "corrupt-fatal-without-retry",
+      "pass": true
+    },
+    {
+      "case": "drift-fatal-without-retry",
+      "pass": true
+    },
+    {
+      "case": "semantic-corrupt-fatal-without-retry",
+      "pass": true
+    },
+    {
+      "case": "no-progress-bounded-retry",
+      "pass": true,
+      "attempts": 2
+    },
+    {
+      "case": "hard-wall-budget",
+      "pass": true
+    },
+    {
+      "case": "python-worker-contract",
+      "pass": true
+    },
+    {
+      "case": "detached-survives-launcher",
+      "pass": true
+    },
+    {
+      "case": "fixture-partial-write-isolated",
+      "pass": true
+    },
+    {
+      "case": "clean-versus-resumed-equivalence",
+      "pass": true
+    },
+    {
+      "case": "completed-checkpoint-revalidated-without-rerun",
+      "pass": true
+    }
+  ],
+  "operating_system": "win32",
+  "node": "v22.22.3",
+  "files": {
+    "web/tools/supervise-ai-experiment-20261117.mjs": "c9aa523fdd126331060015470b327d59543f0ee38d5473c5712e5cb0d64cba2e",
+    "web/tools/supervise-three-player-job.mjs": "a4f05cb802ad9479faae0e7121bce0ad66bc81f56fe5bbdeaa4d33e0bb63fe8c",
+    "web/web前端/tests/fixtures/supervised-job-worker.mjs": "9df6d885462f4bb6cdcb83331838edaa24e311d75055762e774d80bef9133648",
+    "web/web前端/tests/verify-ai-experiment-recovery-20261117.mjs": "b2f2544d0ab68a1a92a7f41af861f65312b1d192c2005d8ce19054de3c7f9bde"
+  },
+  "scope": "OS leases, killed worker/supervisor, atomic deterministic fixture recovery, explicit pause/stop, corruption/source drift, retry and wall bounds; not real trainer/arena recovery; derived fixture tests partial-write isolation; actual workers must separately verify it.",
+  "artifact_directory": "tmp/high-level-ai-20261117/recovery/1794924099138",
+  "verification_command": "node web/web前端/tests/verify-ai-experiment-recovery-20261117.mjs",
+  "exit_code": 0,
+  "superseded_for_admission": true,
+  "admission_status": "FAIL_HOST_KILL_REPRODUCED",
+  "red_test": {
+    "units_before": 2,
+    "units_after": 7,
+    "host_pid": 33572,
+    "worker_pid": 54040,
+    "artifact_directory": "tmp/high-level-ai-20261117/recovery/host-red",
+    "limitations": "post-kill PID check occurred after progress advanced; worker was no longer alive at that later observation; no cleanup kill executed"
+  }
+}

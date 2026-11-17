@@ -1,7 +1,7 @@
 // Bounded local supervision. Workers own scientific checkpoint validation;
 // this process owns lifetime, duplicate exclusion, budgets and retry evidence.
-import { createHash } from "node:crypto";
-import { fork, spawn } from "node:child_process";
+import { createHash, randomBytes } from "node:crypto";
+import { fork, spawn, spawnSync } from "node:child_process";
 import { createServer } from "node:net";
 import { appendFile, mkdir, readFile, realpath, rename, unlink, writeFile } from "node:fs/promises";
 import { closeSync, openSync } from "node:fs";
@@ -9,6 +9,9 @@ import { dirname, isAbsolute, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const SELF = fileURLToPath(import.meta.url);
+const WINDOWS_GUARDIAN = resolve(dirname(SELF), "windows-job-guardian-20261117.ps1");
+const WINDOWS_POWERSHELL = process.platform === "win32"
+  ? resolve(process.env.SystemRoot, "System32/WindowsPowerShell/v1.0/powershell.exe") : null;
 const sha = (value) => createHash("sha256").update(value).digest("hex");
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 const exists = async (path) => { try { await readFile(path); return true; } catch (error) { if (error.code === "ENOENT") return false; throw error; } };
@@ -64,6 +67,9 @@ async function loadJob(path) {
       || !Array.isArray(job.identity_files) || job.identity_files.length < 2) {
     throw new Error("Invalid supervisor job. Use absolute run_root/cwd and frozen identity_files.");
   }
+  if (job.absolute_deadline_epoch_ms !== undefined && (!Number.isSafeInteger(job.absolute_deadline_epoch_ms) || job.absolute_deadline_epoch_ms <= 0)) {
+    throw new Error("Invalid absolute_deadline_epoch_ms.");
+  }
   job.max_wall_seconds = positive(job.max_wall_seconds, 1800, "max_wall_seconds");
   job.worker_wall_seconds = positive(job.worker_wall_seconds, 300, "worker_wall_seconds");
   job.stop_grace_seconds = positive(job.stop_grace_seconds, 3, "stop_grace_seconds", 30);
@@ -75,7 +81,7 @@ async function loadJob(path) {
     }
   }
   const identityFiles = {};
-  for (const path of [SELF, ...job.identity_files.map((path) => resolve(job.cwd, path))]) {
+  for (const path of [SELF, ...(process.platform === "win32" ? [WINDOWS_GUARDIAN, WINDOWS_POWERSHELL, process.execPath] : []), ...job.identity_files.map((path) => resolve(job.cwd, path))]) {
     identityFiles[path] = sha(await readFile(path));
   }
   const identity = sha(JSON.stringify({ raw_job_sha256: sha(raw), identity_files: identityFiles }));
@@ -95,6 +101,78 @@ async function hostMain(jobPath, attempt, expectedIdentity) {
     cancelled ??= reason;
     if (child && child.exitCode === null && child.signalCode === null) child.kill("SIGKILL");
   };
+  if (process.platform === "win32") {
+    const nonce = randomBytes(32).toString("hex");
+    let guardian, cancelled = null, launch = null, output = "", diagnostics = "";
+    const cancel = (reason) => {
+      cancelled ??= reason;
+      if (guardian?.stdin.writable) guardian.stdin.end("cancel\n");
+    };
+    const onDisconnect = () => cancel("SUPERVISOR_EXIT");
+    const onMessage = (message) => { if (message?.type === "cancel") cancel(message.reason ?? "CANCELLED"); };
+    process.on("disconnect", onDisconnect); process.on("message", onMessage);
+    try {
+      if (!process.connected) throw new Error("Supervisor disconnected before guardian spawn.");
+      // The query is performed while this host is alive; its exact 64-bit
+      // FILETIME remains a decimal string and never passes through a JS number.
+      const query = `[Console]::Out.Write([Diagnostics.Process]::GetProcessById(${process.pid}).StartTime.ToUniversalTime().ToFileTimeUtc().ToString([Globalization.CultureInfo]::InvariantCulture))`;
+      const probe = spawnSync(WINDOWS_POWERSHELL, ["-NoLogo", "-NoProfile", "-NonInteractive", "-EncodedCommand",
+        Buffer.from(query, "utf16le").toString("base64")], { windowsHide: true, encoding: "utf8", timeout: 10000 });
+      const hostCreationFiletime = probe.stdout?.trim();
+      if (probe.error || probe.status !== 0 || !/^[0-9]{1,20}$/.test(hostCreationFiletime ?? "")) {
+        throw new Error("Cannot establish host creation identity.");
+      }
+      if (!process.connected || cancelled) throw new Error("Supervisor disconnected before guardian spawn.");
+      guardian = spawn(WINDOWS_POWERSHELL, ["-NoLogo", "-NoProfile", "-NonInteractive", "-File", WINDOWS_GUARDIAN,
+        "-HostPid", String(process.pid), "-Nonce", nonce], {
+        cwd: job.cwd, windowsHide: true, stdio: ["pipe", "pipe", "pipe"],
+        env: { ...process.env, LIFELINE_GUARDIAN_ATTEMPT: String(attempt) },
+      });
+      guardian.stdin.on("error", () => {});
+      await atomic(resolve(runRoot, `worker-${attempt}.guardian.json`),
+        { attempt, host_pid: process.pid, guardian_pid: guardian.pid, identity });
+      const payload = { nonce, host_image: process.execPath, host_creation_filetime: hostCreationFiletime, name: sha(runRoot.toLowerCase()), cwd: job.cwd,
+        command: job.command, stdout: resolve(runRoot, `worker-${attempt}.stdout.log`),
+        stderr: resolve(runRoot, `worker-${attempt}.stderr.log`) };
+      guardian.stdin.write(`${JSON.stringify(payload)}\n`);
+      if (cancelled) guardian.stdin.end("cancel\n");
+      let pending = "";
+      guardian.stdout.on("data", (chunk) => {
+        pending += chunk.toString();
+        const lines = pending.split(/\r?\n/); pending = lines.pop();
+        for (const line of lines) {
+          const match = /^STARTED (\d+)$/.exec(line);
+          if (match) {
+            launch = { attempt, host_pid: process.pid, guardian_pid: guardian.pid,
+              worker_pid: Number(match[1]), started_epoch_ms: Date.now(), identity };
+            // Completion awaits this write before it writes the exit receipt.
+            launchWrite = atomic(resolve(runRoot, `worker-${attempt}.launch.json`), launch).then(() => {
+              if (process.connected) process.send({ type: "started", ...launch });
+            });
+          } else output += `${line}\n`;
+        }
+      });
+      let launchWrite = Promise.resolve();
+      guardian.stderr.on("data", (chunk) => { diagnostics += chunk.toString(); });
+      const result = await new Promise((done) => {
+        guardian.once("error", (error) => done({ exit_code: 78, signal: null, spawn_error: error.message }));
+        guardian.once("close", (code, signal) => done({ exit_code: code ?? 78, signal }));
+      });
+      await launchWrite;
+      if (diagnostics) await appendFile(resolve(runRoot, `worker-${attempt}.stderr.log`), diagnostics);
+      if (!launch && result.exit_code === 0) result.exit_code = 78;
+      const receipt = { ...(launch ?? { attempt, host_pid: process.pid, guardian_pid: guardian.pid, identity }),
+        ...result, cancelled, finished_epoch_ms: Date.now() };
+      await atomic(resolve(runRoot, `worker-${attempt}.exit.json`), receipt);
+      if (process.connected) process.send({ type: "finished", ...receipt });
+    } finally {
+      process.off("disconnect", onDisconnect); process.off("message", onMessage);
+      if (guardian?.stdin.writable) guardian.stdin.end("cancel\n");
+      await guard.close();
+      if (process.connected) process.disconnect();
+    }
+    return;
+  }
   process.on("disconnect", () => terminate("SUPERVISOR_EXIT"));
   process.on("message", (message) => { if (message?.type === "cancel") terminate(message.reason ?? "CANCELLED"); });
   const stdout = openSync(resolve(runRoot, `worker-${attempt}.stdout.log`), "a");
@@ -156,11 +234,15 @@ async function supervisorMain(jobPath, resume) {
     state.progress_units = value.progress_units;
     return value;
   };
-  const checkIdentity = async () => {
+  let lastInterpreterCheck = 0;
+  const checkIdentity = async (forceInterpreter = false) => {
     if (sha(await readFile(jobPath)) !== frozen.rawHash) throw new Error("Supervisor job configuration drift.");
+    const checkInterpreter = forceInterpreter || Date.now() - lastInterpreterCheck >= 10000;
     for (const [path, hash] of Object.entries(frozen.identityFiles)) {
+      if (!checkInterpreter && process.platform === "win32" && [WINDOWS_POWERSHELL, process.execPath].includes(path)) continue;
       if (sha(await readFile(path)) !== hash) throw new Error(`Frozen source/configuration drift: ${path}`);
     }
+    if (checkInterpreter) lastInterpreterCheck = Date.now();
   };
   const onSignal = () => { exitRequested = "INTERRUPTED"; };
   process.on("SIGINT", onSignal); process.on("SIGTERM", onSignal);
@@ -172,13 +254,13 @@ async function supervisorMain(jobPath, resume) {
     } else {
       state = { schema: "lifeline-supervisor-state-v1", identity, status: "PREPARED",
         attempts: 0, abnormal_exits: 0, no_progress_exits: 0, progress_units: 0,
-        worker_identity: null, active_attempt: null, deadline_epoch_ms: Date.now() + job.max_wall_seconds * 1000 };
+        worker_identity: null, active_attempt: null, deadline_epoch_ms: Math.min(Date.now() + job.max_wall_seconds * 1000, job.absolute_deadline_epoch_ms ?? Infinity) };
     }
     state.supervisor_pid = process.pid;
     state.supervisor_lease_port = guard.port;
     if (resume) {
       await remove(resolve(runRoot, "PAUSE")); await remove(resolve(runRoot, "STOP"));
-      if (["PAUSED", "STOPPED", "BUDGET_EXHAUSTED", "INTERRUPTED"].includes(state.status)) {
+      if (job.absolute_deadline_epoch_ms === undefined && ["PAUSED", "STOPPED", "BUDGET_EXHAUSTED", "INTERRUPTED"].includes(state.status)) {
         state.deadline_epoch_ms = Date.now() + job.max_wall_seconds * 1000;
       }
       await event("EXPLICIT_RESUME");
@@ -203,7 +285,7 @@ async function supervisorMain(jobPath, resume) {
     }
     await save();
     while (true) {
-      await checkIdentity();
+      await checkIdentity(true);
       const current = await progress();
       const paused = await marker();
       if (paused) return await finish(paused, 75);

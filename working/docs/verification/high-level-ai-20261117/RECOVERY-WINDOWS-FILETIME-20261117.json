@@ -1,0 +1,148 @@
+{
+  "status": "PASS_BOUNDED_FIXTURES_AWAITING_INDEPENDENT_REVIEW",
+  "real_training_started": false,
+  "cases": [
+    {
+      "case": "forged-host-creation-filetime-fails-closed",
+      "pass": true
+    },
+    {
+      "case": "actual-worker-kill",
+      "pass": true,
+      "attempts": 2,
+      "no_completed_units_repeated": true
+    },
+    {
+      "case": "actual-host-kill-cleans-descendant-and-resumes",
+      "pass": true,
+      "old_worker": 51908,
+      "old_descendant": 31528
+    },
+    {
+      "case": "actual-guardian-kill-cleans-descendant-and-resumes",
+      "pass": true,
+      "old_worker": 32668,
+      "old_descendant": 28188
+    },
+    {
+      "case": "actual-worker-kill-cleans-descendant-and-resumes",
+      "pass": true,
+      "old_worker": 33532,
+      "old_descendant": 43696
+    },
+    {
+      "case": "startup-host-kill-leaves-no-live-guardian-or-worker",
+      "pass": true
+    },
+    {
+      "case": "startup-guardian-kill-bounded-recovery",
+      "pass": true
+    },
+    {
+      "case": "actual-supervisor-kill-and-restart",
+      "pass": true,
+      "orphan_worker_alive": false,
+      "orphan_exit_receipt": "not-written-before-process-tree-exit"
+    },
+    {
+      "case": "duplicate-supervisor-rejected",
+      "pass": true
+    },
+    {
+      "case": "PAUSE-explicit-resume",
+      "pass": true,
+      "preserved_units": 3
+    },
+    {
+      "case": "STOP-explicit-resume",
+      "pass": true,
+      "preserved_units": 3
+    },
+    {
+      "case": "incremental-budget-yields",
+      "pass": true
+    },
+    {
+      "case": "corrupt-fatal-without-retry",
+      "pass": true
+    },
+    {
+      "case": "drift-fatal-without-retry",
+      "pass": true
+    },
+    {
+      "case": "semantic-corrupt-fatal-without-retry",
+      "pass": true
+    },
+    {
+      "case": "absolute-deadline-never-extended-on-resume",
+      "pass": true
+    },
+    {
+      "case": "no-progress-bounded-retry",
+      "pass": true,
+      "attempts": 2
+    },
+    {
+      "case": "hard-wall-budget",
+      "pass": true
+    },
+    {
+      "case": "hard-deadline-cleans-live-worker-and-descendant",
+      "pass": true
+    },
+    {
+      "case": "python-worker-contract",
+      "pass": true
+    },
+    {
+      "case": "python-guardian-kill-cleans-descendant-and-resumes",
+      "pass": true
+    },
+    {
+      "case": "detached-survives-launcher",
+      "pass": true
+    },
+    {
+      "case": "fixture-partial-write-isolated",
+      "pass": true
+    },
+    {
+      "case": "clean-versus-resumed-equivalence",
+      "pass": true
+    },
+    {
+      "case": "completed-checkpoint-revalidated-without-rerun",
+      "pass": true
+    }
+  ],
+  "operating_system": "win32",
+  "node": "v22.22.3",
+  "files": {
+    "web/tools/supervise-ai-experiment-20261117.mjs": "c9aa523fdd126331060015470b327d59543f0ee38d5473c5712e5cb0d64cba2e",
+    "web/tools/supervise-three-player-job.mjs": "177db73fdb778f2e25589a0f98d6e70b6b7bee7b4a070451518306b039f1d325",
+    "web/tools/windows-job-guardian-20261117.ps1": "22d5070a7a106772768a5ea8ee231563f7b1d8b5206094d1d3ef93e9d3a3dd82",
+    "C:\\Program Files\\nodejs\\node.exe": "780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b",
+    "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe": "d8f182560210d43baaf767d482ad1dc1207372522e91413b9d5e515a875e552d",
+    "web/web前端/tests/fixtures/supervised-job-worker.mjs": "9df6d885462f4bb6cdcb83331838edaa24e311d75055762e774d80bef9133648",
+    "web/web前端/tests/verify-ai-experiment-recovery-20261117.mjs": "312b573b42eaf1110c35b7e8bfe151016598a511e7fbe5d50182a74a995c5ac2"
+  },
+  "scope": "OS leases, killed worker/supervisor, atomic deterministic fixture recovery, explicit pause/stop, corruption/source drift, retry and wall bounds; not real trainer/arena recovery; derived fixture tests partial-write isolation; actual workers must separately verify it.",
+  "artifact_directory": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\tmp\\high-level-ai-20261117\\recovery\\1794928218832",
+  "independent_review": "PENDING_CURRENT_HASHES",
+  "verification_command": "node web/web前端/tests/verify-ai-experiment-recovery-20261117.mjs",
+  "exit_code": 0,
+  "elapsed_seconds_approx": 72,
+  "outer_timeout_seconds": 115,
+  "pid_audit": {
+    "recorded_unique_pids": 136,
+    "live_recorded_pids": 0
+  },
+  "supersedes_for_current_source": "RECOVERY-WINDOWS-JOB-20261117.json",
+  "limitations": [
+    "The test injects a forged creation FILETIME and kills actual host/guardian processes; it does not force the OS to reuse the original PID during the precise race.",
+    "Node and PowerShell executable hashes are checked before each attempt and approximately every 10 seconds during execution; source and config checks run each supervisor poll.",
+    "PowerShell Add-Type compiler, .NET assemblies, Windows components, Python runtime and other transitive job dependencies are not automatically frozen by these hashes.",
+    "Fixtures do not establish actual arena or training checkpoint/recovery correctness, strict real-time deadlines, login recovery, or product strength."
+  ]
+}
