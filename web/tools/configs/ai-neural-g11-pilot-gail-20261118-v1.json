@@ -1,0 +1,26 @@
+{
+  "schema": "lifeline-baseline-arena-v2",
+  "description": "Two-game seat-swapped g11 compatibility and cost pilot, existing model versus Minimax depth3",
+  "profiles": [
+    {
+      "strategy": "model-free",
+      "modelId": "gail-all-sizes",
+      "timeLimitMs": 5000
+    },
+    {
+      "strategy": "minimax",
+      "depth": 3,
+      "timeLimitMs": 5000
+    }
+  ],
+  "timeoutMs": 10000,
+  "maxPlies": 200,
+  "settings": {
+    "gridSize": 11,
+    "playerCount": 2,
+    "boardShape": "triangle",
+    "rulesVersion": "territory-v3",
+    "rootMode": "classic",
+    "deferTerritoryUpdates": true
+  }
+}

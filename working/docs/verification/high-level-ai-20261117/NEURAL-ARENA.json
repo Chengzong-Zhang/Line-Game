@@ -1,0 +1,76 @@
+{
+  "schema": "lifeline-neural-arena-integration-v2",
+  "status": "recovery-fixtures-passed-review-pending",
+  "example": "web/tools/configs/ai-neural-arena-20261117-v2.json",
+  "verification": "web/tools/verify-ai-neural-arena-20261117-v2.mjs",
+  "historical_v1_head": "803273a1645a71debc43c8bb1bab59c3a6104e40",
+  "research_models": 12,
+  "model_free_models": 5,
+  "strength_claim": false,
+  "long_run_recovery_verified": false,
+  "model_free_worker_model_info": null,
+  "legacy_point_only_pass_limitation": true,
+  "tests": [
+    {
+      "command": "node web/tools/verify-ai-baseline-arena-20261117.mjs",
+      "exit": 0,
+      "seconds": 7.36
+    },
+    {
+      "command": "node web/tools/verify-ai-baseline-supervisor-20261117.mjs",
+      "exit": 0,
+      "seconds": 8.08
+    },
+    {
+      "command": "node web/tools/verify-ai-neural-arena-20261117-v2.mjs",
+      "exit": 0,
+      "seconds": 3.33,
+      "fixture_sha256_at_test": "72109bc1c5e3ab930a04ed1519aaed6217e0a1dadb9298b6d5cd8e983bf7cba1",
+      "note": "Earlier fixture version; additional prefix and unit assertions not yet run"
+    },
+    {
+      "command": "node web/tools/verify-ai-neural-arena-20261117-v2.mjs",
+      "exit": 0,
+      "seconds": 3.41,
+      "run_root": "working/tmp/high-level-ai-20261117/arena/neural-v2-Ed0UrE"
+    },
+    {
+      "command": "node web/tools/verify-ai-neural-supervisor-20261117-v2.mjs",
+      "exit": 0,
+      "seconds": 11.14,
+      "run_root": "working/tmp/high-level-ai-20261117/arena/neural-supervisor-kill-sKaak9",
+      "attempts": 2,
+      "actions": 16,
+      "units": 18,
+      "scope": "one neural-puct model; arena worker kill on Windows, not host reboot"
+    },
+    {
+      "command": "node web/tools/verify-ai-neural-arena-20261117-v2.mjs",
+      "exit": 0,
+      "seconds": 2.88,
+      "run_root": "working/tmp/high-level-ai-20261117/arena/neural-v2-UIPZxj",
+      "config_sha256": "5df5ac950dadd811a817667edbc7bbba6b8af7e3f106caafdf6d981085a0ad5a",
+      "receipt": "working/tmp/high-level-ai-20261117/arena/verify-ai-neural-arena-20261117-v2.mjs.lf-final-window.log"
+    },
+    {
+      "command": "node web/tools/verify-ai-neural-supervisor-20261117-v2.mjs",
+      "exit": 0,
+      "seconds": 10.12,
+      "run_root": "working/tmp/high-level-ai-20261117/arena/neural-supervisor-kill-8srNk9",
+      "generated_config_sha256": "bd6d6b9fd21a7e17d3826b360d0096e431ff4a0bf9cf22b1b745372d4c171228",
+      "receipt": "working/tmp/high-level-ai-20261117/arena/verify-ai-neural-supervisor-20261117-v2.mjs.lf-final-window.log",
+      "attempts": 2,
+      "actions": 16,
+      "units": 18,
+      "scope": "one neural-puct model; arena worker kill on Windows, not host reboot"
+    }
+  ],
+  "source_sha256": {
+    "runner": "7f76055afb27ca011644efe27872683ece7ff116c2bb24250f4645da6ffc288c",
+    "config": "5df5ac950dadd811a817667edbc7bbba6b8af7e3f106caafdf6d981085a0ad5a",
+    "fixture": "7e99c6b691a909882e204b7fd70e206f14780be535d4a8774123c5ae0887a227",
+    "supervisor_fixture": "02bc8fe7e94100245d4d0ae649abfb7c81e247f3d7394f038d70b233d972920d",
+    "config_before_lf_normalization": "837f043ad43a12edd7cfc2ec1dc4186a8884aef898fe1cb0b234980d4f69075d",
+    "model_free_runtime": "3c4789f55912a240ff0174c58567d479ca1e1b953b371639a3ba7665a3141a92"
+  }
+}

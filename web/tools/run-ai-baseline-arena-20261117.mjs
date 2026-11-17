@@ -1,6 +1,6 @@
 import { readFile, readdir, mkdir, rename } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { Worker } from "node:worker_threads";
 import { GameEngine } from "../web前端/GameEngine.js";
 import {
@@ -26,7 +26,7 @@ const settings = {
   deferTerritoryUpdates: true,
 };
 const digest = (v) => sha(JSON.stringify(v));
-function makeGame(actions = []) {
+function makeGame(actions = [], inspect = () => {}) {
   const game = new GameEngine(settings);
   game._isReplayingBatch = true;
   for (const a of actions) {
@@ -36,6 +36,7 @@ function makeGame(actions = []) {
       digest(serializeEngineState(game)) !== a.before
     )
       throw Error("Corrupt replay pre-state");
+    inspect(game, a);
     const result =
       a.type === "pass"
         ? game.skipTurn()
@@ -56,7 +57,29 @@ function score(game) {
   return { area, leaders: Object.keys(area).filter((p) => area[p] === max) };
 }
 const adapter = `const {parentPort,workerData}=require('node:worker_threads');globalThis.self={postMessage:m=>parentPort.postMessage(m)};import(workerData.url).then(()=>self.onmessage({data:workerData.request})).catch(e=>{throw e});`;
-async function decision(game, profile, id, timeoutMs, start) {
+// v2 uses the real Worker and permits only frozen, exact file URLs. There is no
+// network fallback and every response is rehashed inside the Worker.
+const neuralAdapter = `
+const { parentPort, workerData } = require("node:worker_threads");
+const { readFile } = require("node:fs/promises");
+const { webcrypto, createHash } = require("node:crypto");
+globalThis.crypto = webcrypto;
+globalThis.self = { postMessage: message => parentPort.postMessage(message) };
+globalThis.fetch = async input => {
+  const url = String(input);
+  const expected = workerData.allow[url];
+  if (!expected) throw Error("Forbidden model fetch: " + url);
+  const bytes = await readFile(new URL(url));
+  const actual = createHash("sha256").update(bytes).digest("hex");
+  if (actual !== expected) throw Error("Model asset hash mismatch: " + url);
+  parentPort.postMessage({ type: "ARENA_FETCH", url, sha256: actual });
+  return new Response(bytes, { status: 200 });
+};
+import(workerData.url)
+  .then(() => self.onmessage({ data: workerData.request }))
+  .catch(error => { throw error; });
+`;
+async function decision(game, profile, id, timeoutMs, start, neuralAssets = null, recordV2 = false) {
   const state = serializeEngineState(game),
     request = captureWorkerRequest(game, id);
   const data = {
@@ -70,14 +93,17 @@ async function decision(game, profile, id, timeoutMs, start) {
   };
   const workerStart = performance.now();
   const preparationMs = workerStart - start;
-  const w = new Worker(adapter, {
+  const w = new Worker(neuralAssets ? neuralAdapter : adapter, {
     eval: true,
     workerData: {
       url: new URL("../web前端/AIWorker.js", import.meta.url).href,
       request: data,
+      ...(neuralAssets ? { allow: neuralAssets.allow } : {}),
     },
   });
   let timer;
+  const fetched = [];
+  let ready = null, lastProgress = null;
   try {
     const result = await new Promise((done) => {
       let finished = false;
@@ -93,7 +119,10 @@ async function decision(game, profile, id, timeoutMs, start) {
         Math.max(0, timeoutMs - (performance.now() - start)),
       );
       w.on("message", (m) => {
-        if (m.type === "RESULT") end("result", m);
+        if (m.type === "ARENA_FETCH") fetched.push({ url: m.url, sha256: m.sha256 });
+        else if (m.type === "READY") ready = m;
+        else if (m.type === "PROGRESS") lastProgress = m;
+        else if (m.type === "RESULT") end("result", m);
         else if (m.type === "ERROR") end("error", m);
       });
       w.on("error", (e) => end("error", String(e)));
@@ -113,21 +142,44 @@ async function decision(game, profile, id, timeoutMs, start) {
         status: "timeout",
         ...timings(),
         detail: "response exceeded budget",
+        ...(recordV2 ? { request: data, fetched, ready, lastProgress } : {}),
       };
     if (result.status !== "result")
       return {
         status: result.status,
         ...timings(),
         detail: result.message ?? null,
+        ...(recordV2 ? { request: data, fetched, ready, lastProgress } : {}),
       };
     const m = result.message,
       move = m.moves?.[0];
     if (
       !isWorkerResultForRequest(game, request, m) ||
-      m.strategy !== profile.strategy
+      m.strategy !== profile.strategy ||
+      (recordV2 && (!ready || !isWorkerResultForRequest(game, request, ready) || ready.strategy !== profile.strategy))
     )
-      return { status: "identity-error", ...timings() };
-    if (!move) return { status: "no-result", ...timings() };
+      return { status: "identity-error", ...timings(), ...(recordV2 ? { detail: { request: data, fetched, ready, lastProgress, result: m } } : {}) };
+    if (neuralAssets) {
+      const expected = neuralAssets.byId[profile.modelId];
+      const needed = [expected.manifestUrl, expected.assetUrl,
+        ...(profile.strategy === "neural-puct" ? neuralAssets.researchManifestUrls : [])];
+      if (!needed.every(url => fetched.some(item => item.url === url && item.sha256 === neuralAssets.allow[url])) ||
+          (profile.strategy === "neural-puct" && m.modelInfo?.id !== profile.modelId) ||
+          (profile.strategy === "model-free" && m.modelInfo !== null))
+        return { status: "identity-error", ...timings(), detail: { request: data, fetched, modelInfo: m.modelInfo ?? null } };
+    }
+    if (!move) return {
+      status: "no-result", ...timings(),
+      ...(recordV2 ? { detail: { request: data, fetched, ready, lastProgress, result: m } } : {}),
+    };
+    const evidence = recordV2 ? {
+      modelInfo: m.modelInfo ?? null,
+      tacticalInfo: m.tacticalInfo ?? null,
+      workerEvidence: { request: data, ready, lastProgress, result: m },
+      ...(neuralAssets ? { modelSource: {
+        fetched, selected: neuralAssets.byId[profile.modelId],
+      } } : {}),
+    } : {};
     if (move.type === "pass" && move.point === null)
       return {
         status: "action",
@@ -135,6 +187,7 @@ async function decision(game, profile, id, timeoutMs, start) {
         point: null,
         ...timings(),
         searchStats: m.searchStats ?? null,
+        ...evidence,
       };
     if (
       !Array.isArray(move.point) ||
@@ -142,28 +195,34 @@ async function decision(game, profile, id, timeoutMs, start) {
         .getLegalMoves()
         .some((x) => JSON.stringify(x.point) === JSON.stringify(move.point))
     )
-      return { status: "illegal", ...timings() };
+      return {
+        status: "illegal", ...timings(),
+        ...(recordV2 ? { detail: { request: data, fetched, ready, lastProgress, result: m } } : {}),
+      };
     return {
       status: "action",
       type: "move",
       point: move.point,
       ...timings(),
       searchStats: m.searchStats ?? null,
+      ...evidence,
     };
   } finally {
     clearTimeout(timer);
     await w.terminate();
   }
 }
-export async function sources() {
+export async function sources(config = null) {
   const seen = new Set();
   async function visit(path) {
     path = resolve(path);
     if (seen.has(path)) return;
     seen.add(path);
     const text = await readFile(path, "utf8");
-    // Static imports/exports only. G11 classic baseline has no reachable dynamic import.
-    const pattern = /(?:\bfrom\s*|\bimport\s*)(["'])(\.{1,2}\/[^"']+)\1/g;
+    // v1 retains its original static traversal. v2 also binds literal dynamic imports.
+    const pattern = config?.schema === "lifeline-baseline-arena-v2"
+      ? /(?:\bfrom\s*|\bimport\s*\(?\s*)(["'])(\.{1,2}\/[^"']+)\1/g
+      : /(?:\bfrom\s*|\bimport\s*)(["'])(\.{1,2}\/[^"']+)\1/g;
     for (const match of text.matchAll(pattern))
       await visit(resolve(dirname(path), match[2].split("?")[0]));
   }
@@ -172,6 +231,10 @@ export async function sources() {
     "web/web前端/AIWorker.js",
   ])
     await visit(resolve(root, path));
+  if (config?.schema === "lifeline-baseline-arena-v2") {
+    const assets = await prepareNeuralAssets(config);
+    for (const url of Object.keys(assets.allow)) seen.add(fileURLToPath(url));
+  }
   seen.add(resolve(root, "web/package.json"));
   seen.add(process.execPath);
   return Object.fromEntries(
@@ -179,6 +242,74 @@ export async function sources() {
       [...seen].sort().map(async (f) => [f, sha(await readFile(f))]),
     ),
   );
+}
+// Validate complete manifest bytes, selected asset hashes and tensor layout before
+// allowing any fetch; include both research manifests because the loader reads both.
+async function prepareNeuralAssets(config) {
+  const base = resolve(root, "web/web前端/assets/research-ai");
+  const names = ["manifest.json", "transfer-v1/manifest.json", "model-free-manifest.json"];
+  const manifests = await Promise.all(names.map(async name => {
+    const path = resolve(base, name), bytes = await readFile(path);
+    return { path, url: pathToFileURL(path).href, bytes, json: JSON.parse(bytes) };
+  }));
+  for (const [i, m] of manifests.entries()) {
+    if (m.json?.schema?.name !== (i === 2 ? "lifeline-web-model-free" : "lifeline-web-research-ai") ||
+        m.json?.schema?.version !== 1 || !Array.isArray(m.json.models)) throw Error("Invalid neural manifest: " + names[i]);
+  }
+  const allow = Object.fromEntries(manifests.map(m => [m.url, sha(m.bytes)]));
+  const byId = {};
+  for (const profile of config.profiles.filter(p => ["neural-puct", "model-free"].includes(p.strategy))) {
+    const candidates = (profile.strategy === "neural-puct" ? manifests.slice(0, 2) : manifests.slice(2))
+      .flatMap(m => m.json.models.filter(x => x.id === profile.modelId).map(spec => ({ m, spec })));
+    if (candidates.length !== 1) throw Error("Missing or duplicate model ID: " + profile.modelId);
+    const {m, spec} = candidates[0];
+    if (typeof spec.asset !== "string" || !/^(?:[a-zA-Z0-9_.-]+\/)*[a-zA-Z0-9_.-]+\.f32$/.test(spec.asset) ||
+        spec.asset.split("/").includes("..") || !/^[a-f0-9]{64}$/.test(spec.asset_sha256) ||
+        !Number.isSafeInteger(spec.float_count) || spec.float_count <= 0 || !Array.isArray(spec.tensors))
+      throw Error("Invalid model specification: " + profile.modelId);
+    let offset = 0; const tensorNames = new Set();
+    for (const t of spec.tensors) {
+      if (typeof t.name !== "string" || tensorNames.has(t.name) || !Array.isArray(t.shape) || !t.shape.length ||
+          !t.shape.every(x => Number.isSafeInteger(x) && x > 0) ||
+          t.shape.reduce((a,b) => a*b,1) !== t.length || t.offset !== offset || !Number.isSafeInteger(t.length))
+        throw Error("Invalid tensor layout: " + profile.modelId);
+      tensorNames.add(t.name); offset += t.length;
+    }
+    if (offset !== spec.float_count) throw Error("Incomplete tensor layout: " + profile.modelId);
+    if (profile.strategy === "model-free") {
+      let head;
+      if (spec.model_family === "dqn") head = "layers.4";
+      else if (["ppo", "gail", "gan"].includes(spec.model_family)) head = "policy";
+      else if (spec.model_family === "sac") head = "head";
+      else throw Error("Unsupported model-free family: " + profile.modelId);
+      const first = spec.model_family === "dqn" ? "layers.0" : "body.0";
+      const second = spec.model_family === "dqn" ? "layers.2" : "body.2";
+      const expected = [
+        [first + ".weight", [512, 842]], [first + ".bias", [512]],
+        [second + ".weight", [512, 512]], [second + ".bias", [512]],
+        [head + ".weight", [121, 512]], [head + ".bias", [121]],
+      ];
+      for (const [name, shape] of expected) {
+        const actual = spec.tensors.find(tensor => tensor.name === name)?.shape;
+        if (JSON.stringify(actual) !== JSON.stringify(shape)) {
+          throw Error("Invalid model-free tensor shapes: " + profile.modelId);
+        }
+      }
+    }
+    const assetPath = resolve(base, spec.asset), assetUrl = pathToFileURL(assetPath).href;
+    const bytes = await readFile(assetPath);
+    if (bytes.length !== spec.float_count * 4 || sha(bytes) !== spec.asset_sha256) throw Error("Model asset size/hash mismatch: " + profile.modelId);
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    for (let i = 0; i < bytes.length; i += 4) {
+      if (!Number.isFinite(view.getFloat32(i, true))) {
+        throw Error("Non-finite model tensor: " + profile.modelId);
+      }
+    }
+    allow[assetUrl] = spec.asset_sha256;
+    byId[profile.modelId] = { id: profile.modelId, strategy: profile.strategy, manifestUrl: m.url,
+      manifestSha256: allow[m.url], assetUrl, assetSha256: spec.asset_sha256 };
+  }
+  return { allow, byId, researchManifestUrls: manifests.slice(0,2).map(m => m.url) };
 }
 export async function main(args) {
   const opt = (k, d) => {
@@ -198,11 +329,14 @@ export async function main(args) {
     !Array.isArray(value) &&
     Object.keys(value).every((k) => keys.includes(k));
   const fixtureFlag = args.includes("--fixture");
+  const v2 = config.schema === "lifeline-baseline-arena-v2";
   const validProfile = (p) => {
     if (
       !allowed(
         p,
-        p.strategy === "minimax"
+        v2 && p.strategy === "neural-puct" ? ["strategy", "modelId", "simulations", "cPuct", "timeLimitMs"]
+          : v2 && p.strategy === "model-free" ? ["strategy", "modelId", "timeLimitMs"]
+          : p.strategy === "minimax"
           ? ["strategy", "depth", "timeLimitMs"]
           : p.strategy === "mcts"
             ? ["strategy", "simulations", "rolloutDepth", "seed", "timeLimitMs"]
@@ -216,6 +350,9 @@ export async function main(args) {
       p.timeLimitMs > 10000
     )
       return false;
+    if (v2 && ["neural-puct", "model-free"].includes(p.strategy))
+      return typeof p.modelId === "string" && p.modelId.length > 0 &&
+        (p.strategy === "model-free" || (Number.isInteger(p.simulations) && p.simulations > 0 && p.simulations <= 10000 && Number.isFinite(p.cPuct) && p.cPuct > 0 && p.cPuct <= 100));
     if (p.strategy === "greedy") return true;
     if (p.strategy === "minimax") return [2, 3, 4].includes(p.depth);
     return (
@@ -241,7 +378,7 @@ export async function main(args) {
       "maxPlies",
       ...(fixtureFlag ? ["fixture", "fixtureDelayMs"] : []),
     ]) ||
-    config.schema !== "lifeline-baseline-arena-v1" ||
+    !["lifeline-baseline-arena-v1", "lifeline-baseline-arena-v2"].includes(config.schema) ||
     !allowed(config.settings, Object.keys(settings)) ||
     Object.keys(config.settings).length !== Object.keys(settings).length ||
     Object.entries(settings).some(
@@ -293,7 +430,8 @@ export async function main(args) {
       arch: process.arch,
       environment: { NODE_OPTIONS: null, NODE_PATH: null },
     };
-    const sourceHashes = await sources();
+    const neuralAssets = v2 ? await prepareNeuralAssets(config) : null;
+    const sourceHashes = await sources(config);
     identity = digest({ configHash: sha(raw), sourceHashes, runtime });
     let previous;
     try {
@@ -346,7 +484,39 @@ export async function main(args) {
     for (const [i, g] of cp.games.entries()) {
       if (g.id !== `paired-${i}` || !Array.isArray(g.actions))
         throw Error("Corrupt game index");
-      const replayed = makeGame(g.actions);
+      const replayed = makeGame(g.actions, (game, action) => {
+        const profile = config.profiles[action.profileIndex];
+        if (!v2 || fixture) return;
+        const worker = action.workerEvidence;
+        const index = g.actions.indexOf(action), expectedId = `${g.id}-${index}`;
+        const req = worker?.request, result = worker?.result;
+        const expectedRequest = captureWorkerRequest(game, expectedId);
+        if (!profile || !req || req.requestId !== expectedId ||
+            req.aiPlayer !== game.currentPlayer || digest(req.serializedState) !== action.before ||
+            Object.entries(profile).some(([key, value]) => req[key] !== value) ||
+            !worker.ready || !isWorkerResultForRequest(game, expectedRequest, worker.ready) ||
+            worker.ready.strategy !== profile.strategy ||
+            !result || !isWorkerResultForRequest(game, expectedRequest, result) ||
+            result.strategy !== profile.strategy ||
+            digest(action.modelInfo) !== digest(result.modelInfo ?? null) ||
+            digest(action.searchStats) !== digest(result.searchStats ?? null) ||
+            digest(action.tacticalInfo) !== digest(result.tacticalInfo ?? null) ||
+            result.moves?.[0]?.point?.join(",") !== action.point?.join(",") ||
+            (action.type === "pass" && (result.moves?.[0]?.type !== "pass" || result.moves?.[0]?.point !== null))) {
+          throw Error("Corrupt worker action evidence");
+        }
+        if (!["neural-puct", "model-free"].includes(profile.strategy)) return;
+        const evidence = action.modelSource, selected = neuralAssets.byId[profile.modelId];
+        const needed = [selected.manifestUrl, selected.assetUrl,
+          ...(profile.strategy === "neural-puct" ? neuralAssets.researchManifestUrls : [])];
+        if (!evidence || digest(evidence.selected) !== digest(selected) || !Array.isArray(evidence.fetched) ||
+            !needed.every(url => evidence.fetched.some(item => item.url === url && item.sha256 === neuralAssets.allow[url])) ||
+            evidence.fetched.some(item => neuralAssets.allow[item.url] !== item.sha256) ||
+            (profile.strategy === "neural-puct" && result.modelInfo?.id !== profile.modelId) ||
+            (profile.strategy === "model-free" && result.modelInfo !== null)) {
+          throw Error("Corrupt neural action evidence");
+        }
+      });
       if (
         g.actions.length > config.maxPlies ||
         g.actions.some(
@@ -471,6 +641,8 @@ export async function main(args) {
               `${g.id}-${g.actions.length}`,
               config.timeoutMs,
               decisionStarted,
+              v2 && ["neural-puct", "model-free"].includes(profile.strategy) ? neuralAssets : null,
+              v2,
             );
         if (d.status !== "action")
           g.result = {
@@ -488,6 +660,7 @@ export async function main(args) {
                   : "BLACK"
                 : null,
             detail: d.detail ?? null,
+            ...(v2 ? { request: d.request ?? null, fetched: d.fetched ?? [], ready: d.ready ?? null, lastProgress: d.lastProgress ?? null } : {}),
           };
         else {
           const executionStart = performance.now();
@@ -515,6 +688,7 @@ export async function main(args) {
             acceptedActionMs,
             acceptedWithinResponseBudget: acceptedActionMs <= config.timeoutMs,
             searchStats: d.searchStats ?? null,
+            ...(v2 ? { modelInfo: d.modelInfo ?? null, tacticalInfo: d.tacticalInfo ?? null, modelSource: d.modelSource ?? null, workerEvidence: d.workerEvidence ?? null } : {}),
           });
         }
       }
@@ -523,7 +697,7 @@ export async function main(args) {
       await save("RUNNING");
     }
     if (
-      digest(await sources()) !== digest(sourceHashes) ||
+      digest(await sources(config)) !== digest(sourceHashes) ||
       sha(await readFile(configPath)) !== sha(raw)
     )
       throw Error("Source/config drift during run");
@@ -543,6 +717,7 @@ export async function main(args) {
       actionsAcceptedAfterResponseBudget: cp.games
         .flatMap((g) => g.actions)
         .filter((a) => !a.acceptedWithinResponseBudget).length,
+      ...(v2 ? { loadingScope: "fresh Worker and cold model load on every decision; included in response timeout" } : {}),
       effectiveDecisionMs: config.profiles.map((p) =>
         Math.max(25, Math.min(5000, p.timeLimitMs)),
       ),

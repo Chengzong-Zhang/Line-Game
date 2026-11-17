@@ -1,0 +1,28 @@
+{
+  "schema": "lifeline-baseline-arena-v2",
+  "description": "Two-game seat-swapped g11 compatibility and cost pilot, existing model versus Minimax depth3",
+  "profiles": [
+    {
+      "strategy": "neural-puct",
+      "modelId": "topology-gnn-transfer-v1-seed2026092201",
+      "simulations": 16,
+      "cPuct": 1.5,
+      "timeLimitMs": 5000
+    },
+    {
+      "strategy": "minimax",
+      "depth": 3,
+      "timeLimitMs": 5000
+    }
+  ],
+  "timeoutMs": 10000,
+  "maxPlies": 200,
+  "settings": {
+    "gridSize": 11,
+    "playerCount": 2,
+    "boardShape": "triangle",
+    "rulesVersion": "territory-v3",
+    "rootMode": "classic",
+    "deferTerritoryUpdates": true
+  }
+}

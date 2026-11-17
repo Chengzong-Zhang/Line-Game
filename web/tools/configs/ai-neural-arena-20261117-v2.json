@@ -1,0 +1,11 @@
+{
+  "schema": "lifeline-baseline-arena-v2",
+  "description": "Bounded integration example; paired seat swap, no strength claim",
+  "profiles": [
+    { "strategy": "neural-puct", "modelId": "grid-gnn-d14-s20260825-g200", "simulations": 1, "cPuct": 1.5, "timeLimitMs": 5000 },
+    { "strategy": "model-free", "modelId": "dqn-all-sizes-e2000", "timeLimitMs": 5000 }
+  ],
+  "timeoutMs": 10000,
+  "maxPlies": 1,
+  "settings": { "gridSize": 11, "playerCount": 2, "boardShape": "triangle", "rulesVersion": "territory-v3", "rootMode": "classic", "deferTerritoryUpdates": true }
+}
