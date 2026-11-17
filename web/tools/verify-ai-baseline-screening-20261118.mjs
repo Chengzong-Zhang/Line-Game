@@ -26,7 +26,9 @@ const checkpointRaw = await readFile(argument("--checkpoint"));
 const checkpoint = JSON.parse(checkpointRaw);
 const { integrity, ...checkpointBody } = checkpoint;
 assert.equal(integrity, digest(checkpointBody), "checkpoint seal");
-assert.equal(config.schema, "lifeline-baseline-arena-v3-openings");
+const v4 = config.schema === "lifeline-baseline-arena-v4-protection";
+assert.ok(v4 || config.schema === "lifeline-baseline-arena-v3-openings");
+if (v4) assert.equal(config.settings.protectionRule, "duel-first-unprotected-v1");
 assert.equal(process.execArgv.length, 0);
 assert.ok(!process.env.NODE_OPTIONS && !process.env.NODE_PATH);
 const runtime = {
@@ -87,6 +89,7 @@ for (const [index, entry] of checkpoint.games.entries()) {
   assert.ok(opening);
   assert.equal(entry.id, item.id);
   const game = new GameEngine(config.settings);
+  if (v4) assert.equal(game.protectionRule, "duel-first-unprotected-v1");
   game._isReplayingBatch = true;
   const steps = [];
   for (const action of opening.actions) {
@@ -99,6 +102,7 @@ for (const [index, entry] of checkpoint.games.entries()) {
   }
   assert.equal(game.gameOver, false);
   const state = serializeEngineState(game);
+  if (v4) assert.equal(state.protectionRule, "duel-first-unprotected-v1");
   const proof = { id: opening.id, steps, state, stateHash: digest(state) };
   assert.deepEqual(entry.opening, proof, "opening and complete history must replay exactly");
 
@@ -118,6 +122,11 @@ for (const [index, entry] of checkpoint.games.entries()) {
       assert.equal(request?.requestId, requestId);
       assert.equal(request.aiPlayer, game.currentPlayer);
       assert.equal(digest(request.serializedState), action.before);
+      if (v4) {
+        assert.equal(request.serializedState.protectionRule, "duel-first-unprotected-v1");
+        assert.equal(evidence.ready.protectionRule, "duel-first-unprotected-v1");
+        assert.equal(evidence.result.protectionRule, "duel-first-unprotected-v1");
+      }
       for (const [key, value] of Object.entries(profile)) assert.deepEqual(request[key], value);
       assert.ok(isWorkerResultForRequest(game, expected, evidence.ready));
       assert.ok(isWorkerResultForRequest(game, expected, evidence.result));

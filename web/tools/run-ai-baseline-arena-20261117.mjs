@@ -26,8 +26,8 @@ const settings = {
   deferTerritoryUpdates: true,
 };
 const digest = (v) => sha(JSON.stringify(v));
-function prepareOpening(opening) {
-  const game = new GameEngine(settings);
+function prepareOpening(opening, engineSettings = settings) {
+  const game = new GameEngine(engineSettings);
   game._isReplayingBatch = true;
   const steps = [];
   for (const action of opening.actions) {
@@ -41,8 +41,10 @@ function prepareOpening(opening) {
   const state = serializeEngineState(game);
   return { game, proof: { id: opening.id, steps, state, stateHash: digest(state) } };
 }
-function makeGame(actions = [], inspect = () => {}, opening = null) {
-  const game = opening ? prepareOpening(opening).game : new GameEngine(settings);
+function makeGame(actions = [], inspect = () => {}, opening = null, engineSettings = settings) {
+  const game = opening
+    ? prepareOpening(opening, engineSettings).game
+    : new GameEngine(engineSettings);
   game._isReplayingBatch = true;
   for (const a of actions) {
     if (
@@ -235,7 +237,8 @@ export async function sources(config = null) {
     seen.add(path);
     const text = await readFile(path, "utf8");
     // v1 retains its original static traversal. v2 also binds literal dynamic imports.
-    const pattern = ["lifeline-baseline-arena-v2", "lifeline-baseline-arena-v3-openings"].includes(config?.schema)
+    const pattern = ["lifeline-baseline-arena-v2", "lifeline-baseline-arena-v3-openings",
+      "lifeline-baseline-arena-v4-protection"].includes(config?.schema)
       ? /(?:\bfrom\s*|\bimport\s*\(?\s*)(["'])(\.{1,2}\/[^"']+)\1/g
       : /(?:\bfrom\s*|\bimport\s*)(["'])(\.{1,2}\/[^"']+)\1/g;
     for (const match of text.matchAll(pattern))
@@ -246,7 +249,8 @@ export async function sources(config = null) {
     "web/web前端/AIWorker.js",
   ])
     await visit(resolve(root, path));
-  if (["lifeline-baseline-arena-v2", "lifeline-baseline-arena-v3-openings"].includes(config?.schema)) {
+  if (["lifeline-baseline-arena-v2", "lifeline-baseline-arena-v3-openings",
+      "lifeline-baseline-arena-v4-protection"].includes(config?.schema)) {
     const assets = await prepareNeuralAssets(config);
     for (const url of Object.keys(assets.allow)) seen.add(fileURLToPath(url));
   }
@@ -344,7 +348,8 @@ export async function main(args) {
     !Array.isArray(value) &&
     Object.keys(value).every((k) => keys.includes(k));
   const fixtureFlag = args.includes("--fixture");
-  const v3 = config.schema === "lifeline-baseline-arena-v3-openings";
+  const v4 = config.schema === "lifeline-baseline-arena-v4-protection";
+  const v3 = config.schema === "lifeline-baseline-arena-v3-openings" || v4;
   const v2 = config.schema === "lifeline-baseline-arena-v2" || v3;
   const validProfile = (p) => {
     if (
@@ -395,9 +400,11 @@ export async function main(args) {
       ...(v3 ? ["openings", "schedule"] : []),
       ...(fixtureFlag ? ["fixture", "fixtureDelayMs"] : []),
     ]) ||
-    !["lifeline-baseline-arena-v1", "lifeline-baseline-arena-v2", "lifeline-baseline-arena-v3-openings"].includes(config.schema) ||
-    !allowed(config.settings, Object.keys(settings)) ||
-    Object.keys(config.settings).length !== Object.keys(settings).length ||
+    !["lifeline-baseline-arena-v1", "lifeline-baseline-arena-v2",
+      "lifeline-baseline-arena-v3-openings", "lifeline-baseline-arena-v4-protection"].includes(config.schema) ||
+    !allowed(config.settings, [...Object.keys(settings), ...(v4 ? ["protectionRule"] : [])]) ||
+    Object.keys(config.settings).length !== Object.keys(settings).length + (v4 ? 1 : 0) ||
+    (v4 && config.settings.protectionRule !== "duel-first-unprotected-v1") ||
     Object.entries(settings).some(
       ([key, value]) => config.settings[key] !== value,
     ) ||
@@ -424,7 +431,12 @@ export async function main(args) {
     config.timeoutMs > 10000
   )
     throw Error("Invalid arena configuration");
-  const openingProofs = v3 ? config.openings.map(prepareOpening).map(x => x.proof) : [];
+  const engineSettings = v4
+    ? { ...settings, protectionRule: config.settings.protectionRule }
+    : settings;
+  const openingProofs = v3
+    ? config.openings.map(opening => prepareOpening(opening, engineSettings).proof)
+    : [];
   if (v3 && new Set(openingProofs.map(x => x.stateHash)).size !== openingProofs.length) throw Error("Duplicate opening states");
   if (v3 && config.schedule === undefined && config.profiles.length !== 2) {
     throw Error("An explicit schedule is required for more than two profiles");
@@ -563,7 +575,7 @@ export async function main(args) {
             (profile.strategy === "model-free" && result.modelInfo !== null)) {
           throw Error("Corrupt neural action evidence");
         }
-      }, openingFor(i));
+      }, openingFor(i), engineSettings);
       if (
         g.actions.length > config.maxPlies ||
         g.actions.some(
@@ -655,7 +667,7 @@ export async function main(args) {
         const index = cp.games.length;
         g = { id: gameId(index), ...(v3 ? { opening: proofFor(index) } : {}), actions: [], result: null };
         cp.games.push(g);
-        live = makeGame([], () => {}, openingFor(index));
+        live = makeGame([], () => {}, openingFor(index), engineSettings);
       }
       const game = live;
       if (game.gameOver || g.actions.length >= config.maxPlies) {

@@ -5,8 +5,9 @@ import { spawn, spawnSync } from "node:child_process";
 import { sources } from "./run-ai-baseline-arena-20261117.mjs";
 
 const args = process.argv.slice(2);
-if (args.some(arg => arg !== "--real-neural")) throw Error("Unknown option");
+if (args.some(arg => !["--real-neural", "--v4"].includes(arg))) throw Error("Unknown option");
 const real = args.includes("--real-neural");
+const v4 = args.includes("--v4");
 const root = process.cwd();
 const base = resolve("working/tmp/high-level-ai-20261117/arena");
 await mkdir(base, { recursive: true });
@@ -16,10 +17,11 @@ const jobPath = resolve(run, "job.json");
 const arena = resolve("web/tools/run-ai-baseline-arena-20261117.mjs");
 const supervisor = resolve("web/tools/supervise-ai-experiment-20261117.mjs");
 const config = {
-  schema: "lifeline-baseline-arena-v3-openings",
+  schema: v4 ? "lifeline-baseline-arena-v4-protection" : "lifeline-baseline-arena-v3-openings",
   settings: {
     gridSize: 11, playerCount: 2, boardShape: "triangle",
     rulesVersion: "territory-v3", rootMode: "classic", deferTerritoryUpdates: true,
+    ...(v4 ? { protectionRule: "duel-first-unprotected-v1" } : {}),
   },
   openings: [{
     id: "a",
@@ -93,6 +95,7 @@ try {
     "worker must have a durable first action");
   const first = before.games[0].actions[0];
   const opening = before.games[0].opening;
+  if (v4) assert.equal(opening.state.protectionRule, "duel-first-unprotected-v1");
   const launch = await read(`worker-${state.active_attempt}.launch.json`);
   assert.equal(launch.worker_pid, state.worker_pid);
   assert.equal(launch.identity, state.identity);
@@ -101,6 +104,11 @@ try {
   if (real) {
     assert.equal(first.workerEvidence.request.modelId, "dqn-all-sizes-e2000");
     assert.equal(first.workerEvidence.result.strategy, "model-free");
+    if (v4) {
+      assert.equal(first.workerEvidence.request.serializedState.protectionRule, "duel-first-unprotected-v1");
+      assert.equal(first.workerEvidence.ready.protectionRule, "duel-first-unprotected-v1");
+      assert.equal(first.workerEvidence.result.protectionRule, "duel-first-unprotected-v1");
+    }
     assert.equal(first.modelSource.selected.id, "dqn-all-sizes-e2000");
   }
 
@@ -145,7 +153,7 @@ try {
   assert.equal(checkpoint.units, actionCount + 2);
   assert.ok((await readdir(run)).some(name => name.startsWith("orphan.tmp.interrupted-")));
   console.log(JSON.stringify({
-    status: "PASS", run, real, attempts: after.attempts, actionCount,
+    status: "PASS", run, real, v4, attempts: after.attempts, actionCount,
     results: checkpoint.games.map(game => game.result.status),
     scope: "scheduled prefix, durable action, identified worker kill, automatic recovery and fixed deadline; not a strength comparison",
   }));
