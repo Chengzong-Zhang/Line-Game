@@ -11,3 +11,9 @@
 首次审阅发现 job 先于最终 preparation 写出，部分冻结目录可能被误启动；作者已加入 `frozen-ready.json` 作为 job 必需 identity file：先写 input、plan、job、preparation，预计算仅绑定这些文件摘要的 ready，再计算并写独立预期 supervisor identity，最后独占写 ready。未完成到 ready 的目录缺少必需身份文件；这种依赖无摘要循环。准备文件、源文件、cohort 与配置先后复查并使用独占写入，不覆盖中断证据。ready 中的 preparation 摘要须在启动审核时实际复算；supervisor 只冻结 ready 字节，不自行解析并验证 preparation 的内容。当前 supervisor 同样不会自动把启动时 identity 与独立 launch 期望比较；启动后应立即对照真实 supervisor-state，漂移时停止并保留证据。
 
 PAUSE/STOP、绝对截止、重复 worker、源漂移和未提交单元恢复由既有 supervisor/campaign 负责，已完成 receipt 单元按身份/hash 校验而不重新生成；正在进行但未提交的搜索可在固定 retry 次数内重试。脚本只构造 job，不自动证明这些控制在此新 job 上均已执行。若准备 corpus 后改动 Teacher/ReplyCoverage 等已绑定来源，准备器会拒绝来源漂移，应保留旧产物并用最终来源重新准备，不能重写旧 receipt。
+
+## v1 启动身份偏差的只读复核
+
+`night-standard-g11-20261118-v1` 的冻结期望 identity `65ff1f897e61e2d6d0a3fe7c5953939123f73830dc51cc0e7cdb6918e1015ff8` 与实际 supervisor-state identity `b64694cd7c06c6c4f9da5203ced04b9584b063755d5a1ae0dfc12c415d504508` 不同。以 launch 收据保留的原始文件 hash，分别按旧冻结器的对象键和 supervisor 的 `resolve(job.cwd, path)` 构建规则独立重算，恰好得到上述两值；两组键唯一差别是同一个 config 的 `C:/...` 与 `C:\...` 写法，统一路径后摘要没有冲突。job、plan、input、preparation 与 ready 的摘要绑定及相关封口均相符。这是对象键文本与顺序造成的身份差异，不是证据表明配置内容不同。
+
+v1 已 `STOPPED`，零已提交单元；checkpoint 显示 index 0 的第 1 次尝试曾启动，不能称完全未运行。原登记 supervisor/host/guardian/worker 四个 PID 在此次只读查询时均不存在。复核时唯一当前文件与 v1 launch 所存摘要不同的是正在修复的夜间准备器，不能反推旧任务运行时发生来源漂移。旧目录继续保留，不把修复后源码视作旧 identity。
