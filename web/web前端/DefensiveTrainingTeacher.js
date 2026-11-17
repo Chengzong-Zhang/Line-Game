@@ -141,7 +141,7 @@ export function defensiveTrainingLabel(source, { depth = requiredTrainingDepth(s
   check(Number.isInteger(maxNodes) && maxNodes >= 0 && Number.isFinite(timeMs) && timeMs >= 0
     && typeof pruning === "boolean" && Number.isInteger(maxPly) && maxPly >= depth && maxPly <= 256,
     "Invalid defensive training budget");
-  const engine = nativeReplySearchEngine(source), actor = source.currentPlayer;
+  const engine = nativeReplySearchEngine(source, { valueGeometry: true }), actor = source.currentPlayer;
   const initial = pieces(engine, actor), enemies = engine._getOpponents(actor);
   const initialEnemies = Object.fromEntries(enemies.map(player => [player, pieces(engine, player)]));
   const started = now(), deadline = started + timeMs;

@@ -1,0 +1,89 @@
+{
+  "schema": "defensive-geometry-full-g11-diagnostic-20261118",
+  "mode": "full-g11",
+  "reference": {
+    "receiptSha256": "4426613e3aa606c96cbbfd56d8a53b308b7d7cb7fc8f39c8649abcf3297034d0",
+    "manifestSha256": "a4cd07ac80359c01ac4935dd6ab3eaea1d7e908554965297098b89c4a9fce2fc",
+    "sampleSha256": "c9ddc6a928a7531a0ca1f4b945e7ef20675a7eae747d799395f0a06ca3baf081",
+    "stableSearchAndCompleteRootValuesTargetsMatch": true,
+    "comparisonSemantics": "Archived comparison normalizes signed zero because JSON serializes -0 as 0; no other numbers change; in-memory ABBA remains strict"
+  },
+  "observedUtc": "2026-11-17T21:36:35.596Z",
+  "scope": "Bounded isolated diagnostic only; no labels, model fitting, strength, product admission or deployment",
+  "nodeVersion": "v22.22.3",
+  "inputPath": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\product-teacher-pilot-ae7914ce06104d518abe2fd92910fcc4\\input.json",
+  "inputSha256": "4c051d5b7a7a15ced937bef2126c71e70a9dbf7168a5ceace5a706f0fa607830",
+  "hashes": {
+    "web/tools/defensive-training-data-v1.mjs": "97a7c8f5ed82002135e32ee152c48459d6a401be8ba707e8d8eb638431b33e4b",
+    "web/web前端/DefensiveTrainingTeacher.js": "c86e350ab406bf6f759e1b15f8fed398dbe31de8d58791556ede0e8f430d1b16",
+    "web/web前端/DefensiveReplyCoverage.js": "b4e8e976814ca0d112543de957381c027686d03cdf3a4ba51a2d8a74528d7de9",
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "web/web前端/AIEngine.js": "ab0419d7ca214b29394bcf6a1af613d59381fd42feec8a90051d92da248df2dd",
+    "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+    "web/web前端/MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+    "web/web前端/MultiplayerNativeGeometry.js": "d44282472047387b682e5cb51ff19b0744f2cf3b2aabc3d4ea5079ad7b5d6c66",
+    "web/web前端/MultiplayerHardValue.js": "914f5ead2349aae7d3af3893af76dc3451a508bdfe58527181efbf19f291a874",
+    "web/web前端/MultiplayerClock.js": "9cc62a1da3400222c41b07d128fba047f2a57688f13bf42ef3620d66e8d9df80",
+    "web/web前端/RootModeSearch.js": "df89d89667f9f9b4f1180178c127c168d0b0434148d68d7a4852d651300b1671",
+    "web/web前端/ResearchAI.js": "bb805b7cf7baa0fced539e77e5482554217984a9cbf881b18adc7fe6cb0bffd8",
+    "web/tools/training-policy-v1.mjs": "1200571b911371992366ec21a3a5216811964a6a7204e5a8a8baf192bbfb460d",
+    "web/tools/neural-posttraining-data-v2.mjs": "8550db664fc57ce0e3a84b8123801c0657f1238aef4202d329546eebeb016827",
+    "web/tools/calibrate-defensive-geometry-20261118.mjs": "a5ecc809a04e6e4222c151c568e6a3f45355e24fa19782fb626bcb74d26ee01b"
+  },
+  "derivedSha256": "c630469db5fb4552d0f384c5711a4ede2c95a8e52016faa169762662000abd87",
+  "comparison": "ABBA, same nodes/depth/actions; stable search receipt and complete root vectors compared in memory",
+  "rows": [
+    {
+      "id": "opening-b-black-5-white-3-p20",
+      "stateSha256": "095d8eed7e77612a5a8231931531681620557c38419cd7ab991825b46137eecf",
+      "maxNodes": 50000,
+      "status": "COMPLETE_LABEL",
+      "searchSha256": "1fb1705f49604db869b603068d14d4ceab361af26c1bf2938e4a144c999848ec",
+      "nodes": 11702,
+      "cutoffs": 1635,
+      "completedDepth": 4,
+      "rootActionsCompleted": 35,
+      "completeRootValuesTargetsSha256": "9400836e717eee7af2fb9be6220d92bc632b9e15e7e3555e6b62de7e43f32b49",
+      "measurements": [
+        {
+          "kind": "baseline",
+          "wallMs": 10694.093200000001,
+          "cache": null
+        },
+        {
+          "kind": "candidate",
+          "wallMs": 10343.226099999998,
+          "cache": {
+            "calls": 1830236,
+            "hits": 1829877,
+            "misses": 359,
+            "evictions": 0,
+            "size": 359
+          }
+        },
+        {
+          "kind": "candidate",
+          "wallMs": 10103.8786,
+          "cache": {
+            "calls": 1830236,
+            "hits": 1829877,
+            "misses": 359,
+            "evictions": 0,
+            "size": 359
+          }
+        },
+        {
+          "kind": "baseline",
+          "wallMs": 13485.1466,
+          "cache": null
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No general equivalence proof; coverage is limited to these fixtures and visited search prefixes.",
+    "Partial searches do not establish full root-value parity.",
+    "Wall time is diagnostic, not an uncontended benchmark.",
+    "History and Superko behavior receive only the frozen fixtures and normal search traversal; no exhaustive history coverage."
+  ]
+}

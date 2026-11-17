@@ -2,13 +2,24 @@
 // calculate minimax values. Every reported complete result traverses all roots.
 import { GameEngine } from "./GameEngine.js?v=20261029-unified-r1";
 import { saveState, restoreState } from "./AIEngine.js?v=20261029-unified-r1";
+import { installNativeEdgeGeometry } from "./MultiplayerNativeGeometry.js";
 
 const NODE_BUDGET = Symbol("reply coverage node budget exhausted");
 const TIME_BUDGET = Symbol("reply coverage time budget exhausted");
 const PLY_LIMIT = Symbol("reply coverage ply limit reached");
 const actionKey = point => point === null ? "PASS" : point.join(",");
 
-export function nativeReplySearchEngine(source) {
+function eligibleValueGeometry(engine) {
+  return !engine.isTopologyBoard && engine.gridSize === 11 && engine.playerCount === 2
+    && engine.boardShape === "triangle" && engine.rulesVersion === "territory-v3"
+    && (engine.rootMode ?? "classic") === "classic" && (engine.rootRulesVersion ?? "root-v1") === "root-v1"
+    && engine.activePlayers.length === 2 && engine.activePlayers.every(player => {
+      const roots = engine._getRoots(player), initial = engine._getInitialPosition(player);
+      return roots.length === 1 && roots[0][0] === initial[0] && roots[0][1] === initial[1];
+    });
+}
+
+export function nativeReplySearchEngine(source, { valueGeometry = false } = {}) {
   const engine = new GameEngine({ gridSize: source.gridSize, playerCount: source.playerCount,
     boardShape: source.boardShape,
     ...(source.hasCustomInitialPositions ? { initialPositions: source.initialPositions } : {}),
@@ -17,6 +28,29 @@ export function nativeReplySearchEngine(source) {
     rulesVersion: source.rulesVersion, protectionRule: source.protectionRule, deferTerritoryUpdates: true });
   restoreState(engine, saveState(source));
   engine._isReplayingBatch = true;
+  if (valueGeometry && eligibleValueGeometry(source) && eligibleValueGeometry(engine)
+      && JSON.stringify(source.activePlayers) === JSON.stringify(engine.activePlayers)
+      && source.activePlayers.every(player => JSON.stringify(source._getRoots(player)) === JSON.stringify(engine._getRoots(player)))
+      && ["_cleanupBrokenEdges", "_getOpponentConnectedPieces", "_getState", "getLinePoints", "canConnect", "isValidPosition"]
+        .every(name => engine[name] === GameEngine.prototype[name])) {
+    // The clone owns a fixed coordinate topology: its positionKeys contents are
+    // constructed once and must never be mutated by value search or restore.
+    // Reference and size checks catch common drift, not same-size Set mutation.
+    const positionKeys = engine.positionKeys, positionCount = positionKeys.size;
+    const players = [...engine.activePlayers];
+    const roots = Object.fromEntries(players.map(player => [player, [...engine._getRoots(player)[0]]]));
+    installNativeEdgeGeometry(engine);
+    const cleanup = engine._cleanupBrokenEdges, connected = engine._getOpponentConnectedPieces;
+    const guard = () => {
+      if (engine.positionKeys !== positionKeys || positionKeys.size !== positionCount
+          || !eligibleValueGeometry(engine) || engine.activePlayers.some((player, i) => player !== players[i])
+          || players.some(player => engine._getRoots(player)[0].some((coordinate, i) => coordinate !== roots[player][i]))) {
+        throw new Error("Defensive value geometry contract changed");
+      }
+    };
+    engine._cleanupBrokenEdges = function(player) { guard(); return cleanup.call(this, player); };
+    engine._getOpponentConnectedPieces = function(player) { guard(); return connected.call(this, player); };
+  }
   return engine;
 }
 

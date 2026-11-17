@@ -1,0 +1,112 @@
+{
+  "schema": "lifeline-teacher-geometry-integration-validation-20261118",
+  "status": "PASS_BOUNDED",
+  "node": "v22.22.3",
+  "source_hashes": {
+    "web/tools/defensive-training-data-v1.mjs": "97a7c8f5ed82002135e32ee152c48459d6a401be8ba707e8d8eb638431b33e4b",
+    "web/web前端/DefensiveTrainingTeacher.js": "0aba627c8216c8bbe372ba52a41d9bb8bceb0a4b4c5e758f9b387fbb146721da",
+    "web/web前端/DefensiveReplyCoverage.js": "ef11846ceaf3c552a02f3a8cf609f2b19fc97b345be39e3d22cebec3582ef153",
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "web/web前端/AIEngine.js": "ab0419d7ca214b29394bcf6a1af613d59381fd42feec8a90051d92da248df2dd",
+    "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+    "web/web前端/MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+    "web/web前端/MultiplayerNativeGeometry.js": "d44282472047387b682e5cb51ff19b0744f2cf3b2aabc3d4ea5079ad7b5d6c66",
+    "web/web前端/MultiplayerHardValue.js": "914f5ead2349aae7d3af3893af76dc3451a508bdfe58527181efbf19f291a874",
+    "web/web前端/MultiplayerClock.js": "9cc62a1da3400222c41b07d128fba047f2a57688f13bf42ef3620d66e8d9df80",
+    "web/web前端/RootModeSearch.js": "df89d89667f9f9b4f1180178c127c168d0b0434148d68d7a4852d651300b1671",
+    "web/web前端/ResearchAI.js": "bb805b7cf7baa0fced539e77e5482554217984a9cbf881b18adc7fe6cb0bffd8",
+    "web/tools/training-policy-v1.mjs": "1200571b911371992366ec21a3a5216811964a6a7204e5a8a8baf192bbfb460d",
+    "web/tools/neural-posttraining-data-v2.mjs": "8550db664fc57ce0e3a84b8123801c0657f1238aef4202d329546eebeb016827",
+    "web/web前端/tests/verify-defensive-training-v1.mjs": "23ceead7c663e518c1c004df32d28f7d3565de1e8dd80d3908bd72ed60f21392",
+    "web/web前端/tests/verify-defensive-reply-coverage-20261118.mjs": "650d852373d8d17e6c4a3b53aa12edff59d53baa9587aeb20801efa036439b1e",
+    "web/web前端/tests/verify-training-state-fix-20261117.mjs": "3b3ca08e7161505a811673742855f68b4ddd82663e5059b170a02fd1b1e85844",
+    "web/web前端/tests/verify-defensive-consumer-integrity-20261117.mjs": "3bcf9fb0b332151d4240cb976e00bfc914efdaa2e849fa3d14ef6ecaf13eac52",
+    "web/web前端/tests/verify-defensive-consumer-canonical-split-20261118.mjs": "e12bdff7a33f5fbaf0a9d12e8d4ff45cadd32239a63202f8027583ebc90d2731",
+    "web/tools/verify-defensive-data-campaign-v1.mjs": "b7da421162e8984862548d422099431cc0d79433fe53f2bcc6f3fcbd8e39209a",
+    "web/tools/verify-defensive-standard-corpus-20261118.mjs": "86a8b9cc06d526d74f028763e99d0fbe4fde376b006bd5ca062d238704e3f939"
+  },
+  "full_g11": {
+    "run_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\geometry-integration-a9d0e6e2ea534a1a9aa3d0bae6594054",
+    "pid": 56868,
+    "seconds": 23.7905146,
+    "exit_code": 0,
+    "arguments": [
+      "--full-g11"
+    ],
+    "script": "web/web前端/tests/verify-defensive-teacher-geometry-20261118.mjs",
+    "timed_out": false,
+    "stdout": "{\"status\":\"PASS\",\"scope\":\"fixed-domain geometry, fallback, restoration, PASS/history, 200-node visited prefix\",\"full\":{\"nodes\":11702,\"rootActions\":35,\"completedDepth\":4,\"exactParity\":true}}"
+  },
+  "regressions": [
+    {
+      "script": "web/web前端/tests/verify-defensive-training-v1.mjs",
+      "code": 0,
+      "signal": null,
+      "seconds": 4.747770399999999,
+      "error": null
+    },
+    {
+      "script": "web/web前端/tests/verify-defensive-reply-coverage-20261118.mjs",
+      "code": 0,
+      "signal": null,
+      "seconds": 0.38259770000000026,
+      "error": null
+    },
+    {
+      "script": "web/web前端/tests/verify-training-state-fix-20261117.mjs",
+      "code": 0,
+      "signal": null,
+      "seconds": 0.3429391000000005,
+      "error": null
+    },
+    {
+      "script": "web/web前端/tests/verify-defensive-consumer-integrity-20261117.mjs",
+      "args": [
+        "geometry-1794952153762",
+        "expect-reject"
+      ],
+      "code": 0,
+      "signal": null,
+      "seconds": 1.4306307,
+      "error": null
+    },
+    {
+      "script": "web/web前端/tests/verify-defensive-consumer-canonical-split-20261118.mjs",
+      "args": [
+        "--data-root",
+        "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\consumer-integrity\\geometry-1794952153762\\data"
+      ],
+      "code": 0,
+      "signal": null,
+      "seconds": 0.6216418000000001,
+      "error": null
+    },
+    {
+      "script": "web/tools/verify-defensive-data-campaign-v1.mjs",
+      "args": [],
+      "code": 0,
+      "signal": null,
+      "seconds": 51.773360100000005,
+      "error": null
+    },
+    {
+      "script": "web/tools/verify-defensive-standard-corpus-20261118.mjs",
+      "args": [],
+      "code": 0,
+      "signal": null,
+      "seconds": 2.1902402000000003,
+      "error": null
+    }
+  ],
+  "command_scope": "All commands under repository root; source hashes checked unchanged after completion.",
+  "preserved_invocation_failure": {
+    "receipt": "working/tmp/high-level-ai-20261117/after-geometry-1794952115679/receipt.json",
+    "reason": "Consumer test was invoked without its unique fixture tag and expect-reject arguments; existing fixed directory correctly rejected source identity drift. No source or old fixture was overwritten. Repeated only that test and later dependents in a fresh named fixture."
+  },
+  "scope": "Fixed private native g11 triangle/v3/classic/root-v1 single-root value clones. Default coverage remains native. No label dataset, fit, strength or product admission.",
+  "raw_receipts": [
+    "working/tmp/high-level-ai-20261117/after-geometry-1794952115679/receipt.json",
+    "working/tmp/high-level-ai-20261117/after-geometry-1794952153711/receipt.json",
+    "working/tmp/high-level-ai-20261117/geometry-integration-a9d0e6e2ea534a1a9aa3d0bae6594054/receipt.json"
+  ]
+}
