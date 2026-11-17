@@ -12,6 +12,12 @@ const watchers = [];
 const unmounts = [];
 const workers = [];
 const uploads = [];
+const timingLogs = [];
+const originalConsoleInfo = console.info;
+console.info = (message, details) => {
+  if (message === "[local-ai-timing]") timingLogs.push(details);
+  else originalConsoleInfo(message, details);
+};
 const noop = () => {};
 let timerSequence = 0;
 let allowReplayYield = false;
@@ -26,7 +32,7 @@ globalThis.setTimeout = (callback, delay) => {
 };
 globalThis.clearTimeout = (id) => timers.delete(id);
 globalThis.localStorage = { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)), removeItem: (key) => values.delete(key) };
-globalThis.location = new URL("http://localhost:8876/");
+globalThis.location = new URL("http://localhost:8876/?aiTiming=1");
 globalThis.document = { body: { classList: { toggle: noop, remove: noop } } };
 globalThis.addEventListener = noop;
 globalThis.removeEventListener = noop;
@@ -485,8 +491,17 @@ try {
     assert.equal(controller.engine.positionRevision, beforeFallback, "automatic fallback cannot apply after the original deadline");
     assert.equal(app.aiDuelPaused.value, true);
   } finally { Object.defineProperty(globalThis, "performance", { configurable: true, value: realPerformance }); }
+  assert.ok(timingLogs.length > 0, "the opt-in diagnostic must produce readable entries");
+  for (const entry of timingLogs) {
+    assert.equal(typeof entry, "string", "browser console readers need serialized diagnostics");
+    const event = JSON.parse(entry);
+    assert.equal(typeof event.stage, "string");
+    assert.ok(Number.isFinite(event.elapsedMs) && event.elapsedMs >= 0);
+    assert.ok(Object.keys(event).every((key) => ["stage", "elapsedMs", "fallback"].includes(key)));
+  }
   console.log("PASS live AI budget fallback, history mismatch, reset, undo, replay, room transition and late result");
   console.log("verify-local-ai-session: PASS (explicit start, AI PASS application, red first, independent models/depths/seeds, saved roles/pause, swap cancellation, replay restoration, reset, new-rule contribution exclusion)");
 } finally {
+  console.info = originalConsoleInfo;
   for (const unmount of unmounts) unmount();
 }

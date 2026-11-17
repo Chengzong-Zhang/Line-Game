@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-17T17:25:09.325Z",
+  "reason": "The real browser log reader rendered object arguments as Object; diagnostic payloads are now JSON strings.",
+  "source_sha256": {
+    "web/web前端/OnlineApp.js": "f7421992240dbe4c01548e72563e029a910153560e31c20fd750720d3a392b95"
+  },
+  "tests": [
+    {
+      "command": "node web/web前端/tests/verify-local-ai-session.mjs",
+      "sha256": "2026f7531ed4e788feb91c9c3ed073b11a40bd4412e3c26bdf634d4d4342b226",
+      "exit_code": 0
+    },
+    {
+      "command": "node web/web前端/tests/verify-ai-result-compatibility-20261117.mjs",
+      "sha256": "015f7896dd838715391bd21dff01662dd64a654485202f115a4c1144972e5ce9",
+      "exit_code": 0
+    },
+    {
+      "command": "node web/web前端/tests/verify-worker-session-recovery-20261112.mjs",
+      "sha256": "b3f9d468e8e12087420cdb0f5672f8eedd8de0136565b3f79f8984bfd9b36ce0",
+      "exit_code": 0
+    }
+  ],
+  "observed_before": {
+    "messages": 5,
+    "rendered_message": "[local-ai-timing] Object",
+    "real_ui_actions": 2,
+    "scope": "g11 classic, human BLACK move then GAIL WHITE move; timestamp-only evidence does not establish the named stage durations"
+  },
+  "scope": "Formatting and regression fix; final browser timing still requires the rebuilt immutable preview."
+}

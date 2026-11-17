@@ -27,3 +27,7 @@ URL 加入 `aiTiming=1` 查询参数可启用 `[local-ai-timing]` 控制台记�
 - `node web/web前端/tests/verify-worker-session-recovery-20261112.mjs`：退出码 0，112 ms，验证 Worker 静默、解码异常和迟到结果隔离。
 
 测试时源文件 SHA-256：`OnlineApp.js` `47fe747739a72f5bffcbd018e88ad20898d59d1ae3ef80b18690ff206f63e506`；`LocalAITiming.js` `6107a242381caf97d6a9b73de8a5c0098d6ac1e6b172243e121ff69b2fa6e3d5`；测试 `verify-local-ai-session.mjs` `81763daf957e0286f883c8590fbecdcf78317364c3945d161565c4669be0aa32`。三者均 LF、无 BOM。
+
+## 浏览器日志格式修订
+
+真实预览中，浏览器日志读取器把对象参数显示为 Object，阶段和耗时字段无法直接复核。日志输出已改为 JSON 字符串，新增的正常入口回归在启用诊断后检查字符串格式、有限耗时与允许字段。上述三个相关回归再次退出 0。最终 OnlineApp SHA-256 为 `f7421992240dbe4c01548e72563e029a910153560e31c20fd750720d3a392b95`，会话回归 SHA-256 为 `2026f7531ed4e788feb91c9c3ed073b11a40bd4412e3c26bdf634d4d4342b226`，详见 `AI-TIMING-LOG-SERIALIZATION.json`。第一版预览与此前收据保留原字节，新浏览器计时使用重新构建的内容版本。

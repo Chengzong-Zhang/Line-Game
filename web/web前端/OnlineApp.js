@@ -4062,7 +4062,7 @@ const App = {
     // Opt in with ?aiTiming=1. Timings contain no position, moves or player data.
     const aiTimingEnabled = new URLSearchParams(globalThis.location?.search ?? "").get("aiTiming") === "1";
     const logAiTiming = (stage, budget, extra = {}) => {
-      if (aiTimingEnabled && budget) console.info("[local-ai-timing]", { stage, elapsedMs: Math.round(localAiNow() - budget.startedAt), ...extra });
+      if (aiTimingEnabled && budget) console.info("[local-ai-timing]", JSON.stringify({ stage, elapsedMs: Math.round(localAiNow() - budget.startedAt), ...extra }));
     };
     const pauseExpiredAi = (budget) => {
       logAiTiming("deadline-paused", budget);
