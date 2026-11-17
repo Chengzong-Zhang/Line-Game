@@ -8,10 +8,11 @@ import { atomic, lease, readJson, root, sealed, sha, unseal } from "./neural-pos
 import { assertSourceBoundDefensiveSample, SOURCES } from "./defensive-training-data-v1.mjs";
 
 const check = (condition, message) => { if (!condition) throw new Error(message); };
-export async function loadDefensiveDataset(directory) {
+export async function loadDefensiveDataset(directory, verification = {}) {
   const manifestPath = resolve(directory, "manifest.json"), bytes = await readFile(manifestPath), manifest = JSON.parse(bytes);
   check(manifest.schema === "lifeline-defensive-training-dataset-v1"
-    && manifest.status === "COMPLETE_DATA_NOT_TRAINED" && manifest.contract?.schema === DEFENSIVE_TRAINING_CONTRACT.schema,
+    && manifest.status === "COMPLETE_DATA_NOT_TRAINED"
+    && JSON.stringify(manifest.contract) === JSON.stringify(DEFENSIVE_TRAINING_CONTRACT),
   "New training rejects old shallow/rollout-only datasets; compile defensive depth>=3 labels first");
   const hashFormat = value => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
   check(hashFormat(manifest.identity) && hashFormat(manifest.input_sha256) && manifest.minimumCompletedDepth === 3,
@@ -34,7 +35,7 @@ export async function loadDefensiveDataset(directory) {
     const value = unseal(JSON.parse(raw));
     check(value.identity === manifest.identity && value.id === record.id && value.split === record.split
       && ["train", "validation"].includes(value.split), "Defensive sample identity/split mismatch");
-    assertSourceBoundDefensiveSample(value);
+    assertSourceBoundDefensiveSample(value, verification);
     check(!splitHashes.has(value.sourceStateHash) || splitHashes.get(value.sourceStateHash) === value.split,
       "The same full position cannot enter both train and validation");
     splitHashes.set(value.sourceStateHash, value.split);
@@ -65,7 +66,9 @@ export async function defensiveTrainMain(args) {
   check(Number.isInteger(totalUpdates) && totalUpdates >= 1 && totalUpdates <= 1000
     && Number.isInteger(maxUnits) && maxUnits >= 0 && Number.isFinite(maxSeconds) && maxSeconds > 0
     && Number.isFinite(learningRate) && learningRate > 0 && learningRate <= 1, "Invalid bounded fitting configuration");
-  const dataset = await loadDefensiveDataset(dataRoot);
+  const verification = { maxVerificationNodes: Number(option("--max-verification-nodes-per-label", "100000")),
+    verificationTimeMs: Number(option("--verification-time-ms-per-label", "10000")) };
+  const dataset = await loadDefensiveDataset(dataRoot, verification);
   const sourcePaths = ["web/tools/train-defensive-policy-v1.mjs", "web/web前端/DefensiveTrainingTeacher.js"];
   const sources = Object.fromEntries(await Promise.all(sourcePaths.map(async path => [path, sha(await readFile(resolve(root, path)))])));
   const identity = sha(JSON.stringify({ sources, dataset: dataset.manifestHash, totalUpdates, learningRate }));

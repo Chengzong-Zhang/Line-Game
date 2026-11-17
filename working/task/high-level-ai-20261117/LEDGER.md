@@ -45,6 +45,9 @@
 | 停源真人路径实测 | Sol 总控独占 CUA | 本地浏览器、原始导出、截图及 OFFLINE-BROWSER-RESULT-v1 | 停源刷新/新标签恢复、继续落子、悔棋、双 PASS 原生终局完成 |
 | 原生棋谱独立核验 | offline_browser_path，gpt-6.1-terra/high | 独立 verifier、OFFLINE-BROWSER-REPLAY-VERIFY | 五份棋谱公开解析/原生重放通过，三份恢复字节一致，终局 area4:8 |
 | 截止/离线独立反方 | offline_budget_adversary，gpt-6.1-terra/xhigh | OFFLINE-BUDGET-REVIEW、REVIEW-NEXT-STEPS、OFFLINE-BROWSER-REVIEW | 复核缓存、时间、教师缺口和浏览器证据边界，保留手机与完整上屏验收 |
+| 教师实际轮次修复 | teacher_reply_coverage，gpt-6.1-terra/xhigh | 新coverage模块、教师、生成消费入口与回归 | 非终局延伸、自定义根、根值/特征/收据重算与来源闭包，四项最终回归通过 |
+| 教师正确性与证明成本反方 | offline_budget_adversary，gpt-6.1-terra/xhigh | TEACHER-REPLY-FIX-REVIEW、PROOF-AND-COST-REVIEW | 找出并推动三个实际完整性缺口修复，撤回终局审批和生产强制完整遍历的过强解释 |
+| 修后 g11 教师校准 | 总控 | calibrate-defensive-replies、REPLY-CALIBRATION-v1 | 四固定状态各五秒，0/4标签，均覆盖阶段预算耗尽，继续评估证明成本 |
 
 实际最多三个子 agent 活动，无递归派生。共享核心当前只读，原入口目录只读保护。原始扫描、PR 元数据和校准状态放本地 ignored scratch。
 

@@ -1,12 +1,13 @@
 // Offline labels only. A budget fallback is never a training label.
 import { GameEngine } from "./GameEngine.js?v=20261029-unified-r1";
-import { isolatedSearchEngine } from "./MultiplayerSearch.js?v=20261029-unified-r1";
 import { saveState, restoreState } from "./AIEngine.js?v=20261029-unified-r1";
+import { auditDefensiveReplyCoverage, nativeReplySearchEngine } from "./DefensiveReplyCoverage.js";
 
 export const DEFENSIVE_TRAINING_CONTRACT = Object.freeze({
   schema: "lifeline-defensive-minimax-training-v1",
   minimumCompletedDepth: 3,
-  horizon: "max(3, 2 * surviving seats): root action, two actual opponent rounds; canonical auto-skips",
+  qualificationVersion: "actual-replies-terminal-aware-v2",
+  horizon: "nominal max(3, 2 * surviving seats) plies; extend each nonterminal path until every surviving opponent has acted twice; native terminal stops immediately; auto-skips do not count",
   actions: "all legal placements and voluntary PASS; no candidate shortlist",
   backup: "paranoid minimax: root maximizes, every other actual actor minimizes root utility",
   valueOrder: ["native terminal outcome", "retained root nodes", "avoid repeated damaging replies",
@@ -17,7 +18,10 @@ export const DEFENSIVE_TRAINING_CONTRACT = Object.freeze({
 });
 const key = point => point === null ? "PASS" : point.join(",");
 const check = (condition, message) => { if (!condition) throw new Error(message); };
-const TIMEOUT = Symbol("defensive teacher budget");
+const NODE_BUDGET = Symbol("defensive teacher node budget");
+const TIME_BUDGET = Symbol("defensive teacher time budget");
+const PLY_LIMIT = Symbol("defensive teacher ply limit");
+const TOO_SHALLOW = Symbol("no path reaches the minimum actual depth");
 export function assertDefensiveTrainingSourceScope(source) {
   check(source && !source.isTopologyBoard && (source.rootMode ?? "classic") === "classic"
     && (source.rootRulesVersion ?? "root-v1") === "root-v1",
@@ -49,6 +53,7 @@ export function rootConnectedAttackChain(engine, player, attackPoints) {
 
 export function assertCompletedTrainingLabel(label) {
   const receipt = label?.search;
+  const coverage = receipt?.coverage, observed = coverage?.observed;
   check(JSON.stringify(label?.contract) === JSON.stringify(DEFENSIVE_TRAINING_CONTRACT)
     && ["territory-v2", "territory-v3"].includes(label.rulesVersion)
     && Number.isInteger(label.playerCount) && label.playerCount >= 2 && label.playerCount <= 15
@@ -59,13 +64,38 @@ export function assertCompletedTrainingLabel(label) {
     && new Set(label.survivingPlayers).size === label.survivingPlayers.length
     && label.survivingPlayers.every(player => label.activePlayers.includes(player))
     && label.survivingPlayers.includes(label.actor)
-    && receipt?.complete === true && receipt.timedOut === false
+    && receipt?.complete === true && receipt.timedOut === false && receipt.incompleteReason === null
+    && typeof receipt.pruning === "boolean"
     && Number.isInteger(receipt.completedDepth) && receipt.completedDepth >= 3
-    && receipt.completedDepth === receipt.requestedDepth && receipt.completedDepth >= receipt.requiredDepth
+    && Number.isInteger(receipt.requestedDepth) && receipt.requestedDepth >= receipt.requiredDepth
+    && Number.isInteger(receipt.maxReachedPly) && receipt.maxReachedPly >= 3
+    && receipt.completedDepth === Math.min(receipt.requestedDepth, receipt.maxReachedPly, coverage?.observed?.maxReachedPly)
     && Number.isInteger(receipt.requiredDepth)
     && receipt.requiredDepth >= Math.max(3, 2 * label.survivingPlayers.length) && receipt.candidateCap === null
     && receipt.allRootScoresExact === true && receipt.includesPass === true,
   "Training label rejected: a complete defensive minimax depth >=3 and full reply horizon are mandatory");
+  check(coverage?.status === "COMPLETE_COVERAGE" && coverage.complete === true && coverage.unknownReason === null
+    && coverage.depth === receipt.requestedDepth && coverage.minimumReplies === 2
+    && coverage.extendUntilReplies === true && coverage.maxPly === 256
+    && coverage.rootActor === label.actor
+    && JSON.stringify(coverage.survivingPlayers) === JSON.stringify(label.survivingPlayers)
+    && Number.isInteger(coverage.nodes) && coverage.nodes > 0
+    && coverage.rootsCompleted === label.moves?.length
+    && JSON.stringify(coverage.rootActionKeys) === JSON.stringify(label.legalActionKeys)
+    && Number.isInteger(observed?.nonterminalLeaves) && observed.nonterminalLeaves >= 0
+    && Number.isInteger(observed?.terminalLeaves) && observed.terminalLeaves >= 0
+    && observed.nonterminalLeaves + observed.terminalLeaves > 0
+    && observed.nonterminalInsufficientLeaves === 0
+    && Number.isInteger(observed.maxReachedPly) && observed.maxReachedPly >= 1
+    && observed.maxReachedPly <= coverage.maxPly
+    && (observed.nonterminalLeaves === 0 ? observed.nonterminalMinActions === null
+      : label.survivingPlayers.every(player => Number.isInteger(observed.nonterminalMinActions?.[player])
+        && observed.nonterminalMinActions[player] >= (player === label.actor ? 0 : 2)))
+    && (observed.terminalLeaves === 0 ? observed.minTerminalPly === null && observed.terminalMinActions === null
+      : Number.isInteger(observed.minTerminalPly) && observed.minTerminalPly >= 1
+        && label.survivingPlayers.every(player => Number.isInteger(observed.terminalMinActions?.[player])
+          && observed.terminalMinActions[player] >= 0)),
+  "Training label rejected: missing or invalid actual reply coverage");
   check(Array.isArray(label.moves) && label.moves.length > 0
     && receipt.rootActionsCompleted === label.moves.length
     && label.moves.some(move => move.point === null)
@@ -94,18 +124,20 @@ export function defensiveTrainingLabel(source, { depth = requiredTrainingDepth(s
   check(!source.gameOver && ["territory-v2", "territory-v3"].includes(source.rulesVersion)
     && Number.isInteger(depth) && depth >= requiredDepth && depth <= 64,
   `Training teacher requires completed depth >= ${requiredDepth} (minimum 3; two actual opponent rounds)`);
-  check(Number.isInteger(maxNodes) && maxNodes >= 0 && Number.isFinite(timeMs) && timeMs >= 0,
+  check(Number.isInteger(maxNodes) && maxNodes >= 0 && Number.isFinite(timeMs) && timeMs >= 0 && typeof pruning === "boolean",
     "Invalid defensive training budget");
-  const engine = isolatedSearchEngine(source), actor = source.currentPlayer;
+  const engine = nativeReplySearchEngine(source), actor = source.currentPlayer;
   const initial = pieces(engine, actor), enemies = engine._getOpponents(actor);
   const initialEnemies = Object.fromEntries(enemies.map(player => [player, pieces(engine, player)]));
   const started = now(), deadline = started + timeMs;
   const search = { complete: false, timedOut: false, completedDepth: 0, requestedDepth: depth,
     requiredDepth, nodes: 0, cutoffs: 0, maxReachedPly: 0, rootActionsCompleted: 0,
+    coverage: null, incompleteReason: null, pruning,
     candidateCap: null, includesPass: true, allRootScoresExact: false,
     algorithm: "defensive-full-action-paranoid-minimax", elapsedMs: 0 };
   const budget = () => {
-    if (search.nodes >= maxNodes || now() >= deadline) throw TIMEOUT;
+    if (search.nodes >= maxNodes) throw NODE_BUDGET;
+    if (now() >= deadline) throw TIME_BUDGET;
   };
   const actions = () => {
     budget();
@@ -144,15 +176,23 @@ export function defensiveTrainingLabel(source, { depth = requiredTrainingDepth(s
       ? [...trace.attackPoints, [...point]] : trace.attackPoints;
     budget(); return { damagingReplies: trace.damagingReplies + Number(damaged), attackPoints };
   };
-  const visit = (remaining, alpha, beta, trace, ply) => {
+  const survivors = source.activePlayers.filter(player => !source.resignedPlayers.has(player));
+  const counts = Object.fromEntries(survivors.map(player => [player, 0]));
+  const visit = (alpha, beta, trace, ply) => {
     budget(); search.nodes++; search.maxReachedPly = Math.max(search.maxReachedPly, ply);
-    if (!remaining || engine.gameOver) return measure(trace);
+    if (engine.gameOver || (ply >= depth && survivors.every(player => player === actor || counts[player] >= 2))) return measure(trace);
+    if (ply >= 256) throw PLY_LIMIT;
     const maximizing = engine.currentPlayer === actor;
     let best = null;
     for (const point of actions()) {
       const state = saveState(engine);
       try {
-        const value = visit(remaining - 1, alpha, beta, transition(point, trace), ply + 1);
+        const acting = engine.currentPlayer;
+        const nextTrace = transition(point, trace);
+        counts[acting]++;
+        let value;
+        try { value = visit(alpha, beta, nextTrace, ply + 1); }
+        finally { counts[acting]--; }
         if (best === null || (maximizing ? compareDefensiveValues(value, best) > 0 : compareDefensiveValues(value, best) < 0)) best = value;
         if (maximizing && (alpha === null || compareDefensiveValues(best, alpha) > 0)) alpha = best;
         if (!maximizing && (beta === null || compareDefensiveValues(best, beta) < 0)) beta = best;
@@ -166,6 +206,13 @@ export function defensiveTrainingLabel(source, { depth = requiredTrainingDepth(s
   const moves = [];
   let legalActionKeys;
   try {
+    const coverage = auditDefensiveReplyCoverage(source, { depth, minimumReplies: 2, extendUntilReplies: true,
+      maxNodes, timeMs: Math.max(0, deadline - now()), now });
+    search.coverage = coverage;
+    search.nodes += coverage.nodes;
+    if (!coverage.complete) throw coverage.unknownReason === "NODE_BUDGET" ? NODE_BUDGET
+      : coverage.unknownReason === "TIME_BUDGET" ? TIME_BUDGET : PLY_LIMIT;
+    if (coverage.observed.maxReachedPly < DEFENSIVE_TRAINING_CONTRACT.minimumCompletedDepth) throw TOO_SHALLOW;
     const rootActions = actions();
     legalActionKeys = rootActions.map(key);
     for (const point of rootActions) {
@@ -174,7 +221,9 @@ export function defensiveTrainingLabel(source, { depth = requiredTrainingDepth(s
         // Each root starts with a fresh alpha/beta window. A pruned upper
         // bound can never become a soft target for an allegedly exact root.
         const trace = transition(point, { damagingReplies: 0, attackPoints: [] });
-        const value = visit(depth - 1, null, null, trace, 1);
+        counts[actor]++;
+        let value;
+        try { value = visit(null, null, trace, 1); } finally { counts[actor]--; }
         moves.push({ point, value }); search.rootActionsCompleted++;
       } finally { restoreState(engine, state); }
     }
@@ -182,12 +231,18 @@ export function defensiveTrainingLabel(source, { depth = requiredTrainingDepth(s
       || (a.point === null ? 1 : b.point === null ? -1 : a.point[1] - b.point[1] || a.point[0] - b.point[0]));
     const winners = moves.filter(move => compareDefensiveValues(move.value, moves[0].value) === 0).length;
     moves.forEach(move => { move.target = compareDefensiveValues(move.value, moves[0].value) === 0 ? 1 / winners : 0; });
-    Object.assign(search, { complete: true, completedDepth: depth, allRootScoresExact: true });
+    if (search.maxReachedPly < DEFENSIVE_TRAINING_CONTRACT.minimumCompletedDepth) throw TOO_SHALLOW;
+    Object.assign(search, { complete: true,
+      completedDepth: Math.min(depth, search.maxReachedPly, coverage.observed.maxReachedPly), allRootScoresExact: true });
   } catch (error) {
-    if (error !== TIMEOUT) throw error;
-    search.timedOut = true;
+    if (error !== NODE_BUDGET && error !== TIME_BUDGET && error !== PLY_LIMIT && error !== TOO_SHALLOW) throw error;
+    search.timedOut = error === TIME_BUDGET;
+    search.insufficientActualDepth = error === TOO_SHALLOW;
+    search.incompleteReason = error === NODE_BUDGET ? "NODE_BUDGET" : error === TIME_BUDGET ? "TIME_BUDGET"
+      : error === PLY_LIMIT ? "PLY_LIMIT" : "INSUFFICIENT_ACTUAL_DEPTH";
   } finally { search.elapsedMs = now() - started; }
-  if (!search.complete) return { status: "NO_LABEL_INCOMPLETE_SEARCH", search, label: null };
+  if (!search.complete) return { status: search.insufficientActualDepth ? "NO_LABEL_INSUFFICIENT_ACTUAL_DEPTH"
+    : "NO_LABEL_INCOMPLETE_SEARCH", search, label: null };
   const label = assertCompletedTrainingLabel({ contract: DEFENSIVE_TRAINING_CONTRACT,
     rulesVersion: source.rulesVersion, playerCount: source.playerCount, actor,
     activePlayers: [...source.activePlayers], legalActionKeys,

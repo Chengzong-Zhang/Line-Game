@@ -11,9 +11,11 @@ import { DEFENSIVE_TRAINING_CONTRACT, defensiveTrainingLabel, assertCompletedTra
 import { atomic, lease, readJson, root, sealed, sha, unseal } from "./neural-posttraining-data-v2.mjs";
 
 export const SOURCES = ["web/tools/defensive-training-data-v1.mjs", "web/web前端/DefensiveTrainingTeacher.js",
+  "web/web前端/DefensiveReplyCoverage.js",
   "web/web前端/GameEngine.js", "web/web前端/AIEngine.js", "web/web前端/AIStateProtocol.js",
   "web/web前端/MultiplayerSearch.js", "web/web前端/MultiplayerNativeGeometry.js",
-  "web/web前端/MultiplayerHardValue.js", "web/tools/neural-posttraining-data-v2.mjs"];
+  "web/web前端/MultiplayerHardValue.js", "web/web前端/MultiplayerClock.js", "web/web前端/RootModeSearch.js",
+  "web/web前端/ResearchAI.js", "web/tools/training-policy-v1.mjs", "web/tools/neural-posttraining-data-v2.mjs"];
 const check = (condition, message) => { if (!condition) throw new Error(message); };
 const key = point => point === null ? "PASS" : point.join(",");
 function restoreValidatedRootState(engine, state) {
@@ -81,7 +83,9 @@ export function engineFromTrainingState(state) {
   engine._isReplayingBatch = true;
   return engine;
 }
-export function assertSourceBoundDefensiveSample(value) {
+export function assertSourceBoundDefensiveSample(value, { maxVerificationNodes = 100000,
+  verificationTimeMs = 10000 } = {}) {
+  const started = performance.now();
   assertDefensiveTrainingSourceScope(value?.sourceState);
   assertCompletedTrainingLabel(value.label);
   check(value.sourceStateHash === sha(JSON.stringify(value.sourceState)), "Defensive label source state hash mismatch");
@@ -93,6 +97,30 @@ export function assertSourceBoundDefensiveSample(value) {
   "Defensive label actor/rules/seats disagree with its source state");
   const legal = [...engine.getLegalMoves().map(move => key(move.point)), "PASS"].sort();
   check(JSON.stringify([...value.label.legalActionKeys].sort()) === JSON.stringify(legal), "Defensive label actions disagree with canonical legality");
+  const claimed = value.label.search.coverage;
+  check(Number.isInteger(maxVerificationNodes) && maxVerificationNodes >= 0
+    && Number.isFinite(verificationTimeMs) && verificationTimeMs >= 0
+    && claimed.nodes <= maxVerificationNodes, "Reply coverage verification budget insufficient");
+  const replay = defensiveTrainingLabel(engine, { depth: claimed.depth,
+    maxNodes: maxVerificationNodes, pruning: value.label.search.pruning,
+    timeMs: Math.max(0, verificationTimeMs - (performance.now() - started)) });
+  check(replay.status === "COMPLETE_LABEL", "Defensive label verification budget insufficient or unknown");
+  const verified = replay.search.coverage;
+  const stable = ({ elapsedMs, ...coverage }) => coverage;
+  check(JSON.stringify(stable(verified)) === JSON.stringify(stable(claimed)),
+    "Defensive label reply coverage disagrees with native source replay");
+  const stableSearch = ({ elapsedMs, coverage, ...search }) => search;
+  check(JSON.stringify(stableSearch(replay.search)) === JSON.stringify(stableSearch(value.label.search)),
+    "Defensive label search receipt disagrees with native source replay");
+  const values = label => label.moves.map(({ point, value, target }) => ({ point, value, target }));
+  check(JSON.stringify(values(replay.label)) === JSON.stringify(values(value.label)),
+    "Defensive label root values disagree with native source replay");
+  const features = new Map(fastPolicyCandidates(engine).map(move => [key(move.point), move.features]));
+  check(value.label.moves.every(move => {
+    const base = move.point === null ? Array(16).fill(0) : features.get(key(move.point));
+    return Array.isArray(base) && JSON.stringify(move.features) === JSON.stringify([...base, Number(move.point === null)]);
+  }), "Defensive label features disagree with native source replay");
+  check(performance.now() - started < verificationTimeMs, "Defensive label verification budget insufficient or unknown");
   return value;
 }
 export async function defensiveDataMain(args) {
@@ -102,9 +130,13 @@ export async function defensiveDataMain(args) {
   const maxUnits = Number(option("--max-new-units", "1")), maxSeconds = Number(option("--max-seconds", "30"));
   const settings = { maxNodes: Number(option("--max-nodes-per-label", "100000")),
     timeMs: Number(option("--time-ms-per-label", "10000")) };
+  const verification = { maxVerificationNodes: Number(option("--max-verification-nodes-per-label", String(settings.maxNodes))),
+    verificationTimeMs: Number(option("--verification-time-ms-per-label", String(settings.timeMs))) };
   check(Number.isInteger(maxUnits) && maxUnits >= 0 && Number.isFinite(maxSeconds) && maxSeconds > 0
     && Number.isInteger(settings.maxNodes) && settings.maxNodes >= 0
-    && Number.isFinite(settings.timeMs) && settings.timeMs >= 0, "Invalid bounded data budget");
+    && Number.isFinite(settings.timeMs) && settings.timeMs >= 0
+    && Number.isInteger(verification.maxVerificationNodes) && verification.maxVerificationNodes >= 0
+    && Number.isFinite(verification.verificationTimeMs) && verification.verificationTimeMs >= 0, "Invalid bounded data budget");
   const inputBytes = await readFile(input), plans = JSON.parse(inputBytes);
   check(Array.isArray(plans) && plans.length > 0 && new Set(plans.map(row => row.id)).size === plans.length
     && plans.every(row => /^[-a-zA-Z0-9_]{1,100}$/.test(row.id) && ["train", "validation"].includes(row.split)), "Invalid data plan IDs or splits");
@@ -134,7 +166,7 @@ export async function defensiveDataMain(args) {
       check(record.id === plans[index].id && record.path === `samples/${record.id}.json`, "Completed unit order corruption");
       const bytes = await readFile(resolve(runRoot, record.path));
       check(sha(bytes) === record.sha256, "Completed label changed");
-      assertSourceBoundDefensiveSample(unseal(JSON.parse(bytes)));
+      assertSourceBoundDefensiveSample(unseal(JSON.parse(bytes)), verification);
     }
     const started = Date.now(); let units = 0;
     while (cp.completed.length < plans.length) {
@@ -150,7 +182,7 @@ export async function defensiveDataMain(args) {
         const value = unseal(prior);
         check(value.identity === identity && value.sourceStateHash === sha(JSON.stringify(plan.state))
           && value.id === plan.id && value.split === plan.split, "Unindexed sample identity corruption");
-        assertSourceBoundDefensiveSample(value);
+        assertSourceBoundDefensiveSample(value, verification);
         bytes = await readFile(resolve(runRoot, path));
       } else {
         assertDefensiveTrainingSourceScope(plan.state);
@@ -162,7 +194,7 @@ export async function defensiveDataMain(args) {
         const features = new Map(fastPolicyCandidates(engine).map(move => [key(move.point), move.features]));
         result.label.moves.forEach(move => { move.features = [...(move.point === null ? Array(16).fill(0) : features.get(key(move.point))), Number(move.point === null)]; });
         const value = sealed(assertSourceBoundDefensiveSample({ id: plan.id, split: plan.split, identity,
-          sourceState: plan.state, sourceStateHash: sha(JSON.stringify(plan.state)), label: result.label }));
+          sourceState: plan.state, sourceStateHash: sha(JSON.stringify(plan.state)), label: result.label }, verification));
         await atomic(resolve(runRoot, path), value);
         bytes = await readFile(resolve(runRoot, path));
         if (args.includes("--fault-after-sample-write")) return 79;

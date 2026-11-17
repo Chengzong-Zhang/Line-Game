@@ -1,20 +1,32 @@
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { resolve } from "node:path";
+import { dirname, relative, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { GameEngine } from "../GameEngine.js";
 import { serializeEngineState } from "../AIStateProtocol.js";
 import { saveState } from "../AIEngine.js";
 import { assertCompletedTrainingLabel, compareDefensiveValues, defensiveTrainingLabel,
   requiredTrainingDepth, rootConnectedAttackChain } from "../DefensiveTrainingTeacher.js";
-import { defensiveDataMain, engineFromTrainingState } from "../../tools/defensive-training-data-v1.mjs";
+import { nativeReplySearchEngine } from "../DefensiveReplyCoverage.js";
+import { fastPolicyCandidates } from "../MultiplayerSearch.js";
+import { assertSourceBoundDefensiveSample, defensiveDataMain, engineFromTrainingState, SOURCES } from "../../tools/defensive-training-data-v1.mjs";
 import { defensiveTrainMain, loadDefensiveDataset } from "../../tools/train-defensive-policy-v1.mjs";
 import { atomic, lease, readJson, root, sealed, sha, unseal } from "../../tools/neural-posttraining-data-v2.mjs";
 import { dataMain as retiredDataMain } from "../../tools/neural-posttraining-data.mjs";
 import { dataMain as retiredDataMainV2 } from "../../tools/neural-posttraining-data-v2.mjs";
 
 const PREFIX = [[2, 0], [3, 1], [0, 1], [0, 4]];
+// Every current static or literal dynamic relative import must be in the
+// manually maintained dataset source list. Node built-ins are outside it.
+for (const path of SOURCES) {
+  const content = await readFile(resolve(root, path), "utf8");
+  const imports = /\b(?:import|export)\s+(?:[^;"']*?\s+from\s*)?["'](\.[^"']+)["']|\bimport\s*\(\s*["'](\.[^"']+)["']\s*\)/gs;
+  for (const match of content.matchAll(imports)) {
+    const target = relative(root, resolve(dirname(resolve(root, path)), (match[1] ?? match[2]).split("?")[0])).replaceAll("\\", "/");
+    assert.ok(SOURCES.includes(target), `${path} has unbound relative source ${target}`);
+  }
+}
 function position(rulesVersion = "territory-v3", prefix = PREFIX) {
   const engine = new GameEngine({ gridSize: 5, playerCount: 2, rulesVersion, deferTerritoryUpdates: true });
   engine._isReplayingBatch = true;
@@ -22,6 +34,82 @@ function position(rulesVersion = "territory-v3", prefix = PREFIX) {
   return engine;
 }
 const receipts = [];
+// The historic auto-skip counterexample must extend beyond four actions;
+// full-window alpha-beta and unpruned search must yield the same root vectors.
+const counterexample = new GameEngine({ gridSize: 5, playerCount: 2, boardShape: "triangle",
+  rulesVersion: "territory-v3", deferTerritoryUpdates: true });
+counterexample._isReplayingBatch = true;
+for (const point of [[1, 0], [0, 4], [1, 2], [3, 0]]) assert.equal(counterexample.playMove(point).success, true);
+const counterexampleBefore = serializeEngineState(counterexample);
+assert.deepEqual(serializeEngineState(nativeReplySearchEngine(counterexample)), counterexampleBefore);
+const custom = new GameEngine({ gridSize: 5, playerCount: 2, boardShape: "triangle",
+  initialPositions: { BLACK: [0, 0], WHITE: [4, 0] }, startPlayer: "BLACK",
+  turnOrder: ["BLACK", "WHITE"], protectionRule: "duel-first-unprotected-v1",
+  rulesVersion: "territory-v3", deferTerritoryUpdates: true });
+assert.deepEqual(serializeEngineState(nativeReplySearchEngine(custom)), serializeEngineState(custom));
+const rootOnly = new GameEngine({ gridSize: 5, playerCount: 2, boardShape: "triangle",
+  initialRoots: { BLACK: [[0, 4]], WHITE: [[4, 0]] }, rulesVersion: "territory-v3", deferTerritoryUpdates: true });
+assert.equal(rootOnly.hasCustomInitialPositions, false);
+assert.deepEqual(serializeEngineState(nativeReplySearchEngine(rootOnly)), serializeEngineState(rootOnly));
+const rootOnlyRebuilt = engineFromTrainingState(serializeEngineState(rootOnly));
+assert.deepEqual(serializeEngineState(nativeReplySearchEngine(rootOnlyRebuilt)), serializeEngineState(rootOnly));
+const rootOnlyLabel = defensiveTrainingLabel(rootOnly, { maxNodes: 10000, timeMs: 5000 });
+const rebuiltLabel = defensiveTrainingLabel(rootOnlyRebuilt, { maxNodes: 10000, timeMs: 5000 });
+assert.equal(rootOnlyLabel.status, "COMPLETE_LABEL");
+assert.equal(rebuiltLabel.status, "COMPLETE_LABEL");
+assert.deepEqual(rootOnlyLabel.label.moves, rebuiltLabel.label.moves);
+const extended = defensiveTrainingLabel(counterexample, { maxNodes: 10000, timeMs: 5000 });
+const extendedFull = defensiveTrainingLabel(counterexample, { maxNodes: 10000, timeMs: 5000, pruning: false });
+assert.equal(extended.status, "COMPLETE_LABEL");
+assert.equal(extendedFull.status, "COMPLETE_LABEL");
+assert.ok(extended.search.coverage.observed.maxReachedPly > 4);
+assert.ok(extended.search.coverage.observed.nonterminalMinActions.WHITE >= 2);
+assert.deepEqual(extended.label.moves, extendedFull.label.moves);
+assert.deepEqual(serializeEngineState(counterexample), counterexampleBefore);
+// Native complete games ending before the three-action floor cannot receive a label.
+const endgamePath = [[1, 0], [2, 0], [0, 2], [1, 1], [1, 2], [0, 4], [1, 3], [3, 1]];
+for (const length of [7, 8]) {
+  const endgame = new GameEngine({ gridSize: 5, playerCount: 2, boardShape: "triangle",
+    rulesVersion: "territory-v3", deferTerritoryUpdates: true });
+  endgame._isReplayingBatch = true;
+  for (const point of endgamePath.slice(0, length)) assert.equal(endgame.playMove(point).success, true);
+  const before = saveState(endgame), terminalResult = defensiveTrainingLabel(endgame, { maxNodes: 10000, timeMs: 5000 });
+  assert.equal(terminalResult.status, "NO_LABEL_INSUFFICIENT_ACTUAL_DEPTH");
+  assert.equal(terminalResult.label, null);
+  assert.equal(terminalResult.search.timedOut, false);
+  assert.equal(terminalResult.search.coverage.observed.maxReachedPly, 9 - length);
+  assert.deepEqual(saveState(endgame), before);
+}
+const passed = position("territory-v3", []);
+assert.equal(passed.skipTurn().success, true);
+const passSearch = defensiveTrainingLabel(passed, { maxNodes: 10000, timeMs: 5000 });
+assert.equal(passSearch.status, "COMPLETE_LABEL");
+const afterPass = nativeReplySearchEngine(passed);
+assert.equal(afterPass.skipTurn().success, true);
+assert.equal(afterPass.gameOver, true);
+afterPass._updateTerritories();
+const actorArea = afterPass.cachedTerritories[passed.currentPlayer].area;
+const maximum = Math.max(...afterPass.activePlayers.map(player => afterPass.cachedTerritories[player].area));
+const expectedOutcome = actorArea < maximum ? -1
+  : afterPass.activePlayers.filter(player => afterPass.cachedTerritories[player].area === maximum).length === 1 ? 1 : 0;
+assert.equal(passSearch.label.moves.find(move => move.point === null).value[0], expectedOutcome);
+assert.equal(passSearch.search.coverage.observed.minTerminalPly, 1);
+const skipThree = new GameEngine({ gridSize: 5, playerCount: 3, boardShape: "triangle",
+  rulesVersion: "territory-v3", deferTerritoryUpdates: true });
+skipThree._isReplayingBatch = true;
+for (const point of [[1, 0], [0, 2], [2, 0], [1, 2], [1, 1]]) assert.equal(skipThree.playMove(point).success, true);
+assert.equal(skipThree.currentPlayer, "PURPLE");
+const skipBefore = serializeEngineState(skipThree);
+const skipBranch = nativeReplySearchEngine(skipThree);
+assert.equal(skipBranch.playMove([2, 1]).success, true);
+assert.equal(skipBranch.gameOver, false);
+assert.equal(skipBranch.currentPlayer, "WHITE", "Automatic BLACK skip is not an action");
+const skipLabel = defensiveTrainingLabel(skipThree, { maxNodes: 10000, timeMs: 5000 });
+const skipFull = defensiveTrainingLabel(skipThree, { maxNodes: 10000, timeMs: 5000, pruning: false });
+assert.equal(skipLabel.status, "COMPLETE_LABEL");
+assert.equal(skipLabel.search.coverage.observed.terminalMinActions.BLACK, 0);
+assert.deepEqual(skipLabel.label.moves, skipFull.label.moves);
+assert.deepEqual(serializeEngineState(skipThree), skipBefore);
 for (const rulesVersion of ["territory-v2", "territory-v3"]) {
   const engine = position(rulesVersion), before = saveState(engine);
   assert.equal(requiredTrainingDepth(engine), 4, "Two opposing actual turns need four plies, beyond the mandatory floor of three");
@@ -29,7 +117,9 @@ for (const rulesVersion of ["territory-v2", "territory-v3"]) {
   const result = defensiveTrainingLabel(engine, { maxNodes: 10000, timeMs: 5000 });
   assert.equal(result.status, "COMPLETE_LABEL");
   assert.equal(result.search.completedDepth, 4);
-  assert.equal(result.search.maxReachedPly, 4);
+  assert.ok(result.search.maxReachedPly >= 4);
+  assert.equal(result.search.coverage.complete, true);
+  assert.equal(result.search.coverage.observed.nonterminalInsufficientLeaves, 0);
   assert.equal(result.search.rootActionsCompleted, engine.getLegalMoves().length + 1);
   assert.equal(result.search.candidateCap, null);
   assert.deepEqual(result.label.moves[0].point, [2, 1], "The complete teacher must choose the real rooted cut-chain setup");
@@ -42,12 +132,42 @@ for (const rulesVersion of ["territory-v2", "territory-v3"]) {
   assert.equal(incomplete.status, "NO_LABEL_INCOMPLETE_SEARCH");
   assert.equal(incomplete.label, null);
   assert.equal(incomplete.search.completedDepth, 0);
+  assert.equal(incomplete.search.incompleteReason, "NODE_BUDGET");
+  assert.equal(incomplete.search.timedOut, false);
+  const noTime = defensiveTrainingLabel(engine, { maxNodes: 10000, timeMs: 0 });
+  assert.equal(noTime.search.incompleteReason, "TIME_BUDGET");
+  assert.equal(noTime.search.timedOut, true);
   assert.deepEqual(saveState(engine), before);
   for (const changes of [{ completedDepth: 1 }, { completedDepth: 2 }, { completedDepth: 3 },
     { complete: false }, { timedOut: true }, { candidateCap: 20 }, { allRootScoresExact: false }]) {
     const corrupt = structuredClone(result.label); Object.assign(corrupt.search, changes);
     assert.throws(() => assertCompletedTrainingLabel(corrupt), /Training label rejected/);
   }
+  const bound = { sourceState: serializeEngineState(engine), label: structuredClone(result.label) };
+  const sourceFeatures = new Map(fastPolicyCandidates(engine).map(move => [move.point.join(","), move.features]));
+  bound.label.moves.forEach(move => { move.features = [...(move.point === null ? Array(16).fill(0)
+    : sourceFeatures.get(move.point.join(","))), Number(move.point === null)]; });
+  bound.sourceStateHash = sha(JSON.stringify(bound.sourceState));
+  assertSourceBoundDefensiveSample(bound);
+  const forged = structuredClone(bound);
+  if (forged.label.search.coverage.observed.nonterminalMinActions) {
+    forged.label.search.coverage.observed.nonterminalMinActions.WHITE++;
+    assert.throws(() => assertSourceBoundDefensiveSample(forged), /coverage disagrees/);
+  }
+  const forgedValues = structuredClone(bound);
+  forgedValues.label.moves.forEach(move => { move.value[0]++; });
+  assert.throws(() => assertSourceBoundDefensiveSample(forgedValues), /root values disagree/);
+  const forgedDepth = structuredClone(bound);
+  forgedDepth.label.search.maxReachedPly = Math.max(forgedDepth.label.search.maxReachedPly,
+    forgedDepth.label.search.coverage.observed.maxReachedPly) + 1;
+  assert.throws(() => assertSourceBoundDefensiveSample(forgedDepth), /search receipt disagrees/);
+  const forgedNodes = structuredClone(bound);
+  forgedNodes.label.search.nodes++;
+  assert.throws(() => assertSourceBoundDefensiveSample(forgedNodes), /search receipt disagrees/);
+  const forgedFeatures = structuredClone(bound);
+  forgedFeatures.label.moves[0].features[0]++;
+  assert.throws(() => assertSourceBoundDefensiveSample(forgedFeatures), /features disagree/);
+  assert.throws(() => assertSourceBoundDefensiveSample(bound, { maxVerificationNodes: 0 }), /budget insufficient/);
   for (const mutation of [label => { label.moves[0].target = NaN; },
     label => { label.moves[0].target = Infinity; },
     label => { label.moves[0].point = label.moves[1].point; },
@@ -102,6 +222,11 @@ assert.equal(await defensiveDataMain(dataArgs), 0);
 assert.deepEqual(await readFile(resolve(data, "manifest.json")), manifest);
 const loaded = await loadDefensiveDataset(data);
 assert.equal(loaded.samples.length, 2);
+const driftedManifest = JSON.parse(manifest);
+driftedManifest.source_hashes["web/web前端/RootModeSearch.js"] = "0".repeat(64);
+await writeFile(resolve(data, "manifest.json"), JSON.stringify(driftedManifest));
+await assert.rejects(loadDefensiveDataset(data), /source drift: web\/web前端\/RootModeSearch\.js/);
+await writeFile(resolve(data, "manifest.json"), manifest);
 for (const row of loaded.samples) assertCompletedTrainingLabel(row.label);
 // The consumer must reject a newly sealed/hash-matched label whose probability
 // mass has been moved to a worse action. Integrity alone is insufficient.
