@@ -1,0 +1,40 @@
+{
+  "schema": "lifeline-product-duel-screening-launch-v2",
+  "observedUtc": "2026-11-17T19:45:22.432Z",
+  "runRoot": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\arena\\screening-v2-duel-M1UPbq",
+  "supervisorStateSha256": "78448ca215f688eb1f3b5a3fce8356d01d70c971ca22e4a557ee58c459106976",
+  "state": {
+    "schema": "lifeline-supervisor-state-v1",
+    "identity": "0f0af160fbcbbdbff4f43ba021a886400a09b6d87d420c9e7dcb2e6268cbfc54",
+    "status": "RUNNING",
+    "attempts": 1,
+    "abnormal_exits": 0,
+    "no_progress_exits": 0,
+    "progress_units": 108,
+    "worker_identity": "e5c7c33beb268db60981eaa8c8a4de6c27f2d6828d9227ca9e343fcde7832b74",
+    "active_attempt": 1,
+    "deadline_epoch_ms": 1794947980403,
+    "supervisor_pid": 51224,
+    "supervisor_lease_port": 32091,
+    "attempt_start_units": 0,
+    "worker_pid": 22076,
+    "updated_epoch_ms": 1794944722223,
+    "integrity": "65955b589d3f56457639e7de814a197b6f81cb7e98bfa30d364baa5a86141bf9"
+  },
+  "progress": {
+    "status": "RUNNING",
+    "identity": "e5c7c33beb268db60981eaa8c8a4de6c27f2d6828d9227ca9e343fcde7832b74",
+    "progress_units": 108,
+    "completed_games": 6,
+    "planned_games": 20
+  },
+  "launch": {
+    "attempt": 1,
+    "host_pid": 31928,
+    "guardian_pid": 36952,
+    "worker_pid": 22076,
+    "started_epoch_ms": 1794944486939,
+    "identity": "0f0af160fbcbbdbff4f43ba021a886400a09b6d87d420c9e7dcb2e6268cbfc54"
+  },
+  "scope": "Live launch/progress observation only; final outcome and independent replay remain required"
+}

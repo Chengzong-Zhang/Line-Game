@@ -1,0 +1,337 @@
+{
+  "schema": "lifeline-product-teacher-calibration-result-v1",
+  "observedUtc": "2026-11-17T19:45:22.427Z",
+  "runRoot": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\teacher-product-calibration\\qualified-data-LhaJfI",
+  "scope": "Two-input product-rule g11 cost/pipeline pilot; one qualified sample saved, no complete dataset and no fitting",
+  "hashes": {
+    "input.json": "1548987851b3ad4fc9992c9c5194b5711e8a39397868e05cf024e06f31a6756b",
+    "job.json": "01453bcf0a1e2d8d33c0c75697ddb607ed3928f3173f9eaecb9b6f34aa0a8785",
+    "checkpoint.json": "df3366f8adcd38a6b6398d2b0b82ef352abb211c005599dfa2dea65c0733d7de",
+    "progress.json": "d62f7e628ca87ea74c864c27d6b8d81577a4623d2c9f2fbcbafb4188039e5827",
+    "incomplete-search.json": "9c7d6d048cf16abe6cd97130869d122b9e106d67fad7a30598f413ed10826cef",
+    "supervisor-state.json": "a3f84e6420aafb8f8319dc457a3a86ad7b59d0db23c22185dff8634f9fec8aab",
+    "worker-1.launch.json": "63ce4862f064bab23d98e702f9843601875176aaf324634523f15897d3841565",
+    "worker-1.exit.json": "b8ef303e1a10d41e0d00ef817ff7ea38ca6acae8850ae9d5718920c4f9054400",
+    "samples/train-left-root.json": "cbefd88543d2b9e252cb2b2baea6194d7856ae97496bf44a7b482de600d96340"
+  },
+  "plannedInputs": 2,
+  "qualifiedLabels": 1,
+  "unlabelledAttempts": 1,
+  "manifestCreated": false,
+  "trainingStarted": false,
+  "sample": {
+    "id": "train-left-root",
+    "split": "train",
+    "identity": "8d45137daee8388c67eab1edd85db578383c314c7e3067821e3a54822cb4434a",
+    "sourceStateHash": "b012d4a91e188d331a1771fb6e35feb3f2db4f7409311b77882689d6d287394a",
+    "protectionRule": "duel-first-unprotected-v1",
+    "search": {
+      "complete": true,
+      "timedOut": false,
+      "completedDepth": 4,
+      "requestedDepth": 4,
+      "requiredDepth": 4,
+      "nodes": 75526,
+      "cutoffs": 3821,
+      "maxReachedPly": 4,
+      "rootActionsCompleted": 23,
+      "maxPly": 256,
+      "incompleteReason": null,
+      "pruning": true,
+      "visited": {
+        "scope": "visited-leaves-and-pruned-bounds",
+        "nonterminalLeaves": 69214,
+        "terminalLeaves": 1,
+        "nonterminalMinActions": {
+          "BLACK": 2,
+          "WHITE": 2
+        },
+        "terminalMinActions": {
+          "BLACK": 1,
+          "WHITE": 1
+        },
+        "minTerminalPly": 2,
+        "twoRoundWitness": {
+          "actions": [
+            {
+              "actor": "BLACK",
+              "point": [
+                2,
+                0
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "point": [
+                3,
+                0
+              ]
+            },
+            {
+              "actor": "BLACK",
+              "point": [
+                2,
+                1
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "point": [
+                4,
+                0
+              ]
+            }
+          ],
+          "counts": {
+            "BLACK": 2,
+            "WHITE": 2
+          },
+          "terminal": false
+        },
+        "firstCutoff": {
+          "actions": [
+            {
+              "actor": "BLACK",
+              "point": [
+                2,
+                0
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "point": [
+                3,
+                0
+              ]
+            },
+            {
+              "actor": "BLACK",
+              "point": [
+                3,
+                1
+              ]
+            }
+          ],
+          "actor": "WHITE",
+          "boundKind": "upper",
+          "bound": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            4
+          ],
+          "alpha": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            6
+          ],
+          "beta": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            4
+          ],
+          "skippedActions": 18
+        }
+      },
+      "candidateCap": null,
+      "includesPass": true,
+      "allRootScoresExact": true,
+      "algorithm": "defensive-full-action-paranoid-minimax",
+      "elapsedMs": 29283.2751
+    }
+  },
+  "failure": {
+    "sampleId": "validation-left-diagonal",
+    "status": "NO_LABEL_INCOMPLETE_SEARCH",
+    "search": {
+      "complete": false,
+      "timedOut": true,
+      "completedDepth": 0,
+      "requestedDepth": 4,
+      "requiredDepth": 4,
+      "nodes": 64357,
+      "cutoffs": 4268,
+      "maxReachedPly": 4,
+      "rootActionsCompleted": 17,
+      "maxPly": 256,
+      "incompleteReason": "TIME_BUDGET",
+      "pruning": true,
+      "visited": {
+        "scope": "visited-leaves-and-pruned-bounds",
+        "nonterminalLeaves": 57965,
+        "terminalLeaves": 0,
+        "nonterminalMinActions": {
+          "BLACK": 2,
+          "WHITE": 2
+        },
+        "terminalMinActions": null,
+        "minTerminalPly": null,
+        "twoRoundWitness": {
+          "actions": [
+            {
+              "actor": "BLACK",
+              "point": [
+                1,
+                0
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "point": [
+                2,
+                0
+              ]
+            },
+            {
+              "actor": "BLACK",
+              "point": [
+                1,
+                2
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "point": [
+                3,
+                0
+              ]
+            }
+          ],
+          "counts": {
+            "BLACK": 2,
+            "WHITE": 2
+          },
+          "terminal": false
+        },
+        "firstCutoff": {
+          "actions": [
+            {
+              "actor": "BLACK",
+              "point": [
+                1,
+                0
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "point": [
+                2,
+                0
+              ]
+            },
+            {
+              "actor": "BLACK",
+              "point": [
+                3,
+                2
+              ]
+            }
+          ],
+          "actor": "WHITE",
+          "boundKind": "upper",
+          "bound": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            4
+          ],
+          "alpha": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            6
+          ],
+          "beta": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            4
+          ],
+          "skippedActions": 16
+        }
+      },
+      "candidateCap": null,
+      "includesPass": true,
+      "allRootScoresExact": false,
+      "algorithm": "defensive-full-action-paranoid-minimax",
+      "elapsedMs": 30000.376200000006,
+      "insufficientActualDepth": false
+    }
+  },
+  "dataProgress": {
+    "identity": "8d45137daee8388c67eab1edd85db578383c314c7e3067821e3a54822cb4434a",
+    "status": "NO_LABEL_INCOMPLETE_SEARCH",
+    "progress_units": 1,
+    "completed_samples": 1,
+    "total_samples": 2
+  },
+  "supervisorOutcome": {
+    "schema": "lifeline-supervisor-state-v1",
+    "identity": "aa1df1a3b1d17b1e782ce58ef933a312f71a062c633e8e37c2321a09404c8b58",
+    "status": "FATAL",
+    "attempts": 1,
+    "abnormal_exits": 0,
+    "no_progress_exits": 0,
+    "progress_units": 1,
+    "worker_identity": "8d45137daee8388c67eab1edd85db578383c314c7e3067821e3a54822cb4434a",
+    "active_attempt": null,
+    "deadline_epoch_ms": 1794942741257,
+    "supervisor_pid": 46296,
+    "supervisor_lease_port": 39273,
+    "attempt_start_units": 0,
+    "worker_pid": null,
+    "error": "Invalid worker progress contract.",
+    "updated_epoch_ms": 1794942619211,
+    "integrity": "74bf40d7a46af270d0f3584e295df7ed62636c3e0e258c027519c3b094ba842e"
+  },
+  "workerExit": {
+    "attempt": 1,
+    "host_pid": 5056,
+    "guardian_pid": 13524,
+    "worker_pid": 57608,
+    "started_epoch_ms": 1794942527294,
+    "identity": "aa1df1a3b1d17b1e782ce58ef933a312f71a062c633e8e37c2321a09404c8b58",
+    "exit_code": 78,
+    "signal": null,
+    "cancelled": null,
+    "finished_epoch_ms": 1794942619078
+  },
+  "correction": "Frozen old supervisor rejected the valid bounded no-label progress. Fix 28eef343 subsequently recognizes DATA_INCOMPLETE/78. This old FATAL evidence is unchanged and not restarted.",
+  "limits": [
+    "The one successful and one failed input do not estimate representative throughput.",
+    "This capture checks saved bytes and integrity; it does not rerun teacher verification.",
+    "Data, recovery, fitting, strength and product admission remain separate."
+  ]
+}
