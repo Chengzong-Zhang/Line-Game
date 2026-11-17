@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "source": "web/web前端/ModelFreeAI.js",
+  "source_sha256": "3c4789f55912a240ff0174c58567d479ca1e1b953b371639a3ba7665a3141a92",
+  "rows": [
+    {
+      "path": "web/web前端/tests/verify-model-free-activation-20261117.mjs",
+      "sha256": "de47c5128e30725ae460bcf804fe92921bc6c97d5f249afea65c77c91c07cbc8",
+      "exit_code": 0,
+      "wall_ms": 226.7063,
+      "error": null
+    },
+    {
+      "path": "web/web前端/tests/verify-model-free-voluntary-pass.mjs",
+      "sha256": "546a6e14026c31581e0575ee3b5734ce2f3ff552a69335e284a2bd87c05c4816",
+      "exit_code": 0,
+      "wall_ms": 240.58799999999997,
+      "error": null
+    },
+    {
+      "path": "web/web前端/tests/verify-model-free-worker-pass.mjs",
+      "sha256": "86ff1c0f2512f328512a277effe01a92e35c5ff87b4f66568e7f9b8c3402803b",
+      "exit_code": 0,
+      "wall_ms": 256.6301000000001,
+      "error": null
+    },
+    {
+      "path": "web/web前端/tests/verify-research-ai.mjs",
+      "sha256": "7aff74513c56019e4843420616908ffc82887b3e038f32be1e5fc7a48226c148",
+      "exit_code": 0,
+      "wall_ms": 10059.888200000001,
+      "error": null
+    },
+    {
+      "path": "web/web前端/tests/verify-research-worker.mjs",
+      "sha256": "6017c0696d6d20e7f147331dd28d9fd81ab887a766dfdeb71ad0387f133ecce8",
+      "exit_code": 0,
+      "wall_ms": 629.8986999999997,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,810 @@
+{
+  "schema": "lifeline-neural-compatibility-v1",
+  "status": "PASS_WITH_LEGACY_LIMITATION",
+  "checked_at": "2026-11-17T15:45:03.589Z",
+  "elapsed_ms": 4499.8005,
+  "scope": "g11 triangle / territory-v3 / classic; compatibility trial, not playing strength or training parity",
+  "command": "node web/tools/probe-existing-ai-models-20261117.mjs",
+  "runtime": "v22.22.3",
+  "source_sha256": {
+    "routes": "ca50d6a118f51a03a34acb228bf98c8792b5ddd39225f2fd9f0583bf0ef33392",
+    "checkpoint": "00c3843158293db2347827b5bdfe94b04070403c7174302c0e4d2ea4e9f00c51",
+    "script": "bc7372a14bc45997f3444310607a133721c87ae0c27944d57ccb712bc37a273d",
+    "research_ai": "bb805b7cf7baa0fced539e77e5482554217984a9cbf881b18adc7fe6cb0bffd8",
+    "model_free_ai": "ce35499d10afe9e9c582b9970930e70eb093786b4d1c302b40077f6e390ecf5d"
+  },
+  "state_samples": [
+    {
+      "name": "opening-black",
+      "prefix": 0,
+      "actor": "BLACK",
+      "history_count": 1,
+      "consecutive_skips": 0,
+      "legal_count": 19,
+      "state_sha256": "e1eb98093e5fa7843caafe40ffa6b1f20a0fc01284038245d487c3c1956f1122"
+    },
+    {
+      "name": "opening-white",
+      "prefix": 1,
+      "actor": "WHITE",
+      "history_count": 2,
+      "consecutive_skips": 0,
+      "legal_count": 19,
+      "state_sha256": "14016d15653fe10680d2babc79f33cf2d386f2e9b26d381c4088b07a825c7830"
+    },
+    {
+      "name": "midgame",
+      "prefix": 6,
+      "actor": "BLACK",
+      "history_count": 7,
+      "consecutive_skips": 0,
+      "legal_count": 43,
+      "state_sha256": "e25076ff3978ddfb6ec1d7a64a449da421973ef0ff6c025b884946be195f3379"
+    },
+    {
+      "name": "near-terminal",
+      "prefix": 11,
+      "actor": "BLACK",
+      "history_count": 12,
+      "consecutive_skips": 1,
+      "legal_count": 40,
+      "state_sha256": "56852f6a66afb5cd10f617e0aef3349ac4e75ef03867e7b08ac2d1d58e45960d"
+    },
+    {
+      "name": "after-pass-branch",
+      "prefix": 6,
+      "actor": "WHITE",
+      "history_count": 7,
+      "consecutive_skips": 1,
+      "legal_count": 2,
+      "state_sha256": "5446c9996f908990d5c28161348fe0fb428fad0972f107cc9b2b2adf097955e1"
+    }
+  ],
+  "total": 85,
+  "passed": 70,
+  "failed": 0,
+  "legacy_limitations": 15,
+  "models": [
+    {
+      "id": "padded-cnn-d14-s20260825-g200",
+      "kind": "padded_cnn",
+      "weight_sha256": "cea913f58d1694926fb6710ca355bf6d41e5a6c49b991af87b836ae26d43bf1f",
+      "trained_board_sizes": [
+        5,
+        7,
+        9
+      ],
+      "cases": [
+        {
+          "state": "opening-black",
+          "status": "EXPECTED_LEGACY_LIMITATION",
+          "error": []
+        },
+        {
+          "state": "opening-white",
+          "status": "EXPECTED_LEGACY_LIMITATION",
+          "error": []
+        },
+        {
+          "state": "midgame",
+          "status": "EXPECTED_LEGACY_LIMITATION",
+          "error": []
+        },
+        {
+          "state": "near-terminal",
+          "status": "EXPECTED_LEGACY_LIMITATION",
+          "error": []
+        },
+        {
+          "state": "after-pass-branch",
+          "status": "EXPECTED_LEGACY_LIMITATION",
+          "error": []
+        }
+      ]
+    },
+    {
+      "id": "grid-gnn-d14-s20260825-g200",
+      "kind": "grid_gnn",
+      "weight_sha256": "92cc45bb2a3a6a56c896098c1e843a136587a9aaf07381fbf1d00ebb4fd02dfa",
+      "trained_board_sizes": [
+        5,
+        7,
+        9
+      ],
+      "cases": [
+        {
+          "state": "opening-black",
+          "status": "EXPECTED_LEGACY_LIMITATION",
+          "error": []
+        },
+        {
+          "state": "opening-white",
+          "status": "EXPECTED_LEGACY_LIMITATION",
+          "error": []
+        },
+        {
+          "state": "midgame",
+          "status": "EXPECTED_LEGACY_LIMITATION",
+          "error": []
+        },
+        {
+          "state": "near-terminal",
+          "status": "EXPECTED_LEGACY_LIMITATION",
+          "error": []
+        },
+        {
+          "state": "after-pass-branch",
+          "status": "EXPECTED_LEGACY_LIMITATION",
+          "error": []
+        }
+      ]
+    },
+    {
+      "id": "topology-gnn-d14-s20260825-g200",
+      "kind": "topology_gnn",
+      "weight_sha256": "de7f1a4c9c204d0f88598f5d7d92e180e291060b11cc711c8f9e786207cf34d0",
+      "trained_board_sizes": [
+        5,
+        7,
+        9
+      ],
+      "cases": [
+        {
+          "state": "opening-black",
+          "status": "EXPECTED_LEGACY_LIMITATION",
+          "error": []
+        },
+        {
+          "state": "opening-white",
+          "status": "EXPECTED_LEGACY_LIMITATION",
+          "error": []
+        },
+        {
+          "state": "midgame",
+          "status": "EXPECTED_LEGACY_LIMITATION",
+          "error": []
+        },
+        {
+          "state": "near-terminal",
+          "status": "EXPECTED_LEGACY_LIMITATION",
+          "error": []
+        },
+        {
+          "state": "after-pass-branch",
+          "status": "EXPECTED_LEGACY_LIMITATION",
+          "error": []
+        }
+      ]
+    },
+    {
+      "id": "padded-cnn-transfer-v1-seed2026092201",
+      "kind": "padded_cnn",
+      "weight_sha256": "416ee1a88f092ab514dd40c8a22604a761a20b223409eaaef64f61c691108242",
+      "trained_board_sizes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "cases": [
+        {
+          "state": "opening-black",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "opening-white",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "midgame",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "near-terminal",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "after-pass-branch",
+          "status": "PASS",
+          "error": []
+        }
+      ]
+    },
+    {
+      "id": "padded-cnn-transfer-v1-seed2026092202",
+      "kind": "padded_cnn",
+      "weight_sha256": "cd36fdd3a96e78066475fb67056fa179bf7765028fbf9e4db7a172857b134af3",
+      "trained_board_sizes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "cases": [
+        {
+          "state": "opening-black",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "opening-white",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "midgame",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "near-terminal",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "after-pass-branch",
+          "status": "PASS",
+          "error": []
+        }
+      ]
+    },
+    {
+      "id": "padded-cnn-transfer-v1-seed2026092203",
+      "kind": "padded_cnn",
+      "weight_sha256": "ee60f6d279941c78af999c6d051d514bf90f09b9478272d8557d482bb24dd07c",
+      "trained_board_sizes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "cases": [
+        {
+          "state": "opening-black",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "opening-white",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "midgame",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "near-terminal",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "after-pass-branch",
+          "status": "PASS",
+          "error": []
+        }
+      ]
+    },
+    {
+      "id": "grid-gnn-transfer-v1-seed2026092201",
+      "kind": "grid_gnn",
+      "weight_sha256": "e0b82a1736521fb967afb7861ba1fcc697b505990d5b6391abb8318dbef42a0b",
+      "trained_board_sizes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "cases": [
+        {
+          "state": "opening-black",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "opening-white",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "midgame",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "near-terminal",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "after-pass-branch",
+          "status": "PASS",
+          "error": []
+        }
+      ]
+    },
+    {
+      "id": "grid-gnn-transfer-v1-seed2026092202",
+      "kind": "grid_gnn",
+      "weight_sha256": "5db4b00462d8e30d2d293adf554da3e0e6b4cde6d40d3f82b590b23fa267000b",
+      "trained_board_sizes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "cases": [
+        {
+          "state": "opening-black",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "opening-white",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "midgame",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "near-terminal",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "after-pass-branch",
+          "status": "PASS",
+          "error": []
+        }
+      ]
+    },
+    {
+      "id": "grid-gnn-transfer-v1-seed2026092203",
+      "kind": "grid_gnn",
+      "weight_sha256": "67079d1d6108732cddfeecf74840ae63505488af052e068ab1a83bf96c56bf87",
+      "trained_board_sizes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "cases": [
+        {
+          "state": "opening-black",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "opening-white",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "midgame",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "near-terminal",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "after-pass-branch",
+          "status": "PASS",
+          "error": []
+        }
+      ]
+    },
+    {
+      "id": "topology-gnn-transfer-v1-seed2026092201",
+      "kind": "topology_gnn",
+      "weight_sha256": "0235947ee5a3eb6aa36627da06270e0854f3ece5c2b509d6a4f85d830a54f5ba",
+      "trained_board_sizes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "cases": [
+        {
+          "state": "opening-black",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "opening-white",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "midgame",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "near-terminal",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "after-pass-branch",
+          "status": "PASS",
+          "error": []
+        }
+      ]
+    },
+    {
+      "id": "topology-gnn-transfer-v1-seed2026092202",
+      "kind": "topology_gnn",
+      "weight_sha256": "4c424c0f0ac19724d7fa51741d199bd780781d7063b325671fe9197f6b6abc9b",
+      "trained_board_sizes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "cases": [
+        {
+          "state": "opening-black",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "opening-white",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "midgame",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "near-terminal",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "after-pass-branch",
+          "status": "PASS",
+          "error": []
+        }
+      ]
+    },
+    {
+      "id": "topology-gnn-transfer-v1-seed2026092203",
+      "kind": "topology_gnn",
+      "weight_sha256": "5a8f6f4ed6954c5dda131c16403f2f2c680edefffc050d19f2cab25850dcc84b",
+      "trained_board_sizes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "cases": [
+        {
+          "state": "opening-black",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "opening-white",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "midgame",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "near-terminal",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "after-pass-branch",
+          "status": "PASS",
+          "error": []
+        }
+      ]
+    },
+    {
+      "id": "dqn-all-sizes-e2000",
+      "kind": "dqn",
+      "weight_sha256": "16f50c330ad7cc239cfb0b2334538817c7c0d6cf4c01f6048b05c9ee4a9466eb",
+      "trained_board_sizes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "cases": [
+        {
+          "state": "opening-black",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "opening-white",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "midgame",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "near-terminal",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "after-pass-branch",
+          "status": "PASS",
+          "error": []
+        }
+      ]
+    },
+    {
+      "id": "ppo-all-sizes-e2000",
+      "kind": "ppo",
+      "weight_sha256": "af41359ca0ee00b3be86a2f5b9363a513af942f6cfa0c50f31cb0f252c86de85",
+      "trained_board_sizes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "cases": [
+        {
+          "state": "opening-black",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "opening-white",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "midgame",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "near-terminal",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "after-pass-branch",
+          "status": "PASS",
+          "error": []
+        }
+      ]
+    },
+    {
+      "id": "sac-all-sizes-e2000",
+      "kind": "sac",
+      "weight_sha256": "63a1b80b456427a2545a31ff9af209fdde1f9cf8d41ae6984f36c09c116932bd",
+      "trained_board_sizes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "cases": [
+        {
+          "state": "opening-black",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "opening-white",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "midgame",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "near-terminal",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "after-pass-branch",
+          "status": "PASS",
+          "error": []
+        }
+      ]
+    },
+    {
+      "id": "gail-all-sizes",
+      "kind": "gail",
+      "weight_sha256": "5951e4e3f057893275df6f44543f3747cd4275a616d52a5b8355e51760faea71",
+      "trained_board_sizes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "cases": [
+        {
+          "state": "opening-black",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "opening-white",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "midgame",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "near-terminal",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "after-pass-branch",
+          "status": "PASS",
+          "error": []
+        }
+      ]
+    },
+    {
+      "id": "gan-all-sizes",
+      "kind": "gan",
+      "weight_sha256": "63629d0027afb8ff2fdbc3e773be420c062361b315741d8371e47818c4ec30e5",
+      "trained_board_sizes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "cases": [
+        {
+          "state": "opening-black",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "opening-white",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "midgame",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "near-terminal",
+          "status": "PASS",
+          "error": []
+        },
+        {
+          "state": "after-pass-branch",
+          "status": "PASS",
+          "error": []
+        }
+      ]
+    }
+  ]
+}

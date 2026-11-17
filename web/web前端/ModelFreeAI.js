@@ -41,6 +41,7 @@ function linear(input, inputSize, outputSize, weight, bias) {
 }
 
 function relu(values) { return values.map((value) => Math.max(0, value)); }
+function tanh(values) { return values.map((value) => Math.tanh(value)); }
 
 function encode(engine) {
   const player = engine.currentPlayer; const opponents = engine._getOpponents(player);
@@ -60,11 +61,24 @@ function encode(engine) {
 export function createModelFreeModel(spec, raw) { return new ModelFreeModel(spec, tensorMap(spec, raw)); }
 
 class ModelFreeModel {
-  constructor(spec, tensors) { this.spec = spec; this.tensors = tensors; }
+  constructor(spec, tensors) {
+    if (!["dqn", "ppo", "sac", "gail", "gan"].includes(spec.model_family)) {
+      throw new Error(`模型族不受支持：${spec.model_family}`);
+    }
+    this.spec = spec;
+    this.tensors = tensors;
+  }
   tensor(name) { const value = this.tensors.get(name); if (!value) throw new Error(`模型缺少张量：${name}`); return value; }
   forwardBody(state) {
-    let hidden = relu(linear(state, 842, 512, this.tensor(this.spec.model_family === "dqn" ? "layers.0.weight" : "body.0.weight"), this.tensor(this.spec.model_family === "dqn" ? "layers.0.bias" : "body.0.bias")));
-    hidden = relu(linear(hidden, hidden.length, hidden.length, this.tensor(this.spec.model_family === "dqn" ? "layers.2.weight" : "body.2.weight"), this.tensor(this.spec.model_family === "dqn" ? "layers.2.bias" : "body.2.bias")));
+    // Match the exported training architecture. PPO and its adversarial
+    // generators share ActorCritic's Tanh body. DQN and SAC use ReLU.
+    const activation = ["ppo", "gail", "gan"].includes(this.spec.model_family) ? tanh : relu;
+    const first = this.spec.model_family === "dqn" ? "layers.0" : "body.0";
+    const second = this.spec.model_family === "dqn" ? "layers.2" : "body.2";
+    let hidden = activation(linear(state, 842, 512,
+      this.tensor(`${first}.weight`), this.tensor(`${first}.bias`)));
+    hidden = activation(linear(hidden, hidden.length, hidden.length,
+      this.tensor(`${second}.weight`), this.tensor(`${second}.bias`)));
     return hidden;
   }
   logits(state) {

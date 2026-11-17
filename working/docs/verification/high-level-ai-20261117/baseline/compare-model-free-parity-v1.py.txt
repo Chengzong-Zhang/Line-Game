@@ -1,0 +1,43 @@
+import sys, json, hashlib, pathlib, time
+import numpy as np
+import torch
+root=pathlib.Path.cwd(); sys.path.insert(0,str(root/'research/iclr2027'))
+from lifeline_rl.model_free.dqn import MaskedQNetwork
+from lifeline_rl.model_free.ppo import ActorCritic
+from lifeline_rl.model_free.sac import PolicyNetwork
+torch.set_num_threads(1)
+directory=root/'working/tmp/high-level-ai-20261117/neural-compatibility'
+assets=root/'web/web前端/assets/research-ai'
+manifest=json.loads((assets/'model-free-manifest.json').read_text(encoding='utf-8'))
+cases=json.loads((directory/'model-free-web-parity-input-v1.json').read_text(encoding='utf-8'))['cases']
+rows=[]; raw=[]
+for spec in manifest['models']:
+ blob=(assets/spec['asset']).read_bytes(); assert hashlib.sha256(blob).hexdigest()==spec['asset_sha256']
+ arr=np.frombuffer(blob,dtype='<f4').copy()
+ tensors={t['name']:torch.from_numpy(arr[t['offset']:t['offset']+t['length']].copy().reshape(t['shape'])) for t in spec['tensors']}
+ if spec['model_family']=='dqn': model=MaskedQNetwork(512)
+ elif spec['model_family']=='sac': model=PolicyNetwork(512)
+ else: model=ActorCritic(512)
+ model.load_state_dict(tensors,strict=True); model.eval()
+ for sample in [c for c in cases if c['id']==spec['id']]:
+  state=torch.tensor([sample['state']],dtype=torch.float32); legal=sample['legal']
+  with torch.inference_mode():
+   result=model(state); original=result[0] if isinstance(result,tuple) else result
+   if spec['model_family'] in ('ppo','gail','gan'):
+    h=torch.relu(model.body[0](state)); h=torch.relu(model.body[2](h)); relu=model.policy(h)
+   else: relu=original
+   priors=torch.softmax(original[0,legal],dim=0).tolist(); relu_priors=torch.softmax(relu[0,legal],dim=0).tolist()
+  original=original[0].tolist(); relu=relu[0].tolist(); web=sample['logits']; webp={p['actionIndex']:p['prior'] for p in sample['priors']}
+  diff=max(abs(web[i]-original[i]) for i in legal); reldiff=max(abs(web[i]-relu[i]) for i in legal)
+  pdiff=max(abs(webp[i]-p) for i,p in zip(legal,priors)); rpdiff=max(abs(webp[i]-p) for i,p in zip(legal,relu_priors))
+  webtop=max(legal,key=lambda i:webp[i]); pytop=legal[max(range(len(legal)),key=lambda i:priors[i])]
+  row={'model':spec['id'],'state':sample['stateName'],'sha256':spec['asset_sha256'],'max_legal_logit_diff':diff,'max_prior_diff':pdiff,'max_relu_logit_diff':reldiff,'max_relu_prior_diff':rpdiff,'web_top':webtop,'python_top':pytop}
+  rows.append(row); raw.append({'summary':row,'python_logits':original,'relu_logits':relu,'python_priors':priors,'relu_priors':relu_priors})
+report={'scope':'same Web-captured 842 float32 input; exported F32 weights; Python current classes; legal logits and priors; not independent encoder parity','tolerance':3e-5,'rows':rows,'models':[]}
+for spec in manifest['models']:
+ rs=[r for r in rows if r['model']==spec['id']]
+ report['models'].append({'id':spec['id'],'weight_sha256':spec['asset_sha256'],'max_legal_logit_diff':max(r['max_legal_logit_diff'] for r in rs),'max_prior_diff':max(r['max_prior_diff'] for r in rs),'max_relu_logit_diff':max(r['max_relu_logit_diff'] for r in rs),'max_relu_prior_diff':max(r['max_relu_prior_diff'] for r in rs),'different_top_count':sum(r['web_top']!=r['python_top'] for r in rs),'cases':len(rs)})
+(directory/'model-free-python-parity-raw-v1.json').write_text(json.dumps(raw),encoding='utf-8')
+out=root/'working/docs/verification/high-level-ai-20261117/MODEL-FREE-PARITY-v1.json'
+out.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+print(json.dumps(report['models'],ensure_ascii=False))

@@ -1,0 +1,31 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { webcrypto } from 'node:crypto';
+const root=process.cwd(), url=p=>pathToFileURL(resolve(root,p)).href;
+const {GameEngine}=await import(url('web/web前端/GameEngine.js'));
+const {loadModelFreeModel}=await import(url('web/web前端/ModelFreeAI.js'));
+const dir=resolve(root,'working/tmp/high-level-ai-20261117/neural-compatibility');
+const cp=JSON.parse(await readFile(resolve(root,'working/tmp/high-level-ai-20261117/arena/g11-pilot-20261117-v1/checkpoint.json')));
+const input=JSON.parse(await readFile(resolve(dir,'states.json')));
+const manifest=JSON.parse(await readFile(resolve(root,'web/web前端/assets/research-ai/model-free-manifest.json')));
+const allowed=new Set(['model-free-manifest.json',...manifest.models.map(x=>x.asset)].map(p=>url('web/web前端/assets/research-ai/'+p)));
+globalThis.crypto ??= webcrypto;
+globalThis.fetch=async u=>{if(!allowed.has(String(u))) throw Error('fetch denied'); return new Response(await readFile(new URL(u)));};
+const cases=[];
+for(const spec of manifest.models){
+ const model=await loadModelFreeModel(spec.id);
+ for(const sample of input.states){
+  const engine=new GameEngine(input.settings);
+  for(const action of cp.games[0].actions.slice(0,sample.prefix)) {
+   const r=action.type==='pass'?engine.skipTurn():engine.playMove(action.point);
+   if(!r.success)throw Error('replay failed');
+  }
+  if(sample.extraPass&&!engine.skipTurn().success)throw Error('pass failed');
+  const original=model.logits.bind(model); let state, logits;
+  model.logits=x=>{state=Array.from(x);const y=original(x);logits=Array.from(y);return y;};
+  const result=model.evaluate(engine); model.logits=original;
+  cases.push({id:spec.id,stateName:sample.name,state,logits,priors:result.priors,legal:sample.legal});
+ }
+}
+await writeFile(resolve(dir,'model-free-web-parity-input-after-v1.json'),JSON.stringify({cases}));

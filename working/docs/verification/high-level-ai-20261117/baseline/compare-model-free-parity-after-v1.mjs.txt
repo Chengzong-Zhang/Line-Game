@@ -1,0 +1,28 @@
+import {readFile, writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {resolve} from 'node:path';
+const root=process.cwd(),dir=resolve(root,'working/tmp/high-level-ai-20261117/neural-compatibility');
+const path=name=>resolve(dir,name), read=async name=>JSON.parse(await readFile(path(name)));
+const before=await read('model-free-web-parity-input-v1.json');
+const after=await read('model-free-web-parity-input-after-v1.json');
+const python=await read('model-free-python-parity-raw-v1.json');
+const rows=[];
+for(const current of after.cases){
+ const previous=before.cases.find(c=>c.id===current.id&&c.stateName===current.stateName);
+ const ref=python.find(c=>c.summary.model===current.id&&c.summary.state===current.stateName);
+ if(!previous||!ref||JSON.stringify(current.state)!==JSON.stringify(previous.state)||JSON.stringify(current.legal)!==JSON.stringify(previous.legal)) throw Error('input or legal mask changed');
+ const map=new Map(current.priors.map(p=>[p.actionIndex,p.prior]));
+ const logitError=Math.max(...current.legal.map(i=>Math.abs(current.logits[i]-ref.python_logits[i])));
+ const priorError=Math.max(...current.legal.map((i,j)=>Math.abs(map.get(i)-ref.python_priors[j])));
+ const webTop=current.legal.reduce((a,b)=>map.get(a)>=map.get(b)?a:b);
+ const pyTop=current.legal.reduce((a,b)=>ref.python_priors[current.legal.indexOf(a)]>=ref.python_priors[current.legal.indexOf(b)]?a:b);
+ rows.push({model:current.id,state:current.stateName,max_legal_logit_diff:logitError,max_prior_diff:priorError,web_top:webTop,python_top:pyTop});
+}
+const ids=[...new Set(rows.map(r=>r.model))];
+const models=ids.map(id=>{const r=rows.filter(x=>x.model===id);return {id,cases:r.length,max_legal_logit_diff:Math.max(...r.map(x=>x.max_legal_logit_diff)),max_prior_diff:Math.max(...r.map(x=>x.max_prior_diff)),different_top_count:r.filter(x=>x.web_top!==x.python_top).length};});
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const pass=rows.length===25&&rows.every(r=>r.max_legal_logit_diff<3e-5&&r.max_prior_diff<3e-5&&r.web_top===r.python_top);
+const report={status:pass?'PASS':'FAIL',scope:'identical Web-captured 842 inputs and legal masks with saved before Python current-class F32 outputs; not independent encoder or historical checkpoint parity',tolerance:3e-5,source_sha256:{model_free_ai:hash(await readFile(resolve(root,'web/web前端/ModelFreeAI.js'))),capture:hash(await readFile(path('capture-model-free-parity-after-v1.mjs'))),compare:hash(await readFile(path('compare-model-free-parity-after-v1.mjs'))),python_reference:hash(await readFile(path('model-free-python-parity-raw-v1.json'))),web_before:hash(await readFile(path('model-free-web-parity-input-v1.json'))),web_after:hash(await readFile(path('model-free-web-parity-input-after-v1.json')))},models,rows};
+await writeFile(resolve(root,'working/docs/verification/high-level-ai-20261117/MODEL-FREE-PARITY-after-v1.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({status:report.status,models}));
+process.exitCode=pass?0:1;
