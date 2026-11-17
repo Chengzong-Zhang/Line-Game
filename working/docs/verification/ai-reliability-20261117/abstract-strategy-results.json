@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-17T10:39:17.088789+00:00",
+  "command": "node web/web前端/tests/verify-ai-abstract-strategy-cases-20261117.mjs",
+  "exitCode": 0,
+  "wallSeconds": 0.156,
+  "wallLimitSeconds": 10,
+  "cpuMicrosReportedByNode": 0,
+  "cpuLimitMicros": 2000000,
+  "scriptSha256": "ee8be0e1b47ecb2e19e0edb961e76e341e64fafb040d2c345424e7ae97853c85",
+  "teacherSource": "web/web前端/DefensiveTrainingTeacher.js",
+  "teacherSourceSha256": "83b3194ccfa2452257db26106198a0bcfc2513942e6ee90fe03e6acfabcfabfe",
+  "expected": {
+    "sacrifice": {
+      "teacherChoice": "retained",
+      "fullTreeChoice": "sacrifice"
+    },
+    "horizon": {
+      "depthTwoChoice": "short_gain",
+      "fullTreeChoice": "setup"
+    },
+    "thirdParty": {
+      "maxNChoice": "engage",
+      "paranoidChoice": "wait"
+    }
+  },
+  "actual": {
+    "sacrifice": {
+      "teacherChoice": "retained",
+      "fullTreeChoice": "sacrifice",
+      "retained": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        4
+      ],
+      "sacrifice": [
+        0,
+        -1,
+        0,
+        -1,
+        0,
+        2,
+        5,
+        3,
+        8
+      ],
+      "fullTreeWorstRootValues": {
+        "retained": 0,
+        "sacrifice": 1
+      }
+    },
+    "horizon": {
+      "depthTwoChoice": "short_gain",
+      "fullTreeChoice": "setup",
+      "depthTwoLeafValues": {
+        "setup": 0,
+        "short_gain": 5
+      },
+      "sixPlyTerminalValues": {
+        "setup": {
+          "plies": 6,
+          "rootWin": 1
+        },
+        "short_gain": {
+          "plies": 6,
+          "rootWin": 0
+        }
+      }
+    },
+    "thirdParty": {
+      "maxNChoice": "engage",
+      "paranoidChoice": "wait",
+      "wait": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "coWin": [
+        0.5,
+        0.5,
+        0
+      ],
+      "spiteCWin": [
+        0,
+        0,
+        1
+      ],
+      "maxNResponse": [
+        0.5,
+        0.5,
+        0
+      ],
+      "paranoidResponse": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "classifications": {
+    "sacrifice": {
+      "method": "real project compareDefensiveValues lexicographic comparator",
+      "continuation": "abstract constructed six-node choice/reply tree",
+      "migration": "source preference can conflict with this declared tree; tree reachability is unproved"
+    },
+    "horizon": {
+      "method": "abstract depth-two leaf scoring versus six-ply terminal solution",
+      "migration": "horizon analogy only; not an actual MinimaxAI regression"
+    },
+    "thirdParty": {
+      "method": "assumed Max-n versus paranoid backup over 1/k terminal utility",
+      "migration": "paranoid root perspective is documented by the project teacher contract; Max-n and tree are abstract"
+    }
+  },
+  "scope": "three deterministic abstract contrasts; no game simulation, training, native LIFELINE state construction, or strategic oracle",
+  "nativeReachabilityProven": false,
+  "stdout": "{\"expected\":{\"sacrifice\":{\"teacherChoice\":\"retained\",\"fullTreeChoice\":\"sacrifice\"},\"horizon\":{\"depthTwoChoice\":\"short_gain\",\"fullTreeChoice\":\"setup\"},\"thirdParty\":{\"maxNChoice\":\"engage\",\"paranoidChoice\":\"wait\"}},\"actual\":{\"sacrifice\":{\"teacherChoice\":\"retained\",\"fullTreeChoice\":\"sacrifice\",\"retained\":[0,0,0,0,0,0,0,4,4],\"sacrifice\":[0,-1,0,-1,0,2,5,3,8],\"fullTreeWorstRootValues\":{\"retained\":0,\"sacrifice\":1}},\"horizon\":{\"depthTwoChoice\":\"short_gain\",\"fullTreeChoice\":\"setup\",\"depthTwoLeafValues\":{\"setup\":0,\"short_gain\":5},\"sixPlyTerminalValues\":{\"setup\":{\"plies\":6,\"rootWin\":1},\"short_gain\":{\"plies\":6,\"rootWin\":0}}},\"thirdParty\":{\"maxNChoice\":\"engage\",\"paranoidChoice\":\"wait\",\"wait\":[0.3333333333333333,0.3333333333333333,0.3333333333333333],\"coWin\":[0.5,0.5,0],\"spiteCWin\":[0,0,1],\"maxNResponse\":[0.5,0.5,0],\"paranoidResponse\":[0,0,1]}},\"cpuMicros\":0,\"classification\":\"abstract-only; source method/comparator is real where explicitly named; no native LIFELINE reachability proof\"}"
+}
