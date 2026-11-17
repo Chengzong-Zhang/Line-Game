@@ -1,0 +1,607 @@
+{
+  "schema": "lifeline-defensive-campaign-inflight-validation-v1",
+  "suite": {
+    "command": "node web/tools/verify-defensive-campaign-inflight-20261118.mjs",
+    "exit_code": 0,
+    "status": "PASS",
+    "script_wall_ms": 40503,
+    "shell_wall_seconds": 40.8109628,
+    "fixture_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-inflight-IA9hbs",
+    "evidence_sha256": "331e15d30b72cca8b3ec89e736f6c240d82a5d1388e477fc2a29b96c990c9272",
+    "test_sha256": "8a96c16aaf54d3cf29426351bf1f5716b47eeca44c782abd0bf3d1adde173692",
+    "source_hashes_match_current": true
+  },
+  "source_hashes": [
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\defensive-data-campaign-v1.mjs",
+      "expected_sha256": "a7d0a3441893e887fe8f754d0e59139ff00fefd543722f27730022ef3ace15e7",
+      "current_sha256": "a7d0a3441893e887fe8f754d0e59139ff00fefd543722f27730022ef3ace15e7",
+      "matches": true
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\defensive-training-data-v1.mjs",
+      "expected_sha256": "97a7c8f5ed82002135e32ee152c48459d6a401be8ba707e8d8eb638431b33e4b",
+      "current_sha256": "97a7c8f5ed82002135e32ee152c48459d6a401be8ba707e8d8eb638431b33e4b",
+      "matches": true
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\DefensiveTrainingTeacher.js",
+      "expected_sha256": "c86e350ab406bf6f759e1b15f8fed398dbe31de8d58791556ede0e8f430d1b16",
+      "current_sha256": "c86e350ab406bf6f759e1b15f8fed398dbe31de8d58791556ede0e8f430d1b16",
+      "matches": true
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\supervise-three-player-job.mjs",
+      "expected_sha256": "b786735c9b8e4d87900116fe17f75f18b8e946c3aaaa0233576b9e2ae65452b6",
+      "current_sha256": "b786735c9b8e4d87900116fe17f75f18b8e946c3aaaa0233576b9e2ae65452b6",
+      "matches": true
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\windows-job-guardian-20261117.ps1",
+      "expected_sha256": "22d5070a7a106772768a5ea8ee231563f7b1d8b5206094d1d3ef93e9d3a3dd82",
+      "current_sha256": "22d5070a7a106772768a5ea8ee231563f7b1d8b5206094d1d3ef93e9d3a3dd82",
+      "matches": true
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\train-defensive-policy-v1.mjs",
+      "expected_sha256": "b129e86cd01980918c59e2c293acd8de0c2d43f8bbac41960f0955b20f90f78f",
+      "current_sha256": "b129e86cd01980918c59e2c293acd8de0c2d43f8bbac41960f0955b20f90f78f",
+      "matches": true
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\DefensiveReplyCoverage.js",
+      "expected_sha256": "b4e8e976814ca0d112543de957381c027686d03cdf3a4ba51a2d8a74528d7de9",
+      "current_sha256": "b4e8e976814ca0d112543de957381c027686d03cdf3a4ba51a2d8a74528d7de9",
+      "matches": true
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\GameEngine.js",
+      "expected_sha256": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "current_sha256": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "matches": true
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\AIEngine.js",
+      "expected_sha256": "ab0419d7ca214b29394bcf6a1af613d59381fd42feec8a90051d92da248df2dd",
+      "current_sha256": "ab0419d7ca214b29394bcf6a1af613d59381fd42feec8a90051d92da248df2dd",
+      "matches": true
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\AIStateProtocol.js",
+      "expected_sha256": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+      "current_sha256": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+      "matches": true
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\MultiplayerSearch.js",
+      "expected_sha256": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+      "current_sha256": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+      "matches": true
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\MultiplayerNativeGeometry.js",
+      "expected_sha256": "d44282472047387b682e5cb51ff19b0744f2cf3b2aabc3d4ea5079ad7b5d6c66",
+      "current_sha256": "d44282472047387b682e5cb51ff19b0744f2cf3b2aabc3d4ea5079ad7b5d6c66",
+      "matches": true
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\MultiplayerHardValue.js",
+      "expected_sha256": "914f5ead2349aae7d3af3893af76dc3451a508bdfe58527181efbf19f291a874",
+      "current_sha256": "914f5ead2349aae7d3af3893af76dc3451a508bdfe58527181efbf19f291a874",
+      "matches": true
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\MultiplayerClock.js",
+      "expected_sha256": "9cc62a1da3400222c41b07d128fba047f2a57688f13bf42ef3620d66e8d9df80",
+      "current_sha256": "9cc62a1da3400222c41b07d128fba047f2a57688f13bf42ef3620d66e8d9df80",
+      "matches": true
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\RootModeSearch.js",
+      "expected_sha256": "df89d89667f9f9b4f1180178c127c168d0b0434148d68d7a4852d651300b1671",
+      "current_sha256": "df89d89667f9f9b4f1180178c127c168d0b0434148d68d7a4852d651300b1671",
+      "matches": true
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\ResearchAI.js",
+      "expected_sha256": "bb805b7cf7baa0fced539e77e5482554217984a9cbf881b18adc7fe6cb0bffd8",
+      "current_sha256": "bb805b7cf7baa0fced539e77e5482554217984a9cbf881b18adc7fe6cb0bffd8",
+      "matches": true
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\training-policy-v1.mjs",
+      "expected_sha256": "1200571b911371992366ec21a3a5216811964a6a7204e5a8a8baf192bbfb460d",
+      "current_sha256": "1200571b911371992366ec21a3a5216811964a6a7204e5a8a8baf192bbfb460d",
+      "matches": true
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\neural-posttraining-data-v2.mjs",
+      "expected_sha256": "8550db664fc57ce0e3a84b8123801c0657f1238aef4202d329546eebeb016827",
+      "current_sha256": "8550db664fc57ce0e3a84b8123801c0657f1238aef4202d329546eebeb016827",
+      "matches": true
+    },
+    {
+      "path": "C:\\Program Files\\nodejs\\node.exe",
+      "expected_sha256": "780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b",
+      "current_sha256": "780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b",
+      "matches": true
+    }
+  ],
+  "old_real_input": {
+    "input_sha256": "1548987851b3ad4fc9992c9c5194b5711e8a39397868e05cf024e06f31a6756b",
+    "state_sha256": "7fe7c4da009a974d4d2adc9091a8c2d5a089aef125d1c55dedc5862a40bc2f9a",
+    "prior_checkpoint_seal_valid": true,
+    "prior_completed_units": 1,
+    "prior_completed_sample_sha256": "cbefd88543d2b9e252cb2b2baea6194d7856ae97496bf44a7b482de600d96340",
+    "prior_completed_sample_matches": true,
+    "note": "Reused state was prior incomplete validation, never a completed product label; old run read only.",
+    "prior_checkpoint_sha256": "df3366f8adcd38a6b6398d2b0b82ef352abb211c005599dfa2dea65c0733d7de"
+  },
+  "cases": {
+    "stop": {
+      "run_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-inflight-IA9hbs\\stop-inflight",
+      "job_sha256": "116b8501c2c5b0ea4dc847cb034c619ac61a3edb8614a5caaf92559a732bf2da",
+      "job_hash_matches_evidence": true,
+      "plan_sha256": "0dec992a7fc8c2cc3159ee486e200c0d5233abf0586b20291573c8bf46a935fc",
+      "plan_hash_matches_evidence": true,
+      "input_sha256": "78d93584cd94f17e1558125a5dd3f5aa2b0144d42db483fcf685aa7593c0cc78",
+      "deadline_epoch_ms": 1794948435109,
+      "supervisor_state_seal_valid": true,
+      "supervisor_status": "STOPPED",
+      "supervisor_attempts": 1,
+      "supervisor_deadline_epoch_ms": 1794948435109,
+      "checkpoint_seal_valid": true,
+      "active": {
+        "index": 0,
+        "starts": 1,
+        "history": [
+          {
+            "attempt": 1,
+            "started_epoch_ms": 1794948413346,
+            "outcome": "STARTED"
+          }
+        ]
+      },
+      "outcome_count": 0,
+      "progress_status": "RUNNING",
+      "progress_units": 0,
+      "stop_marker": {
+        "present": true,
+        "mtime_ns": "1794948415723125900"
+      },
+      "events": [
+        {
+          "type": "WORKER_START",
+          "time_epoch_ms": 1794948410691,
+          "attempt": 1,
+          "code": null,
+          "cancellation": null
+        },
+        {
+          "type": "WORKER_EXIT",
+          "time_epoch_ms": 1794948416220,
+          "attempt": 1,
+          "code": 75,
+          "cancellation": "STOPPED"
+        },
+        {
+          "type": "STOPPED",
+          "time_epoch_ms": 1794948416224,
+          "attempt": null,
+          "code": null,
+          "cancellation": null
+        },
+        {
+          "type": "STOPPED",
+          "time_epoch_ms": 1794948416658,
+          "attempt": null,
+          "code": null,
+          "cancellation": null
+        }
+      ],
+      "workers": [
+        {
+          "attempt": 1,
+          "launch_sha256": "9cd9de8767e697b5e5b8d4a4a9bbf5450349e230aa919f3ba992b43b4928c8bc",
+          "exit_sha256": "a92f163bb4fa8fe83ad52bbfc0430dad190e06969c2db51447c27a2910297af7",
+          "launch": {
+            "attempt": 1,
+            "host_pid": 29648,
+            "guardian_pid": 40460,
+            "worker_pid": 9336,
+            "started_epoch_ms": 1794948412619,
+            "identity": "5d707bbf569c59065f277ae5340d53717fe91bdb0e7f7e120be4a56919c0efbb"
+          },
+          "exit": {
+            "attempt": 1,
+            "host_pid": 29648,
+            "guardian_pid": 40460,
+            "worker_pid": 9336,
+            "started_epoch_ms": 1794948412619,
+            "identity": "5d707bbf569c59065f277ae5340d53717fe91bdb0e7f7e120be4a56919c0efbb",
+            "exit_code": 75,
+            "signal": null,
+            "cancelled": "STOPPED",
+            "finished_epoch_ms": 1794948416151
+          },
+          "proof_pid_matches": true,
+          "creation_before": "134394220126090389",
+          "creation_after": "134394220126090389",
+          "cpu_before_ms": 2765.625,
+          "cpu_after_ms": 3968.75,
+          "cpu_delta_ms": 1203.125,
+          "captured_epoch_ms": 1794948415718,
+          "producer_lease_observed_open": true,
+          "active_index": 0,
+          "progress_units": 0,
+          "committed_units": 0,
+          "active_starts": 1,
+          "shard_input_sha256": "d7db677c6228f1451276f7acd52a2aae53dd72f24c91f1f830d9f9179876d877",
+          "g11_state_sha256": "7fe7c4da009a974d4d2adc9091a8c2d5a089aef125d1c55dedc5862a40bc2f9a",
+          "command": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\defensive-data-campaign-v1.mjs\" \"--plan\" \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-inflight-IA9hbs\\stop-inflight\\plan.json\" \"--run-root\" \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-inflight-IA9hbs\\stop-inflight\" \"--test-only\""
+        }
+      ],
+      "active_state": {
+        "id": "active-g11",
+        "actor": "BLACK",
+        "start_player": "BLACK",
+        "grid_size": 11,
+        "player_count": 2,
+        "board_shape": "triangle",
+        "rules": "territory-v3",
+        "protection": "duel-first-unprotected-v1",
+        "state_sha256": "7fe7c4da009a974d4d2adc9091a8c2d5a089aef125d1c55dedc5862a40bc2f9a"
+      },
+      "supervisor_identity_matches_current_job_sources": true
+    },
+    "pause": {
+      "run_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-inflight-IA9hbs\\pause-resume-inflight",
+      "job_sha256": "a81ec7d21ce5e0a2eff7cee52a0043c97d144b3213a782a98a506daff237bbdf",
+      "job_hash_matches_evidence": true,
+      "plan_sha256": "14c1eeb4f2d7f7be699138637061563d5600b7b0baf5e3ceeb0c818da53db8f5",
+      "plan_hash_matches_evidence": true,
+      "input_sha256": "48a7542b3d13d8e975febc896686c333ac371e3965c485cb3ce510375abe5e6c",
+      "deadline_epoch_ms": 1794948456681,
+      "supervisor_state_seal_valid": true,
+      "supervisor_status": "STOPPED",
+      "supervisor_attempts": 2,
+      "supervisor_deadline_epoch_ms": 1794948456681,
+      "checkpoint_seal_valid": true,
+      "active": {
+        "index": 1,
+        "starts": 2,
+        "history": [
+          {
+            "attempt": 1,
+            "started_epoch_ms": 1794948420130,
+            "outcome": "INTERRUPTED_OR_UNKNOWN",
+            "observed_epoch_ms": 1794948426333
+          },
+          {
+            "attempt": 2,
+            "started_epoch_ms": 1794948426333,
+            "outcome": "STARTED"
+          }
+        ]
+      },
+      "outcome_count": 1,
+      "progress_status": "RUNNING",
+      "progress_units": 1,
+      "stop_marker": {
+        "present": true,
+        "mtime_ns": "1794948428600953600"
+      },
+      "events": [
+        {
+          "type": "WORKER_START",
+          "time_epoch_ms": 1794948417245,
+          "attempt": 1,
+          "code": null,
+          "cancellation": null
+        },
+        {
+          "type": "WORKER_EXIT",
+          "time_epoch_ms": 1794948422863,
+          "attempt": 1,
+          "code": 75,
+          "cancellation": "PAUSED"
+        },
+        {
+          "type": "PAUSED",
+          "time_epoch_ms": 1794948422869,
+          "attempt": null,
+          "code": null,
+          "cancellation": null
+        },
+        {
+          "type": "PAUSED",
+          "time_epoch_ms": 1794948423310,
+          "attempt": null,
+          "code": null,
+          "cancellation": null
+        },
+        {
+          "type": "EXPLICIT_RESUME",
+          "time_epoch_ms": 1794948423754,
+          "attempt": null,
+          "code": null,
+          "cancellation": null
+        },
+        {
+          "type": "WORKER_START",
+          "time_epoch_ms": 1794948423898,
+          "attempt": 2,
+          "code": null,
+          "cancellation": null
+        },
+        {
+          "type": "WORKER_EXIT",
+          "time_epoch_ms": 1794948429076,
+          "attempt": 2,
+          "code": 75,
+          "cancellation": "STOPPED"
+        },
+        {
+          "type": "STOPPED",
+          "time_epoch_ms": 1794948429081,
+          "attempt": null,
+          "code": null,
+          "cancellation": null
+        },
+        {
+          "type": "STOPPED",
+          "time_epoch_ms": 1794948429535,
+          "attempt": null,
+          "code": null,
+          "cancellation": null
+        }
+      ],
+      "workers": [
+        {
+          "attempt": 1,
+          "launch_sha256": "46434825de600adfe86c24d0aa6826bd76e7a49cd1d6c9704a8e065c18db9fb4",
+          "exit_sha256": "f512599aa3a3eea39501548dcb534d7214dac8bcdbf88669df288925fc06858c",
+          "launch": {
+            "attempt": 1,
+            "host_pid": 25008,
+            "guardian_pid": 51264,
+            "worker_pid": 6560,
+            "started_epoch_ms": 1794948418980,
+            "identity": "34d998156647573b318514aa8e71194f38866e460ced059271c347244b85e1f4"
+          },
+          "exit": {
+            "attempt": 1,
+            "host_pid": 25008,
+            "guardian_pid": 51264,
+            "worker_pid": 6560,
+            "started_epoch_ms": 1794948418980,
+            "identity": "34d998156647573b318514aa8e71194f38866e460ced059271c347244b85e1f4",
+            "exit_code": 75,
+            "signal": null,
+            "cancelled": "PAUSED",
+            "finished_epoch_ms": 1794948422826
+          },
+          "proof_pid_matches": true,
+          "creation_before": "134394220189731315",
+          "creation_after": "134394220189731315",
+          "cpu_before_ms": 3062.5,
+          "cpu_after_ms": 4265.625,
+          "cpu_delta_ms": 1203.125,
+          "captured_epoch_ms": 1794948422369,
+          "producer_lease_observed_open": true,
+          "active_index": 1,
+          "progress_units": 1,
+          "committed_units": 1,
+          "active_starts": 1,
+          "shard_input_sha256": "94b19435c1bede6549b44633c1b9c27578e8e5547e5ff35338b0b0ce09b14f07",
+          "g11_state_sha256": "7fe7c4da009a974d4d2adc9091a8c2d5a089aef125d1c55dedc5862a40bc2f9a",
+          "command": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\defensive-data-campaign-v1.mjs\" \"--plan\" \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-inflight-IA9hbs\\pause-resume-inflight\\plan.json\" \"--run-root\" \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-inflight-IA9hbs\\pause-resume-inflight\" \"--test-only\""
+        },
+        {
+          "attempt": 2,
+          "launch_sha256": "16917f1de31bd02431d9f7b81c3da0a321f9f9f061f7b9e4ba48671b1f7c6100",
+          "exit_sha256": "086bbed6c9589234291379ff736b12eb43e157de54e36c0a5934fee91b445b02",
+          "launch": {
+            "attempt": 2,
+            "host_pid": 46432,
+            "guardian_pid": 17288,
+            "worker_pid": 57088,
+            "started_epoch_ms": 1794948425602,
+            "identity": "34d998156647573b318514aa8e71194f38866e460ced059271c347244b85e1f4"
+          },
+          "exit": {
+            "attempt": 2,
+            "host_pid": 46432,
+            "guardian_pid": 17288,
+            "worker_pid": 57088,
+            "started_epoch_ms": 1794948425602,
+            "identity": "34d998156647573b318514aa8e71194f38866e460ced059271c347244b85e1f4",
+            "exit_code": 75,
+            "signal": null,
+            "cancelled": "STOPPED",
+            "finished_epoch_ms": 1794948428999
+          },
+          "proof_pid_matches": true,
+          "creation_before": "134394220255923778",
+          "creation_after": "134394220255923778",
+          "cpu_before_ms": 2578.125,
+          "cpu_after_ms": 3750,
+          "cpu_delta_ms": 1171.875,
+          "captured_epoch_ms": 1794948428594,
+          "producer_lease_observed_open": true,
+          "active_index": 1,
+          "progress_units": 1,
+          "committed_units": 1,
+          "active_starts": 2,
+          "shard_input_sha256": "94b19435c1bede6549b44633c1b9c27578e8e5547e5ff35338b0b0ce09b14f07",
+          "g11_state_sha256": "7fe7c4da009a974d4d2adc9091a8c2d5a089aef125d1c55dedc5862a40bc2f9a",
+          "command": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\defensive-data-campaign-v1.mjs\" \"--plan\" \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-inflight-IA9hbs\\pause-resume-inflight\\plan.json\" \"--run-root\" \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-inflight-IA9hbs\\pause-resume-inflight\" \"--test-only\""
+        }
+      ],
+      "committed_sample": {
+        "expected_sha256": "8ac7a109e964a408c2499e4329f16661cf5b171aedf353f0f76c1bbf34e1438c",
+        "current_sha256": "8ac7a109e964a408c2499e4329f16661cf5b171aedf353f0f76c1bbf34e1438c",
+        "same": true,
+        "expected_mtime_ns": "1794948419940537900",
+        "current_mtime_ns": "1794948419940537900",
+        "receipt_sha256": "fa505773acff9ba55ceca94c502be70fb9ae7e15ae7652992154bcbfc06a89d3",
+        "producer_manifest_sha256": "afdbda2eafa3a37b1e2c425a2da3dbb174c04b8c10742bf81d5061bbf89a3b96",
+        "producer_checkpoint_sha256": "a708300be063044e7be981512ee7b737a70c8e8c8055cf93565f1253449a5464",
+        "producer_progress_sha256": "f4716487428f76da7213a33e0f33d03b99bd3bb8299d9976c444c52468bf1fb7",
+        "asserted_unchanged_in_test": true,
+        "attempts": 1
+      },
+      "active_state": {
+        "id": "active-g11",
+        "actor": "BLACK",
+        "start_player": "BLACK",
+        "grid_size": 11,
+        "player_count": 2,
+        "board_shape": "triangle",
+        "rules": "territory-v3",
+        "protection": "duel-first-unprotected-v1",
+        "state_sha256": "7fe7c4da009a974d4d2adc9091a8c2d5a089aef125d1c55dedc5862a40bc2f9a"
+      },
+      "supervisor_identity_matches_current_job_sources": true
+    },
+    "deadline": {
+      "run_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-inflight-IA9hbs\\deadline-inflight",
+      "job_sha256": "65c16e74d875df24f959f46620a4499b4f7448d85725c4aa8d37113f8a2dd5c3",
+      "job_hash_matches_evidence": true,
+      "plan_sha256": "8545005e11ecd80a7a7037daacc4faa7095ce4276c7ce38900c1a84d29f904cf",
+      "plan_hash_matches_evidence": true,
+      "input_sha256": "78d93584cd94f17e1558125a5dd3f5aa2b0144d42db483fcf685aa7593c0cc78",
+      "deadline_epoch_ms": 1794948449557,
+      "supervisor_state_seal_valid": true,
+      "supervisor_status": "BUDGET_EXHAUSTED",
+      "supervisor_attempts": 1,
+      "supervisor_deadline_epoch_ms": 1794948449557,
+      "checkpoint_seal_valid": true,
+      "active": {
+        "index": 0,
+        "starts": 1,
+        "history": [
+          {
+            "attempt": 1,
+            "started_epoch_ms": 1794948432575,
+            "outcome": "STARTED"
+          }
+        ]
+      },
+      "outcome_count": 0,
+      "progress_status": "RUNNING",
+      "progress_units": 0,
+      "stop_marker": null,
+      "events": [
+        {
+          "type": "WORKER_START",
+          "time_epoch_ms": 1794948430113,
+          "attempt": 1,
+          "code": null,
+          "cancellation": null
+        },
+        {
+          "type": "WORKER_EXIT",
+          "time_epoch_ms": 1794948449729,
+          "attempt": 1,
+          "code": 75,
+          "cancellation": "BUDGET_EXHAUSTED"
+        },
+        {
+          "type": "BUDGET_EXHAUSTED",
+          "time_epoch_ms": 1794948449734,
+          "attempt": null,
+          "code": null,
+          "cancellation": null
+        },
+        {
+          "type": "EXPLICIT_RESUME",
+          "time_epoch_ms": 1794948450161,
+          "attempt": null,
+          "code": null,
+          "cancellation": null
+        },
+        {
+          "type": "BUDGET_EXHAUSTED",
+          "time_epoch_ms": 1794948450306,
+          "attempt": null,
+          "code": null,
+          "cancellation": null
+        }
+      ],
+      "workers": [
+        {
+          "attempt": 1,
+          "launch_sha256": "58771926f788572f080393da3791ad7722e1129ffdab61eb9d8fdf2cad360fbe",
+          "exit_sha256": "1bd027e92b428f49f20f5d1f306e391d48278e2f095b03cbd86b490fed0a150e",
+          "launch": {
+            "attempt": 1,
+            "host_pid": 52788,
+            "guardian_pid": 43152,
+            "worker_pid": 8896,
+            "started_epoch_ms": 1794948431868,
+            "identity": "0d3ee5fdd06079cee9298c10e92cfcadbfcff077673b8ae593c9c74af7a61df3"
+          },
+          "exit": {
+            "attempt": 1,
+            "host_pid": 52788,
+            "guardian_pid": 43152,
+            "worker_pid": 8896,
+            "started_epoch_ms": 1794948431868,
+            "identity": "0d3ee5fdd06079cee9298c10e92cfcadbfcff077673b8ae593c9c74af7a61df3",
+            "exit_code": 75,
+            "signal": null,
+            "cancelled": "BUDGET_EXHAUSTED",
+            "finished_epoch_ms": 1794948449697
+          },
+          "proof_pid_matches": true,
+          "creation_before": "134394220318611433",
+          "creation_after": "134394220318611433",
+          "cpu_before_ms": 2859.375,
+          "cpu_after_ms": 4062.5,
+          "cpu_delta_ms": 1203.125,
+          "captured_epoch_ms": 1794948434848,
+          "producer_lease_observed_open": true,
+          "active_index": 0,
+          "progress_units": 0,
+          "committed_units": 0,
+          "active_starts": 1,
+          "shard_input_sha256": "d7db677c6228f1451276f7acd52a2aae53dd72f24c91f1f830d9f9179876d877",
+          "g11_state_sha256": "7fe7c4da009a974d4d2adc9091a8c2d5a089aef125d1c55dedc5862a40bc2f9a",
+          "command": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\defensive-data-campaign-v1.mjs\" \"--plan\" \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-inflight-IA9hbs\\deadline-inflight\\plan.json\" \"--run-root\" \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-campaign-inflight-IA9hbs\\deadline-inflight\" \"--test-only\""
+        }
+      ],
+      "worker_exit_after_deadline_ms": 140,
+      "expired_resume_did_not_extend_or_restart": true,
+      "active_state": {
+        "id": "active-g11",
+        "actor": "BLACK",
+        "start_player": "BLACK",
+        "grid_size": 11,
+        "player_count": 2,
+        "board_shape": "triangle",
+        "rules": "territory-v3",
+        "protection": "duel-first-unprotected-v1",
+        "state_sha256": "7fe7c4da009a974d4d2adc9091a8c2d5a089aef125d1c55dedc5862a40bc2f9a"
+      },
+      "supervisor_identity_matches_current_job_sources": true,
+      "budget_exhausted_events": [
+        {
+          "time_epoch_ms": 1794948449734,
+          "after_absolute_deadline_ms": 177
+        },
+        {
+          "time_epoch_ms": 1794948450306,
+          "after_absolute_deadline_ms": 749
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Process identity, active g11 unit, producer lease, absence of output and CPU growth were observed, but JavaScript call stacks were not sampled.",
+    "Deadline final state confirms the same g11 unit remains uncommitted, not continuous CPU activity until cancellation.",
+    "The pause test has one completed g5 test fixture label, not a completed product g11 label.",
+    "One fixture state and Windows machine do not prove every workload or process failure.",
+    "Cancellation latency is observational and not a hard real-time guarantee."
+  ]
+}
