@@ -39,6 +39,12 @@
 | 神经 arena v2 | neural_arena_extension，gpt-6.1-terra/high | v2 runner、受限加载、证据校验和恢复测试 | LF最终直接/真实强杀恢复均通过，2attempt/16actions/18units，ea07e693 |
 | 神经评估反方 | neural_evaluation_review，gpt-6.1-terra/xhigh | 两版独立复审、具体pilot启动审查、正常引擎重放 | 四局自然终局、一百八十行动独立核验通过，串行与来源通过，结果限校准 |
 | 提示词、三版方案和整合 | Sol 总控 | 本表、EXECUTION-PROMPT.md、THREE-OPTIONS.md、硬件与摘要 | 详细版本已写，已向用户呈交三方案选择及 v2 具体资格差异 |
+| 真人路径与绝对截止 | human_play_route_latency，gpt-6.1-terra/high | LocalAITiming、OnlineApp、会话回归和 HUMAN-PLAY-ROUTE | 自动重试共享十秒总截止、模拟时钟与三项回归通过，4e6b69ec |
+| 离线预览构建 | offline_browser_path，gpt-6.1-terra/high | 独立 builder、worker/status 模板、缓存回归及构建收据 | 安装原子提交与缓存校验，v1/v2 不可变包已生成，33bb5978 |
+| 日志可读性修复 | Sol 总控 | OnlineApp JSON 诊断、会话回归 | 真实浏览器发现 Object 展示，修成 JSON 并通过三项回归，61d677ba |
+| 停源真人路径实测 | Sol 总控独占 CUA | 本地浏览器、原始导出、截图及 OFFLINE-BROWSER-RESULT-v1 | 停源刷新/新标签恢复、继续落子、悔棋、双 PASS 原生终局完成 |
+| 原生棋谱独立核验 | offline_browser_path，gpt-6.1-terra/high | 独立 verifier、OFFLINE-BROWSER-REPLAY-VERIFY | 五份棋谱公开解析/原生重放通过，三份恢复字节一致，终局 area4:8 |
+| 截止/离线独立反方 | offline_budget_adversary，gpt-6.1-terra/xhigh | OFFLINE-BUDGET-REVIEW、REVIEW-NEXT-STEPS、OFFLINE-BROWSER-REVIEW | 复核缓存、时间、教师缺口和浏览器证据边界，保留手机与完整上屏验收 |
 
 实际最多三个子 agent 活动，无递归派生。共享核心当前只读，原入口目录只读保护。原始扫描、PR 元数据和校准状态放本地 ignored scratch。
 
@@ -48,6 +54,6 @@
 
 训练、强度、手机实机与准入分别验收，当前尚未启动真实新候选训练。两步微型拟合属于回归 fixture。目标尚未完成。
 
-总控在最终叶修复字节上复跑前轮完整 31 项 Node 回归，全部通过，42.453 秒，收据 `regressions-after-leaf-v1.json`。另有新增叶转换测试通过。真实手机、当前候选浏览器和总体棋力尚未验证。
+总控在最终叶修复字节上复跑前轮完整 31 项 Node 回归，全部通过，42.453 秒，收据 `regressions-after-leaf-v1.json`。另有新增叶转换测试通过。桌面候选已完成上述停源浏览器功能验证，真实手机与总体棋力尚待验收。
 
 总控另串行复跑 Greedy、根状态、消费者完整性和现有教师四项回归，全部退出 0，见 `TARGETED-REGRESSIONS-v1.json`。Greedy 测试的初次执行使用 CRLF 工作字节，提交规范化为 LF，随后已在与 Git blob 完全一致的 LF 字节上复跑通过，见 `GREEDY-COMMITTED-BYTES.json`。旧测试源码和结果均留本地。

@@ -1,0 +1,32 @@
+{
+  "schema": "lifeline-offline-preview-build-receipt-v2",
+  "status": "PASS",
+  "version": "c27c2a22518490faaa7cac7e6fcd7f6859fd16fc35c60d30f89c973775a052c6",
+  "source_commit": "61d677ba0fbb3c5da195dca33090da7d32ceb119",
+  "build_command": "node web/tools/build-ai-offline-preview-20261118.mjs",
+  "build_exit_code": 0,
+  "resource_count": 359,
+  "resource_bytes": 48813591,
+  "file_count_including_worker_and_manifest": 361,
+  "manifest_sha256": "1e4a1c0d8b7db1f5cb9cd789593ff987e4b770597bb09ad55b1e09265df1b5a9",
+  "worker_sha256": "df213df0b1fcb315b2cea7974cefd5edb8b6d6146eb2ce51f0f429ee9a1a604b",
+  "online_app_sha256": "f7421992240dbe4c01548e72563e029a910153560e31c20fd750720d3a392b95",
+  "vue_sha256": "e0a2a0866a8de8887542e24f3c218aad3d907b88f30966068792ba992296dc9f",
+  "mathjax_entry_sha256": "0a6ded5abbce13331658dd239f34382abd06492c74b71b61e8caa8112ec55fa5",
+  "vendor_versions": {
+    "vue": "3.5.44",
+    "mathjax": "3.2.2"
+  },
+  "license_paths": [
+    "legal/vue.txt",
+    "legal/mathjax.txt"
+  ],
+  "two_player_manifest_assets_verified": 17,
+  "other_manifest_assets_verified": 1,
+  "missing_models": [],
+  "largest_file_bytes": 3027432,
+  "sensitive_path_or_private_key_marker_hits": 0,
+  "full_file_hash_verification": "PASS",
+  "errors": [],
+  "scope": "File integrity and model assets only; no browser, performance or device verification."
+}

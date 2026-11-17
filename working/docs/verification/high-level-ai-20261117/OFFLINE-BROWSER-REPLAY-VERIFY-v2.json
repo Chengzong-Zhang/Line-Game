@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "command": "node web/tools/verify-offline-browser-replays-20261118.mjs",
+  "exitCode": 0,
+  "sourceCommit": "61d677ba0fbb3c5da195dca33090da7d32ceb119",
+  "sourceHashes": {
+    "web/tools/verify-offline-browser-replays-20261118.mjs": "64c8e23bed966fc6ef6fc6a51f6fbd4f4c329fd81d4a187b8b74b0d37b873229",
+    "web/web前端/ReplayCodec.js": "dbb711488830cfe5dff9f98a02b7b834bc9862d5a82c12e05e90817aa1921486",
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "web/web前端/StartingPoints.js": "8c27d17871f383ceacd6d7ee885ceded9a8e5170a924d76f7d81b938a0971f35",
+    "web/web前端/ReplayCompatibility.js": "98f4ecbfba0322c683128803d81e7e885946ab2232f34e4092b36d738fcfbcbb"
+  },
+  "inputs": [
+    {
+      "name": "preview-v2-before-reload.json",
+      "sha256": "32d05b99c5b9644d8ad42da678bfc52025baf8595deb7908f4390ccdd13e0b5a",
+      "actions": 4,
+      "canonicalDocumentHash": "sha256:91f1ce33e52f821e74ec74411d5d8ca928faa464ed9f53fd7c3f89933c52d8b7",
+      "finalStateHash": "sha256:4d558ff46fbb34cd44285a8412597aac776d0ebd92325ad57692993d2873b082",
+      "validation": "PASS"
+    },
+    {
+      "name": "preview-v2-after-offline-reload.json",
+      "sha256": "32d05b99c5b9644d8ad42da678bfc52025baf8595deb7908f4390ccdd13e0b5a",
+      "actions": 4,
+      "canonicalDocumentHash": "sha256:91f1ce33e52f821e74ec74411d5d8ca928faa464ed9f53fd7c3f89933c52d8b7",
+      "finalStateHash": "sha256:4d558ff46fbb34cd44285a8412597aac776d0ebd92325ad57692993d2873b082",
+      "validation": "PASS"
+    },
+    {
+      "name": "preview-v2-after-cold-tab.json",
+      "sha256": "32d05b99c5b9644d8ad42da678bfc52025baf8595deb7908f4390ccdd13e0b5a",
+      "actions": 4,
+      "canonicalDocumentHash": "sha256:91f1ce33e52f821e74ec74411d5d8ca928faa464ed9f53fd7c3f89933c52d8b7",
+      "finalStateHash": "sha256:4d558ff46fbb34cd44285a8412597aac776d0ebd92325ad57692993d2873b082",
+      "validation": "PASS"
+    },
+    {
+      "name": "preview-v2-offline-move.json",
+      "sha256": "6930fa5bedb340d9ffc1a3aebae140586998ed41e4fc8ccd8133f081e626d972",
+      "actions": 6,
+      "canonicalDocumentHash": "sha256:76bfa009b18d1c08367bf12293849495014297fb9f8f7a4198319eff8093bfbf",
+      "finalStateHash": "sha256:8dda27f257499695177c18cc2277e7634850816a1976a80f0070eac7ba354846",
+      "validation": "PASS"
+    },
+    {
+      "name": "preview-v2-offline-terminal.json",
+      "sha256": "187e523ceb4e9929dc4651eaa95c15fd1036f5551e4959d1e2f114fcd1f078d2",
+      "actions": 6,
+      "canonicalDocumentHash": "sha256:7683affa965fa2403fdef0d5d9a7420912e3d64994c7713162777bc4110488ca",
+      "finalStateHash": "sha256:363df43bc5aafb9c6b260ddf55bf0f805191da7084d394ad51579d3dcf62b885",
+      "validation": "PASS"
+    }
+  ],
+  "threeFourActionExportsByteIdentical": true,
+  "sharedFourActionPrefix": true,
+  "sixthActionBranchesDiffer": true,
+  "terminal": {
+    "status": "completed",
+    "reason": "all_remaining_players_skipped",
+    "actorOrder": [
+      "BLACK",
+      "WHITE"
+    ],
+    "actionTypes": [
+      "skip",
+      "skip"
+    ],
+    "areas": {
+      "BLACK": 4,
+      "WHITE": 8
+    },
+    "winner": "WHITE",
+    "originalVerifiedField": false
+  },
+  "negativeChecks": [
+    "initial history corruption rejected",
+    "wrong action actor rejected",
+    "incorrect terminal score rejected"
+  ],
+  "limitations": [
+    "Validation re-executes the project rule engine and checks state, event and document hashes, history and final score.",
+    "Actor metadata declares human and GAIL. Actual model execution requires separate runtime evidence.",
+    "The two exported branches share a four-action prefix. The UI undo sequence requires the separate browser record.",
+    "Original terminal.verified=false is preserved. This command checks local evidence files.",
+    "The committed source hashes identify the listed files. Additional runtime dependencies follow the project environment."
+  ]
+}
