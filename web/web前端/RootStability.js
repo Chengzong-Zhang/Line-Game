@@ -41,6 +41,21 @@ function explicitPaths(engine, player) {
 
 /** Pure, O(total explicit path length + node count) dependency closure. */
 export function computeRootStability(engine, player = engine.currentPlayer) {
+  // A future relocation can expose the initial root to capture. The fixed-root
+  // induction cannot certify this mode, including before relocation is used.
+  if (engine.rootMode === 'relocate') {
+    return {
+      version: ROOT_STABILITY_VERSION,
+      kind: 'sufficient-only',
+      complete: false,
+      reason: 'mutable-roots',
+      player,
+      rootKeys: [],
+      nodeKeys: [],
+      nodeCount: 0,
+      certifiedPathIds: [],
+    };
+  }
   const friendly = new Set((engine._getPlayerNodes?.(player) ?? []).map(stabilityPointKey));
   const roots = engine.initialRoots?.[player]
     ?? engine.compiledBoard?.startingRoots?.[player]

@@ -10,7 +10,8 @@ const clock = () => globalThis.performance?.now?.() ?? Date.now();
 export function applyRootTacticalOverlay(engine, player, ranked, { deadline = clock() + 200 } = {}) {
   const original = [...ranked];
   const receipt = { status: "preserved", complete: false, candidates: 0, scope: "next-actor-cut-and-pass" };
-  if (engine.isTopologyBoard || original.length < 2 || original[0]?.point == null
+  if (engine.isTopologyBoard || engine.rootMode === "relocate"
+      || original.length < 2 || original[0]?.point == null
       || original[1]?.point == null || engine.gameOver || engine.currentPlayer !== player) {
     return { moves: original, receipt: { ...receipt, status: "not-applicable" } };
   }

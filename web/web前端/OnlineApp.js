@@ -4176,7 +4176,10 @@ const App = {
                 throw new Error(`AI PASS 未能应用：${passResult?.reason ?? "UNKNOWN"}`);
               }
             };
-            if (event.data.moves?.length) {
+            if (!Array.isArray(event.data.moves)) {
+              throw new Error("AI 未返回有效动作列表。");
+            }
+            if (event.data.moves.length) {
               const move = event.data.moves[0];
               if (move.type === "pass" && move.point === null) applyAiPass();
               else if (controller.value.engine.isTopologyBoard) {
@@ -4201,9 +4204,14 @@ const App = {
                 if (!moveResult?.success) throw new Error(`AI 落子未能应用：${moveResult?.reason ?? "UNKNOWN"}`);
               }
               else throw new Error("AI 返回非法动作。");
-            } else if (["multiplayer", "topology-generic"].includes(appliedProfile?.strategy)) {
+            } else if (["multiplayer", "topology-generic"].includes(appliedProfile?.strategy)
+                || controller.value.engine.gameOver
+                || controller.value.engine._hasAnyNonPassAction(aiPlayer) !== false) {
               throw new Error("AI 未返回有效动作。");
             } else {
+              // Legacy generic policies return [] when no non-PASS action
+              // exists. Check native legality, including root actions, before
+              // preserving that forced-PASS interface.
               applyAiPass();
             }
             if (event.data.searchStats?.partial || event.data.searchInfo?.fallbackReason === "partial-policy-candidate"
