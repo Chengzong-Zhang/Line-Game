@@ -1,0 +1,599 @@
+{
+  "schema": "lifeline-product-duel-screening-result-v2",
+  "scope": "20 games, two fixed openings, paired seats, local Worker product-duel screening; no champion or product admission",
+  "observedUtc": "2026-11-17T19:57:38.839Z",
+  "sourceCommit": "2bb3f308d0360fc7433fe69e8d63f3527beb07f9",
+  "protocolSha256": "f5b8a07cfdd2aa9e21f3f0fb508107023336c4d144f22365453b9e4289f70e49",
+  "configSha256": "a6416c26588f8f934d07a5b8f2ddad6aeca09828e8b81d4d3d3374e2a78f721b",
+  "runRoot": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\arena\\screening-v2-duel-M1UPbq",
+  "hashes": {
+    "job.json": "97cb6c8d917d27a24ab7d80b213ffde2bf00b7256a6e1024dd6833b994224295",
+    "checkpoint.json": "4515c01a39662ff84378fba1df526bd5d7ac51e2c4e66c792815a1275cce9e2e",
+    "summary.json": "82b5d3fc6ab105dfbd1eb0998e797507abbd9587c390ec21ada5f1eeccfea5f7",
+    "progress.json": "1cf4ee5eb71588a3ff43d20a5bdb8cad293fdfc96724c6074d217a46e7f4a7c7",
+    "supervisor-state.json": "2a160ee82817288ffd8d118fc4607b7eb66c0fd77297cb629e44586486c1c254",
+    "worker-1.launch.json": "b59463ba87c9f66db6737ed33235320a274a98b918e6138fddd36ea19911e26a",
+    "worker-1.exit.json": "fb621234fb2e28dfbb7e0f94a5ab834ff5b3d99d92bd381ec8739ecc3b498986",
+    "worker-1.guardian.json": "2b49311d9334cd7abdc95b694babcefbf69f6bb829bef764b68928ba11ba31a8",
+    "native-replay-verification.json": "eab8ec89f2ab40a078230cd5061046fdeccb2ef666afc144bcdbec16d880154e"
+  },
+  "sourceHashesAgree": true,
+  "sourceCount": 66,
+  "execution": {
+    "status": "COMPLETE",
+    "attempts": 1,
+    "abnormalExits": 0,
+    "deadlineEpochMs": 1794947980403,
+    "workerExit": {
+      "attempt": 1,
+      "host_pid": 31928,
+      "guardian_pid": 36952,
+      "worker_pid": 22076,
+      "started_epoch_ms": 1794944486939,
+      "identity": "0f0af160fbcbbdbff4f43ba021a886400a09b6d87d420c9e7dcb2e6268cbfc54",
+      "exit_code": 0,
+      "signal": null,
+      "cancelled": null,
+      "finished_epoch_ms": 1794945415427
+    },
+    "launch": {
+      "attempt": 1,
+      "host_pid": 31928,
+      "guardian_pid": 36952,
+      "worker_pid": 22076,
+      "started_epoch_ms": 1794944486939,
+      "identity": "0f0af160fbcbbdbff4f43ba021a886400a09b6d87d420c9e7dcb2e6268cbfc54"
+    },
+    "counts": {
+      "terminal": 20,
+      "truncated": 0,
+      "timeout": 0,
+      "error": 0,
+      "identity-error": 0,
+      "no-result": 0,
+      "illegal": 0
+    },
+    "games": 20,
+    "workerActions": 420,
+    "units": 440
+  },
+  "replay": {
+    "status": "PASS",
+    "checkpointHash": "4515c01a39662ff84378fba1df526bd5d7ac51e2c4e66c792815a1275cce9e2e",
+    "scope": "read-only native replay and file identity; no browser or model evaluation"
+  },
+  "models": [
+    {
+      "index": 0,
+      "id": "dqn-all-sizes-e2000",
+      "wins": 0,
+      "draws": 0,
+      "losses": 4,
+      "naturalGames": 4,
+      "failedGames": 0,
+      "openings": {
+        "b": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        },
+        "a": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        }
+      }
+    },
+    {
+      "index": 1,
+      "id": "sac-all-sizes-e2000",
+      "wins": 0,
+      "draws": 0,
+      "losses": 4,
+      "naturalGames": 4,
+      "failedGames": 0,
+      "openings": {
+        "b": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        },
+        "a": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        }
+      }
+    },
+    {
+      "index": 2,
+      "id": "ppo-all-sizes-e2000",
+      "wins": 1,
+      "draws": 0,
+      "losses": 3,
+      "naturalGames": 4,
+      "failedGames": 0,
+      "openings": {
+        "a": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        },
+        "b": {
+          "wins": 1,
+          "draws": 0,
+          "losses": 1
+        }
+      }
+    },
+    {
+      "index": 3,
+      "id": "gail-all-sizes",
+      "wins": 2,
+      "draws": 0,
+      "losses": 2,
+      "naturalGames": 4,
+      "failedGames": 0,
+      "openings": {
+        "a": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        },
+        "b": {
+          "wins": 2,
+          "draws": 0,
+          "losses": 0
+        }
+      }
+    },
+    {
+      "index": 4,
+      "id": "gan-all-sizes",
+      "wins": 0,
+      "draws": 0,
+      "losses": 4,
+      "naturalGames": 4,
+      "failedGames": 0,
+      "openings": {
+        "a": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        },
+        "b": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 2
+        }
+      }
+    },
+    {
+      "index": 5,
+      "id": "minimax-3",
+      "wins": 17,
+      "draws": 0,
+      "losses": 3,
+      "naturalGames": 20,
+      "failedGames": 0,
+      "openings": {
+        "a": {
+          "wins": 10,
+          "draws": 0,
+          "losses": 0
+        },
+        "b": {
+          "wins": 7,
+          "draws": 0,
+          "losses": 3
+        }
+      }
+    }
+  ],
+  "games": [
+    {
+      "id": "opening-a-black-3-white-5",
+      "opening": "a",
+      "black": "gail-all-sizes",
+      "white": "minimax-3",
+      "actions": 11,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 2,
+            "WHITE": 47
+          },
+          "leaders": [
+            "WHITE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-a-black-5-white-3",
+      "opening": "a",
+      "black": "minimax-3",
+      "white": "gail-all-sizes",
+      "actions": 12,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 40,
+            "WHITE": 2
+          },
+          "leaders": [
+            "BLACK"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-b-black-0-white-5",
+      "opening": "b",
+      "black": "dqn-all-sizes-e2000",
+      "white": "minimax-3",
+      "actions": 19,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 9,
+            "WHITE": 22
+          },
+          "leaders": [
+            "WHITE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-b-black-5-white-0",
+      "opening": "b",
+      "black": "minimax-3",
+      "white": "dqn-all-sizes-e2000",
+      "actions": 16,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 43,
+            "WHITE": 9
+          },
+          "leaders": [
+            "BLACK"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-a-black-2-white-5",
+      "opening": "a",
+      "black": "ppo-all-sizes-e2000",
+      "white": "minimax-3",
+      "actions": 21,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 2,
+            "WHITE": 32
+          },
+          "leaders": [
+            "WHITE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-a-black-5-white-2",
+      "opening": "a",
+      "black": "minimax-3",
+      "white": "ppo-all-sizes-e2000",
+      "actions": 14,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 52,
+            "WHITE": 6
+          },
+          "leaders": [
+            "BLACK"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-b-black-1-white-5",
+      "opening": "b",
+      "black": "sac-all-sizes-e2000",
+      "white": "minimax-3",
+      "actions": 21,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 4,
+            "WHITE": 26
+          },
+          "leaders": [
+            "WHITE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-b-black-5-white-1",
+      "opening": "b",
+      "black": "minimax-3",
+      "white": "sac-all-sizes-e2000",
+      "actions": 16,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 41,
+            "WHITE": 7
+          },
+          "leaders": [
+            "BLACK"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-a-black-4-white-5",
+      "opening": "a",
+      "black": "gan-all-sizes",
+      "white": "minimax-3",
+      "actions": 20,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 12,
+            "WHITE": 43
+          },
+          "leaders": [
+            "WHITE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-a-black-5-white-4",
+      "opening": "a",
+      "black": "minimax-3",
+      "white": "gan-all-sizes",
+      "actions": 17,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 48,
+            "WHITE": 5
+          },
+          "leaders": [
+            "BLACK"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-b-black-3-white-5",
+      "opening": "b",
+      "black": "gail-all-sizes",
+      "white": "minimax-3",
+      "actions": 54,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 32,
+            "WHITE": 20
+          },
+          "leaders": [
+            "BLACK"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-b-black-5-white-3",
+      "opening": "b",
+      "black": "minimax-3",
+      "white": "gail-all-sizes",
+      "actions": 43,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 21,
+            "WHITE": 29
+          },
+          "leaders": [
+            "WHITE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-a-black-0-white-5",
+      "opening": "a",
+      "black": "dqn-all-sizes-e2000",
+      "white": "minimax-3",
+      "actions": 11,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 2,
+            "WHITE": 23
+          },
+          "leaders": [
+            "WHITE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-a-black-5-white-0",
+      "opening": "a",
+      "black": "minimax-3",
+      "white": "dqn-all-sizes-e2000",
+      "actions": 14,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 60,
+            "WHITE": 2
+          },
+          "leaders": [
+            "BLACK"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-b-black-2-white-5",
+      "opening": "b",
+      "black": "ppo-all-sizes-e2000",
+      "white": "minimax-3",
+      "actions": 36,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 28,
+            "WHITE": 4
+          },
+          "leaders": [
+            "BLACK"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-b-black-5-white-2",
+      "opening": "b",
+      "black": "minimax-3",
+      "white": "ppo-all-sizes-e2000",
+      "actions": 31,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 46,
+            "WHITE": 7
+          },
+          "leaders": [
+            "BLACK"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-a-black-1-white-5",
+      "opening": "a",
+      "black": "sac-all-sizes-e2000",
+      "white": "minimax-3",
+      "actions": 25,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 9,
+            "WHITE": 36
+          },
+          "leaders": [
+            "WHITE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-a-black-5-white-1",
+      "opening": "a",
+      "black": "minimax-3",
+      "white": "sac-all-sizes-e2000",
+      "actions": 10,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 39,
+            "WHITE": 4
+          },
+          "leaders": [
+            "BLACK"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-b-black-4-white-5",
+      "opening": "b",
+      "black": "gan-all-sizes",
+      "white": "minimax-3",
+      "actions": 16,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 6,
+            "WHITE": 31
+          },
+          "leaders": [
+            "WHITE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-b-black-5-white-4",
+      "opening": "b",
+      "black": "minimax-3",
+      "white": "gan-all-sizes",
+      "actions": 13,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 42,
+            "WHITE": 9
+          },
+          "leaders": [
+            "BLACK"
+          ]
+        }
+      }
+    }
+  ],
+  "timingMs": {
+    "response": {
+      "n": 420,
+      "p50": 241.16279999993276,
+      "p95": 5099.957600000002,
+      "p99": 5127.987399999984,
+      "maximum": 5229.534500000067
+    },
+    "acceptance": {
+      "n": 420,
+      "p50": 253.10479999997187,
+      "p95": 5120.627000000008,
+      "p99": 5151.705899999943,
+      "maximum": 5253.814100000076
+    },
+    "acceptedOutsideResponseBudget": 0,
+    "scope": "Node fresh Worker per action, cold model load included; not browser drawing or target phone"
+  },
+  "limits": [
+    "Two hand-selected opening clusters do not establish strongest existing AI or confidence against independent opponents.",
+    "Models include public tactical/PASS layers; these are deployed routes, not isolated raw networks.",
+    "No new training, user blind test or iPhone acceptance.",
+    "Rule-domain comparison does not isolate causes of individual losses."
+  ]
+}

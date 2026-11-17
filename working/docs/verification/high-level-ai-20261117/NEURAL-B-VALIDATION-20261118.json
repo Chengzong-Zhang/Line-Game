@@ -1,0 +1,3068 @@
+{
+  "schema": "lifeline-neural-b-validation-20261118-v1",
+  "scope": "29 supervised g5 fixture stages; two qualified samples; no product admission or strength claim",
+  "source_commit": "a0065ab25ad3e5a5e72bdc7bc700258543493ec4",
+  "source_hashes": {
+    "train-defensive-policy-v1.mjs": "178fa0869b13cb94f8c24cf7e4d045cd8e0a723af0d71a5c0bc24c626584d72b",
+    "defensive-neural-encoder-v1.mjs": "2349bab5f349fb7a4162de3f4d65510efcec972b039dd8524a91d196fa9ceca7",
+    "train_defensive_neural_v1.py": "885212439c54a45434596607cba7ae86cdc131dbe71910c41ca31b3d97e3f3a7",
+    "defensive-neural-inference-v1.mjs": "3186c48ef55c2913b3101bc1186c7a6851eae2af4499dcdaa1c6959167099889",
+    "defensive-neural-prepare-v1.mjs": "556b404c97ef9a15c21635431e7af073f34b923b6f21ba44818b10931b36ae91",
+    "verify-defensive-neural-v1.mjs": "a5acb16b6f30019194b4b8e1566e12e5dcf12bbe9115ea9fc665bbb264fa777f"
+  },
+  "source_observation": {
+    "pre_drift_checked_utc": "2026-11-17T20:12:26.152Z",
+    "pre_drift_matching_job_closures": 29,
+    "frozen_commit_checked_utc": "2026-11-17T20:15:50.403Z",
+    "frozen_matching_job_closures": 29,
+    "later_working_tree_hashes_at_snapshot": {
+      "train-defensive-policy-v1.mjs": "b129e86cd01980918c59e2c293acd8de0c2d43f8bbac41960f0955b20f90f78f",
+      "defensive-neural-encoder-v1.mjs": "2349bab5f349fb7a4162de3f4d65510efcec972b039dd8524a91d196fa9ceca7",
+      "train_defensive_neural_v1.py": "885212439c54a45434596607cba7ae86cdc131dbe71910c41ca31b3d97e3f3a7",
+      "defensive-neural-inference-v1.mjs": "3186c48ef55c2913b3101bc1186c7a6851eae2af4499dcdaa1c6959167099889",
+      "defensive-neural-prepare-v1.mjs": "556b404c97ef9a15c21635431e7af073f34b923b6f21ba44818b10931b36ae91",
+      "verify-defensive-neural-v1.mjs": "a5acb16b6f30019194b4b8e1566e12e5dcf12bbe9115ea9fc665bbb264fa777f"
+    },
+    "note": "The later worktree trainer differed from the frozen commit; this report does not validate those later bytes."
+  },
+  "run_roots": {
+    "success": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-neural-fixtures\\run-ea20ff43c5a240f5acaaac7e23da76b3",
+    "failure": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\defensive-neural-fixtures\\run-26178bc3582340cea46659b12a81d5a3"
+  },
+  "verified_successful_jobs": [
+    {
+      "stage": "candidate-seal-corrupt",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "128811f42095e854d94ef42ed73fda382531904c832e0b95eca447f9d7b7615b",
+      "supervisor_state_sha256": "28163059996a95e6064e3237d2596d3c352caab51e7b4d84660e826b3720057e",
+      "progress_sha256": "3c60202ea805b752fbb0c2718d9faca90c423aab2aa0ddc3552beff00cb7cdcf",
+      "events_sha256": "551c6c13e916efa99a31839bc49c914967252181fc76b421d03db14b92d363b5",
+      "seconds": 17.685,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 6372,
+          "guardian_pid": 5988,
+          "worker_pid": 44384,
+          "launch_sha256": "ff97cc1b0c7fa996929c6a9ff3b77bd7b484c8c64a4d7ea6ea9048d3ef8c219a",
+          "exit_sha256": "e67c436376899c8ea1e79d508c8e29ed04e3aab73c4219e591f661cc61ad0d20",
+          "guardian_sha256": "12d5e64823e8f19315c870a2b45cdf8cf8dfebe479188edfd49fc2909cedf0ce",
+          "stdout_sha256": "d886f8fcb9fde0392ae56b36c0de6bce075ebc957276afb934b22ee96f643ebf",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "ec61605446548a2cdca42430349147dccc2869e01444d2d37ba9c6e4724947c7",
+        "identity": "f9d9ef11c3c1de0f718aef3fc31d972df86196a20d7ed933662f854bbb22d5e1"
+      }
+    },
+    {
+      "stage": "checkpoint-corrupt",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "b9632b8382b20bd69e93c205ee1f4a3093421ceece42542570c4063a05b2256e",
+      "supervisor_state_sha256": "865ac581657a2be046702a23d3f2094df8ca35335918d75881c09c4b78d0c63d",
+      "progress_sha256": "7bb6af6e8e7e527448fd6ad036c618baa4e88458090468dac2663967ddae4a83",
+      "events_sha256": "1d10b81e25f365899f5df4edb5aa26fed99e2484d0f8a50dc9f9acb448ec9dbb",
+      "seconds": 13.078,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 52468,
+          "guardian_pid": 54216,
+          "worker_pid": 55796,
+          "launch_sha256": "7d6194dcd46f5c049c7836969df175c7702368831b66af134ac7de4dd765c7f4",
+          "exit_sha256": "984cad346b1387b126cf11f2e3ca80cc8c242f0884377030f793cd2ea270d77b",
+          "guardian_sha256": "9a78c9de44fb9f773cece3d03ab645bc97428b63f6c78e76f5b9764a4485e571",
+          "stdout_sha256": "5a4a49ce176ba58c2468686b6af7de2ad86110c71b4298af7499430a527e16a0",
+          "stderr_sha256": "d78bf7bfdfcc1225f714898239b69bc41a3e7208172011af4ec0216813e4256e"
+        }
+      ],
+      "stage_result": {
+        "sha256": "2df7da7dee269e6a6255e3d1aa1fe08757d9a02e6339b39954f9b85667be0390",
+        "identity": "b4c32575041a962cad44bd5ce55a32888213f0058aea3dfea313831fe5b5c678"
+      }
+    },
+    {
+      "stage": "cuda-clean",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "8585a3f1b7ffecbbede3d03f454667d8bcc927606f9747e356ef0eeb33bf89a0",
+      "supervisor_state_sha256": "b26d35a136ab1a9219adb1be224c7f179b7946754b69922f3a5a75543a250c5a",
+      "progress_sha256": "1d34bf504ba2868dc7761ae43f6227c76a5f59d64cbbb330f6b607848186bc34",
+      "events_sha256": "ba237b25f10d2b9d521735d7d1877ea103c73c6250f28cc5d065e73da75e7d41",
+      "seconds": 21.892,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 48276,
+          "guardian_pid": 19624,
+          "worker_pid": 41692,
+          "launch_sha256": "9d8a29c7dcfdacb234eaed28dded2c5748512a2c2cbdd31b170057d8ef8189a3",
+          "exit_sha256": "17a10e37bf7f1b13efc32aed6e49cf2e98b2c4f9f421874aea377a9cdbaf7ae0",
+          "guardian_sha256": "e644f1df28b5d1dd24985bb38e743f902203ec9fc3647b1fc8de0892c4f516b4",
+          "stdout_sha256": "756c130d201d7a159a46de632f47ef3ef53d40c1d45492abce3fa9a96bdb1f30",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "cfc4c892fd9b393c08f85fce8cf22b8d331df4cc413919e24c5f4c94c4b8b0b9",
+        "identity": "259b8f3e94f5b3c9de7c74b6e6a95194fc1ab558fcc8996ac7042e3af67940e3"
+      }
+    },
+    {
+      "stage": "direct-cpu-compare",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "7d72dac702a28a89ffef898aa6da1c8da08d1900f72479c20e53bb4b828993de",
+      "supervisor_state_sha256": "ba2b4a1a49b8e8741bccb9da6ada82a9acb48fbcd95f414517bda3a4f49f23b8",
+      "progress_sha256": "a89806628e94847c224a380a80d565da94ef38fc55a6f343e1df0288f01d2fbc",
+      "events_sha256": "d820caa4d491cc9a978cc6200cf3ea58ba668b486e8399d58f1307a5d0491502",
+      "seconds": 8.212,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 35716,
+          "guardian_pid": 44512,
+          "worker_pid": 55068,
+          "launch_sha256": "325cd63591582a5830ea20d87e1314b8184f8f5c25c1965a9c2ea82f94654dd0",
+          "exit_sha256": "68fb7564739c11b54aa46a3acd2597cb61781c3460fd57deb9445426cd1113ca",
+          "guardian_sha256": "86155cdff2c463d27e9d01321ddf411eeb67593af2d54e46aeaaa30e1daa8a29",
+          "stdout_sha256": "622975c838d01c0d4bc97afdaa0636a0bac8437c06a48e8f16e8a285e4fa5f44",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "a74d307bb86aafebc279364685aa0aab9074feb580b1c623fcb010e7b1dec68c",
+        "identity": "ae527a6bc2168726ff902ac76937be7a21a31d2c6b04e3c4acab3810e331558a"
+      }
+    },
+    {
+      "stage": "direct-cuda-compare",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "3526d391547193dfbba45530bd4e59c367ed2134cf2da7ec3f3008944471f763",
+      "supervisor_state_sha256": "e3cdea2f187c3def25a749d3d6dc1a84bd78d1463b2ff027a5b5150c5ab657c7",
+      "progress_sha256": "c53a400717859999555d0a5d1847e5120037fefe00e69ead5738ac585505c72d",
+      "events_sha256": "55bf1618a9fce51339cff63d7f577e333b795b4e64f83b00546255fb3efa77ab",
+      "seconds": 8.435,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 26416,
+          "guardian_pid": 47424,
+          "worker_pid": 42008,
+          "launch_sha256": "29aa2ef55df061ec6022f82e0f07a6894946473dfd8226c7b69332cddb7fe0ec",
+          "exit_sha256": "e5236fe817d2a161f356a56faa4419a48c137381c4662d086dcec05bb7842adb",
+          "guardian_sha256": "a502dd38048a8341ce0fab83177fe2af0cab46bd8e15390cab850c38052c942b",
+          "stdout_sha256": "69e81cfd1834e40d0fb0f4cdea5d9ba3020092241964e47fb0375fe9a51de8c6",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "4c5a12925b9e0ddac915b784b52e7f9dd76f76e7fce28dee7948b3750a33cdfd",
+        "identity": "c1f42c1bb419c439a54b5cea294662a64d7264b31b74d7d8585eed2ea754f7ba"
+      }
+    },
+    {
+      "stage": "duplicate",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "4ebb3c4dc8e919dc2d54a412465e3f7bfde0b6834937a601ed13299b3adadc05",
+      "supervisor_state_sha256": "c7e1dc09966fc3f5219060fa4ef45e992811cee2acc7ab2d8786e731c055d2c4",
+      "progress_sha256": "368474a535743b57c2c7ecc71d854d69bfd1d46e422abe0e04f08a14ab16e56d",
+      "events_sha256": "0932ea296c8c4d28b04afe277b2bff5b132ae1ea4453d4bcaf67b462f637fb06",
+      "seconds": 3.271,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 36840,
+          "guardian_pid": 52160,
+          "worker_pid": 49172,
+          "launch_sha256": "e7e9b721a28ce549388cfc9844019d0333d347057d61ebcede8e3050f86b54fb",
+          "exit_sha256": "b39b5045b9154b40b296febfd68f25328d92cf5df585b7fd003d9c3ed1eca1d0",
+          "guardian_sha256": "f53cb620e70d08bff30505e8add297acac449b7141f429cd85f1b14e3b582534",
+          "stdout_sha256": "511400bca1db3085a9f9c7bbd366b2dd79dea12c3071672801ef73ff44cdea99",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "a2cea82714888d4a66a62aeec8d9980ab508b94861993d5ef0f26d3182568a3e",
+        "identity": "72b50b695a7c9c55c42857e5dd9c67d64fa245da1f1caf91573d7fbed82b97d7"
+      }
+    },
+    {
+      "stage": "encoder-live",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "e38d5f1b11db448b2f70ecd129f0f0955600e402212b663462aefda085c48d33",
+      "supervisor_state_sha256": "87fc67189532b5790130c5e33ec30acc21b8cac5d03c9c579b796aa06a6844b7",
+      "progress_sha256": "34eaa04f96526c5e81b261eaed53513f207a94c8ed42e58915c73ae02881c4ab",
+      "events_sha256": "39e986202821b74e08238a7358f6ff9c3f193f09213e8d6b849e8707d18713a6",
+      "seconds": 2.99,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 43276,
+          "guardian_pid": 1468,
+          "worker_pid": 37164,
+          "launch_sha256": "f0fe845f2c6f8f22655ebec31c0f5e8a25aba90e7234d0bb9fa83055ed878b1f",
+          "exit_sha256": "0abf5a8fbff0ccef297578aa853c6bf6b561988677cdf12cf27f3660633b0f35",
+          "guardian_sha256": "2a94e2cd149d055d6adde461e0025ca05f177a4421b8798b51deb758486ed202",
+          "stdout_sha256": "e0db6b3eb4ae0a1ed296069048cbaa7df3d7cb80ff559cee5201bb7f5d0cd7d4",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "42cea69fff6fe1ecc9aa3777db1245b463b9b5906f4d308d5a6ffab2638a89b1",
+        "identity": "b2906b8f37b68e5a97bae8fbf2a80e001da8000da1ad83b1635046ee1fcd1803"
+      }
+    },
+    {
+      "stage": "linear-clean",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "7c96396f2107e33b163aef1f6baf94872d606fae4bf911a6206b2095bdefa6fe",
+      "supervisor_state_sha256": "49af23641245ef6c3ad1f6e93c1b7efc278ebaff3031503b77e1a28e68c45601",
+      "progress_sha256": "91f38e2129c044c094fdf30c178e21bfbecee3e9a982d375e5fd895026322411",
+      "events_sha256": "04e3a42a281d9e229ba7523b62cbf65fd5842cee8e1fb14d8a038ce688ef1837",
+      "seconds": 3.291,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 33700,
+          "guardian_pid": 48408,
+          "worker_pid": 25084,
+          "launch_sha256": "6eea72a27f0a139e6641089452dc5af0baea0273b3388ec56ae705826fce4998",
+          "exit_sha256": "75000026222cb5fa7d276e92544dc3bb35ba6d6c75d2fee12a8e52f9110704fd",
+          "guardian_sha256": "20a1a0800e039b89413fee81ea87208aa2edadd0428b95b96646b9d14f4f477c",
+          "stdout_sha256": "738b3ad2147108b92c3fc550b7a009d2761119f45b7743e37f69e7ef20e2f7d0",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "3524e201bdcb3db076ec860db0dc43ac1033a3e4c3595cb754e2c13514329f4e",
+        "identity": "9b240dc473ea4348ee4d0b5ead026abad179a7c44730cef69bb9c30fb74302c4"
+      }
+    },
+    {
+      "stage": "linear-compare",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "34f6ac9fd2334fc9e4c5cac2b3e332071107f3c0f6cfbde8db8d8ea0556480b0",
+      "supervisor_state_sha256": "72ecb87dbff390c3f6cc12baeb7c7acea06c63d4774017c98d5109e3f8ac6fca",
+      "progress_sha256": "c8cbbd17ccac2354a8470bf446b81ca3f909885b6272da5f56cd75d073c49ce0",
+      "events_sha256": "5145bd604491e56b98005222eaef924da4ee6c764a5ec32fcff88bb3e4acc202",
+      "seconds": 3.286,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 52876,
+          "guardian_pid": 44584,
+          "worker_pid": 300,
+          "launch_sha256": "2482318b74084c44ab5f66d25a4fa944399324d6109cbea82d9f7972fa05dcc8",
+          "exit_sha256": "5cb71f5ab84b422e59fef78199d04928127bb81a9e6ee52ff76ba565bdec1b9e",
+          "guardian_sha256": "9fa1944e5737485fd70318cf51b193544355f9c1b24d0e9ef0e8cb1acbb75426",
+          "stdout_sha256": "f19fb90d398347357ef5829069a0c3e4888262995da1d217cce81916a9e29d20",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "b92122d945ef6ce8f316abbd92de362b55c4a495db90d28c688777b6bb5ef47f",
+        "identity": "06e3bc9e73c425e8bd6a61d26b685d08652de5400520cb37bb1d979f8d3110ef"
+      }
+    },
+    {
+      "stage": "linear-resume",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "23318ef692c8395dc86ca5b8ccd310fe48ef7399507964d2ad2e86a64cea1b84",
+      "supervisor_state_sha256": "4b57e5ba94707286882f064d1b1dcda34c748c1658550b85b78ca3d961a22c3f",
+      "progress_sha256": "10e03f2ef050984ab2b02b2ead106f0564a2d74e58e1c73c37378ba604476f2a",
+      "events_sha256": "65394683bba8b5850f23ceba412eb5d2c0e7288ede052cd4538dafdeed2d4bcb",
+      "seconds": 3.286,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 44008,
+          "guardian_pid": 55240,
+          "worker_pid": 59116,
+          "launch_sha256": "5ba8578c9f81bb7be5e95d006e559af15713d940f545a024491662e8648debb1",
+          "exit_sha256": "c57a11c50b835cbfc95af0fccf95e9558c84d8f657c40b3f45a90c0014a266c1",
+          "guardian_sha256": "5873e86365b4bc1caaa35510176399e14389f31e11b40f3c7b8e706932be4657",
+          "stdout_sha256": "ebd600cdafa271dced6d405735fee64dea922a4ad2912761ed090e85f0ee5cd9",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "10e0a521210644fb17a52666856912ef7c175fa6b3e39b2d69c86c5a5b869c1f",
+        "identity": "b0d8ffae79cf2635f548ad1f6a8f923be94646eb200b9328a2c71f784f387721"
+      }
+    },
+    {
+      "stage": "linear-source-drift",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "4a57d4576d7015a5d2af0e487a005d24f77f0de9e0938982d2111b8cfd33e303",
+      "supervisor_state_sha256": "d0f39e350d384d45253a45609d7c489abe65bc2df85f8f0539e114f7c10354dc",
+      "progress_sha256": "d76eea054001923debd9672d82bccaee5c31ba0f7eb775c5b98074671d76c714",
+      "events_sha256": "fe4353fe25fdc4162b902db7d54a539ae9632a08fbdf3f222f2f9199ec36a737",
+      "seconds": 3.267,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 8376,
+          "guardian_pid": 23084,
+          "worker_pid": 57032,
+          "launch_sha256": "668c66511d19660e5e7b496ccb392aac628a4ce026fcfdaec21cc3bfe10c5e5e",
+          "exit_sha256": "873f040bb14a9e63a6f140305c9663293634479d8f805069ae92663e50085781",
+          "guardian_sha256": "cafba7eceb26cc51b8bde5217900d48becb34a40bd7b2e06c94dc82494226b3e",
+          "stdout_sha256": "64275ac90e6ab045018de97e67feeba24580b7ef8021ce2e903b43e5abc9719d",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "415f19f44703bdd88da72110e34645020c04dc6860e13b60d8b38cc2a5149cf8",
+        "identity": "872ef3a9dc895c612f6eacf5945e629995891064a05f232807c68461854ecdee"
+      }
+    },
+    {
+      "stage": "linear-start",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "3abd838e8eca04d3665c072c358adede4c3ec299c5269c936b50eca7d34237f5",
+      "supervisor_state_sha256": "f9224fc60a1ae1602aaa530c95b4ff1a34922cd1209745fdec76827c50bbcca1",
+      "progress_sha256": "b0781cacf4b25276d2075c8317b68ce69d98d92beda83a2b0bc56c4e934ed552",
+      "events_sha256": "8206d55c1c124bacc673515fb857c7545e6e06aba4bb2041fc7cc6444ceed360",
+      "seconds": 3.296,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 54992,
+          "guardian_pid": 40744,
+          "worker_pid": 58004,
+          "launch_sha256": "30a97f14fe45cda63beedba7acc06106ff0443593297821ee5a5ac89b3d31cbe",
+          "exit_sha256": "42ee8a97181fcf2a10dcc8e6755296377ae51370b6b0d99b9f1faf65635b8bdd",
+          "guardian_sha256": "c59d3bf55e234419b527e0d09dc9dbc1e2f8c02f805136a9fb9639d44f831a38",
+          "stdout_sha256": "1019400dc72af3fcbe4943244c392a9535900b1208de4a75179a703763ad083e",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "803aff330f77d441ab9a370d9a5bb2a43662f8db58edc5697490ab3d6e099216",
+        "identity": "33030706b63b71e74c27e62f1ba748df20a38ad87a770debfe9ccd785be3c5cd"
+      }
+    },
+    {
+      "stage": "neural-clean",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "4ec7aafa07d3bd2ea82cfd5f5c3430cbf9d62dc3f2ab08396c464e7a7d771ba1",
+      "supervisor_state_sha256": "be530fed1c9ef63f1f9e8b9e97633db05ed0332500d50b9eab43bec3cb09686f",
+      "progress_sha256": "9aed7254108818c340c3ab0621851b84b7f637769c62cb59063d954cf36e4565",
+      "events_sha256": "0dd79f328824b1d62727116034a936ef1b76e58d731f318dd176fc1bef8f44a8",
+      "seconds": 18.507,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 47532,
+          "guardian_pid": 55728,
+          "worker_pid": 32052,
+          "launch_sha256": "6fafe74d1968119b029702b2e8808b54dc2cbf21553b3767eca35e2d81ab0d30",
+          "exit_sha256": "56ff39d42031a1295b3d3da5a82d7f14bdb3d25a98fb06cb68c475170b8ec73a",
+          "guardian_sha256": "2dd6c4d12466bc409e9135eb7113f4301669225cc4578d09e0b4f20093b9b0a1",
+          "stdout_sha256": "523eaa0368fe9aafc08ae15a1992897856c165d1dad16701597ea3b54a7570bb",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "71ab9ea061baad98ad5ab854d4340a028fe67edabe702ae49d12aa0dad7a0600",
+        "identity": "e6fafd7383a014daf47caaab24e851eccac5d975d281d265f622f9d194b2210a"
+      }
+    },
+    {
+      "stage": "neural-compare",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "d8381e43d59718e6d2842655291dc004ea076c6fb0d8ac757e1ca19bbd5a5cb6",
+      "supervisor_state_sha256": "823f11b5771482499ffb11698c0d3e2916f32ad73ee46a391f96bdaf34c7d853",
+      "progress_sha256": "bd459048a24c4f79d1bee4ced2b34fe94639b52ce6466d13ea33a081ee08daad",
+      "events_sha256": "b99b12a015905a16a3d5a6007925172cdbc860ebf46598fb3a4d1cbc3c15e0f9",
+      "seconds": 3.037,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 2836,
+          "guardian_pid": 15012,
+          "worker_pid": 46936,
+          "launch_sha256": "446b64372ed3488fc45ef7a8ba95bdd6f8e4149abbb31446027fd1eb885378d1",
+          "exit_sha256": "838da0ae34413a340fde20c8a436bcf443bb4bc78114bd6129583d3aa0313e7a",
+          "guardian_sha256": "1a39270beddf69e55d2d8e623638e4e6533b6d091d864865288ba5b214c465a8",
+          "stdout_sha256": "59eab782b9b7a56458fe4d84093b9e6e4dfe87780d4f9adb324357f7627d1248",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "95f23c31d9649c37f879a48764f1c17db383ee491012e198b1edbebf2f150e87",
+        "identity": "bc1352328561b95fed9fc32cace2c0ce8b6081e0de07d1b6a3a3df156ea1174e"
+      }
+    },
+    {
+      "stage": "neural-needs-resume",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "6650076c167fd2298b65714453861cb4fbc0a54bd55d4de9fa56c465bffdb5f6",
+      "supervisor_state_sha256": "9f398a83b82c7427964011f1333632c47e21793a68f10902f8184e7d912733f2",
+      "progress_sha256": "384fce85e14734ef2943a6313c9eedb2d32b701fe068ff8f8fc21b147754f18b",
+      "events_sha256": "35d9087b173fef14ba12d4a4dd606da9f81fd914fb7a49def293ebff80125c67",
+      "seconds": 2.73,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 53004,
+          "guardian_pid": 42224,
+          "worker_pid": 3712,
+          "launch_sha256": "4d7c7957f7389a0b0f4c525696e52f5818b0420373dedae1371152cd0b95156a",
+          "exit_sha256": "78835c5382d15caa158a2842c3ae7c94591c5d961fbd65765b1a0b8683cbd9dd",
+          "guardian_sha256": "1ab8649fbe99f4e7441df580109989f99e85142cf1b65c70051b05269fdbe22f",
+          "stdout_sha256": "2e14ec3cbd5d60ba90440701e08ff313b3ea39d0ffa80be1cc0a854876f3d947",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "0f9d313a366548f447019be86683059d8e7adfd7bd65e4610b628d5c6038427d",
+        "identity": "3588f7fdf972c5153ec3ca7a92889c133807ce1db0b93c5d2d4f2c2c67946e6a"
+      }
+    },
+    {
+      "stage": "neural-resume",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "8554a222de07201f7327f13ab93d0053cf075020e3c2c0d9b5f4911abad4c696",
+      "supervisor_state_sha256": "02a2b359447d5f8ccbffee5f379ac6525f262908d71900befb51e54600b77e1e",
+      "progress_sha256": "a09e4c8c3d7bd425878572b145daae10ea7565d9d7e5b9aadc941bef564a4f2d",
+      "events_sha256": "e2953b4af64b033d87b40970d79e18c069102f0f328ecf2d43910ec7f64b46c5",
+      "seconds": 20.947,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 43220,
+          "guardian_pid": 36684,
+          "worker_pid": 55616,
+          "launch_sha256": "4146905a35b78d140842cfc53c5bdf3fdc9e8f8f00884e38f322026be80d71f7",
+          "exit_sha256": "8108ec9bb7f83934bd9f149b2f8710498d5910da1847b90b71f9f319df8a7fb6",
+          "guardian_sha256": "ce40b59600e2f1d30b5f05f372ba99808d9adc82264d6009a51e0d2b44436202",
+          "stdout_sha256": "700bc1cab198ad404185aeb8df3f73f7a200232e4991d4cbaf78eb9ca80d62dc",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "9752084057ccdcefa63b23087b2a5e678968c5bb2d3e39ec7d817fefa9f02770",
+        "identity": "be945c6ed93ab9e8c3b308d29d43a0306561c94b151bb92b08c78adc3d644c19"
+      }
+    },
+    {
+      "stage": "neural-start",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "fab4586c2eeb79b95fb46033d1341461859a82e884f1e117cc47d1fdf45c31da",
+      "supervisor_state_sha256": "6c9ed45ff7aa9e0090a0a9a8cc3461c1224305d16bc5ad7d1dcb40e98b0818b7",
+      "progress_sha256": "f2bd7e6c09fdbfb1dc982b9cd8074976b80d99c84871cf5f87fcbe27aed02f4a",
+      "events_sha256": "2b9f72af9018be447664cd9fbc4f3e1ad1965504c983056afd8ad37fe10c74d1",
+      "seconds": 3.296,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 31928,
+          "guardian_pid": 15520,
+          "worker_pid": 55800,
+          "launch_sha256": "263cb32d4415df4308461ed0dc204858fde8e76581b4f99149a9e0958a92f785",
+          "exit_sha256": "3fab42391b477e44ad1251b25864266e3e3d3c61d90c3b5647f604293c69babe",
+          "guardian_sha256": "8c332a9b1dfbb1b139ca2fedc864ddc2af7171a83e02010e9de812b473b7cc20",
+          "stdout_sha256": "1a223972b7b7c7a40b37b3968254d85f6492a74cb7a8832b081e90a7d0eecf43",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "e13a5d245df11b1a02a9a33e1261eac803c3fc6dfac092f83dcc758c0616eb9d",
+        "identity": "aa46dd8979358a0741830a52db1bb4a3eb7fd8985f39f78feaea9660f6251804"
+      }
+    },
+    {
+      "stage": "parity-0",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "3dd62a5f2f4e7fe440b10cfc091b0642682db5ef5301db6c77a35928e66284e3",
+      "supervisor_state_sha256": "4643b36c7492bef6eef18e45925acd6e380f26cc110729bc23606c789bf397db",
+      "progress_sha256": "0cd5b6445f44852d159e477a7204289841fad7bdf9d978c8fca9a3ee62f49780",
+      "events_sha256": "cc3413e244ab89f8adf0bbbf4984106e505c076c205842d5f30672c5ae7b26e3",
+      "seconds": 8.789,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 55208,
+          "guardian_pid": 42704,
+          "worker_pid": 8136,
+          "launch_sha256": "568e3b9fcd9c32d2dc646a71ef253dbdff2ebb88e804920483091ee785b103e4",
+          "exit_sha256": "0a584eba91d55ad552f3ff4e1825a01fa9fa9db0781134af7ca1fbf1dc18582a",
+          "guardian_sha256": "916d23cafa977055507d19701bbe9f8a2aacaced17454253bf4eae67b89fd2b6",
+          "stdout_sha256": "80d379261cbc2a9344417c6bae07852ace1841c417ac17401f1edbabb09163a5",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "37b11a7d6c84267ef45ba897780736ae5891d6e9d4d55314551f7c3e421e064c",
+        "identity": "c2bab83fe8d1e11025bf18dd5b8b0f40441e832bcb448edaed7dc1d8dc6d13a8"
+      }
+    },
+    {
+      "stage": "parity-1",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "39f00eb1f0443611bd61c5d69cb1cc87fe3e570c2722feb6c2a59e920fdacbf3",
+      "supervisor_state_sha256": "12539e8a7263861aa1ae614343d6e8b9dd264e6cb2a32d8cd0f71efbb2ced55f",
+      "progress_sha256": "49db3c47afba4b3bc785de77c66ca2558ba2ceec8ad822a76b6af3d9815790cc",
+      "events_sha256": "29b84fde881fdef872a87c070cfea276fc5528cf1ea9b76a3d2645f790b02ec4",
+      "seconds": 8.258,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 59896,
+          "guardian_pid": 49080,
+          "worker_pid": 59160,
+          "launch_sha256": "da232e913079d5422d1c5840b3f71c1196a9ad5cbaeb93ea5d2f6bc8bc232237",
+          "exit_sha256": "07e0d961a926c8c882e529a6cde5f829ed3655fd6b5c473488db6bd6631e5763",
+          "guardian_sha256": "704d1c0b4e515c6a526f1fb00735b7ae6db27aa12757d1057ab878719c8e575f",
+          "stdout_sha256": "da7001542929b38eff09382ed77ff2bdc9b983139bee39a7918adfd9b057b726",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "d9ad8bb562b64f33c48f02a6e32efdafa9dbf772bc1c8de70be0bbb740119cf2",
+        "identity": "f9e07226496326c22414dba6500a7609b9644315a1b0448736d5dc4b5ba91082"
+      }
+    },
+    {
+      "stage": "pause",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "0c53a3171036793ad599a1669f155487b095fdd2116bf69712a33b4af6c7a5c6",
+      "supervisor_state_sha256": "5a9f616602da39e5ebd50904ce2ddb69810ac131677f515b69ff674fdbc61af2",
+      "progress_sha256": "08feeb78ef8ccdd121af8431875b480dcadaf32fbff52f66faeaded871be5699",
+      "events_sha256": "5e9ce9f5c724f58aa6cfcc7809cc295d6ecc0004b805c39e51a8c665f5613819",
+      "seconds": 3.278,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 53180,
+          "guardian_pid": 54172,
+          "worker_pid": 42956,
+          "launch_sha256": "2cb03f196de465cf7bc2f82fdc18583ba4aa1512e6875ea9f36ba6bf66f7af13",
+          "exit_sha256": "7e18606ea0d48f40151f92864946ba3440aed9ad76e286057e4890276656f003",
+          "guardian_sha256": "a264e80a08d2035755e8f7e8e7afe08e6fc093335522b17ba5768432b4b513a7",
+          "stdout_sha256": "773c09a6c4ad0ff814773657acafee7b53f971f2fa58194a0d4f5810fc45ffb1",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "e9374a74119586ebf6f2f04b2e1ce5abf1cb322e79ebf67188536ed0cd1f26a2",
+        "identity": "388a8e09ef5ebbf9b1be1030b93fcfabfd80bdcafb1055761c9c46c4c02244cc"
+      }
+    },
+    {
+      "stage": "prepare-corrupt",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "5cdd0acdc63743cb9da1d44f53204840ada66e2ce22df1faaa27fc796e7d6e66",
+      "supervisor_state_sha256": "e80bffc423b6d198fb4122446f042f994705ef585fd8bb48df3cf23a6da5a4b2",
+      "progress_sha256": "89a152ba33bb01d9c723c1d180bbc886df48941cee01edf62060e9673c3dd69d",
+      "events_sha256": "3876360a14166f752f144f94a5919e2bc88df509249b4c7cf193211ce64f485c",
+      "seconds": 3.016,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 38932,
+          "guardian_pid": 19832,
+          "worker_pid": 50172,
+          "launch_sha256": "5fc8db0d3c4f624ba2fd87287e535c326e83306c37d4894dc8bff5d1c8e5b0b0",
+          "exit_sha256": "e5f64289e4d5491b214320dbce63db99d4efdef133d41f79927adf02742b851b",
+          "guardian_sha256": "6e9e84c01f53a7292b15caac4a8251aab0203dbe0c66fd748dfacbb2c5b279ee",
+          "stdout_sha256": "0a0a6a3afc3a1c5c3b07fa8eab383aa415b35f857de5bab70f1b74b8892aafb3",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "2ce1aa3fc5897eb9e0d59b5effdf6a153a2d3314a3351cc0a9009723e1f8bc81",
+        "identity": "0b2e12d03646e2dbf2046ebecca39359ccf60c78527bc7a6652f7739e477f9d8"
+      }
+    },
+    {
+      "stage": "prepare-crash",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "dce990648d23e50aeb9f6578c1285d64e508844321a04dd6d1b81750098cdbae",
+      "supervisor_state_sha256": "b4808f48030fda84bce9a07dd86e235a9dc792e948d32b0208731b01df86dbea",
+      "progress_sha256": "7e0445e060a7e1a41bd68fd1f073226cb01236432121028baf9431e58733115a",
+      "events_sha256": "6aff872ce978a7e64053717455291e046062ee871b9e26caa6fef7c6cd4ed7de",
+      "seconds": 3.286,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 13664,
+          "guardian_pid": 53296,
+          "worker_pid": 58548,
+          "launch_sha256": "e706f543a571b26349c127dbf366a7b8c2a96033ea030555c7d3f5eb7981242f",
+          "exit_sha256": "f441fb29727e8dab3e96f9055ec5e76b9298eea71b242793f4906703c07132d4",
+          "guardian_sha256": "ab4c699aeca072e0f1fb8d8a2e978e285a94d038d34f5991e8d273af38f5f274",
+          "stdout_sha256": "49b24107826f71159709867a7b9dfaabd5e78ad00b153c18d0a5add912ba9351",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "151bb581840f9419ee8672fa3d701ca9b6cc9fc117f057c80a05d67002c6cc97",
+        "identity": "f8d1ce63912a4ec20b661f2737b05fd155ed4aafda93313d5a84f6394f0685de"
+      }
+    },
+    {
+      "stage": "prepare-identity-drift",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "2b3723a9ab4b0983d1fd7b9924e30706a2ed0ba668664f9123dbae2f5de74de2",
+      "supervisor_state_sha256": "d8fbc0058bd03c5a3596ae43e5631b75aade429d9188d7fa4e837d4e85a191f9",
+      "progress_sha256": "ad19508fc36951a4f222a3c3778bf4f99b384f6ce5ef128badebb69c11caf5d0",
+      "events_sha256": "d4a6fe427b18af615a59ac046b5280ac7a4d8e5e0e8262405ee1583de3dbb73c",
+      "seconds": 3.015,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 832,
+          "guardian_pid": 8840,
+          "worker_pid": 22760,
+          "launch_sha256": "bb0bcf6a5a75847899b673b1e6109d863567c6a82b8370150b81ec1c8155363f",
+          "exit_sha256": "4b39fe08ddc436a641e2b9d07f63ec566842012eaca2777e828d9eb047aca7b8",
+          "guardian_sha256": "2aecd608e3e8181374e8951042424b9f1f8db06d05082c621e85f0b92b944d00",
+          "stdout_sha256": "585830cffa825d7a16da816ab4e55edd9b40dc2723bf3c45305f2b137eb97d8d",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "e122ff446781b7921c209b7671959654d64e84cdaf9a9cc25811dbacf808682c",
+        "identity": "dc1da054a64c8ce519a689559897c97d418febc3001bb5d1d896490c048200c1"
+      }
+    },
+    {
+      "stage": "prepare-recover",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "d3f1744d973f713e27d2fe5bacfea32c33aec21185ae5bf25490683061838415",
+      "supervisor_state_sha256": "29b7a0d728cb83f251faddfb8af51b1ae568dd4f9d29956a8b85526a36546d61",
+      "progress_sha256": "4e70a19a825e1713e19c876b6b36c4060fe8b443b3e4a93ed3e9cfa422495200",
+      "events_sha256": "7b465a63fbe41ab0975365f631a5a06c050ec8819a29dc2f43218adbe8dbd01a",
+      "seconds": 3.288,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 49068,
+          "guardian_pid": 45344,
+          "worker_pid": 52452,
+          "launch_sha256": "844eba988c5424e8e159c1aed9c386cc024556bf7d42ce63b3ccf2cfcc174074",
+          "exit_sha256": "7efd73d5c20e0839fd26cbcb0ea9edf703447052414054884ab840c6841c7516",
+          "guardian_sha256": "ccac1ba75999092a732dc2316c4754f5afee00f95ea47bb2bcdbc6f5fefca8cc",
+          "stdout_sha256": "e23d68da4f4ef65dddc2682b4515d2265a07f1bd0f867cd52f01b15fc8219ef3",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "995c9b4a97537c17d29c2b22878aec1380181c15b0f1abf6ba7e14779831fa1b",
+        "identity": "eb903e757e471ad4409e73a0c46b875702a966911b10aab9bcd4a490c6e459d5"
+      }
+    },
+    {
+      "stage": "sample-corrupt",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "09771442a56fb533f7ace9fab373e0c86517a2cd222ae95aa0b15ac0b1b2f8ab",
+      "supervisor_state_sha256": "f686bd6f157afea0e8fef880b9316f74e34633e5c4e1e1ddeaccab1c67266bca",
+      "progress_sha256": "6f8ef7785f18b67a6805d30fb2fb6d6d503a66f853728f01b822c9f9c24200ed",
+      "events_sha256": "9051ce0d330b0800a60cf67cc61b8ca8ea0a89a27c187bad718fc2cd0f20599b",
+      "seconds": 3.266,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 33164,
+          "guardian_pid": 19928,
+          "worker_pid": 37692,
+          "launch_sha256": "2b69a37b529e10e174e9a2c6a2a6391daaca61251d650a75b4f94c7724c8ea56",
+          "exit_sha256": "498f40e89a1c1a49b8321f85d915e1091a5c3fbb9257b88033e3ade705cd6116",
+          "guardian_sha256": "445654a2718b0c83350c72c561c878616865aed3b2798100b869c77412a87e29",
+          "stdout_sha256": "000aa9b47eba81d7c7a854a71b335e4b335ec75c93c0521af2f5b0a433e829ba",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "286b6a3d9ab878b295a43a02f3cacf418212db3ca5a5447837b821454617edd6",
+        "identity": "08c1d94ead25705f71611da0674b79da7ba0836b2c3c89581422bfff8669a631"
+      }
+    },
+    {
+      "stage": "setup",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "53d4b2231a8fb75450748bb1e8ca2884cf1a2258d9085cd9bcaab8bbaafa7306",
+      "supervisor_state_sha256": "495dac99325e5447ecb979e001ffb37ebacc5ede9ecb5992d5ad702b9171964f",
+      "progress_sha256": "96a608a77cd8d95cf4a0a8bfde86be55faac046b0afae9272b78d4aba4b9c00a",
+      "events_sha256": "e4a6b93dbb47540f2de3f6bd0624991fa8e5409ff16afbbc788abd6398bf229f",
+      "seconds": 3.827,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 55956,
+          "guardian_pid": 17288,
+          "worker_pid": 55916,
+          "launch_sha256": "b4bfa68e5d63324340566bd9d9e15244f54d41236c306c04cc1a23f3aa1ef0fa",
+          "exit_sha256": "7e586d67dbcbfe6033d9d521b6820808f605e5cde62532d2568a43a97a9a41dc",
+          "guardian_sha256": "30a5e3e561af7b229bdd5623eaf15020a7ca571dfcff299e581b4ef2befffa6a",
+          "stdout_sha256": "e986a4a8fd40a211abc421a9473a2317965268e56edaa1784561e92ffb5f5239",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "675d308bf43bab2a40815dd2dcef4de31ea5e06e78954dcfb6422d493649396d",
+        "identity": "133eba5477927995722b063e6d71c4e163f08b8dd79ac956fdb115a18e177980"
+      }
+    },
+    {
+      "stage": "stdio-unicode",
+      "kind": "fixture_stage",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "progress_units": 1,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "463590af6d5bbf3e2b8bace0bf8337cb0dc46c3f88285735c736177afb7bda97",
+      "supervisor_state_sha256": "6e51a756f204e7bd479083eb26b968f43a142339aee4f478ac4bcf43bca8ba6b",
+      "progress_sha256": "65d3257f6ac52ae5c71f2d08ee15ccac1019f52534b1aaac0abf283b7dee748f",
+      "events_sha256": "10f826b739d53a82f59dc3e6d5ff78f2176ae11e6b3968a8cb1191e3d31bb204",
+      "seconds": 13.925,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 39712,
+          "guardian_pid": 30832,
+          "worker_pid": 460,
+          "launch_sha256": "e1661bba81be2efeda5c410a6428ef0ddec2066116e43469f0c70ba89a80474d",
+          "exit_sha256": "c5177c04e7f7971390132486158675407790beb2b339d1d458d1775a3530dfc2",
+          "guardian_sha256": "66859730fc9613e22c72e6bcb1540c880a2289a7a2a8118ba07a330ca191195f",
+          "stdout_sha256": "6a32859f17dd439c76e965474b2d2bb561b22374d18c953e76ebd210c9496bea",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": {
+        "sha256": "33e383749f1c35135aae4a5612a5623fee0db72d2050f2b06c620a3f76b7c763",
+        "identity": "f8225c0497e91b2d5ec8604370e7e96db83304902ff2f97e493692a9cfb468f5"
+      }
+    },
+    {
+      "stage": "direct-cpu-kill",
+      "kind": "direct_training",
+      "status": "COMPLETE",
+      "attempts": 2,
+      "progress_units": 5,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "d7624fea4f0410e72db1e8a703e98b580cf5b0ce2b443e04022da83c85c4b91e",
+      "supervisor_state_sha256": "a648245c4c1bda14a22c6c98729b93613a3728b380c7d08c84141729717a3a87",
+      "progress_sha256": "b0bf160edd8fbadeb72abaa5ab522fd1ac46d0e370adea78b463d764ecf9f0af",
+      "events_sha256": "dceae16a3e5173b5580cba7f41d0613e690802e2b7dad1b82fc911afd405eca0",
+      "seconds": 28.455,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 79,
+          "cancelled": null,
+          "host_pid": 50400,
+          "guardian_pid": 50292,
+          "worker_pid": 52492,
+          "launch_sha256": "e81adcf870333a4e3b9dbddef8b2b72fa11eb542abb0b1bed70a2bbaf011ab13",
+          "exit_sha256": "f7e08a2350d7c02435b340440ed6bad5d7c43d8c354474d672c3a8692ff26fa5",
+          "guardian_sha256": "c4bbefc0eb5f6580d6595011058e9e885ad7284c2c80267a30f1cd0ec33b7ca2",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attempt": 2,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 54704,
+          "guardian_pid": 26336,
+          "worker_pid": 60004,
+          "launch_sha256": "f1b919c7543c7530371bac1ac4c79d582fda9aa514148e3585ee8646d1647fac",
+          "exit_sha256": "05b08f49002a8609f20dc625b5b492eaf01c138b08cb7d92a2aa909041b84370",
+          "guardian_sha256": "1040e7d4135a0692fa5c67fba4689da4e4568a35974b395528b30dc499bdd5a0",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": null
+    },
+    {
+      "stage": "direct-cuda-kill",
+      "kind": "direct_training",
+      "status": "COMPLETE",
+      "attempts": 2,
+      "progress_units": 5,
+      "progress_status": "COMPLETE",
+      "current_closure_matches": false,
+      "frozen_closure_matches": true,
+      "job_sha256": "e35b25960f1d42e32af764ecb056599328f218312ddd750dffaa396afd21382f",
+      "supervisor_state_sha256": "e2cb10c05227b57514a63dddda7df6e69fb41c0381161343682840025fb8cd8e",
+      "progress_sha256": "83e898685d038f937d7c1cab10b1269491fa6d3042881b58b736e8e2ba9d3346",
+      "events_sha256": "b5fe5ab80384e8c0737c2f16144f0edb814468545510622ae6ee4d72a0576e94",
+      "seconds": 30.645,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 79,
+          "cancelled": null,
+          "host_pid": 25932,
+          "guardian_pid": 27332,
+          "worker_pid": 58300,
+          "launch_sha256": "ce09e4cfcb1f4ad4cc5c8b4f8053f89ec1cf673f77f3f900d2190d9e2a37a698",
+          "exit_sha256": "8d833a7e9de4ce7616e7526e677a9a128ec7072c1b8557d6c14876c0c59b7e0c",
+          "guardian_sha256": "b49e2a79e38f317c30d4d5c714f3b3465a0553034b216c68cf67ca2b31c983f2",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attempt": 2,
+          "exit_code": 0,
+          "cancelled": null,
+          "host_pid": 49836,
+          "guardian_pid": 28944,
+          "worker_pid": 31460,
+          "launch_sha256": "012e03b43779c282126011c8595f6f5cfcddd253dea31f7f1bc7cda94d52ade5",
+          "exit_sha256": "8145ad6d17d125815cf013a855e882dfb71111d52143643ee7b6ef777f735294",
+          "guardian_sha256": "b5711772abb2f1f2765da0fd07d643594bff084a1fbda29347903d88669b9f9c",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "stage_result": null
+    }
+  ],
+  "validated_fit_receipts": {
+    "clean": {
+      "receipt_sha256": "673eb6fc752b6fa389059fc79130998cd93207f6253eb6cc85b2bab220230c21",
+      "identity": "56dedfd001bd7f420bd0c7667407c99fa7731bb1483b4405113407e347e2108e",
+      "dataset_sha256": "9bf170f9efe0d6af7e1423772887cb4db474f03d6ac351133dc48724c2299f4a",
+      "candidate_sha256": "0b392bc2dff6b4c16b2e418d1db967a6037ab9db853f97b08ebf7f9590bd69de",
+      "preparation_checkpoint_sha256": "c15fe830afa6a5fab31e863b046fa502dbf3dbc51a0728c7f0c6d5a5496c9313",
+      "prepared_units": [
+        {
+          "id": "train",
+          "path": "00000000.json",
+          "sha256": "d12b36eda878e5b352d422974e7d65cb0bdc6b805268b0b15ca905080952ce30"
+        },
+        {
+          "id": "validation",
+          "path": "00000001.json",
+          "sha256": "1cd529dea9092f282fbd8682ad6e24b21ef30571245cf6a6fe59df87956ef6b9"
+        }
+      ]
+    },
+    "direct-cpu-kill": {
+      "receipt_sha256": "673eb6fc752b6fa389059fc79130998cd93207f6253eb6cc85b2bab220230c21",
+      "identity": "56dedfd001bd7f420bd0c7667407c99fa7731bb1483b4405113407e347e2108e",
+      "dataset_sha256": "9bf170f9efe0d6af7e1423772887cb4db474f03d6ac351133dc48724c2299f4a",
+      "candidate_sha256": "0b392bc2dff6b4c16b2e418d1db967a6037ab9db853f97b08ebf7f9590bd69de",
+      "preparation_checkpoint_sha256": "c15fe830afa6a5fab31e863b046fa502dbf3dbc51a0728c7f0c6d5a5496c9313",
+      "prepared_units": [
+        {
+          "id": "train",
+          "path": "00000000.json",
+          "sha256": "d12b36eda878e5b352d422974e7d65cb0bdc6b805268b0b15ca905080952ce30"
+        },
+        {
+          "id": "validation",
+          "path": "00000001.json",
+          "sha256": "1cd529dea9092f282fbd8682ad6e24b21ef30571245cf6a6fe59df87956ef6b9"
+        }
+      ]
+    },
+    "cuda-clean": {
+      "receipt_sha256": "56cda061995c54efd7cd1255f1fe5d8910ba1924fa74d72997cf5935deda42f6",
+      "identity": "f78d36a0b65ed50dff9558a8f4b8f0cdba64ae12c1ddb9cc8b9312603555f6d1",
+      "dataset_sha256": "9bf170f9efe0d6af7e1423772887cb4db474f03d6ac351133dc48724c2299f4a",
+      "candidate_sha256": "7fe07270e03e039c85159f39910cd9defa9157b92ba7af6b42ddbbd94c4c750f",
+      "preparation_checkpoint_sha256": "f46ee0ae6932d5102866ea10c5790edec70728dcbfbcfb9f8bdab1b3f7ba0440",
+      "prepared_units": [
+        {
+          "id": "train",
+          "path": "00000000.json",
+          "sha256": "186f85cc21ba62ff5cbb738a1afd5922635f8ea69e50fc986185d877cbf885b6"
+        },
+        {
+          "id": "validation",
+          "path": "00000001.json",
+          "sha256": "9a8778b7532116efe0f0510d5f3fdfa9edccd43ad0db1ec83f99b5b79c013007"
+        }
+      ]
+    },
+    "direct-cuda-kill": {
+      "receipt_sha256": "56cda061995c54efd7cd1255f1fe5d8910ba1924fa74d72997cf5935deda42f6",
+      "identity": "f78d36a0b65ed50dff9558a8f4b8f0cdba64ae12c1ddb9cc8b9312603555f6d1",
+      "dataset_sha256": "9bf170f9efe0d6af7e1423772887cb4db474f03d6ac351133dc48724c2299f4a",
+      "candidate_sha256": "7fe07270e03e039c85159f39910cd9defa9157b92ba7af6b42ddbbd94c4c750f",
+      "preparation_checkpoint_sha256": "f46ee0ae6932d5102866ea10c5790edec70728dcbfbcfb9f8bdab1b3f7ba0440",
+      "prepared_units": [
+        {
+          "id": "train",
+          "path": "00000000.json",
+          "sha256": "186f85cc21ba62ff5cbb738a1afd5922635f8ea69e50fc986185d877cbf885b6"
+        },
+        {
+          "id": "validation",
+          "path": "00000001.json",
+          "sha256": "9a8778b7532116efe0f0510d5f3fdfa9edccd43ad0db1ec83f99b5b79c013007"
+        }
+      ]
+    }
+  },
+  "python_seal_and_candidate_observations": {
+    "clean": {
+      "candidate_sha256": "0b392bc2dff6b4c16b2e418d1db967a6037ab9db853f97b08ebf7f9590bd69de",
+      "checkpoint_sha256": "e21afda3ef79f1f88ae73e7d8efa2d61a754c984c07a552fe0383d39f80bf137",
+      "weights_sha256": "55ffcf1d2f6770c1b7745fdacec450b5a260aa487f486e68808ae731eecb1161",
+      "identity": "56dedfd001bd7f420bd0c7667407c99fa7731bb1483b4405113407e347e2108e",
+      "environment": {
+        "cublas_workspace_config": ":4096:8",
+        "cuda": "11.8",
+        "cudnn": 90100,
+        "device": "cpu",
+        "gpu": null,
+        "python": "3.10.20",
+        "python_executable_sha256": "ab4eea482338433355b60533c0f4af111a0ca21b392b4c4a4db35077de21eda6",
+        "torch": "2.7.1+cu118"
+      },
+      "runtime_admitted": false,
+      "status": "FIT_PENDING_SOURCE_RECEIPT_AND_STRENGTH_VERIFICATION"
+    },
+    "direct-cpu-kill": {
+      "candidate_sha256": "0b392bc2dff6b4c16b2e418d1db967a6037ab9db853f97b08ebf7f9590bd69de",
+      "checkpoint_sha256": "101e5a0b099d4740bf2d839f6f6e9666c09627862c0774deec0d40281626261a",
+      "weights_sha256": "55ffcf1d2f6770c1b7745fdacec450b5a260aa487f486e68808ae731eecb1161",
+      "identity": "56dedfd001bd7f420bd0c7667407c99fa7731bb1483b4405113407e347e2108e",
+      "environment": {
+        "cublas_workspace_config": ":4096:8",
+        "cuda": "11.8",
+        "cudnn": 90100,
+        "device": "cpu",
+        "gpu": null,
+        "python": "3.10.20",
+        "python_executable_sha256": "ab4eea482338433355b60533c0f4af111a0ca21b392b4c4a4db35077de21eda6",
+        "torch": "2.7.1+cu118"
+      },
+      "runtime_admitted": false,
+      "status": "FIT_PENDING_SOURCE_RECEIPT_AND_STRENGTH_VERIFICATION",
+      "proof_sha256": "d4502e6862f567836e6dfbb4f5925e7c7dc21fa41b3bf19df8dc336f0283284a",
+      "snapshot_sha256": "24b0828842b2f785624316f901a4d4ac57fd6c66bc3738907557d1c8c21420ac",
+      "kill_step_reported": 1,
+      "python_pid": 57668
+    },
+    "cuda-clean": {
+      "candidate_sha256": "7fe07270e03e039c85159f39910cd9defa9157b92ba7af6b42ddbbd94c4c750f",
+      "checkpoint_sha256": "655f77da3aec5fc3c694ca753185da875a38735e1d740df2874fd9852cce3be4",
+      "weights_sha256": "57629e238e8519c47169421feffaa3666e371cafb4b4f1c696c62d29b852847c",
+      "identity": "f78d36a0b65ed50dff9558a8f4b8f0cdba64ae12c1ddb9cc8b9312603555f6d1",
+      "environment": {
+        "cublas_workspace_config": ":4096:8",
+        "cuda": "11.8",
+        "cudnn": 90100,
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "python": "3.10.20",
+        "python_executable_sha256": "ab4eea482338433355b60533c0f4af111a0ca21b392b4c4a4db35077de21eda6",
+        "torch": "2.7.1+cu118"
+      },
+      "runtime_admitted": false,
+      "status": "FIT_PENDING_SOURCE_RECEIPT_AND_STRENGTH_VERIFICATION"
+    },
+    "direct-cuda-kill": {
+      "candidate_sha256": "7fe07270e03e039c85159f39910cd9defa9157b92ba7af6b42ddbbd94c4c750f",
+      "checkpoint_sha256": "bb6c41ad501f79db3056c7ae28c2d5bb1df3d1e5ead90757810d0126fbb63cff",
+      "weights_sha256": "57629e238e8519c47169421feffaa3666e371cafb4b4f1c696c62d29b852847c",
+      "identity": "f78d36a0b65ed50dff9558a8f4b8f0cdba64ae12c1ddb9cc8b9312603555f6d1",
+      "environment": {
+        "cublas_workspace_config": ":4096:8",
+        "cuda": "11.8",
+        "cudnn": 90100,
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "python": "3.10.20",
+        "python_executable_sha256": "ab4eea482338433355b60533c0f4af111a0ca21b392b4c4a4db35077de21eda6",
+        "torch": "2.7.1+cu118"
+      },
+      "runtime_admitted": false,
+      "status": "FIT_PENDING_SOURCE_RECEIPT_AND_STRENGTH_VERIFICATION",
+      "proof_sha256": "07509575ce1a7dff849b838c0b5ffa0df447cc2bf03bab42142c9c6ae7ac1076",
+      "snapshot_sha256": "f1bf61357125d3be6b54ef194464f8381a3782280d1bc6a6f1eb16dff96d330c",
+      "kill_step_reported": 1,
+      "python_pid": 60156
+    }
+  },
+  "previous_failure": {
+    "successful_stages": 13,
+    "failed_stage": {
+      "stage": "neural-resume",
+      "kind": "fixture_stage",
+      "status": "RETRY_EXHAUSTED",
+      "attempts": 1,
+      "progress_units": 0,
+      "progress_status": "RUNNING",
+      "current_closure_matches": false,
+      "frozen_closure_matches": false,
+      "job_sha256": "f31a3d8b889c10cbbceff91a8c1cc0e43772c23f305d3bbf77f1be42c591d044",
+      "supervisor_state_sha256": "4fd9b2c3ea63fc6f11b678a420675a1d78aa381e3752ef2834b66c894a652d6b",
+      "progress_sha256": "45648ec228fd4bd06609310c491746b931853a3a0098f5fd0fac419f097faa20",
+      "events_sha256": "fdd75cdd85e295e6070486abc4601437ba6ef173ce8448b8129b1beea5c49919",
+      "seconds": 12.493,
+      "exit_receipts": [
+        {
+          "attempt": 1,
+          "exit_code": 1,
+          "cancelled": null,
+          "host_pid": 47508,
+          "guardian_pid": 8460,
+          "worker_pid": 30748,
+          "launch_sha256": "8f63500fa854afeb602a960864b558b8d1db6a1d96c919e1495ee44867c4c041",
+          "exit_sha256": "2136ac0018309ebd9a1dc9b35ecadde97817f31a4ec733e087d5f5b501b814de",
+          "guardian_sha256": "41a582f9e67afb1057c44344fadd95df38b0685c6e5ecdc5d7aeb8e21c68cc7d",
+          "stdout_sha256": "918ec31ba4940532d23c4c5b97ebf9b9501e0b3925161de7e14a8fe91d490932",
+          "stderr_sha256": "e95427b3e92f603ecad1acc4c0b333deeb505279c512d90960d78d0d37730bba"
+        }
+      ],
+      "stage_result": null
+    },
+    "worker_error": "UnicodeEncodeError: utf-8 surrogates not allowed",
+    "context": "Windows redirected Python stdin decoded Node UTF-8 using gbk; separately reproduced by the coordinator without a model; corrected run uses strict UTF-8 binary input."
+  },
+  "process_check": {
+    "checked_utc": "2026-11-17T20:13:19.7164327Z",
+    "record_count": 180,
+    "unique_pid_count": 175,
+    "records": [
+      {
+        "run": "successful",
+        "stage": "candidate-seal-corrupt",
+        "attempt": 1,
+        "role": "host",
+        "pid": 6372,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "candidate-seal-corrupt",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 5988,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "candidate-seal-corrupt",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 44384,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "candidate-seal-corrupt",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 57608,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "checkpoint-corrupt",
+        "attempt": 1,
+        "role": "host",
+        "pid": 52468,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "checkpoint-corrupt",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 54216,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "checkpoint-corrupt",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 55796,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "checkpoint-corrupt",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 55144,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "cuda-clean",
+        "attempt": 1,
+        "role": "host",
+        "pid": 48276,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "cuda-clean",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 19624,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "cuda-clean",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 41692,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "cuda-clean",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 15264,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cpu-compare",
+        "attempt": 1,
+        "role": "host",
+        "pid": 35716,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cpu-compare",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 44512,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cpu-compare",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 55068,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cpu-compare",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 52752,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cuda-compare",
+        "attempt": 1,
+        "role": "host",
+        "pid": 26416,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cuda-compare",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 47424,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cuda-compare",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 42008,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cuda-compare",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 53136,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "duplicate",
+        "attempt": 1,
+        "role": "host",
+        "pid": 36840,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "duplicate",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 52160,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "duplicate",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 49172,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "duplicate",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 52052,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "encoder-live",
+        "attempt": 1,
+        "role": "host",
+        "pid": 43276,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "encoder-live",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 1468,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "encoder-live",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 37164,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "encoder-live",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 52328,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "linear-clean",
+        "attempt": 1,
+        "role": "host",
+        "pid": 33700,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "linear-clean",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 48408,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "linear-clean",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 25084,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "linear-clean",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 39304,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "linear-compare",
+        "attempt": 1,
+        "role": "host",
+        "pid": 52876,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "linear-compare",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 44584,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "linear-compare",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 300,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "linear-compare",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 56708,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "linear-resume",
+        "attempt": 1,
+        "role": "host",
+        "pid": 44008,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "linear-resume",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 55240,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "linear-resume",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 59116,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "linear-resume",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 50392,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "linear-source-drift",
+        "attempt": 1,
+        "role": "host",
+        "pid": 8376,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "linear-source-drift",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 23084,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "linear-source-drift",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 57032,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "linear-source-drift",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 39772,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "linear-start",
+        "attempt": 1,
+        "role": "host",
+        "pid": 54992,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "linear-start",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 40744,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "linear-start",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 58004,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "linear-start",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 14536,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "neural-clean",
+        "attempt": 1,
+        "role": "host",
+        "pid": 47532,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "neural-clean",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 55728,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "neural-clean",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 32052,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "neural-clean",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 31668,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "neural-compare",
+        "attempt": 1,
+        "role": "host",
+        "pid": 2836,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "neural-compare",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 15012,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "neural-compare",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 46936,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "neural-compare",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 46856,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "neural-needs-resume",
+        "attempt": 1,
+        "role": "host",
+        "pid": 53004,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "neural-needs-resume",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 42224,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "neural-needs-resume",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 3712,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "neural-needs-resume",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 59000,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "neural-resume",
+        "attempt": 1,
+        "role": "host",
+        "pid": 43220,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "neural-resume",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 36684,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "neural-resume",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 55616,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "neural-resume",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 38972,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "neural-start",
+        "attempt": 1,
+        "role": "host",
+        "pid": 31928,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "neural-start",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 15520,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "neural-start",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 55800,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "neural-start",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 30084,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "parity-0",
+        "attempt": 1,
+        "role": "host",
+        "pid": 55208,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "parity-0",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 42704,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "parity-0",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 8136,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "parity-0",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 58584,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "parity-1",
+        "attempt": 1,
+        "role": "host",
+        "pid": 59896,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "parity-1",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 49080,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "parity-1",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 59160,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "parity-1",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 50388,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "pause",
+        "attempt": 1,
+        "role": "host",
+        "pid": 53180,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "pause",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 54172,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "pause",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 42956,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "pause",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 56384,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "prepare-corrupt",
+        "attempt": 1,
+        "role": "host",
+        "pid": 38932,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "prepare-corrupt",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 19832,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "prepare-corrupt",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 50172,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "prepare-corrupt",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 27572,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "prepare-crash",
+        "attempt": 1,
+        "role": "host",
+        "pid": 13664,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "prepare-crash",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 53296,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "prepare-crash",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 58548,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "prepare-crash",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 49876,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "prepare-identity-drift",
+        "attempt": 1,
+        "role": "host",
+        "pid": 832,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "prepare-identity-drift",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 8840,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "prepare-identity-drift",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 22760,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "prepare-identity-drift",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 56868,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "prepare-recover",
+        "attempt": 1,
+        "role": "host",
+        "pid": 49068,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "prepare-recover",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 45344,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "prepare-recover",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 52452,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "prepare-recover",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 28788,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "sample-corrupt",
+        "attempt": 1,
+        "role": "host",
+        "pid": 33164,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "sample-corrupt",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 19928,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "sample-corrupt",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 37692,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "sample-corrupt",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 33020,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "setup",
+        "attempt": 1,
+        "role": "host",
+        "pid": 55956,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "setup",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 17288,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "setup",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 55916,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "setup",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 39812,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "stdio-unicode",
+        "attempt": 1,
+        "role": "host",
+        "pid": 39712,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "stdio-unicode",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 30832,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "stdio-unicode",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 460,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "stdio-unicode",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 36988,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cpu-kill",
+        "attempt": 1,
+        "role": "host",
+        "pid": 50400,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cpu-kill",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 50292,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cpu-kill",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 52492,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cpu-kill",
+        "attempt": 2,
+        "role": "host",
+        "pid": 54704,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cpu-kill",
+        "attempt": 2,
+        "role": "guardian",
+        "pid": 26336,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cpu-kill",
+        "attempt": 2,
+        "role": "worker",
+        "pid": 60004,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cpu-kill",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 44976,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cuda-kill",
+        "attempt": 1,
+        "role": "host",
+        "pid": 25932,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cuda-kill",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 27332,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cuda-kill",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 58300,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cuda-kill",
+        "attempt": 2,
+        "role": "host",
+        "pid": 49836,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cuda-kill",
+        "attempt": 2,
+        "role": "guardian",
+        "pid": 28944,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cuda-kill",
+        "attempt": 2,
+        "role": "worker",
+        "pid": 31460,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cuda-kill",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 5132,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "encoder-live",
+        "attempt": 1,
+        "role": "host",
+        "pid": 54140,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "encoder-live",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 45292,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "encoder-live",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 43976,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "encoder-live",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 30084,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "linear-clean",
+        "attempt": 1,
+        "role": "host",
+        "pid": 33196,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "linear-clean",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 59200,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "linear-clean",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 49332,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "linear-clean",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 59564,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "linear-compare",
+        "attempt": 1,
+        "role": "host",
+        "pid": 15568,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "linear-compare",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 45536,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "linear-compare",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 58172,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "linear-compare",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 50708,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "linear-resume",
+        "attempt": 1,
+        "role": "host",
+        "pid": 53380,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "linear-resume",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 31616,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "linear-resume",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 51004,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "linear-resume",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 36756,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "linear-source-drift",
+        "attempt": 1,
+        "role": "host",
+        "pid": 6116,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "linear-source-drift",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 51808,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "linear-source-drift",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 52640,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "linear-source-drift",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 42620,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "linear-start",
+        "attempt": 1,
+        "role": "host",
+        "pid": 54108,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "linear-start",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 53332,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "linear-start",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 45088,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "linear-start",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 58460,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "neural-needs-resume",
+        "attempt": 1,
+        "role": "host",
+        "pid": 43144,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "neural-needs-resume",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 43696,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "neural-needs-resume",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 30084,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "neural-needs-resume",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 36952,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "neural-resume",
+        "attempt": 1,
+        "role": "host",
+        "pid": 47508,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "neural-resume",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 8460,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "neural-resume",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 30748,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "neural-resume",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 54432,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "neural-start",
+        "attempt": 1,
+        "role": "host",
+        "pid": 10312,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "neural-start",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 46168,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "neural-start",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 26100,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "neural-start",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 46284,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "prepare-corrupt",
+        "attempt": 1,
+        "role": "host",
+        "pid": 51808,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "prepare-corrupt",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 12772,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "prepare-corrupt",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 39256,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "prepare-corrupt",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 26868,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "prepare-crash",
+        "attempt": 1,
+        "role": "host",
+        "pid": 33984,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "prepare-crash",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 39660,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "prepare-crash",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 60004,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "prepare-crash",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 56708,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "prepare-identity-drift",
+        "attempt": 1,
+        "role": "host",
+        "pid": 59596,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "prepare-identity-drift",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 58504,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "prepare-identity-drift",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 53660,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "prepare-identity-drift",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 37928,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "prepare-recover",
+        "attempt": 1,
+        "role": "host",
+        "pid": 51964,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "prepare-recover",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 59600,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "prepare-recover",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 39708,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "prepare-recover",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 52432,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "setup",
+        "attempt": 1,
+        "role": "host",
+        "pid": 50960,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "setup",
+        "attempt": 1,
+        "role": "guardian",
+        "pid": 26560,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "setup",
+        "attempt": 1,
+        "role": "worker",
+        "pid": 11424,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "failed",
+        "stage": "setup",
+        "attempt": null,
+        "role": "supervisor",
+        "pid": 56012,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cpu-kill",
+        "attempt": null,
+        "role": "python",
+        "pid": 57668,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      },
+      {
+        "run": "successful",
+        "stage": "direct-cuda-kill",
+        "attempt": null,
+        "role": "python",
+        "pid": 60156,
+        "status": "ABSENT_AT_QUERY",
+        "current_process_name": null,
+        "current_creation_utc": null
+      }
+    ],
+    "root_command_line_matches": [],
+    "limitations": "Point-in-time query of recorded supervisor, host, guardian, worker and two fault-injection Python PIDs; other transient Python PIDs were not individually recorded."
+  },
+  "comparison_scope": {
+    "cpu_final_model_weights_equal": true,
+    "cuda_final_model_weights_equal": true,
+    "step1_checkpoint_verified": true,
+    "supervisor_units_at_crash": 3,
+    "supervisor_units_complete": 5,
+    "checkpoint_has": [
+      "model",
+      "optimizer",
+      "cpu_rng",
+      "cuda_rng",
+      "generator_rng"
+    ],
+    "direct_comparisons": "Final exported candidate weights compared exactly within each device; candidate bytes and canonical weights hashes also match.",
+    "not_directly_compared": "Optimizer tensors or moments and RNG bytes were not directly compared between resumed and clean final checkpoints; equal resulting weights are not a proof of equality of all training state."
+  },
+  "limitations": [
+    "g5 synthetic/fixed fixture only, two positions, one training and one validation; not new product g11 training",
+    "No claim of strong gameplay, independent opponents, human blind test, or generalization",
+    "No browser product integration, offline package admission, iPhone timing or 10-second end-to-end verification",
+    "Hashes/seals are local corruption checks, not signatures against an adversary controlling the local run directory",
+    "A later source change is a separate candidate and requires its own targeted verification"
+  ]
+}
