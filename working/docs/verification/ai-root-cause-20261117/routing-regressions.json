@@ -1,0 +1,103 @@
+{
+  "schema": "routing-regressions-v1",
+  "elapsedSeconds": 2.2040000000015425,
+  "totalLimitSeconds": 25,
+  "perTestLimitSeconds": 7,
+  "oldExpectedFailures": {
+    "verify-frozen-hard-worker": {
+      "expectedFailure": "outdated native-hard-bundle route assertion",
+      "exitCode": 1,
+      "stderrSha256": "947d88ca721ed226f2b9a4f2d4d43b3d8858d8f93a624e7b2bbbe854bc53d09c"
+    },
+    "verify-turn-order-hard-worker": {
+      "expectedFailure": "outdated native-hard-bundle route assertion",
+      "exitCode": 1,
+      "stderrSha256": "3762c5948d292a24b5ccb4973b07135acdc5a263602ae9e22f81396a4916eb96"
+    }
+  },
+  "sourceHashes": {
+    "LocalAIWorkerFactory.js": "edbe13ab74c0a98369c3a26ac9879f351f5e8eb123e779de0bab689c152f259e",
+    "AIWorker.js": "aaea878821ad4ce4504a1bee2231ff6d8a62aa9002c50dbfd042a54ae3beb2d1",
+    "MultiplayerHardWorkerEntry.js": "a7a91c17a4ce109a5dc0bd9c85c399ebcd82ac7394d6b1c0049029d6e3f28e8d",
+    "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "tests/verify-hard-worker-routing-20261117.mjs": "5e18820a78da64bdac387fd0ffc36ca40d2d0f08f120786a6d9fad394ac1abdf",
+    "tests/verify-frozen-hard-worker.mjs": "0c3933177a0642abc4d73a5bdd948763f6eab6dbdf281e655064aa068bdc4794",
+    "tests/verify-territory-v3-hard-worker.mjs": "9e182902befcd27ed5d33ca48b5c05c0f0755ee32e33f08528fca760ee2815cf",
+    "tests/verify-turn-order-hard-worker.mjs": "e28750a4022abb8e2e891e266f9b82a252d79940f27df2627094bb2e647c3b01",
+    "frozen-workers/web-topology-fix-20261030-r2/MultiplayerHardAIWorker.bundle.mjs": "50c99eee18447cc0cf0f39ce848c651bed0ff3adb4078c817fc0f31db3b2b445"
+  },
+  "rows": [
+    {
+      "name": "matrix",
+      "command": [
+        "node",
+        "web\\web前端\\tests\\verify-hard-worker-routing-20261117.mjs"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 0.09400000000096043,
+      "stdoutSha256": "f3e79dde83d0a7be26b921458185b41efdd515438a6b15ee4422713ffcd373ad",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "{\"status\":\"PASS\",\"nativeCases\":16,\"unsupportedCases\":6,\"scope\":\"route selection and captured Worker only\"}\n",
+      "error": ""
+    },
+    {
+      "name": "archive3",
+      "command": [
+        "node",
+        "web\\web前端\\tests\\verify-frozen-hard-worker.mjs",
+        "3"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 0.375,
+      "stdoutSha256": "f33b00fa6f86b44544fcb4c75d6a67e97a06e3fff3e9da61acfec69ececdabec",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "{\"status\":\"PASS\",\"playerCount\":3,\"entry\":\"/C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/frozen-workers/web-topology-fix-20261030-r2/MultiplayerHardAIWorker.bundle.mjs\",\"implementationId\":\"multiplayer-hard-cut-resilience-v1\",\"scope\":\"file-backed frozen Worker; not browser or strength acceptance\"}\n",
+      "error": ""
+    },
+    {
+      "name": "archive4",
+      "command": [
+        "node",
+        "web\\web前端\\tests\\verify-frozen-hard-worker.mjs",
+        "4"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 0.3280000000013388,
+      "stdoutSha256": "50382745e1f10dd44d2598e62385c64cd178cfbc0c1e69a51ce2497c4789b5a9",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "{\"status\":\"PASS\",\"playerCount\":4,\"entry\":\"/C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/frozen-workers/web-topology-fix-20261030-r2/MultiplayerHardAIWorker.bundle.mjs\",\"implementationId\":\"multiplayer-hard-cut-resilience-v1\",\"scope\":\"file-backed frozen Worker; not browser or strength acceptance\"}\n",
+      "error": ""
+    },
+    {
+      "name": "territory",
+      "command": [
+        "node",
+        "web\\web前端\\tests\\verify-territory-v3-hard-worker.mjs"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 0.375,
+      "stdoutSha256": "35d199fd293f382e534984640b253e6fd4bd374cc31c9941e34a0aadf565c32f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "{\"status\":\"PASS_V3_HARD_WORKER_SOURCE_AND_ROUTE\",\"route\":\"native-hard-source\",\"sourceHashes\":{\"GameEngine.js\":\"ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4\",\"AIWorker.js\":\"aaea878821ad4ce4504a1bee2231ff6d8a62aa9002c50dbfd042a54ae3beb2d1\",\"MultiplayerHardWorkerEntry.js\":\"a7a91c17a4ce109a5dc0bd9c85c399ebcd82ac7394d6b1c0049029d6e3f28e8d\",\"LocalAIWorkerFactory.js\":\"edbe13ab74c0a98369c3a26ac9879f351f5e8eb123e779de0bab689c152f259e\"}}\n",
+      "error": ""
+    },
+    {
+      "name": "ordered",
+      "command": [
+        "node",
+        "web\\web前端\\tests\\verify-turn-order-hard-worker.mjs"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "elapsedSeconds": 0.9219999999986612,
+      "stdoutSha256": "df17fa223037b34d296dd52dbf4a777586676f7aff90999d4bbdf0827e1ccd73",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "{\"status\":\"PASS\",\"progressMessages\":2,\"latestProgress\":\"partial-policy-candidate\",\"implementationId\":\"multiplayer-hard-cut-resilience-v1\",\"scope\":\"ordered source hard Worker entry, file-backed assets and controlled messaging; not browser or strength acceptance\"}\n",
+      "error": ""
+    }
+  ]
+}

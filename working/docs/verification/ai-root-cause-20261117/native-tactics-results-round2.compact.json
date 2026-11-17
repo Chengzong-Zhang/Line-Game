@@ -1,0 +1,1026 @@
+{
+  "schema": "lifeline-compact-evidence-v1",
+  "originalPath": "working/docs/verification/ai-root-cause-20261117/native-tactics-results-round2.json",
+  "archivePath": "working/tmp/ai-root-cause-20261117/evidence-raw/native-tactics-results-round2.json",
+  "originalSha256": "d4444a7f39b851fd071ea284f7f873e34b141ebd0da15d1bc20da90a6b893d82",
+  "originalBytes": 279028,
+  "evidence": {
+    "scope": "native source Worker bounded witnesses; full serialized state and legal prefix",
+    "cases": [
+      {
+        "job": {
+          "kind": "tactical",
+          "index": 2,
+          "nativePass": true
+        },
+        "status": "complete",
+        "error": null,
+        "stateHash": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff",
+        "state": {
+          "archivedContent": "complete native state",
+          "items": 26,
+          "compactJsonUtf8Sha256": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff"
+        },
+        "prefix": {
+          "archivedContent": "prefix",
+          "items": 21,
+          "compactJsonUtf8Sha256": "7981ce44757f0471b21243085039d3273af785a670e0f5b17b0f92e2f19e634b"
+        },
+        "sourceHashes": {
+          "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+          "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+          "AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+          "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+          "MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+          "MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+          "MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+          "MultiplayerStandardDefense.js": "432bc42f2ca8015be00ab11fcada36b895314e6575794a9bfbfc2f0999d0b663"
+        },
+        "probe": {
+          "point": null,
+          "legal": true,
+          "terminal": {
+            "winner": "BLACK",
+            "areas": {
+              "BLACK": 21,
+              "WHITE": 11,
+              "PURPLE": 1
+            }
+          },
+          "before": {
+            "BLACK": {
+              "nodes": 8,
+              "coverage": 21
+            },
+            "WHITE": {
+              "nodes": 3,
+              "coverage": 11
+            },
+            "PURPLE": {
+              "nodes": 1,
+              "coverage": 1
+            }
+          },
+          "after": {
+            "BLACK": {
+              "nodes": 8,
+              "coverage": 21
+            },
+            "WHITE": {
+              "nodes": 3,
+              "coverage": 11
+            },
+            "PURPLE": {
+              "nodes": 1,
+              "coverage": 1
+            }
+          }
+        }
+      },
+      {
+        "job": {
+          "kind": "tactical",
+          "index": 2,
+          "timeMs": 1000,
+          "topN": 5
+        },
+        "status": "complete",
+        "error": null,
+        "stateHash": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff",
+        "state": {
+          "archivedContent": "complete native state",
+          "items": 26,
+          "compactJsonUtf8Sha256": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff"
+        },
+        "prefix": {
+          "archivedContent": "prefix",
+          "items": 21,
+          "compactJsonUtf8Sha256": "7981ce44757f0471b21243085039d3273af785a670e0f5b17b0f92e2f19e634b"
+        },
+        "sourceHashes": {
+          "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+          "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+          "AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+          "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+          "MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+          "MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+          "MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+          "MultiplayerStandardDefense.js": "432bc42f2ca8015be00ab11fcada36b895314e6575794a9bfbfc2f0999d0b663"
+        },
+        "request": {
+          "type": "COMPUTE",
+          "requestId": "native-tactics",
+          "serializedState": {
+            "archivedContent": "complete native state",
+            "items": 26,
+            "compactJsonUtf8Sha256": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff"
+          },
+          "aiPlayer": "BLACK",
+          "strategy": "multiplayer",
+          "modelId": "multiplayer-hard-v1",
+          "timeLimitMs": 1000,
+          "topN": 5,
+          "seed": 20261117
+        },
+        "wallMs": 972,
+        "messages": {
+          "archivedContent": "Worker message sequence",
+          "items": 2,
+          "compactJsonUtf8Sha256": "de0abed6f7f2dc04e75233f74a88475150755772c3bf965bd1d949ac38502549",
+          "types": [
+            "READY",
+            "RESULT"
+          ],
+          "finalResult": {
+            "type": "RESULT",
+            "moves": [
+              {
+                "type": "move",
+                "point": [
+                  14,
+                  0
+                ],
+                "score": 0.7930420661095658,
+                "margin": 0.22112403100775194,
+                "baseScore": 2.1708511187561,
+                "prior": 0,
+                "visits": 1
+              },
+              {
+                "type": "move",
+                "point": [
+                  12,
+                  0
+                ],
+                "score": 0.7930420661095658,
+                "margin": 0.22112403100775194,
+                "baseScore": 2.1479466013559048,
+                "prior": 0,
+                "visits": 1
+              },
+              {
+                "type": "move",
+                "point": [
+                  13,
+                  1
+                ],
+                "score": 0.7930420661095658,
+                "margin": 0.22112403100775194,
+                "baseScore": 2.070718202677181,
+                "prior": 0,
+                "visits": 1
+              },
+              {
+                "type": "move",
+                "point": [
+                  9,
+                  0
+                ],
+                "score": 0.7930420661095658,
+                "margin": 0.22112403100775194,
+                "baseScore": 1.9734775133182278,
+                "prior": 0,
+                "visits": 1
+              },
+              {
+                "type": "move",
+                "point": [
+                  12,
+                  2
+                ],
+                "score": 0.7930420661095658,
+                "margin": 0.22112403100775194,
+                "baseScore": 1.9603039905649922,
+                "prior": 0,
+                "visits": 1
+              }
+            ],
+            "currentPlayer": "BLACK",
+            "positionRevision": 21
+          }
+        },
+        "result": {
+          "type": "RESULT",
+          "moves": [
+            {
+              "type": "move",
+              "point": [
+                14,
+                0
+              ],
+              "score": 0.7930420661095658,
+              "margin": 0.22112403100775194,
+              "baseScore": 2.1708511187561,
+              "prior": 0,
+              "visits": 1
+            },
+            {
+              "type": "move",
+              "point": [
+                12,
+                0
+              ],
+              "score": 0.7930420661095658,
+              "margin": 0.22112403100775194,
+              "baseScore": 2.1479466013559048,
+              "prior": 0,
+              "visits": 1
+            },
+            {
+              "type": "move",
+              "point": [
+                13,
+                1
+              ],
+              "score": 0.7930420661095658,
+              "margin": 0.22112403100775194,
+              "baseScore": 2.070718202677181,
+              "prior": 0,
+              "visits": 1
+            },
+            {
+              "type": "move",
+              "point": [
+                9,
+                0
+              ],
+              "score": 0.7930420661095658,
+              "margin": 0.22112403100775194,
+              "baseScore": 1.9734775133182278,
+              "prior": 0,
+              "visits": 1
+            },
+            {
+              "type": "move",
+              "point": [
+                12,
+                2
+              ],
+              "score": 0.7930420661095658,
+              "margin": 0.22112403100775194,
+              "baseScore": 1.9603039905649922,
+              "prior": 0,
+              "visits": 1
+            }
+          ],
+          "currentPlayer": "BLACK",
+          "positionRevision": 21
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 4,
+          "compactJsonUtf8Sha256": "05985541475ce8546a3422d8344d00537ec16f9844f784b7447b0bb06bda4be0"
+        }
+      },
+      {
+        "job": {
+          "kind": "tactical",
+          "index": 2,
+          "timeMs": 3000,
+          "topN": 5
+        },
+        "status": "complete",
+        "error": null,
+        "stateHash": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff",
+        "state": {
+          "archivedContent": "complete native state",
+          "items": 26,
+          "compactJsonUtf8Sha256": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff"
+        },
+        "prefix": {
+          "archivedContent": "prefix",
+          "items": 21,
+          "compactJsonUtf8Sha256": "7981ce44757f0471b21243085039d3273af785a670e0f5b17b0f92e2f19e634b"
+        },
+        "sourceHashes": {
+          "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+          "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+          "AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+          "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+          "MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+          "MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+          "MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+          "MultiplayerStandardDefense.js": "432bc42f2ca8015be00ab11fcada36b895314e6575794a9bfbfc2f0999d0b663"
+        },
+        "request": {
+          "type": "COMPUTE",
+          "requestId": "native-tactics",
+          "serializedState": {
+            "archivedContent": "complete native state",
+            "items": 26,
+            "compactJsonUtf8Sha256": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff"
+          },
+          "aiPlayer": "BLACK",
+          "strategy": "multiplayer",
+          "modelId": "multiplayer-hard-v1",
+          "timeLimitMs": 3000,
+          "topN": 5,
+          "seed": 20261117
+        },
+        "wallMs": 956,
+        "messages": {
+          "archivedContent": "Worker message sequence",
+          "items": 2,
+          "compactJsonUtf8Sha256": "e872ca694177edab0c1dafcf422344158f9415d423630ebf39e2d5f63fe44356",
+          "types": [
+            "READY",
+            "RESULT"
+          ],
+          "finalResult": {
+            "type": "RESULT",
+            "moves": [
+              {
+                "type": "move",
+                "point": [
+                  14,
+                  0
+                ],
+                "score": 0.7930420661095658,
+                "margin": 0.22112403100775194,
+                "baseScore": 2.1708511187561,
+                "prior": 0,
+                "visits": 1
+              },
+              {
+                "type": "move",
+                "point": [
+                  12,
+                  0
+                ],
+                "score": 0.7930420661095658,
+                "margin": 0.22112403100775194,
+                "baseScore": 2.1479466013559048,
+                "prior": 0,
+                "visits": 1
+              },
+              {
+                "type": "move",
+                "point": [
+                  13,
+                  1
+                ],
+                "score": 0.7930420661095658,
+                "margin": 0.22112403100775194,
+                "baseScore": 2.070718202677181,
+                "prior": 0,
+                "visits": 1
+              },
+              {
+                "type": "move",
+                "point": [
+                  9,
+                  0
+                ],
+                "score": 0.7930420661095658,
+                "margin": 0.22112403100775194,
+                "baseScore": 1.9734775133182278,
+                "prior": 0,
+                "visits": 1
+              },
+              {
+                "type": "move",
+                "point": [
+                  12,
+                  2
+                ],
+                "score": 0.7930420661095658,
+                "margin": 0.22112403100775194,
+                "baseScore": 1.9603039905649922,
+                "prior": 0,
+                "visits": 1
+              }
+            ],
+            "currentPlayer": "BLACK",
+            "positionRevision": 21
+          }
+        },
+        "result": {
+          "type": "RESULT",
+          "moves": [
+            {
+              "type": "move",
+              "point": [
+                14,
+                0
+              ],
+              "score": 0.7930420661095658,
+              "margin": 0.22112403100775194,
+              "baseScore": 2.1708511187561,
+              "prior": 0,
+              "visits": 1
+            },
+            {
+              "type": "move",
+              "point": [
+                12,
+                0
+              ],
+              "score": 0.7930420661095658,
+              "margin": 0.22112403100775194,
+              "baseScore": 2.1479466013559048,
+              "prior": 0,
+              "visits": 1
+            },
+            {
+              "type": "move",
+              "point": [
+                13,
+                1
+              ],
+              "score": 0.7930420661095658,
+              "margin": 0.22112403100775194,
+              "baseScore": 2.070718202677181,
+              "prior": 0,
+              "visits": 1
+            },
+            {
+              "type": "move",
+              "point": [
+                9,
+                0
+              ],
+              "score": 0.7930420661095658,
+              "margin": 0.22112403100775194,
+              "baseScore": 1.9734775133182278,
+              "prior": 0,
+              "visits": 1
+            },
+            {
+              "type": "move",
+              "point": [
+                12,
+                2
+              ],
+              "score": 0.7930420661095658,
+              "margin": 0.22112403100775194,
+              "baseScore": 1.9603039905649922,
+              "prior": 0,
+              "visits": 1
+            }
+          ],
+          "currentPlayer": "BLACK",
+          "positionRevision": 21
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 4,
+          "compactJsonUtf8Sha256": "05985541475ce8546a3422d8344d00537ec16f9844f784b7447b0bb06bda4be0"
+        }
+      },
+      {
+        "job": {
+          "kind": "oracle",
+          "index": 4,
+          "depth": 2,
+          "timeMs": 3000,
+          "topN": 5
+        },
+        "status": "complete",
+        "error": null,
+        "stateHash": "6dfd196a31c1704f34dd4972ca17d1976a9aafb3d4b00d90d1573c73162f139d",
+        "state": {
+          "archivedContent": "complete native state",
+          "items": 24,
+          "compactJsonUtf8Sha256": "6dfd196a31c1704f34dd4972ca17d1976a9aafb3d4b00d90d1573c73162f139d"
+        },
+        "prefix": [
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              0,
+              3
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              0,
+              4
+            ]
+          },
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              0,
+              2
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              3,
+              0
+            ]
+          },
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              2,
+              2
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              1,
+              2
+            ]
+          },
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              2,
+              0
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              1,
+              1
+            ]
+          }
+        ],
+        "sourceHashes": {
+          "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+          "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+          "AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+          "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+          "MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+          "MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+          "MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+          "MultiplayerStandardDefense.js": "432bc42f2ca8015be00ab11fcada36b895314e6575794a9bfbfc2f0999d0b663"
+        },
+        "request": {
+          "type": "COMPUTE",
+          "requestId": "native-tactics",
+          "serializedState": {
+            "archivedContent": "complete native state",
+            "items": 24,
+            "compactJsonUtf8Sha256": "6dfd196a31c1704f34dd4972ca17d1976a9aafb3d4b00d90d1573c73162f139d"
+          },
+          "aiPlayer": "BLACK",
+          "strategy": "minimax",
+          "depth": 2,
+          "timeLimitMs": 3000,
+          "topN": 5,
+          "seed": 20261117
+        },
+        "wallMs": 43,
+        "messages": {
+          "archivedContent": "Worker message sequence",
+          "items": 1,
+          "compactJsonUtf8Sha256": "875178e289f0ec51e7e4a3cf0471ff52a008e9b48209d5ef37f5617ea9bcf7ec",
+          "types": [
+            "RESULT"
+          ],
+          "finalResult": {
+            "type": "RESULT",
+            "moves": [
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 92
+              }
+            ],
+            "currentPlayer": "BLACK",
+            "positionRevision": 8
+          }
+        },
+        "result": {
+          "type": "RESULT",
+          "moves": [
+            {
+              "point": [
+                2,
+                1
+              ],
+              "score": 92
+            }
+          ],
+          "currentPlayer": "BLACK",
+          "positionRevision": 8
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 1,
+          "compactJsonUtf8Sha256": "7d5262cd3532da42540245e4fd5a5a97b25c04be771496506c0d4876dda6d335"
+        },
+        "oracle": {
+          "status": "solved",
+          "outcome": 1,
+          "selected": {
+            "type": "move",
+            "point": [
+              2,
+              1
+            ],
+            "status": "solved",
+            "outcome": 0
+          },
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                2,
+                1
+              ],
+              "status": "solved",
+              "outcome": 0
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": 1
+            }
+          ]
+        },
+        "mismatch": true
+      },
+      {
+        "job": {
+          "kind": "oracle",
+          "index": 4,
+          "depth": 2,
+          "timeMs": 3000,
+          "topN": 5,
+          "repeat": 1
+        },
+        "status": "complete",
+        "error": null,
+        "stateHash": "6dfd196a31c1704f34dd4972ca17d1976a9aafb3d4b00d90d1573c73162f139d",
+        "state": {
+          "archivedContent": "complete native state",
+          "items": 24,
+          "compactJsonUtf8Sha256": "6dfd196a31c1704f34dd4972ca17d1976a9aafb3d4b00d90d1573c73162f139d"
+        },
+        "prefix": [
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              0,
+              3
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              0,
+              4
+            ]
+          },
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              0,
+              2
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              3,
+              0
+            ]
+          },
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              2,
+              2
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              1,
+              2
+            ]
+          },
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              2,
+              0
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              1,
+              1
+            ]
+          }
+        ],
+        "sourceHashes": {
+          "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+          "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+          "AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+          "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+          "MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+          "MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+          "MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+          "MultiplayerStandardDefense.js": "432bc42f2ca8015be00ab11fcada36b895314e6575794a9bfbfc2f0999d0b663"
+        },
+        "request": {
+          "type": "COMPUTE",
+          "requestId": "native-tactics",
+          "serializedState": {
+            "archivedContent": "complete native state",
+            "items": 24,
+            "compactJsonUtf8Sha256": "6dfd196a31c1704f34dd4972ca17d1976a9aafb3d4b00d90d1573c73162f139d"
+          },
+          "aiPlayer": "BLACK",
+          "strategy": "minimax",
+          "depth": 2,
+          "timeLimitMs": 3000,
+          "topN": 5,
+          "seed": 20261117
+        },
+        "wallMs": 52,
+        "messages": {
+          "archivedContent": "Worker message sequence",
+          "items": 1,
+          "compactJsonUtf8Sha256": "875178e289f0ec51e7e4a3cf0471ff52a008e9b48209d5ef37f5617ea9bcf7ec",
+          "types": [
+            "RESULT"
+          ],
+          "finalResult": {
+            "type": "RESULT",
+            "moves": [
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 92
+              }
+            ],
+            "currentPlayer": "BLACK",
+            "positionRevision": 8
+          }
+        },
+        "result": {
+          "type": "RESULT",
+          "moves": [
+            {
+              "point": [
+                2,
+                1
+              ],
+              "score": 92
+            }
+          ],
+          "currentPlayer": "BLACK",
+          "positionRevision": 8
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 1,
+          "compactJsonUtf8Sha256": "7d5262cd3532da42540245e4fd5a5a97b25c04be771496506c0d4876dda6d335"
+        },
+        "oracle": {
+          "status": "solved",
+          "outcome": 1,
+          "selected": {
+            "type": "move",
+            "point": [
+              2,
+              1
+            ],
+            "status": "solved",
+            "outcome": 0
+          },
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                2,
+                1
+              ],
+              "status": "solved",
+              "outcome": 0
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": 1
+            }
+          ]
+        },
+        "mismatch": true
+      },
+      {
+        "job": {
+          "kind": "oracle",
+          "index": 4,
+          "depth": 2,
+          "timeMs": 3000,
+          "topN": 5,
+          "repeat": 2
+        },
+        "status": "complete",
+        "error": null,
+        "stateHash": "6dfd196a31c1704f34dd4972ca17d1976a9aafb3d4b00d90d1573c73162f139d",
+        "state": {
+          "archivedContent": "complete native state",
+          "items": 24,
+          "compactJsonUtf8Sha256": "6dfd196a31c1704f34dd4972ca17d1976a9aafb3d4b00d90d1573c73162f139d"
+        },
+        "prefix": [
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              0,
+              3
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              0,
+              4
+            ]
+          },
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              0,
+              2
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              3,
+              0
+            ]
+          },
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              2,
+              2
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              1,
+              2
+            ]
+          },
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              2,
+              0
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              1,
+              1
+            ]
+          }
+        ],
+        "sourceHashes": {
+          "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+          "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+          "AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+          "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+          "MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+          "MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+          "MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+          "MultiplayerStandardDefense.js": "432bc42f2ca8015be00ab11fcada36b895314e6575794a9bfbfc2f0999d0b663"
+        },
+        "request": {
+          "type": "COMPUTE",
+          "requestId": "native-tactics",
+          "serializedState": {
+            "archivedContent": "complete native state",
+            "items": 24,
+            "compactJsonUtf8Sha256": "6dfd196a31c1704f34dd4972ca17d1976a9aafb3d4b00d90d1573c73162f139d"
+          },
+          "aiPlayer": "BLACK",
+          "strategy": "minimax",
+          "depth": 2,
+          "timeLimitMs": 3000,
+          "topN": 5,
+          "seed": 20261117
+        },
+        "wallMs": 45,
+        "messages": {
+          "archivedContent": "Worker message sequence",
+          "items": 1,
+          "compactJsonUtf8Sha256": "875178e289f0ec51e7e4a3cf0471ff52a008e9b48209d5ef37f5617ea9bcf7ec",
+          "types": [
+            "RESULT"
+          ],
+          "finalResult": {
+            "type": "RESULT",
+            "moves": [
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 92
+              }
+            ],
+            "currentPlayer": "BLACK",
+            "positionRevision": 8
+          }
+        },
+        "result": {
+          "type": "RESULT",
+          "moves": [
+            {
+              "point": [
+                2,
+                1
+              ],
+              "score": 92
+            }
+          ],
+          "currentPlayer": "BLACK",
+          "positionRevision": 8
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 1,
+          "compactJsonUtf8Sha256": "7d5262cd3532da42540245e4fd5a5a97b25c04be771496506c0d4876dda6d335"
+        },
+        "oracle": {
+          "status": "solved",
+          "outcome": 1,
+          "selected": {
+            "type": "move",
+            "point": [
+              2,
+              1
+            ],
+            "status": "solved",
+            "outcome": 0
+          },
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                2,
+                1
+              ],
+              "status": "solved",
+              "outcome": 0
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": 1
+            }
+          ]
+        },
+        "mismatch": true
+      }
+    ],
+    "roundSummary": {
+      "elapsedMs": 3476,
+      "units": 6,
+      "found": {
+        "index": 4,
+        "depth": 2
+      }
+    }
+  },
+  "generatorSha256": "a6c78e24cef9a1e0e2dd9d76c89ed5b948fa6b16e6cb452c04ac0159b8c70b18"
+}

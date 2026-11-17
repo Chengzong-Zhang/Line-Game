@@ -1,0 +1,126 @@
+{
+  "scope": "same serialized openings, real Node Worker threads, frozen bundle versus current source; implementations/dependencies may differ; no strength conclusion",
+  "sourceHashes": {
+    "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+    "AIWorker.js": "136bdef4baeb777bf4daa27f9212b197635dfe0403c0a1c2e45139c12ecb1045",
+    "LocalAIWorkerFactory.js": "edbe13ab74c0a98369c3a26ac9879f351f5e8eb123e779de0bab689c152f259e",
+    "MultiplayerHardWorkerEntry.js": "a7a91c17a4ce109a5dc0bd9c85c399ebcd82ac7394d6b1c0049029d6e3f28e8d",
+    "MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+    "MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+    "frozen-workers/web-topology-fix-20261030-r2/MultiplayerHardAIWorker.bundle.mjs": "50c99eee18447cc0cf0f39ce848c651bed0ff3adb4078c817fc0f31db3b2b445"
+  },
+  "inputs": [
+    {
+      "playerCount": 5,
+      "stateHash": "1892c5659b5a9ca739a4f6a511f627a43c874bdb4a5d6619d132e8943a353d90"
+    },
+    {
+      "playerCount": 6,
+      "stateHash": "c1491574cf55f74ad23afd651133c1534d68867ca4480f5a8eaa4f077f5c0da2"
+    }
+  ],
+  "rows": [
+    {
+      "playerCount": 5,
+      "kind": "frozen",
+      "stateHash": "1892c5659b5a9ca739a4f6a511f627a43c874bdb4a5d6619d132e8943a353d90",
+      "entry": "frozen-workers/web-topology-fix-20261030-r2/MultiplayerHardAIWorker.bundle.mjs",
+      "topN": 1,
+      "timeLimitMs": 3000,
+      "status": "complete",
+      "wallMs": 210,
+      "move": {
+        "type": "pass",
+        "point": null,
+        "score": 0.00546448087431694,
+        "prior": 1,
+        "visits": 11,
+        "evaluation": "complete-next-opponent-resilience"
+      },
+      "decisionSource": "completed-reply-resilience-comparisons",
+      "implementationId": "multiplayer-hard-cut-resilience-v1",
+      "partial": false,
+      "events": [
+        "READY",
+        "RESULT"
+      ]
+    },
+    {
+      "playerCount": 5,
+      "kind": "source",
+      "stateHash": "1892c5659b5a9ca739a4f6a511f627a43c874bdb4a5d6619d132e8943a353d90",
+      "entry": "MultiplayerHardWorkerEntry.js",
+      "topN": 1,
+      "timeLimitMs": 3000,
+      "status": "complete",
+      "wallMs": 224,
+      "move": {
+        "type": "pass",
+        "point": null,
+        "score": 0.00546448087431694,
+        "prior": 1,
+        "visits": 11,
+        "evaluation": "complete-next-opponent-resilience"
+      },
+      "decisionSource": "completed-reply-resilience-comparisons",
+      "implementationId": "multiplayer-hard-cut-resilience-v1",
+      "partial": false,
+      "events": [
+        "READY",
+        "RESULT"
+      ]
+    },
+    {
+      "playerCount": 6,
+      "kind": "frozen",
+      "stateHash": "c1491574cf55f74ad23afd651133c1534d68867ca4480f5a8eaa4f077f5c0da2",
+      "entry": "frozen-workers/web-topology-fix-20261030-r2/MultiplayerHardAIWorker.bundle.mjs",
+      "topN": 1,
+      "timeLimitMs": 3000,
+      "status": "complete",
+      "wallMs": 213,
+      "move": {
+        "type": "pass",
+        "point": null,
+        "score": 0.00546448087431694,
+        "prior": 1,
+        "visits": 11,
+        "evaluation": "complete-next-opponent-resilience"
+      },
+      "decisionSource": "completed-reply-resilience-comparisons",
+      "implementationId": "multiplayer-hard-cut-resilience-v1",
+      "partial": false,
+      "events": [
+        "READY",
+        "RESULT"
+      ]
+    },
+    {
+      "playerCount": 6,
+      "kind": "source",
+      "stateHash": "c1491574cf55f74ad23afd651133c1534d68867ca4480f5a8eaa4f077f5c0da2",
+      "entry": "MultiplayerHardWorkerEntry.js",
+      "topN": 1,
+      "timeLimitMs": 3000,
+      "status": "complete",
+      "wallMs": 241,
+      "move": {
+        "type": "pass",
+        "point": null,
+        "score": 0.00546448087431694,
+        "prior": 1,
+        "visits": 11,
+        "evaluation": "complete-next-opponent-resilience"
+      },
+      "decisionSource": "completed-reply-resilience-comparisons",
+      "implementationId": "multiplayer-hard-cut-resilience-v1",
+      "partial": false,
+      "events": [
+        "READY",
+        "RESULT"
+      ]
+    }
+  ],
+  "elapsedMs": 975
+}

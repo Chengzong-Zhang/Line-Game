@@ -1,0 +1,2215 @@
+{
+  "schema": "paired-holdout-frozen-v1",
+  "independentTrainingSeeds": 0,
+  "parameters": {
+    "seeds": [
+      20261118,
+      20261119
+    ],
+    "statesPerSeed": 24,
+    "gridSize": 5,
+    "minPly": 5,
+    "maxPly": 16,
+    "maxBranchesIncludingPass": 4,
+    "timeMs": 200,
+    "maxNodes": 100000
+  },
+  "rows": [
+    {
+      "seed": 20261118,
+      "index": 0,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/000.json",
+      "fileSha256": "1b212b1d70ead896892f396fc46fe8c7e1cae1a467c6e57ee3f1c5d148d6c77d",
+      "stateHash": "09c6a44e2929b9634d5876090a40078ab6eef3964dca37aea889ca69bed38451",
+      "status": "unknown",
+      "reference": {
+        "status": "unknown",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": null,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              0,
+              2
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              3
+            ],
+            "status": "unknown",
+            "outcome": null
+          },
+          {
+            "type": "move",
+            "point": [
+              1,
+              3
+            ],
+            "status": "unknown",
+            "outcome": null
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "unknown",
+            "outcome": null
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 316,
+        "cutoffs": 78,
+        "elapsedMs": 200.20110000000003,
+        "reason": "time"
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 1,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/001.json",
+      "fileSha256": "c1e983a57cacc60345a9a683e292abd5a910c1006674e2ed59406b5f845b9e27",
+      "stateHash": "4ab9331a20d59c605269e4bacb9afd712f2092b565c109eac73462aca771c664",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              2
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 2,
+        "cutoffs": 0,
+        "elapsedMs": 4.390700000000038,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 2,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/002.json",
+      "fileSha256": "738f4970bfdd6377f7565f077fffdaee2c4f0c19406c1005411324b4a46b3cc0",
+      "stateHash": "10d2ae60bf1cfbbfd981748b0c23728d648eb2d47e5407a7c707782d53a77438",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              0,
+              2
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              4
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": 1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 63,
+        "cutoffs": 8,
+        "elapsedMs": 75.30180000000001,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 3,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/003.json",
+      "fileSha256": "d3804ad7396a086a85258e42303896fab9ecd8e638d32f71f6f6aafe748173b4",
+      "stateHash": "6c7b3b0d773371233887053d002204b0636591ecafcf9a1178ad5e10f0894309",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              0
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              1,
+              1
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              1,
+              2
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 50,
+        "cutoffs": 8,
+        "elapsedMs": 29.925800000000038,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 4,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/004.json",
+      "fileSha256": "4ff99c567777a75bdac22d724c41b3266d033bf6f9619eae42c98de6c264f0df",
+      "stateHash": "7b5f95823014ab294cd52a164555f4b2295ba74464547f03cc028f092242815e",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": -1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              1
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 32,
+        "cutoffs": 6,
+        "elapsedMs": 35.33129999999994,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 5,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/005.json",
+      "fileSha256": "34640e35f7a09be416df4f4224f2278f6d08aab6422049056254a7fd1b7d45bc",
+      "stateHash": "af1adafc9cab6f34f4c9761e3f3e5cdd665eb46df6c9e73f5ee45f28b2fc8ec4",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": -1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              3
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              4
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 77,
+        "cutoffs": 13,
+        "elapsedMs": 40.37339999999995,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 6,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/006.json",
+      "fileSha256": "2ddc3f0d9ce61d19de1c5f20d2d6ee08c6b8f4e77d3c56f80f1f3358acd5387c",
+      "stateHash": "9873e1c101ac0366d728c46799f8bd2e6d3052dc93c59e01672aef1ed1c309e8",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": -1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              2,
+              1
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              1,
+              3
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 24,
+        "cutoffs": 2,
+        "elapsedMs": 12.068900000000099,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 7,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/007.json",
+      "fileSha256": "96eda659622cd81dba3da994f5756681fcc2b172edf65a9403bd6ebbd64d707e",
+      "stateHash": "ea73b3b855892bdf85f11a68b088796bc88913c9a44ad59b72a7cc3dabf43a1c",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": 0,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              1
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              2,
+              2
+            ],
+            "status": "solved",
+            "outcome": 0
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 3,
+        "cutoffs": 0,
+        "elapsedMs": 2.5615999999999985,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 8,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/008.json",
+      "fileSha256": "a9e31cae6187dfa6888f0768539f7c159b49e14ddbcadb0ab3a16a1b2a31d44b",
+      "stateHash": "efb7ea1d132c1d6550982260baf76f87dd6d15d8c4acb171ec34aed448c1add4",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              2
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              2,
+              2
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              3
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": 1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 427,
+        "cutoffs": 42,
+        "elapsedMs": 166.1991999999999,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 9,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/009.json",
+      "fileSha256": "59db4d854a3c8ec054f8af36af05d8837a62aae5cada3b58b631cb6e8c3f5821",
+      "stateHash": "13e837b10969b3ca8db5640c82f7fd7cde909841cfb9e56606d89a46de7f2f00",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": -1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              2,
+              2
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              3
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              4
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 69,
+        "cutoffs": 12,
+        "elapsedMs": 64.35559999999998,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 10,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/010.json",
+      "fileSha256": "87d79e5c988bab4674b4088799ba6ce5b9bd885a61c1f7f037db69e202848a8d",
+      "stateHash": "2f9a4f487b40579fce09619e6c8b2a02d27f92c5398a9c657e22fd841700f7b3",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": 0,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              2
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              2,
+              2
+            ],
+            "status": "solved",
+            "outcome": 0
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              3
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 154,
+        "cutoffs": 22,
+        "elapsedMs": 69.6923999999999,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 11,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/011.json",
+      "fileSha256": "07fa687c44caf1ff4f005ace1efba7481c6f36f24db88675669fd7a6cf278f13",
+      "stateHash": "9c6e29374b41278e709dd92dea78e197777cc714d25b4a64c39ab8dc6b16051a",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              3
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              4
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": 1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 7,
+        "cutoffs": 0,
+        "elapsedMs": 4.461800000000039,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 12,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/012.json",
+      "fileSha256": "eaf96f5e774eaaa43978364ee43527f8929ac31136d150eae8df2087f8ed7dae",
+      "stateHash": "53c6e498ef29d68bff73d056001d390d311e63d691ed9da61dcaf830e656fa72",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              0
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              2,
+              1
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": 1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 159,
+        "cutoffs": 30,
+        "elapsedMs": 64.5503000000001,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 13,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/013.json",
+      "fileSha256": "85f5ad585346403338d42d269db889fbc28e8f7ab822afc89235a6d15803f470",
+      "stateHash": "7d4ba634cccb8e00b3a3dca4cd2a52bec4b1c3c118a92523ca71568a9d9bd0f8",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": -1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              1
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              1,
+              3
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 24,
+        "cutoffs": 3,
+        "elapsedMs": 16.38110000000006,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 14,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/014.json",
+      "fileSha256": "e06bad1763d5bc047b9507a65a40bef0d19a14c143d8082ec6368be5d45a96cb",
+      "stateHash": "14082107f555bde3514ecc56e9720ca0189b43cadd114a00ea856a89640c9d09",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              3
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              4
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": 1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 45,
+        "cutoffs": 9,
+        "elapsedMs": 27.6087,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 15,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/015.json",
+      "fileSha256": "4db05e34266bf716b417ecab78927a19f4f5553a84116db9c4cfeb864300aca8",
+      "stateHash": "64df15c9db2bd9b3d2ba476de99b975ffb3f0e7c8f67c2cf90d3ce4bdc945416",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              0
+            ],
+            "status": "solved",
+            "outcome": 0
+          },
+          {
+            "type": "move",
+            "point": [
+              2,
+              0
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              1,
+              3
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 158,
+        "cutoffs": 44,
+        "elapsedMs": 84.85670000000005,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 16,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/016.json",
+      "fileSha256": "7e81087d869f0b688bae18a1b2ea30519b9c8ab70b214b9a0965527192be4f38",
+      "stateHash": "d4e1a560104362cb7a3d20bce63b2c1a5d5b03b65cd85b4d9aae51552f5af392",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              0,
+              3
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 6,
+        "cutoffs": 0,
+        "elapsedMs": 2.833499999999958,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 17,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/017.json",
+      "fileSha256": "1603f66cba215c654620f6e3b5becbf39330978012bf1c52f12de936e2286a7d",
+      "stateHash": "f37df11de69cc621cd3e1101ae4a5197643934627956b5809d736b5dfcb6ea7d",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              3
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": 0
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 15,
+        "cutoffs": 2,
+        "elapsedMs": 9.196199999999862,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 18,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/018.json",
+      "fileSha256": "c1c46bf615578970b76d660944cd19656847cffcc3b759ba4eaa61d8c347567b",
+      "stateHash": "86a311331a5b941ec5b8c2685db95bf75cffb3172532184dbf8c6366a454c478",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              3
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              4
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": 1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 7,
+        "cutoffs": 0,
+        "elapsedMs": 5.919200000000046,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 19,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/019.json",
+      "fileSha256": "146cca46226eefded071717ad942232f952137e8e849c2c1099c678b52225cdf",
+      "stateHash": "df9dfa5e9743bab7715a6400882d101d9557f27f81789ac409d4a439e5077253",
+      "status": "unknown",
+      "reference": {
+        "status": "unknown",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": null,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              0
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              2,
+              0
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              1
+            ],
+            "status": "unknown",
+            "outcome": null
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "unknown",
+            "outcome": null
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 398,
+        "cutoffs": 141,
+        "elapsedMs": 200.4864,
+        "reason": "time"
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 20,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/020.json",
+      "fileSha256": "b10392230f177dc7b66f78471a19f0f13013ad550926b652b0c7b66d2275b8ef",
+      "stateHash": "10293331c4ef9549b08b5fb0b2801b2287d28399bb2eddcdfa627712ac9bcd35",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              2,
+              1
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              2,
+              2
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": 1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 29,
+        "cutoffs": 6,
+        "elapsedMs": 15.569600000000037,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 21,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/021.json",
+      "fileSha256": "4131de714093344aae426d96a948382c7ff975fa8c1c1918576328f8daf5eea4",
+      "stateHash": "944842a73e60f1b9780dd2b7e707ca65ed4b0889c9004d17c9e446fdc63ffdc3",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              0,
+              4
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": 1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 47,
+        "cutoffs": 5,
+        "elapsedMs": 22.14149999999995,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 22,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/022.json",
+      "fileSha256": "9ae98f318da30b754a55250996cf8315c0c16a591b9a072703e4e18363e56f67",
+      "stateHash": "eb4180ddb1abf81f5c08ae0fe7b9060df6d5433a0ee4331e712a6d668df86af7",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              2,
+              2
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              3
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              4
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": 1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 70,
+        "cutoffs": 8,
+        "elapsedMs": 52.589300000000094,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261118,
+      "index": 23,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/023.json",
+      "fileSha256": "ed3c2c1484c2d21cca434917a20e9cdb85dd316e182d1ce442216160fc696d54",
+      "stateHash": "5bb2efbbb754f08a7b9f3f47f3aa4e72cb6b091b8c9d9b668f27ecd7e4d99742",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": -1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              0,
+              4
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 9,
+        "cutoffs": 1,
+        "elapsedMs": 4.893299999999954,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 0,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/000.json",
+      "fileSha256": "8fef0068c2c67fd5cb96776891286d3840ce13a118651c3d80384e883f6be2e8",
+      "stateHash": "6e702fefdaf266d6181b8baf12eb6c95a7e1c4f8c808955a63fb0d11880cfbda",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": -1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              1
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              2
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 36,
+        "cutoffs": 2,
+        "elapsedMs": 47.398300000000006,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 1,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/001.json",
+      "fileSha256": "34931b5e16ac9a32999ce095a07c8234e48c245426ad8f2036cd8461a4cbc63a",
+      "stateHash": "55858168719fa29bba05ec7f084612b6602e2268934cdc205af956326e47455a",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": -1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              2,
+              1
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 38,
+        "cutoffs": 12,
+        "elapsedMs": 63.26649999999998,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 2,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/002.json",
+      "fileSha256": "072691f1605a0497053d763ac70b726d39f471e97fa90ba314bba63cd05db797",
+      "stateHash": "130d4b68eecdd59398a20e7f326569b15bb700593a5c4fb21747a2b6b9c79e0d",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              2,
+              0
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              2
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              3
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": 1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 109,
+        "cutoffs": 24,
+        "elapsedMs": 93.4762,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 3,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/003.json",
+      "fileSha256": "70f649d0bb6c7fda7fb8d6b0292205ac949a2f48eca7f42f950ddb729d20e032",
+      "stateHash": "a5c477c4162be8bff20ab2203ffbfd13a30ddd789ecc2397471ce7ed5e0e20b1",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": -1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              0
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              2,
+              2
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              1,
+              3
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 149,
+        "cutoffs": 27,
+        "elapsedMs": 96.98489999999998,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 4,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/004.json",
+      "fileSha256": "2b5293444061f8f7617232e9e6f027ce821c6170931ff279e80a174651343f09",
+      "stateHash": "97771620327c472f7a65d4bbb7741b0a754b88f4f7b637e7dd00a9e7a334256d",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              2,
+              1
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": 1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 18,
+        "cutoffs": 0,
+        "elapsedMs": 10.76679999999999,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 5,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/005.json",
+      "fileSha256": "4eb700505ddc52b068474fbaceac85ffe16a7fe55c32c8aa4513ad6aaa158ea3",
+      "stateHash": "26832895b6fc6fdd43b933e313841d648c749260094872315d7814fcadc148b0",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              1
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              3
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 16,
+        "cutoffs": 3,
+        "elapsedMs": 24.32220000000001,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 6,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/006.json",
+      "fileSha256": "0dd89513eecc006ba0305ecfaaaa74c7c42d0a7b7db8f992c619b82496dc5a28",
+      "stateHash": "37f1ffd1aafb75210a6ccaf4fd94af591679c14978b4518f17758c1bb2616182",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              2,
+              1
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              3
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": 0
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 95,
+        "cutoffs": 29,
+        "elapsedMs": 67.77589999999998,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 7,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/007.json",
+      "fileSha256": "42cc654363c97d6a98d8d11805d8a4e65cfc656266a2e04e763948d0e6bd10de",
+      "stateHash": "58bac6cba82cc5b4e8e11fa654224561404f89d5ba128f54d0386d33eb7d0731",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": -1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              1
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              3
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 87,
+        "cutoffs": 21,
+        "elapsedMs": 63.86959999999999,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 8,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/008.json",
+      "fileSha256": "54ba8ee0fb605fe3c2d8e11356c65d2e75c33a3a2169c69c994be60281b8262f",
+      "stateHash": "4379a66a80f0ec317b2c4fefb8d641705b1ceb0e672c0a7b4237f969814856b6",
+      "status": "unknown",
+      "reference": {
+        "status": "unknown",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": null,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              3,
+              0
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              4
+            ],
+            "status": "unknown",
+            "outcome": null
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "unknown",
+            "outcome": null
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 429,
+        "cutoffs": 75,
+        "elapsedMs": 200.4530000000001,
+        "reason": "time"
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 9,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/009.json",
+      "fileSha256": "cc93600a2ff701bc94be05d3e288e2c465eda0c28f72e9c565863a41594778aa",
+      "stateHash": "69151df9f45aa0852a27ad22df5a31029c2ff15f62c73bff92e6092b7f7e1458",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              2
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              2,
+              2
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 14,
+        "cutoffs": 0,
+        "elapsedMs": 7.777499999999918,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 10,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/010.json",
+      "fileSha256": "4fcc02259b25455d096e061e0f59faa72c30e4c514354c7676ea2f2ff2645b29",
+      "stateHash": "727c121b75f0823892db59d35bc1a68ecfb1aae8566dd403cde4a8d056c267e9",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              0,
+              2
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              2,
+              2
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": 1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 29,
+        "cutoffs": 2,
+        "elapsedMs": 12.51890000000003,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 11,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/011.json",
+      "fileSha256": "a25edf703f54007905b7ed0ada7024400068cdb39aad0b4b5263785f3a933d4f",
+      "stateHash": "462e9fbbe052d8df685831d433d48424c09d91c3d073cc3ff7c4022454f190da",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              2,
+              1
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              2,
+              2
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": 1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 75,
+        "cutoffs": 11,
+        "elapsedMs": 54.20780000000002,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 12,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/012.json",
+      "fileSha256": "d640ea73e6931aaaa08cbe54f87b3b4690f065fd9dfc39d0edf0b459febacb8c",
+      "stateHash": "c694ca01d49173b25e70f05117408cf234b7014c78863ea4fbe47a4124b27ebe",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": -1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              2,
+              2
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 22,
+        "cutoffs": 1,
+        "elapsedMs": 12.670499999999947,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 13,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/013.json",
+      "fileSha256": "335da1d7ffbfc22e2816aa5c54d645576a11d8f6da65604a25ec44604ad14f9e",
+      "stateHash": "152a28caf13619c07fe7e700b90b5fe8d9dc319ffb1b61fd0ee68b84ba602511",
+      "status": "unknown",
+      "reference": {
+        "status": "unknown",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": null,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              1
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              1,
+              3
+            ],
+            "status": "unknown",
+            "outcome": null
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              4
+            ],
+            "status": "unknown",
+            "outcome": null
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "unknown",
+            "outcome": null
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 451,
+        "cutoffs": 82,
+        "elapsedMs": 200.31989999999996,
+        "reason": "time"
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 14,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/014.json",
+      "fileSha256": "682aa40aba4d0a54873db4beb405646521226fbfd58856054eb6bc610165b2d8",
+      "stateHash": "dd0d7fa3a038be2ad1a0c1a89c5897b205e829c0a703b6ac1ff22fdcd7bc288d",
+      "status": "unknown",
+      "reference": {
+        "status": "unknown",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": null,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              2,
+              2
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              1,
+              3
+            ],
+            "status": "unknown",
+            "outcome": null
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              4
+            ],
+            "status": "unknown",
+            "outcome": null
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "unknown",
+            "outcome": null
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 417,
+        "cutoffs": 95,
+        "elapsedMs": 200.79009999999994,
+        "reason": "time"
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 15,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/015.json",
+      "fileSha256": "a189490e9483a9efac4839fb03d5fc0fcca059ceadf2747af7ed70c304055b94",
+      "stateHash": "d77e95f21abbd9eaf3e23d722fa628a8e15c875f015beb9b839523bf41094cd4",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": -1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              2,
+              0
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 11,
+        "cutoffs": 1,
+        "elapsedMs": 5.013000000000147,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 16,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/016.json",
+      "fileSha256": "c79feef239b2e252fc9f5773c5da3d915df6a13dedd242df55a907f0e813249f",
+      "stateHash": "6b90842cf1108e2b5b511e6541556b07c1579f750b9afe3a98d8fcbd8d6273bf",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": -1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              0,
+              2
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              3
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 88,
+        "cutoffs": 18,
+        "elapsedMs": 41.21630000000005,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 17,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/017.json",
+      "fileSha256": "f744c2450b8b91da0aab09207162fce6115d64986de4e3884b7e76fdb4a73934",
+      "stateHash": "c50a4b76755e46af30597f7b1dd0bf9e5cf2952c7769b4f51585bbc5cd1c41b6",
+      "status": "unknown",
+      "reference": {
+        "status": "unknown",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": null,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              3,
+              1
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              1,
+              2
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "unknown",
+            "outcome": null
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 516,
+        "cutoffs": 109,
+        "elapsedMs": 200.55579999999986,
+        "reason": "time"
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 18,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/018.json",
+      "fileSha256": "1c39a1a36d110fc8cd452ea181a6a0f454771e5aade7c4ed375735a9ea22a761",
+      "stateHash": "ae9e71275aecbf8caceb64764726a1944a9979978d365615e63d8fd4ec87d8f8",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": 0,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              0,
+              3
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": 0
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 43,
+        "cutoffs": 5,
+        "elapsedMs": 22.379200000000083,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 19,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/019.json",
+      "fileSha256": "3675357402c8fc9cfb6f76b5f46d3a1707e5957f22c2017bd8ccbaffeacd9a24",
+      "stateHash": "6d8321f9346097219fc42865088162f21097c8089618a07843681ae49f1f1779",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              0,
+              2
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              1,
+              3
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              4
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": 1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 4,
+        "cutoffs": 0,
+        "elapsedMs": 3.964300000000094,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 20,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/020.json",
+      "fileSha256": "78cd26270e9a51ee647e830099ed69becce2393608a1ec08dc468366625c4653",
+      "stateHash": "549b0aaeb0900ca365050c5a3f0113443a8a9aec76f62d304ca9dc7de7ab9588",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "BLACK",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              2,
+              1
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              2,
+              2
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              3
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": 1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 415,
+        "cutoffs": 75,
+        "elapsedMs": 167.82899999999995,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 21,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/021.json",
+      "fileSha256": "b3c53b2dd114fe3b08d867a0926ed508b43219fd05de7d3b07211ee02e0b291a",
+      "stateHash": "5ea95ff624daf31788a7b89d6a64b8cb0af2b85d5a2068c26339da8d7ebc66cf",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              1,
+              1
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              2
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": 0
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 7,
+        "cutoffs": 0,
+        "elapsedMs": 7.38330000000019,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 22,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/022.json",
+      "fileSha256": "67c093022dda98a0549bf278b29191de31caab772a25f459b6fd732208b6afeb",
+      "stateHash": "ac53f69ece03c8734754aa551311f73ba4aad12e833c2e974f272c0d86d61987",
+      "status": "solved",
+      "reference": {
+        "status": "solved",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": 1,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              0,
+              3
+            ],
+            "status": "solved",
+            "outcome": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              1,
+              3
+            ],
+            "status": "solved",
+            "outcome": -1
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "solved",
+            "outcome": -1
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 26,
+        "cutoffs": 5,
+        "elapsedMs": 18.952999999999975,
+        "reason": null
+      }
+    },
+    {
+      "seed": 20261119,
+      "index": 23,
+      "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261119-v1/023.json",
+      "fileSha256": "775023ac04677aceebb1a73277c4d8e0d34f7a655c0cae1ea972e852e74bde44",
+      "stateHash": "806d772df04c251d13033ec27a70d0791205cbcc2f528d00c1162c3776c82c2d",
+      "status": "unknown",
+      "reference": {
+        "status": "unknown",
+        "actor": "WHITE",
+        "terminal": false,
+        "outcome": null,
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              2,
+              0
+            ],
+            "status": "unknown",
+            "outcome": null
+          },
+          {
+            "type": "move",
+            "point": [
+              1,
+              3
+            ],
+            "status": "unknown",
+            "outcome": null
+          },
+          {
+            "type": "move",
+            "point": [
+              0,
+              4
+            ],
+            "status": "unknown",
+            "outcome": null
+          },
+          {
+            "type": "pass",
+            "point": null,
+            "status": "unknown",
+            "outcome": null
+          }
+        ],
+        "rootActionsEnumerated": true,
+        "nodes": 519,
+        "cutoffs": 195,
+        "elapsedMs": 200.35440000000017,
+        "reason": "time"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1227 @@
+{
+  "schema": "lifeline-compact-evidence-v1",
+  "originalPath": "working/docs/verification/ai-root-cause-20261117/native-tactics-results.json",
+  "archivePath": "working/tmp/ai-root-cause-20261117/evidence-raw/native-tactics-results.json",
+  "originalSha256": "82fbe4ba06c9cd5049f10d8954a8f39e771d26db038324f7f5654d34412a6f89",
+  "originalBytes": 297257,
+  "evidence": {
+    "scope": "bounded diagnostic; immediate direct cuts by next actor only; no terminal win oracle",
+    "seed": 20261117,
+    "configuredWorkerTimeLimitMs": 1000,
+    "externalPerProcessLimitMs": 8000,
+    "unitOutputs": 25,
+    "missingUnitNumbers": [
+      "22"
+    ],
+    "missingUnitReason": "not retained after interrupted aggregate output",
+    "sourceHashes": {
+      "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+      "AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+      "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+      "MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+      "MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+      "MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+      "MultiplayerStandardDefense.js": "432bc42f2ca8015be00ab11fcada36b895314e6575794a9bfbfc2f0999d0b663"
+    },
+    "witness": {
+      "stateHash": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff",
+      "state": {
+        "archivedContent": "complete native state",
+        "items": 26,
+        "compactJsonUtf8Sha256": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff"
+      },
+      "prefix": {
+        "archivedContent": "prefix",
+        "items": 21,
+        "compactJsonUtf8Sha256": "7981ce44757f0471b21243085039d3273af785a670e0f5b17b0f92e2f19e634b"
+      },
+      "result": {
+        "type": "RESULT",
+        "moves": [
+          {
+            "type": "move",
+            "point": [
+              14,
+              0
+            ],
+            "score": 0.7930420661095658,
+            "margin": 0.22112403100775194,
+            "baseScore": 2.1708511187561,
+            "prior": 0,
+            "visits": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              12,
+              0
+            ],
+            "score": 0.7930420661095658,
+            "margin": 0.22112403100775194,
+            "baseScore": 2.1479466013559048,
+            "prior": 0,
+            "visits": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              13,
+              1
+            ],
+            "score": 0.7930420661095658,
+            "margin": 0.22112403100775194,
+            "baseScore": 2.070718202677181,
+            "prior": 0,
+            "visits": 1
+          }
+        ],
+        "currentPlayer": "BLACK",
+        "positionRevision": 21
+      },
+      "probes": {
+        "archivedContent": "probes",
+        "items": 3,
+        "compactJsonUtf8Sha256": "95697f46681af9cd45d865cfe49d1e6791ca24c861bd6a3267e3c1f54e9e0205"
+      }
+    },
+    "results": [
+      {
+        "file": "00.json",
+        "job": {
+          "kind": "tactical",
+          "index": 0
+        },
+        "stateHash": "aff27c9c85d530c60c516035f9f1f5987617f2a5ecddffd3dc1b1d709853df74",
+        "wallMs": 382,
+        "move": {
+          "type": "move",
+          "point": [
+            4,
+            2
+          ],
+          "score": 0.016666666666666666,
+          "prior": 1,
+          "visits": 35,
+          "evaluation": "complete-next-opponent-resilience"
+        },
+        "searchStats": {
+          "algorithm": "hard-complete-next-opponent-resilience-v1",
+          "elapsedMs": 261.7801,
+          "absoluteDeadline": 845.4384,
+          "fallbackChanged": false,
+          "partial": false,
+          "baselineComplete": true,
+          "fallbackMs": 40.2491,
+          "usedFallback": false,
+          "selectedEvaluation": "complete-next-opponent-resilience",
+          "decisionSource": "completed-reply-resilience-comparisons",
+          "legalRoots": 42,
+          "completedRootComparisons": 7,
+          "timedOut": false
+        },
+        "tacticalInfo": {
+          "status": "preserved-no-dominance",
+          "complete": true,
+          "candidates": 2,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 2,
+          "compactJsonUtf8Sha256": "32052e1312b762a99ed15bb72413549253dcab7b159fb96d75b637704ccbf51c"
+        }
+      },
+      {
+        "file": "01.json",
+        "job": {
+          "kind": "tactical",
+          "index": 1
+        },
+        "stateHash": "e86ea28c274785d64d6456f0e9b593a1da9dfad572237d7aa447382d185aa9bc",
+        "wallMs": 369,
+        "move": {
+          "type": "move",
+          "point": [
+            2,
+            4
+          ],
+          "score": 0.008333333333333333,
+          "prior": 1,
+          "visits": 50,
+          "evaluation": "complete-next-opponent-resilience"
+        },
+        "searchStats": {
+          "algorithm": "hard-complete-next-opponent-resilience-v1",
+          "elapsedMs": 256.02160000000003,
+          "absoluteDeadline": 845.9417,
+          "fallbackChanged": false,
+          "partial": false,
+          "baselineComplete": true,
+          "fallbackMs": 34.413700000000006,
+          "usedFallback": false,
+          "selectedEvaluation": "complete-next-opponent-resilience",
+          "decisionSource": "completed-reply-resilience-comparisons",
+          "legalRoots": 30,
+          "completedRootComparisons": 8,
+          "timedOut": false
+        },
+        "tacticalInfo": {
+          "status": "preserved-no-dominance",
+          "complete": true,
+          "candidates": 2,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 2,
+          "compactJsonUtf8Sha256": "b0b79249edb072e3fb1cd0f39a8a2f493b847c22dd802326dcb9b383da1fe9b5"
+        }
+      },
+      {
+        "file": "02.json",
+        "job": {
+          "kind": "tactical",
+          "index": 2
+        },
+        "stateHash": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff",
+        "wallMs": 951,
+        "move": {
+          "type": "move",
+          "point": [
+            14,
+            0
+          ],
+          "score": 0.7930420661095658,
+          "margin": 0.22112403100775194,
+          "baseScore": 2.1708511187561,
+          "prior": 0,
+          "visits": 1
+        },
+        "searchStats": {
+          "algorithm": "hard-complete-next-opponent-resilience-v1",
+          "elapsedMs": 650.1239,
+          "fallbackMs": 48.139700000000005,
+          "policyCandidates": 2470,
+          "simulatedActions": 121,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 9,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "heuristicLeaves": 9,
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v3",
+          "heuristicSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+          "legalRoots": 64,
+          "candidateCap": null,
+          "partialPhaseDiscarded": false,
+          "timedOut": true,
+          "usedFallback": false,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 16.44810000000001,
+          "publicationMode": "completed-comparisons",
+          "fallbackKind": "base-policy",
+          "decisionSource": "completed-comparison",
+          "selectedEvaluation": "complete-response-prefix",
+          "completedRootComparisons": 8,
+          "acceptedPartialImprovements": 1,
+          "partialRootDiscarded": true,
+          "partialPhasePublished": true,
+          "absoluteDeadline": 1001.2736,
+          "baselineComplete": true,
+          "fallbackChanged": false,
+          "partial": true
+        },
+        "tacticalInfo": {
+          "status": "preserved-no-dominance",
+          "complete": true,
+          "candidates": 2,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 3,
+          "compactJsonUtf8Sha256": "95697f46681af9cd45d865cfe49d1e6791ca24c861bd6a3267e3c1f54e9e0205"
+        }
+      },
+      {
+        "file": "03.json",
+        "job": {
+          "kind": "pass",
+          "index": 0
+        },
+        "stateHash": "83f592bc91b78fe044ab8d319f12e451564b55ffa711ad1e4d5054ed234a1a5b",
+        "wallMs": 302,
+        "move": {
+          "type": "move",
+          "point": [
+            1,
+            0
+          ],
+          "score": 0,
+          "margin": -0.4642857142857143,
+          "baseScore": -2.5691942036579607,
+          "prior": 0,
+          "visits": 1
+        },
+        "searchStats": {
+          "algorithm": "hard-complete-next-opponent-resilience-v1",
+          "elapsedMs": 199.48300000000003,
+          "fallbackMs": 115.19270000000003,
+          "policyCandidates": 174,
+          "simulatedActions": 38,
+          "terminalLeaves": 6,
+          "evaluatedLeaves": 6,
+          "canonicalScoreCalls": 2,
+          "canonicalCacheHits": 4,
+          "heuristicLeaves": 0,
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v3",
+          "heuristicSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+          "legalRoots": 3,
+          "candidateCap": null,
+          "partialPhaseDiscarded": false,
+          "timedOut": false,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": false,
+          "rootPreparationMs": 2.569699999999955,
+          "publicationMode": "completed-comparisons",
+          "fallbackKind": "base-policy",
+          "decisionSource": "fallback",
+          "selectedEvaluation": "complete-response-prefix",
+          "completedRootComparisons": 4,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": false,
+          "partialPhasePublished": false,
+          "absoluteDeadline": 860.4211,
+          "baselineComplete": true,
+          "fallbackChanged": false,
+          "partial": false
+        },
+        "tacticalInfo": {
+          "status": "preserved-no-dominance",
+          "complete": true,
+          "candidates": 2,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 2,
+          "compactJsonUtf8Sha256": "360cb23c030d407241d889c94fc3c89f19840db403edd89c40cb5b8f343a9ee4"
+        }
+      },
+      {
+        "file": "04.json",
+        "job": {
+          "kind": "pass",
+          "index": 1
+        },
+        "stateHash": "134a363f8e8a8e063ad42608a37e7630599aae7cdc4ff8dac624d0560ee5a30c",
+        "wallMs": 272,
+        "move": {
+          "type": "move",
+          "point": [
+            0,
+            1
+          ],
+          "score": 0,
+          "margin": -0.4642857142857143,
+          "baseScore": -2.7726326254081255,
+          "prior": 0,
+          "visits": 1
+        },
+        "searchStats": {
+          "algorithm": "hard-complete-next-opponent-resilience-v1",
+          "elapsedMs": 165.8778,
+          "fallbackMs": 98.4143,
+          "policyCandidates": 96,
+          "simulatedActions": 26,
+          "terminalLeaves": 6,
+          "evaluatedLeaves": 6,
+          "canonicalScoreCalls": 2,
+          "canonicalCacheHits": 4,
+          "heuristicLeaves": 0,
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v3",
+          "heuristicSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+          "legalRoots": 3,
+          "candidateCap": null,
+          "partialPhaseDiscarded": false,
+          "timedOut": false,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": false,
+          "rootPreparationMs": 1.8169999999999504,
+          "publicationMode": "completed-comparisons",
+          "fallbackKind": "base-policy",
+          "decisionSource": "fallback",
+          "selectedEvaluation": "complete-response-prefix",
+          "completedRootComparisons": 4,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": false,
+          "partialPhasePublished": false,
+          "absoluteDeadline": 858.71,
+          "baselineComplete": true,
+          "fallbackChanged": false,
+          "partial": false
+        },
+        "tacticalInfo": {
+          "status": "preserved-no-dominance",
+          "complete": true,
+          "candidates": 2,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 3,
+          "compactJsonUtf8Sha256": "6b2ea455c8afbdca9eebbdc89eba016397c99d1390d70f9390a6993d14499cad"
+        }
+      },
+      {
+        "file": "05.json",
+        "job": {
+          "kind": "pass",
+          "index": 2
+        },
+        "stateHash": "8d62973bf3b0e2fbe390d3d7e226bfa0b40049b3926655f2096ecf392c239754",
+        "wallMs": 238,
+        "move": {
+          "type": "move",
+          "point": [
+            1,
+            0
+          ],
+          "score": 0,
+          "margin": -0.4642857142857143,
+          "baseScore": -2.8193261398650473,
+          "prior": 0,
+          "visits": 1
+        },
+        "searchStats": {
+          "algorithm": "hard-complete-next-opponent-resilience-v1",
+          "elapsedMs": 140.97539999999998,
+          "fallbackMs": 80.8664,
+          "policyCandidates": 30,
+          "simulatedActions": 14,
+          "terminalLeaves": 6,
+          "evaluatedLeaves": 6,
+          "canonicalScoreCalls": 3,
+          "canonicalCacheHits": 3,
+          "heuristicLeaves": 0,
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v3",
+          "heuristicSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+          "legalRoots": 3,
+          "candidateCap": null,
+          "partialPhaseDiscarded": false,
+          "timedOut": false,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": false,
+          "rootPreparationMs": 2.026999999999987,
+          "publicationMode": "completed-comparisons",
+          "fallbackKind": "base-policy",
+          "decisionSource": "fallback",
+          "selectedEvaluation": "complete-response-prefix",
+          "completedRootComparisons": 4,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": false,
+          "partialPhasePublished": false,
+          "absoluteDeadline": 850.5704000000001,
+          "baselineComplete": true,
+          "fallbackChanged": false,
+          "partial": false
+        },
+        "tacticalInfo": {
+          "status": "preserved-budget-or-unsupported-position",
+          "complete": false,
+          "candidates": 0,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 2,
+          "compactJsonUtf8Sha256": "a85b825f3c97ab6c7c0f269187b1ad2cf2e5ee0673c8931917dc40a6bb4ba4c2"
+        }
+      },
+      {
+        "file": "06.json",
+        "job": {
+          "kind": "pass",
+          "index": 3
+        },
+        "stateHash": "3eaa19fc9fcd55de8cf0e9275c84b7e3050e12f2a729b53ecbd3d633d5ad381e",
+        "wallMs": 181,
+        "move": {
+          "type": "move",
+          "point": [
+            5,
+            0
+          ],
+          "score": 0,
+          "margin": -0.2857142857142857,
+          "baseScore": -1.7755671802167394,
+          "prior": 0,
+          "visits": 1
+        },
+        "searchStats": {
+          "algorithm": "hard-complete-next-opponent-resilience-v1",
+          "elapsedMs": 87.54239999999999,
+          "fallbackMs": 7.831800000000015,
+          "policyCandidates": 39,
+          "simulatedActions": 26,
+          "terminalLeaves": 4,
+          "evaluatedLeaves": 4,
+          "canonicalScoreCalls": 1,
+          "canonicalCacheHits": 3,
+          "heuristicLeaves": 0,
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v3",
+          "heuristicSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+          "legalRoots": 2,
+          "candidateCap": null,
+          "partialPhaseDiscarded": false,
+          "timedOut": false,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": false,
+          "rootPreparationMs": 1.6520999999999901,
+          "publicationMode": "completed-comparisons",
+          "fallbackKind": "base-policy",
+          "decisionSource": "fallback",
+          "selectedEvaluation": "complete-response-prefix",
+          "completedRootComparisons": 2,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": false,
+          "partialPhasePublished": false,
+          "absoluteDeadline": 849.9756,
+          "baselineComplete": true,
+          "fallbackChanged": false,
+          "partial": false
+        },
+        "tacticalInfo": {
+          "status": "not-applicable",
+          "complete": false,
+          "candidates": 0,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 2,
+          "compactJsonUtf8Sha256": "33b5651c0ec6209cfbcafec5c27b252e795853f3411ccdaeb69bf2cfaf2230e8"
+        }
+      },
+      {
+        "file": "07.json",
+        "job": {
+          "kind": "pass",
+          "index": 4
+        },
+        "stateHash": "345fd4a03170e5dfc2de80ae8056e8202c2d7c01a3df65c29a9f6a1d1b22f4dd",
+        "wallMs": 171,
+        "move": {
+          "type": "move",
+          "point": [
+            5,
+            0
+          ],
+          "score": 0,
+          "margin": -0.2857142857142857,
+          "baseScore": -1.572506871203117,
+          "prior": 0,
+          "visits": 1
+        },
+        "searchStats": {
+          "algorithm": "hard-complete-next-opponent-resilience-v1",
+          "elapsedMs": 81.74539999999999,
+          "fallbackMs": 8.176999999999992,
+          "policyCandidates": 19,
+          "simulatedActions": 18,
+          "terminalLeaves": 4,
+          "evaluatedLeaves": 4,
+          "canonicalScoreCalls": 1,
+          "canonicalCacheHits": 3,
+          "heuristicLeaves": 0,
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v3",
+          "heuristicSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+          "legalRoots": 2,
+          "candidateCap": null,
+          "partialPhaseDiscarded": false,
+          "timedOut": false,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": false,
+          "rootPreparationMs": 3.8262,
+          "publicationMode": "completed-comparisons",
+          "fallbackKind": "base-policy",
+          "decisionSource": "fallback",
+          "selectedEvaluation": "complete-response-prefix",
+          "completedRootComparisons": 2,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": false,
+          "partialPhasePublished": false,
+          "absoluteDeadline": 853.1276,
+          "baselineComplete": true,
+          "fallbackChanged": false,
+          "partial": false
+        },
+        "tacticalInfo": {
+          "status": "not-applicable",
+          "complete": false,
+          "candidates": 0,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 2,
+          "compactJsonUtf8Sha256": "f4a3d895c2d1cbae34d4564a6e1dee3f1a42bc1071d7e624b7822db6eaa0b581"
+        }
+      },
+      {
+        "file": "08.json",
+        "job": {
+          "kind": "duel",
+          "index": 0,
+          "depth": 2
+        },
+        "stateHash": "ff226e961a3b7c570e4d366321923306d74339b5462138ae6dc0f1322bfa6563",
+        "wallMs": 1118,
+        "move": {
+          "point": [
+            4,
+            3
+          ],
+          "score": 32
+        },
+        "searchStats": {
+          "algorithm": "minimax",
+          "depth": 2,
+          "requestedDepth": 2,
+          "completedDepth": 0,
+          "partial": true,
+          "evaluatedRoots": 18,
+          "exactRoots": 18
+        },
+        "tacticalInfo": {
+          "status": "preserved-budget-or-unsupported-position",
+          "complete": false,
+          "candidates": 0,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 3,
+          "compactJsonUtf8Sha256": "44f6c6d0417ea1ada9fbd63cec90f06b4862aff5c87019aa1a5f71ca7c73868b"
+        }
+      },
+      {
+        "file": "09.json",
+        "job": {
+          "kind": "duel",
+          "index": 1,
+          "depth": 2
+        },
+        "stateHash": "66df464414618b2ed204657f06056b578178cefd421c26942882ab0b6575ab0f",
+        "wallMs": 511,
+        "move": {
+          "point": [
+            1,
+            4
+          ],
+          "score": -275
+        },
+        "searchStats": {
+          "algorithm": "minimax",
+          "depth": 2,
+          "requestedDepth": 2,
+          "completedDepth": 2,
+          "partial": false,
+          "evaluatedRoots": 6,
+          "exactRoots": 6
+        },
+        "tacticalInfo": {
+          "status": "preserved-no-dominance",
+          "complete": true,
+          "candidates": 2,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 2,
+          "compactJsonUtf8Sha256": "d765b734ec48172246447f4ae22c84c47b7baf0dc7c17dfc5aefe368a3cb24cb"
+        }
+      },
+      {
+        "file": "10.json",
+        "job": {
+          "kind": "duel",
+          "index": 2,
+          "depth": 2
+        },
+        "stateHash": "daba56d1e29a2c7eb0e2df8e80a4b4a4441aa539455f60079eec350e9e387f49",
+        "wallMs": 1019,
+        "move": {
+          "point": [
+            0,
+            2
+          ],
+          "score": 54
+        },
+        "searchStats": {
+          "algorithm": "minimax",
+          "depth": 2,
+          "requestedDepth": 2,
+          "completedDepth": 2,
+          "partial": false,
+          "evaluatedRoots": 21,
+          "exactRoots": 21
+        },
+        "tacticalInfo": {
+          "status": "preserved-budget-or-unsupported-position",
+          "complete": false,
+          "candidates": 0,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 2,
+          "compactJsonUtf8Sha256": "e18849be16b5625a3022c19cbde9f4edecfbc5ae237b028b695df4ccb9210668"
+        }
+      },
+      {
+        "file": "11.json",
+        "job": {
+          "kind": "duel",
+          "index": 3,
+          "depth": 2
+        },
+        "stateHash": "b633df1e64a0884dc7f77eba1b504d43a941befc7f554afa34f834675da79163",
+        "wallMs": 340,
+        "move": {
+          "point": [
+            4,
+            1
+          ],
+          "score": -164
+        },
+        "searchStats": {
+          "algorithm": "minimax",
+          "depth": 2,
+          "requestedDepth": 2,
+          "completedDepth": 2,
+          "partial": false,
+          "evaluatedRoots": 7,
+          "exactRoots": 7
+        },
+        "tacticalInfo": {
+          "status": "preserved-no-dominance",
+          "complete": true,
+          "candidates": 2,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 2,
+          "compactJsonUtf8Sha256": "86b747bfc4c7c3fcf62e6cc757059fb34798f58d9a5171a79ddbd93112c96910"
+        }
+      },
+      {
+        "file": "12.json",
+        "job": {
+          "kind": "duel",
+          "index": 4,
+          "depth": 2
+        },
+        "stateHash": "cc48aabded87c6080d394952b45914fff607daa254bf72ac7cda638a1a51e994",
+        "wallMs": 478,
+        "move": {
+          "point": [
+            2,
+            3
+          ],
+          "score": 110.5
+        },
+        "searchStats": {
+          "algorithm": "minimax",
+          "depth": 2,
+          "requestedDepth": 2,
+          "completedDepth": 2,
+          "partial": false,
+          "evaluatedRoots": 15,
+          "exactRoots": 15
+        },
+        "tacticalInfo": {
+          "status": "preserved-no-dominance",
+          "complete": true,
+          "candidates": 2,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 3,
+          "compactJsonUtf8Sha256": "14c779693f90879e21630ace2e6d15b3b7551f1c205ae208ce86dbb5062a4d62"
+        }
+      },
+      {
+        "file": "13.json",
+        "job": {
+          "kind": "duel",
+          "index": 5,
+          "depth": 2
+        },
+        "stateHash": "b2457a587a0acd22f439e11e30fb7992d44fe322f0add335a48c1108f6bc59d5",
+        "wallMs": 368,
+        "move": {
+          "point": [
+            2,
+            3
+          ],
+          "score": 1000000
+        },
+        "searchStats": {
+          "algorithm": "minimax",
+          "depth": 2,
+          "requestedDepth": 2,
+          "completedDepth": 2,
+          "partial": false,
+          "evaluatedRoots": 12,
+          "exactRoots": 12
+        },
+        "tacticalInfo": {
+          "status": "preserved-budget-or-unsupported-position",
+          "complete": false,
+          "candidates": 0,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 3,
+          "compactJsonUtf8Sha256": "94a0ac0dfc8113f36ae8d8bce3f53c2f120d58c5bb103ffb338278f09f1280b2"
+        }
+      },
+      {
+        "file": "14.json",
+        "job": {
+          "kind": "duel",
+          "index": 0,
+          "depth": 3
+        },
+        "stateHash": "ff226e961a3b7c570e4d366321923306d74339b5462138ae6dc0f1322bfa6563",
+        "wallMs": 1025,
+        "move": {
+          "point": [
+            1,
+            6
+          ],
+          "score": 232
+        },
+        "searchStats": {
+          "algorithm": "minimax",
+          "depth": 3,
+          "requestedDepth": 3,
+          "completedDepth": 0,
+          "partial": true,
+          "evaluatedRoots": 8,
+          "exactRoots": 8
+        },
+        "tacticalInfo": {
+          "status": "preserved-budget-or-unsupported-position",
+          "complete": false,
+          "candidates": 0,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 3,
+          "compactJsonUtf8Sha256": "1462181b1ce0369d60933f7d2df3b11364b121d2a0ad9c975e1be3050270531d"
+        }
+      },
+      {
+        "file": "15.json",
+        "job": {
+          "kind": "duel",
+          "index": 1,
+          "depth": 3
+        },
+        "stateHash": "66df464414618b2ed204657f06056b578178cefd421c26942882ab0b6575ab0f",
+        "wallMs": 749,
+        "move": {
+          "point": [
+            1,
+            4
+          ],
+          "score": -175
+        },
+        "searchStats": {
+          "algorithm": "minimax",
+          "depth": 3,
+          "requestedDepth": 3,
+          "completedDepth": 3,
+          "partial": false,
+          "evaluatedRoots": 6,
+          "exactRoots": 6
+        },
+        "tacticalInfo": {
+          "status": "preserved-no-dominance",
+          "complete": true,
+          "candidates": 2,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 2,
+          "compactJsonUtf8Sha256": "d765b734ec48172246447f4ae22c84c47b7baf0dc7c17dfc5aefe368a3cb24cb"
+        }
+      },
+      {
+        "file": "16.json",
+        "job": {
+          "kind": "duel",
+          "index": 2,
+          "depth": 3
+        },
+        "stateHash": "daba56d1e29a2c7eb0e2df8e80a4b4a4441aa539455f60079eec350e9e387f49",
+        "wallMs": 1035,
+        "move": {
+          "point": [
+            3,
+            0
+          ],
+          "score": 308
+        },
+        "searchStats": {
+          "algorithm": "minimax",
+          "depth": 3,
+          "requestedDepth": 3,
+          "completedDepth": 0,
+          "partial": true,
+          "evaluatedRoots": 7,
+          "exactRoots": 7
+        },
+        "tacticalInfo": {
+          "status": "preserved-budget-or-unsupported-position",
+          "complete": false,
+          "candidates": 0,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 3,
+          "compactJsonUtf8Sha256": "6e6599ba496462df8046d4d3bf4866e1057969cdab7e5d66fee3ec77f645c355"
+        }
+      },
+      {
+        "file": "17.json",
+        "job": {
+          "kind": "duel",
+          "index": 3,
+          "depth": 3
+        },
+        "stateHash": "b633df1e64a0884dc7f77eba1b504d43a941befc7f554afa34f834675da79163",
+        "wallMs": 514,
+        "move": {
+          "point": [
+            4,
+            1
+          ],
+          "score": -115
+        },
+        "searchStats": {
+          "algorithm": "minimax",
+          "depth": 3,
+          "requestedDepth": 3,
+          "completedDepth": 3,
+          "partial": false,
+          "evaluatedRoots": 7,
+          "exactRoots": 7
+        },
+        "tacticalInfo": {
+          "status": "preserved-no-dominance",
+          "complete": true,
+          "candidates": 2,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 2,
+          "compactJsonUtf8Sha256": "86b747bfc4c7c3fcf62e6cc757059fb34798f58d9a5171a79ddbd93112c96910"
+        }
+      },
+      {
+        "file": "18.json",
+        "job": {
+          "kind": "duel",
+          "index": 4,
+          "depth": 3
+        },
+        "stateHash": "cc48aabded87c6080d394952b45914fff607daa254bf72ac7cda638a1a51e994",
+        "wallMs": 964,
+        "move": {
+          "point": [
+            4,
+            2
+          ],
+          "score": 210.5
+        },
+        "searchStats": {
+          "algorithm": "minimax",
+          "depth": 3,
+          "requestedDepth": 3,
+          "completedDepth": 3,
+          "partial": false,
+          "evaluatedRoots": 15,
+          "exactRoots": 15
+        },
+        "tacticalInfo": {
+          "status": "preserved-no-dominance",
+          "complete": true,
+          "candidates": 2,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 3,
+          "compactJsonUtf8Sha256": "9060c5a73e875ed5589f9a28a2892e520e33efff6b6038c6310309d70f9139eb"
+        }
+      },
+      {
+        "file": "19.json",
+        "job": {
+          "kind": "duel",
+          "index": 5,
+          "depth": 3
+        },
+        "stateHash": "b2457a587a0acd22f439e11e30fb7992d44fe322f0add335a48c1108f6bc59d5",
+        "wallMs": 674,
+        "move": {
+          "point": [
+            2,
+            3
+          ],
+          "score": 1000000
+        },
+        "searchStats": {
+          "algorithm": "minimax",
+          "depth": 3,
+          "requestedDepth": 3,
+          "completedDepth": 3,
+          "partial": false,
+          "evaluatedRoots": 12,
+          "exactRoots": 12
+        },
+        "tacticalInfo": {
+          "status": "preserved-budget-or-unsupported-position",
+          "complete": false,
+          "candidates": 0,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 3,
+          "compactJsonUtf8Sha256": "94a0ac0dfc8113f36ae8d8bce3f53c2f120d58c5bb103ffb338278f09f1280b2"
+        }
+      },
+      {
+        "file": "20.json",
+        "job": {
+          "kind": "duel",
+          "index": 0,
+          "depth": 4
+        },
+        "stateHash": "ff226e961a3b7c570e4d366321923306d74339b5462138ae6dc0f1322bfa6563",
+        "wallMs": 1021,
+        "move": {
+          "point": [
+            5,
+            2
+          ],
+          "score": 43
+        },
+        "searchStats": {
+          "algorithm": "minimax",
+          "depth": 4,
+          "requestedDepth": 4,
+          "completedDepth": 0,
+          "partial": true,
+          "evaluatedRoots": 2,
+          "exactRoots": 2
+        },
+        "tacticalInfo": {
+          "status": "preserved-budget-or-unsupported-position",
+          "complete": false,
+          "candidates": 0,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 2,
+          "compactJsonUtf8Sha256": "e4483ef6d059a2301fc173bc50d577f98249875d6d4d0891b21292ed0d66050c"
+        }
+      },
+      {
+        "file": "21.json",
+        "job": {
+          "kind": "duel",
+          "index": 1,
+          "depth": 4
+        },
+        "stateHash": "66df464414618b2ed204657f06056b578178cefd421c26942882ab0b6575ab0f",
+        "wallMs": 1225,
+        "move": {
+          "point": [
+            1,
+            4
+          ],
+          "score": -245
+        },
+        "searchStats": {
+          "algorithm": "minimax",
+          "depth": 4,
+          "requestedDepth": 4,
+          "completedDepth": 0,
+          "partial": true,
+          "evaluatedRoots": 6,
+          "exactRoots": 6
+        },
+        "tacticalInfo": {
+          "status": "preserved-budget-or-unsupported-position",
+          "complete": false,
+          "candidates": 0,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 2,
+          "compactJsonUtf8Sha256": "d765b734ec48172246447f4ae22c84c47b7baf0dc7c17dfc5aefe368a3cb24cb"
+        }
+      },
+      {
+        "file": "23.json",
+        "job": {
+          "kind": "duel",
+          "index": 3,
+          "depth": 4
+        },
+        "stateHash": "b633df1e64a0884dc7f77eba1b504d43a941befc7f554afa34f834675da79163",
+        "wallMs": 1022,
+        "move": {
+          "point": [
+            4,
+            1
+          ],
+          "score": -206
+        },
+        "searchStats": {
+          "algorithm": "minimax",
+          "depth": 4,
+          "requestedDepth": 4,
+          "completedDepth": 0,
+          "partial": true,
+          "evaluatedRoots": 4,
+          "exactRoots": 4
+        },
+        "tacticalInfo": {
+          "status": "preserved-budget-or-unsupported-position",
+          "complete": false,
+          "candidates": 0,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 2,
+          "compactJsonUtf8Sha256": "86b747bfc4c7c3fcf62e6cc757059fb34798f58d9a5171a79ddbd93112c96910"
+        }
+      },
+      {
+        "file": "24.json",
+        "job": {
+          "kind": "duel",
+          "index": 4,
+          "depth": 4
+        },
+        "stateHash": "cc48aabded87c6080d394952b45914fff607daa254bf72ac7cda638a1a51e994",
+        "wallMs": 1027,
+        "move": {
+          "point": [
+            3,
+            2
+          ],
+          "score": 999995.5
+        },
+        "searchStats": {
+          "algorithm": "minimax",
+          "depth": 4,
+          "requestedDepth": 4,
+          "completedDepth": 0,
+          "partial": true,
+          "evaluatedRoots": 6,
+          "exactRoots": 6
+        },
+        "tacticalInfo": {
+          "status": "preserved-budget-or-unsupported-position",
+          "complete": false,
+          "candidates": 0,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 3,
+          "compactJsonUtf8Sha256": "1369e9bc67aafd6d9ee53510d4082d6bad7f1176665e9233526072cf598e4110"
+        }
+      },
+      {
+        "file": "25.json",
+        "job": {
+          "kind": "duel",
+          "index": 5,
+          "depth": 4
+        },
+        "stateHash": "b2457a587a0acd22f439e11e30fb7992d44fe322f0add335a48c1108f6bc59d5",
+        "wallMs": 1031,
+        "move": {
+          "point": [
+            2,
+            3
+          ],
+          "score": 1000000
+        },
+        "searchStats": {
+          "algorithm": "minimax",
+          "depth": 4,
+          "requestedDepth": 4,
+          "completedDepth": 0,
+          "partial": true,
+          "evaluatedRoots": 4,
+          "exactRoots": 4
+        },
+        "tacticalInfo": {
+          "status": "preserved-budget-or-unsupported-position",
+          "complete": false,
+          "candidates": 0,
+          "scope": "next-actor-cut-and-pass"
+        },
+        "probes": {
+          "archivedContent": "probes",
+          "items": 3,
+          "compactJsonUtf8Sha256": "94a0ac0dfc8113f36ae8d8bce3f53c2f120d58c5bb103ffb338278f09f1280b2"
+        }
+      }
+    ]
+  },
+  "generatorSha256": "a6c78e24cef9a1e0e2dd9d76c89ed5b948fa6b16e6cb452c04ac0159b8c70b18"
+}

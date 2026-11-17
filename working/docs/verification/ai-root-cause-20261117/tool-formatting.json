@@ -1,0 +1,49 @@
+{
+  "formatter": "prettier@3.6.2",
+  "change": "readability formatting after measurement; original execution source retained locally",
+  "productSourcesChanged": false,
+  "files": [
+    {
+      "path": "web/tools/compare-ai-root-cause-20261117.mjs",
+      "originalSha256": "1ce5bd540a97e7eb18b78b13ff1ca38b860b8d068df341edcdbd274b9a62b3dd",
+      "archivePath": "working/tmp/ai-root-cause-20261117/source-snapshots/1ce5bd540a97e7eb18b78b13ff1ca38b860b8d068df341edcdbd274b9a62b3dd.txt",
+      "formattedSha256": "4dd5a54b166f3773f176766b86f193e65f0f4adf9b920504b08fa65a083df3c4"
+    },
+    {
+      "path": "web/tools/diagnose-leaf-causality-20261117.mjs",
+      "originalSha256": "e22baa9739830c9443cac288de2fff2706d5eb0585f7e8d0d3c6624e44f67599",
+      "archivePath": "working/tmp/ai-root-cause-20261117/source-snapshots/e22baa9739830c9443cac288de2fff2706d5eb0585f7e8d0d3c6624e44f67599.txt",
+      "formattedSha256": "214bf2fa7338e90b0965c79d0935624a36fa2ba6255f41a266fed258eea15f54"
+    },
+    {
+      "path": "web/tools/diagnose-native-tactics-20261117.mjs",
+      "originalSha256": "aee294061d3dc54f7643ca1c95d32a768698d56b918a9a97f5c64b2fa848349a",
+      "archivePath": "working/tmp/ai-root-cause-20261117/source-snapshots/aee294061d3dc54f7643ca1c95d32a768698d56b918a9a97f5c64b2fa848349a.txt",
+      "formattedSha256": "de1fe15c5be6e925f41459c85180a9b5aed08e80a8ca30f2b511f37746ae4c5a"
+    },
+    {
+      "path": "web/tools/diagnose-winning-pass-20261117.mjs",
+      "originalSha256": "488bb0727ec8ffc2b3328abd98205ec2f9a999fa860fc8336187da15b9acb7aa",
+      "archivePath": "working/tmp/ai-root-cause-20261117/source-snapshots/488bb0727ec8ffc2b3328abd98205ec2f9a999fa860fc8336187da15b9acb7aa.txt",
+      "formattedSha256": "46e92af53ca514d7981651601287dbd48aef7c7b6f312ae69d715b3d80d2bf03"
+    },
+    {
+      "path": "web/tools/native-terminal-oracle-20261117.mjs",
+      "originalSha256": "39f9dde20b8819637571b237bf3ec6d933ffe8640bd5a280d52bfcf8e0170ddb",
+      "archivePath": "working/tmp/ai-root-cause-20261117/source-snapshots/39f9dde20b8819637571b237bf3ec6d933ffe8640bd5a280d52bfcf8e0170ddb.txt",
+      "formattedSha256": "0462b3d755f387ab81e3ca69a6d60e531cb200122404959b2fa0304d1e9b9806"
+    },
+    {
+      "path": "web/tools/verify-ai-native-browser-20261117.mjs",
+      "originalSha256": "a994803df2191f7873b8ac12bb1155f81fc9dfdac7748359140c0d3aee89f1c6",
+      "archivePath": "working/tmp/ai-root-cause-20261117/source-snapshots/a994803df2191f7873b8ac12bb1155f81fc9dfdac7748359140c0d3aee89f1c6.txt",
+      "formattedSha256": "2d5ebca8b1a4d7eee5b1ca1f513ff2719aa1f3482ee2a2595b42c91bf6a9d8a6"
+    },
+    {
+      "path": "web/tools/verify-native-oracle-20261117.mjs",
+      "originalSha256": "f43fd1d7139ac8f11c006112cfc9edbd114ea2ade36a9303ce8f6646395ef822",
+      "archivePath": "working/tmp/ai-root-cause-20261117/source-snapshots/f43fd1d7139ac8f11c006112cfc9edbd114ea2ade36a9303ce8f6646395ef822.txt",
+      "formattedSha256": "e18c5f3ff1c605031a01b74ae94a7edcc5ea93d0cb59cacd894ac12a2c506db5"
+    }
+  ]
+}

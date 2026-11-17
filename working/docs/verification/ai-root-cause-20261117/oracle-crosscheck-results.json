@@ -1,0 +1,291 @@
+{
+  "schema": "native-terminal-oracle-crosscheck-v1",
+  "method": "independent no-pruning native exhaustive minimax; every root and every descendant legal placement and PASS; actual actor; native area; shortest line among equal minimax outcomes",
+  "command": "node web/tools/verify-native-oracle-20261117.mjs",
+  "scope": "three selected previously sampled g5 states, not a product strength evaluation",
+  "limits": {
+    "externalMsPerState": 5000,
+    "internalMsPerState": 4750,
+    "maxTotalNodesPerState": 100000
+  },
+  "hashes": {
+    "oracle": "39f9dde20b8819637571b237bf3ec6d933ffe8640bd5a280d52bfcf8e0170ddb",
+    "verifier": "f43fd1d7139ac8f11c006112cfc9edbd114ea2ade36a9303ce8f6646395ef822",
+    "engine": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "stateProtocol": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe"
+  },
+  "cloneVariants": [
+    {
+      "hasCustomInitialPositions": false,
+      "hasCustomInitialRoots": false,
+      "serializedEqual": true,
+      "replayStateEqual": true
+    },
+    {
+      "hasCustomInitialPositions": true,
+      "hasCustomInitialRoots": false,
+      "serializedEqual": true,
+      "replayStateEqual": true
+    },
+    {
+      "hasCustomInitialPositions": false,
+      "hasCustomInitialRoots": true,
+      "serializedEqual": true,
+      "replayStateEqual": true
+    },
+    {
+      "hasCustomInitialPositions": true,
+      "hasCustomInitialRoots": true,
+      "serializedEqual": true,
+      "replayStateEqual": true
+    }
+  ],
+  "results": [
+    {
+      "index": 4,
+      "status": "match",
+      "inputSha256": "6dfd196a31c1704f34dd4972ca17d1976a9aafb3d4b00d90d1573c73162f139d",
+      "timelineSteps": 8,
+      "actor": "BLACK",
+      "clone": {
+        "hasCustomInitialPositions": false,
+        "hasCustomInitialRoots": false,
+        "serializedEqual": true,
+        "replayStateEqual": true
+      },
+      "sourceUnchanged": true,
+      "limitedStatus": "unknown",
+      "nodes": 160,
+      "oracleNodes": 59,
+      "elapsedMs": 259.40110000000004,
+      "actions": [
+        {
+          "type": "move",
+          "point": [
+            2,
+            1
+          ],
+          "outcome": 0,
+          "line": [
+            {
+              "actor": "BLACK",
+              "type": "move",
+              "point": [
+                2,
+                1
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "type": "move",
+              "point": [
+                2,
+                2
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "type": "move",
+              "point": [
+                1,
+                3
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "type": "move",
+              "point": [
+                1,
+                2
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "type": "move",
+              "point": [
+                1,
+                1
+              ]
+            }
+          ],
+          "areas": {
+            "BLACK": 7,
+            "WHITE": 7
+          }
+        },
+        {
+          "type": "pass",
+          "point": null,
+          "outcome": 1,
+          "line": [
+            {
+              "actor": "BLACK",
+              "type": "pass",
+              "point": null
+            },
+            {
+              "actor": "WHITE",
+              "type": "pass",
+              "point": null
+            }
+          ],
+          "areas": {
+            "BLACK": 6,
+            "WHITE": 5
+          }
+        }
+      ],
+      "treePath": "working/tmp/ai-root-cause-20261117/oracle/crosscheck-tree-004.json",
+      "treeSha256": "808e36ac1ba1072af6dc3f8940d28cf1d4923b3c5d80bcb4dd57807f051554d5"
+    },
+    {
+      "index": 12,
+      "status": "match",
+      "inputSha256": "fe144c58747dc4413968bcc5f055415e0e93a506bb0c51e189d5d52206f77058",
+      "timelineSteps": 6,
+      "actor": "BLACK",
+      "clone": {
+        "hasCustomInitialPositions": false,
+        "hasCustomInitialRoots": false,
+        "serializedEqual": true,
+        "replayStateEqual": true
+      },
+      "sourceUnchanged": true,
+      "limitedStatus": "unknown",
+      "nodes": 167,
+      "oracleNodes": 110,
+      "elapsedMs": 281.8497,
+      "actions": [
+        {
+          "type": "move",
+          "point": [
+            2,
+            2
+          ],
+          "outcome": -1,
+          "line": [
+            {
+              "actor": "BLACK",
+              "type": "move",
+              "point": [
+                2,
+                2
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "type": "move",
+              "point": [
+                2,
+                0
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "type": "move",
+              "point": [
+                1,
+                1
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "type": "move",
+              "point": [
+                0,
+                2
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "type": "pass",
+              "point": null
+            }
+          ],
+          "areas": {
+            "BLACK": 2,
+            "WHITE": 5
+          }
+        },
+        {
+          "type": "pass",
+          "point": null,
+          "outcome": 1,
+          "line": [
+            {
+              "actor": "BLACK",
+              "type": "pass",
+              "point": null
+            }
+          ],
+          "areas": {
+            "BLACK": 7,
+            "WHITE": 4
+          }
+        }
+      ],
+      "treePath": "working/tmp/ai-root-cause-20261117/oracle/crosscheck-tree-012.json",
+      "treeSha256": "44d2692eeb0021c4c02404ce925fab2ccc50c13f19c3af4b2a3be277c9a24485"
+    },
+    {
+      "index": 86,
+      "status": "match",
+      "inputSha256": "fdd03f0a6752a0bf67b3b3f6ce48db221c93a016bb1904559997ba90e942a3f0",
+      "timelineSteps": 5,
+      "actor": "BLACK",
+      "clone": {
+        "hasCustomInitialPositions": false,
+        "hasCustomInitialRoots": false,
+        "serializedEqual": true,
+        "replayStateEqual": true
+      },
+      "sourceUnchanged": true,
+      "limitedStatus": "unknown",
+      "nodes": 2,
+      "oracleNodes": 2,
+      "elapsedMs": 40.4303,
+      "actions": [
+        {
+          "type": "move",
+          "point": [
+            0,
+            4
+          ],
+          "outcome": 1,
+          "line": [
+            {
+              "actor": "BLACK",
+              "type": "move",
+              "point": [
+                0,
+                4
+              ]
+            }
+          ],
+          "areas": {
+            "BLACK": 10,
+            "WHITE": 2
+          }
+        },
+        {
+          "type": "pass",
+          "point": null,
+          "outcome": 1,
+          "line": [
+            {
+              "actor": "BLACK",
+              "type": "pass",
+              "point": null
+            }
+          ],
+          "areas": {
+            "BLACK": 5,
+            "WHITE": 2
+          }
+        }
+      ],
+      "treePath": "working/tmp/ai-root-cause-20261117/oracle/crosscheck-tree-086.json",
+      "treeSha256": "439308b0867d72a3f3aad6126456d9f9ce68329e6119657dcf3712f36ac9e180"
+    }
+  ]
+}

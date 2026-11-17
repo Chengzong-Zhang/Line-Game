@@ -1,0 +1,682 @@
+{
+  "schema": "lifeline-compact-evidence-v1",
+  "originalPath": "working/docs/verification/ai-root-cause-20261117/winning-pass-causality.json",
+  "archivePath": "working/tmp/ai-root-cause-20261117/evidence-raw/winning-pass-causality.json",
+  "originalSha256": "a49a967d55fac1b0f1378c30773f769ade0306630f73c4c2e95826ff0a518cdb",
+  "originalBytes": 136059,
+  "evidence": {
+    "scope": "cold independent child processes; controlled clock replaces only helper clock at Worker call; no production source changed",
+    "frozenInputSha256": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff",
+    "workerSourceSha256": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+    "elapsedMs": 3429,
+    "rows": [
+      {
+        "status": "complete",
+        "mode": "stages",
+        "stateHash": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff",
+        "sourceHashes": {
+          "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+          "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+          "AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+          "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+          "MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+          "MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+          "MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+          "MultiplayerStandardDefense.js": "432bc42f2ca8015be00ab11fcada36b895314e6575794a9bfbfc2f0999d0b663"
+        },
+        "data": {
+          "input": {
+            "gameOver": false,
+            "currentPlayer": "BLACK",
+            "actor": "BLACK",
+            "activePlayers": [
+              "BLACK",
+              "WHITE",
+              "PURPLE"
+            ],
+            "resignedPlayers": [],
+            "remaining": [
+              "BLACK",
+              "WHITE",
+              "PURPLE"
+            ],
+            "consecutiveSkips": 2,
+            "rootMode": "classic",
+            "rootRulesVersion": "root-v1",
+            "explicitTurnOrder": true,
+            "turnOrder": [
+              "BLACK",
+              "WHITE",
+              "PURPLE"
+            ],
+            "positionRevision": 21,
+            "serializedTerritoryStateRevision": null,
+            "serializedTerritoryCacheRevision": null,
+            "territoryStateRevision": 21,
+            "territoryCacheRevision": -1
+          },
+          "timings": {
+            "constructMs": 0.7188000000000017,
+            "saveMs": 0.28640000000000043,
+            "restoreMs": 0.03170000000000073,
+            "hasValidMovesMs": 3.8419999999999987,
+            "skipTurnMs": 0.1846000000000032,
+            "updateTerritoriesMs": 89.8889,
+            "getWinnerMs": 0.16789999999997463
+          },
+          "totalMs": 95.12029999999999,
+          "hasNonPassAction": true,
+          "skipped": {
+            "success": true,
+            "reason": null,
+            "snapshot": null
+          },
+          "gameOver": true,
+          "areas": {
+            "BLACK": 21,
+            "WHITE": 11,
+            "PURPLE": 1
+          },
+          "winner": "BLACK",
+          "terminalRevisions": {
+            "territoryStateRevision": 21,
+            "territoryCacheRevision": 21
+          }
+        }
+      },
+      {
+        "status": "complete",
+        "mode": "stages",
+        "stateHash": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff",
+        "sourceHashes": {
+          "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+          "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+          "AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+          "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+          "MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+          "MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+          "MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+          "MultiplayerStandardDefense.js": "432bc42f2ca8015be00ab11fcada36b895314e6575794a9bfbfc2f0999d0b663"
+        },
+        "data": {
+          "input": {
+            "gameOver": false,
+            "currentPlayer": "BLACK",
+            "actor": "BLACK",
+            "activePlayers": [
+              "BLACK",
+              "WHITE",
+              "PURPLE"
+            ],
+            "resignedPlayers": [],
+            "remaining": [
+              "BLACK",
+              "WHITE",
+              "PURPLE"
+            ],
+            "consecutiveSkips": 2,
+            "rootMode": "classic",
+            "rootRulesVersion": "root-v1",
+            "explicitTurnOrder": true,
+            "turnOrder": [
+              "BLACK",
+              "WHITE",
+              "PURPLE"
+            ],
+            "positionRevision": 21,
+            "serializedTerritoryStateRevision": null,
+            "serializedTerritoryCacheRevision": null,
+            "territoryStateRevision": 21,
+            "territoryCacheRevision": -1
+          },
+          "timings": {
+            "constructMs": 0.9625999999999948,
+            "saveMs": 0.31969999999999743,
+            "restoreMs": 0.031799999999989836,
+            "hasValidMovesMs": 3.702699999999993,
+            "skipTurnMs": 0.15619999999999834,
+            "updateTerritoriesMs": 89.93719999999999,
+            "getWinnerMs": 0.1460999999999899
+          },
+          "totalMs": 95.25629999999995,
+          "hasNonPassAction": true,
+          "skipped": {
+            "success": true,
+            "reason": null,
+            "snapshot": null
+          },
+          "gameOver": true,
+          "areas": {
+            "BLACK": 21,
+            "WHITE": 11,
+            "PURPLE": 1
+          },
+          "winner": "BLACK",
+          "terminalRevisions": {
+            "territoryStateRevision": 21,
+            "territoryCacheRevision": 21
+          }
+        }
+      },
+      {
+        "status": "complete",
+        "mode": "stages",
+        "stateHash": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff",
+        "sourceHashes": {
+          "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+          "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+          "AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+          "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+          "MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+          "MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+          "MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+          "MultiplayerStandardDefense.js": "432bc42f2ca8015be00ab11fcada36b895314e6575794a9bfbfc2f0999d0b663"
+        },
+        "data": {
+          "input": {
+            "gameOver": false,
+            "currentPlayer": "BLACK",
+            "actor": "BLACK",
+            "activePlayers": [
+              "BLACK",
+              "WHITE",
+              "PURPLE"
+            ],
+            "resignedPlayers": [],
+            "remaining": [
+              "BLACK",
+              "WHITE",
+              "PURPLE"
+            ],
+            "consecutiveSkips": 2,
+            "rootMode": "classic",
+            "rootRulesVersion": "root-v1",
+            "explicitTurnOrder": true,
+            "turnOrder": [
+              "BLACK",
+              "WHITE",
+              "PURPLE"
+            ],
+            "positionRevision": 21,
+            "serializedTerritoryStateRevision": null,
+            "serializedTerritoryCacheRevision": null,
+            "territoryStateRevision": 21,
+            "territoryCacheRevision": -1
+          },
+          "timings": {
+            "constructMs": 0.7367999999999881,
+            "saveMs": 0.2711000000000041,
+            "restoreMs": 0.030900000000002592,
+            "hasValidMovesMs": 3.9665999999999997,
+            "skipTurnMs": 0.13880000000000337,
+            "updateTerritoriesMs": 91.4975,
+            "getWinnerMs": 0.1577000000000055
+          },
+          "totalMs": 96.7994,
+          "hasNonPassAction": true,
+          "skipped": {
+            "success": true,
+            "reason": null,
+            "snapshot": null
+          },
+          "gameOver": true,
+          "areas": {
+            "BLACK": 21,
+            "WHITE": 11,
+            "PURPLE": 1
+          },
+          "winner": "BLACK",
+          "terminalRevisions": {
+            "territoryStateRevision": 21,
+            "territoryCacheRevision": 21
+          }
+        }
+      },
+      {
+        "status": "complete",
+        "mode": "helper-actual",
+        "stateHash": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff",
+        "sourceHashes": {
+          "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+          "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+          "AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+          "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+          "MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+          "MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+          "MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+          "MultiplayerStandardDefense.js": "432bc42f2ca8015be00ab11fcada36b895314e6575794a9bfbfc2f0999d0b663"
+        },
+        "data": {
+          "mode": "actual",
+          "value": null,
+          "elapsedMs": 110.3952,
+          "helperSourceSha256": "52781c8197683b30d34fbb39c6fdeebedc636a77dd72ce7bf4cca541d31a4e37",
+          "clockCalls": null
+        }
+      },
+      {
+        "status": "complete",
+        "mode": "helper-fixed-clock",
+        "stateHash": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff",
+        "sourceHashes": {
+          "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+          "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+          "AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+          "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+          "MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+          "MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+          "MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+          "MultiplayerStandardDefense.js": "432bc42f2ca8015be00ab11fcada36b895314e6575794a9bfbfc2f0999d0b663"
+        },
+        "data": {
+          "mode": "fixed-clock",
+          "value": {
+            "point": null,
+            "type": "pass",
+            "score": 1000000
+          },
+          "elapsedMs": 98.8535,
+          "helperSourceSha256": "52781c8197683b30d34fbb39c6fdeebedc636a77dd72ce7bf4cca541d31a4e37",
+          "clockCalls": 0
+        }
+      },
+      {
+        "status": "complete",
+        "mode": "helper-expired-clock",
+        "stateHash": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff",
+        "sourceHashes": {
+          "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+          "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+          "AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+          "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+          "MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+          "MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+          "MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+          "MultiplayerStandardDefense.js": "432bc42f2ca8015be00ab11fcada36b895314e6575794a9bfbfc2f0999d0b663"
+        },
+        "data": {
+          "mode": "expired-clock",
+          "value": null,
+          "elapsedMs": 6.417900000000003,
+          "helperSourceSha256": "52781c8197683b30d34fbb39c6fdeebedc636a77dd72ce7bf4cca541d31a4e37",
+          "clockCalls": 2
+        }
+      },
+      {
+        "status": "complete",
+        "mode": "oracle-004",
+        "stateHash": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff",
+        "sourceHashes": {
+          "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+          "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+          "AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+          "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+          "MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+          "MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+          "MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+          "MultiplayerStandardDefense.js": "432bc42f2ca8015be00ab11fcada36b895314e6575794a9bfbfc2f0999d0b663"
+        },
+        "data": {
+          "stateHash": "6dfd196a31c1704f34dd4972ca17d1976a9aafb3d4b00d90d1573c73162f139d",
+          "state": {
+            "archivedContent": "complete native state",
+            "items": 24,
+            "compactJsonUtf8Sha256": "6dfd196a31c1704f34dd4972ca17d1976a9aafb3d4b00d90d1573c73162f139d"
+          },
+          "prefix": [
+            {
+              "actor": "BLACK",
+              "type": "move",
+              "point": [
+                0,
+                3
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "type": "move",
+              "point": [
+                0,
+                4
+              ]
+            },
+            {
+              "actor": "BLACK",
+              "type": "move",
+              "point": [
+                0,
+                2
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "type": "move",
+              "point": [
+                3,
+                0
+              ]
+            },
+            {
+              "actor": "BLACK",
+              "type": "move",
+              "point": [
+                2,
+                2
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "type": "move",
+              "point": [
+                1,
+                2
+              ]
+            },
+            {
+              "actor": "BLACK",
+              "type": "move",
+              "point": [
+                2,
+                0
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "type": "move",
+              "point": [
+                1,
+                1
+              ]
+            }
+          ],
+          "before": {
+            "actor": "BLACK",
+            "consecutiveSkips": 0,
+            "remaining": [
+              "BLACK",
+              "WHITE"
+            ],
+            "gameOver": false,
+            "rootMode": "classic"
+          },
+          "helperGuardEligible": false,
+          "actual": {
+            "mode": "actual",
+            "value": null,
+            "elapsedMs": 0.31090000000000373,
+            "helperSourceSha256": "52781c8197683b30d34fbb39c6fdeebedc636a77dd72ce7bf4cca541d31a4e37",
+            "clockCalls": null
+          },
+          "fixed": {
+            "mode": "fixed-clock",
+            "value": null,
+            "elapsedMs": 0.02790000000000248,
+            "helperSourceSha256": "52781c8197683b30d34fbb39c6fdeebedc636a77dd72ce7bf4cca541d31a4e37",
+            "clockCalls": 0
+          },
+          "pass": {
+            "success": true,
+            "gameOver": false,
+            "consecutiveSkips": 1,
+            "areas": null,
+            "winner": null
+          }
+        }
+      },
+      {
+        "status": "complete",
+        "mode": "actual",
+        "stateHash": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff",
+        "sourceHashes": {
+          "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+          "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+          "AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+          "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+          "MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+          "MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+          "MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+          "MultiplayerStandardDefense.js": "432bc42f2ca8015be00ab11fcada36b895314e6575794a9bfbfc2f0999d0b663"
+        },
+        "data": {
+          "mode": "actual",
+          "request": {
+            "type": "COMPUTE",
+            "requestId": "winning-pass-actual",
+            "serializedState": {
+              "archivedContent": "complete native state",
+              "items": 26,
+              "compactJsonUtf8Sha256": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff"
+            },
+            "aiPlayer": "BLACK",
+            "strategy": "multiplayer",
+            "modelId": "multiplayer-hard-v1",
+            "timeLimitMs": 3000,
+            "topN": 5,
+            "seed": 20261117
+          },
+          "result": {
+            "type": "RESULT",
+            "moves": [
+              {
+                "type": "move",
+                "point": [
+                  14,
+                  0
+                ],
+                "score": 0.7930420661095658,
+                "margin": 0.22112403100775194,
+                "baseScore": 2.1708511187561,
+                "prior": 0,
+                "visits": 1
+              },
+              {
+                "type": "move",
+                "point": [
+                  12,
+                  0
+                ],
+                "score": 0.7930420661095658,
+                "margin": 0.22112403100775194,
+                "baseScore": 2.1479466013559048,
+                "prior": 0,
+                "visits": 1
+              },
+              {
+                "type": "move",
+                "point": [
+                  13,
+                  1
+                ],
+                "score": 0.7930420661095658,
+                "margin": 0.22112403100775194,
+                "baseScore": 2.070718202677181,
+                "prior": 0,
+                "visits": 1
+              },
+              {
+                "type": "move",
+                "point": [
+                  9,
+                  0
+                ],
+                "score": 0.7930420661095658,
+                "margin": 0.22112403100775194,
+                "baseScore": 1.9734775133182278,
+                "prior": 0,
+                "visits": 1
+              },
+              {
+                "type": "move",
+                "point": [
+                  12,
+                  2
+                ],
+                "score": 0.7930420661095658,
+                "margin": 0.22112403100775194,
+                "baseScore": 1.9603039905649922,
+                "prior": 0,
+                "visits": 1
+              }
+            ],
+            "currentPlayer": "BLACK",
+            "positionRevision": 21
+          },
+          "messages": {
+            "archivedContent": "Worker message sequence",
+            "items": 2,
+            "compactJsonUtf8Sha256": "86564845e777ce37e28f0720d854de898b710f7c8391dadccf9cdfa0746464ca",
+            "types": [
+              "READY",
+              "RESULT"
+            ],
+            "finalResult": {
+              "type": "RESULT",
+              "moves": [
+                {
+                  "type": "move",
+                  "point": [
+                    14,
+                    0
+                  ],
+                  "score": 0.7930420661095658,
+                  "margin": 0.22112403100775194,
+                  "baseScore": 2.1708511187561,
+                  "prior": 0,
+                  "visits": 1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    12,
+                    0
+                  ],
+                  "score": 0.7930420661095658,
+                  "margin": 0.22112403100775194,
+                  "baseScore": 2.1479466013559048,
+                  "prior": 0,
+                  "visits": 1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    13,
+                    1
+                  ],
+                  "score": 0.7930420661095658,
+                  "margin": 0.22112403100775194,
+                  "baseScore": 2.070718202677181,
+                  "prior": 0,
+                  "visits": 1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    9,
+                    0
+                  ],
+                  "score": 0.7930420661095658,
+                  "margin": 0.22112403100775194,
+                  "baseScore": 1.9734775133182278,
+                  "prior": 0,
+                  "visits": 1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    12,
+                    2
+                  ],
+                  "score": 0.7930420661095658,
+                  "margin": 0.22112403100775194,
+                  "baseScore": 1.9603039905649922,
+                  "prior": 0,
+                  "visits": 1
+                }
+              ],
+              "currentPlayer": "BLACK",
+              "positionRevision": 21
+            }
+          },
+          "elapsedMs": 858.9148,
+          "transform": null
+        }
+      },
+      {
+        "status": "complete",
+        "mode": "fixed-clock",
+        "stateHash": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff",
+        "sourceHashes": {
+          "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+          "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+          "AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+          "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+          "MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+          "MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+          "MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+          "MultiplayerStandardDefense.js": "432bc42f2ca8015be00ab11fcada36b895314e6575794a9bfbfc2f0999d0b663"
+        },
+        "data": {
+          "mode": "fixed-clock",
+          "request": {
+            "type": "COMPUTE",
+            "requestId": "winning-pass-fixed-clock",
+            "serializedState": {
+              "archivedContent": "complete native state",
+              "items": 26,
+              "compactJsonUtf8Sha256": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff"
+            },
+            "aiPlayer": "BLACK",
+            "strategy": "multiplayer",
+            "modelId": "multiplayer-hard-v1",
+            "timeLimitMs": 3000,
+            "topN": 5,
+            "seed": 20261117
+          },
+          "result": {
+            "type": "RESULT",
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ],
+            "currentPlayer": "BLACK",
+            "positionRevision": 21
+          },
+          "messages": {
+            "archivedContent": "Worker message sequence",
+            "items": 2,
+            "compactJsonUtf8Sha256": "4b8dd8ac3e2b7b6bbc26ace54f40a941bb505f6c1b98822d45685e44ef03f40c",
+            "types": [
+              "READY",
+              "RESULT"
+            ],
+            "finalResult": {
+              "type": "RESULT",
+              "moves": [
+                {
+                  "point": null,
+                  "type": "pass",
+                  "score": 1000000
+                }
+              ],
+              "currentPlayer": "BLACK",
+              "positionRevision": 21
+            }
+          },
+          "elapsedMs": 192.02619999999996,
+          "transform": {
+            "singleBehaviorChange": {
+              "from": "canonicalTerminalWinningPass(engine, aiPlayer)",
+              "to": "canonicalTerminalWinningPass(engine, aiPlayer, () => 0)"
+            },
+            "importResolution": "relative specifiers converted to the same absolute file URLs",
+            "transformedSha256": "231963aa391b951670ae11526182494bc637a27c54f9ee40376323b9d4c60d55"
+          }
+        }
+      }
+    ]
+  },
+  "generatorSha256": "a6c78e24cef9a1e0e2dd9d76c89ed5b948fa6b16e6cb452c04ac0159b8c70b18"
+}

@@ -1,0 +1,6277 @@
+{
+  "schema": "lifeline-compact-evidence-v1",
+  "originalPath": "working/docs/verification/ai-root-cause-20261117/paired-validation-summary-v1.json",
+  "archivePath": "working/tmp/ai-root-cause-20261117/evidence-raw/paired-validation-summary-v1.json",
+  "originalSha256": "c5887acaf9dda1f63b0a46d3e73870ef0f741d51f81d0808f4315adb29f1c42c",
+  "originalBytes": 386922,
+  "evidence": {
+    "schema": "paired-validation-summary-v1",
+    "identity": {
+      "schema": "paired-execution-identity-v1",
+      "baselineCommit": "c83d177dd38f262363a4c1c9347776a91a173b5e",
+      "baselineOriginalSha256": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+      "baselineTransformedSha256": "8be3cb75d51e89a24b91d0b71971845f8f77385b4b43fe6b4578cb4c76d626b6",
+      "candidateSha256": "aaea878821ad4ce4504a1bee2231ff6d8a62aa9002c50dbfd042a54ae3beb2d1",
+      "exactSha256": "9bfe63ec115f235ffadfb8d14d305d2862cfaff107b6144ad1ffc1283479022a",
+      "oracleSha256": "39f9dde20b8819637571b237bf3ec6d933ffe8640bd5a280d52bfcf8e0170ddb",
+      "witness004Sha256": "3ba23a709ff6d9fc54e1bc093e1fe9e921771f99c11331ea01b56862fef552e7",
+      "dependencies": {
+        "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+        "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+        "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+        "RootTacticalOverlay.js": "8b9a9548e7fe91e8c2cdcf631b63b57cdab059f4be9aee6749b47809a00f9b38"
+      },
+      "scriptSha256": "cd6a36cae1ca6df7cb48327b428ddb25d574d7d294ece20f19f93472d7aaa3ad",
+      "holdoutSha256": "ecfeb1c4a2558d0f22131bf4d953523cb02dffee59e14a03c583e8be91efa355",
+      "budget": {
+        "depth": 2,
+        "timeLimitMs": 3000,
+        "topN": 5,
+        "enableProgress": true,
+        "oracleTimeMs": 1000,
+        "oracleNodes": 100000,
+        "gameMaxMs": 10000,
+        "gameMaxActions": 40,
+        "batchMaxMs": 105000
+      },
+      "independentTrainingSeeds": 0
+    },
+    "holdout": {
+      "total": 48,
+      "referenceSolved": 41,
+      "referenceUnknown": 7
+    },
+    "stats": {
+      "improved": 0,
+      "degraded": 0,
+      "same": 41,
+      "unknown": 7,
+      "notRun": 0,
+      "errors": 0
+    },
+    "phaseCounts": {
+      "baseline": {
+        "not-applicable": 48
+      },
+      "candidate": {
+        "not-applicable": 13,
+        "complete": 23,
+        "incomplete": 12
+      }
+    },
+    "latency": {
+      "baseline": {
+        "n": 48,
+        "meanMs": 124.5508687499999,
+        "maxMs": 183.6288000000004,
+        "medianMs": 122.55410000000029
+      },
+      "candidate": {
+        "n": 48,
+        "meanMs": 168.47591458333338,
+        "maxMs": 292.5020000000004,
+        "medianMs": 160.3755999999994
+      }
+    },
+    "rows": [
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 0,
+        "stateHash": "09c6a44e2929b9634d5876090a40078ab6eef3964dca37aea889ca69bed38451",
+        "referenceStatus": "unknown",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": null,
+            "wallMs": 100.7738,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": null,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {},
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          },
+          "candidate": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": null,
+            "wallMs": 91.28539999999998,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": null,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "native-terminal-winning-pass",
+              "partial": false,
+              "complete": true
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 1,
+        "stateHash": "4ab9331a20d59c605269e4bacb9afd712f2092b565c109eac73462aca771c664",
+        "referenceStatus": "solved",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              1,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 113.053,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  2
+                ],
+                "score": 1000000
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              1,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 113.1286,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "complete",
+              "bestValue": 1,
+              "nodes": 2,
+              "cutoffs": 0,
+              "elapsedMs": 7.614200000000096,
+              "reason": null,
+              "rootActionsCompleted": 2,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": 1,
+              "selectedOutcome": 1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  2
+                ],
+                "score": 1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 2,
+        "stateHash": "10d2ae60bf1cfbbfd981748b0c23728d648eb2d47e5407a7c707782d53a77438",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 104.6268,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {},
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          },
+          "candidate": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 94.66949999999986,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "native-terminal-winning-pass",
+              "partial": false,
+              "complete": true
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 3,
+        "stateHash": "6c7b3b0d773371233887053d002204b0636591ecafcf9a1178ad5e10f0894309",
+        "referenceStatus": "solved",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              1,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 122.25739999999996,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  2
+                ],
+                "score": 50
+              },
+              {
+                "point": [
+                  1,
+                  0
+                ],
+                "score": -49
+              },
+              {
+                "point": [
+                  1,
+                  1
+                ],
+                "score": -54
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              1,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 174.00139999999988,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "complete",
+              "bestValue": 1,
+              "nodes": 50,
+              "cutoffs": 8,
+              "elapsedMs": 61.96550000000002,
+              "reason": null,
+              "rootActionsCompleted": 4,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": 1,
+              "selectedOutcome": 1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  2
+                ],
+                "score": 1000000,
+                "scoreSource": "exact-terminal-outcome"
+              },
+              {
+                "point": [
+                  1,
+                  0
+                ],
+                "score": 1000000,
+                "scoreSource": "exact-terminal-outcome"
+              },
+              {
+                "point": [
+                  1,
+                  1
+                ],
+                "score": 1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 4,
+        "stateHash": "7b5f95823014ab294cd52a164555f4b2295ba74464547f03cc028f092242815e",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              1,
+              1
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 118.56950000000006,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  1
+                ],
+                "score": -96
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              1,
+              1
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 141.1404,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "complete",
+              "bestValue": -1,
+              "nodes": 32,
+              "cutoffs": 6,
+              "elapsedMs": 36.024400000000014,
+              "reason": null,
+              "rootActionsCompleted": 2,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": -1,
+              "selectedOutcome": -1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  1
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 5,
+        "stateHash": "af1adafc9cab6f34f4c9761e3f3e5cdd665eb46df6c9e73f5ee45f28b2fc8ec4",
+        "referenceStatus": "solved",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              1,
+              3
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 122.5492999999999,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": -16
+              },
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": -91
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              1,
+              3
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 185.45540000000005,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "complete",
+              "bestValue": -1,
+              "nodes": 77,
+              "cutoffs": 13,
+              "elapsedMs": 67.8599999999999,
+              "reason": null,
+              "rootActionsCompleted": 3,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": -1,
+              "selectedOutcome": -1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              },
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 6,
+        "stateHash": "9873e1c101ac0366d728c46799f8bd2e6d3052dc93c59e01672aef1ed1c309e8",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              1,
+              3
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 140.07459999999992,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": -239
+              },
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": -321.5
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              1,
+              3
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 159.4670000000001,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "complete",
+              "bestValue": -1,
+              "nodes": 24,
+              "cutoffs": 2,
+              "elapsedMs": 29.046499999999924,
+              "reason": null,
+              "rootActionsCompleted": 3,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": -1,
+              "selectedOutcome": -1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              },
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 7,
+        "stateHash": "ea73b3b855892bdf85f11a68b088796bc88913c9a44ad59b72a7cc3dabf43a1c",
+        "referenceStatus": "solved",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              2,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 0,
+            "wallMs": 98.66380000000026,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 0,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  2
+                ],
+                "score": 0
+              },
+              {
+                "point": [
+                  1,
+                  1
+                ],
+                "score": -1000000
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              2,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 0,
+            "wallMs": 116.16290000000026,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 0,
+            "phase": {
+              "status": "complete",
+              "bestValue": 0,
+              "nodes": 3,
+              "cutoffs": 0,
+              "elapsedMs": 6.101999999999862,
+              "reason": null,
+              "rootActionsCompleted": 3,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": 0,
+              "selectedOutcome": 0,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  2
+                ],
+                "score": 0,
+                "scoreSource": "exact-terminal-outcome"
+              },
+              {
+                "point": [
+                  1,
+                  1
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 8,
+        "stateHash": "efb7ea1d132c1d6550982260baf76f87dd6d15d8c4acb171ec34aed448c1add4",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 86.12429999999995,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {},
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          },
+          "candidate": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 87.32400000000007,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "native-terminal-winning-pass",
+              "partial": false,
+              "complete": true
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 9,
+        "stateHash": "13e837b10969b3ca8db5640c82f7fd7cde909841cfb9e56606d89a46de7f2f00",
+        "referenceStatus": "solved",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              2,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 132.5940999999998,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  2
+                ],
+                "score": -131.5
+              },
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": -18.5
+              },
+              {
+                "point": [
+                  0,
+                  3
+                ],
+                "score": -19.5
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              2,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 177.6922999999997,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "complete",
+              "bestValue": -1,
+              "nodes": 69,
+              "cutoffs": 12,
+              "elapsedMs": 54.40890000000036,
+              "reason": null,
+              "rootActionsCompleted": 4,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": -1,
+              "selectedOutcome": -1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  2
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              },
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              },
+              {
+                "point": [
+                  0,
+                  3
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 10,
+        "stateHash": "2f9a4f487b40579fce09619e6c8b2a02d27f92c5398a9c657e22fd841700f7b3",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              2,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 0,
+            "wallMs": 152.71500000000015,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 0,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  2
+                ],
+                "score": -50
+              },
+              {
+                "point": [
+                  0,
+                  3
+                ],
+                "score": -48
+              },
+              {
+                "point": [
+                  1,
+                  2
+                ],
+                "score": -110.5
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              2,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 0,
+            "wallMs": 271.48720000000003,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 0,
+            "phase": {
+              "status": "incomplete",
+              "bestValue": null,
+              "nodes": 86,
+              "cutoffs": 10,
+              "elapsedMs": 100.35820000000012,
+              "reason": "time"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  2
+                ],
+                "score": -50
+              },
+              {
+                "point": [
+                  0,
+                  3
+                ],
+                "score": -48
+              },
+              {
+                "point": [
+                  1,
+                  2
+                ],
+                "score": -110.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 11,
+        "stateHash": "9c6e29374b41278e709dd92dea78e197777cc714d25b4a64c39ab8dc6b16051a",
+        "referenceStatus": "solved",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 92.8737000000001,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {},
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          },
+          "candidate": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 97.0009,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "native-terminal-winning-pass",
+              "partial": false,
+              "complete": true
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 12,
+        "stateHash": "53c6e498ef29d68bff73d056001d390d311e63d691ed9da61dcaf830e656fa72",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 107.97460000000001,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {},
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          },
+          "candidate": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 89.00379999999996,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "native-terminal-winning-pass",
+              "partial": false,
+              "complete": true
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 13,
+        "stateHash": "7d4ba634cccb8e00b3a3dca4cd2a52bec4b1c3c118a92523ca71568a9d9bd0f8",
+        "referenceStatus": "solved",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              1,
+              1
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 139.04750000000013,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  1
+                ],
+                "score": -21
+              },
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": -183.5
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              1,
+              1
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 172.74540000000025,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "complete",
+              "bestValue": -1,
+              "nodes": 24,
+              "cutoffs": 3,
+              "elapsedMs": 32.591799999999694,
+              "reason": null,
+              "rootActionsCompleted": 3,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": -1,
+              "selectedOutcome": -1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  1
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              },
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 14,
+        "stateHash": "14082107f555bde3514ecc56e9720ca0189b43cadd114a00ea856a89640c9d09",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 95.33209999999963,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {},
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          },
+          "candidate": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 95.4973,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "native-terminal-winning-pass",
+              "partial": false,
+              "complete": true
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 15,
+        "stateHash": "64df15c9db2bd9b3d2ba476de99b975ffb3f0e7c8f67c2cf90d3ce4bdc945416",
+        "referenceStatus": "solved",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              1,
+              3
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 153.0618999999997,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": -4
+              },
+              {
+                "point": [
+                  2,
+                  0
+                ],
+                "score": -50.5
+              },
+              {
+                "point": [
+                  1,
+                  0
+                ],
+                "score": -58
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              1,
+              3
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 247.5612999999994,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "incomplete",
+              "bestValue": null,
+              "nodes": 73,
+              "cutoffs": 19,
+              "elapsedMs": 101.24200000000019,
+              "reason": "time"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": -4
+              },
+              {
+                "point": [
+                  2,
+                  0
+                ],
+                "score": -50.5
+              },
+              {
+                "point": [
+                  1,
+                  0
+                ],
+                "score": -58
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 16,
+        "stateHash": "d4e1a560104362cb7a3d20bce63b2c1a5d5b03b65cd85b4d9aae51552f5af392",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              0,
+              3
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 112.44989999999962,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  0,
+                  3
+                ],
+                "score": 1000000
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              0,
+              3
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 127.35829999999987,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "complete",
+              "bestValue": 1,
+              "nodes": 6,
+              "cutoffs": 0,
+              "elapsedMs": 13.353100000000268,
+              "reason": null,
+              "rootActionsCompleted": 2,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": 1,
+              "selectedOutcome": 1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  0,
+                  3
+                ],
+                "score": 1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 17,
+        "stateHash": "f37df11de69cc621cd3e1101ae4a5197643934627956b5809d736b5dfcb6ea7d",
+        "referenceStatus": "solved",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              1,
+              3
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 125.4377000000004,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": 46
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              1,
+              3
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 149.41370000000006,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "complete",
+              "bestValue": 1,
+              "nodes": 15,
+              "cutoffs": 2,
+              "elapsedMs": 20.63879999999972,
+              "reason": null,
+              "rootActionsCompleted": 2,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": 1,
+              "selectedOutcome": 1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": 1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 18,
+        "stateHash": "86a311331a5b941ec5b8c2685db95bf75cffb3172532184dbf8c6366a454c478",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 100.07790000000023,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {},
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          },
+          "candidate": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 100.1831000000002,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "native-terminal-winning-pass",
+              "partial": false,
+              "complete": true
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 19,
+        "stateHash": "df9dfa5e9743bab7715a6400882d101d9557f27f81789ac409d4a439e5077253",
+        "referenceStatus": "unknown",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              1,
+              0
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": null,
+            "wallMs": 145.13460000000032,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  0
+                ],
+                "score": -142
+              },
+              {
+                "point": [
+                  2,
+                  0
+                ],
+                "score": -138
+              },
+              {
+                "point": [
+                  0,
+                  1
+                ],
+                "score": -146
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              1,
+              0
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": null,
+            "wallMs": 238.6258000000007,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "incomplete",
+              "bestValue": null,
+              "nodes": 89,
+              "cutoffs": 31,
+              "elapsedMs": 101.72719999999936,
+              "reason": "time"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  0
+                ],
+                "score": -142
+              },
+              {
+                "point": [
+                  2,
+                  0
+                ],
+                "score": -138
+              },
+              {
+                "point": [
+                  0,
+                  1
+                ],
+                "score": -146
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 20,
+        "stateHash": "10293331c4ef9549b08b5fb0b2801b2287d28399bb2eddcdfa627712ac9bcd35",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 97.57719999999972,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {},
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          },
+          "candidate": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 97.47000000000025,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "native-terminal-winning-pass",
+              "partial": false,
+              "complete": true
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 21,
+        "stateHash": "944842a73e60f1b9780dd2b7e707ca65ed4b0889c9004d17c9e446fdc63ffdc3",
+        "referenceStatus": "solved",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 100.17399999999998,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {},
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          },
+          "candidate": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 102.59619999999995,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "native-terminal-winning-pass",
+              "partial": false,
+              "complete": true
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 22,
+        "stateHash": "eb4180ddb1abf81f5c08ae0fe7b9060df6d5433a0ee4331e712a6d668df86af7",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 115.16820000000007,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {},
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          },
+          "candidate": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 124.24290000000019,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "native-terminal-winning-pass",
+              "partial": false,
+              "complete": true
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261118,
+        "index": 23,
+        "stateHash": "5bb2efbbb754f08a7b9f3f47f3aa4e72cb6b091b8c9d9b668f27ecd7e4d99742",
+        "referenceStatus": "solved",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 136.7435999999998,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": -46
+              },
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": -91
+              }
+            ]
+          },
+          "candidate": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 171.79460000000017,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "complete",
+              "bestValue": -1,
+              "nodes": 9,
+              "cutoffs": 1,
+              "elapsedMs": 21.43170000000009,
+              "reason": null,
+              "rootActionsCompleted": 2,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": -1,
+              "selectedOutcome": -1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              },
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 0,
+        "stateHash": "6e702fefdaf266d6181b8baf12eb6c95a7e1c4f8c808955a63fb0d11880cfbda",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              0,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 141.89149999999972,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  0,
+                  2
+                ],
+                "score": -195
+              },
+              {
+                "point": [
+                  1,
+                  1
+                ],
+                "score": -356
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              0,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 232.13400000000001,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "complete",
+              "bestValue": -1,
+              "nodes": 36,
+              "cutoffs": 2,
+              "elapsedMs": 52.69620000000032,
+              "reason": null,
+              "rootActionsCompleted": 3,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": -1,
+              "selectedOutcome": -1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  0,
+                  2
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              },
+              {
+                "point": [
+                  1,
+                  1
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 1,
+        "stateHash": "55858168719fa29bba05ec7f084612b6602e2268934cdc205af956326e47455a",
+        "referenceStatus": "solved",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              2,
+              1
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 122.55410000000029,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": -288.5
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              2,
+              1
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 217.22779999999966,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "complete",
+              "bestValue": -1,
+              "nodes": 38,
+              "cutoffs": 12,
+              "elapsedMs": 83.85109999999986,
+              "reason": null,
+              "rootActionsCompleted": 2,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": -1,
+              "selectedOutcome": -1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 2,
+        "stateHash": "130d4b68eecdd59398a20e7f326569b15bb700593a5c4fb21747a2b6b9c79e0d",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 84.3173999999999,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {},
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          },
+          "candidate": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 91.8729000000003,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "native-terminal-winning-pass",
+              "partial": false,
+              "complete": true
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 3,
+        "stateHash": "a5c477c4162be8bff20ab2203ffbfd13a30ddd789ecc2397471ce7ed5e0e20b1",
+        "referenceStatus": "solved",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              1,
+              3
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 126.1274000000003,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": 20
+              },
+              {
+                "point": [
+                  2,
+                  2
+                ],
+                "score": -3
+              },
+              {
+                "point": [
+                  1,
+                  0
+                ],
+                "score": -30
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              1,
+              3
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 227.30419999999958,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "incomplete",
+              "bestValue": null,
+              "nodes": 123,
+              "cutoffs": 21,
+              "elapsedMs": 100.75420000000031,
+              "reason": "time"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": 20
+              },
+              {
+                "point": [
+                  2,
+                  2
+                ],
+                "score": -3
+              },
+              {
+                "point": [
+                  1,
+                  0
+                ],
+                "score": -30
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 4,
+        "stateHash": "97771620327c472f7a65d4bbb7741b0a754b88f4f7b637e7dd00a9e7a334256d",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 88.07200000000012,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {},
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          },
+          "candidate": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 84.49579999999878,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "native-terminal-winning-pass",
+              "partial": false,
+              "complete": true
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 5,
+        "stateHash": "26832895b6fc6fdd43b933e313841d648c749260094872315d7814fcadc148b0",
+        "referenceStatus": "solved",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              0,
+              3
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 130.59269999999924,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  0,
+                  3
+                ],
+                "score": 1000000
+              },
+              {
+                "point": [
+                  1,
+                  1
+                ],
+                "score": 63
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              0,
+              3
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 152.69590000000062,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "complete",
+              "bestValue": 1,
+              "nodes": 16,
+              "cutoffs": 3,
+              "elapsedMs": 29.02599999999984,
+              "reason": null,
+              "rootActionsCompleted": 3,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": 1,
+              "selectedOutcome": 1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  0,
+                  3
+                ],
+                "score": 1000000,
+                "scoreSource": "exact-terminal-outcome"
+              },
+              {
+                "point": [
+                  1,
+                  1
+                ],
+                "score": 1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 6,
+        "stateHash": "37f1ffd1aafb75210a6ccaf4fd94af591679c14978b4518f17758c1bb2616182",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              2,
+              1
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 183.6288000000004,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": -90
+              },
+              {
+                "point": [
+                  0,
+                  3
+                ],
+                "score": -181.5
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              2,
+              1
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 292.5020000000004,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "incomplete",
+              "bestValue": null,
+              "nodes": 85,
+              "cutoffs": 22,
+              "elapsedMs": 100.96889999999985,
+              "reason": "time"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": -90
+              },
+              {
+                "point": [
+                  0,
+                  3
+                ],
+                "score": -181.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 7,
+        "stateHash": "58bac6cba82cc5b4e8e11fa654224561404f89d5ba128f54d0386d33eb7d0731",
+        "referenceStatus": "solved",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              1,
+              1
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 134.81820000000153,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  1
+                ],
+                "score": -54
+              },
+              {
+                "point": [
+                  0,
+                  3
+                ],
+                "score": -50
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              1,
+              1
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 260.5622999999996,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "incomplete",
+              "bestValue": null,
+              "nodes": 77,
+              "cutoffs": 16,
+              "elapsedMs": 101.1190000000006,
+              "reason": "time"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  1
+                ],
+                "score": -54
+              },
+              {
+                "point": [
+                  0,
+                  3
+                ],
+                "score": -50
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 8,
+        "stateHash": "4379a66a80f0ec317b2c4fefb8d641705b1ceb0e672c0a7b4237f969814856b6",
+        "referenceStatus": "unknown",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": null,
+            "wallMs": 109.89210000000094,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": null,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 0
+              },
+              {
+                "point": [
+                  3,
+                  0
+                ],
+                "score": -16
+              },
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": -34
+              }
+            ]
+          },
+          "candidate": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": null,
+            "wallMs": 216.1790000000001,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": null,
+            "phase": {
+              "status": "incomplete",
+              "bestValue": null,
+              "nodes": 88,
+              "cutoffs": 11,
+              "elapsedMs": 101.1260999999995,
+              "reason": "time"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 0
+              },
+              {
+                "point": [
+                  3,
+                  0
+                ],
+                "score": -16
+              },
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": -34
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 9,
+        "stateHash": "69151df9f45aa0852a27ad22df5a31029c2ff15f62c73bff92e6092b7f7e1458",
+        "referenceStatus": "solved",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              1,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 135.82070000000022,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  2
+                ],
+                "score": 1000000
+              },
+              {
+                "point": [
+                  2,
+                  2
+                ],
+                "score": 1000000
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              1,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 144.54079999999885,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "complete",
+              "bestValue": 1,
+              "nodes": 14,
+              "cutoffs": 0,
+              "elapsedMs": 17.6859000000004,
+              "reason": null,
+              "rootActionsCompleted": 3,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": 1,
+              "selectedOutcome": 1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  2
+                ],
+                "score": 1000000,
+                "scoreSource": "exact-terminal-outcome"
+              },
+              {
+                "point": [
+                  2,
+                  2
+                ],
+                "score": 1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 10,
+        "stateHash": "727c121b75f0823892db59d35bc1a68ecfb1aae8566dd403cde4a8d056c267e9",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 104.21479999999974,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {},
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          },
+          "candidate": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 97.0573000000004,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "native-terminal-winning-pass",
+              "partial": false,
+              "complete": true
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 11,
+        "stateHash": "462e9fbbe052d8df685831d433d48424c09d91c3d073cc3ff7c4022454f190da",
+        "referenceStatus": "solved",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              2,
+              1
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 162.56940000000031,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": -70
+              },
+              {
+                "point": [
+                  2,
+                  2
+                ],
+                "score": 121
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              2,
+              1
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 258.2455000000009,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "complete",
+              "bestValue": 1,
+              "nodes": 75,
+              "cutoffs": 11,
+              "elapsedMs": 98.04420000000027,
+              "reason": null,
+              "rootActionsCompleted": 3,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": 1,
+              "selectedOutcome": 1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 1000000,
+                "scoreSource": "exact-terminal-outcome"
+              },
+              {
+                "point": [
+                  2,
+                  2
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 12,
+        "stateHash": "c694ca01d49173b25e70f05117408cf234b7014c78863ea4fbe47a4124b27ebe",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              2,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 120.74020000000019,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  2
+                ],
+                "score": 35
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              2,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 176.96379999999954,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "complete",
+              "bestValue": -1,
+              "nodes": 22,
+              "cutoffs": 1,
+              "elapsedMs": 45.714099999999235,
+              "reason": null,
+              "rootActionsCompleted": 2,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": -1,
+              "selectedOutcome": -1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  2
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 13,
+        "stateHash": "152a28caf13619c07fe7e700b90b5fe8d9dc319ffb1b61fd0ee68b84ba602511",
+        "referenceStatus": "unknown",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": null,
+            "wallMs": 140.23139999999876,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": null,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 0
+              },
+              {
+                "point": [
+                  1,
+                  1
+                ],
+                "score": -11
+              },
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": -103
+              },
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": -107.5
+              }
+            ]
+          },
+          "candidate": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": null,
+            "wallMs": 234.53160000000025,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": null,
+            "phase": {
+              "status": "incomplete",
+              "bestValue": null,
+              "nodes": 83,
+              "cutoffs": 20,
+              "elapsedMs": 100.80679999999847,
+              "reason": "time"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 0
+              },
+              {
+                "point": [
+                  1,
+                  1
+                ],
+                "score": -11
+              },
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": -103
+              },
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": -107.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 14,
+        "stateHash": "dd0d7fa3a038be2ad1a0c1a89c5897b205e829c0a703b6ac1ff22fdcd7bc288d",
+        "referenceStatus": "unknown",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              2,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": null,
+            "wallMs": 161.5609999999997,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  2
+                ],
+                "score": -96
+              },
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": -195.5
+              },
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": -200
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              2,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": null,
+            "wallMs": 264.59569999999985,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "incomplete",
+              "bestValue": null,
+              "nodes": 65,
+              "cutoffs": 12,
+              "elapsedMs": 100.428100000001,
+              "reason": "time"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  2
+                ],
+                "score": -96
+              },
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": -195.5
+              },
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": -200
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 15,
+        "stateHash": "d77e95f21abbd9eaf3e23d722fa628a8e15c875f015beb9b839523bf41094cd4",
+        "referenceStatus": "solved",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              2,
+              0
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 118.34199999999873,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  0
+                ],
+                "score": -1000000
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              2,
+              0
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 118.04870000000119,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "complete",
+              "bestValue": -1,
+              "nodes": 11,
+              "cutoffs": 1,
+              "elapsedMs": 13.719599999998536,
+              "reason": null,
+              "rootActionsCompleted": 2,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": -1,
+              "selectedOutcome": -1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  0
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 16,
+        "stateHash": "6b90842cf1108e2b5b511e6541556b07c1579f750b9afe3a98d8fcbd8d6273bf",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              0,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 135.36469999999827,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  0,
+                  2
+                ],
+                "score": -37
+              },
+              {
+                "point": [
+                  0,
+                  3
+                ],
+                "score": -41
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              0,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": -1,
+            "wallMs": 212.13760000000002,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": -1,
+            "phase": {
+              "status": "complete",
+              "bestValue": -1,
+              "nodes": 88,
+              "cutoffs": 18,
+              "elapsedMs": 72.47940000000017,
+              "reason": null,
+              "rootActionsCompleted": 3,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": -1,
+              "selectedOutcome": -1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  0,
+                  2
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              },
+              {
+                "point": [
+                  0,
+                  3
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 17,
+        "stateHash": "c50a4b76755e46af30597f7b1dd0bf9e5cf2952c7769b4f51585bbc5cd1c41b6",
+        "referenceStatus": "unknown",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              1,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": null,
+            "wallMs": 120.40129999999954,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  2
+                ],
+                "score": 34
+              },
+              {
+                "point": [
+                  3,
+                  1
+                ],
+                "score": -20.5
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              1,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": null,
+            "wallMs": 217.17209999999977,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "incomplete",
+              "bestValue": null,
+              "nodes": 130,
+              "cutoffs": 22,
+              "elapsedMs": 100.22830000000067,
+              "reason": "time"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  2
+                ],
+                "score": 34
+              },
+              {
+                "point": [
+                  3,
+                  1
+                ],
+                "score": -20.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 18,
+        "stateHash": "ae9e71275aecbf8caceb64764726a1944a9979978d365615e63d8fd4ec87d8f8",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 0,
+            "wallMs": 100.58669999999984,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 0,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 0
+              },
+              {
+                "point": [
+                  0,
+                  3
+                ],
+                "score": -22.5
+              }
+            ]
+          },
+          "candidate": {
+            "action": null,
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 0,
+            "wallMs": 160.3755999999994,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 0,
+            "phase": {
+              "status": "complete",
+              "bestValue": 0,
+              "nodes": 43,
+              "cutoffs": 5,
+              "elapsedMs": 51.178099999999176,
+              "reason": null,
+              "rootActionsCompleted": 2,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": 0,
+              "selectedOutcome": 0,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 0,
+                "scoreSource": "exact-terminal-outcome"
+              },
+              {
+                "point": [
+                  0,
+                  3
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 19,
+        "stateHash": "6d8321f9346097219fc42865088162f21097c8089618a07843681ae49f1f1779",
+        "referenceStatus": "solved",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              0,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 125.39569999999912,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  0,
+                  2
+                ],
+                "score": 1000000
+              },
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": 1000000
+              },
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": 1000000
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              0,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 127.76959999999963,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "complete",
+              "bestValue": 1,
+              "nodes": 4,
+              "cutoffs": 0,
+              "elapsedMs": 10.19510000000082,
+              "reason": null,
+              "rootActionsCompleted": 4,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": 1,
+              "selectedOutcome": 1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  0,
+                  2
+                ],
+                "score": 1000000,
+                "scoreSource": "exact-terminal-outcome"
+              },
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": 1000000,
+                "scoreSource": "exact-terminal-outcome"
+              },
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": 1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 20,
+        "stateHash": "549b0aaeb0900ca365050c5a3f0113443a8a9aec76f62d304ca9dc7de7ab9588",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              2,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 182.9444999999996,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  2
+                ],
+                "score": 45
+              },
+              {
+                "point": [
+                  0,
+                  3
+                ],
+                "score": -19
+              },
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": -44.5
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              2,
+              2
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 286.5169999999998,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "incomplete",
+              "bestValue": null,
+              "nodes": 93,
+              "cutoffs": 14,
+              "elapsedMs": 100.1776000000009,
+              "reason": "time"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  2
+                ],
+                "score": 45
+              },
+              {
+                "point": [
+                  0,
+                  3
+                ],
+                "score": -19
+              },
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": -44.5
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 21,
+        "stateHash": "5ea95ff624daf31788a7b89d6a64b8cb0af2b85d5a2068c26339da8d7ebc66cf",
+        "referenceStatus": "solved",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              1,
+              1
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 127.52149999999892,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  1
+                ],
+                "score": 1000000
+              },
+              {
+                "point": [
+                  0,
+                  2
+                ],
+                "score": 1000000
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              1,
+              1
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 151.33460000000014,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "complete",
+              "bestValue": 1,
+              "nodes": 7,
+              "cutoffs": 0,
+              "elapsedMs": 17.39890000000014,
+              "reason": null,
+              "rootActionsCompleted": 3,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": 1,
+              "selectedOutcome": 1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  1,
+                  1
+                ],
+                "score": 1000000,
+                "scoreSource": "exact-terminal-outcome"
+              },
+              {
+                "point": [
+                  0,
+                  2
+                ],
+                "score": 1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 22,
+        "stateHash": "ac53f69ece03c8734754aa551311f73ba4aad12e833c2e974f272c0d86d61987",
+        "referenceStatus": "solved",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              0,
+              3
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 131.73539999999957,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  0,
+                  3
+                ],
+                "score": 1000000
+              },
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": -38
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              0,
+              3
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": 1,
+            "wallMs": 164.19090000000142,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": 1,
+            "phase": {
+              "status": "complete",
+              "bestValue": 1,
+              "nodes": 26,
+              "cutoffs": 5,
+              "elapsedMs": 37.216199999998935,
+              "reason": null,
+              "rootActionsCompleted": 3,
+              "includesPass": true,
+              "allRootValuesExact": true,
+              "baselineOutcome": 1,
+              "selectedOutcome": 1,
+              "decisionChanged": false
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false,
+              "decisionSource": "exact-terminal-outcome"
+            },
+            "moves": [
+              {
+                "point": [
+                  0,
+                  3
+                ],
+                "score": 1000000,
+                "scoreSource": "exact-terminal-outcome"
+              },
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": -1000000,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "seed": 20261119,
+        "index": 23,
+        "stateHash": "806d772df04c251d13033ec27a70d0791205cbcc2f528d00c1162c3776c82c2d",
+        "referenceStatus": "unknown",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "results": {
+          "baseline": {
+            "action": [
+              2,
+              0
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": null,
+            "wallMs": 176.0637000000006,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": null,
+            "phase": {
+              "status": "not-applicable"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  0
+                ],
+                "score": -58
+              },
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": -153
+              },
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": -157.5
+              }
+            ]
+          },
+          "candidate": {
+            "action": [
+              2,
+              0
+            ],
+            "legal": true,
+            "actorMatches": true,
+            "referenceBest": null,
+            "wallMs": 273.08179999999993,
+            "status": "complete",
+            "error": null,
+            "chosenOutcome": null,
+            "phase": {
+              "status": "incomplete",
+              "bestValue": null,
+              "nodes": 65,
+              "cutoffs": 21,
+              "elapsedMs": 100.74909999999909,
+              "reason": "time"
+            },
+            "search": {
+              "algorithm": "minimax",
+              "completedDepth": 2,
+              "partial": false
+            },
+            "moves": [
+              {
+                "point": [
+                  2,
+                  0
+                ],
+                "score": -58
+              },
+              {
+                "point": [
+                  1,
+                  3
+                ],
+                "score": -153
+              },
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": -157.5
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "games": [
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 1,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/001.json",
+            "fileSha256": "c1e983a57cacc60345a9a683e292abd5a910c1006674e2ed59406b5f845b9e27",
+            "stateHash": "4ab9331a20d59c605269e4bacb9afd712f2092b565c109eac73462aca771c664",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "BLACK",
+              "terminal": false,
+              "outcome": 1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    2
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": -1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 2,
+              "cutoffs": 0,
+              "elapsedMs": 4.390700000000038,
+              "reason": null
+            }
+          },
+          "swapped": false,
+          "kind": "baseline"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": null,
+        "initialStateHash": "4ab9331a20d59c605269e4bacb9afd712f2092b565c109eac73462aca771c664",
+        "controlledActor": "BLACK",
+        "steps": 1,
+        "elapsedMs": 135,
+        "areas": {
+          "BLACK": 7,
+          "WHITE": 5
+        },
+        "finalStateHash": "9e46ac6542cc76f3a5ebfa7e4cf68cfedbe3ec53bebea41f6da80ec88ce581e4"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 1,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/001.json",
+            "fileSha256": "c1e983a57cacc60345a9a683e292abd5a910c1006674e2ed59406b5f845b9e27",
+            "stateHash": "4ab9331a20d59c605269e4bacb9afd712f2092b565c109eac73462aca771c664",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "BLACK",
+              "terminal": false,
+              "outcome": 1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    2
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": -1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 2,
+              "cutoffs": 0,
+              "elapsedMs": 4.390700000000038,
+              "reason": null
+            }
+          },
+          "swapped": false,
+          "kind": "candidate"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": null,
+        "initialStateHash": "4ab9331a20d59c605269e4bacb9afd712f2092b565c109eac73462aca771c664",
+        "controlledActor": "BLACK",
+        "steps": 1,
+        "elapsedMs": 136,
+        "areas": {
+          "BLACK": 7,
+          "WHITE": 5
+        },
+        "finalStateHash": "9e46ac6542cc76f3a5ebfa7e4cf68cfedbe3ec53bebea41f6da80ec88ce581e4"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 1,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/001.json",
+            "fileSha256": "c1e983a57cacc60345a9a683e292abd5a910c1006674e2ed59406b5f845b9e27",
+            "stateHash": "4ab9331a20d59c605269e4bacb9afd712f2092b565c109eac73462aca771c664",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "BLACK",
+              "terminal": false,
+              "outcome": 1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    2
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": -1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 2,
+              "cutoffs": 0,
+              "elapsedMs": 4.390700000000038,
+              "reason": null
+            }
+          },
+          "swapped": true,
+          "kind": "baseline"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": {
+          "status": "solved",
+          "actor": "WHITE",
+          "terminal": false,
+          "outcome": 1,
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                1,
+                2
+              ],
+              "status": "solved",
+              "outcome": 1
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": -1
+            }
+          ],
+          "rootActionsEnumerated": true,
+          "nodes": 2,
+          "cutoffs": 0,
+          "elapsedMs": 10.631200000000035,
+          "reason": null
+        },
+        "initialStateHash": "e0864bad1828d1811930ff8b1bf3f5d0d5896911c0ae5dc56abd7d22ddf5a670",
+        "controlledActor": "WHITE",
+        "steps": 1,
+        "elapsedMs": 115,
+        "areas": {
+          "BLACK": 5,
+          "WHITE": 7
+        },
+        "finalStateHash": "c51099683d9257f8bfada51c33d2e8a385ca9e95a706d9aba4bc1b6ddbe3f5dc"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 1,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/001.json",
+            "fileSha256": "c1e983a57cacc60345a9a683e292abd5a910c1006674e2ed59406b5f845b9e27",
+            "stateHash": "4ab9331a20d59c605269e4bacb9afd712f2092b565c109eac73462aca771c664",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "BLACK",
+              "terminal": false,
+              "outcome": 1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    2
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": -1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 2,
+              "cutoffs": 0,
+              "elapsedMs": 4.390700000000038,
+              "reason": null
+            }
+          },
+          "swapped": true,
+          "kind": "candidate"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": {
+          "status": "solved",
+          "actor": "WHITE",
+          "terminal": false,
+          "outcome": 1,
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                1,
+                2
+              ],
+              "status": "solved",
+              "outcome": 1
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": -1
+            }
+          ],
+          "rootActionsEnumerated": true,
+          "nodes": 2,
+          "cutoffs": 0,
+          "elapsedMs": 4.280100000000061,
+          "reason": null
+        },
+        "initialStateHash": "e0864bad1828d1811930ff8b1bf3f5d0d5896911c0ae5dc56abd7d22ddf5a670",
+        "controlledActor": "WHITE",
+        "steps": 1,
+        "elapsedMs": 124,
+        "areas": {
+          "BLACK": 5,
+          "WHITE": 7
+        },
+        "finalStateHash": "c51099683d9257f8bfada51c33d2e8a385ca9e95a706d9aba4bc1b6ddbe3f5dc"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 2,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/002.json",
+            "fileSha256": "738f4970bfdd6377f7565f077fffdaee2c4f0c19406c1005411324b4a46b3cc0",
+            "stateHash": "10d2ae60bf1cfbbfd981748b0c23728d648eb2d47e5407a7c707782d53a77438",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "WHITE",
+              "terminal": false,
+              "outcome": 1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    0,
+                    2
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    0,
+                    4
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": 1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 63,
+              "cutoffs": 8,
+              "elapsedMs": 75.30180000000001,
+              "reason": null
+            }
+          },
+          "swapped": false,
+          "kind": "baseline"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": null,
+        "initialStateHash": "10d2ae60bf1cfbbfd981748b0c23728d648eb2d47e5407a7c707782d53a77438",
+        "controlledActor": "WHITE",
+        "steps": 1,
+        "elapsedMs": 98,
+        "areas": {
+          "BLACK": 4,
+          "WHITE": 7
+        },
+        "finalStateHash": "2055fedea3ccae1f8c173c88d706c0047d68065a1a82b7edf44b63a4367da281"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 2,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/002.json",
+            "fileSha256": "738f4970bfdd6377f7565f077fffdaee2c4f0c19406c1005411324b4a46b3cc0",
+            "stateHash": "10d2ae60bf1cfbbfd981748b0c23728d648eb2d47e5407a7c707782d53a77438",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "WHITE",
+              "terminal": false,
+              "outcome": 1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    0,
+                    2
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    0,
+                    4
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": 1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 63,
+              "cutoffs": 8,
+              "elapsedMs": 75.30180000000001,
+              "reason": null
+            }
+          },
+          "swapped": false,
+          "kind": "candidate"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": null,
+        "initialStateHash": "10d2ae60bf1cfbbfd981748b0c23728d648eb2d47e5407a7c707782d53a77438",
+        "controlledActor": "WHITE",
+        "steps": 1,
+        "elapsedMs": 94,
+        "areas": {
+          "BLACK": 4,
+          "WHITE": 7
+        },
+        "finalStateHash": "2055fedea3ccae1f8c173c88d706c0047d68065a1a82b7edf44b63a4367da281"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 2,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/002.json",
+            "fileSha256": "738f4970bfdd6377f7565f077fffdaee2c4f0c19406c1005411324b4a46b3cc0",
+            "stateHash": "10d2ae60bf1cfbbfd981748b0c23728d648eb2d47e5407a7c707782d53a77438",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "WHITE",
+              "terminal": false,
+              "outcome": 1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    0,
+                    2
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    0,
+                    4
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": 1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 63,
+              "cutoffs": 8,
+              "elapsedMs": 75.30180000000001,
+              "reason": null
+            }
+          },
+          "swapped": true,
+          "kind": "baseline"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": {
+          "status": "solved",
+          "actor": "BLACK",
+          "terminal": false,
+          "outcome": 1,
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                0,
+                2
+              ],
+              "status": "solved",
+              "outcome": 1
+            },
+            {
+              "type": "move",
+              "point": [
+                0,
+                4
+              ],
+              "status": "solved",
+              "outcome": 1
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": 1
+            }
+          ],
+          "rootActionsEnumerated": true,
+          "nodes": 63,
+          "cutoffs": 8,
+          "elapsedMs": 71.99340000000007,
+          "reason": null
+        },
+        "initialStateHash": "27654ac62787f98de649265d2aa2020e6eef779287517f99f7d9e37c613760aa",
+        "controlledActor": "BLACK",
+        "steps": 1,
+        "elapsedMs": 95,
+        "areas": {
+          "BLACK": 7,
+          "WHITE": 4
+        },
+        "finalStateHash": "df394ccaf29243dfeb61ed5d17ce59e93cf59f8d438b133a482d6e6b986418a3"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 2,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/002.json",
+            "fileSha256": "738f4970bfdd6377f7565f077fffdaee2c4f0c19406c1005411324b4a46b3cc0",
+            "stateHash": "10d2ae60bf1cfbbfd981748b0c23728d648eb2d47e5407a7c707782d53a77438",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "WHITE",
+              "terminal": false,
+              "outcome": 1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    0,
+                    2
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    0,
+                    4
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": 1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 63,
+              "cutoffs": 8,
+              "elapsedMs": 75.30180000000001,
+              "reason": null
+            }
+          },
+          "swapped": true,
+          "kind": "candidate"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": {
+          "status": "solved",
+          "actor": "BLACK",
+          "terminal": false,
+          "outcome": 1,
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                0,
+                2
+              ],
+              "status": "solved",
+              "outcome": 1
+            },
+            {
+              "type": "move",
+              "point": [
+                0,
+                4
+              ],
+              "status": "solved",
+              "outcome": 1
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": 1
+            }
+          ],
+          "rootActionsEnumerated": true,
+          "nodes": 63,
+          "cutoffs": 8,
+          "elapsedMs": 56.44159999999988,
+          "reason": null
+        },
+        "initialStateHash": "27654ac62787f98de649265d2aa2020e6eef779287517f99f7d9e37c613760aa",
+        "controlledActor": "BLACK",
+        "steps": 1,
+        "elapsedMs": 98,
+        "areas": {
+          "BLACK": 7,
+          "WHITE": 4
+        },
+        "finalStateHash": "df394ccaf29243dfeb61ed5d17ce59e93cf59f8d438b133a482d6e6b986418a3"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 3,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/003.json",
+            "fileSha256": "d3804ad7396a086a85258e42303896fab9ecd8e638d32f71f6f6aafe748173b4",
+            "stateHash": "6c7b3b0d773371233887053d002204b0636591ecafcf9a1178ad5e10f0894309",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "BLACK",
+              "terminal": false,
+              "outcome": 1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    0
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    1
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    2
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": -1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 50,
+              "cutoffs": 8,
+              "elapsedMs": 29.925800000000038,
+              "reason": null
+            }
+          },
+          "swapped": false,
+          "kind": "baseline"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": null,
+        "initialStateHash": "6c7b3b0d773371233887053d002204b0636591ecafcf9a1178ad5e10f0894309",
+        "controlledActor": "BLACK",
+        "steps": 3,
+        "elapsedMs": 347,
+        "areas": {
+          "BLACK": 5,
+          "WHITE": 4
+        },
+        "finalStateHash": "4b9adfb40cb97600cf62ef14256ac7cf93d6d8481e7ba2e07d38487e91634e79"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 3,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/003.json",
+            "fileSha256": "d3804ad7396a086a85258e42303896fab9ecd8e638d32f71f6f6aafe748173b4",
+            "stateHash": "6c7b3b0d773371233887053d002204b0636591ecafcf9a1178ad5e10f0894309",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "BLACK",
+              "terminal": false,
+              "outcome": 1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    0
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    1
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    2
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": -1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 50,
+              "cutoffs": 8,
+              "elapsedMs": 29.925800000000038,
+              "reason": null
+            }
+          },
+          "swapped": false,
+          "kind": "candidate"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": null,
+        "initialStateHash": "6c7b3b0d773371233887053d002204b0636591ecafcf9a1178ad5e10f0894309",
+        "controlledActor": "BLACK",
+        "steps": 3,
+        "elapsedMs": 497,
+        "areas": {
+          "BLACK": 5,
+          "WHITE": 4
+        },
+        "finalStateHash": "4b9adfb40cb97600cf62ef14256ac7cf93d6d8481e7ba2e07d38487e91634e79"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 3,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/003.json",
+            "fileSha256": "d3804ad7396a086a85258e42303896fab9ecd8e638d32f71f6f6aafe748173b4",
+            "stateHash": "6c7b3b0d773371233887053d002204b0636591ecafcf9a1178ad5e10f0894309",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "BLACK",
+              "terminal": false,
+              "outcome": 1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    0
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    1
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    2
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": -1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 50,
+              "cutoffs": 8,
+              "elapsedMs": 29.925800000000038,
+              "reason": null
+            }
+          },
+          "swapped": true,
+          "kind": "baseline"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": {
+          "status": "solved",
+          "actor": "WHITE",
+          "terminal": false,
+          "outcome": 1,
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                1,
+                0
+              ],
+              "status": "solved",
+              "outcome": 1
+            },
+            {
+              "type": "move",
+              "point": [
+                1,
+                1
+              ],
+              "status": "solved",
+              "outcome": 1
+            },
+            {
+              "type": "move",
+              "point": [
+                1,
+                2
+              ],
+              "status": "solved",
+              "outcome": 1
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": -1
+            }
+          ],
+          "rootActionsEnumerated": true,
+          "nodes": 50,
+          "cutoffs": 8,
+          "elapsedMs": 36.42410000000018,
+          "reason": null
+        },
+        "initialStateHash": "cf6ab9aaef35a0808a25d32a94f6c3dd78a0930355ace5fc44139c5a7c32d92a",
+        "controlledActor": "WHITE",
+        "steps": 3,
+        "elapsedMs": 366,
+        "areas": {
+          "BLACK": 4,
+          "WHITE": 5
+        },
+        "finalStateHash": "ade05e6b35d11dbcf1ab7241cd09475728f8f64c91f32a095271eea2371beb4d"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 3,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/003.json",
+            "fileSha256": "d3804ad7396a086a85258e42303896fab9ecd8e638d32f71f6f6aafe748173b4",
+            "stateHash": "6c7b3b0d773371233887053d002204b0636591ecafcf9a1178ad5e10f0894309",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "BLACK",
+              "terminal": false,
+              "outcome": 1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    0
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    1
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    2
+                  ],
+                  "status": "solved",
+                  "outcome": 1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": -1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 50,
+              "cutoffs": 8,
+              "elapsedMs": 29.925800000000038,
+              "reason": null
+            }
+          },
+          "swapped": true,
+          "kind": "candidate"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": {
+          "status": "solved",
+          "actor": "WHITE",
+          "terminal": false,
+          "outcome": 1,
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                1,
+                0
+              ],
+              "status": "solved",
+              "outcome": 1
+            },
+            {
+              "type": "move",
+              "point": [
+                1,
+                1
+              ],
+              "status": "solved",
+              "outcome": 1
+            },
+            {
+              "type": "move",
+              "point": [
+                1,
+                2
+              ],
+              "status": "solved",
+              "outcome": 1
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": -1
+            }
+          ],
+          "rootActionsEnumerated": true,
+          "nodes": 50,
+          "cutoffs": 8,
+          "elapsedMs": 55.40050000000019,
+          "reason": null
+        },
+        "initialStateHash": "cf6ab9aaef35a0808a25d32a94f6c3dd78a0930355ace5fc44139c5a7c32d92a",
+        "controlledActor": "WHITE",
+        "steps": 3,
+        "elapsedMs": 546,
+        "areas": {
+          "BLACK": 4,
+          "WHITE": 5
+        },
+        "finalStateHash": "ade05e6b35d11dbcf1ab7241cd09475728f8f64c91f32a095271eea2371beb4d"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 4,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/004.json",
+            "fileSha256": "4ff99c567777a75bdac22d724c41b3266d033bf6f9619eae42c98de6c264f0df",
+            "stateHash": "7b5f95823014ab294cd52a164555f4b2295ba74464547f03cc028f092242815e",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "BLACK",
+              "terminal": false,
+              "outcome": -1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    1
+                  ],
+                  "status": "solved",
+                  "outcome": -1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": -1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 32,
+              "cutoffs": 6,
+              "elapsedMs": 35.33129999999994,
+              "reason": null
+            }
+          },
+          "swapped": false,
+          "kind": "baseline"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": null,
+        "initialStateHash": "7b5f95823014ab294cd52a164555f4b2295ba74464547f03cc028f092242815e",
+        "controlledActor": "BLACK",
+        "steps": 4,
+        "elapsedMs": 433,
+        "areas": {
+          "BLACK": 3,
+          "WHITE": 8
+        },
+        "finalStateHash": "2046817a593d3ce72f92622fcb95f8d16761146e4449285bbd4417c576f4f2ec"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 4,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/004.json",
+            "fileSha256": "4ff99c567777a75bdac22d724c41b3266d033bf6f9619eae42c98de6c264f0df",
+            "stateHash": "7b5f95823014ab294cd52a164555f4b2295ba74464547f03cc028f092242815e",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "BLACK",
+              "terminal": false,
+              "outcome": -1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    1
+                  ],
+                  "status": "solved",
+                  "outcome": -1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": -1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 32,
+              "cutoffs": 6,
+              "elapsedMs": 35.33129999999994,
+              "reason": null
+            }
+          },
+          "swapped": false,
+          "kind": "candidate"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": null,
+        "initialStateHash": "7b5f95823014ab294cd52a164555f4b2295ba74464547f03cc028f092242815e",
+        "controlledActor": "BLACK",
+        "steps": 4,
+        "elapsedMs": 476,
+        "areas": {
+          "BLACK": 3,
+          "WHITE": 8
+        },
+        "finalStateHash": "2046817a593d3ce72f92622fcb95f8d16761146e4449285bbd4417c576f4f2ec"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 4,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/004.json",
+            "fileSha256": "4ff99c567777a75bdac22d724c41b3266d033bf6f9619eae42c98de6c264f0df",
+            "stateHash": "7b5f95823014ab294cd52a164555f4b2295ba74464547f03cc028f092242815e",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "BLACK",
+              "terminal": false,
+              "outcome": -1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    1
+                  ],
+                  "status": "solved",
+                  "outcome": -1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": -1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 32,
+              "cutoffs": 6,
+              "elapsedMs": 35.33129999999994,
+              "reason": null
+            }
+          },
+          "swapped": true,
+          "kind": "baseline"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": {
+          "status": "solved",
+          "actor": "WHITE",
+          "terminal": false,
+          "outcome": -1,
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                1,
+                1
+              ],
+              "status": "solved",
+              "outcome": -1
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": -1
+            }
+          ],
+          "rootActionsEnumerated": true,
+          "nodes": 32,
+          "cutoffs": 6,
+          "elapsedMs": 37.836599999999635,
+          "reason": null
+        },
+        "initialStateHash": "f3f1b0792224cd0175140954a61dad33bf4c52aedb7e949fd7677ebd8414e3b3",
+        "controlledActor": "WHITE",
+        "steps": 4,
+        "elapsedMs": 357,
+        "areas": {
+          "BLACK": 8,
+          "WHITE": 3
+        },
+        "finalStateHash": "7774b2190752b3735dc3d631e59b781b5d05bcba8773a6447615bd0cb2ad522a"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 4,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/004.json",
+            "fileSha256": "4ff99c567777a75bdac22d724c41b3266d033bf6f9619eae42c98de6c264f0df",
+            "stateHash": "7b5f95823014ab294cd52a164555f4b2295ba74464547f03cc028f092242815e",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "BLACK",
+              "terminal": false,
+              "outcome": -1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    1
+                  ],
+                  "status": "solved",
+                  "outcome": -1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": -1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 32,
+              "cutoffs": 6,
+              "elapsedMs": 35.33129999999994,
+              "reason": null
+            }
+          },
+          "swapped": true,
+          "kind": "candidate"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": {
+          "status": "solved",
+          "actor": "WHITE",
+          "terminal": false,
+          "outcome": -1,
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                1,
+                1
+              ],
+              "status": "solved",
+              "outcome": -1
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": -1
+            }
+          ],
+          "rootActionsEnumerated": true,
+          "nodes": 32,
+          "cutoffs": 6,
+          "elapsedMs": 24.57379999999921,
+          "reason": null
+        },
+        "initialStateHash": "f3f1b0792224cd0175140954a61dad33bf4c52aedb7e949fd7677ebd8414e3b3",
+        "controlledActor": "WHITE",
+        "steps": 4,
+        "elapsedMs": 390,
+        "areas": {
+          "BLACK": 8,
+          "WHITE": 3
+        },
+        "finalStateHash": "7774b2190752b3735dc3d631e59b781b5d05bcba8773a6447615bd0cb2ad522a"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 5,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/005.json",
+            "fileSha256": "34640e35f7a09be416df4f4224f2278f6d08aab6422049056254a7fd1b7d45bc",
+            "stateHash": "af1adafc9cab6f34f4c9761e3f3e5cdd665eb46df6c9e73f5ee45f28b2fc8ec4",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "WHITE",
+              "terminal": false,
+              "outcome": -1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    3
+                  ],
+                  "status": "solved",
+                  "outcome": -1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    0,
+                    4
+                  ],
+                  "status": "solved",
+                  "outcome": -1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": -1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 77,
+              "cutoffs": 13,
+              "elapsedMs": 40.37339999999995,
+              "reason": null
+            }
+          },
+          "swapped": false,
+          "kind": "baseline"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": null,
+        "initialStateHash": "af1adafc9cab6f34f4c9761e3f3e5cdd665eb46df6c9e73f5ee45f28b2fc8ec4",
+        "controlledActor": "WHITE",
+        "steps": 3,
+        "elapsedMs": 156,
+        "areas": {
+          "BLACK": 6,
+          "WHITE": 5
+        },
+        "finalStateHash": "7866369a7669a39fa05ff66f3b5af8a10a4c12c57f1c855b872d89d8653054a2"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 5,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/005.json",
+            "fileSha256": "34640e35f7a09be416df4f4224f2278f6d08aab6422049056254a7fd1b7d45bc",
+            "stateHash": "af1adafc9cab6f34f4c9761e3f3e5cdd665eb46df6c9e73f5ee45f28b2fc8ec4",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "WHITE",
+              "terminal": false,
+              "outcome": -1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    3
+                  ],
+                  "status": "solved",
+                  "outcome": -1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    0,
+                    4
+                  ],
+                  "status": "solved",
+                  "outcome": -1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": -1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 77,
+              "cutoffs": 13,
+              "elapsedMs": 40.37339999999995,
+              "reason": null
+            }
+          },
+          "swapped": false,
+          "kind": "candidate"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": null,
+        "initialStateHash": "af1adafc9cab6f34f4c9761e3f3e5cdd665eb46df6c9e73f5ee45f28b2fc8ec4",
+        "controlledActor": "WHITE",
+        "steps": 3,
+        "elapsedMs": 240,
+        "areas": {
+          "BLACK": 6,
+          "WHITE": 5
+        },
+        "finalStateHash": "7866369a7669a39fa05ff66f3b5af8a10a4c12c57f1c855b872d89d8653054a2"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 5,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/005.json",
+            "fileSha256": "34640e35f7a09be416df4f4224f2278f6d08aab6422049056254a7fd1b7d45bc",
+            "stateHash": "af1adafc9cab6f34f4c9761e3f3e5cdd665eb46df6c9e73f5ee45f28b2fc8ec4",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "WHITE",
+              "terminal": false,
+              "outcome": -1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    3
+                  ],
+                  "status": "solved",
+                  "outcome": -1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    0,
+                    4
+                  ],
+                  "status": "solved",
+                  "outcome": -1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": -1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 77,
+              "cutoffs": 13,
+              "elapsedMs": 40.37339999999995,
+              "reason": null
+            }
+          },
+          "swapped": true,
+          "kind": "baseline"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": {
+          "status": "solved",
+          "actor": "BLACK",
+          "terminal": false,
+          "outcome": -1,
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                1,
+                3
+              ],
+              "status": "solved",
+              "outcome": -1
+            },
+            {
+              "type": "move",
+              "point": [
+                0,
+                4
+              ],
+              "status": "solved",
+              "outcome": -1
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": -1
+            }
+          ],
+          "rootActionsEnumerated": true,
+          "nodes": 77,
+          "cutoffs": 13,
+          "elapsedMs": 36.110499999999774,
+          "reason": null
+        },
+        "initialStateHash": "fa422b36ff2330abc6cb0b477e0de2b8095353070c1f6a4935ddf7a7c3126cf3",
+        "controlledActor": "BLACK",
+        "steps": 3,
+        "elapsedMs": 178,
+        "areas": {
+          "BLACK": 5,
+          "WHITE": 6
+        },
+        "finalStateHash": "c3753f74c9a6b2cb5a07c65adbd952ad1006e6177429a3582e4f54e9c897f01e"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 5,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/005.json",
+            "fileSha256": "34640e35f7a09be416df4f4224f2278f6d08aab6422049056254a7fd1b7d45bc",
+            "stateHash": "af1adafc9cab6f34f4c9761e3f3e5cdd665eb46df6c9e73f5ee45f28b2fc8ec4",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "WHITE",
+              "terminal": false,
+              "outcome": -1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    3
+                  ],
+                  "status": "solved",
+                  "outcome": -1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    0,
+                    4
+                  ],
+                  "status": "solved",
+                  "outcome": -1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": -1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 77,
+              "cutoffs": 13,
+              "elapsedMs": 40.37339999999995,
+              "reason": null
+            }
+          },
+          "swapped": true,
+          "kind": "candidate"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": {
+          "status": "solved",
+          "actor": "BLACK",
+          "terminal": false,
+          "outcome": -1,
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                1,
+                3
+              ],
+              "status": "solved",
+              "outcome": -1
+            },
+            {
+              "type": "move",
+              "point": [
+                0,
+                4
+              ],
+              "status": "solved",
+              "outcome": -1
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": -1
+            }
+          ],
+          "rootActionsEnumerated": true,
+          "nodes": 77,
+          "cutoffs": 13,
+          "elapsedMs": 47.718300000000454,
+          "reason": null
+        },
+        "initialStateHash": "fa422b36ff2330abc6cb0b477e0de2b8095353070c1f6a4935ddf7a7c3126cf3",
+        "controlledActor": "BLACK",
+        "steps": 3,
+        "elapsedMs": 237,
+        "areas": {
+          "BLACK": 5,
+          "WHITE": 6
+        },
+        "finalStateHash": "c3753f74c9a6b2cb5a07c65adbd952ad1006e6177429a3582e4f54e9c897f01e"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 6,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/006.json",
+            "fileSha256": "2ddc3f0d9ce61d19de1c5f20d2d6ee08c6b8f4e77d3c56f80f1f3358acd5387c",
+            "stateHash": "9873e1c101ac0366d728c46799f8bd2e6d3052dc93c59e01672aef1ed1c309e8",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "BLACK",
+              "terminal": false,
+              "outcome": -1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    2,
+                    1
+                  ],
+                  "status": "solved",
+                  "outcome": -1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    3
+                  ],
+                  "status": "solved",
+                  "outcome": -1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": -1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 24,
+              "cutoffs": 2,
+              "elapsedMs": 12.068900000000099,
+              "reason": null
+            }
+          },
+          "swapped": false,
+          "kind": "baseline"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": null,
+        "initialStateHash": "9873e1c101ac0366d728c46799f8bd2e6d3052dc93c59e01672aef1ed1c309e8",
+        "controlledActor": "BLACK",
+        "steps": 3,
+        "elapsedMs": 163,
+        "areas": {
+          "BLACK": 2,
+          "WHITE": 10
+        },
+        "finalStateHash": "74e5d2ba9b6c6bff06aa1719482ce7c1df6e548ce144f9967f6802eafcd22270"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 6,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/006.json",
+            "fileSha256": "2ddc3f0d9ce61d19de1c5f20d2d6ee08c6b8f4e77d3c56f80f1f3358acd5387c",
+            "stateHash": "9873e1c101ac0366d728c46799f8bd2e6d3052dc93c59e01672aef1ed1c309e8",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "BLACK",
+              "terminal": false,
+              "outcome": -1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    2,
+                    1
+                  ],
+                  "status": "solved",
+                  "outcome": -1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    3
+                  ],
+                  "status": "solved",
+                  "outcome": -1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": -1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 24,
+              "cutoffs": 2,
+              "elapsedMs": 12.068900000000099,
+              "reason": null
+            }
+          },
+          "swapped": false,
+          "kind": "candidate"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": null,
+        "initialStateHash": "9873e1c101ac0366d728c46799f8bd2e6d3052dc93c59e01672aef1ed1c309e8",
+        "controlledActor": "BLACK",
+        "steps": 3,
+        "elapsedMs": 175,
+        "areas": {
+          "BLACK": 2,
+          "WHITE": 10
+        },
+        "finalStateHash": "74e5d2ba9b6c6bff06aa1719482ce7c1df6e548ce144f9967f6802eafcd22270"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 6,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/006.json",
+            "fileSha256": "2ddc3f0d9ce61d19de1c5f20d2d6ee08c6b8f4e77d3c56f80f1f3358acd5387c",
+            "stateHash": "9873e1c101ac0366d728c46799f8bd2e6d3052dc93c59e01672aef1ed1c309e8",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "BLACK",
+              "terminal": false,
+              "outcome": -1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    2,
+                    1
+                  ],
+                  "status": "solved",
+                  "outcome": -1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    3
+                  ],
+                  "status": "solved",
+                  "outcome": -1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": -1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 24,
+              "cutoffs": 2,
+              "elapsedMs": 12.068900000000099,
+              "reason": null
+            }
+          },
+          "swapped": true,
+          "kind": "baseline"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": {
+          "status": "solved",
+          "actor": "WHITE",
+          "terminal": false,
+          "outcome": -1,
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                2,
+                1
+              ],
+              "status": "solved",
+              "outcome": -1
+            },
+            {
+              "type": "move",
+              "point": [
+                1,
+                3
+              ],
+              "status": "solved",
+              "outcome": -1
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": -1
+            }
+          ],
+          "rootActionsEnumerated": true,
+          "nodes": 24,
+          "cutoffs": 2,
+          "elapsedMs": 13.882399999999507,
+          "reason": null
+        },
+        "initialStateHash": "ff897fa733c9157d691e53c4b84b9779987914b87b6b7d470d2137403e88e8f4",
+        "controlledActor": "WHITE",
+        "steps": 3,
+        "elapsedMs": 148,
+        "areas": {
+          "BLACK": 10,
+          "WHITE": 2
+        },
+        "finalStateHash": "ed800e9a2663ff0782fa63b61ba20d65c80bbcdcc9442380d59884caba8feadd"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": 20261118,
+            "index": 6,
+            "raw": "working/tmp/ai-root-cause-20261117/oracle/holdout-20261118-v1/006.json",
+            "fileSha256": "2ddc3f0d9ce61d19de1c5f20d2d6ee08c6b8f4e77d3c56f80f1f3358acd5387c",
+            "stateHash": "9873e1c101ac0366d728c46799f8bd2e6d3052dc93c59e01672aef1ed1c309e8",
+            "status": "solved",
+            "reference": {
+              "status": "solved",
+              "actor": "BLACK",
+              "terminal": false,
+              "outcome": -1,
+              "actions": [
+                {
+                  "type": "move",
+                  "point": [
+                    2,
+                    1
+                  ],
+                  "status": "solved",
+                  "outcome": -1
+                },
+                {
+                  "type": "move",
+                  "point": [
+                    1,
+                    3
+                  ],
+                  "status": "solved",
+                  "outcome": -1
+                },
+                {
+                  "type": "pass",
+                  "point": null,
+                  "status": "solved",
+                  "outcome": -1
+                }
+              ],
+              "rootActionsEnumerated": true,
+              "nodes": 24,
+              "cutoffs": 2,
+              "elapsedMs": 12.068900000000099,
+              "reason": null
+            }
+          },
+          "swapped": true,
+          "kind": "candidate"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": {
+          "status": "solved",
+          "actor": "WHITE",
+          "terminal": false,
+          "outcome": -1,
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                2,
+                1
+              ],
+              "status": "solved",
+              "outcome": -1
+            },
+            {
+              "type": "move",
+              "point": [
+                1,
+                3
+              ],
+              "status": "solved",
+              "outcome": -1
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": -1
+            }
+          ],
+          "rootActionsEnumerated": true,
+          "nodes": 24,
+          "cutoffs": 2,
+          "elapsedMs": 11.492699999999786,
+          "reason": null
+        },
+        "initialStateHash": "ff897fa733c9157d691e53c4b84b9779987914b87b6b7d470d2137403e88e8f4",
+        "controlledActor": "WHITE",
+        "steps": 3,
+        "elapsedMs": 194,
+        "areas": {
+          "BLACK": 10,
+          "WHITE": 2
+        },
+        "finalStateHash": "ed800e9a2663ff0782fa63b61ba20d65c80bbcdcc9442380d59884caba8feadd"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": "witness004",
+            "index": 4
+          },
+          "swapped": false,
+          "kind": "baseline"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": null,
+        "initialStateHash": "6dfd196a31c1704f34dd4972ca17d1976a9aafb3d4b00d90d1573c73162f139d",
+        "controlledActor": "BLACK",
+        "steps": 5,
+        "elapsedMs": 180,
+        "areas": {
+          "BLACK": 7,
+          "WHITE": 7
+        },
+        "finalStateHash": "3a6eef2924bf419f8c1357c425b4c3f1517ff0db0adf88c4b1cff7339d7c0ed1"
+      },
+      {
+        "identityHash": "df22c75bfd359d3ef7d583645f2de1c676aa29685193c3558a2798649d661c2e",
+        "job": {
+          "row": {
+            "seed": "witness004",
+            "index": 4
+          },
+          "swapped": false,
+          "kind": "candidate"
+        },
+        "status": "terminal",
+        "error": null,
+        "sym": null,
+        "initialStateHash": "6dfd196a31c1704f34dd4972ca17d1976a9aafb3d4b00d90d1573c73162f139d",
+        "controlledActor": "BLACK",
+        "steps": 4,
+        "elapsedMs": 522,
+        "areas": {
+          "BLACK": 7,
+          "WHITE": 5
+        },
+        "finalStateHash": "d09ec429dbb4f622180f12c8e91361bca180d88f03726066e06ee07b065ddd32"
+      }
+    ],
+    "limitations": "Short same-budget counterfactual on independent fixed g5 native states; these are not independent trained models. Unknown references and incomplete games are not wins or losses; no training was performed."
+  },
+  "generatorSha256": "a6c78e24cef9a1e0e2dd9d76c89ed5b948fa6b16e6cb452c04ac0159b8c70b18"
+}

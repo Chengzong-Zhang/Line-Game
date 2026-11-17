@@ -1,0 +1,65 @@
+{
+  "change": "LF normalization to match repository attributes",
+  "files": [
+    {
+      "path": "web/tools/compare-ai-root-cause-20261117.mjs",
+      "archivedPath": "working/tmp/ai-root-cause-20261117/source-snapshots/0a9886e7882e7e2ba749a219afe01b7354e70fa8b988bb8362800879f4f16a7a.txt",
+      "originalSha256": "0a9886e7882e7e2ba749a219afe01b7354e70fa8b988bb8362800879f4f16a7a",
+      "lfSha256": "593f96a8761a864851e899ee79cacb84fce65e56bbd4766416765e3b2861488e"
+    },
+    {
+      "path": "web/tools/diagnose-leaf-causality-20261117.mjs",
+      "archivedPath": "working/tmp/ai-root-cause-20261117/source-snapshots/44aa13141dfd77dcacaf5a294f87187ae0ecbf517edef79716f130de5be01c08.txt",
+      "originalSha256": "44aa13141dfd77dcacaf5a294f87187ae0ecbf517edef79716f130de5be01c08",
+      "lfSha256": "e22baa9739830c9443cac288de2fff2706d5eb0585f7e8d0d3c6624e44f67599"
+    },
+    {
+      "path": "web/web前端/ExactEndgame.js",
+      "archivedPath": "working/tmp/ai-root-cause-20261117/source-snapshots/9bfe63ec115f235ffadfb8d14d305d2862cfaff107b6144ad1ffc1283479022a.txt",
+      "originalSha256": "9bfe63ec115f235ffadfb8d14d305d2862cfaff107b6144ad1ffc1283479022a",
+      "lfSha256": "aec4f7444bed85d3b0612adbf158416ed044df4b50aba27febf56acff5507463"
+    },
+    {
+      "path": "web/web前端/tests/verify-exact-endgame-20261117.mjs",
+      "archivedPath": "working/tmp/ai-root-cause-20261117/source-snapshots/7577d12e56afc52c1c317c66aa7738ee11a5cb03e529ac70682ac904610c377e.txt",
+      "originalSha256": "7577d12e56afc52c1c317c66aa7738ee11a5cb03e529ac70682ac904610c377e",
+      "lfSha256": "c16faa84a6caddf1ad2c6ae9c3437e4980ca495bf65731e5ec786ad2c524bee1"
+    },
+    {
+      "path": "web/web前端/tests/verify-hard-worker-routing-20261117.mjs",
+      "archivedPath": "working/tmp/ai-root-cause-20261117/source-snapshots/5e18820a78da64bdac387fd0ffc36ca40d2d0f08f120786a6d9fad394ac1abdf.txt",
+      "originalSha256": "5e18820a78da64bdac387fd0ffc36ca40d2d0f08f120786a6d9fad394ac1abdf",
+      "lfSha256": "ba78f5fb1ad4d0c0d16273922576949522c50f986efc373e98b53afd685c6da1"
+    },
+    {
+      "path": "web/web前端/tests/verify-territory-v3-hard-source-worker-20261117.mjs",
+      "archivedPath": "working/tmp/ai-root-cause-20261117/source-snapshots/9e182902befcd27ed5d33ca48b5c05c0f0755ee32e33f08528fca760ee2815cf.txt",
+      "originalSha256": "9e182902befcd27ed5d33ca48b5c05c0f0755ee32e33f08528fca760ee2815cf",
+      "lfSha256": "574e4eeec28c6d5fe09eb61df208b08cf8de37964c14309deaca93e83c66b376"
+    },
+    {
+      "path": "web/web前端/tests/verify-winning-pass-completion-20261117.mjs",
+      "archivedPath": "working/tmp/ai-root-cause-20261117/source-snapshots/67cdbe04b8bf91fac34a8ce752cb5cab9cd287ead7ccd89664679bb43415be86.txt",
+      "originalSha256": "67cdbe04b8bf91fac34a8ce752cb5cab9cd287ead7ccd89664679bb43415be86",
+      "lfSha256": "080b5a908039db9482a2d664592ee5e16ec0d81af365404b914300deddfc865b"
+    },
+    {
+      "path": "web/web前端/AIWorker.js",
+      "archivedPath": "working/tmp/ai-root-cause-20261117/source-snapshots/136bdef4baeb777bf4daa27f9212b197635dfe0403c0a1c2e45139c12ecb1045.txt",
+      "originalSha256": "136bdef4baeb777bf4daa27f9212b197635dfe0403c0a1c2e45139c12ecb1045",
+      "lfSha256": "cb0589c6f1eeb49814ed00a5cd439c12d00a2282cfb76050f0795f17c3e58d61"
+    },
+    {
+      "path": "web/web前端/tests/verify-frozen-hard-worker.mjs",
+      "archivedPath": "working/tmp/ai-root-cause-20261117/source-snapshots/0c3933177a0642abc4d73a5bdd948763f6eab6dbdf281e655064aa068bdc4794.txt",
+      "originalSha256": "0c3933177a0642abc4d73a5bdd948763f6eab6dbdf281e655064aa068bdc4794",
+      "lfSha256": "968ef28563e166279f8580f8f87a50c64d3fbad1dc4e658d99f3c196212fc179"
+    },
+    {
+      "path": "web/web前端/tests/verify-turn-order-hard-worker.mjs",
+      "archivedPath": "working/tmp/ai-root-cause-20261117/source-snapshots/e28750a4022abb8e2e891e266f9b82a252d79940f27df2627094bb2e647c3b01.txt",
+      "originalSha256": "e28750a4022abb8e2e891e266f9b82a252d79940f27df2627094bb2e647c3b01",
+      "lfSha256": "3f475c2eb8ec617b0d2cd8e74cb3f85b3092d7b36e67db9f43e1db50cc7ac19b"
+    }
+  ]
+}

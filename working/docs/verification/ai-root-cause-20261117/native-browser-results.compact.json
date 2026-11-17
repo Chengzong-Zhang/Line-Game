@@ -1,0 +1,647 @@
+{
+  "schema": "lifeline-compact-evidence-v1",
+  "originalPath": "working/docs/verification/ai-root-cause-20261117/native-browser-results.json",
+  "archivePath": "working/tmp/ai-root-cause-20261117/evidence-raw/native-browser-results.json",
+  "originalSha256": "af3048bad7b41e28f2a0d793a1f368910bb3737782a21109c046d093533a1487",
+  "originalBytes": 141841,
+  "evidence": {
+    "task": "native-ai-pass-browser-witnesses",
+    "status": "PASS",
+    "scope": "isolated real Chrome page, native module Worker and GameController; not Vue scheduling or full-app acceptance",
+    "browserProfile": "isolated temporary context, no user browser profile or credentials",
+    "cases": [
+      {
+        "id": "004-duel",
+        "status": "PASS",
+        "scope": "isolated real Chrome page, native module Worker and GameController; not Vue scheduling or full-app acceptance",
+        "pageErrors": [],
+        "consoleErrors": [],
+        "failedRequests": [],
+        "execution": {
+          "replayed": 8,
+          "route": "ordinary",
+          "workerUrl": "http://127.0.0.1:59479/AIWorker.js?v=20261029-unified-r1",
+          "request": {
+            "type": "COMPUTE",
+            "requestId": "native-browser-004-duel",
+            "serializedState": {
+              "archivedContent": "complete native state",
+              "items": 24,
+              "compactJsonUtf8Sha256": "6dfd196a31c1704f34dd4972ca17d1976a9aafb3d4b00d90d1573c73162f139d"
+            },
+            "aiPlayer": "BLACK",
+            "strategy": "minimax",
+            "depth": 2,
+            "topN": 5,
+            "timeLimitMs": 3000,
+            "enableProgress": true,
+            "seed": 20261117
+          },
+          "events": {
+            "archivedContent": "Worker message sequence",
+            "items": 4,
+            "compactJsonUtf8Sha256": "09914d6bead124978dd971f422bf40e83c9d7aec0382c21f2301af72bbb58741",
+            "types": [
+              "READY",
+              "PROGRESS",
+              "PROGRESS",
+              "RESULT"
+            ],
+            "finalResult": {
+              "type": "RESULT",
+              "moves": [
+                {
+                  "point": null,
+                  "type": "pass",
+                  "score": 1000000,
+                  "scoreSource": "exact-terminal-outcome"
+                },
+                {
+                  "point": [
+                    2,
+                    1
+                  ],
+                  "score": 0,
+                  "scoreSource": "exact-terminal-outcome"
+                }
+              ],
+              "currentPlayer": "BLACK",
+              "positionRevision": 8
+            }
+          },
+          "final": {
+            "type": "RESULT",
+            "requestId": "native-browser-004-duel",
+            "strategy": "minimax",
+            "positionRevision": 8,
+            "rulesVersion": "territory-v3",
+            "currentPlayer": "BLACK",
+            "rootStateIdentity": "{\"rootRulesVersion\":\"root-v1\",\"rootMode\":\"classic\",\"roots\":{\"BLACK\":[\"0,0\"],\"WHITE\":[\"4,0\"]},\"remaining\":{\"BLACK\":{\"relocate\":0,\"add\":0},\"WHITE\":{\"relocate\":0,\"add\":0}}}",
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000,
+                "scoreSource": "exact-terminal-outcome"
+              },
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 0,
+                "scoreSource": "exact-terminal-outcome"
+              }
+            ],
+            "modelInfo": null,
+            "tacticalInfo": {
+              "status": "not-applicable",
+              "complete": false,
+              "candidates": 0,
+              "scope": "next-actor-cut-and-pass",
+              "finalSelection": "exact-terminal-outcome"
+            },
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 2,
+              "requestedDepth": 2,
+              "completedDepth": 2,
+              "partial": false,
+              "evaluatedRoots": 2,
+              "exactRoots": 2,
+              "decisionSource": "exact-terminal-outcome",
+              "exactEndgame": {
+                "status": "complete",
+                "bestValue": 1,
+                "nodes": 59,
+                "cutoffs": 12,
+                "elapsedMs": 46,
+                "budget": {
+                  "timeMs": 100,
+                  "deadline": 3028.39999999851,
+                  "maxNodes": 5000,
+                  "maxRootActions": 4
+                },
+                "reason": null,
+                "rootActionsCompleted": 2,
+                "includesPass": true,
+                "allRootValuesExact": true,
+                "baselineOutcome": 0,
+                "selectedOutcome": 1,
+                "decisionChanged": true
+              }
+            }
+          },
+          "before": {
+            "state": {
+              "archivedContent": "complete native state",
+              "items": 24,
+              "compactJsonUtf8Sha256": "6dfd196a31c1704f34dd4972ca17d1976a9aafb3d4b00d90d1573c73162f139d"
+            },
+            "requestUnchanged": true,
+            "engineUnchanged": true,
+            "resultIdentity": true
+          },
+          "after": {
+            "archivedContent": "complete native state",
+            "items": 24,
+            "compactJsonUtf8Sha256": "e4c1a7f8e3c7841156f1c691939b137fc2ccff1dc404f266c8eee3aad4e34def"
+          },
+          "outcome": {
+            "gameOver": false,
+            "currentPlayer": "WHITE",
+            "consecutiveSkips": 1,
+            "positionRevision": 9,
+            "controllerAction": {
+              "type": "skip",
+              "player": "BLACK",
+              "point": null
+            },
+            "feedback": {
+              "type": "skip",
+              "success": true,
+              "reason": null,
+              "player": "BLACK",
+              "point": null
+            }
+          }
+        },
+        "screenshot": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\ai-root-cause-20261117\\browser\\native-browser-results\\004-duel.png"
+      },
+      {
+        "id": "02-hard-explicit",
+        "status": "PASS",
+        "scope": "isolated real Chrome page, native module Worker and GameController; not Vue scheduling or full-app acceptance",
+        "pageErrors": [],
+        "consoleErrors": [],
+        "failedRequests": [],
+        "execution": {
+          "replayed": 21,
+          "route": "native-hard-source-turn-order",
+          "workerUrl": "http://127.0.0.1:59479/MultiplayerHardWorkerEntry.js?v=20261030-turn-order-r1",
+          "request": {
+            "type": "COMPUTE",
+            "requestId": "native-browser-02-hard-explicit",
+            "serializedState": {
+              "archivedContent": "complete native state",
+              "items": 26,
+              "compactJsonUtf8Sha256": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff"
+            },
+            "aiPlayer": "BLACK",
+            "strategy": "multiplayer",
+            "modelId": "multiplayer-hard-v1",
+            "topN": 5,
+            "timeLimitMs": 3000,
+            "enableProgress": true,
+            "seed": 20261117
+          },
+          "events": {
+            "archivedContent": "Worker message sequence",
+            "items": 2,
+            "compactJsonUtf8Sha256": "dea072cdf44cc6e8c7960ffa6f0d44ceee2fb9a403a64d12e970bf4d3d03f34e",
+            "types": [
+              "READY",
+              "RESULT"
+            ],
+            "finalResult": {
+              "type": "RESULT",
+              "moves": [
+                {
+                  "point": null,
+                  "type": "pass",
+                  "score": 1000000
+                }
+              ],
+              "currentPlayer": "BLACK",
+              "positionRevision": 21
+            }
+          },
+          "final": {
+            "type": "RESULT",
+            "requestId": "native-browser-02-hard-explicit",
+            "strategy": "multiplayer",
+            "positionRevision": 21,
+            "rulesVersion": "territory-v3",
+            "currentPlayer": "BLACK",
+            "rootStateIdentity": "{\"rootRulesVersion\":\"root-v1\",\"rootMode\":\"classic\",\"roots\":{\"BLACK\":[\"0,4\"],\"WHITE\":[\"6,0\"],\"PURPLE\":[\"0,0\"]},\"remaining\":{\"BLACK\":{\"relocate\":0,\"add\":0},\"WHITE\":{\"relocate\":0,\"add\":0},\"PURPLE\":{\"relocate\":0,\"add\":0}}}",
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ],
+            "modelInfo": {
+              "implementationId": "multiplayer-hard-cut-resilience-v1",
+              "baseSourceManifestSha256": "8d89b9074be7a79b706a345eedfeda2d174337061e9424ebe8ff526ba41668bc",
+              "evidenceTier": "unqualified-application-algorithm-candidate",
+              "lineage": "three-player-policy-v1",
+              "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+              "terminalEvaluation": "native-territory-v3",
+              "publicationMode": "completed-comparisons",
+              "absoluteDeadlineMs": 650,
+              "tacticalAlgorithm": "lexicographic-complete-next-opponent-resilience-v1",
+              "responseScope": "one-actual-next-opponent; conditional-actor-followup; topology-signal-only",
+              "fallbackPolicy": "interruptible-original-v4-or-linear; explicit-partial-linear-or-deadline-pass",
+              "strengthPreservationClaim": false,
+              "id": "multiplayer-hard-v1",
+              "compatibility": "territory-v3 native 3–6 players; size 5–15",
+              "startup": {
+                "loaderEnteredMs": 74.89999999850988,
+                "resourceWaitMs": 0.10000000149011612,
+                "resourcePromiseReused": true,
+                "factoryMs": 0.30000000074505806,
+                "mediumPolicyId": "three-player-policy-v1",
+                "implementation": "native-hard-minimal-resources-v1"
+              }
+            },
+            "tacticalInfo": {
+              "status": "not-applicable",
+              "complete": false
+            },
+            "searchStats": {
+              "algorithm": "native-terminal-winning-pass",
+              "complete": true,
+              "partial": false
+            },
+            "startupStats": {
+              "queuedBeforeHandler": true,
+              "formalDispatchCount": 1,
+              "requestReceivedMs": 50.899999998509884,
+              "formalDispatchMs": 65.30000000074506,
+              "bootstrapEnteredMs": 49.80000000074506,
+              "implementation": "application-single-file-hard-v1"
+            }
+          },
+          "before": {
+            "state": {
+              "archivedContent": "complete native state",
+              "items": 26,
+              "compactJsonUtf8Sha256": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff"
+            },
+            "requestUnchanged": true,
+            "engineUnchanged": true,
+            "resultIdentity": true
+          },
+          "after": {
+            "archivedContent": "complete native state",
+            "items": 26,
+            "compactJsonUtf8Sha256": "b26b1b7602b7c8cdd92d578c575a223e88531e91ee94d6fd27d0efae973ae061"
+          },
+          "outcome": {
+            "gameOver": true,
+            "currentPlayer": "BLACK",
+            "consecutiveSkips": 3,
+            "positionRevision": 22,
+            "controllerAction": {
+              "type": "skip",
+              "player": "BLACK",
+              "point": null
+            },
+            "feedback": {
+              "type": "skip",
+              "success": true,
+              "reason": null,
+              "player": "BLACK",
+              "point": null
+            },
+            "winner": "BLACK",
+            "areas": {
+              "BLACK": 21,
+              "WHITE": 11,
+              "PURPLE": 1
+            }
+          }
+        },
+        "screenshot": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\ai-root-cause-20261117\\browser\\native-browser-results\\02-hard-explicit.png"
+      },
+      {
+        "id": "02-hard-implicit",
+        "status": "PASS",
+        "scope": "isolated real Chrome page, native module Worker and GameController; not Vue scheduling or full-app acceptance",
+        "pageErrors": [],
+        "consoleErrors": [],
+        "failedRequests": [],
+        "execution": {
+          "replayed": 21,
+          "route": "native-hard-source",
+          "workerUrl": "http://127.0.0.1:59479/MultiplayerHardWorkerEntry.js?v=20261117-native-ai-r1",
+          "request": {
+            "type": "COMPUTE",
+            "requestId": "native-browser-02-hard-implicit",
+            "serializedState": {
+              "archivedContent": "complete native state",
+              "items": 25,
+              "compactJsonUtf8Sha256": "a2c20a3435fbb937681c226d64f3e754c3be46b23154ba3db5f70a56034b8b50"
+            },
+            "aiPlayer": "BLACK",
+            "strategy": "multiplayer",
+            "modelId": "multiplayer-hard-v1",
+            "topN": 5,
+            "timeLimitMs": 3000,
+            "enableProgress": true,
+            "seed": 20261117
+          },
+          "events": {
+            "archivedContent": "Worker message sequence",
+            "items": 2,
+            "compactJsonUtf8Sha256": "fef96f90da67bb47407a8098ae03c439fdb1bbdc64817cc9ae3da8441afe9122",
+            "types": [
+              "READY",
+              "RESULT"
+            ],
+            "finalResult": {
+              "type": "RESULT",
+              "moves": [
+                {
+                  "point": null,
+                  "type": "pass",
+                  "score": 1000000
+                }
+              ],
+              "currentPlayer": "BLACK",
+              "positionRevision": 21
+            }
+          },
+          "final": {
+            "type": "RESULT",
+            "requestId": "native-browser-02-hard-implicit",
+            "strategy": "multiplayer",
+            "positionRevision": 21,
+            "rulesVersion": "territory-v3",
+            "currentPlayer": "BLACK",
+            "rootStateIdentity": "{\"rootRulesVersion\":\"root-v1\",\"rootMode\":\"classic\",\"roots\":{\"BLACK\":[\"0,4\"],\"WHITE\":[\"6,0\"],\"PURPLE\":[\"0,0\"]},\"remaining\":{\"BLACK\":{\"relocate\":0,\"add\":0},\"WHITE\":{\"relocate\":0,\"add\":0},\"PURPLE\":{\"relocate\":0,\"add\":0}}}",
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              }
+            ],
+            "modelInfo": {
+              "implementationId": "multiplayer-hard-cut-resilience-v1",
+              "baseSourceManifestSha256": "8d89b9074be7a79b706a345eedfeda2d174337061e9424ebe8ff526ba41668bc",
+              "evidenceTier": "unqualified-application-algorithm-candidate",
+              "lineage": "three-player-policy-v1",
+              "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+              "terminalEvaluation": "native-territory-v3",
+              "publicationMode": "completed-comparisons",
+              "absoluteDeadlineMs": 650,
+              "tacticalAlgorithm": "lexicographic-complete-next-opponent-resilience-v1",
+              "responseScope": "one-actual-next-opponent; conditional-actor-followup; topology-signal-only",
+              "fallbackPolicy": "interruptible-original-v4-or-linear; explicit-partial-linear-or-deadline-pass",
+              "strengthPreservationClaim": false,
+              "id": "multiplayer-hard-v1",
+              "compatibility": "territory-v3 native 3–6 players; size 5–15",
+              "startup": {
+                "loaderEnteredMs": 75.59999999776483,
+                "resourceWaitMs": 0,
+                "resourcePromiseReused": true,
+                "factoryMs": 0.10000000149011612,
+                "mediumPolicyId": "three-player-policy-v1",
+                "implementation": "native-hard-minimal-resources-v1"
+              }
+            },
+            "tacticalInfo": {
+              "status": "not-applicable",
+              "complete": false
+            },
+            "searchStats": {
+              "algorithm": "native-terminal-winning-pass",
+              "complete": true,
+              "partial": false
+            },
+            "startupStats": {
+              "queuedBeforeHandler": true,
+              "formalDispatchCount": 1,
+              "requestReceivedMs": 51.5,
+              "formalDispatchMs": 66.39999999850988,
+              "bootstrapEnteredMs": 50.099999997764826,
+              "implementation": "application-single-file-hard-v1"
+            }
+          },
+          "before": {
+            "state": {
+              "archivedContent": "complete native state",
+              "items": 25,
+              "compactJsonUtf8Sha256": "a2c20a3435fbb937681c226d64f3e754c3be46b23154ba3db5f70a56034b8b50"
+            },
+            "requestUnchanged": true,
+            "engineUnchanged": true,
+            "resultIdentity": true
+          },
+          "after": {
+            "archivedContent": "complete native state",
+            "items": 25,
+            "compactJsonUtf8Sha256": "ea7e341b9f2e5f141055c38cedab768d987e350d6538aaffdabd383ce72e1709"
+          },
+          "outcome": {
+            "gameOver": true,
+            "currentPlayer": "BLACK",
+            "consecutiveSkips": 3,
+            "positionRevision": 22,
+            "controllerAction": {
+              "type": "skip",
+              "player": "BLACK",
+              "point": null
+            },
+            "feedback": {
+              "type": "skip",
+              "success": true,
+              "reason": null,
+              "player": "BLACK",
+              "point": null
+            },
+            "winner": "BLACK",
+            "areas": {
+              "BLACK": 21,
+              "WHITE": 11,
+              "PURPLE": 1
+            }
+          }
+        },
+        "screenshot": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\ai-root-cause-20261117\\browser\\native-browser-results\\02-hard-implicit.png"
+      }
+    ],
+    "servedHashes": {
+      "GameController.js": "efcda283e107f81df5818386ce65343fb45b98380e850d810ac54df0bc2db33d",
+      "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "Renderer.js": "50f560b3d50392f65bb3449e8e930f29b0e4b4f4d0133fa37187c9776e0d8dd2",
+      "NetworkManager.js": "c6f4af3b627974f2279659775e7e3408bdc6afd18d6be593ab27a368bc9f3701",
+      "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+      "TerritoryWorkerSession.js": "7ffd87ef217c3835f003b7b5f795f4bf7cc5be28e103152b60f05855625ac199",
+      "TerritoryWorkerPool.js": "3a6d2bf62f78e85983704a79421971df10d18f558f2b94ae4b8178318f19e23e",
+      "TopologyStateCodec.js": "46d1fb42ef8d52c06b1c3c92f06a27155402ef489cad95975621e770d8dfaa59",
+      "ReplayCompatibility.js": "98f4ecbfba0322c683128803d81e7e885946ab2232f34e4092b36d738fcfbcbb",
+      "PresentationTokens.js": "681defe92831cda029a62654745eb41752e0fd08a294040036ad84539d12d69e",
+      "BoardPresentation.js": "8e1befca0e3edb09c277027973f13b11472e4ff869e81a38e71d089e041a6dc2",
+      "BoardCompiler.js": "80cbbb446c8e92385f9317d1f3679578909a8f66fc9e1c684c58a2e269e7facd",
+      "BoardDefinition.js": "b1d6cb616cee5d080d9035f3dee255ce89cd3ec7fff15511ddeb6f90721459d0",
+      "BoardTopology.js": "d47c0b6cae86b060866ae47aa780836cfa0c2031d817d47bc80dc43de320ab29",
+      "LocalAIWorkerFactory.js": "edbe13ab74c0a98369c3a26ac9879f351f5e8eb123e779de0bab689c152f259e",
+      "AIWorker.js": "136bdef4baeb777bf4daa27f9212b197635dfe0403c0a1c2e45139c12ecb1045",
+      "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+      "RootTacticalOverlay.js": "8b9a9548e7fe91e8c2cdcf631b63b57cdab059f4be9aee6749b47809a00f9b38",
+      "RootStability.js": "6975cc6766391132c83fda6c99afae3cda2d4cae2ecaeba7aed5b668c5a58183",
+      "RootModeSearch.js": "df89d89667f9f9b4f1180178c127c168d0b0434148d68d7a4852d651300b1671",
+      "EncirclementFeatures.js": "0ace3dce6716b94902b9a76c1c5c2739f74461692c3761e91716de6183ba4f0a",
+      "ExactEndgame.js": "9bfe63ec115f235ffadfb8d14d305d2862cfaff107b6144ad1ffc1283479022a",
+      "TerritoryWorker.js": "83be0cc4ee5cf337e481ef865e3938e30b1b7249106dcd173bf5abeb0bde2b69",
+      "MultiplayerHardWorkerEntry.js": "a7a91c17a4ce109a5dc0bd9c85c399ebcd82ac7394d6b1c0049029d6e3f28e8d",
+      "MultiplayerHardResources.js": "b3d33b750f6b8ee9582bb5a70a11e277f867486a40fb85d4fd9e7726f734972d",
+      "MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+      "MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+      "ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+      "MultiplayerHardRollout.js": "ba4933d6e0e83a84dd22a03f452749cfe7f612b4a59a68c1168cd921f0e4489d",
+      "MultiplayerHardFallback.js": "ae52648389e104504e43bf8867230e361ed0ed61a00d2667da8f82ff7c67e1ee",
+      "MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+      "MultiplayerHardValue.js": "914f5ead2349aae7d3af3893af76dc3451a508bdfe58527181efbf19f291a874",
+      "MultiplayerClock.js": "9cc62a1da3400222c41b07d128fba047f2a57688f13bf42ef3620d66e8d9df80",
+      "PortableClone.js": "310b384f34795b3d0626a7019fbc83ff2557e4deb0c5e52ae414625e3d68e3c7",
+      "MultiplayerNativeGeometry.js": "d44282472047387b682e5cb51ff19b0744f2cf3b2aabc3d4ea5079ad7b5d6c66",
+      "ThreePlayerSearchAI.js": "2765648725ffff6961083491af3a2f8297f6d819dea36c7a458557a6cf4f8f3f",
+      "ThreePlayerAI.js": "276d57f2e0ff1da3e76c53c86430e53c4b1edcf116accd04c08d2871f4b2540c",
+      "ThreePlayerRuntime.js": "c718c914c7e7cb13da9996ff311c0d29a44f8717e1619a225ee87a3fe6c9845d",
+      "ThreePlayerModels.js": "a7a89a48fdbe73567bc5f7fd2b8bfefa409791855b01bfb27b01f6470e7c0301",
+      "assets/research-ai/three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794"
+    },
+    "errors": [],
+    "inputs": [
+      {
+        "id": "004-duel",
+        "stateSha256": "6dfd196a31c1704f34dd4972ca17d1976a9aafb3d4b00d90d1573c73162f139d",
+        "prefix": [
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              0,
+              3
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              0,
+              4
+            ]
+          },
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              0,
+              2
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              3,
+              0
+            ]
+          },
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              2,
+              2
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              1,
+              2
+            ]
+          },
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              2,
+              0
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              1,
+              1
+            ]
+          }
+        ],
+        "oracle": {
+          "status": "solved",
+          "actor": "BLACK",
+          "terminal": false,
+          "outcome": 1,
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                2,
+                1
+              ],
+              "status": "solved",
+              "outcome": 0
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": 1
+            }
+          ],
+          "rootActionsEnumerated": true,
+          "nodes": 59,
+          "cutoffs": 12,
+          "elapsedMs": 56.230999999999995,
+          "reason": null
+        }
+      },
+      {
+        "id": "02-hard-explicit",
+        "stateSha256": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff",
+        "prefix": {
+          "archivedContent": "prefix",
+          "items": 21,
+          "compactJsonUtf8Sha256": "7981ce44757f0471b21243085039d3273af785a670e0f5b17b0f92e2f19e634b"
+        },
+        "oracle": null
+      },
+      {
+        "id": "02-hard-implicit",
+        "stateSha256": "a2c20a3435fbb937681c226d64f3e754c3be46b23154ba3db5f70a56034b8b50",
+        "prefix": {
+          "archivedContent": "prefix",
+          "items": 21,
+          "compactJsonUtf8Sha256": "7981ce44757f0471b21243085039d3273af785a670e0f5b17b0f92e2f19e634b"
+        },
+        "oracle": null
+      }
+    ],
+    "scriptSha256": "a994803df2191f7873b8ac12bb1155f81fc9dfdac7748359140c0d3aee89f1c6",
+    "preflightSourceHashes": {
+      "AIWorker.js": "136bdef4baeb777bf4daa27f9212b197635dfe0403c0a1c2e45139c12ecb1045",
+      "ExactEndgame.js": "9bfe63ec115f235ffadfb8d14d305d2862cfaff107b6144ad1ffc1283479022a",
+      "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+      "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+      "GameController.js": "efcda283e107f81df5818386ce65343fb45b98380e850d810ac54df0bc2db33d",
+      "LocalAIWorkerFactory.js": "edbe13ab74c0a98369c3a26ac9879f351f5e8eb123e779de0bab689c152f259e",
+      "MultiplayerHardWorkerEntry.js": "a7a91c17a4ce109a5dc0bd9c85c399ebcd82ac7394d6b1c0049029d6e3f28e8d",
+      "MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+      "MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e"
+    },
+    "browser": "157.0.8103.78",
+    "executablePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "elapsedMs": 3591
+  },
+  "generatorSha256": "a6c78e24cef9a1e0e2dd9d76c89ed5b948fa6b16e6cb452c04ac0159b8c70b18"
+}

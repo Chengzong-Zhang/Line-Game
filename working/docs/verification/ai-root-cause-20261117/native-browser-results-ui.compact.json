@@ -1,0 +1,683 @@
+{
+  "schema": "lifeline-compact-evidence-v1",
+  "originalPath": "working/docs/verification/ai-root-cause-20261117/native-browser-results-ui.json",
+  "archivePath": "working/tmp/ai-root-cause-20261117/evidence-raw/native-browser-results-ui.json",
+  "originalSha256": "46e13e777eb46c83899c73d73702e39c02248979a7498224dcb7125e99e520dc",
+  "originalBytes": 40902,
+  "evidence": {
+    "task": "ai-result-empty-vs-explicit-pass",
+    "status": "PASS_CONTROLLED_RESULTS_AND_TWO_REAL_AI_ACTIONS",
+    "serverScope": "127.0.0.1 static files from web/web前端 only",
+    "browserProfile": "isolated headless context; no user profile or login data",
+    "workerControl": "four controlled cases replace only ordinary AIWorker COMPUTE; two normal cases use native AIWorker or the product Hard route",
+    "longTaskInterpretation": "bounded in-window observation only; count/max/total are not percentile claims",
+    "evidenceHashes": {
+      "web/web前端/OnlineApp.js": "8fd1d69a80a15a8d28af73b6f4ea5a29ae2bc1f1da65ab2642b88e66cf5120e6",
+      "web/web前端/AIWorker.js": "136bdef4baeb777bf4daa27f9212b197635dfe0403c0a1c2e45139c12ecb1045",
+      "web/web前端/LocalAIWorkerFactory.js": "edbe13ab74c0a98369c3a26ac9879f351f5e8eb123e779de0bab689c152f259e",
+      "web/web前端/MultiplayerHardWorkerEntry.js": "a7a91c17a4ce109a5dc0bd9c85c399ebcd82ac7394d6b1c0049029d6e3f28e8d",
+      "web/web前端/MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+      "web/web前端/MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+      "web/web前端/MultiplayerRuntime.js": "9f3e4c4079a1ba690f2542cdda7ecef7f9363b48dfa0d5f123a3a74ce5a23258",
+      "web/web前端/frozen-workers/web-topology-fix-20261030-r2/MultiplayerHardAIWorker.bundle.mjs": "50c99eee18447cc0cf0f39ce848c651bed0ff3adb4078c817fc0f31db3b2b445",
+      "web/tools/verify-ai-result-browser-20261117.mjs": "fb8827050de6c8da1609d9979dee351efc23360f9d914a98c715b88ef04a48aa"
+    },
+    "cases": [
+      {
+        "width": 1440,
+        "height": 900,
+        "mode": "empty-result",
+        "requestSummary": {
+          "strategy": "minimax",
+          "requestId": 1,
+          "depth": 2,
+          "positionRevision": 0,
+          "rulesVersion": "territory-v3",
+          "currentPlayer": "BLACK",
+          "rootStateIdentity": "{\"rootRulesVersion\":\"root-v1\",\"rootMode\":\"classic\",\"roots\":{\"BLACK\":[\"0,0\"],\"WHITE\":[\"4,0\"]},\"remaining\":{\"BLACK\":{\"relocate\":0,\"add\":0},\"WHITE\":{\"relocate\":0,\"add\":0}}}"
+        },
+        "before": {
+          "started": true,
+          "paused": false,
+          "currentPlayer": "BLACK",
+          "turnCount": 0,
+          "consecutiveSkips": 0,
+          "gameOver": false,
+          "positionRevision": 0,
+          "historySize": 1,
+          "historySha256": "5c10a8e0af73a5d19e65ed44bd1a720d74f34bfc342aef51bf6e3cc8fa1139c1",
+          "boardSha256": "f844b6d21a0fe670d9a7d985b09ba66c38abda85a886b27ed7d82d2ab0fdfc6f",
+          "actionCount": 0,
+          "legalMoveCount": 6,
+          "rulesVersion": "territory-v3",
+          "notice": "",
+          "savedSession": true,
+          "savedMatchPaused": false,
+          "savedActionCount": 0
+        },
+        "after": {
+          "started": true,
+          "paused": true,
+          "currentPlayer": "BLACK",
+          "turnCount": 0,
+          "consecutiveSkips": 0,
+          "gameOver": false,
+          "positionRevision": 0,
+          "historySize": 1,
+          "historySha256": "5c10a8e0af73a5d19e65ed44bd1a720d74f34bfc342aef51bf6e3cc8fa1139c1",
+          "boardSha256": "f844b6d21a0fe670d9a7d985b09ba66c38abda85a886b27ed7d82d2ab0fdfc6f",
+          "actionCount": 0,
+          "legalMoveCount": 6,
+          "rulesVersion": "territory-v3",
+          "notice": "Blue AI stopped. Your match is saved. Press Resume AI to retry.",
+          "savedSession": true,
+          "savedMatchPaused": true,
+          "savedActionCount": 0
+        },
+        "screenshot": "working/tmp/ai-root-cause-20261117/browser/legacy-ui/screenshots/ai-result-1440-empty-result.png",
+        "screenshotBytes": 92881,
+        "expectedConsoleErrors": [
+          "AI result could not be applied. Error: AI 未返回有效动作。\n    at aiWorker.onmessage (http://127.0.0.1:57578/OnlineApp.js?v=20261114-geometric-space-r1:4210:21)\n    at window.__releaseAiResult (<anonymous>:75:27)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+        ],
+        "unexpectedConsoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "mode": "explicit-pass",
+        "requestSummary": {
+          "strategy": "minimax",
+          "requestId": 1,
+          "depth": 2,
+          "positionRevision": 0,
+          "rulesVersion": "territory-v3",
+          "currentPlayer": "BLACK",
+          "rootStateIdentity": "{\"rootRulesVersion\":\"root-v1\",\"rootMode\":\"classic\",\"roots\":{\"BLACK\":[\"0,0\"],\"WHITE\":[\"4,0\"]},\"remaining\":{\"BLACK\":{\"relocate\":0,\"add\":0},\"WHITE\":{\"relocate\":0,\"add\":0}}}"
+        },
+        "before": {
+          "started": true,
+          "paused": false,
+          "currentPlayer": "BLACK",
+          "turnCount": 0,
+          "consecutiveSkips": 0,
+          "gameOver": false,
+          "positionRevision": 0,
+          "historySize": 1,
+          "historySha256": "5c10a8e0af73a5d19e65ed44bd1a720d74f34bfc342aef51bf6e3cc8fa1139c1",
+          "boardSha256": "f844b6d21a0fe670d9a7d985b09ba66c38abda85a886b27ed7d82d2ab0fdfc6f",
+          "actionCount": 0,
+          "legalMoveCount": 6,
+          "rulesVersion": "territory-v3",
+          "notice": "",
+          "savedSession": true,
+          "savedMatchPaused": false,
+          "savedActionCount": 0
+        },
+        "after": {
+          "started": true,
+          "paused": false,
+          "currentPlayer": "WHITE",
+          "turnCount": 0,
+          "consecutiveSkips": 1,
+          "gameOver": false,
+          "positionRevision": 1,
+          "historySize": 1,
+          "historySha256": "5c10a8e0af73a5d19e65ed44bd1a720d74f34bfc342aef51bf6e3cc8fa1139c1",
+          "boardSha256": "f844b6d21a0fe670d9a7d985b09ba66c38abda85a886b27ed7d82d2ab0fdfc6f",
+          "actionCount": 1,
+          "legalMoveCount": 7,
+          "rulesVersion": "territory-v3",
+          "notice": "",
+          "savedSession": true,
+          "savedMatchPaused": false,
+          "savedActionCount": 1
+        },
+        "isolatedPassReference": {
+          "currentPlayer": "WHITE",
+          "consecutiveSkips": 1,
+          "gameOver": false,
+          "positionRevision": 1,
+          "turnCount": 0,
+          "historySize": 1,
+          "historySha256": "5c10a8e0af73a5d19e65ed44bd1a720d74f34bfc342aef51bf6e3cc8fa1139c1",
+          "boardSha256": "f844b6d21a0fe670d9a7d985b09ba66c38abda85a886b27ed7d82d2ab0fdfc6f"
+        },
+        "screenshot": "working/tmp/ai-root-cause-20261117/browser/legacy-ui/screenshots/ai-result-1440-explicit-pass.png",
+        "screenshotBytes": 91001,
+        "expectedConsoleErrors": [],
+        "unexpectedConsoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "empty-result",
+        "requestSummary": {
+          "strategy": "minimax",
+          "requestId": 1,
+          "depth": 2,
+          "positionRevision": 0,
+          "rulesVersion": "territory-v3",
+          "currentPlayer": "BLACK",
+          "rootStateIdentity": "{\"rootRulesVersion\":\"root-v1\",\"rootMode\":\"classic\",\"roots\":{\"BLACK\":[\"0,0\"],\"WHITE\":[\"4,0\"]},\"remaining\":{\"BLACK\":{\"relocate\":0,\"add\":0},\"WHITE\":{\"relocate\":0,\"add\":0}}}"
+        },
+        "before": {
+          "started": true,
+          "paused": false,
+          "currentPlayer": "BLACK",
+          "turnCount": 0,
+          "consecutiveSkips": 0,
+          "gameOver": false,
+          "positionRevision": 0,
+          "historySize": 1,
+          "historySha256": "5c10a8e0af73a5d19e65ed44bd1a720d74f34bfc342aef51bf6e3cc8fa1139c1",
+          "boardSha256": "f844b6d21a0fe670d9a7d985b09ba66c38abda85a886b27ed7d82d2ab0fdfc6f",
+          "actionCount": 0,
+          "legalMoveCount": 6,
+          "rulesVersion": "territory-v3",
+          "notice": "",
+          "savedSession": true,
+          "savedMatchPaused": false,
+          "savedActionCount": 0
+        },
+        "after": {
+          "started": true,
+          "paused": true,
+          "currentPlayer": "BLACK",
+          "turnCount": 0,
+          "consecutiveSkips": 0,
+          "gameOver": false,
+          "positionRevision": 0,
+          "historySize": 1,
+          "historySha256": "5c10a8e0af73a5d19e65ed44bd1a720d74f34bfc342aef51bf6e3cc8fa1139c1",
+          "boardSha256": "f844b6d21a0fe670d9a7d985b09ba66c38abda85a886b27ed7d82d2ab0fdfc6f",
+          "actionCount": 0,
+          "legalMoveCount": 6,
+          "rulesVersion": "territory-v3",
+          "notice": "Blue AI stopped. Your match is saved. Press Resume AI to retry.",
+          "savedSession": true,
+          "savedMatchPaused": true,
+          "savedActionCount": 0
+        },
+        "screenshot": "working/tmp/ai-root-cause-20261117/browser/legacy-ui/screenshots/ai-result-390-empty-result.png",
+        "screenshotBytes": 52018,
+        "expectedConsoleErrors": [
+          "AI result could not be applied. Error: AI 未返回有效动作。\n    at aiWorker.onmessage (http://127.0.0.1:57578/OnlineApp.js?v=20261114-geometric-space-r1:4210:21)\n    at window.__releaseAiResult (<anonymous>:75:27)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+        ],
+        "unexpectedConsoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "explicit-pass",
+        "requestSummary": {
+          "strategy": "minimax",
+          "requestId": 1,
+          "depth": 2,
+          "positionRevision": 0,
+          "rulesVersion": "territory-v3",
+          "currentPlayer": "BLACK",
+          "rootStateIdentity": "{\"rootRulesVersion\":\"root-v1\",\"rootMode\":\"classic\",\"roots\":{\"BLACK\":[\"0,0\"],\"WHITE\":[\"4,0\"]},\"remaining\":{\"BLACK\":{\"relocate\":0,\"add\":0},\"WHITE\":{\"relocate\":0,\"add\":0}}}"
+        },
+        "before": {
+          "started": true,
+          "paused": false,
+          "currentPlayer": "BLACK",
+          "turnCount": 0,
+          "consecutiveSkips": 0,
+          "gameOver": false,
+          "positionRevision": 0,
+          "historySize": 1,
+          "historySha256": "5c10a8e0af73a5d19e65ed44bd1a720d74f34bfc342aef51bf6e3cc8fa1139c1",
+          "boardSha256": "f844b6d21a0fe670d9a7d985b09ba66c38abda85a886b27ed7d82d2ab0fdfc6f",
+          "actionCount": 0,
+          "legalMoveCount": 6,
+          "rulesVersion": "territory-v3",
+          "notice": "",
+          "savedSession": true,
+          "savedMatchPaused": false,
+          "savedActionCount": 0
+        },
+        "after": {
+          "started": true,
+          "paused": false,
+          "currentPlayer": "WHITE",
+          "turnCount": 0,
+          "consecutiveSkips": 1,
+          "gameOver": false,
+          "positionRevision": 1,
+          "historySize": 1,
+          "historySha256": "5c10a8e0af73a5d19e65ed44bd1a720d74f34bfc342aef51bf6e3cc8fa1139c1",
+          "boardSha256": "f844b6d21a0fe670d9a7d985b09ba66c38abda85a886b27ed7d82d2ab0fdfc6f",
+          "actionCount": 1,
+          "legalMoveCount": 7,
+          "rulesVersion": "territory-v3",
+          "notice": "",
+          "savedSession": true,
+          "savedMatchPaused": false,
+          "savedActionCount": 1
+        },
+        "isolatedPassReference": {
+          "currentPlayer": "WHITE",
+          "consecutiveSkips": 1,
+          "gameOver": false,
+          "positionRevision": 1,
+          "turnCount": 0,
+          "historySize": 1,
+          "historySha256": "5c10a8e0af73a5d19e65ed44bd1a720d74f34bfc342aef51bf6e3cc8fa1139c1",
+          "boardSha256": "f844b6d21a0fe670d9a7d985b09ba66c38abda85a886b27ed7d82d2ab0fdfc6f"
+        },
+        "screenshot": "working/tmp/ai-root-cause-20261117/browser/legacy-ui/screenshots/ai-result-390-explicit-pass.png",
+        "screenshotBytes": 50506,
+        "expectedConsoleErrors": [],
+        "unexpectedConsoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": []
+      }
+    ],
+    "realCases": [
+      {
+        "name": "two-player-g5-minimax-depth2",
+        "width": 1440,
+        "height": 900,
+        "playerCount": 2,
+        "rulesVersion": "territory-v3",
+        "selectedStrategy": "minimax",
+        "workerUrl": "http://127.0.0.1:57578/AIWorker.js?v=20261029-unified-r1",
+        "workerAssetSha256": "136bdef4baeb777bf4daa27f9212b197635dfe0403c0a1c2e45139c12ecb1045",
+        "request": {
+          "strategy": "minimax",
+          "depth": 2,
+          "aiPlayer": "BLACK",
+          "topN": 5,
+          "enableProgress": true,
+          "playerCount": 2,
+          "requestId": 1,
+          "explicitTurnOrder": true,
+          "activeSeat": {
+            "choice": "minimax",
+            "depth": 2,
+            "version": "2026092201"
+          },
+          "derivedProfile": {
+            "strategy": "minimax",
+            "depth": 2,
+            "modelId": null
+          },
+          "boardShape": "triangle",
+          "gridSize": 5
+        },
+        "timingMs": {
+          "computeDispatchFromMatchStart": 15.1,
+          "ready": {
+            "fromComputeMs": 45.9,
+            "fromMatchStartMs": 61,
+            "fallbackReason": null,
+            "partial": false,
+            "modelId": null,
+            "moveCount": null,
+            "firstMove": null
+          },
+          "firstProgress": {
+            "fromComputeMs": 47.1,
+            "fromMatchStartMs": 62.2,
+            "fallbackReason": "first-legal-action-not-policy",
+            "partial": false,
+            "modelId": null,
+            "moveCount": 1,
+            "firstMove": {
+              "type": "move",
+              "point": [
+                1,
+                0
+              ]
+            }
+          },
+          "result": {
+            "fromComputeMs": 90.8,
+            "fromMatchStartMs": 105.9,
+            "fallbackReason": null,
+            "partial": false,
+            "modelId": null,
+            "moveCount": 5,
+            "firstMove": {
+              "type": "move",
+              "point": [
+                1,
+                0
+              ]
+            }
+          },
+          "error": null,
+          "firstFeedback": {
+            "fromComputeMs": 47.1,
+            "fromMatchStartMs": 62.2,
+            "fallbackReason": "first-legal-action-not-policy",
+            "partial": false,
+            "modelId": null,
+            "moveCount": 1,
+            "firstMove": {
+              "type": "move",
+              "point": [
+                1,
+                0
+              ]
+            }
+          },
+          "firstFeedbackDefinition": "first Worker PROGRESS, or READY when no progress event was emitted",
+          "actionAppliedFromMatchStart": 119.4,
+          "resultToActionApplied": 13.5
+        },
+        "searchOutcome": {
+          "waitOutcome": "completed",
+          "progressAvailability": {
+            "count": 2,
+            "fallbackReasons": [
+              "first-legal-action-not-policy",
+              "partial-policy-candidate"
+            ]
+          },
+          "executedResult": {
+            "acceptedByApp": true,
+            "partial": false,
+            "fallback": false,
+            "fallbackReason": null,
+            "decisionSource": null,
+            "searchInfo": null,
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 2,
+              "requestedDepth": 2,
+              "completedDepth": 2,
+              "partial": false,
+              "evaluatedRoots": 7,
+              "exactRoots": 7,
+              "exactEndgame": {
+                "status": "not-applicable",
+                "bestValue": null,
+                "nodes": 0,
+                "cutoffs": 0,
+                "elapsedMs": 1.1000000014901161,
+                "budget": {
+                  "timeMs": 100,
+                  "deadline": 3036.900000002235,
+                  "maxNodes": 5000,
+                  "maxRootActions": 4
+                },
+                "reason": "too-many-root-actions"
+              }
+            }
+          },
+          "actuallyUsedFallback": false,
+          "fallbackKind": null,
+          "retainedCompletedBasePolicy": false,
+          "timeoutGuardTriggered": false,
+          "watchdogOrPause": false,
+          "legalActionAcceptedByApp": true,
+          "lastAction": {
+            "type": "player_move",
+            "point": [
+              1,
+              0
+            ]
+          }
+        },
+        "state": {
+          "before": {
+            "currentPlayer": "BLACK",
+            "turnCount": 0,
+            "positionRevision": 0,
+            "boardSha256": "3b3294eea0058cfa414f868ee246f55637ddf984f0c3308cae96f238e439b9f5"
+          },
+          "after": {
+            "currentPlayer": "WHITE",
+            "turnCount": 1,
+            "positionRevision": 1,
+            "boardSha256": "fbf53c046958fdfc39129abeae0429223d51295a4f1caa95371c85daf7d1fd95",
+            "paused": false
+          }
+        },
+        "longTasks": {
+          "count": 2,
+          "totalMs": 327,
+          "maxMs": 235,
+          "entries": [
+            {
+              "startTime": 403.8999999985099,
+              "duration": 92
+            },
+            {
+              "startTime": 1057.199999999255,
+              "duration": 235
+            }
+          ]
+        },
+        "screenshot": "working/tmp/ai-root-cause-20261117/browser/legacy-ui/screenshots/ai-result-real-1440-two-player-g5-minimax-depth2.png",
+        "consoleErrors": [],
+        "unexpectedConsoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": []
+      },
+      {
+        "name": "three-player-g5-product-hard",
+        "width": 1440,
+        "height": 900,
+        "playerCount": 3,
+        "rulesVersion": "territory-v3",
+        "selectedStrategy": "multiplayer-hard-v1",
+        "workerUrl": "http://127.0.0.1:57578/MultiplayerHardWorkerEntry.js?v=20261030-turn-order-r1",
+        "workerAssetSha256": "a7a91c17a4ce109a5dc0bd9c85c399ebcd82ac7394d6b1c0049029d6e3f28e8d",
+        "request": {
+          "strategy": "multiplayer",
+          "modelId": "multiplayer-hard-v1",
+          "aiPlayer": "BLACK",
+          "topN": 5,
+          "enableProgress": true,
+          "playerCount": 3,
+          "requestId": 1,
+          "explicitTurnOrder": true,
+          "activeSeat": {
+            "choice": "ai-hard",
+            "depth": 3,
+            "version": "2026092201"
+          },
+          "derivedProfile": {
+            "strategy": "multiplayer",
+            "depth": 3,
+            "modelId": "multiplayer-hard-v1"
+          },
+          "boardShape": "triangle",
+          "gridSize": 5
+        },
+        "timingMs": {
+          "computeDispatchFromMatchStart": 21.8,
+          "ready": {
+            "fromComputeMs": 78.5,
+            "fromMatchStartMs": 100.3,
+            "fallbackReason": null,
+            "partial": false,
+            "modelId": "multiplayer-hard-v1",
+            "moveCount": null,
+            "firstMove": null
+          },
+          "firstProgress": {
+            "fromComputeMs": 81.6,
+            "fromMatchStartMs": 103.4,
+            "fallbackReason": "first-legal-action-not-policy",
+            "partial": false,
+            "modelId": "multiplayer-hard-v1",
+            "moveCount": 1,
+            "firstMove": {
+              "type": "move",
+              "point": [
+                1,
+                0
+              ]
+            }
+          },
+          "result": {
+            "fromComputeMs": 206.2,
+            "fromMatchStartMs": 228,
+            "fallbackReason": null,
+            "partial": false,
+            "modelId": "multiplayer-hard-v1",
+            "moveCount": 5,
+            "firstMove": {
+              "type": "move",
+              "point": [
+                0,
+                2
+              ]
+            }
+          },
+          "error": null,
+          "firstFeedback": {
+            "fromComputeMs": 81.6,
+            "fromMatchStartMs": 103.4,
+            "fallbackReason": "first-legal-action-not-policy",
+            "partial": false,
+            "modelId": "multiplayer-hard-v1",
+            "moveCount": 1,
+            "firstMove": {
+              "type": "move",
+              "point": [
+                1,
+                0
+              ]
+            }
+          },
+          "firstFeedbackDefinition": "first Worker PROGRESS, or READY when no progress event was emitted",
+          "actionAppliedFromMatchStart": 246.2,
+          "resultToActionApplied": 18.2
+        },
+        "searchOutcome": {
+          "waitOutcome": "completed",
+          "progressAvailability": {
+            "count": 2,
+            "fallbackReasons": [
+              "first-legal-action-not-policy",
+              "partial-policy-candidate"
+            ]
+          },
+          "executedResult": {
+            "acceptedByApp": true,
+            "partial": false,
+            "fallback": true,
+            "fallbackReason": null,
+            "decisionSource": "fallback",
+            "searchInfo": null,
+            "searchStats": {
+              "algorithm": "hard-complete-next-opponent-resilience-v1",
+              "elapsedMs": 120.40000000223517,
+              "fallbackMs": 54.20000000298023,
+              "policyCandidates": 178,
+              "simulatedActions": 82,
+              "terminalLeaves": 10,
+              "evaluatedLeaves": 10,
+              "canonicalScoreCalls": 5,
+              "canonicalCacheHits": 5,
+              "heuristicLeaves": 0,
+              "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+              "terminalEvaluation": "native-territory-v3",
+              "heuristicSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+              "legalRoots": 5,
+              "candidateCap": null,
+              "partialPhaseDiscarded": false,
+              "timedOut": false,
+              "usedFallback": true,
+              "fallbackBudgetExceeded": false,
+              "terminalScoringInterrupted": false,
+              "canonicalScoringInterrupted": false,
+              "reusedLinearRootRanking": false,
+              "rootPreparationMs": 1.699999999254942,
+              "publicationMode": "completed-comparisons",
+              "fallbackKind": "base-policy",
+              "decisionSource": "fallback",
+              "selectedEvaluation": "complete-response-prefix",
+              "completedRootComparisons": 8,
+              "acceptedPartialImprovements": 0,
+              "partialRootDiscarded": false,
+              "partialPhasePublished": false,
+              "absoluteDeadline": 725.5,
+              "baselineComplete": true,
+              "fallbackChanged": false,
+              "partial": false
+            }
+          },
+          "actuallyUsedFallback": true,
+          "fallbackKind": "base-policy",
+          "retainedCompletedBasePolicy": true,
+          "timeoutGuardTriggered": false,
+          "watchdogOrPause": false,
+          "legalActionAcceptedByApp": true,
+          "lastAction": {
+            "type": "player_move",
+            "point": [
+              0,
+              2
+            ]
+          }
+        },
+        "state": {
+          "before": {
+            "currentPlayer": "BLACK",
+            "turnCount": 0,
+            "positionRevision": 0,
+            "boardSha256": "3b3294eea0058cfa414f868ee246f55637ddf984f0c3308cae96f238e439b9f5"
+          },
+          "after": {
+            "currentPlayer": "WHITE",
+            "turnCount": 1,
+            "positionRevision": 1,
+            "boardSha256": "916c9711980bdb6361bad10d8da7e1088df3268cdc77c6998d0d8df5675ece90",
+            "paused": false
+          }
+        },
+        "longTasks": {
+          "count": 2,
+          "totalMs": 320,
+          "maxMs": 234,
+          "entries": [
+            {
+              "startTime": 611.3000000007451,
+              "duration": 86
+            },
+            {
+              "startTime": 1334.1000000014901,
+              "duration": 234
+            }
+          ]
+        },
+        "screenshot": "working/tmp/ai-root-cause-20261117/browser/legacy-ui/screenshots/ai-result-real-1440-three-player-g5-product-hard.png",
+        "consoleErrors": [],
+        "unexpectedConsoleErrors": [],
+        "pageErrors": [],
+        "failedRequests": []
+      }
+    ],
+    "expectedConsoleErrors": [
+      {
+        "width": 1440,
+        "mode": "empty-result",
+        "message": "AI result could not be applied. Error: AI 未返回有效动作。\n    at aiWorker.onmessage (http://127.0.0.1:57578/OnlineApp.js?v=20261114-geometric-space-r1:4210:21)\n    at window.__releaseAiResult (<anonymous>:75:27)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+      },
+      {
+        "width": 390,
+        "mode": "empty-result",
+        "message": "AI result could not be applied. Error: AI 未返回有效动作。\n    at aiWorker.onmessage (http://127.0.0.1:57578/OnlineApp.js?v=20261114-geometric-space-r1:4210:21)\n    at window.__releaseAiResult (<anonymous>:75:27)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+      }
+    ],
+    "unexpectedConsoleErrors": [],
+    "pageErrors": [],
+    "baseUrl": "http://127.0.0.1:57578/",
+    "browser": "157.0.8103.78",
+    "executablePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "elapsedMs": 13129
+  },
+  "generatorSha256": "a6c78e24cef9a1e0e2dd9d76c89ed5b948fa6b16e6cb452c04ac0159b8c70b18"
+}

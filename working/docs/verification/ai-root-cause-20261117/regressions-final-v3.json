@@ -1,0 +1,572 @@
+{
+  "schema": "lifeline-ai-root-cause-final-regressions-v1",
+  "baseCommit": "c83d177dd38f262363a4c1c9347776a91a173b5e",
+  "branch": "codex/ai-reliability-20261117",
+  "startedUtc": "20261117T122808.030346Z",
+  "durationSeconds": 36.468,
+  "totalLimitSeconds": 120,
+  "individualExternalLimitSeconds": 120,
+  "runnerCommand": "python working/tools/verify-ai-root-cause-20261117.py --output working/docs/verification/ai-root-cause-20261117/regressions-final-v3.json",
+  "sourceAndTestSha256": {
+    "web/web前端/AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+    "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+    "web/web前端/AIWorker.js": "136bdef4baeb777bf4daa27f9212b197635dfe0403c0a1c2e45139c12ecb1045",
+    "web/web前端/ExactEndgame.js": "9bfe63ec115f235ffadfb8d14d305d2862cfaff107b6144ad1ffc1283479022a",
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "web/web前端/LocalAIWorkerFactory.js": "edbe13ab74c0a98369c3a26ac9879f351f5e8eb123e779de0bab689c152f259e",
+    "web/web前端/MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+    "web/web前端/MultiplayerHardWorkerEntry.js": "a7a91c17a4ce109a5dc0bd9c85c399ebcd82ac7394d6b1c0049029d6e3f28e8d",
+    "web/web前端/MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+    "web/web前端/RootTacticalOverlay.js": "8b9a9548e7fe91e8c2cdcf631b63b57cdab059f4be9aee6749b47809a00f9b38",
+    "web/web前端/tests/verify-ai-budget-worker-r5.mjs": "5579bf30be0b8043e68fa19f2baa59a31104c443ab9bdf026ecc5b587052265d",
+    "web/web前端/tests/verify-ai-control-flow.mjs": "60f92125a7fe829cc9399af501131189868f8df76040e8e34d63839642e0782a",
+    "web/web前端/tests/verify-ai-result-compatibility-20261117.mjs": "015f7896dd838715391bd21dff01662dd64a654485202f115a4c1144972e5ce9",
+    "web/web前端/tests/verify-ai-result-contract-20261117.mjs": "cad8f754dc215011574c96f4144f70f16f89b0138816ba0192cf4bf18071668a",
+    "web/web前端/tests/verify-classic-minimax-complete-iterations.mjs": "3d02ca64f3093dcecc607ca9a9491f3a5667906d2406f46771a98539aefd8ae4",
+    "web/web前端/tests/verify-defensive-training-v1.mjs": "5081e2f7983ff0784823d18e4268e12094f116418f8c158981b400c7a3f54c90",
+    "web/web前端/tests/verify-exact-endgame-20261117.mjs": "7577d12e56afc52c1c317c66aa7738ee11a5cb03e529ac70682ac904610c377e",
+    "web/web前端/tests/verify-frozen-hard-worker.mjs": "0c3933177a0642abc4d73a5bdd948763f6eab6dbdf281e655064aa068bdc4794",
+    "web/web前端/tests/verify-hard-worker-routing-20261117.mjs": "5e18820a78da64bdac387fd0ffc36ca40d2d0f08f120786a6d9fad394ac1abdf",
+    "web/web前端/tests/verify-minimax-defense-invariants.mjs": "84e288496f7071f8a0fdfe6df7d3cb96b7e863a0570217a682ee9e0edaf0a621",
+    "web/web前端/tests/verify-minimax-defense.mjs": "df0bbaf09468744b7fda7ddb8229f4afa4ca5bc9183a9ca0f3296e17c5a76097",
+    "web/web前端/tests/verify-minimax-offensive-cut-chain.mjs": "715dad746af95758499bda149fb17e4516dc7e8ff2d8068637c1e19ed83ce988",
+    "web/web前端/tests/verify-minimax-voluntary-pass.mjs": "1a1bd6e11ae5604a01ceb4e56f9356db26b96ad715ee4d722e45d38df744da85",
+    "web/web前端/tests/verify-model-free-worker-pass.mjs": "86ff1c0f2512f328512a277effe01a92e35c5ff87b4f66568e7f9b8c3402803b",
+    "web/web前端/tests/verify-multiplayer-hard-reply-resilience.mjs": "a545713388c2a82ee4e5f9c4db5f125e325bea0dd31dac695a366628570fb10d",
+    "web/web前端/tests/verify-multiplayer-standard-defense.mjs": "a1b50be00762fa966c2bc61fd012fc00aea2ea0610f11560f26e77e9c84eee80",
+    "web/web前端/tests/verify-root-action-ai.mjs": "71930a253edbc4118a411f01287f0c3774053fd9ea79fcd8ea2b9dd5ed1b03e1",
+    "web/web前端/tests/verify-root-actions.mjs": "7a81ec40409e0ff600037c4e2402287e444f14e942991b7a229815b6adbb55ef",
+    "web/web前端/tests/verify-root-ai-deadline.mjs": "a4162ab43a38bcbf14d159ffc5047f32a943ca11867b22c0f58f4913dbc77396",
+    "web/web前端/tests/verify-root-stability-mode-20261117.mjs": "a6bd810ef9ce17799176a45d7dc77cbbd80370be16382fe455de9c59b871820e",
+    "web/web前端/tests/verify-root-stability.mjs": "2d0d5dcdf011a5a25db7fb12e885c0f5b863ba3ad3486cf7f5c2eaa8ef17a32a",
+    "web/web前端/tests/verify-territory-v3-hard-source-worker-20261117.mjs": "9e182902befcd27ed5d33ca48b5c05c0f0755ee32e33f08528fca760ee2815cf",
+    "web/web前端/tests/verify-turn-order-hard-worker.mjs": "e28750a4022abb8e2e891e266f9b82a252d79940f27df2627094bb2e647c3b01",
+    "web/web前端/tests/verify-winning-pass-completion-20261117.mjs": "67cdbe04b8bf91fac34a8ce752cb5cab9cd287ead7ccd89664679bb43415be86",
+    "web/web前端/tests/verify-worker-session-recovery-20261112.mjs": "b3f9d468e8e12087420cdb0f5672f8eedd8de0136565b3f79f8984bfd9b36ce0",
+    "web/web前端/tests/verify-worker-terminal-winning-pass.mjs": "56260e4b38acb0f6313e9c815a6bedf1816d130640c9d20446643c3415da49ec",
+    "working/tools/verify-ai-root-cause-20261117.py": "93fe97da55ded42022aef709648c5f31a5b0772568a9375b1d15a8d8f320c48f"
+  },
+  "postRunDrift": {},
+  "checks": [
+    {
+      "index": 0,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-ai-result-contract-20261117.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.5,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/00-verify-ai-result-contract-20261117.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/00-verify-ai-result-contract-20261117.stderr",
+      "stdoutSha256": "95675d121ccbbd2bbd6db55acf7b7354bf90d4a96e8628f82109208f1e4c91c7",
+      "stderrSha256": "587b2bd5ec8bf59ee1cff9e6adb3ba49053030133e9d3e97e36105d43cb7f043"
+    },
+    {
+      "index": 1,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-ai-result-compatibility-20261117.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.985,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/01-verify-ai-result-compatibility-20261117.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/01-verify-ai-result-compatibility-20261117.stderr",
+      "stdoutSha256": "eb60fe4ab90794032dae935dbd87fd8361aa385314e95f40a05849967ff8449a",
+      "stderrSha256": "936169d2242f787a13d0d157a26bcdbb767dea0c1eec63dd9e7eed6f9b8969db"
+    },
+    {
+      "index": 2,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-root-stability-mode-20261117.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.265,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/02-verify-root-stability-mode-20261117.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/02-verify-root-stability-mode-20261117.stderr",
+      "stdoutSha256": "889808c5e023c6dd8c8730e9eb291347fe0a0ee149707534074ba67999ac1032",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 3,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-root-stability.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.344,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/03-verify-root-stability.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/03-verify-root-stability.stderr",
+      "stdoutSha256": "97e2481b383f273ed61ee53caf850c48a9b28c77757db326a05eb0384b5b99d4",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 4,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-root-actions.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.125,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/04-verify-root-actions.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/04-verify-root-actions.stderr",
+      "stdoutSha256": "2f42c3a5b3425147219d10cb44b0793cd9ea421986f06f5ed375dc7171802674",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 5,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-minimax-voluntary-pass.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.312,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/05-verify-minimax-voluntary-pass.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/05-verify-minimax-voluntary-pass.stderr",
+      "stdoutSha256": "e1dbd2cbdad1c5ebcfadcb64a7b0bb5f75f853fd56cf5d0a5bd07e42d4761352",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 6,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-worker-terminal-winning-pass.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 1.031,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/06-verify-worker-terminal-winning-pass.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/06-verify-worker-terminal-winning-pass.stderr",
+      "stdoutSha256": "719be91a5bb83492b6b5dd6143411814874851a01a2279de0c1aeb6959a26da0",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 7,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-ai-control-flow.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.469,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/07-verify-ai-control-flow.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/07-verify-ai-control-flow.stderr",
+      "stdoutSha256": "0d3dd0b9f523dff76c8d0d2477c4917f0f0a68f501becba21b371502b11d7e65",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 8,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-root-action-ai.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.359,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/08-verify-root-action-ai.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/08-verify-root-action-ai.stderr",
+      "stdoutSha256": "b2b25225da56e3d520040c464a206c00780583b7923c6eeefdda7d6ac84c3c2e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 9,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-worker-session-recovery-20261112.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.11,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/09-verify-worker-session-recovery-20261112.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/09-verify-worker-session-recovery-20261112.stderr",
+      "stdoutSha256": "8478c135555836eff92feb5a7e8d7626e06c526803b9dac9cea49aa801533152",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 10,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-multiplayer-standard-defense.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 3.422,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/10-verify-multiplayer-standard-defense.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/10-verify-multiplayer-standard-defense.stderr",
+      "stdoutSha256": "0a17ca47c3e6a8e311bf222b392120bf0ff3d2b94f74d34605bef1710ae0c801",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 11,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-multiplayer-hard-reply-resilience.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 11.75,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/11-verify-multiplayer-hard-reply-resilience.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/11-verify-multiplayer-hard-reply-resilience.stderr",
+      "stdoutSha256": "cb377ae00a40c229436fa937027f93bafedd942724fe73858e5a15b4ec0e036d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 12,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-defensive-training-v1.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 1.344,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/12-verify-defensive-training-v1.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/12-verify-defensive-training-v1.stderr",
+      "stdoutSha256": "048ea25375bb3bd7a56b08232ec932dde7f529321b2f9b490181382d46169ea8",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 13,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-exact-endgame-20261117.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.515,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/13-verify-exact-endgame-20261117.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/13-verify-exact-endgame-20261117.stderr",
+      "stdoutSha256": "88fa836d3785d76f5b06ab02b2972258759aeb3c29a3c8d99ec2a4bcdbe65f0f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 14,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-winning-pass-completion-20261117.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.282,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/14-verify-winning-pass-completion-20261117.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/14-verify-winning-pass-completion-20261117.stderr",
+      "stdoutSha256": "838835cc205aefb0a4d6c9a04beaf8a2d09bcdbb8030acc0407bd6cc2f863050",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 15,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-hard-worker-routing-20261117.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.109,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/15-verify-hard-worker-routing-20261117.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/15-verify-hard-worker-routing-20261117.stderr",
+      "stdoutSha256": "f3e79dde83d0a7be26b921458185b41efdd515438a6b15ee4422713ffcd373ad",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 16,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-frozen-hard-worker.mjs",
+        "3"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.328,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/16-verify-frozen-hard-worker-3.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/16-verify-frozen-hard-worker-3.stderr",
+      "stdoutSha256": "f33b00fa6f86b44544fcb4c75d6a67e97a06e3fff3e9da61acfec69ececdabec",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 17,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-frozen-hard-worker.mjs",
+        "4"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.266,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/17-verify-frozen-hard-worker-4.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/17-verify-frozen-hard-worker-4.stderr",
+      "stdoutSha256": "50382745e1f10dd44d2598e62385c64cd178cfbc0c1e69a51ce2497c4789b5a9",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 18,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-turn-order-hard-worker.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.906,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/18-verify-turn-order-hard-worker.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/18-verify-turn-order-hard-worker.stderr",
+      "stdoutSha256": "df17fa223037b34d296dd52dbf4a777586676f7aff90999d4bbdf0827e1ccd73",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 19,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-territory-v3-hard-source-worker-20261117.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.344,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/19-verify-territory-v3-hard-source-worker-20261117.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/19-verify-territory-v3-hard-source-worker-20261117.stderr",
+      "stdoutSha256": "b452614f058dcb481d7eb9415c986478cfe9b74a9a302e5cf062dae1f1149ac9",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 20,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-classic-minimax-complete-iterations.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.906,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/20-verify-classic-minimax-complete-iterations.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/20-verify-classic-minimax-complete-iterations.stderr",
+      "stdoutSha256": "52d42af030560a4c86e60637bab3ff027177be41375b4b8b1c4c2c82c25c768f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 21,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-minimax-defense.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 5.672,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/21-verify-minimax-defense.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/21-verify-minimax-defense.stderr",
+      "stdoutSha256": "189c4a3950e668fa5193959385ece66779e0bf195f9157e75d55f8bcf2a963ba",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 22,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-minimax-defense-invariants.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.516,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/22-verify-minimax-defense-invariants.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/22-verify-minimax-defense-invariants.stderr",
+      "stdoutSha256": "ad680818e386f9731981467a1e925c388d4f0a4b599e5e500d6d13a61d092e39",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 23,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-minimax-offensive-cut-chain.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.266,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/23-verify-minimax-offensive-cut-chain.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/23-verify-minimax-offensive-cut-chain.stderr",
+      "stdoutSha256": "3641e83180648951c3e32983a0094bfdf9cbaece54e08bf19a00871de94cf6dd",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 24,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-ai-budget-worker-r5.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 3.297,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/24-verify-ai-budget-worker-r5.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/24-verify-ai-budget-worker-r5.stderr",
+      "stdoutSha256": "c5cbf004e0aeeb468e232eab7b74a095441c12a64e4112910571de00a945fd75",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 25,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-root-ai-deadline.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.125,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/25-verify-root-ai-deadline.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/25-verify-root-ai-deadline.stderr",
+      "stdoutSha256": "5dda4c2010b8c25f0a0f71a5b2d2f46b4aa413fa3f8052e3ad4294857bec548c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 26,
+      "command": [
+        "node",
+        "web/web前端/tests/verify-model-free-worker-pass.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.203,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/26-verify-model-free-worker-pass.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/26-verify-model-free-worker-pass.stderr",
+      "stdoutSha256": "453459685f10894f779968e5425926d4ef93dfee4ba171dd7377c84c7f6a1d3c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 27,
+      "command": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "<NODE_PROBE from this hashed runner>",
+        "duel",
+        "7"
+      ],
+      "embeddedProbeSha256": "edbdc3e8c031e696e8d41805fb79fd1d528a495fa763463043d43b389bb1e35c",
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.297,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/27-node-probe-duel-7.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/27-node-probe-duel-7.stderr",
+      "stdoutSha256": "b16217a63ed979b02fc62d6823935943fa8022f7e9a4c587d59829d78655456c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 28,
+      "command": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "<NODE_PROBE from this hashed runner>",
+        "duel",
+        "9"
+      ],
+      "embeddedProbeSha256": "edbdc3e8c031e696e8d41805fb79fd1d528a495fa763463043d43b389bb1e35c",
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.375,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/28-node-probe-duel-9.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/28-node-probe-duel-9.stderr",
+      "stdoutSha256": "33393b987aa70a2cb340ba2ff0e8027cb5fe5522059956c330332388acda603c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 29,
+      "command": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "<NODE_PROBE from this hashed runner>",
+        "hard",
+        "5"
+      ],
+      "embeddedProbeSha256": "edbdc3e8c031e696e8d41805fb79fd1d528a495fa763463043d43b389bb1e35c",
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.375,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/29-node-probe-hard-5.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/29-node-probe-hard-5.stderr",
+      "stdoutSha256": "7d48f52e40c6b51c7c06da855e756bebc4ce622136a42ca2378296b2ad552b29",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 30,
+      "command": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "<NODE_PROBE from this hashed runner>",
+        "hard",
+        "6"
+      ],
+      "embeddedProbeSha256": "edbdc3e8c031e696e8d41805fb79fd1d528a495fa763463043d43b389bb1e35c",
+      "exitCode": 0,
+      "timedOut": false,
+      "notRun": false,
+      "error": null,
+      "durationSeconds": 0.375,
+      "stdout": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/30-node-probe-hard-6.stdout",
+      "stderr": "working/tmp/ai-root-cause-20261117/regressions-final-v1-20261117T122808.030346Z/30-node-probe-hard-6.stderr",
+      "stdoutSha256": "922ae5ae9295ec96d914e8dc9208abefa5bab9ca645694acaa59214c04ba345c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "status": "PASS",
+  "scope": "serial Node regression only; no build, deployment, browser, device, training or general strength claim"
+}

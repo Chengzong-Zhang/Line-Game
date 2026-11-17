@@ -1,0 +1,36 @@
+{
+  "command": "node web/web前端/tests/verify-winning-pass-completion-20261117.mjs",
+  "exitCode": 1,
+  "termination": null,
+  "elapsedSeconds": 0.3430000000007567,
+  "sampledCpuSeconds": 0.359375,
+  "externalLimits": {
+    "wallSeconds": 10,
+    "cpuSeconds": 3
+  },
+  "testSha256": "67cdbe04b8bf91fac34a8ce752cb5cab9cd287ead7ccd89664679bb43415be86",
+  "observation": {
+    "stage": "completed-native-score",
+    "inputHash": "26a611140eaa1f0234be57530274581e6ae5c1057db168971643549467332aff",
+    "workerSha256": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+    "helperFunctionSourceSha256": "84146a02cc74bcdae98bb54427406f211cc168617c7711a11e878578986c883a",
+    "fixtureSha256": "f220fd0a32a06d2dbbc9070f5fd8971a67576684e6f54e14a97abf57176dc634",
+    "updates": 1,
+    "clock": 61,
+    "areas": {
+      "BLACK": 21,
+      "WHITE": 11,
+      "PURPLE": 1
+    },
+    "winner": "BLACK",
+    "actual": null,
+    "expected": {
+      "point": null,
+      "type": "pass",
+      "score": 1000000
+    }
+  },
+  "stderrSha256": "610fd786786ae0a7f3a758b575302a886b0e50a474cc4a35149f7d204b5744e0",
+  "stdoutSha256": "ada60913cc526bc37aa81f3680b5d65c10aa05c840f87f9afcd396d418b978c8",
+  "expectedFailure": "already completed unique-winning terminal PASS must not be discarded after the scoring deadline"
+}

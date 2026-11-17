@@ -1,0 +1,278 @@
+{
+  "schema": "native-terminal-oracle-discovery-v1",
+  "status": "exploratory-not-independently-verified",
+  "scope": "two-player g5 triangle territory-v3 classic; sampled prefixes, not strength or production failure proof",
+  "seed": 20261117,
+  "settings": {
+    "gridSize": 5,
+    "playerCount": 2,
+    "boardShape": "triangle",
+    "rulesVersion": "territory-v3"
+  },
+  "command": "node web/tools/native-terminal-oracle-20261117.mjs scan --out working/tmp/ai-root-cause-20261117/oracle/seed-20261117-a --seed 20261117 --states 120 --time-ms 100 --max-nodes 20000 --min-ply 4 --max-ply 18 --max-branches 4",
+  "hashes": {
+    "oracle": "60504517b9bdf39168094e37376b7d7bb2abad24fc1caa097dde4a30e538e90c",
+    "engine": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "stateProtocol": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe"
+  },
+  "limits": {
+    "states": 120,
+    "timeMsPerState": 100,
+    "maxNodesPerState": 20000,
+    "maxBranchesIncludingPass": 4,
+    "scannerElapsedCheckMs": 90000,
+    "timeIsCooperative": true
+  },
+  "observed": {
+    "records": 120,
+    "solved": 88,
+    "unknown": 32,
+    "unknownReasons": {
+      "time": 32
+    },
+    "rootListsEnumerated": 120,
+    "solvedWithPass": 88,
+    "solvedWithDifferingActionOutcomes": 34,
+    "statesWithTerminalShortcutDifference": 20,
+    "totalNodes": 10409,
+    "maxNodes": 286,
+    "sumSolverElapsedMs": 4989.8102000000035,
+    "maxSolverElapsedMs": 101.45089999999982,
+    "observedProcessWallSeconds": 8.0746581
+  },
+  "details": "Each state has all legal root placements and PASS. Unknown or .tmp files are not solved. Node and time limits are per position; timer overshoot is possible during a synchronous native call. The process duration includes generation and probes. Counts describe a selected sample, not win rates. Results await independent validation.",
+  "candidates": [
+    {
+      "index": 4,
+      "inputSha256": "6dfd196a31c1704f34dd4972ca17d1976a9aafb3d4b00d90d1573c73162f139d",
+      "actor": "BLACK",
+      "prefix": [
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            0,
+            3
+          ]
+        },
+        {
+          "actor": "WHITE",
+          "type": "move",
+          "point": [
+            0,
+            4
+          ]
+        },
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            0,
+            2
+          ]
+        },
+        {
+          "actor": "WHITE",
+          "type": "move",
+          "point": [
+            3,
+            0
+          ]
+        },
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            2,
+            2
+          ]
+        },
+        {
+          "actor": "WHITE",
+          "type": "move",
+          "point": [
+            1,
+            2
+          ]
+        },
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            2,
+            0
+          ]
+        },
+        {
+          "actor": "WHITE",
+          "type": "move",
+          "point": [
+            1,
+            1
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": "move",
+          "point": [
+            2,
+            1
+          ],
+          "status": "solved",
+          "outcome": 0
+        },
+        {
+          "type": "pass",
+          "point": null,
+          "status": "solved",
+          "outcome": 1
+        }
+      ],
+      "outcome": 1,
+      "terminalTransitions": [],
+      "localRaw": "working/tmp/ai-root-cause-20261117/oracle/seed-20261117-a/004.json"
+    },
+    {
+      "index": 12,
+      "inputSha256": "fe144c58747dc4413968bcc5f055415e0e93a506bb0c51e189d5d52206f77058",
+      "actor": "BLACK",
+      "prefix": [
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            1,
+            0
+          ]
+        },
+        {
+          "actor": "WHITE",
+          "type": "pass",
+          "point": null
+        },
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            1,
+            2
+          ]
+        },
+        {
+          "actor": "WHITE",
+          "type": "move",
+          "point": [
+            1,
+            3
+          ]
+        },
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            0,
+            3
+          ]
+        },
+        {
+          "actor": "WHITE",
+          "type": "pass",
+          "point": null
+        }
+      ],
+      "actions": [
+        {
+          "type": "move",
+          "point": [
+            2,
+            2
+          ],
+          "status": "solved",
+          "outcome": -1
+        },
+        {
+          "type": "pass",
+          "point": null,
+          "status": "solved",
+          "outcome": 1
+        }
+      ],
+      "outcome": 1,
+      "terminalTransitions": [],
+      "localRaw": "working/tmp/ai-root-cause-20261117/oracle/seed-20261117-a/012.json"
+    },
+    {
+      "index": 86,
+      "inputSha256": "fdd03f0a6752a0bf67b3b3f6ce48db221c93a016bb1904559997ba90e942a3f0",
+      "actor": "BLACK",
+      "prefix": [
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            1,
+            0
+          ]
+        },
+        {
+          "actor": "WHITE",
+          "type": "move",
+          "point": [
+            0,
+            4
+          ]
+        },
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            1,
+            2
+          ]
+        },
+        {
+          "actor": "WHITE",
+          "type": "move",
+          "point": [
+            3,
+            0
+          ]
+        },
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            2,
+            2
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": "move",
+          "point": [
+            0,
+            4
+          ],
+          "status": "solved",
+          "outcome": 1
+        },
+        {
+          "type": "pass",
+          "point": null,
+          "status": "solved",
+          "outcome": 1
+        }
+      ],
+      "outcome": 1,
+      "terminalTransitions": [
+        [
+          0,
+          4
+        ]
+      ],
+      "localRaw": "working/tmp/ai-root-cause-20261117/oracle/seed-20261117-a/086.json"
+    }
+  ]
+}

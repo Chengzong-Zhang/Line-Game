@@ -1,0 +1,302 @@
+{
+  "schema": "leaf-exact-value-causality-v1",
+  "command": "node web/tools/diagnose-leaf-causality-20261117.mjs --exact-leaf",
+  "case": "004",
+  "fixtureHash": "3ba23a709ff6d9fc54e1bc093e1fe9e921771f99c11331ea01b56862fef552e7",
+  "stateHash": "6dfd196a31c1704f34dd4972ca17d1976a9aafb3d4b00d90d1573c73162f139d",
+  "oracle": {
+    "status": "solved",
+    "actor": "BLACK",
+    "terminal": false,
+    "outcome": 1,
+    "actions": [
+      {
+        "type": "move",
+        "point": [
+          2,
+          1
+        ],
+        "status": "solved",
+        "outcome": 0
+      },
+      {
+        "type": "pass",
+        "point": null,
+        "status": "solved",
+        "outcome": 1
+      }
+    ],
+    "rootActionsEnumerated": true,
+    "nodes": 59,
+    "cutoffs": 12,
+    "elapsedMs": 56.230999999999995,
+    "reason": null
+  },
+  "sources": {
+    "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+    "AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+    "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+    "RootTacticalOverlay.js": "8b9a9548e7fe91e8c2cdcf631b63b57cdab059f4be9aee6749b47809a00f9b38"
+  },
+  "oracleSourceSha256": "39f9dde20b8819637571b237bf3ec6d933ffe8640bd5a280d52bfcf8e0170ddb",
+  "limits": {
+    "perLeafTimeMs": 1000,
+    "perLeafNodes": 100000,
+    "cpuMs": 5000,
+    "wallExternalMs": 10000
+  },
+  "baseline": {
+    "depth": 2,
+    "normalize": false,
+    "budgetMs": 3000,
+    "elapsedMs": 22.6764,
+    "moves": [
+      {
+        "point": [
+          2,
+          1
+        ],
+        "score": 92
+      }
+    ],
+    "searchStats": {
+      "algorithm": "minimax",
+      "depth": 2,
+      "requestedDepth": 2,
+      "completedDepth": 2,
+      "partial": false,
+      "evaluatedRoots": 2,
+      "exactRoots": 2
+    },
+    "sortedRootsBeforePreference": [
+      {
+        "point": [
+          2,
+          1
+        ],
+        "score": 92,
+        "type": "move"
+      },
+      {
+        "point": null,
+        "score": -46,
+        "type": "pass"
+      }
+    ],
+    "rootCaptureCount": 1,
+    "leafNormalization": {
+      "evaluations": 0,
+      "normalizedToTerminal": 0,
+      "examples": []
+    }
+  },
+  "counterfactual": {
+    "complete": true,
+    "error": null,
+    "moves": [
+      {
+        "point": null,
+        "type": "pass",
+        "score": 1000000
+      },
+      {
+        "point": [
+          2,
+          1
+        ],
+        "score": 0
+      }
+    ],
+    "searchStats": {
+      "algorithm": "minimax",
+      "depth": 2,
+      "requestedDepth": 2,
+      "completedDepth": 2,
+      "partial": false,
+      "evaluatedRoots": 2,
+      "exactRoots": 2
+    },
+    "sortedRootsBeforePreference": [
+      {
+        "point": null,
+        "score": 1000000,
+        "type": "pass"
+      },
+      {
+        "point": [
+          2,
+          1
+        ],
+        "score": 0,
+        "type": "move"
+      }
+    ],
+    "leaves": [
+      {
+        "kind": "nonterminal",
+        "stateHash": "dd083bf6dd7ac226cc9cd657207bbfc3c016c47fa8f76aefe9e2d5707c9a3571",
+        "leafActor": "BLACK",
+        "rootPlayer": "BLACK",
+        "score": 0,
+        "solver": {
+          "status": "solved",
+          "actor": "BLACK",
+          "terminal": false,
+          "outcome": 0,
+          "actions": [
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": 0
+            }
+          ],
+          "rootActionsEnumerated": true,
+          "nodes": 24,
+          "cutoffs": 2,
+          "elapsedMs": 31.8407,
+          "reason": null
+        }
+      },
+      {
+        "kind": "nonterminal",
+        "stateHash": "f4fed1c7e26aa5b9691c4c2d246b66df48dff5255e6daccbeae29691dd905001",
+        "leafActor": "BLACK",
+        "rootPlayer": "BLACK",
+        "score": 1000000,
+        "solver": {
+          "status": "solved",
+          "actor": "BLACK",
+          "terminal": false,
+          "outcome": 1,
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                2,
+                2
+              ],
+              "status": "solved",
+              "outcome": 1
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": 0
+            }
+          ],
+          "rootActionsEnumerated": true,
+          "nodes": 16,
+          "cutoffs": 2,
+          "elapsedMs": 35.24879999999999,
+          "reason": null
+        }
+      },
+      {
+        "kind": "nonterminal",
+        "stateHash": "3557e966a584b6b4a347058585bf997bfc6b8d8c63c0b5d562883b45587bfe46",
+        "leafActor": "BLACK",
+        "rootPlayer": "BLACK",
+        "score": 1000000,
+        "solver": {
+          "status": "solved",
+          "actor": "BLACK",
+          "terminal": false,
+          "outcome": 1,
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                2,
+                2
+              ],
+              "status": "solved",
+              "outcome": 1
+            },
+            {
+              "type": "move",
+              "point": [
+                1,
+                3
+              ],
+              "status": "solved",
+              "outcome": 1
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": 1
+            }
+          ],
+          "rootActionsEnumerated": true,
+          "nodes": 26,
+          "cutoffs": 4,
+          "elapsedMs": 34.72979999999998,
+          "reason": null
+        }
+      },
+      {
+        "kind": "native-terminal",
+        "stateHash": "066ce9967841f5fe1c4106282f4ff533daa60ed312b475a5958ed2281569e44f",
+        "actor": "BLACK",
+        "score": 1000000
+      },
+      {
+        "kind": "nonterminal",
+        "stateHash": "788f6d2d5196320da96bf204a911e7bd919486aa891f77580e0b04bb435ea679",
+        "leafActor": "BLACK",
+        "rootPlayer": "BLACK",
+        "score": 1000000,
+        "solver": {
+          "status": "solved",
+          "actor": "BLACK",
+          "terminal": false,
+          "outcome": 1,
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                2,
+                1
+              ],
+              "status": "solved",
+              "outcome": 1
+            },
+            {
+              "type": "move",
+              "point": [
+                1,
+                3
+              ],
+              "status": "solved",
+              "outcome": 1
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": -1
+            }
+          ],
+          "rootActionsEnumerated": true,
+          "nodes": 29,
+          "cutoffs": 5,
+          "elapsedMs": 27.009199999999993,
+          "reason": null
+        }
+      },
+      {
+        "kind": "native-terminal",
+        "stateHash": "cdc8cfd01734c3c214506e62e68ee9d0a938a5925c41c2ec5ddd06f437580aae",
+        "actor": "WHITE",
+        "score": 1000000
+      }
+    ],
+    "cpuMs": 344,
+    "elapsedMs": 136.5487
+  },
+  "scope": "Only nonterminal leaf value replaced with exhaustive terminal WDL; actor perspective converted to root actor; unknown aborts comparison. Existing root risk, cap and preferences retained."
+}

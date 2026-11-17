@@ -1,0 +1,1211 @@
+{
+  "schema": "lifeline-compact-evidence-v1",
+  "originalPath": "working/docs/verification/ai-root-cause-20261117/leaf-causality.json",
+  "archivePath": "working/tmp/ai-root-cause-20261117/evidence-raw/leaf-causality.json",
+  "originalSha256": "2a49e921e2b61ef5421790da602f86ead0f244f18239607034df5ea55b93c261",
+  "originalBytes": 29657,
+  "evidence": {
+    "schema": "leaf-causality-v1",
+    "command": "node web/tools/diagnose-leaf-causality-20261117.mjs",
+    "sources": {
+      "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+      "AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+      "GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+      "RootTacticalOverlay.js": "8b9a9548e7fe91e8c2cdcf631b63b57cdab059f4be9aee6749b47809a00f9b38"
+    },
+    "limitation": "bounded depths and per-call wall deadlines; roots are selectively searched with cap and tactical preferences; native oracle results are cited from saved fixture, not recomputed",
+    "cases": {
+      "004": {
+        "fixtureHash": "3ba23a709ff6d9fc54e1bc093e1fe9e921771f99c11331ea01b56862fef552e7",
+        "stateHash": "6dfd196a31c1704f34dd4972ca17d1976a9aafb3d4b00d90d1573c73162f139d",
+        "prefix": [
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              0,
+              3
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              0,
+              4
+            ]
+          },
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              0,
+              2
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              3,
+              0
+            ]
+          },
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              2,
+              2
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              1,
+              2
+            ]
+          },
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              2,
+              0
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              1,
+              1
+            ]
+          }
+        ],
+        "oracle": {
+          "status": "solved",
+          "actor": "BLACK",
+          "terminal": false,
+          "outcome": 1,
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                2,
+                1
+              ],
+              "status": "solved",
+              "outcome": 0
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": 1
+            }
+          ],
+          "rootActionsEnumerated": true,
+          "nodes": 59,
+          "cutoffs": 12,
+          "elapsedMs": 56.230999999999995,
+          "reason": null
+        },
+        "rows": [
+          {
+            "depth": 1,
+            "normalize": false,
+            "budgetMs": 3000,
+            "elapsedMs": 6.099000000000004,
+            "moves": [
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 146
+              }
+            ],
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 1,
+              "requestedDepth": 1,
+              "completedDepth": 1,
+              "partial": false,
+              "evaluatedRoots": 2,
+              "exactRoots": 2
+            },
+            "sortedRootsBeforePreference": [
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 146,
+                "type": "move"
+              },
+              {
+                "point": null,
+                "score": 12,
+                "type": "pass"
+              }
+            ],
+            "rootCaptureCount": 1,
+            "leafNormalization": {
+              "evaluations": 0,
+              "normalizedToTerminal": 0,
+              "examples": []
+            },
+            "oracleSelected": {
+              "type": "move",
+              "point": [
+                2,
+                1
+              ],
+              "status": "solved",
+              "outcome": 0
+            }
+          },
+          {
+            "depth": 1,
+            "normalize": true,
+            "budgetMs": 3000,
+            "elapsedMs": 2.1992000000000047,
+            "moves": [
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 146
+              }
+            ],
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 1,
+              "requestedDepth": 1,
+              "completedDepth": 1,
+              "partial": false,
+              "evaluatedRoots": 2,
+              "exactRoots": 2
+            },
+            "sortedRootsBeforePreference": [
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 146,
+                "type": "move"
+              },
+              {
+                "point": null,
+                "score": 12,
+                "type": "pass"
+              }
+            ],
+            "rootCaptureCount": 1,
+            "leafNormalization": {
+              "evaluations": 2,
+              "normalizedToTerminal": 0,
+              "examples": []
+            },
+            "oracleSelected": {
+              "type": "move",
+              "point": [
+                2,
+                1
+              ],
+              "status": "solved",
+              "outcome": 0
+            }
+          },
+          {
+            "depth": 2,
+            "normalize": false,
+            "budgetMs": 3000,
+            "elapsedMs": 23.485499999999988,
+            "moves": [
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 92
+              }
+            ],
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 2,
+              "requestedDepth": 2,
+              "completedDepth": 2,
+              "partial": false,
+              "evaluatedRoots": 2,
+              "exactRoots": 2
+            },
+            "sortedRootsBeforePreference": [
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 92,
+                "type": "move"
+              },
+              {
+                "point": null,
+                "score": -46,
+                "type": "pass"
+              }
+            ],
+            "rootCaptureCount": 1,
+            "leafNormalization": {
+              "evaluations": 0,
+              "normalizedToTerminal": 0,
+              "examples": []
+            },
+            "oracleSelected": {
+              "type": "move",
+              "point": [
+                2,
+                1
+              ],
+              "status": "solved",
+              "outcome": 0
+            }
+          },
+          {
+            "depth": 2,
+            "normalize": true,
+            "budgetMs": 3000,
+            "elapsedMs": 17.05759999999998,
+            "moves": [
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 92
+              }
+            ],
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 2,
+              "requestedDepth": 2,
+              "completedDepth": 2,
+              "partial": false,
+              "evaluatedRoots": 2,
+              "exactRoots": 2
+            },
+            "sortedRootsBeforePreference": [
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 92,
+                "type": "move"
+              },
+              {
+                "point": null,
+                "score": -46,
+                "type": "pass"
+              }
+            ],
+            "rootCaptureCount": 1,
+            "leafNormalization": {
+              "evaluations": 6,
+              "normalizedToTerminal": 0,
+              "examples": []
+            },
+            "oracleSelected": {
+              "type": "move",
+              "point": [
+                2,
+                1
+              ],
+              "status": "solved",
+              "outcome": 0
+            }
+          },
+          {
+            "depth": 3,
+            "normalize": false,
+            "budgetMs": 3000,
+            "elapsedMs": 21.303399999999982,
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 92
+              },
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 51
+              }
+            ],
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 3,
+              "requestedDepth": 3,
+              "completedDepth": 3,
+              "partial": false,
+              "evaluatedRoots": 2,
+              "exactRoots": 2
+            },
+            "sortedRootsBeforePreference": [
+              {
+                "point": null,
+                "score": 92,
+                "type": "pass"
+              },
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 51,
+                "type": "move"
+              }
+            ],
+            "rootCaptureCount": 1,
+            "leafNormalization": {
+              "evaluations": 0,
+              "normalizedToTerminal": 0,
+              "examples": []
+            },
+            "oracleSelected": {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": 1
+            }
+          },
+          {
+            "depth": 3,
+            "normalize": true,
+            "budgetMs": 3000,
+            "elapsedMs": 20.10850000000002,
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 92
+              },
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 51
+              }
+            ],
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 3,
+              "requestedDepth": 3,
+              "completedDepth": 3,
+              "partial": false,
+              "evaluatedRoots": 2,
+              "exactRoots": 2
+            },
+            "sortedRootsBeforePreference": [
+              {
+                "point": null,
+                "score": 92,
+                "type": "pass"
+              },
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 51,
+                "type": "move"
+              }
+            ],
+            "rootCaptureCount": 1,
+            "leafNormalization": {
+              "evaluations": 11,
+              "normalizedToTerminal": 2,
+              "examples": [
+                {
+                  "before": {
+                    "gameOver": false,
+                    "currentPlayer": "WHITE",
+                    "consecutiveSkips": 0
+                  },
+                  "after": {
+                    "gameOver": true,
+                    "currentPlayer": "BLACK",
+                    "consecutiveSkips": 2
+                  },
+                  "winner": "BLACK"
+                },
+                {
+                  "before": {
+                    "gameOver": false,
+                    "currentPlayer": "WHITE",
+                    "consecutiveSkips": 0
+                  },
+                  "after": {
+                    "gameOver": true,
+                    "currentPlayer": "BLACK",
+                    "consecutiveSkips": 2
+                  },
+                  "winner": "BLACK"
+                }
+              ]
+            },
+            "oracleSelected": {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": 1
+            }
+          },
+          {
+            "depth": 4,
+            "normalize": false,
+            "budgetMs": 3000,
+            "elapsedMs": 34.68859999999998,
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              },
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 8
+              }
+            ],
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 4,
+              "requestedDepth": 4,
+              "completedDepth": 4,
+              "partial": false,
+              "evaluatedRoots": 2,
+              "exactRoots": 2
+            },
+            "sortedRootsBeforePreference": [
+              {
+                "point": null,
+                "score": 1000000,
+                "type": "pass"
+              },
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 8,
+                "type": "move"
+              }
+            ],
+            "rootCaptureCount": 1,
+            "leafNormalization": {
+              "evaluations": 0,
+              "normalizedToTerminal": 0,
+              "examples": []
+            },
+            "oracleSelected": {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": 1
+            }
+          },
+          {
+            "depth": 4,
+            "normalize": true,
+            "budgetMs": 3000,
+            "elapsedMs": 30.63210000000001,
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              },
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 8
+              }
+            ],
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 4,
+              "requestedDepth": 4,
+              "completedDepth": 4,
+              "partial": false,
+              "evaluatedRoots": 2,
+              "exactRoots": 2
+            },
+            "sortedRootsBeforePreference": [
+              {
+                "point": null,
+                "score": 1000000,
+                "type": "pass"
+              },
+              {
+                "point": [
+                  2,
+                  1
+                ],
+                "score": 8,
+                "type": "move"
+              }
+            ],
+            "rootCaptureCount": 1,
+            "leafNormalization": {
+              "evaluations": 17,
+              "normalizedToTerminal": 0,
+              "examples": []
+            },
+            "oracleSelected": {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": 1
+            }
+          }
+        ],
+        "worker": {
+          "depth": 2,
+          "messages": {
+            "archivedContent": "Worker message sequence",
+            "items": 1,
+            "compactJsonUtf8Sha256": "5b0e6765799b25d43cb744559cdcc3e56d7c357b6753f328efd62058be1e02e2",
+            "types": [
+              "RESULT"
+            ],
+            "finalResult": {
+              "type": "RESULT",
+              "moves": [
+                {
+                  "point": [
+                    2,
+                    1
+                  ],
+                  "score": 92
+                }
+              ],
+              "currentPlayer": "BLACK",
+              "positionRevision": 8
+            }
+          }
+        }
+      },
+      "086": {
+        "fixtureHash": "8c6872660bb084e9f0e6127d512acc9dde5ec9667853b2ca118910a257efa696",
+        "stateHash": "fdd03f0a6752a0bf67b3b3f6ce48db221c93a016bb1904559997ba90e942a3f0",
+        "prefix": [
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              1,
+              0
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              0,
+              4
+            ]
+          },
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              1,
+              2
+            ]
+          },
+          {
+            "actor": "WHITE",
+            "type": "move",
+            "point": [
+              3,
+              0
+            ]
+          },
+          {
+            "actor": "BLACK",
+            "type": "move",
+            "point": [
+              2,
+              2
+            ]
+          }
+        ],
+        "oracle": {
+          "status": "solved",
+          "actor": "BLACK",
+          "terminal": false,
+          "outcome": 1,
+          "actions": [
+            {
+              "type": "move",
+              "point": [
+                0,
+                4
+              ],
+              "status": "solved",
+              "outcome": 1
+            },
+            {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": 1
+            }
+          ],
+          "rootActionsEnumerated": true,
+          "nodes": 2,
+          "cutoffs": 0,
+          "elapsedMs": 1.2912999999998647,
+          "reason": null
+        },
+        "rows": [
+          {
+            "depth": 1,
+            "normalize": false,
+            "budgetMs": 3000,
+            "elapsedMs": 0.7017999999999915,
+            "moves": [
+              {
+                "point": null,
+                "type": "pass",
+                "score": 1000000
+              },
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": 154
+              }
+            ],
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 1,
+              "requestedDepth": 1,
+              "completedDepth": 1,
+              "partial": false,
+              "evaluatedRoots": 2,
+              "exactRoots": 2
+            },
+            "sortedRootsBeforePreference": [
+              {
+                "point": null,
+                "score": 1000000,
+                "type": "pass"
+              },
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": 154,
+                "type": "move"
+              }
+            ],
+            "rootCaptureCount": 1,
+            "leafNormalization": {
+              "evaluations": 0,
+              "normalizedToTerminal": 0,
+              "examples": []
+            },
+            "oracleSelected": {
+              "type": "pass",
+              "point": null,
+              "status": "solved",
+              "outcome": 1
+            }
+          },
+          {
+            "depth": 1,
+            "normalize": true,
+            "budgetMs": 3000,
+            "elapsedMs": 1.4522999999999797,
+            "moves": [
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": 1000000
+              }
+            ],
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 1,
+              "requestedDepth": 1,
+              "completedDepth": 1,
+              "partial": false,
+              "evaluatedRoots": 2,
+              "exactRoots": 2
+            },
+            "sortedRootsBeforePreference": [
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": 1000000,
+                "type": "move"
+              },
+              {
+                "point": null,
+                "score": 1000000,
+                "type": "pass"
+              }
+            ],
+            "rootCaptureCount": 1,
+            "leafNormalization": {
+              "evaluations": 2,
+              "normalizedToTerminal": 1,
+              "examples": [
+                {
+                  "before": {
+                    "gameOver": false,
+                    "currentPlayer": "WHITE",
+                    "consecutiveSkips": 0
+                  },
+                  "after": {
+                    "gameOver": true,
+                    "currentPlayer": "BLACK",
+                    "consecutiveSkips": 2
+                  },
+                  "winner": "BLACK"
+                }
+              ]
+            },
+            "oracleSelected": {
+              "type": "move",
+              "point": [
+                0,
+                4
+              ],
+              "status": "solved",
+              "outcome": 1
+            }
+          },
+          {
+            "depth": 2,
+            "normalize": false,
+            "budgetMs": 3000,
+            "elapsedMs": 1.9986000000000104,
+            "moves": [
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": 1000000
+              }
+            ],
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 2,
+              "requestedDepth": 2,
+              "completedDepth": 2,
+              "partial": false,
+              "evaluatedRoots": 2,
+              "exactRoots": 2
+            },
+            "sortedRootsBeforePreference": [
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": 1000000,
+                "type": "move"
+              },
+              {
+                "point": null,
+                "score": 1000000,
+                "type": "pass"
+              }
+            ],
+            "rootCaptureCount": 1,
+            "leafNormalization": {
+              "evaluations": 0,
+              "normalizedToTerminal": 0,
+              "examples": []
+            },
+            "oracleSelected": {
+              "type": "move",
+              "point": [
+                0,
+                4
+              ],
+              "status": "solved",
+              "outcome": 1
+            }
+          },
+          {
+            "depth": 2,
+            "normalize": true,
+            "budgetMs": 3000,
+            "elapsedMs": 2.8938999999999737,
+            "moves": [
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": 1000000
+              }
+            ],
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 2,
+              "requestedDepth": 2,
+              "completedDepth": 2,
+              "partial": false,
+              "evaluatedRoots": 2,
+              "exactRoots": 2
+            },
+            "sortedRootsBeforePreference": [
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": 1000000,
+                "type": "move"
+              },
+              {
+                "point": null,
+                "score": 1000000,
+                "type": "pass"
+              }
+            ],
+            "rootCaptureCount": 1,
+            "leafNormalization": {
+              "evaluations": 2,
+              "normalizedToTerminal": 0,
+              "examples": []
+            },
+            "oracleSelected": {
+              "type": "move",
+              "point": [
+                0,
+                4
+              ],
+              "status": "solved",
+              "outcome": 1
+            }
+          },
+          {
+            "depth": 3,
+            "normalize": false,
+            "budgetMs": 3000,
+            "elapsedMs": 1.7519999999999527,
+            "moves": [
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": 1000000
+              }
+            ],
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 3,
+              "requestedDepth": 3,
+              "completedDepth": 3,
+              "partial": false,
+              "evaluatedRoots": 2,
+              "exactRoots": 2
+            },
+            "sortedRootsBeforePreference": [
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": 1000000,
+                "type": "move"
+              },
+              {
+                "point": null,
+                "score": 1000000,
+                "type": "pass"
+              }
+            ],
+            "rootCaptureCount": 1,
+            "leafNormalization": {
+              "evaluations": 0,
+              "normalizedToTerminal": 0,
+              "examples": []
+            },
+            "oracleSelected": {
+              "type": "move",
+              "point": [
+                0,
+                4
+              ],
+              "status": "solved",
+              "outcome": 1
+            }
+          },
+          {
+            "depth": 3,
+            "normalize": true,
+            "budgetMs": 3000,
+            "elapsedMs": 4.8525000000000205,
+            "moves": [
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": 1000000
+              }
+            ],
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 3,
+              "requestedDepth": 3,
+              "completedDepth": 3,
+              "partial": false,
+              "evaluatedRoots": 2,
+              "exactRoots": 2
+            },
+            "sortedRootsBeforePreference": [
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": 1000000,
+                "type": "move"
+              },
+              {
+                "point": null,
+                "score": 1000000,
+                "type": "pass"
+              }
+            ],
+            "rootCaptureCount": 1,
+            "leafNormalization": {
+              "evaluations": 2,
+              "normalizedToTerminal": 0,
+              "examples": []
+            },
+            "oracleSelected": {
+              "type": "move",
+              "point": [
+                0,
+                4
+              ],
+              "status": "solved",
+              "outcome": 1
+            }
+          },
+          {
+            "depth": 4,
+            "normalize": false,
+            "budgetMs": 3000,
+            "elapsedMs": 1.7771000000000186,
+            "moves": [
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": 1000000
+              }
+            ],
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 4,
+              "requestedDepth": 4,
+              "completedDepth": 4,
+              "partial": false,
+              "evaluatedRoots": 2,
+              "exactRoots": 2
+            },
+            "sortedRootsBeforePreference": [
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": 1000000,
+                "type": "move"
+              },
+              {
+                "point": null,
+                "score": 1000000,
+                "type": "pass"
+              }
+            ],
+            "rootCaptureCount": 1,
+            "leafNormalization": {
+              "evaluations": 0,
+              "normalizedToTerminal": 0,
+              "examples": []
+            },
+            "oracleSelected": {
+              "type": "move",
+              "point": [
+                0,
+                4
+              ],
+              "status": "solved",
+              "outcome": 1
+            }
+          },
+          {
+            "depth": 4,
+            "normalize": true,
+            "budgetMs": 3000,
+            "elapsedMs": 4.402299999999968,
+            "moves": [
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": 1000000
+              }
+            ],
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 4,
+              "requestedDepth": 4,
+              "completedDepth": 4,
+              "partial": false,
+              "evaluatedRoots": 2,
+              "exactRoots": 2
+            },
+            "sortedRootsBeforePreference": [
+              {
+                "point": [
+                  0,
+                  4
+                ],
+                "score": 1000000,
+                "type": "move"
+              },
+              {
+                "point": null,
+                "score": 1000000,
+                "type": "pass"
+              }
+            ],
+            "rootCaptureCount": 1,
+            "leafNormalization": {
+              "evaluations": 2,
+              "normalizedToTerminal": 0,
+              "examples": []
+            },
+            "oracleSelected": {
+              "type": "move",
+              "point": [
+                0,
+                4
+              ],
+              "status": "solved",
+              "outcome": 1
+            }
+          }
+        ],
+        "transition": [
+          {
+            "shortcut": false,
+            "point": [
+              0,
+              4
+            ],
+            "before": {
+              "gameOver": true,
+              "currentPlayer": "BLACK",
+              "consecutiveSkips": 2
+            },
+            "after": {
+              "gameOver": true,
+              "currentPlayer": "BLACK",
+              "consecutiveSkips": 2
+            },
+            "raw": 1000000,
+            "normalized": 1000000,
+            "winner": "BLACK",
+            "areas": {
+              "BLACK": 10,
+              "WHITE": 2
+            }
+          },
+          {
+            "shortcut": true,
+            "point": [
+              0,
+              4
+            ],
+            "before": {
+              "gameOver": false,
+              "currentPlayer": "WHITE",
+              "consecutiveSkips": 0
+            },
+            "after": {
+              "gameOver": true,
+              "currentPlayer": "BLACK",
+              "consecutiveSkips": 2
+            },
+            "raw": 154,
+            "normalized": 1000000,
+            "winner": "BLACK",
+            "areas": {
+              "BLACK": 10,
+              "WHITE": 2
+            }
+          }
+        ],
+        "worker": {
+          "depth": 2,
+          "messages": {
+            "archivedContent": "Worker message sequence",
+            "items": 1,
+            "compactJsonUtf8Sha256": "f067ba96a6ee12c8dd9235b80cd2a8f868de70cc33bd66cb29955130302089cc",
+            "types": [
+              "RESULT"
+            ],
+            "finalResult": {
+              "type": "RESULT",
+              "moves": [
+                {
+                  "point": null,
+                  "type": "pass",
+                  "score": 1000000
+                }
+              ],
+              "currentPlayer": "BLACK",
+              "positionRevision": 5
+            }
+          }
+        }
+      }
+    }
+  },
+  "generatorSha256": "a6c78e24cef9a1e0e2dd9d76c89ed5b948fa6b16e6cb452c04ac0159b8c70b18"
+}
