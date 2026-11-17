@@ -1,0 +1,196 @@
+{
+  "schema": "lifeline-exact-g11-eligibility-result-wrapper-v1",
+  "rawResultSha256": "ca482ee9047a5a2931a3b16230e4a6e10088f3cf661a3a50d930f1a3ff5bc3ae",
+  "driverSha256": "33394208631aa6110c8e88c7600ce3b0b4859f62f6eb2caf168f9058ec0043bf",
+  "result": {
+    "schema": "lifeline-exact-g11-eligibility-calibration-v1",
+    "observedUtc": "2026-11-17T20:42:43.278Z",
+    "scope": "Four native game-prefix probes; derived solver changes only point eligibility 55 to 66; no product modification or strength claim",
+    "source": {
+      "checkpoint": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\arena\\screening-v2-duel-M1UPbq\\checkpoint.json",
+      "checkpointSha256": "4515c01a39662ff84378fba1df526bd5d7ac51e2c4e66c792815a1275cce9e2e",
+      "solver": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\ExactEndgame.js",
+      "originalSha256": "aec4f7444bed85d3b0612adbf158416ed044df4b50aba27febf56acff5507463",
+      "widenedSha256": "21468ffe5252a04bdbe058566b95bd0319809d90fbe14cf5ff7220fb148ac82f",
+      "dataUrlModuleSha256": "00e84b1fd7bcb60962edf5776aa6aaf4144a6ab9b58124f1d29ec2a4d6f597bc"
+    },
+    "eligibleStates": 51,
+    "selected": [
+      {
+        "gameId": "opening-b-black-0-white-5",
+        "workerPly": 16,
+        "actor": "BLACK",
+        "roots": 2,
+        "stateHash": "41208b5e0400d3961821774d396b1206caa94f6722f9058f8ca8d83f24c959e9",
+        "baseline": {
+          "status": "not-applicable",
+          "roots": [],
+          "bestValue": null,
+          "nodes": 0,
+          "cutoffs": 0,
+          "elapsedMs": 0.10439999999994143,
+          "budget": {
+            "timeMs": 100,
+            "deadline": null,
+            "maxNodes": 5000,
+            "maxRootActions": 4
+          },
+          "reason": "unsupported-state"
+        },
+        "candidate": {
+          "status": "incomplete",
+          "roots": [],
+          "bestValue": null,
+          "nodes": 14,
+          "cutoffs": 0,
+          "elapsedMs": 103.06839999999988,
+          "budget": {
+            "timeMs": 100,
+            "deadline": null,
+            "maxNodes": 5000,
+            "maxRootActions": 4
+          },
+          "reason": "time"
+        },
+        "reference": {
+          "status": "unknown",
+          "nodes": 165,
+          "roots": []
+        }
+      },
+      {
+        "gameId": "opening-b-black-1-white-5",
+        "workerPly": 18,
+        "actor": "BLACK",
+        "roots": 3,
+        "stateHash": "57d770e67bc730e340140368dac815e457500ebba56da7868bf3c9ba1903f14a",
+        "baseline": {
+          "status": "not-applicable",
+          "roots": [],
+          "bestValue": null,
+          "nodes": 0,
+          "cutoffs": 0,
+          "elapsedMs": 0.011700000000018917,
+          "budget": {
+            "timeMs": 100,
+            "deadline": null,
+            "maxNodes": 5000,
+            "maxRootActions": 4
+          },
+          "reason": "unsupported-state"
+        },
+        "candidate": {
+          "status": "incomplete",
+          "roots": [],
+          "bestValue": null,
+          "nodes": 21,
+          "cutoffs": 0,
+          "elapsedMs": 100.74900000000002,
+          "budget": {
+            "timeMs": 100,
+            "deadline": null,
+            "maxNodes": 5000,
+            "maxRootActions": 4
+          },
+          "reason": "time"
+        },
+        "reference": {
+          "status": "unknown",
+          "nodes": 186,
+          "roots": []
+        }
+      },
+      {
+        "gameId": "opening-a-black-5-white-2",
+        "workerPly": 7,
+        "actor": "WHITE",
+        "roots": 2,
+        "stateHash": "cc6919008abd78b2c54759d41b956e10e8662eb0bc7f902bc73aac05f6a4b2fc",
+        "baseline": {
+          "status": "not-applicable",
+          "roots": [],
+          "bestValue": null,
+          "nodes": 0,
+          "cutoffs": 0,
+          "elapsedMs": 0.01849999999967622,
+          "budget": {
+            "timeMs": 100,
+            "deadline": null,
+            "maxNodes": 5000,
+            "maxRootActions": 4
+          },
+          "reason": "unsupported-state"
+        },
+        "candidate": {
+          "status": "incomplete",
+          "roots": [],
+          "bestValue": null,
+          "nodes": 27,
+          "cutoffs": 0,
+          "elapsedMs": 103.73880000000008,
+          "budget": {
+            "timeMs": 100,
+            "deadline": null,
+            "maxNodes": 5000,
+            "maxRootActions": 4
+          },
+          "reason": "time"
+        },
+        "reference": {
+          "status": "unknown",
+          "nodes": 258,
+          "roots": []
+        }
+      },
+      {
+        "gameId": "opening-a-black-5-white-4",
+        "workerPly": 15,
+        "actor": "WHITE",
+        "roots": 3,
+        "stateHash": "4fd5e1b4c1a8d61fd5b50ce942cacbd2ff5d13d511796858aa265c1e2592dbc3",
+        "baseline": {
+          "status": "not-applicable",
+          "roots": [],
+          "bestValue": null,
+          "nodes": 0,
+          "cutoffs": 0,
+          "elapsedMs": 0.013200000000324508,
+          "budget": {
+            "timeMs": 100,
+            "deadline": null,
+            "maxNodes": 5000,
+            "maxRootActions": 4
+          },
+          "reason": "unsupported-state"
+        },
+        "candidate": {
+          "status": "incomplete",
+          "roots": [],
+          "bestValue": null,
+          "nodes": 29,
+          "cutoffs": 0,
+          "elapsedMs": 122.35980000000018,
+          "budget": {
+            "timeMs": 100,
+            "deadline": null,
+            "maxNodes": 5000,
+            "maxRootActions": 4
+          },
+          "reason": "time"
+        },
+        "reference": {
+          "status": "unknown",
+          "nodes": 233,
+          "roots": []
+        }
+      }
+    ],
+    "runRoot": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\endgame-g11\\eligibility-U4pmlv",
+    "limits": [
+      "Independent exhaustive algorithm uses the same native rules engine.",
+      "Unknown or incomplete trees provide no action values.",
+      "No Worker routing, target phone or strength improvement has been tested."
+    ]
+  },
+  "metadataNote": "budget.deadline null records default Infinity serialized by JSON; local 100 ms and 5000-node budgets apply."
+}

@@ -1,0 +1,542 @@
+{
+  "schema": "lifeline-defensive-geometry-prefix-result-v1",
+  "rawResultSha256": "fba2dd85d4c15e34adeea91f2aac3a5fb90690ebd796b10a73f8946af5f9b3ea",
+  "rawResult": {
+    "schema": "defensive-geometry-diagnostic-20261118",
+    "observedUtc": "2026-11-17T21:18:14.162Z",
+    "scope": "Bounded isolated diagnostic only; no labels, model fitting, strength, product admission or deployment",
+    "nodeVersion": "v22.22.3",
+    "inputPath": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\product-teacher-pilot-ae7914ce06104d518abe2fd92910fcc4\\input.json",
+    "inputSha256": "4c051d5b7a7a15ced937bef2126c71e70a9dbf7168a5ceace5a706f0fa607830",
+    "hashes": {
+      "web/tools/defensive-training-data-v1.mjs": "97a7c8f5ed82002135e32ee152c48459d6a401be8ba707e8d8eb638431b33e4b",
+      "web/web前端/DefensiveTrainingTeacher.js": "c86e350ab406bf6f759e1b15f8fed398dbe31de8d58791556ede0e8f430d1b16",
+      "web/web前端/DefensiveReplyCoverage.js": "b4e8e976814ca0d112543de957381c027686d03cdf3a4ba51a2d8a74528d7de9",
+      "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "web/web前端/AIEngine.js": "ab0419d7ca214b29394bcf6a1af613d59381fd42feec8a90051d92da248df2dd",
+      "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+      "web/web前端/MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+      "web/web前端/MultiplayerNativeGeometry.js": "d44282472047387b682e5cb51ff19b0744f2cf3b2aabc3d4ea5079ad7b5d6c66",
+      "web/web前端/MultiplayerHardValue.js": "914f5ead2349aae7d3af3893af76dc3451a508bdfe58527181efbf19f291a874",
+      "web/web前端/MultiplayerClock.js": "9cc62a1da3400222c41b07d128fba047f2a57688f13bf42ef3620d66e8d9df80",
+      "web/web前端/RootModeSearch.js": "df89d89667f9f9b4f1180178c127c168d0b0434148d68d7a4852d651300b1671",
+      "web/web前端/ResearchAI.js": "bb805b7cf7baa0fced539e77e5482554217984a9cbf881b18adc7fe6cb0bffd8",
+      "web/tools/training-policy-v1.mjs": "1200571b911371992366ec21a3a5216811964a6a7204e5a8a8baf192bbfb460d",
+      "web/tools/neural-posttraining-data-v2.mjs": "8550db664fc57ce0e3a84b8123801c0657f1238aef4202d329546eebeb016827",
+      "web/tools/calibrate-defensive-geometry-20261118.mjs": "2d0e958a3b60b6411cf9810d311ce91a2c94dcb60e58cf9ddeafde068a9ce50b"
+    },
+    "derivedSha256": "c630469db5fb4552d0f384c5711a4ede2c95a8e52016faa169762662000abd87",
+    "comparison": "ABBA, same nodes/depth/actions; stable search receipt and complete root vectors compared in memory",
+    "fixtureChecks": {
+      "actualMultiRootNativeFallback": true,
+      "occupancyEdgeSetRestoreParity": true,
+      "geometryCache": {
+        "calls": 31,
+        "hits": 29,
+        "misses": 2,
+        "evictions": 0,
+        "size": 2
+      }
+    },
+    "rows": [
+      {
+        "id": "opening-a-black-3-white-5-p2",
+        "stateSha256": "85277358ad2a49487555712a2dc2374b9f67c9f03a87ace921e0b9fb9feb174f",
+        "maxNodes": 200,
+        "status": "NO_LABEL_INCOMPLETE_SEARCH",
+        "searchSha256": "fbb323bec126e3ed54a84811a72f5680afb6bfc2f60b3e87829d2e193bc34395",
+        "nodes": 200,
+        "cutoffs": 9,
+        "completedDepth": 0,
+        "rootActionsCompleted": 0,
+        "completeRootValuesTargetsSha256": null,
+        "measurements": [
+          {
+            "kind": "baseline",
+            "wallMs": 176.89620000000002,
+            "cache": null
+          },
+          {
+            "kind": "candidate",
+            "wallMs": 153.03639999999996,
+            "cache": {
+              "calls": 4746,
+              "hits": 4669,
+              "misses": 77,
+              "evictions": 0,
+              "size": 77
+            }
+          },
+          {
+            "kind": "candidate",
+            "wallMs": 127.63720000000006,
+            "cache": {
+              "calls": 4746,
+              "hits": 4669,
+              "misses": 77,
+              "evictions": 0,
+              "size": 77
+            }
+          },
+          {
+            "kind": "baseline",
+            "wallMs": 154.15460000000007,
+            "cache": null
+          }
+        ]
+      },
+      {
+        "id": "opening-a-black-5-white-3-p5",
+        "stateSha256": "519bac02744b0d5f5fc22727bac412a8321b5e43ecc7cfd2508f63c2949f3ee0",
+        "maxNodes": 200,
+        "status": "NO_LABEL_INCOMPLETE_SEARCH",
+        "searchSha256": "1e3b04b78ceae763fa8dadc30c09e4a364266235865d16a96eac2b4aa4f3766e",
+        "nodes": 200,
+        "cutoffs": 26,
+        "completedDepth": 0,
+        "rootActionsCompleted": 0,
+        "completeRootValuesTargetsSha256": null,
+        "measurements": [
+          {
+            "kind": "baseline",
+            "wallMs": 169.24829999999997,
+            "cache": null
+          },
+          {
+            "kind": "candidate",
+            "wallMs": 173.24919999999997,
+            "cache": {
+              "calls": 14132,
+              "hits": 14056,
+              "misses": 76,
+              "evictions": 0,
+              "size": 76
+            }
+          },
+          {
+            "kind": "candidate",
+            "wallMs": 168.3007,
+            "cache": {
+              "calls": 14132,
+              "hits": 14056,
+              "misses": 76,
+              "evictions": 0,
+              "size": 76
+            }
+          },
+          {
+            "kind": "baseline",
+            "wallMs": 188.6805999999999,
+            "cache": null
+          }
+        ]
+      },
+      {
+        "id": "opening-b-black-0-white-5-p3",
+        "stateSha256": "8f7142f4c3a4d5be0a5128eacc8c761a4466c70f5643aa152497f1e4c64ce58c",
+        "maxNodes": 200,
+        "status": "NO_LABEL_INCOMPLETE_SEARCH",
+        "searchSha256": "1307e1728ea0635d864c250a4a0dafbd11a7a300300eef98c71e8c76e0336017",
+        "nodes": 200,
+        "cutoffs": 11,
+        "completedDepth": 0,
+        "rootActionsCompleted": 0,
+        "completeRootValuesTargetsSha256": null,
+        "measurements": [
+          {
+            "kind": "baseline",
+            "wallMs": 152.3732,
+            "cache": null
+          },
+          {
+            "kind": "candidate",
+            "wallMs": 126.52229999999986,
+            "cache": {
+              "calls": 11567,
+              "hits": 11466,
+              "misses": 101,
+              "evictions": 0,
+              "size": 101
+            }
+          },
+          {
+            "kind": "candidate",
+            "wallMs": 117.4357,
+            "cache": {
+              "calls": 11567,
+              "hits": 11466,
+              "misses": 101,
+              "evictions": 0,
+              "size": 101
+            }
+          },
+          {
+            "kind": "baseline",
+            "wallMs": 146.09989999999993,
+            "cache": null
+          }
+        ]
+      },
+      {
+        "id": "opening-b-black-5-white-0-p6",
+        "stateSha256": "8c9b16feb2868d99c3716687f09c035a638e1ab843bad4becefc4b2e8124100b",
+        "maxNodes": 200,
+        "status": "NO_LABEL_INCOMPLETE_SEARCH",
+        "searchSha256": "e49c6b0f2a74383cffc275dae9fc17df5a06d04dc7f22bcbb88e6ffcb69bbadc",
+        "nodes": 200,
+        "cutoffs": 28,
+        "completedDepth": 0,
+        "rootActionsCompleted": 0,
+        "completeRootValuesTargetsSha256": null,
+        "measurements": [
+          {
+            "kind": "baseline",
+            "wallMs": 174.9357,
+            "cache": null
+          },
+          {
+            "kind": "candidate",
+            "wallMs": 136.79790000000003,
+            "cache": {
+              "calls": 14911,
+              "hits": 14833,
+              "misses": 78,
+              "evictions": 0,
+              "size": 78
+            }
+          },
+          {
+            "kind": "candidate",
+            "wallMs": 144.13920000000007,
+            "cache": {
+              "calls": 14911,
+              "hits": 14833,
+              "misses": 78,
+              "evictions": 0,
+              "size": 78
+            }
+          },
+          {
+            "kind": "baseline",
+            "wallMs": 153.05420000000004,
+            "cache": null
+          }
+        ]
+      },
+      {
+        "id": "opening-a-black-4-white-5-p7",
+        "stateSha256": "a62bb3f891882eab6012a9d88029548e0c5a1cd94dab8111c48446d49f3d8bc4",
+        "maxNodes": 200,
+        "status": "NO_LABEL_INCOMPLETE_SEARCH",
+        "searchSha256": "44d893025e842b20d8c08f7f6264e8688c680025c3c438df0fd36f3c52a448bf",
+        "nodes": 200,
+        "cutoffs": 31,
+        "completedDepth": 0,
+        "rootActionsCompleted": 0,
+        "completeRootValuesTargetsSha256": null,
+        "measurements": [
+          {
+            "kind": "baseline",
+            "wallMs": 160.4632999999999,
+            "cache": null
+          },
+          {
+            "kind": "candidate",
+            "wallMs": 141.99620000000004,
+            "cache": {
+              "calls": 10651,
+              "hits": 10569,
+              "misses": 82,
+              "evictions": 0,
+              "size": 82
+            }
+          },
+          {
+            "kind": "candidate",
+            "wallMs": 138.91060000000016,
+            "cache": {
+              "calls": 10651,
+              "hits": 10569,
+              "misses": 82,
+              "evictions": 0,
+              "size": 82
+            }
+          },
+          {
+            "kind": "baseline",
+            "wallMs": 134.58170000000018,
+            "cache": null
+          }
+        ]
+      },
+      {
+        "id": "opening-a-black-5-white-4-p6",
+        "stateSha256": "f18da16154ab64906e182a029768f9844647d071bd2ef4f5fe2d4285ab417c15",
+        "maxNodes": 200,
+        "status": "NO_LABEL_INCOMPLETE_SEARCH",
+        "searchSha256": "c3a553b63b2aaaa4bf3e25ec00b2b24c84b8714049651633754a42213d622c5c",
+        "nodes": 200,
+        "cutoffs": 46,
+        "completedDepth": 0,
+        "rootActionsCompleted": 0,
+        "completeRootValuesTargetsSha256": null,
+        "measurements": [
+          {
+            "kind": "baseline",
+            "wallMs": 185.8728000000001,
+            "cache": null
+          },
+          {
+            "kind": "candidate",
+            "wallMs": 162.2476999999999,
+            "cache": {
+              "calls": 13142,
+              "hits": 13001,
+              "misses": 141,
+              "evictions": 0,
+              "size": 141
+            }
+          },
+          {
+            "kind": "candidate",
+            "wallMs": 212.34569999999985,
+            "cache": {
+              "calls": 13142,
+              "hits": 13001,
+              "misses": 141,
+              "evictions": 0,
+              "size": 141
+            }
+          },
+          {
+            "kind": "baseline",
+            "wallMs": 217.61149999999998,
+            "cache": null
+          }
+        ]
+      },
+      {
+        "id": "opening-b-black-3-white-5-p11",
+        "stateSha256": "74b86b1a842e7776dc8ca42df77be3bccc5ac6adc47cb613d9d6cd6e7e911fd9",
+        "maxNodes": 200,
+        "status": "NO_LABEL_INCOMPLETE_SEARCH",
+        "searchSha256": "fe47e68aef4cc38c4359e775d6b78ca0f3a04d35f5126a97fdf5e6666be4e669",
+        "nodes": 200,
+        "cutoffs": 18,
+        "completedDepth": 0,
+        "rootActionsCompleted": 0,
+        "completeRootValuesTargetsSha256": null,
+        "measurements": [
+          {
+            "kind": "baseline",
+            "wallMs": 218.07639999999992,
+            "cache": null
+          },
+          {
+            "kind": "candidate",
+            "wallMs": 136.98549999999977,
+            "cache": {
+              "calls": 27291,
+              "hits": 27213,
+              "misses": 78,
+              "evictions": 0,
+              "size": 78
+            }
+          },
+          {
+            "kind": "candidate",
+            "wallMs": 137.8204999999998,
+            "cache": {
+              "calls": 27291,
+              "hits": 27213,
+              "misses": 78,
+              "evictions": 0,
+              "size": 78
+            }
+          },
+          {
+            "kind": "baseline",
+            "wallMs": 181.0020999999997,
+            "cache": null
+          }
+        ]
+      },
+      {
+        "id": "opening-b-black-5-white-3-p20",
+        "stateSha256": "095d8eed7e77612a5a8231931531681620557c38419cd7ab991825b46137eecf",
+        "maxNodes": 200,
+        "status": "NO_LABEL_INCOMPLETE_SEARCH",
+        "searchSha256": "6cef6d1e799ea1cd80ca29b728c28d73808c282dc50db03bd20fae2d73484164",
+        "nodes": 200,
+        "cutoffs": 41,
+        "completedDepth": 0,
+        "rootActionsCompleted": 0,
+        "completeRootValuesTargetsSha256": null,
+        "measurements": [
+          {
+            "kind": "baseline",
+            "wallMs": 277.6176000000005,
+            "cache": null
+          },
+          {
+            "kind": "candidate",
+            "wallMs": 208.90369999999984,
+            "cache": {
+              "calls": 38358,
+              "hits": 38213,
+              "misses": 145,
+              "evictions": 0,
+              "size": 145
+            }
+          },
+          {
+            "kind": "candidate",
+            "wallMs": 220.53729999999996,
+            "cache": {
+              "calls": 38358,
+              "hits": 38213,
+              "misses": 145,
+              "evictions": 0,
+              "size": 145
+            }
+          },
+          {
+            "kind": "baseline",
+            "wallMs": 282.1768999999995,
+            "cache": null
+          }
+        ]
+      },
+      {
+        "id": "g5-complete",
+        "stateSha256": "e00c3106aefb3f8504ab6fcc958b5cd878f90acebcf98615c23a4aa2b8d86e4a",
+        "maxNodes": 10000,
+        "status": "COMPLETE_LABEL",
+        "searchSha256": "aa4c497a31b65aba7129f3b4e9c4c0103b83eee30f060f07fbe790fd99518316",
+        "nodes": 109,
+        "cutoffs": 29,
+        "completedDepth": 4,
+        "rootActionsCompleted": 4,
+        "completeRootValuesTargetsSha256": "e10e2b67b1fa4c2eed19ff00deb0e6f2d7bf175ef90241abd24528765d74bf6d",
+        "measurements": [
+          {
+            "kind": "baseline",
+            "wallMs": 49.99169999999958,
+            "cache": null
+          },
+          {
+            "kind": "candidate",
+            "wallMs": 38.77099999999973,
+            "cache": {
+              "calls": 3264,
+              "hits": 3234,
+              "misses": 30,
+              "evictions": 0,
+              "size": 30
+            }
+          },
+          {
+            "kind": "candidate",
+            "wallMs": 40.59190000000035,
+            "cache": {
+              "calls": 3264,
+              "hits": 3234,
+              "misses": 30,
+              "evictions": 0,
+              "size": 30
+            }
+          },
+          {
+            "kind": "baseline",
+            "wallMs": 44.63929999999982,
+            "cache": null
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "No general equivalence proof; coverage is limited to these fixtures and visited search prefixes.",
+      "Partial searches do not establish full root-value parity.",
+      "Wall time is diagnostic, not an uncontended benchmark.",
+      "History and Superko behavior receive only the frozen fixtures and normal search traversal; no exhaustive history coverage."
+    ]
+  },
+  "execution": {
+    "script": "web/tools/calibrate-defensive-geometry-20261118.mjs",
+    "pid": 41312,
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 5.9777817,
+    "run_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-score-checks-ee2675e8a62a42428ed3c95f37cec3f6"
+  },
+  "comparisons": [
+    {
+      "id": "opening-a-black-3-white-5-p2",
+      "nodes": 200,
+      "baselineMs": 165.52540000000005,
+      "candidateMs": 140.3368,
+      "ratio": 1.1794867775237858
+    },
+    {
+      "id": "opening-a-black-5-white-3-p5",
+      "nodes": 200,
+      "baselineMs": 178.96444999999994,
+      "candidateMs": 170.77495,
+      "ratio": 1.0479549254735543
+    },
+    {
+      "id": "opening-b-black-0-white-5-p3",
+      "nodes": 200,
+      "baselineMs": 149.23654999999997,
+      "candidateMs": 121.97899999999993,
+      "ratio": 1.2234610055829287
+    },
+    {
+      "id": "opening-b-black-5-white-0-p6",
+      "nodes": 200,
+      "baselineMs": 163.99495000000002,
+      "candidateMs": 140.46855000000005,
+      "ratio": 1.1674851772870152
+    },
+    {
+      "id": "opening-a-black-4-white-5-p7",
+      "nodes": 200,
+      "baselineMs": 147.52250000000004,
+      "candidateMs": 140.4534000000001,
+      "ratio": 1.0503305722752168
+    },
+    {
+      "id": "opening-a-black-5-white-4-p6",
+      "nodes": 200,
+      "baselineMs": 201.74215000000004,
+      "candidateMs": 187.29669999999987,
+      "ratio": 1.0771260251782342
+    },
+    {
+      "id": "opening-b-black-3-white-5-p11",
+      "nodes": 200,
+      "baselineMs": 199.5392499999998,
+      "candidateMs": 137.4029999999998,
+      "ratio": 1.4522190199631748
+    },
+    {
+      "id": "opening-b-black-5-white-3-p20",
+      "nodes": 200,
+      "baselineMs": 279.89725,
+      "candidateMs": 214.7204999999999,
+      "ratio": 1.3035422793818014
+    },
+    {
+      "id": "g5-complete",
+      "nodes": 109,
+      "baselineMs": 47.3154999999997,
+      "candidateMs": 39.68145000000004,
+      "ratio": 1.1923833428465858
+    }
+  ],
+  "limits": [
+    "Eight g11 probes stop at 200 nodes; only the g5 case has complete root-vector equality.",
+    "ABBA paired wall times on a small fixed prefix are not full-label throughput or strength evidence.",
+    "No product teacher file or admission was changed."
+  ]
+}

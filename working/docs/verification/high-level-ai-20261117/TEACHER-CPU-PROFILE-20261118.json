@@ -1,0 +1,465 @@
+{
+  "schema": "lifeline-teacher-cpu-profile-summary-v1",
+  "profileSha256": "0c2348420ad8eae3babf809eef48fd8a62b2094d425c692319b54853952df47c",
+  "profileDurationMs": 5124.556,
+  "samples": 3256,
+  "diagnostic": {
+    "schema": "lifeline-defensive-teacher-cpu-diagnostic-v1",
+    "observedUtc": "2026-11-17T21:01:44.055Z",
+    "scope": "Single bounded CPU profile; not a product label/data run or throughput estimate",
+    "input": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\product-teacher-pilot-ae7914ce06104d518abe2fd92910fcc4\\input.json",
+    "inputSha256": "4c051d5b7a7a15ced937bef2126c71e70a9dbf7168a5ceace5a706f0fa607830",
+    "index": 0,
+    "id": "opening-a-black-3-white-5-p2",
+    "stateSha256": "85277358ad2a49487555712a2dc2374b9f67c9f03a87ace921e0b9fb9feb174f",
+    "sourceHashes": {
+      "web/tools/defensive-training-data-v1.mjs": "97a7c8f5ed82002135e32ee152c48459d6a401be8ba707e8d8eb638431b33e4b",
+      "web/web前端/DefensiveTrainingTeacher.js": "c86e350ab406bf6f759e1b15f8fed398dbe31de8d58791556ede0e8f430d1b16",
+      "web/web前端/DefensiveReplyCoverage.js": "b4e8e976814ca0d112543de957381c027686d03cdf3a4ba51a2d8a74528d7de9",
+      "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "web/web前端/AIEngine.js": "ab0419d7ca214b29394bcf6a1af613d59381fd42feec8a90051d92da248df2dd",
+      "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+      "web/web前端/MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+      "web/web前端/MultiplayerNativeGeometry.js": "d44282472047387b682e5cb51ff19b0744f2cf3b2aabc3d4ea5079ad7b5d6c66",
+      "web/web前端/MultiplayerHardValue.js": "914f5ead2349aae7d3af3893af76dc3451a508bdfe58527181efbf19f291a874",
+      "web/web前端/MultiplayerClock.js": "9cc62a1da3400222c41b07d128fba047f2a57688f13bf42ef3620d66e8d9df80",
+      "web/web前端/RootModeSearch.js": "df89d89667f9f9b4f1180178c127c168d0b0434148d68d7a4852d651300b1671",
+      "web/web前端/ResearchAI.js": "bb805b7cf7baa0fced539e77e5482554217984a9cbf881b18adc7fe6cb0bffd8",
+      "web/tools/training-policy-v1.mjs": "1200571b911371992366ec21a3a5216811964a6a7204e5a8a8baf192bbfb460d",
+      "web/tools/neural-posttraining-data-v2.mjs": "8550db664fc57ce0e3a84b8123801c0657f1238aef4202d329546eebeb016827"
+    },
+    "node": "v22.22.3",
+    "execArgv": [
+      "--cpu-prof",
+      "--cpu-prof-dir=C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\teacher-profile-db5b0e5d49a84da0a522c44e2556a454",
+      "--cpu-prof-name=teacher.cpuprofile"
+    ],
+    "budget": {
+      "timeMs": 5000,
+      "maxNodes": 200000
+    },
+    "elapsedMs": 5006.1359999999995,
+    "status": "NO_LABEL_INCOMPLETE_SEARCH",
+    "search": {
+      "complete": false,
+      "timedOut": true,
+      "completedDepth": 0,
+      "requestedDepth": 4,
+      "requiredDepth": 4,
+      "nodes": 11890,
+      "cutoffs": 330,
+      "maxReachedPly": 4,
+      "rootActionsCompleted": 0,
+      "maxPly": 256,
+      "incompleteReason": "TIME_BUDGET",
+      "pruning": true,
+      "visited": {
+        "scope": "visited-leaves-and-pruned-bounds",
+        "nonterminalLeaves": 11360,
+        "terminalLeaves": 0,
+        "nonterminalMinActions": {
+          "BLACK": 2,
+          "WHITE": 2
+        },
+        "terminalMinActions": null,
+        "minTerminalPly": null,
+        "twoRoundWitness": {
+          "actions": [
+            {
+              "actor": "BLACK",
+              "point": [
+                3,
+                0
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "point": [
+                2,
+                0
+              ]
+            },
+            {
+              "actor": "BLACK",
+              "point": [
+                0,
+                2
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "point": [
+                3,
+                0
+              ]
+            }
+          ],
+          "counts": {
+            "BLACK": 2,
+            "WHITE": 2
+          },
+          "terminal": false
+        },
+        "firstCutoff": {
+          "actions": [
+            {
+              "actor": "BLACK",
+              "point": [
+                3,
+                0
+              ]
+            },
+            {
+              "actor": "WHITE",
+              "point": [
+                2,
+                0
+              ]
+            },
+            {
+              "actor": "BLACK",
+              "point": [
+                1,
+                2
+              ]
+            }
+          ],
+          "actor": "WHITE",
+          "boundKind": "upper",
+          "bound": [
+            0,
+            -1,
+            -1,
+            -9,
+            0,
+            0,
+            0,
+            3,
+            4
+          ],
+          "alpha": [
+            0,
+            -1,
+            -1,
+            -7,
+            0,
+            0,
+            0,
+            3,
+            4
+          ],
+          "beta": [
+            0,
+            -1,
+            -1,
+            -9,
+            0,
+            0,
+            0,
+            3,
+            4
+          ],
+          "skippedActions": 4
+        }
+      },
+      "candidateCap": null,
+      "includesPass": true,
+      "allRootScoresExact": false,
+      "algorithm": "defensive-full-action-paranoid-minimax",
+      "elapsedMs": 5000.161599999999,
+      "insufficientActualDepth": false
+    },
+    "labelPersisted": false,
+    "training": false
+  },
+  "topSelf": [
+    {
+      "functionLocation": "_getState @ GameEngine.js?v=20261029-unified-r1:728",
+      "selfMs": 632.007,
+      "selfPercent": 12.332912353772697,
+      "inclusiveMs": 633.27,
+      "inclusivePercent": 12.357558391400152
+    },
+    {
+      "functionLocation": "_evaluateMove @ GameEngine.js?v=20261029-unified-r1:2597",
+      "selfMs": 322.52,
+      "selfPercent": 6.293618412990315,
+      "inclusiveMs": 1534.458,
+      "inclusivePercent": 29.94323800930266
+    },
+    {
+      "functionLocation": "_getOpponentConnectedPieces @ GameEngine.js?v=20261029-unified-r1:1164",
+      "selfMs": 306.861,
+      "selfPercent": 5.988050476958394,
+      "inclusiveMs": 901.337,
+      "inclusivePercent": 17.588587186870434
+    },
+    {
+      "functionLocation": "_addNode @ GameEngine.js?v=20261029-unified-r1:2751",
+      "selfMs": 281.872,
+      "selfPercent": 5.500417987431496,
+      "inclusiveMs": 1488.03,
+      "inclusivePercent": 29.037247324451133
+    },
+    {
+      "functionLocation": "_connectAllCrawl @ GameEngine.js?v=20261029-unified-r1:1309",
+      "selfMs": 269.408,
+      "selfPercent": 5.257196916181616,
+      "inclusiveMs": 362.267,
+      "inclusivePercent": 7.069236827541742
+    },
+    {
+      "functionLocation": "isValidPosition @ GameEngine.js?v=20261029-unified-r1:724",
+      "selfMs": 255.401,
+      "selfPercent": 4.983865919310864,
+      "inclusiveMs": 255.423,
+      "inclusivePercent": 4.98429522479606
+    },
+    {
+      "functionLocation": "_computeStateHash @ GameEngine.js?v=20261029-unified-r1:2523",
+      "selfMs": 246.621,
+      "selfPercent": 4.812534002945816,
+      "inclusiveMs": 413.377,
+      "inclusivePercent": 8.0665915251975
+    },
+    {
+      "functionLocation": "keyToPoint @ GameEngine.js?v=20261029-unified-r1:385",
+      "selfMs": 245.609,
+      "selfPercent": 4.792785950626747,
+      "inclusiveMs": 245.609,
+      "inclusivePercent": 4.792785950626747
+    },
+    {
+      "functionLocation": "(garbage collector) @ (runtime):0",
+      "selfMs": 213.598,
+      "selfPercent": 4.168126955779194,
+      "inclusiveMs": 213.598,
+      "inclusivePercent": 4.168126955779194
+    },
+    {
+      "functionLocation": "pieces @ DefensiveTrainingTeacher.js:39",
+      "selfMs": 204.718,
+      "selfPercent": 3.9948436508450684,
+      "inclusiveMs": 729.1,
+      "inclusivePercent": 14.227574057147585
+    },
+    {
+      "functionLocation": "_getStateHashOrder @ GameEngine.js?v=20261029-unified-r1:2512",
+      "selfMs": 164.945,
+      "selfPercent": 3.2187178752656815,
+      "inclusiveMs": 275.476,
+      "inclusivePercent": 5.375607174553268
+    },
+    {
+      "functionLocation": "_cleanupBrokenEdges @ GameEngine.js?v=20261029-unified-r1:1143",
+      "selfMs": 164.298,
+      "selfPercent": 3.206092391223747,
+      "inclusiveMs": 469.241,
+      "inclusivePercent": 9.156715235427225
+    },
+    {
+      "functionLocation": "playMove @ GameEngine.js?v=20261029-unified-r1:2963",
+      "selfMs": 151.542,
+      "selfPercent": 2.9571732653521594,
+      "inclusiveMs": 1916.202,
+      "inclusivePercent": 37.392546788443724
+    },
+    {
+      "functionLocation": "getLinePoints @ GameEngine.js?v=20261029-unified-r1:1025",
+      "selfMs": 140.248,
+      "selfPercent": 2.7367834403604916,
+      "inclusiveMs": 349.173,
+      "inclusivePercent": 6.813722008306671
+    },
+    {
+      "functionLocation": "restoreState @ AIEngine.js?v=20261029-unified-r1:63",
+      "selfMs": 139.045,
+      "selfPercent": 2.7133082358744836,
+      "inclusiveMs": 144.104,
+      "inclusivePercent": 2.8120289835841388
+    },
+    {
+      "functionLocation": "saveState @ AIEngine.js?v=20261029-unified-r1:37",
+      "selfMs": 127.218,
+      "selfPercent": 2.48251750980963,
+      "inclusiveMs": 146.46,
+      "inclusivePercent": 2.858003698271616
+    },
+    {
+      "functionLocation": "key @ DefensiveTrainingTeacher.js:20",
+      "selfMs": 124.145,
+      "selfPercent": 2.422551339081864,
+      "inclusiveMs": 124.145,
+      "inclusivePercent": 2.422551339081864
+    },
+    {
+      "functionLocation": "transition @ DefensiveTrainingTeacher.js:183",
+      "selfMs": 72.577,
+      "selfPercent": 1.4162592817797288,
+      "inclusiveMs": 2414.84,
+      "inclusivePercent": 47.122911721522804
+    },
+    {
+      "functionLocation": "measure @ DefensiveTrainingTeacher.js:164",
+      "selfMs": 65.133,
+      "selfPercent": 1.2709979166975636,
+      "inclusiveMs": 1257.884,
+      "inclusivePercent": 24.546204588260913
+    },
+    {
+      "functionLocation": "canConnectWithBlocking @ GameEngine.js?v=20261029-unified-r1:1070",
+      "selfMs": 64.639,
+      "selfPercent": 1.2613580571663183,
+      "inclusiveMs": 197.297,
+      "inclusivePercent": 3.850031105133791
+    }
+  ],
+  "topInclusive": [
+    {
+      "functionLocation": "(root) @ (runtime):0",
+      "selfMs": 0,
+      "selfPercent": 0,
+      "inclusiveMs": 5124.556,
+      "inclusivePercent": 100
+    },
+    {
+      "functionLocation": "(anonymous) @ profile-defensive-teacher-20261118.mjs:1",
+      "selfMs": 2.85,
+      "selfPercent": 0.05561457421872256,
+      "inclusiveMs": 4806.058,
+      "inclusivePercent": 93.784866435258
+    },
+    {
+      "functionLocation": "defensiveTrainingLabel @ DefensiveTrainingTeacher.js:134",
+      "selfMs": 0,
+      "selfPercent": 0,
+      "inclusiveMs": 4796.787,
+      "inclusivePercent": 93.60395320101878
+    },
+    {
+      "functionLocation": "visit @ DefensiveTrainingTeacher.js:212",
+      "selfMs": 47.208,
+      "selfPercent": 0.9212115156903349,
+      "inclusiveMs": 4779.761,
+      "inclusivePercent": 93.27170978324756
+    },
+    {
+      "functionLocation": "transition @ DefensiveTrainingTeacher.js:183",
+      "selfMs": 72.577,
+      "selfPercent": 1.4162592817797288,
+      "inclusiveMs": 2414.84,
+      "inclusivePercent": 47.122911721522804
+    },
+    {
+      "functionLocation": "playMove @ GameEngine.js?v=20261029-unified-r1:2963",
+      "selfMs": 151.542,
+      "selfPercent": 2.9571732653521594,
+      "inclusiveMs": 1916.202,
+      "inclusivePercent": 37.392546788443724
+    },
+    {
+      "functionLocation": "_evaluateMove @ GameEngine.js?v=20261029-unified-r1:2597",
+      "selfMs": 322.52,
+      "selfPercent": 6.293618412990315,
+      "inclusiveMs": 1534.458,
+      "inclusivePercent": 29.94323800930266
+    },
+    {
+      "functionLocation": "_addNode @ GameEngine.js?v=20261029-unified-r1:2751",
+      "selfMs": 281.872,
+      "selfPercent": 5.500417987431496,
+      "inclusiveMs": 1488.03,
+      "inclusivePercent": 29.037247324451133
+    },
+    {
+      "functionLocation": "measure @ DefensiveTrainingTeacher.js:164",
+      "selfMs": 65.133,
+      "selfPercent": 1.2709979166975636,
+      "inclusiveMs": 1257.884,
+      "inclusivePercent": 24.546204588260913
+    },
+    {
+      "functionLocation": "_checkAndAutoSkip @ GameEngine.js?v=20261029-unified-r1:2725",
+      "selfMs": 9.386,
+      "selfPercent": 0.18315733109365961,
+      "inclusiveMs": 1041.018,
+      "inclusivePercent": 20.314306254044254
+    },
+    {
+      "functionLocation": "_hasAnyNonPassAction @ GameEngine.js?v=20261029-unified-r1:2701",
+      "selfMs": 24.524,
+      "selfPercent": 0.47855853268068493,
+      "inclusiveMs": 1028.247,
+      "inclusivePercent": 20.065094419887302
+    },
+    {
+      "functionLocation": "_hasValidMoves @ GameEngine.js?v=20261029-unified-r1:2652",
+      "selfMs": 25.776,
+      "selfPercent": 0.5029899175655412,
+      "inclusiveMs": 1003.723,
+      "inclusivePercent": 19.58653588720662
+    },
+    {
+      "functionLocation": "_getOpponentConnectedPieces @ GameEngine.js?v=20261029-unified-r1:1164",
+      "selfMs": 306.861,
+      "selfPercent": 5.988050476958394,
+      "inclusiveMs": 901.337,
+      "inclusivePercent": 17.588587186870434
+    },
+    {
+      "functionLocation": "actions @ DefensiveTrainingTeacher.js:159",
+      "selfMs": 6.505,
+      "selfPercent": 0.1269378264185229,
+      "inclusiveMs": 768.047,
+      "inclusivePercent": 14.987581363146388
+    },
+    {
+      "functionLocation": "getLegalMoves @ GameEngine.js?v=20261029-unified-r1:2705",
+      "selfMs": 12.332,
+      "selfPercent": 0.24064523833869705,
+      "inclusiveMs": 759.927,
+      "inclusivePercent": 14.829128611337255
+    },
+    {
+      "functionLocation": "pieces @ DefensiveTrainingTeacher.js:39",
+      "selfMs": 204.718,
+      "selfPercent": 3.9948436508450684,
+      "inclusiveMs": 729.1,
+      "inclusivePercent": 14.227574057147585
+    },
+    {
+      "functionLocation": "_getState @ GameEngine.js?v=20261029-unified-r1:728",
+      "selfMs": 632.007,
+      "selfPercent": 12.332912353772697,
+      "inclusiveMs": 633.27,
+      "inclusivePercent": 12.357558391400152
+    },
+    {
+      "functionLocation": "_cleanupBrokenEdges @ GameEngine.js?v=20261029-unified-r1:1143",
+      "selfMs": 164.298,
+      "selfPercent": 3.206092391223747,
+      "inclusiveMs": 469.241,
+      "inclusivePercent": 9.156715235427225
+    },
+    {
+      "functionLocation": "_computeStateHash @ GameEngine.js?v=20261029-unified-r1:2523",
+      "selfMs": 246.621,
+      "selfPercent": 4.812534002945816,
+      "inclusiveMs": 413.377,
+      "inclusivePercent": 8.0665915251975
+    },
+    {
+      "functionLocation": "rootConnectedAttackChain @ DefensiveTrainingTeacher.js:47",
+      "selfMs": 19.044,
+      "selfPercent": 0.37162243909521137,
+      "inclusiveMs": 398.529,
+      "inclusivePercent": 7.776849350460801
+    }
+  ],
+  "limits": [
+    "One five-second call on one previously observed development state, with V8 sampling overhead.",
+    "Self time and ancestor-inclusive time are sampling estimates, not an end-to-end throughput benchmark.",
+    "No label persisted and no policy fitting."
+  ],
+  "driverSha256": "e87a74dec3dcbb7df666e94b43836886931a62e86b4952c66ed4bd7dc83b0617"
+}
