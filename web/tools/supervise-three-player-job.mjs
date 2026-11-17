@@ -3,7 +3,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { fork, spawn, spawnSync } from "node:child_process";
 import { createServer } from "node:net";
-import { appendFile, mkdir, readFile, realpath, rename, unlink, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, realpath, rename, stat, unlink, writeFile } from "node:fs/promises";
 import { closeSync, openSync } from "node:fs";
 import { dirname, isAbsolute, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -220,12 +220,47 @@ async function supervisorMain(jobPath, resume) {
   };
   const marker = async () => (await exists(resolve(runRoot, "STOP"))) ? "STOPPED"
     : (await exists(resolve(runRoot, "PAUSE"))) ? "PAUSED" : null;
+  const fingerprint = async name => {
+    const path = resolve(runRoot, name);
+    try {
+      const info = await stat(path, { bigint: true });
+      return { sha256: sha(await readFile(path)), mtime_ns: String(info.mtimeNs),
+        ctime_ns: String(info.ctimeNs), size: String(info.size) };
+    } catch (error) { if (error.code === "ENOENT") return null; throw error; }
+  };
+  const outcomeFingerprints = async () => ({ progress: await fingerprint("progress.json"),
+    incomplete: await fingerprint("incomplete-search.json") });
+  // Exit 78 is normally fatal. Only this exact versioned data compiler has a
+  // documented, distinct 78 outcome for a bounded search that produced no label.
+  const isDefensiveDataJob = async () => {
+    const normalize = path => process.platform === "win32" ? path.toLowerCase() : path;
+    if (!isAbsolute(job.command[0]) || !isAbsolute(job.command[1])) return false;
+    const expected = resolve(dirname(SELF), "defensive-training-data-v1.mjs");
+    if (normalize(resolve(job.command[1])) !== normalize(expected)) return false;
+    const compiler = await realpath(expected);
+    const samePath = async (a, b) => normalize(await realpath(a)) === normalize(await realpath(b));
+    if (!await samePath(job.command[0], process.execPath) || !await samePath(job.command[1], compiler)
+        || !Object.keys(frozen.identityFiles).some(path => normalize(path) === normalize(compiler))) return false;
+    const option = name => {
+      const indexes = job.command.flatMap((value, index) => value === name ? [index] : []);
+      if (indexes.length !== 1 || indexes[0] + 1 >= job.command.length) throw new Error(`Invalid compiler ${name} binding.`);
+      return resolve(job.cwd, job.command[indexes[0] + 1]);
+    };
+    const input = option("--input"), dataRoot = option("--run-root");
+    if (!await samePath(dataRoot, runRoot)
+        || !Object.keys(frozen.identityFiles).some(path => normalize(path) === normalize(input))) {
+      throw new Error("Data compiler input or run root is not frozen to this job.");
+    }
+    return { input };
+  };
+  let defensiveDataJob = null;
   const progress = async () => {
     const value = await readJSON(resolve(runRoot, "progress.json"), true);
     // Check syntax here; semantic/hash validation remains the worker's job.
     await readJSON(resolve(runRoot, "checkpoint.json"), true);
     if (!value) return null;
-    if (!["RUNNING", "YIELDED", "PAUSED", "STOPPED", "COMPLETE", "FAILED", "FATAL"].includes(value.status)
+    if (!["RUNNING", "YIELDED", "PAUSED", "STOPPED", "COMPLETE", "FAILED", "FATAL",
+      ...(defensiveDataJob ? ["NO_LABEL_INCOMPLETE_SEARCH"] : [])].includes(value.status)
         || typeof value.identity !== "string" || !value.identity
         || !Number.isSafeInteger(value.progress_units) || value.progress_units < 0) throw new Error("Invalid worker progress contract.");
     if (state.worker_identity && value.identity !== state.worker_identity) throw new Error("Worker progress identity drift.");
@@ -233,6 +268,47 @@ async function supervisorMain(jobPath, resume) {
     state.worker_identity ??= value.identity;
     state.progress_units = value.progress_units;
     return value;
+  };
+  const noLabelEvidence = async (current, fresh) => {
+    if (!defensiveDataJob || current?.status !== "NO_LABEL_INCOMPLETE_SEARCH") throw new Error("Invalid no-label worker status.");
+    const fingerprints = await outcomeFingerprints();
+    if (!fingerprints.progress || !fingerprints.incomplete) throw new Error("No-label evidence is missing.");
+    if (fresh) {
+      if (!state.attempt_evidence_before
+          || ["progress", "incomplete"].some(name => JSON.stringify(fingerprints[name])
+            === JSON.stringify(state.attempt_evidence_before[name]))) {
+        throw new Error("No-label evidence was not freshly written by this attempt.");
+      }
+    } else if (JSON.stringify(fingerprints) !== JSON.stringify(state.outcome_fingerprints)) {
+      throw new Error("No-label evidence changed after the recorded outcome.");
+    }
+    const checkpoint = verifySeal(await readJSON(resolve(runRoot, "checkpoint.json")));
+    const incomplete = await readJSON(resolve(runRoot, "incomplete-search.json"));
+    const plans = await readJSON(defensiveDataJob.input);
+    if (!Array.isArray(plans) || !Array.isArray(checkpoint.completed)
+        || checkpoint.identity !== current.identity || incomplete.identity !== current.identity
+        || !Number.isSafeInteger(checkpoint.units) || checkpoint.units !== checkpoint.completed.length
+        || checkpoint.units !== current.progress_units || checkpoint.units !== current.completed_samples
+        || current.total_samples !== plans.length || checkpoint.units >= plans.length
+        || incomplete.sampleId !== plans[checkpoint.units]?.id || incomplete.label !== null
+        || incomplete.search?.complete !== false || incomplete.search?.completedDepth !== 0
+        || !((incomplete.status === "NO_LABEL_INCOMPLETE_SEARCH"
+          && ["NODE_BUDGET", "TIME_BUDGET", "PLY_LIMIT"].includes(incomplete.search.incompleteReason))
+          || (incomplete.status === "NO_LABEL_INSUFFICIENT_ACTUAL_DEPTH"
+            && incomplete.search.incompleteReason === "INSUFFICIENT_ACTUAL_DEPTH"))) {
+      throw new Error("Invalid or inconsistent no-label evidence.");
+    }
+    for (const [index, record] of checkpoint.completed.entries()) {
+      if (!record || !/^[-a-zA-Z0-9_]{1,100}$/.test(record.id) || record.id !== plans[index]?.id
+          || record.split !== plans[index]?.split || record.path !== `samples/${record.id}.json`
+          || !/^[a-f0-9]{64}$/.test(record.sha256)
+          || sha(await readFile(resolve(runRoot, record.path))) !== record.sha256) {
+        throw new Error("Completed data unit failed no-label checkpoint verification.");
+      }
+    }
+    return { worker_status: current.status, worker_exit_code: 78, sample_id: incomplete.sampleId,
+      worker_outcome: incomplete.status, incomplete_reason: incomplete.search.incompleteReason,
+      outcome_fingerprints: fingerprints };
   };
   let lastInterpreterCheck = 0;
   const checkIdentity = async (forceInterpreter = false) => {
@@ -258,6 +334,12 @@ async function supervisorMain(jobPath, resume) {
     }
     state.supervisor_pid = process.pid;
     state.supervisor_lease_port = guard.port;
+    defensiveDataJob = await isDefensiveDataJob();
+    if (state.status === "DATA_INCOMPLETE") {
+      await checkIdentity(true);
+      const details = await noLabelEvidence(await progress(), false);
+      return await finish("DATA_INCOMPLETE", 78, details);
+    }
     if (resume) {
       await remove(resolve(runRoot, "PAUSE")); await remove(resolve(runRoot, "STOP"));
       if (job.absolute_deadline_epoch_ms === undefined && ["PAUSED", "STOPPED", "BUDGET_EXHAUSTED", "INTERRUPTED"].includes(state.status)) {
@@ -275,7 +357,15 @@ async function supervisorMain(jobPath, resume) {
     if (!resume && ["PAUSED", "STOPPED", "INTERRUPTED"].includes(state.status)) return await finish(state.status, 75);
     if (state.active_attempt !== null) {
       await event("RECOVER_SUPERVISOR_EXIT", { prior_attempt: state.active_attempt });
-      await progress();
+      const recoveredProgress = await progress();
+      const recoveredExit = await readJSON(resolve(runRoot, `worker-${state.active_attempt}.exit.json`), true);
+      if (recoveredProgress?.status === "NO_LABEL_INCOMPLETE_SEARCH") {
+        if (recoveredExit?.identity !== identity || recoveredExit.exit_code !== 78 || recoveredExit.cancelled !== null) {
+          throw new Error("No-label recovery lacks a matching completed worker exit.");
+        }
+        await checkIdentity(true);
+        return await finish("DATA_INCOMPLETE", 78, await noLabelEvidence(recoveredProgress, true));
+      }
       state.abnormal_exits++;
       state.no_progress_exits = state.progress_units > (state.attempt_start_units ?? 0) ? 0 : state.no_progress_exits + 1;
       state.active_attempt = null;
@@ -292,9 +382,11 @@ async function supervisorMain(jobPath, resume) {
       if (exitRequested) return await finish(exitRequested, 75);
       if (Date.now() >= state.deadline_epoch_ms) return await finish("BUDGET_EXHAUSTED", 75);
       if (current?.status === "FATAL") throw new Error("Worker reported fatal configuration/checkpoint error.");
+      if (current?.status === "NO_LABEL_INCOMPLETE_SEARCH") throw new Error("Unaccounted no-label status requires investigation.");
       const before = state.progress_units;
       const attempt = state.attempts + 1;
       state.attempts = attempt; state.active_attempt = attempt; state.attempt_start_units = before; state.status = "RUNNING";
+      if (defensiveDataJob) state.attempt_evidence_before = await outcomeFingerprints();
       await save();
       await event("WORKER_START", { attempt, progress_units: before });
       let outcome = null, hostExit = null, cancellation = null, noticeAt = null, fatalError = null;
@@ -341,6 +433,13 @@ async function supervisorMain(jobPath, resume) {
       const last = await progress();
       if (cancellation && ["PAUSED", "STOPPED", "BUDGET_EXHAUSTED", "INTERRUPTED"].includes(cancellation)) {
         return await finish(cancellation, 75);
+      }
+      if (last?.status === "NO_LABEL_INCOMPLETE_SEARCH") {
+        if (code !== 78 || cancellation || !outcome || outcome.identity !== identity || outcome.cancelled !== null) {
+          throw new Error("No-label status lacks its matching worker exit 78.");
+        }
+        await checkIdentity(true);
+        return await finish("DATA_INCOMPLETE", 78, await noLabelEvidence(last, true));
       }
       if (code === 78 || last?.status === "FATAL") throw new Error("Worker rejected corrupt or changed evidence.");
       if (code === 0) {
