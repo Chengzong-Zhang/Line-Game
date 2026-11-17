@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "phase": "final",
+  "checkedAt": "2026-11-17T09:46:37.665573+00:00",
+  "baseCommit": "2c23aeab60c38628fc077186b1fd50dd38f014c2",
+  "branch": "codex/ai-reliability-20261117",
+  "worktree": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game",
+  "timeoutSecondsPerCheck": 120,
+  "totalTimeoutSeconds": 600,
+  "durationSeconds": 22.938,
+  "runnerCommand": "python working/tools/verify-ai-reliability-20261117.py --phase final --output working/docs/verification/ai-reliability-20261117/F-results-final.json",
+  "sourceSha256": {
+    "web/web前端/OnlineApp.js": "8fd1d69a80a15a8d28af73b6f4ea5a29ae2bc1f1da65ab2642b88e66cf5120e6",
+    "web/web前端/RootStability.js": "6975cc6766391132c83fda6c99afae3cda2d4cae2ecaeba7aed5b668c5a58183",
+    "web/web前端/RootTacticalOverlay.js": "8b9a9548e7fe91e8c2cdcf631b63b57cdab059f4be9aee6749b47809a00f9b38",
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "web/web前端/tests/verify-ai-result-compatibility-20261117.mjs": "015f7896dd838715391bd21dff01662dd64a654485202f115a4c1144972e5ce9",
+    "web/web前端/tests/verify-ai-result-contract-20261117.mjs": "cad8f754dc215011574c96f4144f70f16f89b0138816ba0192cf4bf18071668a",
+    "web/web前端/tests/verify-root-stability-mode-20261117.mjs": "a6bd810ef9ce17799176a45d7dc77cbbd80370be16382fe455de9c59b871820e",
+    "working/tools/verify-ai-reliability-20261117.py": "7c848bec25435e8c3c66381543b7a12d14d5749ec2f0d431b703626a2656dac0"
+  },
+  "checks": [
+    {
+      "command": "node web/web前端/tests/verify-ai-result-contract-20261117.mjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.563,
+      "log": "working/tmp/ai-reliability-20261117/20261117T094614.791145Z/verify-ai-result-contract-20261117.log"
+    },
+    {
+      "command": "node web/web前端/tests/verify-ai-result-compatibility-20261117.mjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationSeconds": 1.015,
+      "log": "working/tmp/ai-reliability-20261117/20261117T094614.791145Z/verify-ai-result-compatibility-20261117.log"
+    },
+    {
+      "command": "node web/web前端/tests/verify-root-stability-mode-20261117.mjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.203,
+      "log": "working/tmp/ai-reliability-20261117/20261117T094614.791145Z/verify-root-stability-mode-20261117.log"
+    },
+    {
+      "command": "node web/web前端/tests/verify-root-stability.mjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.375,
+      "log": "working/tmp/ai-reliability-20261117/20261117T094614.791145Z/verify-root-stability.log"
+    },
+    {
+      "command": "node web/web前端/tests/verify-root-actions.mjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.125,
+      "log": "working/tmp/ai-reliability-20261117/20261117T094614.791145Z/verify-root-actions.log"
+    },
+    {
+      "command": "node web/web前端/tests/verify-minimax-voluntary-pass.mjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.329,
+      "log": "working/tmp/ai-reliability-20261117/20261117T094614.791145Z/verify-minimax-voluntary-pass.log"
+    },
+    {
+      "command": "node web/web前端/tests/verify-worker-terminal-winning-pass.mjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.984,
+      "log": "working/tmp/ai-reliability-20261117/20261117T094614.791145Z/verify-worker-terminal-winning-pass.log"
+    },
+    {
+      "command": "node web/web前端/tests/verify-ai-control-flow.mjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.484,
+      "log": "working/tmp/ai-reliability-20261117/20261117T094614.791145Z/verify-ai-control-flow.log"
+    },
+    {
+      "command": "node web/web前端/tests/verify-root-action-ai.mjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.375,
+      "log": "working/tmp/ai-reliability-20261117/20261117T094614.791145Z/verify-root-action-ai.log"
+    },
+    {
+      "command": "node web/web前端/tests/verify-worker-session-recovery-20261112.mjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.11,
+      "log": "working/tmp/ai-reliability-20261117/20261117T094614.791145Z/verify-worker-session-recovery-20261112.log"
+    },
+    {
+      "command": "node web/web前端/tests/verify-multiplayer-standard-defense.mjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationSeconds": 3.688,
+      "log": "working/tmp/ai-reliability-20261117/20261117T094614.791145Z/verify-multiplayer-standard-defense.log"
+    },
+    {
+      "command": "node web/web前端/tests/verify-multiplayer-hard-reply-resilience.mjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationSeconds": 13.109,
+      "log": "working/tmp/ai-reliability-20261117/20261117T094614.791145Z/verify-multiplayer-hard-reply-resilience.log"
+    },
+    {
+      "command": "node web/web前端/tests/verify-defensive-training-v1.mjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationSeconds": 1.5,
+      "log": "working/tmp/ai-reliability-20261117/20261117T094614.791145Z/verify-defensive-training-v1.log"
+    }
+  ],
+  "scope": "Node contract and regression checks only; not browser, device, match-strength, or training evidence.",
+  "runnerExitCode": 0
+}

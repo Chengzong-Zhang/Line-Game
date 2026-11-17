@@ -1,0 +1,92 @@
+{
+  "task": "ai-result-empty-vs-explicit-pass",
+  "status": "FAIL",
+  "serverScope": "127.0.0.1 static files from web/web前端 only",
+  "browserProfile": "isolated headless context; no user profile or login data",
+  "workerControl": "four controlled cases replace only ordinary AIWorker COMPUTE; two normal cases use native AIWorker or the product Hard route",
+  "longTaskInterpretation": "bounded in-window observation only; count/max/total are not percentile claims",
+  "evidenceHashes": {
+    "web/web前端/OnlineApp.js": "8fd1d69a80a15a8d28af73b6f4ea5a29ae2bc1f1da65ab2642b88e66cf5120e6",
+    "web/web前端/AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+    "web/web前端/LocalAIWorkerFactory.js": "9146929fd41c9a806505ae9106e3aa15894e42066c1170e48b79c6a68be04227",
+    "web/web前端/MultiplayerHardWorkerEntry.js": "a7a91c17a4ce109a5dc0bd9c85c399ebcd82ac7394d6b1c0049029d6e3f28e8d",
+    "web/web前端/MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+    "web/web前端/MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+    "web/web前端/MultiplayerRuntime.js": "9f3e4c4079a1ba690f2542cdda7ecef7f9363b48dfa0d5f123a3a74ce5a23258",
+    "web/web前端/frozen-workers/web-topology-fix-20261030-r2/MultiplayerHardAIWorker.bundle.mjs": "50c99eee18447cc0cf0f39ce848c651bed0ff3adb4078c817fc0f31db3b2b445",
+    "web/tools/verify-ai-result-browser-20261117.mjs": "ef8a53a72cf7d146fd56f49af9b9a832129db39191903552e806a6605c469d91"
+  },
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "empty-result",
+      "requestSummary": {
+        "strategy": "minimax",
+        "requestId": 1,
+        "positionRevision": 0,
+        "rulesVersion": "territory-v3",
+        "currentPlayer": "BLACK",
+        "rootStateIdentity": "{\"rootRulesVersion\":\"root-v1\",\"rootMode\":\"classic\",\"roots\":{\"BLACK\":[\"0,0\"],\"WHITE\":[\"8,0\"]},\"remaining\":{\"BLACK\":{\"relocate\":0,\"add\":0},\"WHITE\":{\"relocate\":0,\"add\":0}}}"
+      },
+      "before": {
+        "started": true,
+        "paused": false,
+        "currentPlayer": "BLACK",
+        "turnCount": 0,
+        "positionRevision": 0,
+        "historySize": 1,
+        "boardSha256": "3b3294eea0058cfa414f868ee246f55637ddf984f0c3308cae96f238e439b9f5",
+        "actionCount": 0,
+        "legalMoveCount": 14,
+        "rulesVersion": "territory-v3",
+        "notice": "",
+        "savedSession": true,
+        "savedMatchPaused": false,
+        "savedActionCount": 0
+      },
+      "after": {
+        "started": true,
+        "paused": true,
+        "currentPlayer": "BLACK",
+        "turnCount": 0,
+        "positionRevision": 0,
+        "historySize": 1,
+        "boardSha256": "3b3294eea0058cfa414f868ee246f55637ddf984f0c3308cae96f238e439b9f5",
+        "actionCount": 0,
+        "legalMoveCount": 14,
+        "rulesVersion": "territory-v3",
+        "notice": "Blue AI stopped. Your match is saved. Press Resume AI to retry.",
+        "savedSession": true,
+        "savedMatchPaused": true,
+        "savedActionCount": 0
+      },
+      "screenshot": "working/tmp/ai-reliability-20261117/browser/ai-result-1440-empty-result.png",
+      "screenshotBytes": 95948,
+      "expectedConsoleErrors": [
+        "AI result could not be applied. Error: AI 未返回有效动作。\n    at aiWorker.onmessage (http://127.0.0.1:53331/OnlineApp.js?v=20261114-geometric-space-r1:4210:21)\n    at window.__releaseAiResult (<anonymous>:75:27)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+      ],
+      "unexpectedConsoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    }
+  ],
+  "realCases": [],
+  "expectedConsoleErrors": [
+    {
+      "width": 1440,
+      "mode": "empty-result",
+      "message": "AI result could not be applied. Error: AI 未返回有效动作。\n    at aiWorker.onmessage (http://127.0.0.1:53331/OnlineApp.js?v=20261114-geometric-space-r1:4210:21)\n    at window.__releaseAiResult (<anonymous>:75:27)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    }
+  ],
+  "unexpectedConsoleErrors": [],
+  "pageErrors": [],
+  "baseUrl": "http://127.0.0.1:53331/",
+  "browser": "157.0.8103.78",
+  "executablePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "failure": {
+    "message": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(after.turnCount > before.turnCount)\n\n    at runCase (file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/tools/verify-ai-result-browser-20261117.mjs:284:14)\n    at async file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/tools/verify-ai-result-browser-20261117.mjs:483:5",
+    "elapsedMs": 4101
+  },
+  "elapsedMs": 4398
+}

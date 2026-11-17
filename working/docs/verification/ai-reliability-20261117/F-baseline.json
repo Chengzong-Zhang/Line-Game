@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "phase": "baseline",
+  "checkedAt": "2026-11-17T09:29:17.817786+00:00",
+  "baseCommit": "2c23aeab60c38628fc077186b1fd50dd38f014c2",
+  "branch": "codex/ai-reliability-20261117",
+  "worktree": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game",
+  "timeoutSecondsPerCheck": 120,
+  "runnerCommand": "python working/tools/verify-ai-reliability-20261117.py --phase baseline",
+  "sourceSha256": {
+    "web/web前端/OnlineApp.js": "cb769222cfcb3925a0e80b0fff20e59a8738aedd7efb7cd0f8eb05d3fdcfc860",
+    "web/web前端/RootStability.js": "d67771e865d1921acbf4b03f3ae9562b98aa4a4f63de1c2449bb62a2139d547c",
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "web/web前端/tests/verify-ai-result-contract-20261117.mjs": "cad8f754dc215011574c96f4144f70f16f89b0138816ba0192cf4bf18071668a",
+    "web/web前端/tests/verify-root-stability-mode-20261117.mjs": "a6bd810ef9ce17799176a45d7dc77cbbd80370be16382fe455de9c59b871820e"
+  },
+  "checks": [
+    {
+      "command": "node web/web前端/tests/verify-ai-result-contract-20261117.mjs",
+      "exitCode": 1,
+      "timedOut": false,
+      "durationSeconds": 0.547,
+      "log": "working/tmp/ai-reliability-20261117/20261117T092917.068526Z/verify-ai-result-contract-20261117.log"
+    },
+    {
+      "command": "node web/web前端/tests/verify-root-stability-mode-20261117.mjs",
+      "exitCode": 1,
+      "timedOut": false,
+      "durationSeconds": 0.203,
+      "log": "working/tmp/ai-reliability-20261117/20261117T092917.068526Z/verify-root-stability-mode-20261117.log"
+    }
+  ],
+  "scope": "Node contract and regression checks only; not browser, device, match-strength, or training evidence.",
+  "runnerExitCode": 0
+}

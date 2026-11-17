@@ -1,0 +1,1231 @@
+{
+  "schema": "lifeline-ai-cost-compact-v1",
+  "scope": "Exploratory bounded measurements. Raw synthetic trajectories and complete states remain local.",
+  "observations": [
+    {
+      "rawFile": "working/tmp/ai-reliability-20261117/measurements/D-measurements.json",
+      "rawSha256": "93df39231a5c2657d4e189f947414d9575e58310a8f820fbc75cbc8f01d0cad1",
+      "result": {
+        "schema": "lifeline-ai-cost-bounded-20261117",
+        "node": "v22.22.3",
+        "platform": "win32",
+        "cpus": [
+          "AMD Ryzen 9 8945HS w/ Radeon 780M Graphics"
+        ],
+        "sourceHashes": {
+          "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+          "web/web前端/DefensiveTrainingTeacher.js": "83b3194ccfa2452257db26106198a0bcfc2513942e6ee90fe03e6acfabcfabfe",
+          "web/web前端/AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+          "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe"
+        },
+        "limits": {
+          "labelTimeMs": 500,
+          "maxNodes": 10000,
+          "perLabelWallMs": 4000,
+          "perWorkerWallMs": 5000,
+          "globalStartLimitMs": 100000,
+          "cpuStartLimitMs": 75000
+        },
+        "elapsedMs": 9053.8168,
+        "cpuMs": 15140,
+        "memoryStart": {
+          "rss": 46505984,
+          "heapTotal": 7966720,
+          "heapUsed": 6214832,
+          "external": 2115047,
+          "arrayBuffers": 77664
+        },
+        "memoryEnd": {
+          "rss": 54071296,
+          "heapTotal": 8753152,
+          "heapUsed": 7013808,
+          "external": 2310139,
+          "arrayBuffers": 189560
+        },
+        "globalAbort": false,
+        "rows": [
+          {
+            "count": 2,
+            "stage": "early",
+            "fixture": false,
+            "inputHash": "6c6734ddb7ea11818b8cc332f7ba67dbb4e758162949d800c7b6586e5cded319",
+            "source": "deterministic legal prefix from new GameEngine",
+            "actor": "BLACK",
+            "surviving": [
+              "BLACK",
+              "WHITE"
+            ],
+            "legalRoots": 7,
+            "status": "COMPLETE_LABEL",
+            "teacher": {
+              "complete": true,
+              "timedOut": false,
+              "completedDepth": 4,
+              "requestedDepth": 4,
+              "requiredDepth": 4,
+              "nodes": 798,
+              "cutoffs": 91,
+              "maxReachedPly": 4,
+              "rootActionsCompleted": 7,
+              "candidateCap": null,
+              "includesPass": true,
+              "allRootScoresExact": true,
+              "algorithm": "defensive-full-action-paranoid-minimax",
+              "elapsedMs": 216.34250000000003
+            },
+            "externalTeacherMs": 220.8493,
+            "preparationMs": 7.494699999999995,
+            "sourceUnchanged": true,
+            "wallMs": 228.52390000000003,
+            "playedActionCount": 0
+          },
+          {
+            "count": 2,
+            "stage": "mid",
+            "fixture": false,
+            "inputHash": "2be1b4fd4066679d318fa4c0419faf4e19a79233b7cb53fe24d8b96c2f4dd911",
+            "source": "deterministic legal prefix from new GameEngine",
+            "actor": "BLACK",
+            "surviving": [
+              "BLACK",
+              "WHITE"
+            ],
+            "legalRoots": 4,
+            "status": "COMPLETE_LABEL",
+            "teacher": {
+              "complete": true,
+              "timedOut": false,
+              "completedDepth": 4,
+              "requestedDepth": 4,
+              "requiredDepth": 4,
+              "nodes": 190,
+              "cutoffs": 32,
+              "maxReachedPly": 4,
+              "rootActionsCompleted": 4,
+              "candidateCap": null,
+              "includesPass": true,
+              "allRootScoresExact": true,
+              "algorithm": "defensive-full-action-paranoid-minimax",
+              "elapsedMs": 102.7079
+            },
+            "externalTeacherMs": 106.76580000000001,
+            "preparationMs": 17.709600000000023,
+            "sourceUnchanged": true,
+            "wallMs": 124.80550000000005,
+            "playedActionCount": 4
+          },
+          {
+            "count": 3,
+            "stage": "early",
+            "fixture": false,
+            "inputHash": "1e9d3c97c775dc14b20bf3e42f082dfc1a843c933f1fe81918931e583330fee4",
+            "source": "deterministic legal prefix from new GameEngine",
+            "actor": "BLACK",
+            "surviving": [
+              "BLACK",
+              "WHITE",
+              "PURPLE"
+            ],
+            "legalRoots": 5,
+            "status": "NO_LABEL_INCOMPLETE_SEARCH",
+            "teacher": {
+              "complete": false,
+              "timedOut": true,
+              "completedDepth": 0,
+              "requestedDepth": 6,
+              "requiredDepth": 6,
+              "nodes": 2121,
+              "cutoffs": 140,
+              "maxReachedPly": 6,
+              "rootActionsCompleted": 4,
+              "candidateCap": null,
+              "includesPass": true,
+              "allRootScoresExact": false,
+              "algorithm": "defensive-full-action-paranoid-minimax",
+              "elapsedMs": 500.2070000000001
+            },
+            "externalTeacherMs": 504.97300000000007,
+            "preparationMs": 7.976100000000088,
+            "sourceUnchanged": true,
+            "wallMs": 513.4540000000001,
+            "playedActionCount": 0
+          },
+          {
+            "count": 3,
+            "stage": "mid",
+            "fixture": false,
+            "inputHash": "7dd9c37bd275f585377336da83eb4972e7ae56b372b1f0144651ff6e967a7441",
+            "source": "deterministic legal prefix from new GameEngine",
+            "actor": "BLACK",
+            "surviving": [
+              "BLACK",
+              "WHITE",
+              "PURPLE"
+            ],
+            "legalRoots": 4,
+            "status": "COMPLETE_LABEL",
+            "teacher": {
+              "complete": true,
+              "timedOut": false,
+              "completedDepth": 6,
+              "requestedDepth": 6,
+              "requiredDepth": 6,
+              "nodes": 11,
+              "cutoffs": 1,
+              "maxReachedPly": 4,
+              "rootActionsCompleted": 4,
+              "candidateCap": null,
+              "includesPass": true,
+              "allRootScoresExact": true,
+              "algorithm": "defensive-full-action-paranoid-minimax",
+              "elapsedMs": 45.63559999999984
+            },
+            "externalTeacherMs": 50.409400000000005,
+            "preparationMs": 18.395099999999957,
+            "sourceUnchanged": true,
+            "wallMs": 69.11830000000009,
+            "playedActionCount": 6
+          },
+          {
+            "count": 4,
+            "stage": "early",
+            "fixture": false,
+            "inputHash": "c0f1fe44bf94e993f28cee3814ec1082fb4d17602ebf1f0b20e868a3c21ca504",
+            "source": "deterministic legal prefix from new GameEngine",
+            "actor": "BLACK",
+            "surviving": [
+              "BLACK",
+              "WHITE",
+              "PURPLE",
+              "GREEN"
+            ],
+            "legalRoots": 13,
+            "status": "NO_LABEL_INCOMPLETE_SEARCH",
+            "teacher": {
+              "complete": false,
+              "timedOut": true,
+              "completedDepth": 0,
+              "requestedDepth": 8,
+              "requiredDepth": 8,
+              "nodes": 1167,
+              "cutoffs": 0,
+              "maxReachedPly": 8,
+              "rootActionsCompleted": 0,
+              "candidateCap": null,
+              "includesPass": true,
+              "allRootScoresExact": false,
+              "algorithm": "defensive-full-action-paranoid-minimax",
+              "elapsedMs": 500.2167000000002
+            },
+            "externalTeacherMs": 506.59789999999975,
+            "preparationMs": 12.110400000000027,
+            "sourceUnchanged": true,
+            "wallMs": 519.8607999999999,
+            "playedActionCount": 0
+          },
+          {
+            "count": 4,
+            "stage": "mid",
+            "fixture": false,
+            "inputHash": "83dbbd8da3ca1c8743ee542ee5c145242190bd2a88f42adc47c590af2beb16c9",
+            "source": "deterministic legal prefix from new GameEngine",
+            "actor": "BLACK",
+            "surviving": [
+              "BLACK",
+              "WHITE",
+              "PURPLE",
+              "GREEN"
+            ],
+            "legalRoots": 17,
+            "status": "NO_LABEL_INCOMPLETE_SEARCH",
+            "teacher": {
+              "complete": false,
+              "timedOut": true,
+              "completedDepth": 0,
+              "requestedDepth": 8,
+              "requiredDepth": 8,
+              "nodes": 714,
+              "cutoffs": 0,
+              "maxReachedPly": 8,
+              "rootActionsCompleted": 0,
+              "candidateCap": null,
+              "includesPass": true,
+              "allRootScoresExact": false,
+              "algorithm": "defensive-full-action-paranoid-minimax",
+              "elapsedMs": 500.5320999999999
+            },
+            "externalTeacherMs": 505.21910000000025,
+            "preparationMs": 36.90769999999975,
+            "sourceUnchanged": true,
+            "wallMs": 542.7810999999997,
+            "playedActionCount": 8
+          },
+          {
+            "count": 5,
+            "stage": "early",
+            "fixture": false,
+            "inputHash": "1892c5659b5a9ca739a4f6a511f627a43c874bdb4a5d6619d132e8943a353d90",
+            "source": "deterministic legal prefix from new GameEngine",
+            "actor": "BLACK",
+            "surviving": [
+              "BLACK",
+              "WHITE",
+              "PURPLE",
+              "GREEN",
+              "ORANGE"
+            ],
+            "legalRoots": 13,
+            "status": "NO_LABEL_INCOMPLETE_SEARCH",
+            "teacher": {
+              "complete": false,
+              "timedOut": true,
+              "completedDepth": 0,
+              "requestedDepth": 10,
+              "requiredDepth": 10,
+              "nodes": 849,
+              "cutoffs": 0,
+              "maxReachedPly": 10,
+              "rootActionsCompleted": 0,
+              "candidateCap": null,
+              "includesPass": true,
+              "allRootScoresExact": false,
+              "algorithm": "defensive-full-action-paranoid-minimax",
+              "elapsedMs": 500.2312000000002
+            },
+            "externalTeacherMs": 504.6478000000002,
+            "preparationMs": 15.246799999999894,
+            "sourceUnchanged": true,
+            "wallMs": 520.3762999999999,
+            "playedActionCount": 0
+          },
+          {
+            "count": 5,
+            "stage": "mid",
+            "fixture": false,
+            "inputHash": "d685317a92f316fcdf4e55df7979bc66c4de3c365fe3b0e2136e2ebf44862024",
+            "source": "deterministic legal prefix from new GameEngine",
+            "actor": "BLACK",
+            "surviving": [
+              "BLACK",
+              "WHITE",
+              "PURPLE",
+              "GREEN",
+              "ORANGE"
+            ],
+            "legalRoots": 12,
+            "status": "NO_LABEL_INCOMPLETE_SEARCH",
+            "teacher": {
+              "complete": false,
+              "timedOut": true,
+              "completedDepth": 0,
+              "requestedDepth": 10,
+              "requiredDepth": 10,
+              "nodes": 571,
+              "cutoffs": 0,
+              "maxReachedPly": 10,
+              "rootActionsCompleted": 0,
+              "candidateCap": null,
+              "includesPass": true,
+              "allRootScoresExact": false,
+              "algorithm": "defensive-full-action-paranoid-minimax",
+              "elapsedMs": 500.27459999999974
+            },
+            "externalTeacherMs": 506.67800000000034,
+            "preparationMs": 45.43289999999979,
+            "sourceUnchanged": true,
+            "wallMs": 552.5634,
+            "playedActionCount": 10
+          },
+          {
+            "count": 6,
+            "stage": "early",
+            "fixture": false,
+            "inputHash": "c1491574cf55f74ad23afd651133c1534d68867ca4480f5a8eaa4f077f5c0da2",
+            "source": "deterministic legal prefix from new GameEngine",
+            "actor": "BLACK",
+            "surviving": [
+              "BLACK",
+              "WHITE",
+              "PURPLE",
+              "GREEN",
+              "ORANGE",
+              "CYAN"
+            ],
+            "legalRoots": 11,
+            "status": "NO_LABEL_INCOMPLETE_SEARCH",
+            "teacher": {
+              "complete": false,
+              "timedOut": true,
+              "completedDepth": 0,
+              "requestedDepth": 12,
+              "requiredDepth": 12,
+              "nodes": 755,
+              "cutoffs": 0,
+              "maxReachedPly": 12,
+              "rootActionsCompleted": 0,
+              "candidateCap": null,
+              "includesPass": true,
+              "allRootScoresExact": false,
+              "algorithm": "defensive-full-action-paranoid-minimax",
+              "elapsedMs": 500.2480999999998
+            },
+            "externalTeacherMs": 505.91139999999996,
+            "preparationMs": 14.869300000000294,
+            "sourceUnchanged": true,
+            "wallMs": 521.2876999999999,
+            "playedActionCount": 0
+          },
+          {
+            "count": 6,
+            "stage": "mid",
+            "fixture": false,
+            "inputHash": "2acef1cb38481c727d85e1d0a72db7ff61c3cf84bc55f17b557197ab3c2c44c3",
+            "source": "deterministic legal prefix from new GameEngine",
+            "actor": "BLACK",
+            "surviving": [
+              "BLACK",
+              "WHITE",
+              "PURPLE",
+              "GREEN",
+              "ORANGE",
+              "CYAN"
+            ],
+            "legalRoots": 6,
+            "status": "NO_LABEL_INCOMPLETE_SEARCH",
+            "teacher": {
+              "complete": false,
+              "timedOut": true,
+              "completedDepth": 0,
+              "requestedDepth": 12,
+              "requiredDepth": 12,
+              "nodes": 495,
+              "cutoffs": 99,
+              "maxReachedPly": 12,
+              "rootActionsCompleted": 0,
+              "candidateCap": null,
+              "includesPass": true,
+              "allRootScoresExact": false,
+              "algorithm": "defensive-full-action-paranoid-minimax",
+              "elapsedMs": 501.0551000000005
+            },
+            "externalTeacherMs": 506.6894999999995,
+            "preparationMs": 45.90970000000016,
+            "sourceUnchanged": true,
+            "wallMs": 553.0820999999996,
+            "playedActionCount": 12
+          },
+          {
+            "count": 8,
+            "stage": "early",
+            "fixture": false,
+            "inputHash": "985d020a0002ecbfc09fc7a340c48b171df416885d984cf8ef1cdee34828da7e",
+            "source": "deterministic legal prefix from new GameEngine",
+            "actor": "BLACK",
+            "surviving": [
+              "BLACK",
+              "WHITE",
+              "PURPLE",
+              "GREEN",
+              "ORANGE",
+              "CYAN",
+              "PINK",
+              "BROWN"
+            ],
+            "legalRoots": 1,
+            "status": "NO_LABEL_INCOMPLETE_SEARCH",
+            "teacher": {
+              "complete": false,
+              "timedOut": true,
+              "completedDepth": 0,
+              "requestedDepth": 16,
+              "requiredDepth": 16,
+              "nodes": 555,
+              "cutoffs": 0,
+              "maxReachedPly": 16,
+              "rootActionsCompleted": 0,
+              "candidateCap": null,
+              "includesPass": true,
+              "allRootScoresExact": false,
+              "algorithm": "defensive-full-action-paranoid-minimax",
+              "elapsedMs": 500.96810000000005
+            },
+            "externalTeacherMs": 506.46229999999923,
+            "preparationMs": 10.060100000000602,
+            "sourceUnchanged": true,
+            "wallMs": 517.2282000000005,
+            "playedActionCount": 0
+          },
+          {
+            "count": 8,
+            "stage": "mid",
+            "fixture": false,
+            "inputHash": "985d020a0002ecbfc09fc7a340c48b171df416885d984cf8ef1cdee34828da7e",
+            "source": "deterministic legal prefix from new GameEngine",
+            "actor": "BLACK",
+            "surviving": [
+              "BLACK",
+              "WHITE",
+              "PURPLE",
+              "GREEN",
+              "ORANGE",
+              "CYAN",
+              "PINK",
+              "BROWN"
+            ],
+            "legalRoots": 1,
+            "status": "NO_LABEL_INCOMPLETE_SEARCH",
+            "teacher": {
+              "complete": false,
+              "timedOut": true,
+              "completedDepth": 0,
+              "requestedDepth": 16,
+              "requiredDepth": 16,
+              "nodes": 662,
+              "cutoffs": 0,
+              "maxReachedPly": 16,
+              "rootActionsCompleted": 0,
+              "candidateCap": null,
+              "includesPass": true,
+              "allRootScoresExact": false,
+              "algorithm": "defensive-full-action-paranoid-minimax",
+              "elapsedMs": 500.85419999999976
+            },
+            "externalTeacherMs": 510.6824999999999,
+            "preparationMs": 16.05460000000039,
+            "sourceUnchanged": true,
+            "wallMs": 527.1950000000006,
+            "playedActionCount": 0
+          },
+          {
+            "count": 15,
+            "stage": "early",
+            "fixture": false,
+            "inputHash": "961ad6e7089ee2625cf20de71fd6b7054a9fa6557be02b3af5408e2845b6ac64",
+            "source": "deterministic legal prefix from new GameEngine",
+            "actor": "BLACK",
+            "surviving": [
+              "BLACK",
+              "WHITE",
+              "PURPLE",
+              "GREEN",
+              "ORANGE",
+              "CYAN",
+              "PINK",
+              "BROWN",
+              "LIME",
+              "NAVY",
+              "GOLD",
+              "TEAL",
+              "MAGENTA",
+              "SLATE",
+              "CORAL"
+            ],
+            "legalRoots": 1,
+            "status": "NO_LABEL_INCOMPLETE_SEARCH",
+            "teacher": {
+              "complete": false,
+              "timedOut": true,
+              "completedDepth": 0,
+              "requestedDepth": 30,
+              "requiredDepth": 30,
+              "nodes": 62,
+              "cutoffs": 0,
+              "maxReachedPly": 30,
+              "rootActionsCompleted": 0,
+              "candidateCap": null,
+              "includesPass": true,
+              "allRootScoresExact": false,
+              "algorithm": "defensive-full-action-paranoid-minimax",
+              "elapsedMs": 515.3225000000002
+            },
+            "externalTeacherMs": 520.3670000000002,
+            "preparationMs": 9.949200000000019,
+            "sourceUnchanged": true,
+            "wallMs": 530.7160999999996,
+            "playedActionCount": 0
+          },
+          {
+            "count": 15,
+            "stage": "mid",
+            "fixture": false,
+            "inputHash": "961ad6e7089ee2625cf20de71fd6b7054a9fa6557be02b3af5408e2845b6ac64",
+            "source": "deterministic legal prefix from new GameEngine",
+            "actor": "BLACK",
+            "surviving": [
+              "BLACK",
+              "WHITE",
+              "PURPLE",
+              "GREEN",
+              "ORANGE",
+              "CYAN",
+              "PINK",
+              "BROWN",
+              "LIME",
+              "NAVY",
+              "GOLD",
+              "TEAL",
+              "MAGENTA",
+              "SLATE",
+              "CORAL"
+            ],
+            "legalRoots": 1,
+            "status": "NO_LABEL_INCOMPLETE_SEARCH",
+            "teacher": {
+              "complete": false,
+              "timedOut": true,
+              "completedDepth": 0,
+              "requestedDepth": 30,
+              "requiredDepth": 30,
+              "nodes": 58,
+              "cutoffs": 0,
+              "maxReachedPly": 30,
+              "rootActionsCompleted": 0,
+              "candidateCap": null,
+              "includesPass": true,
+              "allRootScoresExact": false,
+              "algorithm": "defensive-full-action-paranoid-minimax",
+              "elapsedMs": 501.1985000000004
+            },
+            "externalTeacherMs": 507.71540000000005,
+            "preparationMs": 17.666299999999865,
+            "sourceUnchanged": true,
+            "wallMs": 525.7843999999996,
+            "playedActionCount": 0
+          },
+          {
+            "count": 2,
+            "stage": "fixture",
+            "fixture": true,
+            "inputHash": "e00c3106aefb3f8504ab6fcc958b5cd878f90acebcf98615c23a4aa2b8d86e4a",
+            "source": "deterministic legal prefix from new GameEngine",
+            "actor": "BLACK",
+            "surviving": [
+              "BLACK",
+              "WHITE"
+            ],
+            "legalRoots": 4,
+            "status": "COMPLETE_LABEL",
+            "teacher": {
+              "complete": true,
+              "timedOut": false,
+              "completedDepth": 4,
+              "requestedDepth": 4,
+              "requiredDepth": 4,
+              "nodes": 106,
+              "cutoffs": 24,
+              "maxReachedPly": 4,
+              "rootActionsCompleted": 4,
+              "candidateCap": null,
+              "includesPass": true,
+              "allRootScoresExact": true,
+              "algorithm": "defensive-full-action-paranoid-minimax",
+              "elapsedMs": 74.90340000000015
+            },
+            "externalTeacherMs": 80.97699999999986,
+            "preparationMs": 9.961699999999837,
+            "sourceUnchanged": true,
+            "wallMs": 91.14899999999943,
+            "playedActionCount": 4
+          }
+        ],
+        "workers": [
+          {
+            "count": 2,
+            "size": 5,
+            "inputHash": "6c6734ddb7ea11818b8cc332f7ba67dbb4e758162949d800c7b6586e5cded319",
+            "status": "RESULT",
+            "move": {
+              "point": [
+                2,
+                0
+              ],
+              "score": -12
+            },
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 2,
+              "requestedDepth": 2,
+              "completedDepth": 2,
+              "partial": false,
+              "evaluatedRoots": 7,
+              "exactRoots": 7
+            },
+            "tacticalInfo": {
+              "status": "preserved-no-dominance",
+              "complete": true,
+              "candidates": 2,
+              "scope": "next-actor-cut-and-pass",
+              "first": {
+                "stable": 1,
+                "ownNodes": 2,
+                "enemyNodes": 1,
+                "worstNodes": 2,
+                "encirclement": {
+                  "pressure": 0,
+                  "components": 0,
+                  "enemyNodes": 0,
+                  "legalMoves": 0,
+                  "insideMoves": 0
+                },
+                "replies": 1
+              },
+              "second": {
+                "stable": 1,
+                "ownNodes": 2,
+                "enemyNodes": 1,
+                "worstNodes": 2,
+                "encirclement": {
+                  "pressure": 0,
+                  "components": 0,
+                  "enemyNodes": 0,
+                  "legalMoves": 0,
+                  "insideMoves": 0
+                },
+                "replies": 1
+              }
+            },
+            "times": {
+              "READY": 99.90480000000025,
+              "PROGRESS": 101.90380000000005,
+              "RESULT": 164.84779999999955
+            },
+            "reasons": [
+              {
+                "reason": "first-legal-action-not-policy",
+                "legal": true
+              },
+              {
+                "reason": "partial-policy-candidate",
+                "legal": true
+              }
+            ],
+            "sourceUnchanged": true
+          },
+          {
+            "count": 3,
+            "size": 5,
+            "inputHash": "1e9d3c97c775dc14b20bf3e42f082dfc1a843c933f1fe81918931e583330fee4",
+            "status": "RESULT",
+            "move": {
+              "point": [
+                2,
+                0
+              ],
+              "score": -34
+            },
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 2,
+              "requestedDepth": 2,
+              "completedDepth": 2,
+              "partial": false,
+              "evaluatedRoots": 5,
+              "exactRoots": 5
+            },
+            "tacticalInfo": {
+              "status": "preserved-no-dominance",
+              "complete": true,
+              "candidates": 2,
+              "scope": "next-actor-cut-and-pass",
+              "first": {
+                "stable": 1,
+                "ownNodes": 2,
+                "enemyNodes": 2,
+                "worstNodes": 2,
+                "encirclement": {
+                  "pressure": 0,
+                  "components": 0,
+                  "enemyNodes": 0,
+                  "legalMoves": 0,
+                  "insideMoves": 0
+                },
+                "replies": 1
+              },
+              "second": {
+                "stable": 1,
+                "ownNodes": 2,
+                "enemyNodes": 2,
+                "worstNodes": 2,
+                "encirclement": {
+                  "pressure": 0,
+                  "components": 0,
+                  "enemyNodes": 0,
+                  "legalMoves": 0,
+                  "insideMoves": 0
+                },
+                "replies": 1
+              }
+            },
+            "times": {
+              "READY": 105.94520000000011,
+              "PROGRESS": 107.94750000000022,
+              "RESULT": 139.2458999999999
+            },
+            "reasons": [
+              {
+                "reason": "first-legal-action-not-policy",
+                "legal": true
+              },
+              {
+                "reason": "partial-policy-candidate",
+                "legal": true
+              }
+            ],
+            "sourceUnchanged": true
+          },
+          {
+            "count": 2,
+            "size": 15,
+            "inputHash": "fdb0eb5e507e3d939da6f160009da5180ff72f07c5d36f8af121d6e6aa7c7253",
+            "status": "RESULT",
+            "move": {
+              "point": [
+                3,
+                0
+              ],
+              "score": -56
+            },
+            "searchStats": {
+              "algorithm": "minimax",
+              "depth": 2,
+              "requestedDepth": 2,
+              "completedDepth": 0,
+              "partial": true,
+              "evaluatedRoots": 20,
+              "exactRoots": 20
+            },
+            "tacticalInfo": {
+              "status": "preserved-budget-or-unsupported-position",
+              "complete": false,
+              "candidates": 0,
+              "scope": "next-actor-cut-and-pass"
+            },
+            "times": {
+              "READY": 113.09740000000056,
+              "PROGRESS": 116.61490000000049,
+              "RESULT": 615.9812000000002
+            },
+            "reasons": [
+              {
+                "reason": "first-legal-action-not-policy",
+                "legal": true
+              },
+              {
+                "reason": "partial-policy-candidate",
+                "legal": true
+              },
+              {
+                "reason": "partial-policy-candidate",
+                "legal": true
+              },
+              {
+                "reason": "partial-policy-candidate",
+                "legal": true
+              }
+            ],
+            "sourceUnchanged": true
+          }
+        ],
+        "externalTeacherMs": {
+          "n": 15,
+          "median": 505.91139999999996,
+          "p95": 520.3670000000002,
+          "p99": 520.3670000000002,
+          "worst": 520.3670000000002
+        },
+        "qualificationRate": {
+          "complete": 4,
+          "measured": 15,
+          "perHourObservedWindow": 2382.1555112805486,
+          "scope": "Small convenience sample; rate uses summed external teacher calls only, not pipeline throughput; do not extrapolate."
+        }
+      }
+    },
+    {
+      "rawFile": "working/tmp/ai-reliability-20261117/measurements/D-measurements-r2.json",
+      "rawSha256": "3a913cc88eb0d8c4e760393001c20b1dcfb2beb34552f6eae5473b8c7d067c73",
+      "result": {
+        "schema": "lifeline-ai-cost-bounded-20261117",
+        "node": "v22.22.3",
+        "platform": "win32",
+        "cpus": [
+          "AMD Ryzen 9 8945HS w/ Radeon 780M Graphics"
+        ],
+        "sourceHashes": {
+          "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+          "web/web前端/DefensiveTrainingTeacher.js": "83b3194ccfa2452257db26106198a0bcfc2513942e6ee90fe03e6acfabcfabfe",
+          "web/web前端/AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+          "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe"
+        },
+        "limits": {
+          "labelTimeMs": 500,
+          "maxNodes": 10000,
+          "perLabelWallMs": 4000,
+          "perWorkerWallMs": 5000,
+          "globalStartLimitMs": 100000,
+          "cpuStartLimitMs": 75000
+        },
+        "elapsedMs": 2640.9535,
+        "cpuMs": 4062,
+        "memoryStart": {
+          "rss": 46596096,
+          "heapTotal": 7966720,
+          "heapUsed": 6265448,
+          "external": 2115047,
+          "arrayBuffers": 77664
+        },
+        "memoryEnd": {
+          "rss": 53673984,
+          "heapTotal": 9277440,
+          "heapUsed": 7138744,
+          "external": 2308255,
+          "arrayBuffers": 187676
+        },
+        "globalAbort": false,
+        "rows": [
+          {
+            "count": 8,
+            "stage": "early",
+            "fixture": false,
+            "inputHash": "410946c3381063b20fd84b0f79bb11e1a4e27c5c8bfa65747131037c9c611ad0",
+            "source": "deterministic legal prefix from new GameEngine",
+            "actor": "BLACK",
+            "surviving": [
+              "BLACK",
+              "WHITE",
+              "PURPLE",
+              "GREEN",
+              "ORANGE",
+              "CYAN",
+              "PINK",
+              "BROWN"
+            ],
+            "actionable": [
+              "BLACK",
+              "WHITE",
+              "PURPLE",
+              "GREEN",
+              "ORANGE",
+              "CYAN",
+              "PINK",
+              "BROWN"
+            ],
+            "legalRoots": 7,
+            "gameOver": false,
+            "instrumented": false,
+            "terminalLeafEvaluations": null,
+            "status": "NO_LABEL_INCOMPLETE_SEARCH",
+            "teacher": {
+              "complete": false,
+              "timedOut": true,
+              "completedDepth": 0,
+              "requestedDepth": 16,
+              "requiredDepth": 16,
+              "nodes": 643,
+              "cutoffs": 0,
+              "maxReachedPly": 16,
+              "rootActionsCompleted": 0,
+              "candidateCap": null,
+              "includesPass": true,
+              "allRootScoresExact": false,
+              "algorithm": "defensive-full-action-paranoid-minimax",
+              "elapsedMs": 500.46070000000003
+            },
+            "externalTeacherMs": 506.5393,
+            "preparationMs": 29.33590000000001,
+            "sourceUnchanged": true,
+            "wallMs": 537.2051,
+            "playedActionCount": 0
+          },
+          {
+            "count": 8,
+            "stage": "mid",
+            "fixture": false,
+            "inputHash": "fb0d051e7609bf956b835a153fca9a3d047fdcc9ccb32362a0910127744da29d",
+            "source": "deterministic legal prefix from new GameEngine",
+            "actor": "BLACK",
+            "surviving": [
+              "BLACK",
+              "WHITE",
+              "PURPLE",
+              "GREEN",
+              "ORANGE",
+              "CYAN",
+              "PINK",
+              "BROWN"
+            ],
+            "actionable": [
+              "BLACK",
+              "WHITE",
+              "PURPLE",
+              "ORANGE",
+              "CYAN",
+              "PINK",
+              "BROWN"
+            ],
+            "legalRoots": 3,
+            "gameOver": false,
+            "instrumented": false,
+            "terminalLeafEvaluations": null,
+            "status": "NO_LABEL_INCOMPLETE_SEARCH",
+            "teacher": {
+              "complete": false,
+              "timedOut": true,
+              "completedDepth": 0,
+              "requestedDepth": 16,
+              "requiredDepth": 16,
+              "nodes": 348,
+              "cutoffs": 16,
+              "maxReachedPly": 16,
+              "rootActionsCompleted": 0,
+              "candidateCap": null,
+              "includesPass": true,
+              "allRootScoresExact": false,
+              "algorithm": "defensive-full-action-paranoid-minimax",
+              "elapsedMs": 500.7857999999999
+            },
+            "externalTeacherMs": 511.73350000000005,
+            "preparationMs": 108.73289999999997,
+            "sourceUnchanged": true,
+            "wallMs": 621.0703000000001,
+            "playedActionCount": 16
+          },
+          {
+            "count": 15,
+            "stage": "early",
+            "fixture": false,
+            "inputHash": "7f71d8974b1d566755b856c53f44c0a799fc04fbe04041be718d8525f44be075",
+            "source": "deterministic legal prefix from new GameEngine",
+            "actor": "BLACK",
+            "surviving": [
+              "BLACK",
+              "WHITE",
+              "PURPLE",
+              "GREEN",
+              "ORANGE",
+              "CYAN",
+              "PINK",
+              "BROWN",
+              "LIME",
+              "NAVY",
+              "GOLD",
+              "TEAL",
+              "MAGENTA",
+              "SLATE",
+              "CORAL"
+            ],
+            "actionable": [
+              "BLACK",
+              "WHITE",
+              "PURPLE",
+              "GREEN",
+              "CYAN",
+              "PINK",
+              "BROWN",
+              "LIME",
+              "NAVY",
+              "GOLD",
+              "MAGENTA",
+              "SLATE",
+              "CORAL"
+            ],
+            "legalRoots": 6,
+            "gameOver": false,
+            "instrumented": false,
+            "terminalLeafEvaluations": null,
+            "status": "NO_LABEL_INCOMPLETE_SEARCH",
+            "teacher": {
+              "complete": false,
+              "timedOut": true,
+              "completedDepth": 0,
+              "requestedDepth": 30,
+              "requiredDepth": 30,
+              "nodes": 59,
+              "cutoffs": 0,
+              "maxReachedPly": 23,
+              "rootActionsCompleted": 0,
+              "candidateCap": null,
+              "includesPass": true,
+              "allRootScoresExact": false,
+              "algorithm": "defensive-full-action-paranoid-minimax",
+              "elapsedMs": 519.3410999999999
+            },
+            "externalTeacherMs": 525.4757,
+            "preparationMs": 39.225299999999834,
+            "sourceUnchanged": true,
+            "wallMs": 565.3464000000001,
+            "playedActionCount": 0
+          },
+          {
+            "status": "ERROR",
+            "error": "Error: Training teacher requires completed depth >= 30 (minimum 3; two actual opponent rounds)"
+          },
+          {
+            "count": 3,
+            "stage": "mid",
+            "fixture": false,
+            "inputHash": "7dd9c37bd275f585377336da83eb4972e7ae56b372b1f0144651ff6e967a7441",
+            "source": "deterministic legal prefix from new GameEngine",
+            "actor": "BLACK",
+            "surviving": [
+              "BLACK",
+              "WHITE",
+              "PURPLE"
+            ],
+            "actionable": [
+              "BLACK"
+            ],
+            "legalRoots": 4,
+            "gameOver": false,
+            "instrumented": true,
+            "terminalLeafEvaluations": 0,
+            "status": "COMPLETE_LABEL",
+            "teacher": {
+              "complete": true,
+              "timedOut": false,
+              "completedDepth": 6,
+              "requestedDepth": 6,
+              "requiredDepth": 6,
+              "nodes": 11,
+              "cutoffs": 1,
+              "maxReachedPly": 4,
+              "rootActionsCompleted": 4,
+              "candidateCap": null,
+              "includesPass": true,
+              "allRootScoresExact": true,
+              "algorithm": "defensive-full-action-paranoid-minimax",
+              "elapsedMs": 42.308100000000195
+            },
+            "externalTeacherMs": 47.296200000000226,
+            "preparationMs": 18.627199999999903,
+            "sourceUnchanged": true,
+            "wallMs": 66.26490000000013,
+            "playedActionCount": 6
+          }
+        ],
+        "workers": [],
+        "externalTeacherMs": {
+          "n": 4,
+          "median": 506.5393,
+          "p95": 525.4757,
+          "p99": 525.4757,
+          "worst": 525.4757
+        },
+        "qualificationRate": {
+          "complete": 1,
+          "measured": 4,
+          "perHourObservedWindow": 2262.664273354482,
+          "scope": "Small convenience sample; rate uses summed external teacher calls only, not pipeline throughput; do not extrapolate."
+        }
+      }
+    },
+    {
+      "rawFile": "working/tmp/ai-reliability-20261117/measurements/D-measurements-r3.json",
+      "rawSha256": "b9b4fe8c0e317b6ea32bac8576e793714caa62757512ca04b0dcacd741c42ef9",
+      "result": {
+        "schema": "lifeline-ai-cost-probe-r3",
+        "rows": [
+          {
+            "preflight": {
+              "type": "PREFLIGHT",
+              "inputHash": "7dd9c37bd275f585377336da83eb4972e7ae56b372b1f0144651ff6e967a7441",
+              "actor": "BLACK",
+              "gameOver": false,
+              "surviving": [
+                "BLACK",
+                "WHITE",
+                "PURPLE"
+              ],
+              "actionable": [
+                "BLACK"
+              ],
+              "legalRoots": 4,
+              "playedActionCount": 6
+            },
+            "measurement": {
+              "count": 3,
+              "stage": "mid",
+              "fixture": false,
+              "inputHash": "7dd9c37bd275f585377336da83eb4972e7ae56b372b1f0144651ff6e967a7441",
+              "source": "deterministic legal prefix from new GameEngine",
+              "actor": "BLACK",
+              "surviving": [
+                "BLACK",
+                "WHITE",
+                "PURPLE"
+              ],
+              "actionable": [
+                "BLACK"
+              ],
+              "legalRoots": 4,
+              "gameOver": false,
+              "instrumented": true,
+              "terminalLeafEvaluations": 7,
+              "status": "COMPLETE_LABEL",
+              "teacher": {
+                "complete": true,
+                "timedOut": false,
+                "completedDepth": 6,
+                "requestedDepth": 6,
+                "requiredDepth": 6,
+                "nodes": 11,
+                "cutoffs": 1,
+                "maxReachedPly": 4,
+                "rootActionsCompleted": 4,
+                "candidateCap": null,
+                "includesPass": true,
+                "allRootScoresExact": true,
+                "algorithm": "defensive-full-action-paranoid-minimax",
+                "elapsedMs": 57.6019
+              },
+              "externalTeacherMs": 62.09249999999997,
+              "preparationMs": 22.20870000000002,
+              "sourceUnchanged": true,
+              "wallMs": 84.52609999999999,
+              "playedActionCount": 6
+            }
+          },
+          {
+            "preflight": {
+              "type": "PREFLIGHT",
+              "inputHash": "1961c786a79053984793d5ae29015a9b4ad73bdb50171ed9036f8cb666e6ac88",
+              "actor": "MAGENTA",
+              "gameOver": true,
+              "surviving": [
+                "BLACK",
+                "WHITE",
+                "PURPLE",
+                "GREEN",
+                "ORANGE",
+                "CYAN",
+                "PINK",
+                "BROWN",
+                "LIME",
+                "NAVY",
+                "GOLD",
+                "TEAL",
+                "MAGENTA",
+                "SLATE",
+                "CORAL"
+              ],
+              "actionable": [],
+              "legalRoots": 1,
+              "playedActionCount": 26
+            },
+            "measurement": {
+              "count": 15,
+              "stage": "mid",
+              "spread": true,
+              "instrument": true,
+              "preflight": true,
+              "status": "ERROR",
+              "error": "Error: Training teacher requires completed depth >= 30 (minimum 3; two actual opponent rounds)"
+            }
+          }
+        ],
+        "elapsedMs": 501.3618,
+        "cpuMs": 578
+      }
+    }
+  ]
+}

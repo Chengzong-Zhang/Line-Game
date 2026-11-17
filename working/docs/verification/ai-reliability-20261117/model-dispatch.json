@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "clientDate": "2026-11-17",
+  "controller": {
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "threadId": "01a1e8b6-6394-7162-9857-e805e6a6dd3d",
+    "turnId": "01a1e8b6-6fd0-7513-8d56-e262240f1624",
+    "verification": "Matched CODEX_THREAD_ID to the current local chat rollout and extracted only its turn_context model and effort fields. No conversation contents copied."
+  },
+  "agents": [
+    { "role": "A", "agent": "/root/a_runtime", "model": "gpt-6-luna", "reasoning_effort": "high", "fork_turns": "none", "work": "Runtime inventory and browser verification" },
+    { "role": "B", "agent": "/root/b_rules", "model": "gpt-6.1-terra", "reasoning_effort": "xhigh", "fork_turns": "none", "work": "Rules, certificates and counterexamples" },
+    { "role": "C", "agent": "/root/c_candidates", "model": "gpt-6.1-terra", "reasoning_effort": "xhigh", "fork_turns": "none", "work": "Search, multiplayer utility and training candidates" },
+    { "role": "D", "agent": "/root/d_performance", "model": "gpt-6.1-terra", "reasoning_effort": "high", "fork_turns": "none", "work": "Performance, teacher cost and recovery audit" },
+    { "role": "E", "agent": "/root/e_sources", "model": "gpt-6-luna", "reasoning_effort": "medium", "fork_turns": "none", "work": "Original literature verification" },
+    { "role": "F", "agent": "/root/f_validation", "model": "gpt-6-luna", "reasoning_effort": "high", "fork_turns": "none", "work": "Frozen regressions and execution receipts" },
+    { "role": "G", "agent": "/root/g_review", "model": "gpt-6.1-terra", "reasoning_effort": "xhigh", "fork_turns": "none", "work": "Independent initial challenge and final-version review" }
+  ],
+  "dispatchEvidence": "Explicit collaboration.spawn_agent parameters and successful returned canonical agent identities in this chat.",
+  "maxConcurrentSubagents": 3,
+  "recursiveDelegation": false,
+  "additionalSolAgents": 0,
+  "modelSubstitutions": [],
+  "rejectedAttempt": {
+    "agent": "g_review",
+    "reason": "agent thread limit reached while C was still finishing",
+    "resolution": "Retried with identical Terra xhigh parameters after C completed"
+  }
+}

@@ -1,0 +1,1154 @@
+{
+  "task": "ai-result-empty-vs-explicit-pass",
+  "status": "PASS_CONTROLLED_RESULTS_AND_TWO_REAL_AI_ACTIONS",
+  "serverScope": "127.0.0.1 static files from web/web前端 only",
+  "browserProfile": "isolated headless context; no user profile or login data",
+  "workerControl": "four controlled cases replace only ordinary AIWorker COMPUTE; two normal cases use native AIWorker or the product Hard route",
+  "longTaskInterpretation": "bounded in-window observation only; count/max/total are not percentile claims",
+  "evidenceHashes": {
+    "web/web前端/OnlineApp.js": "8fd1d69a80a15a8d28af73b6f4ea5a29ae2bc1f1da65ab2642b88e66cf5120e6",
+    "web/web前端/AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+    "web/web前端/LocalAIWorkerFactory.js": "9146929fd41c9a806505ae9106e3aa15894e42066c1170e48b79c6a68be04227",
+    "web/web前端/MultiplayerHardWorkerEntry.js": "a7a91c17a4ce109a5dc0bd9c85c399ebcd82ac7394d6b1c0049029d6e3f28e8d",
+    "web/web前端/MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+    "web/web前端/MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+    "web/web前端/MultiplayerRuntime.js": "9f3e4c4079a1ba690f2542cdda7ecef7f9363b48dfa0d5f123a3a74ce5a23258",
+    "web/web前端/frozen-workers/web-topology-fix-20261030-r2/MultiplayerHardAIWorker.bundle.mjs": "50c99eee18447cc0cf0f39ce848c651bed0ff3adb4078c817fc0f31db3b2b445",
+    "web/tools/verify-ai-result-browser-20261117.mjs": "c255cfe81eaa6ad76682e682f6c91d076697218d97c3733ec1e79be9368b2a32"
+  },
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "empty-result",
+      "requestSummary": {
+        "strategy": "minimax",
+        "requestId": 1,
+        "depth": 2,
+        "positionRevision": 0,
+        "rulesVersion": "territory-v3",
+        "currentPlayer": "BLACK",
+        "rootStateIdentity": "{\"rootRulesVersion\":\"root-v1\",\"rootMode\":\"classic\",\"roots\":{\"BLACK\":[\"0,0\"],\"WHITE\":[\"4,0\"]},\"remaining\":{\"BLACK\":{\"relocate\":0,\"add\":0},\"WHITE\":{\"relocate\":0,\"add\":0}}}"
+      },
+      "before": {
+        "started": true,
+        "paused": false,
+        "currentPlayer": "BLACK",
+        "turnCount": 0,
+        "consecutiveSkips": 0,
+        "gameOver": false,
+        "positionRevision": 0,
+        "historySize": 1,
+        "historySha256": "5c10a8e0af73a5d19e65ed44bd1a720d74f34bfc342aef51bf6e3cc8fa1139c1",
+        "boardSha256": "f844b6d21a0fe670d9a7d985b09ba66c38abda85a886b27ed7d82d2ab0fdfc6f",
+        "actionCount": 0,
+        "legalMoveCount": 6,
+        "rulesVersion": "territory-v3",
+        "notice": "",
+        "savedSession": true,
+        "savedMatchPaused": false,
+        "savedActionCount": 0
+      },
+      "after": {
+        "started": true,
+        "paused": true,
+        "currentPlayer": "BLACK",
+        "turnCount": 0,
+        "consecutiveSkips": 0,
+        "gameOver": false,
+        "positionRevision": 0,
+        "historySize": 1,
+        "historySha256": "5c10a8e0af73a5d19e65ed44bd1a720d74f34bfc342aef51bf6e3cc8fa1139c1",
+        "boardSha256": "f844b6d21a0fe670d9a7d985b09ba66c38abda85a886b27ed7d82d2ab0fdfc6f",
+        "actionCount": 0,
+        "legalMoveCount": 6,
+        "rulesVersion": "territory-v3",
+        "notice": "Blue AI stopped. Your match is saved. Press Resume AI to retry.",
+        "savedSession": true,
+        "savedMatchPaused": true,
+        "savedActionCount": 0
+      },
+      "screenshot": "working/tmp/ai-reliability-20261117/browser/ai-result-1440-empty-result.png",
+      "screenshotBytes": 92879,
+      "expectedConsoleErrors": [
+        "AI result could not be applied. Error: AI 未返回有效动作。\n    at aiWorker.onmessage (http://127.0.0.1:59768/OnlineApp.js?v=20261114-geometric-space-r1:4210:21)\n    at window.__releaseAiResult (<anonymous>:75:27)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+      ],
+      "unexpectedConsoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "explicit-pass",
+      "requestSummary": {
+        "strategy": "minimax",
+        "requestId": 1,
+        "depth": 2,
+        "positionRevision": 0,
+        "rulesVersion": "territory-v3",
+        "currentPlayer": "BLACK",
+        "rootStateIdentity": "{\"rootRulesVersion\":\"root-v1\",\"rootMode\":\"classic\",\"roots\":{\"BLACK\":[\"0,0\"],\"WHITE\":[\"4,0\"]},\"remaining\":{\"BLACK\":{\"relocate\":0,\"add\":0},\"WHITE\":{\"relocate\":0,\"add\":0}}}"
+      },
+      "before": {
+        "started": true,
+        "paused": false,
+        "currentPlayer": "BLACK",
+        "turnCount": 0,
+        "consecutiveSkips": 0,
+        "gameOver": false,
+        "positionRevision": 0,
+        "historySize": 1,
+        "historySha256": "5c10a8e0af73a5d19e65ed44bd1a720d74f34bfc342aef51bf6e3cc8fa1139c1",
+        "boardSha256": "f844b6d21a0fe670d9a7d985b09ba66c38abda85a886b27ed7d82d2ab0fdfc6f",
+        "actionCount": 0,
+        "legalMoveCount": 6,
+        "rulesVersion": "territory-v3",
+        "notice": "",
+        "savedSession": true,
+        "savedMatchPaused": false,
+        "savedActionCount": 0
+      },
+      "after": {
+        "started": true,
+        "paused": false,
+        "currentPlayer": "WHITE",
+        "turnCount": 0,
+        "consecutiveSkips": 1,
+        "gameOver": false,
+        "positionRevision": 1,
+        "historySize": 1,
+        "historySha256": "5c10a8e0af73a5d19e65ed44bd1a720d74f34bfc342aef51bf6e3cc8fa1139c1",
+        "boardSha256": "f844b6d21a0fe670d9a7d985b09ba66c38abda85a886b27ed7d82d2ab0fdfc6f",
+        "actionCount": 1,
+        "legalMoveCount": 7,
+        "rulesVersion": "territory-v3",
+        "notice": "",
+        "savedSession": true,
+        "savedMatchPaused": false,
+        "savedActionCount": 1
+      },
+      "isolatedPassReference": {
+        "currentPlayer": "WHITE",
+        "consecutiveSkips": 1,
+        "gameOver": false,
+        "positionRevision": 1,
+        "turnCount": 0,
+        "historySize": 1,
+        "historySha256": "5c10a8e0af73a5d19e65ed44bd1a720d74f34bfc342aef51bf6e3cc8fa1139c1",
+        "boardSha256": "f844b6d21a0fe670d9a7d985b09ba66c38abda85a886b27ed7d82d2ab0fdfc6f"
+      },
+      "screenshot": "working/tmp/ai-reliability-20261117/browser/ai-result-1440-explicit-pass.png",
+      "screenshotBytes": 91007,
+      "expectedConsoleErrors": [],
+      "unexpectedConsoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "empty-result",
+      "requestSummary": {
+        "strategy": "minimax",
+        "requestId": 1,
+        "depth": 2,
+        "positionRevision": 0,
+        "rulesVersion": "territory-v3",
+        "currentPlayer": "BLACK",
+        "rootStateIdentity": "{\"rootRulesVersion\":\"root-v1\",\"rootMode\":\"classic\",\"roots\":{\"BLACK\":[\"0,0\"],\"WHITE\":[\"4,0\"]},\"remaining\":{\"BLACK\":{\"relocate\":0,\"add\":0},\"WHITE\":{\"relocate\":0,\"add\":0}}}"
+      },
+      "before": {
+        "started": true,
+        "paused": false,
+        "currentPlayer": "BLACK",
+        "turnCount": 0,
+        "consecutiveSkips": 0,
+        "gameOver": false,
+        "positionRevision": 0,
+        "historySize": 1,
+        "historySha256": "5c10a8e0af73a5d19e65ed44bd1a720d74f34bfc342aef51bf6e3cc8fa1139c1",
+        "boardSha256": "f844b6d21a0fe670d9a7d985b09ba66c38abda85a886b27ed7d82d2ab0fdfc6f",
+        "actionCount": 0,
+        "legalMoveCount": 6,
+        "rulesVersion": "territory-v3",
+        "notice": "",
+        "savedSession": true,
+        "savedMatchPaused": false,
+        "savedActionCount": 0
+      },
+      "after": {
+        "started": true,
+        "paused": true,
+        "currentPlayer": "BLACK",
+        "turnCount": 0,
+        "consecutiveSkips": 0,
+        "gameOver": false,
+        "positionRevision": 0,
+        "historySize": 1,
+        "historySha256": "5c10a8e0af73a5d19e65ed44bd1a720d74f34bfc342aef51bf6e3cc8fa1139c1",
+        "boardSha256": "f844b6d21a0fe670d9a7d985b09ba66c38abda85a886b27ed7d82d2ab0fdfc6f",
+        "actionCount": 0,
+        "legalMoveCount": 6,
+        "rulesVersion": "territory-v3",
+        "notice": "Blue AI stopped. Your match is saved. Press Resume AI to retry.",
+        "savedSession": true,
+        "savedMatchPaused": true,
+        "savedActionCount": 0
+      },
+      "screenshot": "working/tmp/ai-reliability-20261117/browser/ai-result-390-empty-result.png",
+      "screenshotBytes": 52018,
+      "expectedConsoleErrors": [
+        "AI result could not be applied. Error: AI 未返回有效动作。\n    at aiWorker.onmessage (http://127.0.0.1:59768/OnlineApp.js?v=20261114-geometric-space-r1:4210:21)\n    at window.__releaseAiResult (<anonymous>:75:27)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+      ],
+      "unexpectedConsoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "explicit-pass",
+      "requestSummary": {
+        "strategy": "minimax",
+        "requestId": 1,
+        "depth": 2,
+        "positionRevision": 0,
+        "rulesVersion": "territory-v3",
+        "currentPlayer": "BLACK",
+        "rootStateIdentity": "{\"rootRulesVersion\":\"root-v1\",\"rootMode\":\"classic\",\"roots\":{\"BLACK\":[\"0,0\"],\"WHITE\":[\"4,0\"]},\"remaining\":{\"BLACK\":{\"relocate\":0,\"add\":0},\"WHITE\":{\"relocate\":0,\"add\":0}}}"
+      },
+      "before": {
+        "started": true,
+        "paused": false,
+        "currentPlayer": "BLACK",
+        "turnCount": 0,
+        "consecutiveSkips": 0,
+        "gameOver": false,
+        "positionRevision": 0,
+        "historySize": 1,
+        "historySha256": "5c10a8e0af73a5d19e65ed44bd1a720d74f34bfc342aef51bf6e3cc8fa1139c1",
+        "boardSha256": "f844b6d21a0fe670d9a7d985b09ba66c38abda85a886b27ed7d82d2ab0fdfc6f",
+        "actionCount": 0,
+        "legalMoveCount": 6,
+        "rulesVersion": "territory-v3",
+        "notice": "",
+        "savedSession": true,
+        "savedMatchPaused": false,
+        "savedActionCount": 0
+      },
+      "after": {
+        "started": true,
+        "paused": false,
+        "currentPlayer": "WHITE",
+        "turnCount": 0,
+        "consecutiveSkips": 1,
+        "gameOver": false,
+        "positionRevision": 1,
+        "historySize": 1,
+        "historySha256": "5c10a8e0af73a5d19e65ed44bd1a720d74f34bfc342aef51bf6e3cc8fa1139c1",
+        "boardSha256": "f844b6d21a0fe670d9a7d985b09ba66c38abda85a886b27ed7d82d2ab0fdfc6f",
+        "actionCount": 1,
+        "legalMoveCount": 7,
+        "rulesVersion": "territory-v3",
+        "notice": "",
+        "savedSession": true,
+        "savedMatchPaused": false,
+        "savedActionCount": 1
+      },
+      "isolatedPassReference": {
+        "currentPlayer": "WHITE",
+        "consecutiveSkips": 1,
+        "gameOver": false,
+        "positionRevision": 1,
+        "turnCount": 0,
+        "historySize": 1,
+        "historySha256": "5c10a8e0af73a5d19e65ed44bd1a720d74f34bfc342aef51bf6e3cc8fa1139c1",
+        "boardSha256": "f844b6d21a0fe670d9a7d985b09ba66c38abda85a886b27ed7d82d2ab0fdfc6f"
+      },
+      "screenshot": "working/tmp/ai-reliability-20261117/browser/ai-result-390-explicit-pass.png",
+      "screenshotBytes": 50497,
+      "expectedConsoleErrors": [],
+      "unexpectedConsoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    }
+  ],
+  "realCases": [
+    {
+      "name": "two-player-g5-minimax-depth2",
+      "width": 1440,
+      "height": 900,
+      "playerCount": 2,
+      "rulesVersion": "territory-v3",
+      "selectedStrategy": "minimax",
+      "workerUrl": "http://127.0.0.1:59768/AIWorker.js?v=20261029-unified-r1",
+      "workerAssetSha256": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+      "request": {
+        "strategy": "minimax",
+        "depth": 2,
+        "aiPlayer": "BLACK",
+        "topN": 5,
+        "enableProgress": true,
+        "playerCount": 2,
+        "requestId": 1,
+        "explicitTurnOrder": true,
+        "activeSeat": {
+          "choice": "minimax",
+          "depth": 2,
+          "version": "2026092201"
+        },
+        "derivedProfile": {
+          "strategy": "minimax",
+          "depth": 2,
+          "modelId": null
+        },
+        "boardShape": "triangle",
+        "gridSize": 5
+      },
+      "timingMs": {
+        "computeDispatchFromMatchStart": 10.2,
+        "ready": {
+          "fromComputeMs": 41.4,
+          "fromMatchStartMs": 51.6,
+          "fallbackReason": null,
+          "partial": false,
+          "modelId": null,
+          "moveCount": null,
+          "firstMove": null
+        },
+        "firstProgress": {
+          "fromComputeMs": 42.7,
+          "fromMatchStartMs": 52.9,
+          "fallbackReason": "first-legal-action-not-policy",
+          "partial": false,
+          "modelId": null,
+          "moveCount": 1,
+          "firstMove": {
+            "type": "move",
+            "point": [
+              1,
+              0
+            ]
+          }
+        },
+        "result": {
+          "fromComputeMs": 77.7,
+          "fromMatchStartMs": 87.9,
+          "fallbackReason": null,
+          "partial": false,
+          "modelId": null,
+          "moveCount": 5,
+          "firstMove": {
+            "type": "move",
+            "point": [
+              1,
+              0
+            ]
+          }
+        },
+        "error": null,
+        "firstFeedback": {
+          "fromComputeMs": 42.7,
+          "fromMatchStartMs": 52.9,
+          "fallbackReason": "first-legal-action-not-policy",
+          "partial": false,
+          "modelId": null,
+          "moveCount": 1,
+          "firstMove": {
+            "type": "move",
+            "point": [
+              1,
+              0
+            ]
+          }
+        },
+        "firstFeedbackDefinition": "first Worker PROGRESS, or READY when no progress event was emitted",
+        "actionAppliedFromMatchStart": 98.8,
+        "resultToActionApplied": 10.9
+      },
+      "searchOutcome": {
+        "waitOutcome": "completed",
+        "progressAvailability": {
+          "count": 2,
+          "fallbackReasons": [
+            "first-legal-action-not-policy",
+            "partial-policy-candidate"
+          ]
+        },
+        "executedResult": {
+          "acceptedByApp": true,
+          "partial": false,
+          "fallback": false,
+          "fallbackReason": null,
+          "decisionSource": null,
+          "searchInfo": null,
+          "searchStats": {
+            "algorithm": "minimax",
+            "depth": 2,
+            "requestedDepth": 2,
+            "completedDepth": 2,
+            "partial": false,
+            "evaluatedRoots": 7,
+            "exactRoots": 7
+          }
+        },
+        "actuallyUsedFallback": false,
+        "fallbackKind": null,
+        "retainedCompletedBasePolicy": false,
+        "timeoutGuardTriggered": false,
+        "watchdogOrPause": false,
+        "legalActionAcceptedByApp": true,
+        "lastAction": {
+          "type": "player_move",
+          "point": [
+            1,
+            0
+          ]
+        }
+      },
+      "state": {
+        "before": {
+          "currentPlayer": "BLACK",
+          "turnCount": 0,
+          "positionRevision": 0,
+          "boardSha256": "3b3294eea0058cfa414f868ee246f55637ddf984f0c3308cae96f238e439b9f5"
+        },
+        "after": {
+          "currentPlayer": "WHITE",
+          "turnCount": 1,
+          "positionRevision": 1,
+          "boardSha256": "fbf53c046958fdfc39129abeae0429223d51295a4f1caa95371c85daf7d1fd95",
+          "paused": false
+        }
+      },
+      "longTasks": {
+        "count": 2,
+        "totalMs": 313,
+        "maxMs": 210,
+        "entries": [
+          {
+            "startTime": 504,
+            "duration": 103
+          },
+          {
+            "startTime": 1144.699999999255,
+            "duration": 210
+          }
+        ]
+      },
+      "screenshot": "working/tmp/ai-reliability-20261117/browser/ai-result-real-1440-two-player-g5-minimax-depth2.png",
+      "consoleErrors": [],
+      "unexpectedConsoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "name": "three-player-g5-product-hard",
+      "width": 1440,
+      "height": 900,
+      "playerCount": 3,
+      "rulesVersion": "territory-v3",
+      "selectedStrategy": "multiplayer-hard-v1",
+      "workerUrl": "http://127.0.0.1:59768/MultiplayerHardWorkerEntry.js?v=20261030-turn-order-r1",
+      "workerAssetSha256": "a7a91c17a4ce109a5dc0bd9c85c399ebcd82ac7394d6b1c0049029d6e3f28e8d",
+      "request": {
+        "strategy": "multiplayer",
+        "modelId": "multiplayer-hard-v1",
+        "aiPlayer": "BLACK",
+        "topN": 5,
+        "enableProgress": true,
+        "playerCount": 3,
+        "requestId": 1,
+        "explicitTurnOrder": true,
+        "activeSeat": {
+          "choice": "ai-hard",
+          "depth": 3,
+          "version": "2026092201"
+        },
+        "derivedProfile": {
+          "strategy": "multiplayer",
+          "depth": 3,
+          "modelId": "multiplayer-hard-v1"
+        },
+        "boardShape": "triangle",
+        "gridSize": 5
+      },
+      "timingMs": {
+        "computeDispatchFromMatchStart": 20.6,
+        "ready": {
+          "fromComputeMs": 88.8,
+          "fromMatchStartMs": 109.4,
+          "fallbackReason": null,
+          "partial": false,
+          "modelId": "multiplayer-hard-v1",
+          "moveCount": null,
+          "firstMove": null
+        },
+        "firstProgress": {
+          "fromComputeMs": 90.8,
+          "fromMatchStartMs": 111.4,
+          "fallbackReason": "first-legal-action-not-policy",
+          "partial": false,
+          "modelId": "multiplayer-hard-v1",
+          "moveCount": 1,
+          "firstMove": {
+            "type": "move",
+            "point": [
+              1,
+              0
+            ]
+          }
+        },
+        "result": {
+          "fromComputeMs": 197.1,
+          "fromMatchStartMs": 217.7,
+          "fallbackReason": null,
+          "partial": false,
+          "modelId": "multiplayer-hard-v1",
+          "moveCount": 5,
+          "firstMove": {
+            "type": "move",
+            "point": [
+              0,
+              2
+            ]
+          }
+        },
+        "error": null,
+        "firstFeedback": {
+          "fromComputeMs": 90.8,
+          "fromMatchStartMs": 111.4,
+          "fallbackReason": "first-legal-action-not-policy",
+          "partial": false,
+          "modelId": "multiplayer-hard-v1",
+          "moveCount": 1,
+          "firstMove": {
+            "type": "move",
+            "point": [
+              1,
+              0
+            ]
+          }
+        },
+        "firstFeedbackDefinition": "first Worker PROGRESS, or READY when no progress event was emitted",
+        "actionAppliedFromMatchStart": 230.4,
+        "resultToActionApplied": 12.7
+      },
+      "searchOutcome": {
+        "waitOutcome": "completed",
+        "progressAvailability": {
+          "count": 2,
+          "fallbackReasons": [
+            "first-legal-action-not-policy",
+            "partial-policy-candidate"
+          ]
+        },
+        "executedResult": {
+          "acceptedByApp": true,
+          "partial": false,
+          "fallback": true,
+          "fallbackReason": null,
+          "decisionSource": "fallback",
+          "searchInfo": null,
+          "searchStats": {
+            "algorithm": "hard-complete-next-opponent-resilience-v1",
+            "elapsedMs": 103.09999999776483,
+            "fallbackMs": 51.29999999701977,
+            "policyCandidates": 178,
+            "simulatedActions": 82,
+            "terminalLeaves": 10,
+            "evaluatedLeaves": 10,
+            "canonicalScoreCalls": 5,
+            "canonicalCacheHits": 5,
+            "heuristicLeaves": 0,
+            "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+            "terminalEvaluation": "native-territory-v3",
+            "heuristicSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+            "heuristicWeights": {
+              "nodes": 0.3488372093023256,
+              "coverage": 0.18604651162790697,
+              "reach": 0.46511627906976744,
+              "temperature": 0.12
+            },
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 5,
+                "selectedPoint": [
+                  0,
+                  2
+                ],
+                "score": 0.5,
+                "incumbentPoint": [
+                  0,
+                  2
+                ],
+                "incumbentScore": 0.5,
+                "fallbackScore": 0.5
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 5,
+                "selectedPoint": [
+                  0,
+                  2
+                ],
+                "score": 0.5,
+                "incumbentPoint": [
+                  0,
+                  2
+                ],
+                "incumbentScore": 0.5,
+                "fallbackScore": 0.5
+              }
+            ],
+            "legalRoots": 5,
+            "candidateCap": null,
+            "partialPhaseDiscarded": false,
+            "timedOut": false,
+            "usedFallback": true,
+            "fallbackBudgetExceeded": false,
+            "terminalScoringInterrupted": false,
+            "canonicalScoringInterrupted": false,
+            "reusedLinearRootRanking": false,
+            "rootPreparationMs": 1.300000000745058,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "complete-response-prefix",
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 5,
+                "evaluatedRoots": 5,
+                "completed": true,
+                "entryIncumbentPoint": [
+                  0,
+                  2
+                ],
+                "entryIncumbentScore": 0.5,
+                "selectedPoint": [
+                  0,
+                  2
+                ],
+                "selectedScore": 0.5,
+                "acceptedImprovements": 0
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 5,
+                "evaluatedRoots": 5,
+                "completed": true,
+                "entryIncumbentPoint": [
+                  0,
+                  2
+                ],
+                "entryIncumbentScore": 0.5,
+                "selectedPoint": [
+                  0,
+                  2
+                ],
+                "selectedScore": 0.5,
+                "acceptedImprovements": 0
+              }
+            ],
+            "completedRootComparisons": 8,
+            "acceptedPartialImprovements": 0,
+            "partialRootDiscarded": false,
+            "partialPhasePublished": false,
+            "absoluteDeadline": 735,
+            "fallbackSearch": {
+              "algorithm": "interruptible-original-v4",
+              "elapsedMs": 50.69999999925494,
+              "absoluteDeadline": 735,
+              "baselineComplete": true,
+              "completed": true,
+              "partial": false,
+              "fallbackChanged": false,
+              "timedOut": false,
+              "decisionSource": "original-v4-complete",
+              "simulatedActions": 48,
+              "simulations": 6,
+              "terminalLeaves": 6,
+              "canonicalScoreCalls": 6,
+              "canonicalScoringInterrupted": false,
+              "terminalScoringInterrupted": false,
+              "partialRootDiscarded": false,
+              "evaluated": [
+                {
+                  "point": [
+                    0,
+                    2
+                  ],
+                  "baseScore": -0.319840466891923,
+                  "score": 0.5,
+                  "margin": 0,
+                  "leaves": [
+                    {
+                      "value": 0.5,
+                      "margin": 0,
+                      "terminal": true,
+                      "areas": {
+                        "BLACK": 5,
+                        "WHITE": 5,
+                        "PURPLE": 4
+                      }
+                    },
+                    {
+                      "value": 0.5,
+                      "margin": 0,
+                      "terminal": true,
+                      "areas": {
+                        "BLACK": 5,
+                        "WHITE": 5,
+                        "PURPLE": 4
+                      }
+                    }
+                  ],
+                  "visits": 2
+                },
+                {
+                  "point": [
+                    2,
+                    0
+                  ],
+                  "baseScore": -0.319840466891923,
+                  "score": 0.41666666666666663,
+                  "margin": 0,
+                  "leaves": [
+                    {
+                      "value": 0.5,
+                      "margin": 0,
+                      "terminal": true,
+                      "areas": {
+                        "BLACK": 5,
+                        "WHITE": 4,
+                        "PURPLE": 5
+                      }
+                    },
+                    {
+                      "value": 0.3333333333333333,
+                      "margin": 0,
+                      "terminal": true,
+                      "areas": {
+                        "BLACK": 4,
+                        "WHITE": 4,
+                        "PURPLE": 4
+                      }
+                    }
+                  ],
+                  "visits": 2
+                },
+                {
+                  "point": [
+                    1,
+                    0
+                  ],
+                  "baseScore": -1.1552538155696908,
+                  "score": 0,
+                  "margin": -0.26666666666666666,
+                  "leaves": [
+                    {
+                      "value": 0,
+                      "margin": -0.26666666666666666,
+                      "terminal": true,
+                      "areas": {
+                        "BLACK": 2,
+                        "WHITE": 6,
+                        "PURPLE": 6
+                      }
+                    },
+                    {
+                      "value": 0,
+                      "margin": -0.26666666666666666,
+                      "terminal": true,
+                      "areas": {
+                        "BLACK": 2,
+                        "WHITE": 6,
+                        "PURPLE": 6
+                      }
+                    }
+                  ],
+                  "visits": 2
+                }
+              ],
+              "baselineCandidatesCompleted": 4
+            },
+            "tacticalSearch": {
+              "scope": "one-actual-next-opponent; conditional-actor-followup; topology-signal-only",
+              "windowMs": 220,
+              "absoluteDeadline": 356.8999999985099,
+              "elapsedMs": 9,
+              "reason": "no-strict-improvement",
+              "accepted": false,
+              "selected": {
+                "point": [
+                  0,
+                  2
+                ],
+                "replyPlayer": "WHITE",
+                "repliesCompleted": 4,
+                "maximumNodeLoss": 0,
+                "maximumCoverageLoss": 0,
+                "rootWasAttack": false,
+                "allRepliesRetainAttackNode": false,
+                "minimumFollowupCutNodes": null,
+                "allRepliesRetainFollowupCut": null,
+                "conditionalFollowupComplete": false,
+                "minimumRetainedCapturedNodes": 0,
+                "worstNetNodeGain": 0,
+                "minimumDefenseSignal": 0.044444444444444446
+              },
+              "anchor": {
+                "point": [
+                  0,
+                  2
+                ],
+                "replyPlayer": "WHITE",
+                "repliesCompleted": 4,
+                "maximumNodeLoss": 0,
+                "maximumCoverageLoss": 0,
+                "rootWasAttack": false,
+                "allRepliesRetainAttackNode": false,
+                "minimumFollowupCutNodes": null,
+                "allRepliesRetainFollowupCut": null,
+                "conditionalFollowupComplete": false,
+                "minimumRetainedCapturedNodes": 0,
+                "worstNetNodeGain": 0,
+                "minimumDefenseSignal": 0.044444444444444446
+              },
+              "candidateReachability": [
+                {
+                  "point": [
+                    0,
+                    2
+                  ],
+                  "rank": 1,
+                  "kind": "placement",
+                  "visitOrder": 0,
+                  "directCutPriority": false,
+                  "directCutRisk": {
+                    "maximumNodeLoss": 0,
+                    "maximumCoverageLoss": 0,
+                    "worstNetNodeGain": 0,
+                    "directCutReplies": 0
+                  }
+                },
+                {
+                  "point": null,
+                  "rank": 4,
+                  "kind": "pass",
+                  "visitOrder": 1,
+                  "directCutPriority": false,
+                  "directCutRisk": {
+                    "maximumNodeLoss": 0,
+                    "maximumCoverageLoss": 0,
+                    "worstNetNodeGain": 0,
+                    "directCutReplies": 0
+                  }
+                },
+                {
+                  "point": [
+                    2,
+                    0
+                  ],
+                  "rank": 0,
+                  "kind": "placement",
+                  "visitOrder": 2,
+                  "directCutPriority": false,
+                  "directCutRisk": null
+                },
+                {
+                  "point": [
+                    1,
+                    0
+                  ],
+                  "rank": 2,
+                  "kind": "placement",
+                  "visitOrder": 3,
+                  "directCutPriority": false,
+                  "directCutRisk": null
+                },
+                {
+                  "point": [
+                    0,
+                    1
+                  ],
+                  "rank": 3,
+                  "kind": "placement",
+                  "visitOrder": 4,
+                  "directCutPriority": false,
+                  "directCutRisk": null
+                }
+              ],
+              "attemptedRoots": [
+                {
+                  "point": [
+                    0,
+                    2
+                  ],
+                  "rank": 1,
+                  "kind": "placement",
+                  "complete": true,
+                  "reason": "complete",
+                  "repliesCompleted": 4,
+                  "probes": 8
+                },
+                {
+                  "point": null,
+                  "rank": 4,
+                  "kind": "pass",
+                  "complete": true,
+                  "reason": "complete",
+                  "repliesCompleted": 5,
+                  "probes": 10
+                },
+                {
+                  "point": [
+                    2,
+                    0
+                  ],
+                  "rank": 0,
+                  "kind": "placement",
+                  "complete": true,
+                  "reason": "complete",
+                  "repliesCompleted": 5,
+                  "probes": 10
+                },
+                {
+                  "point": [
+                    1,
+                    0
+                  ],
+                  "rank": 2,
+                  "kind": "placement",
+                  "complete": true,
+                  "reason": "complete",
+                  "repliesCompleted": 5,
+                  "probes": 10
+                },
+                {
+                  "point": [
+                    0,
+                    1
+                  ],
+                  "rank": 3,
+                  "kind": "placement",
+                  "complete": true,
+                  "reason": "complete",
+                  "repliesCompleted": 5,
+                  "probes": 10
+                }
+              ],
+              "completedRoots": [
+                {
+                  "point": [
+                    0,
+                    2
+                  ],
+                  "replyPlayer": "WHITE",
+                  "repliesCompleted": 4,
+                  "maximumNodeLoss": 0,
+                  "maximumCoverageLoss": 0,
+                  "rootWasAttack": false,
+                  "allRepliesRetainAttackNode": false,
+                  "minimumFollowupCutNodes": null,
+                  "allRepliesRetainFollowupCut": null,
+                  "conditionalFollowupComplete": false,
+                  "minimumRetainedCapturedNodes": 0,
+                  "worstNetNodeGain": 0,
+                  "minimumDefenseSignal": 0.044444444444444446
+                },
+                {
+                  "point": null,
+                  "replyPlayer": "WHITE",
+                  "repliesCompleted": 5,
+                  "maximumNodeLoss": 0,
+                  "maximumCoverageLoss": 0,
+                  "rootWasAttack": false,
+                  "allRepliesRetainAttackNode": false,
+                  "minimumFollowupCutNodes": null,
+                  "allRepliesRetainFollowupCut": null,
+                  "conditionalFollowupComplete": false,
+                  "minimumRetainedCapturedNodes": 0,
+                  "worstNetNodeGain": 0,
+                  "minimumDefenseSignal": 0.022222222222222223
+                },
+                {
+                  "point": [
+                    2,
+                    0
+                  ],
+                  "replyPlayer": "WHITE",
+                  "repliesCompleted": 5,
+                  "maximumNodeLoss": 0,
+                  "maximumCoverageLoss": 0,
+                  "rootWasAttack": false,
+                  "allRepliesRetainAttackNode": false,
+                  "minimumFollowupCutNodes": null,
+                  "allRepliesRetainFollowupCut": null,
+                  "conditionalFollowupComplete": false,
+                  "minimumRetainedCapturedNodes": 0,
+                  "worstNetNodeGain": 0,
+                  "minimumDefenseSignal": 0.044444444444444446
+                },
+                {
+                  "point": [
+                    1,
+                    0
+                  ],
+                  "replyPlayer": "WHITE",
+                  "repliesCompleted": 5,
+                  "maximumNodeLoss": 0,
+                  "maximumCoverageLoss": 0,
+                  "rootWasAttack": false,
+                  "allRepliesRetainAttackNode": false,
+                  "minimumFollowupCutNodes": null,
+                  "allRepliesRetainFollowupCut": null,
+                  "conditionalFollowupComplete": false,
+                  "minimumRetainedCapturedNodes": 0,
+                  "worstNetNodeGain": 0,
+                  "minimumDefenseSignal": 0.044444444444444446
+                },
+                {
+                  "point": [
+                    0,
+                    1
+                  ],
+                  "replyPlayer": "WHITE",
+                  "repliesCompleted": 5,
+                  "maximumNodeLoss": 0,
+                  "maximumCoverageLoss": 0,
+                  "rootWasAttack": false,
+                  "allRepliesRetainAttackNode": false,
+                  "minimumFollowupCutNodes": null,
+                  "allRepliesRetainFollowupCut": null,
+                  "conditionalFollowupComplete": false,
+                  "minimumRetainedCapturedNodes": 0,
+                  "worstNetNodeGain": 0,
+                  "minimumDefenseSignal": 0.044444444444444446
+                }
+              ],
+              "followupAttempts": [],
+              "partialRootDiscarded": false,
+              "completeRootDomain": true,
+              "orderingRiskScan": {
+                "complete": true,
+                "reason": "complete",
+                "probes": 6,
+                "rootsChecked": 5,
+                "terminalRoot": null,
+                "rows": [
+                  {
+                    "point": [
+                      0,
+                      2
+                    ],
+                    "replyPlayer": "WHITE",
+                    "directCutReplies": 0,
+                    "maximumNodeLoss": 0,
+                    "maximumCoverageLoss": 0,
+                    "capturedNodes": 0,
+                    "worstNetNodeGain": 0,
+                    "terminalRoot": false
+                  },
+                  {
+                    "point": null,
+                    "replyPlayer": "WHITE",
+                    "directCutReplies": 0,
+                    "maximumNodeLoss": 0,
+                    "maximumCoverageLoss": 0,
+                    "capturedNodes": 0,
+                    "worstNetNodeGain": 0,
+                    "terminalRoot": false
+                  }
+                ]
+              },
+              "terminalPreflight": {
+                "complete": true,
+                "terminalRoot": null,
+                "attemptedRoots": 5,
+                "reason": "complete",
+                "reusedOrderingScan": true
+              }
+            },
+            "baselineComplete": true,
+            "fallbackChanged": false,
+            "partial": false
+          }
+        },
+        "actuallyUsedFallback": true,
+        "fallbackKind": "base-policy",
+        "retainedCompletedBasePolicy": true,
+        "timeoutGuardTriggered": false,
+        "watchdogOrPause": false,
+        "legalActionAcceptedByApp": true,
+        "lastAction": {
+          "type": "player_move",
+          "point": [
+            0,
+            2
+          ]
+        }
+      },
+      "state": {
+        "before": {
+          "currentPlayer": "BLACK",
+          "turnCount": 0,
+          "positionRevision": 0,
+          "boardSha256": "3b3294eea0058cfa414f868ee246f55637ddf984f0c3308cae96f238e439b9f5"
+        },
+        "after": {
+          "currentPlayer": "WHITE",
+          "turnCount": 1,
+          "positionRevision": 1,
+          "boardSha256": "916c9711980bdb6361bad10d8da7e1088df3268cdc77c6998d0d8df5675ece90",
+          "paused": false
+        }
+      },
+      "longTasks": {
+        "count": 2,
+        "totalMs": 343,
+        "maxMs": 233,
+        "entries": [
+          {
+            "startTime": 477.0999999977648,
+            "duration": 110
+          },
+          {
+            "startTime": 1160.3999999985099,
+            "duration": 233
+          }
+        ]
+      },
+      "screenshot": "working/tmp/ai-reliability-20261117/browser/ai-result-real-1440-three-player-g5-product-hard.png",
+      "consoleErrors": [],
+      "unexpectedConsoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    }
+  ],
+  "expectedConsoleErrors": [
+    {
+      "width": 1440,
+      "mode": "empty-result",
+      "message": "AI result could not be applied. Error: AI 未返回有效动作。\n    at aiWorker.onmessage (http://127.0.0.1:59768/OnlineApp.js?v=20261114-geometric-space-r1:4210:21)\n    at window.__releaseAiResult (<anonymous>:75:27)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "width": 390,
+      "mode": "empty-result",
+      "message": "AI result could not be applied. Error: AI 未返回有效动作。\n    at aiWorker.onmessage (http://127.0.0.1:59768/OnlineApp.js?v=20261114-geometric-space-r1:4210:21)\n    at window.__releaseAiResult (<anonymous>:75:27)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    }
+  ],
+  "unexpectedConsoleErrors": [],
+  "pageErrors": [],
+  "baseUrl": "http://127.0.0.1:59768/",
+  "browser": "157.0.8103.78",
+  "executablePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "elapsedMs": 12765
+}

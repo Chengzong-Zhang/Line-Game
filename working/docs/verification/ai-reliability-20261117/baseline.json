@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-17T09:00:45.766761+00:00",
+  "baseCommit": "2c23aeab60c38628fc077186b1fd50dd38f014c2",
+  "branch": "codex/ai-reliability-20261117",
+  "worktree": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game",
+  "publicOrigin": "https://lifelinegame.cn/",
+  "manifestSha256": "0907c06681f362d413f558a3146aae2b3eda7f50d6d2e8209f76fdcc74cb3c48",
+  "manifestIdentity": {
+    "release_id": "web-geometric-space-20261114-r1",
+    "asset_version": "20261114-geometric-space-r1",
+    "commit": "beea1ab881d514c4c57c12af058aca2d2c19a9fe",
+    "workspace_dirty": false,
+    "deployment_scope": "complete-current-web-frontend-runtime",
+    "source_bytes": 43068410,
+    "deleted_files": [],
+    "preserved_server_files": [
+      "all files outside this overlay"
+    ],
+    "immutable_worker_dependencies": {
+      "TopologyStateCodec.js": "8a656a5cc4949bd442d710bc943c0c49e630388d1dad7b5e0cdbd7da09ee5fd2",
+      "BoardCompiler.js": "80cbbb446c8e92385f9317d1f3679578909a8f66fc9e1c684c58a2e269e7facd",
+      "BoardTopology.js": "d47c0b6cae86b060866ae47aa780836cfa0c2031d817d47bc80dc43de320ab29",
+      "BoardDefinition.js": "c2fd427642ee56cb80d3267fd6ba0235917bbedfa34b0b31790886b35613d9d1",
+      "TopologyStartingPoints.js": "d6bdd3b0f55a41ea75b1ebb6cd861b09421334cc17191f4b64f213addc09b380",
+      "TopologySearchAI.js": "51939508209e633d1cdd48236a2651e1d86b75db1bdc55a7f52ff496c413afa9",
+      "EncirclementFeatures.js": "0ace3dce6716b94902b9a76c1c5c2739f74461692c3761e91716de6183ba4f0a",
+      "RootStability.js": "d67771e865d1921acbf4b03f3ae9562b98aa4a4f63de1c2449bb62a2139d547c",
+      "TopologyAIAdapter.js": "9cabbe9513b0b65d02cc070587a6ff9ce7989122d45edb511b380522a1a41a1e",
+      "TopologyGameEngine.js": "f8612cd6082bb385a5114b0057aa82e0238e2fbe5b5f55246daed783da65e673",
+      "SurfaceTerritory.js": "7ee91ee7e06142f1caab3b7c4188af96b84059170cb3ab5c7e7d2620b61b5f3d",
+      "BoardPaths.js": "ad868d746c835a34c43084111e6736f48ddfd1b8318bca6f0ffd39bccd93aa7b",
+      "ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+      "ThreePlayerSearchAI.js": "2765648725ffff6961083491af3a2f8297f6d819dea36c7a458557a6cf4f8f3f",
+      "GameEngine.js": "83663d85e2f5373d6818c467b82e2fc3c502cecb7a9c6136cf025a5927da9f0a",
+      "ThreePlayerAI.js": "276d57f2e0ff1da3e76c53c86430e53c4b1edcf116accd04c08d2871f4b2540c",
+      "AIEngine.js": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+      "RootModeSearch.js": "df89d89667f9f9b4f1180178c127c168d0b0434148d68d7a4852d651300b1671",
+      "ThreePlayerRuntime.js": "c718c914c7e7cb13da9996ff311c0d29a44f8717e1619a225ee87a3fe6c9845d",
+      "ThreePlayerModels.js": "a7a89a48fdbe73567bc5f7fd2b8bfefa409791855b01bfb27b01f6470e7c0301",
+      "RootTacticalOverlay.js": "291499bab12f616fe96c01d35588cbebae66c15888bbe3e184d4c2fab2f4e574",
+      "PortableClone.js": "310b384f34795b3d0626a7019fbc83ff2557e4deb0c5e52ae414625e3d68e3c7",
+      "MultiplayerSearch.js": "67dd92fd1551d1fee4456daaaed3b3f6f1bcd89e4bbe38e28eb7a8e7bb9d6503",
+      "MultiplayerHardValue.js": "914f5ead2349aae7d3af3893af76dc3451a508bdfe58527181efbf19f291a874",
+      "MultiplayerNativeGeometry.js": "d44282472047387b682e5cb51ff19b0744f2cf3b2aabc3d4ea5079ad7b5d6c66",
+      "MultiplayerClock.js": "9cc62a1da3400222c41b07d128fba047f2a57688f13bf42ef3620d66e8d9df80",
+      "MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+      "MultiplayerRuntime.js": "9f3e4c4079a1ba690f2542cdda7ecef7f9363b48dfa0d5f123a3a74ce5a23258",
+      "MultiplayerHardResources.js": "b3d33b750f6b8ee9582bb5a70a11e277f867486a40fb85d4fd9e7726f734972d",
+      "HexPlayerAI.js": "fd86ad0216dd547aaaf18ea8806e678e6a4483c1581b007e1e4fb79dce6b3e90",
+      "MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+      "MultiplayerHardFallback.js": "ae52648389e104504e43bf8867230e361ed0ed61a00d2667da8f82ff7c67e1ee",
+      "MultiplayerHardRollout.js": "ba4933d6e0e83a84dd22a03f452749cfe7f612b4a59a68c1168cd921f0e4489d",
+      "MultiplayerStandardDefense.js": "432bc42f2ca8015be00ab11fcada36b895314e6575794a9bfbfc2f0999d0b663",
+      "MultiplayerUltimateAdmission.js": "cc182005d5b74ca9fc0e4cecbe33222d65a547dbbf438318de93a30eeb0bb6a8",
+      "MultiplayerRollout.js": "03b20326fd36b9d5e5cc9a2c4a754aab62aaf73b9b860066b7b013610bab3c67",
+      "MultiplayerModel.js": "11c6d2ce65b35e13a3270870fd5d749ffd44c95c68f1dd7554fcec0514eaa2fa",
+      "ResearchAI.js": "bb805b7cf7baa0fced539e77e5482554217984a9cbf881b18adc7fe6cb0bffd8",
+      "PassTrainedPolicies.js": "7cffa86a9a85eb7723e8512280a02bd413e36488bca96d851ee10d6aa1d2e5e9",
+      "PassTrainedPolicyData.js": "422bdec5bf500d54036a4afb9b16e5501c20f4f2880cc20f87706ccf5023a1db",
+      "LearnedPassPolicy.js": "080a4e3b2813fde4bfcd61a0d1bfac66e630015237c907dc0dc85c2c51345eca",
+      "AIPassDisciplineV4.js": "9e9e33bc0ceead8648da2a53dac37293aebc228b5cf5c35598e4a9855d7d29a4",
+      "AIPassDisciplineV2.js": "37cdba921d3113713b28b142dfb9ccd58842335f9f54c4aa4870b7e0c30b3be5",
+      "AIPassDiscipline.js": "8b47e07ffd435bcc2967e226fb2021f359f96cd93ddf35634f8e0dc83b210d46",
+      "AIPassDisciplineV3.js": "2bc7dba6a9b0ba5d86687f441dfaf893adff6b19e5d2e7948e9bfe0fd2dac31c",
+      "MultiplayerHardWorkerEntry.js": "a7a91c17a4ce109a5dc0bd9c85c399ebcd82ac7394d6b1c0049029d6e3f28e8d",
+      "AIWorker.js": "9cffe7027de06a35fc33104f19d978f1057e2c7929b14ebb629e510f86163126",
+      "HexPlayerRuntime.js": "a9eb1756099688f27bbd978382bb7d43097b56051de817c489b57aed19e1aaf4",
+      "HexSearchOptions.js": "d82c0402a70156f38ce9504301bb01919c400a594aecaec831a1bb7cfb771f2d",
+      "HexFastSearchAI.js": "34f314cf463cabc0d4e1789ba633af5e9241ea0e7b1cf5a97b1f7fd2c8df6480",
+      "ModelFreeAI.js": "ce35499d10afe9e9c582b9970930e70eb093786b4d1c302b40077f6e390ecf5d",
+      "MultiplayerAIWarmup.js": "4a9f5955841e03a41e5bbecc594ae67e4b60663a90180265d96d89547a12e494",
+      "AIStateProtocol.js": "027a5bfc2f26905e115d5572df363fbec043b59a5861b2701c882bcff5841436",
+      "MultiplayerHardAIWorker.bundle.mjs": "50c99eee18447cc0cf0f39ce848c651bed0ff3adb4078c817fc0f31db3b2b445"
+    },
+    "predecessor_manifest_sha256": "376e599578f59e2dc96b625749f694173a596e2621969a03076f5425ed5579f5",
+    "frozen_worker_snapshot": "web-topology-fix-20261030-r2",
+    "legacy_root_worker_graph_isolated": false
+  },
+  "files": [
+    {
+      "file": "AIWorker.js",
+      "sourceSha256": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+      "publicSha256": "3817023fc41f2c4af03d8f050fdb4b7f7e9a1eb3bdbe07d1db1a5fc4ba989acf",
+      "equalIgnoringCacheVersionAndCRLF": true
+    },
+    {
+      "file": "AIEngine.js",
+      "sourceSha256": "f8ae8a952b8c2a6cb3178cb4bd7e6112cc4786fc1687a7f7ca20c198c4e96615",
+      "publicSha256": "ceb0bb90198d468260665d10c4c4fd5ba1dbbbb39479e65d86ce299505dc4d2f",
+      "equalIgnoringCacheVersionAndCRLF": true
+    },
+    {
+      "file": "AIStateProtocol.js",
+      "sourceSha256": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+      "publicSha256": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+      "equalIgnoringCacheVersionAndCRLF": true
+    },
+    {
+      "file": "GameEngine.js",
+      "sourceSha256": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "publicSha256": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "equalIgnoringCacheVersionAndCRLF": true
+    },
+    {
+      "file": "GameController.js",
+      "sourceSha256": "efcda283e107f81df5818386ce65343fb45b98380e850d810ac54df0bc2db33d",
+      "publicSha256": "f13fd82b05066c7e70887577a6baf4a4f5caec6f10286c203d4aa68db8fc4dd1",
+      "equalIgnoringCacheVersionAndCRLF": true
+    },
+    {
+      "file": "LocalAIModes.js",
+      "sourceSha256": "ed858d1c0efa38dfba45a5302902adb25214f113434becc905c8fd2bd87af564",
+      "publicSha256": "5e516998a4c6a6479ca9e119cae79b8f9a469ce99453cf64d26a1fbcaf042843",
+      "equalIgnoringCacheVersionAndCRLF": true
+    },
+    {
+      "file": "LocalAIWorkerFactory.js",
+      "sourceSha256": "9146929fd41c9a806505ae9106e3aa15894e42066c1170e48b79c6a68be04227",
+      "publicSha256": "f3c4ed2d87304a2046d0828f938b2d79e5112a038a45de61fc50285009b5b75f",
+      "equalIgnoringCacheVersionAndCRLF": true
+    },
+    {
+      "file": "MultiplayerRuntime.js",
+      "sourceSha256": "9f3e4c4079a1ba690f2542cdda7ecef7f9363b48dfa0d5f123a3a74ce5a23258",
+      "publicSha256": "2b25e191928c5c182cfe6f4d2cbee921a0632fb63a07d25ebc97b1fa53c95e5c",
+      "equalIgnoringCacheVersionAndCRLF": true
+    },
+    {
+      "file": "MultiplayerHardWorkerRuntime.js",
+      "sourceSha256": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+      "publicSha256": "c8a0c618c75e024f6284f0aedef705ec7abda631a4c810e5c46c8211cbdb4172",
+      "equalIgnoringCacheVersionAndCRLF": true
+    },
+    {
+      "file": "RootStability.js",
+      "sourceSha256": "d67771e865d1921acbf4b03f3ae9562b98aa4a4f63de1c2449bb62a2139d547c",
+      "publicSha256": "d67771e865d1921acbf4b03f3ae9562b98aa4a4f63de1c2449bb62a2139d547c",
+      "equalIgnoringCacheVersionAndCRLF": true
+    },
+    {
+      "file": "RootTacticalOverlay.js",
+      "sourceSha256": "291499bab12f616fe96c01d35588cbebae66c15888bbe3e184d4c2fab2f4e574",
+      "publicSha256": "081cd77c8540e439b40e231c5def2b6f69722d189c8f684bad2ae65ded0de649",
+      "equalIgnoringCacheVersionAndCRLF": true
+    },
+    {
+      "file": "MultiplayerStandardDefense.js",
+      "sourceSha256": "432bc42f2ca8015be00ab11fcada36b895314e6575794a9bfbfc2f0999d0b663",
+      "publicSha256": "c87d869f404da70bdcead86b87f8e00f184e5a8dd8d9a08c9128b7471559b254",
+      "equalIgnoringCacheVersionAndCRLF": true
+    },
+    {
+      "file": "AIPassDisciplineV4.js",
+      "sourceSha256": "9e9e33bc0ceead8648da2a53dac37293aebc228b5cf5c35598e4a9855d7d29a4",
+      "publicSha256": "d4a77540984f9be59e573d7ce0749bd8200b8ecf46ed57298da416760bd2e1c4",
+      "equalIgnoringCacheVersionAndCRLF": true
+    },
+    {
+      "file": "TopologySearchAI.js",
+      "sourceSha256": "6067a3ad2e6960a96bb5f8a501f076e78266bdddd2d7a2dba403beab2bc685c5",
+      "publicSha256": "628a72f7d8f43a0a34379f06308f513431ba94df12944f6d408757dbdaa58db7",
+      "equalIgnoringCacheVersionAndCRLF": true
+    },
+    {
+      "file": "DefensiveTrainingTeacher.js",
+      "sourceSha256": "83b3194ccfa2452257db26106198a0bcfc2513942e6ee90fe03e6acfabcfabfe",
+      "publicSha256": "ef9a0b11ada10983d812593fd96a65faa4521c888f01339c1a5af57c1d750b41",
+      "equalIgnoringCacheVersionAndCRLF": true
+    },
+    {
+      "file": "DefensiveTrainingContract.js",
+      "localMissing": true
+    }
+  ],
+  "device": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+  },
+  "scope": "Selected public runtime files. Cache-query and CRLF normalization is explicit. Complete release equivalence was not checked.",
+  "command": "python working/tools/audit-ai-runtime-20261117.py"
+}

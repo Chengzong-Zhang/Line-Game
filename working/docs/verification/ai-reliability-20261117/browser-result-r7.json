@@ -1,0 +1,429 @@
+{
+  "task": "ai-result-empty-vs-explicit-pass",
+  "status": "FAIL",
+  "serverScope": "127.0.0.1 static files from web/web前端 only",
+  "browserProfile": "isolated headless context; no user profile or login data",
+  "workerControl": "four controlled cases replace only ordinary AIWorker COMPUTE; two normal cases use native AIWorker or the product Hard route",
+  "longTaskInterpretation": "bounded in-window observation only; count/max/total are not percentile claims",
+  "evidenceHashes": {
+    "web/web前端/OnlineApp.js": "8fd1d69a80a15a8d28af73b6f4ea5a29ae2bc1f1da65ab2642b88e66cf5120e6",
+    "web/web前端/AIWorker.js": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+    "web/web前端/LocalAIWorkerFactory.js": "9146929fd41c9a806505ae9106e3aa15894e42066c1170e48b79c6a68be04227",
+    "web/web前端/MultiplayerHardWorkerEntry.js": "a7a91c17a4ce109a5dc0bd9c85c399ebcd82ac7394d6b1c0049029d6e3f28e8d",
+    "web/web前端/MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+    "web/web前端/MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+    "web/web前端/MultiplayerRuntime.js": "9f3e4c4079a1ba690f2542cdda7ecef7f9363b48dfa0d5f123a3a74ce5a23258",
+    "web/web前端/frozen-workers/web-topology-fix-20261030-r2/MultiplayerHardAIWorker.bundle.mjs": "50c99eee18447cc0cf0f39ce848c651bed0ff3adb4078c817fc0f31db3b2b445",
+    "web/tools/verify-ai-result-browser-20261117.mjs": "c50347cf1da9ef093ecdeb65dfecad3e71ce1f0121bc83e15581c0b4f91ae21a"
+  },
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "empty-result",
+      "requestSummary": {
+        "strategy": "minimax",
+        "requestId": 1,
+        "depth": 2,
+        "positionRevision": 0,
+        "rulesVersion": "territory-v3",
+        "currentPlayer": "BLACK",
+        "rootStateIdentity": "{\"rootRulesVersion\":\"root-v1\",\"rootMode\":\"classic\",\"roots\":{\"BLACK\":[\"0,0\"],\"WHITE\":[\"8,0\"]},\"remaining\":{\"BLACK\":{\"relocate\":0,\"add\":0},\"WHITE\":{\"relocate\":0,\"add\":0}}}"
+      },
+      "before": {
+        "started": true,
+        "paused": false,
+        "currentPlayer": "BLACK",
+        "turnCount": 0,
+        "consecutiveSkips": 0,
+        "gameOver": false,
+        "positionRevision": 0,
+        "historySize": 1,
+        "historySha256": "8813b61d81258d88a849c9cd21c6b501afb72829d01beeafe88060244ba14aea",
+        "boardSha256": "3b3294eea0058cfa414f868ee246f55637ddf984f0c3308cae96f238e439b9f5",
+        "actionCount": 0,
+        "legalMoveCount": 14,
+        "rulesVersion": "territory-v3",
+        "notice": "",
+        "savedSession": true,
+        "savedMatchPaused": false,
+        "savedActionCount": 0
+      },
+      "after": {
+        "started": true,
+        "paused": true,
+        "currentPlayer": "BLACK",
+        "turnCount": 0,
+        "consecutiveSkips": 0,
+        "gameOver": false,
+        "positionRevision": 0,
+        "historySize": 1,
+        "historySha256": "8813b61d81258d88a849c9cd21c6b501afb72829d01beeafe88060244ba14aea",
+        "boardSha256": "3b3294eea0058cfa414f868ee246f55637ddf984f0c3308cae96f238e439b9f5",
+        "actionCount": 0,
+        "legalMoveCount": 14,
+        "rulesVersion": "territory-v3",
+        "notice": "Blue AI stopped. Your match is saved. Press Resume AI to retry.",
+        "savedSession": true,
+        "savedMatchPaused": true,
+        "savedActionCount": 0
+      },
+      "screenshot": "working/tmp/ai-reliability-20261117/browser/ai-result-1440-empty-result.png",
+      "screenshotBytes": 95948,
+      "expectedConsoleErrors": [
+        "AI result could not be applied. Error: AI 未返回有效动作。\n    at aiWorker.onmessage (http://127.0.0.1:51531/OnlineApp.js?v=20261114-geometric-space-r1:4210:21)\n    at window.__releaseAiResult (<anonymous>:75:27)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+      ],
+      "unexpectedConsoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "explicit-pass",
+      "requestSummary": {
+        "strategy": "minimax",
+        "requestId": 1,
+        "depth": 2,
+        "positionRevision": 0,
+        "rulesVersion": "territory-v3",
+        "currentPlayer": "BLACK",
+        "rootStateIdentity": "{\"rootRulesVersion\":\"root-v1\",\"rootMode\":\"classic\",\"roots\":{\"BLACK\":[\"0,0\"],\"WHITE\":[\"8,0\"]},\"remaining\":{\"BLACK\":{\"relocate\":0,\"add\":0},\"WHITE\":{\"relocate\":0,\"add\":0}}}"
+      },
+      "before": {
+        "started": true,
+        "paused": false,
+        "currentPlayer": "BLACK",
+        "turnCount": 0,
+        "consecutiveSkips": 0,
+        "gameOver": false,
+        "positionRevision": 0,
+        "historySize": 1,
+        "historySha256": "8813b61d81258d88a849c9cd21c6b501afb72829d01beeafe88060244ba14aea",
+        "boardSha256": "3b3294eea0058cfa414f868ee246f55637ddf984f0c3308cae96f238e439b9f5",
+        "actionCount": 0,
+        "legalMoveCount": 14,
+        "rulesVersion": "territory-v3",
+        "notice": "",
+        "savedSession": true,
+        "savedMatchPaused": false,
+        "savedActionCount": 0
+      },
+      "after": {
+        "started": true,
+        "paused": false,
+        "currentPlayer": "WHITE",
+        "turnCount": 0,
+        "consecutiveSkips": 1,
+        "gameOver": false,
+        "positionRevision": 1,
+        "historySize": 1,
+        "historySha256": "8813b61d81258d88a849c9cd21c6b501afb72829d01beeafe88060244ba14aea",
+        "boardSha256": "3b3294eea0058cfa414f868ee246f55637ddf984f0c3308cae96f238e439b9f5",
+        "actionCount": 1,
+        "legalMoveCount": 15,
+        "rulesVersion": "territory-v3",
+        "notice": "",
+        "savedSession": true,
+        "savedMatchPaused": false,
+        "savedActionCount": 1
+      },
+      "isolatedPassReference": {
+        "currentPlayer": "WHITE",
+        "consecutiveSkips": 1,
+        "gameOver": false,
+        "positionRevision": 1,
+        "turnCount": 0,
+        "historySize": 1,
+        "historySha256": "8813b61d81258d88a849c9cd21c6b501afb72829d01beeafe88060244ba14aea",
+        "boardSha256": "3b3294eea0058cfa414f868ee246f55637ddf984f0c3308cae96f238e439b9f5"
+      },
+      "screenshot": "working/tmp/ai-reliability-20261117/browser/ai-result-1440-explicit-pass.png",
+      "screenshotBytes": 94413,
+      "expectedConsoleErrors": [],
+      "unexpectedConsoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "empty-result",
+      "requestSummary": {
+        "strategy": "minimax",
+        "requestId": 1,
+        "depth": 2,
+        "positionRevision": 0,
+        "rulesVersion": "territory-v3",
+        "currentPlayer": "BLACK",
+        "rootStateIdentity": "{\"rootRulesVersion\":\"root-v1\",\"rootMode\":\"classic\",\"roots\":{\"BLACK\":[\"0,0\"],\"WHITE\":[\"8,0\"]},\"remaining\":{\"BLACK\":{\"relocate\":0,\"add\":0},\"WHITE\":{\"relocate\":0,\"add\":0}}}"
+      },
+      "before": {
+        "started": true,
+        "paused": false,
+        "currentPlayer": "BLACK",
+        "turnCount": 0,
+        "consecutiveSkips": 0,
+        "gameOver": false,
+        "positionRevision": 0,
+        "historySize": 1,
+        "historySha256": "8813b61d81258d88a849c9cd21c6b501afb72829d01beeafe88060244ba14aea",
+        "boardSha256": "3b3294eea0058cfa414f868ee246f55637ddf984f0c3308cae96f238e439b9f5",
+        "actionCount": 0,
+        "legalMoveCount": 14,
+        "rulesVersion": "territory-v3",
+        "notice": "",
+        "savedSession": true,
+        "savedMatchPaused": false,
+        "savedActionCount": 0
+      },
+      "after": {
+        "started": true,
+        "paused": true,
+        "currentPlayer": "BLACK",
+        "turnCount": 0,
+        "consecutiveSkips": 0,
+        "gameOver": false,
+        "positionRevision": 0,
+        "historySize": 1,
+        "historySha256": "8813b61d81258d88a849c9cd21c6b501afb72829d01beeafe88060244ba14aea",
+        "boardSha256": "3b3294eea0058cfa414f868ee246f55637ddf984f0c3308cae96f238e439b9f5",
+        "actionCount": 0,
+        "legalMoveCount": 14,
+        "rulesVersion": "territory-v3",
+        "notice": "Blue AI stopped. Your match is saved. Press Resume AI to retry.",
+        "savedSession": true,
+        "savedMatchPaused": true,
+        "savedActionCount": 0
+      },
+      "screenshot": "working/tmp/ai-reliability-20261117/browser/ai-result-390-empty-result.png",
+      "screenshotBytes": 52314,
+      "expectedConsoleErrors": [
+        "AI result could not be applied. Error: AI 未返回有效动作。\n    at aiWorker.onmessage (http://127.0.0.1:51531/OnlineApp.js?v=20261114-geometric-space-r1:4210:21)\n    at window.__releaseAiResult (<anonymous>:75:27)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+      ],
+      "unexpectedConsoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "explicit-pass",
+      "requestSummary": {
+        "strategy": "minimax",
+        "requestId": 1,
+        "depth": 2,
+        "positionRevision": 0,
+        "rulesVersion": "territory-v3",
+        "currentPlayer": "BLACK",
+        "rootStateIdentity": "{\"rootRulesVersion\":\"root-v1\",\"rootMode\":\"classic\",\"roots\":{\"BLACK\":[\"0,0\"],\"WHITE\":[\"8,0\"]},\"remaining\":{\"BLACK\":{\"relocate\":0,\"add\":0},\"WHITE\":{\"relocate\":0,\"add\":0}}}"
+      },
+      "before": {
+        "started": true,
+        "paused": false,
+        "currentPlayer": "BLACK",
+        "turnCount": 0,
+        "consecutiveSkips": 0,
+        "gameOver": false,
+        "positionRevision": 0,
+        "historySize": 1,
+        "historySha256": "8813b61d81258d88a849c9cd21c6b501afb72829d01beeafe88060244ba14aea",
+        "boardSha256": "3b3294eea0058cfa414f868ee246f55637ddf984f0c3308cae96f238e439b9f5",
+        "actionCount": 0,
+        "legalMoveCount": 14,
+        "rulesVersion": "territory-v3",
+        "notice": "",
+        "savedSession": true,
+        "savedMatchPaused": false,
+        "savedActionCount": 0
+      },
+      "after": {
+        "started": true,
+        "paused": false,
+        "currentPlayer": "WHITE",
+        "turnCount": 0,
+        "consecutiveSkips": 1,
+        "gameOver": false,
+        "positionRevision": 1,
+        "historySize": 1,
+        "historySha256": "8813b61d81258d88a849c9cd21c6b501afb72829d01beeafe88060244ba14aea",
+        "boardSha256": "3b3294eea0058cfa414f868ee246f55637ddf984f0c3308cae96f238e439b9f5",
+        "actionCount": 1,
+        "legalMoveCount": 15,
+        "rulesVersion": "territory-v3",
+        "notice": "",
+        "savedSession": true,
+        "savedMatchPaused": false,
+        "savedActionCount": 1
+      },
+      "isolatedPassReference": {
+        "currentPlayer": "WHITE",
+        "consecutiveSkips": 1,
+        "gameOver": false,
+        "positionRevision": 1,
+        "turnCount": 0,
+        "historySize": 1,
+        "historySha256": "8813b61d81258d88a849c9cd21c6b501afb72829d01beeafe88060244ba14aea",
+        "boardSha256": "3b3294eea0058cfa414f868ee246f55637ddf984f0c3308cae96f238e439b9f5"
+      },
+      "screenshot": "working/tmp/ai-reliability-20261117/browser/ai-result-390-explicit-pass.png",
+      "screenshotBytes": 50743,
+      "expectedConsoleErrors": [],
+      "unexpectedConsoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    }
+  ],
+  "realCases": [
+    {
+      "name": "two-player-g5-minimax-depth2",
+      "width": 1440,
+      "height": 900,
+      "playerCount": 2,
+      "rulesVersion": "territory-v3",
+      "selectedStrategy": "minimax",
+      "workerUrl": "http://127.0.0.1:51531/AIWorker.js?v=20261029-unified-r1",
+      "workerAssetSha256": "a63a4d8e2fd7e4adbcd12ee09dbc965ceda9afe6d38adf0b06543b00249f5299",
+      "request": {
+        "strategy": "minimax",
+        "requestId": 1
+      },
+      "timingMs": {
+        "computeDispatchFromMatchStart": 20.3,
+        "ready": {
+          "fromComputeMs": 58.5,
+          "fromMatchStartMs": 78.8,
+          "fallbackReason": null,
+          "partial": false,
+          "modelId": null,
+          "moveCount": null,
+          "firstMove": null
+        },
+        "firstProgress": {
+          "fromComputeMs": 59.7,
+          "fromMatchStartMs": 80,
+          "fallbackReason": "first-legal-action-not-policy",
+          "partial": false,
+          "modelId": null,
+          "moveCount": 1,
+          "firstMove": {
+            "type": "move",
+            "point": [
+              1,
+              0
+            ]
+          }
+        },
+        "result": {
+          "fromComputeMs": 223.2,
+          "fromMatchStartMs": 243.5,
+          "fallbackReason": null,
+          "partial": false,
+          "modelId": null,
+          "moveCount": 5,
+          "firstMove": {
+            "type": "move",
+            "point": [
+              0,
+              8
+            ]
+          }
+        },
+        "error": null,
+        "firstFeedback": {
+          "fromComputeMs": 59.7,
+          "fromMatchStartMs": 80,
+          "fallbackReason": "first-legal-action-not-policy",
+          "partial": false,
+          "modelId": null,
+          "moveCount": 1,
+          "firstMove": {
+            "type": "move",
+            "point": [
+              1,
+              0
+            ]
+          }
+        },
+        "firstFeedbackDefinition": "first Worker PROGRESS, or READY when no progress event was emitted",
+        "actionAppliedFromMatchStart": 260.8,
+        "resultToActionApplied": 17.3
+      },
+      "searchOutcome": {
+        "waitOutcome": "completed",
+        "partial": false,
+        "fallback": true,
+        "fallbackReasons": [
+          "first-legal-action-not-policy",
+          "partial-policy-candidate"
+        ],
+        "watchdogOrPause": false,
+        "legalActionAcceptedByApp": true,
+        "lastAction": {
+          "type": "player_move",
+          "point": [
+            0,
+            8
+          ]
+        }
+      },
+      "state": {
+        "before": {
+          "currentPlayer": "BLACK",
+          "turnCount": 0,
+          "positionRevision": 0,
+          "boardSha256": "3b3294eea0058cfa414f868ee246f55637ddf984f0c3308cae96f238e439b9f5"
+        },
+        "after": {
+          "currentPlayer": "WHITE",
+          "turnCount": 1,
+          "positionRevision": 1,
+          "boardSha256": "512b7eda0ac2aaf21c1bb56a1a0140ad9229eca0d74df66462fd2ae21c5b2420",
+          "paused": false
+        }
+      },
+      "longTasks": {
+        "count": 2,
+        "totalMs": 343,
+        "maxMs": 245,
+        "entries": [
+          {
+            "startTime": 393.80000000074506,
+            "duration": 98
+          },
+          {
+            "startTime": 717.6999999992549,
+            "duration": 245
+          }
+        ]
+      },
+      "screenshot": "working/tmp/ai-reliability-20261117/browser/ai-result-real-1440-two-player-g5-minimax-depth2.png",
+      "consoleErrors": [],
+      "unexpectedConsoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    }
+  ],
+  "expectedConsoleErrors": [
+    {
+      "width": 1440,
+      "mode": "empty-result",
+      "message": "AI result could not be applied. Error: AI 未返回有效动作。\n    at aiWorker.onmessage (http://127.0.0.1:51531/OnlineApp.js?v=20261114-geometric-space-r1:4210:21)\n    at window.__releaseAiResult (<anonymous>:75:27)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "width": 390,
+      "mode": "empty-result",
+      "message": "AI result could not be applied. Error: AI 未返回有效动作。\n    at aiWorker.onmessage (http://127.0.0.1:51531/OnlineApp.js?v=20261114-geometric-space-r1:4210:21)\n    at window.__releaseAiResult (<anonymous>:75:27)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    }
+  ],
+  "unexpectedConsoleErrors": [],
+  "pageErrors": [],
+  "baseUrl": "http://127.0.0.1:51531/",
+  "browser": "157.0.8103.78",
+  "executablePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "failure": {
+    "message": "AssertionError [ERR_ASSERTION]: two-player product Minimax request must retain depth 2\n\nundefined !== 2\n\n    at runRealCase (file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/tools/verify-ai-result-browser-20261117.mjs:430:14)\n    at async file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/tools/verify-ai-result-browser-20261117.mjs:524:3",
+    "elapsedMs": 10979
+  },
+  "elapsedMs": 11317
+}
