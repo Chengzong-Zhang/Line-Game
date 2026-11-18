@@ -20,7 +20,11 @@ CPU profile 已定位原生读取、估值及连通遍历的成本。边几何�
 
 错误PASS已定位为d开局、WHITE第6行动。官方depth4/78198节点排除PASS（首维-1），唯一best[8,0]为非终局首维0；不能据此宣称全局能赢，其他败局原因仍需区分。RAW-POLICY-FAILURE-DIAGNOSIS保存两首步与完整PASS取证边界。
 
-第二轮CONTINUATION-STANDARD-G11-PROTOCOL-v1已冻结，data-v1实际启动且预期/实际supervisor identity一致。以原40逐字节采纳+新80为目标（96/24），b优先轮转；324新候选，不含诊断中错误状态的新标签。原统一05:53:08.343起点不变，数据09:50、消费拟合11:53:08.343、总13:53:08.343截止。40采纳不是40新搜索，实际完成须读run。更多数据能否改善尚未知，后续同c/d16局只能称重复开发对照。阶段准备器已静态审查，实际运行结果分别另报。
+第二轮data-v1已经COMPLETE并独立终态核验通过：原40逐字节采纳，188次新搜索得到80合格/108无标签；另5配额跳过、131未处理，总120（96/24）。worker08:07:18至09:43:25，一次attempt、exit0，manifest SHA `e8fcd56d1ee0c42c44a67ebecf11d5624b56b63c5e7d41ad606f4f89a39dece6`。完整来源、分层、PASS及信息量见CONTINUATION-DATA-INDEPENDENT-EVIDENCE-20261118.md/json。新80中a25/b55，比首轮覆盖扩展，但仍是顺序筛选的开发数据。
+
+续轮fit-v1已在独立supervisor启动，预期/实际身份57deed4c…一致，先逐条严格复核120标签，再CUDA1000更新；09:53快照18/120复核、0更新。原起点和总13:53:08.343不变，拟合实际deadline11:47:42.801（max2h与原11:53:08.343取早者）。尚未有第二个已完成模型或新棋力结果，同c/d16局将只作为重复开发对照。
+
+新数据的96train仍全为skip0，3个skip1状态全在validation且PASS target1；训练的两个正PASS目标均全根并列。静态源码分析说明该skip输入列在正常零动量训练下没有数据梯度，但未读取或验证本次模型的实际权重/输出，不能解释首轮skip0错误PASS。详见CONTINUATION-PASS-COVERAGE-STATIC-ANALYSIS-20261118.md。新隔离真人试玩代码与有界Node比较器已静态审查，实际构建、模型与浏览器验证继续排在独立计算窗口，普通AI档位未变。
 
 ## 调查与提示词
 

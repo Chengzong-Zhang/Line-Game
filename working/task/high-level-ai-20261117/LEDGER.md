@@ -10,9 +10,11 @@
 - 验收方向为稳定击败用户和现有最强 AI，独立对手与盲测。
 - 扩展顺序在 EXECUTION-PROMPT.md，全部 Git 与可获取 PR 纳入审查。
 
-## 当前有效执行快照（2026-11-18 08:10）
+## 阶段快照与后续更新（2026-11-18）
 
-以下覆盖后文早期波次的历史时态，历史记录不删。首轮data/fit/eval已全部完成：40条合格、CUDA1000更新、16局4胜12负，未准入。44组parity与真实评估worker恢复通过；错误PASS已有官方depth4教师诊断。第二轮data-v1已启动，原40逐字节采纳+新80目标，96/24，总统一截止13:53不延长。详见最新EXECUTION-PROMPT、CONTINUATION协议与FIRST-*结果。
+后续更新：续轮数据已在09:43:25 COMPLETE，120=96/24，原40采纳+188新搜索得80合格/108无标签，5skip/131未处理，独立collector退出0；不要重启data。fit-v1已于09:47启动，supervisor identity57deed4c…，09:53快照18/120消费复核、0/1000更新；实际deadline11:47:42.801，总截止13:53不变。当前事实详见EXECUTION-PROMPT。Terra xhigh另完成skip通道覆盖的条件性梯度分析，没有运行模型或改冻结源。
+
+08:10历史记录（活动状态以以上后续更新为准）：首轮data/fit/eval已全部完成，40条合格、CUDA1000更新、16局4胜12负，未准入。44组parity与真实评估worker恢复通过；错误PASS已有官方depth4教师诊断。当时第二轮data-v1已启动，原40逐字节采纳+新80目标，96/24，总统一截止13:53不延长。详见最新EXECUTION-PROMPT、CONTINUATION协议与FIRST-*结果。
 
 当前三个Terra：standard_corpus high独占120 stage准备器和124parity；teacher_reply_coverage xhigh写错误动作因果报告；offline_budget_adversary xhigh独立审查入口及实际启动/采纳。root独占计算与提交。所有源/配置冻结后不得在活动job期间修改。
 

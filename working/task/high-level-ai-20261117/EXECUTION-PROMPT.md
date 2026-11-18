@@ -2,7 +2,7 @@
 
 你是本任务唯一总控，负责诊断、取舍、工程整合、训练监督、独立评估与最终验收。持续 Goal 已建立。执行本提示词时先读当前任务表、用户最新回答和实际源码状态，保留尚未完成的条件，不能因文档、单个反例或一批训练结束而宣布整体目标完成。
 
-## 当前事实与续跑入口（2026-11-18 08:10，北京时间）
+## 当前事实与续跑入口（2026-11-18，续轮拟合已启动）
 
 这是必须随着实际结果更新的执行快照；下文通用方法不能覆盖这里的真实完成/失败状态。先查Goal、实际工作树、进程命令行及持久收据，不按旧PID或历史文档重启已完成任务。
 
@@ -10,8 +10,9 @@
 2. **首轮完整开发对局已结束。** eval-v1 16自然终局、633动作、649持久单元，4胜0平12负；Minimax3/GAIL/Greedy/MCTS200分别0/4、2/2、1/3、1/3。黑白各2胜6负。零非法/超时/截断、原生重放通过。模型327步返回p95约232ms、接受max约425ms，仅Node范围。裸argmax对手走AIWorker公共战术外层且搜索预算不同，不能当同外层公平算法对比。
 3. **具体失败已查到，不能泛化成全部根因。** 唯一候选PASS发生于`opening-d-black-1-white-0`第6行动WHITE，BLACK Minimax随后PASS，以25:3终局胜。合法非PASS为[8,0]/[9,0]/[8,1]，网络P(PASS)=0.656495。官方教师实际depth4/78198节点：PASS根值[-1,0,0,0,0,0,0,2,3]；[8,0]唯一best，[0,0,0,0,0,0,0,4,6]。该落点避免有限视野内确定败局，非终局0不证明全局胜。对手单次PASS后[8,0]/[8,1]仍非终局，[9,0]因自动跳过终局负。别再把Greedy第13步PASS归给候选。首步c的分歧仅最后coverage维，d与教师并列best一致，不能用首步诊断解释全部输局。
 4. **推理链路已有有界排查。** 首轮44组JS编码和同输入Python F32 parity最大logit误差1.3732e-5、概率误差7.4289e-7；主动yield恢复、真实评估worker强杀恢复、旧v2兼容均通过。它们不证明独立规则编码全域等价；模型/Adam/RNG实际内容恢复另有g5 CPU/CUDA证据。FILETIME夹具编译失败现场保留，修后仅重跑失败/未执行项。
-5. **第二轮已经开始，先读现场。** `working/tmp/high-level-ai-20261117/continuation-standard-g11-20261118-data-v1`；预期/实际supervisor identity `f0fe37bc811553adab3288887dcfb20d3bc0fae6c3037224253a2ae04c9f1a18`。原40 producer五文件逐字节复制采纳，不是40次新搜索；再考察324新候选。总目标96train/24validation，严格来源与教师资格不变。读progress、campaign-checkpoint及supervisor-state确认最新状态。STOP/PAUSE位于该run根目录，恢复保持同job和绝对截止，禁止重启已完成首轮。
-6. **总预算不可重置。** 起点`1794952388343`=05:53:08.343；第二轮数据截止`1794966600000`=09:50，首次消费/拟合截止`1794973988343`=11:53:08.343，总截止`1794981188343`=13:53:08.343。数据、拟合、parity和对局重计算串行，静态工作可并行。未达完整120则不拟合残缺集合，不增加第三轮、不用resume延时。
+5. **第二轮数据已完成，拟合正在运行。** data-v1已经COMPLETE、96/24、独立终态collector退出0；不要重启。原40逐字节采纳，加上188次新搜索的80合格/108无标签，另5配额跳过、131未处理。manifest SHA `e8fcd56d1ee0c42c44a67ebecf11d5624b56b63c5e7d41ad606f4f89a39dece6`。详见CONTINUATION-DATA-INDEPENDENT-EVIDENCE-20261118.md/json，120条实际depth均4，生成/消费契约没有收紧。
+   当前活动目录`working/tmp/high-level-ai-20261117/continuation-standard-g11-20261118-fit-v1`，预期/实际supervisor `57deed4c0760b16a9b50d4234578379f3b445c8102416a9c01f100f611cb517c`，progress/worker identity `252c9506c4d9f3f04c090dec363ae68966f89951eaeb303db5dca715a9754957`。09:53快照为18/120消费复核、0/1000更新；查现场而非此快照。最初worker PID38032、创建09:47:47.414785，只作查找线索，恢复前必须核当前命令行和来源。STOP/PAUSE在fit根目录，同job显式--resume不延长预算。
+6. **总预算不可重置。** 起点`1794952388343`=05:53:08.343；第二轮数据已在09:43:25正常退出，早于09:50截止。拟合原绝对上限`1794973988343`=11:53:08.343，当前supervisor还受独立max2h约束，其实际deadline为`1794973662801`=11:47:42.801，以较早者为准；恢复不延长。总截止`1794981188343`=13:53:08.343。数据、拟合、parity和对局重计算串行，静态工作可并行。不增加第三轮、不用resume延时。
 7. **冻结协议与结果路径。** docs中`NIGHT-STANDARD-G11-PROTOCOL-v1-20261118.md`和`CONTINUATION-STANDARD-G11-PROTOCOL-v1-20261118.md`均append-only。首轮来源见NIGHT-DATA-COVERAGE、FIRST-REAL-G11-FIT、FIRST-G11-RAW-POLICY-EVAL、独立审查及RAW-POLICY-FAILURE-DIAGNOSIS文件。原始模型/轨迹/日志留working/tmp，Git仅紧凑证据。
 
 ## 本轮可直接执行的任务单
@@ -21,12 +22,13 @@
 1. `offline_budget_adversary`（Terra xhigh）：独立复核第二轮四入口最终字节、协议进入source/identity、40项复制与采纳、截止、缺损拒绝及统计口径。只读作者源码和原始结果，独占新的独立审查报告。
 2. `standard_corpus`（Terra high）：独占120版fit/eval准备器和124组parity脚本。已静态实现并绑定新协议，不能改SOURCES14、teacher、trainer/Python、encoder/inference及v5runner。正常准备/实际消费与拟合由总控安排；不是让agent同时偷偷训练。
 3. `teacher_reply_coverage`（Terra xhigh）：独占新的RAW-POLICY-FAILURE-DIAGNOSIS.md/json，从原始两首步、PASS取证和单状态官方teacher记录收敛机制证据。不把无穷搜索最优、永久结构或全局必胜写进有限搜索结论。
-4. 数据完成先独立核：96/24、总120、原40字节/正式RECOVERED_SAMPLE证明、新80搜索分母、group/phase/actor/PASS覆盖及source-bound lineage。更多合格数据不等于训练成功，更不等于棋力提高。
-   已新增独立只读入口`node working/task/high-level-ai-20261117/verify-continuation-data-evidence.mjs ABS_DATA_RUN ABS_NEW_OUTPUT_JSON`，只在supervisor/progress终态后运行，输出wx且位于run之外。它核原40的200份复制及新producer/manifest lineage，不重跑教师；原生深度契约允许合格全终局的实际3层，不能擅自改为必须4层。运行中提前拒绝的有界负例已实际通过，但终态完整核验尚未执行。
-5. 使用`prepare-defensive-continuation-fit-20261118.mjs --prepare ABS_COMPLETE_DATA ABS_NEW_FIT`冻结拟合，核预期身份再启动独立supervisor。官方train-defensive-policy-v1.mjs，CUDA、1000更新、batch16/lr.001/seed20261118，120个首次消费全部独立复核。新manifest不复用旧prepared缓存，首次即--resume；完整receipt/progress/candidate封口须一致。
+4. 数据独立终态核验已经通过，不重做已完成单位、不覆盖原证据。原40的200份复制与producer lineage、188新搜索及完整120/96-24已核。需要另行复核时只读入口是`node working/task/high-level-ai-20261117/verify-continuation-data-evidence.mjs ABS_DATA_RUN ABS_NEW_OUTPUT_JSON`，输出wx；先核当前source hash再出新文件。原生深度契约允许合格全终局的实际3层，不能将本批全depth4推广成资格下限。运行中拒绝负例和终态完整核验分别有实际证据。
+5. fit-v1已经冻结并启动，不再次prepare同目录、不启动第二个worker。当前先独立复核全部120标签，再官方CUDA1000更新，batch16/lr.001/seed20261118，首次命令已带--resume且不复用旧40 prepared缓存。用progress、prepare-checkpoint、neural-checkpoint、fit receipt和candidate共同判断阶段；消费复核不是训练完成。源/配置变化或损坏停止，不能改hash继续。
 6. 完成拟合后串行124组parity（120+4），沿已有恢复内核的已通过证据；只有新变化/失败才扩大测试。准备c/d同四对手16局，再用120版eval准备器绑定身份并启动监督。此时c/d已看过，只称重复开发对照。逐行动提交、原生重放、对手/座位/开局WDL和失败分母照实报告。
 7. 对比前后两模型的误差与实际动作，包括已知错误PASS作为开发诊断；不要据此调后再称盲测。样本32→96但updates固定，改变每样本期望抽样次数，改善不能只归因于开局多样性。计算难度筛选、有限目标与长期争胜错配、表示不足和搜索外层差异均继续保留为竞争假设。
 8. 预算截止或第二轮完成后固化失败/成功、独立审查与成本，再判断下一阶段。不得因loss下降或16局偶然改善自动准入。真人、iPhone离线完整上屏10秒和全部扩展模式仍未验收。未经新明确决定不更改教师目标为C，不push/部署/付费/发布。
+
+数据覆盖仍有明确限制：新80为a25/b55，early/middle/late14/35/31，BLACK/WHITE43/37。96train的consecutiveSkips均0；24validation有3个skip1且teacher PASS target1。train两条正PASS质量为1/11与1/2，均全根并列，不能叫保胜PASS训练覆盖。静态源码表明skip输入列在本次正常零动量训练中没有数据梯度；具体权重值/实际表现未重算。详见CONTINUATION-PASS-COVERAGE-STATIC-ANALYSIS，不解释原skip0错误PASS，不能改split或偷用validation来填训练缺口。
 
 ## 已有工程不要重复开发
 
