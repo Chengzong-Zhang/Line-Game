@@ -38,3 +38,21 @@
 | `web/web前端/tests/verify-native-policy-value-trained-inference-v1.mjs` | `993411f7726e32418669a03b75a11c41dbee5348d0e86f36c0f2cdd7b3810a13` |
 
 Python 训练 fixture 的合成样本和函数注入仅是测试设计，本代理未执行。即便控制器的合成数值、合成 checkpoint 或无 Torch 准备测试通过，也不能作为真实 Torch payload、真实数据训练、独立监督、进程树强杀或恢复等价的证据。长期任务启动前仍需在授权的新预算内完成实际恢复、互斥、暂停/停止、故障与损坏拒绝演练，并分别完成来源、强度和产品准入核验。训练、验证损失和技术恢复结果均不构成棋力结论。
+
+## 后续授权窗口：合成 Torch 恢复工程检查
+
+后续用户授权了新的独立十分钟 CPU/GPU 工程检查窗口；旧实验截止时间没有改变。本代理仍未执行 Torch，而是只读核对了 `working/tmp/high-level-ai-20261117/c-engineering-window-20261118-v1/` 下的协议与运行收据。协议 SHA-256 `ee984a0150e2db8ff4433c20bdfb5dbdbece9d14c475c036a5b60b1d8ef6f8e6`，固定 2026-11-18 14:54:52.103 至 15:04:52.103（北京时间），单 worker 上限 60 秒；`synthetic-fixture-attempt-1.json` SHA-256 `8574a4fb3f1d2381f51f6370b451bd16686a4c6a7d0bafb47577e43cdc973b80`。收据绑定的协议、命令和 7 项源码/解释器 hash 均与当前字节一致，记录退出码 0、signal null、6 tests / 43.081 秒，外层耗时 53.516 秒。
+
+收据列出的保留根目录确有 CPU 与 CUDA 各自的 `head_only`、`joint` 四组，每组包括一次完整运行和 `interrupted-0` 至 `interrupted-3` 四个恢复分支；各分支最终 checkpoint、candidate 和 step 2 的 COMPLETE progress 均存在，且各分支 candidate 字节与同组不间断候选一致。CUDA 候选元数据记录 RTX 4060 Laptop GPU 与 Torch 2.7.1+cu118。测试源码对四种函数注入后恢复的完整 checkpoint 状态树作对照，并对完成态以零预算、模拟时间越过 deadline 且禁止构造模型和优化器的条件检查只读返回。
+
+这些是合成 g5 输入和函数抛错恢复；中断分支的最终 checkpoint 已由恢复过程覆盖，保留目录不能独立重建注入瞬间。此结果不证明真实进程树强杀、独立监督恢复、原生轨迹来源、真实产品拟合、棋力或设备准入。
+
+## 后续前向对照与监督入口阻断
+
+已只读核对 `working/tmp/high-level-ai-20261117/c-engineering-window-20261118-v1/trained-parity-summary.json`，SHA-256 `c1c9b70bea1e689f9392c20fb438da0502e05393694e5be6cfb54826eef54ff6`。摘要记录在固定窗口结束前完成四个合成恢复候选、三个输入、CPU 和 CUDA 的 24 行前向对照；6 项源/解释器 hash、协议 hash、4 个候选原文与 request/response 绑定、3 个样本来源文件 hash 和 response 中请求 hash 均与现有文件一致。三个样本的 Python canonical hash 亦经标准库重算核对。
+
+24 行 CPU/CUDA value 均非零；用摘要保留的 JS value 和对应 raw response 重算，各组最大 value 差与摘要一致，总最大为 `7.945640829315481e-10`。摘要记录的 logits、probabilities 和 value 最大绝对误差均小于 `1e-4`，其中全项最大为 `3.609043042196447e-8`。**现有摘要未保留完整 JS logits/probabilities 数组**，因此本次只核对了这些误差的记录及其汇总，不能仅凭现存 raw response 独立重算那两类差异。本代理未执行 Torch 或 JS 模型前向。
+
+三个输入中一个来自合成恢复 fixture，另两个来自原生 g5 工程 fixture；四个候选均来自合成恢复训练，并非原生训练闭环。原始 response 文件没有在该摘要中单独列出文件 hash，以上是文件间绑定与记录核验，不能升级为外部来源认证。数值对照不证明完整规则表示、搜索表现、棋力或产品准入。
+
+**当前仍有首次受监督启动的确定性接口阻断。** `web/tools/supervise-three-player-job.mjs` 为相同 run root 先执行递归 `mkdir`，而 `web/tools/prepare-native-policy-value-data-v1.mjs` 的 fresh 路径随后对该目录再次执行独占 `mkdir(runRoot)`；因此正常首次受监督调用会遇到 `EEXIST`。已有 prepare-only 工程检查不能替代这一真实 supervisor 入口。须修复两者对预创建目录及既有监督证据的契约，并以不启动新训练的有界工程反例验证；在此之前不能宣称该监督训练链可启动或通过长期恢复门。

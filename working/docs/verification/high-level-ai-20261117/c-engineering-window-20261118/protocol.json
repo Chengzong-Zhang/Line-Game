@@ -1,0 +1,27 @@
+{
+  "schema": "native-c-engineering-authorized-window-v1",
+  "authorisation": "User explicitly allowed up to ten additional minutes of local CPU/GPU engineering verification.",
+  "start_epoch_ms": 1794984892103,
+  "deadline_epoch_ms": 1794985492103,
+  "started_utc": "2026-11-18T06:54:52.103Z",
+  "deadline_utc": "2026-11-18T07:04:52.103Z",
+  "maximum_seconds": 600,
+  "original_experiment_deadline_epoch_ms": 1794981188343,
+  "git_head": "a1a2872e7ad4d95d32903830f9e28368d5fae546",
+  "source_hashes": {
+    "web/tools/verify_native_policy_value_training_v1.py": "2329af5b978b28905afa70dab707c50abd6ff319155e9a0fd64011d3544812e1",
+    "web/tools/train_native_policy_value_v1.py": "7de165f5c6bc5af9d243fdfb3218ee51a74f72e792aea558459280f37862c21b",
+    "web/tools/native_policy_value_core_v1.py": "3ac9b0bf15b300f721be4ed6e7924ea935233d67f5fae3ffa61bad98d4abb679",
+    "web/tools/train_defensive_neural_v1.py": "885212439c54a45434596607cba7ae86cdc131dbe71910c41ca31b3d97e3f3a7",
+    "web/tools/prepare-native-policy-value-data-v1.mjs": "c4660db69dc1f2478bc8b6b6c7859c7109ba5ee382e686dc8de95fa7bb845e37",
+    "web/tools/native-policy-value-target-unit-v1.mjs": "4b722bf8948eb1ffd8b103443c83e2da2cac12e2dad81587f13b94573c6b33ed",
+    "C:/Users/zcz/anaconda3/envs/rl310/python.exe": "ab4eea482338433355b60533c0f4af111a0ca21b392b4c4a4db35077de21eda6"
+  },
+  "command": [
+    "C:/Users/zcz/anaconda3/envs/rl310/python.exe",
+    "web/tools/verify_native_policy_value_training_v1.py"
+  ],
+  "single_worker_cap_ms": 60000,
+  "scope": "Synthetic g5 training-component recovery/numerical checks only; no product fitting, strength games, publishing or paid services",
+  "retained_evidence": "working/tmp/native-pv-test-only-*; interruptions and checkpoints are retained"
+}

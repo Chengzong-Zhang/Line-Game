@@ -1,0 +1,234 @@
+{
+  "schema": "native-c-trained-cpu-cuda-js-parity-v1",
+  "status": "PASS_NUMERICAL_SYNTHETIC_TRAINING_NOT_PRODUCT",
+  "protocol_sha256": "ee984a0150e2db8ff4433c20bdfb5dbdbece9d14c475c036a5b60b1d8ef6f8e6",
+  "deadline_epoch_ms": 1794985492103,
+  "finished_utc": "2026-11-18T07:01:22.912Z",
+  "source_hashes": {
+    "web/tools/verify_native_trained_forward_v1.py": "e5a001854bd81935e698165a323069fb11b8560669983437f4c2609b3ee835a3",
+    "web/tools/native_policy_value_core_v1.py": "3ac9b0bf15b300f721be4ed6e7924ea935233d67f5fae3ffa61bad98d4abb679",
+    "web/tools/train_defensive_neural_v1.py": "885212439c54a45434596607cba7ae86cdc131dbe71910c41ca31b3d97e3f3a7",
+    "web/tools/native-policy-value-trained-inference-v1.mjs": "f222dced3c33622165a1d84014c9c6a9110cbe99be74d91135335efa3c3a200a",
+    "web/tools/python-candidate-envelope-v1.mjs": "e09dee7eb6963e57877d7dfc83dffc7a3e260d7c918935ed5fcc21d70e46e549",
+    "C:/Users/zcz/anaconda3/envs/rl310/python.exe": "ab4eea482338433355b60533c0f4af111a0ca21b392b4c4a4db35077de21eda6"
+  },
+  "sample_sources": [
+    {
+      "path": "working/tmp/native-pv-test-only-xdldk24x/cpu-head_only/run/prepared/00000000.json",
+      "sha256": "fc06ea23afba4671b7f7a2c3d1fd2866a401ca1d98b49fe2bbf4126d07d4d5b5",
+      "unit": 0,
+      "scope": "synthetic recovery"
+    },
+    {
+      "path": "working/tmp/native-pv-controller-fixture-81bnDF/fit/prepared/00000001.json",
+      "sha256": "110f93aec057b91813d0339bac69cf5c299aae148edbf70f9ee93835d194104a",
+      "unit": 1,
+      "scope": "native g5 engineered fixture"
+    },
+    {
+      "path": "working/tmp/native-pv-controller-fixture-81bnDF/fit/prepared/00000001.json",
+      "sha256": "110f93aec057b91813d0339bac69cf5c299aae148edbf70f9ee93835d194104a",
+      "unit": 2,
+      "scope": "native g5 engineered fixture"
+    }
+  ],
+  "samples": 3,
+  "candidates": 4,
+  "python_forward_rows": 24,
+  "tolerance": 0.0001,
+  "max_absolute_error": {
+    "cpu": {
+      "logits": 1.1872378198607425e-8,
+      "probabilities": 2.0187165994389744e-8,
+      "value": 7.945640829315481e-10
+    },
+    "cuda": {
+      "logits": 8.464360178039865e-9,
+      "probabilities": 3.609043042196447e-8,
+      "value": 4.044984052570255e-10
+    }
+  },
+  "reports": [
+    {
+      "kind": "cpu-head_only",
+      "path": "working/tmp/native-pv-test-only-xdldk24x/cpu-head_only/run/candidate.json",
+      "candidate_sha256": "d62ba6167b3dba698dd9c1bd25cb09090b1a515b0edd5150716e13979b924a4d",
+      "step": 2,
+      "mode": "head_only",
+      "nonzero_value_branch": true,
+      "js_values": [
+        0.0057895946062963095,
+        0.006301909747831443,
+        0.006423959274578596
+      ],
+      "max_absolute_error": {
+        "cpu": {
+          "logits": 7.833182495871338e-9,
+          "probabilities": 2.0187165994389744e-8,
+          "value": 4.0296473189510573e-10
+        },
+        "cuda": {
+          "logits": 7.833182495871338e-9,
+          "probabilities": 3.609043042196447e-8,
+          "value": 4.0296473189510573e-10
+        }
+      },
+      "environment": {
+        "python": "3.10.20",
+        "python_executable_sha256": "ab4eea482338433355b60533c0f4af111a0ca21b392b4c4a4db35077de21eda6",
+        "torch": "2.7.1+cu118",
+        "cuda": "11.8",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "cudnn": 90100
+      },
+      "execution": {
+        "command": [
+          "C:/Users/zcz/anaconda3/envs/rl310/python.exe",
+          "web/tools/verify_native_trained_forward_v1.py"
+        ],
+        "elapsed_ms": 6809.814,
+        "exit_code": 0,
+        "signal": null,
+        "error": null,
+        "stderr": ""
+      }
+    },
+    {
+      "kind": "cpu-joint",
+      "path": "working/tmp/native-pv-test-only-xdldk24x/cpu-joint/run/candidate.json",
+      "candidate_sha256": "487900761c4d5034f8af347aa898c8860315e94baebf9594accaa487aa8fc811",
+      "step": 2,
+      "mode": "joint",
+      "nonzero_value_branch": true,
+      "js_values": [
+        0.005854201870616314,
+        0.006351097751093956,
+        0.0064787548647012045
+      ],
+      "max_absolute_error": {
+        "cpu": {
+          "logits": 1.1828934123880863e-8,
+          "probabilities": 1.0160992880425823e-8,
+          "value": 5.26824169358453e-10
+        },
+        "cuda": {
+          "logits": 8.464360178039865e-9,
+          "probabilities": 1.964132950726949e-8,
+          "value": 4.044984052570255e-10
+        }
+      },
+      "environment": {
+        "python": "3.10.20",
+        "python_executable_sha256": "ab4eea482338433355b60533c0f4af111a0ca21b392b4c4a4db35077de21eda6",
+        "torch": "2.7.1+cu118",
+        "cuda": "11.8",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "cudnn": 90100
+      },
+      "execution": {
+        "command": [
+          "C:/Users/zcz/anaconda3/envs/rl310/python.exe",
+          "web/tools/verify_native_trained_forward_v1.py"
+        ],
+        "elapsed_ms": 6161.2971,
+        "exit_code": 0,
+        "signal": null,
+        "error": null,
+        "stderr": ""
+      }
+    },
+    {
+      "kind": "cuda-head_only",
+      "path": "working/tmp/native-pv-test-only-xdldk24x/cuda-head_only/run/candidate.json",
+      "candidate_sha256": "c87b89f1306049b8755082ad9122a8e68080f108e1d2054463b2125dee8247f3",
+      "step": 2,
+      "mode": "head_only",
+      "nonzero_value_branch": true,
+      "js_values": [
+        0.0057895944613751684,
+        0.006301909620227908,
+        0.0064239591459154775
+      ],
+      "max_absolute_error": {
+        "cpu": {
+          "logits": 7.833182495871338e-9,
+          "probabilities": 2.0187165994389744e-8,
+          "value": 5.305682672721024e-10
+        },
+        "cuda": {
+          "logits": 7.833182495871338e-9,
+          "probabilities": 3.609043042196447e-8,
+          "value": 2.0226209509338622e-10
+        }
+      },
+      "environment": {
+        "python": "3.10.20",
+        "python_executable_sha256": "ab4eea482338433355b60533c0f4af111a0ca21b392b4c4a4db35077de21eda6",
+        "torch": "2.7.1+cu118",
+        "cuda": "11.8",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "cudnn": 90100
+      },
+      "execution": {
+        "command": [
+          "C:/Users/zcz/anaconda3/envs/rl310/python.exe",
+          "web/tools/verify_native_trained_forward_v1.py"
+        ],
+        "elapsed_ms": 6430.448800000002,
+        "exit_code": 0,
+        "signal": null,
+        "error": null,
+        "stderr": ""
+      }
+    },
+    {
+      "kind": "cuda-joint",
+      "path": "working/tmp/native-pv-test-only-xdldk24x/cuda-joint/run/candidate.json",
+      "candidate_sha256": "6395f9b9ca05d6d0805c71c4806269fa975ac5ac0ab2b1b720117c82c10bc589",
+      "step": 2,
+      "mode": "joint",
+      "nonzero_value_branch": true,
+      "js_values": [
+        0.005854201725762756,
+        0.006351097623671696,
+        0.006478754736204713
+      ],
+      "max_absolute_error": {
+        "cpu": {
+          "logits": 1.1872378198607425e-8,
+          "probabilities": 1.0174084907887959e-8,
+          "value": 7.945640829315481e-10
+        },
+        "cuda": {
+          "logits": 8.076395078757126e-9,
+          "probabilities": 1.9628237479807353e-8,
+          "value": 2.226647451489261e-10
+        }
+      },
+      "environment": {
+        "python": "3.10.20",
+        "python_executable_sha256": "ab4eea482338433355b60533c0f4af111a0ca21b392b4c4a4db35077de21eda6",
+        "torch": "2.7.1+cu118",
+        "cuda": "11.8",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "cudnn": 90100
+      },
+      "execution": {
+        "command": [
+          "C:/Users/zcz/anaconda3/envs/rl310/python.exe",
+          "web/tools/verify_native_trained_forward_v1.py"
+        ],
+        "elapsed_ms": 6243.550599999999,
+        "exit_code": 0,
+        "signal": null,
+        "error": null,
+        "stderr": ""
+      }
+    }
+  ],
+  "limitations": [
+    "Weights came from synthetic g5 recovery tests, not a product training experiment.",
+    "Two observations use native g5 fixture encoding; this is not independent rules or complete history representation proof.",
+    "Numerical parity does not establish search quality, strength, phone timing or runtime admission."
+  ]
+}

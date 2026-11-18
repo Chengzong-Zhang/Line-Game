@@ -1,0 +1,27 @@
+{
+  "schema": "native-c-engineering-window-closure-v1",
+  "status": "CLOSED_ENGINEERING_SCOPE_NOT_PRODUCT",
+  "metadata_finalized_utc": "2026-11-18T07:10:24.587745+00:00",
+  "start_epoch_ms": 1794984892103,
+  "deadline_epoch_ms": 1794985492103,
+  "last_compute_finished_utc": "2026-11-18T07:01:22.912Z",
+  "active_verification_workers_observed": 0,
+  "artifacts": [
+    {
+      "file": "protocol.json",
+      "sha256": "ee984a0150e2db8ff4433c20bdfb5dbdbece9d14c475c036a5b60b1d8ef6f8e6",
+      "bytes": 1761
+    },
+    {
+      "file": "synthetic-fixture-receipt.json",
+      "sha256": "8574a4fb3f1d2381f51f6370b451bd16686a4c6a7d0bafb47577e43cdc973b80",
+      "bytes": 3548
+    },
+    {
+      "file": "trained-parity-summary.json",
+      "sha256": "c1c9b70bea1e689f9392c20fb438da0502e05393694e5be6cfb54826eef54ff6",
+      "bytes": 8129
+    }
+  ],
+  "scope": "Synthetic recovery and numerical checks only; no product model or strength admission"
+}
