@@ -1,0 +1,74 @@
+{
+  "schema": "lifeline-defense-quality-pilot-launch-receipt-v1",
+  "status": "SUPERVISED_LOOP_LAUNCHED_NOT_STRENGTH_ADMITTED",
+  "observed_at": "2026-11-18T19:19:18.874Z",
+  "launch_event_epoch_ms": 1795028553380,
+  "start_epoch_ms": 1794998400277,
+  "deadline_epoch_ms": 1795034400277,
+  "job": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\defense-quality-pilot-1\\job.json",
+  "job_sha256": "9645f5ee8a61a8e37be0522e1993c181b670fad65fd47bb46e2a1a68afb2ce0f",
+  "config_sha256": "d4f1bcdd791aae55977de26b018019569d52c583ea28653dd4b128bb8f7b8ac5",
+  "plan_sha256": "4fb7123078e6f05b288c7956fad51c8c95752f04f1600c78f027f013b4c80e83",
+  "parent_candidate_sha256": "d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15",
+  "source_pins_count": 96,
+  "prelaunch_source_closure_match": true,
+  "launch_gate_remaining_ms": 5847952,
+  "supervisor": {
+    "identity": "2fb47e68a2b9838d5759b9aadeae806cbf8b74844b07c5659b73289c723573d7",
+    "status": "RUNNING",
+    "pid": 35764,
+    "worker_pid": 31672,
+    "attempts": 1
+  },
+  "cycle": {
+    "phase": "data",
+    "status": "RUNNING",
+    "identity": "bfed767db1d94e7f9f122123927791e8ce5f07aec98d9cc4f5627ad8208017ff",
+    "active_job": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\defense-quality-pilot-1\\g001\\data\\job.json",
+    "completed_generations": 0
+  },
+  "active_progress": {
+    "status": "RUNNING",
+    "identity": "b3664f24467fc07f36305084e383bd0119b272a7b777fa9819d8760cabb9d9ab",
+    "progress_units": 174,
+    "completed_games": 9,
+    "planned_games": 10
+  },
+  "login_registration_sha256": "fe03b9f0cfb917d4c58a51b97a88d695b8e9519166c16d45b793dcd2a705849a",
+  "guard": {
+    "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tools\\resume-native-loop-job-20261119.ps1",
+    "sha256": "43908cb101e7db4c2322d12ef6564793c92deac1e59c312cdc0af70297c3871a",
+    "task": "LIFELINE-NativeAI-Loop-1794998400277-LoginResume",
+    "principal": {
+      "UserId": "zcz",
+      "LogonType": 3,
+      "RunLevel": 0
+    },
+    "triggers": [
+      {
+        "UserId": "LAPTOP-MSUEU3UR\\zcz",
+        "EndBoundary": "2026-11-19T04:40:00",
+        "StartBoundary": null,
+        "Enabled": true
+      }
+    ],
+    "self_test_cases": 19,
+    "check_only_result": "BLOCKED_SUPERVISOR_LIVE",
+    "actual_login_recovery_tested": false
+  },
+  "planned": {
+    "data_games": 10,
+    "training_games": 8,
+    "validation_selfplay_games": 2,
+    "replay_max_games": 40,
+    "joint_cuda_updates": 300,
+    "canonical_dev_games": 8,
+    "seed": 20261122
+  },
+  "limitations": [
+    "A live data stage is not a completed fit or a strength improvement.",
+    "The new candidate will have trained on the four prior final prefixes; those are development data for it.",
+    "The original absolute compute deadline is unchanged.",
+    "Checkpoint and source checks do not establish human, phone or product admission."
+  ]
+}

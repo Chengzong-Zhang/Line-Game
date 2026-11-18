@@ -1,57 +1,57 @@
 # 当前执行入口（2026-11-19）
 
-Goal active，未达到AlphaGo/最高棋力。实际工作树 C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line game，branch codex/high-level-ai-20261117。原入口只读。保护用户旧C44ae tab7、存档、旧包和预览服务。无push/部署/付费算力/自动产品晋升授权。
+Goal active，未达到AlphaGo/最高棋力或稳定胜现有强AI。实际工作树 C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line game，branch codex/high-level-ai-20261117。原入口只读。保护用户旧C44ae tab7、存档、旧包和旧服务。无push/部署/付费算力/自动产品晋升授权。全Git/可获取PR/577提示词梳理已做，不重复扫描。
 
-原10小时窗口：start1794998400277，deadline1795034400277（北京时间04:40:00.277）；所有恢复、评测与浏览器验证共用，不重新计时。
+原10小时窗口 start1794998400277、deadline1795034400277（北京时间04:40:00.277），所有训练/恢复/评估共用，不重计时。建议04:39:50向当前实验STOP排空，绝对截止后不新开模型计算。
 
-## 当前运行与下一步
+## 当前唯一模型任务：防守数据质量pilot
 
 总根 working/tmp/high-level-ai-20261117/native-search-joint-10h-1794998400277。
 
-最终固定d0：round-2/joint/candidate.json，SHA d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15。32局=4个固定四手前缀×4对手×黑白换座，两批串行。spec SHA21afa4d9b122322c72d9a6389c2a1e8b3fa0dca034d68600fa161c6da01f5da6，不按中途结果切模型。
+当前总根/defense-quality-pilot-1 正在自动运行，03:02:33.380 worker启动，supervisor35764、outer worker31672（都须CIM核命令行和持久进展，不能只信PID）。外层job SHA9645f5ee8a61a8e37be0522e1993c181b670fad65fd47bb46e2a1a68afb2ce0f；config SHA d4f1bcdd791aae55977de26b018019569d52c583ea28653dd4b128bb8f7b8ac5；loop identity bfed767db1d94e7f9f122123927791e8ce5f07aec98d9cc4f5627ad8208017ff。03:19现场phase=data，9/10、174单位；当前状态会继续变化，必须读cycle-checkpoint/supervisor-state/active_job的progress。只读monitor session82387可poll，监视器观察超时不等于模型任务停止，禁止据此重启。
 
-第一批 auto-loop-1/g001/final-eval-1 已COMPLETE，16自然、9胜7负，0超时/错误/截断。job SHA21dd647a9df92c8bbbed68ce43b3b522aca713eb6f6de3a0bd22fd2b8b569e7a；CP SHA3b130815be2b7bbfabd2beac71b9ba44317cb2119533335eafc6d2ed453a1403。原监督器59720和worker57780已退出；zero-new-units原生重放exit0。90个job identity文件实际hash独立核验匹配。cut诊断实际1.213s，核64 setup+479自主动作，7败中6有多次失子/覆盖下降；49个下降事件的前一C动作均日志报告完整根覆盖、实际179–1024模拟，仍不能证明替代走法/可避免/根因。新报告FINAL-EVALUATION-BATCH1-REVIEW及FINAL-EVALUATION-BATCH1-NATIVE-REPLAY-CUTS-20261119。
+程序会自动 DATA10→convert→旧round2 30+新10 replay≤40→joint CUDA300→canonical dev8→decision。parent固定d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15。4个已暴露r2-eval前缀各C-vs-M3换座8train，旧r2-data-09 best自弈2val，C造数7.5s/1024/2048/16、τ1、seed20261122；M3请求7500但实际旧Worker内部最多5000。新候选训练过旧4prefix后，这32基准对它属于开发数据，不能再称独立泛化。dev门为8自然、≥6/8且incumbent2/2，仅隔离best；M3防守是否改善另看分项，门通过不代表目标达成。非自然data先前合格π可留但无z，不假称10局皆自然。GPU拟合/模型改善仍须真实receipt，不能把当前数据采集当fit完成。
 
-第二批 auto-loop-1/g001/final-eval-2 已启动16局，job SHA1a31d2a6589702c8bae9292d0d620fda1147e32163a9b73a1953debeb258970b。supervisor57248须核命令行/持久进展，不重启；AtLogOn任务已切final2并CheckOnly确认无重复，截止/principal/trigger不变。另有可选后续pilot正静态准备，尚未启动，见后段。
+本pilot已真正通过 --prepare/--check-ready 并启动，别再调用准备/初始检查（它们会因已有状态拒绝）。source96用nativeSelfplayLoopSourcePins真实只读重算一致，缺失/额外/变更均0；不改source/hash掩盖漂移。运行源run-native-selfplay-loop-v1 SHA8f2445fd1bce88ebcd53aca8bddde3fec9ad1e860b17bc618f9ea4f68a78f42a未改，复用既有Windows监督/guardian及恢复演练。outer job独立终端、内层增量CP，不重训已完成model/重下已完成game。原始执行树/模型/轨迹保持本地ignored。
 
-每批完成后零新增unit原生重放、紧凑统计。原deadline前排空，不能凑32局或延预算。建议04:39:50发当前job STOP。浏览器真实search验收留到批量评测结束，避免CPU竞争污染延迟。
+当前AtLogOn任务 LIFELINE-NativeAI-Loop-1794998400277-LoginResume 已切新 working/tools/resume-native-loop-job-20261119.ps1，SHA43908cb101e7db4c2322d12ef6564793c92deac1e59c312cdc0af70297c3871a，参数JobPath当前pilot/job.json及ExpectedJobSha256上述9645...。原User/Interactive/Limited/04:40 trigger保留；SelfTest19通过、实际CheckOnly BLOCKED_SUPERVISOR_LIVE，未启重复。新guard不传--resume、不清marker，只恢复旧RUNNING且无活监督器；INTERRUPTED/PAUSED/STOPPED/FATAL先查证，未做实际登录重启测试。注册raw收据在pilot/login-hook-registration.json，启动紧凑收据DEFENSE-QUALITY-PILOT-1-LAUNCH-20261119.json。
 
-只读汇总器 working/task/high-level-ai-20261117/report-final-evaluation-20261119.mjs，--spec ABS_g001/final-evaluation-spec-v1.json --output NEW_ABS_SCRATCH；未完成默认仅stdout PRELIMINARY，不能写最终结果；纯metadata回归已通过。原生cut诊断 diagnose-final-cut-losses-20261119.mjs SHAfd0ab088750c43c56909f08b1c311bcfb218a4d94b756dc298a57825ebeb8370，CLI --config ABS --config-sha256 HEX --checkpoint ABS --checkpoint-sha256 HEX --output NEW_ABS_SCRATCH --deadline-epoch-ms 1795034400277 --max-seconds 60。只重放实际动作/核完整状态和实际失子事件，不搜索/推理/出标签；使用action.searchStats.source/budget。first batch已实际完成，raw cut-loss-diagnosis-v1.json SHA bc3c7c65fd322acb15018ad14e6b3be503fc2149dab92714755fd4b8b868601e。后续final2同样在模型计算结束后做zero-unit与短cut诊断，再做完整32汇总；不要重跑first诊断。
+offline_budget_adversary目前只读等data/convert/replay并核来源/分组，不能阻挡core自动fit或另跑模型。fit完成可请其独立验完成计数、source、parent、24张张量变化及optimizer/RNG容器范围；本次若没有真实中断，不能称发生过真实模型恢复。
 
-## 第二批之后的空档与条件训练
+## 已完成的d0最终32与诊断
 
-1746已准备观测JSON-only检查已完成：同value输入但当前mask不同0对；同输入同mask但history集合不同6对，其中1对跨train/validation。报告AUTO-LOOP1-VALUE-INPUT-ALIAS-CHECK-20261119.json SHA bd784f05a047c73c516eb3c2dfb0e99cd117180628a4db0724f89dfd3fa951ef。尚无原生后继差异或败因证明。
+auto-loop-1/g001/final-eval-1和2均COMPLETE、各16自然、各9胜7负。两批旧supervisor59720/57248和worker均已退出，禁止再启动这些job。两批zero-new-units原生重放exit0，全部setup/自主动作、完整状态历史及终局area核过，没有重下。
 
-32局结束后可先跑 verify-value-history-successors-20261119.mjs（SHA67a933adebdb4356883c4ac7c6a617af98777c23670f5c1bb9756a59951967cc）：--fit-root ABS_auto-loop1/g001/fit --pairs-report ABS上述JSON --pairs-report-sha256 bd784... --output-root ABS总根/value-history-successors-20261119 --deadline-epoch-ms 1795034400277 --max-seconds 20。只核至多3对的原生前缀/共同合法单步后继；无模型或最优搜索；输出report.json/schema lifeline-native-history-one-step-audit-v1，COMPLETE_SINGLE_STEP_SCOPE或PARTIAL_UNKNOWN，不得提前写通过。原始witness留scratch。之后执行已准备的v2 supervised browser job（须尚余2分钟，见下段），再考虑新pilot。
+固定d0全32 =18胜0平14负、0超时/错误/非法/截断。oldC3/8、Minimax请求3为3/8、请求4为5/8、GAIL7/8；黑白各9/16。四前缀分别3/8、6/8、4/8、5/8。不是稳定击败旧C/M3，不叫最高或产品准入。两C同内部最多7.5s，classic上限实际5s；GAIL正常一次前推，M4大多partial，请求深度不等于完成深度。450个C动作accepted最大8374.125ms；432个PUCT根覆盖完整，18个0模拟是即时自然胜proof快捷，不是搜索失败。这里只是当前Node主机样本，不是手机/浏览器全场景保证。
 
-DEFENSE-QUALITY-PILOT-1已静态准备、未启动：只有32局/浏览器/alias短核查结束且原deadline尚余≥75分钟才启动，否则留待后续预算。复用现有自动loop，parent仍d0；10局数据=4个已暴露final四手prefix各C-vs-M3换座8局train+旧模板validation prefix best自弈2局val；C造数7.5s/1024/2048/16，τ1不变，replay旧round2 30+新10、joint300、seed20261122，再canonical8开发。配置/来源和成本须在启动前冻结；不改当前final2任何输入。新候选一旦学习这些prefix，旧32基准对它成为开发数据，不能再声称独立泛化；d0旧证据仍保留。更多模拟不能保证解决已实见完整根覆盖后的切断失败。新pilot登录恢复须用精确loop入口的新守卫，不能用只允许arena的当前守卫或旧硬编码auto-loop-1守卫；当前final2任务不提前改动。无新增算力/发布/自动产品准入授权。
+final spec SHA21afa4d9b122322c72d9a6389c2a1e8b3fa0dca034d68600fa161c6da01f5da6，summary在g001/final-evaluation-summary-v1.json SHA56efc8b67b03895ccd99365bfc0e43ee6a2e2f36dc358ef4b00635b5b0a95187。两批各90个job身份文件和arena78来源实际hash独立核验相符；报告FINAL-EVALUATION-RESULT-20261119.md/json。全祖先未见仍有更早B边界，4prefix不是32独立起点/真人盲测。
 
-该pilot现已静态准备完毕（尚无job/模型计算）：协议DEFENSE-QUALITY-PILOT-1-PROTOCOL-20261119.md，模板CONFIG SHA d4f1bcdd791aae55977de26b018019569d52c583ea28653dd4b128bb8f7b8ac5。`node working/tools/prepare-defense-quality-pilot-20261119.mjs --check-static` 通过；前序结束且≥75分钟时用`--prepare`独占生成总根/defense-quality-pilot-1/{config,job,plan}.json，不自动启动，再安装其独立AtLogOn入口并立即`--check-ready`/核时钟后启动现有supervisor。准备器SHA fefe4f5361dd533812a67e4626a3dd234b9b730b1e943e7d30671aba003b423c；96源闭包已由root用现有nativeSelfplayLoopSourcePins实际只读重算匹配，missing/extra/changed=0（无走子、前向、训练、子进程），真实loop启动仍会再核，不匹配必须查证而非改hash蒙混。新guard working/tools/resume-native-loop-job-20261119.ps1 SHA43908cb101e7db4c2322d12ef6564793c92deac1e59c312cdc0af70297c3871a，SelfTest19项通过、旧FATAL只读拒绝通过；尚未实际登录重启测试。guard不传--resume、不清用户marker，只恢复旧状态RUNNING且无当前监督器；INTERRUPTED等需明确处理。预算粗估56–69分钟+转换/核验/恢复，75分钟不保证完成，原04:40硬截止不变。
+cut诊断first raw SHA bc3c7c65fd322acb15018ad14e6b3be503fc2149dab92714755fd4b8b868601e，second a4d069ee92ae59ca789ab3ee01fae3b4ae26f2090928268fa3efdd66ec254fa8。14败中13局出现多次实际对手动作后的节点/占点覆盖下降，总122事件，前一C动作日志均根覆盖完整；不能据此证明可避免、最优替代或训练根因。完整根覆盖不证明后续应手/多步威胁覆盖。raw事件留scratch，紧凑报告已/待提交。
 
-## 已完成，不能重复或混淆
+## value/history短核查与v2真实浏览器均完成，不重复运行
 
-- round2=30自然局，842value/600policy；同父head和joint各300次CUDA。canonical参考head5胜3负、joint7胜1负，按固定规则选d0。只是同起点开发比较。
-- 程序auto-loop1完成新30自然局904自主动作，replay两批60局1746value/1191policy，自动500次CUDA joint更新产8877，24张参数均变化；数据/fit独立限定核验PASS。
-- 原dev为6自然+2timeout，controller decision FATAL，completed_generations仍0；不能resume原auto-loop。系统待机事件与异常时长相关，不证明唯一因果，原失败保留。
-- 两隔离续局均自然完成且候选输：白8877对d0为17:34，黑8877对M3为6:51。保留原9/2步；派生复制原6自然并在新identity原生重放8局，得4/8、incumbent1/2，未达6/8+2/2，保留d0。derived-best SHA132351a32a01f05704240edca1e4797f34bb14a0f04784093511d7ad587129ef。
-- 两代38条不同轨迹完整前缀审计0命中，但有更早非native祖先未检边界，不称完全未见/真人盲测。报告AUTO-LOOP1-DERIVED-DEV-FINAL-PREP-20261119。
-- 纯metadata恢复回归20例可重复运行 node web/tools/verify-native-dev-continuation-v1.mjs；不含真实search/训练。
-- 不能把真实程序data/replay/fit已完成说成自动整代/晋升成功；原loop终止于decision，续局只产生派生开发分析。
+1746 prepared观测JSON分组：同value输入但当前mask不同0对；同输入同mask但history集合不同6对，其中跨train/val至少1对。初始报告AUTO-LOOP1-VALUE-INPUT-ALIAS-CHECK-20261119.json SHA bd784f05a047c73c516eb3c2dfb0e99cd117180628a4db0724f89dfd3fa951ef。
 
-## 防待机与恢复
+原生后继短核查已运行exit0，总根/value-history-successors-20261119/report.json SHA ac72c60ba0fa5a09f25342b29e1b558d718996d51907d9b24258b8c988ef7cf2，3对/56共同单步/0差异、COMPLETE_SINGLE_STEP_SCOPE。不是一般未来等价或败因证明。来源/6个prepared与trajectory链只读独立核查相符，报告VALUE-HISTORY-SUCCESSOR-RESULT-20261119。
 
-working/tools/hold-native-ai-awake-20261119.ps1 SHA599e61ad4831eea4972659f17263dd62972bf8ccd885e92b3535f52aee9278b8，PID51820须核。System1+Execution3 API成功、Display=false，不改电源方案不挡主动休眠；powercfg全局清单权限不足，未做整机睡眠实测。总根ALLOW-SLEEP可释放，到deadline自动结束。
+v2 human-play bundle working/tmp/high-level-ai-20261117/native-pv-play-lab-v2/580a710637ce3a6efe74f32ffb847419e9fd3509be7f6146fa20651a04da3d94，139资源，candidate还是d0。旧2b7...为中间版，别交付。v1旧C44ae预算2.5s/64sim，不承接arena强度，用户旧tab7保持原样。
 
-原AtLogOn任务LIFELINE-NativeAI-Loop-1794998400277-LoginResume使用working/tools/resume-native-arena-login-20261119.ps1 -JobPath ABS -ExpectedJobSha256 SHA。CheckOnly不启第二进程；未实际重启登录测试；不动旧D20任务。
+v2 supervised真实Chrome已COMPLETE/exit0/1attempt，无错误，22.785s，两个脚本触发的实际AI回合PUCT464/433模拟，绘制机会7618.5/7610.7ms；新context/随机独占origin、离线刷新同状态、两座位、PASS、pause/resume、undo、v2导出原生重放覆盖。内部7.5s合作预算实际略越约4ms，不是硬抢占；只是有限桌面样本，非真人/iPhone/全部局面10秒。
 
-## 人机包与分工
+browser root working/tmp/high-level-ai-20261117/native-pv-v2-browser-supervised-20261119，job SHA4e14d3dc3507adfd9a230aa842a414d68eb069683a44e7c8ce9ff15af27c052d，source47e107eb1de0fd67a4a47d88273ca0a266cdf9d5714c835b1e05011d9b2b2d77。supervisor50056已完成且worker=null，包/11来源/guardian+exit收据独立只读匹配；未全局枚举Chrome PID。报告NATIVE-PV-PLAY-LAB-V2-BROWSER-RESULT-20261119。不要再对这一次性job启动/--resume，否则会改已冻结的pilot gate输入。当前暂无新用户origin预览服务；可在不触发AI的情况下起新的纯包loopback服务，别复用旧服务/开用户tab7。
 
-旧v1仅2.5s/64sim，不能承接本轮arena强度。新v2已构建：working/tmp/high-level-ai-20261117/native-pv-play-lab-v2/580a710637ce3a6efe74f32ffb847419e9fd3509be7f6146fa20651a04da3d94，共139资源静态全检通过。7500ms/1024sim/2048nodes/depth16、外10秒，v2 session verifier及同步晚落子回滚，真实GameController/合成时钟反例通过，恢复失败则锁定并保留先前存档。源码及工程收据已提交7b4ef05f。不动v1/旧包/tab7/服务；teacher正在准备独立Playwright验收脚本，批量评测结束前不要运行真实模型浏览器测试。更早2b7...为中间包，不能交付。
+## pilot完成后：预先定义的新前缀screen
 
-预算补核：native双方同配置内部最多7500ms，Minimax虽请求7500但旧Worker内部截为5000；GAIL正常一次前推/排序，并非5s搜索。joint参考请求深4的28动作均partial，不能声称每手完成深4或跨算法等内部预算。见AUTO-LOOP1-BUDGET-DEPTH-REVIEW-20261119。OBSERVATION审查另证实value只读nodes/relations、不读legal/actionfeatures；但尚无可达别名见证、未证明是本轮败因，不能直接以增加历史hash代替验证。
+standard_corpus已准备但尚未root复审/执行：working/task/high-level-ai-20261117/prepare-defense-quality-transfer-screen-20261119.mjs SHAaee6514f0148a4c07e36e2621155f533c940dea94baea8af141ea530db6eed5f；report-defense-quality-transfer-screen-20261119.mjs最新SHA7de8c88f2851ce3001e859aba7a13fc1910b656237cb72c0c21f7fd0d06a7ba9（旧946e...作废）；协议DEFENSE-QUALITY-TRANSFER-SCREEN-PROTOCOL-20261119.md。
 
-v2真实浏览器验收job已准备未运行：总根的同级 working/tmp/high-level-ai-20261117/native-pv-v2-browser-supervised-20261119/job.json，SHA4e14d3dc3507adfd9a230aa842a414d68eb069683a44e7c8ce9ff15af27c052d。现有supervise-ai-experiment入口启动，外层120s、worker115s、不重试、总deadline不变；runner SHA47e107eb1de0fd67a4a47d88273ca0a266cdf9d5714c835b1e05011d9b2b2d77，要求supervisor绑定，不能直接standalone跑。只有两批评估均终止、尚余至少2分钟时才执行；最终需supervisor COMPLETE+exit0+browser-report PASS，cleanup完成才PASS。
+这项仅在pilot外层COMPLETE、训练receipt完整、无活动子任务且原deadline尚余≥15分钟后运行准备器 --prepare。程序seed20261123生成2个合法4动作前缀（含PASS，拒绝提前终局），按新candidate/d0/44ae可追溯native祖先全部trajectory完整状态哈希排重，更早B未知；不是从未见首手/真人盲测。固定pilot g001/fit/candidate，无论canonical dev是否替换best都评它；vs d0 parent及M3，各prefix换座=8局。现有arena v6/supervisor/guardian/增量cp，native双方7.5s、classic实际5s、外10s，到原截止保存部分不凑数，15分钟不保证8局完。新scratch总根/defense-quality-transfer-screen-1，准备只打印start_command不自动启动；实际新prefix生成/新task恢复尚未执行。
 
-三个Terra：standard_corpus负责派生/前缀/final准备与v2复核；offline_budget_adversary负责算法审核/电源/登录hook；teacher_reply_coverage负责v2源码/fixture/构建。已完成全Git/577提示词/PR梳理，不重扫。
+若启动screen，先root复审小脚本并验证真实生成/来源，之后用已有supervisor启动，AtLogOn换回通用arena guard e178aa366c67781969f647286eda1bb119f1e1a9efa17fb47d7f7dfeee8528e3/新job hash，保留原trigger/principal；别让当前loop guard去恢复arena。只读report --output ABS_NEW_JSON，partial如实报告。不能将小样本当最高/稳定/手机准入。全部原始state/checkpoint留本地，紧凑协议/结果/脚本Git。
 
-算法回答见PROGRAM-TRAINING-STATUS-20261119.md。新增恢复工具/脚本/紧凑报告、NOW与v2等待分组提交；原始模型/轨迹/执行树保持本地ignored。冻结源码字节不能改；stage前后核相同。
+## 其他已完成历史与剩余边界
+
+round2已30自然、842value/600policy，同父head/joint各300CUDA，canonical head5/8、joint7/8，按既定规则选d0。auto-loop1已新30自然904动作、replay60/1746value/1191policy、500CUDA joint产8877，参数24张均变；但原dev6自然+2睡眠相关超时导致decision FATAL/completed_generations=0，不resume原auto-loop。两续局保留原9/2步自然均负，派生4/8、incumbent1/2，保留d0；原2超时不混入新32分母。
+
+持续防自动待机守卫 working/tools/hold-native-ai-awake-20261119.ps1 SHA599e61ad4831eea4972659f17263dd62972bf8ccd885e92b3535f52aee9278b8，PID51820需CIM核。System1+Execution3 API成功、Display=false，不改电源计划、不挡主动休眠；全局powercfg清单非提升不可读，不冒称整机睡眠验证。总根ALLOW-SLEEP可释放，deadline自动结束。
+
+还未通过：稳定击败用户/独立对手和盲测、iPhone18 Pro Max实机离线十秒、其他棋盘/多人/多起点/拓扑、普通产品准入和发布。训练数据源C例外已明确批准，不再重复问方法授权；本轮总10小时结束后新模型计算必须有新增预算，不能重置旧截止。Goal不缩小、不假完结。

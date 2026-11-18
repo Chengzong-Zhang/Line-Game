@@ -1,0 +1,223 @@
+{
+  "status": "PASS_METADATA_BYTE_AUDIT",
+  "scope": "Read-only standard-library metadata and byte checks; no rules replay, search or inference.",
+  "hashes": {
+    "spec": "4bbbab718724c084e96a1877b2660f248fa88beed33f8061654c07649695f7a2",
+    "config": "e1f76a95066d61c37465fa118e9da0210cbdafc4d982fcfff542e68c795b4acf",
+    "job": "ad608ca0d716716ba268e74cf70ff4cc70e562f83268154789bd01f0104536bd",
+    "checkpoint": "8ee8054dd608e97b19c53787b1bc7701fa1b771d58721a35f13728f58f3bed2b",
+    "summary": "83cac369efbf6f8581f28ef6e6c36653221979104d6d16593883737fa8c955c3",
+    "split": "0a86fc522c5ef2a1196c06fd487bc8f089d3ddaebe41575542773e4d42a0d053",
+    "dataset": "ef9342425de9e7b5b4b343c7f33fb6b3c6f47855c67bc0b7d852d1f4116f0c4b",
+    "replay": "e926395d8bc4742bc445ba2fff8ddd76c5b7c24b505482ec7d885149bfb9e413"
+  },
+  "source_pins_count": 78,
+  "supervision": {
+    "attempts": 1,
+    "abnormal_exits": 0,
+    "progress_units": 211
+  },
+  "games": [
+    {
+      "id": "opening-r2-eval-1-black-0-white-2",
+      "status": "terminal",
+      "split": "train",
+      "opening": "r2-eval-1",
+      "black_profile": 0,
+      "white_profile": 2,
+      "actions": 13
+    },
+    {
+      "id": "opening-r2-eval-1-black-2-white-0",
+      "status": "terminal",
+      "split": "train",
+      "opening": "r2-eval-1",
+      "black_profile": 2,
+      "white_profile": 0,
+      "actions": 11
+    },
+    {
+      "id": "opening-r2-eval-2-black-0-white-2",
+      "status": "terminal",
+      "split": "train",
+      "opening": "r2-eval-2",
+      "black_profile": 0,
+      "white_profile": 2,
+      "actions": 10
+    },
+    {
+      "id": "opening-r2-eval-2-black-2-white-0",
+      "status": "terminal",
+      "split": "train",
+      "opening": "r2-eval-2",
+      "black_profile": 2,
+      "white_profile": 0,
+      "actions": 28
+    },
+    {
+      "id": "opening-r2-eval-3-black-0-white-2",
+      "status": "terminal",
+      "split": "train",
+      "opening": "r2-eval-3",
+      "black_profile": 0,
+      "white_profile": 2,
+      "actions": 11
+    },
+    {
+      "id": "opening-r2-eval-3-black-2-white-0",
+      "status": "terminal",
+      "split": "train",
+      "opening": "r2-eval-3",
+      "black_profile": 2,
+      "white_profile": 0,
+      "actions": 46
+    },
+    {
+      "id": "opening-r2-eval-4-black-0-white-2",
+      "status": "terminal",
+      "split": "train",
+      "opening": "r2-eval-4",
+      "black_profile": 0,
+      "white_profile": 2,
+      "actions": 11
+    },
+    {
+      "id": "opening-r2-eval-4-black-2-white-0",
+      "status": "terminal",
+      "split": "train",
+      "opening": "r2-eval-4",
+      "black_profile": 2,
+      "white_profile": 0,
+      "actions": 5
+    },
+    {
+      "id": "opening-r2-data-09-black-0-white-1",
+      "status": "terminal",
+      "split": "validation",
+      "opening": "r2-data-09",
+      "black_profile": 0,
+      "white_profile": 1,
+      "actions": 17
+    },
+    {
+      "id": "opening-r2-data-09-black-1-white-0",
+      "status": "terminal",
+      "split": "validation",
+      "opening": "r2-data-09",
+      "black_profile": 1,
+      "white_profile": 0,
+      "actions": 49
+    }
+  ],
+  "mixed": {
+    "counts": {
+      "policy": 127,
+      "terminal_only": 74,
+      "natural_values": 201
+    },
+    "by_split": {
+      "train": {
+        "policy": 63,
+        "terminal_only": 72
+      },
+      "validation": {
+        "policy": 64,
+        "terminal_only": 2
+      }
+    },
+    "by_actor": {
+      "BLACK": {
+        "policy": 53,
+        "terminal_only": 49
+      },
+      "WHITE": {
+        "terminal_only": 25,
+        "policy": 74
+      }
+    },
+    "declared_quality": {
+      "eligible": 127,
+      "skipped_by_reason": {
+        "non_native_profile": 69,
+        "not_visit_search": 5
+      },
+      "visits_per_root_min": 6.125,
+      "visits_per_root_median": 19.35,
+      "total_visits": 46908,
+      "total_roots": 2278,
+      "excess_visits": 44630,
+      "mean_policy_entropy_nats": 1.4111003332486471
+    }
+  },
+  "replay": {
+    "input_batches": [
+      {
+        "id": "round2",
+        "manifest_sha256": "2053d529ec424da2a5fccc165cea3b0a34d94537fec5604434dc5c2d1e1ab726",
+        "manifest_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\dataset\\manifest.json"
+      },
+      {
+        "id": "g001",
+        "manifest_sha256": "ef9342425de9e7b5b4b343c7f33fb6b3c6f47855c67bc0b7d852d1f4116f0c4b",
+        "manifest_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\defense-quality-pilot-1\\g001\\dataset-1\\manifest.json"
+      }
+    ],
+    "per_batch": {
+      "round2": {
+        "games": 30,
+        "records": 60,
+        "units": 842
+      },
+      "g001": {
+        "games": 10,
+        "records": 20,
+        "units": 201
+      }
+    },
+    "counts": {
+      "policy": 727,
+      "value": 1043,
+      "terminal_only": 316
+    },
+    "by_split": {
+      "train": {
+        "policy": 463,
+        "terminal_only": 232
+      },
+      "validation": {
+        "policy": 264,
+        "terminal_only": 84
+      }
+    },
+    "value_by_actor": {
+      "BLACK": 523,
+      "WHITE": 520
+    },
+    "shared_initial_states": 0,
+    "duplicates": {
+      "states_across_games": 23,
+      "occurrences": 53,
+      "excess_occurrences": 30
+    },
+    "physical_games": 40
+  },
+  "schema": "lifeline-defense-quality-pilot-1-data-replay-review-v1",
+  "verification": {
+    "command": "python -X utf8 \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\defense-quality-pilot-1\\audit-pilot-data-readonly.py\"",
+    "audit_script_sha256": "45f2b6f7113958b7a77886b6bece0c349be53fb5bb64508a12af593495643acc",
+    "exit_code": 0,
+    "source_summary_pins_verified": 77,
+    "data_checkpoint_seal": "matched (Node built-in JSON.stringify + SHA-256)",
+    "data_supervisor_state_seal": "matched (Node built-in JSON.stringify + SHA-256)",
+    "cycle_checkpoint_seal": "matched at fit-phase snapshot",
+    "seal_check_method": "Delete integrity from parsed object, SHA-256 of JSON.stringify(body), compare to integrity.",
+    "note": "The cycle checkpoint is live and may transition after this observation; the recorded committed manifest hashes identify the audited artifacts."
+  },
+  "limitations": [
+    "Metadata and raw-byte audit only: no game engine replay, model inference, new search, or independent rule reimplementation.",
+    "Policy is approximate search visit distribution, not an exact Minimax teacher label; value is observed mixed-behavior natural-terminal result.",
+    "Previously evaluated r2-eval-1 to r2-eval-4 are now training prefixes and cannot serve as independent holdout.",
+    "Shared prior training ancestry and repeated states limit independence; results do not establish strength improvement or product admission.",
+    "Native internal search budget 7500 ms; Minimax requested 7500 ms but its worker caps internal deadline at 5000 ms; do not call the internal budgets equal."
+  ]
+}

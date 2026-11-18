@@ -1,0 +1,102 @@
+{
+  "schema": "lifeline-final-native-replay-receipt-v1",
+  "status": "BOTH_COMPLETE_BATCHES_REPLAYED_ZERO_NEW_UNITS",
+  "scope": "Recorded full rules/history/actions and terminal discrete area; same native engine, no new game, model inference or optimal search",
+  "planned_games": 32,
+  "natural_games": 32,
+  "batches": [
+    {
+      "batch": 1,
+      "config_sha256": "e9de794012e62a164db59896371b3ee0355c634ba0fd52ce600949088394c364",
+      "checkpoint_sha256": "3b130815be2b7bbfabd2beac71b9ba44317cb2119533335eafc6d2ed453a1403",
+      "checkpoint_units_before_from_completion": 495,
+      "checkpoint_units_after_replay": 495,
+      "setup_actions": 64,
+      "autonomous_actions": 479,
+      "zero_new_units_replay_command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\run-ai-baseline-arena-20261117.mjs",
+        "--config",
+        "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\final-eval-1\\config.json",
+        "--run-root",
+        "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\final-eval-1",
+        "--max-new-units",
+        "0"
+      ],
+      "zero_new_units_replay_exit_code": 0,
+      "diagnostic_command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\task\\high-level-ai-20261117\\diagnose-final-cut-losses-20261119.mjs",
+        "--config",
+        "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\final-eval-1\\config.json",
+        "--config-sha256",
+        "e9de794012e62a164db59896371b3ee0355c634ba0fd52ce600949088394c364",
+        "--checkpoint",
+        "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\final-eval-1\\checkpoint.json",
+        "--checkpoint-sha256",
+        "3b130815be2b7bbfabd2beac71b9ba44317cb2119533335eafc6d2ed453a1403",
+        "--output",
+        "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\final-eval-1\\cut-loss-diagnosis-v1.json",
+        "--deadline-epoch-ms",
+        "1795034400277",
+        "--max-seconds",
+        "60"
+      ],
+      "diagnostic_exit_code": 0,
+      "diagnostic_sha256": "bc3c7c65fd322acb15018ad14e6b3be503fc2149dab92714755fd4b8b868601e",
+      "diagnostic_elapsed_ms": 1213,
+      "natural_losses": 7,
+      "repeated_loss_games": 6,
+      "observed_loss_events": 49
+    },
+    {
+      "batch": 2,
+      "config_sha256": "7fecc6c7594170513d9260bafcb6d2817bbdd5ed293a6f7bcf39ebb079568b10",
+      "checkpoint_sha256": "caf258d23586d581ae47e1347ab815679f4472cd3ba6727a4db31c4c3ee0bc72",
+      "checkpoint_units_before_from_completion": 432,
+      "checkpoint_units_after_replay": 432,
+      "setup_actions": 64,
+      "autonomous_actions": 416,
+      "zero_new_units_replay_command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\run-ai-baseline-arena-20261117.mjs",
+        "--config",
+        "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\final-eval-2\\config.json",
+        "--run-root",
+        "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\final-eval-2",
+        "--max-new-units",
+        "0"
+      ],
+      "zero_new_units_replay_exit_code": 0,
+      "diagnostic_command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\task\\high-level-ai-20261117\\diagnose-final-cut-losses-20261119.mjs",
+        "--config",
+        "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\final-eval-2\\config.json",
+        "--config-sha256",
+        "7fecc6c7594170513d9260bafcb6d2817bbdd5ed293a6f7bcf39ebb079568b10",
+        "--checkpoint",
+        "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\final-eval-2\\checkpoint.json",
+        "--checkpoint-sha256",
+        "caf258d23586d581ae47e1347ab815679f4472cd3ba6727a4db31c4c3ee0bc72",
+        "--output",
+        "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\final-eval-2\\cut-loss-diagnosis-v1.json",
+        "--deadline-epoch-ms",
+        "1795034400277",
+        "--max-seconds",
+        "60"
+      ],
+      "diagnostic_exit_code": 0,
+      "diagnostic_sha256": "a4d069ee92ae59ca789ab3ee01fae3b4ae26f2090928268fa3efdd66ec254fa8",
+      "diagnostic_elapsed_ms": 977,
+      "natural_losses": 7,
+      "repeated_loss_games": 7,
+      "observed_loss_events": 73
+    }
+  ],
+  "limitations": [
+    "Exit codes are from root actual tool calls; metadata reviewers did not rerun these commands.",
+    "Source and job identity audits are in FINAL-EVALUATION-RESULT-20261119.",
+    "Loss events do not prove forced defeat, avoidability, or a better alternative."
+  ]
+}

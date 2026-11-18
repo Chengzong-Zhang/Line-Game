@@ -1,0 +1,143 @@
+{
+  "schema": "lifeline-native-pv-play-lab-v2-browser-independent-io-review-v1",
+  "status": "PASS_IO_METADATA_SCOPED",
+  "browser_report_status": "PASS_SCOPED_REAL_CHROMIUM",
+  "candidate_sha256": "d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15",
+  "bundle_version": "580a710637ce3a6efe74f32ffb847419e9fd3509be7f6146fa20651a04da3d94",
+  "origin": "http://127.0.0.1:51658",
+  "started_epoch_ms": 1795028343172,
+  "finished_epoch_ms": 1795028365957,
+  "wall_ms": 22785,
+  "supervisor": {
+    "identity": "b4d715d2dda354192a400e4aa3ab4ea3a50127e47e250c984d483c1b8ecd7a97",
+    "integrity_verified": true,
+    "identity_recomputed_against_job_and_11_files": true,
+    "attempts": 1,
+    "abnormal_exits": 0,
+    "progress_units": 2,
+    "worker_pid_final": null,
+    "supervisor_pid": 50056,
+    "host_pid": 43384,
+    "guardian_pid": 61200,
+    "worker_pid": 57916,
+    "worker_exit_code": 0,
+    "signal": null,
+    "cancelled": null
+  },
+  "identity_source_sha256": {
+    "supervisor": "b786735c9b8e4d87900116fe17f75f18b8e946c3aaaa0233576b9e2ae65452b6",
+    "guardian": "22d5070a7a106772768a5ea8ee231563f7b1d8b5206094d1d3ef93e9d3a3dd82",
+    "browser_runner": "47e107eb1de0fd67a4a47d88273ca0a266cdf9d5714c835b1e05011d9b2b2d77",
+    "session_verifier": "ef84d67726e3d9e247c9f5bca9e1a972db1218eff4a55970b4f61ec79d3eadba",
+    "game_engine": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "state_protocol": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+    "node": "780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b",
+    "powershell": "d8f182560210d43baaf767d482ad1dc1207372522e91413b9d5e515a875e552d",
+    "supervisor_wrapper": "c9aa523fdd126331060015470b327d59543f0ee38d5473c5712e5cb0d64cba2e",
+    "bundle_manifest": "18463743669df608d071f0acf6bfab44e94c1ca483ded6b488ffc0030debbacd",
+    "bundle_build_receipt": "6e92853449d15c66e8f2ae34940bd1809e0c1f46aa90b9f97eea2c594fea8e47"
+  },
+  "evidence_sha256": {
+    "job.json": "4e14d3dc3507adfd9a230aa842a414d68eb069683a44e7c8ce9ff15af27c052d",
+    "supervisor-state.json": "d3abff4d16664950a563ad0e05700b147f19502de4009cdec69a0d2e3f8d272a",
+    "progress.json": "0a7147a0be4ad4932d593f9a912b34d10c8221eb479dd0eed520d40a1c3e944e",
+    "supervisor-events.jsonl": "16d37fc805059ac8819da6dae59237d93f49fdd32e9ba81edd8a3b7853bfccc1",
+    "worker-1.guardian.json": "c0e823e5089b217bef55d282c2d0acb685e6432060cef04bc080d948a9a160ff",
+    "worker-1.launch.json": "aedf7df8ff60b1d607ab369d30d5c5024ac9a07ad24bee7869091b0872e76f34",
+    "worker-1.exit.json": "b352da026ff2faa6d4300269c8f6bbb6dfdde32eb8d80bfcb81c21e9e9ab6227",
+    "worker-1.stdout.log": "d9472b74a32f26a97fb7b233ac2e9795cf27b25f653a9b1cd4acd86868237bda",
+    "worker-1.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "browser-report.json": "6da136dedde647637cf9ceeb61c31030005d4076be97c8d315ce6c37de4680c1"
+  },
+  "bundle_resources_verified": 139,
+  "cases": [
+    {
+      "case": "human-white-black-ai-offline-restore",
+      "status": "PASS",
+      "human_seat": "WHITE",
+      "ai_actor": "BLACK",
+      "ai_point": [
+        8,
+        0
+      ],
+      "session_sha256": "ddfeefd09e905227fc39a3bdb3233585446584951412696f76ec7a91e77881c0",
+      "session_actions": 1,
+      "returned_ms": 7600.5,
+      "accepted_ms": 7612.199999999255,
+      "paint_opportunity_ms": 7618.5,
+      "decision_source": "PUCT_APPROX_VISITS",
+      "simulations": 464,
+      "nodes": 443,
+      "root_legal_actions": 19,
+      "root_visited_actions": 19,
+      "root_coverage_complete": true,
+      "search_elapsed_ms": 7504.5,
+      "search_time_budget_ms": 7500,
+      "native_replay_recorded": {
+        "human_seat": "WHITE",
+        "final_state_sha256": "3c0607921fe894bd7fbe571ae6b4b7d8376fc40d01ccc621256124ed6636cf1b",
+        "terminal": false,
+        "outcome": null,
+        "actions": 1,
+        "human": 0,
+        "ai": 1,
+        "passes": 0,
+        "visits": 464,
+        "network_leaves": 442,
+        "terminal_leaves": 0,
+        "proven_leaves": 22,
+        "sources": {
+          "PUCT_APPROX_VISITS": 1
+        }
+      }
+    },
+    {
+      "case": "human-black-white-ai-pass-pause-undo",
+      "status": "PASS",
+      "human_seat": "BLACK",
+      "ai_actor": "WHITE",
+      "ai_point": [
+        7,
+        3
+      ],
+      "session_sha256": "b2231fa44a387e1305ea4cd983d852bc9bb3df3e13ec87292f7029a9ac1013ae",
+      "session_actions": 2,
+      "returned_ms": 7595.699999999255,
+      "accepted_ms": 7601.699999999255,
+      "paint_opportunity_ms": 7610.699999999255,
+      "decision_source": "PUCT_APPROX_VISITS",
+      "simulations": 433,
+      "nodes": 433,
+      "root_legal_actions": 20,
+      "root_visited_actions": 20,
+      "root_coverage_complete": true,
+      "search_elapsed_ms": 7503.89999999851,
+      "search_time_budget_ms": 7500,
+      "native_replay_recorded": {
+        "human_seat": "BLACK",
+        "final_state_sha256": "25b63fd4212692f5734e52e6b1d6bae2d89434e36989167deb38f8b9b5e466f4",
+        "terminal": false,
+        "outcome": null,
+        "actions": 2,
+        "human": 1,
+        "ai": 1,
+        "passes": 1,
+        "visits": 433,
+        "network_leaves": 432,
+        "terminal_leaves": 1,
+        "proven_leaves": 0,
+        "sources": {
+          "PUCT_APPROX_VISITS": 1
+        }
+      }
+    }
+  ],
+  "observations": [
+    "Fresh isolated Chromium context and new 127.0.0.1 origin; scripted actions rather than a human match.",
+    "White seat: actual black AI action, pause/export, offline reload and complete-state/actions recovery. Black seat: pause/resume, human-side scripted PASS, actual white AI action, export and undo.",
+    "Browser runner invoked v2 same-native-engine replay on the exports; this IO audit checked bytes and recorded replay results only and did not independently rerun the engine.",
+    "Guardian exit 0 and empty stderr agree with its implementation calling Job Object Drain before exit; receipt does not enumerate every Chromium PID and this review did not independently inspect the process tree.",
+    "Two desktop Chromium turns are not iPhone, real human competition, statistical strength, all-position timing, cross-platform 10-second acceptance or product admission.",
+    "Search elapsed 7504.5ms and 7503.9ms on a 7500ms internal configuration; completion budget is cooperative and these are observed elapsed values."
+  ]
+}
