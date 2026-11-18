@@ -14,6 +14,7 @@ const campaign = resolve(root, 'web/tools/defensive-data-campaign-v1.mjs');
 const wrapper = resolve(root, 'web/tools/supervise-ai-experiment-20261117.mjs');
 const supervisor = resolve(root, 'web/tools/supervise-three-player-job.mjs');
 const guardian = resolve(root, 'web/tools/windows-job-guardian-20261117.ps1');
+const protocol = resolve(root, 'working/docs/verification/high-level-ai-20261117/CONTINUATION-STANDARD-G11-PROTOCOL-v1-20261118.md');
 const limits = Object.freeze({ maxNodes: 1000000, timeMs: 30000, maxVerificationNodes: 1000000, verificationTimeMs: 45000 });
 const sha = b => createHash('sha256').update(b).digest('hex'), digest = x => sha(JSON.stringify(x));
 const bytes = x => Buffer.from(`${JSON.stringify(x)}\n`), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -161,10 +162,10 @@ async function prepare(parentArg, runArg, deadlineArg) {
   check(rows.length === 364 && new Set(rows.map(r => digest(canonical(r.state)))).size === 364, 'Continuation input duplicates');
   const deadline = Number(deadlineArg), now = Date.now(), start = oldPrep.start_epoch_ms;
   check(Number.isSafeInteger(deadline) && Number.isSafeInteger(start) && start === 1794952388343
-    && deadline > now && deadline <= start + 8 * 3600000, 'Invalid original-window deadline');
+    && deadline > now && deadline === 1794966600000, 'Expected frozen 09:50 continuation deadline');
   const seconds = Math.floor((deadline - now) / 1000); check(seconds > 0, 'No data time remains');
   const run = resolve(runArg), shards = resolve(run, 'shards'), copies = [], parentMap = [];
-  const closure = await sourceClosure(), sourcePaths = [...new Set([...closure.files, self, ...tracked])].sort();
+  const closure = await sourceClosure(), sourcePaths = [...new Set([...closure.files, self, protocol, ...tracked])].sort();
   const sourceBefore = await hashes(sourcePaths);
   // Validate every parent shard before creating output. Exact bytes prevent reserialization drift.
   for (const item of selected) {
