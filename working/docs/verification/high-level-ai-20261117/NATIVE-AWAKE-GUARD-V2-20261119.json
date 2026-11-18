@@ -1,0 +1,55 @@
+{
+  "schema": "lifeline-temporary-awake-guard-v2",
+  "observed_at": "2026-11-19T00:49:00.3533232+08:00",
+  "status": "ACTIVE",
+  "pid": 51820,
+  "process_command_line": "\"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tools\\hold-native-ai-awake-20261119.ps1\"",
+  "guard_script": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tools\\hold-native-ai-awake-20261119.ps1",
+  "guard_sha256": "599e61ad4831eea4972659f17263dd62972bf8ccd885e92b3535f52aee9278b8",
+  "started_at": "2026-11-19T00:45:24.7357865+08:00",
+  "deadline_epoch_ms": 1795034400277,
+  "deadline_beijing": "2026-11-19 04:40:00.277 +08:00",
+  "sdk_source": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um\\winnt.h",
+  "sdk_sha256": "8693f0ad4ada355c912d40ca41ce929b480e92291bda2f9227acf56736bffbff",
+  "sdk_lines": "18474-18479",
+  "sdk_enum": [
+    "PowerRequestDisplayRequired=0",
+    "PowerRequestSystemRequired=1",
+    "PowerRequestAwayModeRequired=2",
+    "PowerRequestExecutionRequired=3"
+  ],
+  "power_set_request_calls": [
+    {
+      "type": "PowerRequestSystemRequired",
+      "value": 1,
+      "returned": true
+    },
+    {
+      "type": "PowerRequestExecutionRequired",
+      "value": 3,
+      "returned": true
+    }
+  ],
+  "display_required_set_by_v2": false,
+  "superseded_first_script": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\awake-guard-first-attempt-20261119.ps1",
+  "superseded_first_script_sha256": "1c1e81b47780165dda0e36cb1924223f53cc37ad6eb74c82b963b90f8214adf8",
+  "superseded_receipt": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\docs\\verification\\high-level-ai-20261117\\NATIVE-AWAKE-GUARD-20261119.json",
+  "superseded_receipt_sha256": "54579491b3676d15baf6e8f3ce899340b46aa130e9007fb34eaca58311f7ae1a",
+  "superseded_correction_receipt": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\docs\\verification\\high-level-ai-20261117\\NATIVE-AWAKE-GUARD-CORRECTION-20261119.json",
+  "superseded_pid": 47288,
+  "superseded_pid_now_absent": true,
+  "history": "The first guard mistakenly set DisplayRequired instead of SystemRequired. It was stopped and its process-owned handles released; v2 never sets DisplayRequired.",
+  "active_power_plan": "64a64f24-65b9-4b56-befd-5ec1eaced9b3 (Silent)",
+  "power_plan_modified": false,
+  "stop_marker": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\ALLOW-SLEEP",
+  "release": "Create the ALLOW-SLEEP marker, or wait for the fixed deadline; normal exit clears requests, and OS releases process handles on termination.",
+  "powercfg_requests_verified": false,
+  "powercfg_requests_limitation": "Non-elevated powercfg /requests requires administrator privileges.",
+  "condition_self_tests": 3,
+  "actual_sleep_or_resume_tested": false,
+  "limitations": [
+    "API success and process liveness do not guarantee all Windows Modern Standby or power policies honor the requests.",
+    "Release path was inspected but actual user-stop and sleep were not exercised.",
+    "A current power scheme was observed; no before-and-after scheme comparison was recorded."
+  ]
+}

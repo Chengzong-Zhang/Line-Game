@@ -1,0 +1,57 @@
+{
+  "schema": "lifeline-temporary-awake-guard-receipt-v1",
+  "observed_at": "2026-11-19T00:44:25.9754043+08:00",
+  "guard_script": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tools\\hold-native-ai-awake-20261119.ps1",
+  "guard_sha256": "1c1e81b47780165dda0e36cb1924223f53cc37ad6eb74c82b963b90f8214adf8",
+  "pid": 47288,
+  "process_live": true,
+  "started_at": "2026-11-19T00:43:09.7017221+08:00",
+  "deadline_epoch_ms": 1795034400277,
+  "deadline_beijing": "2026-11-19 04:40:00.277 +08:00",
+  "system_required_api_accepted": true,
+  "execution_required_api_accepted": true,
+  "display_required": false,
+  "power_source": {
+    "BatteryStatus": 2,
+    "EstimatedChargeRemaining": 98,
+    "Status": "OK"
+  },
+  "stop_marker": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\ALLOW-SLEEP",
+  "release": "Place the stop marker; process also clears requests at deadline or normal exit. OS releases process handles on abnormal exit.",
+  "system_power_events": [
+    {
+      "time": "2026-11-19T00:20:37.5269921+08:00",
+      "event_id": 506,
+      "provider": "Microsoft-Windows-Kernel-Power",
+      "message": "系统正在进入新型待机状态 \r\n\r\n原因: Idle Timeout。"
+    },
+    {
+      "time": "2026-11-19T00:21:28.3718876+08:00",
+      "event_id": 507,
+      "provider": "Microsoft-Windows-Kernel-Power",
+      "message": "系统正在退出新型待机状态 \r\n\r\n原因: Austerity Battery Drain Budget Exceeded。"
+    },
+    {
+      "time": "2026-11-19T00:21:28.3736047+08:00",
+      "event_id": 506,
+      "provider": "Microsoft-Windows-Kernel-Power",
+      "message": "系统正在进入新型待机状态 \r\n\r\n原因: Austerity Battery Drain Budget Exceeded。"
+    },
+    {
+      "time": "2026-11-19T00:27:51.0855807+08:00",
+      "event_id": 507,
+      "provider": "Microsoft-Windows-Kernel-Power",
+      "message": "系统正在退出新型待机状态 \r\n\r\n原因: Power Button。"
+    }
+  ],
+  "powercfg_requests_verified": false,
+  "powercfg_requests_limitation": "The non-elevated powercfg /requests returned exit 1 and required administrator privileges.",
+  "self_test_cases": 3,
+  "self_test_status": "PASS",
+  "actual_sleep_or_resume_tested": false,
+  "limitations": [
+    "PowerSetRequest API success and live process do not guarantee Windows will honor requests in every battery, policy, or Modern Standby condition.",
+    "The release path was inspected; no actual sleep or interruption test was performed.",
+    "The guard does not request display power and does not intentionally prevent user-initiated sleep."
+  ]
+}

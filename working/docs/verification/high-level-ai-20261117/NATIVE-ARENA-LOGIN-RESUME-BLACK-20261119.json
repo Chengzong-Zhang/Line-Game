@@ -1,0 +1,36 @@
+{
+  "schema": "lifeline-native-arena-login-resume-retarget-v1",
+  "recorded_at": "2026-11-19T01:11:07.3877198+08:00",
+  "task_name": "LIFELINE-NativeAI-Loop-1794998400277-LoginResume",
+  "task_state": "Ready",
+  "principal": "zcz",
+  "logon_type": "Interactive",
+  "run_level": "Limited",
+  "trigger": "MSFT_TaskLogonTrigger",
+  "trigger_end_boundary": "2026-11-19T04:40:00",
+  "action_execute": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "action_arguments": "-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tools\\resume-native-arena-login-20261119.ps1\" -JobPath \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\timeout-evidence-3781bdccec944fcfbcad2436ba7ec279\\continuation-black\\job.json\" -ExpectedJobSha256 dff805f322450bbfad5ec337924da1eddce860f5419bcf659a94c100e88375e6",
+  "guard_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tools\\resume-native-arena-login-20261119.ps1",
+  "guard_sha256": "e178aa366c67781969f647286eda1bb119f1e1a9efa17fb47d7f7dfeee8528e3",
+  "job_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\timeout-evidence-3781bdccec944fcfbcad2436ba7ec279\\continuation-black\\job.json",
+  "job_sha256": "dff805f322450bbfad5ec337924da1eddce860f5419bcf659a94c100e88375e6",
+  "deadline_epoch_ms": 1795034400277,
+  "check_only": {
+    "status": "BLOCKED_SUPERVISOR_LIVE",
+    "check_only": true,
+    "job": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\timeout-evidence-3781bdccec944fcfbcad2436ba7ec279\\continuation-black\\job.json",
+    "job_sha256": "dff805f322450bbfad5ec337924da1eddce860f5419bcf659a94c100e88375e6",
+    "supervisor_status": "RUNNING",
+    "progress_status": "RUNNING",
+    "live_supervisor": true,
+    "deadline_epoch_ms": 1795034400277
+  },
+  "previous_white_receipt": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\docs\\verification\\high-level-ai-20261117\\NATIVE-ARENA-LOGIN-RESUME-WHITE-20261119.json",
+  "previous_white_receipt_sha256": "32d47bca29521c487c10075cc1793ad58d93c4bf1370839eb27f00d085ef8141",
+  "actual_login_or_resume_tested": false,
+  "scope": "Only the existing task action job path and SHA changed; principal, trigger, and absolute deadline retained.",
+  "limitations": [
+    "No actual user login or recovery was exercised.",
+    "Supervisor --resume may remove PAUSE/STOP created in the narrow interval after the final guard check."
+  ]
+}

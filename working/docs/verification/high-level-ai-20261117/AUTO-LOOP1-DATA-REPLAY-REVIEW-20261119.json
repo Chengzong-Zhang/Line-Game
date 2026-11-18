@@ -1,0 +1,169 @@
+{
+  "schema": "lifeline-auto-loop1-data-replay-review-v1",
+  "status": "PASS_DATA_REPLAY_AND_BYTE_AUDIT",
+  "scope": "Copied checkpoint native v7 replay, separate mixed target qualification and read-only replay byte/namespace audit; no new search, model inference or games.",
+  "data_identity": "3587bc74d741f231a46d963f039c9adcb9bacb004f07ac2f85b0ceaf181f35f3",
+  "supervision": {
+    "status": "COMPLETE",
+    "attempts": 1,
+    "abnormal_exits": 0,
+    "units": 934
+  },
+  "hashes": {
+    "config": "7f53b8875513aa208788037b632a0ab8d31f23f72eb4f93dfd0debef033f1453",
+    "checkpoint": "5ca8390ac6d99351ce3b94bdaea413149f5b3faf5c25090a73f1f021c7cb1b69",
+    "summary": "5e231b20613bcc6eb546ee2a72aa0c9f4754ef2aa1185ba8f07b8bfbe9957944",
+    "mixed_manifest": "6a19903e2a3f08990129c0dd20953f2697fbcaa184de637bd5637ea8aa07c672",
+    "replay_manifest": "1760e3d426be8dbef4402e791e96968f263280bc8e8294083f2ba0f9cd7abe3a",
+    "runner": "3a6516c2438784ac4e9c25d4af08f0f0db7a018dec5d94746a57eec49f98438f",
+    "coverage_audit": "28576b0413191dcdc7967ae4bd0c308ed8eb6f745269469d267b15b9a7fd87b7",
+    "replay_byte_audit": "4d4e61a13ffd2d82d7a9bd5ae5a7a4702082d741e4f068d4a8e7c1afded2bec9"
+  },
+  "commands": {
+    "native_replay": "node \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\run-ai-baseline-arena-20261117.mjs\" --config \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\data\\config.json\" --run-root \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\read-audit-679f4443042f4a78bb862f3c6a6ca1bf\" --max-new-units 0",
+    "mixed_coverage": "node \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\read-audit-679f4443042f4a78bb862f3c6a6ca1bf\\coverage-audit.mjs\" \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\" \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\read-audit-679f4443042f4a78bb862f3c6a6ca1bf\"",
+    "replay_bytes": "python -X utf8 \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\read-audit-679f4443042f4a78bb862f3c6a6ca1bf\\replay-byte-audit.py\" \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\"",
+    "notes": "Copied checkpoint first into fresh scratch. All three commands exited 0. coverage-report.json was created only inside scratch; repeat in a fresh audit directory."
+  },
+  "source_check": {
+    "source_hashes_equal": true,
+    "source_hash_count": 77,
+    "summary_games_equal": true,
+    "copied_checkpoint_hash_equal": true
+  },
+  "data_result": {
+    "games": 30,
+    "natural_terminals": 30,
+    "autonomous_actions": 904,
+    "checkpoint_units": 934,
+    "result_status": {
+      "terminal": 30,
+      "truncated": 0,
+      "timeout": 0,
+      "error": 0,
+      "identity-error": 0,
+      "no-result": 0,
+      "illegal": 0
+    },
+    "accepted_after_response_budget": 0,
+    "mixed_coverage": {
+      "status": "PASS_ROUND2_INDEPENDENT_DATA_COVERAGE",
+      "hashes": {
+        "config": "7f53b8875513aa208788037b632a0ab8d31f23f72eb4f93dfd0debef033f1453",
+        "checkpoint": "5ca8390ac6d99351ce3b94bdaea413149f5b3faf5c25090a73f1f021c7cb1b69",
+        "summary": "5e231b20613bcc6eb546ee2a72aa0c9f4754ef2aa1185ba8f07b8bfbe9957944",
+        "split_map": "1dfbe65f4346b8111a54e9be0e68138d5c5d2e9be5fc10123a6af4a1aac63665",
+        "manifest": "6a19903e2a3f08990129c0dd20953f2697fbcaa184de637bd5637ea8aa07c672",
+        "inner_manifest": "c0cc274fec357eac29dfb2444fa10e01ea9dccab9d9467fd50f40728bd2a4cdc"
+      },
+      "games": 30,
+      "counts": {
+        "search": 591,
+        "value_only": 313,
+        "natural_values": 904,
+        "policy_only": 0,
+        "by_actor": {
+          "BLACK": {
+            "search": 317,
+            "value": 454
+          },
+          "WHITE": {
+            "search": 274,
+            "value": 450
+          }
+        },
+        "natural_decisions": 904
+      },
+      "outcomes": {
+        "natural_terminal": 30
+      },
+      "shared_initial_states": 0,
+      "duplicates": {
+        "states_across_games": 15,
+        "occurrences_in_cross_game_states": 34,
+        "excess_occurrences": 19
+      },
+      "quality": {
+        "eligible": 591,
+        "skipped_by_reason": {
+          "not_visit_search": 24,
+          "non_native_profile": 289
+        },
+        "visits_per_root_min": 1.5666666666666667,
+        "visits_per_root_median": 5.076923076923077,
+        "total_visits": 59707,
+        "total_roots": 11229,
+        "excess_visits": 48478,
+        "mean_policy_entropy_nats": 1.8262893234781667
+      },
+      "records": 60,
+      "split_records": {
+        "train": 44,
+        "validation": 16
+      },
+      "split_units": {
+        "train": 665,
+        "validation": 239
+      }
+    }
+  },
+  "replay_result": {
+    "games": 60,
+    "records": 120,
+    "units": 1746,
+    "policy_units": 1191,
+    "value_units": 1746,
+    "value_only_units": 555,
+    "value_by_actor": {
+      "BLACK": 875,
+      "WHITE": 871
+    },
+    "input_batches": [
+      {
+        "id": "round2",
+        "manifest_sha256": "2053d529ec424da2a5fccc165cea3b0a34d94537fec5604434dc5c2d1e1ab726",
+        "manifest_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\dataset\\manifest.json"
+      },
+      {
+        "id": "g001",
+        "manifest_sha256": "6a19903e2a3f08990129c0dd20953f2697fbcaa184de637bd5637ea8aa07c672",
+        "manifest_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\dataset-1\\manifest.json"
+      }
+    ],
+    "per_batch": {
+      "round2": {
+        "games": 30,
+        "records": 60,
+        "units": 842
+      },
+      "g001": {
+        "games": 30,
+        "records": 60,
+        "units": 904
+      }
+    },
+    "by_split": {
+      "train": {
+        "games": 44,
+        "units": 1225
+      },
+      "validation": {
+        "games": 16,
+        "units": 521
+      }
+    },
+    "shared_initial_states": 0,
+    "duplicates": {
+      "states_across_games": 57,
+      "occurrences": 153,
+      "excess_occurrences": 96
+    },
+    "audit": "Every source record namespace and every trajectory/search raw copy verified byte-for-byte and SHA; opening/physical game/trajectory and complete recorded decision states checked across split."
+  },
+  "limitations": [
+    "Native replay uses same current game engine; it is not an independent rule implementation.",
+    "Input round2 mixed coverage was independently audited in SEARCH-JOINT-ROUND2-DATA-REVIEW-20261118.",
+    "Value reflects recorded mixed behavior; visits approximate search, not exact teacher decisions.",
+    "Repeated states across games are not independent; results do not establish strength or product admission."
+  ]
+}

@@ -110,3 +110,14 @@ web/tools/select-native-reference-candidate-v1.mjs -text whitespace=cr-at-eol
 web/tools/prepare-native-final-evaluation-v1.mjs -text whitespace=cr-at-eol
 web/tools/audit-native-final-prefix-overlap-v1.mjs -text whitespace=cr-at-eol
 working/tools/resume-native-ai-login-20261118.ps1 -text whitespace=cr-at-eol
+
+# Standby recovery and isolated v2 play retain their executed bytes.
+web/tools/prepare-native-timeout-continuation-v1.mjs -text whitespace=cr-at-eol
+web/tools/derive-native-dev-continuation-v1.mjs -text whitespace=cr-at-eol
+web/tools/verify-native-dev-continuation-v1.mjs -text whitespace=cr-at-eol
+working/tools/hold-native-ai-awake-20261119.ps1 -text whitespace=cr-at-eol
+working/tools/resume-native-arena-login-20261119.ps1 -text whitespace=cr-at-eol
+web/tools/build-native-pv-play-lab-v2.mjs -text whitespace=cr-at-eol
+web/tools/native-pv-play-lab-v2/*.mjs -text whitespace=cr-at-eol
+web/tools/verify-native-pv-play-lab-v2.mjs -text whitespace=cr-at-eol
+web/tools/verify-native-pv-play-session-v2.mjs -text whitespace=cr-at-eol

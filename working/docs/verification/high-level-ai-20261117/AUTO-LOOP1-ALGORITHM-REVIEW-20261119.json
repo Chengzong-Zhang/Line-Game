@@ -1,0 +1,156 @@
+{
+  "schema": "lifeline-auto-loop1-algorithm-review-v1",
+  "status": "REVIEW_SCOPED",
+  "observed_at": "2026-11-19T01:21:48.410518+08:00",
+  "original_loop": {
+    "supervisor_status": "FATAL",
+    "completed_generations": 0,
+    "best_sha256": "d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15",
+    "data_games": 30,
+    "data_terminal_games": 30,
+    "replay_games": 60,
+    "replay_value": 1746,
+    "replay_policy": 1191,
+    "fit_updates": 500,
+    "candidate_sha256": "887740dfada107e8ab4b00774da23fbdb517b2caf5bcd6e9b4425db26cf979be",
+    "original_dev": {
+      "terminal": 6,
+      "timeout": 2,
+      "natural_wins": 4,
+      "natural_losses": 2,
+      "natural_draws": 0
+    },
+    "original_dev_games": [
+      {
+        "id": "opening-canonical-black-0-white-1",
+        "candidate_seat": "BLACK",
+        "status": "terminal",
+        "natural_points": 1
+      },
+      {
+        "id": "opening-canonical-black-1-white-0",
+        "candidate_seat": "WHITE",
+        "status": "timeout",
+        "natural_points": null
+      },
+      {
+        "id": "opening-canonical-black-0-white-2",
+        "candidate_seat": "BLACK",
+        "status": "timeout",
+        "natural_points": null
+      },
+      {
+        "id": "opening-canonical-black-2-white-0",
+        "candidate_seat": "WHITE",
+        "status": "terminal",
+        "natural_points": 1
+      },
+      {
+        "id": "opening-canonical-black-0-white-3",
+        "candidate_seat": "BLACK",
+        "status": "terminal",
+        "natural_points": 1
+      },
+      {
+        "id": "opening-canonical-black-3-white-0",
+        "candidate_seat": "WHITE",
+        "status": "terminal",
+        "natural_points": 0
+      },
+      {
+        "id": "opening-canonical-black-0-white-4",
+        "candidate_seat": "BLACK",
+        "status": "terminal",
+        "natural_points": 0
+      },
+      {
+        "id": "opening-canonical-black-4-white-0",
+        "candidate_seat": "WHITE",
+        "status": "terminal",
+        "natural_points": 1
+      }
+    ]
+  },
+  "continuations_diagnostic": [
+    {
+      "candidate_seat": "WHITE",
+      "actions_including_inherited": 65,
+      "winner": [
+        "BLACK"
+      ],
+      "area": {
+        "BLACK": 34,
+        "WHITE": 17
+      },
+      "candidate_score": 0,
+      "summary_sha256": "7c4cbd1a4bce7d8f877c0e44e5cb9098529735874fae1a124609608fc4dc63e8",
+      "supervisor_sha256": "68fff1f47e69266c27cddb1d604b580543bab0625116124ff564557ea2790c27"
+    },
+    {
+      "candidate_seat": "BLACK",
+      "actions_including_inherited": 37,
+      "winner": [
+        "WHITE"
+      ],
+      "area": {
+        "BLACK": 6,
+        "WHITE": 51
+      },
+      "candidate_score": 0,
+      "summary_sha256": "e8ca40257342541aca8b30ef57785deb90ff44634d5e50e9b8d6dd35ca8b935b",
+      "supervisor_sha256": "04ca06904995ccc6cf3b76aed7b1ad04d5c307d1c10afd6e8493396c647aeb6a"
+    }
+  ],
+  "diagnostic_points_total": 4,
+  "diagnostic_games": 8,
+  "original_gate_passed": false,
+  "notes": [
+    "Original 6 terminal games and 2 timeout outcomes remain intact; resumed continuations are diagnostic and do not repair the original gate.",
+    "No LLM selected individual game actions: existing arena worker and search or configured opponents generated actions.",
+    "One bounded generation produced data and model but did not complete a successful automatic generation decision.",
+    "Fresh generation initializes model weights only and creates new Adam/RNG; same-fit interruption recovery is a separate mechanism.",
+    "Current mixed opponent z is behavior-conditioned; approximate search policy is not an exact teacher."
+  ],
+  "implementation_sources": {
+    "web/tools/native_policy_value_core_v1.py": "3ac9b0bf15b300f721be4ed6e7924ea935233d67f5fae3ffa61bad98d4abb679",
+    "web/tools/train_native_policy_value_v1.py": "dc00b495d25c7f5ec1b5c1aa550e7d545fd49e3943e4759d09fdde27b455ebed",
+    "web/tools/native-policy-value-search-v1.mjs": "fca9b78602a9351c1ce7e1e95ca3fd18c7e796ada3dbecbfe5ba338035f8a6b8",
+    "web/tools/qualify-native-search-policy-v1.mjs": "8ac24da2110fb0e3cd4423de8e1beb4f874057398b42b9ddbecf59a88750a7a3",
+    "web/tools/native-mixed-dataset-from-arena-v2.mjs": "64e56b4674b6d3c05ca98eb8d80ed6cbcfdb9a794474d01afc1d77eee7286f23",
+    "web/tools/run-native-selfplay-loop-v1.mjs": "8f2445fd1bce88ebcd53aca8bddde3fec9ad1e860b17bc618f9ea4f68a78f42a",
+    "web/tools/merge-native-pv-replay-v1.mjs": "e0f38a0c7027960b16c87b2f83ead257d6b1d2d957047ad1f108ea4e97670412",
+    "web/tools/run-ai-baseline-arena-20261117.mjs": "3a6516c2438784ac4e9c25d4af08f0f0db7a018dec5d94746a57eec49f98438f",
+    "web/tools/native-pv-arena-adapter-v1.mjs": "4ddeb153f7af85c059d065329cb190a5fa6eb5e70fe67cf163b2b6207da82214"
+  },
+  "evidence_sha256": {
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\supervisor-state.json": "2d4bb48d128d272e7e0f66ac1c8ca97f33f2d86924875080fdb22d66ef9428e8",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\cycle-checkpoint.json": "d78cf9318bfee1b738a75170cdf8053bea59cbfadbe472149175cc7b94aa14f0",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\data\\supervisor-state.json": "a822b2c1e09fc74893a15158bf28f9c3364195fc201454213b16e08cc0d5ccd4",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\fit\\fit-receipt.json": "12a0ffb38af95d4c51fa8907a68b83be363d2f1ffe629fb3cbba09e6a978dd6d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\dev\\config.json": "f985e53a6c6737a564084c8a50c85c9820085ebb1ffcb0963aec96bcb2f815d1",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\dev\\checkpoint.json": "6c488f1cd084f254b4f6d56b8d32c70c48c1e8f1a47a84d65b8e6fcdba55d0e9",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\replay-1\\manifest.json": "1760e3d426be8dbef4402e791e96968f263280bc8e8294083f2ba0f9cd7abe3a",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\docs\\verification\\high-level-ai-20261117\\AUTO-LOOP1-FIT-REVIEW-20261119.json": "0626b393f0957e3fb196ab2ce3c39ca592813f83ff00eda7989cabccff54efe8",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\docs\\verification\\high-level-ai-20261117\\AUTO-LOOP1-DATA-REPLAY-REVIEW-20261119.json": "75544c7d74e70f91f3b767a8c75127d991c09b7289973193c3e4f348cc6bb8e6"
+  },
+  "priority_next": [
+    "Independent calibrated benchmarks, with per-opponent/color/time controls and held-out positions.",
+    "Improve throughput under equivalent rule/search contracts and equal end-to-end budget; validate numerical/search parity and real matches.",
+    "Ablate root noise and temperature schedules under pre-frozen seeds and budgets; keep rules, sources and held-out data protected."
+  ],
+  "scope": "Read-only review; no forward pass, training, native replay or games in this review. No AlphaGo strength equivalence or admission claim.",
+  "final1_ui_source_check": {
+    "job_sha256": "21dd647a9df92c8bbbed68ce43b3b522aca713eb6f6de3a0bd22fd2b8b569e7a",
+    "job_identity_file_count": 90,
+    "v2_ui_paths_checked": [
+      "web/tools/build-native-pv-play-lab-v2.mjs",
+      "web/tools/verify-native-pv-play-lab-v2.mjs",
+      "web/tools/native-pv-play-lab-v2/app.mjs",
+      "web/tools/native-pv-play-lab-v2/budget.mjs",
+      "web/tools/native-pv-play-lab-v2/transaction.mjs",
+      "web/tools/native-pv-play-lab-v2/worker.mjs"
+    ],
+    "present_in_job_identity": [],
+    "scope": "File-list membership only; browser/UI execution could still contend for resources."
+  }
+}

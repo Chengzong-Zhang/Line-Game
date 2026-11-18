@@ -1,0 +1,367 @@
+{
+  "schema": "lifeline-derived-dev-final-preparation-review-v1",
+  "status": "DERIVED_DECISION_AND_FINAL_BATCH_PREPARED_NOT_STARTED",
+  "original_reliability": {
+    "games": 8,
+    "natural_terminal": 6,
+    "timeout": 2,
+    "original_records_preserved": true
+  },
+  "derived": {
+    "score": {
+      "planned_games": 8,
+      "natural_games": 8,
+      "score": 4,
+      "incumbent_score": 1,
+      "by_opponent": {
+        "1": {
+          "games": 2,
+          "score": 1,
+          "seats": [
+            "BLACK",
+            "WHITE"
+          ]
+        },
+        "2": {
+          "games": 2,
+          "score": 1,
+          "seats": [
+            "BLACK",
+            "WHITE"
+          ]
+        },
+        "3": {
+          "games": 2,
+          "score": 1,
+          "seats": [
+            "BLACK",
+            "WHITE"
+          ]
+        },
+        "4": {
+          "games": 2,
+          "score": 1,
+          "seats": [
+            "BLACK",
+            "WHITE"
+          ]
+        }
+      },
+      "replace_internal_best": false,
+      "runtime_admitted": false,
+      "limitation": "Eight development games are a selection heuristic, not independent strength or product admission."
+    },
+    "selected_best": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\joint\\candidate.json",
+      "sha256": "d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15",
+      "role": "incumbent"
+    },
+    "identity": "37fa3fd364f1614acb8ec5e85cc300bc03424d868813bdc61a9cfb82865c99a1",
+    "source_replacements": [
+      {
+        "game_id": "opening-canonical-black-1-white-0",
+        "prefix_actions": 9,
+        "original_result": {
+          "status": "timeout",
+          "actor": "WHITE",
+          "preparationMs": 0.2325999999884516,
+          "returnedMs": 42524.76020000002,
+          "workerMs": 42524.53119999997,
+          "validationMs": 0.048199999961070716,
+          "timeoutForfeit": true,
+          "winner": "BLACK",
+          "detail": null,
+          "request": null,
+          "fetched": [],
+          "ready": null,
+          "lastProgress": null
+        },
+        "source_snapshot_sha256": "6c488f1cd084f254b4f6d56b8d32c70c48c1e8f1a47a84d65b8e6fcdba55d0e9",
+        "config_sha256": "3196b1cb972b609f13a7f76275828f5d65b5524f6e21f0b3b06b05a08e7b4630",
+        "checkpoint_sha256": "45dd6ab1c64dba6b7acb21fede7d0d71351a23702c00956d72ae2a4bd64b615f",
+        "lineage_sha256": "7b797a9196ddac02829ddf31f80080f3e29ba2b03e0d772ecdd901d407de3814",
+        "progress_sha256": "ea2b77543fe399fd023bb1a7b283bacd23982f8d98767ba547ef4c212eb1bf1a",
+        "supervisor_state_sha256": "68fff1f47e69266c27cddb1d604b580543bab0625116124ff564557ea2790c27"
+      },
+      {
+        "game_id": "opening-canonical-black-0-white-2",
+        "prefix_actions": 2,
+        "original_result": {
+          "status": "timeout",
+          "actor": "BLACK",
+          "preparationMs": 0.25930000003427267,
+          "returnedMs": 372502.74010000005,
+          "workerMs": 372502.48360000004,
+          "validationMs": 0.02630000002682209,
+          "timeoutForfeit": true,
+          "winner": "WHITE",
+          "detail": null,
+          "request": null,
+          "fetched": [],
+          "ready": null,
+          "lastProgress": null
+        },
+        "source_snapshot_sha256": "6c488f1cd084f254b4f6d56b8d32c70c48c1e8f1a47a84d65b8e6fcdba55d0e9",
+        "config_sha256": "d762786b3096249eff22db1be7233010ee3165dfecf6817d41699163872453e1",
+        "checkpoint_sha256": "de8f25cd8efd0803b7823ca24b0a6d9fb6d0474bfd1ea6c2851ccb290dd29c9c",
+        "lineage_sha256": "35cb002275ed33bfc640f319368dc0ca344cc29e76219274d182cf355243ef1f",
+        "progress_sha256": "c8b8d840c0acd99b5efdc4ee52e9adc54a7431ed5284a79b38cca34e29ea80be",
+        "supervisor_state_sha256": "04ca06904995ccc6cf3b76aed7b1ad04d5c307d1c10afd6e8493396c647aeb6a"
+      }
+    ],
+    "games": [
+      {
+        "game_id": "opening-canonical-black-0-white-1",
+        "candidate_seat": "BLACK",
+        "opponent_index": 1,
+        "original_status": "terminal",
+        "derived_outcome": "win",
+        "area": {
+          "BLACK": 21,
+          "WHITE": 20
+        }
+      },
+      {
+        "game_id": "opening-canonical-black-1-white-0",
+        "candidate_seat": "WHITE",
+        "opponent_index": 1,
+        "original_status": "timeout",
+        "derived_outcome": "loss",
+        "area": {
+          "BLACK": 34,
+          "WHITE": 17
+        }
+      },
+      {
+        "game_id": "opening-canonical-black-0-white-2",
+        "candidate_seat": "BLACK",
+        "opponent_index": 2,
+        "original_status": "timeout",
+        "derived_outcome": "loss",
+        "area": {
+          "BLACK": 6,
+          "WHITE": 51
+        }
+      },
+      {
+        "game_id": "opening-canonical-black-2-white-0",
+        "candidate_seat": "WHITE",
+        "opponent_index": 2,
+        "original_status": "terminal",
+        "derived_outcome": "win",
+        "area": {
+          "BLACK": 9,
+          "WHITE": 26
+        }
+      },
+      {
+        "game_id": "opening-canonical-black-0-white-3",
+        "candidate_seat": "BLACK",
+        "opponent_index": 3,
+        "original_status": "terminal",
+        "derived_outcome": "win",
+        "area": {
+          "BLACK": 18,
+          "WHITE": 15
+        }
+      },
+      {
+        "game_id": "opening-canonical-black-3-white-0",
+        "candidate_seat": "WHITE",
+        "opponent_index": 3,
+        "original_status": "terminal",
+        "derived_outcome": "loss",
+        "area": {
+          "BLACK": 23,
+          "WHITE": 10
+        }
+      },
+      {
+        "game_id": "opening-canonical-black-0-white-4",
+        "candidate_seat": "BLACK",
+        "opponent_index": 4,
+        "original_status": "terminal",
+        "derived_outcome": "loss",
+        "area": {
+          "BLACK": 25,
+          "WHITE": 39
+        }
+      },
+      {
+        "game_id": "opening-canonical-black-4-white-0",
+        "candidate_seat": "WHITE",
+        "opponent_index": 4,
+        "original_status": "terminal",
+        "derived_outcome": "win",
+        "area": {
+          "BLACK": 5,
+          "WHITE": 58
+        }
+      }
+    ],
+    "native_replay_exit_codes": [
+      75,
+      0
+    ]
+  },
+  "prefix_audit": {
+    "status": "NO_MATCH_WITH_UNCHECKED_BOUNDARY",
+    "checked_trajectories": 38,
+    "matches": 0,
+    "boundaries": [
+      {
+        "kind": "untrained_initialization_or_older_non_native_ancestor",
+        "depth": 2,
+        "candidate_sha256": "33a535fb8cee91421f7f9acd912fb917bc22d06fcc837fcbb02f95a73fbb269c",
+        "older_parent_sha256": "fb8dc0fda61c9b35a0fe6cc6c034a3cc2a6e6a90d66afffa498ee0d36b4d975b",
+        "note": "This initialization has no parent path or native training manifest; earlier source was not inspected."
+      }
+    ],
+    "scope": [
+      "Recorded SHA-256 comparisons only; no native state replay or model inference.",
+      "Absence of a recorded matching hash does not prove independence from earlier unavailable or non-native ancestors.",
+      "All before/after hashes in each referenced trajectory are checked, including setup and unselected decisions."
+    ]
+  },
+  "final_batch_1": {
+    "status": "DRAFT_NOT_STARTED",
+    "games": 16,
+    "candidate": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\joint\\candidate.json",
+      "sha256": "d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15"
+    },
+    "old_c": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-g11-pilot-1794989376574\\fit\\candidate.json",
+      "sha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9"
+    },
+    "plan_sha256": "e05e0a4a452935ddc9f27ba6499beece892f00b21ca920352458e74f58da04ff",
+    "job_sha256": "21dd647a9df92c8bbbed68ce43b3b522aca713eb6f6de3a0bd22fd2b8b569e7a",
+    "config_sha256": "e9de794012e62a164db59896371b3ee0355c634ba0fd52ce600949088394c364",
+    "openings": [
+      {
+        "id": "r2-eval-1",
+        "actions": [
+          {
+            "type": "move",
+            "actor": "BLACK",
+            "point": [
+              0,
+              7
+            ]
+          },
+          {
+            "type": "move",
+            "actor": "WHITE",
+            "point": [
+              1,
+              0
+            ]
+          },
+          {
+            "type": "move",
+            "actor": "BLACK",
+            "point": [
+              7,
+              0
+            ]
+          },
+          {
+            "type": "move",
+            "actor": "WHITE",
+            "point": [
+              8,
+              0
+            ]
+          }
+        ],
+        "state_sha256": "0f8705f4a227d87f84a77af9c35dfb1ce5c4d9f6efb2be048f5344364b1a8790"
+      },
+      {
+        "id": "r2-eval-2",
+        "actions": [
+          {
+            "type": "move",
+            "actor": "BLACK",
+            "point": [
+              0,
+              8
+            ]
+          },
+          {
+            "type": "move",
+            "actor": "WHITE",
+            "point": [
+              1,
+              0
+            ]
+          },
+          {
+            "type": "move",
+            "actor": "BLACK",
+            "point": [
+              8,
+              0
+            ]
+          },
+          {
+            "type": "move",
+            "actor": "WHITE",
+            "point": [
+              9,
+              0
+            ]
+          }
+        ],
+        "state_sha256": "9218c8674cb78691d40c19f3943f24a1623657fb2beeae46ec3b21af863a466b"
+      }
+    ],
+    "start_command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\supervise-ai-experiment-20261117.mjs",
+      "--job",
+      "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\final-eval-1\\job.json",
+      "--detach"
+    ]
+  },
+  "files": {
+    "original_checkpoint": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\dev\\checkpoint.json",
+      "sha256": "6c488f1cd084f254b4f6d56b8d32c70c48c1e8f1a47a84d65b8e6fcdba55d0e9"
+    },
+    "derived_spec": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\derived-dev-spec-v1.json",
+      "sha256": "7cce73c4db38fc715c49f4d45788c34dd75c9710d4b1b38d439fbccae12c9374"
+    },
+    "derived_decision": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\derived-dev-v1\\derived-best.json",
+      "sha256": "132351a32a01f05704240edca1e4797f34bb14a0f04784093511d7ad587129ef"
+    },
+    "derived_checkpoint": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\derived-dev-v1\\checkpoint.json",
+      "sha256": "77df59209348aaba3622892dbfb379b84c5a295a1f64a6df96fa4b8c0414ffc5"
+    },
+    "prefix_audit": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\final-prefix-audit-v1.json",
+      "sha256": "f4e0fa479d57027dc4c470944f233776a25e2d7ba41181d8e3a0b8cdfb53a33c"
+    },
+    "final_spec": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\final-evaluation-spec-v1.json",
+      "sha256": "21afa4d9b122322c72d9a6389c2a1e8b3fa0dca034d68600fa161c6da01f5da6"
+    },
+    "final_job": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\final-eval-1\\job.json",
+      "sha256": "21dd647a9df92c8bbbed68ce43b3b522aca713eb6f6de3a0bd22fd2b8b569e7a"
+    },
+    "final_plan": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\final-eval-1\\plan.json",
+      "sha256": "e05e0a4a452935ddc9f27ba6499beece892f00b21ca920352458e74f58da04ff"
+    }
+  },
+  "deadline_epoch_ms": 1795034400277,
+  "limitations": [
+    "Original 8-game reliability includes two timeouts; derived outcomes do not replace original evidence.",
+    "System events correlate with the failures but do not prove causation.",
+    "Selection is development-stage; four-prefix evaluation has not started.",
+    "Older non-native parent source remains unexamined; zero recorded matches is not proof of total independence."
+  ]
+}
