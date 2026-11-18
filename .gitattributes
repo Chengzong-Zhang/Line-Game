@@ -48,3 +48,11 @@ working/tools/ios-*native-v1* -text whitespace=cr-at-eol
 
 # Frozen calibration source is hash-bound to the accepted 2026-11-18 receipt.
 working/task/high-level-ai-20261117/calibrate-native-terminal-search-20261118.mjs -text whitespace=cr-at-eol
+
+# Preserve the exact inputs of the accepted native root-proof checks.
+web/tools/native-terminal-root-proof-v1.mjs -text whitespace=cr-at-eol
+web/tools/qualify-native-immediate-win-v1.mjs -text whitespace=cr-at-eol
+web/web前端/tests/verify-native-terminal-root-proof-v1.mjs -text whitespace=cr-at-eol
+web/web前端/tests/verify-native-immediate-win-qualification-v1.mjs -text whitespace=cr-at-eol
+web/tools/pinned-native-policy-value-reference-v1.mjs -text whitespace=cr-at-eol
+web/web前端/tests/verify-pinned-native-policy-value-reference-v1.mjs -text whitespace=cr-at-eol

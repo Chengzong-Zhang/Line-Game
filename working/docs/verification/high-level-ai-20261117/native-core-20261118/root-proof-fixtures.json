@@ -1,0 +1,18 @@
+{
+  "schema": "native-terminal-root-proof-fixture-result-v1",
+  "started_utc": "2026-11-18T04:44:39.852Z",
+  "elapsed_ms": 517,
+  "source_hashes": {
+    "web/tools/native-terminal-root-proof-v1.mjs": "12fd7733b102d5378be817e4b19dcce0bc6b9f4a4b233f1d3e5cff0d3d83fba2",
+    "web/web前端/tests/verify-native-terminal-root-proof-v1.mjs": "20b84866df2ac6e1fbdfc5ff9d43bbeaf2237a4faecaca9b4548085e53b67069",
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe"
+  },
+  "command": "node web/web前端/tests/verify-native-terminal-root-proof-v1.mjs",
+  "node_version": "v22.22.3",
+  "exit_code": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "{\"status\":\"PASS_NATIVE_TERMINAL_ROOT_PROOF_FIXTURES\",\"scope\":\"bounded same-engine fixtures; not independent rule proof or strength evaluation\"}\n",
+  "stderr": ""
+}
