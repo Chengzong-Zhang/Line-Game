@@ -2,7 +2,7 @@
 
 这是10项成本校准后的架构决定和持续更新计划，不是已完成的新训练协议或棋力结果。用户已批准C来源差异，原总计算截止13:53:08.343不变。第二轮7胜9负的模型仍隔离，原型也未准入。
 
-2026-11-18后续实际完成：即时终局根证明与fresh-genesis资格消费者的短fixture、五状态成本校准、两开发前缀编码桥，以及CPU/CUDA真实即时胜目标的组合loss/梯度（无更新）均退出0。policy/value数值核心、旧20张策略参数精确迁移及六输入JS/CPU/CUDA对照通过，仍为未训练value候选；两步诊断发现共享trunk漂移，head-only对照保持原20张不变。下面步骤1、2的限定原型及步骤3的数值初始化已完成，生产数据准备、可靠trainer、trained导出/loader、policy/value搜索与棋力仍未完成，具体见C-TRAINER-IMPLEMENTATION-CONTRACT-20261118.md。紧凑证据在working/docs/verification/high-level-ai-20261117/native-core-20261118/，原始状态/权重留local。
+2026-11-18后续实际完成：即时终局根证明与fresh-genesis资格消费者的短fixture、五状态成本校准、两开发前缀编码桥，以及CPU/CUDA真实即时胜目标的组合loss/梯度（无更新）均退出0。policy/value数值核心、旧20张策略参数精确迁移及六输入JS/CPU/CUDA对照通过，仍为未训练value候选；两步诊断发现共享trunk漂移，head-only对照保持原20张不变。下面步骤1、2的限定原型及步骤3的数值初始化已完成，生产数据准备与policy/value搜索、棋力仍未完成；后续durable prepare/trainer/controller/trained loader已有源码和部分Node开发回归，真实Torch及监督门未运行，具体见C-TRAINER-IMPLEMENTATION-CONTRACT-20261118.md。紧凑证据在working/docs/verification/high-level-ai-20261117/native-core-20261118/，原始状态/权重留local。
 
 ## 要优化的目标与被推翻的假设
 

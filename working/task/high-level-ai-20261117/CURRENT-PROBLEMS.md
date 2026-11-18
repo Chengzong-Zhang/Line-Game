@@ -233,7 +233,7 @@ B 静态实现不能替代训练。当前实际完成 29 阶段：线性默认�
 
 ### 32. 终局学习目标与实际训练仍有明确断层
 
-已获用户授权新增C；首版terminal模块只从fresh原生新局重放，按每步真实actor赋终局value，拒绝认输及任意中局来源、关闭截断/超时value。g5和g11短fixture、16既有开发局697记录提取均实际通过；该提取器不生成近似search-policy、不拟合新模型、不把158个skip1开发状态挪进train。后续完成terminal-only搜索原型及10项成本校准，并实现隔离policy/value核心：完整复制旧20张策略参数，新增4张价值参数；六输入JS/CPU/CUDA数值、非零test-only分支及mask损失/梯度检查已通过。当前候选仍是UNTRAINED_VALUE_HEAD，没有训练后的C权重。还缺C生产级采样/消费交叉校验、批量trainer、正式trained导出/加载、C自身全状态恢复、policy/value搜索成本校准及冻结pilot。具体实施接缝和恢复门见C-TRAINER-IMPLEMENTATION-CONTRACT-20261118.md。弱自对弈的真实输赢目标不能使其行动自动变成好策略；搜索收益、非初始数据隔离、手机预算与独立盲测应分别检验。
+已获用户授权新增C；首版terminal模块只从fresh原生新局重放，按每步真实actor赋终局value，拒绝认输及任意中局来源、关闭截断/超时value。g5和g11短fixture、16既有开发局697记录提取均实际通过；该提取器不生成近似search-policy、不拟合新模型、不把158个skip1开发状态挪进train。后续完成terminal-only搜索原型及10项成本校准，并实现隔离policy/value核心：完整复制旧20张策略参数，新增4张价值参数；六输入JS/CPU/CUDA数值、非零test-only分支及mask损失/梯度检查已通过。当前候选仍是UNTRAINED_VALUE_HEAD，没有训练后的C权重。后续已实现durable准备/manifest、Node controller、masked batch Python trainer和正式trained导出/JS加载源码；g5准备和三项Node开发回归通过，Python仅AST/静态审阅，尚未运行，不能称C全状态恢复或拟合通过。还缺生产级采样/消费交叉验证、真实prepare→Torch→JS数值闭环、C自身监督/真实强杀恢复、policy/value搜索成本及冻结pilot。具体实施接缝和恢复门见C-TRAINER-IMPLEMENTATION-CONTRACT-20261118.md。弱自对弈的真实输赢目标不能使其行动自动变成好策略；搜索收益、非初始数据隔离、手机预算与独立盲测应分别检验。
 
 ### 33. 搜索恢复可能把分支领土缓存带回原局面
 
@@ -254,4 +254,4 @@ B 静态实现不能替代训练。当前实际完成 29 阶段：线性默认�
 
 ### 36. 数值接口与资格字段不能代替完整来源和训练准入
 
-资格器直接调用会重放原生前缀并重新验证所声称终局根，但保存后的资格JSON、target_kind和自算hash本身不能认证来源。未来trainer必须从冻结源/协议/原始前缀重新验证，交叉绑定encoded目标；不得只信文件自报字段。Python数值core仅检查输入数值/形状，不确认完整actor、历史或真实合法mask。JS若验证candidate_json却使用另一个candidate.body，会出现已验对象与已用对象分离；应只从已验证原始字节解析并私有持有body。公开test-only张量入口只是诊断接口，不是准入隔离。现有普通产品未接入C，未发现当前fixture由伪造proof标志生成错误value的路径。详见C-IMMEDIATE-CORE-ADVERSARIAL-REVIEW-20261118.md；后续trusted manifest与trained loader仍需实现和独立验证。
+资格器直接调用会重放原生前缀并重新验证所声称终局根，但保存后的资格JSON、target_kind和自算hash本身不能认证来源。未来trainer必须从冻结源/协议/原始前缀重新验证，交叉绑定encoded目标；不得只信文件自报字段。Python数值core仅检查输入数值/形状，不确认完整actor、历史或真实合法mask。JS若验证candidate_json却使用另一个candidate.body，会出现已验对象与已用对象分离；应只从已验证原始字节解析并私有持有body。公开test-only张量入口只是诊断接口，不是准入隔离。现有普通产品未接入C，未发现当前fixture由伪造proof标志生成错误value的路径。详见C-IMMEDIATE-CORE-ADVERSARIAL-REVIEW-20261118.md；后续已补冻结manifest/逐record持久准备、raw字节pin与正常trained loader源码及对应Node工程检查；generator来源真实性与真实训练/数值/监督仍须另验。新控制器和训练器的完成态改为只读核验，静态发现的重复验收改写checkpoint路径已修，真实Torch重入尚未运行。

@@ -28,12 +28,16 @@
 
 17. **C的逐单元内存消费已实现。** native-policy-value-target-unit-v1.mjs从首次await前复制的trajectory/proof原始字节和独立预期SHA重验，完整自然终局产生value-only，各步按实际actor编码；即时胜从fresh-genesis资格重验后编码policy/value。截断或全UNKNOWN不出unit，不接受已保存资格JSON/encoded、approx或teacher类型。g5必须testOnly，返回top/unit均标test_only与runtime_admitted=false。root最终字节4b722bf8…/test9c0fba2b…短回归exit0/853ms，含g5双PASS、g11即时PASS胜/自动skip同人连续、错hash/actor/proof/类型及并发原输入改写；不等于来源认证、split清单、durable prepare或trainer完成。见NATIVE-TARGET-UNIT-RESULT-20261118.md。
 
+18. **C持久准备已落地并有实际工程回归。** prepare-native-policy-value-data-v1.mjs源c4660db6…/test1a3dacf2…，冻结source闭包/manifest/group、原始轨迹proof、canonical完整state跨split检查，显式真实genesis例外与同split重复计数，逐record原子提交/唯一孤儿重验/半写隔离/STOP与漂移拒绝；完整后才index。root g5 fixture exit0/18.600s，函数注入不是进程强杀，无新生产数据。raw已归档NATIVE-C-PREPARE-ENGINEERING-20261118.json。
+19. **C trainer/controller/正常trained加载已有源码，但未跑Python。** Python7de165f5…，恢复fixture经root改为保留本地审计目录后2329af5b…，仅AST。controller prepare-only+合成完成态只读检查exit0/4.786s，合成payload非Torch；正常非零value手算exit0/227ms、原始Python 0.0嵌入body运输exit0/154ms。COMPLETE验收不改CP/候选，已有fitreceipt直接只读核冻结证据；缺receipt的COMPLETE将由Python只读补记（尚未实测）。root未调用Python训练器/torch/optimizer，语法检查没有导入模块。实际与局限见NATIVE-C-TRAINER-IMPLEMENTATION-RESULT。
+20. **原首夜实验关闭，新工程验证预算待决定。** 05:53:08.343→13:53:08.343截止不重置，旧data/fit/eval不启动。后续普通Node开发回归不属于续跑原实验。C-ENGINEERING-VERIFICATION-PROTOCOL-v1-DRAFT.md准备了额外最多10分钟的合成CPU/CUDA工程验证清单，当前未获新窗口决定，不得自行执行Torch或生产训练。其通过也不代表真实原生闭环、C独立监督/强杀或棋力门通过。
+
 ## 本轮下一步可执行任务单
 
 总控独占CPU/GPU、CUA、共享文件与提交，最多三个Terra，不递归派生。继续使用用户指定gpt-6.1-terra；复杂根因/独立反方xhigh，清晰边界工程high。具体源修改、审查和真实执行分别记，不把agent自述当通过。
 
 1. 固化已完成两轮与C终局链路的原始SHA、独立审查、命令/exit0及局限。不得重复造数/拟合/对局凑进度；旧失败和被反证机制保留。
-2. C近似search-policy原型、成本校准、即时终局根证明/资格/两例编码及CPU/CUDA梯度链已完成；双头数值核心、raw-pin数值包装及逐单元内存消费也已通过。保留失败边界与原字节，不重复造数。下一块用该unit consumer落实C冻结来源/split数据清单与durable prepare，随后可靠trainer与trained loader，再做带学习value的policy改进。具体源接缝、数据/事务/恢复/导出门见C-TRAINER-IMPLEMENTATION-CONTRACT-20261118.md；该文件是设计，不能当实现完成。
+2. C近似search-policy原型、成本校准、即时终局根证明/资格/两例编码及CPU/CUDA梯度链已完成；双头数值核心、raw-pin数值包装及逐单元内存消费也已通过。保留失败边界与原字节，不重复造数。后续已实现C冻结来源/split清单与durable prepare、trainer/controller和正常trained loader；Node工程门已过，Python真实恢复门待新预算。下一块按工程验证协议执行并修复，不把AST当可长期训练；再补真实native→Torch→JS与supervisor强杀门，随后实现并校准带学习value的policy改进。具体源接缝、数据/事务/恢复/导出门见C-TRAINER-IMPLEMENTATION-CONTRACT-20261118.md；该文件是设计，不能当实现完成。
 3. 生成和消费分别校验源、config、game分组、目标有效mask、完整轨迹、根visits及实际预算；分离policy/value资格。当前697开发记录不回灌训练或最终盲测。标准公共初始状态重合须明示例外，非初始共享来源不能靠换seed洗成独立数据。
 4. 现有UNTRAINED双头数值已通过，不重跑来代替新训练器验证。训练前冻结初始化、优化器、抽样、混合来源/权重、损失、seed；先短fixture证模型/Adam/replay/CPU+CUDA+搜索RNG的恢复及监督中断，不把过去B恢复结果自动当C通过。新trained导出另核非零value正常loader和同输入数值。资格JSON和source自报hash不认证来源，必须从冻结源重放/绑定；JS只从实际验过的原始候选字节解析并持有同一body，不使用另一个candidate对象。
 5. 已完成terminal-only的10项g11成本校准，不扩大或反复重跑。新增即时终局检查/value网络后，按新冻结协议串行校准其前向、真实搜索、完整局/拟合成本，记录失败分母；当前结果不能外推新算法。先完成恢复/成本门再冻结小pilot，不自动第三轮长期训练或延长原截止；预算后只继续不依赖新计算额度的工作，额外长算力窗口单独确认。

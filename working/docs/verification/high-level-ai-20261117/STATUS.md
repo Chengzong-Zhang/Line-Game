@@ -1,5 +1,14 @@
 # 高水平 AI Goal 当前阶段成果
 
+## 后续 C可靠数据与训练工程（2026-11-18最新）
+
+本轮新增持久准备器、Node控制器、Python trainer/恢复fixture、正常trained非零value推理和精确Python嵌入body字节完整性检查。g5持久准备工程fixture已实际exit0/18.600s；Node封套运输、正常非零value手算、prepare-only/合成完成态只读复核分别exit0/154ms、227ms、4.786s。后者未调用Python/Torch，使用合成非Torch checkpoint，不能当实际恢复证明。Python两源只有AST与独立静态复核，尚未导入Torch或运行。C仍没有正式训练后的候选、新对局或棋力结果。
+
+Terra high负责durable准备与测试，Terra xhigh负责Python训练器与未跑恢复fixture，另一Terra xhigh独立复核；root负责控制器、正常加载、串行Node开发回归、整合和提交。静态审查推动修复同split兼容、value更新状态、完成验收重写checkpoint及内外锁碰撞。原首夜截止1794981188343不延长，登记实验无活动worker；这些是新低成本开发回归，没有第三轮生产训练。
+
+主结果NATIVE-C-TRAINER-IMPLEMENTATION-RESULT-20261118.md区分已实现和实测。下一步具体工程检查见C-ENGINEERING-VERIFICATION-PROTOCOL-v1-DRAFT.md，追加小窗口待用户决定；绝不能把该草案或AST当C恢复/监督门通过。随后还需真实原生prepare→Python→trained JS数值链、C自身独立监督/进程强杀，再冻结生产数据和规模。policy/value搜索、独立棋力、iPhone、真人与全部扩展域继续在Goal中，整体active。
+
+
 ## 2026-11-18 C工程后续快照
 
 即时根证明/资格的两项fixture退出0；五固定状态的250ms合作式成本检查完成，两个PASS立即48:6/19:2胜，其余UNKNOWN保留。两开发prefix经fresh-genesis重放、资格、67×17编码，CPU/CUDA真实目标loss/梯度均通过，无optimizer更新。双头数值核心复制旧20张policy参数并新增4张value参数，六输入JS/CPU/CUDA误差通过1e-4门；当前value仍未训练。两步人为目标诊断中joint会使policy logits漂移约1.83531，head-only冻结20张参数保持exact/logit漂移0；这不是新候选或棋力结果。
