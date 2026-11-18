@@ -1,0 +1,378 @@
+{
+  "schema": "first-g11-independent-review-v1",
+  "status": "PASS_METADATA_HASH_AGGREGATION",
+  "observed_utc": "2026-11-17T23:24:34.467Z",
+  "scope": "Read-only file, identity and aggregate check; no native replay or model/search run in this review.",
+  "candidate_record": {
+    "wins": 4,
+    "draws": 0,
+    "losses": 12
+  },
+  "by_opponent": {
+    "1": {
+      "win": 0,
+      "draw": 0,
+      "loss": 4
+    },
+    "2": {
+      "win": 2,
+      "draw": 0,
+      "loss": 2
+    },
+    "3": {
+      "win": 1,
+      "draw": 0,
+      "loss": 3
+    },
+    "4": {
+      "win": 1,
+      "draw": 0,
+      "loss": 3
+    }
+  },
+  "by_candidate_actor": {
+    "BLACK": {
+      "win": 2,
+      "draw": 0,
+      "loss": 6
+    },
+    "WHITE": {
+      "win": 2,
+      "draw": 0,
+      "loss": 6
+    }
+  },
+  "games": [
+    {
+      "id": "opening-c-black-0-white-1",
+      "opening": "c",
+      "candidate_actor": "BLACK",
+      "opponent": 1,
+      "actions": 29,
+      "result": "loss",
+      "area": {
+        "BLACK": 8,
+        "WHITE": 28
+      },
+      "pass_actions": 1
+    },
+    {
+      "id": "opening-c-black-1-white-0",
+      "opening": "c",
+      "candidate_actor": "WHITE",
+      "opponent": 1,
+      "actions": 6,
+      "result": "loss",
+      "area": {
+        "BLACK": 19,
+        "WHITE": 2
+      },
+      "pass_actions": 1
+    },
+    {
+      "id": "opening-c-black-0-white-2",
+      "opening": "c",
+      "candidate_actor": "BLACK",
+      "opponent": 2,
+      "actions": 46,
+      "result": "loss",
+      "area": {
+        "BLACK": 24,
+        "WHITE": 27
+      },
+      "pass_actions": 1
+    },
+    {
+      "id": "opening-c-black-2-white-0",
+      "opening": "c",
+      "candidate_actor": "WHITE",
+      "opponent": 2,
+      "actions": 70,
+      "result": "win",
+      "area": {
+        "BLACK": 21,
+        "WHITE": 42
+      },
+      "pass_actions": 0
+    },
+    {
+      "id": "opening-c-black-0-white-3",
+      "opening": "c",
+      "candidate_actor": "BLACK",
+      "opponent": 3,
+      "actions": 9,
+      "result": "loss",
+      "area": {
+        "BLACK": 2,
+        "WHITE": 64
+      },
+      "pass_actions": 1
+    },
+    {
+      "id": "opening-c-black-3-white-0",
+      "opening": "c",
+      "candidate_actor": "WHITE",
+      "opponent": 3,
+      "actions": 6,
+      "result": "loss",
+      "area": {
+        "BLACK": 19,
+        "WHITE": 2
+      },
+      "pass_actions": 1
+    },
+    {
+      "id": "opening-c-black-0-white-4",
+      "opening": "c",
+      "candidate_actor": "BLACK",
+      "opponent": 4,
+      "actions": 34,
+      "result": "win",
+      "area": {
+        "BLACK": 63,
+        "WHITE": 2
+      },
+      "pass_actions": 0
+    },
+    {
+      "id": "opening-c-black-4-white-0",
+      "opening": "c",
+      "candidate_actor": "WHITE",
+      "opponent": 4,
+      "actions": 50,
+      "result": "loss",
+      "area": {
+        "BLACK": 38,
+        "WHITE": 4
+      },
+      "pass_actions": 1
+    },
+    {
+      "id": "opening-d-black-0-white-1",
+      "opening": "d",
+      "candidate_actor": "BLACK",
+      "opponent": 1,
+      "actions": 21,
+      "result": "loss",
+      "area": {
+        "BLACK": 1,
+        "WHITE": 31
+      },
+      "pass_actions": 1
+    },
+    {
+      "id": "opening-d-black-1-white-0",
+      "opening": "d",
+      "candidate_actor": "WHITE",
+      "opponent": 1,
+      "actions": 7,
+      "result": "loss",
+      "area": {
+        "BLACK": 25,
+        "WHITE": 3
+      },
+      "pass_actions": 2
+    },
+    {
+      "id": "opening-d-black-0-white-2",
+      "opening": "d",
+      "candidate_actor": "BLACK",
+      "opponent": 2,
+      "actions": 109,
+      "result": "win",
+      "area": {
+        "BLACK": 39,
+        "WHITE": 27
+      },
+      "pass_actions": 0
+    },
+    {
+      "id": "opening-d-black-2-white-0",
+      "opening": "d",
+      "candidate_actor": "WHITE",
+      "opponent": 2,
+      "actions": 52,
+      "result": "loss",
+      "area": {
+        "BLACK": 32,
+        "WHITE": 30
+      },
+      "pass_actions": 1
+    },
+    {
+      "id": "opening-d-black-0-white-3",
+      "opening": "d",
+      "candidate_actor": "BLACK",
+      "opponent": 3,
+      "actions": 13,
+      "result": "loss",
+      "area": {
+        "BLACK": 6,
+        "WHITE": 60
+      },
+      "pass_actions": 1
+    },
+    {
+      "id": "opening-d-black-3-white-0",
+      "opening": "d",
+      "candidate_actor": "WHITE",
+      "opponent": 3,
+      "actions": 61,
+      "result": "win",
+      "area": {
+        "BLACK": 17,
+        "WHITE": 49
+      },
+      "pass_actions": 0
+    },
+    {
+      "id": "opening-d-black-0-white-4",
+      "opening": "d",
+      "candidate_actor": "BLACK",
+      "opponent": 4,
+      "actions": 67,
+      "result": "loss",
+      "area": {
+        "BLACK": 8,
+        "WHITE": 36
+      },
+      "pass_actions": 1
+    },
+    {
+      "id": "opening-d-black-4-white-0",
+      "opening": "d",
+      "candidate_actor": "WHITE",
+      "opponent": 4,
+      "actions": 53,
+      "result": "loss",
+      "area": {
+        "BLACK": 34,
+        "WHITE": 20
+      },
+      "pass_actions": 1
+    }
+  ],
+  "actions": 633,
+  "units": 649,
+  "timing": {
+    "0": {
+      "returned_ms": {
+        "n": 327,
+        "min": 170.66280000004917,
+        "p50": 206.02919999998994,
+        "p95": 232.0730999999796,
+        "max": 400.08759999999893
+      },
+      "accepted_ms": {
+        "n": 327,
+        "min": 184.88120000000345,
+        "p50": 220.1994999999879,
+        "p95": 246.87230000000272,
+        "max": 424.6996999999974
+      }
+    },
+    "1": {
+      "returned_ms": {
+        "n": 34,
+        "min": 103.58090000000084,
+        "p50": 3714.7771000000066,
+        "p95": 5165.0086999999985,
+        "max": 5219.632099999999
+      },
+      "accepted_ms": {
+        "n": 34,
+        "min": 107.9433999999892,
+        "p50": 3732.597299999965,
+        "p95": 5187.7624,
+        "max": 5231.327300000001
+      }
+    },
+    "2": {
+      "returned_ms": {
+        "n": 131,
+        "min": 142.86859999998705,
+        "p50": 194.87790000002133,
+        "p95": 232.28519999999844,
+        "max": 285.83690000000934
+      },
+      "accepted_ms": {
+        "n": 131,
+        "min": 151.46909999998752,
+        "p50": 203.625,
+        "p95": 250.95230000000447,
+        "max": 346.2703000000038
+      }
+    },
+    "3": {
+      "returned_ms": {
+        "n": 42,
+        "min": 90.81260000000475,
+        "p50": 148.60100000002421,
+        "p95": 187.5442000000039,
+        "max": 212.06520000001183
+      },
+      "accepted_ms": {
+        "n": 42,
+        "min": 94.40000000002328,
+        "p50": 161.5625,
+        "p95": 203.52059999998892,
+        "max": 235.7913000000408
+      }
+    },
+    "4": {
+      "returned_ms": {
+        "n": 99,
+        "min": 119.294799999916,
+        "p50": 5141.69160000002,
+        "p95": 5203.179100000067,
+        "max": 5268.900900000008
+      },
+      "accepted_ms": {
+        "n": 99,
+        "min": 122.62979999999516,
+        "p50": 5158.554099999979,
+        "p95": 5221.726899999892,
+        "max": 5288.36400000006
+      }
+    }
+  },
+  "candidate_pass_actions": 1,
+  "late_acceptances": 0,
+  "worker_wall_ms": 770766,
+  "source_hashes_checked": 117,
+  "supervisor_identity_files_checked": 400,
+  "fit": {
+    "candidate_sha256": "a82d24c1714972767e38190fa3253aad5cdf7afbfd1336d27b3d5dc58673159f",
+    "receipt_sha256": "86a1e5b3d602ff18936170933d94d577d5a44284d029ae83b574dad42bd536d0",
+    "dataset_manifest_sha256": "6588b50ad43ecec1a9530d542f6251785a0a8d552d8ee2fddf936eca4408340f",
+    "prepared_units": 40,
+    "completed_samples": 40,
+    "completed_updates": 1000,
+    "environment": {
+      "cublas_workspace_config": ":4096:8",
+      "cuda": "11.8",
+      "cudnn": 90100,
+      "device": "cuda",
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "python": "3.10.20",
+      "python_executable_sha256": "ab4eea482338433355b60533c0f4af111a0ca21b392b4c4a4db35077de21eda6",
+      "torch": "2.7.1+cu118"
+    },
+    "training_loss": 0.4674837291240692,
+    "validation_loss": 7.585596561431885,
+    "scope": "progress and source-bound receipt metadata; no checkpoint tensor deserialization or candidate seal recomputation"
+  },
+  "hashes": {
+    "config": "6a75373fd95cca9dabeaf8854672e0aed323fe06bccc5912c85afefe3399eebb",
+    "checkpoint": "af6c70ce8fe870a2d8d3605608fff6dc6509d3177dd2511ef5b48bd8eb451032",
+    "job": "2a5d0c0d87482fc7aca85ef5e87c53d48d1aafbe636ceb30e17ce3294911e8db",
+    "native_replay": "8d6a05cd6051ab02e9a30618229ed7f33198589e1e049d0599185c44c4069296",
+    "root_result": "980034dbf66b3b395946c8e121825c6860743319747fb143a0f4907e0b50dcca"
+  },
+  "limitations": [
+    "Existing native replay receipt uses the same project engine; not independently rerun here.",
+    "Two c/d development openings and one candidate seed; not blind evaluation or strength admission.",
+    "Raw relation policy versus opponents with conditional AIWorker PASS and tactical overlay; not matched runtime isolation.",
+    "Node timing is not browser-to-screen or device latency."
+  ]
+}

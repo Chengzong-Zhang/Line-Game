@@ -1,0 +1,500 @@
+{
+  "schema": "lifeline-first-g11-raw-policy-development-result-v1",
+  "status": "COMPLETE_NOT_STRENGTH_ADMITTED",
+  "observed_utc": "2026-11-17T23:22:09.647Z",
+  "run_root": "working/tmp/high-level-ai-20261117/night-standard-g11-20261118-eval-v1/",
+  "config_path": "working/tmp/high-level-ai-20261117/arena/relation-development-plan-bAqfud/config.json",
+  "config_sha256": "6a75373fd95cca9dabeaf8854672e0aed323fe06bccc5912c85afefe3399eebb",
+  "checkpoint_sha256": "af6c70ce8fe870a2d8d3605608fff6dc6509d3177dd2511ef5b48bd8eb451032",
+  "supervisor_identity": "abd1451a19a7860cc371afadc8a760f42c330b631b76df25190ca6cd32ba077d",
+  "worker_identity": "8e2379d9fc69352a25483756cd6b45a4bf65a14f118ccfb0d76e8421b6c629a1",
+  "attempts": 1,
+  "abnormal_exits": 0,
+  "worker_wall_ms": 770766,
+  "planned_games": 16,
+  "natural_terminal_games": 16,
+  "failed_games": 0,
+  "truncated_games": 0,
+  "actions": 633,
+  "units": 649,
+  "candidate_record": {
+    "wins": 4,
+    "draws": 0,
+    "losses": 12
+  },
+  "by_opponent": {
+    "1": {
+      "profile": {
+        "strategy": "minimax",
+        "depth": 3,
+        "timeLimitMs": 5000
+      },
+      "wins": 0,
+      "draws": 0,
+      "losses": 4
+    },
+    "2": {
+      "profile": {
+        "strategy": "model-free",
+        "modelId": "gail-all-sizes",
+        "timeLimitMs": 5000
+      },
+      "wins": 2,
+      "draws": 0,
+      "losses": 2
+    },
+    "3": {
+      "profile": {
+        "strategy": "greedy",
+        "timeLimitMs": 5000
+      },
+      "wins": 1,
+      "draws": 0,
+      "losses": 3
+    },
+    "4": {
+      "profile": {
+        "strategy": "mcts",
+        "simulations": 200,
+        "rolloutDepth": 24,
+        "seed": 20261118,
+        "timeLimitMs": 5000
+      },
+      "wins": 1,
+      "draws": 0,
+      "losses": 3
+    }
+  },
+  "games": [
+    {
+      "id": "opening-c-black-0-white-1",
+      "opening": "c",
+      "candidate_actor": "BLACK",
+      "opponent": 1,
+      "actions": 29,
+      "result": "loss",
+      "area": {
+        "BLACK": 8,
+        "WHITE": 28
+      },
+      "pass_actions": 1
+    },
+    {
+      "id": "opening-c-black-1-white-0",
+      "opening": "c",
+      "candidate_actor": "WHITE",
+      "opponent": 1,
+      "actions": 6,
+      "result": "loss",
+      "area": {
+        "BLACK": 19,
+        "WHITE": 2
+      },
+      "pass_actions": 1
+    },
+    {
+      "id": "opening-c-black-0-white-2",
+      "opening": "c",
+      "candidate_actor": "BLACK",
+      "opponent": 2,
+      "actions": 46,
+      "result": "loss",
+      "area": {
+        "BLACK": 24,
+        "WHITE": 27
+      },
+      "pass_actions": 1
+    },
+    {
+      "id": "opening-c-black-2-white-0",
+      "opening": "c",
+      "candidate_actor": "WHITE",
+      "opponent": 2,
+      "actions": 70,
+      "result": "win",
+      "area": {
+        "BLACK": 21,
+        "WHITE": 42
+      },
+      "pass_actions": 0
+    },
+    {
+      "id": "opening-c-black-0-white-3",
+      "opening": "c",
+      "candidate_actor": "BLACK",
+      "opponent": 3,
+      "actions": 9,
+      "result": "loss",
+      "area": {
+        "BLACK": 2,
+        "WHITE": 64
+      },
+      "pass_actions": 1
+    },
+    {
+      "id": "opening-c-black-3-white-0",
+      "opening": "c",
+      "candidate_actor": "WHITE",
+      "opponent": 3,
+      "actions": 6,
+      "result": "loss",
+      "area": {
+        "BLACK": 19,
+        "WHITE": 2
+      },
+      "pass_actions": 1
+    },
+    {
+      "id": "opening-c-black-0-white-4",
+      "opening": "c",
+      "candidate_actor": "BLACK",
+      "opponent": 4,
+      "actions": 34,
+      "result": "win",
+      "area": {
+        "BLACK": 63,
+        "WHITE": 2
+      },
+      "pass_actions": 0
+    },
+    {
+      "id": "opening-c-black-4-white-0",
+      "opening": "c",
+      "candidate_actor": "WHITE",
+      "opponent": 4,
+      "actions": 50,
+      "result": "loss",
+      "area": {
+        "BLACK": 38,
+        "WHITE": 4
+      },
+      "pass_actions": 1
+    },
+    {
+      "id": "opening-d-black-0-white-1",
+      "opening": "d",
+      "candidate_actor": "BLACK",
+      "opponent": 1,
+      "actions": 21,
+      "result": "loss",
+      "area": {
+        "BLACK": 1,
+        "WHITE": 31
+      },
+      "pass_actions": 1
+    },
+    {
+      "id": "opening-d-black-1-white-0",
+      "opening": "d",
+      "candidate_actor": "WHITE",
+      "opponent": 1,
+      "actions": 7,
+      "result": "loss",
+      "area": {
+        "BLACK": 25,
+        "WHITE": 3
+      },
+      "pass_actions": 2
+    },
+    {
+      "id": "opening-d-black-0-white-2",
+      "opening": "d",
+      "candidate_actor": "BLACK",
+      "opponent": 2,
+      "actions": 109,
+      "result": "win",
+      "area": {
+        "BLACK": 39,
+        "WHITE": 27
+      },
+      "pass_actions": 0
+    },
+    {
+      "id": "opening-d-black-2-white-0",
+      "opening": "d",
+      "candidate_actor": "WHITE",
+      "opponent": 2,
+      "actions": 52,
+      "result": "loss",
+      "area": {
+        "BLACK": 32,
+        "WHITE": 30
+      },
+      "pass_actions": 1
+    },
+    {
+      "id": "opening-d-black-0-white-3",
+      "opening": "d",
+      "candidate_actor": "BLACK",
+      "opponent": 3,
+      "actions": 13,
+      "result": "loss",
+      "area": {
+        "BLACK": 6,
+        "WHITE": 60
+      },
+      "pass_actions": 1
+    },
+    {
+      "id": "opening-d-black-3-white-0",
+      "opening": "d",
+      "candidate_actor": "WHITE",
+      "opponent": 3,
+      "actions": 61,
+      "result": "win",
+      "area": {
+        "BLACK": 17,
+        "WHITE": 49
+      },
+      "pass_actions": 0
+    },
+    {
+      "id": "opening-d-black-0-white-4",
+      "opening": "d",
+      "candidate_actor": "BLACK",
+      "opponent": 4,
+      "actions": 67,
+      "result": "loss",
+      "area": {
+        "BLACK": 8,
+        "WHITE": 36
+      },
+      "pass_actions": 1
+    },
+    {
+      "id": "opening-d-black-4-white-0",
+      "opening": "d",
+      "candidate_actor": "WHITE",
+      "opponent": 4,
+      "actions": 53,
+      "result": "loss",
+      "area": {
+        "BLACK": 34,
+        "WHITE": 20
+      },
+      "pass_actions": 1
+    }
+  ],
+  "timing": {
+    "0": {
+      "returned_ms": {
+        "n": 327,
+        "min": 170.66280000004917,
+        "p50": 206.02919999998994,
+        "p95": 232.0730999999796,
+        "max": 400.08759999999893
+      },
+      "accepted_ms": {
+        "n": 327,
+        "min": 184.88120000000345,
+        "p50": 220.1994999999879,
+        "p95": 246.87230000000272,
+        "max": 424.6996999999974
+      }
+    },
+    "1": {
+      "returned_ms": {
+        "n": 34,
+        "min": 103.58090000000084,
+        "p50": 3714.7771000000066,
+        "p95": 5165.0086999999985,
+        "max": 5219.632099999999
+      },
+      "accepted_ms": {
+        "n": 34,
+        "min": 107.9433999999892,
+        "p50": 3732.597299999965,
+        "p95": 5187.7624,
+        "max": 5231.327300000001
+      }
+    },
+    "2": {
+      "returned_ms": {
+        "n": 131,
+        "min": 142.86859999998705,
+        "p50": 194.87790000002133,
+        "p95": 232.28519999999844,
+        "max": 285.83690000000934
+      },
+      "accepted_ms": {
+        "n": 131,
+        "min": 151.46909999998752,
+        "p50": 203.625,
+        "p95": 250.95230000000447,
+        "max": 346.2703000000038
+      }
+    },
+    "3": {
+      "returned_ms": {
+        "n": 42,
+        "min": 90.81260000000475,
+        "p50": 148.60100000002421,
+        "p95": 187.5442000000039,
+        "max": 212.06520000001183
+      },
+      "accepted_ms": {
+        "n": 42,
+        "min": 94.40000000002328,
+        "p50": 161.5625,
+        "p95": 203.52059999998892,
+        "max": 235.7913000000408
+      }
+    },
+    "4": {
+      "returned_ms": {
+        "n": 99,
+        "min": 119.294799999916,
+        "p50": 5141.69160000002,
+        "p95": 5203.179100000067,
+        "max": 5268.900900000008
+      },
+      "accepted_ms": {
+        "n": 99,
+        "min": 122.62979999999516,
+        "p50": 5158.554099999979,
+        "p95": 5221.726899999892,
+        "max": 5288.36400000006
+      }
+    }
+  },
+  "candidate_pass_actions": 1,
+  "actions_accepted_after_response_budget": 0,
+  "candidate": {
+    "strategy": "relation-policy-g11-v1",
+    "timeLimitMs": 10000,
+    "candidatePath": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-fit-v1\\candidate.json",
+    "fitReceiptPath": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-fit-v1\\fit-receipt.json",
+    "datasetManifestPath": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\manifest.json",
+    "pythonPath": "C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe"
+  },
+  "source_hashes": {
+    "C:\\Program Files\\nodejs\\node.exe": "780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\package.json": "d02836298858858f52f01f58c6afc45f02db04d86adad0fb3bba92ed1abb53f0",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\defensive-neural-encoder-v1.mjs": "2349bab5f349fb7a4162de3f4d65510efcec972b039dd8524a91d196fa9ceca7",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\defensive-neural-inference-v1.mjs": "3186c48ef55c2913b3101bc1186c7a6851eae2af4499dcdaa1c6959167099889",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\defensive-training-data-v1.mjs": "97a7c8f5ed82002135e32ee152c48459d6a401be8ba707e8d8eb638431b33e4b",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\neural-posttraining-data-v2.mjs": "8550db664fc57ce0e3a84b8123801c0657f1238aef4202d329546eebeb016827",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\neural-posttraining-data.mjs": "e9a83c811d52b9a963faa9601a93f950f14671950c5fdb00df058ae55ee0f69e",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\relation-arena-adapter-20261118.mjs": "1f25a26f4c7760d599e22b905e9811421ae513a16353de752ad08f53410314f8",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\relation-arena-worker-20261118.mjs": "a029104482f54abf9b17ed4054d85e4fbabcbfcd5ee46c6a8d69ee5fc29e899d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\run-ai-baseline-arena-20261117.mjs": "4c670a68159c2af69cfedff2af9b4ad72213df686ee0d2e4ddd9ab478d5903f3",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\training-policy-v1.mjs": "1200571b911371992366ec21a3a5216811964a6a7204e5a8a8baf192bbfb460d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\AIEngine.js": "ab0419d7ca214b29394bcf6a1af613d59381fd42feec8a90051d92da248df2dd",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\AIPassDiscipline.js": "8b47e07ffd435bcc2967e226fb2021f359f96cd93ddf35634f8e0dc83b210d46",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\AIPassDisciplineV2.js": "207355a15fd17d06d05f42acde2160bd8a7fb99bc2426a2b42860d62a76a4850",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\AIPassDisciplineV3.js": "2bc7dba6a9b0ba5d86687f441dfaf893adff6b19e5d2e7948e9bfe0fd2dac31c",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\AIPassDisciplineV4.js": "9e9e33bc0ceead8648da2a53dac37293aebc228b5cf5c35598e4a9855d7d29a4",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\AIWorker.js": "cb0589c6f1eeb49814ed00a5cd439c12d00a2282cfb76050f0795f17c3e58d61",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\BoardCompiler.js": "80cbbb446c8e92385f9317d1f3679578909a8f66fc9e1c684c58a2e269e7facd",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\BoardDefinition.js": "b1d6cb616cee5d080d9035f3dee255ce89cd3ec7fff15511ddeb6f90721459d0",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\BoardPaths.js": "6234f303fd1eb7263ea2694c638aa83f95fd428ae6178d9a78c934ed72a8618f",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\BoardTopology.js": "d47c0b6cae86b060866ae47aa780836cfa0c2031d817d47bc80dc43de320ab29",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\DefensiveReplyCoverage.js": "ef11846ceaf3c552a02f3a8cf609f2b19fc97b345be39e3d22cebec3582ef153",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\DefensiveTrainingTeacher.js": "0aba627c8216c8bbe372ba52a41d9bb8bceb0a4b4c5e758f9b387fbb146721da",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\EncirclementFeatures.js": "0ace3dce6716b94902b9a76c1c5c2739f74461692c3761e91716de6183ba4f0a",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\ExactEndgame.js": "aec4f7444bed85d3b0612adbf158416ed044df4b50aba27febf56acff5507463",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\HexFastSearchAI.js": "34f314cf463cabc0d4e1789ba633af5e9241ea0e7b1cf5a97b1f7fd2c8df6480",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\HexPlayerAI.js": "fd86ad0216dd547aaaf18ea8806e678e6a4483c1581b007e1e4fb79dce6b3e90",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\HexPlayerRuntime.js": "a9eb1756099688f27bbd978382bb7d43097b56051de817c489b57aed19e1aaf4",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\HexSearchOptions.js": "d82c0402a70156f38ce9504301bb01919c400a594aecaec831a1bb7cfb771f2d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\LearnedPassPolicy.js": "080a4e3b2813fde4bfcd61a0d1bfac66e630015237c907dc0dc85c2c51345eca",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\ModelFreeAI.js": "3c4789f55912a240ff0174c58567d479ca1e1b953b371639a3ba7665a3141a92",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\MultiplayerAIWarmup.js": "4a9f5955841e03a41e5bbecc594ae67e4b60663a90180265d96d89547a12e494",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\MultiplayerClock.js": "9cc62a1da3400222c41b07d128fba047f2a57688f13bf42ef3620d66e8d9df80",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\MultiplayerHardFallback.js": "ae52648389e104504e43bf8867230e361ed0ed61a00d2667da8f82ff7c67e1ee",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\MultiplayerHardResources.js": "b3d33b750f6b8ee9582bb5a70a11e277f867486a40fb85d4fd9e7726f734972d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\MultiplayerHardRollout.js": "ba4933d6e0e83a84dd22a03f452749cfe7f612b4a59a68c1168cd921f0e4489d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\MultiplayerHardRuntime.js": "83e91a816f80e9bacb8f91103bfd8a7d25e8a77e819d5110c6c6d500b153764e",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\MultiplayerHardValue.js": "914f5ead2349aae7d3af3893af76dc3451a508bdfe58527181efbf19f291a874",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\MultiplayerHardWorkerRuntime.js": "e042a6f3ddfcf511f089e89148e72bd4aa9ab8d3d75010edfbd799c2501b614a",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\MultiplayerModel.js": "11c6d2ce65b35e13a3270870fd5d749ffd44c95c68f1dd7554fcec0514eaa2fa",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\MultiplayerNativeGeometry.js": "d44282472047387b682e5cb51ff19b0744f2cf3b2aabc3d4ea5079ad7b5d6c66",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\MultiplayerRollout.js": "03b20326fd36b9d5e5cc9a2c4a754aab62aaf73b9b860066b7b013610bab3c67",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\MultiplayerRuntime.js": "9f3e4c4079a1ba690f2542cdda7ecef7f9363b48dfa0d5f123a3a74ce5a23258",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\MultiplayerStandardDefense.js": "432bc42f2ca8015be00ab11fcada36b895314e6575794a9bfbfc2f0999d0b663",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\MultiplayerUltimateAdmission.js": "cc182005d5b74ca9fc0e4cecbe33222d65a547dbbf438318de93a30eeb0bb6a8",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\PassTrainedPolicies.js": "7cffa86a9a85eb7723e8512280a02bd413e36488bca96d851ee10d6aa1d2e5e9",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\PassTrainedPolicyData.js": "422bdec5bf500d54036a4afb9b16e5501c20f4f2880cc20f87706ccf5023a1db",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\PortableClone.js": "310b384f34795b3d0626a7019fbc83ff2557e4deb0c5e52ae414625e3d68e3c7",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\ResearchAI.js": "bb805b7cf7baa0fced539e77e5482554217984a9cbf881b18adc7fe6cb0bffd8",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\RootModeSearch.js": "df89d89667f9f9b4f1180178c127c168d0b0434148d68d7a4852d651300b1671",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\RootStability.js": "6975cc6766391132c83fda6c99afae3cda2d4cae2ecaeba7aed5b668c5a58183",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\RootTacticalOverlay.js": "8b9a9548e7fe91e8c2cdcf631b63b57cdab059f4be9aee6749b47809a00f9b38",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\SurfaceTerritory.js": "7ee91ee7e06142f1caab3b7c4188af96b84059170cb3ab5c7e7d2620b61b5f3d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\ThreePlayerAI.js": "276d57f2e0ff1da3e76c53c86430e53c4b1edcf116accd04c08d2871f4b2540c",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\ThreePlayerModels.js": "a7a89a48fdbe73567bc5f7fd2b8bfefa409791855b01bfb27b01f6470e7c0301",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\ThreePlayerRuntime.js": "c718c914c7e7cb13da9996ff311c0d29a44f8717e1619a225ee87a3fe6c9845d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\ThreePlayerSearchAI.js": "2765648725ffff6961083491af3a2f8297f6d819dea36c7a458557a6cf4f8f3f",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\TopologyAIAdapter.js": "9cabbe9513b0b65d02cc070587a6ff9ce7989122d45edb511b380522a1a41a1e",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\TopologyGameEngine.js": "036001b31e7dcde4eb60389dbb3b82fead723b9121e2e2ee6a6c068ad6a85bdb",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\TopologySearchAI.js": "6067a3ad2e6960a96bb5f8a501f076e78266bdddd2d7a2dba403beab2bc685c5",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\TopologyStartingPoints.js": "f58053b8cd2885594128a60c1273694e281faff7c3304c54b55aa8a5726d4321",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\TopologyStateCodec.js": "46d1fb42ef8d52c06b1c3c92f06a27155402ef489cad95975621e770d8dfaa59",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\assets\\research-ai\\gail-all-sizes.f32": "5951e4e3f057893275df6f44543f3747cd4275a616d52a5b8355e51760faea71",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\assets\\research-ai\\manifest.json": "a6148b97ffe2175d1f42fbff3f273f29899e4f7587840ff7734a2d04f0af2dfa",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\assets\\research-ai\\model-free-manifest.json": "4a2dc25e4d2c1a70823c5f6280355c5af5a0e751ebba96845530cb84d316be6c",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\assets\\research-ai\\transfer-v1\\manifest.json": "8c46031730fa746e2b1b5f091d5e140384619070fb36013bb650b8d026291e22",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\defensive-neural-prepare-v1.mjs": "556b404c97ef9a15c21635431e7af073f34b923b6f21ba44818b10931b36ae91",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\train-defensive-policy-v1.mjs": "b129e86cd01980918c59e2c293acd8de0c2d43f8bbac41960f0955b20f90f78f",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\train_defensive_neural_v1.py": "885212439c54a45434596607cba7ae86cdc131dbe71910c41ca31b3d97e3f3a7",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-0-white-5-p2.json": "8b46f957e3e89ff744a73bde26738c6adac3e4c1acb05ebb92a55efe177610f0",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-0-white-5-p1.json": "b6b812aafe68494368f84fe09ae4ca57cb25866e9160d9c6963d975438b7e56d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-0-white-5-p6.json": "310c5b2fb007a6b9ef56049df9f839ed2127d72af722ffb86785db0beaf3b8f2",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-1-white-5-p12.json": "fbfcd3dff5964d17b18e4cc1082846ba50bc9f5e83ddec90619dea975e4104bf",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-1-white-5-p13.json": "a582125756f09522f746252dd44e0ec390e6181c6062138b9705975c4b793b56",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-0-white-5-p4.json": "29b8f71eee2e59671c29035d75133ea34f32aec09c47c9d6227f2390983006f0",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-0-white-5-p3.json": "d02ac161fbc2b76d4b90a7c32ddc74a486fba073cf591a5f7db036b3fc927805",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-0-white-5-p8.json": "3260ad372d4b2a83a2ed8af5b5999291846eb8a02ae7e18d197416ab14c54c2d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-0-white-5-p7.json": "46734215c65b7e9631ad05623534af7154c4f91ed6ee63acc1988e6f8fc263fd",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-1-white-5-p14.json": "91a28c50a71818f55ac5cb90cb77e7cb148e3983b0af2d0eaa146903645fe2e7",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-1-white-5-p15.json": "3c7c9ae8d07570248c0a8ec912e58c68d6c5b3f2fa7e0cbf0f3a53ce9238bda6",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-4-white-5-p10.json": "cf58c70b71d6e8a53a6f994c17c60b58362f191efc5745e89387b6f6cc98d2f0",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-1-white-5-p2.json": "e57571115420ef3d6a9e2166836d5d23708a10a2e789afcd177134e96053270c",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-0-white-5-p5.json": "2562728ddbc546e0673f47c54136a09d0d9fc27deb6bccd83997b3d31adb45aa",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-1-white-5-p10.json": "f489c806293044d8b00f13a91c8bcbe96e89116e9c45c4b44e9847e12de806bd",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-1-white-5-p16.json": "3c370b5c3a9aaf93c9e1bc7fb80fb393afbb51a16dbe2bbc0e1ca9192d21938d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-1-white-5-p17.json": "fdb87d3a996a27f370e1a23d980ead3f1d86a91e7707b6c62833bd56d8cee75a",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-1-white-5-p4.json": "87def372735767b6ee97c76b5de699092672432bbe32927b5590d521cbad2b8c",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-1-white-5-p1.json": "69c351ca9f7ba9c6ad411ff8db3c1119fee6ebfab159710d0847e5855bc4aa37",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-4-white-5-p12.json": "c35cf699369ed57d05ccbc9b813a47c6d4fe055de879c56710814dffe6ba077c",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-1-white-5-p11.json": "53a205c5e7f4ef22c42cd718aa1418ee42669f986a367cd0dc5f70a3a071c99b",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-1-white-5-p18.json": "b2747e7c6d5ccc0fc6ea1b501f717cd7835395d78666a75f52a9069e5fe10afc",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-4-white-5-p13.json": "08bb5decdc115987323bd4560376e45b7b0b77367b55404566f9fe119b895d2e",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-1-white-5-p3.json": "19e095e2d166bcfb363935b9536c4f95451b0edeef786ea22ee9bfc9b206e8d3",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-1-white-5-p8.json": "bc382fe088c409bfee296f9503b43a018f4c746a52897c11ec36e6f5f125fa86",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-1-white-5-p7.json": "b21c5da75cd50371e1f20d94b36395f041c93833a0d1aef45c6ca87e9a961e27",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-1-white-5-p20.json": "735095db02c5c7c4bf428eba89dfd9ff6a3b17f44ca5244e9a4be2298c02c9ce",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-2-white-5-p4.json": "741db46e37c75a5d98b07ad574f3840a5b222daec5fa7284bc6966947145be8a",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-1-white-5-p5.json": "1573404290c58747d8181ce4fa483ee92588210bab2c63e982b06db9953342b1",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-4-white-5-p6.json": "64d3bf569cec81c3c4aac61f99c3deedfa6717ae76723409e7734d764cb50f19",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-2-white-5-p6.json": "ac36d2966d761929bc70b52ba2646d7b64a66afb699d77a33b9b8dafcbe88b17",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-2-white-5-p11.json": "d578a851aea76279970a2c9714f5dd4a3ffcbe43364d8db8d907c6e84369214b",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-4-white-5-p7.json": "28735396c9aa848ebeeb4a719f82402d9797315d77fb2181c51780c3da85c3a7",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-2-white-5-p12.json": "dbea1753194c738033cc8c9266ad8db2bd19cde7fe9f4ad7dd3450e982510330",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-4-white-5-p14.json": "e146a53b1fee9887780abb10e731ae544cfe55524c8bc439e63b98361c055d9b",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-2-white-5-p14.json": "bc68d9f381c53d4f3d252b549bb447f1823a3f7f5788825843a3cd5c2dc8244e",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-2-white-5-p13.json": "34c372ed41129a122459d59d3c5b5712687d07f4f3d9a06ed3307a0bd06f7b8c",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-4-white-5-p15.json": "97e8effe75f32f7c751cb2bf7db5fd82d518b2a48fe70565e7143268c3f06fcc",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-2-white-5-p5.json": "e1a21fce913339be5b3ff112b0024096ac8b05ed7f03fcb67984f25822b992c7",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\samples\\opening-a-black-4-white-5-p8.json": "36eb72b0e840e741686366974a7804d871ada4ac862615e1f5386a2ec0c6ce85",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-fit-v1\\candidate.json": "a82d24c1714972767e38190fa3253aad5cdf7afbfd1336d27b3d5dc58673159f",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-fit-v1\\fit-receipt.json": "86a1e5b3d602ff18936170933d94d577d5a44284d029ae83b574dad42bd536d0",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\night-standard-g11-20261118-v2\\dataset\\manifest.json": "6588b50ad43ecec1a9530d542f6251785a0a8d552d8ee2fddf936eca4408340f",
+    "C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe": "ab4eea482338433355b60533c0f4af111a0ca21b392b4c4a4db35077de21eda6"
+  },
+  "native_replay": {
+    "path": "working/tmp/high-level-ai-20261117/night-standard-g11-20261118-eval-v1/native-replay-verification.json",
+    "sha256": "8d6a05cd6051ab02e9a30618229ed7f33198589e1e049d0599185c44c4069296",
+    "status": "PASS"
+  },
+  "limitations": [
+    "Two fixed development openings, four games per opponent; not blind, independent human or overall-ranking evidence.",
+    "Candidate is raw relation argmax; opponents run AIWorker with conditional terminal-winning-PASS and tactical overlays. This is operational route comparison, not matched outer-runtime architecture isolation.",
+    "Node response/acceptance time is not visible browser-to-screen or iPhone offline latency.",
+    "Candidate is not admitted or deployed; training completion did not meet the strength target."
+  ]
+}
