@@ -127,3 +127,6 @@ working/task/high-level-ai-20261117/verify-report-final-evaluation-20261119.mjs 
 working/task/high-level-ai-20261117/diagnose-final-cut-losses-20261119.mjs -text whitespace=cr-at-eol
 working/task/high-level-ai-20261117/verify-value-history-successors-20261119.mjs -text whitespace=cr-at-eol
 working/docs/verification/high-level-ai-20261117/AUTO-LOOP1-VALUE-INPUT-ALIAS-CHECK-20261119.json -text
+working/task/high-level-ai-20261117/DEFENSE-QUALITY-PILOT-1-CONFIG-20261119.json -text
+working/tools/prepare-defense-quality-pilot-20261119.mjs -text whitespace=cr-at-eol
+working/tools/resume-native-loop-job-20261119.ps1 -text whitespace=cr-at-eol
