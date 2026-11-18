@@ -1,5 +1,9 @@
 # 持续 Goal 任务表
 
+## 最新已执行：C 真实训练、失败定位与搜索改善
+
+新增一小时固定1794989376574→1794992976574。新8局/351 value、C100次CUDA head_only训练完成；native/CUDA两更新中断检查另列。旧8局1胜5负+2超时保留，Terra xhigh负责fit只读核查和真实PASS垄断的搜索修复；root完成同状态旧新对照、接入和串行执行；Terra high独立核数据及各组对局。修后4局2胜2负，原生起点4局3胜1负，两组无超时且重放通过。源码b4de226b/22b43c29与C-G11紧凑证据已归档，44ae79ca…仍未准入。后续C-NEXT-ACTION-PROMPT-v4，整体Goal active。
+
 ## 当前优先项：实质棋力改进
 
 后续已完成两名 Terra 的 C 数据/对局入口与 root 的最小 arena v6/统一重放整合，五项最终 Node 回归 exit0，另实际生成未启动的 data 配置。具体下一轮为 C-G11-PILOT-v1：新一小时、8局数据、100次 CUDA value-head 更新、8局对照；计算时间仍待新增答复，不恢复两旧窗口。源与实测见 NATIVE-C-PILOT-INTEGRATION-20261118。

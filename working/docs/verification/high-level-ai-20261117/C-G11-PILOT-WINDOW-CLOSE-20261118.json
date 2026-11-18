@@ -1,0 +1,104 @@
+{
+  "schema": "native-c-g11-bounded-window-close-v1",
+  "status": "COMPUTE_CLOSED_GOAL_INCOMPLETE",
+  "start_epoch_ms": 1794989376574,
+  "absolute_deadline_epoch_ms": 1794992976574,
+  "closed_observed_epoch_ms": 1794992850615,
+  "stages": [
+    {
+      "stage": "data",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "abnormal_exits": 0,
+      "terminal_observed_epoch_ms": 1794989509837,
+      "supervisor_state_sha256": "345c72b3d0e93d79106407b1318bfc8d69832e476cca749ec6f9837c21c7cd39",
+      "progress_sha256": "26094e1a6757e38c600808eea76251c076f5ec53659466592b7afea6a462f570",
+      "progress_units": 343,
+      "completed_games": 8,
+      "completed_updates": null
+    },
+    {
+      "stage": "native-chain-check",
+      "status": "COMPLETE",
+      "attempts": 2,
+      "abnormal_exits": 1,
+      "terminal_observed_epoch_ms": 1794989711480,
+      "supervisor_state_sha256": "e32d47081600e6c631260fe5f33018908f1c8b5c52788030f67c7b33482d7cfc",
+      "progress_sha256": "8fa45bf6194e7a1bf9b00ec99de3cbbddbe729d9e77e0d9758b4386538f3381b",
+      "progress_units": 10,
+      "completed_games": null,
+      "completed_updates": 2
+    },
+    {
+      "stage": "fit",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "abnormal_exits": 0,
+      "terminal_observed_epoch_ms": 1794989819678,
+      "supervisor_state_sha256": "9c7b680a9524a0a51556acad25b318b7e7c05478dc55404cec2fb46caa67c0da",
+      "progress_sha256": "285bbfdb0d52264bd7ea7a942dc84a6eab74c44b72d48dfc477e3a0b79314641",
+      "progress_units": 108,
+      "completed_games": null,
+      "completed_updates": 100
+    },
+    {
+      "stage": "eval-3s",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "abnormal_exits": 0,
+      "terminal_observed_epoch_ms": 1794990311956,
+      "supervisor_state_sha256": "b5212f1625bd9d91782f77faa482e76553ff92e824f0836c05f225a2d3b48daf",
+      "progress_sha256": "a5e05cee5d8ad1e08dbea1c02c18119d9681da1adec853c294ba2f923731ad7f",
+      "progress_units": 235,
+      "completed_games": 8,
+      "completed_updates": null
+    },
+    {
+      "stage": "eval-root-coverage-v2",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "abnormal_exits": 0,
+      "terminal_observed_epoch_ms": 1794991435111,
+      "supervisor_state_sha256": "5a48be47c4af9e4cbe1a821c3f0be8edbc94102b60e6387f4f6e4d56cb73305e",
+      "progress_sha256": "52b559040e7770828e79e06d5e759d32d0a1fb6a1008114b61132ac4cea5cd84",
+      "progress_units": 141,
+      "completed_games": 4,
+      "completed_updates": null
+    },
+    {
+      "stage": "eval-standard-start-v1",
+      "status": "COMPLETE",
+      "attempts": 1,
+      "abnormal_exits": 0,
+      "terminal_observed_epoch_ms": 1794992076550,
+      "supervisor_state_sha256": "e3f21961c61a8e90de8b4bfdcf9ffa17984ff4ed0e175667c65aee0409c2391c",
+      "progress_sha256": "9791e49233b0dae58e672a7f0b6bbe9c59942bc87fc4a3c146d40616290b0b16",
+      "progress_units": 190,
+      "completed_games": 4,
+      "completed_updates": null
+    }
+  ],
+  "candidate_sha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9",
+  "new_data_games": 8,
+  "value_decisions": 351,
+  "product_updates": 100,
+  "separate_engineering_updates": 2,
+  "evaluation_games": {
+    "initial": 8,
+    "observed_search_fix": 4,
+    "standard_genesis": 4
+  },
+  "evidence_commits": {
+    "initial": "1dd2cf7d",
+    "search_fix": "b4de226b",
+    "standard_genesis": "22b43c29"
+  },
+  "scope": "Original outcomes preserved; adaptive search diagnosis and regression stayed in the same authorized hour, with no further product fit.",
+  "product_admitted": false,
+  "goal_complete": false,
+  "limitations": [
+    "Development cohorts differ; do not pool them as a strength estimate.",
+    "No human blind test, iPhone acceptance, C browser gameplay or expanded-mode completion.",
+    "Future-plan fixture was only generated and never executed; this window launches no further compute."
+  ]
+}

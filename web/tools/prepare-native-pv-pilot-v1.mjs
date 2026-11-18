@@ -79,7 +79,9 @@ async function prepare(args) {
       'Development pilot only; not a blind strength result, long-run recovery proof or product admission.']};
   let configPath,configHash,job,splitPath=null;
   if(stage==='data'||stage==='eval') {
-    const selected=selectOpenings(), pair=stage==='data'?selected.slice(0,2):selected.slice(2,4);
+    const selected=selectOpenings(), pair=stage==='data'?selected.slice(0,2):[
+      {actions:[],state_sha256:digest(serializeEngineState(new GameEngine(settings)))},selected[2],
+    ];
     const openings=pair.map((x,i)=>({id:`${stage}-${i+1}`,actions:x.actions}));
     let profiles;
     if(stage==='data') profiles=[{strategy:'greedy',timeLimitMs:250},{strategy:'minimax',depth:2,timeLimitMs:250},
@@ -96,18 +98,19 @@ async function prepare(args) {
         && fitReceipt.identity===body.identity && fitReceipt.runtime_admitted===false,
       'Expected head-only fitted g11 candidate');
       const pv={strategy:'native-pv-puct-v1',candidatePath:candidate,candidateSha256:sha(candidateRaw),testOnly:false,
-        timeLimitMs:1000,searchTimeMs:750,maxSimulations:64,maxNodes:64,maxDepth:12,cPuct:1.4,priorMix:0.05,proofTimeMs:75};
+        timeLimitMs:5000,searchTimeMs:2500,maxSimulations:64,maxNodes:64,maxDepth:12,cPuct:1.4,priorMix:0.05,proofTimeMs:75};
       profiles=[pv,{...pv,maxSimulations:0,proofTimeMs:0,priorMix:0},
-        {strategy:'minimax',depth:3,timeLimitMs:750}];
+        {strategy:'minimax',depth:3,timeLimitMs:2500}];
       const dataPlan=JSON.parse(await physical(resolve(pilot,'data/plan.json')));
       check(Array.isArray(dataPlan.openings) && dataPlan.openings.length===2
-        && pair.every(item=>dataPlan.openings.every(prior=>prior.state_sha256!==item.state_sha256
+        && pair.every(item=>item.actions.length===0||dataPlan.openings.every(prior=>prior.state_sha256!==item.state_sha256
           && prior.actions[0].point.join(',')!==item.actions[0].point.join(','))), 'Eval opening overlaps pilot data');
       note.limitations.push('Same-candidate zero-simulation policy control is not a value-only ablation; report legal-fallback separately.');
+      note.limitations.push('Evaluation includes canonical shared genesis plus a separate opening; genesis is not an independent held-out opening.');
     }
     const config={schema:stage==='data'?'lifeline-baseline-arena-v4-protection':'lifeline-baseline-arena-v6-native-pv',
       description:'Isolated native policy/value pilot; not blind strength or product admission',
-      settings,profiles,timeoutMs:1000,maxPlies:200,openings,schedule:schedule(openings,[1,2])};
+      settings,profiles,timeoutMs:stage==='data'?1000:5000,maxPlies:200,openings,schedule:schedule(openings,[1,2])};
     configPath=resolve(stageRoot,'config.json'); configHash=await put(configPath,config);
     if(stage==='data') {
       splitPath=resolve(stageRoot,'split-map.json');

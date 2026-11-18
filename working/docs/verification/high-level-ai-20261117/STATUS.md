@@ -1,5 +1,9 @@
 # 高水平 AI Goal 当前阶段成果
 
+## 最新：C 真实训练和实际搜索改进
+
+追加一小时已执行：新8局/351 value-only样本，C CUDA head_only100更新完成，候选44ae79ca…，20张policy参数逐位未变。原8局自然1胜5负+2超时促成根全覆盖与叶PASS严格胜证明；修后已看开局4局2胜2负，完全原生起点4局3胜1负（裸policy2胜、Minimax3一胜一负），两组无超时且原生重放通过。C标准起点最大接受2858ms，仅本机Node范围。各组条件不同，不作合并稳定棋力结论。源修复b4de226b/22b43c29，证据C-G11-OBSERVED-SEARCH-FIX、STANDARD-START-REVIEW及data/fit/eval系列；续作C-NEXT-ACTION-PROMPT-v4。整体Goal active，真人、手机、独立盲测和扩展域未完成。
+
 ## 当前推进重点：真实 C 棋力闭环
 
 已完成新自然终局数据→C manifest→现有训练控制器与正常 trained C→原生 PUCT→arena v6 的代码接缝，既有 verifier 支持 v6。五项 Node 回归通过，配置演练未启动 worker；见 NATIVE-C-PILOT-INTEGRATION-20261118。新一小时具体小试训计划为8局数据、100次 value-head CUDA 更新、8局完整对照（C-G11-PILOT-v1.md），待新增计算时间答复。当前无新的 g11 训练/棋力结果。
