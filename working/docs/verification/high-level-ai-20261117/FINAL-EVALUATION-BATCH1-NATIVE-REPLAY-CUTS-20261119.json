@@ -1,0 +1,186 @@
+{
+  "schema": "lifeline-final-batch1-native-replay-cut-receipt-v1",
+  "status": "BATCH1_NATIVE_REPLAY_AND_OBSERVED_CUTS",
+  "config_sha256": "e9de794012e62a164db59896371b3ee0355c634ba0fd52ce600949088394c364",
+  "checkpoint_sha256": "3b130815be2b7bbfabd2beac71b9ba44317cb2119533335eafc6d2ed453a1403",
+  "diagnostic_sha256": "bc3c7c65fd322acb15018ad14e6b3be503fc2149dab92714755fd4b8b868601e",
+  "diagnostic_source_hashes": {
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\task\\high-level-ai-20261117\\diagnose-final-cut-losses-20261119.mjs": "fd0ab088750c43c56909f08b1c311bcfb218a4d94b756dc298a57825ebeb8370",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\package.json": "d02836298858858f52f01f58c6afc45f02db04d86adad0fb3bba92ed1abb53f0"
+  },
+  "diagnostic_command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\task\\high-level-ai-20261117\\diagnose-final-cut-losses-20261119.mjs",
+    "--config",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\final-eval-1\\config.json",
+    "--config-sha256",
+    "e9de794012e62a164db59896371b3ee0355c634ba0fd52ce600949088394c364",
+    "--checkpoint",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\final-eval-1\\checkpoint.json",
+    "--checkpoint-sha256",
+    "3b130815be2b7bbfabd2beac71b9ba44317cb2119533335eafc6d2ed453a1403",
+    "--output",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\final-eval-1\\cut-loss-diagnosis-v1.json",
+    "--deadline-epoch-ms",
+    "1795034400277",
+    "--max-seconds",
+    "60"
+  ],
+  "zero_new_units_replay_exit_code": 0,
+  "diagnostic_exit_code": 0,
+  "games": 16,
+  "opening_actions_checked": 64,
+  "autonomous_actions_checked": 479,
+  "result_counts": {
+    "terminal": 16
+  },
+  "natural_losses": 7,
+  "repeated_loss_games": 6,
+  "diagnostic_elapsed_ms": 1213,
+  "losses": [
+    {
+      "id": "opening-r2-eval-1-black-1-white-0",
+      "opponent": "native-pv-puct-v1",
+      "candidate_seat": "WHITE",
+      "area": {
+        "BLACK": 30,
+        "WHITE": 4
+      },
+      "autonomous_actions": 66,
+      "node_loss_events": 4,
+      "coverage_loss_events": 17,
+      "cut_events_on_own_lines": 17,
+      "observed_loss_events": 17,
+      "preceding_root_coverage_all_reported_complete": true,
+      "preceding_simulations_min": 179,
+      "preceding_simulations_max": 1024
+    },
+    {
+      "id": "opening-r2-eval-1-black-0-white-2",
+      "opponent": "minimax",
+      "candidate_seat": "BLACK",
+      "area": {
+        "BLACK": 1,
+        "WHITE": 21
+      },
+      "autonomous_actions": 13,
+      "node_loss_events": 4,
+      "coverage_loss_events": 5,
+      "cut_events_on_own_lines": 5,
+      "observed_loss_events": 5,
+      "preceding_root_coverage_all_reported_complete": true,
+      "preceding_simulations_min": 268,
+      "preceding_simulations_max": 350
+    },
+    {
+      "id": "opening-r2-eval-1-black-2-white-0",
+      "opponent": "minimax",
+      "candidate_seat": "WHITE",
+      "area": {
+        "BLACK": 39,
+        "WHITE": 10
+      },
+      "autonomous_actions": 15,
+      "node_loss_events": 2,
+      "coverage_loss_events": 2,
+      "cut_events_on_own_lines": 2,
+      "observed_loss_events": 2,
+      "preceding_root_coverage_all_reported_complete": true,
+      "preceding_simulations_min": 309,
+      "preceding_simulations_max": 348
+    },
+    {
+      "id": "opening-r2-eval-1-black-0-white-3",
+      "opponent": "minimax",
+      "candidate_seat": "BLACK",
+      "area": {
+        "BLACK": 1,
+        "WHITE": 23
+      },
+      "autonomous_actions": 13,
+      "node_loss_events": 4,
+      "coverage_loss_events": 5,
+      "cut_events_on_own_lines": 5,
+      "observed_loss_events": 5,
+      "preceding_root_coverage_all_reported_complete": true,
+      "preceding_simulations_min": 297,
+      "preceding_simulations_max": 334
+    },
+    {
+      "id": "opening-r2-eval-1-black-4-white-0",
+      "opponent": "model-free",
+      "candidate_seat": "WHITE",
+      "area": {
+        "BLACK": 31,
+        "WHITE": 28
+      },
+      "autonomous_actions": 53,
+      "node_loss_events": 4,
+      "coverage_loss_events": 12,
+      "cut_events_on_own_lines": 12,
+      "observed_loss_events": 12,
+      "preceding_root_coverage_all_reported_complete": true,
+      "preceding_simulations_min": 231,
+      "preceding_simulations_max": 572
+    },
+    {
+      "id": "opening-r2-eval-2-black-1-white-0",
+      "opponent": "native-pv-puct-v1",
+      "candidate_seat": "WHITE",
+      "area": {
+        "BLACK": 25,
+        "WHITE": 11
+      },
+      "autonomous_actions": 15,
+      "node_loss_events": 1,
+      "coverage_loss_events": 1,
+      "cut_events_on_own_lines": 1,
+      "observed_loss_events": 1,
+      "preceding_root_coverage_all_reported_complete": true,
+      "preceding_simulations_min": 508,
+      "preceding_simulations_max": 508
+    },
+    {
+      "id": "opening-r2-eval-2-black-2-white-0",
+      "opponent": "minimax",
+      "candidate_seat": "WHITE",
+      "area": {
+        "BLACK": 44,
+        "WHITE": 7
+      },
+      "autonomous_actions": 28,
+      "node_loss_events": 5,
+      "coverage_loss_events": 7,
+      "cut_events_on_own_lines": 7,
+      "observed_loss_events": 7,
+      "preceding_root_coverage_all_reported_complete": true,
+      "preceding_simulations_min": 315,
+      "preceding_simulations_max": 1024
+    }
+  ],
+  "limitations": [
+    "Same native game engine as original play; no independent rule implementation.",
+    "No model forward, alternative search, action recommendation or training labels.",
+    "Node and line coverage are occupied-point counts, not discrete area score.",
+    "Search depth and opponent reply coverage cannot be inferred from requested budget alone.",
+    "Clock checks between native operations are cooperative; one synchronous operation can overrun."
+  ],
+  "observed_loss_events": 49,
+  "events_with_complete_preceding_root_coverage": 49,
+  "preceding_simulations": {
+    "min": 179,
+    "max": 1024
+  },
+  "zero_new_units_replay_command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\run-ai-baseline-arena-20261117.mjs",
+    "--config",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\final-eval-1\\config.json",
+    "--run-root",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\final-eval-1",
+    "--max-new-units",
+    "0"
+  ]
+}

@@ -1,4 +1,4 @@
-# 当前执行入口（2026-11-19 01:26更新）
+# 当前执行入口（2026-11-19）
 
 Goal active，未达到AlphaGo/最高棋力。实际工作树 C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line game，branch codex/high-level-ai-20261117。原入口只读。保护用户旧C44ae tab7、存档、旧包和预览服务。无push/部署/付费算力/自动产品晋升授权。
 
@@ -10,13 +10,21 @@ Goal active，未达到AlphaGo/最高棋力。实际工作树 C:/Users/zcz/.code
 
 最终固定d0：round-2/joint/candidate.json，SHA d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15。32局=4个固定四手前缀×4对手×黑白换座，两批串行。spec SHA21afa4d9b122322c72d9a6389c2a1e8b3fa0dca034d68600fa161c6da01f5da6，不按中途结果切模型。
 
-第一批 auto-loop-1/g001/final-eval-1 已启动16局，job SHA21dd647a9df92c8bbbed68ce43b3b522aca713eb6f6de3a0bd22fd2b8b569e7a。现场supervisor59720/worker57780只定位，须核命令行与持久进展。AtLogOn任务已切final1并只读核实无重复，收据NATIVE-ARENA-LOGIN-RESUME-FINAL1-20261119.json。
+第一批 auto-loop-1/g001/final-eval-1 已COMPLETE，16自然、9胜7负，0超时/错误/截断。job SHA21dd647a9df92c8bbbed68ce43b3b522aca713eb6f6de3a0bd22fd2b8b569e7a；CP SHA3b130815be2b7bbfabd2beac71b9ba44317cb2119533335eafc6d2ed453a1403。原监督器59720和worker57780已退出；zero-new-units原生重放exit0。90个job identity文件实际hash独立核验匹配。cut诊断实际1.213s，核64 setup+479自主动作，7败中6有多次失子/覆盖下降；49个下降事件的前一C动作均日志报告完整根覆盖、实际179–1024模拟，仍不能证明替代走法/可避免/根因。新报告FINAL-EVALUATION-BATCH1-REVIEW及FINAL-EVALUATION-BATCH1-NATIVE-REPLAY-CUTS-20261119。
 
-第二批 auto-loop-1/g001/final-eval-2 已准备未启动16局，job SHA1a31d2a6589702c8bae9292d0d620fda1147e32163a9b73a1953debeb258970b。第一批COMPLETE后用现有入口 node web/tools/supervise-ai-experiment-20261117.mjs --job ABS_JOB --detach 启动；严禁并发。随后更新原AtLogOn任务job/hash，保持截止/principal/trigger。没有新训练排队。
+第二批 auto-loop-1/g001/final-eval-2 已启动16局，job SHA1a31d2a6589702c8bae9292d0d620fda1147e32163a9b73a1953debeb258970b。supervisor57248须核命令行/持久进展，不重启；AtLogOn任务已切final2并CheckOnly确认无重复，截止/principal/trigger不变。另有可选后续pilot正静态准备，尚未启动，见后段。
 
 每批完成后零新增unit原生重放、紧凑统计。原deadline前排空，不能凑32局或延预算。建议04:39:50发当前job STOP。浏览器真实search验收留到批量评测结束，避免CPU竞争污染延迟。
 
-新只读汇总器 working/task/high-level-ai-20261117/report-final-evaluation-20261119.mjs，--spec ABS_g001/final-evaluation-spec-v1.json --output NEW_ABS_SCRATCH；未完成默认仅stdout PRELIMINARY，不能写最终结果；纯metadata回归已通过。原生cut诊断 diagnose-final-cut-losses-20261119.mjs SHAfd0ab088750c43c56909f08b1c311bcfb218a4d94b756dc298a57825ebeb8370，CLI --config ABS --config-sha256 HEX --checkpoint ABS --checkpoint-sha256 HEX --output NEW_ABS_SCRATCH --deadline-epoch-ms 1795034400277 --max-seconds 60。只重放实际动作/核完整状态和实际失子事件，不搜索/推理/出标签；已修正action.searchStats.source/budget映射。等final1 COMPLETE且监督器进程退出，在final2启动前执行zero-unit与cut诊断，核原生离散area及反复切断观察，再串行启动2。当前只语法通过，尚未运行此诊断。
+只读汇总器 working/task/high-level-ai-20261117/report-final-evaluation-20261119.mjs，--spec ABS_g001/final-evaluation-spec-v1.json --output NEW_ABS_SCRATCH；未完成默认仅stdout PRELIMINARY，不能写最终结果；纯metadata回归已通过。原生cut诊断 diagnose-final-cut-losses-20261119.mjs SHAfd0ab088750c43c56909f08b1c311bcfb218a4d94b756dc298a57825ebeb8370，CLI --config ABS --config-sha256 HEX --checkpoint ABS --checkpoint-sha256 HEX --output NEW_ABS_SCRATCH --deadline-epoch-ms 1795034400277 --max-seconds 60。只重放实际动作/核完整状态和实际失子事件，不搜索/推理/出标签；使用action.searchStats.source/budget。first batch已实际完成，raw cut-loss-diagnosis-v1.json SHA bc3c7c65fd322acb15018ad14e6b3be503fc2149dab92714755fd4b8b868601e。后续final2同样在模型计算结束后做zero-unit与短cut诊断，再做完整32汇总；不要重跑first诊断。
+
+## 第二批之后的空档与条件训练
+
+1746已准备观测JSON-only检查已完成：同value输入但当前mask不同0对；同输入同mask但history集合不同6对，其中1对跨train/validation。报告AUTO-LOOP1-VALUE-INPUT-ALIAS-CHECK-20261119.json SHA bd784f05a047c73c516eb3c2dfb0e99cd117180628a4db0724f89dfd3fa951ef。尚无原生后继差异或败因证明。
+
+32局结束后可先跑 verify-value-history-successors-20261119.mjs（SHA67a933adebdb4356883c4ac7c6a617af98777c23670f5c1bb9756a59951967cc）：--fit-root ABS_auto-loop1/g001/fit --pairs-report ABS上述JSON --pairs-report-sha256 bd784... --output-root ABS总根/value-history-successors-20261119 --deadline-epoch-ms 1795034400277 --max-seconds 20。只核至多3对的原生前缀/共同合法单步后继；无模型或最优搜索；输出report.json/schema lifeline-native-history-one-step-audit-v1，COMPLETE_SINGLE_STEP_SCOPE或PARTIAL_UNKNOWN，不得提前写通过。原始witness留scratch。之后执行已准备的v2 supervised browser job（须尚余2分钟，见下段），再考虑新pilot。
+
+teacher_reply_coverage正静态准备DEFENSE-QUALITY-PILOT-1（未启动）：只有32局/浏览器/alias短核查结束且原deadline尚余≥75分钟才启动，否则留待后续预算。复用现有自动loop，parent仍d0；10局数据=4个已暴露final四手prefix各C-vs-M3换座8局train+旧模板validation prefix best自弈2局val；C造数7.5s/1024/2048/16，τ1不变，replay旧round2 30+新10、joint300、seed20261122，再canonical8开发。配置/来源和成本须在启动前冻结；不改当前final2任何输入。新候选一旦学习这些prefix，旧32基准对它成为开发数据，不能再声称独立泛化；d0旧证据仍保留。更多模拟不能保证解决已实见完整根覆盖后的切断失败。新pilot登录恢复须用精确loop入口的新守卫，不能用只允许arena的当前守卫或旧硬编码auto-loop-1守卫；当前final2任务不提前改动。无新增算力/发布/自动产品准入授权。
 
 ## 已完成，不能重复或混淆
 

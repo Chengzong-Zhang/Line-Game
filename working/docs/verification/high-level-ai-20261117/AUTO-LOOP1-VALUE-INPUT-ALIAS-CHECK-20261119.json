@@ -1,0 +1,135 @@
+{
+  "schema": "lifeline-prepared-value-input-alias-review-v1",
+  "status": "COMPLETE_JSON_ONLY",
+  "elapsed_seconds": 9.641,
+  "prepared_index_sha256": "fb7436e2d10af6111dc7224efd2777867dc2f270bf3d90cf263471eac0264e68",
+  "fit_receipt_sha256": "12a0ffb38af95d4c51fa8907a68b83be363d2f1ffe629fb3cbba09e6a978dd6d",
+  "analysis_script_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\audit-value-input-json-v1.py",
+  "analysis_script_sha256": "acd2d6a465183567e14e20b0b2bc7d7a1b17f4ececdd5a09055b8ecec64f3f0c",
+  "records_scanned": 120,
+  "records_total": 120,
+  "units_scanned": 1746,
+  "expected_units": 1746,
+  "unique_value_input_groups": 1644,
+  "distinct_state_observations": 1650,
+  "same_value_input_different_current_legal_mask": {
+    "groups": 0,
+    "distinct_state_pairs": 0
+  },
+  "same_value_input_same_current_mask_different_history": {
+    "groups": 6,
+    "distinct_state_pairs": 6,
+    "examples": [
+      {
+        "value_input_sha256": "f19bca843a6a9c8263687f33d26cfcd6467f1b7413ddc83747a26c2be9831635",
+        "left": {
+          "record_index": 18,
+          "record_id": "record_0abce21639c645126ef3c19a12c03428",
+          "record_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\fit\\prepared\\00000018.json",
+          "record_sha256": "189abaa63e83ae377e58d0b40ffb7f52d159454b2a4edb3e1b2cd2168a53c1c1",
+          "decision_index": 7,
+          "split": "train",
+          "game_group": "game_dfbf0f5945d7ec6dacf89c892cc7a3ed",
+          "trajectory_sha256": "2078eb45fd65ca41c1f789eb38d9c7fd861f9772debce86e885674e3dc377065",
+          "actor": "WHITE",
+          "source_state_sha256": "9ed68107175dad7cece5d6bdcc57fc07763c85302ced9bc2a8d0de7ef0b49af5",
+          "history_set_sha256": "05d3bffd74ccdb950b84839d64d928c9fd38e7fabab918df2ffd9c29613cf8d5",
+          "history_length": 8,
+          "value_target": -1
+        },
+        "right": {
+          "record_index": 78,
+          "record_id": "record_7ad4210e79d4b19602980f36f08a77ab",
+          "record_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\fit\\prepared\\00000078.json",
+          "record_sha256": "f137ae24dcbee0f53206c09cac2727a0c976133319d7bdf9facf6dd154a2d96d",
+          "decision_index": 5,
+          "split": "train",
+          "game_group": "game_91705cade4f31ac69f86a64459e4d758",
+          "trajectory_sha256": "63f1f76a4956c166286af5ed160dd1762c1ebc17eb4c9106cba85beb3c408745",
+          "actor": "WHITE",
+          "source_state_sha256": "dd5444f0810e344b6908c67d34d7c09bf27afa0b58e07ab6bf67e4ab5a9c5190",
+          "history_set_sha256": "d8aab80afd18f049d479740b526df986f9559165c0da1ed4c3be4b24332d0d8e",
+          "history_length": 6,
+          "value_target": 1
+        },
+        "legal_differences": []
+      },
+      {
+        "value_input_sha256": "24a6560f89d2e56706b427d65cd67ee18f2163ea139aac585ceddb81cbb0e18d",
+        "left": {
+          "record_index": 18,
+          "record_id": "record_0abce21639c645126ef3c19a12c03428",
+          "record_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\fit\\prepared\\00000018.json",
+          "record_sha256": "189abaa63e83ae377e58d0b40ffb7f52d159454b2a4edb3e1b2cd2168a53c1c1",
+          "decision_index": 8,
+          "split": "train",
+          "game_group": "game_dfbf0f5945d7ec6dacf89c892cc7a3ed",
+          "trajectory_sha256": "2078eb45fd65ca41c1f789eb38d9c7fd861f9772debce86e885674e3dc377065",
+          "actor": "BLACK",
+          "source_state_sha256": "f986af1e3e52731848297afddaef3ebfdb8804409b5c403c7d402de3dd380594",
+          "history_set_sha256": "c9d98917c2a7181c147ccb7327244c6f8e420c6cb92e5a2e4a323fd5ae4dd06d",
+          "history_length": 9,
+          "value_target": 1
+        },
+        "right": {
+          "record_index": 78,
+          "record_id": "record_7ad4210e79d4b19602980f36f08a77ab",
+          "record_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\fit\\prepared\\00000078.json",
+          "record_sha256": "f137ae24dcbee0f53206c09cac2727a0c976133319d7bdf9facf6dd154a2d96d",
+          "decision_index": 6,
+          "split": "train",
+          "game_group": "game_91705cade4f31ac69f86a64459e4d758",
+          "trajectory_sha256": "63f1f76a4956c166286af5ed160dd1762c1ebc17eb4c9106cba85beb3c408745",
+          "actor": "BLACK",
+          "source_state_sha256": "262814ea250873355e4d994e0d04731257f2e2d6d441313dc408d7130c375616",
+          "history_set_sha256": "f744a8f206433b28ce5cc09b142d3873f20446cad18e23af7e264bc6793e04d1",
+          "history_length": 7,
+          "value_target": -1
+        },
+        "legal_differences": []
+      },
+      {
+        "value_input_sha256": "0718de977f0f5d0a0e80e6a877f8b741cf2ccf98f6183adf744eddede35f4e3d",
+        "left": {
+          "record_index": 48,
+          "record_id": "record_025804d8ba98ec5192042cfef394ee2a",
+          "record_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\fit\\prepared\\00000048.json",
+          "record_sha256": "35ac6f791fc27cc9c0243ce89256c201fb1aa2532a4841648b51d1fdd4425a7a",
+          "decision_index": 6,
+          "split": "validation",
+          "game_group": "game_9fe79cbd1b71d02f0a1aab4ac2cc4144",
+          "trajectory_sha256": "e363605e1289dd402ca72dbe4bf51b213ee5998ea4ceb8466560610badd2902c",
+          "actor": "BLACK",
+          "source_state_sha256": "dde929ce4b95e5b2ef664fb10abf3b1ab93c5f566dc072e664f846d1740ec4c5",
+          "history_set_sha256": "c24c4edc4a8387f0e478c66fc7596b3ab055ed9db556ec0327d55be8f7fa86d5",
+          "history_length": 7,
+          "value_target": -1
+        },
+        "right": {
+          "record_index": 92,
+          "record_id": "record_3170c30539a876c7133e19db9866ae0e",
+          "record_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\g001\\fit\\prepared\\00000092.json",
+          "record_sha256": "5dccaf8c9cffacec694b0c98ee372d87189dd6eec3dc9ce7383caeb8078ec75d",
+          "decision_index": 6,
+          "split": "train",
+          "game_group": "game_89931c1951bbbe06a77d1a294533d89d",
+          "trajectory_sha256": "e78936d2051ed942485aec2676768b0b5c01cff1b209cdb0c3a3cd34f9948818",
+          "actor": "BLACK",
+          "source_state_sha256": "8a24212ce7b1ec8804cfc1e8de984aaf20fd585371d2ba736768ebe4882a09a7",
+          "history_set_sha256": "f16c993d177e88879d3a8fd85bdd70f09a763abcd4333c325f62d702c5ef1b03",
+          "history_length": 7,
+          "value_target": 1
+        },
+        "legal_differences": []
+      }
+    ]
+  },
+  "key_method": "13 node features packed float32; each relation adjacency encoded as unique-neighbor row bitset. Core constructs symmetric adjacency with weight 1/degree, so identical bitset rows imply identical float32 adjacency.",
+  "history_method": "Compare sorted unique historyHashes membership; no raw history hash is used as new model feature.",
+  "limits": [
+    "JSON and hashes only; no encoder, native engine, model, search, training or replay.",
+    "Prepared bytes match index; source_state_sha256 and reachability not independently replayed in this check.",
+    "Current mask equality plus differing history does not prove a difference in successor legality, values, or optimal actions.",
+    "State pairs need not be independent; observed identical model input across train/validation can imply representation overlap but does not alone prove a biased measured metric."
+  ]
+}
