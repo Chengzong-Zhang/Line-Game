@@ -95,6 +95,15 @@ These rules apply to all future work in this repository.
 
 ## Future product AI training
 
+- Owner-approved exception for the current high-level AI Goal (2026-11-18):
+  separately versioned native terminal-value learning and approximate search
+  self-play are authorized alongside the v1 teacher control. Use the isolated
+  protocol in `working/task/high-level-ai-20261117/TRAINING-PROTOCOL-v3-TERMINAL-SELFPLAY-DRAFT.md`;
+  its draft status is not an implementation or validation result. Never call
+  approximate visits or terminal outcomes v1 exact teacher labels, relabel frozen
+  evidence, extend the original compute deadline, or promote a candidate without
+  separate strength and product-admission verification. Other training continues
+  to follow the v1 rules below. New long runs still require the reliability gates.
 - New product AI training data must come from the versioned defensive teacher:
   `web/web前端/DefensiveTrainingTeacher.js`, through
   `web/tools/defensive-training-data-v1.mjs`. Fit isolated candidates with

@@ -1,0 +1,326 @@
+{
+  "schema": "terminal-development-extraction-review-v1",
+  "status": "COMPLETE_DEVELOPMENT_NOT_TRAINED",
+  "started_utc": "2026-11-18T03:21:33.674Z",
+  "finished_utc": "2026-11-18T03:21:46.436Z",
+  "output_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\terminal-development-b94b9f10-43fe-4ce7-bba8-a39e2cbf24f4",
+  "scope": "Existing 16 development games reprocessed from native genesis; no new game, teacher, search policy, split, fitting, blind test or product admission.",
+  "source_hashes": {
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\task\\high-level-ai-20261117\\extract-terminal-development-records-20261118.mjs": "cd82d1904cd64f6cdad33cf2c047e267165aa07918a6f5f0170b8a8f04d7f49d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\terminal-selfplay-targets-v1.mjs": "1732b8f657ab4d628d15bf0c138c5987c3ce71448aae5d78816f74acde973402",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\tests\\verify-terminal-selfplay-targets-v1.mjs": "baab10dead82d1b2a7dce368690cf3af9d05f27ce34d874dabe0faf9f9fee7f8",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\package.json": "d02836298858858f52f01f58c6afc45f02db04d86adad0fb3bba92ed1abb53f0",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\arena\\relation-development-plan-FxiS9j\\config.json": "a1a770cc67209f24eb4e4c054459d1ae058ca257ce6cf94ee065659d547c1441",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-eval-v1\\checkpoint.json": "c1faf585ada428720c3d67f0b1546579b3a5fc29754c000ee92ee0c5f25e90f7"
+  },
+  "original_checkpoint_identity": "bef5eb2fed8daa601d9a25cc3365ac2186ae8f1cb1ac3b519ef09b798e001cd9",
+  "totals": {
+    "games": 16,
+    "opening_actions": 32,
+    "arena_actions": 665,
+    "records": 697,
+    "explicit_passes": 58,
+    "same_actor_consecutive_pairs": 112,
+    "automatic_skip_events": 120,
+    "pre_action_skip1": 158
+  },
+  "games": [
+    {
+      "game_id": "opening-c-black-0-white-1",
+      "opening_id": "c",
+      "opening_actions": 2,
+      "arena_actions": 85,
+      "records": 87,
+      "winner": "BLACK",
+      "area": {
+        "BLACK": 58,
+        "WHITE": 6
+      },
+      "explicit_passes": 15,
+      "same_actor_consecutive_pairs": 10,
+      "automatic_skip_events": 12,
+      "pre_action_skip1": 25,
+      "trajectory_sha256": "b46b05be1fc79772a864e18f9c06f14ad2e07aa9780da082db88f378d630bc8c",
+      "values_sha256": "4149f5012e611a645758b186045b880e49150f0976c541d4e930a53e82857e00"
+    },
+    {
+      "game_id": "opening-c-black-1-white-0",
+      "opening_id": "c",
+      "opening_actions": 2,
+      "arena_actions": 6,
+      "records": 8,
+      "winner": "BLACK",
+      "area": {
+        "BLACK": 19,
+        "WHITE": 2
+      },
+      "explicit_passes": 1,
+      "same_actor_consecutive_pairs": 1,
+      "automatic_skip_events": 1,
+      "pre_action_skip1": 1,
+      "trajectory_sha256": "e1eae3e4a60fbef6144a2b1d64c19e452a63e9cfecb13395b3690827db20a4c6",
+      "values_sha256": "4de63beabeb0473ce55165a6f6a56201d90839275a21b0374e2c019530cd3737"
+    },
+    {
+      "game_id": "opening-c-black-0-white-2",
+      "opening_id": "c",
+      "opening_actions": 2,
+      "arena_actions": 27,
+      "records": 29,
+      "winner": "BLACK",
+      "area": {
+        "BLACK": 58,
+        "WHITE": 4
+      },
+      "explicit_passes": 0,
+      "same_actor_consecutive_pairs": 20,
+      "automatic_skip_events": 22,
+      "pre_action_skip1": 20,
+      "trajectory_sha256": "62a0575ba66e8cb60f4c5a123bb139d561559425f9909a1b1b41076d1ee1b472",
+      "values_sha256": "37a800012fd781ba7e2aa4f243ba8045d8c1ee5a0b7ecbb6e4d8aa225b7d2029"
+    },
+    {
+      "game_id": "opening-c-black-2-white-0",
+      "opening_id": "c",
+      "opening_actions": 2,
+      "arena_actions": 57,
+      "records": 59,
+      "winner": "BLACK",
+      "area": {
+        "BLACK": 33,
+        "WHITE": 29
+      },
+      "explicit_passes": 15,
+      "same_actor_consecutive_pairs": 12,
+      "automatic_skip_events": 12,
+      "pre_action_skip1": 26,
+      "trajectory_sha256": "21e0f503addb4df10819b7d633246c4d19b9b2aff2b8e1d98fe664ac860473f9",
+      "values_sha256": "37515bdfbe4ee93142f937c1d4a8d1aba0777ab2c687a590f5933696544e6678"
+    },
+    {
+      "game_id": "opening-c-black-0-white-3",
+      "opening_id": "c",
+      "opening_actions": 2,
+      "arena_actions": 27,
+      "records": 29,
+      "winner": "BLACK",
+      "area": {
+        "BLACK": 58,
+        "WHITE": 4
+      },
+      "explicit_passes": 0,
+      "same_actor_consecutive_pairs": 20,
+      "automatic_skip_events": 22,
+      "pre_action_skip1": 20,
+      "trajectory_sha256": "20b8581ce7018d48db8accb1918a64efba1f8610d41b933054cace2e8946c24a",
+      "values_sha256": "edd831d69c007d437d912c9b2062e26f103982e0e6096e907ba3097bb8c28c79"
+    },
+    {
+      "game_id": "opening-c-black-3-white-0",
+      "opening_id": "c",
+      "opening_actions": 2,
+      "arena_actions": 26,
+      "records": 28,
+      "winner": "BLACK",
+      "area": {
+        "BLACK": 47,
+        "WHITE": 3
+      },
+      "explicit_passes": 1,
+      "same_actor_consecutive_pairs": 1,
+      "automatic_skip_events": 1,
+      "pre_action_skip1": 1,
+      "trajectory_sha256": "1cd3ed1bbd5e4747112fe547796085ce01d30b60b61103c68fb31edbcec97025",
+      "values_sha256": "85e83abb91c694b25e2e216a888bc7a64d13d07b0f0cda01571320e900440f41"
+    },
+    {
+      "game_id": "opening-c-black-0-white-4",
+      "opening_id": "c",
+      "opening_actions": 2,
+      "arena_actions": 27,
+      "records": 29,
+      "winner": "BLACK",
+      "area": {
+        "BLACK": 58,
+        "WHITE": 4
+      },
+      "explicit_passes": 0,
+      "same_actor_consecutive_pairs": 20,
+      "automatic_skip_events": 22,
+      "pre_action_skip1": 20,
+      "trajectory_sha256": "bf6524aed11f4a24b26c9b1bf517061c448e5a1438914ef473a454b133807f81",
+      "values_sha256": "4edb6e541ae74f6306b2e0c83e745420a7fb02985ae1c27c756023badddc11bb"
+    },
+    {
+      "game_id": "opening-c-black-4-white-0",
+      "opening_id": "c",
+      "opening_actions": 2,
+      "arena_actions": 33,
+      "records": 35,
+      "winner": "BLACK",
+      "area": {
+        "BLACK": 14,
+        "WHITE": 13
+      },
+      "explicit_passes": 2,
+      "same_actor_consecutive_pairs": 0,
+      "automatic_skip_events": 0,
+      "pre_action_skip1": 1,
+      "trajectory_sha256": "5804dcfa479d43278fb1c2f8a3f256130f15ab16fca154db7d23879243ae1496",
+      "values_sha256": "8360c96bb829f4d322d1dd874b09b03a678df2b454c120db7ba24743be2ce2e7"
+    },
+    {
+      "game_id": "opening-d-black-0-white-1",
+      "opening_id": "d",
+      "opening_actions": 2,
+      "arena_actions": 37,
+      "records": 39,
+      "winner": "WHITE",
+      "area": {
+        "BLACK": 1,
+        "WHITE": 53
+      },
+      "explicit_passes": 1,
+      "same_actor_consecutive_pairs": 1,
+      "automatic_skip_events": 1,
+      "pre_action_skip1": 1,
+      "trajectory_sha256": "6d58ee0a932759fbac70092abbb254264502ed6666698a1c44f383961edfe685",
+      "values_sha256": "bee81f45cb46aa8c7cc453ab5e49bcba6bdd2c7f9c81b6236a81ffd3e09bda83"
+    },
+    {
+      "game_id": "opening-d-black-1-white-0",
+      "opening_id": "d",
+      "opening_actions": 2,
+      "arena_actions": 66,
+      "records": 68,
+      "winner": "WHITE",
+      "area": {
+        "BLACK": 1,
+        "WHITE": 65
+      },
+      "explicit_passes": 14,
+      "same_actor_consecutive_pairs": 2,
+      "automatic_skip_events": 2,
+      "pre_action_skip1": 15,
+      "trajectory_sha256": "0edff584378db2e98fb74b03bb76b6e31cfc3d38bac0fc94dfc03231846b3c7f",
+      "values_sha256": "b858314387e2b55e6555609406840bf6058d29d5f0ee6ce990c9f8c982003cf0"
+    },
+    {
+      "game_id": "opening-d-black-0-white-2",
+      "opening_id": "d",
+      "opening_actions": 2,
+      "arena_actions": 68,
+      "records": 70,
+      "winner": "WHITE",
+      "area": {
+        "BLACK": 1,
+        "WHITE": 33
+      },
+      "explicit_passes": 2,
+      "same_actor_consecutive_pairs": 0,
+      "automatic_skip_events": 0,
+      "pre_action_skip1": 1,
+      "trajectory_sha256": "91d47ad73e78ca5a0fa995d0ed2084e0e2d755ff3d1c205508ec6d5d9975cfee",
+      "values_sha256": "b0eafaa75a5d8ee9a670a13af09b0254ccee3c813dc9606ce23764b4b223d7a7"
+    },
+    {
+      "game_id": "opening-d-black-2-white-0",
+      "opening_id": "d",
+      "opening_actions": 2,
+      "arena_actions": 25,
+      "records": 27,
+      "winner": "WHITE",
+      "area": {
+        "BLACK": 4,
+        "WHITE": 59
+      },
+      "explicit_passes": 1,
+      "same_actor_consecutive_pairs": 15,
+      "automatic_skip_events": 15,
+      "pre_action_skip1": 15,
+      "trajectory_sha256": "01c056435cb98dca57ab30f3f808f84d21b0e1de4015c47f73f179de8ad093c7",
+      "values_sha256": "f1b02279344ca7944b52fd69c9340ea4fc944a5fd42f38d29ae10e6dfb2b277f"
+    },
+    {
+      "game_id": "opening-d-black-0-white-3",
+      "opening_id": "d",
+      "opening_actions": 2,
+      "arena_actions": 53,
+      "records": 55,
+      "winner": "WHITE",
+      "area": {
+        "BLACK": 17,
+        "WHITE": 38
+      },
+      "explicit_passes": 1,
+      "same_actor_consecutive_pairs": 1,
+      "automatic_skip_events": 1,
+      "pre_action_skip1": 1,
+      "trajectory_sha256": "db609b93644c392bdfcca54867a2f13f866fe7c198ef6f43360490b4564ea887",
+      "values_sha256": "81bf2b44d51bf30866d894eb7ada1da96c31099bb25f4ba4e815062ca884d750"
+    },
+    {
+      "game_id": "opening-d-black-3-white-0",
+      "opening_id": "d",
+      "opening_actions": 2,
+      "arena_actions": 33,
+      "records": 35,
+      "winner": "BLACK",
+      "area": {
+        "BLACK": 41,
+        "WHITE": 23
+      },
+      "explicit_passes": 2,
+      "same_actor_consecutive_pairs": 0,
+      "automatic_skip_events": 0,
+      "pre_action_skip1": 1,
+      "trajectory_sha256": "7c4aea199fda34dbece9165cf9465c3add6cdbc1e18a76304ffb84da72c58aae",
+      "values_sha256": "30458f5a3b93685d9206c9f9f5efdf8d73d27e00f0ae179e7c161a0f14ada9ee"
+    },
+    {
+      "game_id": "opening-d-black-0-white-4",
+      "opening_id": "d",
+      "opening_actions": 2,
+      "arena_actions": 46,
+      "records": 48,
+      "winner": "WHITE",
+      "area": {
+        "BLACK": 19,
+        "WHITE": 32
+      },
+      "explicit_passes": 2,
+      "same_actor_consecutive_pairs": 0,
+      "automatic_skip_events": 0,
+      "pre_action_skip1": 1,
+      "trajectory_sha256": "5d84eecda737e7a1c91a5b4650ac69aeb092110ef93e87aedf7f7b0fcc60018b",
+      "values_sha256": "33cae3c2dfeb7afd2bea349691ddf2c6c182a1829e19e7f0c8892c09e0635c91"
+    },
+    {
+      "game_id": "opening-d-black-4-white-0",
+      "opening_id": "d",
+      "opening_actions": 2,
+      "arena_actions": 49,
+      "records": 51,
+      "winner": "WHITE",
+      "area": {
+        "BLACK": 2,
+        "WHITE": 64
+      },
+      "explicit_passes": 1,
+      "same_actor_consecutive_pairs": 9,
+      "automatic_skip_events": 9,
+      "pre_action_skip1": 9,
+      "trajectory_sha256": "98872c3f84469740a4e0341c1f8366c43fbdaf7391cdc6ff19c182b8f569f7cf",
+      "values_sha256": "f1740128c9b4a706d3ecdbb99e07db327c448d5a9d6084febcdaf0e9f92e76db"
+    }
+  ],
+  "limitations": [
+    "Source and config fields in individual trajectories are caller-declared claims; this adapter separately checks fixed bytes.",
+    "Extractor and adapter use the same native rules, not independent rule implementations.",
+    "Per-CLI timeout is at most 15 seconds; the independent coordinator enforces a five-minute wall-clock process-tree timeout, subject to operating-system termination behavior.",
+    "Full trajectories and value records remain in the local scratch directory and must not be represented as a new training split."
+  ],
+  "integrity": "e4c147d26574e2c7db1117917efc514bb77cb2608775186693cba53686a78507"
+}
