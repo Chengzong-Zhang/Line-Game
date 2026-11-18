@@ -1,5 +1,9 @@
 # 高水平 AI Goal 当前阶段成果
 
+## 当前：新 C 已可在浏览器本地试玩
+
+已在隔离宿主接通正常trained C与已修复搜索，最终包fa269a93…（137资源）；真实浏览器验证先后手、停服务后刷新和继续、PASS终局、悔棋、导入导出及取消恢复。八份重叠工程导出17行动原生重放通过。短样例约1.2–1.5秒；430×932仅布局检查，iPhone与真人棋力仍缺。代码与紧凑证据见NATIVE-C-BROWSER-PLAY-RESULT-20261118。没有新训练/批量对局，普通产品未切换；后文“缺C真人入口”为旧快照，整体Goal active。
+
 ## 最新：C 真实训练和实际搜索改进
 
 追加一小时已执行：新8局/351 value-only样本，C CUDA head_only100更新完成，候选44ae79ca…，20张policy参数逐位未变。原8局自然1胜5负+2超时促成根全覆盖与叶PASS严格胜证明；修后已看开局4局2胜2负，完全原生起点4局3胜1负（裸policy2胜、Minimax3一胜一负），两组无超时且原生重放通过。C标准起点最大接受2858ms，仅本机Node范围。各组条件不同，不作合并稳定棋力结论。源修复b4de226b/22b43c29，证据C-G11-OBSERVED-SEARCH-FIX、STANDARD-START-REVIEW及data/fit/eval系列；续作C-NEXT-ACTION-PROMPT-v4。整体Goal active，真人、手机、独立盲测和扩展域未完成。

@@ -15,8 +15,8 @@ const canonical = value => Array.isArray(value) ? value.map(canonical) : value &
 const equivalent = (a, b) => same(canonical(a), canonical(b));
 const check = (ok, message) => { if (!ok) throw new Error(message); };
 const SETTINGS = LAB_CONFIG.settings;
-const STORAGE = `lifeline-relation-play-lab-v1:${LAB_CONFIG.candidateSha256}`;
-const FORMAT = 'lifeline-relation-play-session-v1';
+const STORAGE = `${LAB_CONFIG.storagePrefix ?? 'lifeline-relation-play-lab-v1'}:${LAB_CONFIG.candidateSha256}`;
+const FORMAT = LAB_CONFIG.sessionFormat ?? 'lifeline-relation-play-session-v1';
 const MAX_ACTIONS = 2000;
 let controller = null, actions = [], human = 'BLACK', gameId = null;
 let paused = true, ready = false, offlineError = false, operating = false, restoring = false, settling = false;
@@ -148,6 +148,11 @@ async function startDecision() {
       try {
         check(data?.type === 'RESULT' && data.candidateSha256 === LAB_CONFIG.candidateSha256
           && data.stateSha256 === item.stateSha256 && isWorkerResultForRequest(controller.engine, request, data), 'Stale or failed result');
+        if (LAB_CONFIG.kind === 'native-policy-value-search') check(data.searchStats?.schema === 'lifeline-native-policy-value-search-v1'
+          && data.searchStats.root_state_sha256 === item.stateSha256 && data.searchStats.root_player === request.currentPlayer
+          && data.searchStats.selected_index === data.selectedIndex && same(data.searchStats.selected_action?.point, data.point)
+          && data.searchStats.decision_source === data.decisionSource && data.searchStats.runtime_admitted === false,
+        'Native search evidence mismatch');
         check(await digest(serializeEngineState(controller.engine)) === item.stateSha256, 'Complete live state changed');
         if (current !== item || token !== generation) return;
         check(now() < item.deadline && !paused && !controller.engine.gameOver, 'Late result');
@@ -167,7 +172,9 @@ async function startDecision() {
         const accepted = now() - started;
         const row = actions.at(-1);
         row.ai = { requestId, candidateSha256: LAB_CONFIG.candidateSha256,
-          returnedMs: returned, acceptedMs: accepted, paintOpportunityMs: null };
+          returnedMs: returned, acceptedMs: accepted, paintOpportunityMs: null,
+          ...(LAB_CONFIG.kind === 'native-policy-value-search'
+            ? { source: data.decisionSource, decisionSource: data.decisionSource, searchStats: data.searchStats } : {}) };
         current = null;
         const visible = await paintBefore(item.deadline);
         if (token !== generation) return;
@@ -181,7 +188,8 @@ async function startDecision() {
       } catch { if (token === generation) stop('本步结果未通过校验，已暂停并保留棋局。'); }
     };
     worker.postMessage({ type: 'COMPUTE', requestId, serializedState: state,
-      stateSha256: item.stateSha256, candidateSha256: LAB_CONFIG.candidateSha256 });
+      stateSha256: item.stateSha256, candidateSha256: LAB_CONFIG.candidateSha256,
+      deadlineEpochMs: performance.timeOrigin + item.deadline });
   } catch { if (current === item) stop('本步未能完成，已暂停并保留棋局。'); }
 }
 
@@ -287,6 +295,13 @@ controller = new GameController($('board'), { engine: SETTINGS,
   onStateChange: () => { render(); if (!restoring) schedule(); }, onActionFeedback: onFeedback,
   onNetworkError: () => stop('棋盘显示或动作处理遇到异常，已暂停。') });
 controller.setReadOnlyMode(true); controller.init(); render();
+if (LAB_CONFIG.kind === 'native-policy-value-search') {
+  // Inspection only: never expose the controller or an action entry point.
+  Object.defineProperty(globalThis, '__NATIVE_PV_LAB_DEBUG__', { value: Object.freeze({
+    snapshot: () => structuredClone({ gameId, human, paused, ready, operating,
+      thinking: Boolean(current), state: serializeEngineState(controller.engine), actions }),
+  }) });
+}
 
 async function cacheReady() {
   if (ready || !globalThis.__RELATION_LAB_OFFLINE_READY__) return;

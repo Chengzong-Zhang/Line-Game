@@ -1,0 +1,190 @@
+{
+  "schema": "native-c-browser-session-replay-v1",
+  "status": "PASS_SAME_NATIVE_ENGINE_REPLAY",
+  "candidate_sha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9",
+  "sessions": [
+    {
+      "file": "native-c-browser-cancelled-session-20261118.json",
+      "sha256": "3b5a9ed2c253438cf3bc046d0f226d42c6f84ca25faf1fdecc04a3193b22393a",
+      "human_seat": "WHITE",
+      "final_state_sha256": "07ed3fd38645563308d24fc2bee1a69611de924aeb538389a2a2df740e5c9d4e",
+      "terminal": false,
+      "outcome": null,
+      "actions": 0,
+      "human": 0,
+      "ai": 0,
+      "passes": 0,
+      "visits": 0,
+      "network_leaves": 0,
+      "terminal_leaves": 0,
+      "proven_leaves": 0,
+      "sources": {}
+    },
+    {
+      "file": "native-c-browser-final-first-session-20261118.json",
+      "sha256": "b3e47ac7e92ec01f98c003445f9943f1bd615dbea11ec67b89ed0fab8f76c363",
+      "human_seat": "WHITE",
+      "final_state_sha256": "308861b8a7d59507e1e3a42b027c1766cc485fed98c2b466549733781b6a5513",
+      "terminal": false,
+      "outcome": null,
+      "actions": 1,
+      "human": 0,
+      "ai": 1,
+      "passes": 0,
+      "visits": 64,
+      "network_leaves": 54,
+      "terminal_leaves": 0,
+      "proven_leaves": 10,
+      "sources": {
+        "PUCT_APPROX_VISITS": 1
+      }
+    },
+    {
+      "file": "native-c-browser-final-terminal-session-20261118.json",
+      "sha256": "e584a491a369615258d277c5e34ab18d44e9d32ae724c94af3b26f0a6baf0d53",
+      "human_seat": "BLACK",
+      "final_state_sha256": "1a3e42dd21df51f1fdd704b980691d0c404c7f2fea18eaa5d88a7d4413d51af5",
+      "terminal": true,
+      "outcome": {
+        "area": {
+          "BLACK": 2,
+          "WHITE": 9
+        },
+        "leaders": [
+          "WHITE"
+        ],
+        "winner": "WHITE"
+      },
+      "actions": 4,
+      "human": 2,
+      "ai": 2,
+      "passes": 2,
+      "visits": 64,
+      "network_leaves": 61,
+      "terminal_leaves": 0,
+      "proven_leaves": 3,
+      "sources": {
+        "PUCT_APPROX_VISITS": 1,
+        "IMMEDIATE_NATURAL_WIN": 1
+      }
+    },
+    {
+      "file": "native-c-browser-human-black-session-20261118.json",
+      "sha256": "f62a1bf32cca45eb354171f1785e08c902682bb77c9f15c43d50b85003f83776",
+      "human_seat": "BLACK",
+      "final_state_sha256": "9da692d282da54105dac9f70dd351f23978ead189f9f06171ee04ed79d286b9f",
+      "terminal": false,
+      "outcome": null,
+      "actions": 2,
+      "human": 1,
+      "ai": 1,
+      "passes": 0,
+      "visits": 64,
+      "network_leaves": 61,
+      "terminal_leaves": 0,
+      "proven_leaves": 3,
+      "sources": {
+        "PUCT_APPROX_VISITS": 1
+      }
+    },
+    {
+      "file": "native-c-browser-online-session-20261118.json",
+      "sha256": "763fb9be68289bb3d97ed459ec57981f594eb6bb9edbe342e2cb6f2a521fa580",
+      "human_seat": "WHITE",
+      "final_state_sha256": "a665a575b97c0c866909ddaffee2d053223b7b90ca3a60c74151f0be4b00b72e",
+      "terminal": false,
+      "outcome": null,
+      "actions": 3,
+      "human": 1,
+      "ai": 2,
+      "passes": 0,
+      "visits": 128,
+      "network_leaves": 105,
+      "terminal_leaves": 0,
+      "proven_leaves": 23,
+      "sources": {
+        "PUCT_APPROX_VISITS": 2
+      }
+    },
+    {
+      "file": "native-c-browser-restored-session-20261118.json",
+      "sha256": "763fb9be68289bb3d97ed459ec57981f594eb6bb9edbe342e2cb6f2a521fa580",
+      "human_seat": "WHITE",
+      "final_state_sha256": "a665a575b97c0c866909ddaffee2d053223b7b90ca3a60c74151f0be4b00b72e",
+      "terminal": false,
+      "outcome": null,
+      "actions": 3,
+      "human": 1,
+      "ai": 2,
+      "passes": 0,
+      "visits": 128,
+      "network_leaves": 105,
+      "terminal_leaves": 0,
+      "proven_leaves": 23,
+      "sources": {
+        "PUCT_APPROX_VISITS": 2
+      }
+    },
+    {
+      "file": "native-c-browser-resumed-session-20261118.json",
+      "sha256": "f1ffeaf1493db878cedefcbca4211260fc703da58d2ca18aed8fe16053b1071b",
+      "human_seat": "WHITE",
+      "final_state_sha256": "308861b8a7d59507e1e3a42b027c1766cc485fed98c2b466549733781b6a5513",
+      "terminal": false,
+      "outcome": null,
+      "actions": 1,
+      "human": 0,
+      "ai": 1,
+      "passes": 0,
+      "visits": 64,
+      "network_leaves": 54,
+      "terminal_leaves": 0,
+      "proven_leaves": 10,
+      "sources": {
+        "PUCT_APPROX_VISITS": 1
+      }
+    },
+    {
+      "file": "native-c-browser-terminal-session-20261118.json",
+      "sha256": "7e726bf858eba584603d7d68d9296fc93012f8ee723dbb15b6bb847989ba5624",
+      "human_seat": "WHITE",
+      "final_state_sha256": "9c2a9b89f2c46b5cd281675164ecd14569efc72d4150e14cd4526b43ac0badda",
+      "terminal": true,
+      "outcome": {
+        "area": {
+          "BLACK": 8,
+          "WHITE": 1
+        },
+        "leaders": [
+          "BLACK"
+        ],
+        "winner": "BLACK"
+      },
+      "actions": 3,
+      "human": 1,
+      "ai": 2,
+      "passes": 2,
+      "visits": 64,
+      "network_leaves": 54,
+      "terminal_leaves": 0,
+      "proven_leaves": 10,
+      "sources": {
+        "PUCT_APPROX_VISITS": 1,
+        "IMMEDIATE_NATURAL_WIN": 1
+      }
+    }
+  ],
+  "totals": {
+    "sessions": 8,
+    "actions": 17,
+    "ai": 11,
+    "human": 6,
+    "passes": 4,
+    "terminal": 2
+  },
+  "limitations": [
+    "Replay checks serialized state and recorded search accounting with the same native engine; it does not rerun search or inference.",
+    "The candidate hash is matched against export metadata; this does not prove the model bytes or browser source identity.",
+    "These session exports are overlapping UI fixtures, not independent games or strength evidence."
+  ]
+}

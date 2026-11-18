@@ -1,0 +1,291 @@
+{
+  "schema": "native-c-isolated-browser-play-result-v1",
+  "status": "PASS_LOCAL_BROWSER_ENGINEERING",
+  "candidate_sha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9",
+  "package_version": "fa269a93f29af2c81d80982fa1d9d2cdec69f5f6e51ad23a6db8207366e9ad06",
+  "resources": 137,
+  "baseline_port_package": "e1ebd48332cbfbdcb2d5e52474cc2f51d1d1b916e4fd74daae1784efaeb3edbf",
+  "css_only_package_changes": [
+    {
+      "path": "web/tools/relation-play-lab-20261118/index.html",
+      "size": 4098,
+      "sha256": "5ba9cdd6aec89de772a0db8d54ad32c6d7fceaa3d863a32bd0099440cc1694e2"
+    }
+  ],
+  "rewrites": [
+    {
+      "path": "web/tools/native-policy-value-search-v1.mjs",
+      "original_sha256": "fca9b78602a9351c1ce7e1e95ca3fd18c7e796ada3dbecbfe5ba338035f8a6b8",
+      "browser_sha256": "11e1b8057d5af8330e4ae8f688754c1da7ecf4f2fd2c547818194eb9695c2cee",
+      "change": "Node imports only; algorithm body unchanged"
+    },
+    {
+      "path": "web/tools/native-terminal-root-proof-v1.mjs",
+      "original_sha256": "12fd7733b102d5378be817e4b19dcce0bc6b9f4a4b233f1d3e5cff0d3d83fba2",
+      "browser_sha256": "a0e0c802b0c4a8d59c54624eef6be16c9e206d8f535dd3853cc053352212846e",
+      "change": "Node imports only; algorithm body unchanged"
+    },
+    {
+      "path": "web/tools/native-policy-value-search-evaluator-v1.mjs",
+      "original_sha256": "e1f86a1f54e380ebb55945f1f1270f6f4f4aad49e48ea2c155eb8b23374d2b9d",
+      "browser_sha256": "130c0bbcea809aa6fe788086018e1045774f40008943ffec14638a8157d6636a",
+      "change": "Node imports only; algorithm body unchanged"
+    }
+  ],
+  "source_hashes": {
+    "web/tools/build-native-pv-play-lab-v1.mjs": "5e68166e6ed04bd83aca57c29793ef4efe10185f34c0842473a0552847e6981e",
+    "web/tools/native-browser-primitives-v1.mjs": "59a642277a9ee84c5f9ca2b158053e9e9fb361f49d826003a180f58a9abee249",
+    "web/tools/native-pv-play-lab-v1/worker.mjs": "157911efe5fee9aa7f40a258787f0805f173a34bba43adb8b24d608c17134608",
+    "web/tools/native-pv-play-lab-v1/decision.mjs": "c87b4d2ea99d82cb15f27476a69a3626c22616671e61cc42bcd38c5de356a7d5",
+    "web/tools/relation-play-lab-20261118/app.mjs": "6988f15b21e6c8bc4405961cf2ca7b33e091025682020ac751c582a008273187",
+    "web/tools/relation-play-lab-20261118/index.html": "744b175defd2185904251bd2b1da980f65af55f2f969ce74a38db774bb5b169c",
+    "web/tools/verify-native-pv-play-lab-v1.mjs": "d4841f54241cee51a67127a5e72548d27a2e22674ee7482ecb1e7854675eb287",
+    "web/tools/verify-native-pv-play-session-v1.mjs": "c9fc4dafed93f380f79580b24869d45d6e83995f272d3b47322509c3d09034fc"
+  },
+  "node_port_parity": {
+    "report_sha256": "176deb5d1a92f0c35d594b3d2ccf9a3b45084b2186e773f4ce413dfe4fb44f64",
+    "scope": "Same three fixed states; all decision modules/weights unchanged between tested and final package"
+  },
+  "sessions": [
+    {
+      "phase": "online",
+      "sha256": "763fb9be68289bb3d97ed459ec57981f594eb6bb9edbe342e2cb6f2a521fa580",
+      "body_integrity": "25db1eae89daba8e8a05c31a345679d887fae0e84971ddd8347b49ac50553bc7",
+      "actions": 3,
+      "final_state_sha256": "a665a575b97c0c866909ddaffee2d053223b7b90ca3a60c74151f0be4b00b72e",
+      "terminal": false,
+      "ai": [
+        {
+          "index": 0,
+          "actor": "BLACK",
+          "source": "PUCT_APPROX_VISITS",
+          "returned_ms": 1217.9000000059605,
+          "accepted_ms": 1229.800000011921,
+          "paint_opportunity_ms": 1234.9000000059605,
+          "simulations": 64,
+          "root_coverage": true
+        },
+        {
+          "index": 2,
+          "actor": "BLACK",
+          "source": "PUCT_APPROX_VISITS",
+          "returned_ms": 1283,
+          "accepted_ms": 1291.2000000029802,
+          "paint_opportunity_ms": 1297.2999999970198,
+          "simulations": 64,
+          "root_coverage": true
+        }
+      ]
+    },
+    {
+      "phase": "restored",
+      "sha256": "763fb9be68289bb3d97ed459ec57981f594eb6bb9edbe342e2cb6f2a521fa580",
+      "body_integrity": "25db1eae89daba8e8a05c31a345679d887fae0e84971ddd8347b49ac50553bc7",
+      "actions": 3,
+      "final_state_sha256": "a665a575b97c0c866909ddaffee2d053223b7b90ca3a60c74151f0be4b00b72e",
+      "terminal": false,
+      "ai": [
+        {
+          "index": 0,
+          "actor": "BLACK",
+          "source": "PUCT_APPROX_VISITS",
+          "returned_ms": 1217.9000000059605,
+          "accepted_ms": 1229.800000011921,
+          "paint_opportunity_ms": 1234.9000000059605,
+          "simulations": 64,
+          "root_coverage": true
+        },
+        {
+          "index": 2,
+          "actor": "BLACK",
+          "source": "PUCT_APPROX_VISITS",
+          "returned_ms": 1283,
+          "accepted_ms": 1291.2000000029802,
+          "paint_opportunity_ms": 1297.2999999970198,
+          "simulations": 64,
+          "root_coverage": true
+        }
+      ]
+    },
+    {
+      "phase": "terminal",
+      "sha256": "7e726bf858eba584603d7d68d9296fc93012f8ee723dbb15b6bb847989ba5624",
+      "body_integrity": "9227eb9fc23169198d8575f1b56758c20e77f8e8920b033894e65536766c00ed",
+      "actions": 3,
+      "final_state_sha256": "9c2a9b89f2c46b5cd281675164ecd14569efc72d4150e14cd4526b43ac0badda",
+      "terminal": true,
+      "ai": [
+        {
+          "index": 0,
+          "actor": "BLACK",
+          "source": "PUCT_APPROX_VISITS",
+          "returned_ms": 1217.9000000059605,
+          "accepted_ms": 1229.800000011921,
+          "paint_opportunity_ms": 1234.9000000059605,
+          "simulations": 64,
+          "root_coverage": true
+        },
+        {
+          "index": 2,
+          "actor": "BLACK",
+          "source": "IMMEDIATE_NATURAL_WIN",
+          "returned_ms": 152.79999999701977,
+          "accepted_ms": 158.79999999701977,
+          "paint_opportunity_ms": 163.29999999701977,
+          "simulations": 0,
+          "root_coverage": false
+        }
+      ]
+    },
+    {
+      "phase": "cancelled",
+      "sha256": "3b5a9ed2c253438cf3bc046d0f226d42c6f84ca25faf1fdecc04a3193b22393a",
+      "body_integrity": "99e396b60636b2123ebe4069ce9261951d3e0398a9b5c563b4e9843bd1cc9c13",
+      "actions": 0,
+      "final_state_sha256": "07ed3fd38645563308d24fc2bee1a69611de924aeb538389a2a2df740e5c9d4e",
+      "terminal": false,
+      "ai": []
+    },
+    {
+      "phase": "resumed",
+      "sha256": "f1ffeaf1493db878cedefcbca4211260fc703da58d2ca18aed8fe16053b1071b",
+      "body_integrity": "b1ce6f51a6cd39c083d75aa2a6c8ea189517d50eaeb0cdeb9ee4355ac16a6805",
+      "actions": 1,
+      "final_state_sha256": "308861b8a7d59507e1e3a42b027c1766cc485fed98c2b466549733781b6a5513",
+      "terminal": false,
+      "ai": [
+        {
+          "index": 0,
+          "actor": "BLACK",
+          "source": "PUCT_APPROX_VISITS",
+          "returned_ms": 1230.0999999940395,
+          "accepted_ms": 1238,
+          "paint_opportunity_ms": 1245.2999999970198,
+          "simulations": 64,
+          "root_coverage": true
+        }
+      ]
+    },
+    {
+      "phase": "human-black",
+      "sha256": "f62a1bf32cca45eb354171f1785e08c902682bb77c9f15c43d50b85003f83776",
+      "body_integrity": "a472fb8a5b9285a3fc8f93754de09d88a7bf1f086a8cbe5d57a7cdaa2913cb6e",
+      "actions": 2,
+      "final_state_sha256": "9da692d282da54105dac9f70dd351f23978ead189f9f06171ee04ed79d286b9f",
+      "terminal": false,
+      "ai": [
+        {
+          "index": 1,
+          "actor": "WHITE",
+          "source": "PUCT_APPROX_VISITS",
+          "returned_ms": 1506.4000000059605,
+          "accepted_ms": 1512.7000000029802,
+          "paint_opportunity_ms": 1519.1000000089407,
+          "simulations": 64,
+          "root_coverage": true
+        }
+      ]
+    },
+    {
+      "phase": "final-terminal",
+      "sha256": "e584a491a369615258d277c5e34ab18d44e9d32ae724c94af3b26f0a6baf0d53",
+      "body_integrity": "9c682bf238ce2844645305ba591ca6de0a474d4a7c571d0245ba08ae2e04ba85",
+      "actions": 4,
+      "final_state_sha256": "1a3e42dd21df51f1fdd704b980691d0c404c7f2fea18eaa5d88a7d4413d51af5",
+      "terminal": true,
+      "ai": [
+        {
+          "index": 1,
+          "actor": "WHITE",
+          "source": "PUCT_APPROX_VISITS",
+          "returned_ms": 1506.4000000059605,
+          "accepted_ms": 1512.7000000029802,
+          "paint_opportunity_ms": 1519.1000000089407,
+          "simulations": 64,
+          "root_coverage": true
+        },
+        {
+          "index": 3,
+          "actor": "WHITE",
+          "source": "IMMEDIATE_NATURAL_WIN",
+          "returned_ms": 160.20000000298023,
+          "accepted_ms": 168.1000000089407,
+          "paint_opportunity_ms": 172.90000000596046,
+          "simulations": 0,
+          "root_coverage": false
+        }
+      ]
+    },
+    {
+      "phase": "final-first",
+      "sha256": "b3e47ac7e92ec01f98c003445f9943f1bd615dbea11ec67b89ed0fab8f76c363",
+      "body_integrity": "3a05a59097de45f182d0ce22b4a635c8face3edcdcd0b89fa7cd030cb1fe7e4d",
+      "actions": 1,
+      "final_state_sha256": "308861b8a7d59507e1e3a42b027c1766cc485fed98c2b466549733781b6a5513",
+      "terminal": false,
+      "ai": [
+        {
+          "index": 0,
+          "actor": "BLACK",
+          "source": "PUCT_APPROX_VISITS",
+          "returned_ms": 1319.699999988079,
+          "accepted_ms": 1328,
+          "paint_opportunity_ms": 1332.699999988079,
+          "simulations": 64,
+          "root_coverage": true
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "native-c-play-lab-desktop-final-20261118.jpg",
+      "size": 78246,
+      "sha256": "e60257f26bad66e9299628c4fb0fa0e650fea5bcca5119e6ac29cf316a09e9c6"
+    },
+    {
+      "file": "native-c-play-lab-mobile-final-20261118.jpg",
+      "size": 50638,
+      "sha256": "4df1a26dd567d0223fad716f79cdf05cc0155596614e24c8dfe8f5f9b49c701a"
+    }
+  ],
+  "browser_checks": [
+    "Actual local C search responses as BLACK and WHITE",
+    "Stopped own preview HTTP server, reloaded and continued cached app",
+    "Undo removed human action and following AI action",
+    "Native PASS immediate win and terminal refresh",
+    "Local exported terminal file restored through UI file chooser while server stopped",
+    "Paused during AI computation, zero late actions; resume produced exactly one action",
+    "Final package offline reload, WHITE winning PASS, new BLACK first action",
+    "Read-only responsive DOM and screenshots; viewport reset before delivery"
+  ],
+  "narrow_layout": {
+    "viewport": {
+      "width": 430,
+      "height": 932
+    },
+    "client_width": 415,
+    "scroll_width": 415,
+    "board_width": 395,
+    "canvas_width": 393,
+    "note": "Desktop browser width override only; not a real iPhone/Safari test"
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8879/fa269a93f29af2c81d80982fa1d9d2cdec69f5f6e51ad23a6db8207366e9ad06/web/tools/relation-play-lab-20261118/index.html",
+    "bind": "127.0.0.1",
+    "port": 8879,
+    "process_id": 61120,
+    "tool_session_id": 97571,
+    "http_status": 200,
+    "mode": "Temporary foreground local preview; already cached IAB tab retained"
+  },
+  "replay_report_sha256": "746896e02a5e8bd0a5ba0ea41bf9a323d96b80807fb0565a19ef87ba4106dbfe",
+  "runtime_admitted": false,
+  "training_started": false,
+  "strength_verified": false,
+  "limitations": [
+    "Browser interactions and fixed-input probes are engineering checks, not human blind games or a strength campaign.",
+    "Exports overlap; never count eight exports as eight independent games.",
+    "No physical iPhone, expanded modes, external deployment or public release."
+  ]
+}

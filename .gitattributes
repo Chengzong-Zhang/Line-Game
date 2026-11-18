@@ -88,3 +88,13 @@ web/tools/native-value-dataset-from-arena-v1.mjs -text whitespace=cr-at-eol
 web/tools/prepare-native-pv-pilot-v1.mjs -text whitespace=cr-at-eol
 web/tools/verify-native-pv-arena-adapter-v1.mjs -text whitespace=cr-at-eol
 web/web前端/tests/verify-native-value-dataset-from-arena-v1.mjs -text whitespace=cr-at-eol
+
+# Native C offline human-play sources retain tested/packaged bytes.
+web/tools/native-browser-primitives-v1.mjs -text whitespace=cr-at-eol
+web/web前端/tests/verify-native-browser-primitives-v1.mjs -text whitespace=cr-at-eol
+web/tools/build-native-pv-play-lab-v1.mjs -text whitespace=cr-at-eol
+web/tools/native-pv-play-lab-v1/*.mjs -text whitespace=cr-at-eol
+web/tools/verify-native-pv-play-lab-v1.mjs -text whitespace=cr-at-eol
+web/tools/verify-native-pv-play-session-v1.mjs -text whitespace=cr-at-eol
+web/tools/relation-play-lab-20261118/app.mjs -text whitespace=cr-at-eol
+web/tools/relation-play-lab-20261118/index.html -text whitespace=cr-at-eol

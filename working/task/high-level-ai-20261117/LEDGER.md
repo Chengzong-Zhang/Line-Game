@@ -1,5 +1,9 @@
 # 持续 Goal 任务表
 
+## 浏览器可试玩后续
+
+Terra xhigh实现浏览器SHA/快照比较原语及对照fixture；Terra high接C worker/决策与共享宿主，并独立重放八份UI导出；root完成C构建、三状态Node/浏览器改接数值/根统计对照和真实浏览器在线/停源离线测试，修复画布定位。最终fa269a93…包已留作本机试玩，候选仍44ae79ca…，未新训练或做棋力批量。报告NATIVE-C-BROWSER-PLAY-RESULT-20261118；真人盲测、iPhone和整体Goal仍未完成。
+
 ## 最新已执行：C 真实训练、失败定位与搜索改善
 
 新增一小时固定1794989376574→1794992976574。新8局/351 value、C100次CUDA head_only训练完成；native/CUDA两更新中断检查另列。旧8局1胜5负+2超时保留，Terra xhigh负责fit只读核查和真实PASS垄断的搜索修复；root完成同状态旧新对照、接入和串行执行；Terra high独立核数据及各组对局。修后4局2胜2负，原生起点4局3胜1负，两组无超时且重放通过。源码b4de226b/22b43c29与C-G11紧凑证据已归档，44ae79ca…仍未准入。后续C-NEXT-ACTION-PROMPT-v4，整体Goal active。
