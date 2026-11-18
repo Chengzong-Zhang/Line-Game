@@ -17,3 +17,5 @@
 确切诊断命令：`node web/tools/compare-relation-pass-regression-20261118.mjs --old-fit 'C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line game/working/tmp/high-level-ai-20261117/night-standard-g11-20261118-fit-v1' --new-fit 'C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line game/working/tmp/high-level-ai-20261117/continuation-standard-g11-20261118-fit-v1'`，exit0；首次误用相对路径被参数校验拒绝，改绝对路径后执行，未绕过验证。原生重放首次stdout未持久，第二次相同只读检查用于保存证据，未重跑对局。
 
 真人盲测、iPhone离线完整10秒、独立留出和扩展模式均未验收。Goal保持active。
+
+范围补注：上述120状态的打包Node比较对应中间包 `36809899d6c4b06f10525ed04020070f804b1178294a8b373a45f9c6b85e6ebf`。最终 `f30ea250…` 仅再改两处终局恢复文案，没有声称重新执行该120状态比较；最终包另有完整资源身份与浏览器/导出重放证据。

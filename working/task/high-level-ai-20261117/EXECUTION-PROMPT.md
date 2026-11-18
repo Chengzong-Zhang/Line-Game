@@ -2,43 +2,41 @@
 
 你是本任务唯一总控，负责诊断、取舍、工程整合、训练监督、独立评估与最终验收。持续 Goal 已建立。执行本提示词时先读当前任务表、用户最新回答和实际源码状态，保留尚未完成的条件，不能因文档、单个反例或一批训练结束而宣布整体目标完成。
 
-## 当前事实与续跑入口（2026-11-18，续轮拟合已启动）
+## 当前事实与续跑入口（2026-11-18，第二轮已完成，C已获授权）
 
-这是必须随着实际结果更新的执行快照；下文通用方法不能覆盖这里的真实完成/失败状态。先查Goal、实际工作树、进程命令行及持久收据，不按旧PID或历史文档重启已完成任务。
+先读本快照与用户最新回答，再读后文方法。Goal保持active，没有通过棋力准入或手机/真人验收。原入口C:/coding/py/line game保留脏改动只读；实际工作树C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line game，codex/high-level-ai-20261117。不要凭旧PID重启已完成任务。
 
-1. **已有真正训练结果，尚未证明变强。** 首轮数据`night-standard-g11-20261118-v2` COMPLETE：65次实际搜索=40合格+25无标签，另10配额跳过、314未处理，32train/8validation。40条全部来自a族，PASS目标全0且consecutiveSkips全0。首轮fit-v1 COMPLETE：40条独立消费复核+CUDA1000更新，训练CE0.4674837291、验证CE7.5855965614。候选SHA`a82d24c1714972767e38190fa3253aad5cdf7afbfd1336d27b3d5dc58673159f`，1,002,479字节。不能再写“尚无g11模型”，也不能说已变强。
-2. **首轮完整开发对局已结束。** eval-v1 16自然终局、633动作、649持久单元，4胜0平12负；Minimax3/GAIL/Greedy/MCTS200分别0/4、2/2、1/3、1/3。黑白各2胜6负。零非法/超时/截断、原生重放通过。模型327步返回p95约232ms、接受max约425ms，仅Node范围。裸argmax对手走AIWorker公共战术外层且搜索预算不同，不能当同外层公平算法对比。
-3. **具体失败已查到，不能泛化成全部根因。** 唯一候选PASS发生于`opening-d-black-1-white-0`第6行动WHITE，BLACK Minimax随后PASS，以25:3终局胜。合法非PASS为[8,0]/[9,0]/[8,1]，网络P(PASS)=0.656495。官方教师实际depth4/78198节点：PASS根值[-1,0,0,0,0,0,0,2,3]；[8,0]唯一best，[0,0,0,0,0,0,0,4,6]。该落点避免有限视野内确定败局，非终局0不证明全局胜。对手单次PASS后[8,0]/[8,1]仍非终局，[9,0]因自动跳过终局负。别再把Greedy第13步PASS归给候选。首步c的分歧仅最后coverage维，d与教师并列best一致，不能用首步诊断解释全部输局。
-4. **推理链路已有有界排查。** 首轮44组JS编码和同输入Python F32 parity最大logit误差1.3732e-5、概率误差7.4289e-7；主动yield恢复、真实评估worker强杀恢复、旧v2兼容均通过。它们不证明独立规则编码全域等价；模型/Adam/RNG实际内容恢复另有g5 CPU/CUDA证据。FILETIME夹具编译失败现场保留，修后仅重跑失败/未执行项。
-5. **第二轮数据已完成，拟合正在运行。** data-v1已经COMPLETE、96/24、独立终态collector退出0；不要重启。原40逐字节采纳，加上188次新搜索的80合格/108无标签，另5配额跳过、131未处理。manifest SHA `e8fcd56d1ee0c42c44a67ebecf11d5624b56b63c5e7d41ad606f4f89a39dece6`。详见CONTINUATION-DATA-INDEPENDENT-EVIDENCE-20261118.md/json，120条实际depth均4，生成/消费契约没有收紧。
-   当前活动目录`working/tmp/high-level-ai-20261117/continuation-standard-g11-20261118-fit-v1`，预期/实际supervisor `57deed4c0760b16a9b50d4234578379f3b445c8102416a9c01f100f611cb517c`，progress/worker identity `252c9506c4d9f3f04c090dec363ae68966f89951eaeb303db5dca715a9754957`。09:53快照为18/120消费复核、0/1000更新；查现场而非此快照。最初worker PID38032、创建09:47:47.414785，只作查找线索，恢复前必须核当前命令行和来源。STOP/PAUSE在fit根目录，同job显式--resume不延长预算。
-6. **总预算不可重置。** 起点`1794952388343`=05:53:08.343；第二轮数据已在09:43:25正常退出，早于09:50截止。拟合原绝对上限`1794973988343`=11:53:08.343，当前supervisor还受独立max2h约束，其实际deadline为`1794973662801`=11:47:42.801，以较早者为准；恢复不延长。总截止`1794981188343`=13:53:08.343。数据、拟合、parity和对局重计算串行，静态工作可并行。不增加第三轮、不用resume延时。
-7. **冻结协议与结果路径。** docs中`NIGHT-STANDARD-G11-PROTOCOL-v1-20261118.md`和`CONTINUATION-STANDARD-G11-PROTOCOL-v1-20261118.md`均append-only。首轮来源见NIGHT-DATA-COVERAGE、FIRST-REAL-G11-FIT、FIRST-G11-RAW-POLICY-EVAL、独立审查及RAW-POLICY-FAILURE-DIAGNOSIS文件。原始模型/轨迹/日志留working/tmp，Git仅紧凑证据。
+1. **两轮真实神经训练均已结束。** 首轮40合格标签（32/8，全a族）、CUDA1000更新、候选a82d24c1…；第二轮120（96/24）、120消费复核和CUDA1000更新COMPLETE，候选SHA fb8dc0fda61c9b35a0fe6cc6c034a3cc2a6e6a90d66afffa498ee0d36b4d975b。fit worker09:47:47.424至10:23:03.552、exit0、一次attempt、零异常。不能再写没有g11模型或拟合仍运行。独立fit审查核了封套/来源/base64 payload hash，没torch解码Adam/RNG等内容；过去小盘完整恢复证据另列，不能扩大本次审查。
+2. **第二轮数据来源与失败分母。** 原40逐字节采纳；188次新搜索=80合格+108无标签，另5配额跳过、131未处理，manifest e8fcd56d1ee0c42c44a67ebecf11d5624b56b63c5e7d41ad606f4f89a39dece6。不要重跑旧producer或静默改数据。120实际depth4，但合同允许真实终局合格实际depth3；非终局叶才要求两轮实际对手行动。不能把本批depth4推广成新下限。
+3. **实际棋力仍不达标。** 两轮均在同c/d开发赛程对Minimax3/GAIL/Greedy/MCTS200换座16局；旧4胜12负，新7胜9负。第二轮全自然终局、665行动/681单位，原生重放通过；各对手胜/负2/2、2/2、1/3、2/2，黑4/4、白3/5。6局负变胜、3局胜变负，仅描述这两个已观察开局，不能称稳定优势或盲测。候选裸argmax，对手公共战术外层/预算不同。新CP c1faf585ada428720c3d67f0b1546579b3a5fc29754c000ee92ee0c5f25e90f7。
+4. **泛化与表示缺口保留。** 新训练/验证CE约.737071/4.752995，best集合命中85/96与9/24，验证KL4.459276nats。旧8验证与新24不同，不能直接比较均值宣称泛化改善。96train仍全skip0；3个skip1在validation。训练两个正PASS目标均全根并列，其中1/11全根值首维-1。静态零梯度推导有正常初始化/零动量条件，没读实际权重，不能解释旧skip0错误PASS。
+5. **已知错误PASS发生变化，但未全修。** d开局WHITE第6行动旧P(PASS)=.6564950005；官方depth4/78198节点：PASS首维-1，[8,0]唯一best首维0。新模型选[8,1]、P(PASS)=.0147520620，其teacher target0、末维5低于best的6；只避开原错误，不证明全局能赢或PASS已通用解决。两训练集无该精确状态重复，仍是已观察开发诊断。结果见CONTINUATION-G11-COMPLETED-RESULT与comparison-Ksqy1F原件。
+6. **数值与隔离试玩已实际验证。** 124组同输入F32检查PASS，max logits9.4783e-6、probability7.0168e-7，非独立规则实现证明。隔离lab已有先/后手、实际回应、PASS、悔棋、导入导出、停源刷新/新标签恢复及fixture终局验证；修了旧耗时残留与终局继续提示。最终包f30ea250c04dce65208a6d196e5bd6f681a68c40e0a587ceda02a9ed0b5f4b03，133资源。包/导出原生重放exit0，原始report220b9c18…；并未故障注入新宿主所有超时/取消/迟到分支，也没真机十秒证据。普通四档模型路由未变，runtime_admitted=false；后续共享搜索缓存修复已单独写源码并验证，未部署。
+7. **C已获用户明确允许，不再等待重复批准。** 用户对具体async差异问题回答“允许新增终局学习与搜索自对弈路线”。AGENTS记录本Goal的局部例外；v1教师默认合同和冻结数据不变。v3草案区分v1精确教师policy、近似search-policy和原生terminal-value。授权不表示协议已实现、不延长本轮预算、不自动第三轮长训练或发布。
+8. **C首块代码与实际证据已落地。** terminal-selfplay-targets-v1.mjs从fresh原生新局逐步验完整历史/actor/action/终态，gamma1按真实actor赋+1/0/-1，同人连续不翻号；截断/error/timeout/cancelled关闭value，认输不支持。最终8组短fixture退出0。开发16局经16次实际CLI转换出697记录（665+32）、58PASS、112同人连续对、120auto-skip事件、158决策前skip1；只是工程验证，不训练、不产生新对局、不产search-policy、不回灌验证集。源1732b8f6…，完整来源见TERMINAL-DEVELOPMENT-RESULT与独立审查。
+9. **预算与冻结纪律。** 原起点1794952388343（05:53:08.343），全部计算总截止1794981188343（13:53:08.343），resume不得延时。data/fit/eval均COMPLETE，没有要恢复的第二轮活动worker；计算重任务串行。当前允许完成C版本化工程与短校准，但旧第二轮协议没有自动第三轮长训练资格。新长任务必须先有其全状态恢复、监督、中断演练与冻结规模，且落在原截止内。所有原始权重/轨迹/执行树留local，Git只紧凑来源和报告。
 
-## 本轮可直接执行的任务单
+10. **另一个实际缓存错误已红绿修复。** AIEngine.restoreState曾复用snapshot.cachedTerritories，g5分支刷新后恢复原规则state却保留2:1缓存而非1:1，pending=false。旧ab0419源的新测试exit1，新2e7ee491a89afca822b9db6c61eb4da839acdbec1c3fdeaaf9ba7c690c4f62df同测试exit0，三项叶/PASS/完整迭代回归通过，提交9dc0cd62。只证明该恢复错误及限定回归，不归因过去败局；复制开销未作公平性能验证。旧模型/数据/评估hash不改，旧source closure重验需从冻结Git取原字节（cef19e00含原AIEngine），新源可能按设计拒绝旧身份。
+11. **C近似搜索原型及10项校准已完成，不重复开发或重跑。** 最终module29c23ef0152e8ff566520611df5a6d9e4b6845ac3c51a9dd181c6e8e7a6cf332/test0451da6603e7eaef99661da39ec5fdc4c4666a4589d21a8e79500c6d105039e7，最终fixture exit0。修了活动_moveProbeUndo Map恢复边界：首版入口拒绝活动probe，新增空/非空Map独立深比较。原型所有合法根含PASS、实际actor选择、root视角自然终局备份；UNKNOWN仅计attempts，不计completed N。π只由完成访问归一化，是有选择偏差的近似，不是价值预测、teacher或胜率。
+12. **成本数据已经否决直接扩大terminal-only rollout训练。** 5个g11固定开发前缀×250/1000ms、attempt64/rollout200/seed20261118，10/10 exit0，共117尝试/108自然终局/9 deadline未知；标准新局1秒仅1/19根完成，short-before-final-pass1秒19尝试/18完成/42根，PASS未访问。该PASS在同state可立即BLACK19:2获胜，不能把零PASS概率当好训练标签。仅末局9根覆盖好。原始summary3a3cd52b…，runtime/独立报告均有来源。截止为合作式，250ms首例wall269.4ms；45秒watchdog没做硬杀恢复。新主线具体决策见C-NEXT-PHASE-DECISION-20261118.md：即时原生终局证明＋学习value与策略改进，不能只调整PASS排序或未知填0。
 
-总控独占CPU/GPU窗口、当前提示词和核心整合。最多三个Terra，不递归派生。实际模型沿已用`gpt-6.1-terra`，根因/反方xhigh、固定准备工程high。每项都用实际结果而非agent自述验收。
+## 本轮下一步可执行任务单
 
-1. `offline_budget_adversary`（Terra xhigh）：独立复核第二轮四入口最终字节、协议进入source/identity、40项复制与采纳、截止、缺损拒绝及统计口径。只读作者源码和原始结果，独占新的独立审查报告。
-2. `standard_corpus`（Terra high）：独占120版fit/eval准备器和124组parity脚本。已静态实现并绑定新协议，不能改SOURCES14、teacher、trainer/Python、encoder/inference及v5runner。正常准备/实际消费与拟合由总控安排；不是让agent同时偷偷训练。
-3. `teacher_reply_coverage`（Terra xhigh）：独占新的RAW-POLICY-FAILURE-DIAGNOSIS.md/json，从原始两首步、PASS取证和单状态官方teacher记录收敛机制证据。不把无穷搜索最优、永久结构或全局必胜写进有限搜索结论。
-4. 数据独立终态核验已经通过，不重做已完成单位、不覆盖原证据。原40的200份复制与producer lineage、188新搜索及完整120/96-24已核。需要另行复核时只读入口是`node working/task/high-level-ai-20261117/verify-continuation-data-evidence.mjs ABS_DATA_RUN ABS_NEW_OUTPUT_JSON`，输出wx；先核当前source hash再出新文件。原生深度契约允许合格全终局的实际3层，不能将本批全depth4推广成资格下限。运行中拒绝负例和终态完整核验分别有实际证据。
-5. fit-v1已经冻结并启动，不再次prepare同目录、不启动第二个worker。当前先独立复核全部120标签，再官方CUDA1000更新，batch16/lr.001/seed20261118，首次命令已带--resume且不复用旧40 prepared缓存。用progress、prepare-checkpoint、neural-checkpoint、fit receipt和candidate共同判断阶段；消费复核不是训练完成。源/配置变化或损坏停止，不能改hash继续。
-6. 完成拟合后串行124组parity（120+4），沿已有恢复内核的已通过证据；只有新变化/失败才扩大测试。准备c/d同四对手16局，再用120版eval准备器绑定身份并启动监督。此时c/d已看过，只称重复开发对照。逐行动提交、原生重放、对手/座位/开局WDL和失败分母照实报告。
-7. 对比前后两模型的误差与实际动作，包括已知错误PASS作为开发诊断；不要据此调后再称盲测。样本32→96但updates固定，改变每样本期望抽样次数，改善不能只归因于开局多样性。计算难度筛选、有限目标与长期争胜错配、表示不足和搜索外层差异均继续保留为竞争假设。
-8. 预算截止或第二轮完成后固化失败/成功、独立审查与成本，再判断下一阶段。不得因loss下降或16局偶然改善自动准入。真人、iPhone离线完整上屏10秒和全部扩展模式仍未验收。未经新明确决定不更改教师目标为C，不push/部署/付费/发布。
+总控独占CPU/GPU、CUA、共享文件与提交，最多三个Terra，不递归派生。继续使用用户指定gpt-6.1-terra；复杂根因/独立反方xhigh，清晰边界工程high。具体源修改、审查和真实执行分别记，不把agent自述当通过。
 
-数据覆盖仍有明确限制：新80为a25/b55，early/middle/late14/35/31，BLACK/WHITE43/37。96train的consecutiveSkips均0；24validation有3个skip1且teacher PASS target1。train两条正PASS质量为1/11与1/2，均全根并列，不能叫保胜PASS训练覆盖。静态源码表明skip输入列在本次正常零动量训练中没有数据梯度；具体权重值/实际表现未重算。详见CONTINUATION-PASS-COVERAGE-STATIC-ANALYSIS，不解释原skip0错误PASS，不能改split或偷用validation来填训练缺口。
+1. 固化已完成两轮与C终局链路的原始SHA、独立审查、命令/exit0及局限。不得重复造数/拟合/对局凑进度；旧失败和被反证机制保留。
+2. C近似search-policy原型及成本校准已完成，保留其失败边界作控制。下一块先实现并冻结即时终局根证明与独立C目标资格；可证立即唯一赢家和未知根分开，不能虚造visits或把归一化π当最佳动作。再做带学习value的policy改进。完整状态/actor/PASS及恢复门继续适用，具体任务见C-NEXT-PHASE-DECISION。
+3. 生成和消费分别校验源、config、game分组、目标有效mask、完整轨迹、根visits及实际预算；分离policy/value资格。当前697开发记录不回灌训练或最终盲测。标准公共初始状态重合须明示例外，非初始共享来源不能靠换seed洗成独立数据。
+4. 独立policy/value双头与导出需真实数值/合法mask检查。训练前冻结初始化、优化器、抽样、混合来源/权重、损失、seed；先短fixture证模型/Adam/replay/CPU+CUDA+搜索RNG的恢复及监督中断，不把过去B恢复结果自动当C通过。
+5. 已完成terminal-only的10项g11成本校准，不扩大或反复重跑。新增即时终局检查/value网络后，按新冻结协议串行校准其前向、真实搜索、完整局/拟合成本，记录失败分母；当前结果不能外推新算法。先完成恢复/成本门再冻结小pilot，不自动第三轮长期训练或延长原截止；预算后只继续不依赖新计算额度的工作，额外长算力窗口单独确认。
+6. 对未来候选比较裸策略/带搜索/相同外层与实际预算的控制组，开发、隐藏留出、真人盲测分开。现有7/9不是当前最强证明；后续必须新冻结开局与对手池、统计单位/停止规则和失败计分。
+7. 补新lab的真实超时/取消/迟到故障路径与iPhone完整离线十秒；再按已确认扩展顺序逐域验证。不能由桌面Node或双人通过声称全部盘型/多人/多起点/拓扑完成。Goal保持active，未经另行授权不push/部署/付费/发布。
 
 ## 已有工程不要重复开发
 
-新增隔离真人试玩源码在`web/tools/relation-play-lab-20261118/`，构建器为`web/tools/build-relation-play-lab-20261118.mjs`，Node比较器为`verify-relation-play-lab-20261118.mjs`。三名Terra已完成实现/静态审查，**尚未构建、推理或浏览器验证，不称真人入口已交付**。它复用现有GameController/Renderer/原生规则，单键同步保存完整终态与显式actor动作；恢复逐步原生重放，旧结果/候选身份/截止复验，超时暂停，不改普通AI四档。存档原生校验不认证其AI元信息或计时。独立静态报告是RELATION-PLAY-LAB-STATIC-REVIEW-20261118.md/json。
+详细旧修复与来源在STATUS/LEDGER：原生Minimax自动skip、动态根/配额、classic域、完整状态跨split判重、合格教师实际对手轮次、来源闭包、Windows Job Object监督、逐行动提交、模型/Adam/RNG恢复、神经arena、家族激活、十秒绝对截止、离线预览及受限教师几何缓存已有代码与有界证据。Greedy捷径在无截止评分上的“错误”已被反证收窄，不重新列为确定bug。末局门限放宽仍无完整求解收益，不安装未准入helper。
 
-补采/训练/对局的计算窗口保持优先。已有阶段终态且余预算允许后，才串行执行builder（会启Python验候选封口）及Node verifier（40或120实际样本的packaged恢复/全logits比较），然后真实浏览器测试。builder参数`--candidate ABS --fit-receipt ABS --dataset-manifest ABS --python ABS`；verifier参数`--bundle ABS --fit-root ABS`。构建独立内容地址包，不覆盖旧预览；只服务`working/tmp/high-level-ai-20261117/relation-play-lab/`（纯包父目录）到本机回环地址，入口URL采用stdout的`entry_relative_to_base`，避免服务仓库或原始轨迹。必须真实验证先/后手、正常落点与PASS、自动跳过/同人连走、悔棋、刷新/导出/恢复、超时/取消/迟到结果、停源离线和主流程错误；Node比较不能替代浏览器。最终手机与真人棋力仍各自待验。
-
-原生Minimax自动跳过/真实actor修复、训练动态根/配额恢复、classic域一致性、跨split完整状态判重、教师真实对手行动延伸、十四项来源闭包、Windows Job Object进程树监督、原子单位提交、模型/Adam/RNG恢复、逐行动神经arena、Web家族激活修复、主页面绝对十秒预算与离线预览均已有代码及各自有界证据。详情在STATUS/LEDGER和各冻结报告。受限教师几何缓存已提交7a544a8c且完整g11+七回归通过；不再当成待安装。
-
-旧对称保护20局与产品duel20局各自已自然完成，不混规则、不重跑；旧pilot部分数据不冒充当前完整40/120。Greedy捷径无截止评分错误已被反证收窄，不能重新列为确定bug。现行神经候选不进普通档位，`runtime_admitted=false`，无AlphaGo类似水平证据。
+lab源码web/tools/relation-play-lab-20261118/，builder与Node比较器已有实际执行。只服务working/tmp/high-level-ai-20261117/relation-play-lab/纯包父目录到loopback；不要服务整个仓库或原始数据。最终包URL路径包含完整f30ea250…/web/tools/relation-play-lab-20261118/index.html，桌面缓存已就绪；源服务目前已停止，是否存在监听需现场查证。完整报告RELATION-PLAY-LAB-BROWSER-RESULT-20261118.md及JSON。
 
 ## 用户已经明确的目标与偏好
 
@@ -126,9 +124,9 @@
 
 对真实原生终局按标准搜索语义立即求精确叶值，实际行动次数如实记录。此前将这种终局处理视为需要额外豁免审批的解释过严，已撤回。非终局各存活对手的实际行动不足时继续延伸，PASS 按实际 actor 计数，自动跳过不计。名义请求深度、实际已访问深度、全根完成、终局与非终局叶分别记录。生产已取消本任务额外加入的无剪枝全树前置审计，改为逐根全窗口alpha-beta与实际停叶不变量；独立穷举保留诊断用途，不夸称物理遍历了剪去的子树。该调整保留规则、目标、全根和资格，属于等效实现，不另加用户审批。
 
-若选择以终局价值与搜索自对弈训练未来真人产品候选，在三版方案选择时一次说明其与当前约定的具体差异，随后将明确决定落到适用约定、版本化生成/消费实现及独立准入。纯非产品研究可以在已授权本地范围内开展，不能通过研究命名、预训练后导入或搜索排序的用途转移绕过产品训练合同。历史明确的终局胜负 reward、中途 0、gamma=1 作为偏好承接，变更需单列。
+用户已于2026-11-18对具体来源差异明确批准终局价值与搜索自对弈路线；该决定已落到本Goal约定和v3草案，继续完成独立版本生成/消费和准入，不再等待重复批准。纯非产品研究可以在已授权本地范围内开展，不能通过研究命名、预训练后导入或搜索排序的用途转移绕过产品训练合同。历史明确的终局胜负 reward、中途 0、gamma=1 作为偏好承接，变更需单列。
 
-v2 中有限 MCTS 访问分布必须标为近似搜索目标，真实完整终局结果标为终局目标。超时或截断对局不能伪造终局结果。v1 数据与协议原文保留，v2 使用独立数据/候选命名空间并等待所需明确决定。真人棋谱可在授权、匿名和去重条件下成为状态来源，不能自动充当合格教师标签。
+v2 中有限 MCTS 访问分布必须标为近似搜索目标，真实完整终局结果标为终局目标。超时或截断对局不能伪造终局结果。v1 数据与协议原文保留，v3新增路线使用独立数据/候选命名空间，当前明确决定已收到，旧v2草案不原地改写。真人棋谱可在授权、匿名和去重条件下成为状态来源，不能自动充当合格教师标签。
 
 ## 低成本校准与首夜预算
 

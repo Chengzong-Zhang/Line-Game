@@ -10,15 +10,15 @@
 - 验收方向为稳定击败用户和现有最强 AI，独立对手与盲测。
 - 扩展顺序在 EXECUTION-PROMPT.md，全部 Git 与可获取 PR 纳入审查。
 
-## 阶段快照与后续更新（2026-11-18）
+## 阶段快照与后续更新（2026-11-18，第二轮终态）
 
-后续更新：续轮数据已在09:43:25 COMPLETE，120=96/24，原40采纳+188新搜索得80合格/108无标签，5skip/131未处理，独立collector退出0；不要重启data。fit-v1已于09:47启动，supervisor identity57deed4c…，09:53快照18/120消费复核、0/1000更新；实际deadline11:47:42.801，总截止13:53不变。当前事实详见EXECUTION-PROMPT。Terra xhigh另完成skip通道覆盖的条件性梯度分析，没有运行模型或改冻结源。
+第二轮data/fit/eval均COMPLETE：120=96/24，原40采纳+188新搜索80合格/108无标签；CUDA1000更新，独立封套/来源审查、124组同输入parity、16局原生重放通过。开发7胜9负，首轮4胜12负，未准入。已知错误PASS变[8,1]而非最佳[8,0]。原总截止13:53:08.343不变，不重启旧活动PID。
 
-08:10历史记录（活动状态以以上后续更新为准）：首轮data/fit/eval已全部完成，40条合格、CUDA1000更新、16局4胜12负，未准入。44组parity与真实评估worker恢复通过；错误PASS已有官方depth4教师诊断。当时第二轮data-v1已启动，原40逐字节采纳+新80目标，96/24，总统一截止13:53不延长。详见最新EXECUTION-PROMPT、CONTINUATION协议与FIRST-*结果。
+隔离lab已构建并真实验证桌面停源恢复/对战/PASS/悔棋/导入导出，最终包f30ea250…，普通四档未变。发现并修复旧计时残留和终局继续提示；新宿主全部故障注入、真人与iPhone验收仍待做。
 
-当前三个Terra：standard_corpus high独占120 stage准备器和124parity；teacher_reply_coverage xhigh写错误动作因果报告；offline_budget_adversary xhigh独立审查入口及实际启动/采纳。root独占计算与提交。所有源/配置冻结后不得在活动job期间修改。
+用户明确允许C新增终局与搜索自对弈来源，已记局部AGENTS例外及v3草案。Terra xhigh teacher_reply_coverage负责协议、lab小修与浏览器证据核验器；Terra high standard_corpus负责terminal提取器/短fixture、终局文案与独立适配审查；Terra xhigh offline_budget_adversary负责eval独立聚合、terminal静态反方与开发轨迹适配。root统一串行执行、源冻结、真实浏览器和提交，无递归派生。
 
-2026-11-18后续增量：standard_corpus high实现隔离试玩builder与Node比较器，teacher_reply_coverage xhigh实现浏览器state/decision/worker，root实现页面/宿主并收敛同步单键存档与截止，offline_budget_adversary xhigh指出并推动超时提交窗口、排队计时、异步保存和早失败事件修复。静态审查和语法检查通过，尚未构建/运行/浏览器验收；活动data-v1绑定源全部只读。真实运行必须在当前补采终态后的串行窗口安排，不因代码存在或静态通过宣称已真人可用。
+terminal最终fixture exit0，16次实际CLI将既有16局转为697开发value记录，非新游戏/训练/盲测，未产search-policy。下一阶段按EXECUTION-PROMPT完成独立采样/消费、双头/恢复与成本校准。后续追加：root红绿及三回归通过后，9dc0cd62提交缓存克隆修复；teacher_reply_coverage xhigh实现终局搜索原型，standard_corpus high独立指出活动probe Map恢复边界，作者收窄入口并补负例，root最终字节fixture通过。standard_corpus high实现5状态×2预算校准器，root实际执行10/10，offline_budget_adversary xhigh只读核原始源/协议/10报告/计数；117尝试/108完成/9未知。root据新局覆盖不足及可赢PASS未访问反例，拒绝扩大terminal-only训练，写C-NEXT-PHASE-DECISION，继续即时终局证明＋学习value主线。所有原始结果留local，普通模型未准入，原截止不变。下面实际派工表及前期依赖按历史时态阅读，不覆盖本快照。
 
 ## 实际派工
 
