@@ -1,0 +1,32 @@
+{
+  "schema": "lifeline-native-ai-login-resume-receipt-v1",
+  "installed_at": "2026-11-18T23:36:00.1936810+08:00",
+  "task_name": "LIFELINE-NativeAI-Loop-1794998400277-LoginResume",
+  "task_state": "Ready",
+  "principal": "zcz",
+  "logon_type": "Interactive",
+  "run_level": "Limited",
+  "trigger": "MSFT_TaskLogonTrigger",
+  "trigger_end_boundary": "2026-11-19T04:40:00",
+  "action_execute": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "action_arguments": "-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tools\\resume-native-ai-login-20261118.ps1\"",
+  "guard_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tools\\resume-native-ai-login-20261118.ps1",
+  "guard_sha256": "4baa8e8c6cd147386d560cd6d6a8aca9e6f994685854222013bd23e2617f75b6",
+  "job_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\job.json",
+  "job_sha256": "34c08c05f88ec366542875830859b9e152c748f33828b800416122c4a50aa079",
+  "deadline_epoch_ms": 1795034400277,
+  "guard_self_test_cases": 18,
+  "guard_self_test_status": "PASS",
+  "check_only": {
+    "status": "BLOCKED_SUPERVISOR_LIVE",
+    "check_only": true,
+    "supervisor_status": "RUNNING",
+    "cycle_status": "RUNNING",
+    "live_supervisor": true,
+    "deadline_epoch_ms": 1795034400277,
+    "job_sha256": "34c08c05f88ec366542875830859b9e152c748f33828b800416122c4a50aa079"
+  },
+  "actual_resume_tested": false,
+  "disable_command": "Disable-ScheduledTask -TaskName 'LIFELINE-NativeAI-Loop-1794998400277-LoginResume'",
+  "scope": "Current job and current user only; no task or worker was started by installation."
+}

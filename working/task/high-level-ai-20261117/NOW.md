@@ -22,6 +22,8 @@ config为总根`auto-loop-1-config.json`，SHA facc0e0afed8f2ab8bd953530dfd0467d
 
 root已将配置原字节、选择原字节与启动收据复制到verification下AUTO-LOOP1-FROZEN-CONFIG-20261118.json、ROUND2-REFERENCE-SELECTION-20261118.json、AUTO-LOOP1-LAUNCH-20261118.json（待提交）。只用Node fs短读，切勿改97个冻结source pins或job identity输入。
 
+当前job另已安装当前用户AtLogOn任务LIFELINE-NativeAI-Loop-1794998400277-LoginResume，EndBoundary北京时间04:40；脚本working/tools/resume-native-ai-login-20261118.ps1 SHA4baa8e8c6cd147386d560cd6d6a8aca9e6f994685854222013bd23e2617f75b6，pin当前outer job SHA。18条件检查PASS，CheckOnly识别同job supervisor活着而未重复启动；未实测整机重启。PAUSE/STOP/终态与deadline阻止自动启动；停用可Disable-ScheduledTask -TaskName同名。旧D20-AutoResume保持Disabled。此hook只覆盖auto-loop-1，后续final arena需要时另外配置，不能把旧hook当全队列已恢复。
+
 最终32须用新`prepare-native-final-evaluation-v1.mjs`（旧round2 builder拒绝新代任意parent），API及spec见后述。最新源提交ee96df2d（选择器/通用final prepare），3f7dab57（先loop后32队列）。新增只读audit-native-final-prefix-overlap-v1.mjs（未提交）可沿实际candidate/fit祖先审计4完整前缀；d0可追溯2代38轨迹无命中，但B非原生更早来源路径未知，不能声称全祖先无污染。
 
 总根 `working/tmp/high-level-ai-20261117/native-search-joint-10h-1794998400277`。
