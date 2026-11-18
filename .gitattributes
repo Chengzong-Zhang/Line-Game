@@ -45,3 +45,6 @@ working/tools/sync-lifeline-skill.py -text whitespace=cr-at-eol
 working/ios/native-v1/** -text whitespace=cr-at-eol
 working/ios/web-native-v1/** -text whitespace=cr-at-eol
 working/tools/ios-*native-v1* -text whitespace=cr-at-eol
+
+# Frozen calibration source is hash-bound to the accepted 2026-11-18 receipt.
+working/task/high-level-ai-20261117/calibrate-native-terminal-search-20261118.mjs -text whitespace=cr-at-eol
