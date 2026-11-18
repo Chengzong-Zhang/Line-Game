@@ -1,0 +1,206 @@
+{
+  "schema": "lifeline-search-joint-round2-fit-review-v1",
+  "status": "PASS_SCOPED_NOT_STRENGTH_VERIFIED_NOT_ADMITTED",
+  "manifest_sha256": "2053d529ec424da2a5fccc165cea3b0a34d94537fec5604434dc5c2d1e1ab726",
+  "prepared_index_sha256": "bc22e2fab25ad347dac02f2300e89c49c47609c02da925ed0756c2ffb263ab91",
+  "parent_sha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9",
+  "prepared_records_byte_identical": 60,
+  "rows": {
+    "train": 560,
+    "train_policy": 400,
+    "validation": 282,
+    "validation_policy": 200,
+    "shared_genesis_excluded": 0
+  },
+  "config": {
+    "device": "cuda",
+    "seed": 20261120,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "updates": 300,
+    "value_weight": 1,
+    "head_policy_weight": 0,
+    "joint_policy_weight": 1,
+    "deadline_epoch_ms": 1795034400277
+  },
+  "fits": {
+    "head-only": {
+      "candidate_sha256": "3572eb0e254c7c19a8292f8a425538c2280db04dc0b717837a403d50cefe4f16",
+      "receipt_sha256": "dd4307afc9f8b8282d277fe19d2aaab29f4126159f46a7555b7fb03efe5f0606",
+      "config_sha256": "fc2af580e37e2983f0925ae307f6aa9487b2a141996a388491c2efebf9411160",
+      "checkpoint_sha256": "80c5e28995d4941f6c8f580b38d6f013ad05003e096b9b1d69de52b3e67db9e0",
+      "progress_sha256": "4384dac6cda005a9b2b8099937b175ec00aaf66cb2413caaef47b2c144bdcdbf",
+      "supervisor_sha256": "d10ed986b92266515f28166167ae089f999fc365bffb8c0fcf503b24f40c8a49",
+      "identity": "279d4e05dd8c79d57dc7228481bc3bc74e9d347f324a718daa6687264fdf1594",
+      "updates": {
+        "policy_updates": 0,
+        "sampled_by_kind": {
+          "native_immediate_win_proof-v1": 0,
+          "native_search_policy-v1": 6825,
+          "native_terminal_value": 2775
+        },
+        "value_updates": 300
+      },
+      "supervisor": {
+        "attempts": 1,
+        "abnormal_exits": 0
+      },
+      "source_files_checked": 29,
+      "source_mismatches": [],
+      "validation_vs_js_abs_difference": {
+        "policy_ce": 5.8563711213821534e-08,
+        "value_mse": 9.445154658394017e-09
+      },
+      "tensor_comparison": {
+        "trunk_policy_tensors": 20,
+        "trunk_policy_tensors_changed": 0,
+        "trunk_policy_float32_changed": 0,
+        "trunk_policy_float32_total": 48514,
+        "value_tensors": 4,
+        "value_tensors_changed": 4,
+        "value_float32_changed": 2321,
+        "value_float32_total": 4225
+      }
+    },
+    "joint": {
+      "candidate_sha256": "d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15",
+      "receipt_sha256": "9b719f67b7eb0d43ed32ca524ca9cbfe2dbe6e6c737a733cb6996e7ad2fb4622",
+      "config_sha256": "c350fbb1d7f4e961beabf559f0242e071c38e9b529b085b604b0e2eb6f1e1244",
+      "checkpoint_sha256": "f0c6e620146ae4f05eb2174ab03bc48dcfe15678fa6e0c591756703a9ac30eb7",
+      "progress_sha256": "a225a5b774c8a0fb49d4c62c992e12a55190caa5b2db32d0622ab5a60ea84bdc",
+      "supervisor_sha256": "6ec272a3622a53e62b01548f491df4e6d6c9e1521c95425735f4952bb4724c46",
+      "identity": "ac314394da70ca56eb72a77fc2995cc0e87aef071b9ca926f91851fe5e838b53",
+      "updates": {
+        "policy_updates": 300,
+        "sampled_by_kind": {
+          "native_immediate_win_proof-v1": 0,
+          "native_search_policy-v1": 6825,
+          "native_terminal_value": 2775
+        },
+        "value_updates": 300
+      },
+      "supervisor": {
+        "attempts": 1,
+        "abnormal_exits": 0
+      },
+      "source_files_checked": 29,
+      "source_mismatches": [],
+      "validation_vs_js_abs_difference": {
+        "policy_ce": 1.9527777173067307e-08,
+        "value_mse": 6.493493520665083e-10
+      },
+      "tensor_comparison": {
+        "trunk_policy_tensors": 20,
+        "trunk_policy_tensors_changed": 20,
+        "trunk_policy_float32_changed": 33462,
+        "trunk_policy_float32_total": 48514,
+        "value_tensors": 4,
+        "value_tensors_changed": 4,
+        "value_float32_changed": 2447,
+        "value_float32_total": 4225
+      }
+    }
+  },
+  "validation_metrics": {
+    "parent": {
+      "policy_count": 200,
+      "policy_ce": 3.46098749521905,
+      "value_count": 282,
+      "value_mse": 0.9686180459932959,
+      "visit_mode_hits": 168,
+      "value_by_label": {
+        "0": {
+          "count": 0,
+          "prediction_mean": null
+        },
+        "1": {
+          "count": 148,
+          "prediction_mean": 0.06786247715649867
+        },
+        "-1": {
+          "count": 134,
+          "prediction_mean": 0.034560703293242845
+        }
+      }
+    },
+    "head": {
+      "policy_count": 200,
+      "policy_ce": 3.46098749521905,
+      "value_count": 282,
+      "value_mse": 0.9295663079443297,
+      "visit_mode_hits": 168,
+      "value_by_label": {
+        "0": {
+          "count": 0,
+          "prediction_mean": null
+        },
+        "1": {
+          "count": 148,
+          "prediction_mean": 0.13336820901957933
+        },
+        "-1": {
+          "count": 134,
+          "prediction_mean": 0.04839148801824317
+        }
+      }
+    },
+    "joint": {
+      "policy_count": 200,
+      "policy_ce": 2.192451530128912,
+      "value_count": 282,
+      "value_mse": 0.8935071855724672,
+      "visit_mode_hits": 163,
+      "value_by_label": {
+        "0": {
+          "count": 0,
+          "prediction_mean": null
+        },
+        "1": {
+          "count": 148,
+          "prediction_mean": 0.15222330740841877
+        },
+        "-1": {
+          "count": 134,
+          "prediction_mean": 0.02372511453436793
+        }
+      }
+    }
+  },
+  "validation_actor_value_labels": {
+    "BLACK": {
+      "-1": 113,
+      "1": 24
+    },
+    "WHITE": {
+      "-1": 21,
+      "1": 124
+    }
+  },
+  "evidence": {
+    "readonly_audit": {
+      "path": "working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\fit-readonly-audit-v1.json",
+      "sha256": "529dec2cfbc50bc02a4e5a2ce0dfdb328db60680ffb537df416aef8c4a99a60c",
+      "exit_code": "not retained"
+    },
+    "comparison": {
+      "path": "working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\fit-same-observations-v1.json",
+      "sha256": "c2c18e86bbb29b1eb68689120d4380c74090fe0150bf30737f9b766e5e3db5c9",
+      "exit_code": 0
+    },
+    "comparison_source": {
+      "path": "web/tools/compare-native-pv-fit-candidates-v1.mjs",
+      "sha256": "f8d8df15942d0487a964f26e001c8eeb097ca24900c3e45bd6a0e280c9097abe"
+    },
+    "mask_fixture": {
+      "path": "web/web前端/tests/verify-native-pv-fit-comparison-v1.mjs",
+      "exit_code": 0
+    }
+  },
+  "limitations": [
+    "Each fit recorded one attempt and zero abnormal exits; no recovery occurred in these fits.",
+    "Checkpoint envelope and payload hashes were validated; pickle opcode field names were inspected without loading optimizer/RNG numerically or replaying training.",
+    "Matching seed and aggregate sampling counts do not establish independent replay of every minibatch.",
+    "Rows from the same episodes are correlated, not independent games. Value targets reflect terminal results under mixed behavior; policy targets are approximate search visits.",
+    "Descriptive losses and mode hits do not prove strength, calibration, or product admission."
+  ]
+}
