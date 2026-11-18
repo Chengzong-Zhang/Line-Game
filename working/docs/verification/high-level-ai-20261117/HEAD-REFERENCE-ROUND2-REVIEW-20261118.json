@@ -1,0 +1,265 @@
+{
+  "schema": "lifeline-head-reference-round2-review-v1",
+  "status": "PASS_NATIVE_REFERENCE_REPLAY_NOT_ADMITTED",
+  "scope": "Native v6 runner replay of copied checkpoint; no new games, search or inference.",
+  "hashes": {
+    "config": "4d740045af3815e04fd62b103c98f370234435b6cf59fb53870b01636d080957",
+    "checkpoint": "e1f012c996379dd99b88d6e1dc37a9ee1ed323862aab0f2190d6ddc4b11f169b",
+    "summary": "1e08a1e8f10abab2d5a96e370c3804a8258534a723591bc5d30d11c830862e6c",
+    "runner": "3a6516c2438784ac4e9c25d4af08f0f0db7a018dec5d94746a57eec49f98438f"
+  },
+  "identity": "529c3472d5e1dfa776f0813e7a15c66e9d6e6b8622e082ea44b02776605cc84e",
+  "command": "node \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\run-ai-baseline-arena-20261117.mjs\" --config \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\head-reference\\config.json\" --run-root \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\head-reference-audit-edcabab3b1d543948adcdf24c4da3272\" --max-new-units 0",
+  "replay_exit_code": 0,
+  "source_check": {
+    "source_hashes_equal": true,
+    "source_hash_count": 78,
+    "summary_games_equal": true,
+    "copied_checkpoint_hash_equal": true
+  },
+  "supervision": {
+    "status": "COMPLETE",
+    "attempts": 1,
+    "abnormal_exits": 0,
+    "worker_exit": 0
+  },
+  "candidate": {
+    "strategy": "native-pv-puct-v1",
+    "candidatePath": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\head-only\\candidate.json",
+    "candidateSha256": "3572eb0e254c7c19a8292f8a425538c2280db04dc0b717837a403d50cefe4f16",
+    "testOnly": false,
+    "timeLimitMs": 10000,
+    "searchTimeMs": 7500,
+    "maxSimulations": 1024,
+    "maxNodes": 2048,
+    "maxDepth": 16,
+    "cPuct": 1.4,
+    "priorMix": 0.05,
+    "proofTimeMs": 75
+  },
+  "opponents": [
+    {
+      "strategy": "native-pv-puct-v1",
+      "candidatePath": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-g11-pilot-1794989376574\\fit\\candidate.json",
+      "candidateSha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9",
+      "testOnly": false,
+      "timeLimitMs": 10000,
+      "searchTimeMs": 7500,
+      "maxSimulations": 1024,
+      "maxNodes": 2048,
+      "maxDepth": 16,
+      "cPuct": 1.4,
+      "priorMix": 0.05,
+      "proofTimeMs": 75
+    },
+    {
+      "strategy": "minimax",
+      "depth": 3,
+      "timeLimitMs": 7500
+    },
+    {
+      "strategy": "minimax",
+      "depth": 4,
+      "timeLimitMs": 7500
+    },
+    {
+      "strategy": "model-free",
+      "modelId": "gail-all-sizes",
+      "timeLimitMs": 7500
+    }
+  ],
+  "plan_and_results": [
+    {
+      "id": "opening-canonical-reference-black-0-white-1",
+      "opening_id": "canonical-reference",
+      "candidate_seat": "BLACK",
+      "opponent": {
+        "strategy": "native-pv-puct-v1",
+        "depth": null,
+        "model_id": null,
+        "candidate_sha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9"
+      },
+      "outcome": "win",
+      "winner": "BLACK",
+      "area": {
+        "BLACK": 29,
+        "WHITE": 24
+      },
+      "actions": 69
+    },
+    {
+      "id": "opening-canonical-reference-black-1-white-0",
+      "opening_id": "canonical-reference",
+      "candidate_seat": "WHITE",
+      "opponent": {
+        "strategy": "native-pv-puct-v1",
+        "depth": null,
+        "model_id": null,
+        "candidate_sha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9"
+      },
+      "outcome": "loss",
+      "winner": "BLACK",
+      "area": {
+        "BLACK": 12,
+        "WHITE": 4
+      },
+      "actions": 15
+    },
+    {
+      "id": "opening-canonical-reference-black-0-white-2",
+      "opening_id": "canonical-reference",
+      "candidate_seat": "BLACK",
+      "opponent": {
+        "strategy": "minimax",
+        "depth": 3,
+        "model_id": null,
+        "candidate_sha256": null
+      },
+      "outcome": "win",
+      "winner": "BLACK",
+      "area": {
+        "BLACK": 32,
+        "WHITE": 30
+      },
+      "actions": 69
+    },
+    {
+      "id": "opening-canonical-reference-black-2-white-0",
+      "opening_id": "canonical-reference",
+      "candidate_seat": "WHITE",
+      "opponent": {
+        "strategy": "minimax",
+        "depth": 3,
+        "model_id": null,
+        "candidate_sha256": null
+      },
+      "outcome": "loss",
+      "winner": "BLACK",
+      "area": {
+        "BLACK": 44,
+        "WHITE": 8
+      },
+      "actions": 30
+    },
+    {
+      "id": "opening-canonical-reference-black-0-white-3",
+      "opening_id": "canonical-reference",
+      "candidate_seat": "BLACK",
+      "opponent": {
+        "strategy": "minimax",
+        "depth": 4,
+        "model_id": null,
+        "candidate_sha256": null
+      },
+      "outcome": "win",
+      "winner": "BLACK",
+      "area": {
+        "BLACK": 15,
+        "WHITE": 8
+      },
+      "actions": 18
+    },
+    {
+      "id": "opening-canonical-reference-black-3-white-0",
+      "opening_id": "canonical-reference",
+      "candidate_seat": "WHITE",
+      "opponent": {
+        "strategy": "minimax",
+        "depth": 4,
+        "model_id": null,
+        "candidate_sha256": null
+      },
+      "outcome": "win",
+      "winner": "WHITE",
+      "area": {
+        "BLACK": 11,
+        "WHITE": 26
+      },
+      "actions": 75
+    },
+    {
+      "id": "opening-canonical-reference-black-0-white-4",
+      "opening_id": "canonical-reference",
+      "candidate_seat": "BLACK",
+      "opponent": {
+        "strategy": "model-free",
+        "depth": null,
+        "model_id": "gail-all-sizes",
+        "candidate_sha256": null
+      },
+      "outcome": "win",
+      "winner": "BLACK",
+      "area": {
+        "BLACK": 20,
+        "WHITE": 10
+      },
+      "actions": 34
+    },
+    {
+      "id": "opening-canonical-reference-black-4-white-0",
+      "opening_id": "canonical-reference",
+      "candidate_seat": "WHITE",
+      "opponent": {
+        "strategy": "model-free",
+        "depth": null,
+        "model_id": "gail-all-sizes",
+        "candidate_sha256": null
+      },
+      "outcome": "loss",
+      "winner": "BLACK",
+      "area": {
+        "BLACK": 35,
+        "WHITE": 26
+      },
+      "actions": 77
+    }
+  ],
+  "result_by_opponent": {
+    "44ae": {
+      "wins": 1,
+      "losses": 1
+    },
+    "minimax3": {
+      "wins": 1,
+      "losses": 1
+    },
+    "minimax4": {
+      "wins": 2,
+      "losses": 0
+    },
+    "gail": {
+      "wins": 1,
+      "losses": 1
+    }
+  },
+  "wins": 5,
+  "losses": 3,
+  "counts": {
+    "games": 8,
+    "distinct_openings": 1,
+    "natural_terminal_games": 8,
+    "actions": 387,
+    "units": 395,
+    "result_status": {
+      "terminal": 8,
+      "truncated": 0,
+      "timeout": 0,
+      "error": 0,
+      "identity-error": 0,
+      "no-result": 0,
+      "illegal": 0
+    }
+  },
+  "timing": {
+    "outer_timeout_ms": 10000,
+    "max_returned_ms": 8954.687099999981,
+    "max_accepted_ms": 8975.39480000001,
+    "accepted_after_outer_timeout": 0
+  },
+  "limitations": [
+    "One canonical opening with color swaps; eight games are not independent openings.",
+    "Requested Minimax depth is not proof of completed depth.",
+    "Development comparison only; no independent strength, human, mobile or product admission claim.",
+    "Replay reuses current native engine and recorded source identities; it is not independent rule implementation."
+  ]
+}

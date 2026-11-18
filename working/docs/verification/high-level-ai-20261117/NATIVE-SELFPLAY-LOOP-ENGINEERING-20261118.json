@@ -1,0 +1,121 @@
+{
+  "schema": "lifeline-native-selfplay-loop-engineering-evidence-v1",
+  "status": "PASS_SCOPED",
+  "test_command": "node web/tools/verify-native-selfplay-loop-recovery-v1.mjs",
+  "exit_code": 0,
+  "mode": "full",
+  "os": "win32",
+  "node": "v22.22.3",
+  "absolute_deadline_epoch_ms": 1795034400277,
+  "source_pins": {
+    "loop": {
+      "path": "web/tools/run-native-selfplay-loop-v1.mjs",
+      "sha256": "8f2445fd1bce88ebcd53aca8bddde3fec9ad1e860b17bc618f9ea4f68a78f42a",
+      "binding": "executed source, scratch loop copy with fixture hooks"
+    },
+    "fixture": {
+      "path": "web/tools/verify-native-selfplay-loop-recovery-v1.mjs",
+      "sha256": "808cbc1b323991c9de3ea11fd0c2aea7a5df0eda559ea603cbecdfe93f74f3c9",
+      "binding": "executed fixture"
+    },
+    "preparer": {
+      "path": "web/tools/prepare-native-generation-v1.mjs",
+      "sha256": "463213c9bc7d29ee937bbc42b3cf65ed6a09919b939505306f5632333c02d22d",
+      "binding": "post-run source snapshot; replaced by stub during this test"
+    },
+    "merge": {
+      "path": "web/tools/merge-native-pv-replay-v1.mjs",
+      "sha256": "e0f38a0c7027960b16c87b2f83ead257d6b1d2d957047ad1f108ea4e97670412",
+      "binding": "post-run source snapshot; replaced by stub during this test"
+    }
+  },
+  "actual_supervision_source_hashes": {
+    "supervise-three-player-job.mjs": "b786735c9b8e4d87900116fe17f75f18b8e946c3aaaa0233576b9e2ae65452b6",
+    "supervise-ai-experiment-20261117.mjs": "c9aa523fdd126331060015470b327d59543f0ee38d5473c5712e5cb0d64cba2e",
+    "windows-job-guardian-20261117.ps1": "22d5070a7a106772768a5ea8ee231563f7b1d8b5206094d1d3ef93e9d3a3dd82"
+  },
+  "raw_receipt": {
+    "path": "working/tmp/native-loop-recovery-fLM5fm/recovery-report.json",
+    "sha256": "c0bc2d4656fe2e3e211c31b9275a1ca517e242479952e5bbd194acd7fd92a0e4"
+  },
+  "cases": [
+    {
+      "case": "clean",
+      "best": "693eca053b2dd6200e45fc4baacf851cf300f48e143c0ae029791a4f6d0b9a66",
+      "score": 8,
+      "incumbent_score": 2
+    },
+    {
+      "case": "data-progress",
+      "killed_outer": true,
+      "checked_reaped_pids": [
+        54408,
+        42660,
+        46988
+      ],
+      "result_matches_clean": true
+    },
+    {
+      "case": "converter-partial",
+      "killed_outer": true,
+      "checked_reaped_pids": [
+        1760
+      ],
+      "result_matches_clean": true
+    },
+    {
+      "case": "fit-before-dev",
+      "killed_outer": true,
+      "checked_reaped_pids": [
+        57076
+      ],
+      "result_matches_clean": true
+    },
+    {
+      "case": "decision-before",
+      "killed_outer": true,
+      "checked_reaped_pids": [
+        56972
+      ],
+      "result_matches_clean": true
+    },
+    {
+      "case": "decision-after",
+      "killed_outer": true,
+      "checked_reaped_pids": [
+        54976
+      ],
+      "result_matches_clean": true
+    },
+    {
+      "case": "PAUSE",
+      "duplicate_rejected": true,
+      "nested_worker_reaped": 41900,
+      "explicit_resume": true
+    },
+    {
+      "case": "STOP",
+      "duplicate_rejected": true,
+      "nested_worker_reaped": 39916,
+      "explicit_resume": true
+    },
+    {
+      "case": "source-drift",
+      "rejected": true,
+      "exit_code": 78
+    },
+    {
+      "case": "committed-manifest-corrupt",
+      "rejected": true,
+      "exit_code": 78
+    }
+  ],
+  "scope": [
+    "Scratch loop copied from pinned production source, with fixture-only blocking hooks injected at unique anchors; code under test retains real loop control logic.",
+    "Real copied Windows outer and nested supervisor, guardian and Job Object process lifetime.",
+    "Preparation, data worker, converter, replay merge, trainer and dev arena are synthetic stub implementations; no model, actual search or native prepare.",
+    "Record verified source hashes for preparer and replay merge are post-run snapshot identities only; their production logic was not exercised by this fixture.",
+    "Data/fit/dev unit non-duplication verified in synthetic worker logs; interrupt points and child PID checks are scoped to the enumerated cases.",
+    "No real-model optimizer/RNG recovery or real production dataset/converter recovery, no playing-strength or product-admission conclusion."
+  ]
+}

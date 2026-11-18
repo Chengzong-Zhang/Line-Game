@@ -98,3 +98,11 @@ web/tools/verify-native-pv-play-lab-v1.mjs -text whitespace=cr-at-eol
 web/tools/verify-native-pv-play-session-v1.mjs -text whitespace=cr-at-eol
 web/tools/relation-play-lab-20261118/app.mjs -text whitespace=cr-at-eol
 web/tools/relation-play-lab-20261118/index.html -text whitespace=cr-at-eol
+
+# Programmatic native self-play inputs retain the bytes checked by recovery fixtures.
+web/tools/merge-native-pv-replay-v1.mjs -text whitespace=cr-at-eol
+web/tools/prepare-native-generation-v1.mjs -text whitespace=cr-at-eol
+web/tools/run-native-selfplay-loop-v1.mjs -text whitespace=cr-at-eol
+web/tools/verify-native-selfplay-loop-recovery-v1.mjs -text whitespace=cr-at-eol
+web/web前端/tests/verify-native-generation-selection-v1.mjs -text whitespace=cr-at-eol
+web/web前端/tests/verify-native-pv-replay-merge-v1.mjs -text whitespace=cr-at-eol

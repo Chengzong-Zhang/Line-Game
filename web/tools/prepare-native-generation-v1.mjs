@@ -1,0 +1,237 @@
+// Prepare immutable, supervised generation jobs. No worker is launched here.
+import { createHash, randomUUID } from 'node:crypto';
+import { link, mkdir, open, readFile, realpath, stat, unlink } from 'node:fs/promises';
+import { dirname, isAbsolute, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { isDeepStrictEqual as same } from 'node:util';
+import { GameEngine } from '../web前端/GameEngine.js';
+import { serializeEngineState } from '../web前端/AIStateProtocol.js';
+import { sources as arenaSources } from './run-ai-baseline-arena-20261117.mjs';
+import { validNativePvProfile } from './native-pv-arena-adapter-v1.mjs';
+import { inspectNativePolicyValueParentEvidence, nativePolicyValueFitSourceHashes } from './train-native-policy-value-v1.mjs';
+
+const self=fileURLToPath(import.meta.url), repo=resolve(dirname(self),'../..');
+const supervisor=resolve(repo,'web/tools/supervise-ai-experiment-20261117.mjs');
+const arena=resolve(repo,'web/tools/run-ai-baseline-arena-20261117.mjs');
+const trainer=resolve(repo,'web/tools/train-native-policy-value-v1.mjs');
+const start=1794998400277, deadline=1795034400277;
+const settings={gridSize:11,playerCount:2,boardShape:'triangle',rulesVersion:'territory-v3',rootMode:'classic',
+  deferTerritoryUpdates:true,protectionRule:'duel-first-unprotected-v1'};
+const domain={gridSize:11,playerCount:2,boardShape:'triangle',rulesVersion:'territory-v3',rootMode:'classic',
+  rootRulesVersion:'root-v1',protectionRule:'duel-first-unprotected-v1'};
+const sha=x=>createHash('sha256').update(x).digest('hex');
+const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
+const check=(condition,message)=>{if(!condition)throw Error(message);};
+const norm=p=>process.platform==='win32'?resolve(p).toLowerCase():resolve(p);
+const inside=(p,base)=>norm(p).startsWith(norm(base)+sep);
+const scratch=['working/tmp','working/local_artifacts'].map(p=>resolve(repo,p));
+const jsonBytes=x=>Buffer.from(JSON.stringify(x,null,2)+'\n');
+async function physical(path){
+  check(typeof path==='string'&&isAbsolute(path)&&norm(await realpath(path))===norm(path)
+    &&(await stat(path)).isFile(),'Expected physical absolute file: '+path);
+  return readFile(path);
+}
+async function ensureRoot(path){
+  check(typeof path==='string'&&isAbsolute(path)&&scratch.some(base=>inside(path,base)),'Root must be local scratch');
+  let parent=resolve(path);
+  while(true){try{check(norm(await realpath(parent))===norm(parent),'Redirected output path');break;}
+    catch(e){if(e.code!=='ENOENT')throw e;const next=dirname(parent);check(next!==parent,'No physical ancestor');parent=next;}}
+  await mkdir(path,{recursive:true});
+  check(norm(await realpath(path))===norm(path)&&(await stat(path)).isDirectory(),'Redirected output root');
+}
+// A complete temp is linked without overwriting; a crash never leaves a partial final file.
+async function putExact(path,bytes){
+  try { const old=await physical(path);check(old.equals(bytes),'Existing prepared file differs: '+path);return; }
+  catch(e){if(e.code!=='ENOENT')throw e;}
+  const temp=path+'.'+randomUUID()+'.tmp';let f;
+  try{
+    f=await open(temp,'wx');await f.writeFile(bytes);await f.sync();await f.close();f=null;
+    try{await link(temp,path);}catch(e){if(e.code!=='EEXIST')throw e;check((await physical(path)).equals(bytes),'Concurrent prepared file differs: '+path);}
+  } finally {if(f)await f.close();await unlink(temp).catch(e=>{if(e.code!=='ENOENT')throw e;});}
+}
+async function candidate(pin){
+  check(pin&&isAbsolute(pin.path??'')&&hex(pin.sha256),'Invalid candidate pin');
+  const path=resolve(pin.path), detail=await inspectNativePolicyValueParentEvidence(path,pin.sha256,{size:11,testOnly:false});
+  const files=[path,...detail.files];for(const file of files)await physical(file);
+  check(sha(await physical(path))===pin.sha256,'Candidate changed');
+  return {path,sha256:pin.sha256,detail,files};
+}
+function profile(pin,search){
+  const p={strategy:'native-pv-puct-v1',candidatePath:pin.path,candidateSha256:pin.sha256,testOnly:false,...search};
+  check(validNativePvProfile(p),'Invalid native search profile');return p;
+}
+function devConfig(spec){
+  check(spec.dev&&spec.dev.candidate&&spec.best&&Number.isInteger(spec.dev.opponentTimeMs)
+    &&spec.dev.opponentTimeMs>=25&&spec.dev.opponentTimeMs<=spec.dev.search?.timeLimitMs,'Invalid dev budget');
+  const profiles=[profile(spec.dev.candidate,spec.dev.search),profile(spec.best,spec.dev.search),
+    {strategy:'minimax',depth:3,timeLimitMs:spec.dev.opponentTimeMs},
+    {strategy:'minimax',depth:4,timeLimitMs:spec.dev.opponentTimeMs},
+    {strategy:'model-free',modelId:'gail-all-sizes',timeLimitMs:spec.dev.opponentTimeMs}];
+  const id='canonical', schedule=[];
+  for(let opponent=1;opponent<=4;opponent++)for(const [b,w] of [[0,opponent],[opponent,0]])
+    schedule.push({id:`opening-${id}-black-${b}-white-${w}`,openingId:id,blackProfileIndex:b,whiteProfileIndex:w});
+  return {schema:'lifeline-baseline-arena-v6-native-pv',description:'Generation development comparison; not admission',
+    settings,profiles,timeoutMs:spec.dev.search.timeLimitMs,maxPlies:200,openings:[{id,actions:[]}],schedule};
+}
+
+// Returns only the executable source/runtime closure. Candidate and dataset bytes
+// are pinned separately in the spec and frozen in the supervisor identity.
+export async function nativeGenerationSourcePins({stage,spec}){
+  check(['data','fit','dev'].includes(stage)&&spec&&typeof spec==='object','Invalid source-pins request');
+  let hashes;
+  if(stage==='fit'){
+    check(isAbsolute(spec.fit?.python??''),'Expected absolute Python executable');
+    const raw=await nativePolicyValueFitSourceHashes(resolve(spec.fit.python));
+    hashes=Object.fromEntries(Object.entries(raw).map(([p,h])=>[isAbsolute(p)?resolve(p):resolve(repo,p),h]));
+  }else{
+    const config=stage==='data'?spec.data?.config:devConfig(spec);
+    check(config&&Array.isArray(config.profiles),'Missing arena configuration');
+    hashes=await arenaSources(config,{sourceHashes:{}},{sourceHashes:{}});
+  }
+  for(const path of [self,supervisor])hashes[path]=sha(await physical(path));
+  return Object.fromEntries(Object.entries(hashes).sort(([a],[b])=>a.localeCompare(b)));
+}
+
+function validateArenaData(config,split,best){
+  check(config?.schema==='lifeline-baseline-arena-v7-native-selfplay'&&same(config.settings,settings)
+    &&Number.isInteger(config.timeoutMs)&&config.timeoutMs>=100&&config.timeoutMs<=10000
+    &&Number.isInteger(config.maxPlies)&&config.maxPlies>=1&&config.maxPlies<=1000
+    &&config.dataPolicy?.selection==='root-visits-temperature-1'&&Number.isSafeInteger(config.dataPolicy.seed)
+    &&Object.keys(config.dataPolicy).length===2&&Array.isArray(config.profiles)&&config.profiles.length>=2&&config.profiles.length<=6
+    &&Array.isArray(config.openings)&&config.openings.length>=1&&config.openings.length<=16
+    &&Array.isArray(config.schedule)&&config.schedule.length>=1&&config.schedule.length<=100
+    &&split?.schema==='lifeline-arena-opening-split-v1'&&split.splits&&typeof split.splits==='object', 'Invalid data arena');
+  check(Object.keys(config).every(k=>['schema','description','settings','profiles','timeoutMs','maxPlies','dataPolicy','openings','schedule'].includes(k)),
+    'Unsupported data arena field');
+  for(const p of config.profiles){
+    if(p.strategy==='native-pv-puct-v1')check(validNativePvProfile(p)&&!p.testOnly&&p.timeLimitMs===config.timeoutMs
+      &&norm(p.candidatePath)===norm(best.path)&&p.candidateSha256===best.sha256,'Data C must be current best');
+    else if(p.strategy==='minimax')check(Object.keys(p).sort().join('|')==='depth|strategy|timeLimitMs'&&[2,3,4].includes(p.depth)
+      &&Number.isInteger(p.timeLimitMs)&&p.timeLimitMs>=25&&p.timeLimitMs<=10000,'Invalid minimax profile');
+    else check(p.strategy==='model-free'&&Object.keys(p).sort().join('|')==='modelId|strategy|timeLimitMs'
+      &&p.modelId==='gail-all-sizes'&&Number.isInteger(p.timeLimitMs)&&p.timeLimitMs>=25&&p.timeLimitMs<=10000,'Invalid opponent profile');
+  }
+  const openings=new Set(),states=new Set(),groups=new Map();
+  for(const opening of config.openings){
+    check(Object.keys(opening).sort().join('|')==='actions|id'&&/^[a-z0-9-]{1,32}$/.test(opening.id??'')
+      &&!openings.has(opening.id)&&Array.isArray(opening.actions)&&opening.actions.length<=4
+      &&['train','validation'].includes(split.splits[opening.id]),'Invalid opening/split');openings.add(opening.id);
+    const first=JSON.stringify(opening.actions[0]??null),section=split.splits[opening.id];
+    check(!groups.has(first)||groups.get(first)===section,'First action crosses split');groups.set(first,section);
+    const game=new GameEngine(settings);game._isReplayingBatch=true;
+    for(const a of opening.actions){
+      check(Object.keys(a).sort().join('|')==='actor|point|type'&&a.actor===game.currentPlayer&&!game.gameOver
+        &&['move','pass'].includes(a.type),'Invalid opening action');
+      const result=a.type==='pass'?(check(a.point===null,'Invalid PASS'),game.skipTurn())
+        :(check(Array.isArray(a.point)&&a.point.length===2&&a.point.every(Number.isInteger),'Invalid move'),game.playMove(a.point));
+      check(result?.success&&!game.gameOver,'Illegal/terminal opening');
+    }
+    const hash=sha(JSON.stringify(serializeEngineState(game)));check(!states.has(hash),'Duplicate opening state');states.add(hash);
+  }
+  check(same(Object.keys(split.splits).sort(),[...openings].sort())
+    &&Object.values(split.splits).includes('train')&&Object.values(split.splits).includes('validation'),'Incomplete data splits');
+  const ids=new Set();let selfplay=false;
+  for(const g of config.schedule){
+    const b=g.blackProfileIndex,w=g.whiteProfileIndex;
+    check(Object.keys(g).sort().join('|')==='blackProfileIndex|id|openingId|whiteProfileIndex'&&openings.has(g.openingId)
+      &&Number.isInteger(b)&&Number.isInteger(w)&&b>=0&&w>=0&&b<config.profiles.length&&w<config.profiles.length&&b!==w
+      &&g.id===`opening-${g.openingId}-black-${b}-white-${w}`&&!ids.has(g.id),'Invalid data schedule');ids.add(g.id);
+    if(config.profiles[b].strategy==='native-pv-puct-v1'&&config.profiles[w].strategy==='native-pv-puct-v1'){
+      check(same(config.profiles[b],config.profiles[w]),'Self-play profiles must use identical search budgets');selfplay=true;
+    }
+  }
+  check(selfplay,'Generation requires current-best self-play');
+}
+async function datasetEvidence(spec){
+  const root=resolve(spec.fit.datasetRoot),path=resolve(root,'manifest.json');
+  check(norm(await realpath(root))===norm(root),'Redirected dataset');
+  const raw=await physical(path),manifest=JSON.parse(raw);
+  check(hex(spec.fit.manifestSha256)&&sha(raw)===spec.fit.manifestSha256
+    &&manifest.schema==='lifeline-native-policy-value-dataset-v1'&&manifest.status==='FROZEN_DATA_NOT_TRAINED'
+    &&manifest.test_only===false&&same(manifest.domain,domain)&&Array.isArray(manifest.records)&&manifest.records.length>0,
+    'Invalid pinned replay manifest');
+  const files=new Set([path]);
+  for(const row of manifest.records)for(const ref of [row.trajectory,row.proof,row.search].filter(Boolean)){
+    check(typeof ref.path==='string'&&!isAbsolute(ref.path)&&!ref.path.includes('\\')
+      &&ref.path.split('/').every(x=>x&&x!=='.'&&x!=='..')&&hex(ref.sha256),'Invalid replay reference');
+    const p=resolve(root,ref.path);check(inside(p,root)&&sha(await physical(p))===ref.sha256,'Replay reference mismatch');files.add(p);
+  }
+  for(const batch of manifest.lineage?.input_batches??[]){
+    check(isAbsolute(batch.manifest_path??'')&&hex(batch.manifest_sha256)
+      &&sha(await physical(batch.manifest_path))===batch.manifest_sha256,'Replay input manifest mismatch');files.add(resolve(batch.manifest_path));
+  }
+  check(['train','validation'].every(split=>manifest.records.some(r=>r.split===split&&Array.isArray(r.states)&&r.states.length>0)),
+    'Replay lacks train or validation records');
+  return {root,path,manifest,files:[...files]};
+}
+export async function prepareNativeGeneration({stage,specPath,windowPath,mode}){
+  check(['data','fit','dev'].includes(stage)&&isAbsolute(specPath??'')&&isAbsolute(windowPath??'')
+    &&(stage!=='fit'||mode===undefined||mode==='joint'),'Invalid preparation request');
+  const specRaw=await physical(specPath),windowRaw=await physical(windowPath),spec=JSON.parse(specRaw),window=JSON.parse(windowRaw);
+  check(spec.schema==='native-generation-v1'&&/^[a-zA-Z0-9_-]{1,80}$/.test(spec.generation_id??'')
+    &&spec.start_epoch_ms===start&&spec.deadline_epoch_ms===deadline&&hex(spec.window_sha256)
+    &&spec.window_sha256===sha(windowRaw)&&window.schema==='lifeline-authorized-compute-window-v1'
+    &&window.start_epoch_ms===start&&window.deadline_epoch_ms===deadline&&Date.now()>=start&&Date.now()<deadline,
+    'Wrong or expired authorized window');
+  check(spec.roots&&['data','fit','dev'].every(k=>isAbsolute(spec.roots[k]??'')&&scratch.some(p=>inside(spec.roots[k],p)))
+    &&new Set(Object.values(spec.roots).map(norm)).size===Object.values(spec.roots).length
+    &&Object.values(spec.roots).every((a,i,all)=>all.every((b,j)=>i===j||!inside(a,b))),'Invalid or overlapping roots');
+  const best=await candidate(spec.best),sourcePins=await nativeGenerationSourcePins({stage,spec});
+  check(same(sourcePins,spec.source_pins),'Source pins do not match current closure');
+  const files=new Set([self,supervisor,resolve(specPath),resolve(windowPath),...best.files,...Object.keys(sourcePins)]);
+  const run=resolve(spec.roots[stage]);let config,split=null,command,extra={};
+  if(stage==='data'){
+    config=spec.data?.config;split=spec.data?.splitMap;validateArenaData(config,split,best);
+  }else if(stage==='fit'){
+    check(spec.fit&&isAbsolute(spec.fit.datasetRoot??'')&&isAbsolute(spec.fit.python??'')
+      &&Number.isSafeInteger(spec.fit.seed)&&spec.fit.seed>=0&&spec.fit.seed<=2147483646
+      &&Number.isSafeInteger(spec.fit.updates)&&spec.fit.updates>0
+      &&Number.isSafeInteger(spec.fit.batchSize)&&spec.fit.batchSize>=1&&spec.fit.batchSize<=256
+      &&Number.isFinite(spec.fit.learningRate)&&spec.fit.learningRate>0&&spec.fit.learningRate<=1,'Invalid fit settings');
+    const ds=await datasetEvidence(spec);for(const p of ds.files)files.add(p);await physical(spec.fit.python);
+    const fit={testOnly:false,size:11,mode:'joint',device:'cuda',seed:spec.fit.seed,batchSize:spec.fit.batchSize,
+      learningRate:spec.fit.learningRate,policyWeight:1,valueWeight:1,totalUpdates:spec.fit.updates,absoluteDeadlineEpochMs:deadline};
+    config={schema:'lifeline-native-policy-value-fit-config-v1',datasetRoot:ds.root,manifestPath:ds.path,
+      manifestSha256:spec.fit.manifestSha256,runRoot:run,parentCandidatePath:best.path,parentCandidateSha256:best.sha256,
+      pythonExecutable:resolve(spec.fit.python),fit};
+    extra={dataset_manifest_sha256:spec.fit.manifestSha256};
+  }else{
+    const child=await candidate(spec.dev?.candidate);
+    const receipt=JSON.parse(await physical(resolve(spec.roots.fit,'fit-receipt.json')));
+    const childConfig=child.detail.body.config;
+    check(norm(child.path)===norm(resolve(spec.roots.fit,'candidate.json'))
+      &&child.detail.body.parent_candidate_sha256===best.sha256&&childConfig?.mode==='joint'
+      &&child.detail.body.dataset_manifest_sha256===spec.fit?.manifestSha256
+      &&Number.isSafeInteger(childConfig.totalUpdates)&&childConfig.totalUpdates>0
+      &&child.detail.body.step===childConfig.totalUpdates&&receipt.completed_updates===childConfig.totalUpdates,
+      'Dev candidate not this generation completed fit');
+    for(const p of child.files)files.add(p);config=devConfig(spec);
+    extra={candidate_sha256:child.sha256,games:8,scope:'Development comparison; canonical start, not admission.'};
+  }
+  check(Date.now()<deadline,'Deadline expired before output');await ensureRoot(run);
+  const configPath=resolve(run,'config.json'),configRaw=jsonBytes(config),configHash=sha(configRaw);
+  const configBytes=await Promise.all([...files].sort().map(async p=>[p,sha(await physical(p))]));
+  await putExact(configPath,configRaw);files.add(configPath);
+  if(split){const p=resolve(run,'split-map.json');await putExact(p,jsonBytes(split));files.add(p);}
+  if(stage==='fit')command=[process.execPath,trainer,'--config',configPath,'--config-sha256',configHash,
+    '--max-new-prepare-records','100000','--max-new-updates',String(config.fit.totalUpdates),'--max-seconds','36000'];
+  else command=[process.execPath,arena,'--config',configPath,'--run-root',run];
+  const job={schema:'lifeline-supervised-job-v1',run_root:run,cwd:repo,command,identity_files:[...files].sort(),
+    max_wall_seconds:36000,absolute_deadline_epoch_ms:deadline,worker_wall_seconds:36000,max_restarts:2,
+    max_no_progress_exits:2,poll_ms:1000,stop_grace_seconds:5};
+  const jobPath=resolve(run,'job.json'),jobRaw=jsonBytes(job),jobHash=sha(jobRaw);
+  for(const [p,h] of configBytes)check(sha(await physical(p))===h,'Input changed during preparation: '+p);
+  check(Date.now()<deadline,'Deadline expired before job finalization');await putExact(jobPath,jobRaw);
+  const plan={schema:'native-generation-plan-v1',generation_id:spec.generation_id,stage,
+    spec_sha256:sha(specRaw),window_sha256:sha(windowRaw),best_sha256:best.sha256,config_sha256:configHash,
+    job_sha256:jobHash,deadline_epoch_ms:deadline,...extra};
+  await putExact(resolve(run,'plan.json'),jsonBytes(plan));
+  return {status:'DRAFT_NOT_STARTED',stage,run_root:run,config:configPath,config_sha256:configHash,
+    job:jobPath,job_sha256:jobHash,deadline_epoch_ms:deadline,start_command:[process.execPath,supervisor,'--job',jobPath,'--detach']};
+}
+async function main(args){
+  const names=new Map([['--stage','stage'],['--spec','specPath'],['--window','windowPath'],['--mode','mode']]),values={};
+  for(let i=0;i<args.length;i++){const key=names.get(args[i]);check(key&&!Object.hasOwn(values,key)&&args[i+1]!==undefined,'Invalid option');values[key]=args[++i];}
+  console.log(JSON.stringify(await prepareNativeGeneration(values)));
+}
+if(process.argv[1]&&resolve(process.argv[1])===self){try{await main(process.argv.slice(2));}catch(e){console.error(e.message);process.exitCode=1;}}
