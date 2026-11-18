@@ -1,0 +1,31 @@
+{
+  "schema": "relation-play-lab-independent-static-review-v1",
+  "status": "NO_STATIC_BLOCKER_IDENTIFIED_RUNTIME_NOT_TESTED",
+  "scope": "Source and SHA-256 inspection only; no builder, verifier, Python, teacher, model or browser execution.",
+  "source_sha256": {
+    "web/tools/build-relation-play-lab-20261118.mjs": "c2f40d6d5d60269c4d5b7555795d1e6004b8376fa807c12e07c3b27cf1f5a37e",
+    "web/tools/verify-relation-play-lab-20261118.mjs": "aac2b5f4d0c2c8dadae639597300478e0f25194799b4094ee36c869e36cb1943",
+    "web/package.json": "d02836298858858f52f01f58c6afc45f02db04d86adad0fb3bba92ed1abb53f0",
+    "web/tools/relation-play-lab-20261118/index.html": "ae43bc06ddc9546e0f4f2ceb8de42edcf1fa62b03f922734ac2b7ba37465014a",
+    "web/tools/relation-play-lab-20261118/app.mjs": "34d1ec701525ed096965b9cb75016a7ca93f666acd7d0fea31dfbefed773a61d",
+    "web/tools/relation-play-lab-20261118/state.mjs": "d29d2284a6317699c8501c82a48e4528710ed401224dc39c347dfc598d028a5c",
+    "web/tools/relation-play-lab-20261118/decision.mjs": "766f9ee1203fef9ddf3e7d6ba6832c62d6c410bff9cd785d8a8fc34761bbc5ae",
+    "web/tools/relation-play-lab-20261118/worker.mjs": "5a06aa07a0b212abfc7114798385d54182847d727c60343657c9b0799261a5f5"
+  },
+  "observations": [
+    "Builder uses existing Python canonical candidate verification and source/receipt checks; candidate bytes are anchored into generated config and rechecked by browser Worker.",
+    "Node-only arena Worker is not imported by the browser; isolated state and decision modules use browser-facing engine/encoder/inference.",
+    "Host maintains request/session identity and complete state digest; it rechecks native legality and deadline immediately before action commit.",
+    "Single-key local snapshot stores explicit actors and complete final state; import/undo reconstruct native transitions before replacing the controller state.",
+    "Offline ready/failure notifications support both early and late event arrival in source; the main status displays an offline-resource failure and clears it when ready. Nested scope and query normalization require real runtime verification.",
+    "Verifier source checks 40 (32/8) and 120 (96/24) prepared rows against dataset and fit receipts, source/package hashes, complete restored state, native legal masks, logits and selected action, plus four mutated-state negatives. Prepared qualification.search is the original sample.label.search, including its original elapsedMs; it is not replay timing.",
+    "Builder includes the original web/package.json in the package and checks type=module, explicitly setting the packaged .js module boundary."
+  ],
+  "limits": [
+    "The 10-second mechanism cannot preempt synchronous main-thread operations and does not establish target-device visible latency.",
+    "A local checksum or revalidated imported record is not a signature proving that the AI produced its metadata.",
+    "Offline installation, browser execution, full-state parity, storage failures, timeouts and undo behavior have not been executed in this review.",
+    "The verifier has not been run. Packaged module loading remains a runtime check; same-source parity is not independent rule validation or browser verification.",
+    "Candidate remains an unadmitted experimental model and prior development games do not prove high playing strength."
+  ]
+}

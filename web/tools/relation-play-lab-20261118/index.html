@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>生命线 · 实验对战</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;color:#27382f;background:#f5f2ea;font-size:16px}
+    *{box-sizing:border-box}body{margin:0;padding:24px 16px 70px}main{max-width:1040px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}h1{font-size:clamp(24px,4vw,34px);margin:0 0 6px;font-weight:650}p{line-height:1.6;margin:6px 0}.notice{font-size:14px;color:#6d6150}.tag{padding:7px 12px;background:#e9e1ce;border-radius:30px;white-space:nowrap;font-size:13px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px}.board{min-width:0;border:1px solid #ddd9ca;border-radius:18px;background:#fffaf0;overflow:hidden;aspect-ratio:1}canvas{display:block;width:100%;height:100%;touch-action:none}aside{background:#fffcf6;border:1px solid #ddd9ca;border-radius:18px;padding:20px;align-self:start}.score{font-size:29px;font-variant-numeric:tabular-nums;margin:14px 0}.status{min-height:52px;line-height:1.5}.controls{display:grid;gap:10px;margin-top:16px}button,select{font:inherit;border:1px solid #c8cebf;border-radius:10px;padding:11px 12px;background:#fffdf8;color:inherit;min-height:44px}button{cursor:pointer}button.primary{background:#294b3a;color:white;border-color:#294b3a}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #9ab4a1;outline-offset:2px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.small{font-size:13px;color:#6b756b}.message{min-height:42px;font-size:14px;line-height:1.5;margin-top:12px;color:#765630}input[type=file]{display:none}footer{margin-top:16px;font-size:13px;color:#6b756b}.timing{font-variant-numeric:tabular-nums}
+    @media(max-width:720px){body{padding:16px 10px 70px}.layout{grid-template-columns:1fr;gap:12px}aside{padding:16px}.controls{grid-template-columns:1fr 1fr}.controls>.pair{grid-column:1/-1}header{align-items:flex-start}.tag{font-size:12px}.score{margin:8px 0}h1{font-size:25px}}
+  </style>
+</head>
+<body>
+<main>
+  <header><div><h1>生命线 · 实验对战</h1><p class="notice">这个AI尚未通过棋力验收，可能出现明显失误。对局仅保存在本机。</p></div><span class="tag">双人 · 三角11</span></header>
+  <div class="layout">
+    <section class="board" aria-label="对战棋盘"><canvas id="board" aria-label="生命线三角棋盘"></canvas></section>
+    <aside>
+      <div id="status" class="status" role="status" aria-live="polite">正在核对离线资源…</div>
+      <div id="score" class="score" aria-label="离散比分">0 : 0</div>
+      <div id="seat-label" class="small">请选择先后手，开始一局。</div>
+      <div id="timing" class="small timing"></div>
+      <div id="save-status" class="small"></div>
+      <div class="controls">
+        <select id="seat" aria-label="新局先后手"><option value="BLACK">你先手</option><option value="WHITE">你后手</option></select>
+        <button id="new-game" class="primary" disabled>开始新局</button>
+        <button id="pass" disabled>PASS · 跳过</button>
+        <button id="undo" disabled>悔棋</button>
+        <button id="resume" disabled>继续对局</button>
+        <button id="pause" disabled>暂停</button>
+        <div class="pair"><button id="export" disabled>导出棋局</button><button id="import" disabled>恢复棋局</button></div>
+      </div>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+      <input id="session-file" type="file" accept="application/json,.json">
+    </aside>
+  </div>
+  <footer>点击棋盘落子。PASS也会改变局面；连续跳过可能直接结算。异常时棋局会暂停，可保存后继续。</footer>
+</main>
+<script type="module" src="./app.mjs"></script>
+<script src="./offline-status.js"></script>
+</body>
+</html>
