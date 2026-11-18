@@ -1,6 +1,6 @@
 # 高水平 AI Goal 当前阶段成果
 
-Goal 保持 active。已交付问题清单、详细执行提示词和三版方案，完成局部修复、可靠性工程、早期经典/神经 pilot、两轮各二十局的规则分开筛选，以及桌面隔离预览的停源恢复与对战功能验证。问题清单已增至 30 项。当前尚无本 Goal 训练并通过棋力验收的新模型，手机真机和真人盲测仍待完成。
+Goal 保持 active。已交付问题清单、详细执行提示词和三版方案，完成局部修复、可靠性工程、早期经典/神经 pilot、两轮各二十局的规则分开筛选，以及桌面隔离预览的停源恢复与对战功能验证。问题清单已增至31项。当前尚无本 Goal 训练并通过棋力验收的新模型，手机真机和真人盲测仍待完成。
 
 本次产品 duel 筛选已完整结束，20/20 原生终局、420 行动、440 持久单元，独立原生重放通过，四个登记进程均退出；响应/接受最大约 5230/5254 ms，属于本机 Node Worker 范围。DQN、SAC、PPO、GAIL、GAN 各对 Minimax3 四局的胜/平/负为 0/0/4、0/0/4、1/0/3、2/0/2、0/0/4。两个手选开局不能认定总体最强。完整来源及结果见 `BASELINE-SCREENING-PROTOCOL-v2-DUEL.json`、`BASELINE-SCREENING-RESULT-v2-DUEL.json` 和独立报告。
 
@@ -14,9 +14,13 @@ CPU profile 已定位原生读取、估值及连通遍历的成本。边几何�
 
 较大无标签池的原生提取回归通过且已实际准备：460 前缀、71 排除、389 唯一完整状态，train329/validation60，固定开发验证组 a-4/b-4。它不是盲测或标签集。受限教师几何缓存已经接入并通过完整g11及七项相关生成/消费/恢复检查，见`GEOMETRY-INTEGRATION-VALIDATION-20261118.md/json`，提交`7a544a8c`。
 
-首夜单个serial campaign已实际开始，固定32train+8validation、split交错，运行目录`working/tmp/high-level-ai-20261117/night-standard-g11-20261118-v2`。统一起点北京时间2026-11-18 05:53:08.343，数据/拟合/总截止09:53/11:53/13:53（精确毫秒见协议）。第一次v1启动独立核对发现Windows配置路径拼写导致预期identity不一致，root已STOPPED、0提交但1个搜索已开始，原现场保留；`f84f419a`修复后v2实际身份与预期`65867121…`一致，独立Terra核对38来源/389映射通过。不能把RUNNING当完成，最新进度须读实际checkpoint/progress。
+首轮数据、真实拟合和16局均已COMPLETE。数据65次实际搜索=40合格+25无标签，另10配额跳过、314未处理；完整32/8均来自开局a，PASS目标及来源连续跳过计数均为0。合格来源和复核证据见NIGHT-DATA-COVERAGE及独立报告。拟合40/40消费复核+CUDA1000更新，worker811.214秒；训练CE.46748、验证7.58560，显著泛化缺口，候选1,002,479字节，保持runtime_admitted=false。
 
-阶段协议为`NIGHT-STANDARD-G11-PROTOCOL-v1-20261118.md`，启动审查见`NIGHT-CAMPAIGN-LAUNCH-REVIEW-20261118.md/json`。数据完成后另冻结独立fit job，g11前向与新评估adapter恢复通过后再做16局开发对局；总体最多八小时。尚无GPU拟合、新候选棋力或手机证据。
+首轮开发16局全部自然终局，633动作、649单位，4胜0平12负，对Minimax3为0/4。原生重放通过、无非法/超时/截断。44组编码/同输入F32前向、实际评估worker强杀恢复和旧v2兼容通过。Node低延迟不代表手机完整上屏。详见FIRST-REAL-G11-FIT与FIRST-G11-RAW-POLICY-EVAL报告。
+
+错误PASS已定位为d开局、WHITE第6行动。官方depth4/78198节点排除PASS（首维-1），唯一best[8,0]为非终局首维0；不能据此宣称全局能赢，其他败局原因仍需区分。RAW-POLICY-FAILURE-DIAGNOSIS保存两首步与完整PASS取证边界。
+
+第二轮CONTINUATION-STANDARD-G11-PROTOCOL-v1已冻结，data-v1实际启动且预期/实际supervisor identity一致。以原40逐字节采纳+新80为目标（96/24），b优先轮转；324新候选，不含诊断中错误状态的新标签。原统一05:53:08.343起点不变，数据09:50、消费拟合11:53:08.343、总13:53:08.343截止。40采纳不是40新搜索，实际完成须读run。更多数据能否改善尚未知，后续同c/d16局只能称重复开发对照。阶段准备器已静态审查，实际运行结果分别另报。
 
 ## 调查与提示词
 
@@ -24,7 +28,7 @@ CPU profile 已定位原生读取、估值及连通遍历的成本。边几何�
 
 已核实 RTX 4060 Laptop 约 8GB、32GB 系统内存及 rl310 的 PyTorch/CUDA。首期双人三角边长 11，手机为 iPhone 18 Pro Max，离线优先，电脑更强档，单步十秒，先校准后首夜最多约八小时。
 
-`working/task/high-level-ai-20261117/EXECUTION-PROMPT.md` 为持续执行提示词，`CURRENT-PROBLEMS.md` 逐项列30项问题、根因证据和执行依赖。最新条目包含评估保护规则、旧Python训练计分域、困难输入阻塞采样、真实神经恢复、g11标签成本及末局门限诊断。`THREE-OPTIONS.md` 与 `TRAINING-PROTOCOL-v2-DRAFT.md` 保存三版方案、反方及协议差异。
+`working/task/high-level-ai-20261117/EXECUTION-PROMPT.md` 为持续执行提示词，`CURRENT-PROBLEMS.md` 逐项列31项问题、根因证据和执行依赖。最新条目包含评估保护规则、旧Python训练计分域、困难输入阻塞采样、真实神经恢复、g11标签成本及末局门限诊断。`THREE-OPTIONS.md` 与 `TRAINING-PROTOCOL-v2-DRAFT.md` 保存三版方案、反方及协议差异。
 
 双人的十二个 research 和五个 model-free 已完成五种 g11/v3 状态的兼容试验，七十项通过，十五项为三个旧 Research 模型缺一般 PASS 的既有能力限制。五个 model-free 另做同权重、同输入的 Python/Web 对照，识别并修复三个家族的激活差异。各报告分别记录兼容、数值和对局证据。
 

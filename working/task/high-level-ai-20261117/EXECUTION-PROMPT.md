@@ -2,39 +2,36 @@
 
 你是本任务唯一总控，负责诊断、取舍、工程整合、训练监督、独立评估与最终验收。持续 Goal 已建立。执行本提示词时先读当前任务表、用户最新回答和实际源码状态，保留尚未完成的条件，不能因文档、单个反例或一批训练结束而宣布整体目标完成。
 
-## 本次续跑必须先对齐的事实
+## 当前事实与续跑入口（2026-11-18 08:10，北京时间）
 
-以下是 2026-11-18 当前工作快照，续跑时只核对会变化的现场，不重做已完成单元。
+这是必须随着实际结果更新的执行快照；下文通用方法不能覆盖这里的真实完成/失败状态。先查Goal、实际工作树、进程命令行及持久收据，不按旧PID或历史文档重启已完成任务。
 
-- **当前运行优先读取：** 首夜数据run `working/tmp/high-level-ai-20261117/night-standard-g11-20261118-v2` 已在实际supervisor下启动；预期/实际identity均`6586712134c952a856d5e1cfad6eb41e44fbf10873e46448676f993ea963b7a1`，独立Terra核查通过。读该run的checkpoint/progress/state再行动。32train/8validation，统一start`1794952388343`，data/fit/total截止分别`1794966788343`/`1794973988343`/`1794981188343`。v1因配置路径分隔符的预期identity差异已STOPPED，不重启；无完成单位但曾开始同步搜索，证据保留。v2沿用原截止不延长。详见冻结`NIGHT-STANDARD-G11-PROTOCOL-v1-20261118.md`及启动审查。
+1. **已有真正训练结果，尚未证明变强。** 首轮数据`night-standard-g11-20261118-v2` COMPLETE：65次实际搜索=40合格+25无标签，另10配额跳过、314未处理，32train/8validation。40条全部来自a族，PASS目标全0且consecutiveSkips全0。首轮fit-v1 COMPLETE：40条独立消费复核+CUDA1000更新，训练CE0.4674837291、验证CE7.5855965614。候选SHA`a82d24c1714972767e38190fa3253aad5cdf7afbfd1336d27b3d5dc58673159f`，1,002,479字节。不能再写“尚无g11模型”，也不能说已变强。
+2. **首轮完整开发对局已结束。** eval-v1 16自然终局、633动作、649持久单元，4胜0平12负；Minimax3/GAIL/Greedy/MCTS200分别0/4、2/2、1/3、1/3。黑白各2胜6负。零非法/超时/截断、原生重放通过。模型327步返回p95约232ms、接受max约425ms，仅Node范围。裸argmax对手走AIWorker公共战术外层且搜索预算不同，不能当同外层公平算法对比。
+3. **具体失败已查到，不能泛化成全部根因。** 唯一候选PASS发生于`opening-d-black-1-white-0`第6行动WHITE，BLACK Minimax随后PASS，以25:3终局胜。合法非PASS为[8,0]/[9,0]/[8,1]，网络P(PASS)=0.656495。官方教师实际depth4/78198节点：PASS根值[-1,0,0,0,0,0,0,2,3]；[8,0]唯一best，[0,0,0,0,0,0,0,4,6]。该落点避免有限视野内确定败局，非终局0不证明全局胜。对手单次PASS后[8,0]/[8,1]仍非终局，[9,0]因自动跳过终局负。别再把Greedy第13步PASS归给候选。首步c的分歧仅最后coverage维，d与教师并列best一致，不能用首步诊断解释全部输局。
+4. **推理链路已有有界排查。** 首轮44组JS编码和同输入Python F32 parity最大logit误差1.3732e-5、概率误差7.4289e-7；主动yield恢复、真实评估worker强杀恢复、旧v2兼容均通过。它们不证明独立规则编码全域等价；模型/Adam/RNG实际内容恢复另有g5 CPU/CUDA证据。FILETIME夹具编译失败现场保留，修后仅重跑失败/未执行项。
+5. **第二轮已经开始，先读现场。** `working/tmp/high-level-ai-20261117/continuation-standard-g11-20261118-data-v1`；预期/实际supervisor identity `f0fe37bc811553adab3288887dcfb20d3bc0fae6c3037224253a2ae04c9f1a18`。原40 producer五文件逐字节复制采纳，不是40次新搜索；再考察324新候选。总目标96train/24validation，严格来源与教师资格不变。读progress、campaign-checkpoint及supervisor-state确认最新状态。STOP/PAUSE位于该run根目录，恢复保持同job和绝对截止，禁止重启已完成首轮。
+6. **总预算不可重置。** 起点`1794952388343`=05:53:08.343；第二轮数据截止`1794966600000`=09:50，首次消费/拟合截止`1794973988343`=11:53:08.343，总截止`1794981188343`=13:53:08.343。数据、拟合、parity和对局重计算串行，静态工作可并行。未达完整120则不拟合残缺集合，不增加第三轮、不用resume延时。
+7. **冻结协议与结果路径。** docs中`NIGHT-STANDARD-G11-PROTOCOL-v1-20261118.md`和`CONTINUATION-STANDARD-G11-PROTOCOL-v1-20261118.md`均append-only。首轮来源见NIGHT-DATA-COVERAGE、FIRST-REAL-G11-FIT、FIRST-G11-RAW-POLICY-EVAL、独立审查及RAW-POLICY-FAILURE-DIAGNOSIS文件。原始模型/轨迹/日志留working/tmp，Git仅紧凑证据。
 
-- 当前分支 `codex/high-level-ai-20261117`。v4 产品规则源码已提交 `2bb3f308`；generic supervisor no-label 修复为 `28eef343`，对称保护筛选证据为 `64dee584`。实际 HEAD 可能因后续文档或实现提交继续前移，以冻结协议逐文件哈希确定每次运行用到的字节。
-- 教师生产资格版本为 `actual-replies-alpha-beta-visited-v3`。非终局逐席真实行动不足时延伸，原生终局立即精确求值，每根全窗口 alpha-beta、全合法根含 PASS，实际值搜索最大深度不足三层拒绝。生产不再强加额外无剪枝全树前置审计；独立穷举仍用于小盘正确性对照。剪掉的子树不能写成已经逐叶物理遍历。真正全终局树允许两轮 witness 为空，不得新增虚构的 witness 必须存在门槛；该专门成功边界仍需独立 fixture。
-- 对称保护筛选 `screening-v1-43RVjF` 已自然完成 20/20、423 动作、443 单元，独立原生重放通过。DQN、SAC、PPO、GAIL、GAN 各对 Minimax3 的四局 W/D/L 依次为 0/0/4、1/0/3、1/0/3、2/0/2、0/0/4。它只有两个手选开局，使用 symmetric，不代表产品默认或总体冠军。
-- 新产品 duel 筛选 run 为 `working/tmp/high-level-ai-20261117/arena/screening-v2-duel-M1UPbq/`，已完整终止并独立重放：20 自然终局、420 行动、440 单元，一次启动零异常退出，四登记进程均退出。五模型各对 Minimax3 的 W/D/L 为 0/0/4、0/0/4、1/0/3、2/0/2、0/0/4，最大响应/接受约 5230/5254 ms。协议 `BASELINE-SCREENING-PROTOCOL-v2-DUEL.json` 和结果 `BASELINE-SCREENING-RESULT-v2-DUEL.md/json` 保存来源与边界。不要再次启动该已完成 job；其旧绝对截止不得复用到新任务。
-- 真产品规则数据 pilot `teacher-product-calibration/qualified-data-LhaJfI` 实际保存 1 个合格 g11 train 标签：23 根、75526 节点、实际深度 4、约 29.28 秒。第二个 validation 三十秒后不完整，无标签。该旧 run 的 FATAL 是旧 supervisor 进度兼容错误，已用新版本修复；保留旧目录，不原地重启或改写。它没有完整数据集，也没有真实拟合。
-- B 关系神经策略已完成隔离实现和 29 个有界阶段（26 CPU + 3 CUDA），绑定 `a0065ab2`；对象键判重修复 `7ab9b15c` 后又在新身份运行九个准备/CPU恢复阶段，campaign suite完整重跑49.742秒。三组 CPU/CUDA/最终CPU checkpoint 的 model、Adam、CPU/CUDA/独立采样 RNG、step/identity 实际内容均逐字段相等，Adam/RNG内存变更负例正确拒绝，证据 `NEURAL-CHECKPOINT-STATE-PARITY-20261118.md/json`、提交 `f67670a6`。中文 UTF8 管道错误已实测修复。测试只用 g5 两条合格 fixture，没有新 g11 产品模型，未进入 AIWorker/普通档位；新网络只拟合现行合格教师 policy，完整规则历史仍留在原生引擎。C 新目标来源另行决定，不阻塞 B。
+## 本轮可直接执行的任务单
 
-## 下一波按此顺序继续，不重跑已完成单位
+总控独占CPU/GPU窗口、当前提示词和核心整合。最多三个Terra，不递归派生。实际模型沿已用`gpt-6.1-terra`，根因/反方xhigh、固定准备工程high。每项都用实际结果而非agent自述验收。
 
-1. 核对当前工作树和Goal，读取上述冻结报告及首夜v2实际状态。当前数据任务在运行，不能同时再启动teacher、训练、性能基准或对局污染计算窗口；轻量来源核验与静态工作可继续。恢复前先查实际进程与来源，不按旧PID或旧deadline启动已完成job。源发生变化时建立新身份，原缓存/检查点沿旧源码保留；不得在现行数据job期间修改其已绑定源。
-2. 在途控制已完成，不重做：`DATA-CAMPAIGN-INFLIGHT-VALIDATION-20261118.md/json` 记录真实活动 g11 的 STOP、PAUSE、显式 resume 与绝对截止，40.503 秒退出0，已完成单位字节/mtime不变，登记进程退出。截止有 OS 清理迟延，不能称硬实时。
-3. 八前缀已提取且真实 pilot 已终止：8次尝试、3合格、5预算不足，train1/4、validation2/4，`PLAN_EXHAUSTED_PARTIAL`。没有完整数据集或新拟合。worker290.027秒、冻结至退出377.815秒，保留所有尝试分母。旧运行终态不重启、不降配额改称成功。
-4. CPU profile 已定位成本。隔离边几何缓存有八个200节点前缀、g5完整及一个g11完整ABBA证据；g11四遍11702节点/35全根/depth4严格相等，档案比较仅规范signed zero。有限输入不能证明全域等价。受限接入只用于教师原生自建、固定几何、双人三角g11/v3/classic/root-v1单根clone；独立coverage仍未优化，其他域原生回退。接入后运行教师/coverage/consumer/数据恢复相关回归，再冻结新来源；旧数据按旧字节保留。
-5. 较大候选池提取回归已通过：20个开发局、460非终局前缀、71重复来源排除，389唯一完整状态，train329/validation60，固定验证组a-4/b-4。准备落盘时重新核原始来源hash、完整状态和执行环境；不把cohort当独立游戏或盲测。单campaign输入固定4train:1validation交错、每split四cohort轮转，避免验证饥饿，不能按teacher可标注性或输赢选择输入。
-6. 以新来源冻结首夜最多8小时统一窗口。首轮目标32train+8validation，只是隔离蒸馏控制候选；数据deadline≤start+4h、首次消费复核及拟合≤start+6h、评估≤start+8h。每阶段由独立已验证supervisor执行，后续job在数据完整后冻结并绑定最终manifest/样本/模型；不能只写4/6/8h配置就声称全流程监督已实现。统计搜索30s/1M、producer复核45s/1M、首次消费、训练/导出和评估墙钟，记录全部失败与实际合格phase/actor分布。配额/预算失败正确部分结束，不放松资格、不默默降配额。保留STOP/PAUSE、显式resume、来源损坏停止、无进展重试上限及逐单位复用；在途未提交搜索允许重算，不能称零重算。不要再增加没有当前反例支持的通用框架而推迟实际候选。
-7. 完成新候选JS/Python g11输入/前向、动作映射、PASS、完整状态恢复及正常实验入口。与冻结Minimax、GAIL等不同风格对手匹配预算比较，再扩独立对手、留出开局、必要牺牲参考和真人盲测。iPhone离线冷/热态与可见触发至上屏十秒另验。整体盘型/人数/多起点/拓扑范围继续保留，阶段完成不能关闭全部Goal。
+1. `offline_budget_adversary`（Terra xhigh）：独立复核第二轮四入口最终字节、协议进入source/identity、40项复制与采纳、截止、缺损拒绝及统计口径。只读作者源码和原始结果，独占新的独立审查报告。
+2. `standard_corpus`（Terra high）：独占120版fit/eval准备器和124组parity脚本。已静态实现并绑定新协议，不能改SOURCES14、teacher、trainer/Python、encoder/inference及v5runner。正常准备/实际消费与拟合由总控安排；不是让agent同时偷偷训练。
+3. `teacher_reply_coverage`（Terra xhigh）：独占新的RAW-POLICY-FAILURE-DIAGNOSIS.md/json，从原始两首步、PASS取证和单状态官方teacher记录收敛机制证据。不把无穷搜索最优、永久结构或全局必胜写进有限搜索结论。
+4. 数据完成先独立核：96/24、总120、原40字节/正式RECOVERED_SAMPLE证明、新80搜索分母、group/phase/actor/PASS覆盖及source-bound lineage。更多合格数据不等于训练成功，更不等于棋力提高。
+5. 使用`prepare-defensive-continuation-fit-20261118.mjs --prepare ABS_COMPLETE_DATA ABS_NEW_FIT`冻结拟合，核预期身份再启动独立supervisor。官方train-defensive-policy-v1.mjs，CUDA、1000更新、batch16/lr.001/seed20261118，120个首次消费全部独立复核。新manifest不复用旧prepared缓存，首次即--resume；完整receipt/progress/candidate封口须一致。
+6. 完成拟合后串行124组parity（120+4），沿已有恢复内核的已通过证据；只有新变化/失败才扩大测试。准备c/d同四对手16局，再用120版eval准备器绑定身份并启动监督。此时c/d已看过，只称重复开发对照。逐行动提交、原生重放、对手/座位/开局WDL和失败分母照实报告。
+7. 对比前后两模型的误差与实际动作，包括已知错误PASS作为开发诊断；不要据此调后再称盲测。样本32→96但updates固定，改变每样本期望抽样次数，改善不能只归因于开局多样性。计算难度筛选、有限目标与长期争胜错配、表示不足和搜索外层差异均继续保留为竞争假设。
+8. 预算截止或第二轮完成后固化失败/成功、独立审查与成本，再判断下一阶段。不得因loss下降或16局偶然改善自动准入。真人、iPhone离线完整上屏10秒和全部扩展模式仍未验收。未经新明确决定不更改教师目标为C，不push/部署/付费/发布。
 
-## 当前波次具体执行任务单
+## 已有工程不要重复开发
 
-总控在下面依赖上持续推进，性能/评估/GPU 窗口串行，静态工程可并行。
+原生Minimax自动跳过/真实actor修复、训练动态根/配额恢复、classic域一致性、跨split完整状态判重、教师真实对手行动延伸、十四项来源闭包、Windows Job Object进程树监督、原子单位提交、模型/Adam/RNG恢复、逐行动神经arena、Web家族激活修复、主页面绝对十秒预算与离线预览均已有代码及各自有界证据。详情在STATUS/LEDGER和各冻结报告。受限教师几何缓存已提交7a544a8c且完整g11+七回归通过；不再当成待安装。
 
-1. **产品评测闭环已完成，复用结果。** 原生 verifier 和独立 agent 聚合均通过，见两份 v2-DUEL 结果文件。若确有新差异需要复验，原命令为 `node web/tools/verify-ai-baseline-screening-20261118.mjs --config web/tools/configs/baseline-screening-20261118-v2-duel.json --checkpoint working/tmp/high-level-ai-20261117/arena/screening-v2-duel-M1UPbq/checkpoint.json`，只重放，不重跑对局；先核对冻结字节。后续正式强度需要新对手/留出开局/预注册数量与新 job，不能从两个开局认定冠军。旧 symmetric 轮作为独立对照保留，不倒推单一修复因果。
-2. **B 编码和拟合，Terra xhigh。** 独占 `train-defensive-policy-v1.mjs`、`defensive-neural-encoder-v1.mjs`、`defensive-neural-inference-v1.mjs`、`defensive-neural-prepare-v1.mjs`、`train_defensive_neural_v1.py`、`verify-defensive-neural-v1.mjs`。先静态审查 live-engine 编码不得 import Node-only 重建器、双方逻辑边只保留 intact native 路径、PASS 显式动作。候选封口/来源/参数形状/有限数必须在 Node 出 fit receipt 前验证。逐样本准备收据用于恢复复用，源或数据变化拒绝。阶段测试必须在可清理真实 Python 后代的 Job Object 中执行，并产监督 progress；不能靠父进程 timeout 推定子进程已停。准备阶段的恢复不能冒充 optimizer 更新后的模型+Adam+RNG 恢复，必须在实际更新后中断再比对 clean 结果。CPU 和 CUDA 各按实际验证范围报告。
-3. **合格数据 campaign，Terra xhigh。** 两文件已提交 `143f2a5d`，基础 suite和最终消费者入口重跑均通过，具体剩余门见上方下一波。保持原教师/producer和所有冻结证据。每输入调用原 producer，失败作为已尝试但无标签 outcome继续后续；成功标签/状态/特征字节及原shard lineage不变，仅外层identity封装且显式campaign provenance。原producer完整manifest/checkpoint/progress/source证明已完成原生核验后可继承，避免第三次重复搜索；不明孤儿须合法恢复或source-bound复核，首次B消费仍独立严格复核。计划耗尽、时间耗尽、目标达成和训练就绪分开，未知退出或损坏停机。
-4. **独立反方，Terra xhigh。** 不修改作者文件。对最终实际字节挑战 candidate seal、合法根/目标完整性、编码/动作映射、恢复与模型/RNG 状态、Python 后代生命周期、来源漂移和测试泄漏。先阅读原始证据再读作者结论。真正阻断给最小反例；没有证据的风险明确标为待测。对作者已修版本重新核对，不能拿初稿问题当最终未修缺陷。
-5. **真实数据与首夜预算。** 只有上述恢复门通过才安排新 pilot。代表性 g11 输入按开/中/末局及反击复杂度分层，记录每次尝试和计算失败率，计 teacher 生成、producer 自验、消费者准备、训练和评估总墙钟。选择预算内可完成的数据目标和更新次数；不把 GPU optimizer 很快当端到端训练便宜，不用简单末局样本替代中盘覆盖。冻结首夜最多八小时的统一截止、阶段预算、停止条件和文件身份；启动后留在本 Goal 跟进。首夜做不到强度门时如实保留 pilot 状态，不降低标签或验收要求。
-6. **对真人可用的候选。** 数据与拟合通过后，在隔离实验入口接入正确合法 mask、PASS、请求身份、取消、降级和准确状态文案，先完成桌面真实完整对局，再按独立对手/留出局面/预算比较。iPhone 离线安装、冷/热态与从可见触发到上屏十秒单独实测。没有设备证据不能标手机验收通过；没有用户真实盲测不能标击败用户。后续所有形状/人数/多起点/拓扑仍在总目标中。
+旧对称保护20局与产品duel20局各自已自然完成，不混规则、不重跑；旧pilot部分数据不冒充当前完整40/120。Greedy捷径无截止评分错误已被反证收窄，不能重新列为确定bug。现行神经候选不进普通档位，`runtime_admitted=false`，无AlphaGo类似水平证据。
 
 ## 用户已经明确的目标与偏好
 
@@ -81,7 +78,7 @@
 | 末局范围 | 精确入口55点门限会排除66点标准盘；隔离扩门限和再加官方v3直接计分的四个真实g11均未完成，参考均unknown。NativeV3Score已提交但无产品接入；未有全根值或求解率收益，不直接推广 |
 | 永久稳定结构 | 移动根证书适用范围已在前轮限制。固定根证明不能自然覆盖随机多根、根操作和拓扑接缝，不能把有界未发现破解升级为永久性证明 |
 | 状态和模型表达 | 原生规则依赖完整逻辑边、起点、行动者及 Superko 历史。部分旧神经模型只编码占点等局部状态，需构造同观察不同未来的对照，合法 mask 仅证明当前动作合法 |
-| 新模型能力 | 当前拟合器输出 17 维线性候选，棋力与运行准入均为未验证。现存十二个 research 和五个 model-free 的 g11/v3 有界兼容检查为七十项通过、十五项旧 Research 一般 PASS 限制。神经 arena v2 已接入并通过真实进程强杀恢复。总体棋力仍待独立对局 |
+| 新模型能力 | 官方入口默认17维线性策略，已另有隔离关系神经架构。首个真实g11神经候选已训练并在开发16局4胜12负，棋力门未通过。现存十二个 research 和五个 model-free 的 g11/v3 有界兼容检查为七十项通过、十五项旧 Research 一般 PASS 限制。神经 arena v2 已接入并通过真实进程强杀恢复。总体棋力仍待独立对局 |
 | 导出与推理一致性 | 新确认 PPO/GAIL/GAN 当前训练类为 Tanh，Web 曾统一 ReLU，导致实际概率及部分首选动作不同。efdc4385 已按家族修复，25/25 同 F32/同输入动作与当前 Python 参考一致，独立编码器及历史 checkpoint 版本仍有证据边界 |
 | 造数成本与覆盖 | 合格教师要求全合法根含 PASS、实际完成深度及对手行动要求，g11 需重新测量完成率、拒绝分布和每小时有效样本，不能从 g5 外推 |
 | 教师实际对手轮次 | 固定四 ply 的非终局一次对手行动反例已复现并修复。非终局不足时延伸，真实终局精确停叶，实际深度不足三层拒绝。消费重算完整根值/目标/特征/稳定收据、自定义根和十四项来源闭包回归通过。无剪枝前置覆盖已从生产移除；v3逐根精确alpha-beta同预算四状态仍0/4完整标签，另有产品g11三十秒一次真实成功，继续测覆盖与产率 |

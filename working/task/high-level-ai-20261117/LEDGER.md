@@ -10,6 +10,12 @@
 - 验收方向为稳定击败用户和现有最强 AI，独立对手与盲测。
 - 扩展顺序在 EXECUTION-PROMPT.md，全部 Git 与可获取 PR 纳入审查。
 
+## 当前有效执行快照（2026-11-18 08:10）
+
+以下覆盖后文早期波次的历史时态，历史记录不删。首轮data/fit/eval已全部完成：40条合格、CUDA1000更新、16局4胜12负，未准入。44组parity与真实评估worker恢复通过；错误PASS已有官方depth4教师诊断。第二轮data-v1已启动，原40逐字节采纳+新80目标，96/24，总统一截止13:53不延长。详见最新EXECUTION-PROMPT、CONTINUATION协议与FIRST-*结果。
+
+当前三个Terra：standard_corpus high独占120 stage准备器和124parity；teacher_reply_coverage xhigh写错误动作因果报告；offline_budget_adversary xhigh独立审查入口及实际启动/采纳。root独占计算与提交。所有源/配置冻结后不得在活动job期间修改。
+
 ## 实际派工
 
 | 任务 | agent 与实际调度参数 | 独占范围 | 状态 |
@@ -53,7 +59,7 @@
 
 实际最多三个子 agent 活动，无递归派生。共享核心当前只读，原入口目录只读保护。原始扫描、PR 元数据和校准状态放本地 ignored scratch。
 
-## 后续依赖
+## 前期依赖记录（历史时态，以当前快照为准）
 
 2026-11-18 最新执行：总控已完成 v4 产品 duel 二十局及原生重放，Terra xhigh `offline_budget_adversary` 从 raw 独立聚合；20 自然终局、420 行动，四登记进程退出。Terra xhigh `neural_distillation_b` 独占六文件，完成 B 关系策略及源码/数据准备/模型/Adam/RNG 的恢复实现；总控实测 29 阶段通过，含 CPU 与 4060 两次尝试的更新后真实进程树中断恢复、Unicode 与封口负例。首次 gbk 解码失败保留，新目录重跑通过。Terra xhigh `teacher_reply_coverage` 独占 campaign 两文件，独立反方推动证据写入边界、保护域、deadline、属性排序去重及验证成本修正；总控 suite 已退出 0，三输入结果为合格/无标签/合格，clean/recovered 对照、manifest/progress 缺口、损坏/缺失拒绝通过。以上均无新 g11 产品训练或棋力准入。
 
