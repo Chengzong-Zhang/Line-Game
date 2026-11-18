@@ -1,0 +1,87 @@
+{
+  "schema": "continuation-fit-independent-review-v1",
+  "status": "PASS_METADATA_AND_SOURCE_HASHES",
+  "observed_at": "2026-11-18T10:29:08+08:00",
+  "scope": "Read-only file bytes and metadata; no Python, torch, teacher, model inference, training, checkpoint tensor decoding, or recovery rerun.",
+  "identities": {
+    "supervisor": "57deed4c0760b16a9b50d4234578379f3b445c8102416a9c01f100f611cb517c",
+    "preparation_progress": "252c9506c4d9f3f04c090dec363ae68966f89951eaeb303db5dca715a9754957",
+    "training": "081b3b91229f04610c00c76679358f94398ae187f33f77e78fec760936640896"
+  },
+  "hashes": {
+    "candidate_raw": "fb8dc0fda61c9b35a0fe6cc6c034a3cc2a6e6a90d66afffa498ee0d36b4d975b",
+    "candidate_stored_body_bytes": "e58859546defb12eb04fdd1454f3cdcf1ecf70ffe4490cfa1223a242db1de358",
+    "checkpoint_raw": "0b06597240ce034d9ec225f51088185bf22cbfebd23027b678708300cdfe74c1",
+    "checkpoint_stored_body_bytes": "34ebe2904df5ee8c69ea655ddd8562a0b9603699d0a605189f9f3ab86b9785d4",
+    "checkpoint_payload_decoded": "c2943d27a89544a14af78db5691e317ffee07962263b5ab938eb9f7dc42b7714",
+    "fit_receipt": "abeb0d61aa7ae2edc7ae3b6450544a2dec93714e553cb14ea1878c99aa82982b",
+    "dataset_manifest": "e8fcd56d1ee0c42c44a67ebecf11d5624b56b63c5e7d41ad606f4f89a39dece6",
+    "parent_import": "c7c91cff07ca817607a324ab6534bd1076c0f57e850986a2020a9bf9b002bdc9",
+    "prepare_checkpoint": "926c41d77f8aa46876b403fb35e1ce160d830ceca10eae0500c6584dc9b4d432",
+    "preparation": "a85c33de11ffdfdfd9fa0d87d4ef6bee620a3225f64e9dbec68b6807ed12e938",
+    "job": "b20adbaacd13c0f162382568e15b740c8b80e86ca94fdbd0b408bca3082334df"
+  },
+  "checks": {
+    "frozen_source_files": 1181,
+    "supervisor_identity_files": 1181,
+    "receipt_training_sources": 19,
+    "prepared_units": 120,
+    "train_samples": 96,
+    "validation_samples": 24,
+    "adopted_parent_samples": 40,
+    "completed_updates": 1000,
+    "total_updates": 1000,
+    "progress_units": 1120,
+    "supervisor_attempts": 1,
+    "abnormal_exits": 0,
+    "candidate_body_and_checkpoint_body_stored_byte_seals_match": true,
+    "checkpoint_base64_payload_hash_matches": true,
+    "frozen_job_identity_recomputed": true,
+    "runtime_admitted": false
+  },
+  "config": {
+    "architecture": "relation-policy-g11-v1",
+    "device": "cuda",
+    "seed": 20261118,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "updates": 1000,
+    "test_only": false,
+    "max_verification_nodes": 1000000,
+    "verification_time_ms": 45000
+  },
+  "recorded_environment": {
+    "python": "3.10.20",
+    "python_executable_sha256": "ab4eea482338433355b60533c0f4af111a0ca21b392b4c4a4db35077de21eda6",
+    "torch": "2.7.1+cu118",
+    "cuda": "11.8",
+    "cudnn": 90100,
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "cublas_workspace_config": ":4096:8"
+  },
+  "recorded_losses": {"training": 0.7370710770289103, "validation": 4.752994855244954},
+  "worker": {
+    "attempt": 1,
+    "worker_pid": 38032,
+    "host_pid": 48284,
+    "guardian_pid": 40676,
+    "started_epoch_ms": 1794966467424,
+    "finished_epoch_ms": 1794968583552,
+    "exit_code": 0,
+    "signal": null,
+    "cancelled": null,
+    "supervisor_updated_epoch_ms": 1794968585881,
+    "supervisor_deadline_epoch_ms": 1794973662801,
+    "fit_deadline_epoch_ms": 1794973988343,
+    "total_deadline_epoch_ms": 1794981188343,
+    "observed_process_snapshot": "At 2026-11-18 10:29:08 +08:00 CIM returned no process for PIDs 38032 or 57100. No independent post-exit command-line or creation-time observation for 57100 is available in these receipts."
+  },
+  "limitations": [
+    "Envelope checksum was checked on exact stored body bytes, without independently serializing Python floats or executing Python canonical verification.",
+    "The decoded payload is opaque: optimizer, model tensors, RNG state, embedded step and candidate/checkpoint tensor equality were not independently inspected.",
+    "Samples and prepared metadata were matched without regenerating teacher labels or neural encodings.",
+    "Recorded losses measure fit to these finite teacher labels and do not establish strength, generalization, or product admission.",
+    "A past PID or its later absence alone does not establish a process identity or lineage."
+  ]
+}

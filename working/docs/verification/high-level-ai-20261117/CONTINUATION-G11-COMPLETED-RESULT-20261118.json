@@ -1,0 +1,216 @@
+{
+  "schema": "lifeline-continuation-g11-completed-phase-v1",
+  "observed_utc": "2026-11-18T03:26:28.416Z",
+  "status": "TRAINED_EVALUATED_NOT_ADMITTED",
+  "candidate_sha256": "fb8dc0fda61c9b35a0fe6cc6c034a3cc2a6e6a90d66afffa498ee0d36b4d975b",
+  "runtime_admitted": false,
+  "data": {
+    "total": 120,
+    "train": 96,
+    "validation": 24,
+    "adopted_parent": 40,
+    "new_searches": 188,
+    "new_labels": 80,
+    "new_no_label": 108,
+    "new_quota_skipped": 5,
+    "new_unprocessed": 131
+  },
+  "fitting": {
+    "updates_completed": 1000,
+    "device": "cuda",
+    "train_ce": 0.7370711061518858,
+    "validation_ce": 4.752995218503611,
+    "checkpoint_scope": "Read-only file bytes and metadata; no Python, torch, teacher, model inference, training, checkpoint tensor decoding, or recovery rerun."
+  },
+  "parity": {
+    "rows": 124,
+    "max_logit_error": 0.000009478250510674968,
+    "max_probability_error": 7.016752256450154e-7,
+    "scope": "120 prepared live-JS encodings plus four development/history states; same-input JS vs Python F32 forward only"
+  },
+  "finite_teacher_target_fit": {
+    "train": {
+      "count": 96,
+      "label_best_argmax_hits": 85,
+      "label_best_argmax_hit_rate": 0.8854166666666666,
+      "mean_cross_entropy_nats": 0.7370711061518858,
+      "mean_target_entropy_nats": 0.2628956809250598,
+      "mean_kl_nats": 0.47417542522682615,
+      "mean_pass_probability": 0.007499139652674242,
+      "mean_best_set_size": 1.625
+    },
+    "validation": {
+      "count": 24,
+      "label_best_argmax_hits": 9,
+      "label_best_argmax_hit_rate": 0.375,
+      "mean_cross_entropy_nats": 4.752995218503611,
+      "mean_target_entropy_nats": 0.29371895171899315,
+      "mean_kl_nats": 4.4592762667846175,
+      "mean_pass_probability": 0.00311661850875984,
+      "mean_best_set_size": 1.4583333333333333
+    }
+  },
+  "development_evaluation": {
+    "old_wdl": [
+      4,
+      0,
+      12
+    ],
+    "new_wdl": [
+      7,
+      0,
+      9
+    ],
+    "by_opponent": {
+      "minimax_d3": [
+        2,
+        0,
+        2
+      ],
+      "model_free_gail_all_sizes": [
+        2,
+        0,
+        2
+      ],
+      "greedy": [
+        1,
+        0,
+        3
+      ],
+      "mcts_200": [
+        2,
+        0,
+        2
+      ]
+    },
+    "by_candidate_seat": {
+      "BLACK": [
+        4,
+        0,
+        4
+      ],
+      "WHITE": [
+        3,
+        0,
+        5
+      ]
+    },
+    "by_opening": {
+      "c": [
+        4,
+        0,
+        4
+      ],
+      "d": [
+        3,
+        0,
+        5
+      ]
+    },
+    "actions": 665,
+    "units": 681,
+    "natural_terminal": 16,
+    "failures": {
+      "recorded_natural_terminal": 16,
+      "truncated": 0,
+      "timeout": 0,
+      "error": 0,
+      "identity_error": 0,
+      "no_result": 0,
+      "illegal": 0
+    },
+    "timing_ms": {
+      "quantile_method": "nearest rank",
+      "candidate_actions": 384,
+      "response": {
+        "p50": 210.10860000003595,
+        "p95": 239.6889000000083,
+        "max": 284.0796000000555
+      },
+      "accepted_action": {
+        "p50": 224.86070000001928,
+        "p95": 255.7148000000161,
+        "max": 305.7382000000216
+      },
+      "worker": {
+        "p50": 209.70149999999558,
+        "p95": 239.125,
+        "max": 283.59840000001714
+      },
+      "all_accepted_actions": 665,
+      "accepted_actions_with_response_over_10000_ms": 0,
+      "accepted_actions_with_acceptance_over_10000_ms": 0,
+      "timeout_game_results": 0
+    },
+    "fixed_schedule": true,
+    "blind": false,
+    "native_replay_sha256": "acc031255c4eb40227712d28b5d9a46b935ef1d6057fc37e842b91e160943bef"
+  },
+  "known_pass_diagnostic": {
+    "state_sha256": "9aaa9ab61f2f06cfb3c67a0b1d739ac8c692924a8ce97b5781a5a2de03bd4f55",
+    "old_and_new": [
+      {
+        "name": "old",
+        "candidate_sha256": "a82d24c1714972767e38190fa3253aad5cdf7afbfd1336d27b3d5dc58673159f",
+        "selected_point": null,
+        "pass_probability": 0.6564950005169208,
+        "exact_full_state_dataset_matches": [],
+        "teacher_value": [
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          3
+        ],
+        "selected_teacher_target": 0,
+        "avoids_original_pass": false,
+        "selected_exact_teacher_best": false
+      },
+      {
+        "name": "new",
+        "candidate_sha256": "fb8dc0fda61c9b35a0fe6cc6c034a3cc2a6e6a90d66afffa498ee0d36b4d975b",
+        "selected_point": [
+          8,
+          1
+        ],
+        "pass_probability": 0.014752061959391735,
+        "exact_full_state_dataset_matches": [],
+        "teacher_value": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          5
+        ],
+        "selected_teacher_target": 0,
+        "avoids_original_pass": true,
+        "selected_exact_teacher_best": false
+      }
+    ],
+    "scope": "One previously observed development failure; raw v5 legal argmax, no new teacher search, training, game or blind evaluation."
+  },
+  "inputs": {
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\docs\\verification\\high-level-ai-20261117\\CONTINUATION-FIT-INDEPENDENT-REVIEW-20261118.json": "88195e1d24430c6ccf1c019eebe90f24aaef491e1d769b28825a92f7a3c51434",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\docs\\verification\\high-level-ai-20261117\\CONTINUATION-RAW-POLICY-EVAL-INDEPENDENT-REVIEW-20261118.json": "b022487fc97d264d2a9a25efa97fe0d94c4662be5f467be85b6e178939f5d947",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\arena\\relation-g11-continuation-parity-YHuSRU\\result.json": "7fd2f088bb5d8fa8a40445155d697f372740a93a6153ab00bf31f41b94c3f6b3",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-native-replay-20261118.json": "acc031255c4eb40227712d28b5d9a46b935ef1d6057fc37e842b91e160943bef",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\relation-pass-regression\\comparison-Ksqy1F\\result.json": "a6a3990861a55a719ccbca7b2811591d83ad76e077643a3cc2b75a79ff29ca6a",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\relation-play-lab-verification\\node-parity-2DwLug\\result.json": "fc82ef78e8cdf6ab3482d71156c7cb85c2c8096b8dee06c6b69b45d67229297e"
+  },
+  "limitations": [
+    "The two fixed development openings were already observed; 4/12 to 7/9 is descriptive, not a stable strength or causal estimate.",
+    "The two candidates use different validation sets; their mean CE values are not a paired generalization comparison.",
+    "Finite teacher first coordinate zero is not proof of a global win; new action [8,1] is not the unique teacher best [8,0].",
+    "No exact state match in these datasets does not make the diagnostic a blind test.",
+    "Node timings and browser paint opportunities do not certify iPhone full visible-trigger-to-screen time.",
+    "No promotion, external publication, human blind acceptance, or AlphaGo-like strength claim."
+  ]
+}
