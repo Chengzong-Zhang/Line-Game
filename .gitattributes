@@ -121,3 +121,4 @@ web/tools/build-native-pv-play-lab-v2.mjs -text whitespace=cr-at-eol
 web/tools/native-pv-play-lab-v2/*.mjs -text whitespace=cr-at-eol
 web/tools/verify-native-pv-play-lab-v2.mjs -text whitespace=cr-at-eol
 web/tools/verify-native-pv-play-session-v2.mjs -text whitespace=cr-at-eol
+web/tools/verify-native-pv-play-lab-v2-browser.mjs -text whitespace=cr-at-eol
