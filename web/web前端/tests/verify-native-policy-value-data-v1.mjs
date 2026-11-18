@@ -92,13 +92,37 @@ assert.equal(resumed.completedRecords, 1);
 assert.ok((await readdir(resolve(work, 'partial/quarantine'))).length > 0);
 
 // An existing STOP is respected and cannot be bypassed by resume.
-await mkdir(resolve(work, 'stopped')); // initialize via fresh call first instead
-await assert.rejects(prepareNativePolicyValueDataset(args('stopped')));
+await mkdir(resolve(work, 'stopped'));
+assert.equal((await prepareNativePolicyValueDataset({ ...args('stopped'), maxNewUnits: 0 })).status, 'YIELDED');
 const stopRun = await prepareNativePolicyValueDataset({ ...args('stoprun'), maxNewUnits: 0 });
 assert.equal(stopRun.status, 'YIELDED');
 await writeFile(resolve(work, 'stoprun/STOP'), '');
 const stopped = await prepareNativePolicyValueDataset({ ...args('stoprun'), resume: true });
 assert.equal(stopped.status, 'STOPPED'); assert.equal(stopped.completedRecords, 0);
+
+// Legacy supervisor can precreate its root. Resume before the first completed
+// checkpoint is safe only without this component's committed evidence.
+const hostedRoot = resolve(work, 'hosted'); await mkdir(hostedRoot);
+await writeFile(resolve(hostedRoot, 'supervisor-state.json'), '{"host":"metadata"}');
+await writeFile(resolve(hostedRoot, 'supervisor-state.json.123.tmp'), 'host-in-flight');
+await writeFile(resolve(hostedRoot, 'controller.json.123.tmp'), 'controller-in-flight');
+await writeFile(resolve(hostedRoot, 'prepare-checkpoint.json.00000000-0000-4000-8000-000000000000.tmp'), '{');
+await writeFile(resolve(hostedRoot, 'STOP'), '');
+const hosted = await prepareNativePolicyValueDataset({ ...args('hosted'), resume: true, maxNewUnits: 0 });
+assert.equal(hosted.status, 'STOPPED'); assert.equal(hosted.completedRecords, 0);
+assert.equal(await readFile(resolve(hostedRoot, 'STOP'), 'utf8'), '');
+assert.equal(await readFile(resolve(hostedRoot, 'supervisor-state.json.123.tmp'), 'utf8'), 'host-in-flight');
+assert.equal(await readFile(resolve(hostedRoot, 'controller.json.123.tmp'), 'utf8'), 'controller-in-flight');
+assert.equal((await readdir(resolve(hostedRoot, 'quarantine'))).length, 1);
+for (const evidence of ['progress.json', 'prepare-progress.json', 'prepared-index.json', 'native-pv-checkpoint.json', 'candidate.json']) {
+  const name = `missingcp_${evidence.replace(/[^a-z]/g, '_')}`, root = resolve(work, name);
+  await mkdir(root); await writeFile(resolve(root, evidence), '{}');
+  await assert.rejects(prepareNativePolicyValueDataset({ ...args(name), resume: true }), /Missing checkpoint|Prepared index/);
+  assert.equal(await readFile(resolve(root, evidence), 'utf8'), '{}');
+}
+const occupied = resolve(work, 'missingcp_prepared'); await mkdir(occupied); await mkdir(resolve(occupied, 'prepared'));
+await writeFile(resolve(occupied, 'prepared/00000000.json'), '{}');
+await assert.rejects(prepareNativePolicyValueDataset({ ...args('missingcp_prepared'), resume: true }), /Missing checkpoint/);
 
 // Corruption and non-prefix evidence are preserved and rejected.
 await prepareNativePolicyValueDataset(args('corruptcp'));

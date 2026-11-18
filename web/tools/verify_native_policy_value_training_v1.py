@@ -261,7 +261,7 @@ class NativeTrainerFixtures(unittest.TestCase):
         changed = copy.deepcopy(request); changed['config']['absoluteDeadlineEpochMs'] += 60000
         with self.assertRaisesRegex(ValueError, 'identity'):
             trainer.run(changed)
-        port = 40000 + int(trainer.hash_bytes(os.path.normcase(str(run)).encode('utf-8'))[:8], 16) % 20000
+        port = 15000 + int(trainer.hash_bytes(os.path.normcase(str(run)).encode('utf-8'))[:8], 16) % 5000
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as occupied:
             if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):
                 occupied.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)

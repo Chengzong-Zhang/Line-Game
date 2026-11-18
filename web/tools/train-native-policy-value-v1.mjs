@@ -27,7 +27,7 @@ async function atomic(path, obj) {
 async function controllerLease(runRoot) {
   const server=createServer(socket=>socket.destroy());
   // Distinct from the inner preparer/Python physical-run-root lease.
-  const port=20000+parseInt(sha(norm(runRoot)+'|native-pv-controller').slice(0,8),16)%20000;
+  const port=10000+parseInt(sha(norm(runRoot)+'|native-pv-controller').slice(0,8),16)%5000;
   await new Promise((yes,no)=>{server.once('error',no);server.listen({host:'127.0.0.1',port,exclusive:true},yes);});
   return server;
 }
@@ -168,6 +168,11 @@ export async function runNativePolicyValueFit(options) {
   const configPath=await physical(options.configPath), configRaw=await readFile(configPath);
   check(sha(configRaw)===options.expectedConfigSha256,'Fit config byte hash mismatch');
   const config=JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(configRaw));validateConfig(config);
+  // The supervisor repeats the same command, incrementing only its attempt
+  // environment. Source/config identity is still checked by both components.
+  const attemptText=process.env.LIFELINE_SUPERVISOR_ATTEMPT??'';
+  const attempt=Number(attemptText);
+  const resume=options.resume||(/^[1-9][0-9]*$/.test(attemptText)&&Number.isSafeInteger(attempt)&&attempt>1);
   const runRoot=resolve(config.runRoot), progressPath=resolve(runRoot,'progress.json');
   const allowed=['working/tmp','working/local_artifacts'].map(p=>resolve(repo,p));
   check(allowed.some(p=>inside(runRoot,p)),'Run root must stay within local artifacts');
@@ -227,7 +232,7 @@ export async function runNativePolicyValueFit(options) {
         'Production fitting requires the existing independent supervisor; marker alone is not proof of its gates');
       if(Date.now()>=config.fit.absoluteDeadlineEpochMs)return{status:'YIELDED_DEADLINE',exitCode:75};
       prepared=await prepareNativePolicyValueDataset({datasetRoot:resolve(config.datasetRoot),manifestPath:resolve(config.manifestPath),
-        expectedManifestSha256:config.manifestSha256,runRoot,resume:options.resume,
+        expectedManifestSha256:config.manifestSha256,runRoot,resume,
         deadlineEpochMs:config.fit.absoluteDeadlineEpochMs,maxNewUnits:options.maxNewPrepareRecords});
       await mirrorPreparation(runRoot,prepared,config.fit.totalUpdates);await verifyInputs();
     }
@@ -243,7 +248,7 @@ export async function runNativePolicyValueFit(options) {
       preparedIndexPath:prepared.indexPath,preparedIndexSha256:prepared.indexSha256,
       parentCandidatePath:resolve(config.parentCandidatePath),parentCandidateSha256:config.parentCandidateSha256,
       sourceHashes:Object.fromEntries(Object.entries(sources).filter(([path])=>!isAbsolute(path))),
-      config:config.fit,resume:options.resume,maxNewUpdates:completedWithoutReceipt?0:options.maxNewUpdates,
+      config:config.fit,resume,maxNewUpdates:completedWithoutReceipt?0:options.maxNewUpdates,
       maxSeconds:completedWithoutReceipt?0:remaining};
     const outcome=await pythonWorker(config.pythonExecutable,request);await verifyInputs();
     check(outcome.signal===null,'Python worker terminated by signal');

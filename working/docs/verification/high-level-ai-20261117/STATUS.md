@@ -1,5 +1,9 @@
 # 高水平 AI Goal 当前阶段成果
 
+## 当前推进重点：真实 C 棋力闭环
+
+用户要求避免过度防御、推动实质改变。C supervisor 首次启动 EEXIST 已最小修复；三项 Node 回归通过，真实监督下 worker 自杀后恢复两个 record，已提交 record 字节与 mtime 不变。见 C-MINIMAL-STARTUP-RESULT-20261118。没有新 Torch 或棋力结果。下一步接新终局数据与 learned-value PUCT 的真实对局入口，准备具体小试训；旧八小时和追加十分钟计算窗口均已关闭。后文“EEXIST 待修”为先前快照。
+
 ## 新增工程窗口已完成并关闭（2026-11-18最新）
 
 用户明确追加最多10分钟工程验证，固定14:54:52.103–15:04:52.103；原首夜截止不改。6项Python合成恢复测试exit0，外层53.516秒，覆盖CPU/CUDA×head-only/joint、四函数故障恢复分支、模型/Adam/RNG/计数、暂停互斥、完成态零预算过期只读与字节不变。四个两步合成g5候选×三输入×CPU/CUDA共24前向对正常JS入口通过1e-4容差；max logits1.18724e-8、prob3.60905e-8、value7.94565e-10。最后数值完成15:01:22.912，15:04:51相关worker0，窗口已关闭，无新Torch/生产任务。C-ENGINEERING-WINDOW-RESULT与原始紧凑收据已归档，合成原模型/状态/请求/响应留local。

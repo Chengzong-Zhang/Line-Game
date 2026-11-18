@@ -808,7 +808,7 @@ def run(request, *, fault=None):
           and Path(request['runRoot']).is_absolute(), 'Absolute run root required')
     run_root = Path(request['runRoot']).resolve(strict=True)
     name = os.path.normcase(str(run_root))
-    port = 40000 + int(hash_bytes(name.encode('utf-8'))[:8], 16) % 20000
+    port = 15000 + int(hash_bytes(name.encode('utf-8'))[:8], 16) % 5000
     # Same physical-root key as the preparer; OS lifetime releases it on exit.
     # A hash collision rejects work rather than permitting duplicate workers.
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as lease:

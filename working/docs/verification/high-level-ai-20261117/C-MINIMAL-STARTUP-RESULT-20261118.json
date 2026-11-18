@@ -1,0 +1,57 @@
+{
+  "schema": "native-c-minimal-startup-engineering-v1",
+  "source_hashes": {
+    "web/web前端/tests/verify-native-policy-value-data-v1.mjs": "174dcaabc10660558a9ea9c8455194bbc05282dd9900ee1b3d922eaf825dc3c6",
+    "web/web前端/tests/verify-native-policy-value-controller-v1.mjs": "60172a42c4dc6738760dcbb02f78d2d5792bd00b9a6caba15cc69509f6c07dd7",
+    "web/web前端/tests/verify-native-policy-value-supervisor-v1.mjs": "df61506f28718d0cb2a81066b14a456fd568cfe6408e276008e3be6c62202975",
+    "web/tools/prepare-native-policy-value-data-v1.mjs": "3e08054d8026d17be93cdaef46cc4f2cede4846c05daafbb2f0ffa7bf4d1b40e",
+    "web/tools/train-native-policy-value-v1.mjs": "51744f71c22159864cff1ef2df3c0f8e1063c0b4c6dcd81c4a650de6d7c6570d",
+    "web/tools/train_native_policy_value_v1.py": "8c547eea35dcc6e113d2946ede33fef4e7a0358eb27a30558fc5a88601074cb2",
+    "web/tools/verify_native_policy_value_training_v1.py": "ac06c0428486bc8b3cb3fe3afd606a4fa1bde791ad9afa65927ed6a462dca977",
+    "web/tools/supervise-ai-experiment-20261117.mjs": "c9aa523fdd126331060015470b327d59543f0ee38d5473c5712e5cb0d64cba2e",
+    "web/tools/supervise-three-player-job.mjs": "b786735c9b8e4d87900116fe17f75f18b8e946c3aaaa0233576b9e2ae65452b6",
+    "web/tools/windows-job-guardian-20261117.ps1": "22d5070a7a106772768a5ea8ee231563f7b1d8b5206094d1d3ef93e9d3a3dd82",
+    "web/tools/native-policy-value-target-unit-v1.mjs": "4b722bf8948eb1ffd8b103443c83e2da2cac12e2dad81587f13b94573c6b33ed",
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe"
+  },
+  "node_version": "v22.22.3",
+  "results": [
+    {
+      "command": "node web/web前端/tests/verify-native-policy-value-data-v1.mjs",
+      "started_utc": "2026-11-18T07:39:43.819Z",
+      "elapsed_ms": 23272.4309,
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "{\"status\":\"PASS_NATIVE_POLICY_VALUE_PREPARATION_FIXTURES\",\"fixture_root\":\"C:\\\\Users\\\\zcz\\\\.codex\\\\worktrees\\\\lifeline-alignment-20261031\\\\line game\\\\working\\\\tmp\\\\native-target-prepare-fixture-g6vDEl\",\"scope\":\"g5 local interruption and source-bound tests; not supervision, training, independent rules or product admission\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-native-policy-value-controller-v1.mjs",
+      "started_utc": "2026-11-18T07:40:07.097Z",
+      "elapsed_ms": 5494.573699999997,
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "{\"status\":\"PASS_NATIVE_PV_CONTROLLER_PREPARE_AND_READONLY\",\"fixture_root\":\"C:\\\\Users\\\\zcz\\\\.codex\\\\worktrees\\\\lifeline-alignment-20261031\\\\line game\\\\working\\\\tmp\\\\native-pv-controller-fixture-A3RC0S\",\"scope\":\"g5 engineering preparation and synthetic immutable-byte acceptance only; no Python, torch, optimizer, real checkpoint or strength\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-native-policy-value-supervisor-v1.mjs",
+      "started_utc": "2026-11-18T07:40:12.591Z",
+      "elapsed_ms": 15566.4604,
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "{\"kind\":\"clean\",\"elapsed_ms\":6938.3803,\"supervisor_status\":\"COMPLETE\",\"attempts\":2,\"abnormal_exits\":0,\"progress_units\":2,\"first_record_unchanged\":true,\"runRoot\":\"C:\\\\Users\\\\zcz\\\\.codex\\\\worktrees\\\\lifeline-alignment-20261031\\\\line game\\\\working\\\\tmp\\\\native-pv-supervisor-fixture-QgIfp4\\\\clean\",\"job_sha256\":\"841e6a216ba0fb0ede50a96aaf0cbba321603be283983d7845038d90a88b9806\",\"progress_sha256\":\"5f3d0e11bf0e80cf622d351a0736aa2ac0ed7f82f00d778312b5a38426e74777\",\"index_sha256\":\"63614b8d04858c5de1dbf78844955ca3a5c40669808306d319b60d03430a87c2\"}\n{\"kind\":\"killed\",\"elapsed_ms\":8139.621900000001,\"supervisor_status\":\"COMPLETE\",\"attempts\":2,\"abnormal_exits\":1,\"progress_units\":2,\"first_record_unchanged\":true,\"runRoot\":\"C:\\\\Users\\\\zcz\\\\.codex\\\\worktrees\\\\lifeline-alignment-20261031\\\\line game\\\\working\\\\tmp\\\\native-pv-supervisor-fixture-QgIfp4\\\\killed\",\"job_sha256\":\"a7ef5a85ba32d51c86d4fffe6545178178b93e07e2db6912b0823b93e9d6fb0d\",\"progress_sha256\":\"465eeeb2fda0c63ead55b1f04782a89866474e7b1e6eab4ea805ee7b07826c08\",\"index_sha256\":\"29cd9289cc2e4bdb0a2ecd0e2552323da26479adf2b364c9c8567d8eb73f52ad\"}\n{\"schema\":\"native-pv-supervised-preparation-fixture-v1\",\"status\":\"PASS_PREPARATION_SUPERVISION_NOT_FITTING\",\"fixture_root\":\"C:\\\\Users\\\\zcz\\\\.codex\\\\worktrees\\\\lifeline-alignment-20261031\\\\line game\\\\working\\\\tmp\\\\native-pv-supervisor-fixture-QgIfp4\",\"results\":[{\"kind\":\"clean\",\"elapsed_ms\":6938.3803,\"supervisor_status\":\"COMPLETE\",\"attempts\":2,\"abnormal_exits\":0,\"progress_units\":2,\"first_record_unchanged\":true,\"runRoot\":\"C:\\\\Users\\\\zcz\\\\.codex\\\\worktrees\\\\lifeline-alignment-20261031\\\\line game\\\\working\\\\tmp\\\\native-pv-supervisor-fixture-QgIfp4\\\\clean\",\"job_sha256\":\"841e6a216ba0fb0ede50a96aaf0cbba321603be283983d7845038d90a88b9806\",\"progress_sha256\":\"5f3d0e11bf0e80cf622d351a0736aa2ac0ed7f82f00d778312b5a38426e74777\",\"index_sha256\":\"63614b8d04858c5de1dbf78844955ca3a5c40669808306d319b60d03430a87c2\"},{\"kind\":\"killed\",\"elapsed_ms\":8139.621900000001,\"supervisor_status\":\"COMPLETE\",\"attempts\":2,\"abnormal_exits\":1,\"progress_units\":2,\"first_record_unchanged\":true,\"runRoot\":\"C:\\\\Users\\\\zcz\\\\.codex\\\\worktrees\\\\lifeline-alignment-20261031\\\\line game\\\\working\\\\tmp\\\\native-pv-supervisor-fixture-QgIfp4\\\\killed\",\"job_sha256\":\"a7ef5a85ba32d51c86d4fffe6545178178b93e07e2db6912b0823b93e9d6fb0d\",\"progress_sha256\":\"465eeeb2fda0c63ead55b1f04782a89866474e7b1e6eab4ea805ee7b07826c08\",\"index_sha256\":\"29cd9289cc2e4bdb0a2ecd0e2552323da26479adf2b364c9c8567d8eb73f52ad\"}],\"scope\":\"Real supervisor/guardian, one actual worker self-kill; no Python, model, optimizer or strength run\"}\n",
+      "stderr": ""
+    }
+  ],
+  "status": "PASS_STARTUP_PREPARATION_ONLY",
+  "scope": "Ordinary Node engineering regression, including owned worker self-kill under the existing supervisor; no Python, optimizer, training or strength run",
+  "limitations": [
+    "Supervisor COMPLETE in this fixture means data preparation only, not model fitting.",
+    "Python lease formula changed but no new Torch run was authorized; older synthetic recovery evidence keeps its old source identity."
+  ]
+}

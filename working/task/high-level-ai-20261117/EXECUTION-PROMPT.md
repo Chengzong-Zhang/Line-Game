@@ -4,6 +4,10 @@
 
 ## 当前事实与续跑入口（2026-11-18，第二轮已完成，C已获授权）
 
+**最新执行纠偏：用户要求“不要过度防御，要推动实质性的改变”。** 优先完成“新 g11 自然终局数据 → value 真实训练 → learned-value PUCT → 同预算完整对局”。只修阻断启动、规则错误、数据损坏或重复完成工作的问题；复用已有监督和恢复，不再叠加 command attestation、身份认证框架或重复审查。下文旧快照按其时点阅读。
+
+**C 监督启动已修。** supervisor 预创建目录导致 EEXIST 的实际阻断已解除；重试自动 resume、临时文件归属和互斥端口冲突一起作最小修正。最终三项 Node 回归全部通过，真实 supervisor/guardian 的一次 worker 自杀恢复保留已完成 record 的 SHA/mtime，无重复生成。见 C-MINIMAL-STARTUP-RESULT-20261118。未运行新的 Python/Torch 或棋力。旧八小时和额外十分钟均关闭，不重置时间；下一轮先把可运行的采样、拟合、对局配置准备好，再一次明确新计算时长。
+
 先读本快照与用户最新回答，再读后文方法。Goal保持active，没有通过棋力准入或手机/真人验收。原入口C:/coding/py/line game保留脏改动只读；实际工作树C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line game，codex/high-level-ai-20261117。不要凭旧PID重启已完成任务。
 
 1. **两轮真实神经训练均已结束。** 首轮40合格标签（32/8，全a族）、CUDA1000更新、候选a82d24c1…；第二轮120（96/24）、120消费复核和CUDA1000更新COMPLETE，候选SHA fb8dc0fda61c9b35a0fe6cc6c034a3cc2a6e6a90d66afffa498ee0d36b4d975b。fit worker09:47:47.424至10:23:03.552、exit0、一次attempt、零异常。不能再写没有g11模型或拟合仍运行。独立fit审查核了封套/来源/base64 payload hash，没torch解码Adam/RNG等内容；过去小盘完整恢复证据另列，不能扩大本次审查。

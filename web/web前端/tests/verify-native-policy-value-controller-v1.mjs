@@ -66,7 +66,16 @@ const configPath=resolve(work,'config.json'),configRaw=json(config);await writeF
 const options={configPath,expectedConfigSha256:sha(configRaw),resume:false,prepareOnly:true,
   maxNewPrepareRecords:1,maxNewUpdates:0,maxSeconds:60};
 const first=await runNativePolicyValueFit(options);assert.equal(first.exitCode,75);assert.equal(first.completedRecords,1);
-const second=await runNativePolicyValueFit({...options,resume:true});assert.equal(second.completedRecords,2);assert.equal(second.exitCode,75);
+const priorAttempt=process.env.LIFELINE_SUPERVISOR_ATTEMPT;
+let second;
+try {
+  process.env.LIFELINE_SUPERVISOR_ATTEMPT='2';
+  second=await runNativePolicyValueFit(options); // supervisor repeats the same CLI
+} finally {
+  if(priorAttempt===undefined)delete process.env.LIFELINE_SUPERVISOR_ATTEMPT;
+  else process.env.LIFELINE_SUPERVISOR_ATTEMPT=priorAttempt;
+}
+assert.equal(second.completedRecords,2);assert.equal(second.exitCode,75);
 const run=config.runRoot,indexRaw=await readFile(resolve(run,'prepared-index.json')),index=JSON.parse(indexRaw);
 const preparedProgress=JSON.parse(await readFile(resolve(run,'progress.json')));
 assert.equal(preparedProgress.stage,'prepare');assert.equal(preparedProgress.progress_units,2);

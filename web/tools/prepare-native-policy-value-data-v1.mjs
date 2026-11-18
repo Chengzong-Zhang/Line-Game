@@ -32,7 +32,7 @@ async function atomic(path, value) {
 }
 async function lease(runRoot) {
   const server = createServer(socket => socket.destroy());
-  const port = 40000 + parseInt(sha(norm(runRoot)).slice(0, 8), 16) % 20000;
+  const port = 15000 + parseInt(sha(norm(runRoot)).slice(0, 8), 16) % 5000;
   await new Promise((done, fail) => {
     server.once('error', fail); server.listen({ host: '127.0.0.1', port, exclusive: true }, done);
   });
@@ -93,9 +93,11 @@ export async function nativeTargetSourceHashes() {
   for (const path of closure.modules) output[localName(path)] = closure.hashes[path];
   return Object.fromEntries(Object.entries(output).sort(([a], [b]) => a.localeCompare(b)));
 }
-async function isolateTemps(dir, quarantine) {
+async function isolateTemps(dir, quarantine, prepared = false) {
   for (const name of await readdir(dir)) {
-    if (!name.endsWith('.tmp')) continue;
+    const owned = prepared ? /^[0-9]{8}\.json\.[0-9a-f-]{36}\.tmp$/
+      : /^(?:prepare-checkpoint|prepare-progress|prepared-index)\.json\.[0-9a-f-]{36}\.tmp$/;
+    if (!owned.test(name)) continue;
     await rename(resolve(dir, name), resolve(quarantine, `${randomUUID()}-${name}`));
   }
 }
@@ -249,24 +251,22 @@ export async function prepareNativePolicyValueDataset(options) {
         && sha(await readFile(input.proofPath)) === row.proof.sha256, 'Proof source drift');
     }
   }
-  if (resume) check(norm(await realpath(runRoot)) === norm(runRoot), 'Resume root must be physical');
-  else {
-    check(norm(await realpath(dirname(runRoot))) === norm(dirname(runRoot)), 'Run root parent must be physical');
-    await mkdir(runRoot); // exclusive new run directory
-  }
+  // The supervisor may already own the root. Existing component evidence is
+  // checked below; unrelated host metadata is left untouched.
+  await mkdir(runRoot, { recursive: true });
+  check(norm(await realpath(runRoot)) === norm(runRoot), 'Run root must be physical');
   const guard = await lease(runRoot);
   try {
     const preparedDir = resolve(runRoot, 'prepared'), quarantine = resolve(runRoot, 'quarantine');
     await mkdir(preparedDir, { recursive: true }); await mkdir(quarantine, { recursive: true });
     check(norm(await realpath(preparedDir)) === norm(preparedDir) && norm(await realpath(quarantine)) === norm(quarantine),
       'Run subdirectory redirected');
-    await isolateTemps(runRoot, quarantine); await isolateTemps(preparedDir, quarantine);
     const cpPath = resolve(runRoot, 'prepare-checkpoint.json'), progressPath = resolve(runRoot, 'prepare-progress.json');
     const identity = digest({ schema: 'native-policy-value-preparation-identity-v1',
       manifest_sha256: expectedManifestSha256, dataset_root: datasetRoot, source_closure: closure,
       node_version: process.version, deadline_epoch_ms: deadlineEpochMs });
     const cpRaw = await optional(cpPath);
-    check(resume ? !!cpRaw : !cpRaw, 'Checkpoint presence disagrees with resume flag');
+    check(resume || !cpRaw, 'Existing checkpoint requires resume');
     const cp = cpRaw ? unseal(JSON.parse(cpRaw))
       : { schema: 'native-policy-value-preparation-checkpoint-v1', identity, completed: [] };
     check(cp.schema === 'native-policy-value-preparation-checkpoint-v1' && cp.identity === identity
@@ -274,10 +274,25 @@ export async function prepareNativePolicyValueDataset(options) {
     check(!await optional(resolve(runRoot, 'prepared-index.json')) || cp.completed.length === manifest.records.length,
       'Prepared index exists before all records were committed');
     if (!cpRaw) {
-      check((await readdir(preparedDir)).length === 0 && !await optional(resolve(runRoot, 'prepared-index.json')),
-        'New run contains prior records or index');
+      const evidence = /^(?:prepare-progress|progress|prepared-index|native-pv-checkpoint|candidate|fit-receipt)(?:[.-]|$)/;
+      const rootNames = await readdir(runRoot);
+      check((await readdir(preparedDir)).length === 0 && !rootNames.some(name => evidence.test(name)),
+        'Missing checkpoint with existing preparation or training evidence');
+      for (const name of rootNames.filter(name => /^prepare-checkpoint\.json\.[0-9a-f-]{36}\.tmp$/.test(name))) {
+        let pending = null;
+        try { pending = JSON.parse(await readFile(resolve(runRoot, name))); } catch (error) {
+          if (!(error instanceof SyntaxError)) throw error;
+        }
+        if (pending) {
+          const body = unseal(pending);
+          check(body.schema === 'native-policy-value-preparation-checkpoint-v1' && body.identity === identity
+            && Array.isArray(body.completed) && body.completed.length === 0,
+          'Uncommitted checkpoint conflicts with current identity or progress');
+        }
+      }
       await atomic(cpPath, seal(cp));
     }
+    await isolateTemps(runRoot, quarantine); await isolateTemps(preparedDir, quarantine, true);
     let progressRaw = await optional(progressPath), progress = progressRaw ? unseal(JSON.parse(progressRaw)) : null;
     if (progress) check(progress.schema === 'native-policy-value-preparation-progress-v1' && progress.identity === identity
       && Number.isSafeInteger(progress.completed_records) && progress.completed_records >= 0
