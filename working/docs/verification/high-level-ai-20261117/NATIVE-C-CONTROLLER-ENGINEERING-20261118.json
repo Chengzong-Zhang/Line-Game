@@ -1,0 +1,65 @@
+{
+  "schema": "native-c-controller-engineering-receipt-v1",
+  "node_version": "v22.22.3",
+  "source_hashes": {
+    "web/web前端/tests/verify-python-candidate-envelope-v1.mjs": "834f2f27205a962f2d64f280a239196dbe0e35dfa7eabd7446babd7e164580bd",
+    "web/web前端/tests/verify-native-policy-value-trained-inference-v1.mjs": "993411f7726e32418669a03b75a11c41dbee5348d0e86f36c0f2cdd7b3810a13",
+    "web/web前端/tests/verify-native-policy-value-controller-v1.mjs": "390a7c83d64bf52af2d55e006a5a09d0f794a6b8ab9c8fbec0dbcc3ab149baf5",
+    "web/tools/python-candidate-envelope-v1.mjs": "e09dee7eb6963e57877d7dfc83dffc7a3e260d7c918935ed5fcc21d70e46e549",
+    "web/tools/native-policy-value-trained-inference-v1.mjs": "f222dced3c33622165a1d84014c9c6a9110cbe99be74d91135335efa3c3a200a",
+    "web/tools/train-native-policy-value-v1.mjs": "946441dd66d66bf28e8c0c270e6e844e0f80ab39640439beb9269db8026d03da",
+    "web/tools/prepare-native-policy-value-data-v1.mjs": "c4660db69dc1f2478bc8b6b6c7859c7109ba5ee382e686dc8de95fa7bb845e37",
+    "web/tools/train_native_policy_value_v1.py": "7de165f5c6bc5af9d243fdfb3218ee51a74f72e792aea558459280f37862c21b",
+    "web/tools/native_policy_value_core_v1.py": "3ac9b0bf15b300f721be4ed6e7924ea935233d67f5fae3ffa61bad98d4abb679",
+    "web/tools/train_defensive_neural_v1.py": "885212439c54a45434596607cba7ae86cdc131dbe71910c41ca31b3d97e3f3a7",
+    "web/tools/native-policy-value-target-unit-v1.mjs": "4b722bf8948eb1ffd8b103443c83e2da2cac12e2dad81587f13b94573c6b33ed",
+    "web/tools/terminal-selfplay-targets-v1.mjs": "1732b8f657ab4d628d15bf0c138c5987c3ce71448aae5d78816f74acde973402",
+    "web/tools/qualify-native-immediate-win-v1.mjs": "c7b529bac250376d36c8c8f0e9575551b721f4cacbeb75bcaac2615e2a9b8b90",
+    "web/tools/pinned-native-policy-value-reference-v1.mjs": "73e895d2f44d4f7c1793229d5ea9c6a162046f2cb4bffdf6ad6b2b105aa75ccb",
+    "web/tools/native-policy-value-inference-v1.mjs": "05ff29a6b8f0a2e8348906cb0120a56247ac0e8181bd389ce58e9dc48b41888c",
+    "web/tools/defensive-neural-encoder-v1.mjs": "2349bab5f349fb7a4162de3f4d65510efcec972b039dd8524a91d196fa9ceca7",
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+    "web/web前端/MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+    "web/web前端/AIEngine.js": "2e7ee491a89afca822b9db6c61eb4da839acdbec1c3fdeaaf9ba7c690c4f62df"
+  },
+  "results": [
+    {
+      "command": "node web/web前端/tests/verify-python-candidate-envelope-v1.mjs",
+      "started_utc": "2026-11-18T06:24:52.100Z",
+      "elapsed_ms": 154.2169,
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "{\"status\":\"PASS_PYTHON_EMBEDDED_CANDIDATE_BYTES\",\"scope\":\"Synthetic JSON transport integrity only; no torch, fitting or source authentication\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-native-policy-value-trained-inference-v1.mjs",
+      "started_utc": "2026-11-18T06:24:52.259Z",
+      "elapsed_ms": 227.21980000000002,
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "{\"status\":\"PASS_TRAINED_INFERENCE_MATH_FIXTURE\",\"scope\":\"Synthetic normal nonzero-value arithmetic only; no fitted weights, torch, game, seal or strength validation\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-native-policy-value-controller-v1.mjs",
+      "started_utc": "2026-11-18T06:24:52.486Z",
+      "elapsed_ms": 4785.6873,
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "{\"status\":\"PASS_NATIVE_PV_CONTROLLER_PREPARE_AND_READONLY\",\"fixture_root\":\"C:\\\\Users\\\\zcz\\\\.codex\\\\worktrees\\\\lifeline-alignment-20261031\\\\line game\\\\working\\\\tmp\\\\native-pv-controller-fixture-81bnDF\",\"scope\":\"g5 engineering preparation and synthetic immutable-byte acceptance only; no Python, torch, optimizer, real checkpoint or strength\"}\n",
+      "stderr": ""
+    }
+  ],
+  "status": "PASS_ENGINEERING_NOT_FITTED",
+  "scope": "New bounded development regressions; no Python executable invocation, torch, optimizer, production data or strength run",
+  "limitations": [
+    "Completed artifacts in controller fixture are synthetic; its payload is not a torch checkpoint.",
+    "No native-to-torch, CPU/CUDA parity, true process-kill or independent supervision gate is verified.",
+    "Original eight-hour experiment remains closed; no experiment resumed or new product model trained."
+  ]
+}

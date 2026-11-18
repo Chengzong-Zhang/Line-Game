@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { parsePythonCandidateEnvelope } from '../../tools/python-candidate-envelope-v1.mjs';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const body=JSON.stringify({message:'braces } [ and " quote 中文',v:0}).replace('"v":0','"v":0.0');
+const raw=Buffer.from(`{"body":${body},"sha256":"${sha(body)}"}`);
+const parsed=parsePythonCandidateEnvelope(raw,sha(raw));
+assert.equal(parsed.body.v,0);assert.equal(parsed.body.message,'braces } [ and " quote 中文');
+assert.equal(parsed.embedded_body_sha256,sha(body));
+assert.notEqual(sha(JSON.stringify(parsed.body)),parsed.embedded_body_sha256);
+const changed=Buffer.from(raw.toString().replace('0.0','1.0'));
+assert.throws(()=>parsePythonCandidateEnvelope(changed,sha(changed)),/embedded-body/);
+assert.throws(()=>parsePythonCandidateEnvelope(raw,'a'.repeat(64)),/raw-byte/);
+const whitespace=Buffer.from(raw.toString()+'\n');
+assert.throws(()=>parsePythonCandidateEnvelope(whitespace,sha(whitespace)),/spelling/);
+const reordered=Buffer.from(`{"sha256":"${sha(body)}","body":${body}}`);
+assert.throws(()=>parsePythonCandidateEnvelope(reordered,sha(reordered)),/exact Python/);
+const bad=Buffer.from([0xc3,0x28]);
+assert.throws(()=>parsePythonCandidateEnvelope(bad,sha(bad)));
+console.log(JSON.stringify({status:'PASS_PYTHON_EMBEDDED_CANDIDATE_BYTES',
+  scope:'Synthetic JSON transport integrity only; no torch, fitting or source authentication'}));
