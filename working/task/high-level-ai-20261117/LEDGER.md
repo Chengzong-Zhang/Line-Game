@@ -1,6 +1,15 @@
 # 持续 Goal 任务表
 
-## 后续 C可靠数据与训练工程（2026-11-18最新）
+## 新增工程窗口已完成并关闭（2026-11-18最新）
+
+用户明确追加最多10分钟工程验证，固定14:54:52.103–15:04:52.103；原首夜截止不改。6项Python合成恢复测试exit0，外层53.516秒，覆盖CPU/CUDA×head-only/joint、四函数故障恢复分支、模型/Adam/RNG/计数、暂停互斥、完成态零预算过期只读与字节不变。四个两步合成g5候选×三输入×CPU/CUDA共24前向对正常JS入口通过1e-4容差；max logits1.18724e-8、prob3.60905e-8、value7.94565e-10。最后数值完成15:01:22.912，15:04:51相关worker0，窗口已关闭，无新Torch/生产任务。C-ENGINEERING-WINDOW-RESULT与原始紧凑收据已归档，合成原模型/状态/请求/响应留local。
+
+同时新增隔离原生PUCT与纯trained-JS evaluator适配器；mock与真实g5特征桥fixture退出0（393/262ms），四模拟对手节点选择fixture退出0；把实际actor符号故意改错的副本退出1，原始源保持通过。policy_mask始终false，不把近似visits直接用于产品标签；没有g11真实模型搜索成本/棋力或手机结论。
+
+已知下一步接口阻断：supervisor预创建runRoot，而fresh preparer独占mkdir同路径会EEXIST，需修复并用Node反例及真实监督集成验证。合成恢复/数值通过不等于native prepare→Python完整链、进程强杀或长期可靠性。当前无新g11产品AI或棋力结果；B开发4胜12负/7胜9负不变，目标iPhone、真人盲测与所有扩展域继续未完，Goal active。
+
+
+## C可靠数据与训练工程实现快照（新增窗口前）
 
 本轮新增持久准备器、Node控制器、Python trainer/恢复fixture、正常trained非零value推理和精确Python嵌入body字节完整性检查。g5持久准备工程fixture已实际exit0/18.600s；Node封套运输、正常非零value手算、prepare-only/合成完成态只读复核分别exit0/154ms、227ms、4.786s。后者未调用Python/Torch，使用合成非Torch checkpoint，不能当实际恢复证明。Python两源只有AST与独立静态复核，尚未导入Torch或运行。C仍没有正式训练后的候选、新对局或棋力结果。
 

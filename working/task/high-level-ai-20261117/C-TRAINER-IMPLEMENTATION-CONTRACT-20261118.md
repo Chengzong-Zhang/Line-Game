@@ -1,5 +1,8 @@
 # C 隔离训练器与可靠恢复：可实施契约草案
 
+最新验证增量：用户追加10分钟窗口已实际完成并关闭，6项合成Python恢复及24行CPU/CUDA/JS数值通过。后续仍缺真实原生prepare→Python→JS及C监督/强杀，已确认fresh mkdir与supervisor预建目录的EEXIST接口冲突；不能用合成通过替代这些门。详见 C-ENGINEERING-WINDOW-RESULT-20261118.md。
+
+
 后续实现状态：本文件是先前的接口设计，不再代表“尚未写任何代码”。持久prepare、Node controller、Python trainer/恢复fixture与正常trained JS推理已有隔离源码；prepare和三项Node工程检查实际通过，Python仅AST/静态复核、未运行Torch。当前状态与证据以NATIVE-C-TRAINER-IMPLEMENTATION-RESULT-20261118.md为准；数据生产、真实恢复、监督、棋力等门仍分别未完成。原设计中的路径/字段例子应对照实际schema读取，不能据本文宣称门已通过。
 
 
