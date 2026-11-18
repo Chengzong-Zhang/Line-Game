@@ -42,3 +42,5 @@ C 两个 profile 都用 d0，外部 10000 ms，内部上限 7500 ms、1024 次�
 - root 在全部前序终态及自己决定启动后，才为这一个 job 配置独立 AtLogOn 入口，不修改当前 final2 的守卫/任务；实际启动前再次运行 `--check-ready` 并核对应 job hash、登录任务路径/参数、源文件与当前进程，确保仍 ≥75 分钟，再用既有 supervisor 一次性启动。`--check-ready` 只读、不启动；启动时刻与校验时刻有间隔，须立即复核时钟，不能把前一次剩余时间当启动时剩余时间。原始 source pins 与10项Windows恢复演练只能覆盖其实际范围，不证明新 guard 已完成登录重启测试。
 
 本方案与 static/config 检查不调用 native 引擎或模型，不执行拟合、对局或 UI，也不修改旧任务、现有存档、基准与产品状态。
+
+追加准备核查（启动前）：root 已通过现有 `nativeSelfplayLoopSourcePins(config)` 实际重算依赖，96项与模板逐项相符，missing/extra/changed均为0。该函数只读文件、解析元数据并校验来源，没有原生走子、网络前向、训练或子进程；这补足静态闭包推导，不代替启动时再次核对和真实训练收据。
