@@ -1,0 +1,87 @@
+{
+  "schema": "native-certified-target-loss-smoke-v1",
+  "status": "PASS_LOSS_GRADIENT_NOT_TRAINED",
+  "bridge_report_sha256": "eadeb7755b1cb44ed6037e78a07cf88d113d8f9d640968eab6f2ef25d3383516",
+  "bridge_protocol_sha256": "2df48abda0d5c27cb313ff9b58dc74074cc65f12de5aae29cd4e1a86b008a916",
+  "numerical_report_sha256": "1f883f4701f2893420101a44ed558a03ac99ec99a4418607b686d22c6ad96760",
+  "candidate_sha256": "33a535fb8cee91421f7f9acd912fb917bc22d06fcc837fcbb02f95a73fbb269c",
+  "source_hashes": {
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\native_policy_value_core_v1.py": "3ac9b0bf15b300f721be4ed6e7924ea935233d67f5fae3ffa61bad98d4abb679",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\train_defensive_neural_v1.py": "885212439c54a45434596607cba7ae86cdc131dbe71910c41ca31b3d97e3f3a7",
+    "C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe": "ab4eea482338433355b60533c0f4af111a0ca21b392b4c4a4db35077de21eda6",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\verify_native_certified_target_loss_v1.py": "b5a55875e96fa50a468a881449cedea1eac918cc21702fcdc5d93c38656814a0"
+  },
+  "bridge_artifact_hashes": {
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-immediate-encoding-937f7138-1427-4bff-addf-3d3f9eb81009\\protocol.json": "2df48abda0d5c27cb313ff9b58dc74074cc65f12de5aae29cd4e1a86b008a916",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-immediate-encoding-937f7138-1427-4bff-addf-3d3f9eb81009\\00-long-before-last-5.prefix.json": "b737ca8c2ced015b6fa34f49d42d07977dacd018e6fbb44e11e160e443760cc7",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-immediate-encoding-937f7138-1427-4bff-addf-3d3f9eb81009\\00-long-before-last-5.proof.json": "bf0492bc5f9a311e05ad89348c818ba8df790b9eac92d3207db884b7c0db2d58",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-immediate-encoding-937f7138-1427-4bff-addf-3d3f9eb81009\\00-long-before-last-5.qualification.json": "edece75ac82cf2ea794ddcb168a30afa1dfb7178bed33a96845ec0349d2fe108",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-immediate-encoding-937f7138-1427-4bff-addf-3d3f9eb81009\\00-long-before-last-5.encoded.json": "3bcb369d795075654cc317075e7f0b74e223a8658d3b94d87607d004a390e30d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-immediate-encoding-937f7138-1427-4bff-addf-3d3f9eb81009\\01-short-before-final-pass.prefix.json": "ade6331b8132c444af6fccac03294eaa94706e11e1f0b662077489bd75dd5266",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-immediate-encoding-937f7138-1427-4bff-addf-3d3f9eb81009\\01-short-before-final-pass.proof.json": "95a313d1ace19d08c6c06ff01969ef2e2d691eea25308a085f0b5cc3acf67416",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-immediate-encoding-937f7138-1427-4bff-addf-3d3f9eb81009\\01-short-before-final-pass.qualification.json": "1d0f2c8500059ece445bfe7efd3d9425960b9e3302fdc964cc1248a7113420aa",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-immediate-encoding-937f7138-1427-4bff-addf-3d3f9eb81009\\01-short-before-final-pass.encoded.json": "63b6edd9d00ebfced35823304346a65904fd86f259b09a6fa146b43426f5fec8"
+  },
+  "results": [
+    {
+      "state": "long-before-last-5",
+      "source_state_sha256": "1135e928d672e464b0222130eb7d6a0f08399dbee294823481738a6942647d9e",
+      "root_actor": "BLACK",
+      "device": "cpu",
+      "target_kind": "native_immediate_win_proof-v1",
+      "combined_loss": 6.495062828063965,
+      "initial_value_prediction": 0.0,
+      "pass_prior": 0.004106998443603516,
+      "value2_bias_gradient_norm": 2.0,
+      "optimizer_step": false
+    },
+    {
+      "state": "long-before-last-5",
+      "source_state_sha256": "1135e928d672e464b0222130eb7d6a0f08399dbee294823481738a6942647d9e",
+      "root_actor": "BLACK",
+      "device": "cuda",
+      "target_kind": "native_immediate_win_proof-v1",
+      "combined_loss": 6.495062828063965,
+      "initial_value_prediction": 0.0,
+      "pass_prior": 0.004106997977942228,
+      "value2_bias_gradient_norm": 2.0,
+      "optimizer_step": false
+    },
+    {
+      "state": "short-before-final-pass",
+      "source_state_sha256": "db979df25a05bd3fd343fcbebf1af84542fc562b111fae7bd2aa8b7076b71821",
+      "root_actor": "BLACK",
+      "device": "cpu",
+      "target_kind": "native_immediate_win_proof-v1",
+      "combined_loss": 10.935111999511719,
+      "initial_value_prediction": 0.0,
+      "pass_prior": 4.8443507694173604e-05,
+      "value2_bias_gradient_norm": 2.0,
+      "optimizer_step": false
+    },
+    {
+      "state": "short-before-final-pass",
+      "source_state_sha256": "db979df25a05bd3fd343fcbebf1af84542fc562b111fae7bd2aa8b7076b71821",
+      "root_actor": "BLACK",
+      "device": "cuda",
+      "target_kind": "native_immediate_win_proof-v1",
+      "combined_loss": 10.935111999511719,
+      "initial_value_prediction": 0.0,
+      "pass_prior": 4.8443507694173604e-05,
+      "value2_bias_gradient_norm": 2.0,
+      "optimizer_step": false
+    }
+  ],
+  "deadline_epoch_ms": 1794981188343,
+  "elapsed_seconds": 6.0939999999973224,
+  "torch_version": "2.7.1+cu118",
+  "cuda_version": "11.8",
+  "cuda_device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "python_version": "3.10.20 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:42:35) [MSC v.1942 64 bit (AMD64)]",
+  "scope": "Two previously verified development immediate-PASS wins; combined supplied-target loss and gradients only.",
+  "limitations": [
+    "No native replay performed here; the same-engine upstream bridge and its frozen artifacts are trusted.",
+    "No optimizer step, training, updated candidate, independent strength, holdout, or recovery verification.",
+    "The original deadline is cooperative and cannot preempt an individual torch operation."
+  ]
+}

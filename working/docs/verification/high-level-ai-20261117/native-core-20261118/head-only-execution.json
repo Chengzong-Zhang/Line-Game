@@ -1,0 +1,25 @@
+{
+  "schema": "head-only-control-execution-v1",
+  "source_sha256": "6e158cf7dee807583e83faed4ca6c1f8d2c7bd39b5ea9776ee68b91e1d75608b",
+  "command": {
+    "python": "C:/Users/zcz/anaconda3/envs/rl310/python.exe",
+    "args": [
+      "web/tools/verify_native_value_head_only_v1.py",
+      "--candidate",
+      "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-policy-value-numerical-20261118-v1\\candidate.json",
+      "--sample",
+      "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000000.json",
+      "--reference-report",
+      "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-policy-value-numerical-20261118-v1\\report.json",
+      "--out",
+      "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-policy-value-head-only-20261118.json"
+    ]
+  },
+  "started_utc": "2026-11-18T05:18:26.031Z",
+  "elapsed_ms": 12142,
+  "exit_code": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "{\"status\": \"PASS_BOUNDED_CONTRAST_NOT_TRAINED\", \"output\": \"C:\\\\Users\\\\zcz\\\\.codex\\\\worktrees\\\\lifeline-alignment-20261031\\\\line game\\\\working\\\\tmp\\\\high-level-ai-20261117\\\\native-policy-value-head-only-20261118.json\", \"sha256\": \"cb647db69e79800c46da064fc974c42f55f6b54e68323836eaee87a0494089d5\"}\r\n",
+  "stderr": ""
+}

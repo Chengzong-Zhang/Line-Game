@@ -1,0 +1,25 @@
+{
+  "schema": "certified-target-loss-execution-v1",
+  "source_sha256": "b5a55875e96fa50a468a881449cedea1eac918cc21702fcdc5d93c38656814a0",
+  "command": {
+    "python": "C:/Users/zcz/anaconda3/envs/rl310/python.exe",
+    "args": [
+      "web/tools/verify_native_certified_target_loss_v1.py",
+      "--bridge-report",
+      "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-immediate-encoding-937f7138-1427-4bff-addf-3d3f9eb81009\\report.json",
+      "--candidate",
+      "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-policy-value-numerical-20261118-v1\\candidate.json",
+      "--numerical-report",
+      "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-policy-value-numerical-20261118-v1\\report.json",
+      "--out",
+      "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-certified-target-loss-20261118.json"
+    ]
+  },
+  "started_utc": "2026-11-18T05:25:43.511Z",
+  "elapsed_ms": 7241,
+  "exit_code": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "{\"status\": \"PASS_LOSS_GRADIENT_NOT_TRAINED\", \"output\": \"C:\\\\Users\\\\zcz\\\\.codex\\\\worktrees\\\\lifeline-alignment-20261031\\\\line game\\\\working\\\\tmp\\\\high-level-ai-20261117\\\\native-certified-target-loss-20261118.json\", \"sha256\": \"8cc84154b61a9456de1a212f7110de64309be3cec6e3257bd8767045c461e3fe\"}\r\n",
+  "stderr": ""
+}

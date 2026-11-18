@@ -1,0 +1,79 @@
+{
+  "schema": "native-core-compact-archive-v1",
+  "scope": "Exact compact development receipts and protocols. No weights, raw trajectories, formal training or strength result.",
+  "original_deadline_epoch_ms": 1794981188343,
+  "entries": [
+    {
+      "sha256": "815a0f9ff230461ca3e9337e6725bee9b1a27d085c2f5540fbf09f10e50e9834",
+      "bytes": 970,
+      "file": "root-proof-fixtures.json",
+      "local_source": "working\\tmp\\high-level-ai-20261117\\native-terminal-root-proof-fixtures-v1.json"
+    },
+    {
+      "sha256": "1c5fe36e207c8e9d4994b00d0543d7cef6fe9314578cfdbcde4daf720c55f2f1",
+      "bytes": 1242,
+      "file": "immediate-win-qualification-fixtures.json",
+      "local_source": "working\\tmp\\high-level-ai-20261117\\native-immediate-win-qualification-fixtures-v1.json"
+    },
+    {
+      "sha256": "34d63201d6cb9da7ec5beec8c673f835db28105bb1da9faa1748da0c3cb4835c",
+      "bytes": 4225,
+      "file": "root-proof-calibration-protocol.json",
+      "local_source": "working\\tmp\\high-level-ai-20261117\\native-root-proof-calibration-b2293a54-ec88-4c3c-a1bf-9501304cfdf3\\protocol.json"
+    },
+    {
+      "sha256": "c6babf8a3c57615a8ffc52a5a7f3f2c5930ccdc6c6a2e913986f2e17624e052a",
+      "bytes": 5396,
+      "file": "root-proof-calibration-summary.json",
+      "local_source": "working\\tmp\\high-level-ai-20261117\\native-root-proof-calibration-b2293a54-ec88-4c3c-a1bf-9501304cfdf3\\summary.json"
+    },
+    {
+      "sha256": "1f883f4701f2893420101a44ed558a03ac99ec99a4418607b686d22c6ad96760",
+      "bytes": 39241,
+      "file": "policy-value-numerical-report.json",
+      "local_source": "working\\tmp\\high-level-ai-20261117\\native-policy-value-numerical-20261118-v1\\report.json"
+    },
+    {
+      "sha256": "cb647db69e79800c46da064fc974c42f55f6b54e68323836eaee87a0494089d5",
+      "bytes": 7223,
+      "file": "head-only-contrast.json",
+      "local_source": "working\\tmp\\high-level-ai-20261117\\native-policy-value-head-only-20261118.json"
+    },
+    {
+      "sha256": "f582d45d056449522ba7bf8e7303691e602c8ff94b721fe360cbe1d53a08841d",
+      "bytes": 1570,
+      "file": "head-only-execution.json",
+      "local_source": "working\\tmp\\high-level-ai-20261117\\native-policy-value-head-only-execution-20261118.json"
+    },
+    {
+      "sha256": "2df48abda0d5c27cb313ff9b58dc74074cc65f12de5aae29cd4e1a86b008a916",
+      "bytes": 9705,
+      "file": "immediate-encoding-protocol.json",
+      "local_source": "working\\tmp\\high-level-ai-20261117\\native-immediate-encoding-937f7138-1427-4bff-addf-3d3f9eb81009\\protocol.json"
+    },
+    {
+      "sha256": "eadeb7755b1cb44ed6037e78a07cf88d113d8f9d640968eab6f2ef25d3383516",
+      "bytes": 2595,
+      "file": "immediate-encoding-report.json",
+      "local_source": "working\\tmp\\high-level-ai-20261117\\native-immediate-encoding-937f7138-1427-4bff-addf-3d3f9eb81009\\report.json"
+    },
+    {
+      "sha256": "8cc84154b61a9456de1a212f7110de64309be3cec6e3257bd8767045c461e3fe",
+      "bytes": 6435,
+      "file": "certified-target-loss.json",
+      "local_source": "working\\tmp\\high-level-ai-20261117\\native-certified-target-loss-20261118.json"
+    },
+    {
+      "sha256": "da812267ef0d8859f7b4ac5c06b635e9d95c88e7f221d24cfc947bbed0fc1626",
+      "bytes": 1590,
+      "file": "certified-target-loss-execution.json",
+      "local_source": "working\\tmp\\high-level-ai-20261117\\native-certified-target-loss-execution-20261118.json"
+    },
+    {
+      "file": "pinned-reference-fixtures.json",
+      "local_source": "working/tmp/high-level-ai-20261117/pinned-reference-fixture-20261118.json",
+      "sha256": "ac8c5ce7e2312c6553764faa86d84f72560fbb350c82dbe6b2859406127c86de",
+      "bytes": 1035
+    }
+  ]
+}

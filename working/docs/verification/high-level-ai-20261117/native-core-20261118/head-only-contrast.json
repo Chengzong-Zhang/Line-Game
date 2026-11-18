@@ -1,0 +1,178 @@
+{
+  "schema": "native-value-head-only-adam-fixture-v1",
+  "status": "PASS_BOUNDED_CONTRAST_NOT_TRAINED",
+  "candidate_sha256": "33a535fb8cee91421f7f9acd912fb917bc22d06fcc837fcbb02f95a73fbb269c",
+  "sample_sha256": "791c3fad254b7c6bfee67384186f62cfe0a04b132d8d23be01ab3e921fad0f18",
+  "sample_id": "opening-a-black-0-white-5-p2",
+  "reference_report_sha256": "1f883f4701f2893420101a44ed558a03ac99ec99a4418607b686d22c6ad96760",
+  "source_hashes": {
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\native_policy_value_core_v1.py": "3ac9b0bf15b300f721be4ed6e7924ea935233d67f5fae3ffa61bad98d4abb679",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\train_defensive_neural_v1.py": "885212439c54a45434596607cba7ae86cdc131dbe71910c41ca31b3d97e3f3a7",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\verify_native_policy_value_core_v1.py": "7ea45f307d0063703347ba992af60d7585353c50a13047c3ae206e2c37dd9e33",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\verify-native-policy-value-core-v1.mjs": "8f38f64f92403380aecb67e0bdd3898fa1e5736e027274be209b80ac31bc0da6",
+    "C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe": "ab4eea482338433355b60533c0f4af111a0ca21b392b4c4a4db35077de21eda6",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\verify_native_value_head_only_v1.py": "6e158cf7dee807583e83faed4ca6c1f8d2c7bd39b5ea9776ee68b91e1d75608b"
+  },
+  "devices": {
+    "cpu": {
+      "end_to_end": {
+        "mode": "end_to_end",
+        "value_before": 0.0,
+        "value_after": 0.01358565129339695,
+        "steps": [
+          {
+            "value_before_step": 0.0,
+            "loss": 1.0,
+            "gradient_norms": {
+              "input.weight": 0.0,
+              "value1.weight": 0.0,
+              "value1.bias": 0.0,
+              "value2.weight": 2.22942852973938,
+              "value2.bias": 2.0
+            }
+          },
+          {
+            "value_before_step": 0.00587358558550477,
+            "loss": 0.9882873892784119,
+            "gradient_norms": {
+              "input.weight": 0.01054297760128975,
+              "value1.weight": 0.032717615365982056,
+              "value1.bias": 0.0099409194663167,
+              "value2.weight": 2.216257333755493,
+              "value2.bias": 1.9881842136383057
+            }
+          }
+        ],
+        "policy_tensor_count": 20,
+        "policy_tensors_unchanged_exact": false,
+        "same_sample_policy_logit_max_drift": 1.8353099822998047,
+        "updated_weights_exported": false,
+        "reference_same_fixture_max_drift": 1.8353099822998047,
+        "absolute_difference_from_reference": 0.0
+      },
+      "head_only": {
+        "mode": "head_only",
+        "value_before": 0.0,
+        "value_after": 0.012532110325992107,
+        "steps": [
+          {
+            "value_before_step": 0.0,
+            "loss": 1.0,
+            "gradient_norms": {
+              "input.weight": null,
+              "value1.weight": 0.0,
+              "value1.bias": 0.0,
+              "value2.weight": 2.22942852973938,
+              "value2.bias": 2.0
+            }
+          },
+          {
+            "value_before_step": 0.00587358558550477,
+            "loss": 0.9882873892784119,
+            "gradient_norms": {
+              "input.weight": null,
+              "value1.weight": 0.032717615365982056,
+              "value1.bias": 0.0099409194663167,
+              "value2.weight": 2.216257333755493,
+              "value2.bias": 1.9881842136383057
+            }
+          }
+        ],
+        "policy_tensor_count": 20,
+        "policy_tensors_unchanged_exact": true,
+        "same_sample_policy_logit_max_drift": 0.0,
+        "updated_weights_exported": false
+      }
+    },
+    "cuda": {
+      "end_to_end": {
+        "mode": "end_to_end",
+        "value_before": 0.0,
+        "value_after": 0.013585650362074375,
+        "steps": [
+          {
+            "value_before_step": 0.0,
+            "loss": 1.0,
+            "gradient_norms": {
+              "input.weight": 0.0,
+              "value1.weight": 0.0,
+              "value1.bias": 0.0,
+              "value2.weight": 2.229428768157959,
+              "value2.bias": 2.0
+            }
+          },
+          {
+            "value_before_step": 0.00587358558550477,
+            "loss": 0.9882873892784119,
+            "gradient_norms": {
+              "input.weight": 0.01054297760128975,
+              "value1.weight": 0.032717615365982056,
+              "value1.bias": 0.009940920397639275,
+              "value2.weight": 2.216257333755493,
+              "value2.bias": 1.9881842136383057
+            }
+          }
+        ],
+        "policy_tensor_count": 20,
+        "policy_tensors_unchanged_exact": false,
+        "same_sample_policy_logit_max_drift": 1.8353116512298584,
+        "updated_weights_exported": false,
+        "reference_same_fixture_max_drift": 1.8353116512298584,
+        "absolute_difference_from_reference": 0.0
+      },
+      "head_only": {
+        "mode": "head_only",
+        "value_before": 0.0,
+        "value_after": 0.012532110325992107,
+        "steps": [
+          {
+            "value_before_step": 0.0,
+            "loss": 1.0,
+            "gradient_norms": {
+              "input.weight": null,
+              "value1.weight": 0.0,
+              "value1.bias": 0.0,
+              "value2.weight": 2.229428768157959,
+              "value2.bias": 2.0
+            }
+          },
+          {
+            "value_before_step": 0.00587358558550477,
+            "loss": 0.9882873892784119,
+            "gradient_norms": {
+              "input.weight": null,
+              "value1.weight": 0.032717615365982056,
+              "value1.bias": 0.009940920397639275,
+              "value2.weight": 2.216257333755493,
+              "value2.bias": 1.9881842136383057
+            }
+          }
+        ],
+        "policy_tensor_count": 20,
+        "policy_tensors_unchanged_exact": true,
+        "same_sample_policy_logit_max_drift": 0.0,
+        "updated_weights_exported": false
+      }
+    }
+  },
+  "optimizer": {
+    "name": "Adam",
+    "learning_rate": 0.001,
+    "steps": 2,
+    "value_target": 1,
+    "target_type": "supplied diagnostic fixture, not observed outcome"
+  },
+  "deadline_epoch_ms": 1794981188343,
+  "elapsed_seconds": 10.515999999988708,
+  "torch_version": "2.7.1+cu118",
+  "cuda_version": "11.8",
+  "cuda_device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "python_version": "3.10.20 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:42:35) [MSC v.1942 64 bit (AMD64)]",
+  "scope": "Same candidate and single already-observed training fixture, two isolated value-only Adam updates on each mode/device.",
+  "limitations": [
+    "Diagnostic comparison only; no new candidate, formal training, independent strength or resume validation.",
+    "Policy preservation measured on one input plus exact tensor equality; not a general numerical or strength claim.",
+    "The supplied +1 is a fixture, not an authenticated terminal target.",
+    "The absolute deadline is cooperative between steps and cannot preempt a single torch operation."
+  ]
+}

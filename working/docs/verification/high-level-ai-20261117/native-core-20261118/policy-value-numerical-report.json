@@ -1,0 +1,337 @@
+{
+  "schema": "native-policy-value-core-bounded-verification-v1",
+  "status": "PASS_NUMERICAL_FIXTURE_NOT_TRAINED",
+  "parent_sha256": "fb8dc0fda61c9b35a0fe6cc6c034a3cc2a6e6a90d66afffa498ee0d36b4d975b",
+  "candidate_sha256": "33a535fb8cee91421f7f9acd912fb917bc22d06fcc837fcbb02f95a73fbb269c",
+  "prepared": [
+    {
+      "id": "opening-a-black-0-white-5-p2",
+      "split": "train",
+      "sha256": "791c3fad254b7c6bfee67384186f62cfe0a04b132d8d23be01ab3e921fad0f18",
+      "state_sha256": "7fff76df1dc46c700c0a61a2efba659e54fd04d8278fa0887bcb63cc5c5fb176",
+      "skip_feature": 0,
+      "filename": "00000000.json"
+    },
+    {
+      "id": "opening-a-black-0-white-5-p1",
+      "split": "train",
+      "sha256": "749788ef28c0b66c958c2a23869e06969468b3f8f9acb99fd6cf2f0de386e961",
+      "state_sha256": "6ed9842268fa28643a928f499142f4433414e0611428cd8ed0fad7c5f718e7cf",
+      "skip_feature": 0,
+      "filename": "00000001.json"
+    },
+    {
+      "id": "opening-a-black-0-white-5-p6",
+      "split": "train",
+      "sha256": "de22ad292a777b1165bbef90734151eac75fa4f5428188da9945c14fc1851d00",
+      "state_sha256": "ef42e7420948e6d39211256fe42d5bfa526b29c3a9a7b7e5c8fc2fe83a0b419d",
+      "skip_feature": 0,
+      "filename": "00000002.json"
+    },
+    {
+      "id": "opening-a-black-4-white-5-p19",
+      "split": "validation",
+      "sha256": "32ce20302b426565b1f91cf5afd63b481a2eaf33d15be34d67379053c9a4c1af",
+      "state_sha256": "865ab84503bd1c035f672c626cbd2e74b9263388568d3b80daa824d50f8ad028",
+      "skip_feature": 0.5,
+      "filename": "00000089.json"
+    },
+    {
+      "id": "opening-b-black-4-white-5-p15",
+      "split": "validation",
+      "sha256": "f847202d3bf54e6013ec1cef5f55d654f02ff19dbb3ef8c3af3f42f8eab1b28e",
+      "state_sha256": "1385f5b29ac872c3a18d407aa6aa678677e73ba9498947a3f7c04aa37ca2cfc1",
+      "skip_feature": 0.5,
+      "filename": "00000091.json"
+    },
+    {
+      "id": "opening-b-black-5-white-4-p12",
+      "split": "validation",
+      "sha256": "7c2aedebdde6ea55d949f95cb02523192b6b0f543c1c1288f94883e70e5cfe44",
+      "state_sha256": "eda38980f3e8bd3fa132fa63150297d7b69d1390164a44ade6fd3ea37aea17bb",
+      "skip_feature": 0.5,
+      "filename": "00000111.json"
+    }
+  ],
+  "exact_parent_tensor_count": 20,
+  "b_js_policy_exact_for_six_rows": true,
+  "max_absolute_errors": {
+    "cpu": {
+      "logits": 0.0000067751021877171524,
+      "probabilities": 7.016752256450154e-7,
+      "value": 6.416504036432791e-9
+    },
+    "cuda": {
+      "logits": 0.000004596036776050028,
+      "probabilities": 4.606153474751018e-7,
+      "value": 1.2692504172684416e-8
+    },
+    "cpu_cuda": {
+      "logits": 0.00000762939453125,
+      "probabilities": 0.0000011622905731201172,
+      "value": 7.450580596923828e-9
+    }
+  },
+  "tolerance": 0.0001,
+  "nonzero_branch": "explicit test-only raw tensor, not a candidate",
+  "gradient_and_two_step_adam": {
+    "cpu": {
+      "value_only_grad": {
+        "value2.bias": 2,
+        "value2.weight": 2.22942852973938,
+        "value1.weight": 0,
+        "input.weight": 0
+      },
+      "policy_only_value_grads_are_none": true,
+      "combined_loss": {
+        "policy_only": 4.483153820037842,
+        "value_only": 1,
+        "combined": 5.483153820037842
+      },
+      "adam_two_steps": {
+        "gradient_norms": [
+          {
+            "value2.bias": 2,
+            "value2.weight": 2.22942852973938,
+            "value1.weight": 0,
+            "input.weight": 0
+          },
+          {
+            "value2.bias": 1.9881842136383057,
+            "value2.weight": 2.216257333755493,
+            "value1.weight": 0.032717615365982056,
+            "input.weight": 0.01054297760128975
+          }
+        ],
+        "policy_logit_max_drift": 1.8353099822998047,
+        "candidate_exported": false
+      }
+    },
+    "cuda": {
+      "value_only_grad": {
+        "value2.bias": 2,
+        "value2.weight": 2.229428768157959,
+        "value1.weight": 0,
+        "input.weight": 0
+      },
+      "policy_only_value_grads_are_none": true,
+      "combined_loss": {
+        "policy_only": 4.483155250549316,
+        "value_only": 1,
+        "combined": 5.483155250549316
+      },
+      "adam_two_steps": {
+        "gradient_norms": [
+          {
+            "value2.bias": 2,
+            "value2.weight": 2.229428768157959,
+            "value1.weight": 0,
+            "input.weight": 0
+          },
+          {
+            "value2.bias": 1.9881842136383057,
+            "value2.weight": 2.216257333755493,
+            "value1.weight": 0.032717615365982056,
+            "input.weight": 0.01054297760128975
+          }
+        ],
+        "policy_logit_max_drift": 1.8353116512298584,
+        "candidate_exported": false
+      }
+    }
+  },
+  "python_rejections": [
+    "wrong_candidate_text_hash",
+    "bad_seal_with_matching_outer_hash",
+    "nonzero_neutral_value2",
+    "wrong_weight_shape",
+    "extra_weight",
+    "nan_weight",
+    "illegal_mask",
+    "nan_node",
+    "asymmetric_relation",
+    "all_target_masks_false",
+    "masked_policy_target_not_null",
+    "masked_value_target_not_null",
+    "policy_mass_on_illegal_action",
+    "negative_policy_mass",
+    "nonunit_policy_sum"
+  ],
+  "js_rejections": [
+    "nonzero_neutral_value2",
+    "wrong_weight_shape",
+    "extra_weight",
+    "nan_weight",
+    "illegal_mask",
+    "nan_node",
+    "asymmetric_relation",
+    "test_only_flag_required"
+  ],
+  "child_outcomes": [
+    {
+      "label": "migrate_cli",
+      "code": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "forward_cli_node_transport",
+      "code": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "label": "cpu_cuda_gradient_and_negative_fixture",
+      "code": 0,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "elapsed_ms": 36291.715299999996,
+  "node_version": "v22.22.3",
+  "absolute_deadline_epoch_ms": 1794981188343,
+  "relative_budget_ms": 90000,
+  "torch_version": "2.7.1+cu118",
+  "cuda_version": "11.8",
+  "cuda_device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "source_and_input_hashes": {
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\verify-native-policy-value-core-v1.mjs": "8f38f64f92403380aecb67e0bdd3898fa1e5736e027274be209b80ac31bc0da6",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\verify_native_policy_value_core_v1.py": "7ea45f307d0063703347ba992af60d7585353c50a13047c3ae206e2c37dd9e33",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\native_policy_value_core_v1.py": "3ac9b0bf15b300f721be4ed6e7924ea935233d67f5fae3ffa61bad98d4abb679",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\native-policy-value-inference-v1.mjs": "05ff29a6b8f0a2e8348906cb0120a56247ac0e8181bd389ce58e9dc48b41888c",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\train_defensive_neural_v1.py": "885212439c54a45434596607cba7ae86cdc131dbe71910c41ca31b3d97e3f3a7",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\defensive-neural-inference-v1.mjs": "3186c48ef55c2913b3101bc1186c7a6851eae2af4499dcdaa1c6959167099889",
+    "C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe": "ab4eea482338433355b60533c0f4af111a0ca21b392b4c4a4db35077de21eda6",
+    "C:\\Program Files\\nodejs\\node.exe": "780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\candidate.json": "fb8dc0fda61c9b35a0fe6cc6c034a3cc2a6e6a90d66afffa498ee0d36b4d975b",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\fit-receipt.json": "abeb0d61aa7ae2edc7ae3b6450544a2dec93714e553cb14ea1878c99aa82982b",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000000.json": "791c3fad254b7c6bfee67384186f62cfe0a04b132d8d23be01ab3e921fad0f18",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000001.json": "749788ef28c0b66c958c2a23869e06969468b3f8f9acb99fd6cf2f0de386e961",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000002.json": "de22ad292a777b1165bbef90734151eac75fa4f5428188da9945c14fc1851d00",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000003.json": "f9d21b959c1ecaacf1d0361dcf037af4ed3ff38e1143ff2b86414ce16d68b680",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000004.json": "991b56ee936a45c6fbd509ff1ea86e2a0f8b5087c2ff066207b27df13b4d136f",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000005.json": "650de014866ffb2438d43cfdf47cc6be197bb23bb9226bfb7927bab259b56ac5",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000006.json": "6bb54a551b13dca7a7e78488e7720568fc554ea21d44846d2526d9e86c7eaaa8",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000007.json": "b193525be0516fad25437f27f4ad7abf663f1cb0d6ce10b24f3da882604dab4b",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000008.json": "71b9d2ff25d4c02f5ac5daee6ec873a873aaeb71b641026c8b2e7c286f4182f6",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000009.json": "a89e058d2caf5943fdbf8380fb3f79d2caeaf87c3c14897d56df1975f8dfcd34",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000010.json": "043bbd7ee52e80b29ad26c83eb460554e4f42a0e315acbb72d7f464d586e7213",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000011.json": "d39e218835b0977c868741889c6f3cfba6023253c384c14d05a22d0f46ee4929",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000012.json": "da619a84d6d6214e187a8e3fa9c53f7c8e1be259528517f2bee2f2f3d677b2da",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000013.json": "cf63d208284c6aae67426b448152e7b83a993d66b4abb4f326fe5517374cc3b3",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000014.json": "bcea5eb952d423ea945c4838415d7db18636d1b63dfd4151b79b7272c9d9434d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000015.json": "87419688d1cb0e188036c116252b5b153a61745bfc68d8ef990b41c60ea3c5b9",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000016.json": "d5c44906e11ed42acb9e14888339317bc341bef65eeb75fe94eaacd645d77ff5",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000017.json": "dc6265141540c25d92f3d4d2017b755da02cde396709fd5bcc3d0390b2022ca2",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000018.json": "1603ff1f1240034904400eec77d9b3bb40d0fd909ce942b64b690cdee8a02ef4",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000019.json": "bdc3aa13f880d6cfdd5896248a8e7b2e17770d8eee13bd56d80f9a8970e7e8ba",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000020.json": "9459305f79ce8b3f3e24295e8682c2a575a7a4d26dc11ecb7e3c10ea5acc14c0",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000021.json": "8ddb251bf0b58e5df8c899addd05885f6f601ae48b8715a9266b880323401fea",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000022.json": "893cd84eaa72c129731848ec73b0951d603717ab5bc98ebc3862d99f53044807",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000023.json": "25c9505c130aae3cbb403a77a2484d188a90134e9eff72ff626674d9eca0df52",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000024.json": "a188257b0c3dafd6d2027402fc34c93da8dddaf1760badd735419d9c443ddc0d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000025.json": "b11eb4aaf3382b430f77c3e3a7faa64b4ec57db5abba42e5b7d7ab99816f8c2e",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000026.json": "72ecce68ae1ea2ca84198fa49e165bdefb8eeab0024de60e9bb138019d0f6a4a",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000027.json": "b66712cd47b967fc08b364c8d6ff668605f282eb5ec56fff00a0111e70d0a13d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000028.json": "8803a447a194550685383baad67343dd186500bd5b738f87017478ddcfa94253",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000029.json": "40c892d41fc33de782ca04cb76904a45bb5dafde8dfb1799b6bcf64d6ff9a48a",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000030.json": "cfca7ab96027f42c1662f45ecc0e6f8c43ae3cda6f4446d9cb403e36bcfb9689",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000031.json": "91be618bc4c860d440c4d5d74b929c80bdc68717839106ec4b6642441028d369",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000032.json": "b32777189a6106357aa786a6679b6655320b22ddb7f8541b74618c91df2e9f8d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000033.json": "2bdec574b5dc787bd998fd52f2bbb1c4e442722db73b9331fefcc3ce6c201c49",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000034.json": "956e015a583ea3e5d41a7a2658c62274f4e9b829f292db3acb85907c246b3c56",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000035.json": "dd98908e1548739156af5b5f163f2afccf52259c06b37dab5751b926e306fd49",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000036.json": "66bc3bd2745959f0d39b4397c06b131308adc3f579b89a48df7804af8615920d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000037.json": "5deed0004e118d488ae985e21cf933b6cc011aba3f9f4dfb763b45f8cfc719f4",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000038.json": "8b43b08a6ae21adb5967a741c7277e71eb606ae7e213c7e3be8695316fd3afa8",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000039.json": "cd7e36da2a82ca4770ba288f275f7f9ba6d6f3c592c30da733d03a32d5b794af",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000040.json": "e2172b7c1fe40dbe139c2ae82ab2d23ba539f1b32d67dcf4306e183322c06cf7",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000041.json": "0bd718841a3e6b7ed4b93c58a036496bd0c79ced8d1ed9c5574b41f60622f4c4",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000042.json": "404657d3b75137f712dc3200d34d70829853e5f1ed60a5fe07e3f25809858db7",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000043.json": "c5266a7b4d57d375fe9412c60a3aa6fa46c1bb7126a6bda3f2676d8bd5108f22",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000044.json": "b0a69eedcf04e54f2245312c6847128e6f199714d97f5103033113794ed434fc",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000045.json": "0f84c7aaa0f9bcbe28d8b01848e5b463043545cae3fd2a4ed14dc3b6753f7af7",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000046.json": "70e3c6ce66614e00768de069f66a5c6c78973d55dac1cde4c16f198abbecaa34",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000047.json": "60543a4da131b1b373e6758d835d046ad093ce24f22cfec7157de9325d2e8b70",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000048.json": "4c9b5e4c63b7aefde8a97041ed97f2d333d9d48e96c81c8a5d139699129afae9",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000049.json": "c451321fc0ceb66208da570a2d5b77b929231180bd5162a19cbab2083460dd20",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000050.json": "4ad3be43fb3a48ed0f2ee0d18f0f0b285c4474f175a0cf59db61fc1a81e32419",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000051.json": "238f8182aa057c825db9b4587a75d1744bbc8f5376685fa2d4612635bf4829e9",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000052.json": "db533d85772d0b5cf69837fbc0257be05d59a3846fe8f270c7ae15e7da921112",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000053.json": "d6ce463d0c2b85b49873de7c3e3056f6e31bef02dc70cd288013b76a0ad78bd2",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000054.json": "6a4aaf5a50b50bfa5c5be20080498c9d652aaab66c96236f2dd7116b719b65ea",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000055.json": "a59caee6834754e6cb0421f4a8e1d98dd9cc8bb356934803d00542fb373bfce8",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000056.json": "c3e9c57fed5da9d4ad7a6a77d7b2f31ee51219588611fe42fdeb446d5bb29bbb",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000057.json": "29e5ac8fb50656c55eb2d762e784d5159341719bea5d5fc3b51c6596248129a6",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000058.json": "e9f6e07fe118f4aecffd76bd889a551ecc3cb043a18754cd67f7ee5045925bbe",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000059.json": "50f0b3da22afbfe3023cb813c72b6bdbdd85ce8ef0738081f95c2ff239df9746",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000060.json": "023444f01e94881696bb3941d5572f768930e652375277e28b37e610d1a0aeaa",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000061.json": "abe85e12186a03ebaf13f4076d20f5da8bd76070e29af0973fcfefef0dd7d344",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000062.json": "204a1fb1b705767412495b0cac0241fae5fcfd85e0e38a9573028dc68de16f08",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000063.json": "99de729fdb5f924b125b38b8c08521ae97f1f9008256126b7405bc0a7ac90d1f",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000064.json": "9ff63f2d22fcf83fa6692afb266ea36ec79180560dedbc13e4636742001327d4",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000065.json": "99915f4e43d136f36d9d7fbe29e12fdb33244fb927c7ef859ca1eed7ac803052",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000066.json": "db0de01b56bc065e8d7ba6c19d78bf3b566197d02f4c113e81dfe4591a3e06c0",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000067.json": "6bbe3a3f1140c961da05c1543570a3de8e1e75f39e86e7e87eb276798a2b0e07",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000068.json": "91d83bb2ac79b5b2574ec10ba6e49236ebba1551fe206239ea8aacbe27d3f918",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000069.json": "fadb89f69a7eb620ae710fccf162b6bfea1e2449939c337de9612a3d097c50ac",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000070.json": "cbbf3b797b63ff4bc703534bc9d0c8bf76f4708a7d37fe2b8b790a2dba69b5ed",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000071.json": "caed6c9a38ab7c822f6b85a8742424be8246bfd2cbeea9aa49bc87d1bd145b3d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000072.json": "bdb3cb6fc89dfb75c13e9276de1efab293a3cd04eb14331fc72e891e767581d2",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000073.json": "8fc1ea26534437492da4c39e7b0fafe869b859b983421891f4e7ac88dd620f5f",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000074.json": "7c51393d55a0f321d749642d41a911c930f5d849e1d05fb828d6ac54399a3ab0",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000075.json": "8007ec2639e1fc1488947f815dfb0bf10df9473d34da2670d27b039e4721f98d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000076.json": "dbd96c20cbc6b28e03a75421b70b034c7f4d8321abcba4a4e567d87568d90611",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000077.json": "a2674a4c9474fb228873bbbac88263400ff191a80b0381a9847d12cdd5457aa8",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000078.json": "ad19f3c28183b0baec5b0d740c690b5e0e7126a88ef5a39960fc3c1219e5743d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000079.json": "4ff239d99449f6a63ee1cc58e8cc8feab35997af4d3b5cd0cb8d5b4b6d665996",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000080.json": "5cacde34c27865cc76af5bf21ec4a601a539c60e452944acf485c41a03a1e85e",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000081.json": "d7eece5220795d4098cac6b01c895f90f47d55836c06baef1e58e240412f35d4",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000082.json": "cf30a5924931feeda970ccd272e36dc15f61caef2a255591caac8d48d2978136",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000083.json": "0d5e3bdd146fe65fdcb1b0b509624df37ab5e91bd5e491e7cb2fff94ec12ccf4",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000084.json": "622514c777ccaa544985462e1fe93451621ed4d8e32fc8ffb3c4996a144655a4",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000085.json": "deb805f7d55156cbde42a1caf807448147ebbb593fa70b8b8d9f8835464875f4",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000086.json": "905ac5688a6692f87dbf110d682e1e6a92c979e5c92f3868cdeeb40d97cbd6d3",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000087.json": "b071c8f04dda94f595e13e103e3eeee9f00c894643a07363cc4165540f0d8a8b",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000088.json": "044daf2b52caa13c8af370d209b725fd00b32a65f9d05bd1537cc544dfa32161",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000089.json": "32ce20302b426565b1f91cf5afd63b481a2eaf33d15be34d67379053c9a4c1af",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000090.json": "55ab7397356efe4008f617b3eb65336e0ae6e5113debd94600b431dab6576e79",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000091.json": "f847202d3bf54e6013ec1cef5f55d654f02ff19dbb3ef8c3af3f42f8eab1b28e",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000092.json": "856106692087149510a147c6eaabdacecf09fc63253af4ff0c926c769075ccd7",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000093.json": "9cfeb7368bd157f1fea16dd2f29357c52f0ed66753f87ec1b5ac8935640453e0",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000094.json": "8bca4110373e3fc9f013f85a79772c718a050cd4b63775b0795a3a7f8a7eb29e",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000095.json": "58cf998c5f548472ef0fa0ec2301073499e40135fe3e085f61097535ee3a74c9",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000096.json": "47d63b46802cc8b52b0fced70d2f6ff4a8184c58a82b5f0e987682443b2b3bf7",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000097.json": "b1d8e6afd529d6ab60b834c4bda67338da4e6eafcb74f3231debff34910fc8fe",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000098.json": "2013112fdbd0eb0955a3245e4115fe338c63b4a389f0a1c279fd015b985d5200",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000099.json": "46bdee2528938dc0231c629559b421288a3328fe643e7699f4ec00ca80e197c0",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000100.json": "22585462f350efe6819a9031b68fd1a3470781a7d95a8d60d6f6de8d78d40537",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000101.json": "37f9dea9b2e0b689d475bbb2cc8af85f4a9c7412e8e5b562127ae72dfacac39d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000102.json": "c0d830eb6707b391637cfe8b78b0306b5feffefff8e58d1fe23ffa398b67eedb",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000103.json": "c364cbe88ab90fd58749589cd366bc620cc98d1268d57c09227ca104aa73808b",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000104.json": "a35ec67c8158999e46232373d0448fee4569d501431ac8f6b2c2873a6045a799",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000105.json": "f33f9eda7ab56238913b3931e59b325a132dfda5a7ce8c331e7a9350bf4cec6f",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000106.json": "21fff59782e1a62928cae169759c05c0c51faca90779babe22455899d2b98377",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000107.json": "afb3b2e886159d91ebc3d2710b0d7b689f17764e89474ceacf348edddbb047f2",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000108.json": "e4d97eb9e2ae5d43edae3a9858fbb6e6258c6d7140a98a0e1e064322cf257cc5",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000109.json": "e0f0b7cd012ce032307821a31c6ebe6ca3b351a562b1b890f4f5607b501ba555",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000110.json": "42df68e2dfd4ae6726191b3c6e5841d71b19decb6ff8093b191e320d084f1fe1",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000111.json": "7c2aedebdde6ea55d949f95cb02523192b6b0f543c1c1288f94883e70e5cfe44",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000112.json": "83a3b2d442cd366d51cec9e620168477c208a69cffa60118954fc29bb58f681d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000113.json": "6fa0592ea3cc456e78a13b4b373c957f22dc9f02ac4e73b1cff6bbba0bb3489e",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000114.json": "1640ee20b7e2bc5183e1ebab77a84ab08bcc43bfe84abf022bc1ca1d35a3aed1",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000115.json": "2830ece7c1905a90aa85549e285f7cc60583ddaff21f8845c383b5f999f09f42",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000116.json": "dff51c48aa3630575eec4ce225a190e1752cb2f6324deec26144946c3d222c29",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000117.json": "b599b77bb77772b5ed3d5cedd936572c2d551187a32eb522a811b230e7a32a4c",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000118.json": "018954bec526218071c61275276c74b7d906bc79f1edd766e08ab92a0d066d4f",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\continuation-standard-g11-20261118-fit-v1\\prepared\\00000119.json": "3f2e4d7dd36487eef7864133277577ccf6a71f627fc8d6fea7f4fe4df135f44a"
+  },
+  "limitations": [
+    "Prepared development states only; validation rows are numerical fixtures, not fit or blind evaluation.",
+    "Two Adam steps are isolated smoke; no resulting model exported, no recovery/supervision test or strength claim.",
+    "Python seal and raw hashes do not independently authenticate the original fit receipt or game rules.",
+    "Dependencies and system/GPU environment are not exhaustively hashed; loaded JS modules precede source hashing.",
+    "Each sequential child has a 45s cap; the absolute deadline and 90s total guard are cooperative and cannot preempt synchronous Node work.",
+    "Hard-kill recovery is not tested."
+  ]
+}

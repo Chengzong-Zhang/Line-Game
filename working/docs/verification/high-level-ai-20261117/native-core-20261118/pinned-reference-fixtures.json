@@ -1,0 +1,18 @@
+{
+  "schema": "pinned-native-policy-value-reference-fixture-receipt-v1",
+  "started_utc": "2026-11-18T05:39:01.736Z",
+  "elapsed_ms": 214.3234,
+  "node": "v22.22.3",
+  "command": "node web/web前端/tests/verify-pinned-native-policy-value-reference-v1.mjs",
+  "source_hashes": {
+    "web/tools/pinned-native-policy-value-reference-v1.mjs": "73e895d2f44d4f7c1793229d5ea9c6a162046f2cb4bffdf6ad6b2b105aa75ccb",
+    "web/web前端/tests/verify-pinned-native-policy-value-reference-v1.mjs": "1e33105feaf859f7182255e9bffd1e71ec0bfa1b55eb9ebe1158528693ceffb5",
+    "web/tools/native-policy-value-inference-v1.mjs": "05ff29a6b8f0a2e8348906cb0120a56247ac0e8181bd389ce58e9dc48b41888c"
+  },
+  "exit_code": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "{\"status\":\"PASS_PINNED_NATIVE_POLICY_VALUE_REFERENCE\",\"scope\":\"bounded g5 zero-tensor reference; raw pin is not Python-seal, fit-source or admission verification\"}\n",
+  "stderr": "",
+  "scope": "Unadmitted g5 zero-tensor engineering fixture; no model fitting or strength claim"
+}
