@@ -287,6 +287,9 @@ export async function runNativePolicyValueFit(options) {
       maxSeconds:completedWithoutReceipt?0:remaining};
     const outcome=await pythonWorker(config.pythonExecutable,request);await verifyInputs();
     check(outcome.signal===null,'Python worker terminated by signal');
+    if(outcome.code===77 && outcome.stdout.length===0
+      && /^TransientCheckpointIOError:/.test(outcome.stderr.split(/\r?\n/,1)[0]))
+      return {status:'RETRYABLE_IO',exitCode:77};
     if(outcome.code!==0){check([75,76].includes(outcome.code),`Python rejected run: ${outcome.stderr.slice(0,2000)}`);
       return{status:(await progress(progressPath))?.status??'YIELDED',exitCode:outcome.code};}
     const lines=outcome.stdout.trim().split(/\r?\n/), summary=JSON.parse(lines[0]);

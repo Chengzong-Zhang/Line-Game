@@ -1,0 +1,62 @@
+{
+  "schema": "lifeline-native-fit-windows-io-fix-v1",
+  "status": "PASS_BOUNDED_IO_RETRY_AND_AUTOMATIC_RESUME",
+  "result": {
+    "status": "PASS_NATIVE_FIT_IO_SUPERVISOR",
+    "scope": "test-only g5 real Windows sharing violation, two bounded CPU fits; no strength or product admission",
+    "candidate_sha256": "955f9b34bc139c883411be165d3a0189fbf30662aba42d49bf1167899a9979a5",
+    "training_identity": "54df47862abc06b3483cb586f404b5a39f1951270c5ff7a391daa6de42706013",
+    "checkpoint_payload_sha256": "d2b6eb0ffd52a4cf691caff892adb52ce12a3d52afbb3e9db26fdf1d61c79135",
+    "full_state_comparison": "model, Adam, CPU/sampling RNG and counters equal",
+    "clean_attempts": 1,
+    "recovery_attempts": 2,
+    "first_exit": 77,
+    "second_exit": 0,
+    "updates": 6,
+    "policy_updates": 6,
+    "value_updates": 6,
+    "limitation": "Equality of final full-state payload and candidate supports exact recovery, not an independently replayed update trace.",
+    "work": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\native-fit-io-supervisor-yGzc0t"
+  },
+  "source_hashes": {
+    "web/tools/train_native_policy_value_v1.py": "f6737a430b272a78e02a20c89aedb9fac9c60e074bd05d3f3b14c65873269848",
+    "web/tools/train-native-policy-value-v1.mjs": "9266e2a45b89096a4ed584915888a57f8791c084c12fc768f20352ab1d829907",
+    "web/tools/verify_native_fit_atomic_io_v1.py": "b790e9b8a28dfe1242d1ab94ac6d7b4e23fde2d976a6f976be2365a49188e6c2",
+    "web/tools/verify-native-fit-io-supervisor-v1.mjs": "ccaaf01fb7255998e1664523b4165325ee285d60d086467cb6233bd837c89538",
+    "web/tools/verify-native-fit-io-supervisor-v1-helper.py": "b34abc73c9549159004406f1d24888ae0c04c7d87e9ca0d3376f8ff1a3d05d20"
+  },
+  "global_deadline_epoch_ms": 1795034400277,
+  "old_product_fit": {
+    "unchanged_training_identity": "e0fee19297dc0245841cc2f1489ab47a82173ac5fd1512e42c86aa1218648b44",
+    "progression": [
+      226,
+      274,
+      300
+    ],
+    "candidate_sha256": "27db6a6e2d32f3efda4d6e2c2b9112717871813f1f1050de8525af86e7cce8a6",
+    "method": "Old frozen source completed via verified full-state copies into new supervisor roots. No prior FATAL/temporary evidence was overwritten."
+  },
+  "checks": [
+    {
+      "command": "<rl310 python> web/tools/verify_native_fit_atomic_io_v1.py",
+      "exit_code": 0,
+      "tests": 5,
+      "scope": "Current-source standard-library extraction; real Windows non-delete-sharing lock and injected 5/32/33 bounded failures."
+    },
+    {
+      "command": "node web/tools/verify-native-fit-io-supervisor-v1.mjs --dataset 'C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\native-search-data-fixture-MIQGBu\\dataset' --parent 'C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\native-pv-test-only-xdldk24x\\cpu-head_only\\parent.json' --python 'C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe' --absolute-deadline-ms 1795034400277",
+      "exit_code": 0,
+      "scope": "Real CPU g5 controller->exit77->independent supervisor automatic retry. Clean and resumed full model/Adam/RNG/counters and candidate bytes match."
+    }
+  ],
+  "failed_precheck": {
+    "root": "working/tmp/native-fit-io-supervisor-ccAq7E",
+    "cause": "Unrelated controller lease port 13030 was occupied; three exit76 attempts made no training progress. Preserved. Test now probes its own fresh-root controller/preparer ports before freezing the job."
+  },
+  "change": "Eight Windows replace attempts reuse one fsynced temporary. Exhaustion preserves evidence and emits dedicated exit77; controller passes only recognized marker/no-stdout, supervisor bounds retries. Other errors retain fatal handling.",
+  "limitations": [
+    "WinError5 can also be a permanent permission problem; bounded retry does not authenticate its cause.",
+    "The original production conflict holder was not identified.",
+    "Engineering fits are synthetic test-only g5, not a new product model or strength evidence."
+  ]
+}

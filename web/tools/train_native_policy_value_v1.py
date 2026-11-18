@@ -30,6 +30,10 @@ class LeaseBusy(OSError):
     """An OS-owned run-root lease is already held or unavailable."""
 
 
+class TransientCheckpointIOError(OSError):
+    """A bounded Windows atomic-replace retry budget was exhausted."""
+
+
 def check(ok, message):
     if not ok:
         raise ValueError(message)
@@ -497,7 +501,18 @@ def atomic(path, data):
         file.write(data)
         file.flush()
         os.fsync(file.fileno())
-    os.replace(tmp, path)
+    # Windows readers can briefly block replacement without FILE_SHARE_DELETE.
+    # Reuse the fully fsynced temp; do not remove evidence after exhaustion.
+    for attempt in range(8):
+        try:
+            os.replace(tmp, path)
+            return
+        except OSError as exc:
+            if os.name != 'nt' or getattr(exc, 'winerror', None) not in (5, 32, 33):
+                raise
+            if attempt == 7:
+                raise TransientCheckpointIOError(f'Atomic replace retry limit: {path}; preserved {tmp}') from exc
+            time.sleep(.01 * (attempt + 1))
 
 
 def sealed_bytes(body):
@@ -1013,6 +1028,9 @@ if __name__ == '__main__':
             print(json.dumps({'status': 'COMPLETE_FIT_NOT_ADMITTED', 'candidate_sha256': hash_bytes(candidate_raw),
                               'identity': candidate['identity'], 'step': candidate['step']}, separators=(',', ':')))
         sys.exit(code)
+    except TransientCheckpointIOError as exc:
+        print(f'TransientCheckpointIOError: {exc}', file=sys.stderr)
+        sys.exit(77)
     except LeaseBusy as exc:
         print(f'{type(exc).__name__}: {exc}', file=sys.stderr)
         sys.exit(76)
