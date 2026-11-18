@@ -1,0 +1,42 @@
+{
+  "schema": "lifeline-native-pv-play-lab-v2-engineering-v1",
+  "status": "BUILT_STATIC_AND_SYNTHETIC_VERIFIED_NOT_BROWSER_VERIFIED",
+  "candidate_sha256": "d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15",
+  "bundle": "working/tmp/high-level-ai-20261117/native-pv-play-lab-v2/580a710637ce3a6efe74f32ffb847419e9fd3509be7f6146fa20651a04da3d94",
+  "bundle_version": "580a710637ce3a6efe74f32ffb847419e9fd3509be7f6146fa20651a04da3d94",
+  "resources": 139,
+  "bundle_manifest_sha256": "18463743669df608d071f0acf6bfab44e94c1ca483ded6b488ffc0030debbacd",
+  "build_receipt_sha256": "6e92853449d15c66e8f2ae34940bd1809e0c1f46aa90b9f97eea2c594fea8e47",
+  "source_sha256": {
+    "web/tools/build-native-pv-play-lab-v2.mjs": "32e51734e8e38138d188d03e0c5a73652124a6c80af9eec7da383a3e97e5f637",
+    "web/tools/native-pv-play-lab-v2/app.mjs": "bd3ebf730029a4e10196211e13063148b4c5e40ac4c1ac004e0fff873b6e1927",
+    "web/tools/native-pv-play-lab-v2/worker.mjs": "0e29acd700570eea879722e341ffbadcae1eea3ac9a1ff7db942645a8d1f1698",
+    "web/tools/native-pv-play-lab-v2/budget.mjs": "66f9bf8e96f0c57df7834f58c2106315fadb9af005ed4fb742bb1d7c05046f1a",
+    "web/tools/native-pv-play-lab-v2/transaction.mjs": "64383b22b5b9fa7b3a9dbbe56ade8bb2ddb32f277c71f7f5e2262c50577dff49",
+    "web/tools/verify-native-pv-play-lab-v2.mjs": "1b6684e6bd3e00b6d5bece1bb69da6e308afbc4a226e8ba3ac27aa6b87a47c0c",
+    "web/tools/verify-native-pv-play-session-v2.mjs": "ef84d67726e3d9e247c9f5bca9e1a972db1218eff4a55970b4f61ec79d3eadba"
+  },
+  "fixture_command": "node web/tools/verify-native-pv-play-lab-v2.mjs",
+  "fixture_exit_code": 0,
+  "syntax": "all seven v2 sources node --check exit 0",
+  "build_command": "node web/tools/build-native-pv-play-lab-v2.mjs --candidate ABS_ROUND2_JOINT_CANDIDATE --fit-receipt ABS_ROUND2_JOINT_RECEIPT --candidate-sha256 d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15",
+  "build_exit_code": 0,
+  "static_bundle_check": "all manifest resource lengths and hashes, offline worker, candidate and v2 budget/storage/config and exact v2 bundled source bytes",
+  "budget": {
+    "timeMs": 7500,
+    "maxSimulations": 1024,
+    "maxNodes": 2048,
+    "maxDepth": 16,
+    "proofTimeMs": 75,
+    "cPuct": 1.4,
+    "priorMix": 0.05
+  },
+  "scope": [
+    "Real GameController and GameEngine with synthetic clock and stubbed canvas/render, no real browser.",
+    "The simulated slow move, terminal PASS, late record commit and render-error reentry restore serialized rule state and actions and do not write mocked storage.",
+    "V2 session verifier replayed synthetic empty and AI sessions and rejected altered budget, late accepted time, candidate mismatch and v1 format.",
+    "No browser or real candidate forward/search, human play, mobile or product admission tested. A committed on-time move can still render after deadline.",
+    "If restoreMatchState fails or the state does not match, the hard-fault lock prevents further persistence and interaction and preserves the previous stored session; in-memory rule state cannot be claimed restored in that exceptional case."
+  ],
+  "prior_bundle_preserved": "working/tmp/high-level-ai-20261117/native-pv-play-lab-v2/2b7f0cce0d530ab37dcbfcb27564b278283c1380281fca346c1a9a05aff2b0a2"
+}
