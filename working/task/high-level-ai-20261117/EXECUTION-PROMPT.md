@@ -22,6 +22,7 @@
 2. `standard_corpus`（Terra high）：独占120版fit/eval准备器和124组parity脚本。已静态实现并绑定新协议，不能改SOURCES14、teacher、trainer/Python、encoder/inference及v5runner。正常准备/实际消费与拟合由总控安排；不是让agent同时偷偷训练。
 3. `teacher_reply_coverage`（Terra xhigh）：独占新的RAW-POLICY-FAILURE-DIAGNOSIS.md/json，从原始两首步、PASS取证和单状态官方teacher记录收敛机制证据。不把无穷搜索最优、永久结构或全局必胜写进有限搜索结论。
 4. 数据完成先独立核：96/24、总120、原40字节/正式RECOVERED_SAMPLE证明、新80搜索分母、group/phase/actor/PASS覆盖及source-bound lineage。更多合格数据不等于训练成功，更不等于棋力提高。
+   已新增独立只读入口`node working/task/high-level-ai-20261117/verify-continuation-data-evidence.mjs ABS_DATA_RUN ABS_NEW_OUTPUT_JSON`，只在supervisor/progress终态后运行，输出wx且位于run之外。它核原40的200份复制及新producer/manifest lineage，不重跑教师；原生深度契约允许合格全终局的实际3层，不能擅自改为必须4层。运行中提前拒绝的有界负例已实际通过，但终态完整核验尚未执行。
 5. 使用`prepare-defensive-continuation-fit-20261118.mjs --prepare ABS_COMPLETE_DATA ABS_NEW_FIT`冻结拟合，核预期身份再启动独立supervisor。官方train-defensive-policy-v1.mjs，CUDA、1000更新、batch16/lr.001/seed20261118，120个首次消费全部独立复核。新manifest不复用旧prepared缓存，首次即--resume；完整receipt/progress/candidate封口须一致。
 6. 完成拟合后串行124组parity（120+4），沿已有恢复内核的已通过证据；只有新变化/失败才扩大测试。准备c/d同四对手16局，再用120版eval准备器绑定身份并启动监督。此时c/d已看过，只称重复开发对照。逐行动提交、原生重放、对手/座位/开局WDL和失败分母照实报告。
 7. 对比前后两模型的误差与实际动作，包括已知错误PASS作为开发诊断；不要据此调后再称盲测。样本32→96但updates固定，改变每样本期望抽样次数，改善不能只归因于开局多样性。计算难度筛选、有限目标与长期争胜错配、表示不足和搜索外层差异均继续保留为竞争假设。
