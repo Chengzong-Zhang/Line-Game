@@ -433,7 +433,7 @@ export async function main(args) {
     (v3 && (!Array.isArray(config.openings) || config.openings.length < 1 || config.openings.length > 2 ||
       new Set(config.openings.map(o => o?.id)).size !== config.openings.length ||
       config.openings.some(o => !allowed(o, ["id", "actions"]) || !/^[a-z0-9-]{1,32}$/.test(o.id ?? "") ||
-        !Array.isArray(o.actions) || o.actions.length < 1 || o.actions.length > 4 ||
+        !Array.isArray(o.actions) || o.actions.length < (v6 ? 0 : 1) || o.actions.length > 4 ||
         o.actions.some(a => !allowed(a, ["type", "actor", "point"]) || !["BLACK", "WHITE"].includes(a.actor) ||
           !["move", "pass"].includes(a.type) || (a.type === "pass" ? a.point !== null :
             !Array.isArray(a.point) || a.point.length !== 2 || !a.point.every(Number.isInteger)))))) ||
