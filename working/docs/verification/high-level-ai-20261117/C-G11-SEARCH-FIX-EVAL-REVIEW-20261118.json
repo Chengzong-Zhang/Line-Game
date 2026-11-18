@@ -1,0 +1,255 @@
+{
+  "schema": "c-g11-search-fix-eval-review-v1",
+  "old": {
+    "config_sha256": "8bb5f4a2775ec972c8d6295e31d307f03264b2c1fca651b178a692b8022b68ea",
+    "checkpoint_sha256": "e643cb57d3c19ce7493c5986d4bcb94c2d75da712ca6929d043bd29b43847d1b",
+    "summary_sha256": "27c05e61532746e91af4750fc6b4a6981c6b054657c3f6a6091a74012b32699a",
+    "supervisor_sha256": "b5212f1625bd9d91782f77faa482e76553ff92e824f0836c05f225a2d3b48daf",
+    "worker_exit_sha256": "29165d81f8ee6c554d0251b3fca72de632b7cbbe0a7f102b21df2077a4d4e9a6",
+    "games": [
+      {
+        "id": "opening-eval-1-black-0-white-1",
+        "seat": "BLACK",
+        "opponent": "same_candidate_policy",
+        "status": "terminal",
+        "winner": "WHITE",
+        "result": "loss",
+        "area": {
+          "BLACK": 1,
+          "WHITE": 63
+        },
+        "timeout": null,
+        "actions": 52
+      },
+      {
+        "id": "opening-eval-1-black-1-white-0",
+        "seat": "WHITE",
+        "opponent": "same_candidate_policy",
+        "status": "terminal",
+        "winner": "WHITE",
+        "result": "win",
+        "area": {
+          "BLACK": 1,
+          "WHITE": 54
+        },
+        "timeout": null,
+        "actions": 30
+      },
+      {
+        "id": "opening-eval-1-black-0-white-2",
+        "seat": "BLACK",
+        "opponent": "minimax3",
+        "status": "terminal",
+        "winner": "WHITE",
+        "result": "loss",
+        "area": {
+          "BLACK": 8,
+          "WHITE": 18
+        },
+        "timeout": null,
+        "actions": 13
+      },
+      {
+        "id": "opening-eval-1-black-2-white-0",
+        "seat": "WHITE",
+        "opponent": "minimax3",
+        "status": "timeout",
+        "winner": null,
+        "result": null,
+        "area": null,
+        "timeout": {
+          "actor": "WHITE",
+          "response_ms": 3028.0028000000166
+        },
+        "actions": 5
+      }
+    ],
+    "profiles": {
+      "search": {
+        "actions": 49,
+        "acceptance_within_budget": 49,
+        "decision_sources": {
+          "PUCT_APPROX_VISITS": 48,
+          "IMMEDIATE_NATURAL_WIN": 1
+        },
+        "visits": 3053,
+        "network": 2894,
+        "terminal": 159,
+        "proven": null,
+        "root_coverage_complete": null,
+        "cooperative_timeout": 2,
+        "response_p95_ms": 2734.3919000000024,
+        "response_max_ms": 2887.542400000002,
+        "acceptance_p95_ms": 2767.140800000001,
+        "acceptance_max_ms": 2907.0687
+      },
+      "same_candidate_policy": {
+        "actions": 41,
+        "acceptance_within_budget": 41,
+        "decision_sources": {
+          "PRIORS_FALLBACK": 41
+        },
+        "visits": 0,
+        "network": 0,
+        "terminal": 0,
+        "proven": null,
+        "root_coverage_complete": null,
+        "cooperative_timeout": 0,
+        "response_p95_ms": 482.9434000000001,
+        "response_max_ms": 513.8342999999995,
+        "acceptance_p95_ms": 498.42709999999715,
+        "acceptance_max_ms": 530.7747999999992
+      },
+      "minimax3": {
+        "actions": 10,
+        "acceptance_within_budget": 10,
+        "decision_sources": {},
+        "visits": null,
+        "network": null,
+        "terminal": null,
+        "proven": null,
+        "root_coverage_complete": null,
+        "cooperative_timeout": null,
+        "response_p95_ms": 2743.557299999986,
+        "response_max_ms": 2743.557299999986,
+        "acceptance_p95_ms": 2759.8505000000005,
+        "acceptance_max_ms": 2759.8505000000005
+      }
+    },
+    "native_replay": {
+      "status": "PASS",
+      "sha256": "3d6e41947db8b4123813f1c01b996b71012db955848d4247556ce61318d858c5"
+    }
+  },
+  "new": {
+    "config_sha256": "075ad7916a0e9efc7a78cc95bb218af9d2b838a08c7a896768ce5d590f5e994e",
+    "checkpoint_sha256": "42190279eac6b0d0bed066fdcad0b61c22da6fa106dc9fc3a3ad2b2ec594618a",
+    "summary_sha256": "23afd99f41c7903aec0226abae6cfae596202f3e7d6bd833641b9eef7340d861",
+    "supervisor_sha256": "5a48be47c4af9e4cbe1a821c3f0be8edbc94102b60e6387f4f6e4d56cb73305e",
+    "worker_exit_sha256": "d7ac5e9428327fca40db01eda19e0c0b7c49cf67488881f24c1851f2a24c4a61",
+    "games": [
+      {
+        "id": "opening-eval-1-black-0-white-1",
+        "seat": "BLACK",
+        "opponent": "same_candidate_policy",
+        "status": "terminal",
+        "winner": "WHITE",
+        "result": "loss",
+        "area": {
+          "BLACK": 1,
+          "WHITE": 63
+        },
+        "timeout": null,
+        "actions": 52
+      },
+      {
+        "id": "opening-eval-1-black-1-white-0",
+        "seat": "WHITE",
+        "opponent": "same_candidate_policy",
+        "status": "terminal",
+        "winner": "WHITE",
+        "result": "win",
+        "area": {
+          "BLACK": 8,
+          "WHITE": 48
+        },
+        "timeout": null,
+        "actions": 25
+      },
+      {
+        "id": "opening-eval-1-black-0-white-2",
+        "seat": "BLACK",
+        "opponent": "minimax3",
+        "status": "terminal",
+        "winner": "WHITE",
+        "result": "loss",
+        "area": {
+          "BLACK": 8,
+          "WHITE": 18
+        },
+        "timeout": null,
+        "actions": 13
+      },
+      {
+        "id": "opening-eval-1-black-2-white-0",
+        "seat": "WHITE",
+        "opponent": "minimax3",
+        "status": "terminal",
+        "winner": "WHITE",
+        "result": "win",
+        "area": {
+          "BLACK": 8,
+          "WHITE": 22
+        },
+        "timeout": null,
+        "actions": 47
+      }
+    ],
+    "profiles": {
+      "search": {
+        "actions": 69,
+        "acceptance_within_budget": 69,
+        "decision_sources": {
+          "PUCT_APPROX_VISITS": 67,
+          "IMMEDIATE_NATURAL_WIN": 2
+        },
+        "visits": 4275,
+        "network": 3169,
+        "terminal": 33,
+        "proven": 1073,
+        "root_coverage_complete": 67,
+        "cooperative_timeout": 5,
+        "response_p95_ms": 2761.1057999999903,
+        "response_max_ms": 2787.9516000000003,
+        "acceptance_p95_ms": 2790.325899999996,
+        "acceptance_max_ms": 2819.787400000001
+      },
+      "same_candidate_policy": {
+        "actions": 38,
+        "acceptance_within_budget": 38,
+        "decision_sources": {
+          "PRIORS_FALLBACK": 38
+        },
+        "visits": 0,
+        "network": 0,
+        "terminal": 0,
+        "proven": 0,
+        "root_coverage_complete": 0,
+        "cooperative_timeout": 0,
+        "response_p95_ms": 397.47819999999774,
+        "response_max_ms": 401.133600000001,
+        "acceptance_p95_ms": 407.2039000000077,
+        "acceptance_max_ms": 408.41590000000724
+      },
+      "minimax3": {
+        "actions": 30,
+        "acceptance_within_budget": 30,
+        "decision_sources": {},
+        "visits": null,
+        "network": null,
+        "terminal": null,
+        "proven": null,
+        "root_coverage_complete": null,
+        "cooperative_timeout": null,
+        "response_p95_ms": 2628.46669999999,
+        "response_max_ms": 2647.979700000011,
+        "acceptance_p95_ms": 2663.5938000000024,
+        "acceptance_max_ms": 2696.288400000005
+      }
+    },
+    "native_replay": {
+      "status": "PASS",
+      "sha256": "b95777f8824e963c0df1fdf469298ce751e8c03e88076a5a6b4ec187845ceac7"
+    }
+  },
+  "candidate_sha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9",
+  "old_response_timeout_ms": 3000,
+  "new_response_timeout_ms": 5000,
+  "percentile": "nearest rank ceil(0.95*n), accepted actions only",
+  "limitations": [
+    "Previously observed single opening, not blind or independent evaluation.",
+    "Response timeout changed from 3000 to 5000ms; outcome difference is not attributable solely to search fixes.",
+    "Old record has no proven-leaf field; null means not separately recorded, not zero.",
+    "Leaf categories count backups, not unique positions; same-engine replay is not an independent rule implementation."
+  ]
+}

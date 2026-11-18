@@ -7,7 +7,7 @@ import { proveNativeTerminalRoots } from './native-terminal-root-proof-v1.mjs';
 const check = (ok, message) => { if (!ok) throw new Error(message); };
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const copyAction = action => ({ type: action.type, point: action.point === null ? null : [...action.point] });
-const stats = () => ({ visits: 0, valueSum: 0, network_leaves: 0, terminal_leaves: 0 });
+const stats = () => ({ visits: 0, valueSum: 0, network_leaves: 0, terminal_leaves: 0, proven_leaves: 0 });
 
 // Native fresh transaction, including roots, complete history, cache and revisions.
 function cloneEngine(source) {
@@ -42,7 +42,8 @@ export function searchNativePolicyValue(engine, evaluator, options) {
       && engine.rootActionsRemaining[p]?.add === 0 && engine.rootActionsRemaining[p]?.relocate === 0),
   'Unsupported or incomplete search state');
   check(typeof evaluator === 'function' && options && typeof options === 'object' && !Array.isArray(options)
-    && Object.keys(options).every(k => ['testOnly','maxSimulations','maxNodes','maxDepth','timeMs','cPuct','priorMix','proofTimeMs','clock'].includes(k))
+    && Object.keys(options).every(k => ['testOnly','maxSimulations','maxNodes','maxDepth','timeMs','cPuct','priorMix','proofTimeMs','clock',
+      'forceRootCoverage','proveLeafPassWins'].includes(k))
     && typeof options.testOnly === 'boolean' && (options.testOnly ? engine.gridSize === 5 : engine.gridSize === 11)
     && Number.isInteger(options.maxSimulations) && options.maxSimulations >= 0 && options.maxSimulations <= 10000
     && Number.isInteger(options.maxNodes) && options.maxNodes >= 1 && options.maxNodes <= 10000
@@ -51,9 +52,11 @@ export function searchNativePolicyValue(engine, evaluator, options) {
     && Number.isFinite(options.proofTimeMs) && options.proofTimeMs >= 0 && options.proofTimeMs <= options.timeMs
     && Number.isFinite(options.cPuct) && options.cPuct > 0 && options.cPuct <= 100
     && Number.isFinite(options.priorMix) && options.priorMix >= 0 && options.priorMix <= 1
-    && (options.clock === undefined || typeof options.clock === 'function'), 'Invalid bounded search configuration');
+    && (options.clock === undefined || typeof options.clock === 'function')
+    && (options.forceRootCoverage === undefined || typeof options.forceRootCoverage === 'boolean')
+    && (options.proveLeafPassWins === undefined || typeof options.proveLeafPassWins === 'boolean'), 'Invalid bounded search configuration');
   // Capture primitives now; callback cannot change a live options object.
-  const config = { ...options };
+  const config = { forceRootCoverage: false, proveLeafPassWins: false, ...options };
   const original = engine._captureReplayState(), originalBatch = engine._isReplayingBatch;
   const scratch = ['_bfsQueue','_bfsWall','_bfsWater','_bfsRequired'].map(name => ({ name, value: engine[name], data: engine[name]?.slice() }));
   const ephemeral = ['_bfsEpoch','_snapshotLegalCache','_moveProbeUndo'].map(name => ({ name, has: Object.hasOwn(engine,name), value: engine[name] }));
@@ -142,7 +145,12 @@ export function searchNativePolicyValue(engine, evaluator, options) {
         if (time() >= deadline) { timedOut = true; break; }
         check(node.actor === work.currentPlayer && node.stateHash === digest(serializeEngineState(work)), 'Node actor/state mismatch');
         let edge = null, best = -Infinity;
-        for (const candidate of node.edges) {
+        if (config.forceRootCoverage && node === root) {
+          for (const candidate of node.edges) {
+            if (candidate.visits === 0 && candidate.prior > best) { best = candidate.prior; edge = candidate; }
+          }
+        }
+        if (!edge) for (const candidate of node.edges) {
           const q = candidate.visits ? candidate.valueSum / candidate.visits : 0;
           const score = (node.actor === rootActor ? q : -q)
             + config.cPuct * candidate.prior * Math.sqrt(Math.max(1, node.visits)) / (1 + candidate.visits);
@@ -165,6 +173,22 @@ export function searchNativePolicyValue(engine, evaluator, options) {
           node = edge.child; visitedNodes.push(node);
           if (depth < config.maxDepth) continue;
         }
+        if (config.proveLeafPassWins) {
+          // Probe on an isolated full-state clone, preserving history, actor and caches.
+          const leafActor = work.currentPlayer, probe = cloneEngine(work);
+          if (time() >= deadline) { timedOut = true; break; }
+          check(probe.skipTurn()?.success, 'Native leaf PASS rejected');
+          if (time() >= deadline) { timedOut = true; break; }
+          if (probe.gameOver) {
+            const winner = probe.getWinner();
+            check(winner === 'DRAW' || probe.activePlayers.includes(winner), 'Invalid leaf PASS terminal winner');
+            if (time() >= deadline) { timedOut = true; break; }
+            if (winner === leafActor) {
+              result = { kind: 'proven', value: leafActor === rootActor ? 1 : -1 };
+              break;
+            }
+          }
+        }
         const leafLegal = legal(), leaf = evaluate(work, leafLegal);
         if (time() >= deadline) { timedOut = true; break; }
         result = { kind: 'network', value: leaf.value };
@@ -182,7 +206,9 @@ export function searchNativePolicyValue(engine, evaluator, options) {
       if (limit === 'nodes') nodeLimited++;
       for (const item of [...visitedNodes, ...visitedEdges]) {
         item.visits++; item.valueSum += result.value;
-        if (result.kind === 'terminal') item.terminal_leaves++; else item.network_leaves++;
+        if (result.kind === 'terminal') item.terminal_leaves++;
+        else if (result.kind === 'proven') item.proven_leaves++;
+        else item.network_leaves++;
       }
       simulations++;
     }
@@ -201,10 +227,14 @@ export function searchNativePolicyValue(engine, evaluator, options) {
       decision_source: source, proof: proof ? { kind: proof.proof_kind, winning_index: proof.proven_winning_index } : null,
       policy_mask: false, policy_target: null, test_only: config.testOnly, runtime_admitted: false,
       roots: roots.map(row => ({ index: row.index, action: copyAction(row.action), prior: row.prior,
-        visits: row.visits, valueSum: row.valueSum, network_leaves: row.network_leaves, terminal_leaves: row.terminal_leaves })),
+        visits: row.visits, valueSum: row.valueSum, network_leaves: row.network_leaves,
+        terminal_leaves: row.terminal_leaves, proven_leaves: row.proven_leaves })),
       budget: { maxSimulations: config.maxSimulations, maxNodes: config.maxNodes, maxDepth: config.maxDepth,
         timeMs: config.timeMs, proofTimeMs: config.proofTimeMs, cPuct: config.cPuct, priorMix: config.priorMix,
         simulations, nodes, depthLimited, nodeLimited, elapsedMs: finished - started, timedOut,
+        forceRootCoverage: config.forceRootCoverage, proveLeafPassWins: config.proveLeafPassWins,
+        rootLegalActions: roots.length, rootVisitedActions: roots.filter(row => row.visits > 0).length,
+        rootCoverageComplete: roots.every(row => row.visits > 0),
         clock: config.clock ? 'caller-supplied' : 'performance.now', deadline: 'cooperative; native operations can overrun' },
       limitations: 'Unadmitted approximate PUCT; neural value is a prediction, not a true win probability; visits are not teacher labels. One-step proof is not a uniqueness claim.' };
   } finally {

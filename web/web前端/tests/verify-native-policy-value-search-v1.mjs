@@ -56,6 +56,23 @@ assert.equal(normal.decision_source, 'PUCT_APPROX_VISITS'); assert.equal(edge.vi
 assert.equal(edge.valueSum, -0.5); assert.equal(edge.network_leaves, 1); assert.equal(edge.terminal_leaves, 0);
 assert.equal(normal.budget.simulations, 1); assert.deepEqual(capture(game), before);
 
+// Coverage is independent of prior mass: even a one-hot PASS prior cannot
+// prevent a committed visit to each legal native root.
+const legalRootCount = game.getLegalMoves().length + 1;
+const covered = searchNativePolicyValue(game, e => evalPolicy(e, { preferred: e.validPositions.length }),
+  config({ maxSimulations: legalRootCount, forceRootCoverage: true }));
+assert.equal(covered.budget.rootLegalActions, legalRootCount);
+assert.equal(covered.budget.rootVisitedActions, legalRootCount);
+assert.equal(covered.budget.rootCoverageComplete, true);
+assert.ok(covered.roots.every(row => row.visits === 1));
+assert.ok(covered.roots.every(row => row.network_leaves + row.terminal_leaves + row.proven_leaves === row.visits));
+const partialCoverage = searchNativePolicyValue(game, e => evalPolicy(e, { preferred: e.validPositions.length }),
+  config({ maxSimulations: 1, forceRootCoverage: true }));
+assert.equal(partialCoverage.budget.rootVisitedActions, 1);
+assert.equal(partialCoverage.budget.rootCoverageComplete, legalRootCount === 1);
+assert.equal(partialCoverage.roots.find(row => row.index === game.validPositions.length).visits, 1);
+assert.deepEqual(capture(game), before);
+
 // Second PASS is genuine draw; count a terminal backup, not a prediction.
 const passed = new GameEngine(settings(5)); assert.equal(passed.skipTurn().success, true);
 const passBefore = capture(passed), passIndex = passed.validPositions.length; let callbacks = 0;
@@ -77,6 +94,50 @@ const sameResult = searchNativePolicyValue(sameActor, e => { actors.push(e.curre
 assert.deepEqual(actors, ['WHITE','WHITE']);
 assert.equal(sameResult.roots.find(row => row.index === targetIndex).valueSum, 0.75);
 assert.deepEqual(capture(sameActor), sameBefore);
+
+// The proof probe must keep the actual post-auto-skip actor, even when that
+// actor is also the root actor. Compute the expected native PASS result on a clone.
+const manual = new GameEngine(settings(11)); manual._restoreReplayState(sameActor._captureReplayState());
+manual._isReplayingBatch = true;
+assert.equal(manual.playMove([0,1]).success, true); assert.equal(manual.currentPlayer, 'WHITE');
+assert.equal(manual.skipTurn().success, true);
+const autoPassWin = manual.gameOver && manual.getWinner() === 'WHITE';
+const sameProbed = searchNativePolicyValue(sameActor, e => evalPolicy(e, { value: 0.75, preferred: targetIndex }),
+  config({ testOnly: false, proveLeafPassWins: true }));
+const sameEdge = sameProbed.roots.find(row => row.index === targetIndex);
+assert.equal(sameEdge.proven_leaves, autoPassWin ? 1 : 0);
+assert.equal(sameEdge.valueSum, autoPassWin ? 1 : 0.75);
+assert.deepEqual(capture(sameActor), sameBefore);
+
+// Recorded pilot state: WHITE's PASS allows BLACK to win by PASS. This is a
+// proven opponent leaf, not a simulated terminal transition or network leaf.
+const danger = new GameEngine(settings(11));
+play(danger, [['BLACK',[4,0]],['WHITE',[5,0]],['BLACK',[0,2]],['WHITE',[4,1]],
+  ['BLACK',[2,2]],['WHITE',[3,1]],['BLACK',[2,0]],['WHITE',[3,0]],['BLACK',[0,3]],
+  ['WHITE',[2,1]],['BLACK',[5,2]],['WHITE',[1,1]],['BLACK',[7,0]],['WHITE',[2,8]],['BLACK',[8,2]]]);
+const dangerBefore = capture(danger), dangerPass = danger.validPositions.length; let dangerCalls = 0;
+const defended = searchNativePolicyValue(danger, e => { dangerCalls++; return evalPolicy(e, { preferred: dangerPass }); },
+  config({ testOnly: false, proveLeafPassWins: true }));
+const dangerEdge = defended.roots.find(row => row.index === dangerPass);
+assert.equal(dangerCalls, 1); assert.equal(dangerEdge.visits, 1);
+assert.equal(dangerEdge.valueSum, -1); assert.equal(dangerEdge.proven_leaves, 1);
+assert.equal(dangerEdge.network_leaves, 0); assert.equal(dangerEdge.terminal_leaves, 0);
+assert.deepEqual(capture(danger), dangerBefore);
+
+// A proof completing after the cooperative deadline cannot commit a backup.
+const originalSkip = GameEngine.prototype.skipTurn; let proofLate = false;
+try {
+  GameEngine.prototype.skipTurn = function (...args) {
+    const secondPass = this.consecutiveSkips === 1, result = originalSkip.apply(this, args);
+    if (secondPass) proofLate = true;
+    return result;
+  };
+  const expiredProof = searchNativePolicyValue(danger, e => evalPolicy(e, { preferred: dangerPass }),
+    config({ testOnly: false, proveLeafPassWins: true, timeMs: 10, clock: () => proofLate ? 10 : 0 }));
+  assert.equal(expiredProof.budget.timedOut, true); assert.equal(expiredProof.budget.simulations, 0);
+  assert.ok(expiredProof.roots.every(row => row.visits === 0 && row.proven_leaves === 0));
+} finally { GameEngine.prototype.skipTurn = originalSkip; }
+assert.deepEqual(capture(danger), dangerBefore);
 
 // Real 7-step source-derived fixture has immediate PASS win; no evaluator
 // invocation or synthetic visit is required.

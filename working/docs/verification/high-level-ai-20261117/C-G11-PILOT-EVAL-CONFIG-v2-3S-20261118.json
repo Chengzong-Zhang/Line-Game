@@ -1,0 +1,144 @@
+{
+  "schema": "lifeline-baseline-arena-v6-native-pv",
+  "description": "Isolated native policy/value pilot; not blind strength or product admission; pre-run calibration showed 1s timeout and 64 simulations at 3s, same shared deadline",
+  "settings": {
+    "gridSize": 11,
+    "playerCount": 2,
+    "boardShape": "triangle",
+    "rulesVersion": "territory-v3",
+    "rootMode": "classic",
+    "deferTerritoryUpdates": true,
+    "protectionRule": "duel-first-unprotected-v1"
+  },
+  "profiles": [
+    {
+      "strategy": "native-pv-puct-v1",
+      "candidatePath": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-g11-pilot-1794989376574\\fit\\candidate.json",
+      "candidateSha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9",
+      "testOnly": false,
+      "timeLimitMs": 3000,
+      "searchTimeMs": 2500,
+      "maxSimulations": 64,
+      "maxNodes": 64,
+      "maxDepth": 12,
+      "cPuct": 1.4,
+      "priorMix": 0.05,
+      "proofTimeMs": 75
+    },
+    {
+      "strategy": "native-pv-puct-v1",
+      "candidatePath": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-g11-pilot-1794989376574\\fit\\candidate.json",
+      "candidateSha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9",
+      "testOnly": false,
+      "timeLimitMs": 3000,
+      "searchTimeMs": 2500,
+      "maxSimulations": 0,
+      "maxNodes": 64,
+      "maxDepth": 12,
+      "cPuct": 1.4,
+      "priorMix": 0,
+      "proofTimeMs": 0
+    },
+    {
+      "strategy": "minimax",
+      "depth": 3,
+      "timeLimitMs": 2500
+    }
+  ],
+  "timeoutMs": 3000,
+  "maxPlies": 200,
+  "openings": [
+    {
+      "id": "eval-1",
+      "actions": [
+        {
+          "type": "move",
+          "actor": "BLACK",
+          "point": [
+            3,
+            0
+          ]
+        },
+        {
+          "type": "move",
+          "actor": "WHITE",
+          "point": [
+            4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval-2",
+      "actions": [
+        {
+          "type": "move",
+          "actor": "BLACK",
+          "point": [
+            4,
+            0
+          ]
+        },
+        {
+          "type": "move",
+          "actor": "WHITE",
+          "point": [
+            5,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "id": "opening-eval-1-black-0-white-1",
+      "openingId": "eval-1",
+      "blackProfileIndex": 0,
+      "whiteProfileIndex": 1
+    },
+    {
+      "id": "opening-eval-1-black-1-white-0",
+      "openingId": "eval-1",
+      "blackProfileIndex": 1,
+      "whiteProfileIndex": 0
+    },
+    {
+      "id": "opening-eval-1-black-0-white-2",
+      "openingId": "eval-1",
+      "blackProfileIndex": 0,
+      "whiteProfileIndex": 2
+    },
+    {
+      "id": "opening-eval-1-black-2-white-0",
+      "openingId": "eval-1",
+      "blackProfileIndex": 2,
+      "whiteProfileIndex": 0
+    },
+    {
+      "id": "opening-eval-2-black-0-white-1",
+      "openingId": "eval-2",
+      "blackProfileIndex": 0,
+      "whiteProfileIndex": 1
+    },
+    {
+      "id": "opening-eval-2-black-1-white-0",
+      "openingId": "eval-2",
+      "blackProfileIndex": 1,
+      "whiteProfileIndex": 0
+    },
+    {
+      "id": "opening-eval-2-black-0-white-2",
+      "openingId": "eval-2",
+      "blackProfileIndex": 0,
+      "whiteProfileIndex": 2
+    },
+    {
+      "id": "opening-eval-2-black-2-white-0",
+      "openingId": "eval-2",
+      "blackProfileIndex": 2,
+      "whiteProfileIndex": 0
+    }
+  ]
+}

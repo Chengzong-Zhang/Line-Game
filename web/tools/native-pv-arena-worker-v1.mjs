@@ -27,6 +27,8 @@ const result = searchNativePolicyValue(engine, evaluator, {
   maxNodes: workerData.search.maxNodes, maxDepth: workerData.search.maxDepth,
   timeMs, proofTimeMs: Math.min(workerData.search.proofTimeMs, timeMs),
   cPuct: workerData.search.cPuct, priorMix: workerData.search.priorMix,
+  forceRootCoverage: workerData.search.maxSimulations > 0,
+  proveLeafPassWins: workerData.search.maxSimulations > 0,
 });
 check(digest(serializeEngineState(engine)) === stateHash && engine.currentPlayer === workerData.actor,
   'Search changed native state');

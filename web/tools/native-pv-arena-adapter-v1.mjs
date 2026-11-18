@@ -88,13 +88,19 @@ function validEvidence(game, action, id, profile, selected) {
       && Math.abs(r.valueSum) <= r.visits + 1e-9
       && Number.isInteger(r.network_leaves) && r.network_leaves >= 0
       && Number.isInteger(r.terminal_leaves) && r.terminal_leaves >= 0
-      && r.network_leaves + r.terminal_leaves === r.visits)) return false;
+      && Number.isInteger(r.proven_leaves) && r.proven_leaves >= 0
+      && r.network_leaves + r.terminal_leaves + r.proven_leaves === r.visits)) return false;
   const visits = s.roots.reduce((sum, r) => sum + r.visits, 0);
   if (!Number.isInteger(b.simulations) || b.simulations !== visits || b.simulations > profile.maxSimulations
       || b.maxSimulations !== profile.maxSimulations || b.maxNodes !== profile.maxNodes || b.maxDepth !== profile.maxDepth
       || b.cPuct !== profile.cPuct || b.priorMix !== profile.priorMix
       || !Number.isFinite(b.timeMs) || b.timeMs < 0 || b.timeMs > profile.searchTimeMs
       || b.proofTimeMs !== Math.min(profile.proofTimeMs, b.timeMs)
+      || b.forceRootCoverage !== (profile.maxSimulations > 0)
+      || b.proveLeafPassWins !== (profile.maxSimulations > 0)
+      || b.rootLegalActions !== indices.length
+      || b.rootVisitedActions !== s.roots.filter(r => r.visits > 0).length
+      || b.rootCoverageComplete !== (b.rootVisitedActions === indices.length)
       || !Number.isInteger(b.nodes) || b.nodes < 1 || b.nodes > profile.maxNodes
       || !Number.isInteger(b.depthLimited) || b.depthLimited < 0 || b.depthLimited > visits
       || !Number.isInteger(b.nodeLimited) || b.nodeLimited < 0 || b.nodeLimited > visits

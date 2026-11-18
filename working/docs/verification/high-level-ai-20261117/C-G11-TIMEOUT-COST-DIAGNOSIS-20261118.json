@@ -1,0 +1,1085 @@
+{
+  "schema": "native-c-observed-timeout-cost-v1",
+  "scope": "Only two observed failed states; no new complete games or fit, original timeout outcomes retained",
+  "rows": [
+    {
+      "game_id": "opening-eval-1-black-2-white-0",
+      "decision_index": 5,
+      "state_sha256": "168310a4f2e176435d037638fb5385ff6cc661da1ae37fdb1df2e3812b840474",
+      "old_result": {
+        "status": "timeout",
+        "actor": "WHITE",
+        "preparationMs": 1.2574000000022352,
+        "returnedMs": 3028.0028000000166,
+        "workerMs": 3026.747700000007,
+        "validationMs": 0.06919999999809079,
+        "timeoutForfeit": true,
+        "winner": "BLACK",
+        "detail": null,
+        "request": null,
+        "fetched": [],
+        "ready": null,
+        "lastProgress": null
+      },
+      "profile": {
+        "strategy": "native-pv-puct-v1",
+        "candidatePath": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-g11-pilot-1794989376574\\fit\\candidate.json",
+        "candidateSha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9",
+        "testOnly": false,
+        "timeLimitMs": 10000,
+        "searchTimeMs": 9000,
+        "maxSimulations": 64,
+        "maxNodes": 64,
+        "maxDepth": 12,
+        "cPuct": 1.4,
+        "priorMix": 0.05,
+        "proofTimeMs": 75
+      },
+      "result": {
+        "status": "action",
+        "type": "move",
+        "point": [
+          2,
+          2
+        ],
+        "preparationMs": 0.8643000000000143,
+        "returnedMs": 1802.8116,
+        "workerMs": 1801.9489999999998,
+        "validationMs": 6.905799999999999,
+        "workerEvidence": {
+          "requestId": "diagnostic-opening-eval-1-black-2-white-0",
+          "stateHash": "168310a4f2e176435d037638fb5385ff6cc661da1ae37fdb1df2e3812b840474",
+          "actor": "WHITE",
+          "candidateSha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9",
+          "candidateIdentity": "50aa4dc839bf5c1f4f8cb28faf87cc7351490b1cf497f0ee3a1889172a92b9f6",
+          "search": {
+            "schema": "lifeline-native-policy-value-search-v1",
+            "root_state_sha256": "168310a4f2e176435d037638fb5385ff6cc661da1ae37fdb1df2e3812b840474",
+            "root_player": "WHITE",
+            "legal_mask": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              true,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              false,
+              true,
+              true,
+              true,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true
+            ],
+            "selected_index": 23,
+            "selected_action": {
+              "type": "move",
+              "point": [
+                2,
+                2
+              ]
+            },
+            "decision_source": "PUCT_APPROX_VISITS",
+            "proof": {
+              "kind": "NO_IMMEDIATE_WIN_PROVED",
+              "winning_index": null
+            },
+            "policy_mask": false,
+            "policy_target": null,
+            "test_only": false,
+            "runtime_admitted": false,
+            "roots": [
+              {
+                "index": 6,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    6,
+                    0
+                  ]
+                },
+                "prior": 0.0038462149717987146,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 7,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    7,
+                    0
+                  ]
+                },
+                "prior": 0.0038461538704280727,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 8,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    8,
+                    0
+                  ]
+                },
+                "prior": 0.003846153867167829,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 9,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    9,
+                    0
+                  ]
+                },
+                "prior": 0.00384615384615389,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 16,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    5,
+                    1
+                  ]
+                },
+                "prior": 0.0038461806871723787,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 17,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    6,
+                    1
+                  ]
+                },
+                "prior": 0.0038461538764127854,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 18,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    7,
+                    1
+                  ]
+                },
+                "prior": 0.0038461538634112185,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 19,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    8,
+                    1
+                  ]
+                },
+                "prior": 0.003846153848084274,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 20,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    9,
+                    1
+                  ]
+                },
+                "prior": 0.003846153846153847,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 23,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    2,
+                    2
+                  ]
+                },
+                "prior": 0.7026739801157509,
+                "visits": 47,
+                "valueSum": 0.7182243000663947,
+                "network_leaves": 47,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 24,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    3,
+                    2
+                  ]
+                },
+                "prior": 0.2505518445046782,
+                "visits": 17,
+                "valueSum": 0.25798107553805455,
+                "network_leaves": 17,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 25,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    4,
+                    2
+                  ]
+                },
+                "prior": 0.008312356048893531,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 66,
+                "action": {
+                  "type": "pass",
+                  "point": null
+                },
+                "prior": 0.0038463466538942994,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              }
+            ],
+            "budget": {
+              "maxSimulations": 64,
+              "maxNodes": 64,
+              "maxDepth": 12,
+              "timeMs": 9000,
+              "proofTimeMs": 75,
+              "cPuct": 1.4,
+              "priorMix": 0.05,
+              "simulations": 64,
+              "nodes": 64,
+              "depthLimited": 0,
+              "nodeLimited": 1,
+              "elapsedMs": 1573.5994,
+              "timedOut": false,
+              "clock": "performance.now",
+              "deadline": "cooperative; native operations can overrun"
+            },
+            "limitations": "Unadmitted approximate PUCT; neural value is a prediction, not a true win probability; visits are not teacher labels. One-step proof is not a uniqueness claim."
+          },
+          "embeddedBodySha256": "c15b0ea0a81bfb55a4144a610ca86f88c74f4a93bdf4b2fe8ad8a0ad8a16e07c",
+          "searchSpec": {
+            "searchTimeMs": 9000,
+            "maxSimulations": 64,
+            "maxNodes": 64,
+            "maxDepth": 12,
+            "cPuct": 1.4,
+            "priorMix": 0.05,
+            "proofTimeMs": 75
+          }
+        },
+        "searchStats": {
+          "source": "PUCT_APPROX_VISITS",
+          "budget": {
+            "maxSimulations": 64,
+            "maxNodes": 64,
+            "maxDepth": 12,
+            "timeMs": 9000,
+            "proofTimeMs": 75,
+            "cPuct": 1.4,
+            "priorMix": 0.05,
+            "simulations": 64,
+            "nodes": 64,
+            "depthLimited": 0,
+            "nodeLimited": 1,
+            "elapsedMs": 1573.5994,
+            "timedOut": false,
+            "clock": "performance.now",
+            "deadline": "cooperative; native operations can overrun"
+          }
+        },
+        "modelSource": {
+          "kind": "native-puct-policy-and-learned-value",
+          "candidateSha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9",
+          "identity": "50aa4dc839bf5c1f4f8cb28faf87cc7351490b1cf497f0ee3a1889172a92b9f6",
+          "embeddedBodySha256": "c15b0ea0a81bfb55a4144a610ca86f88c74f4a93bdf4b2fe8ad8a0ad8a16e07c",
+          "step": 100,
+          "mode": "head_only",
+          "testOnly": false,
+          "runtimeAdmitted": false,
+          "limitation": "Raw pin and embedded-byte integrity only; fit provenance and strength are not independently verified."
+        }
+      }
+    },
+    {
+      "game_id": "opening-eval-2-black-1-white-0",
+      "decision_index": 31,
+      "state_sha256": "6bdbd1a1f83ef16691bb21fb492dd2a73b151cbd6d52f52a06bb5388983ed3e3",
+      "old_result": {
+        "status": "timeout",
+        "actor": "WHITE",
+        "preparationMs": 1.605699999985518,
+        "returnedMs": 3024.7822999999917,
+        "workerMs": 3023.1787000000186,
+        "validationMs": 0.20729999998002313,
+        "timeoutForfeit": true,
+        "winner": "BLACK",
+        "detail": null,
+        "request": null,
+        "fetched": [],
+        "ready": null,
+        "lastProgress": null
+      },
+      "profile": {
+        "strategy": "native-pv-puct-v1",
+        "candidatePath": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-g11-pilot-1794989376574\\fit\\candidate.json",
+        "candidateSha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9",
+        "testOnly": false,
+        "timeLimitMs": 10000,
+        "searchTimeMs": 9000,
+        "maxSimulations": 64,
+        "maxNodes": 64,
+        "maxDepth": 12,
+        "cPuct": 1.4,
+        "priorMix": 0.05,
+        "proofTimeMs": 75
+      },
+      "result": {
+        "status": "action",
+        "type": "move",
+        "point": [
+          0,
+          2
+        ],
+        "preparationMs": 0.22969999999986612,
+        "returnedMs": 2356.3527,
+        "workerMs": 2356.1248,
+        "validationMs": 23.98869999999988,
+        "workerEvidence": {
+          "requestId": "diagnostic-opening-eval-2-black-1-white-0",
+          "stateHash": "6bdbd1a1f83ef16691bb21fb492dd2a73b151cbd6d52f52a06bb5388983ed3e3",
+          "actor": "WHITE",
+          "candidateSha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9",
+          "candidateIdentity": "50aa4dc839bf5c1f4f8cb28faf87cc7351490b1cf497f0ee3a1889172a92b9f6",
+          "search": {
+            "schema": "lifeline-native-policy-value-search-v1",
+            "root_state_sha256": "6bdbd1a1f83ef16691bb21fb492dd2a73b151cbd6d52f52a06bb5388983ed3e3",
+            "root_player": "WHITE",
+            "legal_mask": [
+              false,
+              true,
+              false,
+              true,
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              true,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true,
+              false,
+              true,
+              false,
+              false,
+              false,
+              true,
+              true,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              false,
+              false,
+              true,
+              true,
+              true
+            ],
+            "selected_index": 21,
+            "selected_action": {
+              "type": "move",
+              "point": [
+                0,
+                2
+              ]
+            },
+            "decision_source": "PUCT_APPROX_VISITS",
+            "proof": {
+              "kind": "NO_IMMEDIATE_WIN_PROVED",
+              "winning_index": null
+            },
+            "policy_mask": false,
+            "policy_target": null,
+            "test_only": false,
+            "runtime_admitted": false,
+            "roots": [
+              {
+                "index": 1,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    1,
+                    0
+                  ]
+                },
+                "prior": 0.0015625000224308593,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 3,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    3,
+                    0
+                  ]
+                },
+                "prior": 0.004033520181789898,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 7,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    7,
+                    0
+                  ]
+                },
+                "prior": 0.0015625002583808795,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 8,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    8,
+                    0
+                  ]
+                },
+                "prior": 0.0015625000000012296,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 9,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    9,
+                    0
+                  ]
+                },
+                "prior": 0.0015625,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 18,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    7,
+                    1
+                  ]
+                },
+                "prior": 0.0015625000000213747,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 19,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    8,
+                    1
+                  ]
+                },
+                "prior": 0.0015625000000004097,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 20,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    9,
+                    1
+                  ]
+                },
+                "prior": 0.0015625,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 21,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    0,
+                    2
+                  ]
+                },
+                "prior": 0.9490787385441593,
+                "visits": 64,
+                "valueSum": -2.785624977465102,
+                "network_leaves": 64,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 27,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    6,
+                    2
+                  ]
+                },
+                "prior": 0.0015625000598131788,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 28,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    7,
+                    2
+                  ]
+                },
+                "prior": 0.001562500000140591,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 29,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    8,
+                    2
+                  ]
+                },
+                "prior": 0.0015625000012837586,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 36,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    6,
+                    3
+                  ]
+                },
+                "prior": 0.0015625000013479102,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 37,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    7,
+                    3
+                  ]
+                },
+                "prior": 0.0015625000112098643,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 39,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    1,
+                    4
+                  ]
+                },
+                "prior": 0.0015748555192114594,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 43,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    5,
+                    4
+                  ]
+                },
+                "prior": 0.0015625000198441037,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 44,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    6,
+                    4
+                  ]
+                },
+                "prior": 0.001562500076539389,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 49,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    4,
+                    5
+                  ]
+                },
+                "prior": 0.001562500610078029,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 50,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    5,
+                    5
+                  ]
+                },
+                "prior": 0.0015625000239324347,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 52,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    1,
+                    6
+                  ]
+                },
+                "prior": 0.001562505458096719,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 53,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    2,
+                    6
+                  ]
+                },
+                "prior": 0.0015625350058771014,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 54,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    3,
+                    6
+                  ]
+                },
+                "prior": 0.001562502771666934,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 55,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    4,
+                    6
+                  ]
+                },
+                "prior": 0.0015625000731148279,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 56,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    0,
+                    7
+                  ]
+                },
+                "prior": 0.0015625327132546736,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 57,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    1,
+                    7
+                  ]
+                },
+                "prior": 0.0015625665361865496,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 58,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    2,
+                    7
+                  ]
+                },
+                "prior": 0.0015625218200675962,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 59,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    3,
+                    7
+                  ]
+                },
+                "prior": 0.0015625001103042183,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 60,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    0,
+                    8
+                  ]
+                },
+                "prior": 0.001562645664066206,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 61,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    1,
+                    8
+                  ]
+                },
+                "prior": 0.0015625388744117583,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 64,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    1,
+                    9
+                  ]
+                },
+                "prior": 0.0015625252999221671,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 65,
+                "action": {
+                  "type": "move",
+                  "point": [
+                    0,
+                    10
+                  ]
+                },
+                "prior": 0.0015625096002711016,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              },
+              {
+                "index": 66,
+                "action": {
+                  "type": "pass",
+                  "point": null
+                },
+                "prior": 0.0015625007425756326,
+                "visits": 0,
+                "valueSum": 0,
+                "network_leaves": 0,
+                "terminal_leaves": 0
+              }
+            ],
+            "budget": {
+              "maxSimulations": 64,
+              "maxNodes": 64,
+              "maxDepth": 12,
+              "timeMs": 9000,
+              "proofTimeMs": 75,
+              "cPuct": 1.4,
+              "priorMix": 0.05,
+              "simulations": 64,
+              "nodes": 64,
+              "depthLimited": 0,
+              "nodeLimited": 1,
+              "elapsedMs": 2145.6577999999995,
+              "timedOut": false,
+              "clock": "performance.now",
+              "deadline": "cooperative; native operations can overrun"
+            },
+            "limitations": "Unadmitted approximate PUCT; neural value is a prediction, not a true win probability; visits are not teacher labels. One-step proof is not a uniqueness claim."
+          },
+          "embeddedBodySha256": "c15b0ea0a81bfb55a4144a610ca86f88c74f4a93bdf4b2fe8ad8a0ad8a16e07c",
+          "searchSpec": {
+            "searchTimeMs": 9000,
+            "maxSimulations": 64,
+            "maxNodes": 64,
+            "maxDepth": 12,
+            "cPuct": 1.4,
+            "priorMix": 0.05,
+            "proofTimeMs": 75
+          }
+        },
+        "searchStats": {
+          "source": "PUCT_APPROX_VISITS",
+          "budget": {
+            "maxSimulations": 64,
+            "maxNodes": 64,
+            "maxDepth": 12,
+            "timeMs": 9000,
+            "proofTimeMs": 75,
+            "cPuct": 1.4,
+            "priorMix": 0.05,
+            "simulations": 64,
+            "nodes": 64,
+            "depthLimited": 0,
+            "nodeLimited": 1,
+            "elapsedMs": 2145.6577999999995,
+            "timedOut": false,
+            "clock": "performance.now",
+            "deadline": "cooperative; native operations can overrun"
+          }
+        },
+        "modelSource": {
+          "kind": "native-puct-policy-and-learned-value",
+          "candidateSha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9",
+          "identity": "50aa4dc839bf5c1f4f8cb28faf87cc7351490b1cf497f0ee3a1889172a92b9f6",
+          "embeddedBodySha256": "c15b0ea0a81bfb55a4144a610ca86f88c74f4a93bdf4b2fe8ad8a0ad8a16e07c",
+          "step": 100,
+          "mode": "head_only",
+          "testOnly": false,
+          "runtimeAdmitted": false,
+          "limitation": "Raw pin and embedded-byte integrity only; fit provenance and strength are not independently verified."
+        }
+      }
+    }
+  ]
+}

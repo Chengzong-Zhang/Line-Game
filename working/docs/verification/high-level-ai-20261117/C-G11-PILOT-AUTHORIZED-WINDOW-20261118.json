@@ -1,0 +1,22 @@
+{
+  "schema": "lifeline-native-c-g11-pilot-authorized-window-v1",
+  "authorization": "追加最多 1 小时，直接执行（推荐）",
+  "start_epoch_ms": 1794989376574,
+  "absolute_deadline_epoch_ms": 1794992976574,
+  "timezone": "Asia/Shanghai",
+  "local_start": "2026-11-18 16:09:36.574",
+  "local_deadline": "2026-11-18 17:09:36.574",
+  "source_commit": "1dd2cf7d",
+  "pilot_root": "working/tmp/high-level-ai-20261117/native-pv-g11-pilot-1794989376574",
+  "scope": "g11 native terminal-value head-only learning and complete development games; no release or product admission",
+  "planned_data_games": 8,
+  "planned_product_updates": 100,
+  "planned_eval_games": 8,
+  "integration_check": "Separate two-update native/CUDA model with one real controller self-kill after its first durable update, then supervised resume; not a product or strength candidate",
+  "device": "local RTX 4060 Laptop",
+  "mode": "serial compute, shared non-extendable deadline",
+  "parent_candidate_sha256": "33a535fb8cee91421f7f9acd912fb917bc22d06fcc837fcbb02f95a73fbb269c",
+  "data_config_sha256": "c936cf1f095a2efb4f0e20507c318d711597a3338eaac3bfbf6165ce8ed92279",
+  "data_manifest_sha256": "bae7aa3fdcd7179d7cb7fec7908104ae897b27cdbcb4ff3119b8a1b34ddd952e",
+  "fit_config_sha256": "5c2036a035ed0dce75a3f65859fdd8966c4762d7f70e8a2b41022886dbc1006b"
+}

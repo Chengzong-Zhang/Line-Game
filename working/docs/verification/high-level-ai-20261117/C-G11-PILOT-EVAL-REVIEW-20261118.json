@@ -1,0 +1,357 @@
+{
+  "schema": "c-g11-pilot-eval-review-v1",
+  "scope": "Read-only aggregation of one development pilot; not blind testing, attribution of value alone, or admission",
+  "config_sha256": "8bb5f4a2775ec972c8d6295e31d307f03264b2c1fca651b178a692b8022b68ea",
+  "checkpoint_sha256": "e643cb57d3c19ce7493c5986d4bcb94c2d75da712ca6929d043bd29b43847d1b",
+  "summary_sha256": "27c05e61532746e91af4750fc6b4a6981c6b054657c3f6a6091a74012b32699a",
+  "native_replay_sha256": "3d6e41947db8b4123813f1c01b996b71012db955848d4247556ce61318d858c5",
+  "supervisor_state_sha256": "b5212f1625bd9d91782f77faa482e76553ff92e824f0836c05f225a2d3b48daf",
+  "worker_exit_sha256": "29165d81f8ee6c554d0251b3fca72de632b7cbbe0a7f102b21df2077a4d4e9a6",
+  "candidate_sha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9",
+  "percentile": "nearest rank, ceil(0.95*n)",
+  "terminal_result_excludes_timeouts": true,
+  "groups": {
+    "all": {
+      "games": 8,
+      "terminal": 6,
+      "win": 1,
+      "draw": 0,
+      "loss": 5,
+      "timeout": 2,
+      "other": 0
+    },
+    "same_candidate_policy": {
+      "games": 4,
+      "terminal": 3,
+      "win": 1,
+      "draw": 0,
+      "loss": 2,
+      "timeout": 1,
+      "other": 0
+    },
+    "eval-1": {
+      "games": 4,
+      "terminal": 3,
+      "win": 1,
+      "draw": 0,
+      "loss": 2,
+      "timeout": 1,
+      "other": 0
+    },
+    "BLACK": {
+      "games": 4,
+      "terminal": 4,
+      "win": 0,
+      "draw": 0,
+      "loss": 4,
+      "timeout": 0,
+      "other": 0
+    },
+    "eval-1/same_candidate_policy": {
+      "games": 2,
+      "terminal": 2,
+      "win": 1,
+      "draw": 0,
+      "loss": 1,
+      "timeout": 0,
+      "other": 0
+    },
+    "same_candidate_policy/BLACK": {
+      "games": 2,
+      "terminal": 2,
+      "win": 0,
+      "draw": 0,
+      "loss": 2,
+      "timeout": 0,
+      "other": 0
+    },
+    "WHITE": {
+      "games": 4,
+      "terminal": 2,
+      "win": 1,
+      "draw": 0,
+      "loss": 1,
+      "timeout": 2,
+      "other": 0
+    },
+    "same_candidate_policy/WHITE": {
+      "games": 2,
+      "terminal": 1,
+      "win": 1,
+      "draw": 0,
+      "loss": 0,
+      "timeout": 1,
+      "other": 0
+    },
+    "minimax3": {
+      "games": 4,
+      "terminal": 3,
+      "win": 0,
+      "draw": 0,
+      "loss": 3,
+      "timeout": 1,
+      "other": 0
+    },
+    "eval-1/minimax3": {
+      "games": 2,
+      "terminal": 1,
+      "win": 0,
+      "draw": 0,
+      "loss": 1,
+      "timeout": 1,
+      "other": 0
+    },
+    "minimax3/BLACK": {
+      "games": 2,
+      "terminal": 2,
+      "win": 0,
+      "draw": 0,
+      "loss": 2,
+      "timeout": 0,
+      "other": 0
+    },
+    "minimax3/WHITE": {
+      "games": 2,
+      "terminal": 1,
+      "win": 0,
+      "draw": 0,
+      "loss": 1,
+      "timeout": 1,
+      "other": 0
+    },
+    "eval-2": {
+      "games": 4,
+      "terminal": 3,
+      "win": 0,
+      "draw": 0,
+      "loss": 3,
+      "timeout": 1,
+      "other": 0
+    },
+    "eval-2/same_candidate_policy": {
+      "games": 2,
+      "terminal": 1,
+      "win": 0,
+      "draw": 0,
+      "loss": 1,
+      "timeout": 1,
+      "other": 0
+    },
+    "eval-2/minimax3": {
+      "games": 2,
+      "terminal": 2,
+      "win": 0,
+      "draw": 0,
+      "loss": 2,
+      "timeout": 0,
+      "other": 0
+    }
+  },
+  "games": [
+    {
+      "id": "opening-eval-1-black-0-white-1",
+      "opening": "eval-1",
+      "search_seat": "BLACK",
+      "opponent": "same_candidate_policy",
+      "status": "terminal",
+      "winner": "WHITE",
+      "terminal_result": "loss",
+      "failure": null,
+      "area": {
+        "BLACK": 1,
+        "WHITE": 63
+      },
+      "actions": 52
+    },
+    {
+      "id": "opening-eval-1-black-1-white-0",
+      "opening": "eval-1",
+      "search_seat": "WHITE",
+      "opponent": "same_candidate_policy",
+      "status": "terminal",
+      "winner": "WHITE",
+      "terminal_result": "win",
+      "failure": null,
+      "area": {
+        "BLACK": 1,
+        "WHITE": 54
+      },
+      "actions": 30
+    },
+    {
+      "id": "opening-eval-1-black-0-white-2",
+      "opening": "eval-1",
+      "search_seat": "BLACK",
+      "opponent": "minimax3",
+      "status": "terminal",
+      "winner": "WHITE",
+      "terminal_result": "loss",
+      "failure": null,
+      "area": {
+        "BLACK": 8,
+        "WHITE": 18
+      },
+      "actions": 13
+    },
+    {
+      "id": "opening-eval-1-black-2-white-0",
+      "opening": "eval-1",
+      "search_seat": "WHITE",
+      "opponent": "minimax3",
+      "status": "timeout",
+      "winner": null,
+      "terminal_result": null,
+      "failure": {
+        "actor": "WHITE",
+        "profile": 0,
+        "response_ms": 3028.0028000000166
+      },
+      "area": null,
+      "actions": 5
+    },
+    {
+      "id": "opening-eval-2-black-0-white-1",
+      "opening": "eval-2",
+      "search_seat": "BLACK",
+      "opponent": "same_candidate_policy",
+      "status": "terminal",
+      "winner": "WHITE",
+      "terminal_result": "loss",
+      "failure": null,
+      "area": {
+        "BLACK": 4,
+        "WHITE": 58
+      },
+      "actions": 60
+    },
+    {
+      "id": "opening-eval-2-black-1-white-0",
+      "opening": "eval-2",
+      "search_seat": "WHITE",
+      "opponent": "same_candidate_policy",
+      "status": "timeout",
+      "winner": null,
+      "terminal_result": null,
+      "failure": {
+        "actor": "WHITE",
+        "profile": 0,
+        "response_ms": 3024.7822999999917
+      },
+      "area": null,
+      "actions": 31
+    },
+    {
+      "id": "opening-eval-2-black-0-white-2",
+      "opening": "eval-2",
+      "search_seat": "BLACK",
+      "opponent": "minimax3",
+      "status": "terminal",
+      "winner": "WHITE",
+      "terminal_result": "loss",
+      "failure": null,
+      "area": {
+        "BLACK": 8,
+        "WHITE": 17
+      },
+      "actions": 21
+    },
+    {
+      "id": "opening-eval-2-black-2-white-0",
+      "opening": "eval-2",
+      "search_seat": "WHITE",
+      "opponent": "minimax3",
+      "status": "terminal",
+      "winner": "BLACK",
+      "terminal_result": "loss",
+      "failure": null,
+      "area": {
+        "BLACK": 25,
+        "WHITE": 1
+      },
+      "actions": 15
+    }
+  ],
+  "metrics": {
+    "search": {
+      "actions": 111,
+      "acceptance_within_3000_ms": 111,
+      "response_p95_ms": 2793.1352999999945,
+      "response_max_ms": 2887.542400000002,
+      "acceptance_p95_ms": 2822.1538,
+      "acceptance_max_ms": 2907.0687,
+      "decision_sources": {
+        "PUCT_APPROX_VISITS": 110,
+        "IMMEDIATE_NATURAL_WIN": 1
+      },
+      "visits_total": 7002,
+      "visit_histogram": {
+        "0": 1,
+        "47": 1,
+        "52": 1,
+        "57": 1,
+        "62": 1,
+        "64": 106
+      },
+      "network_leaves": 6618,
+      "terminal_leaves": 384,
+      "cooperative_timeout": 4
+    },
+    "same_candidate_policy": {
+      "actions": 87,
+      "acceptance_within_3000_ms": 87,
+      "response_p95_ms": 490.05119999998715,
+      "response_max_ms": 540.3676000000269,
+      "acceptance_p95_ms": 498.42709999999715,
+      "acceptance_max_ms": 549.9360000000161,
+      "decision_sources": {
+        "PRIORS_FALLBACK": 87
+      },
+      "visits_total": 0,
+      "visit_histogram": {
+        "0": 87
+      },
+      "network_leaves": 0,
+      "terminal_leaves": 0,
+      "cooperative_timeout": 0
+    },
+    "minimax3": {
+      "actions": 29,
+      "acceptance_within_3000_ms": 29,
+      "response_p95_ms": 2626.0388000000094,
+      "response_max_ms": 2743.557299999986,
+      "acceptance_p95_ms": 2657.244100000011,
+      "acceptance_max_ms": 2759.8505000000005,
+      "decision_sources": {},
+      "visits_total": 0,
+      "visit_histogram": {},
+      "network_leaves": 0,
+      "terminal_leaves": 0,
+      "cooperative_timeout": 0
+    }
+  },
+  "failed_responses": [
+    {
+      "game": "opening-eval-1-black-2-white-0",
+      "actor": "WHITE",
+      "profile": 0,
+      "response_ms": 3028.0028000000166
+    },
+    {
+      "game": "opening-eval-2-black-1-white-0",
+      "actor": "WHITE",
+      "profile": 0,
+      "response_ms": 3024.7822999999917
+    }
+  ],
+  "search_responses_including_timeouts": {
+    "n": 113,
+    "p95_ms": 2800.5274999999965,
+    "max_ms": 3028.0028000000166
+  },
+  "limitations": [
+    "Same-native-engine replay, not an independent rules implementation.",
+    "The two candidate profiles differ in search, proof and prior mix; comparison does not isolate value.",
+    "Accepted timings exclude failed requests; failed responses are listed separately and included in combined search response.",
+    "Two shared-budget timeouts are failures, not natural terminal results."
+  ]
+}

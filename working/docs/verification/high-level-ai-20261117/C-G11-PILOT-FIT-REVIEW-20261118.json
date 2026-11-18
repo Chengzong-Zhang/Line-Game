@@ -1,0 +1,28 @@
+{
+  "schema": "lifeline-native-pv-g11-pilot-fit-readonly-review-v1",
+  "status": "PASS_SCOPED_READ_ONLY",
+  "training_identity": "50aa4dc839bf5c1f4f8cb28faf87cc7351490b1cf497f0ee3a1889172a92b9f6",
+  "sha256": {
+    "receipt": "78fb74376b4adb28a287321a6fa0f7cae8549b83e0ecc5d941d5d09e9619b90e",
+    "config": "5c2036a035ed0dce75a3f65859fdd8966c4762d7f70e8a2b41022886dbc1006b",
+    "manifest": "bae7aa3fdcd7179d7cb7fec7908104ae897b27cdbcb4ff3119b8a1b34ddd952e",
+    "prepared_index": "985142ceea15798481f5c7405a870e8df2d730003f080863a116f02fdcf18a65",
+    "parent": "33a535fb8cee91421f7f9acd912fb917bc22d06fcc837fcbb02f95a73fbb269c",
+    "candidate": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9",
+    "checkpoint": "eecca08c3d1361d0a2763b544df44b9cbb66c374ea343262fef24267b1ce7bd4",
+    "progress": "285bbfdb0d52264bd7ea7a942dc84a6eab74c44b72d48dfc477e3a0b79314641",
+    "supervisor_state": "9c7b680a9524a0a51556acad25b318b7e7c05478dc55404cec2fb46caa67c0da"
+  },
+  "source_files_checked": 24,
+  "source_hash_mismatches": 0,
+  "candidate_and_parent_seal_valid": true,
+  "progress_and_supervisor_seal_valid": true,
+  "recorded_value_updates": 100,
+  "recorded_policy_updates": 0,
+  "recorded_sampled_terminal_values": 3200,
+  "supervisor": { "status": "COMPLETE", "attempts": 1, "abnormal_exits": 0 },
+  "weights": { "policy_tensors": 20, "policy_scalars": 48514, "policy_float32_bit_changes": 0, "value_tensors": 4, "value_scalars": 4225, "value_changed_scalars": 2492 },
+  "prepared": { "records": 8, "rows": 351, "train_rows": 172, "validation_rows": 179, "shared_genesis_validation_rows": 4 },
+  "reported_validation": { "primary": "excluding_shared_genesis", "rows": 175, "value_mse": 0.9527346890313285, "independently_recomputed": false },
+  "limitations": ["No Torch import, checkpoint deserialization, model inference, search, sampling or training in this review.", "Loss and update counts are reported stored evidence, not independently recomputed.", "Byte integrity does not authenticate external origin or establish playing strength or product admission."]
+}
