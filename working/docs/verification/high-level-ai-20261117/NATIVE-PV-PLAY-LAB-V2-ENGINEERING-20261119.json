@@ -38,5 +38,20 @@
     "No browser or real candidate forward/search, human play, mobile or product admission tested. A committed on-time move can still render after deadline.",
     "If restoreMatchState fails or the state does not match, the hard-fault lock prevents further persistence and interaction and preserves the previous stored session; in-memory rule state cannot be claimed restored in that exceptional case."
   ],
-  "prior_bundle_preserved": "working/tmp/high-level-ai-20261117/native-pv-play-lab-v2/2b7f0cce0d530ab37dcbfcb27564b278283c1380281fca346c1a9a05aff2b0a2"
+  "prior_bundle_preserved": "working/tmp/high-level-ai-20261117/native-pv-play-lab-v2/2b7f0cce0d530ab37dcbfcb27564b278283c1380281fca346c1a9a05aff2b0a2",
+  "browser_acceptance": {
+    "status": "PREPARED_NOT_RUN",
+    "runner": "web/tools/verify-native-pv-play-lab-v2-browser.mjs",
+    "runner_sha256": "47e107eb1de0fd67a4a47d88273ca0a266cdf9d5714c835b1e05011d9b2b2d77",
+    "job": "working/tmp/high-level-ai-20261117/native-pv-v2-browser-supervised-20261119/job.json",
+    "job_sha256": "4e14d3dc3507adfd9a230aa842a414d68eb069683a44e7c8ce9ff15af27c052d",
+    "supervisor_command": "node web/tools/supervise-ai-experiment-20261117.mjs --job ABS_JOB --detach",
+    "job_limits": {
+      "max_wall_seconds": 120,
+      "worker_wall_seconds": 115,
+      "max_restarts": 0,
+      "absolute_deadline_epoch_ms": 1795034400277
+    },
+    "limitation": "Prepared only; real browser actions, exact timing, offline operation and Windows process-tree cleanup are not yet verified."
+  }
 }

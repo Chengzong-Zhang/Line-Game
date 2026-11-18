@@ -14,3 +14,5 @@ v2 棋谱使用 `node web/tools/verify-native-pv-play-session-v2.mjs --session A
 输出目录、localStorage 前缀、session 格式及 Service Worker 路径均为独立 v2；旧实验室包、旧标签、存档和预览服务未改动。具体源码哈希及范围见同名 JSON。
 
 初版 `2b7f0cce0d530ab37dcbfcb27564b278283c1380281fca346c1a9a05aff2b0a2` 保留为历史产物；本报告对应含硬故障锁的后续版本。
+
+真实 Chromium 验收已准备、尚未执行：`web/tools/verify-native-pv-play-lab-v2-browser.mjs`，SHA-256 `47e107eb1de0fd67a4a47d88273ca0a266cdf9d5714c835b1e05011d9b2b2d77`。预制独立监督 job `working/tmp/high-level-ai-20261117/native-pv-v2-browser-supervised-20261119/job.json`，SHA-256 `4e14d3dc3507adfd9a230aa842a414d68eb069683a44e7c8ce9ff15af27c052d`；外层 supervisor 限时 120 秒、worker 限时 115 秒、不重试，固定总截止不变。运行后须同时核监督器 COMPLETE、worker exit 0 与浏览器报告 PASS；真实浏览器行为、进程回收和时延不能由静态检查代替。

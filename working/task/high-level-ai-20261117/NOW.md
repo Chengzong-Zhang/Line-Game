@@ -38,6 +38,8 @@ working/tools/hold-native-ai-awake-20261119.ps1 SHA599e61ad4831eea4972659f17263d
 
 预算补核：native双方同配置内部最多7500ms，Minimax虽请求7500但旧Worker内部截为5000；GAIL正常一次前推/排序，并非5s搜索。joint参考请求深4的28动作均partial，不能声称每手完成深4或跨算法等内部预算。见AUTO-LOOP1-BUDGET-DEPTH-REVIEW-20261119。OBSERVATION审查另证实value只读nodes/relations、不读legal/actionfeatures；但尚无可达别名见证、未证明是本轮败因，不能直接以增加历史hash代替验证。
 
+v2真实浏览器验收job已准备未运行：总根的同级 working/tmp/high-level-ai-20261117/native-pv-v2-browser-supervised-20261119/job.json，SHA4e14d3dc3507adfd9a230aa842a414d68eb069683a44e7c8ce9ff15af27c052d。现有supervise-ai-experiment入口启动，外层120s、worker115s、不重试、总deadline不变；runner SHA47e107eb1de0fd67a4a47d88273ca0a266cdf9d5714c835b1e05011d9b2b2d77，要求supervisor绑定，不能直接standalone跑。只有两批评估均终止、尚余至少2分钟时才执行；最终需supervisor COMPLETE+exit0+browser-report PASS，cleanup完成才PASS。
+
 三个Terra：standard_corpus负责派生/前缀/final准备与v2复核；offline_budget_adversary负责算法审核/电源/登录hook；teacher_reply_coverage负责v2源码/fixture/构建。已完成全Git/577提示词/PR梳理，不重扫。
 
 算法回答见PROGRAM-TRAINING-STATUS-20261119.md。新增恢复工具/脚本/紧凑报告、NOW与v2等待分组提交；原始模型/轨迹/执行树保持本地ignored。冻结源码字节不能改；stage前后核相同。
