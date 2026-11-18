@@ -1,0 +1,31 @@
+{
+  "schema": "native-c-preparation-engineering-receipt-v1",
+  "started_utc": "2026-11-18T06:06:10.043Z",
+  "elapsed_ms": 18600.458199999997,
+  "command": "node web/web前端/tests/verify-native-policy-value-data-v1.mjs",
+  "node_version": "v22.22.3",
+  "source_hashes": {
+    "web/tools/prepare-native-policy-value-data-v1.mjs": "c4660db69dc1f2478bc8b6b6c7859c7109ba5ee382e686dc8de95fa7bb845e37",
+    "web/web前端/tests/verify-native-policy-value-data-v1.mjs": "1a3dacf205da5f4d0c69d2c4ffb09a5a9dea03c4e4a8edc9fa3e34622019f663",
+    "web/tools/native-policy-value-target-unit-v1.mjs": "4b722bf8948eb1ffd8b103443c83e2da2cac12e2dad81587f13b94573c6b33ed",
+    "web/tools/terminal-selfplay-targets-v1.mjs": "1732b8f657ab4d628d15bf0c138c5987c3ce71448aae5d78816f74acde973402",
+    "web/tools/qualify-native-immediate-win-v1.mjs": "c7b529bac250376d36c8c8f0e9575551b721f4cacbeb75bcaac2615e2a9b8b90",
+    "web/tools/native-terminal-root-proof-v1.mjs": "12fd7733b102d5378be817e4b19dcce0bc6b9f4a4b233f1d3e5cff0d3d83fba2",
+    "web/tools/defensive-neural-encoder-v1.mjs": "2349bab5f349fb7a4162de3f4d65510efcec972b039dd8524a91d196fa9ceca7",
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+    "web/web前端/MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+    "web/web前端/AIEngine.js": "2e7ee491a89afca822b9db6c61eb4da839acdbec1c3fdeaaf9ba7c690c4f62df"
+  },
+  "exit_code": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "{\"status\":\"PASS_NATIVE_POLICY_VALUE_PREPARATION_FIXTURES\",\"fixture_root\":\"C:\\\\Users\\\\zcz\\\\.codex\\\\worktrees\\\\lifeline-alignment-20261031\\\\line game\\\\working\\\\tmp\\\\native-target-prepare-fixture-19lbup\",\"scope\":\"g5 local interruption and source-bound tests; not supervision, training, independent rules or product admission\"}\n",
+  "stderr": "",
+  "scope": "Bounded g5 data-persistence engineering regression; no new production data, torch, optimizer or strength run",
+  "limitations": [
+    "Function-level injected failures, not independent supervised process-kill recovery.",
+    "Listed sources are pinned; fixture additionally verifies its own relative ESM/runtime closure.",
+    "This is a new low-cost development check; it does not resume or extend the closed eight-hour experiment."
+  ]
+}

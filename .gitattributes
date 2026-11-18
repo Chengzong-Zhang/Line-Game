@@ -58,3 +58,15 @@ web/tools/pinned-native-policy-value-reference-v1.mjs -text whitespace=cr-at-eol
 web/web前端/tests/verify-pinned-native-policy-value-reference-v1.mjs -text whitespace=cr-at-eol
 web/tools/native-policy-value-target-unit-v1.mjs -text whitespace=cr-at-eol
 web/web前端/tests/verify-native-policy-value-target-unit-v1.mjs -text whitespace=cr-at-eol
+
+# C preparation and engineering checks are bound to exact executed/read bytes.
+web/tools/prepare-native-policy-value-data-v1.mjs -text whitespace=cr-at-eol
+web/tools/native-policy-value-trained-inference-v1.mjs -text whitespace=cr-at-eol
+web/tools/python-candidate-envelope-v1.mjs -text whitespace=cr-at-eol
+web/tools/train-native-policy-value-v1.mjs -text whitespace=cr-at-eol
+web/tools/train_native_policy_value_v1.py -text whitespace=cr-at-eol
+web/tools/verify_native_policy_value_training_v1.py -text whitespace=cr-at-eol
+web/web前端/tests/verify-native-policy-value-data-v1.mjs -text whitespace=cr-at-eol
+web/web前端/tests/verify-native-policy-value-trained-inference-v1.mjs -text whitespace=cr-at-eol
+web/web前端/tests/verify-native-policy-value-controller-v1.mjs -text whitespace=cr-at-eol
+web/web前端/tests/verify-python-candidate-envelope-v1.mjs -text whitespace=cr-at-eol
