@@ -275,3 +275,19 @@ B 静态实现不能替代训练。当前实际完成 29 阶段：线性默认�
 既有C44ae只训练value；原目标/prepare/trainer只识别终局value和一步胜证明，原pilot只允许head_only，真实策略不会从一般搜索学到新选择。确定性argmax自对弈还可能重复同一棋谱。新版本已接入明确近似的native_search_policy-v1、真实visits目标、v7温度1可重放采样、trained C权重继承及joint准备器；原始搜索argmax与实际采样落子分开，旧目标和冻结数据不改。
 
 短时合成/纯校验结果见SEARCH-JOINT-ENGINEERING-20261118。新Torch接缝、真实Worker采样恢复、policy实际更新及独立棋力尚未执行；所有旧计算窗口已关闭。完整根首访可能生成近均匀π，弱搜索也可能自我强化，不能把实现完成或覆盖合格当棋力提升。新一小时具体计划与下一执行提示词见SEARCH-JOINT-PILOT-PROTOCOL-v1和C-NEXT-ACTION-PROMPT-v5。
+
+### 39. 搜索所需的对手回合价值，被search-only训练子集遗漏
+
+第一轮新8局全部自然终局，但225个自主行动中只保留176个C搜索目标，45个非native行动没有value进入该拟合。搜索在C落子后却会评估对手actor的局面。两条真实Minimax败局在对手切断前，27db对该Minimax actor估值−0.383/−0.406，随后对手实际赢棋；回到C视角时负号会使这些叶值偏乐观。这是可复现的覆盖/评估接口缺口，不证明全部败局由此单独造成。
+
+同一验证输入CE/MSE确实改善，但8局只对旧C2胜2负、对M3四负；访问众数命中113/122降至63/122，不能把拟合loss当棋力。第二轮已实现完整原生轨迹下的all-actor终局value补充：仅对未被合格search覆盖的自主决策选择terminal_decision_indices，保证每个physical decision的value一次；强对手行为不作为policy。head_only/joint从同父模型作对照。实际训练/完整强度仍待第二轮完成，入口NOW.md。
+
+### 40. 强制四手之后才采policy，未直接学习标准初始自主决策
+
+固定四手前缀便于分组，却让第一轮search policy没有初始四步样本。用户主要需求是完整标准起点，不能让split手段替代此目标。第二轮优先6局canonical完整起点并归train，再执行24局固定前缀，保留真实初始搜索及回报。固定setup仍用于原生重放，却默认不作补充value；同首手分组不跨split，完整自主状态碰撞仍拒绝。当前30局已独立监督启动，未把“开始采样”当已学会开局。
+
+### 41. Windows短时文件占用曾把有效进度误报为损坏
+
+原fit在checkpoint226/progress225及checkpoint274/progress273遭os.replace WinError5，原错误出口78被supervisor视作损坏FATAL。已保留原证据，逐字节完整复制state到新监督根续至300，不重训已提交步；model/Adam/RNG与training identity保持。实际占用者未知，不能归因于某个轮询工具。
+
+91245b88新增对Windows5/32/33八次短退避、复用fsync临时文件；耗尽专用77，仅明确marker且无stdout才透传给现有bounded retry。真实无DELETE共享句柄的进程测试已核77→自动第二次成功，最终完整模型/Adam/RNG/计数与clean相等；旧目标/临时文件保留、非指定错误仍拒绝。1810e972新目标接口下再次通过；不是任何权限错误都可无限重试。详见NATIVE-FIT-WINDOWS-IO-RESULT与ROUND2-MIXED-ENGINEERING。

@@ -1,0 +1,412 @@
+{
+  "schema": "lifeline-search-joint-pilot1-eval-review-v1",
+  "status": "PASS_NATIVE_REPLAY_SMALL_SCREEN_NOT_ADMITTED",
+  "evaluation_identity": "9cccf480b6e91686ff54c9c668bcc0ddf56a020c4eb2809b3e241bef9fa09aca",
+  "reported_git_commit": "43231cfb9d8714cae03c0c9b57f08fb50c80a402",
+  "source_evidence": {
+    "config_sha256": "f77992835037677cc38c5de5f1dec2dc40c8ce6534c6defed3d2a362411bd4eb",
+    "checkpoint_sha256": "27bf9af868195b42998dccff9d1305d3e7848dce2888a7987d4263ffab0cde48",
+    "summary_sha256": "f97b3050b5cec2c9da9bc6e183404c991bba9411fe69d46df55a8427e571484e",
+    "verifier_sha256": "ebb78b1dd863fe83782060d49ac1ae3f8df71034e019b0123d9881c307bc0793",
+    "verifier_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\verify-ai-baseline-screening-20261118.mjs",
+    "verifier_exit_code": 0,
+    "scope": "Current source/config/runtime identity, full native opening/history/action replay, player/seat, Worker evidence and native discrete terminal outcome; no model inference or search rerun."
+  },
+  "counts": {
+    "games": 8,
+    "distinct_openings": 2,
+    "natural_terminals": 8,
+    "arena_actions": 260,
+    "checkpoint_units": 268,
+    "truncated": 0,
+    "timeout": 0,
+    "error": 0
+  },
+  "results": [
+    {
+      "id": "opening-eval-1-black-0-white-1",
+      "opening": "eval-1",
+      "opening_prefix_plies": 0,
+      "new_c_seat": "BLACK",
+      "opponent": "44ae",
+      "outcome": "win",
+      "winner": "BLACK",
+      "area": {
+        "BLACK": 14,
+        "WHITE": 5
+      },
+      "arena_actions": 20
+    },
+    {
+      "id": "opening-eval-1-black-1-white-0",
+      "opening": "eval-1",
+      "opening_prefix_plies": 0,
+      "new_c_seat": "WHITE",
+      "opponent": "44ae",
+      "outcome": "win",
+      "winner": "WHITE",
+      "area": {
+        "BLACK": 14,
+        "WHITE": 36
+      },
+      "arena_actions": 62
+    },
+    {
+      "id": "opening-eval-1-black-0-white-2",
+      "opening": "eval-1",
+      "opening_prefix_plies": 0,
+      "new_c_seat": "BLACK",
+      "opponent": "minimax_depth_3",
+      "outcome": "loss",
+      "winner": "WHITE",
+      "area": {
+        "BLACK": 1,
+        "WHITE": 31
+      },
+      "arena_actions": 31
+    },
+    {
+      "id": "opening-eval-1-black-2-white-0",
+      "opening": "eval-1",
+      "opening_prefix_plies": 0,
+      "new_c_seat": "WHITE",
+      "opponent": "minimax_depth_3",
+      "outcome": "loss",
+      "winner": "BLACK",
+      "area": {
+        "BLACK": 48,
+        "WHITE": 10
+      },
+      "arena_actions": 38
+    },
+    {
+      "id": "opening-eval-2-black-0-white-1",
+      "opening": "eval-2",
+      "opening_prefix_plies": 4,
+      "new_c_seat": "BLACK",
+      "opponent": "44ae",
+      "outcome": "loss",
+      "winner": "WHITE",
+      "area": {
+        "BLACK": 3,
+        "WHITE": 49
+      },
+      "arena_actions": 37
+    },
+    {
+      "id": "opening-eval-2-black-1-white-0",
+      "opening": "eval-2",
+      "opening_prefix_plies": 4,
+      "new_c_seat": "WHITE",
+      "opponent": "44ae",
+      "outcome": "loss",
+      "winner": "BLACK",
+      "area": {
+        "BLACK": 45,
+        "WHITE": 3
+      },
+      "arena_actions": 29
+    },
+    {
+      "id": "opening-eval-2-black-0-white-2",
+      "opening": "eval-2",
+      "opening_prefix_plies": 4,
+      "new_c_seat": "BLACK",
+      "opponent": "minimax_depth_3",
+      "outcome": "loss",
+      "winner": "WHITE",
+      "area": {
+        "BLACK": 19,
+        "WHITE": 32
+      },
+      "arena_actions": 29
+    },
+    {
+      "id": "opening-eval-2-black-2-white-0",
+      "opening": "eval-2",
+      "opening_prefix_plies": 4,
+      "new_c_seat": "WHITE",
+      "opponent": "minimax_depth_3",
+      "outcome": "loss",
+      "winner": "BLACK",
+      "area": {
+        "BLACK": 38,
+        "WHITE": 6
+      },
+      "arena_actions": 14
+    }
+  ],
+  "aggregate": {
+    "against_44ae": {
+      "wins": 2,
+      "losses": 2,
+      "opening_eval_1": "2 wins",
+      "opening_eval_2": "2 losses"
+    },
+    "against_minimax_depth_3": {
+      "wins": 0,
+      "losses": 4
+    },
+    "interpretation": "Eight games use two distinct opening states with opponents and color swaps; not eight independent openings."
+  },
+  "timing": {
+    "arena_response_limit_ms": 5000,
+    "returned_over_arena_limit": 0,
+    "accepted_over_arena_limit": 0,
+    "summary_accepted_over_limit": 0,
+    "by_profile": [
+      {
+        "profile_index": 0,
+        "strategy": "native-pv-puct-v1",
+        "actions": 127,
+        "profile_search_timeLimitMs": 5000,
+        "returned_greater_than_profile_limit": 0,
+        "max_returned_ms": 2802.9550000000163,
+        "max_accepted_ms": 2821.1667000000016
+      },
+      {
+        "profile_index": 1,
+        "strategy": "native-pv-puct-v1",
+        "actions": 74,
+        "profile_search_timeLimitMs": 5000,
+        "returned_greater_than_profile_limit": 0,
+        "max_returned_ms": 2915.2189999999828,
+        "max_accepted_ms": 2947.9141999999993
+      },
+      {
+        "profile_index": 2,
+        "strategy": "minimax",
+        "actions": 59,
+        "profile_search_timeLimitMs": 2500,
+        "returned_greater_than_profile_limit": 49,
+        "max_returned_ms": 2659.664599999989,
+        "max_accepted_ms": 2679.143299999996
+      }
+    ],
+    "interpretation": "returnedMs includes preparation, worker and response overhead. Minimax 2500 ms is internal decision setting, not the 5000 ms outer response timeout; do not claim all responses finished in 2500 ms."
+  },
+  "observed_minimax_losses": [
+    {
+      "game_id": "opening-eval-1-black-2-white-0",
+      "new_c_seat": "WHITE",
+      "arena_opponent_action_index_zero_based": 10,
+      "full_trajectory_opponent_index_zero_based": 10,
+      "area_before": 14,
+      "area_after": 1,
+      "area_drop": 13,
+      "opponent_action": {
+        "actor": "BLACK",
+        "type": "move",
+        "point": [
+          8,
+          2
+        ]
+      },
+      "preceding_new_c_action": {
+        "actor": "WHITE",
+        "type": "move",
+        "point": [
+          5,
+          4
+        ]
+      },
+      "preceding_selected_root": {
+        "decision_source": "PUCT_APPROX_VISITS",
+        "index": 43,
+        "visits": 11,
+        "value_sum": -0.36305122279023794,
+        "q_value_sum_over_visits": -0.033004656617294355,
+        "prior": 0.2371058465231119,
+        "total_visits": 64
+      },
+      "full_prefix_through_opponent_action": [
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            0,
+            8
+          ]
+        },
+        {
+          "actor": "WHITE",
+          "type": "move",
+          "point": [
+            2,
+            8
+          ]
+        },
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            2,
+            0
+          ]
+        },
+        {
+          "actor": "WHITE",
+          "type": "move",
+          "point": [
+            1,
+            8
+          ]
+        },
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            1,
+            1
+          ]
+        },
+        {
+          "actor": "WHITE",
+          "type": "move",
+          "point": [
+            2,
+            1
+          ]
+        },
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            2,
+            6
+          ]
+        },
+        {
+          "actor": "WHITE",
+          "type": "move",
+          "point": [
+            3,
+            0
+          ]
+        },
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            8,
+            0
+          ]
+        },
+        {
+          "actor": "WHITE",
+          "type": "move",
+          "point": [
+            5,
+            4
+          ]
+        },
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            8,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "game_id": "opening-eval-2-black-2-white-0",
+      "new_c_seat": "WHITE",
+      "arena_opponent_action_index_zero_based": 2,
+      "full_trajectory_opponent_index_zero_based": 6,
+      "area_before": 13,
+      "area_after": 5,
+      "area_drop": 8,
+      "opponent_action": {
+        "actor": "BLACK",
+        "type": "move",
+        "point": [
+          5,
+          5
+        ]
+      },
+      "preceding_new_c_action": {
+        "actor": "WHITE",
+        "type": "move",
+        "point": [
+          2,
+          8
+        ]
+      },
+      "preceding_selected_root": {
+        "decision_source": "PUCT_APPROX_VISITS",
+        "index": 62,
+        "visits": 8,
+        "value_sum": 0.5816533506762538,
+        "q_value_sum_over_visits": 0.07270666883453172,
+        "prior": 0.14353267887938134,
+        "total_visits": 64
+      },
+      "full_prefix_through_opponent_action": [
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            5,
+            0
+          ]
+        },
+        {
+          "actor": "WHITE",
+          "type": "move",
+          "point": [
+            6,
+            0
+          ]
+        },
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            1,
+            0
+          ]
+        },
+        {
+          "actor": "WHITE",
+          "type": "move",
+          "point": [
+            7,
+            0
+          ]
+        },
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            5,
+            1
+          ]
+        },
+        {
+          "actor": "WHITE",
+          "type": "move",
+          "point": [
+            2,
+            8
+          ]
+        },
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            5,
+            5
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Finite two-opening screen; no statistical strength or product admission claim.",
+    "Area-drop observations do not prove cause or that another action would save the game.",
+    "Recorded Q=valueSum/visits is search evidence, not an exact minimax value.",
+    "Validation uses current local sources and replay engine; not external authentication."
+  ]
+}

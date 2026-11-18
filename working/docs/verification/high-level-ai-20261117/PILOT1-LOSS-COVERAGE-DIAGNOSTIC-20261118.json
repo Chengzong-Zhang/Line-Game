@@ -1,0 +1,199 @@
+{
+  "schema": "lifeline-pilot1-loss-and-coverage-diagnostic-v1",
+  "same_data_validation": {
+    "schema": "lifeline-parent-joint-same-data-validation-v1",
+    "rows_by_split": {
+      "train": 54,
+      "validation": 122
+    },
+    "models": {
+      "parent": {
+        "train": {
+          "rows": 54,
+          "policy_ce": 3.760676468587436,
+          "target_entropy": 1.6640364594291275,
+          "ce_minus_entropy": 2.0966400091583086,
+          "value_mse": 0.9948911727125649,
+          "visit_mode_hits": 48
+        },
+        "validation": {
+          "rows": 122,
+          "policy_ce": 2.7697793234227652,
+          "target_entropy": 1.6395699950862777,
+          "ce_minus_entropy": 1.1302093283364874,
+          "value_mse": 0.9676999910788886,
+          "visit_mode_hits": 113
+        }
+      },
+      "joint": {
+        "train": {
+          "rows": 54,
+          "policy_ce": 2.0330345178671854,
+          "target_entropy": 1.6640364594291275,
+          "ce_minus_entropy": 0.3689980584380579,
+          "value_mse": 0.7722313197433444,
+          "visit_mode_hits": 42
+        },
+        "validation": {
+          "rows": 122,
+          "policy_ce": 2.3926404693259444,
+          "target_entropy": 1.6395699950862777,
+          "ce_minus_entropy": 0.7530704742396667,
+          "value_mse": 0.7922395648530004,
+          "visit_mode_hits": 63
+        }
+      }
+    }
+  },
+  "opponent_leafs": {
+    "schema": "lifeline-opponent-leaf-coverage-diagnostic-v1",
+    "rows": [
+      {
+        "game_id": "opening-eval-1-black-2-white-0",
+        "actor": "BLACK",
+        "actor_profile": "minimax",
+        "state_role": "immediately_after_C_action_before_opponent_cut",
+        "actual_episode_actor_return": 1,
+        "observed_next_area_drop": 13,
+        "predictions": {
+          "parent": -0.011387944180976443,
+          "joint": -0.38258317819282617
+        },
+        "limitation": "Actual episode return under its played continuation, not a proof the state is forced winning."
+      },
+      {
+        "game_id": "opening-eval-2-black-2-white-0",
+        "actor": "BLACK",
+        "actor_profile": "minimax",
+        "state_role": "immediately_after_C_action_before_opponent_cut",
+        "actual_episode_actor_return": 1,
+        "observed_next_area_drop": 8,
+        "predictions": {
+          "parent": -0.01754301089696473,
+          "joint": -0.40565377920766166
+        },
+        "limitation": "Actual episode return under its played continuation, not a proof the state is forced winning."
+      }
+    ],
+    "training_gap": "Pilot1 search-only value units omit non-native opponent actor turns, while native search evaluates such actor-relative leaves.",
+    "limitation": "Distribution mismatch is evidenced; these two probes do not identify the sole cause of losses."
+  },
+  "deeper_observed_prefix_probe": {
+    "profile": {
+      "strategy": "native-pv-puct-v1",
+      "candidatePath": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\pilot-1\\fit-resume-2\\candidate.json",
+      "candidateSha256": "27db6a6e2d32f3efda4d6e2c2b9112717871813f1f1050de8525af86e7cce8a6",
+      "testOnly": false,
+      "timeLimitMs": 10000,
+      "searchTimeMs": 7500,
+      "maxSimulations": 1024,
+      "maxNodes": 256,
+      "maxDepth": 16,
+      "cPuct": 1.4,
+      "priorMix": 0.05,
+      "proofTimeMs": 75
+    },
+    "rows": [
+      {
+        "game_id": "opening-eval-1-black-2-white-0",
+        "state_sha256": "43b47b9884636aeea263bb7ceda52f317b030563a0d8411457047332a0f236c3",
+        "old_action": {
+          "type": "move",
+          "point": [
+            5,
+            4
+          ]
+        },
+        "new_action": {
+          "type": "move",
+          "point": [
+            8,
+            2
+          ]
+        },
+        "accepted_ms": 7729.6365,
+        "new_budget": {
+          "maxSimulations": 1024,
+          "maxNodes": 256,
+          "maxDepth": 16,
+          "timeMs": 7500,
+          "proofTimeMs": 75,
+          "cPuct": 1.4,
+          "priorMix": 0.05,
+          "simulations": 446,
+          "nodes": 256,
+          "depthLimited": 0,
+          "nodeLimited": 170,
+          "elapsedMs": 7500.1568,
+          "timedOut": true,
+          "forceRootCoverage": true,
+          "proveLeafPassWins": true,
+          "rootLegalActions": 16,
+          "rootVisitedActions": 16,
+          "rootCoverageComplete": true,
+          "clock": "performance.now",
+          "deadline": "cooperative; native operations can overrun"
+        }
+      },
+      {
+        "game_id": "opening-eval-2-black-2-white-0",
+        "state_sha256": "163ffdd60ebee2b1dd9bbcc6a81ec6ac9f754292cdbdf02e8a1e1e45994e99cd",
+        "old_action": {
+          "type": "move",
+          "point": [
+            2,
+            8
+          ]
+        },
+        "new_action": {
+          "type": "move",
+          "point": [
+            0,
+            7
+          ]
+        },
+        "accepted_ms": 7679.099300000002,
+        "new_budget": {
+          "maxSimulations": 1024,
+          "maxNodes": 256,
+          "maxDepth": 16,
+          "timeMs": 7500,
+          "proofTimeMs": 75,
+          "cPuct": 1.4,
+          "priorMix": 0.05,
+          "simulations": 360,
+          "nodes": 256,
+          "depthLimited": 0,
+          "nodeLimited": 104,
+          "elapsedMs": 7510.290999999999,
+          "timedOut": true,
+          "forceRootCoverage": true,
+          "proveLeafPassWins": true,
+          "rootLegalActions": 21,
+          "rootVisitedActions": 21,
+          "rootCoverageComplete": true,
+          "clock": "performance.now",
+          "deadline": "cooperative; native operations can overrun"
+        }
+      }
+    ],
+    "limitations": [
+      "Two observed losing prefixes; action changes and Q are not proof of improved continuation or independent strength.",
+      "Internal time/node/simulation budgets all differ from the recorded 64-simulation control.",
+      "No live game or product state was changed."
+    ]
+  },
+  "strong_screen": {
+    "root": "working/tmp/high-level-ai-20261117/native-search-joint-10h-1794998400277/strong-search-screen-v1",
+    "identity": "46ecce0feb45f076e825b2eb8ba1595072eb973ac38d2a4a7f20b6990e789213",
+    "config_sha256": "0166f7f0e503a434421ea970a31eee6382975c0ddba568b4c051683930468619",
+    "results": null,
+    "note": "Two natural canonical-start losses, BLACK1:WHITE56 and BLACK46:WHITE5; both C and Minimax budgets increased, not a one-factor causal comparison."
+  },
+  "conclusion": "Neither lower supervised loss nor longer search established a strong candidate. Search evaluates opponent-actor leaves; the search-only training subset omits strong-opponent turns. Round2 adds all actual actor terminal values without duplicating C decisions, canonical initial policy, and head-only/joint controls.",
+  "limitations": [
+    "Observed episode return is not a forced-win proof.",
+    "Two leaf probes do not establish a sole cause.",
+    "Search targets remain approximate; policy mode hit is not a strength test."
+  ]
+}

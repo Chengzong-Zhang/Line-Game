@@ -39,3 +39,14 @@ data已由独立supervisor启动：`supervisor_pid=37600`，曾核对实际进�
 g5工程父：`working/tmp/native-pv-test-only-xdldk24x/cpu-head_only/run/candidate.json`，SHAd62ba6167b3dba698dd9c1bd25cb09090b1a515b0edd5150716e13979b924a4d。工程fixture源：`working/tmp/native-search-data-fixture-MIQGBu`，CPU ycbzr1sw、CUDA94ua0siu两个joint fixture保留本地。不要拿它们做g11训练或棋力。
 
 整体Goal仍含用户真人、独立盲测、手机离线完整十秒和全部扩展盘型/人数/多起点/拓扑，未完成，不关闭。
+
+## 后续现场更新：data与joint fit已完成，eval进行中
+
+- data监督COMPLETE：8自然终局、225行动、233单元，一次attempt、无异常。converter输出176近似搜索目标，train54/validation122，manifest SHA d43b26bfd71d35a69c219f96a02a410c3af2a1a1a14c2c962cd51650324f984d。176 eligible+4非visit+45非native=225。visits14800/roots3257、首访外11543；visits/roots最小1.943、中位4.399、平均目标熵1.647 nats。全部8自然终局，无超时/非法。
+- 原fit在progress225时Python原子替换progress遇WinError5，checkpoint实际已完整226；supervisor FATAL。原目录与tmp/日志保留。没有修改冻结源码或改检查点identity。
+- 完整复制13份prepared/checkpoint/progress文件到fit-resume-1，逐SHA相等，新监督job显式--resume；保持模型/Adam/RNG和同training identity e0fee19297dc0245841cc2f1489ab47a82173ac5fd1512e42c86aa1218648b44。从226续到274，再次同I/O错误（progress273）。保留该FATAL。
+- 再完整复制到fit-resume-2，逐SHA相等，从274续到300并监督COMPLETE；不是三次300，也没有退回progress的225/273步。所有旧失败与两份recovery-copy.json/本地operator源码保留。Windows句柄冲突来源未证实，第二次错误不能归因于root轮询；后续应做I/O短有界重试及专用77状态传播，teacher_reply_coverage正在另存patch，**尚未改冻结trainer/controller**。
+- 实际新候选：`pilot-1/fit-resume-2/candidate.json`，SHA **27db6a6e2d32f3efda4d6e2c2b9112717871813f1f1050de8525af86e7cce8a6**，joint300，policy/value各300有效更新，search抽样9600。全部20张policy/shared与4张value张量有实际F32变化；policy48514标量中31685变，value4225中2376变。anchor logit最大漂移10.7097；新122验证policyCE2.39264/valueMSE0.79224，不能直接和旧不同数据MSE0.953作进步比较。
+- 新C仍FIT_PENDING_STRENGTH_VERIFICATION、未准入；用户旧试玩C44ae未改变。独立只读复核报告SEARCH-JOINT-PILOT1-DATA-FIT-REVIEW-20261118.md/json已由Terra写入、尚未提交时应核git status保护它们。
+- eval已经生成并启动：`pilot-1/eval`，configSHA f77992835037677cc38c5de5f1dec2dc40c8ce6534c6defed3d2a362411bd4eb，jobSHA410592c60f924e954ec4d9d7052f1654172a6ec545624108ba659f0c5845dc13。supervisor当时7348、worker33300；继续核现场身份/状态，不凭PID重启。最近观察1/8完成、第一局新C黑14:5胜旧C白，第二局进行中；不能据一局称增强。
+- 继续以Node fs短时读取progress/supervisor-state，尽量避免任何不含DELETE共享的长读句柄。新eval COMPLETE后做原生重放/独立聚合，再定下一批。offline_budget_adversary正在只读写24局新数据/32局多对手扩大草案，不是已执行计划；不要改变正在运行的source。

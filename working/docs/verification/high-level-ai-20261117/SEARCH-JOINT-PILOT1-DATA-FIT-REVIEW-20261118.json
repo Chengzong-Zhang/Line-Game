@@ -1,0 +1,145 @@
+{
+  "schema": "lifeline-search-joint-pilot-data-fit-review-v1",
+  "status": "DATA_FIT_REVIEW_ONLY_STRENGTH_PENDING",
+  "review_scope": "Read-only evidence and raw F32 parameter comparison; no new inference, search, training or replay.",
+  "reported_training_git_commit": "43231cfb9d8714cae03c0c9b57f08fb50c80a402",
+  "git_commit_note": "Commit exists; execution identity is evidenced by recorded source hashes, not authenticated by commit name alone.",
+  "files": {
+    "data/config.json": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\pilot-1\\data\\config.json",
+      "sha256": "9ddf74cbdc85207d73fe563f3baf593f6dfb28daadf78b5b897dcdb23c980195"
+    },
+    "data/checkpoint.json": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\pilot-1\\data\\checkpoint.json",
+      "sha256": "29911fb49bf8a761dde7d62f6645d5e2e0de498955253e2b6a53b8e2caf1169a"
+    },
+    "data/summary.json": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\pilot-1\\data\\summary.json",
+      "sha256": "2cd2b04004de5c691bcc86a1f6c57ec74a6f6b416145e28301e7ede5e1b1ceaf"
+    },
+    "dataset/manifest.json": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\pilot-1\\dataset\\manifest.json",
+      "sha256": "d43b26bfd71d35a69c219f96a02a410c3af2a1a1a14c2c962cd51650324f984d"
+    },
+    "fit-resume-2/fit-receipt.json": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\pilot-1\\fit-resume-2\\fit-receipt.json",
+      "sha256": "86d42f16bd768510e129cdd8beeff3215c0755effd0fdfeafbe11003f36a0597"
+    },
+    "fit-resume-2/candidate.json": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\pilot-1\\fit-resume-2\\candidate.json",
+      "sha256": "27db6a6e2d32f3efda4d6e2c2b9112717871813f1f1050de8525af86e7cce8a6"
+    }
+  },
+  "arena": {
+    "games": 8,
+    "natural_terminal_games": 8,
+    "actions_after_opening": 225,
+    "checkpoint_units": 233,
+    "fixed_opening_actions_per_game": 4,
+    "result_counts": {
+      "terminal": 8,
+      "truncated": 0,
+      "timeout": 0,
+      "error": 0,
+      "identity-error": 0,
+      "no-result": 0,
+      "illegal": 0
+    }
+  },
+  "dataset": {
+    "records": 8,
+    "search_policy_targets": 176,
+    "split_units": {
+      "train": 54,
+      "validation": 122
+    },
+    "split_map": {
+      "data-1": "train",
+      "data-2": "train",
+      "data-3": "validation",
+      "data-4": "validation"
+    },
+    "search_quality": {
+      "eligible": 176,
+      "skipped_by_reason": {
+        "not_visit_search": 4,
+        "non_native_profile": 45
+      },
+      "visits_per_root_min": 1.9428571428571428,
+      "visits_per_root_median": 4.3989898989899,
+      "total_visits": 14800,
+      "total_roots": 3257,
+      "excess_visits": 11543,
+      "mean_policy_entropy_nats": 1.64707675119147
+    },
+    "shared_genesis_states": 0,
+    "same_split_duplicate_units": 2,
+    "denominator": "225 arena actions = 176 eligible + 4 not_visit_search + 45 non_native_profile; opening actions excluded."
+  },
+  "fit": {
+    "training_identity": "e0fee19297dc0245841cc2f1489ab47a82173ac5fd1512e42c86aa1218648b44",
+    "parent_sha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9",
+    "candidate_sha256": "27db6a6e2d32f3efda4d6e2c2b9112717871813f1f1050de8525af86e7cce8a6",
+    "mode": "joint",
+    "completed_updates": 300,
+    "update_counts": {
+      "policy_updates": 300,
+      "sampled_by_kind": {
+        "native_immediate_win_proof-v1": 0,
+        "native_search_policy-v1": 9600,
+        "native_terminal_value": 0
+      },
+      "value_updates": 300
+    },
+    "validation": {
+      "policy_count": 122,
+      "policy_loss": 2.3926404864817368,
+      "rows": 122,
+      "value_count": 122,
+      "value_loss": 0.7922395809752042
+    },
+    "candidate_status": "FIT_COMPLETE_NOT_ADMITTED",
+    "runtime_admitted": false,
+    "strength_verified": false,
+    "f32_tensor_comparison": {
+      "method": "pack every JSON float as IEEE-754 binary32 little-endian; compare corresponding tensor bytes",
+      "policy_or_shared_tensors_changed": 20,
+      "value_head_tensors_changed": 4,
+      "total_tensors_changed": 24
+    }
+  },
+  "recovery": {
+    "failures": "Two worker exits 78 with Windows WinError 5 replacing progress.json; originals and temp files retained.",
+    "copies": [
+      {
+        "from": "fit",
+        "to": "fit-resume-1",
+        "checkpoint_step": 226,
+        "progress_updates": 225,
+        "training_identity": "e0fee19297dc0245841cc2f1489ab47a82173ac5fd1512e42c86aa1218648b44",
+        "source_copy_hashes_checked": 13
+      },
+      {
+        "from": "fit-resume-1",
+        "to": "fit-resume-2",
+        "checkpoint_step": 274,
+        "progress_updates": 273,
+        "training_identity": "e0fee19297dc0245841cc2f1489ab47a82173ac5fd1512e42c86aa1218648b44",
+        "source_copy_hashes_checked": 13
+      }
+    ],
+    "interpretation": "One identity and 300 total committed updates, not three independent 300-update fits. Source-side copied file hashes were rechecked; claims about full-state resume derive from recovery records and final receipt, not independently replayed optimizer updates."
+  },
+  "evaluation": {
+    "status_at_review": "RUNNING",
+    "completed_games_at_observation": 1,
+    "planned_games": 8,
+    "opponents": "fixed 44ae candidate and Minimax depth 3",
+    "note": "Separate assessment; no strength result inferred."
+  },
+  "limitations": [
+    "Search visit targets are approximate and mandatory first visits influence entropy; not exact defensive teacher labels or product admission.",
+    "Validation value MSE is on this split; old approximately 0.953 used a different batch and is not a matched comparison.",
+    "Hashes and receipts are internal integrity evidence, not independent source authentication or independent replay."
+  ]
+}
