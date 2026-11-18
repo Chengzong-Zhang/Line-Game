@@ -20,14 +20,22 @@
 11. **C近似搜索原型及10项校准已完成，不重复开发或重跑。** 最终module29c23ef0152e8ff566520611df5a6d9e4b6845ac3c51a9dd181c6e8e7a6cf332/test0451da6603e7eaef99661da39ec5fdc4c4666a4589d21a8e79500c6d105039e7，最终fixture exit0。修了活动_moveProbeUndo Map恢复边界：首版入口拒绝活动probe，新增空/非空Map独立深比较。原型所有合法根含PASS、实际actor选择、root视角自然终局备份；UNKNOWN仅计attempts，不计completed N。π只由完成访问归一化，是有选择偏差的近似，不是价值预测、teacher或胜率。
 12. **成本数据已经否决直接扩大terminal-only rollout训练。** 5个g11固定开发前缀×250/1000ms、attempt64/rollout200/seed20261118，10/10 exit0，共117尝试/108自然终局/9 deadline未知；标准新局1秒仅1/19根完成，short-before-final-pass1秒19尝试/18完成/42根，PASS未访问。该PASS在同state可立即BLACK19:2获胜，不能把零PASS概率当好训练标签。仅末局9根覆盖好。原始summary3a3cd52b…，runtime/独立报告均有来源。截止为合作式，250ms首例wall269.4ms；45秒watchdog没做硬杀恢复。新主线具体决策见C-NEXT-PHASE-DECISION-20261118.md：即时原生终局证明＋学习value与策略改进，不能只调整PASS排序或未知填0。
 
+13. **即时根证明、资格和编码梯度链已实际通过。** 新根证明模块12fd7733…与资格消费者c7b529ba…分别fixture exit0；五状态250ms合作预算全部恢复，无deadline未知，两即时PASS胜48:6/19:2。qualification从fresh-genesis复核完整prefix和声称TERMINAL根；其他根UNKNOWN。两个开发例编码67×17、mask一致；CPU/CUDA各两条真实+1/PASS组合损失与梯度通过，无optimizer更新。此链使用同一规则实现，不是独立规则证明、正式新数据或棋力结果。详细命令/hash见NATIVE-IMMEDIATE-WIN-CHAIN-RESULT-20261118.md。
+14. **双头数值核心已经实现与实测，尚未训练C。** Python核心3ac9b0bf…、JS05ff29a6…继承旧20张策略tensor，新增64→64→1价值头；value2零初始化。原候选封套需保留Python candidate_json精确字节，JS重序列化0.0会改变seal。六准备输入只作数值fixture，B/C JS策略exact，JS/CPU/CUDA最大logit误差7.63e-6内；非零value仅显式test-only数值分支。15 Python/8 JS负例及mask loss/梯度通过，普通候选仍UNTRAINED_VALUE_HEAD。trained候选需新schema/loader/receipt，禁止走test-only冒充。
+15. **价值学习的策略漂移已做控制。** 同一候选/样本、虚拟+1、Adam两步，CPU/CUDA联合更新policy logit漂移约1.83531；head-only冻结旧20张参数时逐元素exact且logit漂移0。未导出更新权重，不是训练/恢复/棋力证据。新trainer须保留head-only/joint控制，按各mask有效样本数分别归一化，观察策略漂移和完整对局收益。立即胜子集CE会压低UNKNOWN根，不能将其解释为全根排序或唯一最优。
+
+16. **已验文件与实际推理对象绑定已补。** pinned-native-policy-value-reference-v1.mjs在首次await前复制exact Uint8Array，独立预期SHA pin和解析使用同一副本，body不经公开API返回，普通scores闭包使用它。root短fixture exit0/214ms，含并发改原buffer/错hash/UTF8/状态/张量/输出改写负例。source/Python seal/fit/admission仍未认证，不支持trained候选；假设受信realm和普通纯数据sample，不承诺对抗任意同realm可执行代码。低层core与raw-tensor test-only入口继续只作数值工具。见PINNED-NATIVE-REFERENCE-RESULT-20261118.md。
+
+17. **C的逐单元内存消费已实现。** native-policy-value-target-unit-v1.mjs从首次await前复制的trajectory/proof原始字节和独立预期SHA重验，完整自然终局产生value-only，各步按实际actor编码；即时胜从fresh-genesis资格重验后编码policy/value。截断或全UNKNOWN不出unit，不接受已保存资格JSON/encoded、approx或teacher类型。g5必须testOnly，返回top/unit均标test_only与runtime_admitted=false。root最终字节4b722bf8…/test9c0fba2b…短回归exit0/853ms，含g5双PASS、g11即时PASS胜/自动skip同人连续、错hash/actor/proof/类型及并发原输入改写；不等于来源认证、split清单、durable prepare或trainer完成。见NATIVE-TARGET-UNIT-RESULT-20261118.md。
+
 ## 本轮下一步可执行任务单
 
 总控独占CPU/GPU、CUA、共享文件与提交，最多三个Terra，不递归派生。继续使用用户指定gpt-6.1-terra；复杂根因/独立反方xhigh，清晰边界工程high。具体源修改、审查和真实执行分别记，不把agent自述当通过。
 
 1. 固化已完成两轮与C终局链路的原始SHA、独立审查、命令/exit0及局限。不得重复造数/拟合/对局凑进度；旧失败和被反证机制保留。
-2. C近似search-policy原型及成本校准已完成，保留其失败边界作控制。下一块先实现并冻结即时终局根证明与独立C目标资格；可证立即唯一赢家和未知根分开，不能虚造visits或把归一化π当最佳动作。再做带学习value的policy改进。完整状态/actor/PASS及恢复门继续适用，具体任务见C-NEXT-PHASE-DECISION。
+2. C近似search-policy原型、成本校准、即时终局根证明/资格/两例编码及CPU/CUDA梯度链已完成；双头数值核心、raw-pin数值包装及逐单元内存消费也已通过。保留失败边界与原字节，不重复造数。下一块用该unit consumer落实C冻结来源/split数据清单与durable prepare，随后可靠trainer与trained loader，再做带学习value的policy改进。具体源接缝、数据/事务/恢复/导出门见C-TRAINER-IMPLEMENTATION-CONTRACT-20261118.md；该文件是设计，不能当实现完成。
 3. 生成和消费分别校验源、config、game分组、目标有效mask、完整轨迹、根visits及实际预算；分离policy/value资格。当前697开发记录不回灌训练或最终盲测。标准公共初始状态重合须明示例外，非初始共享来源不能靠换seed洗成独立数据。
-4. 独立policy/value双头与导出需真实数值/合法mask检查。训练前冻结初始化、优化器、抽样、混合来源/权重、损失、seed；先短fixture证模型/Adam/replay/CPU+CUDA+搜索RNG的恢复及监督中断，不把过去B恢复结果自动当C通过。
+4. 现有UNTRAINED双头数值已通过，不重跑来代替新训练器验证。训练前冻结初始化、优化器、抽样、混合来源/权重、损失、seed；先短fixture证模型/Adam/replay/CPU+CUDA+搜索RNG的恢复及监督中断，不把过去B恢复结果自动当C通过。新trained导出另核非零value正常loader和同输入数值。资格JSON和source自报hash不认证来源，必须从冻结源重放/绑定；JS只从实际验过的原始候选字节解析并持有同一body，不使用另一个candidate对象。
 5. 已完成terminal-only的10项g11成本校准，不扩大或反复重跑。新增即时终局检查/value网络后，按新冻结协议串行校准其前向、真实搜索、完整局/拟合成本，记录失败分母；当前结果不能外推新算法。先完成恢复/成本门再冻结小pilot，不自动第三轮长期训练或延长原截止；预算后只继续不依赖新计算额度的工作，额外长算力窗口单独确认。
 6. 对未来候选比较裸策略/带搜索/相同外层与实际预算的控制组，开发、隐藏留出、真人盲测分开。现有7/9不是当前最强证明；后续必须新冻结开局与对手池、统计单位/停止规则和失败计分。
 7. 补新lab的真实超时/取消/迟到故障路径与iPhone完整离线十秒；再按已确认扩展顺序逐域验证。不能由桌面Node或双人通过声称全部盘型/多人/多起点/拓扑完成。Goal保持active，未经另行授权不push/部署/付费/发布。

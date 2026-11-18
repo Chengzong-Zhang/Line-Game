@@ -56,3 +56,5 @@ web/web前端/tests/verify-native-terminal-root-proof-v1.mjs -text whitespace=cr
 web/web前端/tests/verify-native-immediate-win-qualification-v1.mjs -text whitespace=cr-at-eol
 web/tools/pinned-native-policy-value-reference-v1.mjs -text whitespace=cr-at-eol
 web/web前端/tests/verify-pinned-native-policy-value-reference-v1.mjs -text whitespace=cr-at-eol
+web/tools/native-policy-value-target-unit-v1.mjs -text whitespace=cr-at-eol
+web/web前端/tests/verify-native-policy-value-target-unit-v1.mjs -text whitespace=cr-at-eol
