@@ -141,13 +141,35 @@ for (let i = 0; i < dataset.samples.length; i++) {
   check(selected >= 0 && same(lab.legal, mask) && same(lab.logits, logits) && lab.selectedIndex === selected && same(lab.point, point)
     && same(serializeEngineState(engine), state) && same(serializeEngineState(labEngine), state) && JSON.stringify(state) === before,
   `Lab decision parity or state contamination: ${record.id}`);
+  check(target.every((q, index) => Number.isFinite(q) && q >= 0 && (mask[index] || q === 0))
+    && Math.abs(target.reduce((sum, q) => sum + q, 0) - 1) < 1e-5, `Invalid target distribution: ${record.id}`);
+  // Stable legal-action log-sum-exp: avoid log(softmax), which may underflow.
+  const maxLogit = logits[selected], normalizer = logits.reduce((sum, value, index) =>
+    sum + (mask[index] ? Math.exp(value - maxLogit) : 0), 0);
+  check(Number.isFinite(normalizer) && normalizer >= 1, `Invalid policy normalizer: ${record.id}`);
+  const logNormalizer = Math.log(normalizer), crossEntropy = target.reduce((sum, q, index) =>
+    sum + (q > 0 ? q * (logNormalizer - (logits[index] - maxLogit)) : 0), 0);
+  const targetEntropy = -target.reduce((sum, q) => sum + (q > 0 ? q * Math.log(q) : 0), 0);
+  const bestSetSize = target.filter(q => q > 0).length, passProbability = Math.exp(logits[66] - maxLogit) / normalizer;
+  check(bestSetSize > 0 && Number.isFinite(crossEntropy) && Number.isFinite(targetEntropy)
+    && Number.isFinite(passProbability), `Invalid fitting metrics: ${record.id}`);
   splits[sample.split]++; samples.push(sample);
   rows.push({ id: sample.id, split: sample.split, state_sha256: sample.sourceStateHash, legal_placements: native.length,
-    selected_index: selected, selected_point: point, logits_sha256: digest(logits) });
+    selected_index: selected, selected_point: point, logits_sha256: digest(logits),
+    label_best_argmax_hit: target[selected] > 0, best_set_size: bestSetSize, pass_target: target[66],
+    cross_entropy_nats: crossEntropy, target_entropy_nats: targetEntropy, kl_nats: crossEntropy - targetEntropy,
+    pass_probability: passProbability });
 }
 checkDefensiveSplits(samples);
 const expectedSplits = dataset.samples.length === 40 ? { train: 32, validation: 8 } : { train: 96, validation: 24 };
 check(same(splits, expectedSplits), 'Unexpected dataset split');
+const fittingMetrics = Object.fromEntries(['train', 'validation'].map(split => {
+  const group = rows.filter(row => row.split === split), mean = field => group.reduce((sum, row) => sum + row[field], 0) / group.length;
+  const hits = group.filter(row => row.label_best_argmax_hit).length;
+  return [split, { count: group.length, label_best_argmax_hits: hits, label_best_argmax_hit_rate: hits / group.length,
+    mean_cross_entropy_nats: mean('cross_entropy_nats'), mean_target_entropy_nats: mean('target_entropy_nats'),
+    mean_kl_nats: mean('kl_nats'), mean_pass_probability: mean('pass_probability'), mean_best_set_size: mean('best_set_size') }];
+}));
 const exemplar = samples[0].sourceState, negativeCases = [
   ['wrong_rules', x => { x.rulesVersion = 'territory-v2'; }],
   ['missing_history', x => { delete x.historyHashes; }],
@@ -165,9 +187,9 @@ for (const [path, expected] of inputs) { budget(); check(sha(await readFile(path
 const result = { schema: 'lifeline-relation-play-lab-node-parity-v1', status: 'PASS', observed_at_utc: new Date().toISOString(),
   bundle_version: bundleManifest.version, bundle_manifest_sha256: sha(manifestRaw), build_receipt_sha256: sha(receiptRaw),
   fit_receipt_sha256: sha(fitReceiptRaw), dataset_manifest_sha256: loaded.manifestHash, candidate_sha256: sha(candidateRaw),
-  candidate_identity: candidate.identity, runtime_admitted: false, split_counts: splits, rows, negative_cases: negatives,
+  candidate_identity: candidate.identity, runtime_admitted: false, split_counts: splits, fitting_metrics: fittingMetrics, rows, negative_cases: negatives,
   bundle_resource_count: listed.size, input_hashes: Object.fromEntries(inputs),
-  scope: 'Node-only packaged lab state restoration and exact logits/mask/action comparison to existing Node reference; no teacher, Python, browser or strength claim.',
+  scope: 'Node F64 packaged-lab parity and finite-teacher target fit; CE, target entropy and KL in nats, best-set hit means selected action has positive target. No teacher search, Python, browser or strength claim.',
   limitation: 'The 300-second in-process deadline is cooperative between operations; a single synchronous call may exceed it.' };
 const actualRoot = await realpath(root), scratch = await realpath(resolve(root, 'working/tmp'));
 check(norm(scratch) === norm(resolve(actualRoot, 'working/tmp')), 'Scratch root resolves outside checkout');
@@ -178,4 +200,4 @@ const out = await mkdtemp(resolve(outParent, 'node-parity-')), resultPath = reso
 const dataBytes = Buffer.from(`${JSON.stringify(result, null, 2)}\n`), output = await open(resultPath, 'wx');
 try { await output.writeFile(dataBytes); await output.sync(); } finally { await output.close(); }
 console.log(JSON.stringify({ status: result.status, result_path: resultPath, sha256: sha(dataBytes), rows: rows.length,
-  split_counts: splits, negative_cases: negatives, runtime_admitted: false }));
+  split_counts: splits, fitting_metrics: fittingMetrics, negative_cases: negatives, runtime_admitted: false }));
