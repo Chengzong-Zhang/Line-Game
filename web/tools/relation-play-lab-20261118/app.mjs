@@ -222,6 +222,7 @@ async function install(envelope) {
     human = validated.body.humanSeat; gameId = validated.body.gameId;
     actions = validated.body.actions.map(a => ({ ...a, point: a.point ? [...a.point] : null }));
     $('seat').value = human;
+    $('timing').textContent = '';
   } finally { restoring = false; }
 }
 
@@ -268,7 +269,7 @@ $('export').onclick = () => {
   const url = URL.createObjectURL(blob), anchor = document.createElement('a');
   anchor.href = url; anchor.download = '生命线-实验对局.json'; anchor.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  message('棋局已导出。点击“继续对局”再继续。');
+  message(controller.engine.gameOver ? '棋局已导出。' : '棋局已导出。点击“继续对局”再继续。');
   });
 };
 $('import').onclick = () => { if (ready && !operating) $('session-file').click(); };
@@ -276,7 +277,7 @@ $('session-file').onchange = () => {
   const file = $('session-file').files[0]; $('session-file').value = '';
   if (!file) return;
   operation(async () => { check(file.size <= 2 * 1024 * 1024, 'Session file too large');
-    await install(JSON.parse(await file.text())); persist(); message('棋局已核对并恢复。点击“继续对局”继续。'); });
+    await install(JSON.parse(await file.text())); persist(); message(controller.engine.gameOver ? '终局棋谱已核对并恢复。' : '棋局已核对并恢复。点击“继续对局”继续。'); });
 };
 
 const trigger = () => { if (canHumanAct()) pendingTrigger = now(); };
@@ -292,7 +293,7 @@ async function cacheReady() {
   ready = true; offlineError = false; operating = true;
   try {
     const saved = localStorage.getItem(STORAGE);
-    if (saved) { await install(JSON.parse(saved)); message('已恢复本机棋局。点击“继续对局”继续。'); }
+    if (saved) { await install(JSON.parse(saved)); message(controller.engine.gameOver ? '已恢复本机终局棋谱。' : '已恢复本机棋局。点击“继续对局”继续。'); }
   } catch { message('本机棋局未通过校验，已保留原存档。可以导入备份或开始新局。'); }
   finally { operating = false; paused = true; render(); }
 }

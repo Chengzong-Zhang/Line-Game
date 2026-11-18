@@ -1,0 +1,223 @@
+{
+  "schema": "lifeline-relation-browser-evidence-v1",
+  "status": "PASS_NATIVE_REPLAY_AND_IDENTITY",
+  "verifierSha256": "9a0506ac24d19104275b4287971251b596ed7465ccf609e7176e4027272d5f47",
+  "replaySourceHashes": {
+    "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4"
+  },
+  "bundle": {
+    "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\relation-play-lab\\f30ea250c04dce65208a6d196e5bd6f681a68c40e0a587ceda02a9ed0b5f4b03",
+    "version": "f30ea250c04dce65208a6d196e5bd6f681a68c40e0a587ceda02a9ed0b5f4b03",
+    "manifestSha256": "9f4f9e68c2bf3a26c9bba06a0c36a42b7e3629343fa04cff453bd93020892d2e",
+    "receiptSha256": "83215da3f988356aed4f757cdd8c8083c7bb3ac93d7bb26e96bc7f085d793f95",
+    "workerSha256": "8ed456126b78fd95a27ce292c91c37c0c6c3fb028646848916fdc8f4cd3ca6fe",
+    "candidateSha256": "fb8dc0fda61c9b35a0fe6cc6c034a3cc2a6e6a90d66afffa498ee0d36b4d975b",
+    "candidateIdentity": "081b3b91229f04610c00c76679358f94398ae187f33f77e78fec760936640896",
+    "configSha256": "96bd4d0b10c6728ff0b8acda7469b744a9405aa85450fba4a9bc08829ece6c86",
+    "files": 133
+  },
+  "threeRestoreExportsByteIdentical": true,
+  "observations": {
+    "humanFirstRecorded": true,
+    "humanSecondAndFirstActionSelfReportsAI": true,
+    "humanPassFollowedBySelfReportedAIResponse": true,
+    "anyNativeReplayAutomaticSkip": true
+  },
+  "sessions": {
+    "before-offline.json": {
+      "sha256": "67b2797a63c21f2d3a12b5f82cdc3f46a7c535f48500e08d13c3c3df583f004b",
+      "gameId": "88651bff-d4c4-443e-9505-69a893d66e62",
+      "humanSeat": "BLACK",
+      "actions": 2,
+      "initialActor": "BLACK",
+      "firstRecordedActor": "BLACK",
+      "firstActionSelfReportsAI": false,
+      "selfReportedAIRows": 1,
+      "passResponses": [],
+      "automaticSkips": [],
+      "gameOver": false,
+      "nativeDiscreteArea": {
+        "BLACK": 2,
+        "WHITE": 9
+      },
+      "nativeWinner": null,
+      "finalStateSha256": "9da692d282da54105dac9f70dd351f23978ead189f9f06171ee04ed79d286b9f",
+      "evidenceRole": "exported session record"
+    },
+    "after-offline-reload.json": {
+      "sha256": "67b2797a63c21f2d3a12b5f82cdc3f46a7c535f48500e08d13c3c3df583f004b",
+      "gameId": "88651bff-d4c4-443e-9505-69a893d66e62",
+      "humanSeat": "BLACK",
+      "actions": 2,
+      "initialActor": "BLACK",
+      "firstRecordedActor": "BLACK",
+      "firstActionSelfReportsAI": false,
+      "selfReportedAIRows": 1,
+      "passResponses": [],
+      "automaticSkips": [],
+      "gameOver": false,
+      "nativeDiscreteArea": {
+        "BLACK": 2,
+        "WHITE": 9
+      },
+      "nativeWinner": null,
+      "finalStateSha256": "9da692d282da54105dac9f70dd351f23978ead189f9f06171ee04ed79d286b9f",
+      "evidenceRole": "exported session record"
+    },
+    "after-offline-new-tab.json": {
+      "sha256": "67b2797a63c21f2d3a12b5f82cdc3f46a7c535f48500e08d13c3c3df583f004b",
+      "gameId": "88651bff-d4c4-443e-9505-69a893d66e62",
+      "humanSeat": "BLACK",
+      "actions": 2,
+      "initialActor": "BLACK",
+      "firstRecordedActor": "BLACK",
+      "firstActionSelfReportsAI": false,
+      "selfReportedAIRows": 1,
+      "passResponses": [],
+      "automaticSkips": [],
+      "gameOver": false,
+      "nativeDiscreteArea": {
+        "BLACK": 2,
+        "WHITE": 9
+      },
+      "nativeWinner": null,
+      "finalStateSha256": "9da692d282da54105dac9f70dd351f23978ead189f9f06171ee04ed79d286b9f",
+      "evidenceRole": "exported session record"
+    },
+    "pass-response.json": {
+      "sha256": "d6e8a6b88fd0cdb0c622a33a40062331795a5fb34aaeda44b9e9d38853c2aa18",
+      "gameId": "88651bff-d4c4-443e-9505-69a893d66e62",
+      "humanSeat": "BLACK",
+      "actions": 2,
+      "initialActor": "BLACK",
+      "firstRecordedActor": "BLACK",
+      "firstActionSelfReportsAI": false,
+      "selfReportedAIRows": 1,
+      "passResponses": [
+        {
+          "passActionNumber": 1,
+          "responseActionNumber": 2,
+          "responseHasSelfReportedAI": true
+        }
+      ],
+      "automaticSkips": [],
+      "gameOver": false,
+      "nativeDiscreteArea": {
+        "BLACK": 1,
+        "WHITE": 5
+      },
+      "nativeWinner": null,
+      "finalStateSha256": "a111a592b875690402607ca489e61cbf7c40266e3e4a2ca93211494806ee83a2",
+      "evidenceRole": "exported session record"
+    },
+    "white-first-response.json": {
+      "sha256": "d45cb4fb843e72a3538935197cfe42f366abdd19361ed97b1152096fea4a4bf1",
+      "gameId": "2a3869ab-3cdc-447d-95ce-be6877f535a1",
+      "humanSeat": "WHITE",
+      "actions": 1,
+      "initialActor": "BLACK",
+      "firstRecordedActor": "BLACK",
+      "firstActionSelfReportsAI": true,
+      "selfReportedAIRows": 1,
+      "passResponses": [],
+      "automaticSkips": [],
+      "gameOver": false,
+      "nativeDiscreteArea": {
+        "BLACK": 8,
+        "WHITE": 1
+      },
+      "nativeWinner": null,
+      "finalStateSha256": "308861b8a7d59507e1e3a42b027c1766cc485fed98c2b466549733781b6a5513",
+      "evidenceRole": "exported session record"
+    },
+    "terminal-session.json": {
+      "sha256": "9e479448df56600ed806e1bee8ea1f70ebc35ffd172fd8fbd84d74c6bc69d0d2",
+      "gameId": "native-terminal-pass-browser-fixture-20261118",
+      "humanSeat": "BLACK",
+      "actions": 8,
+      "initialActor": "BLACK",
+      "firstRecordedActor": "BLACK",
+      "firstActionSelfReportsAI": false,
+      "selfReportedAIRows": 0,
+      "passResponses": [],
+      "automaticSkips": [
+        {
+          "actionNumber": 7,
+          "count": 1,
+          "terminal": false,
+          "nextActor": "BLACK"
+        }
+      ],
+      "gameOver": true,
+      "nativeDiscreteArea": {
+        "BLACK": 19,
+        "WHITE": 2
+      },
+      "nativeWinner": "BLACK",
+      "finalStateSha256": "d14701b1e4bfad2ca5693cf24e245625806370831096dc3b26c6c6009923086c",
+      "evidenceRole": "terminal fixture import/export; not a human strength result"
+    },
+    "import-terminal-fixed.json": {
+      "sha256": "9e479448df56600ed806e1bee8ea1f70ebc35ffd172fd8fbd84d74c6bc69d0d2",
+      "gameId": "native-terminal-pass-browser-fixture-20261118",
+      "humanSeat": "BLACK",
+      "actions": 8,
+      "initialActor": "BLACK",
+      "firstRecordedActor": "BLACK",
+      "firstActionSelfReportsAI": false,
+      "selfReportedAIRows": 0,
+      "passResponses": [],
+      "automaticSkips": [
+        {
+          "actionNumber": 7,
+          "count": 1,
+          "terminal": false,
+          "nextActor": "BLACK"
+        }
+      ],
+      "gameOver": true,
+      "nativeDiscreteArea": {
+        "BLACK": 19,
+        "WHITE": 2
+      },
+      "nativeWinner": "BLACK",
+      "finalStateSha256": "d14701b1e4bfad2ca5693cf24e245625806370831096dc3b26c6c6009923086c",
+      "evidenceRole": "terminal fixture import/export; not a human strength result"
+    },
+    "terminal-export-fixed.json": {
+      "sha256": "9e479448df56600ed806e1bee8ea1f70ebc35ffd172fd8fbd84d74c6bc69d0d2",
+      "gameId": "native-terminal-pass-browser-fixture-20261118",
+      "humanSeat": "BLACK",
+      "actions": 8,
+      "initialActor": "BLACK",
+      "firstRecordedActor": "BLACK",
+      "firstActionSelfReportsAI": false,
+      "selfReportedAIRows": 0,
+      "passResponses": [],
+      "automaticSkips": [
+        {
+          "actionNumber": 7,
+          "count": 1,
+          "terminal": false,
+          "nextActor": "BLACK"
+        }
+      ],
+      "gameOver": true,
+      "nativeDiscreteArea": {
+        "BLACK": 19,
+        "WHITE": 2
+      },
+      "nativeWinner": "BLACK",
+      "finalStateSha256": "d14701b1e4bfad2ca5693cf24e245625806370831096dc3b26c6c6009923086c",
+      "evidenceRole": "terminal fixture import/export; not a human strength result"
+    }
+  },
+  "limitations": [
+    "Package and raw session hashes show identity and detect drift, not trusted authorship.",
+    "Replays use the package native engine and do not independently prove its rules.",
+    "AI metadata, request IDs and timings are self-reported: they do not prove model inference or actual latency.",
+    "Export files do not alone prove browser UI interaction, offline state, or human authorship.",
+    "The terminal fixture is imported evidence, not a human match or strength test."
+  ]
+}
