@@ -1,0 +1,66 @@
+{
+  "schema": "lifeline-native-autonomous-generation-launch-v1",
+  "captured_epoch_ms": 1795015976830,
+  "status": "RUNNING_NOT_COMPLETED",
+  "compute_window": {
+    "start_epoch_ms": 1794998400277,
+    "deadline_epoch_ms": 1795034400277
+  },
+  "run_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1",
+  "config_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1-config.json",
+  "config_sha256": "facc0e0afed8f2ab8bd953530dfd0467d945a6d6bff84165adba7e38bb847f7f",
+  "job_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\job.json",
+  "job_sha256": "34c08c05f88ec366542875830859b9e152c748f33828b800416122c4a50aa079",
+  "reference_selection_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\reference-selection-v1.json",
+  "reference_selection_sha256": "3daf93e4b29b0da47048b486b3cce6071b05569d3b44cb96c2bde2511d9fc717",
+  "best": {
+    "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\joint\\candidate.json",
+    "sha256": "d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15"
+  },
+  "max_generations": 1,
+  "data_games": 30,
+  "replay": {
+    "maxBatches": 2,
+    "maxGames": 60
+  },
+  "fit": {
+    "python": "C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe",
+    "updates": 500,
+    "seed": 20261121,
+    "batchSize": 32,
+    "learningRate": 0.0001
+  },
+  "dev": {
+    "search": {
+      "timeLimitMs": 10000,
+      "searchTimeMs": 7500,
+      "maxSimulations": 1024,
+      "maxNodes": 2048,
+      "maxDepth": 16,
+      "cPuct": 1.4,
+      "priorMix": 0.05,
+      "proofTimeMs": 75
+    },
+    "opponentTimeMs": 7500,
+    "selection": {
+      "minimumScore": 6,
+      "minimumIncumbentScore": 2
+    }
+  },
+  "source_files": 97,
+  "supervisor_pid_at_capture": 56680,
+  "worker_pid_at_capture": 49740,
+  "supervisor_status_at_capture": "RUNNING",
+  "start_command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\supervise-ai-experiment-20261117.mjs",
+    "--job",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\job.json",
+    "--detach"
+  ],
+  "pause_stop_markers": [
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\PAUSE",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\auto-loop-1\\STOP"
+  ],
+  "scope": "Actual automated generation launched; stages and strength require their later completion receipts. No product promotion."
+}

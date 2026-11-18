@@ -108,3 +108,4 @@ web/web前端/tests/verify-native-generation-selection-v1.mjs -text whitespace=c
 web/web前端/tests/verify-native-pv-replay-merge-v1.mjs -text whitespace=cr-at-eol
 web/tools/select-native-reference-candidate-v1.mjs -text whitespace=cr-at-eol
 web/tools/prepare-native-final-evaluation-v1.mjs -text whitespace=cr-at-eol
+web/tools/audit-native-final-prefix-overlap-v1.mjs -text whitespace=cr-at-eol
