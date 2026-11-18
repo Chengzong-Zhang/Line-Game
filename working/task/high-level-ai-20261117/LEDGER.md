@@ -123,3 +123,16 @@ terminal最终fixture exit0，16次实际CLI将既有16局转为697开发value�
 总控在最终叶修复字节上复跑前轮完整 31 项 Node 回归，全部通过，42.453 秒，收据 `regressions-after-leaf-v1.json`。另有新增叶转换测试通过。桌面候选已完成上述停源浏览器功能验证，真实手机与总体棋力尚待验收。
 
 总控另串行复跑 Greedy、根状态、消费者完整性和现有教师四项回归，全部退出 0，见 `TARGETED-REGRESSIONS-v1.json`。Greedy 测试的初次执行使用 CRLF 工作字节，提交规范化为 LF，随后已在与 Git blob 完全一致的 LF 字节上复跑通过，见 `GREEDY-COMMITTED-BYTES.json`。旧测试源码和结果均留本地。
+
+## 2026-11-18 搜索策略联合学习增量
+
+| 工作 | 实际执行者 | 结果与范围 |
+| --- | --- | --- |
+| 搜索近似目标、target/prepare/controller与父域 | root总控 | native_search_policy-v1、搜索字节/π/actor完整绑定、非终局不赋value、trained父C metadata域与24权重入口，短检查通过 |
+| Python kind/parent/resume计数与纯校验 | teacher_reply_coverage，Terra xhigh | 旧两类目标兼容，新search计数和原始证据消费；标准库4项通过，真实Torch未执行 |
+| 原生arena搜索数据转换与混合终局回归 | standard_corpus，Terra high | 新独立converter，完整/截断/超时value分开，质量指标、种子绑定及prepare故障后resume合成通过 |
+| 自对弈多样性和新pilot准备 | offline_budget_adversary，Terra xhigh | v7 visits温度1确定性采样和恢复接线、v6评估保持、8/300/8新配置入口；合成采样通过，真实Worker未跑 |
+| 交叉审查与修正 | 上述三Terra及root | 修seed合同差异、非终局转换拒绝、v7开局限额、旧训练器拒绝trained父C，保留近均匀π/弱搜索自我强化反例 |
+| 最终有界核验与下一阶段提示词 | root | 三项Node+Python纯校验+AST+父域正负例exit0；SEARCH-JOINT-ENGINEERING收据、SEARCH-JOINT-PILOT-PROTOCOL-v1、C-NEXT-ACTION-PROMPT-v5 |
+
+本段没有新Torch导入、神经推理、真实采样或棋力对局，旧计算窗口全部关闭。未来joint训练恢复fixture源码仅AST，首次执行须在新授权窗口内；之后才跑新g11数据、joint更新与固定父模型对照。当前试玩包/tab7/存档未触碰，无push或发布，整体Goal未完成。

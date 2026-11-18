@@ -269,3 +269,9 @@ B 静态实现不能替代训练。当前实际完成 29 阶段：线性默认�
 新C最初8局自然1胜5负、另2超时。110次有prior决策中109次照选最大prior；真实WHITE败局在4个合法根中只有PASS获得64次访问，网络叶给根约+0.0565，而对手下一PASS实际25:1获胜。同模型/64模拟的新根覆盖及叶PASS严格胜证明改为4/4覆盖、PASS Q为−1并选[9,0]。另两败局PASS值也由约+0.05变−1，但仍选PASS，不证明其他动作能救局。默认原产品未接入；证明叶与网络/自然终局分别统计。回归和三条真实前缀对照通过，修后两组完整对局各自重放通过。证据C-G11-OBSERVED-SEARCH-FIX、OBSERVED-PASS-COMPARISON与SEARCH-FIX-EVAL-REVIEW。
 
 这修复的是有界搜索盲区；不归因全部败局，不证明value已足够好。policy尚未通过本轮学习改进，样本很少、独立强度和真人验证仍缺。外部响应3→5秒也影响失败率，四局结果变化不可作单因素归因。
+
+### 38. 搜索尚未形成可持续的策略改进循环
+
+既有C44ae只训练value；原目标/prepare/trainer只识别终局value和一步胜证明，原pilot只允许head_only，真实策略不会从一般搜索学到新选择。确定性argmax自对弈还可能重复同一棋谱。新版本已接入明确近似的native_search_policy-v1、真实visits目标、v7温度1可重放采样、trained C权重继承及joint准备器；原始搜索argmax与实际采样落子分开，旧目标和冻结数据不改。
+
+短时合成/纯校验结果见SEARCH-JOINT-ENGINEERING-20261118。新Torch接缝、真实Worker采样恢复、policy实际更新及独立棋力尚未执行；所有旧计算窗口已关闭。完整根首访可能生成近均匀π，弱搜索也可能自我强化，不能把实现完成或覆盖合格当棋力提升。新一小时具体计划与下一执行提示词见SEARCH-JOINT-PILOT-PROTOCOL-v1和C-NEXT-ACTION-PROMPT-v5。

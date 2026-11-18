@@ -166,3 +166,13 @@ Node 计时和原生重放尚不能证明手机端到端十秒。监督预算依
 C搜索原型最终29c23ef0…及0451da66…fixture已实际exit0，使用原生完整状态/缓存恢复，拒绝活动probe、全根含PASS、实际actor视角、未知不备份。10项g11固定开发成本校准完成，共117尝试/108完成/9 deadline未知。标准新局1秒仅1/19根完成；已证PASS立即19:2赢的42根状态，1秒19尝试仍未访问PASS。该事实否决直接扩大terminal-only稀疏π训练，不能推翻整个C或声称新棋力。
 
 下一阶段选即时终局证据＋学习value及有界策略改进，按C-NEXT-PHASE-DECISION完成独立采样/消费和双头训练恢复后再定规模。新协议/新模型尚未实施完成；原总截止13:53:08.343不延长。
+
+## 2026-11-18 后续实际 C 结果与搜索策略学习接线
+
+前述未训练时态已由后续独立收据推进：追加一小时内新8局351终局value记录、100次CUDA head_only更新完成，C44ae策略侧20张参数未变、四张value参数改变，主验证175条MSE约0.953。搜索根全覆盖/叶PASS立即胜证明修复后，标准起点四局3胜1负；与先前开发组分别记录，不是稳定优势或盲测。C44ae已交付独立离线浏览器试玩，来源和实测见C-G11-PILOT-WINDOW-CLOSE、C-G11-STANDARD-START-REVIEW、NATIVE-C-BROWSER-PLAY-RESULT。真人、手机和扩展域尚未验收。
+
+最新工程新增native_search_policy-v1、完整原生轨迹与搜索sidecar、π=实际visits归一化、非自然终局policy-only、v7可重放温度1采样及trained C权重继承；复用既有durable prepare/训练器/监督。新准备器生成8局数据、300步joint、8局固定父C/Minimax开发对照，不自动启动。
+
+三个Terra实际分工并交叉审查，修了seed域不一致、非终局转换拒绝、四开局数量限制和trained parent拒绝。最终三项Node短检查、Python四项标准库纯校验、AST及父manifest域正负例均退出0；详见SEARCH-JOINT-ENGINEERING-20261118.json。合成fixture含prepare故障后resume和采样选择重算，无模型推理或Torch。真实joint更新、Worker采样/恢复和新棋力仍待新窗口；写好的Torch恢复脚本仅AST通过，不能当运行结果。
+
+原8小时/10分钟/1小时均关闭，最后deadline1794992976574未延长；本段新训练/采样/棋力均0。下一执行依据SEARCH-JOINT-PILOT-PROTOCOL-v1与C-NEXT-ACTION-PROMPT-v5，试玩包与用户存档保持不动。整体Goal继续active。
