@@ -1,0 +1,46 @@
+{
+  "schema": "native-policy-value-search-engineering-v1",
+  "node_version": "v22.22.3",
+  "source_hashes": {
+    "web/web前端/tests/verify-native-policy-value-search-v1.mjs": "211db13e80fcf081faa103e2753b3960988d0dc035c026857da0d3171f2d37dc",
+    "web/web前端/tests/verify-native-policy-value-search-evaluator-v1.mjs": "1d47a96bdbfccaba4236dd63448a880f798d0dc801d6b80ff67c97085c52886a",
+    "web/tools/native-policy-value-search-v1.mjs": "75a50e0d410004835e2b841e91fb80510e988fff7544d2ae768087f2350d3ce8",
+    "web/tools/native-policy-value-search-evaluator-v1.mjs": "e1f86a1f54e380ebb55945f1f1270f6f4f4aad49e48ea2c155eb8b23374d2b9d",
+    "web/tools/native-policy-value-trained-inference-v1.mjs": "f222dced3c33622165a1d84014c9c6a9110cbe99be74d91135335efa3c3a200a",
+    "web/tools/native-terminal-root-proof-v1.mjs": "12fd7733b102d5378be817e4b19dcce0bc6b9f4a4b233f1d3e5cff0d3d83fba2",
+    "web/tools/defensive-neural-encoder-v1.mjs": "2349bab5f349fb7a4162de3f4d65510efcec972b039dd8524a91d196fa9ceca7",
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe",
+    "web/web前端/MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+    "web/web前端/AIEngine.js": "2e7ee491a89afca822b9db6c61eb4da839acdbec1c3fdeaaf9ba7c690c4f62df"
+  },
+  "results": [
+    {
+      "command": "node web/web前端/tests/verify-native-policy-value-search-v1.mjs",
+      "started_utc": "2026-11-18T06:46:39.378Z",
+      "elapsed_ms": 393.19570000000004,
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "{\"status\":\"PASS_NATIVE_POLICY_VALUE_SEARCH_FIXTURES\",\"scope\":\"bounded pure mock evaluator; same-native-engine rules; not model strength or product admission\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": "node web/web前端/tests/verify-native-policy-value-search-evaluator-v1.mjs",
+      "started_utc": "2026-11-18T06:46:39.773Z",
+      "elapsed_ms": 261.79339999999996,
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "{\"status\":\"PASS_NATIVE_PV_PURE_EVALUATOR_BRIDGE\",\"scope\":\"Synthetic nonzero JS weights plus native g5 feature/search bridge; no fitted model, torch or strength\"}\n",
+      "stderr": ""
+    }
+  ],
+  "status": "PASS_ENGINEERING_NOT_STRENGTH",
+  "scope": "Bounded native rule fixtures and synthetic/mock predictions; no fitted model, torch, new production trajectories or strength games",
+  "limitations": [
+    "Listed direct/support source bytes only, not complete runtime dependency closure.",
+    "Injected clock and mostly one-simulation fixtures do not calibrate g11 search cost or prove broad tree correctness.",
+    "Same native rules; approximate visits have policy_mask=false and are not admitted training targets."
+  ]
+}

@@ -70,3 +70,12 @@ web/web前端/tests/verify-native-policy-value-data-v1.mjs -text whitespace=cr-a
 web/web前端/tests/verify-native-policy-value-trained-inference-v1.mjs -text whitespace=cr-at-eol
 web/web前端/tests/verify-native-policy-value-controller-v1.mjs -text whitespace=cr-at-eol
 web/web前端/tests/verify-python-candidate-envelope-v1.mjs -text whitespace=cr-at-eol
+
+# Native value-guided search prototype and its exact engineering fixtures.
+web/tools/native-policy-value-search-v1.mjs -text whitespace=cr-at-eol
+web/tools/native-policy-value-search-evaluator-v1.mjs -text whitespace=cr-at-eol
+web/web前端/tests/verify-native-policy-value-search-v1.mjs -text whitespace=cr-at-eol
+web/web前端/tests/verify-native-policy-value-search-evaluator-v1.mjs -text whitespace=cr-at-eol
+web/web前端/tests/verify-native-policy-value-search-tree-v1.mjs -text whitespace=cr-at-eol
+web/tools/verify_native_trained_forward_v1.py -text whitespace=cr-at-eol
+working/task/high-level-ai-20261117/verify-c-trained-parity-20261118.mjs -text whitespace=cr-at-eol

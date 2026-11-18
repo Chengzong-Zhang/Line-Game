@@ -1,0 +1,36 @@
+{
+  "schema": "native-pv-opponent-selection-mutation-v1",
+  "node_version": "v22.22.3",
+  "source_sha256": "75a50e0d410004835e2b841e91fb80510e988fff7544d2ae768087f2350d3ce8",
+  "test_sha256": "fdfa93781ff40e453de5766b39f0baa51d3f33f94372fcf1bba1af5ac5595992",
+  "mutant_sha256": "74385137130c55965e83ee9c8ede8cb3aa11ff875a0bfbb55c86709cd3196a4b",
+  "mutant_test_sha256": "b2ecb42cfcbeae339f54ed93f9e4ef31ac96c5333b59bab13fc5d5b37fedbad2",
+  "mutation": "Replace actual-parent-actor Q sign with always-root Q; imports only redirected to original owning modules.",
+  "green": {
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "web/web前端/tests/verify-native-policy-value-search-tree-v1.mjs"
+    ],
+    "exit_code": 0,
+    "signal": null,
+    "error": null,
+    "elapsed_ms": 192.65069999999997,
+    "stdout": "{\"status\":\"PASS_NATIVE_PV_OPPONENT_NODE_SELECTION\",\"simulations\":4,\"opponent_leaf_root_values\":[1,-1,-1],\"scope\":\"Constructed g5 two-ply branch with controlled predictions; not independent rules, calibrated network or strength\"}\n",
+    "stderr": ""
+  },
+  "red": {
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\search-opponent-mutation-888f2cff-7966-4ca4-9bee-bed4a2722008\\mutant-tree-test.mjs"
+    ],
+    "exit_code": 1,
+    "signal": null,
+    "error": null,
+    "elapsed_ms": 193.08819999999997,
+    "stdout": "",
+    "stderr": "node:internal/modules/run_main:123\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\r\n+ actual - expected\r\n\r\n  [\r\n    'e9949f68ab30de9d6b862ad1c95c42fd506852b02faf4c03fdbe06c95067d67c',\r\n    '03755855189951308fa9214c8a3b43cf518e18656edcf6810e60c8980850ba7f',\r\n+   'e9949f68ab30de9d6b862ad1c95c42fd506852b02faf4c03fdbe06c95067d67c'\r\n-   '03755855189951308fa9214c8a3b43cf518e18656edcf6810e60c8980850ba7f'\r\n  ]\r\n\r\n    at file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/working/tmp/high-level-ai-20261117/search-opponent-mutation-888f2cff-7966-4ca4-9bee-bed4a2722008/mutant-tree-test.mjs:47:8\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\r\n  generatedMessage: true,\r\n  code: 'ERR_ASSERTION',\r\n  actual: [\r\n    'e9949f68ab30de9d6b862ad1c95c42fd506852b02faf4c03fdbe06c95067d67c',\r\n    '03755855189951308fa9214c8a3b43cf518e18656edcf6810e60c8980850ba7f',\r\n    'e9949f68ab30de9d6b862ad1c95c42fd506852b02faf4c03fdbe06c95067d67c'\r\n  ],\r\n  expected: [\r\n    'e9949f68ab30de9d6b862ad1c95c42fd506852b02faf4c03fdbe06c95067d67c',\r\n    '03755855189951308fa9214c8a3b43cf518e18656edcf6810e60c8980850ba7f',\r\n    '03755855189951308fa9214c8a3b43cf518e18656edcf6810e60c8980850ba7f'\r\n  ],\r\n  operator: 'deepStrictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.22.3\r\n"
+  },
+  "mutant_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\search-opponent-mutation-888f2cff-7966-4ca4-9bee-bed4a2722008",
+  "status": "PASS_MUTATION_DETECTED",
+  "scope": "Synthetic controlled predictor on a real native g5 two-ply branch; not evidence of a pre-existing product bug or improved strength"
+}
