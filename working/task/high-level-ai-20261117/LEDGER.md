@@ -2,6 +2,8 @@
 
 ## 当前优先项：实质棋力改进
 
+后续已完成两名 Terra 的 C 数据/对局入口与 root 的最小 arena v6/统一重放整合，五项最终 Node 回归 exit0，另实际生成未启动的 data 配置。具体下一轮为 C-G11-PILOT-v1：新一小时、8局数据、100次 CUDA value-head 更新、8局对照；计算时间仍待新增答复，不恢复两旧窗口。源与实测见 NATIVE-C-PILOT-INTEGRATION-20261118。
+
 C 最小监督启动修复已通过三项 Node 开发回归及真实 worker 中断恢复，结果见 C-MINIMAL-STARTUP-RESULT-20261118。原始监督层保持不变。根据用户“不要过度防御”，接下来只处理真实阻断，完成新终局数据→value 训练→PUCT→完整对局。Terra high standard_corpus 负责 arena→value dataset，Terra xhigh teacher_reply_coverage 负责 C learned-value worker/adapter，root 负责 arena 主入口、整合与可运行小试训配置。两旧计算窗口均已关闭，不启动新生产计算。
 
 ## 新增工程窗口已完成并关闭（2026-11-18最新）

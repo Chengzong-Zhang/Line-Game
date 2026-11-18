@@ -29,12 +29,24 @@ function play(engine, sequence) {
 }
 const game = new GameEngine(settings(5));
 const firstLegal = game._keyToIdx.get(game.getLegalMoves()[0].point.join(',')), before = capture(game);
-const zero = searchNativePolicyValue(game, () => { throw Error('must not evaluate'); }, config({ maxSimulations: 0 }));
+const zero = searchNativePolicyValue(game, () => { throw Error('must not evaluate'); }, config({ maxSimulations: 0, timeMs: 0 }));
 assert.equal(zero.decision_source, 'LEGAL_FALLBACK'); assert.equal(zero.budget.simulations, 0);
 assert.ok(zero.roots.every(row => row.visits === 0 && row.prior === null));
 assert.equal(zero.policy_mask, false); assert.equal(zero.policy_target, null); assert.equal(zero.runtime_admitted, false);
 assert.equal(zero.test_only, true);
 assert.equal(zero.legal_mask.at(-1), true); assert.deepEqual(capture(game), before);
+
+// A positive budget and zero simulations is the inherited policy baseline:
+// run the network once, choose its prior, and never count a value backup.
+let priorCalls = 0;
+const priorOnly = searchNativePolicyValue(game, e => {
+  priorCalls++; return evalPolicy(e, { preferred: e.validPositions.length, value: .9 });
+}, config({ maxSimulations: 0 }));
+assert.equal(priorCalls, 1); assert.equal(priorOnly.decision_source, 'PRIORS_FALLBACK');
+assert.equal(priorOnly.selected_index, game.validPositions.length);
+assert.equal(priorOnly.budget.simulations, 0);
+assert.ok(priorOnly.roots.every(row => row.visits === 0 && row.valueSum === 0));
+assert.deepEqual(capture(game), before);
 
 // BLACK's first move passes control to WHITE; WHITE's +0.5 prediction backs up
 // as -0.5 from the BLACK root, never as a terminal outcome.

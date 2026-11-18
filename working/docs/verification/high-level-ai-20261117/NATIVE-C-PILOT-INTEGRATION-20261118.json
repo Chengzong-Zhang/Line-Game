@@ -1,0 +1,87 @@
+{
+  "schema": "native-pv-pilot-integration-engineering-v1",
+  "source_hashes": {
+    "web/web前端/tests/verify-native-policy-value-search-v1.mjs": "de53ad4ad7926a2e78df981ea75cd81fdf555df1b52ffd4e0dd1e0af031706ef",
+    "web/web前端/tests/verify-native-policy-value-search-tree-v1.mjs": "fdfa93781ff40e453de5766b39f0baa51d3f33f94372fcf1bba1af5ac5595992",
+    "web/tools/verify-native-pv-arena-adapter-v1.mjs": "392f3692d4cb0a1f80746ac342506d1cf886b8222cf95021d08350d9d84b3e79",
+    "web/web前端/tests/verify-native-value-dataset-from-arena-v1.mjs": "b07b65bc769c894bba7be4c83cbe6e1c04491a06108cdc37d64df011003f12ee",
+    "web/tools/verify-ai-baseline-v4-protection-20261118.mjs": "cd519f9d2ec35ed1a285671d05ebb0265e7103686ff057895cdc0c9a15b4720f",
+    "web/tools/native-policy-value-search-v1.mjs": "02f39627757711cb565375344a36f39ac202d8c0d00ab27279e7b180adca7307",
+    "web/tools/native-pv-arena-adapter-v1.mjs": "4f6f2931bfdfd1bb80f63417c0299c1061ec7390a7f53916facfe8383d830200",
+    "web/tools/native-pv-arena-worker-v1.mjs": "c482750601948b93b14579ff39c90883d8788ea47d1c3e6c5ce10360aa3e8ee4",
+    "web/tools/native-value-dataset-from-arena-v1.mjs": "bb8abc286ffc393ad4074e698e9877d185c26ae830f498d6b133b3d6249510c3",
+    "web/tools/prepare-native-pv-pilot-v1.mjs": "99fe2dda37c7c2b987c42516b087bc0c75bd9101893e6108083ec415989d2dd2",
+    "web/tools/verify-ai-baseline-screening-20261118.mjs": "ebb78b1dd863fe83782060d49ac1ae3f8df71034e019b0123d9881c307bc0793",
+    "web/tools/run-ai-baseline-arena-20261117.mjs": "656d98064f53c15407fbd0e6028c489182169383b487d46d3ff78f50e99a3a03",
+    "web/tools/native-policy-value-trained-inference-v1.mjs": "f222dced3c33622165a1d84014c9c6a9110cbe99be74d91135335efa3c3a200a",
+    "web/tools/native-policy-value-search-evaluator-v1.mjs": "e1f86a1f54e380ebb55945f1f1270f6f4f4aad49e48ea2c155eb8b23374d2b9d"
+  },
+  "node_version": "v22.22.3",
+  "candidate_sha256": "d62ba6167b3dba698dd9c1bd25cb09090b1a515b0edd5150716e13979b924a4d",
+  "results": [
+    {
+      "argv": [
+        "web/web前端/tests/verify-native-policy-value-search-v1.mjs"
+      ],
+      "started_utc": "2026-11-18T08:03:16.043Z",
+      "elapsed_ms": 475.77200000000005,
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "{\"status\":\"PASS_NATIVE_POLICY_VALUE_SEARCH_FIXTURES\",\"scope\":\"bounded pure mock evaluator; same-native-engine rules; not model strength or product admission\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "web/web前端/tests/verify-native-policy-value-search-tree-v1.mjs"
+      ],
+      "started_utc": "2026-11-18T08:03:16.525Z",
+      "elapsed_ms": 246.96460000000002,
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "{\"status\":\"PASS_NATIVE_PV_OPPONENT_NODE_SELECTION\",\"simulations\":4,\"opponent_leaf_root_values\":[1,-1,-1],\"scope\":\"Constructed g5 two-ply branch with controlled predictions; not independent rules, calibrated network or strength\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "web/tools/verify-native-pv-arena-adapter-v1.mjs",
+        "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\native-pv-test-only-xdldk24x\\cpu-head_only\\run\\candidate.json",
+        "d62ba6167b3dba698dd9c1bd25cb09090b1a515b0edd5150716e13979b924a4d"
+      ],
+      "started_utc": "2026-11-18T08:03:16.772Z",
+      "elapsed_ms": 955.6652,
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "{\"status\":\"PASS\",\"scope\":\"test-only g5 adapter, zero visits, replay, and expired budget\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "web/web前端/tests/verify-native-value-dataset-from-arena-v1.mjs"
+      ],
+      "started_utc": "2026-11-18T08:03:17.728Z",
+      "elapsed_ms": 4548.4769,
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "{\"status\":\"PASS_NATIVE_ARENA_VALUE_DATASET_FIXTURE\",\"fixture_root\":\"C:\\\\Users\\\\zcz\\\\.codex\\\\worktrees\\\\lifeline-alignment-20261031\\\\line game\\\\working\\\\tmp\\\\native-arena-value-fixture-ZcfiDQ\",\"scope\":\"g5 synthetic same-engine replay; no production data, fitting or independent rules\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "web/tools/verify-ai-baseline-v4-protection-20261118.mjs"
+      ],
+      "started_utc": "2026-11-18T08:03:22.276Z",
+      "elapsed_ms": 4814.161000000001,
+      "exit_code": 0,
+      "signal": null,
+      "error": null,
+      "stdout": "{\"status\":\"PASS\",\"dir\":\"C:\\\\Users\\\\zcz\\\\.codex\\\\worktrees\\\\lifeline-alignment-20261031\\\\line game\\\\working\\\\tmp\\\\high-level-ai-20261117\\\\arena\\\\v4-fixture-ON8IJE\",\"scope\":\"v4 product controller default, explicit protection, openings, schedule, resume and invalid rules; deterministic fixture only\",\"openingHashes\":[{\"id\":\"a\",\"hash\":\"f108e91fd17eaab05ec1ef00dba6017e6d0c5150ec19670f003d1b2d60b4c083\"},{\"id\":\"b\",\"hash\":\"d9e3fc814cb4bed36068ef5f719d118a2e7a08f452265be38307f709ee189a66\"}]}\n",
+      "stderr": ""
+    }
+  ],
+  "status": "PASS_ENGINEERING_ONLY",
+  "scope": "Node-only mock search, old synthetic g5 candidate prior inference, synthetic dataset and existing fixture replay; no new fit, sample campaign or strength games"
+}

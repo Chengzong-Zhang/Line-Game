@@ -8,6 +8,8 @@
 
 **C 监督启动已修。** supervisor 预创建目录导致 EEXIST 的实际阻断已解除；重试自动 resume、临时文件归属和互斥端口冲突一起作最小修正。最终三项 Node 回归全部通过，真实 supervisor/guardian 的一次 worker 自杀恢复保留已完成 record 的 SHA/mtime，无重复生成。见 C-MINIMAL-STARTUP-RESULT-20261118。未运行新的 Python/Torch 或棋力。旧八小时和额外十分钟均关闭，不重置时间；下一轮先把可运行的采样、拟合、对局配置准备好，再一次明确新计算时长。
 
+**C 的新数据与实际对局入口现已接通。** Terra high 负责 `native-value-dataset-from-arena-v1.mjs` 与 `prepare-native-pv-pilot-v1.mjs`，Terra xhigh 负责正常 trained C worker/adapter，root 接 arena v6 和既有重放 verifier。零模拟根先验原先不会调用网络、只选首合法动作，已最小修复并与真正裸策略明确区分。五项最终 Node 回归通过，含旧 g5 合成候选的真实单次 prior 计算；只生成过配置演练，没有新 g11 采样/训练/棋力结果。下一步直接按 `C-G11-PILOT-v1.md` 执行新一小时小试训：8局新自然终局、100次 CUDA head-only value 更新、8局同候选裸策略/Minimax3 对照；新增时间答复尚未收到，不启动生产窗口。不要再展开新监督认证工程。
+
 先读本快照与用户最新回答，再读后文方法。Goal保持active，没有通过棋力准入或手机/真人验收。原入口C:/coding/py/line game保留脏改动只读；实际工作树C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line game，codex/high-level-ai-20261117。不要凭旧PID重启已完成任务。
 
 1. **两轮真实神经训练均已结束。** 首轮40合格标签（32/8，全a族）、CUDA1000更新、候选a82d24c1…；第二轮120（96/24）、120消费复核和CUDA1000更新COMPLETE，候选SHA fb8dc0fda61c9b35a0fe6cc6c034a3cc2a6e6a90d66afffa498ee0d36b4d975b。fit worker09:47:47.424至10:23:03.552、exit0、一次attempt、零异常。不能再写没有g11模型或拟合仍运行。独立fit审查核了封套/来源/base64 payload hash，没torch解码Adam/RNG等内容；过去小盘完整恢复证据另列，不能扩大本次审查。

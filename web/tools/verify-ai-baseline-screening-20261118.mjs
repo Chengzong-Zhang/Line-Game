@@ -1,4 +1,4 @@
-// Read-only native replay of a stopped v3 checkpoint; no model execution.
+// Read-only native replay of a v3-v6 checkpoint; no model inference.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -12,6 +12,7 @@ import {
 } from "../web前端/AIStateProtocol.js";
 import { sources } from "./run-ai-baseline-arena-20261117.mjs";
 import { prepareRelationAssets, verifyRelationReplay } from "./relation-arena-adapter-20261118.mjs";
+import { prepareNativePvAssets, verifyNativePvReplay } from "./native-pv-arena-adapter-v1.mjs";
 
 const args = process.argv.slice(2);
 function argument(name) {
@@ -27,8 +28,10 @@ const checkpointRaw = await readFile(argument("--checkpoint"));
 const checkpoint = JSON.parse(checkpointRaw);
 const { integrity, ...checkpointBody } = checkpoint;
 assert.equal(integrity, digest(checkpointBody), "checkpoint seal");
-const v5 = config.schema === "lifeline-baseline-arena-v5-relation";
-const v4 = config.schema === "lifeline-baseline-arena-v4-protection" || v5;
+const v6 = config.schema === "lifeline-baseline-arena-v6-native-pv";
+const v5 = config.schema === "lifeline-baseline-arena-v5-relation"
+  || (v6 && config.profiles.some(profile => profile.strategy === "relation-policy-g11-v1"));
+const v4 = config.schema === "lifeline-baseline-arena-v4-protection" || v5 || v6;
 assert.ok(v4 || config.schema === "lifeline-baseline-arena-v3-openings");
 if (v4) assert.equal(config.settings.protectionRule, "duel-first-unprotected-v1");
 assert.equal(process.execArgv.length, 0);
@@ -42,7 +45,8 @@ const runtime = {
   environment: { NODE_OPTIONS: null, NODE_PATH: null },
 };
 const relationAssets = v5 ? await prepareRelationAssets(config) : null;
-const sourceHashes = await sources(config, relationAssets);
+const nativePvAssets = v6 ? await prepareNativePvAssets(config) : null;
+const sourceHashes = await sources(config, relationAssets, nativePvAssets);
 assert.equal(checkpoint.identity, digest({
   configHash: hash(configRaw), sourceHashes, runtime,
 }), "configuration/source identity");
@@ -121,7 +125,9 @@ for (const [index, entry] of checkpoint.games.entries()) {
       const evidence = action.workerEvidence;
       const request = evidence?.request;
       const requestId = `${entry.id}-${actionIndex}`;
-      if (v5 && profile.strategy === "relation-policy-g11-v1") {
+      if (v6 && profile.strategy === "native-pv-puct-v1") {
+        verifyNativePvReplay(game, action, requestId, action.profileIndex, profile, nativePvAssets);
+      } else if (v5 && profile.strategy === "relation-policy-g11-v1") {
         verifyRelationReplay(game, action, requestId, action.profileIndex, relationAssets);
       } else {
       const expected = captureWorkerRequest(game, requestId);

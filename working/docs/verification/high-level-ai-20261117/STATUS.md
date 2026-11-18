@@ -2,6 +2,8 @@
 
 ## 当前推进重点：真实 C 棋力闭环
 
+已完成新自然终局数据→C manifest→现有训练控制器与正常 trained C→原生 PUCT→arena v6 的代码接缝，既有 verifier 支持 v6。五项 Node 回归通过，配置演练未启动 worker；见 NATIVE-C-PILOT-INTEGRATION-20261118。新一小时具体小试训计划为8局数据、100次 value-head CUDA 更新、8局完整对照（C-G11-PILOT-v1.md），待新增计算时间答复。当前无新的 g11 训练/棋力结果。
+
 用户要求避免过度防御、推动实质改变。C supervisor 首次启动 EEXIST 已最小修复；三项 Node 回归通过，真实监督下 worker 自杀后恢复两个 record，已提交 record 字节与 mtime 不变。见 C-MINIMAL-STARTUP-RESULT-20261118。没有新 Torch 或棋力结果。下一步接新终局数据与 learned-value PUCT 的真实对局入口，准备具体小试训；旧八小时和追加十分钟计算窗口均已关闭。后文“EEXIST 待修”为先前快照。
 
 ## 新增工程窗口已完成并关闭（2026-11-18最新）

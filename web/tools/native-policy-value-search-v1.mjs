@@ -123,7 +123,8 @@ export function searchNativePolicyValue(engine, evaluator, options) {
       return { value, prior };
     }
     let root = null;
-    if (!selected && !timedOut && config.maxSimulations > 0 && time() < deadline) {
+    // Zero simulations still supports a genuine network-prior control.
+    if (!selected && !timedOut && time() < deadline) {
       const initial = evaluate(work, rootLegal);
       if (time() >= deadline) timedOut = true;
       else {
