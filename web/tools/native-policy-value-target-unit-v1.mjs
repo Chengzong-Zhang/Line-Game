@@ -3,6 +3,7 @@ import { serializeEngineState } from '../web前端/AIStateProtocol.js';
 import { fastPolicyCandidates } from '../web前端/MultiplayerSearch.js';
 import { extractTerminalTargets } from './terminal-selfplay-targets-v1.mjs';
 import { qualifyNativeImmediateWin } from './qualify-native-immediate-win-v1.mjs';
+import { qualifyNativeSearchPolicy } from './qualify-native-search-policy-v1.mjs';
 import { encodeDefensiveNeuralPosition } from './defensive-neural-encoder-v1.mjs';
 
 const check = (ok, message) => { if (!ok) throw new Error(message); };
@@ -33,35 +34,42 @@ function encoding(engine, legalMask, testOnly) {
   return observation;
 }
 
-// Only exact raw, independently pinned evidence is accepted. This is a
+// Only raw, independently pinned evidence is accepted. Search targets remain
+// explicitly approximate and are not defensive-teacher labels. This is a
 // same-native-engine in-memory consumer, not an authenticated manifest,
 // split policy, durable preparer, teacher, trainer, or product route. This
 // function has no internal deadline; callers must bound execution externally.
 export async function prepareNativePolicyValueTargetUnits(options) {
   check(options && typeof options === 'object' && !Array.isArray(options)
     && Object.keys(options).every(key => ['kind', 'trajectoryBytes', 'trajectorySha256',
-      'proofBytes', 'proofSha256', 'testOnly'].includes(key))
-    && ['native_terminal_value', 'native_immediate_win_proof-v1'].includes(options.kind)
+      'proofBytes', 'proofSha256', 'searchBytes', 'searchSha256', 'testOnly'].includes(key))
+    && ['native_terminal_value', 'native_immediate_win_proof-v1', 'native_search_policy-v1'].includes(options.kind)
     && hex(options.trajectorySha256) && (options.testOnly === undefined || typeof options.testOnly === 'boolean'),
   'Invalid target unit request');
   const kind = options.kind, immediate = kind === 'native_immediate_win_proof-v1';
+  const search = kind === 'native_search_policy-v1';
   check(immediate ? hex(options.proofSha256) : options.proofBytes === undefined && options.proofSha256 === undefined,
     'Proof is required only for immediate-win targets');
+  check(search ? hex(options.searchSha256) : options.searchBytes === undefined && options.searchSha256 === undefined,
+    'Search evidence is required only for search-policy targets');
   // Snapshot both raw inputs before the first await.
   const trajectoryBytes = copyBytes(options.trajectoryBytes, 'trajectory');
   const proofBytes = immediate ? copyBytes(options.proofBytes, 'proof') : null;
+  const searchBytes = search ? copyBytes(options.searchBytes, 'search') : null;
   const trajectorySha256 = options.trajectorySha256, proofSha256 = options.proofSha256;
+  const searchSha256 = options.searchSha256;
   const testOnly = options.testOnly === true;
   check(globalThis.crypto?.subtle, 'WebCrypto SHA-256 is unavailable');
   const trajectory = await checkedJson(trajectoryBytes, trajectorySha256, 'Trajectory');
   const proof = immediate ? await checkedJson(proofBytes, proofSha256, 'Proof') : null;
+  const searchEvidence = search ? await checkedJson(searchBytes, searchSha256, 'Search') : null;
   const extracted = extractTerminalTargets(trajectory);
   const size = trajectory.settings.gridSize;
   check(testOnly ? size === 5 : size === 11, 'g5 requires testOnly; production-domain encoding is g11');
   const units = [], limits = ['Raw-byte pin matches the supplied expected hash but does not authenticate generator or config claims.',
     'No authenticated split manifest, durable preparation, product admission or strength validation is provided.',
     'Same native rule engine used for replay and checks; UNKNOWN is never a value target.'];
-  if (!immediate && extracted.outcome.kind !== 'natural_terminal') {
+  if (!immediate && !search && extracted.outcome.kind !== 'natural_terminal') {
     return { schema: 'native-policy-value-target-units-v1', target_kind: kind, test_only: testOnly, runtime_admitted: false,
       trajectory_sha256: trajectorySha256, source_claims: extracted.source_claims, units, limitations: limits };
   }
@@ -70,6 +78,25 @@ export async function prepareNativePolicyValueTargetUnits(options) {
   check(same(serializeEngineState(engine), trajectory.initial_state), 'Genesis state mismatch');
   const common = { target_kind: kind, test_only: testOnly, runtime_admitted: false, trajectory_sha256: trajectorySha256,
     source_claims: structuredClone(extracted.source_claims) };
+  if (search) {
+    const qualified = qualifyNativeSearchPolicy(trajectory, searchEvidence, { trajectorySha256 });
+    const rows = new Map(qualified.records.map(row => [row.decision_index, row]));
+    for (let i = 0; i < trajectory.actions.length; i++) {
+      const row = rows.get(i);
+      if (row) {
+        const state = serializeEngineState(engine);
+        check(same(state, row.state) && row.actor === engine.currentPlayer, 'Search replay mismatch');
+        const observation = encoding(engine, row.legal_mask, testOnly);
+        units.push({ ...common, ...row, search_sha256: searchSha256, observation,
+          search_source_claims: structuredClone(qualified.source_claims) });
+      }
+      advance(i);
+    }
+    return { schema: 'native-policy-value-target-units-v1', target_kind: kind, test_only: testOnly,
+      runtime_admitted: false, trajectory_sha256: trajectorySha256, search_sha256: searchSha256,
+      source_claims: structuredClone(extracted.source_claims), units, skipped: qualified.skipped,
+      limitations: [...limits, qualified.limitation] };
+  }
   function advance(index) {
     const row = trajectory.actions[index];
     check(engine.currentPlayer === row.actor && same(serializeEngineState(engine), extracted.records[index].state),

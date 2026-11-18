@@ -125,10 +125,12 @@ function validateManifest(m, sources) {
   for (const row of m.records) {
     check(row && label(row.id) && !ids.has(row.id) && ['train', 'validation'].includes(row.split)
       && label(row.game_group) && label(row.opening_group)
-      && ['native_terminal_value', 'native_immediate_win_proof-v1'].includes(row.kind)
+      && ['native_terminal_value', 'native_immediate_win_proof-v1', 'native_search_policy-v1'].includes(row.kind)
       && row.trajectory && typeof row.trajectory.path === 'string' && hex(row.trajectory.sha256)
       && (row.kind === 'native_immediate_win_proof-v1'
         ? row.proof && typeof row.proof.path === 'string' && hex(row.proof.sha256) : row.proof === undefined)
+      && (row.kind === 'native_search_policy-v1'
+        ? row.search && typeof row.search.path === 'string' && hex(row.search.sha256) : row.search === undefined)
       && Array.isArray(row.states), 'Invalid manifest record');
     ids.add(row.id);
     for (const [map, key] of [[groupSplits, row.game_group], [openingSplits, row.opening_group], [rawSplits, row.trajectory.sha256]]) {
@@ -152,6 +154,7 @@ function validatePrepared(record, unit, manifest, initialHash) {
   check(unit && unit.target_kind === record.kind && unit.test_only === manifest.test_only && unit.runtime_admitted === false
     && unit.trajectory_sha256 === record.trajectory.sha256
     && (record.kind !== 'native_immediate_win_proof-v1' || unit.proof_sha256 === record.proof.sha256)
+    && (record.kind !== 'native_search_policy-v1' || unit.search_sha256 === record.search.sha256)
     && unit.state && unit.state.currentPlayer === unit.actor && unit.observation
     && JSON.stringify(unit.legal_mask) === JSON.stringify(unit.observation.legal)
     && digest(unit.state) === unit.source_state_sha256, 'Invalid prepared target unit');
@@ -160,9 +163,23 @@ function validatePrepared(record, unit, manifest, initialHash) {
   if (record.kind === 'native_terminal_value') {
     check(unit.value_mask === true && [-1, 0, 1].includes(unit.value_target)
       && unit.policy_mask === false && unit.policy_target === null, 'Invalid terminal value target');
-  } else {
+  } else if (record.kind === 'native_immediate_win_proof-v1') {
     check(unit.value_mask === true && unit.value_target === 1 && unit.policy_mask === true
       && Array.isArray(unit.policy_target), 'Invalid immediate proof target');
+  } else {
+    const target = unit.policy_target, search = unit.search_target;
+    check(unit.policy_mask === true && Array.isArray(target) && target.length === unit.legal_mask.length
+      && target.every((value, i) => Number.isFinite(value) && value >= 0 && (unit.legal_mask[i] || value === 0))
+      && Math.abs(target.reduce((sum, value) => sum + value, 0) - 1) < 1e-6
+      && typeof unit.value_mask === 'boolean' && (unit.value_mask ? [-1, 0, 1].includes(unit.value_target) : unit.value_target === null)
+      && search?.method === 'root_visits_temperature_1' && search.approximate === true
+      && Number.isSafeInteger(search.total_visits) && search.total_visits > 0
+      && Array.isArray(search.roots) && search.roots.length === unit.legal_mask.filter(Boolean).length
+      && search.roots.every((root, i) => root.index === unit.legal_mask.flatMap((allowed, j) => allowed ? [j] : [])[i]
+        && Number.isSafeInteger(root.visits) && root.visits > 0
+        && target[root.index] === root.visits / search.total_visits)
+      && search.roots.reduce((sum, root) => sum + root.visits, 0) === search.total_visits,
+    'Invalid approximate search target');
   }
 }
 function addStates(stateMap, manifest, record, units, initialHash) {
@@ -227,17 +244,21 @@ export async function prepareNativePolicyValueDataset(options) {
       && Object.entries(manifest.domain).every(([key, value]) => trajectory.settings[key] === value)
       && trajectory.initial_state && hex(trajectory.initial_state_sha256)
       && digest(trajectory.initial_state) === trajectory.initial_state_sha256, 'Trajectory domain/genesis identity mismatch');
-    let proofPath = null;
+    let proofPath = null, searchPath = null;
     if (record.kind === 'native_immediate_win_proof-v1') {
       proofPath = await physicalFile(datasetRoot, record.proof.path);
       check(sha(await readFile(proofPath)) === record.proof.sha256, 'Proof byte hash mismatch');
+    }
+    if (record.kind === 'native_search_policy-v1') {
+      searchPath = await physicalFile(datasetRoot, record.search.path);
+      check(sha(await readFile(searchPath)) === record.search.sha256, 'Search byte hash mismatch');
     }
     for (const state of record.states) {
       if (manifest.shared_initial_states.includes(state.source_state_sha256))
         check(state.decision_index === 0 && state.source_state_sha256 === trajectory.initial_state_sha256,
           'Declared shared state is not this trajectory genesis');
     }
-    inputs.push({ trajectoryPath, proofPath, initialHash: trajectory.initial_state_sha256 });
+    inputs.push({ trajectoryPath, proofPath, searchPath, initialHash: trajectory.initial_state_sha256 });
   }
   async function verifyFrozen() {
     await verifySourceClosure(closure);
@@ -249,6 +270,8 @@ export async function prepareNativePolicyValueDataset(options) {
         && sha(await readFile(input.trajectoryPath)) === row.trajectory.sha256, 'Trajectory source drift');
       if (input.proofPath) check(norm(await realpath(input.proofPath)) === norm(input.proofPath) && (await stat(input.proofPath)).nlink === 1
         && sha(await readFile(input.proofPath)) === row.proof.sha256, 'Proof source drift');
+      if (input.searchPath) check(norm(await realpath(input.searchPath)) === norm(input.searchPath) && (await stat(input.searchPath)).nlink === 1
+        && sha(await readFile(input.searchPath)) === row.search.sha256, 'Search source drift');
     }
   }
   // The supervisor may already own the root. Existing component evidence is
@@ -311,13 +334,15 @@ export async function prepareNativePolicyValueDataset(options) {
         && payload.index === index && payload.id === record.id && payload.split === record.split
         && payload.game_group === record.game_group && payload.opening_group === record.opening_group
         && payload.kind === record.kind && payload.trajectory_sha256 === record.trajectory.sha256
+        && (payload.search_sha256 ?? null) === (record.search?.sha256 ?? null)
         && payload.proof_sha256 === (record.proof?.sha256 ?? null) && Array.isArray(payload.units),
       'Prepared record identity mismatch');
       addStates(stateMap, manifest, record, payload.units, input.initialHash);
       return { index, id: record.id, split: record.split, game_group: record.game_group,
         opening_group: record.opening_group, kind: record.kind, path: `prepared/${name}`,
         sha256: hash, unit_count: payload.units.length, trajectory_sha256: record.trajectory.sha256,
-        proof_sha256: record.proof?.sha256 ?? null };
+        proof_sha256: record.proof?.sha256 ?? null,
+        ...(record.search ? { search_sha256: record.search.sha256 } : {}) };
     }
     for (let i = 0; i < cp.completed.length; i++) {
       const row = cp.completed[i];
@@ -343,12 +368,14 @@ export async function prepareNativePolicyValueDataset(options) {
       const trajectoryBytes = new Uint8Array(await readFile(input.trajectoryPath));
       const args = { kind: record.kind, trajectoryBytes, trajectorySha256: record.trajectory.sha256, testOnly: manifest.test_only };
       if (input.proofPath) { args.proofBytes = new Uint8Array(await readFile(input.proofPath)); args.proofSha256 = record.proof.sha256; }
+      if (input.searchPath) { args.searchBytes = new Uint8Array(await readFile(input.searchPath)); args.searchSha256 = record.search.sha256; }
       const output = await prepareNativePolicyValueTargetUnits(args);
       check(output.target_kind === record.kind && output.runtime_admitted === false
         && output.test_only === manifest.test_only, 'Unexpected target consumer output');
       return { schema: 'lifeline-native-policy-value-prepared-record-v1', identity, index,
         id: record.id, split: record.split, game_group: record.game_group, opening_group: record.opening_group,
         kind: record.kind, trajectory_sha256: record.trajectory.sha256, proof_sha256: record.proof?.sha256 ?? null,
+        ...(record.search ? { search_sha256: record.search.sha256 } : {}),
         units: output.units };
     }
     let newRecords = 0;

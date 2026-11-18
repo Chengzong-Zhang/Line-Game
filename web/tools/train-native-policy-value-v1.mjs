@@ -35,6 +35,31 @@ async function physical(path) {
   check(isAbsolute(path) && norm(await realpath(path))===norm(path) && (await stat(path)).isFile(), 'Expected physical absolute input file');
   return resolve(path);
 }
+// Weights-only migration keeps the fitted value head. The parent manifest
+// supplies the rule domain absent from the compact fitted-candidate schema.
+export async function inspectNativePolicyValueParentEvidence(candidatePath, expectedSha256, { size, testOnly }) {
+  await physical(candidatePath);
+  const raw = await readFile(candidatePath), body = parsePythonCandidateEnvelope(raw, expectedSha256).body;
+  check(body.schema === 'lifeline-native-relation-policy-value-trained-v1'
+    && body.status === 'FIT_PENDING_STRENGTH_VERIFICATION' && body.runtime_admitted === false
+    && body.value_head_trained === true && body.size === size && body.config?.testOnly === testOnly,
+  'Expected fitted parent in the configured scope');
+  const folder = dirname(candidatePath), configPath = resolve(folder, 'config.json'), receiptPath = resolve(folder, 'fit-receipt.json');
+  await physical(configPath); await physical(receiptPath);
+  const configRaw = await readFile(configPath), config = JSON.parse(configRaw), receipt = JSON.parse(await readFile(receiptPath));
+  check(receipt.schema === 'lifeline-native-policy-value-fit-receipt-v1' && receipt.status === 'FIT_COMPLETE_NOT_ADMITTED'
+    && receipt.candidate_sha256 === expectedSha256 && receipt.identity === body.identity
+    && receipt.config_sha256 === sha(configRaw) && receipt.manifest_sha256 === body.dataset_manifest_sha256
+    && config.schema === 'lifeline-native-policy-value-fit-config-v1'
+    && config.manifestSha256 === body.dataset_manifest_sha256 && same(config.fit, body.config), 'Parent fit evidence mismatch');
+  await physical(config.manifestPath);
+  const manifestRaw = await readFile(config.manifestPath), manifest = JSON.parse(manifestRaw);
+  const domain = { playerCount: 2, boardShape: 'triangle', rulesVersion: 'territory-v3', rootMode: 'classic',
+    rootRulesVersion: 'root-v1', protectionRule: 'duel-first-unprotected-v1', gridSize: size };
+  check(sha(manifestRaw) === body.dataset_manifest_sha256 && manifest.schema === 'lifeline-native-policy-value-dataset-v1'
+    && manifest.test_only === testOnly && same(manifest.domain, domain), 'Parent training domain mismatch');
+  return { body, domain, files: [configPath, receiptPath, config.manifestPath] };
+}
 export async function nativePolicyValueFitSourceHashes(python) {
   const pending=[self], seen=new Set(), files=new Set();
   while(pending.length) {
@@ -132,14 +157,15 @@ async function cachedPreparedEvidence(config, expectedIndexHash) {
     check(row.index===i&&row.path===`prepared/${String(i).padStart(8,'0')}.json`
       &&row.id===original.id&&row.split===original.split&&row.kind===original.kind
       &&row.game_group===original.game_group&&row.opening_group===original.opening_group
-      &&row.trajectory_sha256===original.trajectory.sha256&&row.proof_sha256===(original.proof?.sha256??null),
+      &&row.trajectory_sha256===original.trajectory.sha256&&row.proof_sha256===(original.proof?.sha256??null)
+      &&(row.search_sha256??null)===(original.search?.sha256??null),
     'Cached prepared record metadata mismatch');
     const file=await physical(resolve(runRoot,row.path)), bytes=await readFile(file);
     check(sha(bytes)===row.sha256,'Cached prepared record bytes changed');
     const value=JSON.parse(bytes);
     check(value.identity===index.identity&&value.index===i&&value.id===row.id
       &&Array.isArray(value.units)&&value.units.length===row.unit_count,'Cached prepared unit count mismatch');
-    for(const source of [original.trajectory,original.proof].filter(Boolean)) {
+    for(const source of [original.trajectory,original.proof,original.search].filter(Boolean)) {
       check(typeof source.path==='string'&&!isAbsolute(source.path)&&!source.path.includes('\\')
         &&source.path.split('/').every(p=>p&&p!=='.'&&p!=='..'),'Invalid frozen data reference');
       const dataFile=resolve(config.datasetRoot,source.path);
@@ -180,11 +206,20 @@ export async function runNativePolicyValueFit(options) {
   await physical(config.pythonExecutable);await physical(config.parentCandidatePath);
   const parent=await readFile(config.parentCandidatePath);
   const parsedParent=parsePythonCandidateEnvelope(parent,config.parentCandidateSha256);
-  check(parsedParent.body.schema==='lifeline-native-relation-policy-value-v1'
-    &&parsedParent.body.status==='UNTRAINED_VALUE_HEAD'&&parsedParent.body.runtime_admitted===false
-    &&parsedParent.body.value_head_trained===false&&parsedParent.body.size===config.fit.size,'Expected isolated untrained C parent');
-  await createPinnedNativePolicyValueReference(new Uint8Array(parent),config.parentCandidateSha256);
-  const sources=await nativePolicyValueFitSourceHashes(config.pythonExecutable), guard=await controllerLease(runRoot), started=performance.now();
+  const initialParent=parsedParent.body.schema==='lifeline-native-relation-policy-value-v1'
+    &&parsedParent.body.status==='UNTRAINED_VALUE_HEAD'&&parsedParent.body.value_head_trained===false;
+  const trainedParent=parsedParent.body.schema==='lifeline-native-relation-policy-value-trained-v1'
+    &&parsedParent.body.status==='FIT_PENDING_STRENGTH_VERIFICATION'&&parsedParent.body.value_head_trained===true;
+  check((initialParent||trainedParent)&&parsedParent.body.runtime_admitted===false
+    &&(!trainedParent||parsedParent.body.config?.testOnly===config.fit.testOnly)&&parsedParent.body.size===config.fit.size,
+  'Expected isolated native C parent in the configured domain');
+  if(trainedParent) await createPinnedTrainedNativePolicyValueReference(new Uint8Array(parent),config.parentCandidateSha256);
+  else await createPinnedNativePolicyValueReference(new Uint8Array(parent),config.parentCandidateSha256);
+  const parentEvidence=trainedParent ? await inspectNativePolicyValueParentEvidence(config.parentCandidatePath,
+    config.parentCandidateSha256,{size:config.fit.size,testOnly:config.fit.testOnly}) : null;
+  const sources=await nativePolicyValueFitSourceHashes(config.pythonExecutable);
+  for(const path of parentEvidence?.files??[]) sources[inside(path,repo)?relative(repo,path).split(sep).join('/'):path]=sha(await readFile(path));
+  const guard=await controllerLease(runRoot), started=performance.now();
   async function verifyInputs() {
     check(sha(await readFile(configPath))===options.expectedConfigSha256,'Fit config drift');
     check(sha(await readFile(config.parentCandidatePath))===config.parentCandidateSha256,'Parent byte drift');

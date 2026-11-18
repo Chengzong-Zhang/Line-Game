@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { Worker } from "node:worker_threads";
 import { validRelationProfile, prepareRelationAssets, relationDecision, verifyRelationReplay } from "./relation-arena-adapter-20261118.mjs";
 import { validNativePvProfile, prepareNativePvAssets, nativePvDecision, verifyNativePvReplay } from "./native-pv-arena-adapter-v1.mjs";
+import { isNativeSearchSamplingEligible, sampleNativeSearchAction } from "./native-search-sampling-v1.mjs";
 import { GameEngine } from "../web前端/GameEngine.js";
 import {
   serializeEngineState,
@@ -240,7 +241,7 @@ export async function sources(config = null, preparedRelation = null, preparedNa
     const text = await readFile(path, "utf8");
     // v1 retains its original static traversal. v2 also binds literal dynamic imports.
     const pattern = ["lifeline-baseline-arena-v2", "lifeline-baseline-arena-v3-openings",
-      "lifeline-baseline-arena-v4-protection", "lifeline-baseline-arena-v5-relation", "lifeline-baseline-arena-v6-native-pv"].includes(config?.schema)
+      "lifeline-baseline-arena-v4-protection", "lifeline-baseline-arena-v5-relation", "lifeline-baseline-arena-v6-native-pv", "lifeline-baseline-arena-v7-native-selfplay"].includes(config?.schema)
       ? /(?:\bfrom\s*|\bimport\s*\(?\s*)(["'])(\.{1,2}\/[^"']+)\1/g
       : /(?:\bfrom\s*|\bimport\s*)(["'])(\.{1,2}\/[^"']+)\1/g;
     for (const match of text.matchAll(pattern))
@@ -251,14 +252,14 @@ export async function sources(config = null, preparedRelation = null, preparedNa
     "web/web前端/AIWorker.js",
   ])
     await visit(resolve(root, path));
-  const nativePv = config?.schema === "lifeline-baseline-arena-v6-native-pv";
+  const nativePv = ["lifeline-baseline-arena-v6-native-pv", "lifeline-baseline-arena-v7-native-selfplay"].includes(config?.schema);
   const relation = config?.schema === "lifeline-baseline-arena-v5-relation"
     || (nativePv && config.profiles.some(p => p.strategy === "relation-policy-g11-v1"));
   if (relation)
     await visit(resolve(root, "web/tools/relation-arena-worker-20261118.mjs"));
   if (nativePv) await visit(resolve(root, "web/tools/native-pv-arena-worker-v1.mjs"));
   if (["lifeline-baseline-arena-v2", "lifeline-baseline-arena-v3-openings",
-      "lifeline-baseline-arena-v4-protection", "lifeline-baseline-arena-v5-relation", "lifeline-baseline-arena-v6-native-pv"].includes(config?.schema)) {
+      "lifeline-baseline-arena-v4-protection", "lifeline-baseline-arena-v5-relation", "lifeline-baseline-arena-v6-native-pv", "lifeline-baseline-arena-v7-native-selfplay"].includes(config?.schema)) {
     const assets = await prepareNeuralAssets(config);
     for (const url of Object.keys(assets.allow)) seen.add(fileURLToPath(url));
   }
@@ -360,7 +361,8 @@ export async function main(args) {
     !Array.isArray(value) &&
     Object.keys(value).every((k) => keys.includes(k));
   const fixtureFlag = args.includes("--fixture");
-  const v6 = config.schema === "lifeline-baseline-arena-v6-native-pv";
+  const v7 = config.schema === "lifeline-baseline-arena-v7-native-selfplay";
+  const v6 = config.schema === "lifeline-baseline-arena-v6-native-pv" || v7;
   const v5 = config.schema === "lifeline-baseline-arena-v5-relation";
   const relationEnabled = v5 || (v6 && config.profiles?.some(p => p.strategy === "relation-policy-g11-v1"));
   const v4 = config.schema === "lifeline-baseline-arena-v4-protection" || v5 || v6;
@@ -414,11 +416,14 @@ export async function main(args) {
       "profiles",
       "timeoutMs",
       "maxPlies",
+      ...(v7 ? ["dataPolicy"] : []),
       ...(v3 ? ["openings", "schedule"] : []),
       ...(fixtureFlag ? ["fixture", "fixtureDelayMs"] : []),
     ]) ||
     !["lifeline-baseline-arena-v1", "lifeline-baseline-arena-v2",
-      "lifeline-baseline-arena-v3-openings", "lifeline-baseline-arena-v4-protection", "lifeline-baseline-arena-v5-relation", "lifeline-baseline-arena-v6-native-pv"].includes(config.schema) ||
+      "lifeline-baseline-arena-v3-openings", "lifeline-baseline-arena-v4-protection", "lifeline-baseline-arena-v5-relation", "lifeline-baseline-arena-v6-native-pv", "lifeline-baseline-arena-v7-native-selfplay"].includes(config.schema) ||
+    (v7 && (!allowed(config.dataPolicy, ["selection", "seed"]) || Object.keys(config.dataPolicy).length !== 2 ||
+      config.dataPolicy.selection !== "root-visits-temperature-1" || !Number.isSafeInteger(config.dataPolicy.seed))) ||
     !allowed(config.settings, [...Object.keys(settings), ...(v4 ? ["protectionRule"] : [])]) ||
     Object.keys(config.settings).length !== Object.keys(settings).length + (v4 ? 1 : 0) ||
     (v4 && config.settings.protectionRule !== "duel-first-unprotected-v1") ||
@@ -430,7 +435,7 @@ export async function main(args) {
       (!Number.isInteger(config.fixtureDelayMs ?? 0) ||
         (config.fixtureDelayMs ?? 0) < 0 ||
         (config.fixtureDelayMs ?? 0) > 1000)) ||
-    (v3 && (!Array.isArray(config.openings) || config.openings.length < 1 || config.openings.length > 2 ||
+    (v3 && (!Array.isArray(config.openings) || config.openings.length < 1 || config.openings.length > (v7 ? 16 : 2) ||
       new Set(config.openings.map(o => o?.id)).size !== config.openings.length ||
       config.openings.some(o => !allowed(o, ["id", "actions"]) || !/^[a-z0-9-]{1,32}$/.test(o.id ?? "") ||
         !Array.isArray(o.actions) || o.actions.length < (v6 ? 0 : 1) || o.actions.length > 4 ||
@@ -571,9 +576,24 @@ export async function main(args) {
         const profile = config.profiles[action.profileIndex];
         if (!v2 || fixture) return;
         if (v6 && profile?.strategy === "native-pv-puct-v1") {
-          verifyNativePvReplay(game, action, `${g.id}-${g.actions.indexOf(action)}`, action.profileIndex, profile, nativePvAssets);
+          const search = action.workerEvidence?.search;
+          const original = search?.selected_action;
+          if (!original) throw Error("Missing original native search selection");
+          const eligible = v7 && isNativeSearchSamplingEligible(search);
+          verifyNativePvReplay(game, eligible ? { ...action, type: original.type, point: original.point } : action,
+            `${g.id}-${g.actions.indexOf(action)}`, action.profileIndex, profile, nativePvAssets);
+          if (eligible) {
+            const sampled = sampleNativeSearchAction({ search, runSeed: config.dataPolicy.seed, gameId: g.id,
+              decisionIndex: g.opening.steps.length + g.actions.indexOf(action), stateSha256: action.before });
+            if (digest(action.searchSampling) !== digest(sampled.selection)
+                || digest({ type: action.type, point: action.point }) !== digest(sampled.action))
+              throw Error("Corrupt native search sampling evidence");
+          } else if (v7 && action.searchSampling !== undefined) {
+            throw Error("Ineligible native search sampling evidence");
+          }
           return;
         }
+        if (v7 && action.searchSampling !== undefined) throw Error("Sampling evidence on non-native action");
         if (relationEnabled && profile?.strategy === "relation-policy-g11-v1") {
           verifyRelationReplay(game, action, `${g.id}-${g.actions.indexOf(action)}`, action.profileIndex, relationAssets);
           return;
@@ -760,6 +780,13 @@ export async function main(args) {
             ...(v2 ? { request: d.request ?? null, fetched: d.fetched ?? [], ready: d.ready ?? null, lastProgress: d.lastProgress ?? null } : {}),
           };
         else {
+          if (v7 && profile.strategy === "native-pv-puct-v1"
+              && isNativeSearchSamplingEligible(d.workerEvidence?.search)) {
+            const sampled = sampleNativeSearchAction({ search: d.workerEvidence.search,
+              runSeed: config.dataPolicy.seed, gameId: g.id,
+              decisionIndex: g.opening.steps.length + g.actions.length, stateSha256: before });
+            d.type = sampled.action.type; d.point = sampled.action.point; d.searchSampling = sampled.selection;
+          }
           const executionStart = performance.now();
           const result =
             d.type === "pass" ? game.skipTurn() : game.playMove(d.point);
@@ -785,6 +812,7 @@ export async function main(args) {
             acceptedActionMs,
             acceptedWithinResponseBudget: acceptedActionMs <= config.timeoutMs,
             searchStats: d.searchStats ?? null,
+            ...(v7 && d.searchSampling ? { searchSampling: d.searchSampling } : {}),
             ...(v2 ? { modelInfo: d.modelInfo ?? null, tacticalInfo: d.tacticalInfo ?? null, modelSource: d.modelSource ?? null, workerEvidence: d.workerEvidence ?? null } : {}),
           });
         }

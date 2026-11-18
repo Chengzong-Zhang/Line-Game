@@ -1,0 +1,115 @@
+{
+  "schema": "lifeline-search-joint-engineering-verification-v1",
+  "status": "BOUNDED_ENGINEERING_PASS_NOT_TRAINED",
+  "verified_at_utc": "2026-11-18 10:35:20 UTC",
+  "branch": "codex/high-level-ai-20261117",
+  "base_commit": "035d92e3",
+  "parent_candidate_sha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9",
+  "source_hashes": {
+    "web/tools/native-policy-value-target-unit-v1.mjs": "516f215c3a0a029ef009eca8900b0424ab55096ee8433efe5a3088bc74edbe5e",
+    "web/tools/native-search-dataset-from-arena-v1.mjs": "6f8dd1d62e94668116687c67053a475de549ea97d8b6da6f195f516f035a8983",
+    "web/tools/native-search-sampling-v1.mjs": "465c48bb0da84bd42ae5a37595b2aedb9cfb31275ec08d83a4e035fe26738857",
+    "web/tools/prepare-native-policy-value-data-v1.mjs": "90bbf3184a14cf8cdaa0d38223e1fc2edb5f4aa721eec764d212b7e31188e988",
+    "web/tools/prepare-native-search-pilot-v1.mjs": "8a39f5d5c653bfd22a07635338555ad3c211ac62d9ca3a0f3709920631f7fd8e",
+    "web/tools/qualify-native-search-policy-v1.mjs": "8ac24da2110fb0e3cd4423de8e1beb4f874057398b42b9ddbecf59a88750a7a3",
+    "web/tools/run-ai-baseline-arena-20261117.mjs": "5db68f275d034af9a1beee2086883701c911b16b684a7c943810787b4c83c3ea",
+    "web/tools/train-native-policy-value-v1.mjs": "12e6dc347f016e531e4c475b680da56b36e2249396054ecc3929876d63a444fc",
+    "web/tools/train_native_policy_value_v1.py": "513fe2fca098a33844c521542e369e8d617d6c0cab8680eb0dc88911e23d43ac",
+    "web/tools/verify-native-search-pilot-v1.mjs": "3d22fd70dbf96a35dc40518bde34eeba8da346d6fc2874d91ccdf2e68d3ec8e7",
+    "web/tools/verify-native-search-sampling-v1.mjs": "d552b12bf0d03579174c6a740f47beaa1652b782a3c5d383d2bca6cf7da86dcb",
+    "web/tools/verify_native_search_joint_training_v1.py": "0cd815971b761b2e23ba19ae1269d1bb3838a8ae77042b2e44f14f173e1bfc03",
+    "web/tools/verify_native_search_policy_validation_v1.py": "792730308a3f2bdcf1827dd97609e42777f8ac7cb2944d07353819cd5052af47",
+    "web/web前端/tests/verify-native-search-dataset-v1.mjs": "056bdd5f04b42e15c75579f57a33e3c457c8daef8ceaa905673bb8b5e33609ea"
+  },
+  "checks": [
+    {
+      "command": "node web/tools/verify-native-search-sampling-v1.mjs",
+      "exit_code": 0,
+      "wall_time_seconds": 0.8034518,
+      "output": "{\"status\":\"PASS_NATIVE_SEARCH_SAMPLING_V1\",\"scope\":\"synthetic data only; no game or model\"}\n"
+    },
+    {
+      "command": "node web/web前端/tests/verify-native-search-dataset-v1.mjs",
+      "exit_code": 0,
+      "wall_time_seconds": 7.1666704,
+      "output": "{\"status\":\"PASS_NATIVE_SEARCH_DATASET_FIXTURE\",\"fixture_root\":\"C:\\\\Users\\\\zcz\\\\.codex\\\\worktrees\\\\lifeline-alignment-20261031\\\\line game\\\\working\\\\tmp\\\\native-search-data-fixture-MIQGBu\",\"scope\":\"synthetic g5 visit counts; native replay only, no model, search, training or strength evidence\"}\n"
+    },
+    {
+      "command": "node web/tools/verify-native-search-pilot-v1.mjs",
+      "exit_code": 0,
+      "wall_time_seconds": 1.0431233,
+      "output": "{\"status\":\"PASS_NATIVE_SEARCH_PILOT_CONFIGURATION\",\"openings\":6,\"setup_actions\":24,\"scope\":\"native setup replay and configuration only; no worker, inference, training or new compute window\"}\n"
+    },
+    {
+      "command": "& 'C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe' 'web/tools/verify_native_search_policy_validation_v1.py'",
+      "exit_code": 0,
+      "wall_time_seconds": 1.020459,
+      "output": "....\r\n----------------------------------------------------------------------\r\nRan 4 tests in 0.003s\r\n\r\nOK\r\n"
+    },
+    {
+      "command": "& 'C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe' -c \"import ast,pathlib; files=['web/tools/train_native_policy_value_v1.py','web/tools/verify_native_search_joint_training_v1.py']; [ast.parse(pathlib.Path(p).read_text(encoding='utf-8'),filename=p) for p in files]; print('AST_PASS: trainer and future joint recovery fixture; no Torch import')\"",
+      "exit_code": 0,
+      "wall_time_seconds": 0.9006062,
+      "output": "AST_PASS: trainer and future joint recovery fixture; no Torch import\r\n"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "wall_time_seconds": 0.7433653,
+      "output": ""
+    }
+  ],
+  "trained_parent_metadata": {
+    "exit_code": 0,
+    "wall_time_seconds": 0.7395076,
+    "output": "{\"status\":\"PASS_TRAINED_PARENT_MANIFEST_DOMAIN\",\"binding_files\":3,\"rejected_wrong_scope\":true,\"scope\":\"metadata only; no inference or Torch\"}\n",
+    "method": "inspectNativePolicyValueParentEvidence with pinned C44ae: positive g11 scope, wrong g5 scope rejected; verifies receipt/config/manifest bytes"
+  },
+  "implemented": [
+    "native_search_policy-v1 soft visits and conditional native terminal value",
+    "v7 deterministic temperature-1 sampling distinct from original worker argmax",
+    "durable search-sidecar preparation and cached completed-fit byte checks",
+    "weights-only migration from fitted C preserving all 24 tensors",
+    "new joint data/fit/eval configuration generator using fixed C44ae controls"
+  ],
+  "cross_review": {
+    "agents": [
+      "teacher_reply_coverage: Terra xhigh",
+      "standard_corpus: Terra high",
+      "offline_budget_adversary: Terra xhigh"
+    ],
+    "addressed": [
+      "seed-domain mismatch between v7 and qualifier",
+      "completed nonterminal episodes preserve policy targets with value disabled",
+      "v7 four-opening schedule previously rejected by two-opening cap",
+      "fitted parent rejected by old untrained-only loaders"
+    ],
+    "remaining": "Root coverage/visits can produce weak or near-uniform self-reinforcing targets; quality and paired strength need new measured runs."
+  },
+  "compute": {
+    "new_training_updates": 0,
+    "new_sampled_games": 0,
+    "new_strength_games": 0,
+    "torch_imports_executed": 0,
+    "old_windows_closed": true,
+    "last_closed_deadline_epoch_ms": 1794992976574,
+    "new_compute_window_authorized": false
+  },
+  "pending": [
+    "real search-sidecar-to-Torch joint update and recovery fixture (written, AST only)",
+    "live v7 Worker sampling/recovery integration",
+    "new g11 data, joint policy/value updates and paired strength",
+    "human results, independent blind opponents, iPhone offline latency",
+    "all requested expansion domains"
+  ],
+  "runtime_admitted": false,
+  "strength_verified": false,
+  "existing_play_package_changed": false,
+  "limitations": [
+    "Synthetic g5 visit counts do not verify search strength or generate product training data.",
+    "Standard-library Python tests extract pure checks from actual trainer source; no Torch or neural fitting was executed.",
+    "Configuration setup replays 24 native actions, without evaluating a model.",
+    "Parent metadata binding verifies internal byte identity and domain, not external provenance authentication.",
+    "The future Torch fixture has not run and is not a real process-kill or supervisor recovery result."
+  ]
+}

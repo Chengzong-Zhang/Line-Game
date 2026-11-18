@@ -22,6 +22,8 @@ import torch
 import native_policy_value_core_v1 as core
 
 SCHEMA = 'lifeline-native-relation-policy-value-trained-v1'
+SEARCH_KIND = 'native_search_policy-v1'
+BASE_KINDS = ('native_terminal_value', 'native_immediate_win_proof-v1')
 
 
 class LeaseBusy(OSError):
@@ -63,6 +65,9 @@ def validate_targets(row):
         check(not policy_mask and value_mask and type(value) is int and value in (-1, 0, 1), 'Invalid terminal-value kind')
     elif kind == 'native_immediate_win_proof-v1':
         check(policy_mask and value_mask and type(value) is int and value == 1, 'Invalid immediate-win kind')
+    elif kind == SEARCH_KIND:
+        check(policy_mask and (not value_mask or type(value) is int and value in (-1, 0, 1)),
+              'Invalid search policy/value kind')
     else:
         raise ValueError('Unsupported/unqualified target kind')
 
@@ -150,6 +155,130 @@ def _identity_json(value):
     return json.dumps(value, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode('utf-8')
 
 
+def sampled_kind_keys(rows):
+    """Keep legacy two-key counters for datasets that have no search labels."""
+    return set(BASE_KINDS) | ({SEARCH_KIND} if any(row['target_kind'] == SEARCH_KIND for row in rows) else set())
+
+
+def validated_parent_body(parent, config):
+    """Validate parent scope; weights are checked separately before loading.
+
+    Trained C v1 stores only a dataset manifest hash, not the manifest domain.
+    The caller must independently verify that parent manifest when required.
+    """
+    body = core.unseal(parent)
+    check(isinstance(body, dict) and body.get('size') == config['size']
+          and body.get('runtime_admitted') is False and isinstance(body.get('weights'), dict), 'Invalid parent candidate')
+    if body.get('schema') == core.SCHEMA:
+        check(body.get('status') == 'UNTRAINED_VALUE_HEAD' and body.get('value_head_trained') is False,
+              'Invalid untrained parent candidate')
+    else:
+        parent_config = body.get('config')
+        check(body.get('schema') == SCHEMA and body.get('status') == 'FIT_PENDING_STRENGTH_VERIFICATION'
+              and body.get('value_head_trained') is True and isinstance(parent_config, dict)
+              and type(parent_config.get('testOnly')) is bool and parent_config['testOnly'] is config['testOnly']
+              and parent_config.get('size') == config['size'] and parent_config.get('mode') in ('head_only', 'joint')
+              and type(body.get('step')) is int and body['step'] > 0
+              and parent_config.get('totalUpdates') == body['step']
+              and all(is_hash(body.get(key)) for key in ('identity', 'parent_candidate_sha256',
+                      'dataset_manifest_sha256', 'prepared_index_sha256')), 'Invalid trained parent candidate')
+    return body
+
+
+def load_parent_candidate(parent, model, config):
+    """Initialize weights only; never inherit optimizer or RNG state."""
+    body = validated_parent_body(parent, config)
+    if body['schema'] == core.SCHEMA:
+        return core.validate_candidate(parent, model)
+    state = core.state_from_weights(model, body['weights'], set(model.state_dict()))
+    model.load_state_dict(state, strict=True)
+    return body
+
+
+def validate_search_policy(unit, decision, search_hash, action, config, game_id):
+    """Validate recorded visits, not native replay or the quality of the search."""
+    check(isinstance(decision, dict) and {'decision_index', 'profile', 'worker_evidence'} <= set(decision)
+          and set(decision) <= {'decision_index', 'profile', 'worker_evidence', 'selection'}
+          and decision['decision_index'] == unit['decision_index'] and unit.get('search_sha256') == search_hash,
+          'Search decision identity mismatch')
+    profile, evidence = decision['profile'], decision['worker_evidence']
+    check(isinstance(profile, dict) and profile.get('strategy') == 'native-pv-puct-v1'
+          and profile.get('testOnly') is config['testOnly'] and is_hash(profile.get('candidateSha256'))
+          and isinstance(evidence, dict) and evidence.get('candidateSha256') == profile['candidateSha256']
+          and evidence.get('stateHash') == unit['source_state_sha256'] and evidence.get('actor') == unit['actor'],
+          'Search profile, candidate, actor or state mismatch')
+    search = evidence.get('search')
+    check(isinstance(search, dict) and search.get('schema') == 'lifeline-native-policy-value-search-v1'
+          and search.get('decision_source') == 'PUCT_APPROX_VISITS'
+          and search.get('root_state_sha256') == unit['source_state_sha256']
+          and search.get('root_player') == unit['actor'] and search.get('legal_mask') == unit['legal_mask']
+          and search.get('test_only') is config['testOnly'] and search.get('runtime_admitted') is False,
+          'Search root or legal mask mismatch')
+    legal = unit['legal_mask']
+    check(isinstance(legal, list) and legal and all(type(v) is bool for v in legal) and legal[-1],
+          'Invalid search legal mask')
+    expected_indices = [i for i, allowed in enumerate(legal) if allowed]
+    roots, budget = search.get('roots'), search.get('budget')
+    check(isinstance(roots, list) and len(roots) == len(expected_indices) and isinstance(budget, dict),
+          'Invalid search roots or budget')
+    visits = {}
+    for root in roots:
+        check(isinstance(root, dict) and type(root.get('index')) is int and root['index'] in expected_indices
+              and root['index'] not in visits and type(root.get('visits')) is int and root['visits'] >= 1,
+              'Search must visit every legal root')
+        n = root['visits']
+        check(all(type(root.get(k)) is int and root[k] >= 0 for k in ('network_leaves', 'terminal_leaves', 'proven_leaves'))
+              and sum(root[k] for k in ('network_leaves', 'terminal_leaves', 'proven_leaves')) == n
+              and finite(root.get('valueSum')) and abs(root['valueSum']) <= n + 1e-9,
+              'Search root count or value mismatch')
+        visits[root['index']] = n
+    total = sum(visits.values())
+    check(set(visits) == set(expected_indices) and budget.get('forceRootCoverage') is True
+          and budget.get('rootCoverageComplete') is True
+          and type(budget.get('rootLegalActions')) is int and budget['rootLegalActions'] == len(expected_indices)
+          and type(budget.get('rootVisitedActions')) is int and budget['rootVisitedActions'] == len(expected_indices)
+          and type(budget.get('simulations')) is int and budget['simulations'] == total
+          and type(profile.get('maxSimulations')) is int and budget.get('maxSimulations') == profile['maxSimulations']
+          and total <= profile['maxSimulations']
+          and all(budget.get(key) == profile.get(key) and key in profile
+                  for key in ('maxNodes', 'maxDepth', 'cPuct', 'priorMix'))
+          and type(search.get('selected_index')) is int and search['selected_index'] in visits,
+          'Search coverage or simulation mismatch')
+    selected = next(root for root in roots if root['index'] == search['selected_index'])
+    max_visits = max(visits.values())
+    check(selected.get('action') == search['selected_action']
+          and search['selected_index'] == min(i for i, n in visits.items() if n == max_visits),
+          'Search selected root mismatch')
+    selection = decision.get('selection')
+    actual_index = search['selected_index']
+    if 'selection' in decision:
+        check(isinstance(selection, dict) and selection.get('schema') == 'lifeline-native-search-sampling-v1'
+              and selection.get('method') == 'sha256_uint52_cdf_v1'
+              and type(selection.get('run_seed')) is int and abs(selection['run_seed']) <= 9007199254740991
+              and isinstance(game_id, str) and game_id and selection.get('game_id') == game_id
+              and type(selection.get('decision_index')) is int and selection['decision_index'] == unit['decision_index']
+              and selection.get('state_sha256') == unit['source_state_sha256'] and is_hash(selection.get('draw_sha256'))
+              and type(selection.get('sampled_index')) is int and selection['sampled_index'] in visits,
+              'Search sampling identity mismatch')
+        actual_index = selection['sampled_index']
+    actual = next(root for root in roots if root['index'] == actual_index)
+    check(actual.get('action') == {'type': action.get('type'), 'point': action.get('point')},
+          'Search chosen action does not match trajectory')
+    target = unit.get('search_target')
+    check(isinstance(target, dict) and set(target) == {'method', 'approximate', 'total_visits', 'roots'}
+          and target.get('method') == 'root_visits_temperature_1' and target.get('approximate') is True
+          and type(target.get('total_visits')) is int and target['total_visits'] == total
+          and isinstance(target.get('roots'), list) and len(target['roots']) == len(visits)
+          and all(isinstance(item, dict) and set(item) == {'index', 'visits'}
+                  and type(item['index']) is int and type(item['visits']) is int for item in target['roots'])
+          and len({item['index'] for item in target['roots']}) == len(visits)
+          and {item['index']: item['visits'] for item in target['roots']} == visits, 'Search target provenance mismatch')
+    policy = unit.get('policy_target')
+    check(isinstance(policy, list) and len(policy) == len(legal)
+          and all(finite(probability) and abs(probability - visits.get(i, 0) / total) <= 1e-9
+                  for i, probability in enumerate(policy)), 'Search visit policy mismatch')
+
+
 def validate_dataset(request, config):
     dataset = Path(request['datasetRoot']).resolve(strict=True)
     run = Path(request['runRoot']).resolve(strict=True)
@@ -183,7 +312,7 @@ def validate_dataset(request, config):
               and isinstance(record.get('id'), str) and record['id'] and record['id'] not in ids
               and record.get('split') in ('train', 'validation')
               and all(isinstance(record.get(k), str) and record[k] for k in ('game_group', 'opening_group'))
-              and record.get('kind') in ('native_terminal_value', 'native_immediate_win_proof-v1'), 'Invalid record metadata')
+              and record.get('kind') in (*BASE_KINDS, SEARCH_KIND), 'Invalid record metadata')
         ids.add(record['id'])
         for key in ('id', 'split', 'game_group', 'opening_group', 'kind'):
             check(item.get(key) == record[key], f'Prepared index {key} mismatch')
@@ -215,6 +344,37 @@ def validate_dataset(request, config):
             paths[proof_path] = hash_bytes(proof_raw)
         else:
             check('proof' not in record and item.get('proof_sha256') is None, 'Unexpected terminal proof')
+        search_decisions = {}
+        if record['kind'] == SEARCH_KIND:
+            check('web/tools/qualify-native-search-policy-v1.mjs' in request['sourceHashes'],
+                  'Missing search producer source binding')
+            search_ref = record.get('search')
+            check(isinstance(search_ref, dict) and is_hash(search_ref.get('sha256'))
+                  and item.get('search_sha256') == search_ref['sha256'], 'Search sidecar identity mismatch')
+            search_path = child_path(dataset, search_ref.get('path'))
+            search_raw, sidecar = raw_json(search_path)
+            check(hash_bytes(search_raw) == search_ref['sha256'] and isinstance(sidecar, dict)
+                  and sidecar.get('schema') == 'lifeline-native-search-policy-evidence-v1'
+                  and sidecar.get('trajectory_sha256') == trajectory_ref['sha256'], 'Search sidecar byte hash or trajectory mismatch')
+            paths[search_path] = hash_bytes(search_raw)
+            source = sidecar.get('source')
+            check(isinstance(source, dict) and all(is_hash(source.get(k)) for k in
+                  ('config_sha256', 'arena_checkpoint_sha256', 'generator_source_sha256'))
+                  and isinstance(trajectory.get('source'), dict)
+                  and all(source[k] == trajectory['source'].get(k) for k in ('config_sha256', 'arena_checkpoint_sha256'))
+                  and isinstance(source.get('search_source_hashes'), dict) and source['search_source_hashes']
+                  and all(isinstance(k, str) and k and '\\' not in k and ':' not in k and not k.startswith('/')
+                          and all(part not in ('', '.', '..') for part in k.split('/')) and is_hash(v)
+                          for k, v in source['search_source_hashes'].items()), 'Invalid search source identity')
+            decisions = sidecar.get('decisions')
+            check(isinstance(decisions, list) and decisions, 'Missing search decisions')
+            for decision in decisions:
+                check(isinstance(decision, dict) and type(decision.get('decision_index')) is int
+                      and 0 <= decision['decision_index'] < len(trajectory['actions'])
+                      and decision['decision_index'] not in search_decisions, 'Invalid or duplicate search decision')
+                search_decisions[decision['decision_index']] = decision
+        else:
+            check('search' not in record and item.get('search_sha256') is None, 'Unexpected search sidecar')
         check(item.get('path') == f'prepared/{i:08d}.json' and is_hash(item.get('sha256')),
               'Invalid prepared unit path or hash')
         unit_path = child_path(run, item['path'])
@@ -226,6 +386,7 @@ def validate_dataset(request, config):
               'Prepared record identity mismatch')
         for key in ('id', 'split', 'game_group', 'opening_group', 'kind', 'trajectory_sha256', 'proof_sha256'):
             check(prepared_record.get(key) == item.get(key), f'Prepared record {key} mismatch')
+        check(prepared_record.get('search_sha256') == item.get('search_sha256'), 'Prepared record search identity mismatch')
         units, declared_states = prepared_record.get('units'), record.get('states')
         check(isinstance(units, list) and isinstance(declared_states, list) and len(units) == item.get('unit_count')
               and len(units) == len(declared_states), 'Prepared row count mismatch')
@@ -254,7 +415,8 @@ def validate_dataset(request, config):
                 check(record['kind'] == 'native_immediate_win_proof-v1'
                       and trajectory.get('result', {}).get('final_state_sha256') == state_hash,
                       'Prefix endpoint mismatch')
-            if record['kind'] == 'native_terminal_value':
+            if record['kind'] == 'native_terminal_value' or (record['kind'] == SEARCH_KIND
+                    and trajectory.get('result', {}).get('kind') == 'natural_terminal'):
                 result = trajectory.get('result', {})
                 leaders, area = result.get('leaders'), result.get('area')
                 check(result.get('kind') == 'natural_terminal' and isinstance(leaders, list)
@@ -265,8 +427,8 @@ def validate_dataset(request, config):
                       and leaders == [p for p in ('BLACK', 'WHITE') if area[p] == max(area.values())],
                       'Invalid terminal metadata')
                 value = 0 if len(leaders) == 2 else 1 if leaders[0] == actor else -1
-                check(unit.get('value_target') == value, 'Terminal actor value mismatch')
-            else:
+                check(unit.get('value_mask') is True and unit.get('value_target') == value, 'Terminal actor value mismatch')
+            elif record['kind'] == 'native_immediate_win_proof-v1':
                 check(unit.get('proof_sha256') == record['proof']['sha256']
                       and proof.get('root_state_sha256') == state_hash and proof.get('root_player') == actor
                       and proof.get('legal_mask') == unit['legal_mask'], 'Proof source mismatch')
@@ -278,6 +440,18 @@ def validate_dataset(request, config):
                       and all(type(idx) is int and 0 <= idx < len(target) and unit['legal_mask'][idx] for idx in wins)
                       and all(abs(x - (1 / len(wins) if j in wins else 0)) <= 1e-6 for j, x in enumerate(target)),
                       'Immediate proof target mismatch')
+            elif record['kind'] == SEARCH_KIND:
+                check(unit.get('value_mask') is False and unit.get('value_target') is None,
+                      'Nonterminal search unit must not claim a value target')
+            if record['kind'] == SEARCH_KIND:
+                check(unit.get('proof_sha256') is None and unit.get('search_source_claims', source) == source
+                      and step < len(trajectory['actions']) and step in search_decisions,
+                      'Missing search decision or unexpected proof')
+                validate_search_policy(unit, search_decisions[step], record['search']['sha256'],
+                                       trajectory['actions'][step], config, trajectory.get('game_id'))
+            else:
+                check(unit.get('search_sha256') is None and unit.get('search_target') is None,
+                      'Unexpected search data in non-search unit')
             validate_targets(unit)
             # Validate every prepared observation at the Python boundary, not
             # only rows later chosen by a random minibatch.
@@ -467,7 +641,7 @@ def _check_completed_readonly(cp_path, candidate_path, progress, parent, identit
           and type(counts['value_updates']) is int and 0 < counts['value_updates'] <= state['step']
           and type(counts['policy_updates']) is int and 0 <= counts['policy_updates'] <= state['step']
           and isinstance(counts['sampled_by_kind'], dict)
-          and set(counts['sampled_by_kind']) == {'native_terminal_value', 'native_immediate_win_proof-v1'}
+          and set(counts['sampled_by_kind']) == sampled_kind_keys(rows)
           and all(type(v) is int and v >= 0 for v in counts['sampled_by_kind'].values())
           and sum(counts['sampled_by_kind'].values()) == state['step'] * config['batchSize'], 'Invalid complete update counters')
     if config['mode'] == 'head_only':
@@ -479,19 +653,17 @@ def _check_completed_readonly(cp_path, candidate_path, progress, parent, identit
         tensor = model[name]
         check(isinstance(tensor, torch.Tensor) and tensor.dtype == torch.float32 and tuple(tensor.shape) == shape
               and bool(torch.isfinite(tensor).all()), f'Invalid completed model tensor: {name}')
-    parent_body = core.unseal(parent)
-    check(parent_body.get('schema') == core.SCHEMA and parent_body.get('status') == 'UNTRAINED_VALUE_HEAD'
-          and parent_body.get('runtime_admitted') is False and parent_body.get('value_head_trained') is False
-          and parent_body.get('size') == config['size'] and isinstance(parent_body.get('weights'), dict)
-          and set(parent_body['weights']) == set(shapes), 'Invalid parent candidate')
+    parent_body = validated_parent_body(parent, config)
+    check(set(parent_body['weights']) == set(shapes), 'Invalid parent candidate weights')
     parent_tensors = {}
     for name, shape in shapes.items():
         tensor = torch.tensor(parent_body['weights'][name], dtype=torch.float32)
         check(tuple(tensor.shape) == shape and bool(torch.isfinite(tensor).all())
               and tensor.tolist() == parent_body['weights'][name], f'Invalid parent tensor: {name}')
         parent_tensors[name] = tensor
-    check(bool(torch.count_nonzero(parent_tensors['value2.weight']) == 0)
-          and bool(torch.count_nonzero(parent_tensors['value2.bias']) == 0), 'Parent value head not neutral')
+    if parent_body['schema'] == core.SCHEMA:
+        check(bool(torch.count_nonzero(parent_tensors['value2.weight']) == 0)
+              and bool(torch.count_nonzero(parent_tensors['value2.bias']) == 0), 'Parent value head not neutral')
     if config['mode'] == 'head_only':
         check(all(torch.equal(model[name], parent_tensors[name]) for name in set(shapes) - core.VALUE_KEYS),
               'Completed head-only policy differs from parent')
@@ -631,8 +803,7 @@ def _run_locked(request, *, fault=None):
         torch.cuda.manual_seed_all(config['seed'])
     torch.use_deterministic_algorithms(True)
     model = core.NativePolicyValue()
-    parent_body = core.validate_candidate(parent, model)
-    check(parent_body['size'] == config['size'], 'Parent size mismatch')
+    parent_body = load_parent_candidate(parent, model, config)
     model.to(device)
     params = dict(model.named_parameters())
     policy_keys = set(params) - core.VALUE_KEYS
@@ -645,8 +816,11 @@ def _run_locked(request, *, fault=None):
     optimizer = torch.optim.Adam(active_parameters, lr=config['learningRate'])
     generator = torch.Generator(device='cpu').manual_seed(config['seed'] + 1)
     step = 0
+    sampled_kinds = sampled_kind_keys(rows)
     update_counts = {'value_updates': 0, 'policy_updates': 0,
-                     'sampled_by_kind': {'native_terminal_value': 0, 'native_immediate_win_proof-v1': 0}}
+                     'sampled_by_kind': {kind: 0 for kind in BASE_KINDS}}
+    if SEARCH_KIND in sampled_kinds:
+        update_counts['sampled_by_kind'][SEARCH_KIND] = 0
     if cp_path.exists():
         check(request['resume'], 'Existing checkpoint requires explicit resume')
         state = _load_checkpoint(cp_path, identity, config['totalUpdates'])
@@ -665,7 +839,7 @@ def _run_locked(request, *, fault=None):
         check(isinstance(update_counts, dict) and set(update_counts) == {'value_updates', 'policy_updates', 'sampled_by_kind'}
               and all(type(update_counts[key]) is int and 0 <= update_counts[key] <= step for key in ('value_updates', 'policy_updates'))
               and isinstance(update_counts['sampled_by_kind'], dict)
-              and set(update_counts['sampled_by_kind']) == {'native_terminal_value', 'native_immediate_win_proof-v1'}
+              and set(update_counts['sampled_by_kind']) == sampled_kinds
               and all(type(v) is int and v >= 0 for v in update_counts['sampled_by_kind'].values())
               and sum(update_counts['sampled_by_kind'].values()) == step * config['batchSize'], 'Invalid update counters')
     else:
@@ -767,7 +941,7 @@ def _run_locked(request, *, fault=None):
     with torch.no_grad():
         current_logits, _ = model(*anchor[:3])
         reference = core.NativePolicyValue()
-        core.validate_candidate(parent, reference)
+        load_parent_candidate(parent, reference, config)
         reference.to(device)
         reference_logits, _ = reference(*anchor[:3])
         drift = float((current_logits - reference_logits).abs().max().cpu())
