@@ -29,6 +29,10 @@
 
 ## 已有工程不要重复开发
 
+新增隔离真人试玩源码在`web/tools/relation-play-lab-20261118/`，构建器为`web/tools/build-relation-play-lab-20261118.mjs`，Node比较器为`verify-relation-play-lab-20261118.mjs`。三名Terra已完成实现/静态审查，**尚未构建、推理或浏览器验证，不称真人入口已交付**。它复用现有GameController/Renderer/原生规则，单键同步保存完整终态与显式actor动作；恢复逐步原生重放，旧结果/候选身份/截止复验，超时暂停，不改普通AI四档。存档原生校验不认证其AI元信息或计时。独立静态报告是RELATION-PLAY-LAB-STATIC-REVIEW-20261118.md/json。
+
+补采/训练/对局的计算窗口保持优先。已有阶段终态且余预算允许后，才串行执行builder（会启Python验候选封口）及Node verifier（40或120实际样本的packaged恢复/全logits比较），然后真实浏览器测试。builder参数`--candidate ABS --fit-receipt ABS --dataset-manifest ABS --python ABS`；verifier参数`--bundle ABS --fit-root ABS`。构建独立内容地址包，不覆盖旧预览；只服务`working/tmp/high-level-ai-20261117/relation-play-lab/`（纯包父目录）到本机回环地址，入口URL采用stdout的`entry_relative_to_base`，避免服务仓库或原始轨迹。必须真实验证先/后手、正常落点与PASS、自动跳过/同人连走、悔棋、刷新/导出/恢复、超时/取消/迟到结果、停源离线和主流程错误；Node比较不能替代浏览器。最终手机与真人棋力仍各自待验。
+
 原生Minimax自动跳过/真实actor修复、训练动态根/配额恢复、classic域一致性、跨split完整状态判重、教师真实对手行动延伸、十四项来源闭包、Windows Job Object进程树监督、原子单位提交、模型/Adam/RNG恢复、逐行动神经arena、Web家族激活修复、主页面绝对十秒预算与离线预览均已有代码及各自有界证据。详情在STATUS/LEDGER和各冻结报告。受限教师几何缓存已提交7a544a8c且完整g11+七回归通过；不再当成待安装。
 
 旧对称保护20局与产品duel20局各自已自然完成，不混规则、不重跑；旧pilot部分数据不冒充当前完整40/120。Greedy捷径无截止评分错误已被反证收窄，不能重新列为确定bug。现行神经候选不进普通档位，`runtime_admitted=false`，无AlphaGo类似水平证据。

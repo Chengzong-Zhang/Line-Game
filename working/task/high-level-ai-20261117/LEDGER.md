@@ -16,6 +16,8 @@
 
 当前三个Terra：standard_corpus high独占120 stage准备器和124parity；teacher_reply_coverage xhigh写错误动作因果报告；offline_budget_adversary xhigh独立审查入口及实际启动/采纳。root独占计算与提交。所有源/配置冻结后不得在活动job期间修改。
 
+2026-11-18后续增量：standard_corpus high实现隔离试玩builder与Node比较器，teacher_reply_coverage xhigh实现浏览器state/decision/worker，root实现页面/宿主并收敛同步单键存档与截止，offline_budget_adversary xhigh指出并推动超时提交窗口、排队计时、异步保存和早失败事件修复。静态审查和语法检查通过，尚未构建/运行/浏览器验收；活动data-v1绑定源全部只读。真实运行必须在当前补采终态后的串行窗口安排，不因代码存在或静态通过宣称已真人可用。
+
 ## 实际派工
 
 | 任务 | agent 与实际调度参数 | 独占范围 | 状态 |
