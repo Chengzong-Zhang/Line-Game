@@ -1,0 +1,104 @@
+{
+  "schema": "ai-snapshot-cache-fix-result-v1",
+  "status": "PASS_BOUNDED_HELPER_AND_ENTRY_REGRESSIONS",
+  "observed_utc": "2026-11-18T04:00:29.284Z",
+  "probe": {
+    "schema": "ai-snapshot-cache-alias-probe-v1",
+    "state_equal": true,
+    "cache_equal": false,
+    "aliases_before_move": true,
+    "pending_after_restore": false,
+    "point": [
+      1,
+      0
+    ],
+    "before_area": {
+      "BLACK": 1,
+      "WHITE": 1
+    },
+    "after_area": {
+      "BLACK": 2,
+      "WHITE": 1
+    },
+    "source_sha256": "ab0419d7ca214b29394bcf6a1af613d59381fd42feec8a90051d92da248df2dd",
+    "scope": "Direct helper restoration witness; not a playing-strength or past-evaluation causal result."
+  },
+  "red": {
+    "schema": "ai-snapshot-cache-regression-v1",
+    "label": "red",
+    "started_utc": "2026-11-18T03:45:35.694Z",
+    "elapsed_ms": 140,
+    "source_sha256": "ab0419d7ca214b29394bcf6a1af613d59381fd42feec8a90051d92da248df2dd",
+    "test_sha256": "e0326289634aba8f516fc553386014930ac7be255bbbf81f7715d6f0b1d4a7f9",
+    "node_version": "v22.22.3",
+    "exit_code": 1,
+    "signal": null,
+    "error": null,
+    "stdout": "",
+    "stderr": "node:internal/modules/run_main:123\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: restored cache aliases saved cache\r\n    at file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/tests/verify-ai-snapshot-cache-v1.mjs:29:10\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\r\n  generatedMessage: false,\r\n  code: 'ERR_ASSERTION',\r\n  actual: {\r\n    BLACK: {\r\n      polygon: null,\r\n      area: 1,\r\n      displayArea: 1,\r\n      renderPoints: [ [ 0, 0 ] ]\r\n    },\r\n    WHITE: {\r\n      polygon: null,\r\n      area: 1,\r\n      displayArea: 1,\r\n      renderPoints: [ [ 4, 0 ] ]\r\n    }\r\n  },\r\n  expected: {\r\n    BLACK: {\r\n      polygon: null,\r\n      area: 1,\r\n      displayArea: 1,\r\n      renderPoints: [ [ 0, 0 ] ]\r\n    },\r\n    WHITE: {\r\n      polygon: null,\r\n      area: 1,\r\n      displayArea: 1,\r\n      renderPoints: [ [ 4, 0 ] ]\r\n    }\r\n  },\r\n  operator: 'notStrictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.22.3\r\n"
+  },
+  "green": {
+    "schema": "ai-snapshot-cache-regression-v1",
+    "label": "green",
+    "started_utc": "2026-11-18T03:48:15.641Z",
+    "elapsed_ms": 238,
+    "source_sha256": "2e7ee491a89afca822b9db6c61eb4da839acdbec1c3fdeaaf9ba7c690c4f62df",
+    "test_sha256": "e0326289634aba8f516fc553386014930ac7be255bbbf81f7715d6f0b1d4a7f9",
+    "node_version": "v22.22.3",
+    "exit_code": 0,
+    "signal": null,
+    "error": null,
+    "stdout": "{\"status\":\"PASS_AI_SNAPSHOT_CACHE_REGRESSION\",\"cases\":[\"reused_root_snapshot\",\"real_branch_territory_refresh\",\"nested_geometry_isolation\",\"minimax_and_mcts_normal_and_exception\"],\"scope\":\"g5 bounded regression; not a strength test\"}\n",
+    "stderr": ""
+  },
+  "related": {
+    "schema": "ai-cache-related-regressions-v1",
+    "source_sha256": "2e7ee491a89afca822b9db6c61eb4da839acdbec1c3fdeaaf9ba7c690c4f62df",
+    "node_version": "v22.22.3",
+    "results": [
+      {
+        "path": "web/web前端/tests/verify-native-leaf-transition-20261117.mjs",
+        "test_sha256": "3cc4fd3a60d76f6f90a450ba7977aa732f782402ce8a5d87c4dfe372f9be4f10",
+        "exit_code": 0,
+        "signal": null,
+        "error": null,
+        "elapsed_ms": 353,
+        "stdout": "native leaf transitions: PASS\n",
+        "stderr": ""
+      },
+      {
+        "path": "web/web前端/tests/verify-minimax-voluntary-pass.mjs",
+        "test_sha256": "1a1bd6e11ae5604a01ceb4e56f9356db26b96ad715ee4d722e45d38df744da85",
+        "exit_code": 0,
+        "signal": null,
+        "error": null,
+        "elapsed_ms": 456,
+        "stdout": "{\n  \"status\": \"PASS_VOLUNTARY_MINIMAX_PASS\",\n  \"scope\": \"native and actual-AIWorker two-player PASS choice, exact terminal area, rejection, Superko/state restoration and terminal skip boundaries\",\n  \"results\": [\n    {\n      \"rulesVersion\": \"territory-v2\",\n      \"controlMove\": [\n        1,\n        2\n      ],\n      \"voluntaryPassLegalPlacements\": 4,\n      \"voluntaryPassScore\": 0,\n      \"rootPassProbes\": 1,\n      \"recursivePassProbes\": 4,\n      \"terminalWinner\": \"DRAW\",\n      \"canonicalAutoSkipObserved\": true,\n      \"actualWorker\": {\n        \"legalPlacements\": 5,\n        \"selected\": {\n          \"point\": null,\n          \"type\": \"pass\",\n          \"score\": 1000000\n        },\n        \"terminalWinner\": \"BLACK\",\n        \"terminalAreas\": {\n          \"BLACK\": 6,\n          \"WHITE\": 0\n        },\n        \"sourceStatePreserved\": true\n      }\n    },\n    {\n      \"rulesVersion\": \"territory-v3\",\n      \"controlMove\": [\n        1,\n        2\n      ],\n      \"voluntaryPassLegalPlacements\": 4,\n      \"voluntaryPassScore\": 0,\n      \"rootPassProbes\": 1,\n      \"recursivePassProbes\": 4,\n      \"terminalWinner\": \"DRAW\",\n      \"canonicalAutoSkipObserved\": true,\n      \"actualWorker\": {\n        \"legalPlacements\": 5,\n        \"selected\": {\n          \"point\": null,\n          \"type\": \"pass\",\n          \"score\": 1000000\n        },\n        \"terminalWinner\": \"BLACK\",\n        \"terminalAreas\": {\n          \"BLACK\": 6,\n          \"WHITE\": 2\n        },\n        \"sourceStatePreserved\": true\n      }\n    }\n  ]\n}\n",
+        "stderr": ""
+      },
+      {
+        "path": "web/web前端/tests/verify-classic-minimax-complete-iterations.mjs",
+        "test_sha256": "3d02ca64f3093dcecc607ca9a9491f3a5667906d2406f46771a98539aefd8ae4",
+        "exit_code": 0,
+        "signal": null,
+        "error": null,
+        "elapsed_ms": 1760,
+        "stdout": "verify-classic-minimax-complete-iterations: PASS (complete 4/5/6, interrupted iteration discarded, explicit deadline and state restoration)\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "raw_input_sha256": {
+    "ai-snapshot-cache-alias-probe-v1.json": "5b82feebddfaf3a39c8e8a5c08f1107f3ac3efddf6dadc53a04910073e28c45a",
+    "ai-snapshot-cache-red-result.json": "aa7219ad100f57a0931f0135535f9e1a2fcea13f9aefb203cfc1f723d993371e",
+    "ai-snapshot-cache-green-result.json": "7026e60124d4903836518d1d611a500ddee932e1ef4bb4b02ca90363fc72d721",
+    "ai-cache-related-regressions-v1.json": "2a31447bc2c00cdff710e18ce68c4fff47e03f8dae6d8f328a119fdf54d11cdb"
+  },
+  "historical_source_commit": "cef19e00",
+  "limitations": [
+    "A g5 direct cache-restoration witness does not establish the cause of any previous loss.",
+    "Callback exception coverage is bounded; it does not prove all internal exceptions or board domains.",
+    "Restore now clones cache objects; performance can change and has not been established by this red/green timing.",
+    "Frozen datasets, fits and evaluations keep the old source hash and must be checked with their original source closure, never resealed."
+  ]
+}

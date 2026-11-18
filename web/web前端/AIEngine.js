@@ -14,10 +14,10 @@ function getOpponents(engine, player) {
     : engine.activePlayers.filter((candidate) => candidate !== player);
 }
 
-function cloneCachedTerritories(engine) {
+function cloneCachedTerritories(engine, territories = engine.cachedTerritories) {
   return Object.fromEntries(
     engine.activePlayers.map((player) => {
-      const territory = engine.cachedTerritories[player];
+      const territory = territories[player];
       return [
         player,
         {
@@ -80,7 +80,7 @@ function restoreState(engine, snapshot) {
     ?? engine.positionRevision;
   engine._territoryCacheRevision = snapshot.territoryCacheRevision
     ?? engine._territoryStateRevision;
-  engine.cachedTerritories = snapshot.cachedTerritories;
+  engine.cachedTerritories = cloneCachedTerritories(engine, snapshot.cachedTerritories);
 }
 
 function applyMoveForAI(engine, point, skipLeafAutoSkip = false) {
