@@ -92,8 +92,8 @@ export async function prepareNativeSearchPilot(opts) {
   const { stage, startEpochMs: start, deadlineEpochMs: deadline } = opts ?? {};
   check(['data', 'fit', 'eval'].includes(stage) && isAbsolute(opts.pilotRoot ?? '')
     && Number.isSafeInteger(start) && Number.isSafeInteger(deadline) && deadline > start
-    && deadline - start <= 3600000 && Date.now() >= start && Date.now() < deadline,
-  'Expected an active fixed window of at most one hour');
+    && deadline - start <= 36000000 && Date.now() >= start && Date.now() < deadline,
+  'Expected an active fixed window of at most ten hours');
   const pilot = resolve(opts.pilotRoot), stageRoot = resolve(pilot, stage);
   check(['working/tmp', 'working/local_artifacts'].some(path => inside(pilot, resolve(repo, path))),
     'Pilot root must be local scratch');

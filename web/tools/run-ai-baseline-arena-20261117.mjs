@@ -29,6 +29,15 @@ const settings = {
   deferTerritoryUpdates: true,
 };
 const digest = (v) => sha(JSON.stringify(v));
+// The supervisor shares this directory and may be writing its own .tmp files.
+// Only the arena's atomic checkpoint/progress/summary temporaries belong here.
+export async function isolateArenaTemps(run) {
+  for (const name of await readdir(run)) {
+    if (!/^(?:checkpoint|progress|summary)\.json\.[0-9]+\.tmp$/.test(name)) continue;
+    await rename(resolve(run, name), resolve(run,
+      `${name}.interrupted-${Date.now()}-${Math.random().toString(16).slice(2)}`));
+  }
+}
 function prepareOpening(opening, engineSettings = settings) {
   const game = new GameEngine(engineSettings);
   game._isReplayingBatch = true;
@@ -492,15 +501,7 @@ export async function main(args) {
   const guard = await lease(run);
   let cp, identity;
   try {
-    for (const name of await readdir(run))
-      if (/\.tmp$/.test(name))
-        await rename(
-          resolve(run, name),
-          resolve(
-            run,
-            `${name}.interrupted-${Date.now()}-${Math.random().toString(16).slice(2)}`,
-          ),
-        );
+    await isolateArenaTemps(run);
     for (const name of ["NODE_OPTIONS", "NODE_PATH"]) {
       if (process.env[name])
         throw Error(`Unsupported runtime environment setting: ${name}`);

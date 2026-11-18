@@ -1,0 +1,135 @@
+{
+  "schema": "lifeline-search-joint-live-engineering-v1",
+  "status": "PASS_REAL_ENGINEERING_NOT_STRENGTH",
+  "window": {
+    "root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277",
+    "schema": "lifeline-authorized-compute-window-v1",
+    "authorization": "User explicitly approved up to ten additional hours; execute directly",
+    "start_epoch_ms": 1794998400277,
+    "deadline_epoch_ms": 1795034400277,
+    "max_wall_ms": 36000000,
+    "scope": "engineering recovery, new search data, joint CUDA training and paired evaluation; no promotion or external publication"
+  },
+  "source_hashes": {
+    "web/tools/prepare-native-search-pilot-v1.mjs": "f55170adad2c39904b374b7dda617714ed58cdc75c4c358fc7b72a18cee3717a",
+    "web/tools/run-ai-baseline-arena-20261117.mjs": "3a6516c2438784ac4e9c25d4af08f0f0db7a018dec5d94746a57eec49f98438f",
+    "web/tools/verify-arena-temp-isolation-v1.mjs": "9cf236faec5f9f6c1f244259059f894239eb771a5ec9d353a9a04ce88bcc0f70",
+    "web/tools/verify-native-search-arena-recovery-v1.mjs": "2315a30a949d443d1aee843ec90c35409a08d0ddef220dbcc3449fd8c92df57b"
+  },
+  "training_fixture": {
+    "commands": {
+      "cpu": "& 'C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe' 'web/tools/verify_native_search_joint_training_v1.py' --fixture-root 'C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\native-search-data-fixture-MIQGBu' --parent-candidate 'C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\native-pv-test-only-xdldk24x\\cpu-head_only\\run\\candidate.json' --absolute-deadline-ms 1795034400277 --max-seconds 120 --device cpu",
+      "cuda": "& 'C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe' 'web/tools/verify_native_search_joint_training_v1.py' --fixture-root 'C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\native-search-data-fixture-MIQGBu' --parent-candidate 'C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\native-pv-test-only-xdldk24x\\cpu-head_only\\run\\candidate.json' --absolute-deadline-ms 1795034400277 --max-seconds 120 --device cuda"
+    },
+    "exit_codes": {
+      "cpu": 0,
+      "cuda": 0
+    },
+    "actual_updates_per_branch": 2,
+    "policy_and_value_changed": true,
+    "compared": "Within each device, clean and resumed model/Adam/CPU-CUDA-sampling RNG/counters are tensor/tree equal; candidate JSON bytes equal. Checkpoint container byte hashes can differ.",
+    "complete_reentry": "No model/optimizer construction; checkpoint/progress/candidate bytes unchanged.",
+    "results": [
+      {
+        "device": "cpu",
+        "fixture_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\native-search-data-fixture-MIQGBu\\native-search-joint-fixture-ycbzr1sw",
+        "branches": {
+          "clean": {
+            "candidate_sha256": "c2a58d56cce35f22a211d2f156d4ad9ec77a3fa224307080d2864b2265f8bdef",
+            "step": 2,
+            "mode": "joint",
+            "anchor_policy_logit_max_drift": 0.007092442363500595,
+            "checkpoint_sha256": "311b6067ca137da3535ea3ef717f2161fe90657b890cd64002cf36ff0a47e6f1"
+          },
+          "interrupted": {
+            "candidate_sha256": "c2a58d56cce35f22a211d2f156d4ad9ec77a3fa224307080d2864b2265f8bdef",
+            "step": 2,
+            "mode": "joint",
+            "anchor_policy_logit_max_drift": 0.007092442363500595,
+            "checkpoint_sha256": "e2e3c3622b79c46e08ce4d2b6b9a238a27f4ce3888fd3d1074c0fe5375e445a4"
+          }
+        }
+      },
+      {
+        "device": "cuda",
+        "fixture_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\native-search-data-fixture-MIQGBu\\native-search-joint-fixture-94ua0siu",
+        "branches": {
+          "clean": {
+            "candidate_sha256": "0d0f391678deca6c709f992d21f7462c5fe77982ce4264882f7504c3b7134805",
+            "step": 2,
+            "mode": "joint",
+            "anchor_policy_logit_max_drift": 0.007092272862792015,
+            "checkpoint_sha256": "dba4481076be1b77383b7f253876749abf473882ada983b6bd34e521d474895a"
+          },
+          "interrupted": {
+            "candidate_sha256": "0d0f391678deca6c709f992d21f7462c5fe77982ce4264882f7504c3b7134805",
+            "step": 2,
+            "mode": "joint",
+            "anchor_policy_logit_max_drift": 0.007092272862792015,
+            "checkpoint_sha256": "070dd1bd7bc70d9c301968d762edb41c80e7337b03d57932850fe9f0442ce91b"
+          }
+        }
+      }
+    ]
+  },
+  "live_v7": {
+    "command": "node web/tools/verify-native-search-arena-recovery-v1.mjs --candidate 'C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-g11-pilot-1794989376574\\fit\\candidate.json' --candidate-sha 44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9 --absolute-deadline-ms 1795034400277",
+    "exit_code": 0,
+    "status": "PASS_REAL_NATIVE_V7_INTERRUPTION_RECOVERY",
+    "candidate_sha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9",
+    "interrupted_units": 1,
+    "completed_units": 10,
+    "games": 2,
+    "actions": 8,
+    "sampled_actions": 8,
+    "opening_plies": 4,
+    "max_arena_actions": 4,
+    "deadline_epoch_ms": 1795034400277,
+    "elapsed_ms": 23369,
+    "scope": "real g11 worker and sampled-action replay; bounded interruption recovery, no training or strength claim",
+    "evidence_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\native-search-arena-recovery-fqDS33",
+    "non_argmax_sampled_actions": 5,
+    "actual_simulations": [
+      110,
+      125,
+      124,
+      256,
+      109,
+      115,
+      120,
+      112
+    ],
+    "root_counts": [
+      24,
+      27,
+      17,
+      25,
+      23,
+      27,
+      16,
+      34
+    ]
+  },
+  "concurrency_fix": {
+    "problem": "Old arena startup moved every .tmp including files belonging to a concurrently writing supervisor, risking fatal rename ENOENT.",
+    "change": "Isolate only runner-owned checkpoint/progress/summary JSON numeric-PID temporary files.",
+    "command": "node web/tools/verify-arena-temp-isolation-v1.mjs",
+    "exit_code": 0
+  },
+  "configuration_check": {
+    "command": "node web/tools/verify-native-search-pilot-v1.mjs",
+    "exit_code": 0,
+    "window_limit_ms": 36000000
+  },
+  "limitations": [
+    "Training fixture uses synthetic g5 search counts and test-only parent; it is not a product model.",
+    "Live g11 test uses eight real sampled actions and two truncated episodes, not a strength comparison.",
+    "Injected trainer exception tests persisted state recovery; live arena test kills the process. Existing independent supervisor gates remain a separate prior result.",
+    "No new g11 product joint fit or strength evidence at this receipt time; existing user play package unchanged."
+  ],
+  "previous_crlf_engineering_run": {
+    "evidence_root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\native-search-arena-recovery-2qH1Ch",
+    "elapsed_ms": 24339,
+    "test_sha256": "71640fcd4b87812113982a2e3ba55b95d8f834613b7e8aaca911462aa017a217"
+  }
+}
