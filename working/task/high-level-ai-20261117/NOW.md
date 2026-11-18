@@ -16,6 +16,8 @@ Goal active，未达到AlphaGo/最高棋力。实际工作树 C:/Users/zcz/.code
 
 每批完成后零新增unit原生重放、紧凑统计。原deadline前排空，不能凑32局或延预算。建议04:39:50发当前job STOP。浏览器真实search验收留到批量评测结束，避免CPU竞争污染延迟。
 
+新只读汇总器 working/task/high-level-ai-20261117/report-final-evaluation-20261119.mjs，--spec ABS_g001/final-evaluation-spec-v1.json --output NEW_ABS_SCRATCH；未完成默认仅stdout PRELIMINARY，不能写最终结果；纯metadata回归已通过。原生cut诊断 diagnose-final-cut-losses-20261119.mjs SHAfd0ab088750c43c56909f08b1c311bcfb218a4d94b756dc298a57825ebeb8370，CLI --config ABS --config-sha256 HEX --checkpoint ABS --checkpoint-sha256 HEX --output NEW_ABS_SCRATCH --deadline-epoch-ms 1795034400277 --max-seconds 60。只重放实际动作/核完整状态和实际失子事件，不搜索/推理/出标签；已修正action.searchStats.source/budget映射。等final1 COMPLETE且监督器进程退出，在final2启动前执行zero-unit与cut诊断，核原生离散area及反复切断观察，再串行启动2。当前只语法通过，尚未运行此诊断。
+
 ## 已完成，不能重复或混淆
 
 - round2=30自然局，842value/600policy；同父head和joint各300次CUDA。canonical参考head5胜3负、joint7胜1负，按固定规则选d0。只是同起点开发比较。
