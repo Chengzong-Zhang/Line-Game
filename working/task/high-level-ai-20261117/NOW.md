@@ -14,22 +14,24 @@ Goal未完成。用户已授权本机新增最多10小时；start1794998400277�
 - IO已加Windows短有界退避、专用77透传。真实无DELETE共享句柄导致77，独立监督器自动第二次恢复完成；完整模型/Adam/RNG/counter与clean相同。当前LF/新目标接口再次进程测试PASS，root native-fit-io-supervisor-f3boyW。
 - 新mixed转换默认只取自主决策（固定setup仍完整重放），C合格search保留π/value，其余所有actor补选定terminal value；每个physical decision的value恰好一次。子集prepare/消费、合成native流程、head/joint各两步真实Torch及IO恢复均已通过。见ROUND2-MIXED-ENGINEERING。
 
-## 当前唯一长任务：第二轮30局
+## 当前唯一长任务：第二轮head_only拟合
 
 总根 `working/tmp/high-level-ai-20261117/native-search-joint-10h-1794998400277`。
 
 spec `round2-data-fit-spec.json`，window `compute-window.json`，data `round-2/data`。
 
-data已独立监督启动，曾现场核33492(supervisor)/41736(worker)，RUNNING/1 attempt/0异常，54单元、1/30完成；继续必须读现场progress/supervisor-state并核进程身份，不凭旧PID重启。config SHA db3cf925fd18cab65e4262d180da2d0797dc152216c0ead913a45f316b316fa1；job SHA e6b815026c52c1d530a2a4858cbd6821eeba601e297824fc5f771d39ddf81a4d。
+data已30/30 COMPLETE、872单元，supervisor COMPLETE/1 attempt/0异常。config SHA db3cf925fd18cab65e4262d180da2d0797dc152216c0ead913a45f316b316fa1；job SHA e6b815026c52c1d530a2a4858cbd6821eeba601e297824fc5f771d39ddf81a4d。mixed转换成功：dataset/manifest.json SHA2053d529ec424da2a5fccc165cea3b0a34d94537fec5604434dc5c2d1e1ab726，600个search policy、842个自然终局value（242个补充），两色各421个value，shared_initial_states=0。standard_corpus独立复核中。
+
+head-only已经独立监督启动，曾核supervisor37436/worker45312，prepare32/60；继续读现场状态，不凭旧PID重启。根round-2/head-only；config SHAfc2af580e37e2983f0925ae307f6aa9487b2a141996a388491c2efebf9411160，job SHA6438613a461e0494de53f67ca0239778327c71d439d6bf01e85d801dfbc12b73。joint尚未生成或启动，必须等head-only结束后依次运行。
 
 前6局完整标准起点(train)，然后12个四手前缀各换座24局；6个first组分4train/2validation，另4first组保留评估。两C为44ae/27db，不设冠军。三类对手各10局（两C互战、Minimax3、GAIL）。C外10000/内2500/256模拟/512节点/深度16；对手内部7500；seed20261120。原始τ1采样与argmax分存，完整history/actor。详见SEARCH-JOINT-ROUND2-PROTOCOL-v1。
 
 ## 下一步严格顺序
 
-1. 只用Node fs短读状态，监看已完成单元增长；持久状态短暂读不到不算停。没有第二个GPU/自对弈批次并发，修复源码前先核active job.identity_files，不能使冻结运行漂移。
-2. data监督COMPLETE后：`node web/tools/native-mixed-dataset-from-arena-v2.mjs --config <data/config.json> --checkpoint <data/checkpoint.json> --split-map <data/split-map.json> --output-root <round-2/dataset>`。默认不训练setup value；不可覆盖已有输出，跨split碰撞如实处理、不放宽检查。报告结果/actor/π/value覆盖和失败分母。
-3. 依次生成并启动两mode GPU fit：`node web/tools/prepare-native-search-round-v2.mjs --stage fit --mode head_only|joint --spec <round2-data-fit-spec.json> --window <compute-window.json>`。运行返回start_command。相同父44ae、seed、batch32、lr.0001、300更新；head-only冻结20参数。policy-only截断行会使eligible集合不同，不能只因同seed声称完全相同batch。
-4. 模型实际COMPLETE后各复制一份新eval spec，保留parents/data/fit/window，填eval.candidate={path,sha256}、eval.search（与旧C同预算）、eval.opponentTimeMs、eval.opponents=['old_c','minimax3','minimax4','gail']，roots.eval_reference分别用head-reference/joint-reference。先各`--stage eval --batch reference`生成8局标准起点参考，按真实完整结果选候选，不自动晋升。
+1. 只用Node fs短读head-only状态，监看prepare或训练单元增长；持久状态短暂读不到不算停。没有第二个GPU/自对弈批次并发，修复源码前先核active job.identity_files，不能使冻结运行漂移。
+2. data和mixed已经完成，不重复生成。等独立重放/覆盖报告，保留原棋谱与收据。
+3. head-only COMPLETE后生成并启动joint：`node web/tools/prepare-native-search-round-v2.mjs --stage fit --mode joint --spec <绝对round2-data-fit-spec.json> --window <绝对compute-window.json>`。运行返回start_command。相同父44ae、seed、batch32、lr.0001、300更新；head-only冻结20参数。policy-only截断行会使eligible集合不同，不能只因同seed声称完全相同batch。新增compare-native-pv-fit-candidates-v1.mjs可在相同prepared输入上按mask比较父/head/joint，不把loss当棋力。
+4. 模型实际COMPLETE后各复制一份新eval spec，保留parents/data/fit/window，填eval.candidate={path,sha256}、eval.search（与旧C同预算）、eval.opponentTimeMs、eval.opponents=['old_c','minimax3','minimax4','gail']，roots.eval_reference分别用head-reference/joint-reference。先各`--stage eval --batch reference`生成8局标准起点参考，按SEARCH-JOINT-ROUND2-EVAL-SELECTION-v1.md的已冻结完整性/计分/平手规则选候选，不自动晋升。双方C外10000/内7500/1024模拟/2048节点/深16，其他对手内7500；内部到时合法返回与外部超时分开。
 5. 固定所选候选后，另一冻结spec的roots.eval_1/eval_2用final-eval-1/2，`--batch 1`与`--batch 2`各16局，共32个新四手前缀对局，和参考8局分开。不要先用保留前缀筛选再称独立留出。每组原生重放、源/模型/clock/失败与实际深度另核，真正强度未达就继续在剩余窗口分析/改进。
 6. 截止保存停止；不要为凑数降低根覆盖、把timeout当value或延时。普通档位/人类/手机/发布继续独立验收。源、配置、紧凑结果入Git，原棋谱/权重/checkpoint/执行树本地ignored。
 

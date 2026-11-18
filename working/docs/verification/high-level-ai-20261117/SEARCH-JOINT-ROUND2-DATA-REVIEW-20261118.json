@@ -1,0 +1,148 @@
+{
+  "schema": "lifeline-search-joint-round2-data-review-v1",
+  "status": "PASS_NATIVE_REPLAY_AND_MIXED_COVERAGE_NOT_TRAINED",
+  "scope": "Independent read-only check of raw data; native runner replays a copied checkpoint in scratch, no new games, inference or search. Mixed coverage audit separately replays original-genesis trajectories and requalifies recorded evidence.",
+  "data_identity": "6f357cfd47d8734fa7695eb72a1f37c97f34ac74b0b58be99abebb8758474dfe",
+  "supervision": {
+    "status": "COMPLETE",
+    "attempts": 1,
+    "abnormal_exits": 0,
+    "progress_units": 872
+  },
+  "hashes": {
+    "config": "db3cf925fd18cab65e4262d180da2d0797dc152216c0ead913a45f316b316fa1",
+    "checkpoint": "9b8d508a87eddbd210577345555f711a83a71c8d6f99d064ab1e5ad628b2e799",
+    "summary": "b5f3bf2edebbd40018a820c19ce29abd4d7eecad879aa8c3c5db0f483dda629b",
+    "split_map": "1dfbe65f4346b8111a54e9be0e68138d5c5d2e9be5fc10123a6af4a1aac63665",
+    "manifest": "2053d529ec424da2a5fccc165cea3b0a34d94537fec5604434dc5c2d1e1ab726",
+    "inner_manifest": "328a143dbee4127ba2f60f9f50f871a55035d26e137b405e41b3336022b2b273"
+  },
+  "verification_sources": {
+    "runner": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\run-ai-baseline-arena-20261117.mjs",
+      "sha256": "3a6516c2438784ac4e9c25d4af08f0f0db7a018dec5d94746a57eec49f98438f"
+    },
+    "audit": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\native-replay-audit-9501a4657b2041a2b38b901ef87804d3\\coverage-audit.mjs",
+      "sha256": "900963c0ab834f2a5b3dd548f805552d5361401eefbeddcbda68505ed51e17e8"
+    },
+    "source_hash_count": 78,
+    "original_and_replay_source_hashes_equal": true,
+    "original_and_replay_summary_games_equal": true,
+    "copied_checkpoint_hash_equal": true
+  },
+  "commands": {
+    "native_replay": "node \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\run-ai-baseline-arena-20261117.mjs\" --config \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\data\\config.json\" --run-root \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\native-replay-audit-9501a4657b2041a2b38b901ef87804d3\" --max-new-units 0",
+    "mixed_coverage": "node \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\native-replay-audit-9501a4657b2041a2b38b901ef87804d3\\coverage-audit.mjs\" \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\" \"C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\native-replay-audit-9501a4657b2041a2b38b901ef87804d3\"",
+    "notes": "Native replay command was run after placing the frozen checkpoint copy at the scratch run-root; coverage writes a fresh coverage-report.json (use a new scratch directory for a repeat). Both commands exited 0."
+  },
+  "result": {
+    "status": "PASS_ROUND2_INDEPENDENT_DATA_COVERAGE",
+    "hashes": {
+      "config": "db3cf925fd18cab65e4262d180da2d0797dc152216c0ead913a45f316b316fa1",
+      "checkpoint": "9b8d508a87eddbd210577345555f711a83a71c8d6f99d064ab1e5ad628b2e799",
+      "summary": "b5f3bf2edebbd40018a820c19ce29abd4d7eecad879aa8c3c5db0f483dda629b",
+      "split_map": "1dfbe65f4346b8111a54e9be0e68138d5c5d2e9be5fc10123a6af4a1aac63665",
+      "manifest": "2053d529ec424da2a5fccc165cea3b0a34d94537fec5604434dc5c2d1e1ab726",
+      "inner_manifest": "328a143dbee4127ba2f60f9f50f871a55035d26e137b405e41b3336022b2b273"
+    },
+    "games": 30,
+    "counts": {
+      "search": 600,
+      "value_only": 242,
+      "natural_values": 842,
+      "policy_only": 0,
+      "by_actor": {
+        "BLACK": {
+          "search": 324,
+          "value": 421
+        },
+        "WHITE": {
+          "search": 276,
+          "value": 421
+        }
+      },
+      "natural_decisions": 842
+    },
+    "outcomes": {
+      "natural_terminal": 30
+    },
+    "shared_initial_states": 0,
+    "duplicates": {
+      "states_across_games": 17,
+      "occurrences_in_cross_game_states": 39,
+      "excess_occurrences": 22
+    },
+    "quality": {
+      "eligible": 600,
+      "skipped_by_reason": {
+        "not_visit_search": 19,
+        "non_native_profile": 223
+      },
+      "visits_per_root_min": 1.6744186046511629,
+      "visits_per_root_median": 4.763888888888889,
+      "total_visits": 57631,
+      "total_roots": 11441,
+      "excess_visits": 46190,
+      "mean_policy_entropy_nats": 1.7756480127342604
+    },
+    "records": 60,
+    "split_records": {
+      "train": 44,
+      "validation": 16
+    },
+    "split_units": {
+      "train": 560,
+      "validation": 282
+    }
+  },
+  "arena_result_counts": {
+    "terminal": 30,
+    "truncated": 0,
+    "timeout": 0,
+    "error": 0,
+    "identity-error": 0,
+    "no-result": 0,
+    "illegal": 0
+  },
+  "accepted_after_response_budget": 0,
+  "strategy_actor_split": {
+    "native-pv-puct-v1": {
+      "BLACK": {
+        "train": 220,
+        "validation": 112
+      },
+      "WHITE": {
+        "train": 194,
+        "validation": 93
+      }
+    },
+    "minimax": {
+      "BLACK": {
+        "train": 40,
+        "validation": 10
+      },
+      "WHITE": {
+        "train": 32,
+        "validation": 8
+      }
+    },
+    "model-free-gail": {
+      "BLACK": {
+        "train": 24,
+        "validation": 15
+      },
+      "WHITE": {
+        "train": 50,
+        "validation": 44
+      }
+    }
+  },
+  "limitations": [
+    "v7 replay uses current native runner, not an independently implemented game engine; external identity authentication and strength are not established.",
+    "Value outcomes reflect the recorded mixed behavior and are not exact teacher actions or a pure-policy value.",
+    "Search visits approximate preferences; forced first-root visits affect entropy.",
+    "Cross-game repeated full states are counted and cannot be treated as independent samples.",
+    "No product admission, training success or playing-strength claim follows from dataset checks."
+  ]
+}
