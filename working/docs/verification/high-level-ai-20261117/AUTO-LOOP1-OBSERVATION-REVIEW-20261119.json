@@ -1,0 +1,60 @@
+{
+  "schema": "lifeline-observation-review-v1",
+  "status": "STATIC_REVIEW_NO_REACHABLE_ALIAS_WITNESS",
+  "scope": "Source and existing records only; no native replay, encoder run, model forward, search, games or training.",
+  "source_sha256": {
+    "web/tools/defensive-neural-encoder-v1.mjs": "2349bab5f349fb7a4162de3f4d65510efcec972b039dd8524a91d196fa9ceca7",
+    "web/tools/native_policy_value_core_v1.py": "3ac9b0bf15b300f721be4ed6e7924ea935233d67f5fae3ffa61bad98d4abb679",
+    "web/tools/native-policy-value-trained-inference-v1.mjs": "f222dced3c33622165a1d84014c9c6a9110cbe99be74d91135335efa3c3a200a",
+    "web/tools/native-policy-value-search-evaluator-v1.mjs": "e1f86a1f54e380ebb55945f1f1270f6f4f4aad49e48ea2c155eb8b23374d2b9d",
+    "web/tools/native-policy-value-search-v1.mjs": "fca9b78602a9351c1ce7e1e95ca3fd18c7e796ada3dbecbfe5ba338035f8a6b8",
+    "web/tools/train_native_policy_value_v1.py": "dc00b495d25c7f5ec1b5c1aa550e7d545fd49e3943e4759d09fdde27b455ebed",
+    "web/web前端/MultiplayerSearch.js": "d44182690dfeea10a5d16bc6041408b3e356611b15e1b76eb72ab4fb1111efd3",
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4"
+  },
+  "findings": [
+    {
+      "id": "VALUE_INPUT_ALIAS",
+      "status": "STRUCTURAL_CERTAINTY",
+      "claim": "For fixed model weights, equal nodes and equal relations imply the same value output, even if current legal masks or action feature arrays differ.",
+      "evidence": "The encoder supplies 13 node features and 3 relation graphs; the forward pass derives value only from message-passed node representations and global mean. It does not consume the legal mask or action features. No explicit historyHashes input."
+    },
+    {
+      "id": "POLICY_AND_HISTORY",
+      "status": "STRUCTURAL_INCOMPLETE_HISTORY",
+      "claim": "Full Superko history is not directly fed to the model. Native rules affect the current legal mask and may affect action features indirectly. A given point logit uses its own action vector and pooled board, while legal masking changes final probabilities.",
+      "qualification": "Equal full model-visible observation forces equal predictions, but no pair of distinct reachable histories with equal observations and different future legality was constructed or measured here."
+    },
+    {
+      "id": "NATIVE_SEARCH_VERSUS_LEAF",
+      "status": "SOURCE_CONFIRMED",
+      "claim": "PUCT clones/replays native state and uses history in transitions and current legal actions; leaf values come from the limited observation. maxDepth is a cap, not a guarantee of achieved depth.",
+      "qualification": "A potential loss of history information at a leaf does not imply that native search itself ignores Superko or that the present losses were caused by it."
+    },
+    {
+      "id": "RETURN_SUPERVISION",
+      "status": "SOURCE_AND_PROTOCOL_CONFIRMED",
+      "claim": "Terminal outcome labels use the actual actor and apply the same final result to decisions along that trajectory; squared-error supervision provides signal but no explicit counterfactual attribution of individual actions.",
+      "qualification": "Mixed opponent/behavior outcomes are not an exact optimal value or a direct proof of a faulty credit assignment mechanism."
+    }
+  ],
+  "competing_explanations": [
+    "Shallow or uneven realized search under time/forced-root coverage and expensive synchronous evaluation.",
+    "Small or correlated datasets and distribution shift across opening and opponent.",
+    "Noisy uncalibrated terminal outcomes and mismatch between mixed behavior and the evaluated policy.",
+    "Two message-passing layers and mean pooling may discard strategically useful global structure.",
+    "Sample variance or tactical mistakes not caused by state aliasing."
+  ],
+  "minimum_falsification_plan": [
+    "Freeze a finite existing-trajectory sample; group by exact nodes/relations and compare actor, actual native legal mask, full-history hash, split and outcome. Count all groups and exclusions.",
+    "For candidate pairs, independently replay the real complete histories with the native rules: verify reachability, legality, and either distinct current legal masks or a common legal action whose next actual actor legal sets differ. Record the full witness; no witness is an explicit null result for the sampled scope.",
+    "Only if a witness exists, compare bounded exact or explicitly UNKNOWN counterfactual outcomes and determine whether the history difference changes a relevant value or preferred action.",
+    "Separately compare controlled observation alternatives with the same data, split, seeds and budget; measure held-out calibration/tactical error and paired play. Do not use raw history hash as a presumed semantic fix."
+  ],
+  "limits": [
+    "No reachable alias witness has been demonstrated in this review.",
+    "No present defeat or strength gap is causally attributed to Superko omission.",
+    "Native legal masks and search history are preserved; saving full state does not make it a network input.",
+    "Feasibility of the described experiment is untested and no new computation was launched."
+  ]
+}

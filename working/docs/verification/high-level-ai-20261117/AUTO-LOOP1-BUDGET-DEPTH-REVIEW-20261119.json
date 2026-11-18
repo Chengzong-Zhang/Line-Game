@@ -1,0 +1,234 @@
+{
+  "schema": "lifeline-auto-loop1-budget-depth-review-v1",
+  "status": "READ_ONLY_SCOPED",
+  "observed_at": "2026-11-19T01:30:33.262852+08:00",
+  "references": {
+    "head-reference": {
+      "wins": 5,
+      "losses": 3,
+      "draws": 0,
+      "summary_effectiveDecisionMs": [
+        10000,
+        10000,
+        5000,
+        5000,
+        5000
+      ],
+      "profiles": [
+        {
+          "profile_index": 0,
+          "strategy": "native-pv-puct-v1",
+          "requested_depth": null,
+          "config_timeLimitMs": 10000,
+          "config_searchTimeMs": 7500,
+          "actions": 195,
+          "median_returnedMs": 7744.1,
+          "max_returnedMs": 8954.7,
+          "search_stat_classes": {
+            "other_or_missing": 195
+          }
+        },
+        {
+          "profile_index": 1,
+          "strategy": "native-pv-puct-v1",
+          "requested_depth": null,
+          "config_timeLimitMs": 10000,
+          "config_searchTimeMs": 7500,
+          "actions": 42,
+          "median_returnedMs": 7725.9,
+          "max_returnedMs": 7791.8,
+          "search_stat_classes": {
+            "other_or_missing": 42
+          }
+        },
+        {
+          "profile_index": 2,
+          "strategy": "minimax",
+          "requested_depth": 3,
+          "config_timeLimitMs": 7500,
+          "config_searchTimeMs": null,
+          "actions": 50,
+          "median_returnedMs": 3534.8,
+          "max_returnedMs": 5209.4,
+          "search_stat_classes": {
+            "full_requested_depth": 34,
+            "partial": 15,
+            "exact_terminal_pass_precheck": 1
+          }
+        },
+        {
+          "profile_index": 3,
+          "strategy": "minimax",
+          "requested_depth": 4,
+          "config_timeLimitMs": 7500,
+          "config_searchTimeMs": null,
+          "actions": 45,
+          "median_returnedMs": 5113.5,
+          "max_returnedMs": 5263.0,
+          "search_stat_classes": {
+            "partial": 35,
+            "full_requested_depth": 10
+          }
+        },
+        {
+          "profile_index": 4,
+          "strategy": "model-free",
+          "requested_depth": null,
+          "config_timeLimitMs": 7500,
+          "config_searchTimeMs": null,
+          "actions": 55,
+          "median_returnedMs": 224.1,
+          "max_returnedMs": 414.4,
+          "search_stat_classes": {
+            "other_or_missing": 54,
+            "exact_terminal_pass_precheck": 1
+          }
+        }
+      ]
+    },
+    "joint-reference": {
+      "wins": 7,
+      "losses": 1,
+      "draws": 0,
+      "summary_effectiveDecisionMs": [
+        10000,
+        10000,
+        5000,
+        5000,
+        5000
+      ],
+      "profiles": [
+        {
+          "profile_index": 0,
+          "strategy": "native-pv-puct-v1",
+          "requested_depth": null,
+          "config_timeLimitMs": 10000,
+          "config_searchTimeMs": 7500,
+          "actions": 104,
+          "median_returnedMs": 7766.6,
+          "max_returnedMs": 8065.1,
+          "search_stat_classes": {
+            "other_or_missing": 104
+          }
+        },
+        {
+          "profile_index": 1,
+          "strategy": "native-pv-puct-v1",
+          "requested_depth": null,
+          "config_timeLimitMs": 10000,
+          "config_searchTimeMs": 7500,
+          "actions": 27,
+          "median_returnedMs": 7807.9,
+          "max_returnedMs": 8039.5,
+          "search_stat_classes": {
+            "other_or_missing": 27
+          }
+        },
+        {
+          "profile_index": 2,
+          "strategy": "minimax",
+          "requested_depth": 3,
+          "config_timeLimitMs": 7500,
+          "config_searchTimeMs": null,
+          "actions": 22,
+          "median_returnedMs": 4992.9,
+          "max_returnedMs": 5373.1,
+          "search_stat_classes": {
+            "full_requested_depth": 10,
+            "partial": 11,
+            "exact_terminal_pass_precheck": 1
+          }
+        },
+        {
+          "profile_index": 3,
+          "strategy": "minimax",
+          "requested_depth": 4,
+          "config_timeLimitMs": 7500,
+          "config_searchTimeMs": null,
+          "actions": 28,
+          "median_returnedMs": 5110.9,
+          "max_returnedMs": 5196.1,
+          "search_stat_classes": {
+            "partial": 28
+          }
+        },
+        {
+          "profile_index": 4,
+          "strategy": "model-free",
+          "requested_depth": null,
+          "config_timeLimitMs": 7500,
+          "config_searchTimeMs": null,
+          "actions": 18,
+          "median_returnedMs": 196.9,
+          "max_returnedMs": 229.5,
+          "search_stat_classes": {
+            "other_or_missing": 18
+          }
+        }
+      ]
+    }
+  },
+  "input_sha256": {
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\head-reference\\config.json": "4d740045af3815e04fd62b103c98f370234435b6cf59fb53870b01636d080957",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\head-reference\\checkpoint.json": "e1f012c996379dd99b88d6e1dc37a9ee1ed323862aab0f2190d6ddc4b11f169b",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\head-reference\\summary.json": "1e08a1e8f10abab2d5a96e370c3804a8258534a723591bc5d30d11c830862e6c",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\joint-reference\\config.json": "a9309451ca871dc86de7d43e75fb9b2aa5b79eb3116eecc9517490468d8d44c9",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\joint-reference\\checkpoint.json": "c335b57b120507159e970a0d2dabcf875b22b30db92b414efdb73d1e5455c2a1",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\round-2\\joint-reference\\summary.json": "7744e7735920a3a76505ce5fa724883fb7e60d743ddb008f910c8bb1614be95c",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\run-ai-baseline-arena-20261117.mjs": "3a6516c2438784ac4e9c25d4af08f0f0db7a018dec5d94746a57eec49f98438f",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\AIWorker.js": "cb0589c6f1eeb49814ed00a5cd439c12d00a2282cfb76050f0795f17c3e58d61",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\AIEngine.js": "2e7ee491a89afca822b9db6c61eb4da839acdbec1c3fdeaaf9ba7c690c4f62df",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\web前端\\ModelFreeAI.js": "3c4789f55912a240ff0174c58567d479ca1e1b953b371639a3ba7665a3141a92",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\native-pv-arena-worker-v1.mjs": "66cd3baab6761894f915c52535d54cf43bb2709f08b6a79f96b00ff107643f3a",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\native-pv-arena-adapter-v1.mjs": "4ddeb153f7af85c059d065329cb190a5fa6eb5e70fe67cf163b2b6207da82214"
+  },
+  "limitations": [
+    "Returned time includes cold worker/model loading; it is not isolated internal search time.",
+    "Depth completeness counts are worker-reported, not an independent replay or proof.",
+    "Eight canonical games are a development reference; final32 begins from four forced prefixes and is separate.",
+    "No budget changes, games, native replay, or model forward passes occurred in this review."
+  ],
+  "final1_config": {
+    "sha256": "e9de794012e62a164db59896371b3ee0355c634ba0fd52ce600949088394c364",
+    "timeoutMs": 10000,
+    "profiles": [
+      {
+        "strategy": "native-pv-puct-v1",
+        "requested_depth": null,
+        "timeLimitMs": 10000,
+        "searchTimeMs": 7500
+      },
+      {
+        "strategy": "native-pv-puct-v1",
+        "requested_depth": null,
+        "timeLimitMs": 10000,
+        "searchTimeMs": 7500
+      },
+      {
+        "strategy": "minimax",
+        "requested_depth": 3,
+        "timeLimitMs": 7500,
+        "searchTimeMs": null
+      },
+      {
+        "strategy": "minimax",
+        "requested_depth": 4,
+        "timeLimitMs": 7500,
+        "searchTimeMs": null
+      },
+      {
+        "strategy": "model-free",
+        "requested_depth": null,
+        "timeLimitMs": 7500,
+        "searchTimeMs": null
+      }
+    ]
+  },
+  "actual_budget_semantics": {
+    "native_search": "min(7500ms, remaining outer 10000ms) cooperative, with fresh worker/model load in outer limit",
+    "classic_worker_deadline": "decisionStarted + min(5000ms, requested 7500ms), begins after model load and winning-PASS precheck",
+    "minimax": "requested depth, checks deadline inside search; partial search can return partial ranking",
+    "gail": "one model forward and policy ranking when not bypassed by terminal winning PASS; root tactical screen may follow; 5000ms is not a search budget actually consumed",
+    "outer": "common 10000ms response deadline measured from arena decision start; synchronous post-response acceptance is measured but not forcibly interruptible"
+  }
+}

@@ -34,7 +34,9 @@ working/tools/hold-native-ai-awake-20261119.ps1 SHA599e61ad4831eea4972659f17263d
 
 ## 人机包与分工
 
-旧v1仅2.5s/64sim，不能承接本轮arena强度。teacher_reply_coverage在新v2加入7500ms/1024sim/2048nodes/depth16、外10秒、v2 session verifier和晚落子事务回滚。纯fixture已通过，正在加强真实GameController/合成时钟反例，再构建固定d0新内容寻址包。不动v1/旧包/tab7/服务，真实浏览器验收尚未完成。
+旧v1仅2.5s/64sim，不能承接本轮arena强度。新v2已构建：working/tmp/high-level-ai-20261117/native-pv-play-lab-v2/580a710637ce3a6efe74f32ffb847419e9fd3509be7f6146fa20651a04da3d94，共139资源静态全检通过。7500ms/1024sim/2048nodes/depth16、外10秒，v2 session verifier及同步晚落子回滚，真实GameController/合成时钟反例通过，恢复失败则锁定并保留先前存档。源码及工程收据已提交7b4ef05f。不动v1/旧包/tab7/服务；teacher正在准备独立Playwright验收脚本，批量评测结束前不要运行真实模型浏览器测试。更早2b7...为中间包，不能交付。
+
+预算补核：native双方同配置内部最多7500ms，Minimax虽请求7500但旧Worker内部截为5000；GAIL正常一次前推/排序，并非5s搜索。joint参考请求深4的28动作均partial，不能声称每手完成深4或跨算法等内部预算。见AUTO-LOOP1-BUDGET-DEPTH-REVIEW-20261119。OBSERVATION审查另证实value只读nodes/relations、不读legal/actionfeatures；但尚无可达别名见证、未证明是本轮败因，不能直接以增加历史hash代替验证。
 
 三个Terra：standard_corpus负责派生/前缀/final准备与v2复核；offline_budget_adversary负责算法审核/电源/登录hook；teacher_reply_coverage负责v2源码/fixture/构建。已完成全Git/577提示词/PR梳理，不重扫。
 
