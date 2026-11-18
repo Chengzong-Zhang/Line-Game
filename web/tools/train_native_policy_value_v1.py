@@ -164,6 +164,31 @@ def sampled_kind_keys(rows):
     return set(BASE_KINDS) | ({SEARCH_KIND} if any(row['target_kind'] == SEARCH_KIND for row in rows) else set())
 
 
+def validate_terminal_decision_selection(record, item, prepared_record, trajectory):
+    """Bind optional terminal-only indices across manifest, index and units."""
+    key = 'terminal_decision_indices'
+    present = key in record
+    check((key in item) == present and (key in prepared_record) == present,
+          'Terminal selection presence mismatch')
+    if not present:
+        return
+    indices = record[key]
+    check(record.get('kind') == 'native_terminal_value' and isinstance(indices, list) and indices
+          and isinstance(trajectory.get('actions'), list)
+          and trajectory.get('result', {}).get('kind') == 'natural_terminal'
+          and all(type(value) is int and 0 <= value <= 9007199254740991 and value < len(trajectory['actions'])
+                  and (i == 0 or value > indices[i - 1]) for i, value in enumerate(indices))
+          and all(isinstance(value, list) and len(value) == len(indices)
+                  and all(type(n) is int and n == indices[i] for i, n in enumerate(value))
+                  for value in (item[key], prepared_record[key]))
+          and isinstance(record.get('states'), list) and isinstance(prepared_record.get('units'), list)
+          and all(isinstance(row, dict) and type(row.get('decision_index')) is int
+                  for row in record['states'] + prepared_record['units'])
+          and [row.get('decision_index') for row in record['states']] == indices
+          and [row.get('decision_index') for row in prepared_record['units']] == indices,
+          'Invalid terminal decision selection or unit mismatch')
+
+
 def validated_parent_body(parent, config):
     """Validate parent scope; weights are checked separately before loading.
 
@@ -394,6 +419,7 @@ def validate_dataset(request, config):
         units, declared_states = prepared_record.get('units'), record.get('states')
         check(isinstance(units, list) and isinstance(declared_states, list) and len(units) == item.get('unit_count')
               and len(units) == len(declared_states), 'Prepared row count mismatch')
+        validate_terminal_decision_selection(record, item, prepared_record, trajectory)
         previous = -1
         for unit, expected in zip(units, declared_states):
             step, state_hash, actor = unit.get('decision_index'), unit.get('source_state_sha256'), unit.get('actor')

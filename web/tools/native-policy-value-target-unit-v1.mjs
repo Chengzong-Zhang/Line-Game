@@ -42,12 +42,19 @@ function encoding(engine, legalMask, testOnly) {
 export async function prepareNativePolicyValueTargetUnits(options) {
   check(options && typeof options === 'object' && !Array.isArray(options)
     && Object.keys(options).every(key => ['kind', 'trajectoryBytes', 'trajectorySha256',
-      'proofBytes', 'proofSha256', 'searchBytes', 'searchSha256', 'testOnly'].includes(key))
+      'proofBytes', 'proofSha256', 'searchBytes', 'searchSha256', 'testOnly', 'terminalDecisionIndices'].includes(key))
     && ['native_terminal_value', 'native_immediate_win_proof-v1', 'native_search_policy-v1'].includes(options.kind)
     && hex(options.trajectorySha256) && (options.testOnly === undefined || typeof options.testOnly === 'boolean'),
   'Invalid target unit request');
   const kind = options.kind, immediate = kind === 'native_immediate_win_proof-v1';
   const search = kind === 'native_search_policy-v1';
+  const hasTerminalSelection = Object.hasOwn(options, 'terminalDecisionIndices');
+  check(!hasTerminalSelection || (kind === 'native_terminal_value'
+    && Array.isArray(options.terminalDecisionIndices) && options.terminalDecisionIndices.length > 0
+    && options.terminalDecisionIndices.every((value, i, values) => Number.isSafeInteger(value)
+      && value >= 0 && (i === 0 || value > values[i - 1]))), 'Invalid terminal decision selection');
+  // Snapshot the selection before awaiting hashes or replaying the input.
+  const terminalSelection = hasTerminalSelection ? [...options.terminalDecisionIndices] : null;
   check(immediate ? hex(options.proofSha256) : options.proofBytes === undefined && options.proofSha256 === undefined,
     'Proof is required only for immediate-win targets');
   check(search ? hex(options.searchSha256) : options.searchBytes === undefined && options.searchSha256 === undefined,
@@ -64,6 +71,8 @@ export async function prepareNativePolicyValueTargetUnits(options) {
   const proof = immediate ? await checkedJson(proofBytes, proofSha256, 'Proof') : null;
   const searchEvidence = search ? await checkedJson(searchBytes, searchSha256, 'Search') : null;
   const extracted = extractTerminalTargets(trajectory);
+  if (hasTerminalSelection) check(extracted.outcome.kind === 'natural_terminal'
+    && terminalSelection.every(index => index < trajectory.actions.length), 'Terminal selection outside a natural terminal trajectory');
   const size = trajectory.settings.gridSize;
   check(testOnly ? size === 5 : size === 11, 'g5 requires testOnly; production-domain encoding is g11');
   const units = [], limits = ['Raw-byte pin matches the supplied expected hash but does not authenticate generator or config claims.',
@@ -111,10 +120,12 @@ export async function prepareNativePolicyValueTargetUnits(options) {
       check(row.value_mask === true && row.policy_mask === false && row.policy_target === null
         && [-1, 0, 1].includes(row.value_target) && row.actor === engine.currentPlayer && same(state, row.state),
       `Unqualified terminal decision: ${i}`);
-      const observation = encoding(engine, row.legal_mask, testOnly);
-      units.push({ ...common, decision_index: i, actor: row.actor, source_state_sha256: row.state_sha256,
-        state: structuredClone(state), legal_mask: [...row.legal_mask], observation,
-        policy_mask: false, policy_target: null, value_mask: true, value_target: row.value_target });
+      if (!hasTerminalSelection || terminalSelection.includes(i)) {
+        const observation = encoding(engine, row.legal_mask, testOnly);
+        units.push({ ...common, decision_index: i, actor: row.actor, source_state_sha256: row.state_sha256,
+          state: structuredClone(state), legal_mask: [...row.legal_mask], observation,
+          policy_mask: false, policy_target: null, value_mask: true, value_target: row.value_target });
+      }
       advance(i);
     }
     const finalBytes = new TextEncoder().encode(JSON.stringify(serializeEngineState(engine)));
@@ -142,5 +153,6 @@ export async function prepareNativePolicyValueTargetUnits(options) {
   }
   return { schema: 'native-policy-value-target-units-v1', target_kind: kind, test_only: testOnly, runtime_admitted: false,
     trajectory_sha256: trajectorySha256, ...(immediate ? { proof_sha256: proofSha256 } : {}),
+    ...(hasTerminalSelection ? { terminal_decision_indices: terminalSelection } : {}),
     source_claims: structuredClone(extracted.source_claims), units, limitations: limits };
 }

@@ -1,0 +1,100 @@
+{
+  "schema": "lifeline-round2-mixed-engineering-v1",
+  "status": "BOUNDED_MIXED_TARGET_AND_CONTROLLER_PASS",
+  "source_hashes": {
+    "web/tools/native-mixed-dataset-from-arena-v2.mjs": "64e56b4674b6d3c05ca98eb8d80ed6cbcfdb9a794474d01afc1d77eee7286f23",
+    "web/tools/prepare-native-search-round-v2.mjs": "6392ee8bec51df36f865d75bcb0d6316591a118ed67fb0eb6cc6035189b752f7",
+    "web/tools/verify-native-fit-io-supervisor-v1-helper.py": "aa96a3838fa571b621b35d2dedbebe5b25c662f36785bcd5ab8682b2df88e954",
+    "web/tools/verify-native-fit-io-supervisor-v1.mjs": "1c806d885e7f4a5275c0c87057da88dab5ffb345a3581ee735b34c74b3d6bf35",
+    "web/tools/verify_native_terminal_selection_v1.py": "bbbfc32280febd611799c1a032d31dc36744af507ddda6949a5d729712ce3397",
+    "web/web前端/tests/verify-native-mixed-dataset-v2.mjs": "116d4bf39f3d1d31e62c47d170cf8ccb1d7371e8d0c9ae31b9ec8c630bcda5ef",
+    "web/web前端/tests/verify-native-terminal-decision-selection-v1.mjs": "562d2f8d2cf110f007f1c8f91313de79d60ca396813d03b045bdf777c1e55f03",
+    "web/tools/native-policy-value-target-unit-v1.mjs": "e9689f07c010decf4a635a9847a2ceb60a26bd1d5f73e352136b141d1eb3b338",
+    "web/tools/prepare-native-policy-value-data-v1.mjs": "9a9cc1c321a21be3a94f89cc0fcb9d101708d87abe5e64645f52076a171d2419",
+    "web/tools/train-native-policy-value-v1.mjs": "a178a62380f0c37bec2d65c1b00ad74bf9c0a4874cd4c995c41c23b64550d82a",
+    "web/tools/train_native_policy_value_v1.py": "dc00b495d25c7f5ec1b5c1aa550e7d545fd49e3943e4759d09fdde27b455ebed"
+  },
+  "checks": [
+    {
+      "command": "node web/web前端/tests/verify-native-terminal-decision-selection-v1.mjs",
+      "exit_code": 0,
+      "scope": "Complete native trajectory replay, selected value indices and old default; malformed selections rejected."
+    },
+    {
+      "command": "node web/web前端/tests/verify-native-mixed-dataset-v2.mjs",
+      "exit_code": 0,
+      "scope": "Synthetic g5 visits and real native replay; strong-side actor value supplement, no per-decision value duplication, truncated policy-only, setup exclusion and split checks."
+    },
+    {
+      "command": "node web/web前端/tests/verify-native-search-dataset-v1.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "<rl310 python> web/tools/verify_native_terminal_selection_v1.py",
+      "exit_code": 0,
+      "tests": 3
+    },
+    {
+      "command": "<rl310 python> web/tools/verify_native_fit_atomic_io_v1.py",
+      "exit_code": 0,
+      "tests": 5
+    },
+    {
+      "command": "node web/tools/verify-native-fit-io-supervisor-v1.mjs --dataset 'C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\native-search-data-fixture-kp5ZQo\\dataset' --parent 'C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\native-pv-test-only-xdldk24x\\cpu-head_only\\parent.json' --python 'C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe' --absolute-deadline-ms 1795034400277",
+      "exit_code": 0,
+      "result": {
+        "status": "PASS_NATIVE_FIT_IO_SUPERVISOR",
+        "scope": "test-only g5 real Windows sharing violation, two bounded CPU fits; no strength or product admission",
+        "candidate_sha256": "df14237ac1461fbd01324eff667b5405cd12b36a78740302e7cee5942ca2d6dc",
+        "training_identity": "e04ab270d2d374e8100bb8cae769dac1158c9ee2defcc884b5d500c9b26e2f69",
+        "checkpoint_payload_sha256": "0c851a260b864ea6723f56b13ffeafa93d08369a44da44801422f739f619ef0c",
+        "full_state_comparison": "model, Adam, CPU/sampling RNG and counters equal",
+        "clean_attempts": 1,
+        "recovery_attempts": 2,
+        "first_exit": 77,
+        "second_exit": 0,
+        "updates": 6,
+        "policy_updates": 6,
+        "value_updates": 6,
+        "limitation": "Equality of final full-state payload and candidate supports exact recovery, not an independently replayed update trace.",
+        "work": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\native-fit-io-supervisor-f3boyW"
+      }
+    }
+  ],
+  "mixed_torch_smoke": {
+    "scope": "Actual normal controller -> CPU Torch -> trained export for synthetic g5; no product model.",
+    "root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\mixed-training-smoke-87PXPp",
+    "updates_per_mode": 2,
+    "head_only": {
+      "policy_updates": 0,
+      "value_updates": 2,
+      "anchor_policy_logit_max_drift": 0,
+      "sampled_search": 28,
+      "sampled_terminal": 36
+    },
+    "joint": {
+      "policy_updates": 2,
+      "value_updates": 2,
+      "anchor_policy_logit_max_drift": 0.06188259273767471,
+      "sampled_search": 32,
+      "sampled_terminal": 32
+    },
+    "limitation": "Mode-specific eligible row sets differ when policy-only truncated samples exist; same seed need not produce identical batches."
+  },
+  "preparation": {
+    "builder": "web/tools/prepare-native-search-round-v2.mjs",
+    "pure_setup": "13 openings/30 games by default; canonical first six; data four first-action groups train and two validation, four separate evaluation prefixes. includeCanonical=false yields 12/24.",
+    "production_started": false
+  },
+  "limitations": [
+    "No second-round product training or strength result at receipt time.",
+    "Synthetic fixtures and internal byte pins are engineering evidence, not external provenance authentication.",
+    "Prior pilot models and their receipts retain their original source hashes."
+  ],
+  "post_test_formatting": {
+    "path": "web/tools/verify-native-fit-io-supervisor-v1.mjs",
+    "tested_sha256": "99ebdb7af340701f13fe151c5a49ef4b0efbb28355162b8003afa8b7f3a0e3a3",
+    "current_sha256": "1c806d885e7f4a5275c0c87057da88dab5ffb345a3581ee735b34c74b3d6bf35",
+    "change": "Removed one extra blank line at EOF only; executable statements unchanged; Node syntax check repeated."
+  }
+}

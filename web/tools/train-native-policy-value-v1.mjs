@@ -154,23 +154,40 @@ async function cachedPreparedEvidence(config, expectedIndexHash) {
     &&same(body.completed,index.records),'Cached prepared prefix/checkpoint mismatch');
   for(let i=0;i<index.records.length;i++) {
     const row=index.records[i], original=manifest.records[i];
+    const hasSelection=Object.hasOwn(original,'terminal_decision_indices');
+    const selection=original.terminal_decision_indices;
     check(row.index===i&&row.path===`prepared/${String(i).padStart(8,'0')}.json`
       &&row.id===original.id&&row.split===original.split&&row.kind===original.kind
       &&row.game_group===original.game_group&&row.opening_group===original.opening_group
       &&row.trajectory_sha256===original.trajectory.sha256&&row.proof_sha256===(original.proof?.sha256??null)
+      &&Object.hasOwn(row,'terminal_decision_indices')===hasSelection
+      &&(!hasSelection||(original.kind==='native_terminal_value'&&Array.isArray(selection)&&selection.length>0
+        &&selection.every((n,j)=>Number.isSafeInteger(n)&&n>=0&&(j===0||n>selection[j-1]))
+        &&same(row.terminal_decision_indices,selection)&&Array.isArray(original.states)
+        &&same(original.states.map(s=>s.decision_index),selection)))
       &&(row.search_sha256??null)===(original.search?.sha256??null),
     'Cached prepared record metadata mismatch');
     const file=await physical(resolve(runRoot,row.path)), bytes=await readFile(file);
     check(sha(bytes)===row.sha256,'Cached prepared record bytes changed');
     const value=JSON.parse(bytes);
     check(value.identity===index.identity&&value.index===i&&value.id===row.id
+      &&Object.hasOwn(value,'terminal_decision_indices')===hasSelection
+      &&(!hasSelection||same(value.terminal_decision_indices,selection))
       &&Array.isArray(value.units)&&value.units.length===row.unit_count,'Cached prepared unit count mismatch');
+    if(hasSelection)check(same(value.units.map(unit=>unit.decision_index),selection),
+      'Cached terminal unit selection mismatch');
     for(const source of [original.trajectory,original.proof,original.search].filter(Boolean)) {
       check(typeof source.path==='string'&&!isAbsolute(source.path)&&!source.path.includes('\\')
         &&source.path.split('/').every(p=>p&&p!=='.'&&p!=='..'),'Invalid frozen data reference');
       const dataFile=resolve(config.datasetRoot,source.path);
       check(inside(dataFile,config.datasetRoot),'Frozen source escaped dataset');await physical(dataFile);
-      check(sha(await readFile(dataFile))===source.sha256,'Frozen source bytes changed after fitting');
+      const data=await readFile(dataFile);
+      check(sha(data)===source.sha256,'Frozen source bytes changed after fitting');
+      if(hasSelection&&source===original.trajectory) {
+        const trajectory=JSON.parse(data);
+        check(Array.isArray(trajectory.actions)&&trajectory.result?.kind==='natural_terminal'
+          &&selection.every(n=>n<trajectory.actions.length),'Cached terminal selection outside natural trajectory');
+      }
     }
   }
   return {index,indexPath,indexSha256:expectedIndexHash,identity:index.identity,

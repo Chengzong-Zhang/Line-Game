@@ -77,6 +77,9 @@ const canonical = value => Array.isArray(value) ? value.map(canonical)
 const localName = path => relative(repo, path).split(sep).join('/');
 const unitName = index => `${String(index).padStart(8, '0')}.json`;
 const label = x => typeof x === 'string' && /^[-a-zA-Z0-9_]{1,100}$/.test(x);
+const sameTerminalSelection = (a, b) => Object.hasOwn(a, 'terminal_decision_indices') === Object.hasOwn(b, 'terminal_decision_indices')
+  && (!Object.hasOwn(a, 'terminal_decision_indices')
+    || JSON.stringify(a.terminal_decision_indices) === JSON.stringify(b.terminal_decision_indices));
 async function physicalFile(root, relativePath) {
   check(typeof relativePath === 'string' && relativePath.length > 0 && !isAbsolute(relativePath)
     && !relativePath.includes('\\') && relativePath.split('/').every(p => p && p !== '.' && p !== '..'),
@@ -131,7 +134,14 @@ function validateManifest(m, sources) {
         ? row.proof && typeof row.proof.path === 'string' && hex(row.proof.sha256) : row.proof === undefined)
       && (row.kind === 'native_search_policy-v1'
         ? row.search && typeof row.search.path === 'string' && hex(row.search.sha256) : row.search === undefined)
+      && (!Object.hasOwn(row, 'terminal_decision_indices') || (row.kind === 'native_terminal_value'
+        && Array.isArray(row.terminal_decision_indices) && row.terminal_decision_indices.length > 0
+        && row.terminal_decision_indices.every((value, i, values) => Number.isSafeInteger(value)
+          && value >= 0 && (i === 0 || value > values[i - 1]))))
       && Array.isArray(row.states), 'Invalid manifest record');
+    if (Object.hasOwn(row, 'terminal_decision_indices'))
+      check(JSON.stringify(row.states.map(state => state?.decision_index)) === JSON.stringify(row.terminal_decision_indices),
+        'Terminal decision selection does not match declared states');
     ids.add(row.id);
     for (const [map, key] of [[groupSplits, row.game_group], [openingSplits, row.opening_group], [rawSplits, row.trajectory.sha256]]) {
       check(!map.has(key) || map.get(key) === row.split, 'Group or trajectory spans splits'); map.set(key, row.split);
@@ -242,8 +252,13 @@ export async function prepareNativePolicyValueDataset(options) {
     const trajectory = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(trajectoryRaw));
     check(trajectory?.schema === 'lifeline-native-terminal-trajectory-v1' && trajectory.settings
       && Object.entries(manifest.domain).every(([key, value]) => trajectory.settings[key] === value)
+      && Array.isArray(trajectory.actions)
       && trajectory.initial_state && hex(trajectory.initial_state_sha256)
       && digest(trajectory.initial_state) === trajectory.initial_state_sha256, 'Trajectory domain/genesis identity mismatch');
+    if (Object.hasOwn(record, 'terminal_decision_indices'))
+      check(trajectory.result?.kind === 'natural_terminal'
+        && record.terminal_decision_indices.every(index => index < trajectory.actions.length),
+      'Terminal decision selection outside a natural terminal trajectory');
     let proofPath = null, searchPath = null;
     if (record.kind === 'native_immediate_win_proof-v1') {
       proofPath = await physicalFile(datasetRoot, record.proof.path);
@@ -335,6 +350,7 @@ export async function prepareNativePolicyValueDataset(options) {
         && payload.game_group === record.game_group && payload.opening_group === record.opening_group
         && payload.kind === record.kind && payload.trajectory_sha256 === record.trajectory.sha256
         && (payload.search_sha256 ?? null) === (record.search?.sha256 ?? null)
+        && sameTerminalSelection(payload, record)
         && payload.proof_sha256 === (record.proof?.sha256 ?? null) && Array.isArray(payload.units),
       'Prepared record identity mismatch');
       addStates(stateMap, manifest, record, payload.units, input.initialHash);
@@ -342,6 +358,7 @@ export async function prepareNativePolicyValueDataset(options) {
         opening_group: record.opening_group, kind: record.kind, path: `prepared/${name}`,
         sha256: hash, unit_count: payload.units.length, trajectory_sha256: record.trajectory.sha256,
         proof_sha256: record.proof?.sha256 ?? null,
+        ...(Object.hasOwn(record, 'terminal_decision_indices') ? { terminal_decision_indices: [...record.terminal_decision_indices] } : {}),
         ...(record.search ? { search_sha256: record.search.sha256 } : {}) };
     }
     for (let i = 0; i < cp.completed.length; i++) {
@@ -367,14 +384,16 @@ export async function prepareNativePolicyValueDataset(options) {
       const record = manifest.records[index], input = inputs[index];
       const trajectoryBytes = new Uint8Array(await readFile(input.trajectoryPath));
       const args = { kind: record.kind, trajectoryBytes, trajectorySha256: record.trajectory.sha256, testOnly: manifest.test_only };
+      if (Object.hasOwn(record, 'terminal_decision_indices')) args.terminalDecisionIndices = [...record.terminal_decision_indices];
       if (input.proofPath) { args.proofBytes = new Uint8Array(await readFile(input.proofPath)); args.proofSha256 = record.proof.sha256; }
       if (input.searchPath) { args.searchBytes = new Uint8Array(await readFile(input.searchPath)); args.searchSha256 = record.search.sha256; }
       const output = await prepareNativePolicyValueTargetUnits(args);
       check(output.target_kind === record.kind && output.runtime_admitted === false
-        && output.test_only === manifest.test_only, 'Unexpected target consumer output');
+        && output.test_only === manifest.test_only && sameTerminalSelection(output, record), 'Unexpected target consumer output');
       return { schema: 'lifeline-native-policy-value-prepared-record-v1', identity, index,
         id: record.id, split: record.split, game_group: record.game_group, opening_group: record.opening_group,
         kind: record.kind, trajectory_sha256: record.trajectory.sha256, proof_sha256: record.proof?.sha256 ?? null,
+        ...(Object.hasOwn(record, 'terminal_decision_indices') ? { terminal_decision_indices: [...record.terminal_decision_indices] } : {}),
         ...(record.search ? { search_sha256: record.search.sha256 } : {}),
         units: output.units };
     }
