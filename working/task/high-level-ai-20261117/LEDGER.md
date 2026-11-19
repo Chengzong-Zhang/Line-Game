@@ -1,5 +1,11 @@
 # 持续 Goal 任务表
 
+## 2026-11-19夜间：常驻推理V2实际实现与新包
+
+Terra xhigh terra_fast_reference_v2实现一次校验的私有推理引用与真实检查CLI，Terra xhigh terra_persistent_session_v2实现惰性常驻worker/session及新窗口screen准备器，Terra high terra_v2_independent_review完成反方审查并推动deadline竞争/BUSY修复；root实现adapter、mock重放检查、真实输入模板、单一1h后续协议并实际执行构造/mock/过期拒绝回归。旧V1与普通产品入口保持原源；未跑任何新前向、原生搜索、训练或对局，不把mock当真实parity/收益。
+
+root另复用原builder构建b76离线包c1d8c626…，139资源独立哈希核验通过，BUILT_NOT_BROWSER_VERIFIED；不替换d0或C44ae旧包/会话。九源SHA、命令/退出码和局限见PERSISTENT-INFERENCE-V2-ENGINEERING-RESULT-20261119。后续单一最多1h方案已具体可运行，新时长尚待明确，未创建有效窗口；Goal active。
+
 ## 2026-11-19晚间最新：完整程序一代与后续详细提示词
 
 防守pilot已经03:53:38.689 COMPLETE：新10自然局/201自主行动，replay40局1043value/727policy，300次CUDA joint，canonical8自然8胜，对父d0/M3/M4/GAIL均双座胜，程序满足固定门槛并只更新内部best为b76e4e05…。原10小时04:40已结束；新开局screen未生成运行，不补跑。独立强度、真人、iPhone与扩展域未完成，Goal active。

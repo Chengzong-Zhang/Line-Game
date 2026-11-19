@@ -1,0 +1,96 @@
+{
+  "schema": "lifeline-native-pv-persistent-v2-engineering-result-v1",
+  "status": "IMPLEMENTED_CONSTRUCTOR_AND_MOCK_CHECKED_NOT_LIVE_VALIDATED",
+  "observed_at": "2026-11-19T14:11:40.757Z",
+  "source_sha256": {
+    "web/tools/native-policy-value-trained-inference-v2.mjs": "b5d495908ea334c10771f9be08d47d551120ed166762aa6922bf102d2bb69378",
+    "web/tools/native-pv-arena-adapter-v2.mjs": "514f9fe3c5eb967d21ae87e0f8c1373311f6e47cfeba6f21e0aa52407a7d563e",
+    "web/tools/native-pv-arena-session-v2.mjs": "8c7fc95f19c940033b4e3fbe4938cf5f333190411631bfa3f0a55a595a9326ff",
+    "web/tools/native-pv-arena-worker-v2.mjs": "a022f00b8bad06bc62b732ef6f847078ab06fe49667ed0876aaa8a33d1b39843",
+    "web/tools/verify-native-policy-value-trained-reference-v2.mjs": "e3b0b21fcc18f3e30f1cef8bb7a256ba7e3e9b0686b41ffdc51fbc76b3f34d6a",
+    "web/tools/verify-native-pv-arena-adapter-v2.mjs": "648f43ffbb1ac5c059b541a58c7e70d124f99eca04e90c9a883fc724fda6b18f",
+    "web/tools/verify-native-pv-arena-session-v2.mjs": "3224b73ffd68bf57816c37908304ae941c1954c304edcfa2fe8f8ef404a3e722",
+    "web/tools/verify-native-pv-v2-live-parity.mjs": "4848b2d4507b25baa1cd9e0d552c166e4eb6df6d56322abb97bc63cb060e3b0a",
+    "working/tools/prepare-native-pv-followup-screen-20261119.mjs": "525aa910c50077aec8e1274894ceae334326b2204a85826ab4a2632262900839"
+  },
+  "executed": [
+    {
+      "command": "node web/tools/verify-native-policy-value-trained-reference-v2.mjs",
+      "exit_code": 0,
+      "scope": "Constructor boundaries and structural arithmetic comparison; scores never called"
+    },
+    {
+      "command": "node web/tools/verify-native-pv-arena-session-v2.mjs",
+      "exit_code": 0,
+      "scope": "Mock transport only; reuse, pending requests, deadline/error races, cancellation and close"
+    },
+    {
+      "command": "node --check web/tools/native-pv-arena-adapter-v2.mjs",
+      "exit_code": 0,
+      "scope": "Syntax only"
+    },
+    {
+      "command": "node web/tools/verify-native-pv-arena-adapter-v2.mjs",
+      "exit_code": 0,
+      "scope": "Plain metadata game and mock transport; no native engine or search"
+    }
+  ],
+  "metadata_guard_checks": {
+    "path": "working/tmp/high-level-ai-20261117/v2-metadata-check-1795097404791/result.json",
+    "sha256": "34e02641d2a4029b7af46d771b647df0cf2cb33b718880cc4262f463fb9e749c",
+    "result": {
+      "schema": "lifeline-native-v2-metadata-check-result-v1",
+      "scope": "syntax and metadata only; no scores, native engine, actual worker, search or game execution",
+      "syntax": [
+        {
+          "path": "web/tools/verify-native-pv-v2-live-parity.mjs",
+          "exit_code": 0
+        },
+        {
+          "path": "working/tools/prepare-native-pv-followup-screen-20261119.mjs",
+          "exit_code": 0
+        }
+      ],
+      "static_parity_exit": 0,
+      "static_parity": {
+        "status": "STATIC_METADATA_VALID",
+        "window_active": false,
+        "scope": "Plan/window metadata only; no candidate, prepared input, engine, or scores read"
+      },
+      "expired_actual_window_parity_exit": 1,
+      "expired_parity_output_exists": false,
+      "static_preparer_exit": 0,
+      "static_preparer": {
+        "status": "PASS_PURE_METADATA",
+        "games": 8,
+        "seed": 20261123,
+        "window": "synthetic only"
+      },
+      "expired_actual_window_preparer_exit": 1,
+      "expired_screen_exists": false
+    }
+  },
+  "new_bundle": {
+    "path": "working/tmp/high-level-ai-20261117/native-pv-play-lab-v2/c1d8c62617034bb29aef48263cdb41f9111b992b9015d37b144b79f04d6744b2",
+    "status": "BUILT_NOT_BROWSER_VERIFIED",
+    "version": "c1d8c62617034bb29aef48263cdb41f9111b992b9015d37b144b79f04d6744b2",
+    "candidate_sha256": "b76e4e05bf53a3acc99d60de443180736bd773ed7405d0c02ad0f244f1445637",
+    "resources": 139,
+    "build_receipt_sha256": "47dfeb14442125124fc0ce009a0534ebb0ddea7cb4b88a168ec26ce8c367a2fd",
+    "manifest_sha256": "073047d2cd5ef875a2025efda2be5955c2ee1a3bd4384760fe98502690d8adc5",
+    "resource_hash_audit": "Independent Terra read/hash audit found 139/139 resources match manifest; no browser or inference executed",
+    "runtime_path": "Existing browser v2 play lab with v1 numerical/search modules; independent of the new Node persistent session"
+  },
+  "not_executed": [
+    "V2 actual-model scores/numerical parity",
+    "V2 actual native engine or search",
+    "Fixed-simulation or fixed-time real performance comparison",
+    "New candidate independent opening games",
+    "V2 long-job recovery",
+    "New bundle browser interaction",
+    "iPhone or human strength acceptance"
+  ],
+  "old_compute_deadline_epoch_ms": 1795034400277,
+  "new_authorized_window_created": false,
+  "goal_complete": false
+}

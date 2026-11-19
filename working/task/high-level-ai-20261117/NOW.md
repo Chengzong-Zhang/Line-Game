@@ -2,6 +2,8 @@
 
 Goal active，尚未完成最高棋力、稳定击败用户与现有强AI、手机和全部扩展域。当前没有本任务训练/评估在运行。当前入口为 [详细执行提示词 v6](C-NEXT-ACTION-PROMPT-v6.md)。
 
+22时后增量：V2私有已校验推理引用、惰性常驻session/worker、V2 adapter及三项构造/mock检查已经实现并通过；旧V1/arena/产品入口未改。真实数值/搜索/速度仍未执行。新b76离线包c1d8c626…已构建，139资源哈希核验通过，BUILT_NOT_BROWSER_VERIFIED。下一项已准备为[PERSISTENT-INFERENCE-V2-FOLLOWUP-PROTOCOL-20261119](PERSISTENT-INFERENCE-V2-FOLLOWUP-PROTOCOL-20261119.md)：新共同最多1小时，先<=10分钟真实数值/固定模拟对照，再b76对d0/M3新前缀8局，旧V1路径评棋力、不训练/发布。新时长尚未批准，不创建有效window；模板windowSha256=null。工程结果见working/docs/verification/high-level-ai-20261117/PERSISTENT-INFERENCE-V2-ENGINEERING-RESULT-20261119.md/json。
+
 ## 最新已完成
 
 - 工作树 C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line game，分支 codex/high-level-ai-20261117。原 C:/coding/py/line game 保持只读；保护旧 C44ae tab7、存档、旧包和服务。不 push、部署、付费或自动产品晋升。
@@ -19,7 +21,7 @@ Goal active，尚未完成最高棋力、稳定击败用户与现有强AI、手�
 1. 新b76还没有独立新开局评估。旧四个r2-eval前缀已用于新pilot训练，旧32局不能再当b76的留出集。先冻结b76，再在新明确计算窗口内开展新前缀换座筛查与独立对手评估。
 2. 旧d0最终32局18胜14负（旧C3/8、M3 3/8、M4 5/8、GAIL7/8），均自然、两批零新增单元原生重放已完成。这是旧模型结果，不能与新canonical8/8合并或直接相减胜率。
 3. 防守因果仍待证：旧14败中13局反复实际失子，共122事件，不能由此证明每局可避免或根因已定。完整根覆盖不代表后续应手充分。
-4. 工程改进优先测CPU搜索耗时：逐手Worker冷启动、每次前向validateWeights均为代码事实；占比未测。计划常驻Worker/不可变已验证模型引用，先固定模拟等价，再同十秒比较。不修改旧冻结源。
+4. 工程改进：隔离V2常驻Worker/私有已验证模型引用已实现并通过构造/mock检查；逐手冷启动和逐次validateWeights已在新路径被代码消除，真实收益占比未测。先真实数值/固定模拟等价，再同十秒比较；旧冻结源保留。
 5. 探索/多步应手覆盖按单因素试验；当前uniform priorMix不是Dirichlet，整局tau1。不要同时改奖励/网络/搜索/数据后归因。
 6. iPhone离线十秒、真人盲测、其他棋盘/多人/多起点/拓扑和产品准入均未完成。
 
