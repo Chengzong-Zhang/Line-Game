@@ -1,0 +1,203 @@
+{
+  "scope": "read-only metadata and hash review; not native replay",
+  "candidate_sha256": "b76e4e05bf53a3acc99d60de443180736bd773ed7405d0c02ad0f244f1445637",
+  "parent_sha256": "d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15",
+  "counts": {
+    "terminal": 8,
+    "truncated": 0,
+    "timeout": 0,
+    "error": 0,
+    "identity-error": 0,
+    "no-result": 0,
+    "illegal": 0
+  },
+  "games": [
+    {
+      "id": "opening-canonical-black-0-white-1",
+      "opponent_index": 1,
+      "candidate_seat": "BLACK",
+      "actions": 59,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 25,
+            "WHITE": 20
+          },
+          "leaders": [
+            "BLACK"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-canonical-black-1-white-0",
+      "opponent_index": 1,
+      "candidate_seat": "WHITE",
+      "actions": 23,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 1,
+            "WHITE": 55
+          },
+          "leaders": [
+            "WHITE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-canonical-black-0-white-2",
+      "opponent_index": 2,
+      "candidate_seat": "BLACK",
+      "actions": 28,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 16,
+            "WHITE": 10
+          },
+          "leaders": [
+            "BLACK"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-canonical-black-2-white-0",
+      "opponent_index": 2,
+      "candidate_seat": "WHITE",
+      "actions": 51,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 8,
+            "WHITE": 30
+          },
+          "leaders": [
+            "WHITE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-canonical-black-0-white-3",
+      "opponent_index": 3,
+      "candidate_seat": "BLACK",
+      "actions": 10,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 12,
+            "WHITE": 4
+          },
+          "leaders": [
+            "BLACK"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-canonical-black-3-white-0",
+      "opponent_index": 3,
+      "candidate_seat": "WHITE",
+      "actions": 19,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 6,
+            "WHITE": 39
+          },
+          "leaders": [
+            "WHITE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-canonical-black-0-white-4",
+      "opponent_index": 4,
+      "candidate_seat": "BLACK",
+      "actions": 12,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 12,
+            "WHITE": 3
+          },
+          "leaders": [
+            "BLACK"
+          ]
+        }
+      }
+    },
+    {
+      "id": "opening-canonical-black-4-white-0",
+      "opponent_index": 4,
+      "candidate_seat": "WHITE",
+      "actions": 23,
+      "result": {
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 5,
+            "WHITE": 58
+          },
+          "leaders": [
+            "WHITE"
+          ]
+        }
+      }
+    }
+  ],
+  "score": 8,
+  "incumbent_score": 2,
+  "selection_pass": true,
+  "runtime_admitted": false,
+  "summary_source_pins_checked": 78,
+  "summary_source_mismatches": 0,
+  "spec_source_pins_checked": 78,
+  "spec_source_mismatches": 0,
+  "summary_does_not_cover_11_of_job_89_identity_files": true,
+  "arena_identity": "69eaa7a6dd471cb5bba54981e1eafe0d069bc7f8409ae1f7b69bb8f34057c31f",
+  "dev_checkpoint_integrity_recomputed": true,
+  "cycle_integrity_recomputed": true,
+  "plan_pins_match": true,
+  "decision_equals_cycle": true,
+  "completion_epoch_ms": 1795031618689,
+  "deadline_epoch_ms": 1795034400277,
+  "transfer_screen": "No directory found under working/tmp/high-level-ai-20261117; no run evidence",
+  "hashes": {
+    "g001/dev/summary.json": "a316c0b31660eafcd2de2bf863615072de55908b165bdaf2ee9b71ac82cd63ba",
+    "g001/dev/checkpoint.json": "6b677c80d4791f07b3678ac341a439e146f7fd3a706226251655ff5db667225b",
+    "g001/development-decision.json": "8956d752949e468458043a00acdc4f503fb1e005ff270fdbbcafc51854e4af8a",
+    "cycle-checkpoint.json": "266076c1bbe64cd0d6f02e866ae8dde6f8f44c6b9a9936cdb86f8e4281ff9f8b",
+    "g001/dev/plan.json": "f0b061f45672c56904d097be7ad2bb5352ffe212d29308cfa79b5060fdc06e5d",
+    "g001/dev/worker-1.exit.json": "108a50a6fb7ab0ad4f26065f5bb06c1ad38d534b97914f72389cd6847dba2216",
+    "g001/dev/config.json": "f15b1b874d8c6072b22900e4f553fd03d1f3e9f882ad52b34e9c8d970c175d87",
+    "g001/dev/job.json": "9440e0421afc7d2cd244c33b4c5a59f214a2a750c283c7842db6baf66e76b8f0",
+    "g001/dev-spec.json": "841b2abd3b7dc99ffacd336757f2996cfe039d3fc404157b577e28e4237cfa17",
+    "g001/replay-1/manifest.json": "e926395d8bc4742bc445ba2fff8ddd76c5b7c24b505482ec7d885149bfb9e413"
+  },
+  "minimax_action_metadata": {
+    "scope": "checkpoint action searchStats; worker-reported, not independent depth proof",
+    "requested_depth_3": {
+      "actions": 38,
+      "completed_depth_3_partial_false": 26,
+      "completed_depth_0_partial_true": 12
+    },
+    "requested_depth_4": {
+      "actions": 13,
+      "completed_depth_0_partial_true": 13
+    },
+    "algorithm": "minimax",
+    "effective_decision_ms": 5000
+  }
+}

@@ -1,5 +1,15 @@
 # 持续 Goal 任务表
 
+## 2026-11-19晚间最新：完整程序一代与后续详细提示词
+
+防守pilot已经03:53:38.689 COMPLETE：新10自然局/201自主行动，replay40局1043value/727policy，300次CUDA joint，canonical8自然8胜，对父d0/M3/M4/GAIL均双座胜，程序满足固定门槛并只更新内部best为b76e4e05…。原10小时04:40已结束；新开局screen未生成运行，不补跑。独立强度、真人、iPhone与扩展域未完成，Goal active。
+
+本次实际Terra分工：terra_pilot_results/high完成dev结果/来源/完成时间核验和实际请求/完成深度分项；terra_algorithm_plan/xhigh完成具体V2模型复用、应手覆盖、探索的反方设计，并复核主提示词；terra_transfer_tool_fix/high修复评测来源绑定、Windows路径/进程身份和自然/失败分母，并通过纯元数据检查。root整合约25KB详细[C-NEXT-ACTION-PROMPT-v6](C-NEXT-ACTION-PROMPT-v6.md)、精简NOW入口并归档紧凑报告。没有新增引擎/模型/搜索/训练/对局或外部发布。
+
+归档操作记录：dev报告曾误在原入口新建，已移回指定工作树；root确认原入口对应MD/JSON路径均不存在，没有覆盖原有文件。
+
+后续整体先冻结新best验证泛化；实质工程优先测每次forward的validateWeights与逐手Worker冷启动，确认热点后用隔离V2已验证不可变引用/常驻Worker并做固定模拟等价及同预算棋力对照。具体方案不是已实现/实测收益。以下较早状态不覆盖本节。
+
 ## 浏览器可试玩后续
 
 Terra xhigh实现浏览器SHA/快照比较原语及对照fixture；Terra high接C worker/决策与共享宿主，并独立重放八份UI导出；root完成C构建、三状态Node/浏览器改接数值/根统计对照和真实浏览器在线/停源离线测试，修复画布定位。最终fa269a93…包已留作本机试玩，候选仍44ae79ca…，未新训练或做棋力批量。报告NATIVE-C-BROWSER-PLAY-RESULT-20261118；真人盲测、iPhone和整体Goal仍未完成。
