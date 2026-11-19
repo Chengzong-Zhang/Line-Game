@@ -130,3 +130,9 @@ working/docs/verification/high-level-ai-20261117/AUTO-LOOP1-VALUE-INPUT-ALIAS-CH
 working/task/high-level-ai-20261117/DEFENSE-QUALITY-PILOT-1-CONFIG-20261119.json -text
 working/tools/prepare-defense-quality-pilot-20261119.mjs -text whitespace=cr-at-eol
 working/tools/resume-native-loop-job-20261119.ps1 -text whitespace=cr-at-eol
+
+# Defense-quality review and future screen keep inspected source/evidence bytes.
+working/task/high-level-ai-20261117/prepare-defense-quality-transfer-screen-20261119.mjs -text whitespace=cr-at-eol
+working/task/high-level-ai-20261117/report-defense-quality-transfer-screen-20261119.mjs -text whitespace=cr-at-eol
+working/task/high-level-ai-20261117/DEFENSE-QUALITY-TRANSFER-SCREEN-PROTOCOL-20261119.md -text
+working/docs/verification/high-level-ai-20261117/DEFENSE-QUALITY-PILOT-1-*-REVIEW-20261119.* -text
