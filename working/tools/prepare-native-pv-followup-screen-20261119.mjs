@@ -6,7 +6,7 @@ import {resolve,dirname,basename,relative,isAbsolute,sep} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 const repo=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
 const taskDir=resolve(repo,'working/task/high-level-ai-20261117');
-const contractFiles={preparer:fileURLToPath(import.meta.url),original_preparer:resolve(taskDir,'prepare-defense-quality-transfer-screen-20261119.mjs'),reporter:resolve(taskDir,'report-defense-quality-transfer-screen-20261119.mjs'),protocol:resolve(taskDir,'DEFENSE-QUALITY-TRANSFER-SCREEN-PROTOCOL-20261119.md'),followup_protocol:resolve(taskDir,'PERSISTENT-INFERENCE-V2-FOLLOWUP-PROTOCOL-20261119.md')};
+const contractFiles={preparer:fileURLToPath(import.meta.url),original_preparer:resolve(taskDir,'prepare-defense-quality-transfer-screen-20261119.mjs'),reporter:resolve(taskDir,'report-defense-quality-transfer-screen-20261119.mjs'),protocol:resolve(taskDir,'DEFENSE-QUALITY-TRANSFER-SCREEN-PROTOCOL-20261119.md'),followup_protocol:resolve(taskDir,'PERSISTENT-INFERENCE-V2-FOLLOWUP-PROTOCOL-20261119.md'),followup_10h_protocol:resolve(taskDir,'PERSISTENT-INFERENCE-V2-FOLLOWUP-10H-20261119.md')};
 const total=resolve(repo,'working/tmp/high-level-ai-20261117/native-search-joint-10h-1794998400277');
 const pilot=resolve(total,'defense-quality-pilot-1'),scratch=resolve(repo,'working/tmp/high-level-ai-20261117');
 const seed=20261123;
@@ -22,7 +22,7 @@ function validateWindow(w,now){
  check(w?.schema==='lifeline-authorized-compute-window-v1'&&typeof w.authorization==='string'&&w.authorization.trim().length>0
   &&typeof w.scope==='string'&&/(?:^|[^a-z0-9-])native-pv-followup-screen(?:$|[^a-z0-9-])/.test(w.scope)&&Number.isSafeInteger(w.start_epoch_ms)
   &&Number.isSafeInteger(w.deadline_epoch_ms)&&Number.isSafeInteger(w.max_wall_ms)
-  &&w.max_wall_ms>0&&w.max_wall_ms<=3600000&&w.deadline_epoch_ms-w.start_epoch_ms===w.max_wall_ms
+  &&w.max_wall_ms>0&&w.max_wall_ms<=36000000&&w.deadline_epoch_ms-w.start_epoch_ms===w.max_wall_ms
   &&w.start_epoch_ms!==1794998400277&&w.start_epoch_ms<=now&&w.deadline_epoch_ms-now>=900000,
  'Invalid, old, future, expired or insufficient independent compute window');
 }
@@ -39,11 +39,12 @@ const opts=parseArgs(process.argv.slice(2));
 if(opts.mode==='--check-static'){
  const s=schedule([{id:'a'},{id:'b'}]),now=1800000000000,valid={schema:'lifeline-authorized-compute-window-v1',authorization:'fixture',scope:'native-pv-followup-screen',start_epoch_ms:now-1000,deadline_epoch_ms:now+3599000,max_wall_ms:3600000};
  validateWindow(valid,now);
+ validateWindow({...valid,deadline_epoch_ms:now+35999000,max_wall_ms:36000000},now);
  const invalid=[
   [{...valid,start_epoch_ms:1794998400277,deadline_epoch_ms:1795002000277},1794998400278],
   [{...valid,start_epoch_ms:now+1,deadline_epoch_ms:now+3600001},now],
   [{...valid,start_epoch_ms:now-3600001,deadline_epoch_ms:now-1},now],
-  [{...valid,start_epoch_ms:now-1000,deadline_epoch_ms:now+3600000,max_wall_ms:3601000},now],
+  [{...valid,start_epoch_ms:now-1000,deadline_epoch_ms:now+36000000,max_wall_ms:36001000},now],
   [{...valid,schema:'wrong'},now], [{...valid,scope:'native-pv-v2-live-parity'},now],
   [{...valid,start_epoch_ms:now-3000000,deadline_epoch_ms:now+600000},now]
  ];

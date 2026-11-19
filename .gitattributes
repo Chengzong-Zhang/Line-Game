@@ -149,3 +149,7 @@ web/tools/verify-native-pv-v2-live-parity.mjs -text whitespace=cr-at-eol
 working/tools/prepare-native-pv-followup-screen-20261119.mjs -text whitespace=cr-at-eol
 working/task/high-level-ai-20261117/PERSISTENT-INFERENCE-V2-FOLLOWUP-PROTOCOL-20261119.md -text
 working/task/high-level-ai-20261117/PERSISTENT-INFERENCE-V2-LIVE-PLAN-TEMPLATE-20261119.json -text
+working/task/high-level-ai-20261117/PERSISTENT-INFERENCE-V2-FOLLOWUP-10H-20261119.md -text
+working/tools/resume-native-pv-followup-login-20261119.ps1 -text whitespace=cr-at-eol
+working/tools/hold-native-pv-followup-awake-20261119.ps1 -text whitespace=cr-at-eol
+working/docs/verification/high-level-ai-20261117/PERSISTENT-INFERENCE-V2-LIVE-REVIEW-20261119.* -text
