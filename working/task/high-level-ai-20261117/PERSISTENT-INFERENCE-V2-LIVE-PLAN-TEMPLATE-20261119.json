@@ -1,0 +1,35 @@
+{
+  "schema": "lifeline-native-pv-v2-live-check-plan-v1",
+  "windowSha256": null,
+  "candidatePath": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\defense-quality-pilot-1\\g001\\fit\\candidate.json",
+  "candidateSha256": "b76e4e05bf53a3acc99d60de443180736bd773ed7405d0c02ad0f244f1445637",
+  "preparedPath": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\defense-quality-pilot-1\\g001\\fit\\prepared\\00000000.json",
+  "preparedSha256": "940898d9c87d0fc0e45483990c60b819b8336f8806c6ed75e981528c000eb0b0",
+  "unitIndices": [
+    0,
+    16,
+    32
+  ],
+  "selection": {
+    "identity": "8f23a51957d8bedb7f21d7e72db71b83dd30a541c1f28faff4283213b7c96d06",
+    "size": 11,
+    "testOnly": false,
+    "embeddedBodySha256": "3f29e02fbb1e109065e440f444aa270ff61b7b4e4a2f0057188d1ec6ec328e1a",
+    "step": 300,
+    "mode": "joint"
+  },
+  "searchProfile": {
+    "strategy": "native-pv-puct-v1",
+    "candidatePath": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-search-joint-10h-1794998400277\\defense-quality-pilot-1\\g001\\fit\\candidate.json",
+    "candidateSha256": "b76e4e05bf53a3acc99d60de443180736bd773ed7405d0c02ad0f244f1445637",
+    "testOnly": false,
+    "timeLimitMs": 10000,
+    "searchTimeMs": 7500,
+    "maxSimulations": 16,
+    "maxNodes": 256,
+    "maxDepth": 8,
+    "cPuct": 1.4,
+    "priorMix": 0.05,
+    "proofTimeMs": 0
+  }
+}

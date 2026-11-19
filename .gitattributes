@@ -136,3 +136,16 @@ working/task/high-level-ai-20261117/prepare-defense-quality-transfer-screen-2026
 working/task/high-level-ai-20261117/report-defense-quality-transfer-screen-20261119.mjs -text whitespace=cr-at-eol
 working/task/high-level-ai-20261117/DEFENSE-QUALITY-TRANSFER-SCREEN-PROTOCOL-20261119.md -text
 working/docs/verification/high-level-ai-20261117/DEFENSE-QUALITY-PILOT-1-*-REVIEW-20261119.* -text
+
+# Isolated persistent inference retains the reviewed/tested bytes.
+web/tools/native-policy-value-trained-inference-v2.mjs -text whitespace=cr-at-eol
+web/tools/native-pv-arena-adapter-v2.mjs -text whitespace=cr-at-eol
+web/tools/native-pv-arena-session-v2.mjs -text whitespace=cr-at-eol
+web/tools/native-pv-arena-worker-v2.mjs -text whitespace=cr-at-eol
+web/tools/verify-native-policy-value-trained-reference-v2.mjs -text whitespace=cr-at-eol
+web/tools/verify-native-pv-arena-adapter-v2.mjs -text whitespace=cr-at-eol
+web/tools/verify-native-pv-arena-session-v2.mjs -text whitespace=cr-at-eol
+web/tools/verify-native-pv-v2-live-parity.mjs -text whitespace=cr-at-eol
+working/tools/prepare-native-pv-followup-screen-20261119.mjs -text whitespace=cr-at-eol
+working/task/high-level-ai-20261117/PERSISTENT-INFERENCE-V2-FOLLOWUP-PROTOCOL-20261119.md -text
+working/task/high-level-ai-20261117/PERSISTENT-INFERENCE-V2-LIVE-PLAN-TEMPLATE-20261119.json -text
