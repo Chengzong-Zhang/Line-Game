@@ -139,6 +139,8 @@ working/docs/verification/high-level-ai-20261117/DEFENSE-QUALITY-PILOT-1-*-REVIE
 
 # Isolated persistent inference retains the reviewed/tested bytes.
 web/tools/native-policy-value-trained-inference-v2.mjs -text whitespace=cr-at-eol
+web/tools/native-policy-value-trained-inference-v3.mjs -text whitespace=cr-at-eol
+web/tools/verify-native-policy-value-trained-inference-v3.mjs -text whitespace=cr-at-eol
 web/tools/native-pv-arena-adapter-v2.mjs -text whitespace=cr-at-eol
 web/tools/native-pv-arena-session-v2.mjs -text whitespace=cr-at-eol
 web/tools/native-pv-arena-worker-v2.mjs -text whitespace=cr-at-eol

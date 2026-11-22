@@ -1,0 +1,51 @@
+{
+  "schema": "lifeline-inference-v3-real-parity-bench-v1",
+  "status": "EXACT_PARITY_AND_SCOPED_BENCH_COMPLETE",
+  "candidate_sha256": "8a20937fc2ef0a916e6d17e57af55eb5040aa8e4a5d2155baea8a0cc3c992567",
+  "prepared_index_sha256": "76a0db8d0bde0cd9475ff898bc1de4d80cc52a31ee709860ab5cdfe69e64a0da",
+  "source_hashes": {
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tools\\verify-INFERENCE-V3-REAL-v1-20261122.mjs": "493556359eaad7160d986e3f2de09484c9906152228179a900f1234524d35a84",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\native-policy-value-trained-inference-v2.mjs": "b5d495908ea334c10771f9be08d47d551120ed166762aa6922bf102d2bb69378",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\native-policy-value-trained-inference-v3.mjs": "dd197bed54cd8af21f918455d59d9b0941ba4b2876f8622c4466f5fcfa0372fe"
+  },
+  "exact_observations": 1403,
+  "corpus_size": 32,
+  "balanced_rounds": [
+    {
+      "round": 0,
+      "order": "v2-v3",
+      "v2_ms": 287.7494999999981,
+      "v3_ms": 576.9124000000011,
+      "v2_over_v3": 0.49877503066322987
+    },
+    {
+      "round": 1,
+      "order": "v3-v2",
+      "v2_ms": 287.27210000000196,
+      "v3_ms": 539.7102999999988,
+      "v2_over_v3": 0.5322709238641593
+    },
+    {
+      "round": 2,
+      "order": "v2-v3",
+      "v2_ms": 270.6872000000003,
+      "v3_ms": 560.4618000000046,
+      "v2_over_v3": 0.4829717208202202
+    },
+    {
+      "round": 3,
+      "order": "v3-v2",
+      "v2_ms": 268.8466000000044,
+      "v3_ms": 552.003300000004,
+      "v2_over_v3": 0.48703803038859095
+    }
+  ],
+  "checksum": 16.045144003828003,
+  "aggregate_v2_over_v3": 0.5000051590610296,
+  "elapsed_ms": 41258.2387,
+  "limitations": [
+    "Same 1403-row retained corpus, not all reachable states or strength.",
+    "Single Node process while development search runs; CPU timing can vary. No phone timing.",
+    "No training, search, active source replacement, or model promotion."
+  ]
+}
