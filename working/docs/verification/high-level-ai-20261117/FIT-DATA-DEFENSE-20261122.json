@@ -1,0 +1,641 @@
+{
+  "schema": "lifeline-prepared-defense-data-audit-v1",
+  "scope": "read-only aggregates; no model/search or action-quality claims",
+  "file_sha256": {
+    "fit_config": "a74e7aa37aeb1b15ca8fd7b4a110ada9f44fe23cb833ec8d3e5b16e682df10d1",
+    "replay_manifest": "79007020d7c4b9abfe74ae819dfe9de6df7c2389a5dba21f8f07c751d819d309",
+    "prepared_index": "76a0db8d0bde0cd9475ff898bc1de4d80cc52a31ee709860ab5cdfe69e64a0da",
+    "arena_config": "5dff6f5ada63b26a5e3fe274b701d27433bf7f6071ea0664cf8f81fea54026b8",
+    "arena_checkpoint": "0d4aa9a6466a7b0f378614acb9b94c61fc280dc6da1bb86193a10aca56d8e27c"
+  },
+  "planned_g1_games": 24,
+  "g1_outcomes": {
+    "terminal": 18,
+    "timeout": 6
+  },
+  "retained_games": 53,
+  "record_counts": [
+    {
+      "key": [
+        "new-v8",
+        "train",
+        "natural_terminal",
+        "native_search_policy-v1"
+      ],
+      "count": 10
+    },
+    {
+      "key": [
+        "new-v8",
+        "train",
+        "natural_terminal",
+        "native_terminal_value"
+      ],
+      "count": 10
+    },
+    {
+      "key": [
+        "new-v8",
+        "train",
+        "timeout",
+        "native_search_policy-v1"
+      ],
+      "count": 5
+    },
+    {
+      "key": [
+        "new-v8",
+        "validation",
+        "natural_terminal",
+        "native_search_policy-v1"
+      ],
+      "count": 8
+    },
+    {
+      "key": [
+        "new-v8",
+        "validation",
+        "natural_terminal",
+        "native_terminal_value"
+      ],
+      "count": 8
+    },
+    {
+      "key": [
+        "old-v1",
+        "train",
+        "natural_terminal",
+        "native_search_policy-v1"
+      ],
+      "count": 22
+    },
+    {
+      "key": [
+        "old-v1",
+        "train",
+        "natural_terminal",
+        "native_terminal_value"
+      ],
+      "count": 22
+    },
+    {
+      "key": [
+        "old-v1",
+        "validation",
+        "natural_terminal",
+        "native_search_policy-v1"
+      ],
+      "count": 8
+    },
+    {
+      "key": [
+        "old-v1",
+        "validation",
+        "natural_terminal",
+        "native_terminal_value"
+      ],
+      "count": 8
+    }
+  ],
+  "game_counts": [
+    {
+      "key": [
+        "new-v8",
+        "train",
+        "natural_terminal"
+      ],
+      "count": 10
+    },
+    {
+      "key": [
+        "new-v8",
+        "train",
+        "timeout"
+      ],
+      "count": 5
+    },
+    {
+      "key": [
+        "new-v8",
+        "validation",
+        "natural_terminal"
+      ],
+      "count": 8
+    },
+    {
+      "key": [
+        "old-v1",
+        "train",
+        "natural_terminal"
+      ],
+      "count": 22
+    },
+    {
+      "key": [
+        "old-v1",
+        "validation",
+        "natural_terminal"
+      ],
+      "count": 8
+    }
+  ],
+  "row_masks": [
+    {
+      "key": [
+        "new-v8",
+        "train",
+        "natural_terminal",
+        "no-policy",
+        "value"
+      ],
+      "count": 13
+    },
+    {
+      "key": [
+        "new-v8",
+        "train",
+        "natural_terminal",
+        "policy",
+        "value"
+      ],
+      "count": 211
+    },
+    {
+      "key": [
+        "new-v8",
+        "train",
+        "timeout",
+        "policy",
+        "no-value"
+      ],
+      "count": 15
+    },
+    {
+      "key": [
+        "new-v8",
+        "validation",
+        "natural_terminal",
+        "no-policy",
+        "value"
+      ],
+      "count": 8
+    },
+    {
+      "key": [
+        "new-v8",
+        "validation",
+        "natural_terminal",
+        "policy",
+        "value"
+      ],
+      "count": 314
+    },
+    {
+      "key": [
+        "old-v1",
+        "train",
+        "natural_terminal",
+        "no-policy",
+        "value"
+      ],
+      "count": 160
+    },
+    {
+      "key": [
+        "old-v1",
+        "train",
+        "natural_terminal",
+        "policy",
+        "value"
+      ],
+      "count": 400
+    },
+    {
+      "key": [
+        "old-v1",
+        "validation",
+        "natural_terminal",
+        "no-policy",
+        "value"
+      ],
+      "count": 82
+    },
+    {
+      "key": [
+        "old-v1",
+        "validation",
+        "natural_terminal",
+        "policy",
+        "value"
+      ],
+      "count": 200
+    }
+  ],
+  "value_targets": [
+    {
+      "key": [
+        "new-v8",
+        "train",
+        "natural_terminal",
+        "-1"
+      ],
+      "count": 106
+    },
+    {
+      "key": [
+        "new-v8",
+        "train",
+        "natural_terminal",
+        "1"
+      ],
+      "count": 118
+    },
+    {
+      "key": [
+        "new-v8",
+        "validation",
+        "natural_terminal",
+        "-1"
+      ],
+      "count": 154
+    },
+    {
+      "key": [
+        "new-v8",
+        "validation",
+        "natural_terminal",
+        "1"
+      ],
+      "count": 168
+    },
+    {
+      "key": [
+        "old-v1",
+        "train",
+        "natural_terminal",
+        "-1"
+      ],
+      "count": 264
+    },
+    {
+      "key": [
+        "old-v1",
+        "train",
+        "natural_terminal",
+        "1"
+      ],
+      "count": 296
+    },
+    {
+      "key": [
+        "old-v1",
+        "validation",
+        "natural_terminal",
+        "-1"
+      ],
+      "count": 134
+    },
+    {
+      "key": [
+        "old-v1",
+        "validation",
+        "natural_terminal",
+        "1"
+      ],
+      "count": 148
+    }
+  ],
+  "policy_outcomes": [
+    {
+      "key": [
+        "new-v8",
+        "train",
+        "natural_terminal",
+        "-1"
+      ],
+      "count": 105
+    },
+    {
+      "key": [
+        "new-v8",
+        "train",
+        "natural_terminal",
+        "1"
+      ],
+      "count": 106
+    },
+    {
+      "key": [
+        "new-v8",
+        "train",
+        "timeout",
+        "None"
+      ],
+      "count": 15
+    },
+    {
+      "key": [
+        "new-v8",
+        "validation",
+        "natural_terminal",
+        "-1"
+      ],
+      "count": 154
+    },
+    {
+      "key": [
+        "new-v8",
+        "validation",
+        "natural_terminal",
+        "1"
+      ],
+      "count": 160
+    },
+    {
+      "key": [
+        "old-v1",
+        "train",
+        "natural_terminal",
+        "-1"
+      ],
+      "count": 195
+    },
+    {
+      "key": [
+        "old-v1",
+        "train",
+        "natural_terminal",
+        "1"
+      ],
+      "count": 205
+    },
+    {
+      "key": [
+        "old-v1",
+        "validation",
+        "natural_terminal",
+        "-1"
+      ],
+      "count": 107
+    },
+    {
+      "key": [
+        "old-v1",
+        "validation",
+        "natural_terminal",
+        "1"
+      ],
+      "count": 93
+    }
+  ],
+  "new_actor_profiles": [
+    {
+      "key": [
+        "train",
+        "natural_terminal",
+        "minimax",
+        "value-only"
+      ],
+      "count": 4
+    },
+    {
+      "key": [
+        "train",
+        "natural_terminal",
+        "native-pv-puct-v1:0",
+        "policy"
+      ],
+      "count": 106
+    },
+    {
+      "key": [
+        "train",
+        "natural_terminal",
+        "native-pv-puct-v1:0",
+        "value-only"
+      ],
+      "count": 5
+    },
+    {
+      "key": [
+        "train",
+        "natural_terminal",
+        "native-pv-puct-v1:1",
+        "policy"
+      ],
+      "count": 60
+    },
+    {
+      "key": [
+        "train",
+        "natural_terminal",
+        "native-pv-puct-v1:1",
+        "value-only"
+      ],
+      "count": 3
+    },
+    {
+      "key": [
+        "train",
+        "natural_terminal",
+        "native-pv-puct-v1:4",
+        "policy"
+      ],
+      "count": 45
+    },
+    {
+      "key": [
+        "train",
+        "natural_terminal",
+        "native-pv-puct-v1:4",
+        "value-only"
+      ],
+      "count": 1
+    },
+    {
+      "key": [
+        "train",
+        "timeout",
+        "native-pv-puct-v1:0",
+        "policy"
+      ],
+      "count": 10
+    },
+    {
+      "key": [
+        "train",
+        "timeout",
+        "native-pv-puct-v1:3",
+        "policy"
+      ],
+      "count": 5
+    },
+    {
+      "key": [
+        "validation",
+        "natural_terminal",
+        "native-pv-puct-v1:0",
+        "policy"
+      ],
+      "count": 155
+    },
+    {
+      "key": [
+        "validation",
+        "natural_terminal",
+        "native-pv-puct-v1:0",
+        "value-only"
+      ],
+      "count": 3
+    },
+    {
+      "key": [
+        "validation",
+        "natural_terminal",
+        "native-pv-puct-v1:1",
+        "policy"
+      ],
+      "count": 81
+    },
+    {
+      "key": [
+        "validation",
+        "natural_terminal",
+        "native-pv-puct-v1:1",
+        "value-only"
+      ],
+      "count": 4
+    },
+    {
+      "key": [
+        "validation",
+        "natural_terminal",
+        "native-pv-puct-v1:3",
+        "policy"
+      ],
+      "count": 41
+    },
+    {
+      "key": [
+        "validation",
+        "natural_terminal",
+        "native-pv-puct-v1:3",
+        "value-only"
+      ],
+      "count": 1
+    },
+    {
+      "key": [
+        "validation",
+        "natural_terminal",
+        "native-pv-puct-v1:4",
+        "policy"
+      ],
+      "count": 37
+    }
+  ],
+  "policy_feature_proxies": [
+    {
+      "key": [
+        "new-v8",
+        "train",
+        "natural_terminal"
+      ],
+      "rows": 211,
+      "mean_cut_mass": 0.38657288577338983,
+      "mean_uniform_cut_mass": 0.1423790242680229,
+      "mean_capture_mass": 0.2620184470554397,
+      "mean_own_line_mass": 0.1255945727574306,
+      "mean_pass_mass": 0.011806841721649116,
+      "mean_peak": 0.47476326154184056,
+      "states_with_cut_option": 165,
+      "median_visits": 371,
+      "median_roots": 20
+    },
+    {
+      "key": [
+        "new-v8",
+        "train",
+        "timeout"
+      ],
+      "rows": 15,
+      "mean_cut_mass": 0.13737125964366706,
+      "mean_uniform_cut_mass": 0.017503545305269444,
+      "mean_capture_mass": 0.07579231227524601,
+      "mean_own_line_mass": 0.11308816737618037,
+      "mean_pass_mass": 0.004345127835999407,
+      "mean_peak": 0.34604118456024546,
+      "states_with_cut_option": 5,
+      "median_visits": 460,
+      "median_roots": 29
+    },
+    {
+      "key": [
+        "new-v8",
+        "validation",
+        "natural_terminal"
+      ],
+      "rows": 314,
+      "mean_cut_mass": 0.4311385198027453,
+      "mean_uniform_cut_mass": 0.19079463238016706,
+      "mean_capture_mass": 0.24039671232095577,
+      "mean_own_line_mass": 0.13158230899431406,
+      "mean_pass_mass": 0.02020279365955021,
+      "mean_peak": 0.5424932282549889,
+      "states_with_cut_option": 232,
+      "median_visits": 403.5,
+      "median_roots": 19.0
+    },
+    {
+      "key": [
+        "old-v1",
+        "train",
+        "natural_terminal"
+      ],
+      "rows": 400,
+      "mean_cut_mass": 0.38124602795611146,
+      "mean_uniform_cut_mass": 0.18046109904176366,
+      "mean_capture_mass": 0.20745922355383656,
+      "mean_own_line_mass": 0.143138511373864,
+      "mean_pass_mass": 0.02434090172991974,
+      "mean_peak": 0.5009401394159793,
+      "states_with_cut_option": 302,
+      "median_visits": 93.0,
+      "median_roots": 20.0
+    },
+    {
+      "key": [
+        "old-v1",
+        "validation",
+        "natural_terminal"
+      ],
+      "rows": 200,
+      "mean_cut_mass": 0.45488788074166464,
+      "mean_uniform_cut_mass": 0.19194879564839987,
+      "mean_capture_mass": 0.21298651176190553,
+      "mean_own_line_mass": 0.17915465311383563,
+      "mean_pass_mass": 0.0429245120881418,
+      "mean_peak": 0.55043971558316,
+      "states_with_cut_option": 143,
+      "median_visits": 84.0,
+      "median_roots": 18.0
+    }
+  ],
+  "train_per_game_rows": {
+    "games": 37,
+    "min": 1,
+    "median": 17,
+    "max": 66,
+    "top_5_rows": 269,
+    "total_rows": 799
+  },
+  "split_audit": {
+    "shared_genesis_cross_split_states": 0,
+    "shared_genesis_cross_split_units": 0,
+    "validation_units": 604,
+    "shared_genesis_validation_units": 0,
+    "shared_genesis_validation_fraction": 0,
+    "same_split_duplicate_units": 55,
+    "policy": "Only explicit actual decision-zero genesis may overlap splits; primary validation must exclude it. Same-split repeats are retained and counted."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "lifeline-same-heldout-loss-comparison-v1",
+  "status": "COMPLETE_READ_ONLY_NOT_STRENGTH",
+  "source_sha256": "ca1c553b8719e1dd1c76c660ac132e3c398e8e3fe6773dcacc9f594845758b4d",
+  "receipt_sha256": "cddc35611ae6bf865c5ee0ea4d23e7e12e2793ff6b18f82b5dda2664aea411c8",
+  "candidate_sha256": "8a20937fc2ef0a916e6d17e57af55eb5040aa8e4a5d2155baea8a0cc3c992567",
+  "parent_sha256": "d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15",
+  "validation_rows": 604,
+  "device": "cuda",
+  "results": {
+    "parent": {
+      "rows": 604,
+      "policy_count": 514,
+      "value_count": 604,
+      "policy_loss": 1.9851434992350898,
+      "value_loss": 0.9628291488532593
+    },
+    "candidate": {
+      "rows": 604,
+      "policy_count": 514,
+      "value_count": 604,
+      "policy_loss": 1.8598415116283042,
+      "value_loss": 0.9517895904745882
+    }
+  },
+  "zero_value_mse": 1.0,
+  "uniform_legal_policy_cross_entropy": 2.5884952796629817,
+  "policy_target_entropy": 1.564796437613053,
+  "changed_parameter_tensors": 24,
+  "elapsed_seconds": 33.98500000000058,
+  "limitation": "Same retained heldout targets; correlated rows and prior training selection are not independent strength evidence."
+}

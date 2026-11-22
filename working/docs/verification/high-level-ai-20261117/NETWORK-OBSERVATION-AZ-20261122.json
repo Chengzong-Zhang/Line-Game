@@ -1,0 +1,29 @@
+{
+  "schema": "lifeline-value-observation-audit-v1",
+  "prepared_index_sha256": "76a0db8d0bde0cd9475ff898bc1de4d80cc52a31ee709860ab5cdfe69e64a0da",
+  "rows": 1403,
+  "unique_nodes_relations": 1346,
+  "repeated_input_groups": 33,
+  "different_legal_mask_groups": 0,
+  "different_history_set_groups": 2,
+  "different_history_set_rows": 8,
+  "mixed_value_groups": 14,
+  "mixed_value_rows": 43,
+  "mixed_groups_with_same_history_opposite_outcomes": 14,
+  "groups_spanning_splits": 0,
+  "by_split": {
+    "train": {
+      "value_rows": 784,
+      "mixed_input_groups": 10,
+      "mixed_input_rows": 31,
+      "unconstrained_empirical_mse_lower_bound": 0.03592687074829932
+    },
+    "validation": {
+      "value_rows": 604,
+      "mixed_input_groups": 4,
+      "mixed_input_rows": 12,
+      "unconstrained_empirical_mse_lower_bound": 0.018211920529801324
+    }
+  },
+  "scope": "value input equality and empirical targets only; no model inference, causal claim or general reachable-state proof"
+}

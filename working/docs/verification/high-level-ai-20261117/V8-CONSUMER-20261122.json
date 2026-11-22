@@ -27,5 +27,14 @@
   "limitations": [
     "No training, model forward, GPU use, new candidate, or admission.",
     "Strict transport identities and producer-source pins are integrity checks, not independent strength validation."
-  ]
+  ],
+  "controller_prepare_only_resume": {
+    "status": "PREPARED_NOT_TRAINED",
+    "completed_records": 101,
+    "new_records": 0,
+    "reported_exit_code": 75,
+    "powershell_outer_exit_code": 1,
+    "prepared_index_sha256": "76a0db8d0bde0cd9475ff898bc1de4d80cc52a31ee709860ab5cdfe69e64a0da",
+    "scope": "isolated copied prepared root; marker only, no independent supervision or training"
+  }
 }
