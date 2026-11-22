@@ -202,6 +202,9 @@ working/tools/check-native-generalization-workflow-v1.mjs -text whitespace=cr-at
 working/tools/check-native-generalization-v4-workflow-v1.mjs -text whitespace=cr-at-eol
 working/tools/*20261122.mjs -text whitespace=cr-at-eol
 working/tools/*20261122.ps1 -text whitespace=cr-at-eol
+# Preserve the already-pinned bytes of the original login helpers.
+working/tools/hold-native-generalization-display-login-v3-20261122.ps1 -text whitespace=-blank-at-eol,cr-at-eol
+working/tools/hold-native-generalization-workflow-display-login-v3-20261122.ps1 -text whitespace=-blank-at-eol,cr-at-eol
 working/tools/*20261122.py -text whitespace=cr-at-eol
 working/tools/*FINAL-TRANSFER*20261122*.mjs -text whitespace=cr-at-eol
 working/task/high-level-ai-20261117/FINAL-TRANSFER*20261122* -text whitespace=cr-at-eol

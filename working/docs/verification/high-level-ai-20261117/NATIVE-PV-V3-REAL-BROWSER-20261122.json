@@ -1,0 +1,117 @@
+{
+  "schema": "lifeline-native-pv-v3-browser-independent-review-20261122",
+  "scope": "Read saved receipts and hashes, independently replay exported sessions using same native engine; no search, inference, browser, human or mobile test.",
+  "browser": {
+    "status": "PASS_SCOPED_REAL_CHROMIUM",
+    "case_count": 2,
+    "errors": [],
+    "wall_ms": 20235,
+    "origin": "http://127.0.0.1:62635",
+    "started_epoch_ms": 1795329254218,
+    "finished_epoch_ms": 1795329274453
+  },
+  "supervision": {
+    "status": "COMPLETE",
+    "attempts": 1,
+    "abnormal_exits": 0,
+    "exit_code": 0,
+    "job_identity": "2322bbee62efae29b1ae97378ca0997fede1fce8ffead3c51ba75cb6746cdda6",
+    "progress_units": 2,
+    "global_deadline_epoch_ms": 1795365000000
+  },
+  "bundle": {
+    "version": "de6e4757bf55002594fc208a98332b6b3891ebd6f9f0dbae591ba8fa685d3665",
+    "candidate_sha256": "b76e4e05bf53a3acc99d60de443180736bd773ed7405d0c02ad0f244f1445637",
+    "resources": 140,
+    "manifest_sha256": "ea8c0fa444229366162c09af728bc9a39a367d0c3a3d62c314530c5d722ecc62",
+    "build_receipt_sha256": "516a87100c1a373c07ac6c49587ee5618c77eaf64b8f3f3cd5670478fe40d9b0",
+    "source_job_identity_files": 186
+  },
+  "cases": [
+    {
+      "case": "human-white-black-ai-offline-restore",
+      "session_sha256": "6202a9cbdca9ac2b5ae4551a1e2f258fd47ec15e4dcbcc8db00d139c344e8248",
+      "replay": {
+        "human_seat": "WHITE",
+        "final_state_sha256": "3c0607921fe894bd7fbe571ae6b4b7d8376fc40d01ccc621256124ed6636cf1b",
+        "terminal": false,
+        "outcome": null,
+        "actions": 1,
+        "human": 0,
+        "ai": 1,
+        "passes": 0,
+        "visits": 635,
+        "network_leaves": 615,
+        "terminal_leaves": 0,
+        "proven_leaves": 20,
+        "sources": {
+          "PUCT_APPROX_VISITS": 1
+        }
+      },
+      "actions": [
+        {
+          "actor": "BLACK",
+          "type": "move",
+          "point": [
+            8,
+            0
+          ],
+          "returned_ms": 7580.199999999255,
+          "accepted_ms": 7590.0999999996275,
+          "paint_opportunity_ms": 7609.5999999996275,
+          "simulations": 635,
+          "search_elapsed_ms": 7505,
+          "root_legal": 19,
+          "root_visited": 19,
+          "root_coverage_complete": true
+        }
+      ]
+    },
+    {
+      "case": "human-black-white-ai-pass-pause-undo",
+      "session_sha256": "bb842c3b8dc5389e2b19cd539ab8a1aff86c205ad6b3121989625da3e92c1352",
+      "replay": {
+        "human_seat": "BLACK",
+        "final_state_sha256": "25b63fd4212692f5734e52e6b1d6bae2d89434e36989167deb38f8b9b5e466f4",
+        "terminal": false,
+        "outcome": null,
+        "actions": 2,
+        "human": 1,
+        "ai": 1,
+        "passes": 1,
+        "visits": 614,
+        "network_leaves": 613,
+        "terminal_leaves": 1,
+        "proven_leaves": 0,
+        "sources": {
+          "PUCT_APPROX_VISITS": 1
+        }
+      },
+      "actions": [
+        {
+          "actor": "WHITE",
+          "type": "move",
+          "point": [
+            7,
+            3
+          ],
+          "returned_ms": 7575.699999999255,
+          "accepted_ms": 7580.800000000745,
+          "paint_opportunity_ms": 7609.699999999255,
+          "simulations": 614,
+          "search_elapsed_ms": 7502.200000001118,
+          "root_legal": 20,
+          "root_visited": 20,
+          "root_coverage_complete": true
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "browser_report": "3e3359c12c4398a4dcf525a6351d3b42ad66edeb51ddf7efdad510acc7b54bcf",
+    "job": "847cf8989e196d106cf53eaaea6bcbb2236ba9b875e3e0ef8db5f02a62bafd2f",
+    "supervisor_state": "148ff57e733068eecee9ba787e16cbff9c4c5d830707956162ac93f3148f96eb",
+    "worker_exit": "85016a7ca2031bdcb3889b17aa0025a77decd27f28e6f99d610a599a2bf80546",
+    "replay_verifier": "2207bf66bb473c81a1a788055b11fe617b670c0787793388a274832495abef6c"
+  }
+}

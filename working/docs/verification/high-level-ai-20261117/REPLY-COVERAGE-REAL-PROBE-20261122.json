@@ -1,0 +1,224 @@
+{
+  "schema": "lifeline-reply-coverage-real-probe-summary-v1",
+  "status": "COMPLETE_FOUR_REQUESTS_NOT_STRENGTH_VERIFIED",
+  "plan_path": "working\\tmp\\high-level-ai-20261117\\opponent-reply-probe-20261122-v3\\plan.json",
+  "plan_sha256": "04956c64dee0e95710167dc888c8f921b95d9b3bd353e9a0fc6def4ec7ce05bd",
+  "authorization_path": "working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\reply-probe-authorization.json",
+  "authorization_sha256": "97ba05c5f4a3b05bf0f8d8ae9fd71221c00ac74c102020c697561523c5eba4d5",
+  "parent_window_path": "working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\compute-window.json",
+  "parent_window_sha256": "787d0e259b1e43754798d3935b6b7c451642f0db311b00a226b0fa0734ba2a0b",
+  "model_sha256": "b76e4e05bf53a3acc99d60de443180736bd773ed7405d0c02ad0f244f1445637",
+  "settings": {
+    "searchTimeMs": 7500,
+    "maxSimulations": 1024,
+    "maxNodes": 2048,
+    "maxDepth": 16,
+    "proofTimeMs": 75,
+    "cPuct": 1.4,
+    "priorMix": 0.05
+  },
+  "hard_request_ms": 10000,
+  "completed": 4,
+  "planned": 4,
+  "request_timeouts": 0,
+  "units": [
+    {
+      "unit": "1-off",
+      "status": "COMPLETE",
+      "result_path": "working\\tmp\\high-level-ai-20261117\\opponent-reply-probe-20261122-v3\\results\\1-off.json",
+      "result_sha256": "c92dcc357d3a24d624813ec042a821106ff8dc2fc76be182ea98ab5767f226ce",
+      "input_sha256": "d3391c66b2f3c0e3206fe0b7b02cfc18b00a418142806d43b625dd3aa996afe5",
+      "state_sha256": "783e5bd071b2094b8f27bdf7ee88e227c805189dee6bc0b8bb3381c9f6a4ae67",
+      "original_action": {
+        "type": "move",
+        "point": [
+          4,
+          4
+        ]
+      },
+      "recorded_reply": {
+        "actor": "BLACK",
+        "type": "move",
+        "point": [
+          7,
+          2
+        ]
+      },
+      "selected_action": {
+        "type": "move",
+        "point": [
+          3,
+          3
+        ]
+      },
+      "selected_root_visits": 44,
+      "original_root_visits": 32,
+      "original_root_value_sum": 4.8342009170068705,
+      "opponent_reply_coverage": "PARTIAL",
+      "opponent_replies_visited": 21,
+      "opponent_replies_legal": 24,
+      "recorded_reply_visits": 1,
+      "recorded_reply_value_sum": 0.22160763568148095,
+      "recorded_reply_network_leaves": 1,
+      "recorded_reply_proven_leaves": 0,
+      "simulations": 434,
+      "root_coverage_complete": true,
+      "roots_visited": 26,
+      "roots_legal": 26,
+      "search_elapsed_ms": 7502.286,
+      "search_internal_budget_timed_out": true,
+      "request_cold_total_ms": 7708.3488,
+      "worker_search_wall_ms": 7505.7595
+    },
+    {
+      "unit": "1-on",
+      "status": "COMPLETE",
+      "result_path": "working\\tmp\\high-level-ai-20261117\\opponent-reply-probe-20261122-v3\\results\\1-on.json",
+      "result_sha256": "6b8538146e1f2ff59b6d05978033e4ae25e5d5562d5b953bf218796b2b2d1ddd",
+      "input_sha256": "d3391c66b2f3c0e3206fe0b7b02cfc18b00a418142806d43b625dd3aa996afe5",
+      "state_sha256": "783e5bd071b2094b8f27bdf7ee88e227c805189dee6bc0b8bb3381c9f6a4ae67",
+      "original_action": {
+        "type": "move",
+        "point": [
+          4,
+          4
+        ]
+      },
+      "recorded_reply": {
+        "actor": "BLACK",
+        "type": "move",
+        "point": [
+          7,
+          2
+        ]
+      },
+      "selected_action": {
+        "type": "move",
+        "point": [
+          4,
+          4
+        ]
+      },
+      "selected_root_visits": 32,
+      "original_root_visits": 32,
+      "original_root_value_sum": 6.245417193788637,
+      "opponent_reply_coverage": "COMPLETE",
+      "opponent_replies_visited": 24,
+      "opponent_replies_legal": 24,
+      "recorded_reply_visits": 1,
+      "recorded_reply_value_sum": 0.22160763568148095,
+      "recorded_reply_network_leaves": 1,
+      "recorded_reply_proven_leaves": 0,
+      "simulations": 454,
+      "root_coverage_complete": true,
+      "roots_visited": 26,
+      "roots_legal": 26,
+      "search_elapsed_ms": 7516.3901000000005,
+      "search_internal_budget_timed_out": true,
+      "request_cold_total_ms": 7706.305700000001,
+      "worker_search_wall_ms": 7519.535599999999
+    },
+    {
+      "unit": "2-off",
+      "status": "COMPLETE",
+      "result_path": "working\\tmp\\high-level-ai-20261117\\opponent-reply-probe-20261122-v3\\results\\2-off.json",
+      "result_sha256": "92beb0a3b07ffcecbea81834a7d47ee480ef33803ac303e7db741cce008ffb5e",
+      "input_sha256": "a6d3c6413aeeb0d765c239f4310e9f2f7eb269cabba125050ccc44fdedb36aaf",
+      "state_sha256": "3c0c1b02aaa88cfc878935509c19ff835b0ac585dbcf5dd00374675f9c617c38",
+      "original_action": {
+        "type": "move",
+        "point": [
+          7,
+          0
+        ]
+      },
+      "recorded_reply": {
+        "actor": "BLACK",
+        "type": "move",
+        "point": [
+          2,
+          7
+        ]
+      },
+      "selected_action": {
+        "type": "move",
+        "point": [
+          7,
+          0
+        ]
+      },
+      "selected_root_visits": 454,
+      "original_root_visits": 454,
+      "original_root_value_sum": 58.13985383108894,
+      "opponent_reply_coverage": "COMPLETE",
+      "opponent_replies_visited": 24,
+      "opponent_replies_legal": 24,
+      "recorded_reply_visits": 18,
+      "recorded_reply_value_sum": 3.3494832993114163,
+      "recorded_reply_network_leaves": 15,
+      "recorded_reply_proven_leaves": 3,
+      "simulations": 603,
+      "root_coverage_complete": true,
+      "roots_visited": 6,
+      "roots_legal": 6,
+      "search_elapsed_ms": 7500.131799999999,
+      "search_internal_budget_timed_out": true,
+      "request_cold_total_ms": 7694.8714,
+      "worker_search_wall_ms": 7502.813599999998
+    },
+    {
+      "unit": "2-on",
+      "status": "COMPLETE",
+      "result_path": "working\\tmp\\high-level-ai-20261117\\opponent-reply-probe-20261122-v3\\results\\2-on.json",
+      "result_sha256": "5f896480b15fcde4dd94362747145db83aea08e3580bad6b7571593245e313bb",
+      "input_sha256": "a6d3c6413aeeb0d765c239f4310e9f2f7eb269cabba125050ccc44fdedb36aaf",
+      "state_sha256": "3c0c1b02aaa88cfc878935509c19ff835b0ac585dbcf5dd00374675f9c617c38",
+      "original_action": {
+        "type": "move",
+        "point": [
+          7,
+          0
+        ]
+      },
+      "recorded_reply": {
+        "actor": "BLACK",
+        "type": "move",
+        "point": [
+          2,
+          7
+        ]
+      },
+      "selected_action": {
+        "type": "move",
+        "point": [
+          7,
+          0
+        ]
+      },
+      "selected_root_visits": 454,
+      "original_root_visits": 454,
+      "original_root_value_sum": 58.13985383108894,
+      "opponent_reply_coverage": "COMPLETE",
+      "opponent_replies_visited": 24,
+      "opponent_replies_legal": 24,
+      "recorded_reply_visits": 18,
+      "recorded_reply_value_sum": 3.3494832993114163,
+      "recorded_reply_network_leaves": 15,
+      "recorded_reply_proven_leaves": 3,
+      "simulations": 592,
+      "root_coverage_complete": true,
+      "roots_visited": 6,
+      "roots_legal": 6,
+      "search_elapsed_ms": 7500.3283999999985,
+      "search_internal_budget_timed_out": true,
+      "request_cold_total_ms": 7718.113300000001,
+      "worker_search_wall_ms": 7502.639999999999
+    }
+  ],
+  "limitations": [
+    "Two previously observed positions, not a blind test or match-level strength evaluation.",
+    "Both recorded responses were already visited with the option off. A backed-up Q value is not ground-truth game value.",
+    "One time-limited request per condition; simulation-count differences cannot be attributed solely to the coverage option.",
+    "Internal cooperative deadline at 7.5 seconds is not a hard-request timeout."
+  ]
+}

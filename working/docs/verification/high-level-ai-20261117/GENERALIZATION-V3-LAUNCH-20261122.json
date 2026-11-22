@@ -1,0 +1,60 @@
+{
+  "schema": "lifeline-generalization-v3-live-launch-v1",
+  "observed_utc": "2026-11-22T07:54:11.435Z",
+  "status": "RUNNING_DATA_NOT_FIT_OR_STRENGTH_VERIFIED",
+  "master": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000",
+  "window": {
+    "start_epoch_ms": 1795329000000,
+    "deadline_epoch_ms": 1795365000000,
+    "max_generations": 2,
+    "scope": "native-pv-generalization-v3",
+    "owner_reply": "追加最多10小时，直接执行（推荐）"
+  },
+  "files_sha256": {
+    "compute-window.json": "787d0e259b1e43754798d3935b6b7c451642f0db311b00a226b0fa0734ba2a0b",
+    "owner-training-direction.json": "1b5ad45ca3719dd2e820d1c08a4eada94235c967dbd8ca03dde173b27ae72483",
+    "reply-probe-authorization.json": "97ba05c5f4a3b05bf0f8d8ae9fd71221c00ac74c102020c697561523c5eba4d5",
+    "generalization-loop-v3/config.json": "cdf1be628ef47f7ab19b09e746f0509098caeae92b3ca3e77909d16d6d2397e3",
+    "generalization-loop-v3/job.json": "0d76d1c4d3d506fafeebe9b2a0c145ee7dfe16e85225fed8252d4b2d9b03a274",
+    "generalization-loop-v3/migration-receipt.json": "e2f7afeadd57b8d896e5ed617d3c68abae03dac8f6b3159cb94636953900779e",
+    "v3-browser-check/job.json": "847cf8989e196d106cf53eaaea6bcbb2236ba9b875e3e0ef8db5f02a62bafd2f",
+    "v3-browser-check/browser-report.json": "3e3359c12c4398a4dcf525a6351d3b42ad66edeb51ddf7efdad510acc7b54bcf"
+  },
+  "power_scripts_sha256": {
+    "working/tools/hold-native-generalization-awake-v3-20261122.ps1": "93189f93706264e224675e87818543a01f856567093c7bc936c9ff643d1f41f6",
+    "working/tools/hold-native-generalization-awake-login-v3-20261122.ps1": "9cae038483846c9c3280d5edfecc5749aafa667082d99c3a8ce9898f2c132a0c",
+    "working/tools/hold-native-generalization-display-v3-20261122.ps1": "220ef0fb53d4c8c438d7aef1c88b7e5ce67bf77234527db113cc150924fb3505",
+    "working/tools/hold-native-generalization-display-login-v3-20261122.ps1": "846061773e610275554a2097b5ee162dfe6caa6df30a8153be968925f9f6e844"
+  },
+  "source_pin_count": 97,
+  "source_drift": [],
+  "process_snapshot": {
+    "supervisor": 39524,
+    "worker": 19240,
+    "status": "RUNNING",
+    "attempts": 1
+  },
+  "data_snapshot": {
+    "units": 194,
+    "planned": 24,
+    "natural": 5,
+    "timeouts": 6,
+    "in_progress": 1,
+    "retained_original_timeouts": 3
+  },
+  "browser": {
+    "status": "PASS_SCOPED_REAL_CHROMIUM",
+    "wall_ms": 20235,
+    "cases": 2,
+    "errors": 0
+  },
+  "probe": {
+    "completed": 4,
+    "scope": "Known-loss diagnostic; OFF visited both recorded replies, no strength claim"
+  },
+  "limitations": [
+    "Data is still being generated, no current-generation fit or new candidate yet.",
+    "Modern Standby caused additional long timeouts despite original system/execution requests; new display companion has only short observed continuity.",
+    "Real browser evidence covers two desktop actions, not phone, human strength or broad latency acceptance."
+  ]
+}
