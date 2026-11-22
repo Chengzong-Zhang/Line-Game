@@ -1,0 +1,328 @@
+{
+  "schema": "g2-development-independent-rule-replay-v1",
+  "status": "PASS_RULE_REPLAY_NOT_ADMISSION",
+  "inputs": {
+    "dev_config": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\generalization-loop-v4-recovery\\g002\\dev\\config.json",
+      "sha256": "e58df13c2c6a444553a23acbd0185f61cbecf0d6606ee7f372489a927211aa87"
+    },
+    "dev_checkpoint": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\generalization-loop-v4-recovery\\g002\\dev\\checkpoint.json",
+      "sha256": "2d262c3c23281ed500acc0e5bb5744ae84805433b789b4fc2fb27728ad0ca111"
+    },
+    "dev_summary": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\generalization-loop-v4-recovery\\g002\\dev\\summary.json",
+      "sha256": "4924fe2c5bd4675adf1e53f3833a3e40a86b1017f0d115d7d5feebb366032b3b"
+    },
+    "dev_progress": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\generalization-loop-v4-recovery\\g002\\dev\\progress.json",
+      "sha256": "bda5209a59dbf941ee27279dec40b5dd6489b8acb73cf48b88f9ff5c819cdf78"
+    },
+    "decision": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\generalization-loop-v4-recovery\\g002\\development-decision.json",
+      "sha256": "4fd5691c7a7b7304f4f5dda4e8f66ed00bb81b7ffc3b89a4072cdca578b2c900"
+    },
+    "fit_receipt": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\generalization-loop-v4-recovery\\g002\\fit\\fit-receipt.json",
+      "sha256": "5428e289e7a9cddfb23fedb6c6ade0b0d736c00840526bd722530ccda4a78845"
+    },
+    "fit_config": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\generalization-loop-v4-recovery\\g002\\fit\\config.json",
+      "sha256": "624bcaf61953ca6473d98f2e12bc10591c2ba415e5aec32a41ba98970682abea"
+    },
+    "fit_progress": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\generalization-loop-v4-recovery\\g002\\fit\\progress.json",
+      "sha256": "c331a6d7110f17330be210206da2f4f5e6246d5b3e461259e8aa1b47f3e6f566"
+    },
+    "dev_supervisor": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\generalization-loop-v4-recovery\\g002\\dev\\supervisor-state.json",
+      "sha256": "f2dd9ca5c15b77dad465f0e20b2ac849a4da73c6c10089edbc4cc76f3aededea"
+    },
+    "dev_worker_exit": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\generalization-loop-v4-recovery\\g002\\dev\\worker-1.exit.json",
+      "sha256": "1102b0073f541e66e9099c9534cc9ad1338fba6bdca4507cd554ba36a004fa55"
+    },
+    "prepared_index": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\generalization-loop-v4-recovery\\g002\\fit\\prepared-index.json",
+      "sha256": "2fb4ca6105b7cb71a9d0de6639a1dbf0f40be67b13b88d6802c907848119941a"
+    },
+    "manifest": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\generalization-loop-v4-recovery\\g002\\replay-1\\manifest.json",
+      "sha256": "59615d9c318322d54856a41c15983bf4cd59977197aee1ec397e01c3a61b6104"
+    },
+    "data_config": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\generalization-loop-v4-recovery\\g002\\data\\config.json",
+      "sha256": "92997bd8e63a6fa45f060efe836932565bc97fc9ffa6fc97d4316ffd57a93d2c"
+    },
+    "data_checkpoint": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\generalization-loop-v4-recovery\\g002\\data\\checkpoint.json",
+      "sha256": "5e5bf63110921ac84c304033169adcfec9df73a33217fcb657c482735158efb8"
+    },
+    "data_progress": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\generalization-loop-v4-recovery\\g002\\data\\progress.json",
+      "sha256": "828ce62236ce85b68a845a927b731d1cce887a28c9e0e5c17f385ba00ce080e6"
+    }
+  },
+  "candidates": [
+    {
+      "profile": 0,
+      "sha256": "bfc28d6156cc3fc835ed2fc6f18050104061cd42f30c36fd353ac9d8137f0e7a"
+    },
+    {
+      "profile": 1,
+      "sha256": "d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15"
+    },
+    {
+      "profile": 3,
+      "sha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9"
+    }
+  ],
+  "source_hashes_verified": {
+    "dev": 81,
+    "fit": 33
+  },
+  "data_generation": {
+    "planned": 24,
+    "terminal": 24,
+    "units": 964
+  },
+  "prepared_audit": {
+    "records": 148,
+    "rows": 2343,
+    "referenced_files_checked": 225
+  },
+  "verification_command": "node working/tools/report-g2-development-20261122.mjs",
+  "planned": 12,
+  "terminal": 12,
+  "total_replayed_actions_including_prefix": 438,
+  "by_opponent": {
+    "d0": {
+      "games": 4,
+      "wins": 3,
+      "draws": 0,
+      "losses": 1
+    },
+    "M3": {
+      "games": 4,
+      "wins": 3,
+      "draws": 0,
+      "losses": 1
+    },
+    "44ae": {
+      "games": 4,
+      "wins": 2,
+      "draws": 0,
+      "losses": 2
+    }
+  },
+  "score": 8,
+  "replace_internal_best": true,
+  "by_seat": {
+    "BLACK": {
+      "games": 6,
+      "wins": 4,
+      "draws": 0,
+      "losses": 2
+    },
+    "WHITE": {
+      "games": 6,
+      "wins": 4,
+      "draws": 0,
+      "losses": 2
+    }
+  },
+  "m3_recorded_depth": {
+    "total": 34,
+    "completed3": 20,
+    "completed_other": 0,
+    "partial": 13,
+    "unknown": 1,
+    "recorded_depth_counts": {
+      "0": 13,
+      "3": 20
+    }
+  },
+  "games": [
+    {
+      "id": "opening-g2-dev-6-black-0-white-1",
+      "opening": "g2-dev-6",
+      "candidate_seat": "BLACK",
+      "opponent": "d0",
+      "actions_after_prefix": 11,
+      "area": {
+        "BLACK": 18,
+        "WHITE": 3
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "id": "opening-g2-dev-6-black-1-white-0",
+      "opening": "g2-dev-6",
+      "candidate_seat": "WHITE",
+      "opponent": "d0",
+      "actions_after_prefix": 11,
+      "area": {
+        "BLACK": 3,
+        "WHITE": 62
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "id": "opening-g2-dev-6-black-0-white-2",
+      "opening": "g2-dev-6",
+      "candidate_seat": "BLACK",
+      "opponent": "M3",
+      "actions_after_prefix": 5,
+      "area": {
+        "BLACK": 12,
+        "WHITE": 2
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "id": "opening-g2-dev-6-black-2-white-0",
+      "opening": "g2-dev-6",
+      "candidate_seat": "WHITE",
+      "opponent": "M3",
+      "actions_after_prefix": 30,
+      "area": {
+        "BLACK": 3,
+        "WHITE": 23
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "id": "opening-g2-dev-6-black-0-white-3",
+      "opening": "g2-dev-6",
+      "candidate_seat": "BLACK",
+      "opponent": "44ae",
+      "actions_after_prefix": 46,
+      "area": {
+        "BLACK": 42,
+        "WHITE": 2
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "id": "opening-g2-dev-6-black-3-white-0",
+      "opening": "g2-dev-6",
+      "candidate_seat": "WHITE",
+      "opponent": "44ae",
+      "actions_after_prefix": 13,
+      "area": {
+        "BLACK": 3,
+        "WHITE": 47
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "id": "opening-g2-dev-7-black-0-white-1",
+      "opening": "g2-dev-7",
+      "candidate_seat": "BLACK",
+      "opponent": "d0",
+      "actions_after_prefix": 80,
+      "area": {
+        "BLACK": 17,
+        "WHITE": 48
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "losses"
+    },
+    {
+      "id": "opening-g2-dev-7-black-1-white-0",
+      "opening": "g2-dev-7",
+      "candidate_seat": "WHITE",
+      "opponent": "d0",
+      "actions_after_prefix": 40,
+      "area": {
+        "BLACK": 6,
+        "WHITE": 53
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "id": "opening-g2-dev-7-black-0-white-2",
+      "opening": "g2-dev-7",
+      "candidate_seat": "BLACK",
+      "opponent": "M3",
+      "actions_after_prefix": 12,
+      "area": {
+        "BLACK": 11,
+        "WHITE": 6
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "id": "opening-g2-dev-7-black-2-white-0",
+      "opening": "g2-dev-7",
+      "candidate_seat": "WHITE",
+      "opponent": "M3",
+      "actions_after_prefix": 22,
+      "area": {
+        "BLACK": 50,
+        "WHITE": 15
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "losses"
+    },
+    {
+      "id": "opening-g2-dev-7-black-0-white-3",
+      "opening": "g2-dev-7",
+      "candidate_seat": "BLACK",
+      "opponent": "44ae",
+      "actions_after_prefix": 53,
+      "area": {
+        "BLACK": 20,
+        "WHITE": 45
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "losses"
+    },
+    {
+      "id": "opening-g2-dev-7-black-3-white-0",
+      "opening": "g2-dev-7",
+      "candidate_seat": "WHITE",
+      "opponent": "44ae",
+      "actions_after_prefix": 67,
+      "area": {
+        "BLACK": 32,
+        "WHITE": 30
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "losses"
+    }
+  ],
+  "limits": "Same native engine rule replay; source/hash verification and metadata checks, no rerun of search/model, training optimization, or independent strength admission."
+}

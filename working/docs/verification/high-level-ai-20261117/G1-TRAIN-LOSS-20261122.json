@@ -1,0 +1,43 @@
+{
+  "schema": "lifeline-training-loss-diagnosis-v1",
+  "status": "COMPLETE_READ_ONLY_NOT_STRENGTH",
+  "source_sha256": "6755d4d958e8532df53203bbddba1ab68fc871dadd3b71da98522f5911630a38",
+  "receipt_sha256": "cddc35611ae6bf865c5ee0ea4d23e7e12e2793ff6b18f82b5dda2664aea411c8",
+  "candidate_sha256": "8a20937fc2ef0a916e6d17e57af55eb5040aa8e4a5d2155baea8a0cc3c992567",
+  "parent_sha256": "d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15",
+  "training_rows": 799,
+  "device": "cuda",
+  "results": {
+    "parent": {
+      "rows": 799,
+      "policy_count": 626,
+      "value_count": 784,
+      "policy_loss": 2.184652041524839,
+      "value_loss": 0.9850283863060937
+    },
+    "candidate": {
+      "rows": 799,
+      "policy_count": 626,
+      "value_count": 784,
+      "policy_loss": 2.074917669089648,
+      "value_loss": 0.9748196808659301
+    }
+  },
+  "zero_value_mse": 1,
+  "uniform_legal_policy_cross_entropy": 2.8149127639540454,
+  "policy_target_entropy": 1.8299427919177575,
+  "changed_parameter_tensors": 24,
+  "elapsed_seconds": 41.15599999999904,
+  "limitation": "Training rows are fitted data; these losses diagnose fitting only and are not new validation or strength evidence.",
+  "value_label_distribution": {
+    "train": {
+      "count": 784,
+      "sum": 44
+    },
+    "validation": {
+      "count": 604,
+      "sum": 28
+    }
+  },
+  "explanation": "Training and retained validation losses both remain close to the zero/constant baseline; this weakens a claim of a large train-vs-validation memorization gap. It does not isolate optimization, representation, search target quality or outcome noise as the cause."
+}
