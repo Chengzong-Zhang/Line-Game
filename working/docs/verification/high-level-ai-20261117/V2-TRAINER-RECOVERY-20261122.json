@@ -1,0 +1,136 @@
+{
+  "schema": "lifeline-v2-trainer-recovery-evidence-v1",
+  "status": "PASS_SYNTHETIC_CPU_CUDA_TRAINING_RECOVERY",
+  "command": "C:/Users/zcz/anaconda3/envs/rl310/python.exe web/tools/verify_native_policy_value_training_v2.py",
+  "exit_code": 0,
+  "tests": 6,
+  "elapsed_test_seconds": 66.458,
+  "test_source_sha256": "0ee81e2c1718c0bc1f603b8aa474e507ad6b96641aa8e0e9ba30d67ac90f75a5",
+  "cases": [
+    {
+      "device": "cpu",
+      "mode": "head_only",
+      "candidates": [
+        {
+          "branch": "run",
+          "candidate_sha256": "54ce801bcd6d63803b47a58552977720feab2d9964de412183c0bf2aac53d593",
+          "step": 2
+        },
+        {
+          "branch": "interrupted-0",
+          "candidate_sha256": "54ce801bcd6d63803b47a58552977720feab2d9964de412183c0bf2aac53d593",
+          "step": 2
+        },
+        {
+          "branch": "interrupted-1",
+          "candidate_sha256": "54ce801bcd6d63803b47a58552977720feab2d9964de412183c0bf2aac53d593",
+          "step": 2
+        },
+        {
+          "branch": "interrupted-2",
+          "candidate_sha256": "54ce801bcd6d63803b47a58552977720feab2d9964de412183c0bf2aac53d593",
+          "step": 2
+        },
+        {
+          "branch": "interrupted-3",
+          "candidate_sha256": "54ce801bcd6d63803b47a58552977720feab2d9964de412183c0bf2aac53d593",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "device": "cpu",
+      "mode": "joint",
+      "candidates": [
+        {
+          "branch": "run",
+          "candidate_sha256": "f6cfa96134e089d3eeafd247cd9d5e1ad815b9194a38e20747f09b265420fa19",
+          "step": 2
+        },
+        {
+          "branch": "interrupted-0",
+          "candidate_sha256": "f6cfa96134e089d3eeafd247cd9d5e1ad815b9194a38e20747f09b265420fa19",
+          "step": 2
+        },
+        {
+          "branch": "interrupted-1",
+          "candidate_sha256": "f6cfa96134e089d3eeafd247cd9d5e1ad815b9194a38e20747f09b265420fa19",
+          "step": 2
+        },
+        {
+          "branch": "interrupted-2",
+          "candidate_sha256": "f6cfa96134e089d3eeafd247cd9d5e1ad815b9194a38e20747f09b265420fa19",
+          "step": 2
+        },
+        {
+          "branch": "interrupted-3",
+          "candidate_sha256": "f6cfa96134e089d3eeafd247cd9d5e1ad815b9194a38e20747f09b265420fa19",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "device": "cuda",
+      "mode": "head_only",
+      "candidates": [
+        {
+          "branch": "run",
+          "candidate_sha256": "b9106064108370bba3691b9dc8e3f9b6c3800c4cd6bee2556bea4114580e9f5f",
+          "step": 2
+        },
+        {
+          "branch": "interrupted-0",
+          "candidate_sha256": "b9106064108370bba3691b9dc8e3f9b6c3800c4cd6bee2556bea4114580e9f5f",
+          "step": 2
+        },
+        {
+          "branch": "interrupted-1",
+          "candidate_sha256": "b9106064108370bba3691b9dc8e3f9b6c3800c4cd6bee2556bea4114580e9f5f",
+          "step": 2
+        },
+        {
+          "branch": "interrupted-2",
+          "candidate_sha256": "b9106064108370bba3691b9dc8e3f9b6c3800c4cd6bee2556bea4114580e9f5f",
+          "step": 2
+        },
+        {
+          "branch": "interrupted-3",
+          "candidate_sha256": "b9106064108370bba3691b9dc8e3f9b6c3800c4cd6bee2556bea4114580e9f5f",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "device": "cuda",
+      "mode": "joint",
+      "candidates": [
+        {
+          "branch": "run",
+          "candidate_sha256": "9133696be2b647c55d0246691c56db94164aa815e46a83e70e7b0dd1e406096f",
+          "step": 2
+        },
+        {
+          "branch": "interrupted-0",
+          "candidate_sha256": "9133696be2b647c55d0246691c56db94164aa815e46a83e70e7b0dd1e406096f",
+          "step": 2
+        },
+        {
+          "branch": "interrupted-1",
+          "candidate_sha256": "9133696be2b647c55d0246691c56db94164aa815e46a83e70e7b0dd1e406096f",
+          "step": 2
+        },
+        {
+          "branch": "interrupted-2",
+          "candidate_sha256": "9133696be2b647c55d0246691c56db94164aa815e46a83e70e7b0dd1e406096f",
+          "step": 2
+        },
+        {
+          "branch": "interrupted-3",
+          "candidate_sha256": "9133696be2b647c55d0246691c56db94164aa815e46a83e70e7b0dd1e406096f",
+          "step": 2
+        }
+      ]
+    }
+  ],
+  "scope": "Synthetic two-update engineering fixtures; original test asserts full optimizer, RNG and tensor equality at four fault points. No real training sample was fitted; no strength claim."
+}

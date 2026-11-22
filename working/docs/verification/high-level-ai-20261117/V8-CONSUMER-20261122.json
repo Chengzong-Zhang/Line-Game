@@ -1,0 +1,31 @@
+{
+  "schema": "lifeline-v8-consumer-verification-v2",
+  "status": "VERIFIED_ONLY_NO_TRAINING",
+  "records": 101,
+  "rows": 1403,
+  "source_sha256": {
+    "web/tools/train-native-policy-value-v2.mjs": "f1963959127ab8b7d23d5a2e0f6ed93b342af7b3f08599dda64289b3427d2d01",
+    "web/tools/train_native_policy_value_v2.py": "dd65fa5f21def2b6f469c614ee3ef41de0ca50f4a29a771dea1439a294f2fbe5",
+    "web/tools/native_pv_v8_evidence_v2.py": "9917e6d702a0e8b8f0a2b6812383236eaf30a0c43396358a9fbd073515135242",
+    "web/tools/verify_native_pv_v8_evidence_v2.py": "4fe5e6452896116b46dea85b799c923d8155d9cb398d7366c0754318e8d000dc"
+  },
+  "request_path": "working/tmp/high-level-ai-20261117/v8-consumer-verify-20261122/request.json",
+  "request_sha256": "4f52e2dbe02c5a50a28d333909afd226abf6368f6e34ba7bfddbd725f84ca432",
+  "source_config_sha256": "5dff6f5ada63b26a5e3fe274b701d27433bf7f6071ea0664cf8f81fea54026b8",
+  "checks": [
+    {
+      "command": "C:/Users/zcz/anaconda3/envs/rl310/python.exe -c \"import subprocess,sys; f=open('working/tmp/high-level-ai-20261117/v8-consumer-verify-20261122/request.json','rb');sys.exit(subprocess.run([sys.executable,'web/tools/train_native_policy_value_v2.py','--verify-only'],stdin=f).returncode)\"",
+      "exit": 0,
+      "observed": "VERIFIED_ONLY_NO_TRAINING records=101 rows=1403 v8_config_count=1"
+    },
+    {
+      "command": "C:/Users/zcz/anaconda3/envs/rl310/python.exe web/tools/verify_native_pv_v8_evidence_v2.py",
+      "exit": 0,
+      "observed": "PASS_V8_TRANSPORT_REAL_WITNESS_TAMPER v1_red=true legacy_pass=true prefix_offsets=[0,4] tamper_cases=25 model_scores=0"
+    }
+  ],
+  "limitations": [
+    "No training, model forward, GPU use, new candidate, or admission.",
+    "Strict transport identities and producer-source pins are integrity checks, not independent strength validation."
+  ]
+}
