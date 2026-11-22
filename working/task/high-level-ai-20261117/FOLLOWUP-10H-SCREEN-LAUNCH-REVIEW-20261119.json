@@ -1,0 +1,16 @@
+{
+  "schema": "lifeline-followup-10h-screen-independent-static-launch-review-v1",
+  "status": "NO_STATIC_LAUNCH_BLOCKER",
+  "execution": "read and hash only; no engine model search or replay",
+  "window_sha256": "1f7d069d9b77fa955ea70903a211fdc4c1145b42f654362a8e1697fd1e2a2111",
+  "deadline_epoch_ms": 1795133873219,
+  "job_sha256": "21c35d2d67f1c65c9cd6bcf17b14f1e0db7551361f438c1a5c8a4be4271c34b4",
+  "config_sha256": "a31a883c0317448b57a006a1bfda29d51943d54c80bd22a258c0830a0e7bff41",
+  "openings_sha256": "b7f138d7d2e4546ff8dfd93a5fce6bfd8e648406673657a1b940ba2470eb7c06",
+  "schedule_games": 8,
+  "identity_files_present": 178,
+  "trajectory_paths": 78,
+  "distinct_trajectory_sha256": 48,
+  "excluded_full_state_hashes": 1428,
+  "limitations": ["No native replay or proof of unseen shorter prefixes or earlier ancestors", "No actual recovery or game completion verified", "Minimax configured 7500ms, arena clamps to 5000ms", "Partial at deadline remains partial"]
+}

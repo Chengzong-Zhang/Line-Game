@@ -1,0 +1,38 @@
+{
+  "schema": "lifeline-persistent-inference-v2-live-review-v1",
+  "status": "ENGINEERING_PARTIAL",
+  "scope": "Read-only receipt and source review of three fixed G11 positions, not general numerical equivalence, strength, admission, or a speed benchmark.",
+  "evidence_root": "working/tmp/high-level-ai-20261117/native-pv-followup-10h-1795097873219",
+  "plan_sha256": "8c15466696d5a6e6e1dd0389e659c780f7d4460beb34b2cccccb13ae144204e0",
+  "window_sha256": "1f7d069d9b77fa955ea70903a211fdc4c1145b42f654362a8e1697fd1e2a2111",
+  "candidate_sha256": "b76e4e05bf53a3acc99d60de443180736bd773ed7405d0c02ad0f244f1445637",
+  "embedded_body_sha256": "3f29e02fbb1e109065e440f444aa270ff61b7b4e4a2f0057188d1ec6ec328e1a",
+  "prepared_sha256": "940898d9c87d0fc0e45483990c60b819b8336f8806c6ed75e981528c000eb0b0",
+  "result_sha256": "2124fbc90e37d6f345515dcd8532c26053a1686ce4f5fa60e24158f8be3e3812",
+  "exit_receipt_sha256": "5e51b6859f527f8d94446efd7454ad346847451babce8d52f88c75b45ee8d128",
+  "window": { "start_epoch_ms": 1795097873219, "deadline_epoch_ms": 1795133873219 },
+  "command": { "exit_code": 0, "started_epoch_ms": 1795098123839, "finished_epoch_ms": 1795098130707, "receipt_elapsed_ms": 6868 },
+  "candidate_selection": { "identity": "8f23a51957d8bedb7f21d7e72db71b83dd30a541c1f28faff4283213b7c96d06", "size": 11, "testOnly": false, "step": 300, "mode": "joint" },
+  "prepared_unit_count": 33,
+  "requested_simulations": 16,
+  "rows": [
+    { "index": 0, "phase": "cold", "roots": 19, "v1_simulations": 16, "v2_simulations": 16, "selected_point": [2, 0], "v1_wall_ms": 1610.6323, "v2_wall_ms": 802.6347, "numeric_exact_recorded": true, "recorded_roots_and_action_exact": true },
+    { "index": 16, "phase": "warm", "roots": 20, "v1_simulations": 16, "v2_simulations": 16, "selected_point": [2, 0], "v1_wall_ms": 1263.8135, "v2_wall_ms": 547.8456, "numeric_exact_recorded": true, "recorded_roots_and_action_exact": true },
+    { "index": 32, "phase": "warm", "roots": 27, "v1_simulations": 16, "v2_simulations": 16, "selected_point": [3, 0], "v1_wall_ms": 1035.6168, "v2_wall_ms": 408.0579, "numeric_exact_recorded": true, "recorded_roots_and_action_exact": true }
+  ],
+  "review_checks": ["plan, window, candidate, prepared input, result and exit receipt hashes", "embedded body bytes and selection metadata", "window and exit timestamp ordering", "recorded search summaries including each root, selected action, visit sums and PASS", "one V2 session with cold then warm flags", "source snapshot unchanged before and after execution"],
+  "limitations": ["Raw logits, probabilities and values were not saved; numeric equality is the original checker's Boolean result, not independently recomputed.", "No inference, engine, search or replay was run for this review.", "Source snapshots are not a signed execution attestation.", "The separate eight-game screen is not evaluated by this review.", "Candidate integrity does not authenticate the fit, prove strength or grant admission."],
+  "source_sha256": {
+    "web/tools/verify-native-pv-v2-live-parity.mjs": "4848b2d4507b25baa1cd9e0d552c166e4eb6df6d56322abb97bc63cb060e3b0a",
+    "web/tools/native-policy-value-trained-inference-v1.mjs": "f222dced3c33622165a1d84014c9c6a9110cbe99be74d91135335efa3c3a200a",
+    "web/tools/native-policy-value-trained-inference-v2.mjs": "b5d495908ea334c10771f9be08d47d551120ed166762aa6922bf102d2bb69378",
+    "web/tools/native-pv-arena-adapter-v1.mjs": "4ddeb153f7af85c059d065329cb190a5fa6eb5e70fe67cf163b2b6207da82214",
+    "web/tools/native-pv-arena-adapter-v2.mjs": "514f9fe3c5eb967d21ae87e0f8c1373311f6e47cfeba6f21e0aa52407a7d563e",
+    "web/tools/native-pv-arena-session-v2.mjs": "8c7fc95f19c940033b4e3fbe4938cf5f333190411631bfa3f0a55a595a9326ff",
+    "web/tools/native-pv-arena-worker-v1.mjs": "66cd3baab6761894f915c52535d54cf43bb2709f08b6a79f96b00ff107643f3a",
+    "web/tools/native-pv-arena-worker-v2.mjs": "a022f00b8bad06bc62b732ef6f847078ab06fe49667ed0876aaa8a33d1b39843",
+    "web/tools/native-policy-value-search-v1.mjs": "fca9b78602a9351c1ce7e1e95ca3fd18c7e796ada3dbecbfe5ba338035f8a6b8",
+    "web/tools/native-policy-value-search-evaluator-v1.mjs": "e1f86a1f54e380ebb55945f1f1270f6f4f4aad49e48ea2c155eb8b23374d2b9d",
+    "web/tools/python-candidate-envelope-v1.mjs": "e09dee7eb6963e57877d7dfc83dffc7a3e260d7c918935ed5fcc21d70e46e549"
+  }
+}

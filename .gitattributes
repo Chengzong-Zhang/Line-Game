@@ -153,3 +153,37 @@ working/task/high-level-ai-20261117/PERSISTENT-INFERENCE-V2-FOLLOWUP-10H-2026111
 working/tools/resume-native-pv-followup-login-20261119.ps1 -text whitespace=cr-at-eol
 working/tools/hold-native-pv-followup-awake-20261119.ps1 -text whitespace=cr-at-eol
 working/docs/verification/high-level-ai-20261117/PERSISTENT-INFERENCE-V2-LIVE-REVIEW-20261119.* -text
+
+# Versioned V8 data and generalization loop preserve the exercised source bytes.
+web/tools/run-native-pv-arena-v8.mjs -text whitespace=cr-at-eol
+web/tools/verify-native-pv-arena-v8.mjs -text whitespace=cr-at-eol
+web/tools/native-search-dataset-from-arena-v2.mjs -text whitespace=cr-at-eol
+web/tools/native-mixed-dataset-from-arena-v3.mjs -text whitespace=cr-at-eol
+web/web前端/tests/verify-native-mixed-dataset-v3.mjs -text whitespace=cr-at-eol
+web/tools/prepare-native-generation-v2.mjs -text whitespace=cr-at-eol
+web/tools/run-native-selfplay-loop-v2.mjs -text whitespace=cr-at-eol
+web/tools/verify-native-generalization-loop-v2.mjs -text whitespace=cr-at-eol
+web/tools/verify-native-selfplay-loop-recovery-v2.mjs -text whitespace=cr-at-eol
+working/tools/prepare-native-pv-generalization-loop-v2-20261119.mjs -text whitespace=cr-at-eol
+working/tools/resume-native-pv-generalization-login-20261119.ps1 -text whitespace=cr-at-eol
+working/tools/report-native-pv-followup-screen-20261119.mjs -text whitespace=cr-at-eol
+working/task/high-level-ai-20261117/NATIVE-PV-GENERALIZATION-LOOP-V2-PROTOCOL-20261119.md -text
+working/task/high-level-ai-20261117/FOLLOWUP-10H-SCREEN-LAUNCH-REVIEW-20261119.* -text whitespace=cr-at-eol
+working/task/high-level-ai-20261117/NEXT-GENERATION-QUALITY-REVIEW-20261119.md -text whitespace=cr-at-eol
+
+# Isolated repair and probe versions preserve reviewed and exercised bytes.
+web/tools/native-policy-value-search-v2.mjs -text whitespace=cr-at-eol
+web/web前端/tests/verify-native-policy-value-search-v2.mjs -text whitespace=cr-at-eol
+web/tools/supervise-three-player-job-v2.mjs -text whitespace=cr-at-eol
+web/tools/supervise-ai-experiment-20261122.mjs -text whitespace=cr-at-eol
+web/tools/verify-supervisor-backoff-v2-20261122.mjs -text whitespace=cr-at-eol
+web/tools/prepare-native-generation-v3.mjs -text whitespace=cr-at-eol
+web/tools/run-native-selfplay-loop-v3.mjs -text whitespace=cr-at-eol
+web/tools/verify-native-generalization-loop-v3.mjs -text whitespace=cr-at-eol
+web/tools/*reply*probe*v1.mjs -text whitespace=cr-at-eol
+web/tools/verify-native-selfplay-loop-recovery-v3.mjs -text whitespace=cr-at-eol
+working/tools/*20261122.mjs -text whitespace=cr-at-eol
+working/tools/*20261122.ps1 -text whitespace=cr-at-eol
+working/task/high-level-ai-20261117/*20261122.md -text whitespace=cr-at-eol
+working/task/high-level-ai-20261117/C-NEXT-ACTION-PROMPT-v7.md -text
+working/docs/verification/high-level-ai-20261117/*20261122.* -text whitespace=cr-at-eol

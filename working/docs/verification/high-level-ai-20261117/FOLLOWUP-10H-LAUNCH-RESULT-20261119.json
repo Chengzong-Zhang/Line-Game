@@ -1,0 +1,95 @@
+{
+  "schema": "lifeline-native-pv-followup-launch-v1",
+  "observed_at": "2026-11-19T14:39:18.728Z",
+  "status": "RUNNING_EIGHT_GAME_SCREEN_NOT_COMPLETE",
+  "root": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-followup-10h-1795097873219",
+  "window": {
+    "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-followup-10h-1795097873219\\compute-window.json",
+    "sha256": "1f7d069d9b77fa955ea70903a211fdc4c1145b42f654362a8e1697fd1e2a2111",
+    "start_epoch_ms": 1795097873219,
+    "deadline_epoch_ms": 1795133873219,
+    "scope": "Engineering comparison and fixed b76 eight-game screen; no new training or publication"
+  },
+  "screen": {
+    "job_sha256": "21c35d2d67f1c65c9cd6bcf17b14f1e0db7551361f438c1a5c8a4be4271c34b4",
+    "config_sha256": "a31a883c0317448b57a006a1bfda29d51943d54c80bd22a258c0830a0e7bff41",
+    "openings_sha256": "b7f138d7d2e4546ff8dfd93a5fce6bfd8e648406673657a1b940ba2470eb7c06",
+    "supervisor_status": "RUNNING",
+    "supervisor_pid": 28320,
+    "worker_pid": 43304,
+    "attempts": 1,
+    "abnormal_exits": 0,
+    "progress_units": 69,
+    "completed_games": 1,
+    "planned_games": 8,
+    "identity": "2154ba2805ffe58c5faaaa3f1179c08660809ebdc9c82d3ca4d6064bcf4ac9c4"
+  },
+  "engineering": {
+    "report_sha256": "2124fbc90e37d6f345515dcd8532c26053a1686ce4f5fa60e24158f8be3e3812",
+    "exit_receipt_sha256": "5e51b6859f527f8d94446efd7454ad346847451babce8d52f88c75b45ee8d128",
+    "status": "EXACT_FIXED_SIM_MATCH",
+    "units": [
+      {
+        "index": 0,
+        "phase": "cold",
+        "numeric_exact_recorded_by_original_checker": true,
+        "search_exact": true,
+        "v1_simulations": 16,
+        "v2_simulations": 16,
+        "v1_wall_ms": 1610.6323000000002,
+        "v2_wall_ms": 802.6346999999996
+      },
+      {
+        "index": 16,
+        "phase": "warm",
+        "numeric_exact_recorded_by_original_checker": true,
+        "search_exact": true,
+        "v1_simulations": 16,
+        "v2_simulations": 16,
+        "v1_wall_ms": 1263.8135000000002,
+        "v2_wall_ms": 547.8456000000006
+      },
+      {
+        "index": 32,
+        "phase": "warm",
+        "numeric_exact_recorded_by_original_checker": true,
+        "search_exact": true,
+        "v1_simulations": 16,
+        "v2_simulations": 16,
+        "v1_wall_ms": 1035.6168000000007,
+        "v2_wall_ms": 408.0579000000007
+      }
+    ],
+    "independent_limit": "Read-only review did not independently recompute logits/probabilities/value; raw numeric arrays were not retained"
+  },
+  "recovery": {
+    "login_task": "LIFELINE-NativeAI-Followup-1795097873219-LoginResume",
+    "registration_sha256": "4bef9e1e76b0cce6791e76c27e9f2d6efb5868aee79e29a009c78bf2032ffdfb",
+    "check_only": "BLOCKED_SUPERVISOR_LIVE",
+    "login_guard_sha256": "931774fa13e2f2c31ed1775398bf1d0e2e1b2ad279f47ff7807c0e9a837c954d",
+    "awake_source_sha256": "8b8f6138ff49785fe30e8ed63f3b478ad6607d590231a90ac6cee7e22ff290bb",
+    "preparer_sha256": "496871d3fe5e317574793a6666fe64a2cc29f1e789ecabd7085f089d797f98b6",
+    "awake_state": {
+      "schema": "lifeline-temporary-awake-guard-v1",
+      "pid": 35016,
+      "status": "ACTIVE",
+      "started_at": "2026-11-19T22:35:42.1111790+08:00",
+      "deadline_epoch_ms": 1795133873219,
+      "stop_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-followup-10h-1795097873219\\ALLOW-SLEEP",
+      "system_required": true,
+      "execution_required": true,
+      "thread_system_fallback": false,
+      "display_required": false,
+      "reason": "LIFELINE native policy/value followup until the authorized deadline"
+    },
+    "initial_awake_failure": {
+      "pid": 27740,
+      "state": "Exited before state receipt; not restarted on observation timeout",
+      "stderr_sha256": "3cf13c70055dec2411c73263228c108bfa907ac0c5fca746aa1e1ff63e2856fe",
+      "observed_error": "Get-FileHash command unavailable in background Windows PowerShell; exact module-autoload cause not established",
+      "fix": "Use .NET SHA256 file hashing in the two new guards; first process confirmed absent, then separately logged attempt2 started and API status checked"
+    },
+    "scope": "SelfTests and actual live-job CheckOnly; no real logout/login or worker interruption performed"
+  },
+  "goal_complete": false
+}
