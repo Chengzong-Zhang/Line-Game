@@ -1,0 +1,386 @@
+{
+  "schema": "lifeline-compute-maintenance-audit-v1",
+  "status": "PARTIAL_AS_OF_PARENT_HEARTBEAT",
+  "window": {
+    "start_epoch_ms": 1795329000000,
+    "deadline_epoch_ms": 1795365000000,
+    "asof_epoch_ms": 1795360609309,
+    "asof_beijing": "11-22 23:16:49",
+    "elapsed_seconds": 31609.309,
+    "remaining_authorized_seconds": 4390.691,
+    "planned_seconds": 36000
+  },
+  "phase_receipt_intervals": [
+    {
+      "label": "G1 造数",
+      "category": "data",
+      "relative_root": "generalization-loop-v3/g001/data",
+      "attempt": 1,
+      "start_epoch_ms": 1795329330417,
+      "end_epoch_ms": 1795336834642,
+      "start_beijing": "11-22 14:35:30",
+      "end_beijing": "11-22 16:40:34",
+      "wall_seconds": 7504.225,
+      "end_evidence": "worker_exit",
+      "exit_code": 0,
+      "references": {
+        "launch_sha256": "ede96ca9fee61d9b61838fa998ec391ed64df60df4631894d5d816c0a1e6560f",
+        "exit_sha256": "55c78d812f8a6a18587c4a0aee614203310262edb4eb0e8a44e2b81dab832603"
+      },
+      "progress": {
+        "status": "COMPLETE",
+        "completed_games": 24,
+        "planned_games": 24,
+        "completed_updates": null,
+        "total_updates": null
+      }
+    },
+    {
+      "label": "G1 旧消费失败",
+      "category": "failed_prepare",
+      "relative_root": "generalization-loop-v3/g001/fit",
+      "attempt": 1,
+      "start_epoch_ms": 1795336882019,
+      "end_epoch_ms": 1795337035582,
+      "start_beijing": "11-22 16:41:22",
+      "end_beijing": "11-22 16:43:55",
+      "wall_seconds": 153.563,
+      "end_evidence": "worker_exit",
+      "exit_code": 78,
+      "references": {
+        "launch_sha256": "95c6efde9ee288cd08efb03677ac668743b005d693226eca62c9ff339e2239a6",
+        "exit_sha256": "bb8120a80666353658a0b8617c727b040d99600d3ad744504c4873fe28fb8544"
+      },
+      "progress": {
+        "status": "YIELDED",
+        "completed_games": null,
+        "planned_games": null,
+        "completed_updates": 0,
+        "total_updates": 400
+      }
+    },
+    {
+      "label": "G1 拟合进程",
+      "category": "fit",
+      "relative_root": "generalization-loop-v4-recovery/g001/fit",
+      "attempt": 1,
+      "start_epoch_ms": 1795341904823,
+      "end_epoch_ms": 1795342239120,
+      "start_beijing": "11-22 18:05:04",
+      "end_beijing": "11-22 18:10:39",
+      "wall_seconds": 334.297,
+      "end_evidence": "worker_exit",
+      "exit_code": 0,
+      "references": {
+        "launch_sha256": "38e427bf79d3dc097d735f0e5b60d00ed60ca590a36c24298c3b73b7975c3f90",
+        "exit_sha256": "7140157805b5c826173f98da09d96d0f7dc69aa5c2dd76ac7f8cea9bb3e0ab21"
+      },
+      "progress": {
+        "status": "COMPLETE",
+        "completed_games": null,
+        "planned_games": null,
+        "completed_updates": 400,
+        "total_updates": 400
+      }
+    },
+    {
+      "label": "G1 开发赛",
+      "category": "match",
+      "relative_root": "generalization-loop-v4-recovery/g001/dev",
+      "attempt": 1,
+      "start_epoch_ms": 1795342245688,
+      "end_epoch_ms": 1795344437473,
+      "start_beijing": "11-22 18:10:45",
+      "end_beijing": "11-22 18:47:17",
+      "wall_seconds": 2191.785,
+      "end_evidence": "worker_exit",
+      "exit_code": 0,
+      "references": {
+        "launch_sha256": "6573075ace82b4bb922bd7cc28926a1063627d07ea39b7376b771180e6fbb2d6",
+        "exit_sha256": "4a3221b8909cd33970539b3c9babee4ef991fc4111ac4b5b431cc80b2d2c00b6"
+      },
+      "progress": {
+        "status": "COMPLETE",
+        "completed_games": 12,
+        "planned_games": 12,
+        "completed_updates": null,
+        "total_updates": null
+      }
+    },
+    {
+      "label": "G2 造数",
+      "category": "data",
+      "relative_root": "generalization-loop-v4-recovery/g002/data",
+      "attempt": 1,
+      "start_epoch_ms": 1795344444257,
+      "end_epoch_ms": 1795351187501,
+      "start_beijing": "11-22 18:47:24",
+      "end_beijing": "11-22 20:39:47",
+      "wall_seconds": 6743.244,
+      "end_evidence": "worker_exit",
+      "exit_code": 0,
+      "references": {
+        "launch_sha256": "20f6424b4925dd5891f9f753b5dd919201699108bbec9f9baaeb3585d5cc53bf",
+        "exit_sha256": "57613dea274e6d95e37b3349a0c0b6e5e61dca4cf116e4cbeaa68df22ce9c180"
+      },
+      "progress": {
+        "status": "COMPLETE",
+        "completed_games": 24,
+        "planned_games": 24,
+        "completed_updates": null,
+        "total_updates": null
+      }
+    },
+    {
+      "label": "G2 拟合进程",
+      "category": "fit",
+      "relative_root": "generalization-loop-v4-recovery/g002/fit",
+      "attempt": 1,
+      "start_epoch_ms": 1795351267673,
+      "end_epoch_ms": 1795351849172,
+      "start_beijing": "11-22 20:41:07",
+      "end_beijing": "11-22 20:50:49",
+      "wall_seconds": 581.499,
+      "end_evidence": "worker_exit",
+      "exit_code": 0,
+      "references": {
+        "launch_sha256": "7977dcadbf5cca2ca28107e6e26403d9090a0ec7ea6805bb2bc399ee585fe74b",
+        "exit_sha256": "05836bacdb0d4a742671e4404aa08e2b96c105ab8233743c5a0790f0022231a6"
+      },
+      "progress": {
+        "status": "COMPLETE",
+        "completed_games": null,
+        "planned_games": null,
+        "completed_updates": 400,
+        "total_updates": 400
+      }
+    },
+    {
+      "label": "G2 已完成拟合只读校验",
+      "category": "readonly_validation",
+      "relative_root": "generalization-loop-v4-recovery/g002/fit",
+      "attempt": 2,
+      "start_epoch_ms": 1795351853289,
+      "end_epoch_ms": 1795351855518,
+      "start_beijing": "11-22 20:50:53",
+      "end_beijing": "11-22 20:50:55",
+      "wall_seconds": 2.229,
+      "end_evidence": "worker_exit",
+      "exit_code": 0,
+      "references": {
+        "launch_sha256": "b632272044b9b1ec9071ebf463a62d991ae20c69d63ed622025f25a7bede4da9",
+        "exit_sha256": "1d3f6fb1625e95730d441ad8a324a82531de92318104552e773cf935c991229d"
+      },
+      "progress": {
+        "status": "COMPLETE",
+        "completed_games": null,
+        "planned_games": null,
+        "completed_updates": 400,
+        "total_updates": 400
+      }
+    },
+    {
+      "label": "G2 开发赛",
+      "category": "match",
+      "relative_root": "generalization-loop-v4-recovery/g002/dev",
+      "attempt": 1,
+      "start_epoch_ms": 1795351862606,
+      "end_epoch_ms": 1795354587202,
+      "start_beijing": "11-22 20:51:02",
+      "end_beijing": "11-22 21:36:27",
+      "wall_seconds": 2724.596,
+      "end_evidence": "worker_exit",
+      "exit_code": 0,
+      "references": {
+        "launch_sha256": "b3be6a17739c6897611bb8959779b2f6c4e02dd555f273f858fb6673c3ac07d6",
+        "exit_sha256": "1102b0073f541e66e9099c9534cc9ad1338fba6bdca4507cd554ba36a004fa55"
+      },
+      "progress": {
+        "status": "COMPLETE",
+        "completed_games": 12,
+        "planned_games": 12,
+        "completed_updates": null,
+        "total_updates": null
+      }
+    },
+    {
+      "label": "原终评 A",
+      "category": "match",
+      "relative_root": "final-transfer-v3-20261122/batch-a",
+      "attempt": 1,
+      "start_epoch_ms": 1795354740618,
+      "end_epoch_ms": 1795356822011,
+      "start_beijing": "11-22 21:39:00",
+      "end_beijing": "11-22 22:13:42",
+      "wall_seconds": 2081.393,
+      "end_evidence": "worker_exit",
+      "exit_code": 0,
+      "references": {
+        "launch_sha256": "3d7f433b7a5d15e1111fabc11354cf87cbe8151d7c3393723886cf036464b5d2",
+        "exit_sha256": "393ab1d8c5a698cfafb95ca6043ec488275bd553217068e8dd73024e8cff60d2"
+      },
+      "progress": {
+        "status": "COMPLETE",
+        "completed_games": 16,
+        "planned_games": 16,
+        "completed_updates": null,
+        "total_updates": null
+      }
+    },
+    {
+      "label": "原终评 B",
+      "category": "match",
+      "relative_root": "final-transfer-v3-20261122/batch-b",
+      "attempt": 1,
+      "start_epoch_ms": 1795356894046,
+      "end_epoch_ms": 1795359947191,
+      "start_beijing": "11-22 22:14:54",
+      "end_beijing": "11-22 23:05:47",
+      "wall_seconds": 3053.145,
+      "end_evidence": "worker_exit",
+      "exit_code": 0,
+      "references": {
+        "launch_sha256": "eb97c29fc6af4c3b9968fd05edceb6124b52289dfcf80bb313d5d1a441e1fb51",
+        "exit_sha256": "38fe722fc44bcacd374d00599ad19e4de8e53e11859d369b649e68253d5c5594"
+      },
+      "progress": {
+        "status": "COMPLETE",
+        "completed_games": 16,
+        "planned_games": 16,
+        "completed_updates": null,
+        "total_updates": null
+      }
+    },
+    {
+      "label": "父模型补充赛 A",
+      "category": "parent",
+      "relative_root": "parent-d0-supplement-20261122/batch-a",
+      "attempt": 1,
+      "start_epoch_ms": 1795359998478,
+      "end_epoch_ms": 1795360609309,
+      "start_beijing": "11-22 23:06:38",
+      "end_beijing": "11-22 23:16:49",
+      "wall_seconds": 610.831,
+      "end_evidence": "last_supervisor_heartbeat_not_worker_exit",
+      "exit_code": null,
+      "references": {
+        "launch_sha256": "bcab3be5eed31d310364394e053ebb47779dca2ae263f01725ece70d96c667c9",
+        "observed_supervisor_sha256": "66a0b365fa34591d1153ac7bb65296b647700fbf0ffe4c3fe2c3d95f4f65b1a9",
+        "progress_sha256": "25dd49870d7be1d38048cc6864fc4054241062c0b2077d9daec482f8a2d6e122"
+      },
+      "progress": {
+        "status": "RUNNING",
+        "completed_games": 3,
+        "planned_games": 4,
+        "completed_updates": null,
+        "total_updates": null
+      }
+    }
+  ],
+  "category_wall_seconds": {
+    "data": 14247.469,
+    "failed_prepare": 153.563,
+    "fit": 915.796,
+    "match": 10050.919,
+    "readonly_validation": 2.229,
+    "parent": 610.831
+  },
+  "selected_phase_union_seconds": 25980.807,
+  "unattributed_within_observed_elapsed_seconds": 5628.502,
+  "unattributed_intervals": [
+    {
+      "after": "窗口开始",
+      "before": "G1 造数",
+      "start_epoch_ms": 1795329000000,
+      "end_epoch_ms": 1795329330417,
+      "seconds": 330.417
+    },
+    {
+      "after": "G1 造数",
+      "before": "G1 旧消费失败",
+      "start_epoch_ms": 1795336834642,
+      "end_epoch_ms": 1795336882019,
+      "seconds": 47.377
+    },
+    {
+      "after": "G1 旧消费失败",
+      "before": "G1 拟合进程",
+      "start_epoch_ms": 1795337035582,
+      "end_epoch_ms": 1795341904823,
+      "seconds": 4869.241
+    },
+    {
+      "after": "G1 拟合进程",
+      "before": "G1 开发赛",
+      "start_epoch_ms": 1795342239120,
+      "end_epoch_ms": 1795342245688,
+      "seconds": 6.568
+    },
+    {
+      "after": "G1 开发赛",
+      "before": "G2 造数",
+      "start_epoch_ms": 1795344437473,
+      "end_epoch_ms": 1795344444257,
+      "seconds": 6.784
+    },
+    {
+      "after": "G2 造数",
+      "before": "G2 拟合进程",
+      "start_epoch_ms": 1795351187501,
+      "end_epoch_ms": 1795351267673,
+      "seconds": 80.172
+    },
+    {
+      "after": "G2 拟合进程",
+      "before": "G2 已完成拟合只读校验",
+      "start_epoch_ms": 1795351849172,
+      "end_epoch_ms": 1795351853289,
+      "seconds": 4.117
+    },
+    {
+      "after": "G2 已完成拟合只读校验",
+      "before": "G2 开发赛",
+      "start_epoch_ms": 1795351855518,
+      "end_epoch_ms": 1795351862606,
+      "seconds": 7.088
+    },
+    {
+      "after": "G2 开发赛",
+      "before": "原终评 A",
+      "start_epoch_ms": 1795354587202,
+      "end_epoch_ms": 1795354740618,
+      "seconds": 153.416
+    },
+    {
+      "after": "原终评 A",
+      "before": "原终评 B",
+      "start_epoch_ms": 1795356822011,
+      "end_epoch_ms": 1795356894046,
+      "seconds": 72.035
+    },
+    {
+      "after": "原终评 B",
+      "before": "父模型补充赛 A",
+      "start_epoch_ms": 1795359947191,
+      "end_epoch_ms": 1795359998478,
+      "seconds": 51.287
+    }
+  ],
+  "failure_to_next_fit_worker_gap_seconds": 4869.241,
+  "git_scope": {
+    "head": "9afdf2b76828744e5f13717975a568c242e613b9",
+    "head_reachable_commits": 433,
+    "all_local_refs_reachable_commits": 883,
+    "local_ref_count": 121,
+    "changed_paths_since_historical_baseline": 790,
+    "changed_paths_with_tools_segment": 263,
+    "final_plan_source_pins": 276,
+    "parent_binding_source_pins": 284
+  },
+  "limitations": [
+    "Worker wall intervals include initialization, IO, rules/search, validation and waiting; they do not measure GPU busy or GPU kernel utilization.",
+    "Parent interval ends at supervisor heartbeat, not a worker exit; later progress and time are excluded.",
+    "Unattributed gaps do not prove idle, sleep, or exclusive repair; other local workflows and process overlap were not enumerated.",
+    "Git counts are local reachable refs only; historical PR scope is a dated audit, not a fresh external check."
+  ]
+}
