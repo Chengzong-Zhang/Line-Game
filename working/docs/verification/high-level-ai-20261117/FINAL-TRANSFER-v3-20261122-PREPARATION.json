@@ -1,0 +1,26 @@
+{
+  "schema": "lifeline-final-transfer-v3-preparation-evidence-v1",
+  "status": "PASS_SCOPED_CONFIGURATION_AND_ATOMIC_WRITES_NOT_STARTED",
+  "planned_games": 32,
+  "batches": [
+    16,
+    16
+  ],
+  "deadline_epoch_ms": 1795365000000,
+  "openings_sha256": "06169fa9df941ad83eacd9083e0272de44fb1297b3ee05903302d10f60b17493",
+  "source_hashes": {
+    "working/tools/prepare-FINAL-TRANSFER-v1-20261122-r4.mjs": "962ed2b551b53f855b6c535333a585ca3ebe1eccc02114c79082a808c90ce022",
+    "working/tools/run-FINAL-TRANSFER-v3-20261122-checked.mjs": "ffb65009d6436613d1b5ab967bcf5f3889e7117dfe25036fde050a134675de0f",
+    "working/tools/verify-FINAL-TRANSFER-v3-20261122.mjs": "10a7249cccd623f4a2d9b828abed7f22441e6c8c6c3c8c6940839ff13f51d6be",
+    "working/task/high-level-ai-20261117/FINAL-TRANSFER-v3-20261122-PROTOCOL.md": "6871179b046947aab60b587f9f3eb45f65a84be568dc82a7c7fa254ba5a70b9f"
+  },
+  "command": "node working/tools/verify-FINAL-TRANSFER-v3-20261122.mjs",
+  "exit_code": 0,
+  "actual_workers": 0,
+  "model_scores": 0,
+  "candidate_selection": "latest completed V4 fit; invalid g2 receipt cannot fall back to g1",
+  "limitations": [
+    "No actual final evaluation prepared or started.",
+    "Synthetic file-level orphan/concurrency/retry checks; no physical power-loss or end-to-end preparer interruption test."
+  ]
+}

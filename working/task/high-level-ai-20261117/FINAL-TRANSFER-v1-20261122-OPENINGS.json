@@ -1,0 +1,207 @@
+{
+  "schema": "lifeline-final-transfer-openings-v1",
+  "status": "FROZEN_PREFIXES_NOT_EVALUATED",
+  "selection": "Original round2 canonical-index deterministic continuation; earliest four unused legal non-PASS first actions, no seed search",
+  "existing_generator_path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\prepare-native-search-round-v2.mjs",
+  "existing_generator_sha256": "6392ee8bec51df36f865d75bcb0d6316591a118ed67fb0eb6cc6035189b752f7",
+  "preparer_sha256": "ddfe91e76692110603ffa5d2cd6d799992bacab97b5944d5fabb0ce550352709",
+  "config_sha256": "cdf1be628ef47f7ab19b09e746f0509098caeae92b3ca3e77909d16d6d2397e3",
+  "historical_manifest_sha256": "2053d529ec424da2a5fccc165cea3b0a34d94537fec5604434dc5c2d1e1ab726",
+  "exclusion": {
+    "historical_first_groups": 7,
+    "all_distinct_including_null": 9,
+    "legal_first_actions": 19,
+    "available_first_actions": 11,
+    "available_move_first_actions": 10,
+    "old_replay_records": 60,
+    "old_replay_trajectories": 30,
+    "old_replay_distinct_state_hashes": 878,
+    "old_replay_trajectory_sha256": [
+      "01769c137c5488417a2c8e64113b98402d04f868a6f99ed5add48a486df1793f",
+      "06d828086fc31af53989a2a9637956b6855816fbe6c88d0bd12498ebab54ca05",
+      "09c168f4172941ce288d059f66c96f4ccd6f9cc931b5a71cf518db4fa06f76b8",
+      "0a012c260ee6a69350e54d4e0c79b42f99f264f693bcfdcbf7db1b29653d1484",
+      "2078eb45fd65ca41c1f789eb38d9c7fd861f9772debce86e885674e3dc377065",
+      "245ce567521b1ab206c4cecc00d3362ba0b4e5f1150228b809a4fe5d1fa6d3b3",
+      "30b3133a077670562c8871681c70692e431d53ee0edca212c1df26360df91c63",
+      "34169fc6a2ca7627bd46563e63811f0805d9581bc2e4a2d364119f60b8f42346",
+      "3f39976bad14b968027a3d76ae9fe81db8072c01721aad58ebccd39dd7287f8e",
+      "4131b21fda8e709abc3965c3859ebaf187f136b04e30ca305d38b447bd38c23c",
+      "5782d63d3cad6c860f9f5b2d6a70cc0a7daa65e266ae7a2c35f922ed7f1ee473",
+      "5b504cd3104e32a43d690a5189dfc29204182fd16172763890f250e21aaf45fa",
+      "5ceb9ea591e2a1bdf337dd9ff5c883302ea716ea959066f419436e1584d05908",
+      "68b2631e9e467b827000b6fc3c2ef46e6732e5b1fb6fa69b4562e88b2354fc92",
+      "7967554de7acb6a6555ae7ea46aacc87ca34e0f469abc45da6f8257384a96ec0",
+      "8fba2422bb396cff9a2c5ca832ebaf92f54a540f2263dd4974f4b710dd0d490e",
+      "9ee05e625446d34e38509ea12bd6569f666bf44149a897e1945d4883afeb99a2",
+      "a6ffb8a35ee90396941cfb8cca555256934a23ef4b2841709eb9a31520481ac3",
+      "aa2e3732a91c981e1af042fca8cd7a26eac4c86db4cdc55fb12a3051b6588167",
+      "b2cce5770b4d39b8e3da3f1ca0a2719d3f7a620c1ea6514770bbd8974875b090",
+      "b6ca865484a39edf8da049da454701c601fa0cffd6d7797f09d36f11664d0863",
+      "b9a825b6b94fd4bd3082a3ac2dc3dde3232095a52bc75a62820d1f807db22d44",
+      "badfffa51a5fa6b83080727d38d3bfa5550b43b34cec637238da8b14a5cae36f",
+      "ced8d0ed9310935cc999b3fde2edef9df4747e9f79a0f2fe60d2b75ca99bbb35",
+      "db1be106640c3fdef0f57610008b01d837c522f20995c6d691201a48a4e93c5a",
+      "e363605e1289dd402ca72dbe4bf51b213ee5998ea4ceb8466560610badd2902c",
+      "e3dd4609bd1c0e1b5301a7f5ac04b974c11e951ef34288c276235e4ab913e565",
+      "e7cf1252443ddf2f1ae39526fe537737a6cc9880eba40ea7fcbb5498571981a9",
+      "ef0d23d2ffc90f8b27c3fc8b3d9a4ca76bb04db0ef24c6cb2f3211f729f88bc6",
+      "ffd0b40825ded268e944d0eaecd1e7ffa42c53239a871abb2bcbabef57ab2639"
+    ]
+  },
+  "openings": [
+    {
+      "id": "final-transfer-1",
+      "actions": [
+        {
+          "type": "move",
+          "actor": "BLACK",
+          "point": [
+            1,
+            0
+          ]
+        },
+        {
+          "type": "move",
+          "actor": "WHITE",
+          "point": [
+            2,
+            0
+          ]
+        },
+        {
+          "type": "move",
+          "actor": "BLACK",
+          "point": [
+            0,
+            2
+          ]
+        },
+        {
+          "type": "move",
+          "actor": "WHITE",
+          "point": [
+            3,
+            0
+          ]
+        }
+      ],
+      "state_sha256": "2f763898b8c924191da9b2868a90b9f66da1f9e8a02cafffd2a08caf372fde5f"
+    },
+    {
+      "id": "final-transfer-2",
+      "actions": [
+        {
+          "type": "move",
+          "actor": "BLACK",
+          "point": [
+            2,
+            0
+          ]
+        },
+        {
+          "type": "move",
+          "actor": "WHITE",
+          "point": [
+            3,
+            0
+          ]
+        },
+        {
+          "type": "move",
+          "actor": "BLACK",
+          "point": [
+            0,
+            1
+          ]
+        },
+        {
+          "type": "move",
+          "actor": "WHITE",
+          "point": [
+            4,
+            0
+          ]
+        }
+      ],
+      "state_sha256": "a3c0b89518efae482e6bded22e7990130aab0a6046c218241978762695225bf0"
+    },
+    {
+      "id": "final-transfer-3",
+      "actions": [
+        {
+          "type": "move",
+          "actor": "BLACK",
+          "point": [
+            4,
+            0
+          ]
+        },
+        {
+          "type": "move",
+          "actor": "WHITE",
+          "point": [
+            5,
+            0
+          ]
+        },
+        {
+          "type": "move",
+          "actor": "BLACK",
+          "point": [
+            1,
+            0
+          ]
+        },
+        {
+          "type": "move",
+          "actor": "WHITE",
+          "point": [
+            6,
+            0
+          ]
+        }
+      ],
+      "state_sha256": "b954146d588ba5ffd91d87e2497d42294100d5f3fd3ad515b6c5dd7424d81c33"
+    },
+    {
+      "id": "final-transfer-4",
+      "actions": [
+        {
+          "type": "move",
+          "actor": "BLACK",
+          "point": [
+            5,
+            0
+          ]
+        },
+        {
+          "type": "move",
+          "actor": "WHITE",
+          "point": [
+            6,
+            0
+          ]
+        },
+        {
+          "type": "move",
+          "actor": "BLACK",
+          "point": [
+            1,
+            0
+          ]
+        },
+        {
+          "type": "move",
+          "actor": "WHITE",
+          "point": [
+            7,
+            0
+          ]
+        }
+      ],
+      "state_sha256": "dec0c3182d42b88aee4fac8a04332aafc5e3ccdfc913963e003f0708cce39726"
+    }
+  ],
+  "limitations": "New candidate and all final replay trajectories must be rechecked before any held-out evaluation."
+}
