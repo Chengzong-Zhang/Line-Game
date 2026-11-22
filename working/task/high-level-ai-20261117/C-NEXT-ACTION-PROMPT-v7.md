@@ -68,3 +68,11 @@ Git/PR与提示词清单已在此前检查760个本地可达提交、一个可�
 - 总控：共享文件、约束对齐、交叉审查、实际计算串行、最终结果与提交。不能并行跑模型污染成本与对战预算。
 
 汇报分开说明：修了哪些机制、实际采了多少局、GPU更新几次、对战胜负、设备/真人完成情况。合成反击和恢复通过不是棋力改善；程序启动不是训练完成；loss下降不是冠军。Goal仅在完整用户目标都有真实证据时完成，计算窗口结束或本轮修复通过均不等于完成。
+
+## 后续工程增量：真人对战推理及恢复接缝
+
+独立play-lab-v3已把trained-inference-v2私有权重工厂用于浏览器worker；搜索保留v1和原预算，直接复用v2 app/budget/transaction，存储与session格式独立。b76包de6e4757…的139资源、33模块静态核对通过，未调用真实模型scores、浏览器AI或训练，状态仍BUILT_NOT_BROWSER_VERIFIED。不能直接继承Node提速或旧d0浏览器结果。
+
+未来新窗口内，按PLAY-LAB-V3-BUILD-20261122报告先核包，再用verify-native-pv-play-lab-v3-browser.mjs --prepare-job绑定同一window/auth及包/候选SHA，执行单次最多120秒、无自动重试的隔离Chromium验收；其准备命令本身不会启动浏览器。新verify-native-pv-play-session-v3.mjs核导出格式及完整逐行动状态，不修改旧v2记录。浏览器、探针、自弈和GPU阶段依次运行，共用同一绝对截止，不额外加时。
+
+v3登录guard的完整CheckOnly合成参数链新增37项通过：包括window/auth/job/config绑定、源/Node变化、sealed父子状态、STOP/PAUSE/终态、deadline、junction路径及无害进程CIM识别；测试配置无法进入真实训练。guard源码保持原SHA。MIGRATION-V3-INTEGRATION-REVIEW另核仅config+checkpoint可恢复、第6局3步抽样及新配置原字节不变。上述均不替代真实训练、操作系统登录/关机或真人手机验收。

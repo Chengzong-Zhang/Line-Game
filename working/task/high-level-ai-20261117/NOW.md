@@ -30,3 +30,7 @@ Goal active。目标仍是程序自对弈、GPU学习与搜索形成能和真人
 d0 SHA d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15，b76 SHA b76e4e05bf53a3acc99d60de443180736bd773ed7405d0c02ad0f244f1445637，44ae SHA 44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9。路径和来源见原冻结配置；不按单组胜率假定谁最强。
 
 b76离线包c1d8c626…仅构建及139资源哈希通过，未浏览器验收；旧d0包有有限桌面验证，不能转移到新包。没有产品晋升、push或发布。手机、真人、独立盲测、其他棋盘/多人/多起点/拓扑及全目标完成仍缺证据。
+
+11月22日后续工程增量：新增独立play-lab-v3，把已验证的私有权重推理V2工厂接入浏览器worker；搜索仍v1、预算相同、沿用旧app/budget/transaction，存储和session格式隔离。b76包de6e4757bf55002594fc208a98332b6b3891ebd6f9f0dbae591ba8fa685d3665已构建，139资源/33模块静态核验通过，BUILT_NOT_BROWSER_VERIFIED；无真实scores、浏览器AI、训练或手机验收。构建及命令见PLAY-LAB-V3-BUILD-20261122.md/json。
+
+登录guard完整CheckOnly参数/来源/进程/路径合成回归37/37通过，guard原SHA不变；新增的迁移静态交叉复核未发现必然启动失败反例。这些不是实际登录恢复或真实训练结果。未来浏览器验收使用verify-native-pv-play-lab-v3-browser.mjs的独立120秒作业，读取同一新授权窗口，不沿用旧硬编码截止；棋谱用独立v3 verifier，不重标旧导出。新计算时段问题已挂起，未重复询问方法。

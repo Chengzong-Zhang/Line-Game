@@ -1,0 +1,75 @@
+{
+  "schema": "lifeline-native-pv-play-lab-v3-build-evidence-v1",
+  "status": "BUILT_NOT_BROWSER_VERIFIED",
+  "version": "de6e4757bf55002594fc208a98332b6b3891ebd6f9f0dbae591ba8fa685d3665",
+  "candidate_sha256": "b76e4e05bf53a3acc99d60de443180736bd773ed7405d0c02ad0f244f1445637",
+  "artifact": "working/tmp/high-level-ai-20261117/native-pv-play-lab-v3/de6e4757bf55002594fc208a98332b6b3891ebd6f9f0dbae591ba8fa685d3665",
+  "entry_path": "working/tmp/high-level-ai-20261117/native-pv-play-lab-v3/de6e4757bf55002594fc208a98332b6b3891ebd6f9f0dbae591ba8fa685d3665/web/tools/relation-play-lab-20261118/index.html",
+  "packaged_resources": 139,
+  "browser_import_closure": 33,
+  "inference_path": "native-policy-value-trained-inference-v2.mjs",
+  "search_path": "native-policy-value-search-v1.mjs",
+  "search_budget": {
+    "timeMs": 7500,
+    "maxSimulations": 1024,
+    "maxNodes": 2048,
+    "maxDepth": 16,
+    "proofTimeMs": 75,
+    "cPuct": 1.4,
+    "priorMix": 0.05
+  },
+  "outer_deadline_ms": 10000,
+  "storage_prefix": "lifeline-native-pv-play-lab-v3",
+  "session_format": "lifeline-native-pv-play-session-v3",
+  "build_command_powershell": "$f=Resolve-Path -LiteralPath 'working/tmp/high-level-ai-20261117/native-search-joint-10h-1794998400277/defense-quality-pilot-1/g001/fit'; node web/tools/build-native-pv-play-lab-v3.mjs --candidate (Join-Path $f 'candidate.json') --fit-receipt (Join-Path $f 'fit-receipt.json') --candidate-sha256 b76e4e05bf53a3acc99d60de443180736bd773ed7405d0c02ad0f244f1445637",
+  "source_sha256": {
+    "web/tools/build-native-pv-play-lab-v3.mjs": "a9546471ca48afedd27e34accda2fb3f1f4568050e75385032cbab0124d68dcb",
+    "web/tools/native-pv-play-lab-v3/worker.mjs": "0477783ba4f5c54d0dc754e8c8eebdc9455c3d1f6081ee9b5570488d371cd84a",
+    "web/tools/verify-native-pv-play-lab-v3.mjs": "d454d517202d9fe2ee531ed51b8755e69dfb564bfd5c36a20b2e5fb91d6a5792",
+    "web/tools/verify-native-pv-play-lab-v3-package.mjs": "beced73070b7b0601449c859a76c996ab2353124a94b76ffda4d9e4b7b170853",
+    "web/tools/native-policy-value-trained-inference-v1.mjs": "f222dced3c33622165a1d84014c9c6a9110cbe99be74d91135335efa3c3a200a",
+    "web/tools/native-policy-value-trained-inference-v2.mjs": "b5d495908ea334c10771f9be08d47d551120ed166762aa6922bf102d2bb69378",
+    "web/tools/native-policy-value-search-v1.mjs": "fca9b78602a9351c1ce7e1e95ca3fd18c7e796ada3dbecbfe5ba338035f8a6b8"
+  },
+  "output_sha256": {
+    "build-receipt.json": "516a87100c1a373c07ac6c49587ee5618c77eaf64b8f3f3cd5670478fe40d9b0",
+    "offline-manifest.json": "ea8c0fa444229366162c09af728bc9a39a367d0c3a3d62c314530c5d722ecc62",
+    "offline-worker.js": "a0dd50f51949f0c8cad173cd1970e2e3cbe886beb9cada7e4338a44c55714a1c"
+  },
+  "verification": [
+    {
+      "command": "node web/tools/verify-native-pv-play-lab-v3.mjs",
+      "observed": "PASS_V3_SYNTHETIC_WORKER_CONSTRUCTOR",
+      "exit_code": 0
+    },
+    {
+      "command": "node web/tools/verify-native-pv-play-lab-v2.mjs",
+      "observed": "PASS_PURE_WORKER_FIXTURE",
+      "exit_code": 0
+    },
+    {
+      "command": "node web/tools/verify-native-policy-value-trained-reference-v2.mjs",
+      "observed": "Constructor-only checks and structural forward comparison passed; no scores called.",
+      "exit_code": 0
+    },
+    {
+      "command": "node web/tools/verify-native-pv-play-lab-v3-package.mjs --build-dir 'working/tmp/high-level-ai-20261117/native-pv-play-lab-v3/de6e4757bf55002594fc208a98332b6b3891ebd6f9f0dbae591ba8fa685d3665' --version de6e4757bf55002594fc208a98332b6b3891ebd6f9f0dbae591ba8fa685d3665 --candidate-sha256 b76e4e05bf53a3acc99d60de443180736bd773ed7405d0c02ad0f244f1445637",
+      "observed": "PASS_STATIC_V3_PACKAGE",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "No actual model scores, new match, training, browser use, or mobile acceptance.",
+    "No measured speedup, strength improvement, product admission, or release.",
+    "V3 independent session verifier and browser verification are separate work."
+  ],
+  "package_verifier_revision": {
+    "previous_sha256": "76061e197a1d26628d4eb004ee5bf895c0bee7ceba2c76fb5909cbaaf2291140",
+    "sha256": "beced73070b7b0601449c859a76c996ab2353124a94b76ffda4d9e4b7b170853",
+    "change": "Required candidate SHA-256 argument; compares manifest, receipt and asset.",
+    "missing_candidate_exit": 1,
+    "wrong_candidate_exit": 1,
+    "wrong_candidate_message": "Wrong candidate",
+    "output_hashes_unchanged": true
+  }
+}
