@@ -1,0 +1,59 @@
+{
+  "schema": "lifeline-engineering-repair-receipt-v1",
+  "observed_utc": "2026-11-22T05:26:56.480Z",
+  "status": "ENGINEERING_VALIDATED_MODEL_COMPARISON_NOT_RUN",
+  "baseline_commit": "0559a3e3",
+  "sources_sha256": {
+    "web/tools/native-policy-value-search-v2.mjs": "62ccf0dbac6eff2f5f73f8d30c13b01dde6a145f47caf56dbafed6c61fc0b459",
+    "web/tools/supervise-three-player-job-v2.mjs": "96fd4bfbc937e701b6a4bf0c0ee4ec9e269ab7a1ffce47f4881fc55ff9605e22",
+    "web/tools/supervise-ai-experiment-20261122.mjs": "868000b98c4f82ba90766e8ae7c90facc006eda302d2269d4a2ec4067389fc01",
+    "web/tools/run-native-selfplay-loop-v3.mjs": "bf3d836a08d93399d66a4e01e8908d8ccd7179e9a4732a144d666edc73ada52f",
+    "web/tools/prepare-native-generation-v3.mjs": "1d8324d2bf584427c32b0aaa1970d3372574e244d60c2c7e7d631d44fad26504",
+    "web/tools/native-opponent-reply-probe-v1.mjs": "ba3608ebfcc25b1736a6dfa1e3132bb5c730b704ebf3075cfd2c9804d18833ee",
+    "web/tools/native-opponent-reply-probe-worker-v1.mjs": "d3badd7005added46ec4356313899d2aa9c3fafb55afeba28bf27cffc2042090",
+    "web/tools/verify-native-generalization-loop-v3.mjs": "5d0ba91ce6c3044e59752776380a2fdceeaf29701926f9ea4ee806a00ce905f0",
+    "web/tools/verify-native-selfplay-loop-recovery-v3.mjs": "1ef1162106a21ec7531888348f372107ba2c67333e195d2e8985ad378a79a035",
+    "web/tools/verify-supervisor-backoff-v2-20261122.mjs": "744e22be4fabad22e3f8681f48f39baaddbfaa73f07596c7573f6d8a69500817",
+    "web/web前端/tests/verify-native-opponent-reply-probe-v1.mjs": "178f9739646e38c963a60e16eab519dbfdf4a653bd40e0cd1e5a85176e1a53e9",
+    "web/web前端/tests/verify-native-policy-value-search-v2.mjs": "e4c102927f512b57b22ae6dfd6a04cdc9e2b1f5979c49cc2476f4b74cc989e9c",
+    "working/tools/prepare-native-generalization-loop-v3-20261122.mjs": "b3511eef4b8ab833db9f63c212e7c3ee2406d27d3e018f5dd637d1ba27ebab50",
+    "working/tools/resume-native-generalization-login-v3-20261122.ps1": "000b55db057da0ae081d9df724c673fa5bc8deb6a41b8550cc56c2aff9cdd7ce",
+    "working/task/high-level-ai-20261117/NATIVE-PV-RECOVERY-V3-PROTOCOL-20261122.md": "8d6da7eaf3ddd4a9a0b93f68c48ad6ba198c5268d1495528f757f9481f59265e"
+  },
+  "old_window_deadline_epoch_ms": 1795133873219,
+  "old_data": {
+    "checkpoint_sha256": "75b77bc5b56a5f093d2bb1ee4184d588c4173ff9f25006bd64b1c45eb1c1c74c",
+    "planned_games": 24,
+    "natural": 2,
+    "timeouts": 3,
+    "in_progress": 1,
+    "units": 73,
+    "fit_directory_exists": false
+  },
+  "synthetic_recovery": {
+    "path": "working/tmp/native-loop-recovery-33ENLJ/recovery-report.json",
+    "sha256": "5ec1854e90d084d88baf240a776e22118e4d6343c18c7ca567beca0c1abf334e",
+    "status": "PASS_SCOPED",
+    "cases": [
+      "clean",
+      "data-progress",
+      "converter-partial",
+      "decision-after",
+      "PAUSE",
+      "committed-manifest-corrupt"
+    ],
+    "limitation": "Synthetic stage implementations and fixture-only synthetic window; real Windows nested supervisors and guardian; no actual authorization, model, search, training or strength."
+  },
+  "probe": {
+    "path": "working/tmp/high-level-ai-20261117/opponent-reply-probe-20261122-v3/plan.json",
+    "sha256": "04956c64dee0e95710167dc888c8f921b95d9b3bd353e9a0fc6def4ec7ce05bd",
+    "actual_model_requests": 0,
+    "planned_requests": 4,
+    "scope": "Known-loss diagnostics; no strength inference"
+  },
+  "new_gpu_updates": 0,
+  "new_candidate": false,
+  "product_admitted": false,
+  "goal_complete": false,
+  "limitation": "Synthetic stage recovery and deterministic search evaluators only; new real model comparison, resumed data, fit, strength, human and phone acceptance are not completed."
+}

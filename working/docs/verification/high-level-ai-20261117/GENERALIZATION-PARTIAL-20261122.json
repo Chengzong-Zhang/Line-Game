@@ -1,0 +1,957 @@
+{
+  "schema": "lifeline-generalization-partial-audit-20261122",
+  "method": "File and metadata inspection only; no model inference, game replay, search, training or verifier run. SHA-256 proves equality to recorded bytes, not provenance or semantic correctness.",
+  "inputs_sha256": {
+    "compute-window.json": "1f7d069d9b77fa955ea70903a211fdc4c1145b42f654362a8e1697fd1e2a2111",
+    "owner-training-direction.json": "e74a3e911664fadc1ec6ef71aba86979fba81d58512f6401e450a8e4c719d644",
+    "screen/config.json": "a31a883c0317448b57a006a1bfda29d51943d54c80bd22a258c0830a0e7bff41",
+    "screen/job.json": "21c35d2d67f1c65c9cd6bcf17b14f1e0db7551361f438c1a5c8a4be4271c34b4",
+    "screen/plan.json": "e7498989dc31770a5d77ef7ea5b51436f434e8d3170757ebae36654c54e21e9f",
+    "screen/checkpoint.json": "3a850ea61850950b12b1bd250e076ca64897eca2c7cedeae81da0384616a94b7",
+    "screen/progress.json": "f1fb7414ef55db917c099835f6ef7cf8659738960cb05f4b08a5909d473dad5c",
+    "screen/summary.json": "7e09906d6083a2c3f02371b8fb290f4cc091af0bf04ec027d71819ee52d47689",
+    "screen/worker-1.exit.json": "1e989186e2f91cf5cf5fcc4e8ac8a978d90c89aabbe9261d3dfacd07ba96878c",
+    "generalization-loop-v2/config.json": "0963b229c3143a12fc62e0bc30edee6056d4eee5963f49f5662d0900303f54bf",
+    "generalization-loop-v2/job.json": "da1aaa374578fc8f7a34207a777d259106834fc429e39855e1f3b370d33cd41c",
+    "generalization-loop-v2/progress.json": "864c858027a0213862c4c7ca52568b30e3057f7b17ba7b545f3f46432361554a",
+    "generalization-loop-v2/worker-1.exit.json": "d7ae9aee8f0eea9dd3569471d19c5f766f92f229f03cc42d3cba39f233a27eb3",
+    "generalization-loop-v2/g001/data-spec.json": "3114ac3b902cae053a1c7603053e03870deb73c25275246405b6103982647422",
+    "generalization-loop-v2/g001/data/config.json": "5dff6f5ada63b26a5e3fe274b701d27433bf7f6071ea0664cf8f81fea54026b8",
+    "generalization-loop-v2/g001/data/job.json": "8086bf60ef804056fb697549be70960a55d3a9b97c0a73559bbbad442f348286",
+    "generalization-loop-v2/g001/data/plan.json": "d5585ca1276d7801c94ddc3ff02c11911e4a83c912ab21721545d6e5daa94f6b",
+    "generalization-loop-v2/g001/data/split-map.json": "12b53d562b00494e6b4315e06f47b9e1093467609f743d2959a7b5363972dacd",
+    "generalization-loop-v2/g001/data/checkpoint.json": "75b77bc5b56a5f093d2bb1ee4184d588c4173ff9f25006bd64b1c45eb1c1c74c",
+    "generalization-loop-v2/g001/data/progress.json": "65e05edf8716f5f8bbe33f7218a297a595df24e70d4187d627696eb7b5df2487",
+    "generalization-loop-v2/g001/data/worker-1.exit.json": "6e091e6912f6aac6c7cc5bf8c56b30ab3482616237bd8139cc2f613679ed0bb0"
+  },
+  "plan_pin_checks": "PASS",
+  "screen": {
+    "identity": "2154ba2805ffe58c5faaaa3f1179c08660809ebdc9c82d3ca4d6064bcf4ac9c4",
+    "integrity": "66f79f876511046d3abace7eecb86535909782f197f56c5b5b1713999471b11a",
+    "units": 232,
+    "planned": 8,
+    "settings": {
+      "gridSize": 11,
+      "playerCount": 2,
+      "boardShape": "triangle",
+      "rulesVersion": "territory-v3",
+      "rootMode": "classic",
+      "deferTerritoryUpdates": true,
+      "protectionRule": "duel-first-unprotected-v1"
+    },
+    "profiles": [
+      {
+        "strategy": "native-pv-puct-v1",
+        "candidateSha256": "b76e4e05bf53a3acc99d60de443180736bd773ed7405d0c02ad0f244f1445637",
+        "testOnly": false,
+        "timeLimitMs": 10000,
+        "searchTimeMs": 7500,
+        "maxSimulations": 1024,
+        "maxNodes": 2048,
+        "maxDepth": 16,
+        "cPuct": 1.4,
+        "priorMix": 0.05,
+        "proofTimeMs": 75
+      },
+      {
+        "strategy": "native-pv-puct-v1",
+        "candidateSha256": "d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15",
+        "testOnly": false,
+        "timeLimitMs": 10000,
+        "searchTimeMs": 7500,
+        "maxSimulations": 1024,
+        "maxNodes": 2048,
+        "maxDepth": 16,
+        "cPuct": 1.4,
+        "priorMix": 0.05,
+        "proofTimeMs": 75
+      },
+      {
+        "strategy": "minimax",
+        "depth": 3,
+        "timeLimitMs": 7500
+      }
+    ],
+    "dataPolicy": null,
+    "counts": {
+      "terminal": 8,
+      "truncated": 0,
+      "timeout": 0,
+      "error": 0,
+      "identity-error": 0,
+      "no-result": 0,
+      "illegal": 0,
+      "in_progress": 0
+    },
+    "games": [
+      {
+        "id": "opening-transfer-1-black-0-white-1",
+        "opening": "transfer-1",
+        "black": 0,
+        "white": 1,
+        "actions": 54,
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 5,
+            "WHITE": 49
+          },
+          "leaders": [
+            "WHITE"
+          ]
+        },
+        "failure": null
+      },
+      {
+        "id": "opening-transfer-1-black-1-white-0",
+        "opening": "transfer-1",
+        "black": 1,
+        "white": 0,
+        "actions": 26,
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 17,
+            "WHITE": 4
+          },
+          "leaders": [
+            "BLACK"
+          ]
+        },
+        "failure": null
+      },
+      {
+        "id": "opening-transfer-1-black-0-white-2",
+        "opening": "transfer-1",
+        "black": 0,
+        "white": 2,
+        "actions": 29,
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 1,
+            "WHITE": 50
+          },
+          "leaders": [
+            "WHITE"
+          ]
+        },
+        "failure": null
+      },
+      {
+        "id": "opening-transfer-1-black-2-white-0",
+        "opening": "transfer-1",
+        "black": 2,
+        "white": 0,
+        "actions": 27,
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 37,
+            "WHITE": 19
+          },
+          "leaders": [
+            "BLACK"
+          ]
+        },
+        "failure": null
+      },
+      {
+        "id": "opening-transfer-2-black-0-white-1",
+        "opening": "transfer-2",
+        "black": 0,
+        "white": 1,
+        "actions": 22,
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 33,
+            "WHITE": 11
+          },
+          "leaders": [
+            "BLACK"
+          ]
+        },
+        "failure": null
+      },
+      {
+        "id": "opening-transfer-2-black-1-white-0",
+        "opening": "transfer-2",
+        "black": 1,
+        "white": 0,
+        "actions": 6,
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 1,
+            "WHITE": 47
+          },
+          "leaders": [
+            "WHITE"
+          ]
+        },
+        "failure": null
+      },
+      {
+        "id": "opening-transfer-2-black-0-white-2",
+        "opening": "transfer-2",
+        "black": 0,
+        "white": 2,
+        "actions": 19,
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 1,
+            "WHITE": 52
+          },
+          "leaders": [
+            "WHITE"
+          ]
+        },
+        "failure": null
+      },
+      {
+        "id": "opening-transfer-2-black-2-white-0",
+        "opening": "transfer-2",
+        "black": 2,
+        "white": 0,
+        "actions": 41,
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 8,
+            "WHITE": 34
+          },
+          "leaders": [
+            "WHITE"
+          ]
+        },
+        "failure": null
+      }
+    ],
+    "distributions": {
+      "all_saved": {
+        "actions": 224,
+        "native_search_actions": 165,
+        "search_source_counts": {
+          "PUCT_APPROX_VISITS": 160,
+          "IMMEDIATE_NATURAL_WIN": 5
+        },
+        "simulations": {
+          "n": 165,
+          "min": 0,
+          "median": 225,
+          "p90": 325,
+          "max": 1024
+        },
+        "nodes": {
+          "n": 165,
+          "min": 1,
+          "median": 209,
+          "p90": 298,
+          "max": 330
+        },
+        "elapsed_ms": {
+          "n": 165,
+          "min": 77.96329999994487,
+          "median": 7509.697600000014,
+          "p90": 7525.125800000038,
+          "max": 7551.4989999999525
+        },
+        "returned_ms": {
+          "n": 224,
+          "min": 155.28190000005998,
+          "median": 7795.388000000035,
+          "p90": 7894.501500000013,
+          "max": 8086.545200000051
+        },
+        "root_total_visits": {
+          "n": 165,
+          "min": 0,
+          "median": 225,
+          "p90": 325,
+          "max": 1024
+        },
+        "root_legal": {
+          "n": 165,
+          "min": 2,
+          "median": 18,
+          "p90": 34,
+          "max": 41
+        },
+        "root_visited": {
+          "n": 165,
+          "min": 0,
+          "median": 17,
+          "p90": 33,
+          "max": 38
+        },
+        "root_coverage_complete": 160,
+        "root_coverage_incomplete": 5,
+        "root_coverage_unreported": 0,
+        "search_clock_timed_out": 159
+      },
+      "natural_terminal_games": {
+        "actions": 224,
+        "native_search_actions": 165,
+        "search_source_counts": {
+          "PUCT_APPROX_VISITS": 160,
+          "IMMEDIATE_NATURAL_WIN": 5
+        },
+        "simulations": {
+          "n": 165,
+          "min": 0,
+          "median": 225,
+          "p90": 325,
+          "max": 1024
+        },
+        "nodes": {
+          "n": 165,
+          "min": 1,
+          "median": 209,
+          "p90": 298,
+          "max": 330
+        },
+        "elapsed_ms": {
+          "n": 165,
+          "min": 77.96329999994487,
+          "median": 7509.697600000014,
+          "p90": 7525.125800000038,
+          "max": 7551.4989999999525
+        },
+        "returned_ms": {
+          "n": 224,
+          "min": 155.28190000005998,
+          "median": 7795.388000000035,
+          "p90": 7894.501500000013,
+          "max": 8086.545200000051
+        },
+        "root_total_visits": {
+          "n": 165,
+          "min": 0,
+          "median": 225,
+          "p90": 325,
+          "max": 1024
+        },
+        "root_legal": {
+          "n": 165,
+          "min": 2,
+          "median": 18,
+          "p90": 34,
+          "max": 41
+        },
+        "root_visited": {
+          "n": 165,
+          "min": 0,
+          "median": 17,
+          "p90": 33,
+          "max": 38
+        },
+        "root_coverage_complete": 160,
+        "root_coverage_incomplete": 5,
+        "root_coverage_unreported": 0,
+        "search_clock_timed_out": 159
+      },
+      "timeout_games": {
+        "actions": 0,
+        "native_search_actions": 0,
+        "search_source_counts": {},
+        "simulations": {
+          "n": 0
+        },
+        "nodes": {
+          "n": 0
+        },
+        "elapsed_ms": {
+          "n": 0
+        },
+        "returned_ms": {
+          "n": 0
+        },
+        "root_total_visits": {
+          "n": 0
+        },
+        "root_legal": {
+          "n": 0
+        },
+        "root_visited": {
+          "n": 0
+        },
+        "root_coverage_complete": 0,
+        "root_coverage_incomplete": 0,
+        "root_coverage_unreported": 0,
+        "search_clock_timed_out": 0
+      },
+      "in_progress_game": {
+        "actions": 0,
+        "native_search_actions": 0,
+        "search_source_counts": {},
+        "simulations": {
+          "n": 0
+        },
+        "nodes": {
+          "n": 0
+        },
+        "elapsed_ms": {
+          "n": 0
+        },
+        "returned_ms": {
+          "n": 0
+        },
+        "root_total_visits": {
+          "n": 0
+        },
+        "root_legal": {
+          "n": 0
+        },
+        "root_visited": {
+          "n": 0
+        },
+        "root_coverage_complete": 0,
+        "root_coverage_incomplete": 0,
+        "root_coverage_unreported": 0,
+        "search_clock_timed_out": 0
+      }
+    }
+  },
+  "generalization_data": {
+    "identity": "dbe4e269eb27afc62d54754796213673961f8086bc4e0f9eabc9a8dd5cf43e31",
+    "integrity": "0e1bfd2dfaeb23d115d08a647cbb504e14a97dcf69003554643c149b0112f733",
+    "units": 73,
+    "planned": 24,
+    "settings": {
+      "gridSize": 11,
+      "playerCount": 2,
+      "boardShape": "triangle",
+      "rulesVersion": "territory-v3",
+      "rootMode": "classic",
+      "deferTerritoryUpdates": true,
+      "protectionRule": "duel-first-unprotected-v1"
+    },
+    "profiles": [
+      {
+        "strategy": "native-pv-puct-v1",
+        "candidateSha256": "d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15",
+        "testOnly": false,
+        "timeLimitMs": 10000,
+        "searchTimeMs": 7500,
+        "maxSimulations": 1024,
+        "maxNodes": 2048,
+        "maxDepth": 16,
+        "cPuct": 1.4,
+        "priorMix": 0.05,
+        "proofTimeMs": 75
+      },
+      {
+        "strategy": "native-pv-puct-v1",
+        "candidateSha256": "d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15",
+        "testOnly": false,
+        "timeLimitMs": 10000,
+        "searchTimeMs": 7500,
+        "maxSimulations": 1024,
+        "maxNodes": 2048,
+        "maxDepth": 16,
+        "cPuct": 1.4,
+        "priorMix": 0.05,
+        "proofTimeMs": 75
+      },
+      {
+        "strategy": "minimax",
+        "depth": 3,
+        "timeLimitMs": 7500
+      },
+      {
+        "strategy": "native-pv-puct-v1",
+        "candidateSha256": "44ae79ca826ef518acbd75a9508ed4ad1c62fb4318ae2551e3a5a474e2b20fe9",
+        "testOnly": false,
+        "timeLimitMs": 10000,
+        "searchTimeMs": 7500,
+        "maxSimulations": 1024,
+        "maxNodes": 2048,
+        "maxDepth": 16,
+        "cPuct": 1.4,
+        "priorMix": 0.05,
+        "proofTimeMs": 75
+      },
+      {
+        "strategy": "native-pv-puct-v1",
+        "candidateSha256": "b76e4e05bf53a3acc99d60de443180736bd773ed7405d0c02ad0f244f1445637",
+        "testOnly": false,
+        "timeLimitMs": 10000,
+        "searchTimeMs": 7500,
+        "maxSimulations": 1024,
+        "maxNodes": 2048,
+        "maxDepth": 16,
+        "cPuct": 1.4,
+        "priorMix": 0.05,
+        "proofTimeMs": 75
+      }
+    ],
+    "dataPolicy": {
+      "selection": "root-visits-temperature-1",
+      "seed": 20261124
+    },
+    "counts": {
+      "terminal": 2,
+      "truncated": 0,
+      "timeout": 3,
+      "error": 0,
+      "identity-error": 0,
+      "no-result": 0,
+      "illegal": 0,
+      "in_progress": 1
+    },
+    "games": [
+      {
+        "id": "opening-g1-canonical-black-0-white-1",
+        "opening": "g1-canonical",
+        "black": 0,
+        "white": 1,
+        "actions": 40,
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 5,
+            "WHITE": 43
+          },
+          "leaders": [
+            "WHITE"
+          ]
+        },
+        "failure": null
+      },
+      {
+        "id": "opening-g1-canonical-black-1-white-0",
+        "opening": "g1-canonical",
+        "black": 1,
+        "white": 0,
+        "actions": 17,
+        "status": "terminal",
+        "outcome": {
+          "area": {
+            "BLACK": 16,
+            "WHITE": 8
+          },
+          "leaders": [
+            "BLACK"
+          ]
+        },
+        "failure": null
+      },
+      {
+        "id": "opening-g1-canonical-black-0-white-2",
+        "opening": "g1-canonical",
+        "black": 0,
+        "white": 2,
+        "actions": 6,
+        "status": "timeout",
+        "outcome": null,
+        "failure": {
+          "status": "timeout",
+          "actor": "BLACK",
+          "preparationMs": 0.280399999988731,
+          "returnedMs": 151531.59259999997,
+          "workerMs": 151531.31409999996,
+          "validationMs": 0,
+          "timeoutForfeit": true,
+          "winner": "WHITE",
+          "detail": "Session deadline exceeded",
+          "request": null,
+          "fetched": [],
+          "ready": null,
+          "lastProgress": null
+        }
+      },
+      {
+        "id": "opening-g1-canonical-black-2-white-0",
+        "opening": "g1-canonical",
+        "black": 2,
+        "white": 0,
+        "actions": 1,
+        "status": "timeout",
+        "outcome": null,
+        "failure": {
+          "status": "timeout",
+          "actor": "WHITE",
+          "preparationMs": 0.500800000037998,
+          "returnedMs": 4140306.4124999996,
+          "workerMs": 4140305.9133999995,
+          "validationMs": 0,
+          "timeoutForfeit": true,
+          "winner": "BLACK",
+          "detail": "Session deadline exceeded",
+          "request": null,
+          "fetched": [],
+          "ready": null,
+          "lastProgress": null
+        }
+      },
+      {
+        "id": "opening-g1-train-1-black-0-white-1",
+        "opening": "g1-train-1",
+        "black": 0,
+        "white": 1,
+        "actions": 1,
+        "status": "timeout",
+        "outcome": null,
+        "failure": {
+          "status": "timeout",
+          "actor": "WHITE",
+          "preparationMs": 0.20879999920725822,
+          "returnedMs": 5999519.6794,
+          "workerMs": 5999519.4707,
+          "validationMs": 0,
+          "timeoutForfeit": true,
+          "winner": "BLACK",
+          "detail": "Session deadline exceeded",
+          "request": null,
+          "fetched": [],
+          "ready": null,
+          "lastProgress": null
+        }
+      },
+      {
+        "id": "opening-g1-train-1-black-1-white-0",
+        "opening": "g1-train-1",
+        "black": 1,
+        "white": 0,
+        "actions": 3,
+        "status": "in_progress",
+        "outcome": null,
+        "failure": null
+      }
+    ],
+    "distributions": {
+      "all_saved": {
+        "actions": 68,
+        "native_search_actions": 64,
+        "search_source_counts": {
+          "PUCT_APPROX_VISITS": 62,
+          "IMMEDIATE_NATURAL_WIN": 2
+        },
+        "simulations": {
+          "n": 64,
+          "min": 0,
+          "median": 400,
+          "p90": 589,
+          "max": 1024
+        },
+        "nodes": {
+          "n": 64,
+          "min": 1,
+          "median": 352,
+          "p90": 533,
+          "max": 589
+        },
+        "elapsed_ms": {
+          "n": 64,
+          "min": 22.54989999998361,
+          "median": 7506.357400000008,
+          "p90": 7513.352200000023,
+          "max": 7522.491999999998
+        },
+        "returned_ms": {
+          "n": 68,
+          "min": 24.58019999996759,
+          "median": 7508.750400000019,
+          "p90": 7522.039000000805,
+          "max": 7910.754800001159
+        },
+        "root_total_visits": {
+          "n": 64,
+          "min": 0,
+          "median": 400,
+          "p90": 589,
+          "max": 1024
+        },
+        "root_legal": {
+          "n": 64,
+          "min": 2,
+          "median": 22,
+          "p90": 34,
+          "max": 40
+        },
+        "root_visited": {
+          "n": 64,
+          "min": 0,
+          "median": 22,
+          "p90": 34,
+          "max": 40
+        },
+        "root_coverage_complete": 62,
+        "root_coverage_incomplete": 2,
+        "root_coverage_unreported": 0,
+        "search_clock_timed_out": 58
+      },
+      "natural_terminal_games": {
+        "actions": 57,
+        "native_search_actions": 57,
+        "search_source_counts": {
+          "PUCT_APPROX_VISITS": 55,
+          "IMMEDIATE_NATURAL_WIN": 2
+        },
+        "simulations": {
+          "n": 57,
+          "min": 0,
+          "median": 378,
+          "p90": 589,
+          "max": 1024
+        },
+        "nodes": {
+          "n": 57,
+          "min": 1,
+          "median": 344,
+          "p90": 512,
+          "max": 589
+        },
+        "elapsed_ms": {
+          "n": 57,
+          "min": 22.54989999998361,
+          "median": 7506.440099999978,
+          "p90": 7515.379000000015,
+          "max": 7522.491999999998
+        },
+        "returned_ms": {
+          "n": 57,
+          "min": 24.58019999996759,
+          "median": 7508.7972999999765,
+          "p90": 7521.117399999988,
+          "max": 7820.8015
+        },
+        "root_total_visits": {
+          "n": 57,
+          "min": 0,
+          "median": 378,
+          "p90": 589,
+          "max": 1024
+        },
+        "root_legal": {
+          "n": 57,
+          "min": 2,
+          "median": 22,
+          "p90": 34,
+          "max": 40
+        },
+        "root_visited": {
+          "n": 57,
+          "min": 0,
+          "median": 21,
+          "p90": 34,
+          "max": 40
+        },
+        "root_coverage_complete": 55,
+        "root_coverage_incomplete": 2,
+        "root_coverage_unreported": 0,
+        "search_clock_timed_out": 51
+      },
+      "timeout_games": {
+        "actions": 8,
+        "native_search_actions": 4,
+        "search_source_counts": {
+          "PUCT_APPROX_VISITS": 4
+        },
+        "simulations": {
+          "n": 4,
+          "min": 406,
+          "median": 541,
+          "p90": 560,
+          "max": 599
+        },
+        "nodes": {
+          "n": 4,
+          "min": 407,
+          "median": 542,
+          "p90": 561,
+          "max": 576
+        },
+        "elapsed_ms": {
+          "n": 4,
+          "min": 7500.971299999976,
+          "median": 7501.9452000000165,
+          "p90": 7506.9136999999755,
+          "max": 7509.474600000307
+        },
+        "returned_ms": {
+          "n": 8,
+          "min": 2513.691300000006,
+          "median": 4344.717799999984,
+          "p90": 7508.750400000019,
+          "max": 7894.552199999802
+        },
+        "root_total_visits": {
+          "n": 4,
+          "min": 406,
+          "median": 541,
+          "p90": 560,
+          "max": 599
+        },
+        "root_legal": {
+          "n": 4,
+          "min": 19,
+          "median": 24,
+          "p90": 26,
+          "max": 34
+        },
+        "root_visited": {
+          "n": 4,
+          "min": 19,
+          "median": 24,
+          "p90": 26,
+          "max": 34
+        },
+        "root_coverage_complete": 4,
+        "root_coverage_incomplete": 0,
+        "root_coverage_unreported": 0,
+        "search_clock_timed_out": 4
+      },
+      "in_progress_game": {
+        "actions": 3,
+        "native_search_actions": 3,
+        "search_source_counts": {
+          "PUCT_APPROX_VISITS": 3
+        },
+        "simulations": {
+          "n": 3,
+          "min": 400,
+          "median": 497,
+          "p90": 497,
+          "max": 518
+        },
+        "nodes": {
+          "n": 3,
+          "min": 391,
+          "median": 498,
+          "p90": 498,
+          "max": 518
+        },
+        "elapsed_ms": {
+          "n": 3,
+          "min": 7504.592100000009,
+          "median": 7505.534399999306,
+          "p90": 7505.534399999306,
+          "max": 7507.639200000092
+        },
+        "returned_ms": {
+          "n": 3,
+          "min": 7519.0078999996185,
+          "median": 7522.039000000805,
+          "p90": 7522.039000000805,
+          "max": 7910.754800001159
+        },
+        "root_total_visits": {
+          "n": 3,
+          "min": 400,
+          "median": 497,
+          "p90": 497,
+          "max": 518
+        },
+        "root_legal": {
+          "n": 3,
+          "min": 30,
+          "median": 34,
+          "p90": 34,
+          "max": 34
+        },
+        "root_visited": {
+          "n": 3,
+          "min": 30,
+          "median": 34,
+          "p90": 34,
+          "max": 34
+        },
+        "root_coverage_complete": 3,
+        "root_coverage_incomplete": 0,
+        "root_coverage_unreported": 0,
+        "search_clock_timed_out": 3
+      }
+    }
+  },
+  "split_map": {
+    "schema": "lifeline-arena-opening-split-v1",
+    "splits": {
+      "g1-canonical": "train",
+      "g1-train-1": "train",
+      "g1-train-2": "train",
+      "g1-train-3": "train",
+      "g1-val-4": "validation",
+      "g1-val-5": "validation"
+    }
+  },
+  "fit_directory_exists": false,
+  "exits": {
+    "screen": {
+      "attempt": 1,
+      "host_pid": 46256,
+      "guardian_pid": 46572,
+      "worker_pid": 43304,
+      "started_epoch_ms": 1795098619540,
+      "identity": "6798beb6000a3af923ae514fe22e7899753e08a42fdd4d780e705789d53c189e",
+      "exit_code": 0,
+      "signal": null,
+      "cancelled": null,
+      "finished_epoch_ms": 1795100160330
+    },
+    "outer": {
+      "attempt": 1,
+      "host_pid": 37348,
+      "guardian_pid": 54076,
+      "worker_pid": 52872,
+      "started_epoch_ms": 1795102709279,
+      "identity": "66ead315092accf730211e56101287b5d17015cb0d293033cb24e585399b0163",
+      "exit_code": 78,
+      "signal": null,
+      "cancelled": null,
+      "finished_epoch_ms": 1795113472748
+    },
+    "data": {
+      "attempt": 1,
+      "host_pid": 52160,
+      "guardian_pid": 23156,
+      "worker_pid": 30868,
+      "started_epoch_ms": 1795102718988,
+      "identity": "1952a72ed1493cf6fc418c1caf4fc7fe9ca1315c47828d0a802f594db99806a9",
+      "exit_code": 1073807364,
+      "signal": null,
+      "cancelled": null,
+      "finished_epoch_ms": 1795113468296
+    }
+  },
+  "reuse": "Preserve all evidence. Two natural terminal games are candidates for later isolated conversion after full identity/source/trajectory verification; three timeouts are failures, not natural terminal outcomes or terminal-value targets; in-progress game has no result. Present converter requires complete 24-game checkpoint and summary, so partial checkpoint is not currently directly accepted. Any partial-data converter needs a separately versioned and independently verified contract. Approximate visits are not exact teacher labels. No claim of independent game replay, verified resume, fit or strength.",
+  "timeout_audit": {
+    "recorded_at": "2026-11-22",
+    "source": "Windows System event log, bounded read 2026-11-19 22:00 to 2026-11-20 03:00 Asia/Shanghai; timestamps are local",
+    "events": [
+      {
+        "time": "2026-11-19T23:40:48.896+08:00",
+        "provider": "Microsoft-Windows-Kernel-Power",
+        "id": 506,
+        "detail": "Modern Standby: Idle Timeout"
+      },
+      {
+        "time": "2026-11-19T23:48:29.574+08:00",
+        "provider": "Microsoft-Windows-Kernel-Power",
+        "id": 506,
+        "detail": "Modern Standby: Austerity Battery Drain Budget Exceeded"
+      },
+      {
+        "time": "2026-11-20T00:57:34.285+08:00",
+        "provider": "Microsoft-Windows-Kernel-Power",
+        "id": 507,
+        "detail": "Exit Modern Standby for sleep/hibernate/shutdown"
+      },
+      {
+        "time": "2026-11-20T00:57:41.072+08:00",
+        "provider": "Microsoft-Windows-Kernel-Power",
+        "id": 42,
+        "detail": "Hibernate from Sleep - Standby Battery Budget Exceeded"
+      },
+      {
+        "time": "2026-11-20T02:37:21.537+08:00",
+        "provider": "Microsoft-Windows-Power-Troubleshooter",
+        "id": 1,
+        "detail": "Sleep 2026-11-20 00:57:34.2839902, wake 02:37:20.0540784; source Unknown"
+      }
+    ],
+    "limitation": "No absolute per-decision timestamps in checkpoint. Strong temporal and duration consistency with OS power transitions, but exact one-to-one alignment and cause are unproven. Null request/ready/lastProgress do not establish where worker stalled. Event log is a retained compact transcription, not an exported event log."
+  }
+}

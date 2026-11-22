@@ -181,6 +181,7 @@ web/tools/prepare-native-generation-v3.mjs -text whitespace=cr-at-eol
 web/tools/run-native-selfplay-loop-v3.mjs -text whitespace=cr-at-eol
 web/tools/verify-native-generalization-loop-v3.mjs -text whitespace=cr-at-eol
 web/tools/*reply*probe*v1.mjs -text whitespace=cr-at-eol
+web/web前端/tests/verify-native-opponent-reply-probe-v1.mjs -text whitespace=cr-at-eol
 web/tools/verify-native-selfplay-loop-recovery-v3.mjs -text whitespace=cr-at-eol
 working/tools/*20261122.mjs -text whitespace=cr-at-eol
 working/tools/*20261122.ps1 -text whitespace=cr-at-eol

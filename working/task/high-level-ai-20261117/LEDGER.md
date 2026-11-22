@@ -1,5 +1,11 @@
 # 持续 Goal 任务表
 
+## 2026-11-19 22时：十小时已授权并实际运行
+
+用户“追加10小时”，新窗口1795097873219→1795133873219（明早08:17:53.219），只扩已具体说明的工程对照与固定b76八局验证，不新训练/发布。root真实执行三个g11状态的V1/V2前向与各16sim对照，exit0；记录数值相等、保存的根统计/选点相等，wall单次1.61→0.80/1.26→0.55/1.04→0.41秒，独立Terra只读核验不等于数值重算。新八局经独立launch-review已启动，supervisor28320/worker43304，第一局5:49负父d0，余局照固定赛程继续，不摘胜局。
+
+root注册新登录guard/核活监督，临时awake初次Get-FileHash不可用而退出，保留日志；新外围guard改.NET SHA后实测CheckOnly阻止重复、awake System/Execution=true，旧arena/原窗口未改。明早截止共用且不重计，完成后在同窗零新增单元原生重放与独立终态核验。完整入口NOW、FOLLOWUP-10H-LAUNCH-RESULT；整体Goal仍active。
+
 ## 2026-11-19夜间：常驻推理V2实际实现与新包
 
 Terra xhigh terra_fast_reference_v2实现一次校验的私有推理引用与真实检查CLI，Terra xhigh terra_persistent_session_v2实现惰性常驻worker/session及新窗口screen准备器，Terra high terra_v2_independent_review完成反方审查并推动deadline竞争/BUSY修复；root实现adapter、mock重放检查、真实输入模板、单一1h后续协议并实际执行构造/mock/过期拒绝回归。旧V1与普通产品入口保持原源；未跑任何新前向、原生搜索、训练或对局，不把mock当真实parity/收益。
@@ -152,3 +158,10 @@ terminal最终fixture exit0，16次实际CLI将既有16局转为697开发value�
 | 最终有界核验与下一阶段提示词 | root | 三项Node+Python纯校验+AST+父域正负例exit0；SEARCH-JOINT-ENGINEERING收据、SEARCH-JOINT-PILOT-PROTOCOL-v1、C-NEXT-ACTION-PROMPT-v5 |
 
 本段没有新Torch导入、神经推理、真实采样或棋力对局，旧计算窗口全部关闭。未来joint训练恢复fixture源码仅AST，首次执行须在新授权窗口内；之后才跑新g11数据、joint更新与固定父模型对照。当前试玩包/tab7/存档未触碰，无push或发布，整体Goal未完成。
+
+## 2026-11-22 接续：真实失败与已实施改变
+
+- 现场核对上次泛化批次实际为2自然、3超时、第6在途，73持久单元；没有fit。11月20日02:37关机期间连续退出，不能把外层78误报为已证实数据损坏。独立审计和系统事件来源见GENERALIZATION-PARTIAL、OVERNIGHT-EXIT-ROOTCAUSE-20261122。
+- 实际调用三个Terra：退出与恢复xhigh、败局与搜索xhigh、结果与数据闭环high。已新增可关闭的对手回复覆盖、新监督持久退避、v3数据质量门和新的授权/迁移入口；原冻结源码与结果保留。
+- 原V8/mixed转换/选代门轻量回归本次分别退出0；已提交基线及既有筛查证据0559a3e3。新版本各自的合成回归、真实待执行对照、登录与迁移边界在20261122报告中单列。没有新增真实模型计算或发布。
+- 训练方法已授权，不再重复确认方法；原十小时绝对截止已过去，新的实际计算需要新的时段。Goal保留全部真人、手机和扩展模式目标，不将本次工程修复当作达成。
