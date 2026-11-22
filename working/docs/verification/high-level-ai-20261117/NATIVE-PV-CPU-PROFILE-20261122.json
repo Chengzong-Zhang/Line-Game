@@ -1,0 +1,196 @@
+{
+  "schema": "lifeline-native-pv-cpu-profile-summary-v1",
+  "status": "PROFILED_ONE_SEARCH",
+  "plan_sha256": "dec4878fd5196e70423b083130ea299bd5537c7b97b0fd3217d5cdbf1ce4ddff",
+  "profile_sha256": "843fd4b91c3e14a9fe2f68979ffaaaf1f655f3f047c27a370985223723aa9926",
+  "state_sha256": "f3ce37556cdab2520e0dc2ae050037bfb930a9a908141fadf0130e9ad27b6549",
+  "candidate_sha256": "8a20937fc2ef0a916e6d17e57af55eb5040aa8e4a5d2155baea8a0cc3c992567",
+  "search_budget": {
+    "timeLimitMs": 10000,
+    "searchTimeMs": 7500,
+    "maxSimulations": 1024,
+    "maxNodes": 2048,
+    "maxDepth": 16,
+    "cPuct": 1.4,
+    "priorMix": 0.05,
+    "proofTimeMs": 75
+  },
+  "search_wall_ms": 7503.6844,
+  "simulations": 357,
+  "search_elapsed_ms": 7501.1474,
+  "search_internal_timed_out": true,
+  "selected_action": {
+    "type": "move",
+    "point": [
+      4,
+      3
+    ]
+  },
+  "policy_mask": false,
+  "training_label": false,
+  "analysis": {
+    "sample_count": 4759,
+    "sampled_ms": 7543.218,
+    "categories": {
+      "inference": {
+        "sampled_ms": 2773.648,
+        "fraction": 0.36770089370345654
+      },
+      "native_rules_territory": {
+        "sampled_ms": 2832.848,
+        "fraction": 0.3755490030912536
+      },
+      "clone_history_hash": {
+        "sampled_ms": 1390.24,
+        "fraction": 0.1843033039745106
+      },
+      "root_terminal_proof": {
+        "sampled_ms": 56.64,
+        "fraction": 0.0075087316845410005
+      },
+      "gc": {
+        "sampled_ms": 265.281,
+        "fraction": 0.03516814706932771
+      },
+      "other": {
+        "sampled_ms": 224.561,
+        "fraction": 0.029769920476910516
+      }
+    },
+    "top_self_functions": [
+      {
+        "name": "forward|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/tools/native-policy-value-trained-inference-v2.mjs:17",
+        "sampled_ms": 1837.591
+      },
+      {
+        "name": "(anonymous)|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/tools/native-policy-value-trained-inference-v2.mjs:58",
+        "sampled_ms": 420.427
+      },
+      {
+        "name": "(garbage collector)|(native):0",
+        "sampled_ms": 265.281
+      },
+      {
+        "name": "linear|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/tools/native-policy-value-trained-inference-v2.mjs:10",
+        "sampled_ms": 231.025
+      },
+      {
+        "name": "digest|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/tools/native-policy-value-search-v1.mjs:8",
+        "sampled_ms": 203.743
+      },
+      {
+        "name": "_evaluateMove|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/GameEngine.js:2597",
+        "sampled_ms": 188.461
+      },
+      {
+        "name": "pointKey|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/GameEngine.js:381",
+        "sampled_ms": 184.698
+      },
+      {
+        "name": "_addNode|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/GameEngine.js:2751",
+        "sampled_ms": 168.345
+      },
+      {
+        "name": "_getState|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/GameEngine.js:728",
+        "sampled_ms": 162.122
+      },
+      {
+        "name": "isValidPosition|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/GameEngine.js:724",
+        "sampled_ms": 145.291
+      },
+      {
+        "name": "_connectAllCrawl|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/GameEngine.js:1309",
+        "sampled_ms": 142.396
+      },
+      {
+        "name": "_computeStateHash|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/GameEngine.js:2523",
+        "sampled_ms": 141.349
+      },
+      {
+        "name": "keyToPoint|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/GameEngine.js:385",
+        "sampled_ms": 137.978
+      },
+      {
+        "name": "scores|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/tools/native-policy-value-trained-inference-v2.mjs:131",
+        "sampled_ms": 123.862
+      },
+      {
+        "name": "pointEquals|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/GameEngine.js:390",
+        "sampled_ms": 121.75
+      },
+      {
+        "name": "getLinePoints|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/GameEngine.js:1025",
+        "sampled_ms": 118.703
+      },
+      {
+        "name": "serializeEngineState|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/AIStateProtocol.js:3",
+        "sampled_ms": 114.562
+      },
+      {
+        "name": "cloneValue|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/AIStateProtocol.js:1",
+        "sampled_ms": 94.52
+      },
+      {
+        "name": "(anonymous)|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/tools/native-policy-value-trained-inference-v2.mjs:10",
+        "sampled_ms": 89.857
+      },
+      {
+        "name": "update|(native):0",
+        "sampled_ms": 72.196
+      },
+      {
+        "name": "_getOpponentConnectedPieces|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/GameEngine.js:1164",
+        "sampled_ms": 72.01
+      },
+      {
+        "name": "canConnectWithBlocking|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/GameEngine.js:1070",
+        "sampled_ms": 71.541
+      },
+      {
+        "name": "_cleanupBrokenEdges|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/GameEngine.js:1143",
+        "sampled_ms": 67.833
+      },
+      {
+        "name": "multiplayerMetrics|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/MultiplayerSearch.js:81",
+        "sampled_ms": 65.005
+      },
+      {
+        "name": "_getCrawlRays|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/GameEngine.js:1288",
+        "sampled_ms": 64.42
+      },
+      {
+        "name": "_connectAllCrawl|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/GameEngine.js?v=20261029-unified-r1:1309",
+        "sampled_ms": 60.336
+      },
+      {
+        "name": "_computeStateHash|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/GameEngine.js?v=20261029-unified-r1:2523",
+        "sampled_ms": 60.107
+      },
+      {
+        "name": "pointKey|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/GameEngine.js?v=20261029-unified-r1:381",
+        "sampled_ms": 53.172
+      },
+      {
+        "name": "GameEngine|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/GameEngine.js:484",
+        "sampled_ms": 49.779
+      },
+      {
+        "name": "_evaluateMove|file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/web%E5%89%8D%E7%AB%AF/GameEngine.js?v=20261029-unified-r1:2597",
+        "sampled_ms": 49.687
+      }
+    ],
+    "attribution": "exclusive sample buckets, priority GC > root proof > inference > clone/history > native > other; root proof excludes inline leaf-PASS probing; stacks/JIT/builtins can blur attribution; samples are estimates, not additive instrumented wall-time."
+  },
+  "execution_receipt": {
+    "schema": "lifeline-native-pv-cpu-profile-receipt-v1",
+    "plan_sha256": "dec4878fd5196e70423b083130ea299bd5537c7b97b0fd3217d5cdbf1ce4ddff",
+    "status": "COMPLETE_ONE_PROFILE",
+    "started_epoch_ms": 1795343711159,
+    "ended_epoch_ms": 1795343719416,
+    "external_timeout_ms": 10000,
+    "exit_code": 0,
+    "signal": null,
+    "stderr": "",
+    "stdout": ""
+  }
+}

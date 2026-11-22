@@ -1,0 +1,20 @@
+{
+  "schema": "lifeline-g2-inference-parity-v1",
+  "status": "EXACT_PARITY_COMPLETE",
+  "candidate_sha256": "bfc28d6156cc3fc835ed2fc6f18050104061cd42f30c36fd353ac9d8137f0e7a",
+  "fit_receipt_sha256": "5428e289e7a9cddfb23fedb6c6ade0b0d736c00840526bd722530ccda4a78845",
+  "prepared_index_sha256": "2fb4ca6105b7cb71a9d0de6639a1dbf0f40be67b13b88d6802c907848119941a",
+  "source_hashes": {
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tools\\verify-G2-INFERENCE-PARITY-20261122.mjs": "711b3d873d1dab5f4fde9b1586025da86e278be7a822f39d33be9bc8324012e7",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\native-policy-value-trained-inference-v2.mjs": "b5d495908ea334c10771f9be08d47d551120ed166762aa6922bf102d2bb69378",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\native-policy-value-trained-inference-v3.mjs": "4474916f11161a13fb0ff05462fb413f3ae0b07e8d035be916805267a9b5925d"
+  },
+  "prepared_records": 148,
+  "exact_observations": 2343,
+  "elapsed_ms": 29269.8069,
+  "comparison": "Object.is on every logit, probability and value",
+  "limitations": [
+    "Prepared corpus only; not all reachable states or strength.",
+    "No training, search, GPU, performance benchmark, product admission or publication."
+  ]
+}

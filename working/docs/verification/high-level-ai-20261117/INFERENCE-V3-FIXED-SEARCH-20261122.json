@@ -1,0 +1,48 @@
+{
+  "schema": "lifeline-inference-v3-fixed-search-parity-v1",
+  "status": "PASS_FIXED_128_SEARCH_PARITY",
+  "candidate_sha256": "8a20937fc2ef0a916e6d17e57af55eb5040aa8e4a5d2155baea8a0cc3c992567",
+  "state_sha256": "f3ce37556cdab2520e0dc2ae050037bfb930a9a908141fadf0130e9ad27b6549",
+  "source_hashes": {
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tools\\verify-INFERENCE-V3-SEARCH-v1-20261122.mjs": "f286d24932ec084a0fd6251ca1423948f6d14d2b6e750c467c74fba468759b14",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\native-policy-value-trained-inference-v2.mjs": "b5d495908ea334c10771f9be08d47d551120ed166762aa6922bf102d2bb69378",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\native-policy-value-trained-inference-v3.mjs": "4474916f11161a13fb0ff05462fb413f3ae0b07e8d035be916805267a9b5925d",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\native-policy-value-search-v1.mjs": "fca9b78602a9351c1ce7e1e95ca3fd18c7e796ada3dbecbfe5ba338035f8a6b8",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\native-policy-value-search-evaluator-v1.mjs": "e1f86a1f54e380ebb55945f1f1270f6f4f4aad49e48ea2c155eb8b23374d2b9d"
+  },
+  "results": [
+    {
+      "backend": "v2",
+      "wall_ms": 3051.2958,
+      "semantic_sha256": "8ea1398c59f916ea24dfd99e887e4692ca017c98bfe21fcd2c9d0d550d8ac7c1",
+      "simulations": 128,
+      "nodes": 129,
+      "selected_action": {
+        "type": "move",
+        "point": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "backend": "v3",
+      "wall_ms": 2623.7913000000003,
+      "semantic_sha256": "8ea1398c59f916ea24dfd99e887e4692ca017c98bfe21fcd2c9d0d550d8ac7c1",
+      "simulations": 128,
+      "nodes": 129,
+      "selected_action": {
+        "type": "move",
+        "point": [
+          4,
+          3
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "One known development state and 128 simulations, not product-budget strength.",
+    "Order and JIT are not balanced; search wall times are diagnostics, not a controlled speedup result.",
+    "No training, labels, active-source replacement or promotion."
+  ]
+}

@@ -1,4 +1,4 @@
-// Isolated v3 candidate: same arithmetic as v2, with private reusable float64 workspaces.
+// Isolated v3 candidate: same arithmetic as v2, with private reusable double-precision workspaces.
 // Weight validation occurs once during construction, before scores is exposed.
 const check = (ok, message) => { if (!ok) throw new Error(message); };
 const shape = (value, dims, name, exactFloat32 = false) => {
@@ -18,10 +18,11 @@ function linearInto(value, weights, bias, out, relu = false) {
 }
 function workspace(size) {
   const n = size * (size + 1) / 2;
-  const rows = () => Array.from({length: n}, () => new Float64Array(64));
-  return {a: rows(), b: rows(), mean: new Float64Array(64), message: new Float64Array(64),
-    pooled: new Float64Array(64), point: new Float64Array(145), pass: new Float64Array(81),
-    head: new Float64Array(64), scalar: new Float64Array(1), busy: false};
+  const vector = length => Array(length).fill(0);
+  const rows = () => Array.from({length: n}, () => vector(64));
+  return {a: rows(), b: rows(), mean: vector(64), message: vector(64),
+    pooled: vector(64), point: vector(145), pass: vector(81),
+    head: vector(64), scalar: vector(1), busy: false};
 }
 
 function forward(weights, sample, size, ws) {
@@ -58,6 +59,12 @@ function forward(weights, sample, size, ws) {
       const adjacency = sample.relations[relation];
       for (let i = 0; i < n; i++) {
         const neighbors = adjacency[i], mean = ws.mean;
+        if (neighbors.length === 0) {
+          // V2's zero mean and finite weights produce +0 for every message.
+          // Keep the addition: it also preserves signed-zero behavior.
+          for (let c = 0; c < 64; c++) updates[i][c] += 0;
+          continue;
+        }
         mean.fill(0);
         for (const j of neighbors) for (let c = 0; c < 64; c++) mean[c] += hidden[j][c] / neighbors.length;
         linearInto(mean, w[`relations.${layer}.${relation}.weight`], null, ws.message);
@@ -72,12 +79,15 @@ function forward(weights, sample, size, ws) {
   for (const row of hidden) for (let c = 0; c < 64; c++) pooled[c] += row[c] / n;
   const logits = [];
   for (let i = 0; i < n; i++) {
-    ws.point.set(hidden[i], 0); ws.point.set(pooled, 64); ws.point.set(sample.actions[i], 128);
+    for (let c = 0; c < 64; c++) ws.point[c] = hidden[i][c];
+    for (let c = 0; c < 64; c++) ws.point[64 + c] = pooled[c];
+    for (let c = 0; c < 17; c++) ws.point[128 + c] = sample.actions[i][c];
     linearInto(ws.point, w['point1.weight'], w['point1.bias'], ws.head, true);
     linearInto(ws.head, w['point2.weight'], w['point2.bias'], ws.scalar);
     logits.push(ws.scalar[0]);
   }
-  ws.pass.set(pooled, 0); ws.pass.set(sample.actions[n], 64);
+  for (let c = 0; c < 64; c++) ws.pass[c] = pooled[c];
+  for (let c = 0; c < 17; c++) ws.pass[64 + c] = sample.actions[n][c];
   linearInto(ws.pass, w['pass1.weight'], w['pass1.bias'], ws.head, true);
   linearInto(ws.head, w['pass2.weight'], w['pass2.bias'], ws.scalar);
   logits.push(ws.scalar[0]);

@@ -1,0 +1,84 @@
+{
+  "schema": "lifeline-g2-inference3-browser-acceptance-v1",
+  "status": "PASS_SCOPED_REAL_CHROMIUM",
+  "candidate_sha256": "bfc28d6156cc3fc835ed2fc6f18050104061cd42f30c36fd353ac9d8137f0e7a",
+  "bundle_version": "71927bf10eb955c748a9925cc1936fc73093ac5de3adabab1a9753eb8ddc0fa3",
+  "wall_ms": 21155,
+  "cases": [
+    {
+      "case": "human-white-black-ai-offline-restore",
+      "status": "PASS",
+      "session": {
+        "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\v4-g2-inference3-browser-check\\native-pv-v3-browser-ULLhuf\\human-white.json",
+        "sha256": "7ae2a4fca0b7dc870b6b393f5f8d7621badc046329d7c32748ca72d16b75d0ad",
+        "replay": {
+          "human_seat": "WHITE",
+          "final_state_sha256": "3c0607921fe894bd7fbe571ae6b4b7d8376fc40d01ccc621256124ed6636cf1b",
+          "terminal": false,
+          "outcome": null,
+          "actions": 1,
+          "human": 0,
+          "ai": 1,
+          "passes": 0,
+          "visits": 548,
+          "network_leaves": 531,
+          "terminal_leaves": 0,
+          "proven_leaves": 17,
+          "sources": {
+            "PUCT_APPROX_VISITS": 1
+          }
+        }
+      }
+    },
+    {
+      "case": "human-black-white-ai-pass-pause-undo",
+      "status": "PASS",
+      "session": {
+        "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\v4-g2-inference3-browser-check\\native-pv-v3-browser-ULLhuf\\human-black.json",
+        "sha256": "54e3399c2e96ab7e2265c11b26e53467931179416e556245ee7dd4cae5794312",
+        "replay": {
+          "human_seat": "BLACK",
+          "final_state_sha256": "25b63fd4212692f5734e52e6b1d6bae2d89434e36989167deb38f8b9b5e466f4",
+          "terminal": false,
+          "outcome": null,
+          "actions": 2,
+          "human": 1,
+          "ai": 1,
+          "passes": 1,
+          "visits": 488,
+          "network_leaves": 487,
+          "terminal_leaves": 1,
+          "proven_leaves": 0,
+          "sources": {
+            "PUCT_APPROX_VISITS": 1
+          }
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "ai_timing": [
+    {
+      "actor": "BLACK",
+      "returnedMs": 7566.60000000149,
+      "acceptedMs": 7577.80000000447,
+      "paintOpportunityMs": 7583.20000000298,
+      "simulations": 548
+    },
+    {
+      "actor": "WHITE",
+      "returnedMs": 7581.30000000447,
+      "acceptedMs": 7586.70000000298,
+      "paintOpportunityMs": 7595.10000000149,
+      "simulations": 488
+    }
+  ],
+  "independent_replay_sha256": "ac218f87ba620721c59d9fee3bceeac48998f89896483f655e03d57f4ef24a92",
+  "local_preview": {
+    "url": "http://127.0.0.1:8917/web/tools/relation-play-lab-20261118/index.html",
+    "pid": 45096,
+    "host": "127.0.0.1",
+    "served_candidate_sha256": "bfc28d6156cc3fc835ed2fc6f18050104061cd42f30c36fd353ac9d8137f0e7a"
+  },
+  "scope": "Isolated fresh Chromium profile and fresh 127.0.0.1 origin; real worker/model search; not human, mobile, training or strength acceptance."
+}

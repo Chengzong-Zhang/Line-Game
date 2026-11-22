@@ -1,0 +1,51 @@
+{
+  "schema": "lifeline-inference-v3-real-parity-bench-v1",
+  "status": "EXACT_PARITY_AND_SCOPED_BENCH_COMPLETE",
+  "candidate_sha256": "8a20937fc2ef0a916e6d17e57af55eb5040aa8e4a5d2155baea8a0cc3c992567",
+  "prepared_index_sha256": "76a0db8d0bde0cd9475ff898bc1de4d80cc52a31ee709860ab5cdfe69e64a0da",
+  "source_hashes": {
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tools\\verify-INFERENCE-V3-REAL-v2-20261122.mjs": "92232634d116776709d0b3ee25813ccb7d0439e518a30380bcf741f4ab0f2c5e",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\native-policy-value-trained-inference-v2.mjs": "b5d495908ea334c10771f9be08d47d551120ed166762aa6922bf102d2bb69378",
+    "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\web\\tools\\native-policy-value-trained-inference-v3.mjs": "4474916f11161a13fb0ff05462fb413f3ae0b07e8d035be916805267a9b5925d"
+  },
+  "exact_observations": 1403,
+  "corpus_size": 32,
+  "balanced_rounds": [
+    {
+      "round": 0,
+      "order": "v2-v3",
+      "v2_ms": 225.84779999999955,
+      "v3_ms": 177.02990000000136,
+      "v2_over_v3": 1.2757607613177087
+    },
+    {
+      "round": 1,
+      "order": "v3-v2",
+      "v2_ms": 235.71739999999772,
+      "v3_ms": 148.8675000000003,
+      "v2_over_v3": 1.5834040337884177
+    },
+    {
+      "round": 2,
+      "order": "v2-v3",
+      "v2_ms": 226.86219999999958,
+      "v3_ms": 173.39050000000134,
+      "v2_over_v3": 1.3083888679022082
+    },
+    {
+      "round": 3,
+      "order": "v3-v2",
+      "v2_ms": 277.59519999999975,
+      "v3_ms": 171.0108999999975,
+      "v2_over_v3": 1.6232602717136968
+    }
+  ],
+  "checksum": 16.045144003828003,
+  "aggregate_v2_over_v3": 1.4411820519445893,
+  "elapsed_ms": 22045.2855,
+  "limitations": [
+    "Same 1403-row retained corpus, not all reachable states or strength.",
+    "Single Node process while development search runs; CPU timing can vary. No phone timing.",
+    "No training, search, active source replacement, or model promotion."
+  ]
+}
