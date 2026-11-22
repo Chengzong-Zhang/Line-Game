@@ -1,0 +1,128 @@
+{
+  "schema": "v4-continuation-recovery-supplement-v1",
+  "scope": "Synthetic stages, real Windows supervisor/guardian; no model inference or training; cases collected from separate runs.",
+  "runner_sha256": "817e5ec3ae0fa446a9b43f7d0a930728912c5b6791b7981d52d4e7248c75d361",
+  "entries": [
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\native-loop-recovery-mJiS4D\\recovery-report.json",
+      "sha256": "e38bf52cfdc76f92ff7feee0aac643308402930e5dd6b7b356fcc71e7e02db02",
+      "status": "PARTIAL_OR_FAILED",
+      "error": "Error: Fixture supervisor exceeded bounded wall time\n    at Timeout.<anonymous> (file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/tools/verify-native-selfplay-loop-recovery-v4.mjs:40:69)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)",
+      "results": [
+        {
+          "case": "clean",
+          "best": "693eca053b2dd6200e45fc4baacf851cf300f48e143c0ae029791a4f6d0b9a66",
+          "score": 12,
+          "incumbent_score": 4
+        },
+        {
+          "case": "data-progress",
+          "killed_outer": true,
+          "checked_reaped_pids": [
+            49840,
+            47560,
+            2236
+          ],
+          "result_matches_clean": true
+        },
+        {
+          "case": "converter-partial",
+          "killed_outer": true,
+          "checked_reaped_pids": [
+            48608
+          ],
+          "result_matches_clean": true
+        },
+        {
+          "case": "decision-after",
+          "killed_outer": true,
+          "checked_reaped_pids": [
+            36900
+          ],
+          "result_matches_clean": true
+        }
+      ],
+      "runner_sha256": "817e5ec3ae0fa446a9b43f7d0a930728912c5b6791b7981d52d4e7248c75d361"
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\native-loop-recovery-2wnsni\\recovery-report.json",
+      "sha256": "a4f8517084765adbf9cfbd4d4100c75891714215c350df5ff16f63e3f23dbcfb",
+      "status": "PARTIAL_OR_FAILED",
+      "error": "AssertionError [ERR_ASSERTION]: committed-manifest-corrupt must not commit decision\n\n0 !== 1\n\n    at main (file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/tools/verify-native-selfplay-loop-recovery-v4.mjs:277:14)\n    at async file:///C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line%20game/web/tools/verify-native-selfplay-loop-recovery-v4.mjs:289:7",
+      "results": [
+        {
+          "case": "PAUSE",
+          "duplicate_rejected": true,
+          "nested_worker_reaped": 33516,
+          "explicit_resume": true
+        }
+      ],
+      "runner_sha256": "817e5ec3ae0fa446a9b43f7d0a930728912c5b6791b7981d52d4e7248c75d361"
+    },
+    {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\native-loop-recovery-kuLEG7\\recovery-report.json",
+      "sha256": "470c7ef86798a15df09b7ee8ef8ee5c04ed2c8a25751c215bfee0834dee5e9e8",
+      "status": "PASS_SCOPED",
+      "error": null,
+      "results": [
+        {
+          "case": "committed-manifest-corrupt",
+          "rejected": true,
+          "exit_code": 78
+        }
+      ],
+      "runner_sha256": "817e5ec3ae0fa446a9b43f7d0a930728912c5b6791b7981d52d4e7248c75d361"
+    }
+  ],
+  "cases": [
+    {
+      "case": "clean",
+      "best": "693eca053b2dd6200e45fc4baacf851cf300f48e143c0ae029791a4f6d0b9a66",
+      "score": 12,
+      "incumbent_score": 4
+    },
+    {
+      "case": "data-progress",
+      "killed_outer": true,
+      "checked_reaped_pids": [
+        49840,
+        47560,
+        2236
+      ],
+      "result_matches_clean": true
+    },
+    {
+      "case": "converter-partial",
+      "killed_outer": true,
+      "checked_reaped_pids": [
+        48608
+      ],
+      "result_matches_clean": true
+    },
+    {
+      "case": "decision-after",
+      "killed_outer": true,
+      "checked_reaped_pids": [
+        36900
+      ],
+      "result_matches_clean": true
+    },
+    {
+      "case": "PAUSE",
+      "duplicate_rejected": true,
+      "nested_worker_reaped": 33516,
+      "explicit_resume": true
+    },
+    {
+      "case": "committed-manifest-corrupt",
+      "rejected": true,
+      "exit_code": 78
+    }
+  ],
+  "limitations": [
+    "First quick run timed out before PAUSE and corruption cases and remains PARTIAL_OR_FAILED.",
+    "First controls-only run passed PAUSE and demonstrated fatal refusal of corrupted manifest, but test expected completed_generations=1 instead of 0 at g1 fit-before-dev and remains PARTIAL_OR_FAILED.",
+    "A separate corrected corruption-only run passed; no single all-cases run passed.",
+    "Fixture stages and synthetic authorization do not prove production model, GPU or full experiment correctness."
+  ]
+}

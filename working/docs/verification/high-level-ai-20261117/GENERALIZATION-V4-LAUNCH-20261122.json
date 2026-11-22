@@ -1,0 +1,40 @@
+{
+  "schema": "lifeline-native-v4-continuation-launch-v1",
+  "status": "G1_FIT_COMPLETE_DEV_IN_PROGRESS",
+  "window": {
+    "start_epoch_ms": 1795329000000,
+    "deadline_epoch_ms": 1795365000000
+  },
+  "job_sha256": "e25888183c0eb5e12c2411d4db3a9e89828c3ae2ef1dabce79817bfedafddeba",
+  "config_sha256": "9f991eaab00d6fb3f38678547b0293b3fc6a7b99a3a2bb0a0e45973d8dd5e95c",
+  "recovery_receipt_sha256": "a8b4c3b0ff79b0227028d59d4cd32ea562631728017a1829fe50b7750c00c465",
+  "sources_verified": 99,
+  "reused_prepared_records": 101,
+  "new_prepared_records_g1": 0,
+  "completed_updates_g1": 400,
+  "candidate_sha256": "8a20937fc2ef0a916e6d17e57af55eb5040aa8e4a5d2155baea8a0cc3c992567",
+  "parent_sha256": "d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15",
+  "update_counts": {
+    "policy_updates": 400,
+    "sampled_by_kind": {
+      "native_immediate_win_proof-v1": 0,
+      "native_search_policy-v1": 9989,
+      "native_terminal_value": 2811
+    },
+    "value_updates": 400
+  },
+  "environment": {
+    "cublas_workspace_config": ":4096:8",
+    "cuda": "11.8",
+    "cudnn": 90100,
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "python": "3.10.20",
+    "python_executable_sha256": "ab4eea482338433355b60533c0f4af111a0ca21b392b4c4a4db35077de21eda6",
+    "torch": "2.7.1+cu118"
+  },
+  "limitations": [
+    "Live launch/fit snapshot, not final development results.",
+    "No model admission, publication, human or iPhone strength acceptance."
+  ]
+}
