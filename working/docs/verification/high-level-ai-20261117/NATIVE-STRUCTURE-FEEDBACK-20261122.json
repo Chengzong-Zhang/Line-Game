@@ -1,0 +1,301 @@
+{
+  "schema": "lifeline-structure-feedback-diagnostic-v1",
+  "created": "2026-11-22T15:04:50.676Z",
+  "command": "node working/tools/report-native-structure-feedback-20261122.mjs",
+  "scope": "Native rules only, no model, search, training, proof of best move or independent strength result.",
+  "source_hashes": {
+    "working/tools/report-native-structure-feedback-20261122.mjs": "1694a44fa3f2ae56aab17a8218d5624cfe277323139b79459b5c00cc23876dd0",
+    "web/tools/native-cut-response-probe-v1.mjs": "3677f2fd7e290b6a2ddc398ba248ec0e99fad4d8bd84b885cf245797d4003af2",
+    "web/tools/native-root-structure-analysis-v1.mjs": "4030a52280b63a240dd5ffa4d4a631b1210b4104407877a895a969f0f1b28bc4",
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe"
+  },
+  "snapshot_sha256": "9baf86914a610df38ac16e70aad224cc47f3043bb253be73938c2cd83c0ea9b2",
+  "config_sha256": "b5465398d26d0845bffb9a13d838356a3eb27572ccff69b7b724b6b44ac8d4b5",
+  "chain": {
+    "prefix_sha256": "0496b4b0adc7937b13385383acb711e65995b9c4537c836bca79237528d97c99",
+    "position_sha256": "57505c3b491daf40101e1fe8bffc08b487289f17a9561c6bf65e9bcfa4966ffc",
+    "choices": [
+      {
+        "status": "COMPLETE",
+        "sourceHash": "57505c3b491daf40101e1fe8bffc08b487289f17a9561c6bf65e9bcfa4966ffc",
+        "candidate": {
+          "type": "move",
+          "point": [
+            0,
+            5
+          ]
+        },
+        "replyActor": "BLACK",
+        "completed": 8,
+        "totalLegal": 8,
+        "elapsedMs": 18.7954,
+        "nodes": {
+          "max_observed": 2,
+          "mean_observed": 0.25,
+          "max_actions": [
+            {
+              "type": "move",
+              "point": [
+                3,
+                1
+              ]
+            }
+          ],
+          "max_action_count": 1
+        },
+        "rootedNodes": {
+          "max_observed": 2,
+          "mean_observed": 0.25,
+          "max_actions": [
+            {
+              "type": "move",
+              "point": [
+                3,
+                1
+              ]
+            }
+          ],
+          "max_action_count": 1
+        },
+        "actual_next": null,
+        "reply_3_1": {
+          "white_nodes_removed": [
+            "1,2",
+            "1,3"
+          ],
+          "white_rooted_nodes_removed": [
+            "1,2",
+            "1,3"
+          ]
+        }
+      },
+      {
+        "status": "COMPLETE",
+        "sourceHash": "57505c3b491daf40101e1fe8bffc08b487289f17a9561c6bf65e9bcfa4966ffc",
+        "candidate": {
+          "type": "move",
+          "point": [
+            5,
+            2
+          ]
+        },
+        "replyActor": "BLACK",
+        "completed": 16,
+        "totalLegal": 16,
+        "elapsedMs": 30.1669,
+        "nodes": {
+          "max_observed": 0,
+          "mean_observed": 0,
+          "max_actions": [],
+          "max_action_count": 16
+        },
+        "rootedNodes": {
+          "max_observed": 0,
+          "mean_observed": 0,
+          "max_actions": [],
+          "max_action_count": 16
+        },
+        "actual_next": null,
+        "reply_3_1": {
+          "white_nodes_removed": [],
+          "white_rooted_nodes_removed": []
+        }
+      }
+    ]
+  },
+  "examples": [
+    {
+      "name": "shared_cut",
+      "prefix_sha256": "86aef11a18ac4133f027378ef35a6d07e01f4291e931907bf75962f6dc6c804e",
+      "position_sha256": "7e04dad657f73945db984b49673c732d455e9b44e7309e92c8593057d31305bc",
+      "status": "COMPLETE",
+      "completed": 25,
+      "totalLegal": 25,
+      "elapsedMs": 28.1901,
+      "action": {
+        "type": "move",
+        "point": [
+          5,
+          3
+        ]
+      },
+      "observed": true,
+      "white": {
+        "removed_nodes": [
+          "0,8",
+          "4,4"
+        ],
+        "removed_rooted_nodes": [
+          "0,8",
+          "4,4"
+        ],
+        "removed_intact_edges": [
+          "0,8|4,4",
+          "0,8|8,0",
+          "4,4|8,0"
+        ]
+      }
+    },
+    {
+      "name": "redundant_cut",
+      "prefix_sha256": "4c2a8d866355bf78a40d7cf5f5615598a21180488351e75f9c8ea785567b3bf6",
+      "position_sha256": "cd3b244f1eecc456794a168ad3484faef2c6bcfa34d835fddc268f6f80db84bd",
+      "status": "COMPLETE",
+      "completed": 12,
+      "totalLegal": 12,
+      "elapsedMs": 16.812400000000025,
+      "action": {
+        "type": "move",
+        "point": [
+          3,
+          3
+        ]
+      },
+      "observed": true,
+      "white": {
+        "removed_nodes": [],
+        "removed_rooted_nodes": [],
+        "removed_intact_edges": [
+          "3,2|3,4",
+          "3,2|3,5"
+        ]
+      }
+    }
+  ],
+  "final_case": {
+    "game_id": "opening-final-transfer-4-black-0-white-2",
+    "batch": "b",
+    "opening": "final-transfer-4",
+    "prefix_length": 4,
+    "after_prefix_actions_replayed": 16,
+    "recorded_action_index_after_prefix": 17,
+    "opening_state_sha256": "9fad3f72de32a9229aef4649bd79bb24113f5d5d4c462c1417002815a02cbb42",
+    "case_prefix_sha256": "1c8914528db333e17905caa31d509766661d50eb314b0e6b41ae3b69ef6e2a98",
+    "before_sha256": "6879236861616184d9e860032150fed5d99a3151b11529eb47c5da71d4c58343",
+    "chosen": {
+      "type": "move",
+      "point": [
+        0,
+        3
+      ]
+    },
+    "chosen_after_sha256": "ff25e6c12f3436bc4ac8f94ebfa65936b1059399a19555aefe7f08fdb406bb92",
+    "actual_next": {
+      "type": "move",
+      "point": [
+        0,
+        5
+      ]
+    },
+    "actual_next_actor": "WHITE",
+    "actual_next_after_sha256": "02e5137646f845ea83863abb8a40a8a8a82033d7ea1b31f20dbf8b42084a13d0",
+    "material_before": {
+      "BLACK": {
+        "nodes": 5,
+        "lines": 2,
+        "logical_edges": 5,
+        "rooted_nodes": 5
+      },
+      "WHITE": {
+        "nodes": 10,
+        "lines": 22,
+        "logical_edges": 16,
+        "rooted_nodes": 10
+      }
+    },
+    "root_structure": {
+      "kind": "hypothetical-topology-only",
+      "operations": 2544,
+      "players": {
+        "BLACK": {
+          "rootConnectedNodes": 5,
+          "maxHypotheticalPointLost": 4,
+          "criticalPoints": [
+            "0,0"
+          ],
+          "rootBridgeCount": 2
+        },
+        "WHITE": {
+          "rootConnectedNodes": 10,
+          "maxHypotheticalPointLost": 9,
+          "criticalPoints": [
+            "10,0"
+          ],
+          "rootBridgeCount": 1
+        }
+      },
+      "limitation": "Hypothetical point removal is not a legal move; point loss excludes directly removed node."
+    },
+    "root_enumeration": {
+      "status": "COMPLETE",
+      "sourceHash": "6879236861616184d9e860032150fed5d99a3151b11529eb47c5da71d4c58343",
+      "candidate": null,
+      "replyActor": "BLACK",
+      "completed": 11,
+      "totalLegal": 11,
+      "elapsedMs": 15.177300000000002,
+      "nodes": {
+        "max_observed": 0,
+        "mean_observed": 0,
+        "max_actions": [],
+        "max_action_count": 11
+      },
+      "rootedNodes": {
+        "max_observed": 0,
+        "mean_observed": 0,
+        "max_actions": [],
+        "max_action_count": 11
+      },
+      "actual_next": null
+    },
+    "candidate_replies": {
+      "status": "COMPLETE",
+      "sourceHash": "6879236861616184d9e860032150fed5d99a3151b11529eb47c5da71d4c58343",
+      "candidate": {
+        "type": "move",
+        "point": [
+          0,
+          3
+        ]
+      },
+      "replyActor": "WHITE",
+      "completed": 31,
+      "totalLegal": 31,
+      "elapsedMs": 56.6592,
+      "nodes": {
+        "max_observed": 0,
+        "mean_observed": 0,
+        "max_actions": [],
+        "max_action_count": 31
+      },
+      "rootedNodes": {
+        "max_observed": 0,
+        "mean_observed": 0,
+        "max_actions": [],
+        "max_action_count": 31
+      },
+      "actual_next": {
+        "action": {
+          "type": "move",
+          "point": [
+            0,
+            5
+          ]
+        },
+        "found": true,
+        "nodes": 0,
+        "rootedNodes": 0,
+        "among_max_observed": true
+      }
+    }
+  },
+  "wall_ms": 218.6783,
+  "limitations": [
+    "Existing cases are selected diagnostics, not independent holdout or winning-move proof.",
+    "Maxima and means are over completed rows only; if partial they are not complete worst cases.",
+    "Each probe has a separate cooperative 1000 ms budget; one native operation may overrun.",
+    "Same native engine used to replay and probe.",
+    "No human feedback was bound to a model or these examples."
+  ]
+}

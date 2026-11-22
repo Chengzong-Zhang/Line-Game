@@ -221,3 +221,7 @@ working/task/high-level-ai-20261117/*20261122.md -text whitespace=cr-at-eol
 working/task/high-level-ai-20261117/C-NEXT-ACTION-PROMPT-v7.md -text
 working/docs/verification/high-level-ai-20261117/*20261122.* -text whitespace=cr-at-eol
 working/docs/verification/high-level-ai-20261117/PARENT-D0-SUPPLEMENT-WIRING-20261122.md -text whitespace=-blank-at-eof,cr-at-eol
+web/tools/native-root-structure-analysis-v1.mjs -text whitespace=cr-at-eol
+web/tools/native-cut-response-probe-v1.mjs -text whitespace=cr-at-eol
+web/web前端/tests/verify-native-root-structure-analysis-v1.mjs -text whitespace=cr-at-eol
+web/web前端/tests/verify-native-cut-response-probe-v1.mjs -text whitespace=cr-at-eol
