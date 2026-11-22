@@ -1,0 +1,7 @@
+# Final V3 login recovery — 2026-11-22
+
+- Registered `LIFELINE-NativeFinalTransferV3-1795329000000-LoginResume`; readback state `Ready`, one action and one AtLogOn trigger, Interactive/Limited, hidden execution, EndBoundary `2026-11-23T00:30:00` local. Exported task XML remains local at `working/tmp/high-level-ai-20261117/native-pv-generalization-10h-1795329000000/final-transfer-v3-20261122/login-task-readback.xml`.
+- Guard SHA-256 `795a37d49809826cf1b8ee8395268784bab6e32173c1cdfe2a300302ffcb483c`; registration script SHA-256 `ce459b4a68eaf4e938ba02202ca99655a6121e057a8ea334be837c681ddb3afd`. Readback decoded both child commands and verified the guard hash, plan and respective job hashes, and absence of `--resume`.
+- Plan SHA-256 `adc83cebb455c1f3b27c228544d3c40ecf477357ad8031b3f9d218583b079982`; A job `9aab96081e943a60c172a4fdc5ef7392528209f1f0ec97478eab47fd01b71676`; B job `33bdffb008decf6ac54f0e48fb1cd0299ce99b116b2e37b79cc8882bc6428020`.
+- Corrected the guard's read-only Node import invocation so the frozen runner is not mistaken for the direct CLI entrypoint. Guard synthetic `-SelfTest` passed 21 cases; registration synthetic `-SelfTest` and actual registration CheckOnly passed. Actual A guard CheckOnly returned `BLOCKED_SUPERVISOR_LIVE`; B guard CheckOnly rejected at the serial gate because A summary was not yet present. No batch was started by this registration work.
+- These checks establish registration and bounded decision behavior; they are not a login interruption/recovery exercise, evaluation completion, or result verification.

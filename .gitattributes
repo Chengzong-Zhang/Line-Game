@@ -211,6 +211,12 @@ working/tools/hold-native-generalization-display-login-v3-20261122.ps1 -text whi
 working/tools/hold-native-generalization-workflow-display-login-v3-20261122.ps1 -text whitespace=-blank-at-eol,cr-at-eol
 working/tools/*20261122.py -text whitespace=cr-at-eol
 working/tools/*FINAL-TRANSFER*20261122*.mjs -text whitespace=cr-at-eol
+working/tools/*PARENT-D0*20261122*.mjs -text whitespace=cr-at-eol
+# Keep already-frozen recovery source and evidence bytes, including their final empty line.
+working/tools/check-PARENT-D0-SUPPLEMENT-20261122-readonly.mjs -text whitespace=-blank-at-eof,cr-at-eol
+working/tools/resume-final-transfer-v3-login-20261122.ps1 -text whitespace=-blank-at-eof,cr-at-eol
+working/tools/resume-parent-d0-supplement-login-20261122.ps1 -text whitespace=-blank-at-eof,cr-at-eol
+working/docs/verification/high-level-ai-20261117/PARENT-D0-SUPPLEMENT-WIRING-20261122.md -text whitespace=-blank-at-eof,cr-at-eol
 working/task/high-level-ai-20261117/FINAL-TRANSFER*20261122* -text whitespace=cr-at-eol
 working/task/high-level-ai-20261117/*20261122.md -text whitespace=cr-at-eol
 working/task/high-level-ai-20261117/C-NEXT-ACTION-PROMPT-v7.md -text
