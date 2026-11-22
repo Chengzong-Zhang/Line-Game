@@ -1,0 +1,30 @@
+{
+  "schema": "lifeline-anonymous-live-preview-v1",
+  "status": "PASS_FRESH_CHROMIUM_BOTH_SLOTS_AND_OFFLINE",
+  "source_sha256": "a10e6099d340a83305102682861bc5e7151c388260d5f68b9009cb80bd634159",
+  "origin": "http://127.0.0.1:8918",
+  "cases": [
+    {
+      "label": "a",
+      "offline_ready": true,
+      "ai_actions": 1,
+      "paint_opportunity_ms": 7597.79999999702,
+      "offline_reload": true
+    },
+    {
+      "label": "b",
+      "offline_ready": true,
+      "ai_actions": 1,
+      "paint_opportunity_ms": 7618.80000000447,
+      "offline_reload": true
+    }
+  ],
+  "errors": [],
+  "wall_ms": 19533,
+  "scope": "Two automatic UI fixtures. Slot mapping is private; not a human game, human blind test, phone or strength admission.",
+  "evidence_copy": {
+    "original_path": "working/tmp/high-level-ai-20261117/native-pv-generalization-10h-1795329000000/anonymous-live-check-20261122/report.json",
+    "sha256": "af6a5181e536b5543e886acc8301252b722164701cbcf30bcc0bdf0beab1edff"
+  },
+  "verifier_source_sha256": "a3ecc01a27f58e29777d42180ac270bce0fe674913acb77c6b2d85ba03ff4b11"
+}

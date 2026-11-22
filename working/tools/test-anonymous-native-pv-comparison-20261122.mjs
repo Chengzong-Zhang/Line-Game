@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { route, landing, adaptWorker } from './anonymous-native-pv-comparison-20261122.mjs';
+const lists = {a:new Set(['offline-worker.js','web/tools/worker.mjs','web/web前端/GameEngine.js']),b:new Set(['offline-worker.js'])};
+assert.equal(route('/',lists).kind,'landing');
+assert.equal(route('/a',lists).location,'/s/test-session/a/web/tools/relation-play-lab-20261118/index.html');
+assert.equal(route('/b/',lists).kind,'redirect');
+assert.deepEqual(route('/s/test-session/a/web/tools/worker.mjs?x=1',lists),{kind:'file',label:'a',file:'web/tools/worker.mjs'});
+assert.equal(route('/s/test-session/a/web/web%E5%89%8D%E7%AB%AF/GameEngine.js',lists).kind,'file');
+for (const p of ['/s/test-session/a/%2e%2e/b/offline-worker.js','/s/test-session/a/%5c..%5csecret','/s/test-session/a/build-receipt.json','/s/test-session/a/offline-manifest.json','/s/test-session/b/web/tools/worker.mjs','/c/offline-worker.js','/s/test-session/a/%zz']) assert.equal(route(p,lists),null,p);
+const source=`const VERSION = "${'a'.repeat(64)}";\nconst FILES = [];`;
+assert.equal(adaptWorker(source,'b'), 'const VERSION = "b";\nconst FILES = [];');
+assert.throws(()=>adaptWorker('bad','a'));
+assert(!/bfc28d|d0fcb5|71927bf|73b2639|candidate|sha256/i.test(landing));
+assert(landing.includes('你先手') && landing.includes('你后手') && landing.includes('自行选择'));
+console.log('PASS: resolver, whitelist, anonymity and worker version adapter');
