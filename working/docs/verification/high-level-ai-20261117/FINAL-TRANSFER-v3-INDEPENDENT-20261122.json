@@ -1,0 +1,923 @@
+{
+  "schema": "final-transfer-v3-independent-native-replay-v1",
+  "status": "COMPLETE_RULE_REPLAY_NOT_ADMISSION",
+  "audited_at": "2026-11-22T15:06:06.808Z",
+  "plan_sha256": "adc83cebb455c1f3b27c228544d3c40ecf477357ad8031b3f9d218583b079982",
+  "candidate_sha256": "bfc28d6156cc3fc835ed2fc6f18050104061cd42f30c36fd353ac9d8137f0e7a",
+  "inputs": {
+    "plan": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\final-transfer-v3-20261122\\plan.json",
+      "sha256": "adc83cebb455c1f3b27c228544d3c40ecf477357ad8031b3f9d218583b079982"
+    },
+    "candidate_receipt": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\generalization-loop-v4-recovery\\g002\\fit\\fit-receipt.json",
+      "sha256": "5428e289e7a9cddfb23fedb6c6ade0b0d736c00840526bd722530ccda4a78845"
+    },
+    "frozen_openings": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\task\\high-level-ai-20261117\\FINAL-TRANSFER-v1-20261122-OPENINGS-R2.json",
+      "sha256": "06169fa9df941ad83eacd9083e0272de44fb1297b3ee05903302d10f60b17493"
+    },
+    "batch_a_config": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\final-transfer-v3-20261122\\batch-a\\config.json",
+      "sha256": "32602a3c31bdd06ab72660ad4988dccbaddf8fe2c9e58cc3353ec558e8ff9049"
+    },
+    "batch_a_job": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\final-transfer-v3-20261122\\batch-a\\job.json",
+      "sha256": "9aab96081e943a60c172a4fdc5ef7392528209f1f0ec97478eab47fd01b71676"
+    },
+    "batch_a_checkpoint": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\final-transfer-v3-20261122\\batch-a\\checkpoint.json",
+      "sha256": "6f0cd12fa0c544957780498162bf391c0a482edfca9485b3360ba7621af274ab"
+    },
+    "batch_a_supervisor": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\final-transfer-v3-20261122\\batch-a\\supervisor-state.json",
+      "sha256": "74ddf5c016f099dcdc48d3a615f587ea7f42b99a7d58666a7bb4c545148c072e"
+    },
+    "batch_a_progress": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\final-transfer-v3-20261122\\batch-a\\progress.json",
+      "sha256": "cdcb5631be2452b2d140fdea8d984b2e5050833c3e21248748c9d18e86ccab93"
+    },
+    "batch_a_summary": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\final-transfer-v3-20261122\\batch-a\\summary.json",
+      "sha256": "e434e6ee058256549f7b2e2fa0698365130c02c0a058c492a6a09f3b1f78e454"
+    },
+    "batch_a_final_exit": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\final-transfer-v3-20261122\\batch-a\\worker-1.exit.json",
+      "sha256": "393ab1d8c5a698cfafb95ca6043ec488275bd553217068e8dd73024e8cff60d2"
+    },
+    "batch_b_config": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\final-transfer-v3-20261122\\batch-b\\config.json",
+      "sha256": "b5465398d26d0845bffb9a13d838356a3eb27572ccff69b7b724b6b44ac8d4b5"
+    },
+    "batch_b_job": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\final-transfer-v3-20261122\\batch-b\\job.json",
+      "sha256": "33bdffb008decf6ac54f0e48fb1cd0299ce99b116b2e37b79cc8882bc6428020"
+    },
+    "batch_b_checkpoint": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\final-transfer-v3-20261122\\batch-b\\checkpoint.json",
+      "sha256": "81f1410c23a6a3d6d0765fca49609f7bba5400cc2902fa01cf729db8dd60bcfd"
+    },
+    "batch_b_supervisor": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\final-transfer-v3-20261122\\batch-b\\supervisor-state.json",
+      "sha256": "56a2e9449271f12d04c5906181097e6242998e35b3af71d1137745682ed6370b"
+    },
+    "batch_b_progress": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\final-transfer-v3-20261122\\batch-b\\progress.json",
+      "sha256": "765d5dac24061b5a3f8c2b36a03deb8709b3d2fd7b5e3192a544867af062ad34"
+    },
+    "batch_b_summary": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\final-transfer-v3-20261122\\batch-b\\summary.json",
+      "sha256": "3873a058c3ca7ed1967b68008e53210f4f82d6105038f1a0c2fd69d789b0697c"
+    },
+    "batch_b_final_exit": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\final-transfer-v3-20261122\\batch-b\\worker-1.exit.json",
+      "sha256": "38fe722fc44bcacd374d00599ad19e4de8e53e11859d369b649e68253d5c5594"
+    }
+  },
+  "source_hashes_verified": 276,
+  "batches": [
+    {
+      "id": "a",
+      "supervisor_status": "COMPLETE",
+      "checkpoint_games": 16,
+      "completed_games": 16,
+      "clean_complete": true
+    },
+    {
+      "id": "b",
+      "supervisor_status": "COMPLETE",
+      "checkpoint_games": 16,
+      "completed_games": 16,
+      "clean_complete": true
+    }
+  ],
+  "totals": {
+    "planned": 32,
+    "natural": 32,
+    "timeout": 0,
+    "error": 0,
+    "truncated": 0,
+    "in_progress": 0,
+    "unplayed": 0,
+    "wins": 20,
+    "draws": 0,
+    "losses": 12
+  },
+  "by_opponent": {
+    "44ae": {
+      "planned": 8,
+      "natural": 8,
+      "timeout": 0,
+      "error": 0,
+      "truncated": 0,
+      "in_progress": 0,
+      "unplayed": 0,
+      "wins": 4,
+      "draws": 0,
+      "losses": 4
+    },
+    "M3": {
+      "planned": 8,
+      "natural": 8,
+      "timeout": 0,
+      "error": 0,
+      "truncated": 0,
+      "in_progress": 0,
+      "unplayed": 0,
+      "wins": 3,
+      "draws": 0,
+      "losses": 5
+    },
+    "M4": {
+      "planned": 8,
+      "natural": 8,
+      "timeout": 0,
+      "error": 0,
+      "truncated": 0,
+      "in_progress": 0,
+      "unplayed": 0,
+      "wins": 6,
+      "draws": 0,
+      "losses": 2
+    },
+    "GAIL": {
+      "planned": 8,
+      "natural": 8,
+      "timeout": 0,
+      "error": 0,
+      "truncated": 0,
+      "in_progress": 0,
+      "unplayed": 0,
+      "wins": 7,
+      "draws": 0,
+      "losses": 1
+    }
+  },
+  "by_seat": {
+    "BLACK": {
+      "planned": 16,
+      "natural": 16,
+      "timeout": 0,
+      "error": 0,
+      "truncated": 0,
+      "in_progress": 0,
+      "unplayed": 0,
+      "wins": 9,
+      "draws": 0,
+      "losses": 7
+    },
+    "WHITE": {
+      "planned": 16,
+      "natural": 16,
+      "timeout": 0,
+      "error": 0,
+      "truncated": 0,
+      "in_progress": 0,
+      "unplayed": 0,
+      "wins": 11,
+      "draws": 0,
+      "losses": 5
+    }
+  },
+  "by_opponent_seat": {
+    "44ae": {
+      "BLACK": {
+        "planned": 4,
+        "natural": 4,
+        "timeout": 0,
+        "error": 0,
+        "truncated": 0,
+        "in_progress": 0,
+        "unplayed": 0,
+        "wins": 2,
+        "draws": 0,
+        "losses": 2
+      },
+      "WHITE": {
+        "planned": 4,
+        "natural": 4,
+        "timeout": 0,
+        "error": 0,
+        "truncated": 0,
+        "in_progress": 0,
+        "unplayed": 0,
+        "wins": 2,
+        "draws": 0,
+        "losses": 2
+      }
+    },
+    "M3": {
+      "BLACK": {
+        "planned": 4,
+        "natural": 4,
+        "timeout": 0,
+        "error": 0,
+        "truncated": 0,
+        "in_progress": 0,
+        "unplayed": 0,
+        "wins": 0,
+        "draws": 0,
+        "losses": 4
+      },
+      "WHITE": {
+        "planned": 4,
+        "natural": 4,
+        "timeout": 0,
+        "error": 0,
+        "truncated": 0,
+        "in_progress": 0,
+        "unplayed": 0,
+        "wins": 3,
+        "draws": 0,
+        "losses": 1
+      }
+    },
+    "M4": {
+      "BLACK": {
+        "planned": 4,
+        "natural": 4,
+        "timeout": 0,
+        "error": 0,
+        "truncated": 0,
+        "in_progress": 0,
+        "unplayed": 0,
+        "wins": 3,
+        "draws": 0,
+        "losses": 1
+      },
+      "WHITE": {
+        "planned": 4,
+        "natural": 4,
+        "timeout": 0,
+        "error": 0,
+        "truncated": 0,
+        "in_progress": 0,
+        "unplayed": 0,
+        "wins": 3,
+        "draws": 0,
+        "losses": 1
+      }
+    },
+    "GAIL": {
+      "BLACK": {
+        "planned": 4,
+        "natural": 4,
+        "timeout": 0,
+        "error": 0,
+        "truncated": 0,
+        "in_progress": 0,
+        "unplayed": 0,
+        "wins": 4,
+        "draws": 0,
+        "losses": 0
+      },
+      "WHITE": {
+        "planned": 4,
+        "natural": 4,
+        "timeout": 0,
+        "error": 0,
+        "truncated": 0,
+        "in_progress": 0,
+        "unplayed": 0,
+        "wins": 3,
+        "draws": 0,
+        "losses": 1
+      }
+    }
+  },
+  "minimax_recorded_depth": {
+    "M3": {
+      "actions": 120,
+      "completed_depth_counts": {
+        "0": 43,
+        "3": 72
+      },
+      "partial_true": 43,
+      "partial_false": 77,
+      "partial_missing": 0,
+      "missing_completed_depth": 5
+    },
+    "M4": {
+      "actions": 130,
+      "completed_depth_counts": {
+        "0": 113,
+        "4": 15
+      },
+      "partial_true": 113,
+      "partial_false": 17,
+      "partial_missing": 0,
+      "missing_completed_depth": 2
+    }
+  },
+  "decisive_win_wilson_95": {
+    "44ae": {
+      "basis": "decisive natural games; draws excluded",
+      "n": 8,
+      "lower": 0.21521606221387757,
+      "upper": 0.7847839377861224
+    },
+    "M3": {
+      "basis": "decisive natural games; draws excluded",
+      "n": 8,
+      "lower": 0.13684428582359742,
+      "upper": 0.6942576053973727
+    },
+    "M4": {
+      "basis": "decisive natural games; draws excluded",
+      "n": 8,
+      "lower": 0.40927543031016883,
+      "upper": 0.9285207872478909
+    },
+    "GAIL": {
+      "basis": "decisive natural games; draws excluded",
+      "n": 8,
+      "lower": 0.5291118177871464,
+      "upper": 0.9775825085499433
+    }
+  },
+  "replayed_actions_including_prefix": 1029,
+  "games": [
+    {
+      "batch": "a",
+      "id": "opening-final-transfer-1-black-0-white-1",
+      "opening": "final-transfer-1",
+      "opponent": "44ae",
+      "candidate_seat": "BLACK",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 9,
+      "area": {
+        "BLACK": 5,
+        "WHITE": 41
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "losses"
+    },
+    {
+      "batch": "a",
+      "id": "opening-final-transfer-1-black-1-white-0",
+      "opening": "final-transfer-1",
+      "opponent": "44ae",
+      "candidate_seat": "WHITE",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 5,
+      "area": {
+        "BLACK": 2,
+        "WHITE": 11
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "a",
+      "id": "opening-final-transfer-1-black-0-white-2",
+      "opening": "final-transfer-1",
+      "opponent": "M3",
+      "candidate_seat": "BLACK",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 13,
+      "area": {
+        "BLACK": 5,
+        "WHITE": 23
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "losses"
+    },
+    {
+      "batch": "a",
+      "id": "opening-final-transfer-1-black-2-white-0",
+      "opening": "final-transfer-1",
+      "opponent": "M3",
+      "candidate_seat": "WHITE",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 56,
+      "area": {
+        "BLACK": 29,
+        "WHITE": 31
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "a",
+      "id": "opening-final-transfer-1-black-0-white-3",
+      "opening": "final-transfer-1",
+      "opponent": "M4",
+      "candidate_seat": "BLACK",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 47,
+      "area": {
+        "BLACK": 21,
+        "WHITE": 20
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "a",
+      "id": "opening-final-transfer-1-black-3-white-0",
+      "opening": "final-transfer-1",
+      "opponent": "M4",
+      "candidate_seat": "WHITE",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 31,
+      "area": {
+        "BLACK": 9,
+        "WHITE": 19
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "a",
+      "id": "opening-final-transfer-1-black-0-white-4",
+      "opening": "final-transfer-1",
+      "opponent": "GAIL",
+      "candidate_seat": "BLACK",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 15,
+      "area": {
+        "BLACK": 32,
+        "WHITE": 4
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "a",
+      "id": "opening-final-transfer-1-black-4-white-0",
+      "opening": "final-transfer-1",
+      "opponent": "GAIL",
+      "candidate_seat": "WHITE",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 7,
+      "area": {
+        "BLACK": 2,
+        "WHITE": 11
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "a",
+      "id": "opening-final-transfer-2-black-0-white-1",
+      "opening": "final-transfer-2",
+      "opponent": "44ae",
+      "candidate_seat": "BLACK",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 25,
+      "area": {
+        "BLACK": 7,
+        "WHITE": 37
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "losses"
+    },
+    {
+      "batch": "a",
+      "id": "opening-final-transfer-2-black-1-white-0",
+      "opening": "final-transfer-2",
+      "opponent": "44ae",
+      "candidate_seat": "WHITE",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 40,
+      "area": {
+        "BLACK": 21,
+        "WHITE": 32
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "a",
+      "id": "opening-final-transfer-2-black-0-white-2",
+      "opening": "final-transfer-2",
+      "opponent": "M3",
+      "candidate_seat": "BLACK",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 13,
+      "area": {
+        "BLACK": 7,
+        "WHITE": 31
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "losses"
+    },
+    {
+      "batch": "a",
+      "id": "opening-final-transfer-2-black-2-white-0",
+      "opening": "final-transfer-2",
+      "opponent": "M3",
+      "candidate_seat": "WHITE",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 29,
+      "area": {
+        "BLACK": 42,
+        "WHITE": 5
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "losses"
+    },
+    {
+      "batch": "a",
+      "id": "opening-final-transfer-2-black-0-white-3",
+      "opening": "final-transfer-2",
+      "opponent": "M4",
+      "candidate_seat": "BLACK",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 40,
+      "area": {
+        "BLACK": 35,
+        "WHITE": 7
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "a",
+      "id": "opening-final-transfer-2-black-3-white-0",
+      "opening": "final-transfer-2",
+      "opponent": "M4",
+      "candidate_seat": "WHITE",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 13,
+      "area": {
+        "BLACK": 10,
+        "WHITE": 39
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "a",
+      "id": "opening-final-transfer-2-black-0-white-4",
+      "opening": "final-transfer-2",
+      "opponent": "GAIL",
+      "candidate_seat": "BLACK",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 14,
+      "area": {
+        "BLACK": 28,
+        "WHITE": 2
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "a",
+      "id": "opening-final-transfer-2-black-4-white-0",
+      "opening": "final-transfer-2",
+      "opponent": "GAIL",
+      "candidate_seat": "WHITE",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 5,
+      "area": {
+        "BLACK": 4,
+        "WHITE": 11
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "b",
+      "id": "opening-final-transfer-3-black-0-white-1",
+      "opening": "final-transfer-3",
+      "opponent": "44ae",
+      "candidate_seat": "BLACK",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 29,
+      "area": {
+        "BLACK": 20,
+        "WHITE": 4
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "b",
+      "id": "opening-final-transfer-3-black-1-white-0",
+      "opening": "final-transfer-3",
+      "opponent": "44ae",
+      "candidate_seat": "WHITE",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 62,
+      "area": {
+        "BLACK": 34,
+        "WHITE": 29
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "losses"
+    },
+    {
+      "batch": "b",
+      "id": "opening-final-transfer-3-black-0-white-2",
+      "opening": "final-transfer-3",
+      "opponent": "M3",
+      "candidate_seat": "BLACK",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 23,
+      "area": {
+        "BLACK": 14,
+        "WHITE": 41
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "losses"
+    },
+    {
+      "batch": "b",
+      "id": "opening-final-transfer-3-black-2-white-0",
+      "opening": "final-transfer-3",
+      "opponent": "M3",
+      "candidate_seat": "WHITE",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 42,
+      "area": {
+        "BLACK": 17,
+        "WHITE": 20
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "b",
+      "id": "opening-final-transfer-3-black-0-white-3",
+      "opening": "final-transfer-3",
+      "opponent": "M4",
+      "candidate_seat": "BLACK",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 29,
+      "area": {
+        "BLACK": 13,
+        "WHITE": 25
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "losses"
+    },
+    {
+      "batch": "b",
+      "id": "opening-final-transfer-3-black-3-white-0",
+      "opening": "final-transfer-3",
+      "opponent": "M4",
+      "candidate_seat": "WHITE",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 70,
+      "area": {
+        "BLACK": 26,
+        "WHITE": 27
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "b",
+      "id": "opening-final-transfer-3-black-0-white-4",
+      "opening": "final-transfer-3",
+      "opponent": "GAIL",
+      "candidate_seat": "BLACK",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 20,
+      "area": {
+        "BLACK": 28,
+        "WHITE": 2
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "b",
+      "id": "opening-final-transfer-3-black-4-white-0",
+      "opening": "final-transfer-3",
+      "opponent": "GAIL",
+      "candidate_seat": "WHITE",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 19,
+      "area": {
+        "BLACK": 2,
+        "WHITE": 35
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "b",
+      "id": "opening-final-transfer-4-black-0-white-1",
+      "opening": "final-transfer-4",
+      "opponent": "44ae",
+      "candidate_seat": "BLACK",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 22,
+      "area": {
+        "BLACK": 19,
+        "WHITE": 12
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "b",
+      "id": "opening-final-transfer-4-black-1-white-0",
+      "opening": "final-transfer-4",
+      "opponent": "44ae",
+      "candidate_seat": "WHITE",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 35,
+      "area": {
+        "BLACK": 23,
+        "WHITE": 9
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "losses"
+    },
+    {
+      "batch": "b",
+      "id": "opening-final-transfer-4-black-0-white-2",
+      "opening": "final-transfer-4",
+      "opponent": "M3",
+      "candidate_seat": "BLACK",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 21,
+      "area": {
+        "BLACK": 10,
+        "WHITE": 41
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "losses"
+    },
+    {
+      "batch": "b",
+      "id": "opening-final-transfer-4-black-2-white-0",
+      "opening": "final-transfer-4",
+      "opponent": "M3",
+      "candidate_seat": "WHITE",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 38,
+      "area": {
+        "BLACK": 18,
+        "WHITE": 26
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "b",
+      "id": "opening-final-transfer-4-black-0-white-3",
+      "opening": "final-transfer-4",
+      "opponent": "M4",
+      "candidate_seat": "BLACK",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 20,
+      "area": {
+        "BLACK": 20,
+        "WHITE": 14
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "b",
+      "id": "opening-final-transfer-4-black-3-white-0",
+      "opening": "final-transfer-4",
+      "opponent": "M4",
+      "candidate_seat": "WHITE",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 19,
+      "area": {
+        "BLACK": 13,
+        "WHITE": 8
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "losses"
+    },
+    {
+      "batch": "b",
+      "id": "opening-final-transfer-4-black-0-white-4",
+      "opening": "final-transfer-4",
+      "opponent": "GAIL",
+      "candidate_seat": "BLACK",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 37,
+      "area": {
+        "BLACK": 20,
+        "WHITE": 9
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "b",
+      "id": "opening-final-transfer-4-black-4-white-0",
+      "opening": "final-transfer-4",
+      "opponent": "GAIL",
+      "candidate_seat": "WHITE",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 53,
+      "area": {
+        "BLACK": 29,
+        "WHITE": 26
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "losses"
+    }
+  ],
+  "limitations": [
+    "Rule replay uses the same native engine; no model or search execution or independent replication.",
+    "Only natural terminal outcomes enter WDL; failures and incomplete games retain planned denominators.",
+    "Recorded search depth is evidence only, not a rerun or verification of search.",
+    "Wilson intervals are descriptive small-sample estimates and exclude draws."
+  ]
+}
