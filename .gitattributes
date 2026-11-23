@@ -227,3 +227,9 @@ web/web前端/tests/verify-native-root-structure-analysis-v1.mjs -text whitespac
 web/web前端/tests/verify-native-cut-response-probe-v1.mjs -text whitespace=cr-at-eol
 web/tools/native-anytime-minimax-v1.mjs -text whitespace=cr-at-eol
 web/web前端/tests/verify-native-anytime-minimax-v1.mjs -text whitespace=cr-at-eol
+web/tools/native_value_study_cohort_v1.py -text whitespace=cr-at-eol
+web/tools/verify_native_value_study_cohort_v1.py -text whitespace=cr-at-eol
+web/tools/run_native_value_fit_study_v1.py -text whitespace=cr-at-eol
+web/tools/verify_native_value_fit_study_v1.py -text whitespace=cr-at-eol
+working/tools/prepare-native-value-fit-study-20261123.py -text whitespace=cr-at-eol
+working/task/high-level-ai-20261117/VALUE-LEARNABILITY-STUDY-v1-20261123.md -text whitespace=cr-at-eol
