@@ -225,3 +225,5 @@ web/tools/native-root-structure-analysis-v1.mjs -text whitespace=cr-at-eol
 web/tools/native-cut-response-probe-v1.mjs -text whitespace=cr-at-eol
 web/web前端/tests/verify-native-root-structure-analysis-v1.mjs -text whitespace=cr-at-eol
 web/web前端/tests/verify-native-cut-response-probe-v1.mjs -text whitespace=cr-at-eol
+web/tools/native-anytime-minimax-v1.mjs -text whitespace=cr-at-eol
+web/web前端/tests/verify-native-anytime-minimax-v1.mjs -text whitespace=cr-at-eol

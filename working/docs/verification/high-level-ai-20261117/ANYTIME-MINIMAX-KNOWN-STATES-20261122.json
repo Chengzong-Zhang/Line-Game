@@ -1,0 +1,197 @@
+{
+  "schema": "lifeline-anytime-minimax-known-state-probe-v1",
+  "status": "COMPLETE_MECHANISM_PROBE_NOT_STRENGTH",
+  "time_ms_per_request": 1000,
+  "requested_depth": 4,
+  "source_hashes": {
+    "working/tools/compare-native-anytime-minimax-20261122.mjs": "5aba1564f512cede3d4c34fdecd90375b73580cf631fabf5cd093b7fa29c7b7d",
+    "web/tools/native-anytime-minimax-v1.mjs": "1f15b378971f712b777c3feeb07aafb95e641791915718088969e3855075facb",
+    "web/web前端/AIEngine.js": "2e7ee491a89afca822b9db6c61eb4da839acdbec1c3fdeaaf9ba7c690c4f62df",
+    "web/web前端/GameEngine.js": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+    "web/web前端/AIStateProtocol.js": "d97e0a65adb28649e0bffd8765d18ea00605a24707f3b1c44cfd24178e3a8efe"
+  },
+  "inputs": {
+    "plan": "adc83cebb455c1f3b27c228544d3c40ecf477357ad8031b3f9d218583b079982",
+    "config": "b5465398d26d0845bffb9a13d838356a3eb27572ccff69b7b724b6b44ac8d4b5",
+    "snapshot": "9baf86914a610df38ac16e70aad224cc47f3043bb253be73938c2cd83c0ea9b2"
+  },
+  "cases": [
+    {
+      "id": "opening-only",
+      "game_id": "opening-final-transfer-4-black-0-white-2",
+      "opening": "final-transfer-4",
+      "actions_after_prefix": 0,
+      "state_sha256": "9fad3f72de32a9229aef4649bd79bb24113f5d5d4c462c1417002815a02cbb42",
+      "actor": "BLACK",
+      "order": [
+        "anytime",
+        "legacy"
+      ],
+      "runs": [
+        {
+          "kind": "anytime",
+          "elapsedMs": 1000.3405000000001,
+          "budgetMs": 1000,
+          "overrunMs": 0.3405000000001337,
+          "moves": [
+            {
+              "type": "move",
+              "point": [
+                0,
+                6
+              ],
+              "score": -4
+            }
+          ],
+          "stats": {
+            "root_candidate_scope": "legacy-orderMinimaxMoves: at most 20 legal placements plus PASS; same cap also applies inside the tree",
+            "legalPlacementRoots": 28,
+            "selectedPlacementRoots": 20,
+            "legalRootActionsIncludingPass": 29,
+            "candidateWindowRootActionsIncludingPass": 21,
+            "sourceActor": "BLACK",
+            "version": "native-anytime-minimax-v1",
+            "requestedDepth": 4,
+            "completedDepth": 2,
+            "returnedCompleteIteration": true,
+            "partial": true,
+            "stopReason": "deadline",
+            "iterations": [
+              {
+                "depth": 1,
+                "elapsedMs": 74.08069999999998,
+                "complete": true,
+                "evaluatedRoots": 21
+              },
+              {
+                "depth": 2,
+                "elapsedMs": 582.8566,
+                "complete": true,
+                "evaluatedRoots": 21
+              },
+              {
+                "depth": 3,
+                "elapsedMs": 334.63750000000005,
+                "complete": false,
+                "evaluatedRoots": 1
+              }
+            ],
+            "started": 561.7757,
+            "deadline": 1560.9589999999998,
+            "elapsedMs": 999.503,
+            "budgetSemantics": "cooperative; a single engine operation cannot be interrupted; not a hard CPU or wall-time limit"
+          }
+        },
+        {
+          "kind": "legacy",
+          "elapsedMs": 1000.1191999999999,
+          "budgetMs": 1000,
+          "overrunMs": 0.1191999999998643,
+          "moves": [],
+          "stats": {
+            "algorithm": "minimax",
+            "depth": 4,
+            "requestedDepth": 4,
+            "completedDepth": 0,
+            "partial": true,
+            "evaluatedRoots": 0,
+            "exactRoots": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "known-loss-before-action-17",
+      "game_id": "opening-final-transfer-4-black-0-white-2",
+      "opening": "final-transfer-4",
+      "actions_after_prefix": 16,
+      "state_sha256": "6879236861616184d9e860032150fed5d99a3151b11529eb47c5da71d4c58343",
+      "actor": "BLACK",
+      "order": [
+        "legacy",
+        "anytime"
+      ],
+      "runs": [
+        {
+          "kind": "legacy",
+          "elapsedMs": 1002.1165999999998,
+          "budgetMs": 1000,
+          "overrunMs": 2.116599999999835,
+          "moves": [],
+          "stats": {
+            "algorithm": "minimax",
+            "depth": 4,
+            "requestedDepth": 4,
+            "completedDepth": 0,
+            "partial": true,
+            "evaluatedRoots": 0,
+            "exactRoots": 0
+          }
+        },
+        {
+          "kind": "anytime",
+          "elapsedMs": 1001.4960999999998,
+          "budgetMs": 1000,
+          "overrunMs": 1.4960999999998421,
+          "moves": [
+            {
+              "type": "move",
+              "point": [
+                0,
+                3
+              ],
+              "score": -437.5
+            }
+          ],
+          "stats": {
+            "root_candidate_scope": "legacy-orderMinimaxMoves: at most 20 legal placements plus PASS; same cap also applies inside the tree",
+            "legalPlacementRoots": 10,
+            "selectedPlacementRoots": 10,
+            "legalRootActionsIncludingPass": 11,
+            "candidateWindowRootActionsIncludingPass": 11,
+            "sourceActor": "BLACK",
+            "version": "native-anytime-minimax-v1",
+            "requestedDepth": 4,
+            "completedDepth": 2,
+            "returnedCompleteIteration": true,
+            "partial": true,
+            "stopReason": "deadline",
+            "iterations": [
+              {
+                "depth": 1,
+                "elapsedMs": 20.301499999999578,
+                "complete": true,
+                "evaluatedRoots": 11
+              },
+              {
+                "depth": 2,
+                "elapsedMs": 590.8522999999996,
+                "complete": true,
+                "evaluatedRoots": 11
+              },
+              {
+                "depth": 3,
+                "elapsedMs": 387.7547000000004,
+                "complete": false,
+                "evaluatedRoots": 2
+              }
+            ],
+            "started": 3580.4676,
+            "deadline": 4580.1612000000005,
+            "elapsedMs": 1001.1845000000003,
+            "budgetSemantics": "cooperative; a single engine operation cannot be interrupted; not a hard CPU or wall-time limit"
+          }
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Two preselected known states, no complete games or independent strength comparison.",
+    "Each method gets a separate cooperative 1000ms deadline; operations may overrun and elapsed time is recorded.",
+    "Both reuse the legacy candidate cap and scoring; completed iteration is not a full-legal-root teacher certificate.",
+    "Balanced order over two cases does not establish a performance improvement.",
+    "No model or training, product integration or publication."
+  ],
+  "verification_command": "node working/tools/compare-native-anytime-minimax-20261122.mjs",
+  "raw_sha256": "7beb0a0ef053757f63df07e3e2d33e773611f0f88b874385e34af91a1397c010"
+}
