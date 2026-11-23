@@ -1,0 +1,51 @@
+{
+  "schema": "lifeline-value-input-alias-audit-v1",
+  "manifest_sha256": "59615d9c318322d54856a41c15983bf4cd59977197aee1ec397e01c3a61b6104",
+  "prepared_index_sha256": "2fb4ca6105b7cb71a9d0de6639a1dbf0f40be67b13b88d6802c907848119941a",
+  "prepared_records": 148,
+  "splits": {
+    "train": {
+      "value_rows": 1362,
+      "unique_exact_value_inputs": 1295,
+      "duplicate_rows": 67,
+      "conflicting_input_groups": 17,
+      "rows_in_conflicting_groups": 61,
+      "input_groups_with_different_legal_masks": 0,
+      "empirical_mse_lower_bound": 0.03979441997063143
+    },
+    "validation": {
+      "value_rows": 966,
+      "unique_exact_value_inputs": 942,
+      "duplicate_rows": 24,
+      "conflicting_input_groups": 8,
+      "rows_in_conflicting_groups": 27,
+      "input_groups_with_different_legal_masks": 0,
+      "empirical_mse_lower_bound": 0.026570048309178744
+    }
+  },
+  "cross_split_exact_input_groups": 0,
+  "cross_split_groups_with_conflicting_targets": 0,
+  "tiny_cohort_sha256": "36cb10020186c8b71330a6d6bdeae9806c49f10233a80235c36ddb120651af01",
+  "tiny_splits": {
+    "train": {
+      "value_rows": 32,
+      "unique_exact_value_inputs": 32,
+      "duplicate_rows": 0,
+      "conflicting_input_groups": 0,
+      "rows_in_conflicting_groups": 0,
+      "input_groups_with_different_legal_masks": 0,
+      "empirical_mse_lower_bound": 0.0
+    },
+    "validation": {
+      "value_rows": 32,
+      "unique_exact_value_inputs": 32,
+      "duplicate_rows": 0,
+      "conflicting_input_groups": 0,
+      "rows_in_conflicting_groups": 0,
+      "input_groups_with_different_legal_masks": 0,
+      "empirical_mse_lower_bound": 0.0
+    }
+  },
+  "tiny_cross_split_exact_input_groups": 0,
+  "scope": "All value-masked rows, including explicitly shared genesis; no model, search or optimization."
+}
