@@ -1,0 +1,288 @@
+{
+  "schema": "parent-d0-independent-native-replay-v1",
+  "status": "COMPLETE_RULE_REPLAY_NOT_ADMISSION",
+  "audited_at": "2026-11-22T15:44:38.292Z",
+  "plan_sha256": "7d9d576134f81468f4f2fe5baf18ab8d45a767562541b14c8105b47d3d5046c2",
+  "binding_sha256": "1a8c0a7bd42a8c18efaadd4cc79e36e97ecc9cbc2f724b0e1d55068e8b54f9ac",
+  "candidate_sha256": "bfc28d6156cc3fc835ed2fc6f18050104061cd42f30c36fd353ac9d8137f0e7a",
+  "parent_sha256": "d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15",
+  "source_hashes_verified": 284,
+  "inputs": {
+    "plan": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\parent-d0-supplement-20261122\\plan.json",
+      "sha256": "7d9d576134f81468f4f2fe5baf18ab8d45a767562541b14c8105b47d3d5046c2"
+    },
+    "binding": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\parent-d0-supplement-20261122\\binding.json",
+      "sha256": "1a8c0a7bd42a8c18efaadd4cc79e36e97ecc9cbc2f724b0e1d55068e8b54f9ac"
+    },
+    "frozen_openings": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\task\\high-level-ai-20261117\\FINAL-TRANSFER-v1-20261122-OPENINGS-R2.json",
+      "sha256": "06169fa9df941ad83eacd9083e0272de44fb1297b3ee05903302d10f60b17493"
+    },
+    "primary_plan": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\final-transfer-v3-20261122\\plan.json",
+      "sha256": "adc83cebb455c1f3b27c228544d3c40ecf477357ad8031b3f9d218583b079982"
+    },
+    "first_start": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\parent-d0-supplement-20261122\\first-start.json",
+      "sha256": "c96181ad264e836a20854f1ac93ce0fa6de5ebfce461f442723afda0ecfeb1cd"
+    },
+    "batch_a_config": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\parent-d0-supplement-20261122\\batch-a\\config.json",
+      "sha256": "71639ee49ed23fd376bd2f161c5fbbde368134cddd954b428884f731e9ecb63e"
+    },
+    "batch_a_job": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\parent-d0-supplement-20261122\\batch-a\\job.json",
+      "sha256": "bdff123c8ccdf911c971142408a1f5587caa218fc488ca4f617651d55ece20b7"
+    },
+    "batch_a_checkpoint": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\parent-d0-supplement-20261122\\batch-a\\checkpoint.json",
+      "sha256": "9f6d9b3499043a4bb6b7d93fac48ed3e531470e0648f745da5b534002186108b"
+    },
+    "batch_a_supervisor": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\parent-d0-supplement-20261122\\batch-a\\supervisor-state.json",
+      "sha256": "7590636c3c069837fb4961fded3f9f6eb69f88a8b74772cc419b24decaa5eb5d"
+    },
+    "batch_a_progress": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\parent-d0-supplement-20261122\\batch-a\\progress.json",
+      "sha256": "19a3c48c99a748e788244dd2e41f1fe0ff4bf2f28a363f9ca861163ce6f5bcb9"
+    },
+    "batch_a_summary": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\parent-d0-supplement-20261122\\batch-a\\summary.json",
+      "sha256": "76a9f596a5dd97cab508813bfdb6587e5cf36ad8e6de1c67c74b4359944fe73b"
+    },
+    "batch_a_final_exit": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\parent-d0-supplement-20261122\\batch-a\\worker-1.exit.json",
+      "sha256": "5da0036163b470a902219f1aa4fb737b4f294502e0c64bbfed331e93b9db06bb"
+    },
+    "batch_b_config": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\parent-d0-supplement-20261122\\batch-b\\config.json",
+      "sha256": "092e2cd9ebe9ffebae579cf84affe6f5e56a34ad07ecfc881ade80a4899bc40a"
+    },
+    "batch_b_job": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\parent-d0-supplement-20261122\\batch-b\\job.json",
+      "sha256": "cef8b7f2a7294fc73b54c4ed0cd4a717f2496f882bd292dc7fd961dd925ab03e"
+    },
+    "batch_b_checkpoint": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\parent-d0-supplement-20261122\\batch-b\\checkpoint.json",
+      "sha256": "238612be6fc5fd705901f742376b97296abd2abedf9122edb25167df72da5d45"
+    },
+    "batch_b_supervisor": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\parent-d0-supplement-20261122\\batch-b\\supervisor-state.json",
+      "sha256": "ea3e2211a4a17aa5c240d4a954e746e2c54779018b8f47af0aff30f8215124f9"
+    },
+    "batch_b_progress": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\parent-d0-supplement-20261122\\batch-b\\progress.json",
+      "sha256": "da41042ee11cbc34b474109874541e2e9bc831294ba81ffc2352404d9292991f"
+    },
+    "batch_b_summary": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\parent-d0-supplement-20261122\\batch-b\\summary.json",
+      "sha256": "a798d296b47fd90a5f695286c824c4c2e54c993261b3504d69aee1f3669e7a3b"
+    },
+    "batch_b_final_exit": {
+      "path": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\high-level-ai-20261117\\native-pv-generalization-10h-1795329000000\\parent-d0-supplement-20261122\\batch-b\\worker-1.exit.json",
+      "sha256": "1b70e0e7f8ce79949b9bbbb64781bda305b0f8e876738d25237cb5332c731581"
+    }
+  },
+  "batches": [
+    {
+      "id": "a",
+      "supervisor_status": "COMPLETE",
+      "checkpoint_games": 4,
+      "completed_games": 4,
+      "clean_complete": true
+    },
+    {
+      "id": "b",
+      "supervisor_status": "COMPLETE",
+      "checkpoint_games": 4,
+      "completed_games": 4,
+      "clean_complete": true
+    }
+  ],
+  "totals": {
+    "planned": 8,
+    "natural": 8,
+    "timeout": 0,
+    "error": 0,
+    "truncated": 0,
+    "in_progress": 0,
+    "unplayed": 0,
+    "wins": 3,
+    "draws": 0,
+    "losses": 5
+  },
+  "by_seat": {
+    "BLACK": {
+      "planned": 4,
+      "natural": 4,
+      "timeout": 0,
+      "error": 0,
+      "truncated": 0,
+      "in_progress": 0,
+      "unplayed": 0,
+      "wins": 1,
+      "draws": 0,
+      "losses": 3
+    },
+    "WHITE": {
+      "planned": 4,
+      "natural": 4,
+      "timeout": 0,
+      "error": 0,
+      "truncated": 0,
+      "in_progress": 0,
+      "unplayed": 0,
+      "wins": 2,
+      "draws": 0,
+      "losses": 2
+    }
+  },
+  "replayed_actions_including_prefix": 283,
+  "games": [
+    {
+      "batch": "a",
+      "id": "opening-final-transfer-1-black-0-white-1",
+      "opening": "final-transfer-1",
+      "candidate_seat": "BLACK",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 11,
+      "area": {
+        "BLACK": 5,
+        "WHITE": 42
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "losses"
+    },
+    {
+      "batch": "a",
+      "id": "opening-final-transfer-1-black-1-white-0",
+      "opening": "final-transfer-1",
+      "candidate_seat": "WHITE",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 31,
+      "area": {
+        "BLACK": 30,
+        "WHITE": 8
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "losses"
+    },
+    {
+      "batch": "a",
+      "id": "opening-final-transfer-2-black-0-white-1",
+      "opening": "final-transfer-2",
+      "candidate_seat": "BLACK",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 24,
+      "area": {
+        "BLACK": 9,
+        "WHITE": 40
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "losses"
+    },
+    {
+      "batch": "a",
+      "id": "opening-final-transfer-2-black-1-white-0",
+      "opening": "final-transfer-2",
+      "candidate_seat": "WHITE",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 55,
+      "area": {
+        "BLACK": 15,
+        "WHITE": 29
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "b",
+      "id": "opening-final-transfer-3-black-0-white-1",
+      "opening": "final-transfer-3",
+      "candidate_seat": "BLACK",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 23,
+      "area": {
+        "BLACK": 52,
+        "WHITE": 5
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "wins"
+    },
+    {
+      "batch": "b",
+      "id": "opening-final-transfer-3-black-1-white-0",
+      "opening": "final-transfer-3",
+      "candidate_seat": "WHITE",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 27,
+      "area": {
+        "BLACK": 25,
+        "WHITE": 4
+      },
+      "leaders": [
+        "BLACK"
+      ],
+      "candidate_result": "losses"
+    },
+    {
+      "batch": "b",
+      "id": "opening-final-transfer-4-black-0-white-1",
+      "opening": "final-transfer-4",
+      "candidate_seat": "BLACK",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 39,
+      "area": {
+        "BLACK": 2,
+        "WHITE": 61
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "losses"
+    },
+    {
+      "batch": "b",
+      "id": "opening-final-transfer-4-black-1-white-0",
+      "opening": "final-transfer-4",
+      "candidate_seat": "WHITE",
+      "status": "natural",
+      "raw_status": "terminal",
+      "actions_after_prefix": 41,
+      "area": {
+        "BLACK": 2,
+        "WHITE": 54
+      },
+      "leaders": [
+        "WHITE"
+      ],
+      "candidate_result": "wins"
+    }
+  ],
+  "limitations": [
+    "Native rule replay uses the same engine; no search/model execution.",
+    "Only natural terminals enter WDL; failures and unfinished games remain in the planned denominator.",
+    "Eight games cannot establish stable superiority or product admission."
+  ],
+  "reporter_source_sha256": "51e1a3998561d138e15736086c928979e63ee3260bcebffc3aba5b1f70c1be5d",
+  "verification_command": "node working/tools/report-parent-d0-supplement-20261122.mjs --complete"
+}
