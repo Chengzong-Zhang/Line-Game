@@ -22,7 +22,7 @@ def config():
     return {'schema':study.SCHEMA,'runRoot':str((HERE/'example').resolve()),'device':'cpu','maxSeconds':30,
       'cohortSha256':study.COHORT,'cohortFileSha256':study.COHORT_FILE,'cohortPath':str((HERE/'fixture').resolve()),'preparedIndexSha256':study.INDEX,
       'fitConfigSha256':'a'*64,'fitReceiptSha256':'b'*64,
-      'sourceSha256':{k:'c'*64 for k in ('runner','cohort','trainer','core','verifier')},
+      'sourceSha256':{k:'c'*64 for k in ('runner','cohort','trainer','core','verifier','process_verifier')},
       'authorization':None}
 
 
@@ -132,11 +132,21 @@ class Contracts(unittest.TestCase):
                      for arm in ('head_slow','full_value_only','joint_equal')]}
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/'fixture-receipt.json';p.write_bytes(study.canonical(r));h=study.file_hash(p)
-            self.assertEqual(study.validate_recovery_receipt(str(p),h,c,'e'*64),r)
-            with self.assertRaises(ValueError): study.validate_recovery_receipt(str(p),h,c,'f'*64)
+            self.assertEqual(study.validate_inprocess_recovery_receipt(str(p),h,c,'e'*64),r)
+            with self.assertRaises(ValueError): study.validate_inprocess_recovery_receipt(str(p),h,c,'f'*64)
             r['checks'][0]['after_checkpoint']=False;p.write_bytes(study.canonical(r))
-            with self.assertRaises(ValueError): study.validate_recovery_receipt(str(p),study.file_hash(p),c,'e'*64)
-            with self.assertRaises(ValueError): study.validate_recovery_receipt(str(p),h,c,'e'*64)
+            with self.assertRaises(ValueError): study.validate_inprocess_recovery_receipt(str(p),study.file_hash(p),c,'e'*64)
+            with self.assertRaises(ValueError): study.validate_inprocess_recovery_receipt(str(p),h,c,'e'*64)
+
+    def test_inprocess_receipt_cannot_admit_study(self):
+        c=config();c['sourceSha256']['process_verifier']=study.file_hash(study.sources()['process_verifier'])
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'old-recovery.json'
+            p.write_bytes(study.sealed({'schema':'lifeline-value-study-runtime-recovery-v1',
+                                       'status':'PASS_RUNTIME_RECOVERY'}))
+            with self.assertRaises(ValueError):
+                study.validate_recovery_receipt(str(p),study.file_hash(p),c,'e'*64)
+        self.assertNotIn('torch',sys.modules)
 
 
 def runtime_child(c, config_hash, seconds):
@@ -267,7 +277,7 @@ def runtime_main():
     study.require(child.returncode==0,'Runtime check failed: '+stderr[-1200:])
     result=json.loads(stdout);study.validate_config(c,require_window=True)
     with output.open('x',encoding='utf-8',newline='\n') as stream:stream.write(json.dumps(result,indent=2)+'\n')
-    study.validate_recovery_receipt(str(output),study.file_hash(output),c,args.config_sha256)
+    study.validate_inprocess_recovery_receipt(str(output),study.file_hash(output),c,args.config_sha256)
     print(json.dumps({'status':result['status'],'receipt':str(output),'sha256':study.file_hash(output)}))
 
 

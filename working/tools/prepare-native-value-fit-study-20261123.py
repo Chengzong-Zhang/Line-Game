@@ -108,11 +108,8 @@ def prepare(output_root, cohort_path, python_path, device='cuda', window_path=No
     config_path = run_root / 'config.json'
     config_bytes = payload(config)
     put(config_path, config_bytes)
-    # A passing in-process recovery test does not prove that the generic
-    # supervisor can interrupt and restart this worker safely. Until a dedicated
-    # supervised recovery drill exists, never write an executable study job.
-    require(not (run_root / 'job.json').exists(), 'Preparation root already contains an executable job')
     receipt_path = None
+    job_path = None
     if authorization is None:
         status, stage = 'UNARMED', 'unarmed'
         recovery_status = 'NOT_RUN'
@@ -122,13 +119,32 @@ def prepare(output_root, cohort_path, python_path, device='cuda', window_path=No
     else:
         receipt_path = exact_file(recovery_receipt)
         study.validate_recovery_receipt(str(receipt_path), recovery_sha256, config, digest(config_bytes))
-        status, stage = 'NEEDS_SUPERVISED_RECOVERY', 'needs-supervised-recovery'
-        recovery_status = 'IN_PROCESS_PASS_SUPERVISOR_DRILL_NOT_RUN'
+        proof_job=read(receipt_path.parent/'job.json')
+        require(Path(proof_job['command'][0]).resolve(strict=True)==python,
+                'Study Python must match the actual process recovery environment')
+        status, stage = 'READY_NOT_STARTED', 'ready'
+        recovery_status = 'PASS_PROCESS_RECOVERY'
+        job = {'schema':'lifeline-supervised-job-v1','run_root':str(run_root),'cwd':str(REPO),
+               'command':[str(python),str(RUNNER),'--config',str(config_path),
+                          '--config-sha256',digest(config_bytes),'--resume',
+                          '--recovery-receipt',str(receipt_path),'--recovery-sha256',recovery_sha256],
+               'identity_files':list(dict.fromkeys(str(p) for p in
+                    [SUPERVISOR,REPO/'web/tools/supervise-three-player-job-v2.mjs',Path(__file__),
+                     RUNNER,python,config_path,cohort,DEFINITION,receipt_path,
+                     Path(authorization['windowPath']),Path(authorization['approvalPath']),
+                     *study.sources().values(),FIT/'config.json',FIT/'fit-receipt.json',FIT/'prepared-index.json'])),
+               'max_wall_seconds':max_seconds,'absolute_deadline_epoch_ms':authorization['deadlineEpochMs'],
+               'worker_wall_seconds':max_seconds,'max_restarts':2,'max_no_progress_exits':2,
+               'poll_ms':100,'stop_grace_seconds':1}
+        job_path=run_root/'job.json'
+        put(job_path,payload(job))
+    if job_path is None:
+        require(not (run_root/'job.json').exists(), 'Unready preparation contains an executable job')
     report = {'schema': 'lifeline-value-study-preparation-v1', 'status': status,
               'config_path': str(config_path), 'config_sha256': digest(config_bytes),
               'cohort_canonical_sha256': study.COHORT, 'cohort_file_sha256': study.COHORT_FILE,
               'definition_sha256': digest(DEFINITION.read_bytes()), 'arms': study.ARMS,
-              'updates_per_arm': 256, 'batch_size': 16, 'job_path': None,
+              'updates_per_arm': 256, 'batch_size': 16, 'job_path': str(job_path) if job_path else None,
               'supervisor_entry': str(SUPERVISOR), 'runtime_recovery_check': recovery_status,
               'recovery_receipt_path': str(receipt_path) if receipt_path else None,
               'recovery_receipt_sha256': recovery_sha256 if receipt_path else None,

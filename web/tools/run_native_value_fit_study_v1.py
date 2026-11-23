@@ -6,6 +6,7 @@ The worker requires a new explicit compute window and an external supervisor.
 import argparse
 import base64
 import hashlib
+import importlib.util
 import io
 import json
 import math
@@ -61,7 +62,7 @@ def validate_config(c, now_ms=None, require_window=False):
     require(type(c['maxSeconds']) in (int,float) and math.isfinite(c['maxSeconds']) and 0<c['maxSeconds']<=36000, 'Invalid maxSeconds')
     require(all(hash_ok(c[k]) for k in ('cohortSha256','fitConfigSha256','fitReceiptSha256','preparedIndexSha256')), 'Invalid evidence pin')
     require(c['cohortSha256']==COHORT and c['cohortFileSha256']==COHORT_FILE and c['preparedIndexSha256']==INDEX and Path(c['cohortPath']).is_absolute(), 'Unexpected frozen cohort/index')
-    names = {'runner','cohort','trainer','core','verifier'}
+    names = {'runner','cohort','trainer','core','verifier','process_verifier'}
     require(isinstance(c['sourceSha256'],dict) and set(c['sourceSha256'])==names and all(hash_ok(x) for x in c['sourceSha256'].values()), 'Invalid source pins')
     a=c['authorization']; valid=False
     if a is not None:
@@ -93,7 +94,8 @@ def sources():
     return {'runner':Path(__file__), 'cohort':REPO/'web/tools/native_value_study_cohort_v1.py',
             'trainer':REPO/'web/tools/train_native_policy_value_v2.py',
             'core':REPO/'web/tools/native_policy_value_core_v1.py',
-            'verifier':REPO/'web/tools/verify_native_value_fit_study_v1.py'}
+            'verifier':REPO/'web/tools/verify_native_value_fit_study_v1.py',
+            'process_verifier':REPO/'web/tools/verify_native_value_study_process_recovery_v1.py'}
 
 
 def check_pins(c):
@@ -187,7 +189,7 @@ def finish_arm(p, result, updates=256):
     return out
 
 
-def validate_recovery_receipt(path, expected_hash, c, config_hash):
+def validate_inprocess_recovery_receipt(path, expected_hash, c, config_hash):
     require(Path(path).is_absolute() and hash_ok(expected_hash) and file_hash(path)==expected_hash, 'Runtime recovery receipt byte mismatch')
     r=read_json(path)
     require(r.get('schema')=='lifeline-value-study-runtime-recovery-v1' and r.get('status')=='PASS_RUNTIME_RECOVERY'
@@ -205,6 +207,14 @@ def validate_recovery_receipt(path, expected_hash, c, config_hash):
             and all(x.get('before_checkpoint') is True and x.get('after_checkpoint') is True
                     and x.get('arm_boundary') is True for x in checks), 'Incomplete runtime recovery checks')
     return r
+
+
+def validate_recovery_receipt(path, expected_hash, c, config_hash):
+    verifier=sources()['process_verifier']
+    require(file_hash(verifier)==c['sourceSha256']['process_verifier'], 'Process verifier source changed')
+    spec=importlib.util.spec_from_file_location('lifeline_value_process_recovery',verifier)
+    module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+    return module.validate_receipt(path,expected_hash,c,config_hash)
 
 
 def validate_progress(p, identity):
