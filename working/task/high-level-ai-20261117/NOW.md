@@ -1,41 +1,38 @@
-# 当前执行入口（2026/11/22 18:19 现场）
+# 当前状态（2026-11-23：本轮已结束，总 Goal 未完成）
 
-用户已回复“追加最多10小时，直接执行（推荐）”，原目标继续执行：程序自对弈、GPU学习和搜索形成能与真人有效对战的AI。双人三角边长11先行、手机离线优先、每步最多10秒；最高棋力、稳定胜真人、iPhone及扩展模式均未完成。不要再把旧“等待新预算”当作当前条件。
+**本轮棋力结果不达标，没有训练出用户要求的强 AI。** 两代程序自对弈/GPU训练真实完成，但候选尚未稳定胜过父模型、M3或真人；不能把工程进展当成棋力达标。
 
-实际工作树 C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line game，codex/high-level-ai-20261117；原 C:/coding/py/line game 只读。保护旧C44ae页面、存档、旧包与服务；不push、不晋升、不发布。
+实际工作树 C:/Users/zcz/.codex/worktrees/lifeline-alignment-20261031/line game；分支 codex/high-level-ai-20261117。原 C:/coding/py/line game 只读。没有push、发布或产品晋升。Goal保持active，不标complete。
 
-## 第一代CUDA400已完成，开发12局对战中
+## 已完成的真实结果
 
-master = working/tmp/high-level-ai-20261117/native-pv-generalization-10h-1795329000000。
-共同窗口为11月22日14:30至11月23日00:30（保守从最早收到答复的分钟向下取整），start1795329000000，deadline1795365000000；准备、实际probe、浏览器、恢复、自对弈、拟合和最终对战全部共用，不重置截止。
+- G1/G2各400次CUDA参数更新，合计800；G1未被选上，所以G2仍从父d0权重开始，使用扩充replay。新数据48局结果，其中42自然终局、6超时；G2为24/24自然。
+- G2候选 bfc28d6156cc3fc835ed2fc6f18050104061cd42f30c36fd353ac9d8137f0e7a；父 d0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15。开发赛的internal-best标记只保留为历史选择，不是准入证据。
+- 冻结32局全部自然：20胜12负；44ae 4–4、M3 3–5、M4 6–2、GAIL 7–1；1029手规则重放通过，0超时/错误/截断。见FINAL-TRANSFER-v3-INDEPENDENT-20261122。
+- 父模型独立补充8局全部自然：3胜5负，黑1–3、白2–2；283手重放通过，0超时/错误/截断。A/B均正常退出。见PARENT-D0-SUPPLEMENT-INDEPENDENT-20261122。不能声称新模型稳定更强，8局也不证明一般意义更弱。
+- 用户报告先后手均赢AI，仍被连续切断、不会构造连接长墙，感觉有一定提升。没有逐局导出绑定模型身份，保留真实反馈、不强行绑定bfc；真人验收未过。
 
-- compute-window.json SHA 787d0e259b1e43754798d3935b6b7c451642f0db311b00a226b0fa0734ba2a0b。
-- owner-training-direction.json SHA 1b5ad45ca3719dd2e820d1c08a4eada94235c967dbd8ca03dde173b27ae72483。训练方法已授权，不再重复确认。
-- 原任务 master/generalization-loop-v3 已 FATAL：job SHA 0d76d1c4d3d506fafeebe9b2a0c145ee7dfe16e85225fed8252d4b2d9b03a274，config SHA cdf1be628ef47f7ab19b09e746f0509098caeae92b3ca3e77909d16d6d2397e3。旧 PID 和旧 RUNNING 快照不是活任务证据，禁止重启终态。
-- 本轮第一代 DATA 已24/24结果、589 units：18自然终局、6超时、0截断。540条新合格策略目标，replay已合并，101/101 prepared records已完成。超时不填终局z。
-- 旧失败为Python V1不支持V8 decision新增transport，已另建V2严格消费者并通过真实101条/1403行只读验收及25类篡改拒绝。旧FATAL和22份原字节失败证据保留；修复提交22bbc388，没有修改旧源或已完成记录。
-- 唯一真实模型任务现在为 master/generalization-loop-v4-recovery，g1已400/400 CUDA更新并有完整fit收据，候选8a20937fc2ef0a916e6d17e57af55eb5040aa8e4a5d2155baea8a0cc3c992567；策略和值各400更新、24组参数均变。训练799行/验证604行。supervisor21460、loop41704（只作定位，接续须核命令行和持久增长）；generation1/phase dev，18:18已2/12自然局，对父d0换座为1胜1负，仍有10局未完成，不作选代结论。
-- V4 job SHA e25888183c0eb5e12c2411d4db3a9e89828c3ae2ef1dabce79817bfedafddeba，config SHA 9f991eaab00d6fb3f38678547b0293b3fc6a7b99a3a2bb0a0e45973d8dd5e95c，recovery receipt SHA a8b4c3b0ff79b0227028d59d4cd32ea562631728017a1829fe50b7750c00c465。root标准Node独立复核99项源码闭包PASS。101份prepared复制及原preparer revalidate为newRecords=0，identity/index原字节不变；从父权重step0开始，没有虚构旧optimizer。maxGenerations仍2，同一00:30截止。
-- V2实际微型CPU/CUDA恢复6测试/66.458秒PASS，4故障点逐张量optimizer/RNG及candidate一致；V4的clean两代、g2 data中断、converter半写、decision后恢复、PAUSE/重复拒绝/显式恢复、损坏退出78已有分次合成证据。首个quick总体超时仍为PARTIAL_OR_FAILED；后续修正测试器的g1代数断言并单独补测，不能声称单次全通过。详见V4-CONTINUATION-RECOVERY。
-- 新source pins 97项及冻结协议独立预审一致；V8 worker identity仍为dbe4e269…，与新supervisor的独立job identity分开。迁移receipt的旧状态字样是准备快照，不能代替现场progress/进程。
-- 每代最多24数据赛程、至少8自然局且转换后至少128新合格policy目标，400次CUDA joint更新、12局换座开发门；最多两代。timeout/truncated不填终局z，非法/身份/来源错误不放宽。开发门要求全12自然，内部best不是产品晋升。
+## 具体诊断及隔离改动
 
-## 本轮已完成的真实结果
+- 当前终局学习gamma=1、PUCT回传不逐步折现；不能靠调折现参数解释短视。两个真实反击OFF/ON共4请求证明原搜索也访问过实际反击，不能简单归因为完全未看到。
+- 同966留出行父→G2价值MSE 0.985760→0.978299，但距终局最近72行0.993113→1.024785，训练均值常数基线0.967351；对应144训练行也未拟合好。价值梯度非零、无输出饱和；单批梯度不能证明唯一原因。只读CUDA诊断53.656秒，没有optimizer更新。见G2-VALUE-HORIZON-DIAGNOSTIC-20261122。
+- native-root-structure-analysis-v1和native-cut-response-probe-v1已实现、通过纯规则及交叉审查：区分共用切点失2节点与冗余断2边不失节点。G11某败局31个下一回复均无直接节点损失，表明一手防切不是通用解。未接入当前训练/产品。
+- native-anytime-minimax-v1已隔离实现从浅到深、深层超时保最近完整层。两个已知G11状态同1000ms预算均保留深2；旧直接深4没有返回动作。仍沿用最多20落点+PASS及子树cap，不是完整合法根教师标签、没有完整棋力结论。完整clone已修复并验证custom roots/positions、历史、actor和异常时钟。见ANYTIME-MINIMAX-KNOWN-STATES-20261122。
+- G2 854个合格native动作全程温度1；单访问根平均质量仅1.93%，不支持“大量低访问弱根采样”解释。未来温度日程须对照，不能删输方或伪造z。见NATIVE-EXPLORATION-G2-20261122。
+- 造数worker约3.958h、开发与原终评约2.792h，两个CUDA拟合进程合计15.26min（含IO/验证，非GPU busy）。下一版先真实协议预检、同预算整步提速，再校准并行自对弈。见COMPUTE-AND-MAINTENANCE-NEXT-20261122。
 
-1. 真实回复覆盖probe四请求全部COMPLETE、零外部超时，约7.7秒/请求。OFF在两个已见局面均已访问真实后续反击（1访、18访），ON未显示明确优势；不支持“本轮基线完全漏访这两个反击”。不能据此还原旧败局原搜索树或声称棋力变化。原plan 04956c64…保留，结果见REPLY-COVERAGE-REAL-PROBE-20261122.md/json。
-2. master/v3-browser-check已COMPLETE，PASS_SCOPED_REAL_CHROMIUM，20.235秒、两场景、errors0。真实黑/白AI各一手，绘制机会约7.61秒；人类座位由测试脚本扮演，非真人棋力、非手机。离线恢复、PASS、暂停、悔棋按原执行器通过；两份导出另经独立同原生引擎逐行动重放。见NATIVE-PV-V3-REAL-BROWSER-20261122.md/json。
-3. b76的v3离线包de6e4757…来源绑定不变；原build状态保留，新的浏览器结果是追加验收证据，不覆盖旧receipt。手机和完整强度仍未验。
-4. root在同一604行留出目标上实际CUDA前向对比父d0与g1：策略CE 1.985143499→1.859841512，价值MSE 0.962829149→0.951789590；新结果与fit收据一致，恒零value基线为1.0。学习有改善但价值误差仍大，不能替代新对手棋力结论。来源/命令见G1-SAME-HELDOUT。
-5. 新g1隔离离线包28b960de34ce7b19d736d80c708254626b0fb629513dca273f49e564ca14ff8b已构建（139资源），master/v4-g1-browser-check现场COMPLETE、2场景；最终报告与导出独立重放正在核对。没有替换旧页面、发布或通过手机验收。
+## 时间和恢复边界
 
-## 实际电源故障与恢复
+本轮固定北京时间11月22日14:30至11月23日00:30；start1795329000000，deadline1795365000000。**窗口已过，没有新的训练/搜索计算授权；恢复Goal不延长窗口，也不允许第三代。** 主机时区曾改为Eastern Standard Time，所有预算依UTC epoch，不按主机本地小时判断。
 
-原system/execution防待机PID13604 API=true仍未阻止Modern Standby：14:33:35 Idle Timeout，14:40:42 Austerity Battery Drain Budget Exceeded，15:03:01再次进入，15:43:15 Power Button退出。本轮三次长timeout分别约132秒、1325秒、2412秒。不能再用ACTIVE旧文件证明机器没睡；当前15:46电源在线、电量100%。root已提示训练时接电/勿主动休眠；临时display companion已于15:48:03实际启动PID42568，Display/System/Execution和线程Display保持API成功；其后短时无新506/507且持续进度，不能保证后续不睡。
+所有模型/对战/有界搜索计算在北京时间23:47:47前结束，master/ALLOW-SLEEP已写。次日现场确认没有本轮supervisor或临时电源helper进程；V4/parent显示保持已正常释放，旧system-only保持也已停止。工具会话其后重启，不能把观察中断当成worker故障，更不能重启COMPLETE。
 
-旧单循环和全流程display均于17:44:31因CHILD_FATAL自动释放。修复专用短期display PID37844固定18:20释放。V4全流程display PID37524已18:06:03 ACTIVE，API成功、同00:30截止，后续终评绑定final-transfer-v3两批。新V4独立AtLogOn任务已登记并读回Ready，guard现场CheckOnly返回BLOCKED_SUPERVISOR_LIVE；不传resume、不清父子STOP/PAUSE、不复活旧FATAL。真实登录未演练；powercfg /requests因非管理员权限未读回。全局master/ALLOW-SLEEP释放防待机，循环STOP/PAUSE/截止按协议保存停止。
+master=working/tmp/high-level-ai-20261117/native-pv-generalization-10h-1795329000000。训练generalization-loop-v4-recovery、final-transfer-v3-20261122 A/B、parent-d0-supplement-20261122 A/B均COMPLETE，不复活。window SHA787d0e259b1e43754798d3935b6b7c451642f0db311b00a226b0fa0734ba2a0b；final plan SHAadc83cebb455c1f3b27c228544d3c40ecf477357ad8031b3f9d218583b079982；parent binding SHA1a8c0a7bd42a8c18efaadd4cc79e36e97ecc9cbc2f724b0e1d55068e8b54f9ac。
 
-## 后续顺序
+## 交付和下一优先级
 
-继续g1开发12→内部决策→仅第二代。终评四冻结前缀/四对手/双座共最多32局，分两批各16；新R4准备器、checked runner v3及protocol v3已接V4，独立G5配置/合成门禁及文件级原子幂等检查PASS，尚未准备真实终评。R2冻结开局原字节SHA被显式检查；bridge连接旧config→recovery→V4，并验证cycle/config身份与99项闭包。强制选最新完整fit（g2有效收据优先、损坏不回退g1），不按终评分数挑。源码/配置/协议已绑定的活任务不能热改。
+当前本机匿名入口 http://127.0.0.1:8918/ ，早晨仍127.0.0.1监听。两slot新Chrome真实单步/离线ready检查通过，但不是完整真人盲测；私密映射不读不揭示。旧8917链接不作为可玩入口，旧服务未关闭。手机真机和全局10秒尚未验收。
 
-原master native-pv-followup-10h-1795097873219及所有更早结果只读：其screen为b76三胜五负，原数据2自然+3超时+第6在途，没有fit；不能把旧RUNNING快照当当前worker。详细执行提示词见C-NEXT-ACTION-PROMPT-v7.md，新事实优先以本入口与真实运行证据为准。
+接续详读C-NEXT-EXECUTION-PROMPT-v8-20261122.md。优先小集合价值可拟合性、仅价值头/联合训练权衡、近终局与抗切断结构学习；再用新独立开局/强对手/真人验收，而非只追求更新数或改长墙奖励。新计算需要新的明确时段，方法和偏好不重新问；截止后可继续必要源码整理和有界无模型工程验证。
+
+全目标保留：双人三角11→双人菱形/六边形→多人三角/菱形/六边形→随机多起点→双人拓扑→随机多起点拓扑，手机离线优先、电脑更强档、完整响应不超10秒。Git/PR完整可取历史与架构维护欠项继续保留。原模型/轨迹/日志/系统XML/私密mapping留local，仅源码、配置、紧凑证据入Git。

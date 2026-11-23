@@ -1,0 +1,45 @@
+{
+  "schema": "lifeline-bounded-run-closeout-v1",
+  "goal_status": "active_not_achieved",
+  "run_status": "ALL_MODEL_COMPUTATION_FINISHED",
+  "compute_deadline_epoch_ms": 1795365000000,
+  "model_computation_finished_at_utc": "2026-11-22T15:47:47.564Z",
+  "closeout_at_utc": "2026-11-23T07:52:42.119983+00:00",
+  "generations": 2,
+  "cuda_updates": 800,
+  "new_natural_games": 42,
+  "new_timeout_games": 6,
+  "frozen_pool": {
+    "natural": 32,
+    "wins": 20,
+    "losses": 12,
+    "M3": "3-5",
+    "44ae": "4-4",
+    "M4": "6-2",
+    "GAIL": "7-1"
+  },
+  "parent_comparison": {
+    "natural": 8,
+    "wins": 3,
+    "losses": 5
+  },
+  "product_admitted": false,
+  "published": false,
+  "active_run_supervisors_observed": 0,
+  "power_hold_released": true,
+  "reports": {
+    "FINAL-TRANSFER-v3-INDEPENDENT-20261122.json": "56ef1d5811313b3d603ec88dc8b1babefa18cdd489500bff9744ef8124f085b4",
+    "PARENT-D0-SUPPLEMENT-INDEPENDENT-20261122.json": "6c88e9fa5d1c3f76094e0c4d1dd563569a4d31d25bb00b9e33f6fa3f45e3a6a2",
+    "G2-VALUE-HORIZON-DIAGNOSTIC-20261122.json": "6a633898dc8ce91b92fcf02cba652145552619cf3e2a60d2ab9d73a984d0d34e",
+    "ANYTIME-MINIMAX-KNOWN-STATES-20261122.json": "844910830b27e1966ef082e3115f092775d7c64eba4400463fea4c8ff14ac911",
+    "NATIVE-STRUCTURE-FEEDBACK-20261122.json": "467bd48948a80830d0b4884fff05ef252cbc018362fa9b80f324d26a3c39bfa9",
+    "NATIVE-EXPLORATION-G2-20261122.json": "486de30f7517f5f0ca0fca39d67f8ba2dfe45a1f539e0fce12f0dd4b3dece7d8"
+  },
+  "unmet": [
+    "stable strength over parent and M3",
+    "human acceptance of defense and persistent attack",
+    "iPhone offline complete response within 10 seconds",
+    "expanded modes",
+    "full accessible history and architecture followup"
+  ]
+}
