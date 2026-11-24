@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIFELINE · AZ 候选对战（本地隔离）</title>
+<style>
+  :root { --bg:#070d18; --ink:#eaf2ff; --muted:#a6b6cc; --border:#2d405a; --accent:#4aa8ff; --blue:#6c9fff; --red:#ff8078; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background-image: linear-gradient(rgba(74,168,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(74,168,255,.05) 1px, transparent 1px);
+    background-size: 32px 32px; }
+  header { padding:12px 18px; border-bottom:1px solid var(--border); display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0; letter-spacing:.08em; }
+  header small { color:var(--muted); }
+  main { display:grid; grid-template-columns: minmax(320px, 760px) minmax(260px, 340px); gap:16px; padding:16px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .panel { border:1px solid var(--border); background:rgba(10,20,36,.85); padding:12px; }
+  canvas { width:100%; height:auto; display:block; touch-action: manipulation; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0; align-items:center; }
+  button, select { background:#0d1a2e; color:var(--ink); border:1px solid var(--border); padding:6px 10px; font:inherit; cursor:pointer;
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
+  button.primary { border-color:var(--accent); color:#04101f; background:var(--accent); }
+  button:disabled { opacity:.45; cursor:default; }
+  .score { display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
+  .score div { border:1px solid var(--border); padding:8px; text-align:center; }
+  .score b { font-size:22px; display:block; }
+  .blue { color:var(--blue); } .red { color:var(--red); }
+  #status { min-height:44px; color:var(--ink); }
+  #log { color:var(--muted); font-size:12px; max-height:180px; overflow:auto; white-space:pre-wrap; }
+  .hint { color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LIFELINE · AZ 候选</h1>
+  <small>双人三角边长 11 · territory-v3 · 经典起点 · 先手不受保护（duel-first-unprotected-v1）· 本地隔离候选，未进入正式产品</small>
+</header>
+<main>
+  <section class="panel"><canvas id="board" width="760" height="680"></canvas></section>
+  <aside class="panel">
+    <div class="score"><div><span class="blue">蓝方（先手）</span><b id="sb">1</b><span id="lb" class="hint"></span></div>
+      <div><span class="red">红方（后手）</span><b id="sw">1</b><span id="lw" class="hint"></span></div></div>
+    <div id="status" class="row"></div>
+    <div class="row">
+      <label>模型 <select id="model"></select></label>
+    </div>
+    <div class="row">
+      <label>强度 <select id="strength">
+        <option value="400|4000">快速（≤4 秒）</option>
+        <option value="800|9000" selected>标准（≤9 秒）</option>
+        <option value="1600|9500">深思（≤9.5 秒）</option>
+      </select></label>
+    </div>
+    <div class="row">
+      <button class="primary" id="newBlue">我执蓝（先手）开局</button>
+      <button class="primary" id="newRed">我执红（后手）开局</button>
+    </div>
+    <div class="row">
+      <button id="pass">停一手（PASS）</button>
+      <button id="undo">悔棋</button>
+      <button id="export">导出棋谱</button>
+    </div>
+    <p class="hint">点击空点或对方连线上的点落子。连线必须经实际连接回到自己的起点，被切断会整片清除；领土按 v3 离散点计分（己方节点、线点和不含对方元素的封闭空腔）。</p>
+    <div id="log"></div>
+  </aside>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
