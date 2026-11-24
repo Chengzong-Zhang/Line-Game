@@ -17,6 +17,7 @@ const hours = Number(arg('--hours'));
 const profile = arg('--profile') ?? 'window';
 const python = 'C:/Users/zcz/anaconda3/envs/rl310/python.exe';
 if (!(hours > 0 && hours <= 10)) throw new Error('hours must be in (0, 10]');
+// Usage extras: --final-minutes M --final-openings K --final-parallel P (window profile)
 await mkdir(runRoot, { recursive: true });
 const windowPath = resolve(runRoot, 'compute-window.json');
 let window = existsSync(windowPath) ? JSON.parse(await readFile(windowPath, 'utf8')) : null;
@@ -26,17 +27,19 @@ if (!window) {
     hours, profile, note: 'Single shared budget for loop + final evaluation; restarts never extend it.' };
   await writeFile(windowPath, JSON.stringify(window, null, 1));
 }
-const finalEvalMs = profile === 'window' ? 100 * 60e3 : 0;
+const finalMinutes = Number(arg('--final-minutes') ?? 100), finalOpenings = Number(arg('--final-openings') ?? 16),
+  finalParallel = Number(arg('--final-parallel') ?? 2);
+const finalEvalMs = profile === 'window' ? finalMinutes * 60e3 : 0;
 const loopDeadline = window.deadline_epoch_ms - finalEvalMs;
 const az = p => resolve(repo, 'web/tools/az', p);
 const sources = ['az-features.mjs', 'az-net.mjs', 'az-mcts.mjs', 'az-players.mjs', 'az-selfplay.mjs', 'az-prepare.mjs',
   'az-arena.mjs', 'az-loop.mjs', 'az-lock.mjs', 'az-window.mjs', 'train_az.py'].map(az);
 const pv = rel => resolve(repo, 'working/tmp/high-level-ai-20261117', rel);
-const final = profile === 'window' ? { sims: 800, timeMs: 9000, openings: 16, plies: 2, seed: 4242, opponents: [
-  { type: 'minimax', label: 'M3', depth: 3, timeLimitMs: 7500, parallel: 3 },
-  { type: 'nativepv', label: 'd0', parallel: 2, candidateSha256: 'd0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15',
+const final = profile === 'window' ? { sims: 800, timeMs: 9000, openings: finalOpenings, plies: 2, seed: 4242, opponents: [
+  { type: 'minimax', label: 'M3', depth: 3, timeLimitMs: 7500, parallel: Math.max(finalParallel, 3) },
+  { type: 'nativepv', label: 'd0', parallel: finalParallel, candidateSha256: 'd0fcb520debee87f4952a605ba0a88e4e3d8758b8817f5e9a447622ec73a8c15',
     candidatePath: pv('native-search-joint-10h-1794998400277/round-2/joint/candidate.json') },
-  { type: 'nativepv', label: 'G2', parallel: 2, candidateSha256: 'bfc28d6156cc3fc835ed2fc6f18050104061cd42f30c36fd353ac9d8137f0e7a',
+  { type: 'nativepv', label: 'G2', parallel: finalParallel, candidateSha256: 'bfc28d6156cc3fc835ed2fc6f18050104061cd42f30c36fd353ac9d8137f0e7a',
     candidatePath: pv('native-pv-generalization-10h-1795329000000/generalization-loop-v4-recovery/g002/fit/candidate.json') },
 ] } : null;
 const identity = createHash('sha256');
