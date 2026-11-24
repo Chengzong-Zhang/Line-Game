@@ -69,9 +69,14 @@ await writeFile(resolve(runRoot, 'job.json'), JSON.stringify(job, null, 1));
 console.log(JSON.stringify({ runRoot, window, loopDeadline, profile }));
 if (process.argv.includes('--start')) {
   if (!process.argv.includes('--no-awake')) {
-    const ps = spawn('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', resolve(repo, 'working/tools/hold-az-awake-20261124.ps1'),
-      '-RunRoot', runRoot, '-DeadlineEpochMs', String(window.deadline_epoch_ms)], { detached: true, stdio: 'ignore', windowsHide: true });
-    ps.unref();
+    // A detached child of this short-lived launcher did not survive on Windows (2026-11-24);
+    // Start-Process creates an independent hidden PowerShell instead.
+    const q = x => `'${String(x).replace(/'/g, "''")}'`;
+    const inner = ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', `"${resolve(repo, 'working/tools/hold-az-awake-20261124.ps1')}"`,
+      '-RunRoot', `"${runRoot}"`, '-DeadlineEpochMs', String(window.deadline_epoch_ms)];
+    const ps = spawn('powershell.exe', ['-NoProfile', '-Command',
+      `Start-Process -WindowStyle Hidden -FilePath powershell.exe -ArgumentList @(${inner.map(q).join(',')})`], { stdio: 'inherit' });
+    await new Promise(done => ps.on('exit', done));
   }
   const sup = spawn(process.execPath, [supervisorEntry, '--job', resolve(runRoot, 'job.json'), '--detach'], { cwd: repo, stdio: 'inherit' });
   await new Promise(done => sup.on('exit', done));
