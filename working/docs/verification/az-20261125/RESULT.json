@@ -1,0 +1,849 @@
+{
+ "schema": "lifeline-az-window-report-v1",
+ "window": {
+  "schema": "lifeline-az-compute-window-v1",
+  "start_epoch_ms": 1795539602063,
+  "deadline_epoch_ms": 1795567802063,
+  "hours": 7.8333333,
+  "profile": "window",
+  "note": "Single shared budget for loop + final evaluation; restarts never extend it."
+ },
+ "best": {
+  "weights": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\az-20261124\\window-10h-0100\\gen-8\\train\\weights.json",
+  "sha256": "0ed42bcc66f15fdb031ad8b76faec67a3770e4d3ea488624b80bb2bc7222e2ee",
+  "netWeight": 0.5,
+  "gen": 8,
+  "label": "gen-8"
+ },
+ "finalCandidate": {
+  "weights": "C:\\Users\\zcz\\.codex\\worktrees\\lifeline-alignment-20261031\\line game\\working\\tmp\\az-20261124\\window-10h-0100\\gen-8\\train\\weights.json",
+  "sha256": "0ed42bcc66f15fdb031ad8b76faec67a3770e4d3ea488624b80bb2bc7222e2ee",
+  "netWeight": 0.5,
+  "gen": 8,
+  "label": "gen-8"
+ },
+ "generations": [
+  {
+   "gen": 0,
+   "promoted": true,
+   "gate": [
+    {
+     "netWeight": 1,
+     "score": 0.9375,
+     "A": 30,
+     "B": 2,
+     "D": 0,
+     "natural": 32
+    }
+   ],
+   "games": 1400,
+   "rejected": 0,
+   "wins": {
+    "BLACK": 702,
+    "WHITE": 698,
+    "DRAW": 0
+   },
+   "trainSamples": 57355,
+   "val": {
+    "policy": 2.472626650812258,
+    "value": 0.5456225640593994,
+    "score": 0.5053515046141869,
+    "own": 0.5029948703246355,
+    "total": 4.046731110775109,
+    "sign_acc": 0.7822410177394821,
+    "value_const_baseline": 0.9412305951118469,
+    "samples": 2838
+   },
+   "weightsSha256": "710bdd94da05c0809c90710a185fe9d00dbefd8db800b64bd53290763e614697"
+  },
+  {
+   "gen": 1,
+   "promoted": true,
+   "gate": [
+    {
+     "netWeight": 1,
+     "score": 0.625,
+     "A": 20,
+     "B": 12,
+     "D": 0,
+     "natural": 32
+    }
+   ],
+   "games": 420,
+   "rejected": 0,
+   "wins": {
+    "BLACK": 201,
+    "WHITE": 219,
+    "DRAW": 0
+   },
+   "trainSamples": 71427,
+   "val": {
+    "policy": 2.3890464749236715,
+    "value": 0.6146877545527114,
+    "score": 0.511559604758265,
+    "own": 0.502859475797481,
+    "total": 4.069717404124342,
+    "sign_acc": 0.7557603688170897,
+    "value_const_baseline": 0.9563190340995789,
+    "samples": 3689
+   },
+   "weightsSha256": "67d70312b7032edd13cd7cd269ee991f3f6076ae1cd7afc20c7544da65a6060e"
+  },
+  {
+   "gen": 2,
+   "promoted": true,
+   "gate": [
+    {
+     "netWeight": 1,
+     "score": 0.578125,
+     "A": 18,
+     "B": 13,
+     "D": 1,
+     "natural": 32
+    }
+   ],
+   "games": 420,
+   "rejected": 0,
+   "wins": {
+    "BLACK": 258,
+    "WHITE": 162,
+    "DRAW": 0
+   },
+   "trainSamples": 84578,
+   "val": {
+    "policy": 2.378329128098568,
+    "value": 0.6112293946175894,
+    "score": 0.4949805967685181,
+    "own": 0.4959693240151275,
+    "total": 4.0386327643167625,
+    "sign_acc": 0.7604517064261814,
+    "value_const_baseline": 0.956705629825592,
+    "samples": 4162
+   },
+   "weightsSha256": "42389e242d4122259f39b5ad38c85fbf361fbe0e2271817b1d641720c494c188"
+  },
+  {
+   "gen": 3,
+   "promoted": false,
+   "gate": [
+    {
+     "netWeight": 1,
+     "score": 0.4375,
+     "A": 14,
+     "B": 18,
+     "D": 0,
+     "natural": 32
+    },
+    {
+     "netWeight": 0.5,
+     "score": 0.5,
+     "A": 16,
+     "B": 16,
+     "D": 0,
+     "natural": 32
+    }
+   ],
+   "games": 420,
+   "rejected": 0,
+   "wins": {
+    "BLACK": 309,
+    "WHITE": 109,
+    "DRAW": 2
+   },
+   "trainSamples": 95746,
+   "val": {
+    "policy": 2.340025809773228,
+    "value": 0.5937792910768673,
+    "score": 0.44784039009981785,
+    "own": 0.48354912192600413,
+    "total": 3.9381641050926723,
+    "sign_acc": 0.7788220550880496,
+    "value_const_baseline": 0.9656032919883728,
+    "samples": 4788
+   },
+   "weightsSha256": "ae1ba105f4d6d286b7d39e88f04590fb0c904b4c61cced115a396bb6fbebde57"
+  },
+  {
+   "gen": 4,
+   "promoted": true,
+   "gate": [
+    {
+     "netWeight": 1,
+     "score": 0.71875,
+     "A": 23,
+     "B": 9,
+     "D": 0,
+     "natural": 32
+    }
+   ],
+   "games": 420,
+   "rejected": 0,
+   "wins": {
+    "BLACK": 311,
+    "WHITE": 109,
+    "DRAW": 0
+   },
+   "trainSamples": 49639,
+   "val": {
+    "policy": 2.1874241763802185,
+    "value": 0.5836775962421776,
+    "score": 0.3567697164318057,
+    "own": 0.45583216210814875,
+    "total": 3.6971575523720466,
+    "sign_acc": 0.7939914163090128,
+    "value_const_baseline": 0.9940920472145081,
+    "samples": 2563
+   },
+   "weightsSha256": "dd18e6a452703d45700ace57d3d25310b59504a3b0034a07f2be6b00748db763"
+  },
+  {
+   "gen": 5,
+   "promoted": true,
+   "gate": [
+    {
+     "netWeight": 1,
+     "score": 0.515625,
+     "A": 16,
+     "B": 15,
+     "D": 1,
+     "natural": 32
+    },
+    {
+     "netWeight": 0.5,
+     "score": 0.59375,
+     "A": 19,
+     "B": 13,
+     "D": 0,
+     "natural": 32
+    }
+   ],
+   "games": 420,
+   "rejected": 0,
+   "wins": {
+    "BLACK": 318,
+    "WHITE": 102,
+    "DRAW": 0
+   },
+   "trainSamples": 47792,
+   "val": {
+    "policy": 2.0388967301593706,
+    "value": 0.5915704997620427,
+    "score": 0.32463154626717494,
+    "own": 0.4639522677776258,
+    "total": 3.552520491772379,
+    "sign_acc": 0.8008833287566911,
+    "value_const_baseline": 0.9955621361732483,
+    "samples": 2717
+   },
+   "weightsSha256": "85bd45ff43d4460882989d8dec1f7b9405d6503eece9a5f2c7a65f4956e8a716"
+  },
+  {
+   "gen": 6,
+   "promoted": false,
+   "gate": [
+    {
+     "netWeight": 1,
+     "score": 0.390625,
+     "A": 12,
+     "B": 19,
+     "D": 1,
+     "natural": 32
+    },
+    {
+     "netWeight": 0.5,
+     "score": 0.5,
+     "A": 16,
+     "B": 16,
+     "D": 0,
+     "natural": 32
+    }
+   ],
+   "games": 420,
+   "rejected": 0,
+   "wins": {
+    "BLACK": 334,
+    "WHITE": 85,
+    "DRAW": 1
+   },
+   "trainSamples": 47479,
+   "val": {
+    "policy": 2.0307111250999372,
+    "value": 0.6203608189680264,
+    "score": 0.3220235256782388,
+    "own": 0.4197891345689686,
+    "total": 3.542053273293824,
+    "sign_acc": 0.7996781918183509,
+    "value_const_baseline": 0.9952130317687988,
+    "samples": 2486
+   },
+   "weightsSha256": "9998c6d4c0055bffd60d30e629ba4cc29c04574f626524bd46205fbe8a7cea49"
+  },
+  {
+   "gen": 7,
+   "promoted": true,
+   "gate": [
+    {
+     "netWeight": 1,
+     "score": 0.5625,
+     "A": 18,
+     "B": 14,
+     "D": 0,
+     "natural": 32
+    }
+   ],
+   "games": 420,
+   "rejected": 0,
+   "wins": {
+    "BLACK": 321,
+    "WHITE": 98,
+    "DRAW": 1
+   },
+   "trainSamples": 47771,
+   "val": {
+    "policy": 1.9174267252925126,
+    "value": 0.6082790543795399,
+    "score": 0.34406107951590487,
+    "own": 0.4593779475359288,
+    "total": 3.4612537994262107,
+    "sign_acc": 0.778135040565319,
+    "value_const_baseline": 0.9969236850738525,
+    "samples": 2488
+   },
+   "weightsSha256": "2cca2bf073953e034f9a09f12d6927e1736a2adcc714a359ab09d665955096f0"
+  },
+  {
+   "gen": 8,
+   "promoted": true,
+   "gate": [
+    {
+     "netWeight": 1,
+     "score": 0.484375,
+     "A": 15,
+     "B": 16,
+     "D": 1,
+     "natural": 32
+    },
+    {
+     "netWeight": 0.5,
+     "score": 0.5625,
+     "A": 18,
+     "B": 14,
+     "D": 0,
+     "natural": 32
+    }
+   ],
+   "games": 420,
+   "rejected": 0,
+   "wins": {
+    "BLACK": 349,
+    "WHITE": 69,
+    "DRAW": 2
+   },
+   "trainSamples": 48598,
+   "val": {
+    "policy": 1.915865569367581,
+    "value": 0.6511735327421565,
+    "score": 0.31248281465458194,
+    "own": 0.45275158212333344,
+    "total": 3.5016190056430663,
+    "sign_acc": 0.7774788624593425,
+    "value_const_baseline": 0.9866030216217041,
+    "samples": 2602
+   },
+   "weightsSha256": "0ed42bcc66f15fdb031ad8b76faec67a3770e4d3ea488624b80bb2bc7222e2ee"
+  },
+  {
+   "gen": 9,
+   "promoted": false,
+   "gate": [
+    {
+     "netWeight": 1,
+     "score": 0.3125,
+     "A": 10,
+     "B": 22,
+     "D": 0,
+     "natural": 32
+    },
+    {
+     "netWeight": 0.5,
+     "score": 0.484375,
+     "A": 15,
+     "B": 16,
+     "D": 1,
+     "natural": 32
+    }
+   ],
+   "games": 420,
+   "rejected": 0,
+   "wins": {
+    "BLACK": 337,
+    "WHITE": 82,
+    "DRAW": 1
+   },
+   "trainSamples": 48501,
+   "val": {
+    "policy": 1.8491654900316523,
+    "value": 0.4527982148816215,
+    "score": 0.249206211399408,
+    "own": 0.4258099747697133,
+    "total": 3.0787759866703546,
+    "sign_acc": 0.8383645395035502,
+    "value_const_baseline": 0.9772800803184509,
+    "samples": 2617
+   },
+   "weightsSha256": "85af28a3eb5c9581ab6e507c4b9e809dce19a7c584ccc3ed3d6eb04697b3df1c"
+  }
+ ],
+ "final": {
+  "sims": 800,
+  "timeMs": 9000,
+  "opponents": {
+   "M3": {
+    "planned": 24,
+    "natural": 24,
+    "errors": 0,
+    "truncated": 0,
+    "azWins": 24,
+    "oppWins": 0,
+    "draws": 0,
+    "azScore": 1,
+    "wilson95": [
+     0.8620194241710247,
+     1.0000000000000002
+    ],
+    "azAsBlue": {
+     "w": 12,
+     "n": 12
+    },
+    "azAsRed": {
+     "w": 12,
+     "n": 12
+    },
+    "azMoveTiming": {
+     "moves": 276,
+     "meanMs": 6583,
+     "p95Ms": 8206,
+     "maxMs": 8687
+    }
+   },
+   "d0": {
+    "planned": 24,
+    "natural": 24,
+    "errors": 0,
+    "truncated": 0,
+    "azWins": 24,
+    "oppWins": 0,
+    "draws": 0,
+    "azScore": 1,
+    "wilson95": [
+     0.8620194241710247,
+     1.0000000000000002
+    ],
+    "azAsBlue": {
+     "w": 12,
+     "n": 12
+    },
+    "azAsRed": {
+     "w": 12,
+     "n": 12
+    },
+    "azMoveTiming": {
+     "moves": 247,
+     "meanMs": 6485,
+     "p95Ms": 7793,
+     "maxMs": 8648
+    }
+   },
+   "G2": {
+    "planned": 24,
+    "natural": 24,
+    "errors": 0,
+    "truncated": 0,
+    "azWins": 24,
+    "oppWins": 0,
+    "draws": 0,
+    "azScore": 1,
+    "wilson95": [
+     0.8620194241710247,
+     1.0000000000000002
+    ],
+    "azAsBlue": {
+     "w": 12,
+     "n": 12
+    },
+    "azAsRed": {
+     "w": 12,
+     "n": 12
+    },
+    "azMoveTiming": {
+     "moves": 306,
+     "meanMs": 6451,
+     "p95Ms": 8399,
+     "maxMs": 9009
+    }
+   }
+  }
+ },
+ "extra": {
+  "cutStats": {
+   "minLoss": 3,
+   "players": {
+    "AZ-gen-8": {
+     "games": 72,
+     "wins": 72,
+     "cutEventsPerGame": 0.04,
+     "nodesLostToCutsPerGame": 0.15,
+     "consecutiveCutsPerGame": 0,
+     "maxSingleLoss": 4,
+     "meanRootedNodesAtPly20": 10.28,
+     "meanRootedNodesAtEnd": 10.92
+    },
+    "d0": {
+     "games": 24,
+     "wins": 0,
+     "cutEventsPerGame": 0.79,
+     "nodesLostToCutsPerGame": 3.13,
+     "consecutiveCutsPerGame": 0.08,
+     "maxSingleLoss": 6,
+     "meanRootedNodesAtPly20": 3.7,
+     "meanRootedNodesAtEnd": 3.21
+    },
+    "G2": {
+     "games": 24,
+     "wins": 0,
+     "cutEventsPerGame": 1.17,
+     "nodesLostToCutsPerGame": 4.5,
+     "consecutiveCutsPerGame": 0.17,
+     "maxSingleLoss": 9,
+     "meanRootedNodesAtPly20": 5.27,
+     "meanRootedNodesAtEnd": 4
+    },
+    "M3": {
+     "games": 24,
+     "wins": 0,
+     "cutEventsPerGame": 0.75,
+     "nodesLostToCutsPerGame": 2.75,
+     "consecutiveCutsPerGame": 0.04,
+     "maxSingleLoss": 6,
+     "meanRootedNodesAtPly20": 7.87,
+     "meanRootedNodesAtEnd": 6.54
+    }
+   }
+  },
+  "cutExposure": {
+   "final": {
+    "model": "0ed42bcc66f15fdb031ad8b76faec67a3770e4d3ea488624b80bb2bc7222e2ee",
+    "sims": 800,
+    "positions": 21,
+    "exposedAfterMove": 11,
+    "exposedRate": 0.524,
+    "rows": [
+     {
+      "game": "opening-final-transfer-1-black-2-white-0",
+      "ply": 7,
+      "chosen": 24,
+      "opponentBestCut": 1,
+      "recordedLoss": 3
+     },
+     {
+      "game": "opening-final-transfer-1-black-2-white-0",
+      "ply": 17,
+      "chosen": 27,
+      "opponentBestCut": 0,
+      "recordedLoss": 4
+     },
+     {
+      "game": "opening-final-transfer-1-black-0-white-3",
+      "ply": 18,
+      "chosen": 60,
+      "opponentBestCut": 6,
+      "recordedLoss": 6
+     },
+     {
+      "game": "opening-final-transfer-1-black-3-white-0",
+      "ply": 9,
+      "chosen": 31,
+      "opponentBestCut": 0,
+      "recordedLoss": 3
+     },
+     {
+      "game": "opening-final-transfer-2-black-0-white-1",
+      "ply": 24,
+      "chosen": 63,
+      "opponentBestCut": 0,
+      "recordedLoss": 4
+     },
+     {
+      "game": "opening-final-transfer-2-black-1-white-0",
+      "ply": 9,
+      "chosen": 55,
+      "opponentBestCut": 0,
+      "recordedLoss": 3
+     },
+     {
+      "game": "opening-final-transfer-2-black-1-white-0",
+      "ply": 33,
+      "chosen": 40,
+      "opponentBestCut": 0,
+      "recordedLoss": 3
+     },
+     {
+      "game": "opening-final-transfer-2-black-2-white-0",
+      "ply": 15,
+      "chosen": 7,
+      "opponentBestCut": 3,
+      "recordedLoss": 3
+     },
+     {
+      "game": "opening-final-transfer-2-black-2-white-0",
+      "ply": 17,
+      "chosen": 7,
+      "opponentBestCut": 3,
+      "recordedLoss": 6
+     },
+     {
+      "game": "opening-final-transfer-2-black-2-white-0",
+      "ply": 29,
+      "chosen": 49,
+      "opponentBestCut": 3,
+      "recordedLoss": 3
+     },
+     {
+      "game": "opening-final-transfer-3-black-1-white-0",
+      "ply": 35,
+      "chosen": 33,
+      "opponentBestCut": 10,
+      "recordedLoss": 10
+     },
+     {
+      "game": "opening-final-transfer-3-black-2-white-0",
+      "ply": 11,
+      "chosen": 18,
+      "opponentBestCut": 2,
+      "recordedLoss": 3
+     },
+     {
+      "game": "opening-final-transfer-3-black-2-white-0",
+      "ply": 15,
+      "chosen": 8,
+      "opponentBestCut": 3,
+      "recordedLoss": 4
+     },
+     {
+      "game": "opening-final-transfer-3-black-3-white-0",
+      "ply": 31,
+      "chosen": 14,
+      "opponentBestCut": 8,
+      "recordedLoss": 9
+     },
+     {
+      "game": "opening-final-transfer-3-black-3-white-0",
+      "ply": 33,
+      "chosen": 8,
+      "opponentBestCut": 3,
+      "recordedLoss": 4
+     },
+     {
+      "game": "opening-final-transfer-4-black-1-white-0",
+      "ply": 35,
+      "chosen": 59,
+      "opponentBestCut": 4,
+      "recordedLoss": 4
+     },
+     {
+      "game": "opening-final-transfer-4-black-0-white-2",
+      "ply": 10,
+      "chosen": 25,
+      "opponentBestCut": 0,
+      "recordedLoss": 4
+     },
+     {
+      "game": "opening-final-transfer-4-black-3-white-0",
+      "ply": 19,
+      "chosen": 42,
+      "opponentBestCut": 4,
+      "recordedLoss": 4
+     },
+     {
+      "game": "opening-final-transfer-4-black-0-white-4",
+      "ply": 14,
+      "chosen": 40,
+      "opponentBestCut": 0,
+      "recordedLoss": 3
+     },
+     {
+      "game": "opening-final-transfer-4-black-4-white-0",
+      "ply": 39,
+      "chosen": 65,
+      "opponentBestCut": 0,
+      "recordedLoss": 3
+     },
+     {
+      "game": "opening-final-transfer-4-black-4-white-0",
+      "ply": 51,
+      "chosen": 56,
+      "opponentBestCut": 7,
+      "recordedLoss": 6
+     }
+    ]
+   },
+   "heuristic": {
+    "model": "heuristic",
+    "sims": 800,
+    "positions": 21,
+    "exposedAfterMove": 12,
+    "exposedRate": 0.571,
+    "rows": [
+     {
+      "game": "opening-final-transfer-1-black-2-white-0",
+      "ply": 7,
+      "chosen": 24,
+      "opponentBestCut": 1,
+      "recordedLoss": 3
+     },
+     {
+      "game": "opening-final-transfer-1-black-2-white-0",
+      "ply": 17,
+      "chosen": 20,
+      "opponentBestCut": 0,
+      "recordedLoss": 4
+     },
+     {
+      "game": "opening-final-transfer-1-black-0-white-3",
+      "ply": 18,
+      "chosen": 65,
+      "opponentBestCut": 6,
+      "recordedLoss": 6
+     },
+     {
+      "game": "opening-final-transfer-1-black-3-white-0",
+      "ply": 9,
+      "chosen": 31,
+      "opponentBestCut": 0,
+      "recordedLoss": 3
+     },
+     {
+      "game": "opening-final-transfer-2-black-0-white-1",
+      "ply": 24,
+      "chosen": 37,
+      "opponentBestCut": 4,
+      "recordedLoss": 4
+     },
+     {
+      "game": "opening-final-transfer-2-black-1-white-0",
+      "ply": 9,
+      "chosen": 59,
+      "opponentBestCut": 0,
+      "recordedLoss": 3
+     },
+     {
+      "game": "opening-final-transfer-2-black-1-white-0",
+      "ply": 33,
+      "chosen": 40,
+      "opponentBestCut": 0,
+      "recordedLoss": 3
+     },
+     {
+      "game": "opening-final-transfer-2-black-2-white-0",
+      "ply": 15,
+      "chosen": 18,
+      "opponentBestCut": 2,
+      "recordedLoss": 3
+     },
+     {
+      "game": "opening-final-transfer-2-black-2-white-0",
+      "ply": 17,
+      "chosen": 7,
+      "opponentBestCut": 3,
+      "recordedLoss": 6
+     },
+     {
+      "game": "opening-final-transfer-2-black-2-white-0",
+      "ply": 29,
+      "chosen": 49,
+      "opponentBestCut": 3,
+      "recordedLoss": 3
+     },
+     {
+      "game": "opening-final-transfer-3-black-1-white-0",
+      "ply": 35,
+      "chosen": 33,
+      "opponentBestCut": 10,
+      "recordedLoss": 10
+     },
+     {
+      "game": "opening-final-transfer-3-black-2-white-0",
+      "ply": 11,
+      "chosen": 16,
+      "opponentBestCut": 3,
+      "recordedLoss": 3
+     },
+     {
+      "game": "opening-final-transfer-3-black-2-white-0",
+      "ply": 15,
+      "chosen": 23,
+      "opponentBestCut": 4,
+      "recordedLoss": 4
+     },
+     {
+      "game": "opening-final-transfer-3-black-3-white-0",
+      "ply": 31,
+      "chosen": 18,
+      "opponentBestCut": 3,
+      "recordedLoss": 9
+     },
+     {
+      "game": "opening-final-transfer-3-black-3-white-0",
+      "ply": 33,
+      "chosen": 25,
+      "opponentBestCut": 4,
+      "recordedLoss": 4
+     },
+     {
+      "game": "opening-final-transfer-4-black-1-white-0",
+      "ply": 35,
+      "chosen": 62,
+      "opponentBestCut": 4,
+      "recordedLoss": 4
+     },
+     {
+      "game": "opening-final-transfer-4-black-0-white-2",
+      "ply": 10,
+      "chosen": 56,
+      "opponentBestCut": 0,
+      "recordedLoss": 4
+     },
+     {
+      "game": "opening-final-transfer-4-black-3-white-0",
+      "ply": 19,
+      "chosen": 49,
+      "opponentBestCut": 4,
+      "recordedLoss": 4
+     },
+     {
+      "game": "opening-final-transfer-4-black-0-white-4",
+      "ply": 14,
+      "chosen": 56,
+      "opponentBestCut": 2,
+      "recordedLoss": 3
+     },
+     {
+      "game": "opening-final-transfer-4-black-4-white-0",
+      "ply": 39,
+      "chosen": 65,
+      "opponentBestCut": 0,
+      "recordedLoss": 3
+     },
+     {
+      "game": "opening-final-transfer-4-black-4-white-0",
+      "ply": 51,
+      "chosen": 56,
+      "opponentBestCut": 7,
+      "recordedLoss": 6
+     }
+    ]
+   }
+  }
+ },
+ "limits": "Local Node arena on one laptop; parallel games share CPU; not a phone or human-playtest result; candidate unadmitted."
+}
