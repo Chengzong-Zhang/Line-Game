@@ -1,0 +1,35 @@
+{
+ "minLoss": 3,
+ "players": {
+  "AZ-gen-0": {
+   "games": 56,
+   "wins": 45,
+   "cutEventsPerGame": 0.23,
+   "nodesLostToCutsPerGame": 1.05,
+   "consecutiveCutsPerGame": 0,
+   "maxSingleLoss": 10,
+   "meanRootedNodesAtPly20": 9.86,
+   "meanRootedNodesAtEnd": 11.43
+  },
+  "G2": {
+   "games": 28,
+   "wins": 0,
+   "cutEventsPerGame": 0.89,
+   "nodesLostToCutsPerGame": 3.07,
+   "consecutiveCutsPerGame": 0.07,
+   "maxSingleLoss": 5,
+   "meanRootedNodesAtPly20": 6.58,
+   "meanRootedNodesAtEnd": 4.07
+  },
+  "G8": {
+   "games": 28,
+   "wins": 11,
+   "cutEventsPerGame": 0.71,
+   "nodesLostToCutsPerGame": 3.18,
+   "consecutiveCutsPerGame": 0.04,
+   "maxSingleLoss": 10,
+   "meanRootedNodesAtPly20": 9.63,
+   "meanRootedNodesAtEnd": 10.57
+  }
+ }
+}

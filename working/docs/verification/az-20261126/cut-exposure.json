@@ -1,0 +1,314 @@
+{
+ "final": {
+  "model": "3dc03948c409fe8c1969883d5b6deaf3111e53f293e99a0619913f0c43bd4143",
+  "sims": 800,
+  "positions": 21,
+  "exposedAfterMove": 12,
+  "exposedRate": 0.571,
+  "rows": [
+   {
+    "game": "opening-final-transfer-1-black-2-white-0",
+    "ply": 7,
+    "chosen": 5,
+    "opponentBestCut": 1,
+    "recordedLoss": 3
+   },
+   {
+    "game": "opening-final-transfer-1-black-2-white-0",
+    "ply": 17,
+    "chosen": 27,
+    "opponentBestCut": 0,
+    "recordedLoss": 4
+   },
+   {
+    "game": "opening-final-transfer-1-black-0-white-3",
+    "ply": 18,
+    "chosen": 60,
+    "opponentBestCut": 6,
+    "recordedLoss": 6
+   },
+   {
+    "game": "opening-final-transfer-1-black-3-white-0",
+    "ply": 9,
+    "chosen": 31,
+    "opponentBestCut": 0,
+    "recordedLoss": 3
+   },
+   {
+    "game": "opening-final-transfer-2-black-0-white-1",
+    "ply": 24,
+    "chosen": 37,
+    "opponentBestCut": 4,
+    "recordedLoss": 4
+   },
+   {
+    "game": "opening-final-transfer-2-black-1-white-0",
+    "ply": 9,
+    "chosen": 59,
+    "opponentBestCut": 0,
+    "recordedLoss": 3
+   },
+   {
+    "game": "opening-final-transfer-2-black-1-white-0",
+    "ply": 33,
+    "chosen": 40,
+    "opponentBestCut": 0,
+    "recordedLoss": 3
+   },
+   {
+    "game": "opening-final-transfer-2-black-2-white-0",
+    "ply": 15,
+    "chosen": 7,
+    "opponentBestCut": 3,
+    "recordedLoss": 3
+   },
+   {
+    "game": "opening-final-transfer-2-black-2-white-0",
+    "ply": 17,
+    "chosen": 7,
+    "opponentBestCut": 3,
+    "recordedLoss": 6
+   },
+   {
+    "game": "opening-final-transfer-2-black-2-white-0",
+    "ply": 29,
+    "chosen": 49,
+    "opponentBestCut": 3,
+    "recordedLoss": 3
+   },
+   {
+    "game": "opening-final-transfer-3-black-1-white-0",
+    "ply": 35,
+    "chosen": 33,
+    "opponentBestCut": 10,
+    "recordedLoss": 10
+   },
+   {
+    "game": "opening-final-transfer-3-black-2-white-0",
+    "ply": 11,
+    "chosen": 18,
+    "opponentBestCut": 2,
+    "recordedLoss": 3
+   },
+   {
+    "game": "opening-final-transfer-3-black-2-white-0",
+    "ply": 15,
+    "chosen": 8,
+    "opponentBestCut": 3,
+    "recordedLoss": 4
+   },
+   {
+    "game": "opening-final-transfer-3-black-3-white-0",
+    "ply": 31,
+    "chosen": 8,
+    "opponentBestCut": 8,
+    "recordedLoss": 9
+   },
+   {
+    "game": "opening-final-transfer-3-black-3-white-0",
+    "ply": 33,
+    "chosen": 8,
+    "opponentBestCut": 3,
+    "recordedLoss": 4
+   },
+   {
+    "game": "opening-final-transfer-4-black-1-white-0",
+    "ply": 35,
+    "chosen": 59,
+    "opponentBestCut": 4,
+    "recordedLoss": 4
+   },
+   {
+    "game": "opening-final-transfer-4-black-0-white-2",
+    "ply": 10,
+    "chosen": 25,
+    "opponentBestCut": 0,
+    "recordedLoss": 4
+   },
+   {
+    "game": "opening-final-transfer-4-black-3-white-0",
+    "ply": 19,
+    "chosen": 66,
+    "opponentBestCut": 3,
+    "recordedLoss": 4
+   },
+   {
+    "game": "opening-final-transfer-4-black-0-white-4",
+    "ply": 14,
+    "chosen": 39,
+    "opponentBestCut": 0,
+    "recordedLoss": 3
+   },
+   {
+    "game": "opening-final-transfer-4-black-4-white-0",
+    "ply": 39,
+    "chosen": 65,
+    "opponentBestCut": 0,
+    "recordedLoss": 3
+   },
+   {
+    "game": "opening-final-transfer-4-black-4-white-0",
+    "ply": 51,
+    "chosen": 56,
+    "opponentBestCut": 7,
+    "recordedLoss": 6
+   }
+  ]
+ },
+ "heuristic": {
+  "model": "heuristic",
+  "sims": 800,
+  "positions": 21,
+  "exposedAfterMove": 12,
+  "exposedRate": 0.571,
+  "rows": [
+   {
+    "game": "opening-final-transfer-1-black-2-white-0",
+    "ply": 7,
+    "chosen": 24,
+    "opponentBestCut": 1,
+    "recordedLoss": 3
+   },
+   {
+    "game": "opening-final-transfer-1-black-2-white-0",
+    "ply": 17,
+    "chosen": 20,
+    "opponentBestCut": 0,
+    "recordedLoss": 4
+   },
+   {
+    "game": "opening-final-transfer-1-black-0-white-3",
+    "ply": 18,
+    "chosen": 65,
+    "opponentBestCut": 6,
+    "recordedLoss": 6
+   },
+   {
+    "game": "opening-final-transfer-1-black-3-white-0",
+    "ply": 9,
+    "chosen": 31,
+    "opponentBestCut": 0,
+    "recordedLoss": 3
+   },
+   {
+    "game": "opening-final-transfer-2-black-0-white-1",
+    "ply": 24,
+    "chosen": 37,
+    "opponentBestCut": 4,
+    "recordedLoss": 4
+   },
+   {
+    "game": "opening-final-transfer-2-black-1-white-0",
+    "ply": 9,
+    "chosen": 59,
+    "opponentBestCut": 0,
+    "recordedLoss": 3
+   },
+   {
+    "game": "opening-final-transfer-2-black-1-white-0",
+    "ply": 33,
+    "chosen": 40,
+    "opponentBestCut": 0,
+    "recordedLoss": 3
+   },
+   {
+    "game": "opening-final-transfer-2-black-2-white-0",
+    "ply": 15,
+    "chosen": 18,
+    "opponentBestCut": 2,
+    "recordedLoss": 3
+   },
+   {
+    "game": "opening-final-transfer-2-black-2-white-0",
+    "ply": 17,
+    "chosen": 7,
+    "opponentBestCut": 3,
+    "recordedLoss": 6
+   },
+   {
+    "game": "opening-final-transfer-2-black-2-white-0",
+    "ply": 29,
+    "chosen": 49,
+    "opponentBestCut": 3,
+    "recordedLoss": 3
+   },
+   {
+    "game": "opening-final-transfer-3-black-1-white-0",
+    "ply": 35,
+    "chosen": 33,
+    "opponentBestCut": 10,
+    "recordedLoss": 10
+   },
+   {
+    "game": "opening-final-transfer-3-black-2-white-0",
+    "ply": 11,
+    "chosen": 16,
+    "opponentBestCut": 3,
+    "recordedLoss": 3
+   },
+   {
+    "game": "opening-final-transfer-3-black-2-white-0",
+    "ply": 15,
+    "chosen": 23,
+    "opponentBestCut": 4,
+    "recordedLoss": 4
+   },
+   {
+    "game": "opening-final-transfer-3-black-3-white-0",
+    "ply": 31,
+    "chosen": 18,
+    "opponentBestCut": 3,
+    "recordedLoss": 9
+   },
+   {
+    "game": "opening-final-transfer-3-black-3-white-0",
+    "ply": 33,
+    "chosen": 25,
+    "opponentBestCut": 4,
+    "recordedLoss": 4
+   },
+   {
+    "game": "opening-final-transfer-4-black-1-white-0",
+    "ply": 35,
+    "chosen": 62,
+    "opponentBestCut": 4,
+    "recordedLoss": 4
+   },
+   {
+    "game": "opening-final-transfer-4-black-0-white-2",
+    "ply": 10,
+    "chosen": 56,
+    "opponentBestCut": 0,
+    "recordedLoss": 4
+   },
+   {
+    "game": "opening-final-transfer-4-black-3-white-0",
+    "ply": 19,
+    "chosen": 49,
+    "opponentBestCut": 4,
+    "recordedLoss": 4
+   },
+   {
+    "game": "opening-final-transfer-4-black-0-white-4",
+    "ply": 14,
+    "chosen": 56,
+    "opponentBestCut": 2,
+    "recordedLoss": 3
+   },
+   {
+    "game": "opening-final-transfer-4-black-4-white-0",
+    "ply": 39,
+    "chosen": 65,
+    "opponentBestCut": 0,
+    "recordedLoss": 3
+   },
+   {
+    "game": "opening-final-transfer-4-black-4-white-0",
+    "ply": 51,
+    "chosen": 56,
+    "opponentBestCut": 7,
+    "recordedLoss": 6
+   }
+  ]
+ }
+}
