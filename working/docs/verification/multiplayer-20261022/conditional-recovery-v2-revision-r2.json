@@ -1,0 +1,41 @@
+{
+  "status": "VERIFIER_REVISED_AFTER_INCOMPLETE_R1_NO_RECOVERY_PASS",
+  "originalVerifier": {
+    "path": "web/tools/experiments/conditional-recovery-verifier-v2-r1.py",
+    "sha256": "4a76ba02558f8b1f04988461a3b60327808cdd0f6940a8f643613a11c090fdc8"
+  },
+  "currentVerifier": {
+    "path": "web/tools/verify-multiplayer-conditional-v2.py",
+    "sha256": "ec08f5e03e0156faffa80425ea56afbd17ab1fb1bb605d7b4a31676ca12f855e"
+  },
+  "worker": {
+    "path": "web/tools/train-multiplayer-conditional-v2.py",
+    "sha256": "dbba44ed068c28d596d2d0c93f2cb29c8b3da63b160c2392f92a1d7b381b8a0d",
+    "unchanged": true
+  },
+  "r1": {
+    "lastStep": 0,
+    "active": null,
+    "childBoundarySeconds": 25,
+    "failedAt": "await_step",
+    "stdoutStderrDiscarded": true,
+    "processesConfirmedExited": true
+  },
+  "diagnostic": {
+    "exitCode": 75,
+    "timedOut": false,
+    "signal": null,
+    "elapsedSeconds": 11.347
+  },
+  "changes": [
+    "Persist child stdout/stderr and exit status",
+    "Persist boundary failure lastStep and process exit code",
+    "Increase per-child wait to40 seconds within unchanged200-second global budget"
+  ],
+  "internalSeconds": 200,
+  "outerSeconds": 240,
+  "limits": [
+    "Diagnostic one-update YIELDED is not recovery verification.",
+    "Specific R1 startup cause remains unproven."
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "release_id": "web-local-undo-20261021",
+  "asset_version": "20261021-undo-release1",
+  "commit": "19221448d92798d88877b3b9a9c955c2da2a22bd",
+  "verified_epoch": 1792591193.608551,
+  "files": [
+    {
+      "file": "AIEngine.js",
+      "bytes": 15961,
+      "sha256": "03b93019ad17d1266359d327e214bc556326e5c3fee5afa06c6145459fb34851",
+      "expected_sha256": "03b93019ad17d1266359d327e214bc556326e5c3fee5afa06c6145459fb34851",
+      "pass": true
+    },
+    {
+      "file": "AIWorker.js",
+      "bytes": 4996,
+      "sha256": "459d6026964e068d30b29507a8bfee96f3ec8ae0751248d002c21a37e03c8a27",
+      "expected_sha256": "459d6026964e068d30b29507a8bfee96f3ec8ae0751248d002c21a37e03c8a27",
+      "pass": true
+    },
+    {
+      "file": "CrossPlatformNetwork.js",
+      "bytes": 6993,
+      "sha256": "04085919a56c63a5ab8d1c03677b372525dbc5f00d552eaf88e8f5596e228f90",
+      "expected_sha256": "04085919a56c63a5ab8d1c03677b372525dbc5f00d552eaf88e8f5596e228f90",
+      "pass": true
+    },
+    {
+      "file": "GameController.js",
+      "bytes": 37227,
+      "sha256": "1b48a56cb6f3c6a616f13c67fbf18ff1e6d3d059239295ff5ba5d76e0b66e6c6",
+      "expected_sha256": "1b48a56cb6f3c6a616f13c67fbf18ff1e6d3d059239295ff5ba5d76e0b66e6c6",
+      "pass": true
+    },
+    {
+      "file": "HexPlayerAI.js",
+      "bytes": 8930,
+      "sha256": "e538003ed5973d5ce493f03ad775887426daeb801729a7863c2270c9f13af017",
+      "expected_sha256": "e538003ed5973d5ce493f03ad775887426daeb801729a7863c2270c9f13af017",
+      "pass": true
+    },
+    {
+      "file": "HintWorkerSession.js",
+      "bytes": 4631,
+      "sha256": "4c1d47e6c2194865437ede731c3c3aec65d8cfec037b328cca5ed3c0493f4cd2",
+      "expected_sha256": "4c1d47e6c2194865437ede731c3c3aec65d8cfec037b328cca5ed3c0493f4cd2",
+      "pass": true
+    },
+    {
+      "file": "index.html",
+      "bytes": 991,
+      "sha256": "c7b87ecfdf0b273f62a492851ca87bf3732696cac6efb991fac4e1bd8340cc04",
+      "expected_sha256": "c7b87ecfdf0b273f62a492851ca87bf3732696cac6efb991fac4e1bd8340cc04",
+      "pass": true
+    },
+    {
+      "file": "LocalAIModes.js",
+      "bytes": 5765,
+      "sha256": "fd0565b87ce7785991b0370ed0909688f541b30e403e1fdfe1559a5d10532caf",
+      "expected_sha256": "fd0565b87ce7785991b0370ed0909688f541b30e403e1fdfe1559a5d10532caf",
+      "pass": true
+    },
+    {
+      "file": "LocalGameSession.js",
+      "bytes": 7495,
+      "sha256": "917edadaeaffd94f1c654e5f817278fbc7fd770bc634fdb5fc5af780ab25e00b",
+      "expected_sha256": "917edadaeaffd94f1c654e5f817278fbc7fd770bc634fdb5fc5af780ab25e00b",
+      "pass": true
+    },
+    {
+      "file": "LocalPlayerSetup.js",
+      "bytes": 7137,
+      "sha256": "a4047da90af3ea5d8df9b7c006285f8b55fc238582cff264ceaca0fb0ce18501",
+      "expected_sha256": "a4047da90af3ea5d8df9b7c006285f8b55fc238582cff264ceaca0fb0ce18501",
+      "pass": true
+    },
+    {
+      "file": "LocalUndo.js",
+      "bytes": 2702,
+      "sha256": "7249a6a44b263dfb4770574e43fd6b930a12bb8cf29e341f1be840b7cde6dd39",
+      "expected_sha256": "7249a6a44b263dfb4770574e43fd6b930a12bb8cf29e341f1be840b7cde6dd39",
+      "pass": true
+    },
+    {
+      "file": "main.js",
+      "bytes": 4072,
+      "sha256": "e66cc833193d717cc3af2d2173de12a4ceb146d6f1bd7f93b5d7b20daf0a8778",
+      "expected_sha256": "e66cc833193d717cc3af2d2173de12a4ceb146d6f1bd7f93b5d7b20daf0a8778",
+      "pass": true
+    },
+    {
+      "file": "OnlineApp.js",
+      "bytes": 260681,
+      "sha256": "2bc702a9e239e4c142d9ddb2a14a072bd719ab07252d78de31f31b2194c40d78",
+      "expected_sha256": "2bc702a9e239e4c142d9ddb2a14a072bd719ab07252d78de31f31b2194c40d78",
+      "pass": true
+    },
+    {
+      "file": "OnlineAppI18n.js",
+      "bytes": 49662,
+      "sha256": "d3387752e1cab556a0e0342577a584263eb5ca242ea8cc04924ecda6ded19ce2",
+      "expected_sha256": "d3387752e1cab556a0e0342577a584263eb5ca242ea8cc04924ecda6ded19ce2",
+      "pass": true
+    },
+    {
+      "file": "OnlineAppState.js",
+      "bytes": 6904,
+      "sha256": "0646dd3c77cba970184d5c13ff4cfa5917c365e221d01cf6cff0faf8ed13c5e9",
+      "expected_sha256": "0646dd3c77cba970184d5c13ff4cfa5917c365e221d01cf6cff0faf8ed13c5e9",
+      "pass": true
+    },
+    {
+      "file": "Renderer.js",
+      "bytes": 36547,
+      "sha256": "b6f8caaf29b85fa741cd7869332a67044e539bc05785b0416b433023a1c35bf0",
+      "expected_sha256": "b6f8caaf29b85fa741cd7869332a67044e539bc05785b0416b433023a1c35bf0",
+      "pass": true
+    },
+    {
+      "file": "ReplayCodec.js",
+      "bytes": 16740,
+      "sha256": "320b16ccd12c6e748690bffa8ffbd554bbac64b27fd9228302fcba8f74c79251",
+      "expected_sha256": "320b16ccd12c6e748690bffa8ffbd554bbac64b27fd9228302fcba8f74c79251",
+      "pass": true
+    },
+    {
+      "file": "ResearchAI.js",
+      "bytes": 23188,
+      "sha256": "c738f07206864e5688afb82966d39eea9dcd26ae55eac436213a212e2d1bd1d9",
+      "expected_sha256": "c738f07206864e5688afb82966d39eea9dcd26ae55eac436213a212e2d1bd1d9",
+      "pass": true
+    },
+    {
+      "file": "SharedRoomClient.js",
+      "bytes": 19191,
+      "sha256": "e099ef7fa6e1cabfb074dd46c4d6931f8e75c2f97108d00665e96b4ac121c5c4",
+      "expected_sha256": "e099ef7fa6e1cabfb074dd46c4d6931f8e75c2f97108d00665e96b4ac121c5c4",
+      "pass": true
+    },
+    {
+      "file": "StartingPoints.js",
+      "bytes": 1535,
+      "sha256": "94552fec6fe3ab493e95bd714b45723c68d7d908ec4345ac88c2064be0c83826",
+      "expected_sha256": "94552fec6fe3ab493e95bd714b45723c68d7d908ec4345ac88c2064be0c83826",
+      "pass": true
+    },
+    {
+      "file": "StartingPointSetup.js",
+      "bytes": 10821,
+      "sha256": "17ca05308abadb2a494193927b576be15ef93556a806c87cd538c67b0409d0f6",
+      "expected_sha256": "17ca05308abadb2a494193927b576be15ef93556a806c87cd538c67b0409d0f6",
+      "pass": true
+    },
+    {
+      "file": "styles.css",
+      "bytes": 82636,
+      "sha256": "7a678bdb55eee3d98c489dc93a41a1c1e76feb572f6a0079f20f2d94467542ef",
+      "expected_sha256": "7a678bdb55eee3d98c489dc93a41a1c1e76feb572f6a0079f20f2d94467542ef",
+      "pass": true
+    },
+    {
+      "file": "TerritoryWorker.js",
+      "bytes": 2837,
+      "sha256": "9560114ce79abe8efef6e06f36abcd997b3206768251d3af168f319054d8856b",
+      "expected_sha256": "9560114ce79abe8efef6e06f36abcd997b3206768251d3af168f319054d8856b",
+      "pass": true
+    },
+    {
+      "file": "TerritoryWorkerSession.js",
+      "bytes": 4904,
+      "sha256": "dc33b7b7ff2d22836d12e04f2a96a4e7d83c1c096db153ccd335d8485bc96ae8",
+      "expected_sha256": "dc33b7b7ff2d22836d12e04f2a96a4e7d83c1c096db153ccd335d8485bc96ae8",
+      "pass": true
+    },
+    {
+      "file": "ThreePlayerAI.js",
+      "bytes": 6636,
+      "sha256": "4ee4f1b8c1d80b833bebb49bdbd17344b69612bda3ec855bf18ecec81fc15dd1",
+      "expected_sha256": "4ee4f1b8c1d80b833bebb49bdbd17344b69612bda3ec855bf18ecec81fc15dd1",
+      "pass": true
+    },
+    {
+      "file": "ThreePlayerModels.js",
+      "bytes": 3891,
+      "sha256": "7c6f1060037ca6edcb3b5330397e01ebfee2cb6c142e75bb943ccafaa0fffe52",
+      "expected_sha256": "7c6f1060037ca6edcb3b5330397e01ebfee2cb6c142e75bb943ccafaa0fffe52",
+      "pass": true
+    },
+    {
+      "file": "ThreePlayerSearchAI.js",
+      "bytes": 6244,
+      "sha256": "9ab11026648e031ce22df19068423317efadb1d9530244a6bf4a6fcad05faa95",
+      "expected_sha256": "9ab11026648e031ce22df19068423317efadb1d9530244a6bf4a6fcad05faa95",
+      "pass": true
+    },
+    {
+      "file": "TrainingContribution.js",
+      "bytes": 7044,
+      "sha256": "7e3d91e28a6675c8d08add0446d07f8af2762871591af0e361068f1bcad0843e",
+      "expected_sha256": "7e3d91e28a6675c8d08add0446d07f8af2762871591af0e361068f1bcad0843e",
+      "pass": true
+    }
+  ],
+  "health_ok": true,
+  "collector_enabled": true,
+  "consent_policy": "anonymous-replay-training-v1",
+  "status": "PASS_PUBLIC_HASH_AND_HEALTH"
+}

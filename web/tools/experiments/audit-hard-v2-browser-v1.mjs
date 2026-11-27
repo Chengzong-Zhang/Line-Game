@@ -1,0 +1,80 @@
+// Independently checks saved browser evidence against the frozen native engine.
+// Does not import the browser harness, runtime shim, AIWorker, or any AI policy.
+import assert from 'node:assert/strict';
+import { readFile, writeFile, readdir } from 'node:fs/promises';
+import { resolve, dirname } from 'node:path';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+const SELF=fileURLToPath(import.meta.url),[rootName,outputName]=process.argv.slice(2);assert(rootName&&outputName);
+const root=resolve(rootName),output=resolve(outputName),sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const hash=async path=>sha(await readFile(path)),plain=async path=>JSON.parse(await readFile(path,'utf8'));
+const unseal=raw=>{const{integrity,...body}=raw;assert.equal(integrity,sha(JSON.stringify(body)));return body;};
+const prep=unseal(await plain(resolve(root,'preparation.json'))),identity=sha(JSON.stringify(prep));
+assert.equal(prep.schema,'lifeline-hard-v2-browser-preparation-v1');
+assert.equal(prep.modelId,'multiplayer-hard-heuristic-deadline-v2-experiment');
+assert.equal(prep.hardManifestSha256,'8d89b9074be7a79b706a345eedfeda2d174337061e9424ebe8ff526ba41668bc');
+for(const row of prep.sources)assert.equal(await hash(row.path),row.sha256,`Changed browser source ${row.name}`);
+const sources=Object.fromEntries(prep.sources.map(row=>[row.name,row.sha256])),source=name=>prep.sources.find(row=>row.name===name).path;
+assert.equal(sources['worker-original-bytes'],prep.originalWorkerRef.sha256);
+const{GameEngine}=await import(pathToFileURL(source('frozen/web/web前端/GameEngine.js')));
+const{restoreState}=await import(pathToFileURL(source('frozen/web/web前端/AIEngine.js')));
+const{serializeEngineState,deserializeEngineEdges}=await import(pathToFileURL(source('frozen/web/web前端/AIStateProtocol.js')));
+const restore=state=>{const engine=new GameEngine({...state,deferTerritoryUpdates:true});restoreState(engine,{...state,
+  grid:new Map(state.gridEntries),edges:deserializeEngineEdges(state,engine.activePlayers),historyHashes:new Set(state.historyHashes),resignedPlayers:new Set(state.resignedPlayers),cachedTerritories:engine.cachedTerritories});engine._isReplayingBatch=true;return engine;};
+const fixtures=await plain(source('fixtures'));
+const pool=cold=>{const cases=[];
+  for(const count of[3,4,5,6])for(const size of[5,9,15]){if(cold&&size!==15)continue;cases.push({name:`initial-${count}-${size}`,state:serializeEngineState(new GameEngine({gridSize:size,playerCount:count,rulesVersion:'territory-v2',deferTerritoryUpdates:true}))});}
+  for(const fixture of fixtures.filter(row=>!cold||row.state.turnCount===128))cases.push({name:`complex-${fixture.state.playerCount}-${fixture.state.turnCount}`,state:fixture.state});
+  for(const fixture of fixtures.filter(row=>row.state.turnCount===128)){const engine=restore(fixture.state);for(let i=0;i<engine.playerCount-1&&!engine.gameOver;i++)assert(engine.skipTurn().success);
+    if(!engine.gameOver)cases.push({name:`terminal-threat-${engine.playerCount}-15`,state:serializeEngineState(engine)});}
+  assert.equal(cases.length,cold?12:28);assert.equal(new Set(cases.map(row=>row.name)).size,cases.length);return cases;};
+const resident=pool(false),cold=pool(true),files=(await readdir(resolve(root,'reports'))).filter(name=>name.endsWith('.json')).sort();
+assert.equal(files.length,3,'All three original batch attempts must be present; do not select best repeats');
+const raw=[];for(const name of files){const path=resolve(root,'reports',name);raw.push({path,sha256:await hash(path),receipt:await plain(path)});}
+assert.deepEqual(raw.map(row=>`${row.receipt.mode}:${row.receipt.batchIndex}`).sort(),['cold:0','resident:0','resident:1']);
+const rows=[],batches=[];let candidates=0;
+for(const{path,sha256,receipt:r}of raw){
+  assert.equal(r.schema,'lifeline-hard-v2-browser-v1');assert.equal(r.preparationIdentity,identity);assert.equal(r.modelId,prep.modelId);
+  assert.equal(r.requestedTopN,5);assert.deepEqual(r.tiers,['hard']);assert.equal(r.coldWorkers,r.mode==='cold');
+  assert.equal(r.sourceHashesUnchanged,true);assert.deepEqual(r.sourceHashes,sources);assert.deepEqual(r.endSourceHashes,sources);
+  assert.equal(r.errors.length,0);assert.equal(r.legalityStatus,'PASS_COMPLETE');assert.equal(r.allWorkersTerminated,true);assert.equal(r.budgetStopped,false);
+  assert.equal(r.diagnostic.failedRequest,null);assert.equal(r.diagnostic.candidateValidationFailure,null);
+  const cases=(r.mode==='cold'?cold:resident),expected=cases.slice(r.batchIndex*24,(r.batchIndex+1)*24);
+  assert.equal(r.casePoolCount,cases.length);assert.equal(r.poolRequests,cases.length);assert.equal(r.expectedRequests,expected.length);assert.equal(r.completedRequests,expected.length);assert.equal(r.rows.length,expected.length);
+  assert.deepEqual(r.plannedRequests,expected.map(row=>({case:row.name,tier:'hard'})));assert.equal(new Set(r.rows.map(row=>row.requestId)).size,expected.length);
+  for(const[rowIndex,row]of r.rows.entries()){
+    const entry=expected[rowIndex],state=entry.state;assert.equal(row.case,entry.name);assert.equal(row.modelId,prep.modelId);assert.equal(row.tier,'hard');
+    assert.equal(row.playerCount,state.playerCount);assert.equal(row.gridSize,state.gridSize);assert.equal(row.currentPlayer,state.currentPlayer);
+    assert.equal(row.positionRevision,state.positionRevision);assert.equal(row.rulesVersion,state.rulesVersion);
+    assert.equal(row.requestedTopN,5);assert.equal(row.returnedCount,row.moves.length);assert(row.moves.length>0&&row.moves.length<=5);
+    assert.equal(row.allCandidatesLegal,true);assert.equal(row.allCandidatesUnique,true);const seen=new Set();
+    for(const move of row.moves){const engine=restore(state),before=JSON.stringify(serializeEngineState(engine));
+      if(move.point===null){assert.equal(move.type,'pass');assert(engine.skipTurn().success);}else{assert(Array.isArray(move.point)&&move.point.length===2&&move.point.every(Number.isInteger));assert(!move.type||move.type==='move');assert(engine.playMove(move.point).success);}
+      const key=JSON.stringify(move.point);assert(!seen.has(key));seen.add(key);candidates++;
+      assert.equal(JSON.stringify(serializeEngineState(restore(state))),before,'Independent reconstruction changed the input');
+    }
+    assert.deepEqual(row.move,row.moves[0].point);assert(Number.isFinite(row.elapsedMs)&&row.elapsedMs>=0&&row.elapsedMs<3000);
+    assert(Number.isFinite(row.readyElapsedMs)&&row.readyElapsedMs>=0&&row.readyElapsedMs<=row.elapsedMs);
+    assert.deepEqual(row.diagnostic.messages.map(message=>message.type),['READY','RESULT']);assert.equal(row.diagnostic.requestId,row.requestId);
+    if(r.mode==='cold'||rowIndex===0)assert.equal(row.diagnostic.workerCreated,true);
+    else assert.equal(row.diagnostic.workerCreated,false);
+    rows.push({...row,mode:r.mode,batchIndex:r.batchIndex});
+  }
+  const over=r.rows.filter(row=>row.elapsedMs>=1000).length;assert.equal(r.overOneSecondCount,over);assert.equal(r.underOneSecond,over===0);
+  assert.equal(r.maximumMs,Math.max(...r.rows.map(row=>row.elapsedMs)));assert.equal(r.latencyStatus,over?'FAIL_SOME_AT_OR_OVER_1000MS':'PASS_ALL_UNDER_1000MS');
+  batches.push({path,sha256,mode:r.mode,batchIndex:r.batchIndex,requests:r.rows.length,maximumMs:r.maximumMs,overOneSecondCount:over,userAgent:r.userAgent});
+}
+assert.equal(rows.length,40);
+const summary=group=>{const times=group.map(row=>row.elapsedMs).sort((a,b)=>a-b);return{requests:group.length,p50Ms:times[Math.floor((times.length-1)*.5)],p95Ms:times[Math.floor((times.length-1)*.95)],maxMs:times.at(-1),overOneSecond:times.filter(ms=>ms>=1000).length,
+  zeroCompletedComparisons:group.filter(row=>!(row.stats?.completedRootComparisons>0)).length,completedRootComparisons:group.reduce((sum,row)=>sum+(row.stats?.completedRootComparisons??0),0)};};
+const all=summary(rows),report={schema:'lifeline-hard-v2-browser-independent-audit-v1',status:all.overOneSecond?'PASS_HARD_V2_BROWSER_LEGALITY_LATENCY_GATE_FAILED':'PASS_HARD_V2_BROWSER_LEGALITY_AND_MEASURED_UNDER_1000MS',
+  preparationIdentity:identity,preparationSha256:await hash(resolve(root,'preparation.json')),modelId:prep.modelId,hardManifestSha256:prep.hardManifestSha256,
+  originalWorkerSha256:prep.originalWorkerRef.sha256,fullFixedPoolComplete:true,all40RequestsNativeLegal:true,candidatesNativeValidated:candidates,all,byMode:{resident:summary(rows.filter(row=>row.mode==='resident')),cold:summary(rows.filter(row=>row.mode==='cold'))},
+  largeMultiplayer:summary(rows.filter(row=>row.gridSize===15&&row.playerCount>=4)),sourceHashes:sources,rawBatches:batches,
+  measuredLatencyGate:all.overOneSecond?'FAIL':'PASS',productionRouteChanged:false,teacherRuntimeChanged:false,
+  auditorSha256:await hash(SELF),command:process.argv,
+  limits:['Real desktop browser and unchanged AIWorker bytes through a separate loopback runtime shim; not a production difficulty integration or full interactive game.',
+    'Cold means a newly created Worker; network/browser caches were not flushed. Initial resident request includes worker creation.',
+    'Complete-result timing is reported by the browser; this audit independently verifies provenance, coverage, arithmetic and native legality.',
+    'A measured one-second pass does not establish a universal hardware/state bound, stronger decisions or unchanged playing strength on large boards.']};
+await writeFile(output,JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({status:report.status,requests:40,candidates,maxMs:all.maxMs,overOneSecond:all.overOneSecond}));

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>困难 AI 双规则接入检查</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;margin:28px;background:#101820;color:#e8eef4;max-width:1050px}
+button{font:inherit;padding:10px 18px;background:#a5e0ce;border:0;border-radius:8px;cursor:pointer}button:disabled{opacity:.55}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#192631;padding:18px;border-radius:8px;font-size:12px}
+p{color:#c0cbd3}
+</style>
+<h1>困难 AI 双规则接入检查</h1>
+<p>固定检查新版规则下的 3、4、5、6 人各一手，再将 6 人切回旧版规则。只验证实际加载与落子合法性。</p>
+<button id="run">运行 5 个固定请求</button>
+<p id="status">尚未运行</p>
+<pre id="result">等待运行。</pre>
+<script type="module" src="./multiplayer-hard-rules-v3-smoke.mjs"></script>
+</html>

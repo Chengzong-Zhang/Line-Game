@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "scope": "Undo eligibility computation, Node (not browser paint)",
+  "samples": 3,
+  "cases": [
+    {
+      "name": "triangle-15-two",
+      "historyLength": 20,
+      "originalMs": 311.4576000000002,
+      "incrementalMs": 0.7165999999999713,
+      "unchangedMs": 0.02369999999996253,
+      "exact": true
+    },
+    {
+      "name": "triangle-15-three",
+      "historyLength": 15,
+      "originalMs": 60.4366,
+      "incrementalMs": 0.30999999999994543,
+      "unchangedMs": 0.010999999999967258,
+      "exact": true
+    },
+    {
+      "name": "hexagon-9-six",
+      "historyLength": 72,
+      "originalMs": 581.8233999999993,
+      "incrementalMs": 2.888500000000022,
+      "unchangedMs": 0.05909999999948923,
+      "exact": true
+    },
+    {
+      "name": "hexagon-15-six",
+      "historyLength": 72,
+      "originalMs": 1511.4962999999989,
+      "incrementalMs": 1.5565999999998894,
+      "unchangedMs": 0.06069999999999709,
+      "exact": true
+    }
+  ]
+}

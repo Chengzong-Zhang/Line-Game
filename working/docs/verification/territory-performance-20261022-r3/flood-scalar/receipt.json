@@ -1,0 +1,28 @@
+{
+  "status": "PASS_CORRECTNESS_TIMING_PENDING",
+  "date": "2026-10-22",
+  "source": "local_artifacts/territory-performance-20261022-r3/candidates/flood-scalar/GameEngine.js",
+  "productionModified": false,
+  "baselineSha256": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+  "candidateSha256": "a2975c055546509d6848b9d5de47bd5cba3ae4fee1f7785a9c73dd10307d2887",
+  "checks": [
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-territory-flood-scalar-r3.mjs'",
+      "exitCode": 0,
+      "evidence": "verification.json"
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/engine-perf-r3.mjs' --candidate 'local_artifacts/territory-performance-20261022-r3/candidates/flood-scalar/GameEngine.js' --label flood-scalar --verify",
+      "exitCode": 0,
+      "evidence": "equivalence.json"
+    }
+  ],
+  "sha256": {
+    "web/web前端/tests/verify-territory-flood-r3.mjs": "341f66aa0ecf841190ac3fe0d0d87c69308a06680f6a9086268d52915b2e82d1",
+    "web/web前端/tests/verify-territory-flood-scalar-r3.mjs": "d3c59e3f7bfcfb72fb0fa5f8b95cc21a413e161e7ac65251190292835d04325d",
+    "web/web前端/tests/engine-perf-r3.mjs": "0e1635d6abdf38c2f90001b61b5f3caf64db73852f33170e9adab28cee8261fc",
+    "docs/verification/territory-performance-20261022-r3/flood-scalar/verification.json": "915f1a749d9dc3686edcd831e47ac392da2cc84edcf1ecb4dd9750015cec21af",
+    "docs/verification/territory-performance-20261022-r3/flood-scalar/boolean-suite/verification.json": "bed88374678838a55e42aa01b4c251907bc3062d8359cbd8985225e66648cd67",
+    "docs/verification/territory-performance-20261022-r3/flood-scalar/equivalence.json": "0456cfb560dd401fb06eef5bc0fc8c54da36fad249709c9e19514bc1ec22ccd1"
+  }
+}

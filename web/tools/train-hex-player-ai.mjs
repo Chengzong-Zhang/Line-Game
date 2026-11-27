@@ -1,3 +1,5 @@
+import { rejectRetiredTrainingEntry } from "./training-policy-v1.mjs";
+rejectRetiredTrainingEntry("train-hex-player-ai-v1");
 // Bounded, resumable CPU imitation training. Raw samples stay local.
 import { createHash } from "node:crypto";
 import { readFile, writeFile, mkdir, rename, unlink, access } from "node:fs/promises";

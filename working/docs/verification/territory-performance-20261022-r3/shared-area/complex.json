@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "scope": "Exact Node computation; cold fresh engines separate from optional identical-repeat query. No browser/device display claim.",
+  "hashes": {
+    "baseline": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "current": "40e012770ea36741099b4a4db02b6ebea4419a5df3ef05639872a74e73f2164e"
+  },
+  "samples": 1,
+  "warmups": 0,
+  "runtimeWarmup": "One long-lived Node Worker per variant; sequential alternating samples; every sample constructs a new Engine and restores the same state, retaining no previous per-engine dependency cache.",
+  "cases": [
+    {
+      "name": "dispersed-hexagon-15-six",
+      "exact": true,
+      "resultSha256": "70265fef2171cb52629e7d8e251e4e6218843f277acc0ee6f3ea955c2a4a5b5a",
+      "times": {
+        "baseline": [
+          {
+            "coldMs": 8252.2341,
+            "repeatMs": null
+          }
+        ],
+        "current": [
+          {
+            "coldMs": 5217.2754,
+            "repeatMs": null
+          }
+        ]
+      },
+      "baselineMedianMs": 8252.2341,
+      "currentMedianMs": 5217.2754
+    }
+  ]
+}

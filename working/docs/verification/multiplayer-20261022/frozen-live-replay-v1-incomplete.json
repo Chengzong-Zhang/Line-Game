@@ -1,0 +1,17 @@
+{
+  "schema": "lifeline-multiplayer-live-replay-v1-incomplete",
+  "status": "INCOMPLETE_STOPPED",
+  "stoppedAt": "2026-10-22T14:24:49.6497462Z",
+  "processId": 87684,
+  "cpuSeconds": 1116.046875,
+  "command": "\"C:\\Program Files\\nodejs\\node.exe\" web/web前端/tests/verify-multiplayer-dataset-live-rules.mjs local_artifacts/multiplayer-20261022/data-v2 docs/verification/multiplayer-20261022/frozen-live-replay-audit.json",
+  "reason": "Full scoring of all 93 truncated final states has unbounded observed cost. Parent approved narrower v2 gate: all rule transitions plus actual terminal labels only.",
+  "completedEpisodeCount": null,
+  "comparisonResult": "No final PASS produced. No per-episode progress was persisted by v1. No completeness or equivalence claim.",
+  "sourceHashes": {
+    "web/web前端/GameEngine.js": "87afbebea93eecd84ec407b05a3ab3e0320c5b63b0d3598cc9a973739f8d1bd2",
+    "local_artifacts/multiplayer-20261022/data-v2/manifest.json": "0df70ae3d09bb9378116600ce82a162719040370ac7b82214d8bca31cd72992b",
+    "local_artifacts/multiplayer-20261022/data-v2/frozen/GameEngine.js": "1545a4678e488057d70b5b3f038a42c9393b17b125afb2e45f769acd45d85b5c",
+    "web/web前端/tests/verify-multiplayer-dataset-live-rules.mjs": "55425ec110d9a33a1aa2b0a75f611c4e2192712569f1865bb891101e7d4d6ec8"
+  }
+}

@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIFELINE 候选 AI 浏览器检查</title>
+<style>body{font:16px system-ui;max-width:1000px;margin:30px auto;padding:0 16px;background:#f5f2ea;color:#24364b}button{font:inherit;padding:12px 18px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:18px}p{line-height:1.6}</style>
+<h1>候选 AI 浏览器检查</h1>
+<p>固定运行 28 个常驻 Worker 请求和 12 个新建 Worker 请求，记录收到完整结果的时间。每个完成请求立即保存，错误和首次慢响应都会保留。</p>
+<p>这是独立候选检查。通过本页不表示已经加入游戏，也不表示所有设备和局面都能在一秒内完成。</p>
+<button id="start">开始固定 40 个请求</button><p id="status" role="status">等待开始。</p><pre id="report">尚未运行。</pre>
+<script type="module" src="/heuristic-candidate-browser-v2.mjs"></script></html>

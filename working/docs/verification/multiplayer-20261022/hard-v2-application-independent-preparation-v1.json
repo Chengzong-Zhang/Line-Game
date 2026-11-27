@@ -1,0 +1,66 @@
+{
+  "schema": "lifeline-hard-v2-application-reverse-audit-v1",
+  "status": "PASS_UNUSED_APPLICATION_REVERSE_DERIVATION",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\audit-hard-v2-application-preparation-v1.mjs",
+    "docs/verification/multiplayer-20261022/hard-v2-application-independent-preparation-v1.json"
+  ],
+  "preparationPath": "docs/verification/multiplayer-20261022/hard-v2-application-preparation-v1.json",
+  "preparationSha256": "9eab3356a71242a182069d5368504942a390009691422c0a8db5a5f86f3403df",
+  "harnessSha256": "22b907a4dd179c13879a415364aa8611e2898ea08ddd9f2456a4cd7864c91e0e",
+  "sourceHashes": {
+    "web/tools/experiments/hard-heuristic-anytime-v2.manifest.json": "8d89b9074be7a79b706a345eedfeda2d174337061e9424ebe8ff526ba41668bc",
+    "web/tools/experiments/MultiplayerHardHeuristicValue.generated.mjs": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "web/tools/experiments/HardDeadlineFallbackV2.mjs": "cdd43cceda9f75cd0fa6361563a34e8ec6fd07ba9115a16fc85997bd4d311da2",
+    "web/tools/experiments/MultiplayerHardHeuristicRolloutV2.generated.mjs": "391f2f5f24fe19ea11120fb0300e846e37baacbc114a38757e03c15b3231bad2",
+    "web/tools/experiments/MultiplayerHardHeuristicRuntimeV2.generated.mjs": "89d41f1181812f65010f8b913ff52cfd6f466da04eddf02120136eb019d22aed",
+    "web/web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "web/web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "web/web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "web/web前端/ThreePlayerSearchAI.js": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2"
+  },
+  "outputHashes": {
+    "web/web前端/MultiplayerHardValue.js": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "web/web前端/MultiplayerHardFallback.js": "e925d9e3d5427e952793bbf4ade101c0cabd5d9cf24d0b64e85e2dedc03eccea",
+    "web/web前端/MultiplayerHardRollout.js": "f7208dcd794f684b80c8ffb2d8d6a5a1e06fda5a3a1a4ebf090b19dd8b9db5c7",
+    "web/web前端/MultiplayerHardRuntime.js": "a8fdbd6038a5a0c9782b3d91f792f302796d13ccf24353a2b4eff2803a5d4322"
+  },
+  "dependencyHashes": {
+    "web/web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "web/web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "web/web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "web/web前端/ThreePlayerSearchAI.js": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2"
+  },
+  "runtimeSha256": "f7c63ec64a32a9af50b4861b77d41594e4dd73f890fbd5b72a39ca8d59a63f7f",
+  "rows": [
+    {
+      "file": "MultiplayerHardValue.js",
+      "original": "MultiplayerHardHeuristicValue.generated.mjs",
+      "reconstructedSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+      "exact": true
+    },
+    {
+      "file": "MultiplayerHardFallback.js",
+      "original": "HardDeadlineFallbackV2.mjs",
+      "reconstructedSourceSha256": "cdd43cceda9f75cd0fa6361563a34e8ec6fd07ba9115a16fc85997bd4d311da2",
+      "exact": true
+    },
+    {
+      "file": "MultiplayerHardRollout.js",
+      "original": "MultiplayerHardHeuristicRolloutV2.generated.mjs",
+      "reconstructedSourceSha256": "391f2f5f24fe19ea11120fb0300e846e37baacbc114a38757e03c15b3231bad2",
+      "exact": true
+    },
+    {
+      "file": "MultiplayerHardRuntime.js",
+      "original": "MultiplayerHardHeuristicRuntimeV2.generated.mjs",
+      "reconstructedSourceSha256": "89d41f1181812f65010f8b913ff52cfd6f466da04eddf02120136eb019d22aed",
+      "exact": true
+    }
+  ],
+  "limits": [
+    "Static reverse-derivation only. No search, timing, strength or browser test.",
+    "Application routing remains unchanged. Later routing must retain implementation/provenance metadata and pass separate verification."
+  ]
+}

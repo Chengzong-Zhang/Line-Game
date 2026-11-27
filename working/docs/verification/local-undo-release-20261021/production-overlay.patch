@@ -1,0 +1,909 @@
+--- production/AIEngine.js
++++ candidate/AIEngine.js
+@@ -1,4 +1,4 @@
+-import { GameEngine, Player, PointState } from "./GameEngine.js?v=20261021-boardshapes-release1";
++import { GameEngine, Player, PointState } from "./GameEngine.js?v=20261021-undo-release1";
+ 
+ function pointKey(point) {
+   return `${point[0]},${point[1]}`;
+--- production/AIWorker.js
++++ candidate/AIWorker.js
+@@ -1,10 +1,10 @@
+-import { GameEngine } from "./GameEngine.js?v=20261021-boardshapes-release1";
+-import { deserializeEngineEdges } from "./AIStateProtocol.js?v=20261021-boardshapes-release1";
+-import { GreedyAI, MCTSAI, MinimaxAI, restoreState } from "./AIEngine.js?v=20261021-boardshapes-release1";
+-import { loadResearchModel, NeuralPUCTAI } from "./ResearchAI.js?v=20261021-boardshapes-release1";
+-import { loadModelFreeModel, ModelFreeAI } from "./ModelFreeAI.js?v=20261021-boardshapes-release1";
+-import { loadThreePlayerModel, ThreePlayerAI } from "./ThreePlayerModels.js?v=20261021-boardshapes-release1";
+-import { loadHexPlayerModel, HexPlayerAI } from "./HexPlayerAI.js?v=20261021-boardshapes-release1";
++import { GameEngine } from "./GameEngine.js?v=20261021-undo-release1";
++import { deserializeEngineEdges } from "./AIStateProtocol.js?v=20261021-undo-release1";
++import { GreedyAI, MCTSAI, MinimaxAI, restoreState } from "./AIEngine.js?v=20261021-undo-release1";
++import { loadResearchModel, NeuralPUCTAI } from "./ResearchAI.js?v=20261021-undo-release1";
++import { loadModelFreeModel, ModelFreeAI } from "./ModelFreeAI.js?v=20261021-undo-release1";
++import { loadThreePlayerModel, ThreePlayerAI } from "./ThreePlayerModels.js?v=20261021-undo-release1";
++import { loadHexPlayerModel, HexPlayerAI } from "./HexPlayerAI.js?v=20261021-undo-release1";
+ 
+ self.onmessage = async (event) => {
+   if (event.data?.type !== "COMPUTE") {
+--- production/CrossPlatformNetwork.js
++++ candidate/CrossPlatformNetwork.js
+@@ -1,5 +1,5 @@
+-import NetworkManager, { ClientEvent, ServerEvent } from "./NetworkManager.js?v=20261021-boardshapes-release1";
+-import { SharedRoomClient, sharedApiOrigin } from "./SharedRoomClient.js?v=20261021-boardshapes-release1";
++import NetworkManager, { ClientEvent, ServerEvent } from "./NetworkManager.js?v=20261021-undo-release1";
++import { SharedRoomClient, sharedApiOrigin } from "./SharedRoomClient.js?v=20261021-undo-release1";
+ 
+ // Preserve existing four-digit Web rooms; eight-character rooms share the
+ // authoritative Mini Game service. Callers still use the Web UI/controller API.
+--- production/GameController.js
++++ candidate/GameController.js
+@@ -1,11 +1,11 @@
+-import GameEngine, { Player, TerritoryRulesVersion, PLAYER_ORDER, getBoardPositions, resolveBoardShape } from "./GameEngine.js?v=20261021-boardshapes-release1";
+-import Renderer from "./Renderer.js?v=20261021-boardshapes-release1";
+-import { ServerEvent } from "./NetworkManager.js?v=20261021-boardshapes-release1";
+-import { serializeEngineState } from "./AIStateProtocol.js?v=20261021-boardshapes-release1";
++import GameEngine, { Player, TerritoryRulesVersion, PLAYER_ORDER, getBoardPositions, resolveBoardShape } from "./GameEngine.js?v=20261021-undo-release1";
++import Renderer from "./Renderer.js?v=20261021-undo-release1";
++import { ServerEvent } from "./NetworkManager.js?v=20261021-undo-release1";
++import { serializeEngineState } from "./AIStateProtocol.js?v=20261021-undo-release1";
+ import {
+   OneShotTerritoryWorker,
+   applyTerritoryWorkerResult,
+-} from "./TerritoryWorkerSession.js?v=20261021-boardshapes-release1";
++} from "./TerritoryWorkerSession.js?v=20261021-undo-release1";
+ 
+ // GameController 鏄墠绔殑鈥滆兌姘村眰鈥濓細
+ // 瀹冩妸 Model(GameEngine)銆乂iew(Renderer) 鍜岃仈鏈哄眰(NetworkManager) 涓茶捣鏉ワ紝
+@@ -57,7 +57,7 @@
+       ? options.createTerritoryWorker
+       : (typeof globalThis.Worker === "function"
+         ? () => new globalThis.Worker(
+-            new URL("./TerritoryWorker.js?v=20261021-boardshapes-release1", import.meta.url),
++            new URL("./TerritoryWorker.js?v=20261021-undo-release1", import.meta.url),
+             { type: "module" },
+           )
+         : null);
+--- production/HexPlayerAI.js
++++ candidate/HexPlayerAI.js
+@@ -1,4 +1,4 @@
+-import { restoreState, saveState } from "./AIEngine.js?v=20261021-boardshapes-release1";
++import { restoreState, saveState } from "./AIEngine.js?v=20261021-undo-release1";
+ 
+ export const HEX_PLAYER_MODEL_ID = "hex-player-policy-v1";
+ export const HEX_PLAYER_FEATURES = Object.freeze([
+@@ -7,7 +7,7 @@
+   "own_coverage_gain", "attack", "own_line", "distance_from_home", "centrality",
+   "own_frontier", "opponent_frontier_lead",
+ ]);
+-const MODEL_URL = new URL("./assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1", import.meta.url);
++const MODEL_URL = new URL("./assets/research-ai/hex-player-policy-v1.json?v=20261021-undo-release1", import.meta.url);
+ let modelPromise = null;
+ 
+ // Integer-index scans avoid constructing coordinate strings for each player's
+--- production/HintWorkerSession.js
++++ candidate/HintWorkerSession.js
+@@ -1,7 +1,7 @@
+ import {
+   captureWorkerRequest,
+   isWorkerResultForRequest,
+-} from "./AIStateProtocol.js?v=20261021-boardshapes-release1";
++} from "./AIStateProtocol.js?v=20261021-undo-release1";
+ 
+ function noop() {}
+ 
+--- production/index.html
++++ candidate/index.html
+@@ -4,7 +4,7 @@
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <title>生命线 | LIFELINE</title>
+-    <link rel="stylesheet" href="./styles.css?v=20261021-boardshapes-release1" />
++    <link rel="stylesheet" href="./styles.css?v=20261021-undo-release1" />
+     <script>
+       window.MathJax = {
+         tex: {
+@@ -23,6 +23,6 @@
+   <body>
+     <div id="app"></div>
+     <noscript>需要启用 JavaScript 才能运行这个游戏。JavaScript must be enabled to run this game.</noscript>
+-    <script type="module" src="./main.js?v=20261021-boardshapes-release1"></script>
++    <script type="module" src="./main.js?v=20261021-undo-release1"></script>
+   </body>
+ </html>
+--- production/LocalAIModes.js
++++ candidate/LocalAIModes.js
+@@ -1,4 +1,4 @@
+-import { DEFAULT_RESEARCH_VERSION, RESEARCH_FAMILIES, TRANSFER_SEEDS, researchProfile } from "./ResearchAIOptions.js?v=20261021-boardshapes-release1";
++import { DEFAULT_RESEARCH_VERSION, RESEARCH_FAMILIES, TRANSFER_SEEDS, researchProfile } from "./ResearchAIOptions.js?v=20261021-undo-release1";
+ 
+ export const LOCAL_PLAYER_CHOICES = Object.freeze([
+   "human", "minimax", ...RESEARCH_FAMILIES, "dqn", "ppo", "sac", "gail", "gan",
+--- production/LocalGameSession.js
++++ candidate/LocalGameSession.js
+@@ -1,6 +1,7 @@
+-import { ALL_LOCAL_PLAYER_CHOICES, normalizeLocalPlayers, usesGenericBoardAI } from "./LocalAIModes.js?v=20261021-boardshapes-release1";
+-import { startingPointSettings } from "./StartingPoints.js?v=20261021-boardshapes-release1";
+-import { resolveBoardShape } from "./GameEngine.js?v=20261021-boardshapes-release1";
++import { ALL_LOCAL_PLAYER_CHOICES, normalizeLocalPlayers, usesGenericBoardAI } from "./LocalAIModes.js?v=20261021-undo-release1";
++import { startingPointSettings } from "./StartingPoints.js?v=20261021-undo-release1";
++import { resolveBoardShape } from "./GameEngine.js?v=20261021-undo-release1";
++import { normalizeUndoUsage } from "./LocalUndo.js?v=20261021-undo-release1";
+ 
+ const LOCAL_GAME_SESSION_FORMAT = "lifeline-local-session";
+ const PLAYER_COLORS = Object.freeze(["BLACK", "WHITE", "PURPLE", "GREEN", "ORANGE", "CYAN"]);
+@@ -17,6 +18,8 @@
+   "turnTimeLimitSeconds",
+   "hintEnabled",
+   "hintMaxCount",
++  "undoEnabled",
++  "undoMaxCount",
+ ]);
+ 
+ function cloneJson(value) {
+@@ -115,7 +118,9 @@
+     savedAt: Number.isFinite(Number(value.savedAt)) ? Number(value.savedAt) : 0,
+     settings,
+     actions,
+-    ...(match ? { match: { players: normalizeLocalPlayers(match.players, settings.playerCount, settings.boardShape), started: match.started, paused: match.paused } } : {}),
++    ...(match ? { match: { players: normalizeLocalPlayers(match.players, settings.playerCount, settings.boardShape), started: match.started, paused: match.paused,
++      ...(match.undo ? { undo: normalizeUndoUsage(match.undo) } : {}),
++    } } : {}),
+   };
+ }
+ 
+@@ -136,7 +141,9 @@
+     savedAt: Date.now(),
+     settings: normalizedSettings,
+     actions: normalizedActions,
+-    ...(match ? { match: { players: normalizeLocalPlayers(match.players, normalizedSettings.playerCount, normalizedSettings.boardShape), started: Boolean(match.started), paused: Boolean(match.paused) } } : {}),
++    ...(match ? { match: { players: normalizeLocalPlayers(match.players, normalizedSettings.playerCount, normalizedSettings.boardShape), started: Boolean(match.started), paused: Boolean(match.paused),
++      ...(match.undo ? { undo: normalizeUndoUsage(match.undo) } : {}),
++    } } : {}),
+   };
+ }
+ 
+--- production/LocalPlayerSetup.js
++++ candidate/LocalPlayerSetup.js
+@@ -1,5 +1,5 @@
+-import { LOCAL_PLAYER_CHOICES, THREE_PLAYER_CHOICES, HEX_PLAYER_CHOICES, GENERIC_PLAYER_CHOICES, usesGenericBoardAI, normalizeLocalPlayers } from "./LocalAIModes.js?v=20261021-boardshapes-release1";
+-import { RESEARCH_FAMILIES, TRANSFER_SEEDS } from "./ResearchAIOptions.js?v=20261021-boardshapes-release1";
++import { LOCAL_PLAYER_CHOICES, THREE_PLAYER_CHOICES, HEX_PLAYER_CHOICES, GENERIC_PLAYER_CHOICES, usesGenericBoardAI, normalizeLocalPlayers } from "./LocalAIModes.js?v=20261021-undo-release1";
++import { RESEARCH_FAMILIES, TRANSFER_SEEDS } from "./ResearchAIOptions.js?v=20261021-undo-release1";
+ 
+ export default {
+   name: "LocalPlayerSetup",
+--- production/LocalUndo.js
++++ candidate/LocalUndo.js
+@@ -0,0 +1,54 @@
++import GameEngine from "./GameEngine.js?v=20261021-undo-release1";
++
++// Ask the rule engine for actors: automatic skips can change the turn order.
++const COLORS = ["BLACK", "WHITE", "PURPLE", "GREEN", "ORANGE", "CYAN"];
++export const UNDO_MAX_COUNT_MIN = 1;
++export const UNDO_MAX_COUNT_MAX = 10;
++export const DEFAULT_UNDO_MAX_COUNT = 3;
++
++export function normalizeUndoUsage(value = {}) {
++  return {
++    usedCount: Number.isInteger(value?.usedCount) && value.usedCount >= 0 ? value.usedCount : 0,
++    blockedPlayers: COLORS.filter((color) => Array.isArray(value?.blockedPlayers) && value.blockedPlayers.includes(color)),
++  };
++}
++
++export function recordUndoAction(usage, player) {
++  const next = normalizeUndoUsage(usage);
++  next.blockedPlayers = next.blockedPlayers.filter((color) => color !== player);
++  return next;
++}
++
++export function localUndoTimeline(settings, actions) {
++  const engine = new GameEngine({ ...settings, deferTerritoryUpdates: true });
++  const timeline = [];
++  const replay = engine.replayBatch((candidate) => {
++    for (const action of actions) {
++      const player = action.type === "player_resign" ? action.color : candidate.currentPlayer;
++      const result = action.type === "player_move" ? candidate.playMove(action.point)
++        : action.type === "player_skip" ? candidate.skipTurn()
++          : action.type === "player_resign" ? candidate.resignPlayer(action.color) : null;
++      if (!result?.success) return { success: false };
++      timeline.push({ player, type: action.type });
++    }
++    return { success: true };
++  });
++  return replay.success ? timeline : null;
++}
++
++export function planLocalUndo({ settings, actions, players, currentPlayer, usage, timeline = localUndoTimeline(settings, actions) }) {
++  const humans = COLORS.slice(0, settings.playerCount).filter((color) => players[color]?.choice === "human");
++  if (!humans.length || !timeline) return null;
++  // During an AI reply, the last human who acted can still take that move back.
++  const player = humans.includes(currentPlayer) ? currentPlayer
++    : [...timeline].reverse().find((action) => humans.includes(action.player))?.player;
++  if (!player || normalizeUndoUsage(usage).blockedPlayers.includes(player)) return null;
++  const index = timeline.findLastIndex((action) => action.player === player);
++  if (index < 0 || timeline[index].type !== "player_move") return null;
++  return { player, actionIndex: index, affectedPlayers: [...new Set(timeline.slice(index).map((action) => action.player))] };
++}
++
++export function consumeLocalUndo(usage, plan) {
++  const next = normalizeUndoUsage(usage);
++  return { usedCount: next.usedCount + 1, blockedPlayers: [...new Set([...next.blockedPlayers, ...plan.affectedPlayers])] };
++}
+--- production/main.js
++++ candidate/main.js
+@@ -3,7 +3,7 @@
+   "https://unpkg.com/vue@3/dist/vue.global.prod.js",
+   "https://fastly.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js",
+ ];
+-const APP_ASSET_VERSION = "20261021-boardshapes-release1";
++const APP_ASSET_VERSION = "20261021-undo-release1";
+ 
+ // main.js 只做两件事：
+ // 1. 确保浏览器拿到 Vue 运行时
+--- production/OnlineApp.js
++++ candidate/OnlineApp.js
+@@ -1,18 +1,18 @@
+-import GameController from "./GameController.js?v=20261021-boardshapes-release1";
+-import { Player } from "./GameEngine.js?v=20261021-boardshapes-release1";
+-import { captureWorkerRequest, isWorkerResultForRequest, serializeEngineState } from "./AIStateProtocol.js?v=20261021-boardshapes-release1";
+-import { RESEARCH_FAMILIES, TRANSFER_SEEDS, researchProfile } from "./ResearchAIOptions.js?v=20261021-boardshapes-release1";
++import GameController from "./GameController.js?v=20261021-undo-release1";
++import { Player } from "./GameEngine.js?v=20261021-undo-release1";
++import { captureWorkerRequest, isWorkerResultForRequest, serializeEngineState } from "./AIStateProtocol.js?v=20261021-undo-release1";
++import { RESEARCH_FAMILIES, TRANSFER_SEEDS, researchProfile } from "./ResearchAIOptions.js?v=20261021-undo-release1";
+ import {
+   OneShotHintWorker,
+   applyHintWorkerResult,
+-} from "./HintWorkerSession.js?v=20261021-boardshapes-release1";
+-import { ClientEvent, ServerEvent, resolveWebSocketUrl } from "./NetworkManager.js?v=20261021-boardshapes-release1";
+-import NetworkManager from "./CrossPlatformNetwork.js?v=20261021-boardshapes-release1";
++} from "./HintWorkerSession.js?v=20261021-undo-release1";
++import { ClientEvent, ServerEvent, resolveWebSocketUrl } from "./NetworkManager.js?v=20261021-undo-release1";
++import NetworkManager from "./CrossPlatformNetwork.js?v=20261021-undo-release1";
+ import {
+   applyRoomSnapshotWithPostCommit,
+   coordinateControllerRoomSnapshot,
+   registerRoomSnapshotResponseListeners,
+-} from "./OnlineRoomSync.js?v=20261021-boardshapes-release1";
++} from "./OnlineRoomSync.js?v=20261021-undo-release1";
+ import {
+   createEmptyAuth as createAppEmptyAuth,
+   GRID_SIZE_OPTIONS as APP_GRID_SIZE_OPTIONS,
+@@ -30,7 +30,7 @@
+   normalizeGameSettings as normalizeAppGameSettings,
+   persistAuth as persistAppAuth,
+   persistSession as persistAppSession,
+-} from "./OnlineAppState.js?v=20261021-boardshapes-release1";
++} from "./OnlineAppState.js?v=20261021-undo-release1";
+ import {
+   formatArea as formatAppArea,
+   formatConnectionState as formatAppConnectionState,
+@@ -44,8 +44,8 @@
+   UI_STYLE_STORAGE_KEY,
+   UI_STYLE_ACADEMIC,
+   localizeErrorMessage as localizeAppErrorMessage,
+-} from "./OnlineAppI18n.js?v=20261021-boardshapes-release1";
+-import { ensureGuideRuleImages, getGuideMarkdown, getGuideMarkdownAsset, parseGuideMarkdown } from "./GuideContent.js?v=20261021-boardshapes-release1";
++} from "./OnlineAppI18n.js?v=20261021-undo-release1";
++import { ensureGuideRuleImages, getGuideMarkdown, getGuideMarkdownAsset, parseGuideMarkdown } from "./GuideContent.js?v=20261021-undo-release1";
+ import {
+   TUTORIAL_LEVELS,
+   getTutorialEngineSettings,
+@@ -53,25 +53,26 @@
+   getTutorialLevel,
+   isTutorialTarget,
+   isTutorialRestrictionAttempt,
+-} from "./TutorialRunner.js?v=20261021-boardshapes-release1";
++} from "./TutorialRunner.js?v=20261021-undo-release1";
+ import {
+   appendLocalGameAction,
+   clearLocalGameSession,
+   createLocalGameSession,
+   loadLocalGameSession,
+   persistLocalGameSession,
+-} from "./LocalGameSession.js?v=20261021-boardshapes-release1";
++} from "./LocalGameSession.js?v=20261021-undo-release1";
+ import {
+   createReplayDocument,
+   downloadReplayDocument,
+   parseAndValidateReplay,
+-} from "./ReplayCodec.js?v=20261021-boardshapes-release1";
+-import { TrainingContribution, ContributionPanel } from "./TrainingContribution.js?v=20261021-boardshapes-release1";
+-import { localAIPlayer, localMatchActors, localMatchMode, localPlayerProfile, normalizeLocalPlayers, loadLocalMatchPreferences, persistLocalMatchPreferences } from "./LocalAIModes.js?v=20261021-boardshapes-release1";
+-import LocalPlayerSetup from "./LocalPlayerSetup.js?v=20261021-boardshapes-release1";
+-import StartingPointSetup from "./StartingPointSetup.js?v=20261021-boardshapes-release1";
+-import { randomInitialPositions, startingPointSettings } from "./StartingPoints.js?v=20261021-boardshapes-release1";
+-import { resolveInitialPositions, resolveBoardShape } from "./GameEngine.js?v=20261021-boardshapes-release1";
++} from "./ReplayCodec.js?v=20261021-undo-release1";
++import { TrainingContribution, ContributionPanel } from "./TrainingContribution.js?v=20261021-undo-release1";
++import { localAIPlayer, localMatchActors, localMatchMode, localPlayerProfile, normalizeLocalPlayers, loadLocalMatchPreferences, persistLocalMatchPreferences } from "./LocalAIModes.js?v=20261021-undo-release1";
++import LocalPlayerSetup from "./LocalPlayerSetup.js?v=20261021-undo-release1";
++import StartingPointSetup from "./StartingPointSetup.js?v=20261021-undo-release1";
++import { randomInitialPositions, startingPointSettings } from "./StartingPoints.js?v=20261021-undo-release1";
++import { resolveInitialPositions, resolveBoardShape } from "./GameEngine.js?v=20261021-undo-release1";
++import { normalizeUndoUsage, recordUndoAction, localUndoTimeline, planLocalUndo, consumeLocalUndo } from "./LocalUndo.js?v=20261021-undo-release1";
+ 
+ const {
+   computed,
+@@ -635,6 +636,8 @@
+     "update:turn-time-limit-seconds",
+     "update:hint-enabled",
+     "update:hint-max-count",
++    "update:undo-enabled",
++    "update:undo-max-count",
+     "update-local-player",
+     "update:start-player",
+     "swap-local-players",
+@@ -677,6 +680,8 @@
+       type: Number,
+       default: 3,
+     },
++    undoEnabled: { type: Boolean, default: false },
++    undoMaxCount: { type: Number, default: 3 },
+     localPlayers: { type: Object, required: true },
+     startPlayer: { type: String, required: true },
+     localPending: { type: Boolean, default: true },
+@@ -888,7 +893,22 @@
+               @change="$emit('update:hint-max-count', Number($event.target.value))"
+             />
+           </div>
++          <div v-if="aiAvailable">
++            <label class="field-label" for="undo-enabled">{{ texts.undoSwitchLabel }}</label>
++            <label class="toggle-field" for="undo-enabled">
++              <input id="undo-enabled" type="checkbox" :checked="undoEnabled"
++                :disabled="busy || settingsLocked" @change="$emit('update:undo-enabled', $event.target.checked)" />
++              <span>{{ undoEnabled ? texts.toggleOn : texts.toggleOff }}</span>
++            </label>
++          </div>
++          <div v-if="aiAvailable">
++            <label class="field-label" for="undo-max-count">{{ texts.undoMaxCountLabel }}</label>
++            <input id="undo-max-count" class="input-field input-field-compact" type="number" min="1" max="10"
++              :value="undoMaxCount" :disabled="busy || settingsLocked || !undoEnabled"
++              @change="$emit('update:undo-max-count', Number($event.target.value))" />
++          </div>
+             </div>
++            <p v-if="aiAvailable && undoEnabled" class="help-copy">{{ texts.undoHelp }}</p>
+           </div>
+         </div>
+       </div>
+@@ -1316,7 +1336,7 @@
+ 
+ const ControlPanel = {
+   name: "ControlPanel",
+-  emits: ["skip", "reset", "emoji", "hint", "toggle-ai-duel"],
++  emits: ["skip", "reset", "emoji", "hint", "undo", "toggle-ai-duel"],
+   props: {
+     aiDuel: { type: Boolean, default: false },
+     aiDuelPaused: { type: Boolean, default: false },
+@@ -1376,6 +1396,9 @@
+       type: Number,
+       default: 3,
+     },
++    undoEnabled: { type: Boolean, default: false },
++    undoRemainingCount: { type: Number, default: 0 },
++    undoDisabled: { type: Boolean, default: true },
+     hintThinking: {
+       type: Boolean,
+       default: false,
+@@ -1478,6 +1501,10 @@
+             @click="$emit('hint')"
+           >
+             {{ hintLabel }}
++          </button>
++          <button v-if="!multiplayerEnabled && undoEnabled" type="button" class="action-button action-button-primary"
++            :disabled="undoDisabled" :title="texts.undoHelp" @click="$emit('undo')">
++            {{ texts.undoRemaining(undoRemainingCount) }}
+           </button>
+           <button class="action-button action-button-primary" :class="{ 'tutorial-action-target': tutorialSkipTarget }" :disabled="skipDisabled" @click="$emit('skip')">
+             {{ texts.skipTurnAction }}
+@@ -2991,6 +3018,9 @@
+     const selectedHintEnabled = ref(initialSettings.hintEnabled);
+     const selectedHintMaxCount = ref(initialSettings.hintMaxCount);
+     const hintRemainingCount = ref(0);
++    const selectedUndoEnabled = ref(initialSettings.undoEnabled);
++    const selectedUndoMaxCount = ref(initialSettings.undoMaxCount);
++    const undoUsage = ref(normalizeUndoUsage(storedLocalGame?.match?.undo));
+     const hintThinking = ref(false);
+     const hintFeedback = ref("");
+     const actionFeedback = ref("");
+@@ -3142,10 +3172,10 @@
+     let activeAiRequestId = null;
+     let activeAiRequest = null;
+     const hintWorkerSession = new OneShotHintWorker(
+-      () => new Worker(new URL("./AIWorker.js?v=20261021-boardshapes-release1", import.meta.url), { type: "module" }),
++      () => new Worker(new URL("./AIWorker.js?v=20261021-undo-release1", import.meta.url), { type: "module" }),
+     );
+     const aiComparisonWorkerSession = new OneShotHintWorker(
+-      () => new Worker(new URL("./AIWorker.js?v=20261021-boardshapes-release1", import.meta.url), { type: "module" }),
++      () => new Worker(new URL("./AIWorker.js?v=20261021-undo-release1", import.meta.url), { type: "module" }),
+     );
+     const chatEmojiTimeoutIds = new Set();
+ 
+@@ -3191,7 +3221,7 @@
+ 
+     const ensureAiWorker = () => {
+       if (!aiWorker && canRunLocalAI()) {
+-        aiWorker = new Worker(new URL("./AIWorker.js?v=20261021-boardshapes-release1", import.meta.url), { type: "module" });
++        aiWorker = new Worker(new URL("./AIWorker.js?v=20261021-undo-release1", import.meta.url), { type: "module" });
+         const worker = aiWorker;
+         aiWorker.onmessage = (event) => {
+           if (event.data?.type !== "RESULT" && event.data?.type !== "ERROR") {
+@@ -3373,7 +3403,7 @@
+           return;
+         }
+         try {
+-          const response = await fetch(`${asset}?v=20261020-three1`, { cache: "no-cache" });
++          const response = await fetch(`${asset}?v=20261021-undo-release1`, { cache: "no-cache" });
+           if (response.ok) {
+             nextOverrides[key] = await response.text();
+           }
+@@ -3398,7 +3428,7 @@
+       authFeedbackTone.value = "error";
+     });
+ 
+-    watch([selectedPlayerCount, selectedBoardShape, selectedGridSize, selectedStartPlayer, selectedRulesVersion, selectedTurnTimerEnabled, selectedTurnTimeLimitSeconds, selectedHintEnabled, selectedHintMaxCount], ([
++    watch([selectedPlayerCount, selectedBoardShape, selectedGridSize, selectedStartPlayer, selectedRulesVersion, selectedTurnTimerEnabled, selectedTurnTimeLimitSeconds, selectedHintEnabled, selectedHintMaxCount, selectedUndoEnabled, selectedUndoMaxCount], ([
+       playerCount,
+       boardShape,
+       gridSize,
+@@ -3408,6 +3438,8 @@
+       turnTimeLimitSeconds,
+       hintEnabled,
+       hintMaxCount,
++      undoEnabled,
++      undoMaxCount,
+     ], [
+       previousPlayerCount,
+       previousBoardShape,
+@@ -3418,6 +3450,8 @@
+       previousTurnTimeLimitSeconds,
+       previousHintEnabled,
+       previousHintMaxCount,
++      previousUndoEnabled,
++      previousUndoMaxCount,
+     ] = []) => {
+       if (syncingRemoteSettings || tutorialActive.value) {
+         return;
+@@ -3447,6 +3481,8 @@
+         turnTimeLimitSeconds,
+         hintEnabled,
+         hintMaxCount,
++        undoEnabled,
++        undoMaxCount,
+         ...(roomStatus.value === "solo" ? selectedStartingPoints.value : {}),
+       });
+       selectedPlayerCount.value = normalized.playerCount;
+@@ -3462,6 +3498,8 @@
+       selectedTurnTimeLimitSeconds.value = normalized.turnTimeLimitSeconds;
+       selectedHintEnabled.value = normalized.hintEnabled;
+       selectedHintMaxCount.value = normalized.hintMaxCount;
++      selectedUndoEnabled.value = normalized.undoEnabled;
++      selectedUndoMaxCount.value = normalized.undoMaxCount;
+       syncSession();
+ 
+       const gameAffectingChanged = normalized.playerCount !== previousPlayerCount
+@@ -3472,7 +3510,9 @@
+         || normalized.turnTimerEnabled !== previousTurnTimerEnabled
+         || normalized.turnTimeLimitSeconds !== previousTurnTimeLimitSeconds;
+       const hintChanged = normalized.hintEnabled !== previousHintEnabled
+-        || normalized.hintMaxCount !== previousHintMaxCount;
++        || normalized.hintMaxCount !== previousHintMaxCount
++        || normalized.undoEnabled !== previousUndoEnabled
++        || normalized.undoMaxCount !== previousUndoMaxCount;
+ 
+       if (roomStatus.value === "solo" && controller.value) {
+         // Settings are a draft until Start; keep the live board and saved evidence.
+@@ -3590,6 +3630,8 @@
+           turnTimeLimitSeconds: selectedTurnTimeLimitSeconds.value,
+           hintEnabled: selectedHintEnabled.value,
+           hintMaxCount: selectedHintMaxCount.value,
++          undoEnabled: selectedUndoEnabled.value,
++          undoMaxCount: selectedUndoMaxCount.value,
+         },
+       };
+       if (!standaloneTutorial) persistAppSession(session.value);
+@@ -3672,12 +3714,14 @@
+       turnTimeLimitSeconds: selectedTurnTimeLimitSeconds.value,
+       hintEnabled: selectedHintEnabled.value,
+       hintMaxCount: selectedHintMaxCount.value,
++      undoEnabled: selectedUndoEnabled.value,
++      undoMaxCount: selectedUndoMaxCount.value,
+       ...(roomStatus.value === "solo" ? selectedStartingPoints.value : {}),
+       };
+     }
+     const currentGameSettings = () => roomStatus.value === "solo" && !tutorialActive.value
+       ? { ...activeLocalSettings.value } : draftGameSettings();
+-    const currentLocalMatch = () => ({ players: activeLocalPlayers.value, started: localMatchStarted.value, paused: aiDuelPaused.value });
++    const currentLocalMatch = () => ({ players: activeLocalPlayers.value, started: localMatchStarted.value, paused: aiDuelPaused.value, undo: undoUsage.value });
+     const saveLocalMatch = () => {
+       if (roomStatus.value !== "solo" || tutorialActive.value || localGameRestoring.value || replayMode.value) return;
+       persistLocalGameSession(createLocalGameSession(currentGameSettings(), localGameActions.value, currentLocalMatch()));
+@@ -3738,6 +3782,7 @@
+ 
+     const clearSavedLocalGame = () => {
+       localGameActions.value = [];
++      undoUsage.value = normalizeUndoUsage();
+       contributionContext = null;
+       contributionAssisted = false;
+       contributionProfileSignature = null;
+@@ -3764,31 +3809,34 @@
+         return;
+       }
+ 
++      const nextUndoUsage = recordUndoAction(undoUsage.value, action.player);
++      const nextMatch = { ...currentLocalMatch(), undo: nextUndoUsage };
+       const nextSession = localGameActions.value.length === 0
+-        ? createLocalGameSession(currentGameSettings(), [action], currentLocalMatch())
++        ? createLocalGameSession(currentGameSettings(), [action], nextMatch)
+         : appendLocalGameAction(
+-          createLocalGameSession(currentGameSettings(), localGameActions.value, currentLocalMatch()),
++          createLocalGameSession(currentGameSettings(), localGameActions.value, nextMatch),
+           action,
+         );
+       if (!nextSession) {
+         return;
+       }
+ 
+-      if (persistLocalGameSession(nextSession)) {
+-        localGameActions.value = nextSession.actions;
+-        localGamePositionRevision.value = nextState.positionRevision;
+-        if (contribution.enabled) {
+-          const actors = localMatchActors(activeLocalPlayers.value, activeLocalSettings.value.playerCount, activeLocalSettings.value.gridSize, activeLocalSettings.value.boardShape);
+-          const signature = JSON.stringify(actors);
+-          if (!contributionContext) {
+-            contributionContext = { source: "local", actors, mixedProfiles: nextSession.actions.length > 1, hintsEnabled: selectedHintEnabled.value || contributionAssisted };
+-            contributionProfileSignature = signature;
+-          } else if (signature !== contributionProfileSignature) contributionContext.mixedProfiles = true;
+-          contributionContext.hintsEnabled ||= selectedHintEnabled.value || contributionAssisted;
+-          if (nextState.gameOver) {
+-            void contribution.enqueue(currentGameSettings(), nextSession.actions, contributionContext)
+-              .then(retryContributions).catch(() => { contribution.status = "retry"; contribution.save(); });
+-          }
++      // Keep the in-memory history usable even if browser storage is full.
++      persistLocalGameSession(nextSession);
++      undoUsage.value = nextUndoUsage;
++      localGameActions.value = nextSession.actions;
++      localGamePositionRevision.value = nextState.positionRevision;
++      if (contribution.enabled) {
++        const actors = localMatchActors(activeLocalPlayers.value, activeLocalSettings.value.playerCount, activeLocalSettings.value.gridSize, activeLocalSettings.value.boardShape);
++        const signature = JSON.stringify(actors);
++        if (!contributionContext) {
++          contributionContext = { source: "local", actors, mixedProfiles: nextSession.actions.length > 1, hintsEnabled: selectedHintEnabled.value || contributionAssisted };
++          contributionProfileSignature = signature;
++        } else if (signature !== contributionProfileSignature) contributionContext.mixedProfiles = true;
++        contributionContext.hintsEnabled ||= selectedHintEnabled.value || contributionAssisted;
++        if (nextState.gameOver) {
++          void contribution.enqueue(currentGameSettings(), nextSession.actions, contributionContext)
++            .then(retryContributions).catch(() => { contribution.status = "retry"; contribution.save(); });
+         }
+       }
+     };
+@@ -4253,6 +4301,8 @@
+         selectedLocalPlayers.value = normalizeLocalPlayers(restore.match?.players ?? selectedLocalPlayers.value, restore.settings.playerCount, restore.settings.boardShape);
+         localMatchStarted.value = restore.match?.started ?? Boolean(restore.actions.length);
+         aiDuelPaused.value = restore.match?.paused ?? false;
++        undoUsage.value = normalizeUndoUsage(restore.match?.undo);
++        contributionAssisted = undoUsage.value.usedCount > 0;
+         gameState.value = restored.state;
+         localGameActions.value = [...restore.actions];
+         localGamePositionRevision.value = restored.state.positionRevision;
+@@ -4299,6 +4349,54 @@
+     const turnTimeLimitSeconds = computed(() => effectiveGameSettings.value.turnTimeLimitSeconds);
+     const hintEnabled = computed(() => effectiveGameSettings.value.playerCount <= 3 && effectiveGameSettings.value.boardShape === "triangle" && effectiveGameSettings.value.hintEnabled);
+     const hintMaxCount = computed(() => effectiveGameSettings.value.hintMaxCount);
++    const undoEnabled = computed(() => !tutorialActive.value && roomStatus.value === "solo" && effectiveGameSettings.value.undoEnabled);
++    const undoRemainingCount = computed(() => Math.max(0, effectiveGameSettings.value.undoMaxCount - undoUsage.value.usedCount));
++    const undoTimeline = computed(() => undoEnabled.value ? localUndoTimeline(activeLocalSettings.value, localGameActions.value) : []);
++    const undoPlan = computed(() => planLocalUndo({
++      settings: activeLocalSettings.value, actions: localGameActions.value,
++      players: activeLocalPlayers.value, currentPlayer: gameState.value.currentPlayer, usage: undoUsage.value,
++      timeline: undoTimeline.value,
++    }));
++    const undoDisabled = computed(() => !controller.value || !undoEnabled.value || undoRemainingCount.value <= 0
++      || !undoPlan.value || gameState.value.gameOver || gameState.value.multiplayerEnabled || networkBusy.value
++      || replayMode.value || replayRestoring.value || replayBusy.value || localGameRestoring.value || localSetupPending.value);
++
++    const requestUndo = () => {
++      if (undoDisabled.value) return false;
++      const plan = undoPlan.value;
++      const actions = localGameActions.value.slice(0, plan.actionIndex);
++      terminateAiWorker();
++      cancelHintRequest();
++      clearActiveHint();
++      clearHintFeedback();
++      clearTurnTimer();
++      localGameRestoring.value = true;
++      let success = false;
++      try {
++        // Restore validates on an isolated engine before replacing the live board.
++        const restored = controller.value.restoreMatchState({ settings: currentGameSettings(), actions });
++        if (!restored.success) {
++          setActionFeedback(getAppTexts(language.value, uiStyle.value).undoFailed, "error");
++          return false;
++        }
++        undoUsage.value = consumeLocalUndo(undoUsage.value, plan);
++        localGameActions.value = actions;
++        gameState.value = restored.state;
++        localGamePositionRevision.value = restored.state.positionRevision;
++        contributionAssisted = true;
++        if (contributionContext) contributionContext.hintsEnabled = true;
++        overlayResult.value = null;
++        resultModalDismissed.value = false;
++        setActionFeedback(getAppTexts(language.value, uiStyle.value).undoSuccess, "success");
++        success = true;
++      } finally {
++        localGameRestoring.value = false;
++        restartTurnTimer();
++        scheduleAiMove(gameState.value);
++      }
++      if (success) saveLocalMatch();
++      return success;
++    };
+ 
+     const applySettingsToController = (settings, reset = true, commitToController = true) => {
+       cancelHintRequest();
+@@ -4314,6 +4412,8 @@
+         selectedRulesVersion.value = normalized.rulesVersion;
+         selectedTurnTimerEnabled.value = normalized.turnTimerEnabled;
+         selectedTurnTimeLimitSeconds.value = normalized.turnTimeLimitSeconds;
++        selectedUndoEnabled.value = normalized.undoEnabled;
++        selectedUndoMaxCount.value = normalized.undoMaxCount;
+         if (settings && Object.prototype.hasOwnProperty.call(settings, "hintEnabled")) {
+           selectedHintEnabled.value = normalized.hintEnabled;
+         }
+@@ -6056,6 +6156,12 @@
+       controller,
+       gameState,
+       hintRemainingCount,
++      undoEnabled,
++      undoRemainingCount,
++      undoDisabled,
++      requestUndo,
++      selectedUndoEnabled,
++      selectedUndoMaxCount,
+       hintThinking,
+       hintFeedback,
+       localGameResumeNotice,
+@@ -6295,6 +6401,9 @@
+             :ai-thinking="aiThinking"
+             :multiplayer-enabled="gameState.multiplayerEnabled"
+             :hint-enabled="hintEnabled"
++            :undo-enabled="undoEnabled"
++            :undo-remaining-count="undoRemainingCount"
++            :undo-disabled="undoDisabled"
+             :hint-remaining-count="hintRemainingCount"
+             :hint-thinking="hintThinking"
+             :hint-disabled="hintDisabled"
+@@ -6306,6 +6415,7 @@
+             :emoji-disabled="chatEmojiDisabled"
+             @skip="handleSkip"
+             @hint="requestHint"
++            @undo="requestUndo"
+             @reset="handleReset"
+             @emoji="handleChatEmoji"
+             @toggle-ai-duel="toggleAiDuel"
+@@ -6347,6 +6457,8 @@
+             :turn-time-limit-seconds="selectedTurnTimeLimitSeconds"
+             :hint-enabled="selectedHintEnabled"
+             :hint-max-count="selectedHintMaxCount"
++            :undo-enabled="selectedUndoEnabled"
++            :undo-max-count="selectedUndoMaxCount"
+             :local-players="selectedLocalPlayers"
+             :start-player="selectedStartPlayer"
+             :local-pending="localSetupPending"
+@@ -6365,6 +6477,8 @@
+             @update:turn-time-limit-seconds="selectedTurnTimeLimitSeconds = $event"
+             @update:hint-enabled="selectedHintEnabled = $event"
+             @update:hint-max-count="selectedHintMaxCount = $event"
++            @update:undo-enabled="selectedUndoEnabled = $event"
++            @update:undo-max-count="selectedUndoMaxCount = $event"
+             @update-local-player="updateLocalPlayer"
+             @update:start-player="selectedStartPlayer = $event"
+             @swap-local-players="swapLocalPlayers"
+--- production/OnlineAppI18n.js
++++ candidate/OnlineAppI18n.js
+@@ -1,5 +1,5 @@
+-import { Player } from "./GameEngine.js?v=20261021-boardshapes-release1";
+-import { ALL_PLAYERS } from "./OnlineAppState.js?v=20261021-boardshapes-release1";
++import { Player } from "./GameEngine.js?v=20261021-undo-release1";
++import { ALL_PLAYERS } from "./OnlineAppState.js?v=20261021-undo-release1";
+ 
+ // 文案、比分格式化和错误提示都集中放在这里，避免 UI 文件里散落大量字符串。
+ 
+@@ -306,6 +306,12 @@
+   hintNoMoves: "No suggestion available",
+   hintSwitchLabel: "Hint Switch",
+   hintMaxCountLabel: "Hint Count",
++  undoSwitchLabel: "Undo",
++  undoMaxCountLabel: "Undo Count",
++  undoRemaining: (count) => `Undo (${count})`,
++  undoHelp: "Local matches only. Before your next move, take back your latest move and all replies. Each move can be undone once; the quota is shared for this match.",
++  undoSuccess: "Your latest move and all replies were undone. Play again.",
++  undoFailed: "Could not undo. The current match and undo quota were preserved.",
+ });
+ 
+ const ZH_TEXTS = Object.freeze({
+@@ -589,6 +595,12 @@
+   hintNoMoves: "暂无推荐落点",
+   hintSwitchLabel: "提示开关",
+   hintMaxCountLabel: "提示次数",
++  undoSwitchLabel: "悔棋开关",
++  undoMaxCountLabel: "悔棋次数",
++  undoRemaining: (count) => `悔棋（${count}）`,
++  undoHelp: "仅本地对局：自己下一手落子前，可撤回自己最近一手及其后其他方的行动。同一手只能撤回一次，次数为本局共用额度。",
++  undoSuccess: "已撤回自己最近一手及其后其他方的行动，请重新落子。",
++  undoFailed: "悔棋失败，当前棋局和剩余次数已保留。",
+ });
+ 
+ const EN_ACADEMIC_TEXT_OVERRIDES = Object.freeze({
+--- production/OnlineAppState.js
++++ candidate/OnlineAppState.js
+@@ -1,5 +1,6 @@
+-import { Player, TerritoryRulesVersion, resolveBoardShape } from "./GameEngine.js?v=20261021-boardshapes-release1";
+-import { startingPointSettings } from "./StartingPoints.js?v=20261021-boardshapes-release1";
++import { Player, TerritoryRulesVersion, resolveBoardShape } from "./GameEngine.js?v=20261021-undo-release1";
++import { startingPointSettings } from "./StartingPoints.js?v=20261021-undo-release1";
++import { DEFAULT_UNDO_MAX_COUNT, UNDO_MAX_COUNT_MIN, UNDO_MAX_COUNT_MAX } from "./LocalUndo.js?v=20261021-undo-release1";
+ 
+ // 杩欎釜鏂囦欢涓撻棬瀛樻斁鈥滃彲澶嶇敤鐨勫墠绔姸鎬佸伐鍏封€濓紝
+ // 閬垮厤 OnlineApp.js 鍐嶆鑶ㄨ儉鎴愪竴涓秴澶у伐鍏风鏂囦欢銆?
+@@ -23,6 +24,7 @@
+   const gridSize = Number(settings?.gridSize);
+   const turnTimeLimitSeconds = Number(settings?.turnTimeLimitSeconds);
+   const hintMaxCount = Number(settings?.hintMaxCount);
++  const undoMaxCount = Number(settings?.undoMaxCount);
+   const rulesVersion = RULES_VERSION_OPTIONS.includes(settings?.rulesVersion)
+     ? settings.rulesVersion
+     : DEFAULT_RULES_VERSION;
+@@ -53,6 +55,10 @@
+     turnTimeLimitSeconds: normalizedTurnTimeLimitSeconds,
+     hintEnabled: Boolean(settings?.hintEnabled),
+     hintMaxCount: normalizedHintMaxCount,
++    undoEnabled: Boolean(settings?.undoEnabled),
++    undoMaxCount: Number.isFinite(undoMaxCount)
++      ? Math.max(UNDO_MAX_COUNT_MIN, Math.min(UNDO_MAX_COUNT_MAX, Math.round(undoMaxCount)))
++      : DEFAULT_UNDO_MAX_COUNT,
+     ...starts,
+   };
+ }
+--- production/Renderer.js
++++ candidate/Renderer.js
+@@ -1,4 +1,4 @@
+-import { Player, PointState, PLAYER_ORDER, getBoardVertices, getBoardPositions, isBoardPoint } from "./GameEngine.js?v=20261021-boardshapes-release1";
++import { Player, PointState, PLAYER_ORDER, getBoardVertices, getBoardPositions, isBoardPoint } from "./GameEngine.js?v=20261021-undo-release1";
+ 
+ const SQRT3_OVER_2 = Math.sqrt(3) / 2;
+ 
+--- production/ReplayCodec.js
++++ candidate/ReplayCodec.js
+@@ -1,6 +1,6 @@
+-import GameEngine from "./GameEngine.js?v=20261021-boardshapes-release1";
+-import { Player, resolveBoardShape } from "./GameEngine.js?v=20261021-boardshapes-release1";
+-import { startingPointSettings } from "./StartingPoints.js?v=20261021-boardshapes-release1";
++import GameEngine from "./GameEngine.js?v=20261021-undo-release1";
++import { Player, resolveBoardShape } from "./GameEngine.js?v=20261021-undo-release1";
++import { startingPointSettings } from "./StartingPoints.js?v=20261021-undo-release1";
+ 
+ export const REPLAY_FORMAT = "lifeline-replay";
+ export const REPLAY_SCHEMA_VERSION = 1;
+--- production/ResearchAI.js
++++ candidate/ResearchAI.js
+@@ -1,5 +1,5 @@
+-import { saveState, restoreState } from "./AIEngine.js?v=20261021-boardshapes-release1";
+-import { GameEngine } from "./GameEngine.js?v=20261021-boardshapes-release1";
++import { saveState, restoreState } from "./AIEngine.js?v=20261021-undo-release1";
++import { GameEngine } from "./GameEngine.js?v=20261021-undo-release1";
+ 
+ const FEATURE_COUNT = 11;
+ const EPSILON = 1e-5;
+--- production/SharedRoomClient.js
++++ candidate/SharedRoomClient.js
+@@ -1,5 +1,5 @@
+-import GameEngine from "./GameEngine.js?v=20261021-boardshapes-release1";
+-import { canonicalize, serializeRuleState } from "./ReplayCodec.js?v=20261021-boardshapes-release1";
++import GameEngine from "./GameEngine.js?v=20261021-undo-release1";
++import { canonicalize, serializeRuleState } from "./ReplayCodec.js?v=20261021-undo-release1";
+ 
+ const CODE = /^[A-Z2-9]{8}$/;
+ const PENDING = "lifeline-shared-command-v1";
+--- production/StartingPoints.js
++++ candidate/StartingPoints.js
+@@ -1,4 +1,4 @@
+-import { getBoardPositions, PLAYER_ORDER, resolveInitialPositions } from "./GameEngine.js?v=20261021-boardshapes-release1";
++import { getBoardPositions, PLAYER_ORDER, resolveInitialPositions } from "./GameEngine.js?v=20261021-undo-release1";
+ 
+ export const STARTING_POINT_MODES = Object.freeze(["default", "random", "custom"]);
+ 
+--- production/StartingPointSetup.js
++++ candidate/StartingPointSetup.js
+@@ -1,5 +1,5 @@
+-import { getBoardPositions, PLAYER_ORDER, resolveInitialPositions } from "./GameEngine.js?v=20261021-boardshapes-release1";
+-import { randomInitialPositions, STARTING_POINT_MODES } from "./StartingPoints.js?v=20261021-boardshapes-release1";
++import { getBoardPositions, PLAYER_ORDER, resolveInitialPositions } from "./GameEngine.js?v=20261021-undo-release1";
++import { randomInitialPositions, STARTING_POINT_MODES } from "./StartingPoints.js?v=20261021-undo-release1";
+ 
+ const COLORS = ["#2473bd", "#cc4852", "#9654b5", "#368655", "#d87825", "#168d9c"];
+ 
+--- production/styles.css
++++ candidate/styles.css
+@@ -2515,9 +2515,9 @@
+ 
+ .settings-timing-controls {
+   display: grid;
+-  grid-template-columns: repeat(4, minmax(0, 1fr));
++  grid-template-columns: repeat(2, minmax(0, 1fr));
+   gap: 12px;
+-  min-width: 440px;
++  min-width: 0;
+ }
+ 
+ .settings-timing-controls .toggle-field,
+--- production/TerritoryWorker.js
++++ candidate/TerritoryWorker.js
+@@ -1,5 +1,5 @@
+-import { GameEngine } from "./GameEngine.js?v=20261021-boardshapes-release1";
+-import { deserializeEngineEdges } from "./AIStateProtocol.js?v=20261021-boardshapes-release1";
++import { GameEngine } from "./GameEngine.js?v=20261021-undo-release1";
++import { deserializeEngineEdges } from "./AIStateProtocol.js?v=20261021-undo-release1";
+ 
+ function cloneTerritories(engine) {
+   return Object.fromEntries(
+--- production/TerritoryWorkerSession.js
++++ candidate/TerritoryWorkerSession.js
+@@ -1,7 +1,7 @@
+ import {
+   captureWorkerRequest,
+   isWorkerResultForRequest,
+-} from "./AIStateProtocol.js?v=20261021-boardshapes-release1";
++} from "./AIStateProtocol.js?v=20261021-undo-release1";
+ 
+ function noop() {}
+ 
+--- production/ThreePlayerAI.js
++++ candidate/ThreePlayerAI.js
+@@ -1,4 +1,4 @@
+-import { fastTerritoryBFS, restoreState, saveState } from "./AIEngine.js?v=20261021-boardshapes-release1";
++import { fastTerritoryBFS, restoreState, saveState } from "./AIEngine.js?v=20261021-undo-release1";
+ 
+ export const THREE_PLAYER_MODEL_ID = "three-player-policy-v1";
+ export const THREE_PLAYER_FEATURES = Object.freeze([
+@@ -7,7 +7,7 @@
+   "own_coverage_gain", "attack", "own_line", "distance_from_home", "centrality",
+   "own_frontier", "opponent_frontier_lead",
+ ]);
+-const MODEL_URL = new URL("./assets/research-ai/three-player-policy-v1.json?v=20261020-three1", import.meta.url);
++const MODEL_URL = new URL("./assets/research-ai/three-player-policy-v1.json?v=20261021-undo-release1", import.meta.url);
+ let modelPromise = null;
+ 
+ function counts(engine, player) {
+--- production/ThreePlayerModels.js
++++ candidate/ThreePlayerModels.js
+@@ -3,7 +3,7 @@
+ import {
+   THREE_PLAYER_FEATURES, ThreePlayerAI, createThreePlayerModel as createV1Model,
+   loadThreePlayerModel as loadV1Model,
+-} from "./ThreePlayerAI.js?v=20261021-boardshapes-release1";
++} from "./ThreePlayerAI.js?v=20261021-undo-release1";
+ 
+ export { ThreePlayerAI };
+ // v2 failed the 2026-10-21 promotion gate; see docs/verification/three-player-ai-v2/ARENA_RESULTS.md.
+--- production/ThreePlayerSearchAI.js
++++ candidate/ThreePlayerSearchAI.js
+@@ -1,6 +1,6 @@
+ // Local v4 candidate. No runtime registration: promotion is a separate gate.
+-import { fastTerritoryBFS, restoreState, saveState } from "./AIEngine.js?v=20261021-boardshapes-release1";
+-import { ThreePlayerAI, THREE_PLAYER_FEATURES } from "./ThreePlayerAI.js?v=20261021-boardshapes-release1";
++import { fastTerritoryBFS, restoreState, saveState } from "./AIEngine.js?v=20261021-undo-release1";
++import { ThreePlayerAI, THREE_PLAYER_FEATURES } from "./ThreePlayerAI.js?v=20261021-undo-release1";
+ 
+ const pointOrder = (a, b) => a.point[1] - b.point[1] || a.point[0] - b.point[0];
+ const linear = (spec) => ({ score: (values) => values.reduce((sum, value, i) => sum + value * spec.weights[i], 0) / spec.temperature });
+--- production/TrainingContribution.js
++++ candidate/TrainingContribution.js
+@@ -1,4 +1,4 @@
+-import { createReplayDocument } from "./ReplayCodec.js?v=20261021-boardshapes-release1";
++import { createReplayDocument } from "./ReplayCodec.js?v=20261021-undo-release1";
+ 
+ export const CONTRIBUTION_POLICY = "anonymous-replay-training-v1";
+ export const CONTRIBUTION_STORAGE = "lifeline-training-contribution-v1";

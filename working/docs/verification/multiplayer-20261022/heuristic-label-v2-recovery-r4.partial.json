@@ -1,0 +1,265 @@
+{
+  "status": "FAILED_V2_RECOVERY_FIXTURE",
+  "fixture": true,
+  "checks": [
+    "concurrent-input-check-order-and-bound",
+    "concurrent-input-check-failure-settled",
+    "cached-alias-block-rechecked",
+    "inherited-complete-original-bytes",
+    "old-failures-remain-failed",
+    "mixed-cell-origin-union",
+    "full-cell-before-segment-admission",
+    "cell-allowed-past-segment-midpoint",
+    "action-checkpoint-hard-exit-recovery",
+    "same-v2-cell-absolute-deadline",
+    "immutable-result-recovery",
+    "completed-rerun-preserves-bytes",
+    "checkpoint-corruption-rejected",
+    "result-corruption-rejected",
+    "input-corruption-rejected",
+    "failure-origin-complete-rejected",
+    "duplicate-worker-rejected",
+    "pause-stop-preserves-progress",
+    "heldout-alias-rejected",
+    "detached-supervisor-recovery",
+    "launcher-actual-pid-ack",
+    "launcher-original-global-budget"
+  ],
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs": "449720fa83e159b8f52cc7e949c8bd8a7cd731e9c69cf226674a3868acf0bada",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-lib-v2.mjs": "09ee2d287e65e26c441b946f627884223a562d863833884939f82aaeca14f9f1",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-launch-v2.mjs": "2d2dd66a69e5622b4ebcf59e07993706e38faf1e700b3e61334d820ba3a1f588",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-lib-v1.mjs": "f3ba8450d1c6dffa359ab2ae7ba0bceb56e9295af75777bdb065d8205aaf20c8",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-v3.mjs": "2f7309cb9161fd2c3b0d93398444d7b7630d0c993eae41e1e9559393100f3bbd",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-value-v2.mjs": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-lib.mjs": "339954d3f69b908430ead016b6b6785b71e57526137241ff24e98ea6aa81098c",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-late-data-lib.mjs": "67c164a471bb5ec796a4ffbb1e1b2367146c0186222b29352c73d00bc7cb310c",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-launch-v1.mjs": "4af167c5741df86553765088130489de761d23d80e8b86749708787c92095287",
+    "C:\\coding\\py\\line game\\web\\tools\\supervise-three-player-job.mjs": "c0101c8c7e3276a3dca180ccf35073a6608f9afc6438092b9a40176307fe4389",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-deadline-guard.mjs": "1728594daddfcccce27dfcf84fece3d00ccd6e849b37b06241a402f17d326219",
+    "C:\\coding\\py\\line game\\web\\tools\\watch-multiplayer-teacher-proposal-v2.mjs": "69763c6f6d44f9513344b3bc9f5f696bc7eb10cdc135de7ab678abd976803b17",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-verified-io-v2.mjs": "a729aca7a9d178c28fe15c821bb045f9991036243747262f86ff4643b715f3a1",
+    "C:\\coding\\py\\line game\\web\\tools\\supervise-multiplayer-heuristic-job-v2.mjs": "dd9061c17b1ca778995c41ba84688990d61550df5ddc3909e7bec444ac3e0049",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-transport-v2.mjs": "c3ecbc72b239f016e5a708a9a753244e3ca1202c668f6f587be0e0cdce33508e",
+    "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-heuristic-distillation-unqualified-recovery-v2.mjs": "ecaf1377f5b1d3bb3498cb7dcb7916d8639603a506b7574d22e0bbb7642d019c"
+  },
+  "sourceSnapshotRefs": [
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\source-snapshot\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+      "sha256": "449720fa83e159b8f52cc7e949c8bd8a7cd731e9c69cf226674a3868acf0bada"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-lib-v2.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\source-snapshot\\web\\tools\\multiplayer-heuristic-distillation-unqualified-lib-v2.mjs",
+      "sha256": "09ee2d287e65e26c441b946f627884223a562d863833884939f82aaeca14f9f1"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-launch-v2.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\source-snapshot\\web\\tools\\multiplayer-heuristic-distillation-unqualified-launch-v2.mjs",
+      "sha256": "2d2dd66a69e5622b4ebcf59e07993706e38faf1e700b3e61334d820ba3a1f588"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-lib-v1.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\source-snapshot\\web\\tools\\multiplayer-heuristic-distillation-unqualified-lib-v1.mjs",
+      "sha256": "f3ba8450d1c6dffa359ab2ae7ba0bceb56e9295af75777bdb065d8205aaf20c8"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-v3.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\source-snapshot\\web\\tools\\multiplayer-fixed-teacher-v3.mjs",
+      "sha256": "2f7309cb9161fd2c3b0d93398444d7b7630d0c993eae41e1e9559393100f3bbd"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-value-v2.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\source-snapshot\\web\\tools\\multiplayer-heuristic-value-v2.mjs",
+      "sha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-lib.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\source-snapshot\\web\\tools\\multiplayer-data-lib.mjs",
+      "sha256": "339954d3f69b908430ead016b6b6785b71e57526137241ff24e98ea6aa81098c"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-late-data-lib.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\source-snapshot\\web\\tools\\multiplayer-late-data-lib.mjs",
+      "sha256": "67c164a471bb5ec796a4ffbb1e1b2367146c0186222b29352c73d00bc7cb310c"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-launch-v1.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\source-snapshot\\web\\tools\\multiplayer-fixed-teacher-launch-v1.mjs",
+      "sha256": "4af167c5741df86553765088130489de761d23d80e8b86749708787c92095287"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\supervise-three-player-job.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\source-snapshot\\web\\tools\\supervise-three-player-job.mjs",
+      "sha256": "c0101c8c7e3276a3dca180ccf35073a6608f9afc6438092b9a40176307fe4389"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-deadline-guard.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\source-snapshot\\web\\tools\\multiplayer-data-deadline-guard.mjs",
+      "sha256": "1728594daddfcccce27dfcf84fece3d00ccd6e849b37b06241a402f17d326219"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\watch-multiplayer-teacher-proposal-v2.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\source-snapshot\\web\\tools\\watch-multiplayer-teacher-proposal-v2.mjs",
+      "sha256": "69763c6f6d44f9513344b3bc9f5f696bc7eb10cdc135de7ab678abd976803b17"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-verified-io-v2.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\source-snapshot\\web\\tools\\multiplayer-verified-io-v2.mjs",
+      "sha256": "a729aca7a9d178c28fe15c821bb045f9991036243747262f86ff4643b715f3a1"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\supervise-multiplayer-heuristic-job-v2.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\source-snapshot\\web\\tools\\supervise-multiplayer-heuristic-job-v2.mjs",
+      "sha256": "dd9061c17b1ca778995c41ba84688990d61550df5ddc3909e7bec444ac3e0049"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-transport-v2.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\source-snapshot\\web\\tools\\multiplayer-heuristic-transport-v2.mjs",
+      "sha256": "c3ecbc72b239f016e5a708a9a753244e3ca1202c668f6f587be0e0cdce33508e"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-heuristic-distillation-unqualified-recovery-v2.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\source-snapshot\\web\\tools\\verify-multiplayer-heuristic-distillation-unqualified-recovery-v2.mjs",
+      "sha256": "ecaf1377f5b1d3bb3498cb7dcb7916d8639603a506b7574d22e0bbb7642d019c"
+    }
+  ],
+  "invocationRefs": [
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\001.json",
+      "sha256": "e8fa2b9abd4c95791b92f7736af910f46241bc5503d39484649205311a215c80"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\002.json",
+      "sha256": "e920bb175a95568be9a29d6385f2b9e4f37c4806ec99299551af59e2e9ea51b6"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\003.json",
+      "sha256": "bd31fbdd682846d71f23d5194c0f1b44f7ed83ec86295a8d3fb66cac7f881c7e"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\004.json",
+      "sha256": "cdbfb1f1d6880eef52907a5134e06b37704bdafc5c2ce7c8a894bd4f040f2c79"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\005.json",
+      "sha256": "61af35db3f1710893e2a9713469907e5046eb466292ca737855eb9ca71753c97"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\006.json",
+      "sha256": "1e8f79f3679afcf5d32e6c3988fb37a5f2df50c584cbc4193804618557e5d677"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\007.json",
+      "sha256": "b09b4ac542e2ade1e9208abc1370887acb581a2ebc814d00b8ebe6a2557f0a51"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\008.json",
+      "sha256": "0fbb1b2652bcd66e80225393282054ec596bd72d579a054a92815ca209626912"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\009.json",
+      "sha256": "738efc8e9f2614564700e72a6e1f6ebe1e1465e576a32a780daade94ac2e3eef"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\010.json",
+      "sha256": "efa9448a47dec286c0ab47f70be952e0bda4ed30f7c54252559d701ebab10d0a"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\011.json",
+      "sha256": "5fafbb9939f8ca2b9875acc64a1eb1342a7b10bc015d9a557f83b453b2a7e90a"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\012.json",
+      "sha256": "6a1e62913c6d105ef6839b248b657ae45567f60dc401c48ba4d4ac5708019451"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\013.json",
+      "sha256": "60d59570db23b92cb3a93eb3a77f09fd1b639070ea51e222d2f0faf72d21d499"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\014.json",
+      "sha256": "65d8ce4ea5b2ca5fb226f6d6f051be5e1db3a874f06584a2416b4e7be2a43c0c"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\015.json",
+      "sha256": "3f037897f7cdb2b0c62dfbf4e6cdfd1e4c34af6b6bdda66c194824c47ae0e795"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\016.json",
+      "sha256": "2b7deb065ec1c1d2955905bbd1ec2f3587afd179be1436f8106bad851d633013"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\017.json",
+      "sha256": "bd3e28e0b8a32956617550abc2ea64733a21f3a71605e0b594978fa71f501015"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\018.json",
+      "sha256": "f0afcbd5e7c8e824a4d4c5f28cbb7a5d3713b74223f7fd31b8fc5e7fad6c93de"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\019.json",
+      "sha256": "ca9d0167eaef3ecf7ed6dfb742fdc0e2e3772f7ae67f446283cbd63b1f72e5e9"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\020.json",
+      "sha256": "92fd16885868df9e4205a65c1f6f47964ed2e8d469f03b7cc7e46b7261fd4185"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\021.json",
+      "sha256": "b38c86b5d14bb241d7e182c8734792d56a0794c72d59db4ca5fd9c5cf3d915f6"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\022.json",
+      "sha256": "940dedebb72f05c21fb6f6853b6c119e6952c9713a103996bcc96347faa15686"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\023.json",
+      "sha256": "06f8c8d61171b90632e70ae96210b5ddfcf19440300ae3e888c575b07f98b7e6"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\024.json",
+      "sha256": "fb481bccd93efb745f6afab9a750323df945e416e8fcb4df07b55f0241600bcb"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\025.json",
+      "sha256": "fe0264e5f6edb6d5614f0e02cb6f9aff7b867db5875a750d336c13df1f6c2d72"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\026.json",
+      "sha256": "16b4812bbd18601d485b7f21761a796dac8500e07fb09bef53e5d22d38b7ac5f"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\027.json",
+      "sha256": "e58a177a6eed831a9b6830229c22f313f6d0354aff42bb7039e42153790e0911"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\028.json",
+      "sha256": "fb0ac496eca113b7528985db37702277c7b3bd7b883532f71d883c2a9aa40fa6"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\029.json",
+      "sha256": "e02527804bfeb5246e48e2b9aef93b9b750ec8e010fd4fcf979e029309d77480"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\030.json",
+      "sha256": "f2ba3b7779fe31175f1ae4b1ef193c65692318e0a79999cf78a4d717bb0749d6"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\031.json",
+      "sha256": "58deab3cb9c089f7de0314d2aae7b33f21f0122f06efbd4e5688266a35070498"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\032.json",
+      "sha256": "9966b19d30a02e2d4247f8f025f3e763399c7db8937e8c75d9de4e178676ef5e"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y\\invocations\\033.json",
+      "sha256": "8a3abaca128c5ad4ead7dd613b14e91b78b0b59ff7269ac2f2424cb8a788dc50"
+    }
+  ],
+  "elapsedMs": 69575,
+  "root": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-Xnej5Y",
+  "error": "Error: Bounded fixture condition timeout\n    at until (file:///C:/coding/py/line%20game/web/tools/verify-multiplayer-heuristic-distillation-unqualified-recovery-v2.mjs:54:81)\n    at async file:///C:/coding/py/line%20game/web/tools/verify-multiplayer-heuristic-distillation-unqualified-recovery-v2.mjs:191:81"
+}

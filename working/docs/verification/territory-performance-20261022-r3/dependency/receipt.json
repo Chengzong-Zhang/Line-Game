@@ -1,0 +1,95 @@
+{
+  "status": "PASS_STANDALONE_EXACT_DEPENDENCY_CANDIDATE_TIMING_PENDING",
+  "recordedAtUtc": "2026-10-22T15:54:28.798Z",
+  "node": "v22.22.3",
+  "hashes": {
+    "local_artifacts/territory-performance-20261022-r3/baseline/web/GameEngine.js": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "local_artifacts/territory-performance-20261022-r3/candidates/dependency/GameEngine.js": "f996333fdea577a0215309404aa6960f9309c6686286c110a1f42be500fe2b3d",
+    "web/web前端/tests/verify-territory-dependency-r3.mjs": "c0a5a40ae94953b9f1ccb71edde10cdc57f95a05b27c0898416b335d56a8e4d5",
+    "web/web前端/tests/engine-perf-r3.mjs": "0e1635d6abdf38c2f90001b61b5f3caf64db73852f33170e9adab28cee8261fc",
+    "docs/verification/territory-performance-20261022-r3/dependency/benchmark-consecutive.mjs": "6b4170d447a135b534c403f1362abc1a6df4bd0b17c0870fb61aca5e24eddfd2",
+    "docs/verification/territory-performance-20261022-r3/dependency/changes.patch": "a816f78cf5fac0ae25c1b8e94732333e4283b5772229b916b18ed28f8834ce90",
+    "docs/verification/territory-performance-20261022-r3/dependency/targeted-final.json": "49bf398d5fb3eded8949088342481826f8fb4372ca615eb92cab39a19ad7207a",
+    "docs/verification/territory-performance-20261022-r3/dependency/equivalence.json": "c03a49a3c65d02be28ab69827fbfd807b50da3dbe755e203c04013122a5ed03c"
+  },
+  "verification": {
+    "targetedCommand": "node web/web前端/tests/verify-territory-dependency-r3.mjs --output docs/verification/territory-performance-20261022-r3/dependency/targeted-final.json",
+    "targetedExitCode": 0,
+    "counters": {
+      "exactRaw": 110,
+      "exactBfs": 127,
+      "fullPositions": 48,
+      "normalMoves": 16,
+      "skips": 4,
+      "resignations": 4,
+      "restores": 12,
+      "temporaryMoves": 4
+    },
+    "differentialCommand": "node web/web前端/tests/engine-perf-r3.mjs --candidate local_artifacts/territory-performance-20261022-r3/candidates/dependency/GameEngine.js --label dependency --verify",
+    "differentialExitCode": 0,
+    "equivalence": {
+      "status": "PASS",
+      "scope": "Exact engine computation only; not browser or device frame latency",
+      "hashes": {
+        "baseline": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+        "current": "f996333fdea577a0215309404aa6960f9309c6686286c110a1f42be500fe2b3d"
+      },
+      "cases": [
+        {
+          "name": "triangle-15-two",
+          "turn": 20,
+          "points": 120
+        },
+        {
+          "name": "triangle-15-three",
+          "turn": 15,
+          "points": 120
+        },
+        {
+          "name": "hexagon-9-six",
+          "turn": 72,
+          "points": 217
+        },
+        {
+          "name": "hexagon-15-six",
+          "turn": 72,
+          "points": 631
+        }
+      ],
+      "differential": {
+        "geometries": 22,
+        "pointIndices": 19624,
+        "walls": 1408,
+        "positions": 316,
+        "territories": 1250,
+        "games": 20,
+        "attacks": 101,
+        "captures": 94,
+        "terminal": 20
+      }
+    }
+  },
+  "actualMoveReuseTotals": {
+    "moves": 16,
+    "rawHits": 19,
+    "bfsExactHits": 111,
+    "bfsDependencyHits": 12,
+    "bfsMisses": 1847
+  },
+  "bounds": {
+    "rawEntries": 64,
+    "rawKeyCharacters": 131072,
+    "rawCoordinateUnits": 16384,
+    "bfsObstacleViews": 12,
+    "bfsSourcesPerView": 6,
+    "bfsKeyCharacters": 65536,
+    "bfsNumericUnits": 524288
+  },
+  "boundaries": [
+    "Pure raw geometry memo; full Superko history remains in every rule state.",
+    "No path-count limit, approximate geometry, territory-result change, or AI budget reduction.",
+    "Standalone candidate only; a combined candidate needs all new scoring helpers included in native guards and its own verification.",
+    "Hit counts are not measured latency or device speed. Consecutive benchmark is prepared, not run in this receipt.",
+    "No main product files, Mini Game files, build, commit, push, upload or deployment changed by the r3 dependency experiment."
+  ]
+}

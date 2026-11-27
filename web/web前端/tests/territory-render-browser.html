@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIFELINE 领土延迟对比</title>
+<style>
+body{font:16px system-ui;background:#f6f1e8;color:#28334a;margin:24px}button{padding:12px 22px;font:inherit;border:0;border-radius:10px;background:#315ae9;color:white;cursor:pointer}
+#board{position:relative;width:min(960px,95vw);height:580px;background:#fffaf0;border-radius:16px;margin-top:20px}pre{white-space:pre-wrap;font:13px monospace;background:white;padding:20px;border-radius:12px}table{border-collapse:collapse;background:white;margin:16px 0}td,th{padding:10px;border:1px solid #ddd}#scratch{position:absolute;left:-5000px;top:0}p{line-height:1.6}
+</style>
+<h1>领土延迟：三种方法实测</h1>
+<p>同一局面、同一领土算法。比较一次性线程、常驻串行线程、按玩家并行，以及轮廓缓存／局部重绘。数值为本机浏览器测量。</p>
+<button id="run">运行对比与一致性检查</button> <span id="status">等待运行</span>
+<div id="board"><canvas id="canvas"></canvas></div>
+<div id="scratch"></div><table><thead><tr><th>局面</th><th>原版完整显示</th><th>常驻串行</th><th>并行首块</th><th>并行完整</th></tr></thead><tbody id="rows"></tbody></table>
+<pre id="report">尚未运行</pre><script type="module" src="./territory-render-browser.mjs"></script></html>

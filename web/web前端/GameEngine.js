@@ -1,4 +1,19 @@
 ﻿const DEFAULT_GRID_SIZE = 9;
+// Keep the legacy engine source self-contained for the isolated data-URL
+// regression harnesses. The topology sibling registers this synchronous
+// factory when a topology-aware product entry point loads it. A legacy match
+// therefore never needs to resolve a relative module solely because topology
+// support is installed elsewhere in the application.
+const TOPOLOGY_GAME_ENGINE_FACTORY = Symbol.for("lifeline.topology-game-engine-factory.v1");
+
+function getTopologyGameEngineFactory() {
+  const factory = globalThis[TOPOLOGY_GAME_ENGINE_FACTORY];
+  if (typeof factory !== "function") {
+    throw new Error("Topology board support is unavailable. Load TopologyGameEngine.js before creating a topology board.");
+  }
+  return factory;
+}
+
 const MIN_GRID_SIZE = 5;
 const MAX_GRID_SIZE = 15;
 
@@ -8,7 +23,21 @@ export const TerritoryRulesVersion = Object.freeze({
   V3: "territory-v3",
 });
 
+// Surface rules are only meaningful with a compiled topology board. Keeping
+// them out of the legacy territory enum preserves callers that enumerate the
+// latter to construct triangle/hexagon matches.
+export const TopologyRulesVersion = Object.freeze({
+  SURFACE_V1: "surface-v1",
+});
+
 const SUPPORTED_TERRITORY_RULES = new Set(Object.values(TerritoryRulesVersion));
+
+export const StartProtectionRule = Object.freeze({
+  SYMMETRIC: "symmetric-v1",
+  DUEL_FIRST_UNPROTECTED: "duel-first-unprotected-v1",
+});
+
+const SUPPORTED_START_PROTECTION_RULES = new Set(Object.values(StartProtectionRule));
 
 // Triangular coordinates are barycentric triples (x, y, z) with
 // z = gridSize - 1 - x - y. Every D3 board symmetry is a permutation of
@@ -275,6 +304,17 @@ function computeTriangularPolygonArea(polygon) {
 
 export class GameEngine {
   constructor(options = {}) {
+    // A quotient board must not enter resolveBoardShape(): that legacy path
+    // infers a continuous triangle/hexagon and would discard seams or gaps.
+    if (options.boardDefinition || options.compiledBoard) {
+      return getTopologyGameEngineFactory()(options, {
+        basePrototype: GameEngine.prototype,
+        playerOrder: PLAYER_ORDER,
+        pointState: PointState,
+        playerPointStates: PLAYER_POINT_STATES,
+        surfaceRulesVersion: TopologyRulesVersion.SURFACE_V1,
+      });
+    }
     this.gridSize = options.gridSize ?? DEFAULT_GRID_SIZE;
     if (!Number.isInteger(this.gridSize) || this.gridSize < MIN_GRID_SIZE || this.gridSize > MAX_GRID_SIZE) {
       throw new Error(`gridSize must be an integer between ${MIN_GRID_SIZE} and ${MAX_GRID_SIZE}.`);
@@ -285,6 +325,16 @@ export class GameEngine {
     }
     Object.defineProperty(this, "rulesVersion", {
       value: rulesVersion,
+      enumerable: true,
+      writable: false,
+      configurable: false,
+    });
+    const protectionRule = options.protectionRule ?? StartProtectionRule.SYMMETRIC;
+    if (!SUPPORTED_START_PROTECTION_RULES.has(protectionRule)) {
+      throw new Error(`Unsupported start protection rule: ${protectionRule}`);
+    }
+    Object.defineProperty(this, "protectionRule", {
+      value: protectionRule,
       enumerable: true,
       writable: false,
       configurable: false,
@@ -318,7 +368,12 @@ export class GameEngine {
     this._territoryCacheRevision = 0;
     this._isReplayingBatch = false;
     this.cachedTerritories = Object.fromEntries(
-      this.activePlayers.map((player) => [player, { polygon: null, area: 0, displayArea: 0 }]),
+      this.activePlayers.map((player) => [player, {
+        polygon: null,
+        area: 0,
+        displayArea: 0,
+        ...(this.rulesVersion === TerritoryRulesVersion.V3 ? { renderPoints: [] } : {}),
+      }]),
     );
     // 显式边集合：每条边的 key = 两个节点 pointKey 升序排列后用 | 拼接
     // 仅用于连通性判断，渲染仍依赖 this.grid
@@ -335,7 +390,12 @@ export class GameEngine {
     // v3 counts that node immediately; earlier rules start at zero.
     if (this.rulesVersion === TerritoryRulesVersion.V3) {
       for (const player of this.activePlayers) {
-        this.cachedTerritories[player] = { polygon: null, area: 1, displayArea: 1 };
+        this.cachedTerritories[player] = {
+          polygon: null,
+          area: 1,
+          displayArea: 1,
+          renderPoints: [clonePoint(this.initialPositions[player])],
+        };
       }
     }
 
@@ -504,6 +564,8 @@ export class GameEngine {
         return [player, {
           ...territory,
           polygon: territory.polygon ? territory.polygon.map(clonePoint) : null,
+          ...(Array.isArray(territory.renderPoints)
+            ? { renderPoints: territory.renderPoints.map(clonePoint) } : {}),
         }];
       }),
     );
@@ -525,6 +587,8 @@ export class GameEngine {
           area: scores[player].area,
           displayArea: scores[player].displayArea ?? scores[player].area,
           polygon: scores[player].polygon ? scores[player].polygon.map(clonePoint) : null,
+          ...(Array.isArray(scores[player].renderPoints)
+            ? { renderPoints: scores[player].renderPoints.map(clonePoint) } : {}),
         },
       ]),
     );
@@ -542,6 +606,8 @@ export class GameEngine {
       boardVertices: this.boardVertices.map(clonePoint),
       initialPositions: Object.fromEntries(this.activePlayers.map((player) => [player, this._getInitialPosition(player)])),
       rulesVersion: this.rulesVersion,
+      ...(this.protectionRule !== StartProtectionRule.SYMMETRIC
+        ? { protectionRule: this.protectionRule } : {}),
       positionRevision: this.positionRevision,
       players: [...this.activePlayers],
       startPlayer: this.startPlayer,
@@ -614,17 +680,43 @@ export class GameEngine {
         }
         polygon = [];
         for (const point of territory.polygon) {
-          if (!Array.isArray(point) || point.length !== 2 || !this.isValidPosition(point)) {
+          if (!Array.isArray(point) || point.length !== 2
+            || !point.every(Number.isInteger) || !this.isValidPosition(point)) {
             return false;
           }
           polygon.push(clonePoint(point));
         }
       }
 
+      let renderPoints;
+      if (territory.renderPoints !== undefined) {
+        if (!Array.isArray(territory.renderPoints)
+          || territory.renderPoints.length > this.validPositions.length) {
+          return false;
+        }
+        const keys = new Set();
+        renderPoints = [];
+        for (const point of territory.renderPoints) {
+          if (!Array.isArray(point) || point.length !== 2
+            || !point.every(Number.isInteger) || !this.isValidPosition(point)) {
+            return false;
+          }
+          const key = pointKey(point);
+          if (keys.has(key)) return false;
+          keys.add(key);
+          renderPoints.push(clonePoint(point));
+        }
+      }
+      if (this.rulesVersion === TerritoryRulesVersion.V3
+        && (!renderPoints || renderPoints.length !== territory.area)) {
+        return false;
+      }
+
       nextTerritories[player] = {
         polygon,
         area: territory.area,
         displayArea: territory.displayArea,
+        ...(renderPoints ? { renderPoints } : {}),
       };
     }
 
@@ -775,6 +867,14 @@ export class GameEngine {
   _isInProtectionZone(point, player) {
     if (!this.isValidPosition(point)) return false;
     return this._getOpponents(player).some((opponent) => {
+      if (
+        this.protectionRule === StartProtectionRule.DUEL_FIRST_UNPROTECTED
+        && this.playerCount === 2
+        && this.boardShape === "triangle"
+        && opponent === this.startPlayer
+      ) {
+        return false;
+      }
       const root = this.initialPositions[opponent];
       const dx = point[0] - root[0], dy = point[1] - root[1];
       return DIRECTIONS.some(([x, y]) => dx === x && dy === y);
@@ -2049,16 +2149,16 @@ export class GameEngine {
     };
   }
 
-  /** Count friendly points plus enemy-free pockets cut off by friendly points.
+  /** Return every officially counted v3 point in stable board order.
    *  Treat every friendly node/line point as a flood-fill wall. This handles
    *  open chains, several pockets and ring-shaped structures with holes; no
    *  single simple polygon is required for the score. */
-  _computeOwnedWallArea(ownedPoints, enemyPoints) {
+  _computeOwnedWallTerritory(ownedPoints, enemyPoints) {
     const ownedKeys = new Set(ownedPoints.map(pointKey));
     const enemyKeys = new Set(enemyPoints.map(pointKey));
     const covered = this._getCoveredPoints(ownedPoints);
     const visited = new Set();
-    let area = ownedKeys.size;
+    const includedKeys = new Set(ownedKeys);
 
     for (const point of this.validPositions) {
       const startKey = pointKey(point);
@@ -2066,12 +2166,10 @@ export class GameEngine {
 
       const queue = [point];
       visited.add(startKey);
-      let componentSize = 0;
       let containsEnemy = false;
       for (let head = 0; head < queue.length; head += 1) {
         const current = queue[head];
         const currentKey = pointKey(current);
-        componentSize += 1;
         if (enemyKeys.has(currentKey)) containsEnemy = true;
 
         for (const neighbor of this.getAdjacentPositions(current)) {
@@ -2081,9 +2179,18 @@ export class GameEngine {
           queue.push(neighbor);
         }
       }
-      if (!containsEnemy) area += componentSize;
+      if (!containsEnemy) {
+        for (const point of queue) includedKeys.add(pointKey(point));
+      }
     }
-    return area;
+    const renderPoints = this.validPositions
+      .filter((point) => includedKeys.has(pointKey(point)))
+      .map(clonePoint);
+    return { area: renderPoints.length, renderPoints };
+  }
+
+  _computeOwnedWallArea(ownedPoints, enemyPoints) {
+    return this._computeOwnedWallTerritory(ownedPoints, enemyPoints).area;
   }
 
   /** Public scoring dispatch. v1 is the frozen legacy implementation. v2
@@ -2119,16 +2226,19 @@ export class GameEngine {
     const territory = candidates[0].territory;
     if (this.rulesVersion === TerritoryRulesVersion.V2) return territory;
 
-    // Keep v2's polygon for rendering, but compute the official v3 score from
-    // all friendly walls so multiple enclosed components and holes are counted.
+    // Retain v2's polygon for diagnostics and old-snapshot compatibility. The
+    // official v3 score and rendering set come from all friendly walls so
+    // multiple enclosed components and holes are represented exactly.
     const ownedPoints = [...this._getPlayerNodes(player), ...this._getPlayerLines(player)];
     const enemyPoints = this._getOpponents(player).flatMap((opponent) => [
       ...this._getPlayerNodes(opponent), ...this._getPlayerLines(opponent),
     ]);
+    const ownedTerritory = this._computeOwnedWallTerritory(ownedPoints, enemyPoints);
     return {
       ...territory,
-      area: this._computeOwnedWallArea(ownedPoints, enemyPoints),
+      area: ownedTerritory.area,
       displayArea: territory.polygon ? territory.displayArea : ownedPoints.length,
+      renderPoints: ownedTerritory.renderPoints,
     };
   }
 
@@ -2431,6 +2541,8 @@ export class GameEngine {
           return [player, {
             ...territory,
             polygon: territory.polygon ? territory.polygon.map(clonePoint) : null,
+            ...(Array.isArray(territory.renderPoints)
+              ? { renderPoints: territory.renderPoints.map(clonePoint) } : {}),
           }];
         }),
       ),
@@ -2457,6 +2569,8 @@ export class GameEngine {
         return [player, {
           ...territory,
           polygon: territory.polygon ? territory.polygon.map(clonePoint) : null,
+          ...(Array.isArray(territory.renderPoints)
+            ? { renderPoints: territory.renderPoints.map(clonePoint) } : {}),
         }];
       }),
     );
@@ -2483,6 +2597,7 @@ export class GameEngine {
       startPlayer: this.startPlayer,
       initialPositions: this.hasCustomInitialPositions ? this.initialPositions : undefined,
       rulesVersion: this.rulesVersion,
+      protectionRule: this.protectionRule,
     });
     transaction._restoreReplayState(this._captureReplayState());
 
@@ -2692,7 +2807,12 @@ function dependencyPointsKey(points) {
   return parts.join(';');
 }
 function copyDependencyTerritory(result) {
-  return { ...result, polygon: result.polygon ? result.polygon.map(clonePoint) : null };
+  return {
+    ...result,
+    polygon: result.polygon ? result.polygon.map(clonePoint) : null,
+    ...(Array.isArray(result.renderPoints)
+      ? { renderPoints: result.renderPoints.map(clonePoint) } : {}),
+  };
 }
 function dependencyBfsBucket() {
   return { groups: new Map(), entries: 0, characters: 0, units: 0 };

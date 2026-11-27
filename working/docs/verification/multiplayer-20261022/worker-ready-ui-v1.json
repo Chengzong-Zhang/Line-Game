@@ -1,0 +1,45 @@
+{
+  "status": "PASS_MULTIPLAYER_UI_SESSION",
+  "sessions": 16,
+  "replays": 4,
+  "scope": "controlled Worker orchestration; real rule engine; no browser performance claim",
+  "checks": [
+    "four distinct profiles across 3–6 seats",
+    "mixed difficulties",
+    "zero artificial delay",
+    "save/restore",
+    "optional hash-bound replay actors",
+    "foreign/empty replies fail closed",
+    "15-second loading and READY-triggered 2-second thinking watchdog",
+    "stale/wrong/duplicate READY never extends deadlines",
+    "RESULT before READY ignored",
+    "loading timeout/cancel/save/retry",
+    "generic board easy/hard",
+    "bilingual options and ultimate release gate",
+    "new actor contribution isolation"
+  ],
+  "sourceHashes": {
+    "web/web前端/AIWorker.js": "06ea847818f03d1f06368000a7f4f63bdde9179d075977e519fcc72244356926",
+    "web/web前端/OnlineApp.js": "0b4b3674c5d551bd4b81a551f70622e5070b5ad5640122cc0aadfc010261ba03",
+    "web/web前端/OnlineAppI18n.js": "5b54edb43e39d6bd7625fb00960128e634431cbd79d55b5f10240c23fff08569",
+    "web/web前端/tests/verify-multiplayer-ui-session.mjs": "c77e491a5cdfdb0292b7c709a28977d986983f58a1c95a744980f9b09452c13a",
+    "web/web前端/tests/verify-local-ai-session.mjs": "a96c77049331aa58d6cb9c71e2da25f2ae02b24648ddd8369c2e02dd83f6a444",
+    "web/web前端/tests/verify-hex-ai-session.mjs": "70eacd2e6154316a7a32057bab62b6c4f79c9161054c34d12ac279f383d23bef",
+    "web/web前端/tests/multiplayer-browser.mjs": "ac6ac727661eefb4786b5ac5b0798b988fea481a6eebe82930bbe42df45f8370"
+  },
+  "commands": [
+    {
+      "command": "node web/web前端/tests/verify-multiplayer-ui-session.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node web/web前端/tests/verify-local-ai-session.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node web/web前端/tests/verify-hex-ai-session.mjs",
+      "exitCode": 0
+    }
+  ],
+  "actualWorkerReportSha256": "091633fa3a1a1127a0e1b8080b4bc224e8c64c9e068b6804a2e7fe039d01da43"
+}

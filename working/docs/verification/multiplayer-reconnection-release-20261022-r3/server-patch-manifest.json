@@ -1,0 +1,10 @@
+{
+  "service_root": "/home/ubuntu/line-game/.deploy-artifacts/wechat-service-20261021/release",
+  "engine_relative": "web/web前端/GameEngine.js",
+  "before_sha256": "8db6b7a516dfb63efe4ca3abe7adaf35d563b48cfbc49130e71f03bcf0591b12",
+  "after_sha256": "4678601dee90dc29f37128fd6ff7abe603a94f0fe9fb8ff674bb72b4cde98b60",
+  "validator_relative": "wechat/minigame/tools/validate-action.mjs",
+  "validator_sha256": "151879914022054b4a7e57770e66134082f726a75181002300725689c327f851",
+  "settings_validator_sha256": "c29738d482c6686f7b1764c82889bf5ce1e34ca3bf82ea793488e30d54357fca",
+  "scope": "Ten-line reconnection fix only; preserve the installed service settings and protocol"
+}

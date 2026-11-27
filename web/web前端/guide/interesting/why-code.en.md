@@ -1,10 +1,10 @@
 # Code: LIFELINE Algorithm Report
 
-Abstract. This report has three chapters: Mathematics, Algorithms and AI. It emphasizes data structures, execution order, pseudocode, source excerpts, complexity and implementation limits, connecting each rule to functions and outputs.
+Abstract. This report has four chapters: Mathematics, Algorithms, AI and Topology. It emphasizes data structures, execution order, pseudocode, source excerpts, complexity and implementation limits, connecting each rule to functions and outputs.
 
-Source inspection: 2026-10-23. Numbered pseudocode explains control flow; attributed excerpts quote actual source. Training, exported inference and Web/Mini Game availability are distinguished. The companion mathematical edition supplies definitions and proofs.
+Base source inspection: 2026-10-25; topology chapter added and inspected on 2026-10-29. Numbered pseudocode explains control flow; attributed excerpts quote actual source. Training, exported inference and Web/Mini Game availability are distinguished. The companion mathematical edition supplies definitions and proofs.
 
-Reading path: chapter I defines notation and full state; II develops rule algorithms; III develops AI. In territory-v3 the score always counts owned points and separately adds enemy-free pockets cut off from the exterior; old replays retain their recorded rule versions.
+Reading path: chapter I defines notation and full state; II develops rule algorithms; III develops AI; IV gives triangulation, algebraic topology, a double-torus construction and permanent-connection certificates. In territory-v3 the score always counts owned points and separately adds enemy-free pockets cut off from the exterior. The official set supplies area and renderPoints. Display may use hull/tightened polygons intersected with actual board faces, without ribbons along lone lines or shading holes/exterior. Display never changes scores; old replays retain their recorded rule versions.
 
 **Contents**
 
@@ -26,7 +26,7 @@ Reading path: chapter I defines notation and full state; II develops rule algori
 
 - [2.4 Superko transactions](#24-superko-transactions)
 
-- [2.5 Contours and cycles](#25-contours-and-cycles)
+- [2.5 Compatibility contours and cycles](#25-compatibility-contours-and-cycles)
 
 - [2.6 Territory tightening](#26-territory-tightening)
 
@@ -64,6 +64,18 @@ Reading path: chapter I defines notation and full state; II develops rule algori
 
 - [3.12 Runtime and reproduction](#312-runtime-and-reproduction)
 
+[IV. Topology implementation](#iv-topology-implementation)
+
+- [4.1 Compilation and homology diagnostics](#41-compilation-and-homology-diagnostics)
+
+- [4.2 Certified roots and tactical evaluation](#42-certified-roots-and-tactical-evaluation)
+
+- [4.3 Category sampling and complete board persistence](#43-category-sampling-and-complete-board-persistence)
+
+- [4.4 One rule mesh in two and three dimensions](#44-one-rule-mesh-in-two-and-three-dimensions)
+
+- [4.5 Versions, replay and validation](#45-versions-replay-and-validation)
+
 ## I. Mathematics
 
 Map mathematical objects to engineering data and invariants. Numbered language-neutral pseudocode explains control flow; only blocks explicitly called source excerpts quote the current workspace. The companion mathematical article provides proofs.
@@ -82,7 +94,8 @@ The complete state also includes shape, rules version, actual starting points, t
 03 edges[player]: Set<canonicalEndpointPair>
 04 historyHashes: Set<serializedTrialKey>
 05 turn = {currentPlayer, consecutiveSkips, resignedPlayers, gameOver}
-06 display = {cachedTerritories, territoryRevision, positionRevision}
+06 territoryV3 = {area, renderPoints, polygon?, displayArea}
+07 display = {cachedTerritories, territoryRevision, positionRevision}
 ```
 
 Distinguish rule identity for the next move, geometric dependencies for territory caches, and revision/request identity for stale-result rejection. Equal grid does not imply equal edges; equal grid+edges does not imply equal history; the same rule position can also belong to different UI requests.
@@ -91,7 +104,7 @@ Source: web/web前端/GameEngine.js → constructor, _captureReplayState, _compu
 
 ### 1.2 Scores and invariants
 
-The score contract distinguishes official area, geometric shoelace displayArea and heuristic reach. Names such as area do not make them interchangeable. Preserve that distinction in types/names and use canonical territory for settlement, not evaluate’s heuristic result.
+The contract defines area as the official score and renderPoints as a stable lattice enumeration of the same official set, with area=renderPoints.length. polygon and shoelace displayArea are diagnostic/legacy-rule fields, while reach is an AI feature. They are not interchangeable. territory-v3 shades renderPoints cell by cell and settles with area; both come from one flood result.
 
 $$
 \operatorname{coverage}_i=|F_i|,\qquad \operatorname{area}_i=|F_i|+|B_i|,\qquad \operatorname{reach}_i=|\operatorname{Reach}_{G_0\setminus O_i}(F_i)|.
@@ -103,7 +116,7 @@ Source: web/web前端/GameEngine.js → _getOpponentConnectedPieces, _evaluateMo
 
 ### 1.3 Snapshots and restoration
 
-AIEngine.saveState copies grid, per-player edges, history and turn fields, plus territory cache data. restoreState recreates grid/edge/history containers but assigns snapshot.cachedTerritories directly. A branch that refreshes exact territory therefore needs its own cache object; V4/V5 add isolation. Shallow outer-object copies can contaminate branches.
+AIEngine.saveState copies grid, per-player edges, history and turn fields, plus territory cache data. In v3, renderPoints and polygon are mutable coordinate arrays and must be copied point by point across snapshots or Worker boundaries. restoreState recreates grid/edge/history containers but assigns snapshot.cachedTerritories directly, so a branch that refreshes exact territory needs its own cache object. Shallow copies can contaminate branches or pair a new area with stale shading.
 
 Source excerpt: these fields explain why visually identical positions can have different legality.
 
@@ -121,7 +134,7 @@ Source: web/web前端/AIEngine.js → saveState, restoreState, cloneCachedTerrit
 
 ## II. Algorithms
 
-Follow a placement through legality, connections, cut cleanup, Superko commit, turn normalization and scoring. Each section identifies inputs, steps, outputs and source entry points. Territory contour extraction, tightening and flood coverage are separate stages.
+Follow a placement through legality, connections, cut cleanup, Superko commit, turn normalization and scoring. Each section identifies inputs, steps, outputs and source entry points. In territory-v3 the official set comes from flood fill and is rendered cell by cell; contour extraction and tightening remain separate diagnostic/compatibility stages.
 
 ### 2.1 Legal-move trials
 
@@ -242,13 +255,13 @@ Key generation includes sorting/serialization cost. Hash-table-style Set lookup 
 
 Source: web/web前端/GameEngine.js → _computeStateHash, _getStateHashOrder, playMove.
 
-### 2.5 Contours and cycles
+### 2.5 Compatibility contours and cycles
 
-The display contour collects friendly nodes and line points and treats every other side’s nodes and line points as enemy elements. _getOuterContourFromPoints uses a fixed clockwise neighbor order for a right-hand wall-following traversal. The result is a closed lattice walk that can travel out along a branch and return, so vertices may occur repeatedly in its sequence; this contour no longer defines the official score.
+The compatibility contour collects friendly nodes and line points and treats every other side’s nodes and line points as enemy elements. _getOuterContourFromPoints uses a fixed clockwise neighbor order for a right-hand wall-following traversal. The result is a closed lattice walk that can travel out along a branch and return, so vertices may occur repeatedly in its sequence. This single polygon remains for geometric diagnostics and legacy-rule compatibility; it defines neither territory-v3 scoring nor its fill.
 
 A closed walk need not enclose a region: A—B—C—B—A merely retraces a line. _hasBoundaryCycle is used for contour candidates and display diagnostics, but official scoring does not depend on it. territory-v3 treats all friendly node and line points as walls and uses boundary flood fill to find every pocket; owned points still score without a cycle, and multiple pockets or donut holes are checked independently.
 
-This contour is constructed from physical occupied lattice points and is used for display and diagnostics. It serves a different purpose from following edges to establish supply connectivity after a cut. Tightening keeps all friendly nodes in the display contour, but the official score is computed independently from the owned-wall pockets.
+territory-v3 does not fill this single contour. The official flood computation also constructs R=F∪B; renderPoints is a stable lattice enumeration of R, and the renderer shades those cells individually. Open chains, disjoint pockets and donut holes therefore stay visually synchronized with the score. polygon and displayArea remain diagnostic and legacy-compatible, but neither controls v3 shading or settlement.
 
 ```text
 01 Walk the outer boundary using the fixed clockwise neighbor order
@@ -274,7 +287,7 @@ A candidate must cover every friendly node, exclude every enemy node and line po
 
 Flood fill computes coverage. The implementation reuses BFS results from the same source and repeated wall-coverage checks. Perimeter bounds and coverage feasibility reject paths that cannot improve the result. It does not claim exact checking by arbitrarily retaining only a fixed number of shortest paths.
 
-This is deterministic greedy tightening, not a proof of globally minimum perimeter or coverage over all possible polygons. Shortcuts may use empty lattice points, so the final scoring boundary need not consist solely of the original physical links.
+This is deterministic greedy tightening, not a proof of globally minimum perimeter or coverage over all possible polygons. Shortcuts may use empty lattice points, so the resulting polygon is only a geometric diagnostic/compatibility result; it does not determine the official territory-v3 set or its cell fill.
 
 ```text
 01 rho <- initial valid contour
@@ -298,17 +311,17 @@ Source: web/web前端/GameEngine.js → _computeRawTerritory, _rawTerritoryUncac
 
 ### 2.7 Flood fill and scoring
 
-_computeOwnedWallArea marks all friendly node and line points as walls, then calls _getCoveredPoints to flood from the board boundary. It finds connected components among unvisited non-wall points; a component containing an enemy is excluded, while each other component is counted. An open line creates no pocket but its owned points still score.
+_computeOwnedWallTerritory marks all friendly node and line points as walls, then calls _getCoveredPoints to flood from the board boundary. It finds connected components among unvisited non-wall points; an entire component containing an enemy is excluded, while every other component enters the official set. That set is enumerated in stable board order to return area and renderPoints together; _computeOwnedWallArea only reads area from the same result. An open line creates no pocket but its owned points still score.
 
 Let V be all board points and F the owned node and line points. After deleting F, flood from the board boundary to obtain exterior-reachable points X. Let Qₖ be the connected components of V\(F∪X), and B the union of components containing no enemy node or line. In territory-v3, area=|F|+|B|. No valid cycle is required: open chains and single lines still score their owned points; multiple pockets and donut holes count separately, while a pocket containing an enemy is excluded in full. Every point counts once. The unit is lattice points, not triangular faces.
 
 The old territory-v2 six-player screenshot gave lattice scores 25, 10, 11, 13, 8 and 8; these are historical, not verified v3 scores. Under v3, Cyan’s three owned points score 3 even when their chain is open.
 
-The engine also computes displayArea with the shoelace formula, measured in smallest-triangle units. It is a geometric diagnostic; the scoreboard and settlement use area. Flood fill distinguishes inside from outside for a supplied wall. Flooding a graph of lattice points and flooding adjacency between triangular faces are different counting problems.
+The engine also computes displayArea with the shoelace formula, measured in smallest-triangle units. It and polygon are diagnostic/legacy-compatibility fields. The scoreboard uses area, while territory-v3 shading reads the same-source renderPoints and enforces area=renderPoints.length. Flood fill distinguishes inside from outside for a supplied wall. Flooding a graph of lattice points and flooding adjacency between triangular faces are different counting problems.
 
 ```text
 01 wall <- distinct valid friendly NODE and LINE points
-02 outside <- empty; Q <- empty
+02 included <- copy(wall); outside <- empty; Q <- empty
 03 For every board boundary point b not in wall: mark/enqueue b
 04 WHILE Q is nonempty:
 05   u <- pop Q
@@ -316,37 +329,46 @@ The engine also computes displayArea with the shoelace formula, measured in smal
 07     mark outside[v]; enqueue v
 08 END WHILE
 09 enclosed <- all board points minus outside minus wall
-10 area <- number of distinct wall points
-11 For each connected component q of enclosed points:
-12   If q contains no enemy NODE or LINE: area <- area + |q|
-13 Return area; no cycle or single-polygon requirement
+10 For each connected component q of enclosed points:
+11   If q contains no enemy NODE or LINE: included <- included union q
+12 renderPoints <- board points filtered by included, in stable board order
+13 area <- renderPoints.length
+14 Return {area, renderPoints}; no cycle or single-polygon requirement
+15 Validate v3 result: all points valid and unique; length equals area
+16 Renderer: trace one compact cell tile per renderPoint
+17 Legacy v1/v2 only: polygon fill remains the fallback
 ```
 
-The implementation treats every friendly node and line point as a wall, floods from the board boundary, then visits each component disconnected from the exterior. An entire pocket containing an enemy node or line is excluded; all other pockets are added to the distinct owned-point count. No valid cycle is required: open chains and single lines score their owned points, while multiple pockets and donut holes are evaluated separately. Integer indices, reusable queues and visit marks change runtime cost, not the scoring rule. Shoelace displayArea remains diagnostic.
+The implementation treats every friendly node and line point as a wall, floods from the board boundary, then visits each component disconnected from the exterior. An entire pocket containing an enemy is excluded; every other pocket enters included, from which area and renderPoints are emitted together. Open chains, single lines, multiple pockets and donut holes therefore use one set for both score and shading. Web traces a compact hexagonal tile around each lattice point, and the Python base renderer likewise draws cell by cell. A single polygon no longer fills v3 territory; shoelace displayArea remains diagnostic.
 
-Source: web/web前端/GameEngine.js → _getCoveredPoints, _getValidatedTerritoryArea, computeTriangularPolygonArea.
+Territory Workers, runtime caches and engine/search snapshots propagate complete renderPoints; receivers validate coordinates, uniqueness and equality between length and area. The drawing-path cache keys mode, scale, point radius, offsets and points. Results with stale position revision or request identity are discarded. A versioned replay may omit this recomputable derived set, but the rules engine must rebuild it after loading. This prevents a partial update from silently pairing a correct score with old shading.
+
+Source: web/web前端/GameEngine.js → _computeOwnedWallTerritory, _computeOwnedWallArea, _computeTerritory.
+
+Source: web/web前端/Renderer.js → _drawTerritories, _traceTerritoryCells.
 
 ### 2.8 Canonical views and caches
 
-A fixed absolute contour traversal can favor a seat. territory-v3 keeps v2’s canonical transforms to generate a closed contour for display, while official pocket scoring is computed independently from all friendly points and lines. Triangles use barycentric permutations and hexagons D6 transforms. Canonical contour selection does not determine official area.
+A fixed absolute contour traversal can favor a seat. territory-v3 keeps v2’s canonical transforms to generate a diagnostic/compatibility polygon, while directly computing the official set R, area and renderPoints from all friendly points and lines. Triangles use barycentric permutations and hexagons D6 transforms. Canonical contour selection determines neither official area nor v3 cell shading.
 
-Exact territory needs contour processing, shortest paths and flood checks. Integer point indices, precomputed adjacency, reusable TypedArray queues and epoch marks reduce allocation and repeated work. They change computational cost, not the unit of area.
+Boundary flooding for the official set is O(M); contour processing, shortest paths and tightening for the compatibility polygon can be more expensive. Integer point indices, precomputed adjacency, reusable TypedArray queues and epoch marks reduce allocation and repeated work. They change runtime cost, not the unit of area or the membership of renderPoints.
 
-The UI can cache territory or compute it in a Worker, but a returned result must belong to the correct position revision. An old result cannot repaint a newer position, and terminal settlement requires current exact scores. AI estimates such as fastTerritoryBFS must not populate the official score cache.
+The UI can cache territory or compute it in a Worker, but a returned result must belong to the correct position revision. A v3 result must also contain unique valid renderPoints whose length equals area, and runtime engine/search snapshots plus Worker responses deep-copy those coordinates. A versioned replay document may omit this recomputable derived set, but the rules engine must reconstruct it after loading. An old result cannot repaint a newer position. AI estimates such as fastTerritoryBFS must not populate the official cache.
 
 ```text
 01 transforms <- seat-specific canonical transforms
 02 FOR g in transforms:
 03   transform own NODEs/LINEs and all enemy occupancy
 04   run raw tightening with a required real cycle
-05   save display polygon and canonical polygon key; inverse-transform output
+05   save diagnostic/compatibility polygon and canonical polygon key; inverse-transform output
 06 END FOR
-07 Choose display contour by closed-contour coverage, then canonical polygon key
-08 area <- CountOwnedWallArea(all friendly NODE/LINE points, all enemy NODE/LINE points)
-09 Return display contour and official area; scoring is independent of contour
+07 Choose diagnostic polygon by closed-contour coverage, then canonical key
+08 {area, renderPoints} <- OwnedWallTerritory(all friendly walls, all enemies)
+09 Return {polygon, displayArea, area, renderPoints}
+10 V3 renderer uses renderPoints; polygon is diagnostic/legacy only
 ```
 
-Geometry keys include shape/size, rules/canonical-view dependencies, own nodes/lines, the enemy obstacle union and relevant ordering of an explicit initial walk. Search caches additionally need history and turns. Mutable polygon results are copied. Diagnostic/subclass overrides retain fallback paths so pruning arguments for native methods are not applied to different semantics.
+Geometry keys include shape/size, rules/canonical-view dependencies, own nodes/lines, the enemy obstacle union and relevant ordering of an explicit initial walk. Search caches additionally need history and turns. Both polygon and renderPoints are copied point by point, and v3 receivers enforce area=renderPoints.length. Diagnostic/subclass overrides retain fallback paths so pruning arguments for native methods are not applied to different semantics.
 
 Source: web/web前端/GameEngine.js → _getCanonicalTerritoryTransforms, _computeCanonicalTerritoryCandidate, _computeTerritory, dependencyMemo.
 
@@ -376,7 +398,7 @@ Source: web/web前端/GameEngine.js → skipTurn, resignPlayer, _checkAndAutoSki
 
 The engine lives in web/web前端/GameEngine.js; search/snapshots in AIEngine.js; Worker state in AIStateProtocol.js; replay restoration in ReplayCodec.js and LocalGameSession.js. Mini Game reader content/UI live in wechat/minigame/src/guide-content.js and help-ui.js. Later multiplayer development paths are covered in chapter III; source existence does not mean phone installation.
 
-A useful verification order is fixed-action replay, grid/edges/history/turn comparison, exact score/winner, source-state restoration, stale Worker rejection and actual reading of contents/formulas/code. Documentation edits run scoped checks and preserve frozen experiments/releases. Source excerpts are checked against current files with whitespace normalization that leaves code tokens intact.
+A useful verification order is fixed replay, grid/edges/history/turn comparison, area/renderPoints equality on open-chain, donut, multiple-pocket and enemy-pocket fixtures, cell-render inspection, source-state restoration, stale Worker rejection and actual reading of contents/formulas/code. Documentation edits run scoped checks and preserve frozen experiments/releases. Source excerpts are checked verbatim against current files.
 
 ```text
 node web/tools/sync-implementation-guides.mjs --check
@@ -394,7 +416,7 @@ Greedy AI enumerates genuinely legal placements, prioritizes cuts on enemy links
 
 AIEngine uses F=15Δnodes+8Δcoverage+20Δreach+12attackable line points+10root-connectivity quality. Coverage counts nodes plus line points. In two-player play the differences compare the opponent; generic multiplayer greedy sums some opponent counts but selects the opponent with most nodes for its reach comparison. Attack opportunities are checked by actual legality, including Superko. Connectivity quality checks each friendly node’s route to its start through logical edges.
 
-fastTerritoryBFS grows outward from all friendly nodes and line points while enemy elements block expansion. It estimates accessible space, which can be large without a closed region. It is not the official exterior flood fill. Search evaluation, shaded geometry and terminal area therefore have different meanings.
+fastTerritoryBFS grows outward from all friendly nodes and line points while enemy elements block expansion. It estimates accessible space, which can be large without a closed region, and is not the official exterior flood fill. Search evaluation therefore remains separate from the official set. territory-v3 cell shading directly visualizes official renderPoints, and terminal area is the cardinality of that same set; polygon/displayArea remain separate diagnostic geometry.
 
 ```text
 01 legal <- engine.getLegalMoves(actor)
@@ -707,3 +729,68 @@ Reproducing a decision requires rules version, board configuration, complete act
 Record model label, trainer, exported asset, runtime strategy and evidence tier separately to diagnose differences. Full state and comparable evaluations are algorithm contracts; contents, pagination and equation display are reader contracts. The two articles have independent exposition, while formulas, budgets and source references require version checks.
 
 Source: web/web前端/AIStateProtocol.js / ReplayCodec.js → state identity, full restoration and isolated replay validation.
+
+## IV. Topology implementation
+
+This corresponds to mathematical chapter IV. Algorithms consume canonical points, edge classes, face incidences and complete versioned state. Atlas and render subdivision are derived views. Snippets below are pseudocode unless stated otherwise; named modules contain the implementation.
+
+### 4.1 Compilation and homology diagnostics
+
+Pipeline: definition → triangle/directed-pair validation → union-find on vertices/edge occurrences → edgeClasses retaining multiplicity → vertex links, orientation and true boundary → F2 chains in TopologyAlgebra. sampleAdjacency cannot reconstruct 1-cells because it merges parallel edges. Diagnostics cache immutable compiled boards and do not enter per-move official scoring.
+
+```text
+// Pseudocode; see TopologyAlgebra.js
+for each edge class e: d1[e] = XOR(bits of canonical endpoints)
+for each face f: d2[f] = XOR(bits of its edge occurrences' classes)
+assert d1 * d2 == 0
+r1, r2 = exact_GF2_column_rank(d1), exact_GF2_column_rank(d2)
+betti = [V-r1, E-r1-r2, F-r2]
+assert betti[0]-betti[1]+betti[2] == V-E+F
+classify genus only if connected && all vertex links are circles/intervals
+```
+
+analyzeBoardAlgebra(board,{relativeBoundary}) returns field, cellCounts, boundaryRanks, betti, chainCondition, Euler and surface diagnostics. Relative chains remove boundary-cell basis vectors, not display contours. analyzeEdgeCycle cancels repeated edge IDs modulo two, checks cyclehood, then image membership under d2; separating is interpreted only for one embedded circle on a connected closed surface. Integer Smith normal form and torsion groups are not implemented. Bit elimination is a polynomial diagnostic, not a linear-time claim.
+
+### 4.2 Certified roots and tactical evaluation
+
+RootStability.computeRootStability reads nodes and actual logical paths. Ordinary boards adapt explicit edges and lattice interiors; topology reads topologyPaths directly instead of guessing a winding with getLinePoints(a,b). A directed certificate depends on a source and all interior nodes; once all are certified, enqueue the target. Each point enters once and each dependency is discharged once.
+
+```text
+// Pseudocode; sufficient certificate, never a capture oracle
+P = friendly roots; queue = roots
+for (path a -> b):
+  if every interior sample is a friendly NODE:
+    register dependency {a} union interior(path) => b
+while queue not empty:
+  for rule waiting on queue.pop():
+    if --rule.remaining == 0 and rule.target not in P:
+      P.add(rule.target); queue.push(rule.target)
+return {version:'root-stability-v1', kind:'sufficient-only', nodeKeys:[...P]}
+```
+
+Separate tactical integration from model identity: the core is a nonterminal feature, while outcomes use official scores. Confinement uses actual adjacency without scoring enclosed enemies. The real engine handles replies, Superko and actors; partial reply checks cannot certify safety. A shared approximately three-second deadline covers generation, base policy and tactical verification, coordinated with Worker timeouts and stale-response guards; generated Worker entry points also require verification.
+
+### 4.3 Category sampling and complete board persistence
+
+Keep RandomBoard v1–v3. V4 determines categories supported and validated for the size/player count, draws from the conditional distribution, and retries within that category. Persist category, display branch, requested/effective distribution, excludedCategories, version, seed, complete definition and hash. Closed-surface starts use canonical graph distance and actual-engine opening checks, never nonexistent true boundary samples.
+
+Acceptance checks connectivity, every link, boundary circles, orientability, Euler and Betti, not compilation alone. A size-five six-player layout may support only part of the construction family; record this generator limitation explicitly. Saves, rooms and replays freeze the result instead of redrawing independently. Changes to probabilities or sequences require a generator version change.
+
+### 4.4 One rule mesh in two and three dimensions
+
+Front and back share canonical IDs; rendering, screen projection and hit testing use the same active chart selection. The 3D interface includes source faceId and barycentric coordinates, not just a planar coordinate. For doubled perforated domains, each source face becomes six render triangles with positive interior midpoint/centroid heights, zero boundary heights and negated heights on the back.
+
+Face colors, segments and nodes share the embedding, with glued copies coincident in 3D. Use a WebGL depth buffer for concave-surface occlusion rather than mean-depth sorting. Render subdivision never changes legal samples, moves or scores. If the context is unavailable, expose a clear two-dimensional fallback instead of a false 3D success.
+
+### 4.5 Versions, replay and validation
+
+One content source: GuideTopologyChapters → GuideMathChapters/GuideTechnicalChapters → GuideImplementation → four bilingual Markdown articles. Redirect topologyGuide to the rulesMath-topology anchor inside rules-math, avoiding duplicate bodies. Replay moves and analysis are collapsed; playback and seek share isolated restoration and clear old candidates/requests. Topology candidates use canonical vertexId and highlight all atlas copies.
+
+```text
+node web/tools/sync-implementation-guides.mjs --check
+node web/web前端/tests/verify-guide-content.mjs
+node web/web前端/tests/verify-topology-algebra.mjs
+node web/web前端/tests/verify-root-stability.mjs
+```
+
+Further checks cover old seeds and v4 reproducibility, sizes 5/9/15 with 2–6 players, double-hole face/edge mapping, full-match persistence, deadlines/cancellation and actual-browser settings/replay/rotation. Report Node regressions, browser evidence, release, remote ranking and formal strength separately; source updates alone imply neither cross-platform release nor new model training.

@@ -67,6 +67,11 @@ const territoryWorkerSessionStubUrl = asDataUrl(`
   }
   export function applyTerritoryWorkerResult() { return false; }
 `);
+const topologyStateCodecStubUrl = asDataUrl(`
+  export function decodeTopologyState() {
+    throw new Error("Topology state decoding is outside this legacy controller harness");
+  }
+`);
 const controllerSource = await readFrontendSource("GameController.js");
 const controllerUrl = asDataUrl(
   controllerSource
@@ -93,6 +98,10 @@ const controllerUrl = asDataUrl(
     .replace(
       /^import TerritoryWorkerPool from "\.\/TerritoryWorkerPool\.js\?v=[^"]+";/m,
       `import TerritoryWorkerPool from "${new URL("TerritoryWorkerPool.js", frontendRoot).href}";`,
+    )
+    .replace(
+      /^import \{ decodeTopologyState \} from "\.\/TopologyStateCodec\.js\?v=[^"]+";/m,
+      `import { decodeTopologyState } from "${topologyStateCodecStubUrl}";`,
     ),
 );
 const { GameController } = await import(controllerUrl);
@@ -512,8 +521,8 @@ const workerUrl = asDataUrl(
       `import { GameEngine } from "${engineUrl}";`,
     )
     .replace(
-      /^import \{ GreedyAI, MCTSAI, MinimaxAI, restoreState \} from "\.\/AIEngine\.js(?:\?v=[^"]+)?";/m,
-      `import { GreedyAI, MCTSAI, MinimaxAI, restoreState } from "${aiEngineUrl}";`,
+      /^import \{ GreedyAI, MCTSAI, MinimaxAI, restoreState, saveState \} from "\.\/AIEngine\.js(?:\?v=[^"]+)?";/m,
+      `import { GreedyAI, MCTSAI, MinimaxAI, restoreState, saveState } from "${aiEngineUrl}";`,
     )
     .replace(
       /^import \{ loadResearchModel, NeuralPUCTAI \} from "\.\/ResearchAI\.js\?v=[^"]+";/m,
@@ -545,8 +554,8 @@ assert.equal(workerMessages.at(-1).rulesVersion, TerritoryRulesVersion.V2);
 assert.equal(workerMessages.at(-1).currentPlayer, B);
 
 const workerStateProbeAiUrl = asDataUrl(`
-  import { restoreState as realRestoreState } from "${aiEngineUrl}";
-  export { realRestoreState as restoreState };
+  import { restoreState as realRestoreState, saveState } from "${aiEngineUrl}";
+  export { realRestoreState as restoreState, saveState };
   export class MinimaxAI {
     getTopMoves(engine, aiPlayer, topN) {
       return [{
@@ -568,8 +577,8 @@ const workerStateProbeUrl = asDataUrl(
       `import { GameEngine } from "${engineUrl}";`,
     )
     .replace(
-      /^import \{ GreedyAI, MCTSAI, MinimaxAI, restoreState \} from "\.\/AIEngine\.js(?:\?v=[^"]+)?";/m,
-      `import { GreedyAI, MCTSAI, MinimaxAI, restoreState } from "${workerStateProbeAiUrl}";`,
+      /^import \{ GreedyAI, MCTSAI, MinimaxAI, restoreState, saveState \} from "\.\/AIEngine\.js(?:\?v=[^"]+)?";/m,
+      `import { GreedyAI, MCTSAI, MinimaxAI, restoreState, saveState } from "${workerStateProbeAiUrl}";`,
     )
     .replace(
       /^import \{ loadResearchModel, NeuralPUCTAI \} from "\.\/ResearchAI\.js\?v=[^"]+";/m,

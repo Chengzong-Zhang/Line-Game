@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+await import('../TopologyGameEngine.js');
+const noop=()=>{}, stored=new Map();
+globalThis.localStorage={getItem:key=>stored.get(key)??null,setItem:(key,value)=>stored.set(key,value),removeItem:key=>stored.delete(key)};
+globalThis.location=new URL('https://app.example/');
+globalThis.document={body:{classList:{add:noop,remove:noop,toggle:noop}}};
+globalThis.addEventListener=noop;globalThis.removeEventListener=noop;
+globalThis.Vue={ref:value=>({value}),shallowRef:value=>({value}),computed:read=>({get value(){return read();}}),watch:noop,nextTick:async()=>{},onMounted:noop,onBeforeUnmount:noop};
+globalThis.Worker=class {postMessage(){} terminate(){}};
+globalThis.fetch=async()=>({ok:true,status:200,url:'https://login.example/api/login',json:async()=>({username:'alice',token:'web-test'})});
+const {default: NetworkManager}=await import('../NetworkManager.js?v=20261029-topology-round5');
+const {persistAuth,loadStoredAuth}=await import('../OnlineAppState.js?v=20261029-topology-round5');
+const {default: App}=await import('../OnlineApp.js');
+const app=App.setup();app.authUsername.value='alice';app.authPassword.value='test-password';
+await app.handleAuthSubmit();
+assert.equal(app.auth.value.authOrigin,'https://login.example','record final authentication response origin');
+persistAuth(app.auth.value);
+assert.equal(loadStoredAuth().authOrigin,'https://login.example','origin survives storage');
+let rejectLeave;
+const original=NetworkManager.prototype.leaveRoom;
+NetworkManager.prototype.leaveRoom=()=>new Promise((_resolve,reject)=>{rejectLeave=reject;});
+try {
+  const logout=app.handleLogout();
+  assert.equal(app.auth.value.token,null,'local identity is cleared before waiting for room leave');
+  assert.equal(loadStoredAuth().token,null,'persisted identity is cleared before waiting for room leave');
+  rejectLeave(new Error('leave failed'));
+  await logout;
+  assert.equal(app.auth.value.token,null);
+  assert.equal(app.authBusy.value,false,'logout completes after a rejected leave');
+} finally {NetworkManager.prototype.leaveRoom=original;}
+console.log('PASS: auth source persisted and rejected room leave cannot block local logout');

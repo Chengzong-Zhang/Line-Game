@@ -1,0 +1,17 @@
+{
+  "schema": "lifeline-heuristic-unique-loader-io-failure-v2",
+  "status": "FAIL_CALLBACK_NAME_SHADOWING",
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "fixture": true,
+  "runDirectory": "local_artifacts/multiplayer-20261023/heuristic-loader-unique-io-v2-r1",
+  "verifier": "web/tools/verify-multiplayer-heuristic-loader-io-v2.py",
+  "failedAt": "Initial baseline load, loader-complete phase callback",
+  "exception": "TypeError: 'str' object is not callable",
+  "cause": "The callback helper phase was shadowed by the existing sampler loop string named phase.",
+  "exitCode": 1,
+  "repair": "Rename callback helper and its calls to emit_phase; preserve this failed run and rerun into r2.",
+  "limits": ["No fitting, recovery, real-input timing, or strength result."]
+}

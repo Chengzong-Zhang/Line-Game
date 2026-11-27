@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "scope": "local browser Canvas; no game rules or Worker performance claim",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+  "frames": 368,
+  "layerPixelComparisons": 1860,
+  "cases": [
+    {
+      "name": "triangle-15-two",
+      "samples": 48,
+      "previewPaintIncludesRasterReadback": true,
+      "previewPaintP50Ms": {
+        "baseline": 4.2,
+        "optimized": 4.1
+      },
+      "unchangedRefreshP50Ms": {
+        "baseline": 0.13,
+        "optimized": 0.02
+      }
+    },
+    {
+      "name": "triangle-15-three",
+      "samples": 48,
+      "previewPaintIncludesRasterReadback": true,
+      "previewPaintP50Ms": {
+        "baseline": 3,
+        "optimized": 2.8
+      },
+      "unchangedRefreshP50Ms": {
+        "baseline": 0.09,
+        "optimized": 0.02
+      }
+    },
+    {
+      "name": "hexagon-9-four",
+      "samples": 48,
+      "previewPaintIncludesRasterReadback": true,
+      "previewPaintP50Ms": {
+        "baseline": 5.5,
+        "optimized": 5.1
+      },
+      "unchangedRefreshP50Ms": {
+        "baseline": 0.14,
+        "optimized": 0.02
+      }
+    },
+    {
+      "name": "hexagon-9-five",
+      "samples": 48,
+      "previewPaintIncludesRasterReadback": true,
+      "previewPaintP50Ms": {
+        "baseline": 7.7,
+        "optimized": 7
+      },
+      "unchangedRefreshP50Ms": {
+        "baseline": 0.21,
+        "optimized": 0.03
+      }
+    },
+    {
+      "name": "hexagon-9-six",
+      "samples": 48,
+      "previewPaintIncludesRasterReadback": true,
+      "previewPaintP50Ms": {
+        "baseline": 7.7,
+        "optimized": 8.2
+      },
+      "unchangedRefreshP50Ms": {
+        "baseline": 0.17,
+        "optimized": 0.02
+      }
+    },
+    {
+      "name": "hexagon-15-six",
+      "samples": 48,
+      "previewPaintIncludesRasterReadback": true,
+      "previewPaintP50Ms": {
+        "baseline": 10.2,
+        "optimized": 8.7
+      },
+      "unchangedRefreshP50Ms": {
+        "baseline": 0.55,
+        "optimized": 0.06
+      }
+    }
+  ],
+  "gameSwitches": 12
+}

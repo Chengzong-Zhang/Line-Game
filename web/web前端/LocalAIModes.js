@@ -13,8 +13,21 @@ export const MULTIPLAYER_ULTIMATE_AVAILABLE = false;
 export const HEX_PLAYER_CHOICES = MULTIPLAYER_PLAYER_CHOICES;
 export const THREE_PLAYER_CHOICES = MULTIPLAYER_PLAYER_CHOICES;
 export const GENERIC_PLAYER_CHOICES = Object.freeze(["human", "greedy"]);
-export const ALL_LOCAL_PLAYER_CHOICES = Object.freeze([...LOCAL_PLAYER_CHOICES, ...MULTIPLAYER_AI_CHOICES, "three-player", "hex-player", "greedy"]);
+// A topology board has canonical graph vertices rather than coordinate moves.
+// Keep its one currently admitted route explicit so a fixed-shape model cannot
+// be presented as a compatible difficulty tier.
+export const TOPOLOGY_GENERIC_CHOICE = "topology-generic";
+export const TOPOLOGY_GENERIC_CHOICES = Object.freeze(["human", TOPOLOGY_GENERIC_CHOICE]);
+export const ALL_LOCAL_PLAYER_CHOICES = Object.freeze([
+  ...LOCAL_PLAYER_CHOICES,
+  ...MULTIPLAYER_AI_CHOICES,
+  "three-player",
+  "hex-player",
+  "greedy",
+  TOPOLOGY_GENERIC_CHOICE,
+]);
 export function localPlayerChoices(playerCount, boardShape) {
+  if (boardShape === "custom") return TOPOLOGY_GENERIC_CHOICES;
   if (playerCount >= 3) return usesGenericBoardAI(playerCount, boardShape) ? MULTIPLAYER_GENERIC_CHOICES : MULTIPLAYER_PLAYER_CHOICES;
   return usesGenericBoardAI(playerCount, boardShape) ? GENERIC_PLAYER_CHOICES : LOCAL_PLAYER_CHOICES;
 }
@@ -27,7 +40,12 @@ export function normalizeLocalPlayers(players = {}, playerCount, boardShape) {
   return Object.fromEntries(LOCAL_PLAYER_COLORS.map((color) => {
     const value = players?.[color];
     let choice = ALL_LOCAL_PLAYER_CHOICES.includes(value?.choice) ? value.choice : "human";
-    if (playerCount >= 3 && MULTIPLAYER_AI_CHOICES.includes(choice)) {
+    if (boardShape === "custom") {
+      // Migrate old generic/multiplayer choices to the graph-aware route. The
+      // choice intentionally carries no strength claim; it only means the
+      // Worker can return a legal canonical vertex or explicit PASS.
+      if (choice !== "human") choice = TOPOLOGY_GENERIC_CHOICE;
+    } else if (playerCount >= 3 && MULTIPLAYER_AI_CHOICES.includes(choice)) {
       if (usesGenericBoardAI(playerCount, boardShape) && !MULTIPLAYER_GENERIC_CHOICES.includes(choice)) choice = "ai-hard";
     } else if (usesGenericBoardAI(playerCount, boardShape)) {
       if (choice !== "human") choice = "greedy";
@@ -49,6 +67,7 @@ export function normalizeLocalPlayers(players = {}, playerCount, boardShape) {
 export function localPlayerProfile(player, playerCount, gridSize, boardShape) {
   const config = normalizeLocalPlayers({ BLACK: player }, playerCount, boardShape).BLACK;
   if (config.choice === "human") return null;
+  if (config.choice === TOPOLOGY_GENERIC_CHOICE) return { strategy: TOPOLOGY_GENERIC_CHOICE };
   if (MULTIPLAYER_AI_CHOICES.includes(config.choice)) return { strategy: "multiplayer", modelId: `multiplayer-${config.choice.slice(3)}-v1` };
   if (config.choice === "greedy") return { strategy: "greedy" };
   if (config.choice === "three-player") return { strategy: "three-player", modelId: threePlayerModelIdForBoard(gridSize) };

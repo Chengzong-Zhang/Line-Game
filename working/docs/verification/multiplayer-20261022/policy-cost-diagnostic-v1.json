@@ -1,0 +1,233 @@
+{
+  "schema": "lifeline-policy-cost-diagnostic-v1",
+  "status": "PASS_BOUNDED_DIAGNOSTIC",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\profile-multiplayer-policy-cost-v1.mjs",
+    "docs/verification/multiplayer-20261022/policy-cost-diagnostic-v1.json"
+  ],
+  "node": "v22.22.3",
+  "inputs": {
+    "web/web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "web/web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "web/web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e"
+  },
+  "harnessSha256": "2567a2a75cc5d8ceceecd4911acfbb2bab2c5af10ad44d02901341f22811af9a",
+  "elapsedMs": 1581.297,
+  "rows": [
+    {
+      "players": 3,
+      "size": 15,
+      "turn": 128,
+      "elapsedMs": 33.50750000000002,
+      "totals": {
+        "_evaluateMove": {
+          "calls": 11,
+          "inclusiveMs": 24.652199999999993
+        },
+        "_addNode": {
+          "calls": 11,
+          "inclusiveMs": 18.891800000000018
+        },
+        "_connectAllCrawl": {
+          "calls": 23,
+          "inclusiveMs": 2.7627999999999133
+        },
+        "_handleBlockingAttack": {
+          "calls": 11,
+          "inclusiveMs": 13.352900000000034
+        },
+        "_computeStateHash": {
+          "calls": 11,
+          "inclusiveMs": 0.862400000000008
+        },
+        "_checkThreePointLimitation": {
+          "calls": 5,
+          "inclusiveMs": 0.7505999999999915
+        },
+        "canConnectWithBlocking": {
+          "calls": 542,
+          "inclusiveMs": 2.5623999999999967
+        },
+        "metrics": {
+          "calls": 12,
+          "inclusiveMs": 3.079799999999949
+        }
+      },
+      "diagnostics": {
+        "potentialCandidates": 11,
+        "legalCandidates": 11,
+        "hashProbes": 11,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 11,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "candidateCount": 11,
+      "exactFeatures": true,
+      "callerUnchanged": true
+    },
+    {
+      "players": 4,
+      "size": 15,
+      "turn": 128,
+      "elapsedMs": 144.65340000000003,
+      "totals": {
+        "_evaluateMove": {
+          "calls": 29,
+          "inclusiveMs": 110.35669999999982
+        },
+        "_addNode": {
+          "calls": 29,
+          "inclusiveMs": 90.3896999999996
+        },
+        "_connectAllCrawl": {
+          "calls": 68,
+          "inclusiveMs": 25.632500000000277
+        },
+        "_handleBlockingAttack": {
+          "calls": 29,
+          "inclusiveMs": 59.88000000000011
+        },
+        "_computeStateHash": {
+          "calls": 29,
+          "inclusiveMs": 6.78329999999977
+        },
+        "_checkThreePointLimitation": {
+          "calls": 16,
+          "inclusiveMs": 0.5682000000000471
+        },
+        "canConnectWithBlocking": {
+          "calls": 1476,
+          "inclusiveMs": 10.436000000002934
+        },
+        "metrics": {
+          "calls": 30,
+          "inclusiveMs": 10.344899999999882
+        }
+      },
+      "diagnostics": {
+        "potentialCandidates": 29,
+        "legalCandidates": 29,
+        "hashProbes": 29,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 29,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "candidateCount": 29,
+      "exactFeatures": true,
+      "callerUnchanged": true
+    },
+    {
+      "players": 5,
+      "size": 15,
+      "turn": 128,
+      "elapsedMs": 241.27409999999998,
+      "totals": {
+        "_evaluateMove": {
+          "calls": 109,
+          "inclusiveMs": 199.9429000000008
+        },
+        "_addNode": {
+          "calls": 109,
+          "inclusiveMs": 136.58080000000018
+        },
+        "_connectAllCrawl": {
+          "calls": 181,
+          "inclusiveMs": 43.031400000000986
+        },
+        "_handleBlockingAttack": {
+          "calls": 109,
+          "inclusiveMs": 75.92990000000168
+        },
+        "_computeStateHash": {
+          "calls": 109,
+          "inclusiveMs": 18.907400000000166
+        },
+        "_checkThreePointLimitation": {
+          "calls": 91,
+          "inclusiveMs": 1.482700000000591
+        },
+        "canConnectWithBlocking": {
+          "calls": 3439,
+          "inclusiveMs": 15.957800000000248
+        },
+        "metrics": {
+          "calls": 110,
+          "inclusiveMs": 34.97010000000034
+        }
+      },
+      "diagnostics": {
+        "potentialCandidates": 109,
+        "legalCandidates": 109,
+        "hashProbes": 109,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 109,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "candidateCount": 109,
+      "exactFeatures": true,
+      "callerUnchanged": true
+    },
+    {
+      "players": 6,
+      "size": 15,
+      "turn": 128,
+      "elapsedMs": 190.22170000000006,
+      "totals": {
+        "_evaluateMove": {
+          "calls": 91,
+          "inclusiveMs": 150.53580000000056
+        },
+        "_addNode": {
+          "calls": 91,
+          "inclusiveMs": 104.66800000000035
+        },
+        "_connectAllCrawl": {
+          "calls": 176,
+          "inclusiveMs": 42.20170000000053
+        },
+        "_handleBlockingAttack": {
+          "calls": 91,
+          "inclusiveMs": 49.84760000000006
+        },
+        "_computeStateHash": {
+          "calls": 91,
+          "inclusiveMs": 13.37220000000093
+        },
+        "_checkThreePointLimitation": {
+          "calls": 74,
+          "inclusiveMs": 1.3295999999998003
+        },
+        "canConnectWithBlocking": {
+          "calls": 2390,
+          "inclusiveMs": 9.097300000008318
+        },
+        "metrics": {
+          "calls": 92,
+          "inclusiveMs": 25.0486999999996
+        }
+      },
+      "diagnostics": {
+        "potentialCandidates": 91,
+        "legalCandidates": 91,
+        "hashProbes": 91,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 91,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "candidateCount": 91,
+      "exactFeatures": true,
+      "callerUnchanged": true
+    }
+  ],
+  "limits": [
+    "Inclusive method times overlap and contain instrumentation overhead.",
+    "Four fixed existing diagnostic positions only; not a latency benchmark or strength result."
+  ]
+}

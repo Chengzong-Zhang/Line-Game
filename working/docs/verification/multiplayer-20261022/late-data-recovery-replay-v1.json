@@ -1,0 +1,63 @@
+{
+  "status": "PASS_LATE_DATA_CANONICAL_REPLAY_AND_DISJOINT_INPUTS",
+  "evidenceTier": "RECOVERY-FIXTURE",
+  "manifestSha256": "edb2e629b619ee7c510bc91a4f4f80e758fd645f543cfa104727bf8805a5da1d",
+  "identity": "c4f6610073854482ccc1e7ed896507c01d6107814464bf4e0d20276de8ce4854",
+  "trajectories": 2,
+  "actions": 16,
+  "acceptedSamples": 4,
+  "excludedSampleSlots": 2,
+  "counts": {
+    "duplicate:train": 2
+  },
+  "behaviorCounts": {
+    "gnn-placement": 6,
+    "fast-medium": 9,
+    "uniform-placement": 1
+  },
+  "canonicalLegalSetChecks": 6,
+  "wholeTrajectorySplits": true,
+  "observationInputsDisjointAcrossAllAcceptedSamples": true,
+  "oldTrainingAndEvaluationInputsExcluded": true,
+  "terminal": 0,
+  "truncated": 2,
+  "coverage": [
+    {
+      "id": "late-p4-s5-r0-train",
+      "playerCount": 4,
+      "split": "train",
+      "actions": 8,
+      "samples": 3,
+      "samplePlies": [
+        1,
+        3,
+        6
+      ],
+      "terminal": false,
+      "truncated": true
+    },
+    {
+      "id": "late-p4-s5-r1-validation",
+      "playerCount": 4,
+      "split": "validation",
+      "actions": 8,
+      "samples": 1,
+      "samplePlies": [
+        6
+      ],
+      "terminal": false,
+      "truncated": true
+    }
+  ],
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-late-data-audit.mjs",
+    "local_artifacts/multiplayer-20261023/late-recovery-uIOl7O/clean",
+    "docs/verification/multiplayer-20261022/late-data-recovery-replay-v1.json"
+  ],
+  "boundaries": [
+    "Complete canonical action replay, full history/RNG/prefix continuity, input parity and negative-filter checks.",
+    "No labels, terminal reward fitting, teacher strength or playing-strength claim.",
+    "Conservative observation exclusion ignores legal masks; it may exclude extra states but cannot permit a duplicate visible observation."
+  ]
+}

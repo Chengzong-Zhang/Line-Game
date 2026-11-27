@@ -1,11 +1,11 @@
 // NEW ALGORITHM: heuristic-v2 nonterminal values; exact native natural terminals. Not production.
-import { evaluateNonterminalTeacher } from "./MultiplayerHardValue.js?v=20261023-hard2";
+import { evaluateNonterminalTeacher } from "./MultiplayerHardValue.js?v=20261024-hard-cut-resilience3";
 // Experimental policy improvement: selfish opponent rollouts and canonical area.
 // Candidate ordering never removes legal roots. Hard publishes complete sweeps;
 // the opt-in mode can publish fully evaluated improvements within a sweep.
-import { GameEngine } from "./GameEngine.js";
-import { saveState, restoreState } from "./AIEngine.js";
-import { isolatedSearchEngine, multiplayerMetrics, visitPolicyCandidates } from "./MultiplayerSearch.js";
+import { GameEngine } from "./GameEngine.js?v=20261029-topology-round5";
+import { saveState, restoreState } from "./AIEngine.js?v=20261029-topology-round5";
+import { isolatedSearchEngine, multiplayerMetrics, visitPolicyCandidates } from "./MultiplayerSearch.js?v=20261029-topology-round5";
 
 const DEADLINE = Symbol("multiplayer rollout budget");
 const key = point => point === null ? "PASS" : point.join(",");

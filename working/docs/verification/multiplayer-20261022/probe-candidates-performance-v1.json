@@ -1,0 +1,4028 @@
+{
+  "status": "PASS_ISOLATED_NATIVE_PROBE_BOUNDED_PERFORMANCE",
+  "elapsedMs": 69656.0571,
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\benchmark-probe-multiplayer.mjs",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+    "docs/verification/multiplayer-20261022/probe-candidates-performance-v1.json"
+  ],
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "C:\\coding\\py\\line game\\web\\web前端\\AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "C:\\coding\\py\\line game\\web\\web前端\\AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerRollout.js": "5b949da8c06fe4791a07c06c68004c604b072291597931c000626b2979d5ee67",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "C:\\coding\\py\\line game\\web\\web前端\\ThreePlayerRuntime.js": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+    "C:\\coding\\py\\line game\\web\\web前端\\HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\multiplayer-v1\\manifest.json": "d7560db53483ab9ee2a7c423509142924545f1679ec35201b369e3b91fe161a0",
+    "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\multiplayer-v1\\multiplayer-ultimate-v1.f32": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a",
+    "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\MultiplayerProbeCandidates.mjs": "36722481f4c7005cf6d541e2a652575e55f72ad7e42b52f580e55f5b0a994a3e",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\MultiplayerProbeRollout.generated.mjs": "af0ada8301fa247bc9428dde211d9ff9fa91d73c76a6b6de57eabb232d596cab",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\MultiplayerProbeRuntime.generated.mjs": "1a5592fa8cdf97358ce416e37da6f99690b72b1fad6e83f6e3541e8672173a69",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\generate-probe-rollout.mjs": "a51ee77b50621674024b1a608d3e22c77dade0769ea548f4c2bbb297f622690e",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\generate-probe-runtime.mjs": "96f0e68cfcff46090b92cac9b52d7788d061d2bac153f453a38a5cdc71fb8abd",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\benchmark-probe-multiplayer.mjs": "49b0036cd0f83746ba94a300a254ea640d987075947fa7bbb150a8d8d2dea954"
+  },
+  "fixtureSha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+  "node": "v22.22.3",
+  "platform": "win32",
+  "groups": {
+    "fast": [
+      {
+        "players": 3,
+        "size": 15,
+        "turn": 128,
+        "nodes": 120,
+        "rows": [
+          {
+            "variant": "original",
+            "repeat": 0,
+            "elapsedMs": 31.056399999999996,
+            "move": [
+              7,
+              7
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 0,
+            "elapsedMs": 23.708199999999977,
+            "move": [
+              7,
+              7
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 1,
+            "elapsedMs": 27.34009999999995,
+            "move": [
+              7,
+              7
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 1,
+            "elapsedMs": 26.613,
+            "move": [
+              7,
+              7
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 2,
+            "elapsedMs": 25.809199999999976,
+            "move": [
+              7,
+              7
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 2,
+            "elapsedMs": 23.807999999999993,
+            "move": [
+              7,
+              7
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 3,
+            "elapsedMs": 19.00989999999996,
+            "move": [
+              7,
+              7
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 3,
+            "elapsedMs": 16.69399999999996,
+            "move": [
+              7,
+              7
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 4,
+            "elapsedMs": 14.052899999999966,
+            "move": [
+              7,
+              7
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 4,
+            "elapsedMs": 16.343399999999974,
+            "move": [
+              7,
+              7
+            ]
+          }
+        ],
+        "exactOutput": true,
+        "originalMedianMs": 25.809199999999976,
+        "probeMedianMs": 23.708199999999977,
+        "speedup": 1.0886191275592412
+      },
+      {
+        "players": 4,
+        "size": 15,
+        "turn": 128,
+        "nodes": 631,
+        "rows": [
+          {
+            "variant": "original",
+            "repeat": 0,
+            "elapsedMs": 83.70159999999998,
+            "move": [
+              8,
+              13
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 0,
+            "elapsedMs": 72.89509999999996,
+            "move": [
+              8,
+              13
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 1,
+            "elapsedMs": 57.76839999999993,
+            "move": [
+              8,
+              13
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 1,
+            "elapsedMs": 82.33569999999997,
+            "move": [
+              8,
+              13
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 2,
+            "elapsedMs": 92.92599999999993,
+            "move": [
+              8,
+              13
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 2,
+            "elapsedMs": 68.83359999999993,
+            "move": [
+              8,
+              13
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 3,
+            "elapsedMs": 65.93410000000017,
+            "move": [
+              8,
+              13
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 3,
+            "elapsedMs": 78.21460000000002,
+            "move": [
+              8,
+              13
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 4,
+            "elapsedMs": 74.39789999999994,
+            "move": [
+              8,
+              13
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 4,
+            "elapsedMs": 52.920500000000175,
+            "move": [
+              8,
+              13
+            ]
+          }
+        ],
+        "exactOutput": true,
+        "originalMedianMs": 82.33569999999997,
+        "probeMedianMs": 65.93410000000017,
+        "speedup": 1.2487574714753027
+      },
+      {
+        "players": 5,
+        "size": 15,
+        "turn": 96,
+        "nodes": 631,
+        "rows": [
+          {
+            "variant": "original",
+            "repeat": 0,
+            "elapsedMs": 217.08820000000014,
+            "move": [
+              0,
+              19
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 0,
+            "elapsedMs": 138.8173999999999,
+            "move": [
+              0,
+              19
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 1,
+            "elapsedMs": 150.71780000000035,
+            "move": [
+              0,
+              19
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 1,
+            "elapsedMs": 219.0054,
+            "move": [
+              0,
+              19
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 2,
+            "elapsedMs": 230.68219999999974,
+            "move": [
+              0,
+              19
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 2,
+            "elapsedMs": 129.4018000000001,
+            "move": [
+              0,
+              19
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 3,
+            "elapsedMs": 138.10849999999982,
+            "move": [
+              0,
+              19
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 3,
+            "elapsedMs": 261.26129999999966,
+            "move": [
+              0,
+              19
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 4,
+            "elapsedMs": 252.3538999999996,
+            "move": [
+              0,
+              19
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 4,
+            "elapsedMs": 150.45239999999967,
+            "move": [
+              0,
+              19
+            ]
+          }
+        ],
+        "exactOutput": true,
+        "originalMedianMs": 230.68219999999974,
+        "probeMedianMs": 138.8173999999999,
+        "speedup": 1.6617671848053623
+      },
+      {
+        "players": 6,
+        "size": 15,
+        "turn": 96,
+        "nodes": 631,
+        "rows": [
+          {
+            "variant": "original",
+            "repeat": 0,
+            "elapsedMs": 270.6203000000005,
+            "move": [
+              14,
+              15
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 0,
+            "elapsedMs": 147.58860000000004,
+            "move": [
+              14,
+              15
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 1,
+            "elapsedMs": 161.71839999999975,
+            "move": [
+              14,
+              15
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 1,
+            "elapsedMs": 267.27180000000044,
+            "move": [
+              14,
+              15
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 2,
+            "elapsedMs": 272.6423999999997,
+            "move": [
+              14,
+              15
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 2,
+            "elapsedMs": 157.5682999999999,
+            "move": [
+              14,
+              15
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 3,
+            "elapsedMs": 149.58480000000054,
+            "move": [
+              14,
+              15
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 3,
+            "elapsedMs": 270.52300000000014,
+            "move": [
+              14,
+              15
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 4,
+            "elapsedMs": 250.91310000000067,
+            "move": [
+              14,
+              15
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 4,
+            "elapsedMs": 152.29469999999947,
+            "move": [
+              14,
+              15
+            ]
+          }
+        ],
+        "exactOutput": true,
+        "originalMedianMs": 270.52300000000014,
+        "probeMedianMs": 152.29469999999947,
+        "speedup": 1.7763126359617314
+      }
+    ],
+    "completeHard": [
+      {
+        "players": 3,
+        "size": 6,
+        "turn": 0,
+        "nodes": 21,
+        "rows": [
+          {
+            "variant": "original",
+            "repeat": 0,
+            "elapsedMs": 231.4375,
+            "move": [
+              0,
+              3
+            ],
+            "legalRoots": 7,
+            "policyCandidates": 927,
+            "simulatedActions": 246,
+            "terminalLeaves": 3,
+            "evaluatedLeaves": 14,
+            "canonicalScoreCalls": 14,
+            "canonicalCacheHits": 0,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 7,
+                "selectedPoint": [
+                  1,
+                  0
+                ],
+                "score": 0.2848429049846273,
+                "incumbentPoint": [
+                  3,
+                  0
+                ],
+                "incumbentScore": 0.005362451025593505,
+                "fallbackScore": 0.005362451025593505
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 7,
+                "selectedPoint": [
+                  0,
+                  3
+                ],
+                "score": 0.9601293136910961,
+                "incumbentPoint": [
+                  1,
+                  0
+                ],
+                "incumbentScore": 0.062248260019302504,
+                "fallbackScore": 0
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          },
+          {
+            "variant": "probe",
+            "repeat": 0,
+            "elapsedMs": 197.78679999999986,
+            "move": [
+              0,
+              3
+            ],
+            "legalRoots": 7,
+            "policyCandidates": 927,
+            "simulatedActions": 246,
+            "terminalLeaves": 3,
+            "evaluatedLeaves": 14,
+            "canonicalScoreCalls": 14,
+            "canonicalCacheHits": 0,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 7,
+                "selectedPoint": [
+                  1,
+                  0
+                ],
+                "score": 0.2848429049846273,
+                "incumbentPoint": [
+                  3,
+                  0
+                ],
+                "incumbentScore": 0.005362451025593505,
+                "fallbackScore": 0.005362451025593505
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 7,
+                "selectedPoint": [
+                  0,
+                  3
+                ],
+                "score": 0.9601293136910961,
+                "incumbentPoint": [
+                  1,
+                  0
+                ],
+                "incumbentScore": 0.062248260019302504,
+                "fallbackScore": 0
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          },
+          {
+            "variant": "probe",
+            "repeat": 1,
+            "elapsedMs": 197.66399999999976,
+            "move": [
+              0,
+              3
+            ],
+            "legalRoots": 7,
+            "policyCandidates": 927,
+            "simulatedActions": 246,
+            "terminalLeaves": 3,
+            "evaluatedLeaves": 14,
+            "canonicalScoreCalls": 14,
+            "canonicalCacheHits": 0,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 7,
+                "selectedPoint": [
+                  1,
+                  0
+                ],
+                "score": 0.2848429049846273,
+                "incumbentPoint": [
+                  3,
+                  0
+                ],
+                "incumbentScore": 0.005362451025593505,
+                "fallbackScore": 0.005362451025593505
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 7,
+                "selectedPoint": [
+                  0,
+                  3
+                ],
+                "score": 0.9601293136910961,
+                "incumbentPoint": [
+                  1,
+                  0
+                ],
+                "incumbentScore": 0.062248260019302504,
+                "fallbackScore": 0
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          },
+          {
+            "variant": "original",
+            "repeat": 1,
+            "elapsedMs": 197.5601999999999,
+            "move": [
+              0,
+              3
+            ],
+            "legalRoots": 7,
+            "policyCandidates": 927,
+            "simulatedActions": 246,
+            "terminalLeaves": 3,
+            "evaluatedLeaves": 14,
+            "canonicalScoreCalls": 14,
+            "canonicalCacheHits": 0,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 7,
+                "selectedPoint": [
+                  1,
+                  0
+                ],
+                "score": 0.2848429049846273,
+                "incumbentPoint": [
+                  3,
+                  0
+                ],
+                "incumbentScore": 0.005362451025593505,
+                "fallbackScore": 0.005362451025593505
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 7,
+                "selectedPoint": [
+                  0,
+                  3
+                ],
+                "score": 0.9601293136910961,
+                "incumbentPoint": [
+                  1,
+                  0
+                ],
+                "incumbentScore": 0.062248260019302504,
+                "fallbackScore": 0
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          },
+          {
+            "variant": "original",
+            "repeat": 2,
+            "elapsedMs": 200.39689999999973,
+            "move": [
+              0,
+              3
+            ],
+            "legalRoots": 7,
+            "policyCandidates": 927,
+            "simulatedActions": 246,
+            "terminalLeaves": 3,
+            "evaluatedLeaves": 14,
+            "canonicalScoreCalls": 14,
+            "canonicalCacheHits": 0,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 7,
+                "selectedPoint": [
+                  1,
+                  0
+                ],
+                "score": 0.2848429049846273,
+                "incumbentPoint": [
+                  3,
+                  0
+                ],
+                "incumbentScore": 0.005362451025593505,
+                "fallbackScore": 0.005362451025593505
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 7,
+                "selectedPoint": [
+                  0,
+                  3
+                ],
+                "score": 0.9601293136910961,
+                "incumbentPoint": [
+                  1,
+                  0
+                ],
+                "incumbentScore": 0.062248260019302504,
+                "fallbackScore": 0
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          },
+          {
+            "variant": "probe",
+            "repeat": 2,
+            "elapsedMs": 175.54790000000048,
+            "move": [
+              0,
+              3
+            ],
+            "legalRoots": 7,
+            "policyCandidates": 927,
+            "simulatedActions": 246,
+            "terminalLeaves": 3,
+            "evaluatedLeaves": 14,
+            "canonicalScoreCalls": 14,
+            "canonicalCacheHits": 0,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 7,
+                "selectedPoint": [
+                  1,
+                  0
+                ],
+                "score": 0.2848429049846273,
+                "incumbentPoint": [
+                  3,
+                  0
+                ],
+                "incumbentScore": 0.005362451025593505,
+                "fallbackScore": 0.005362451025593505
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 7,
+                "selectedPoint": [
+                  0,
+                  3
+                ],
+                "score": 0.9601293136910961,
+                "incumbentPoint": [
+                  1,
+                  0
+                ],
+                "incumbentScore": 0.062248260019302504,
+                "fallbackScore": 0
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          }
+        ],
+        "exactOutput": true,
+        "originalMedianMs": 200.39689999999973,
+        "probeMedianMs": 197.66399999999976,
+        "speedup": 1.0138259875344018
+      },
+      {
+        "players": 4,
+        "size": 5,
+        "turn": 0,
+        "nodes": 61,
+        "rows": [
+          {
+            "variant": "original",
+            "repeat": 0,
+            "elapsedMs": 1143.9817000000003,
+            "move": [
+              4,
+              1
+            ],
+            "legalRoots": 13,
+            "policyCandidates": 5751,
+            "simulatedActions": 494,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 26,
+            "canonicalScoreCalls": 22,
+            "canonicalCacheHits": 4,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  4,
+                  3
+                ],
+                "score": 0.5599354448359837,
+                "incumbentPoint": [
+                  4,
+                  6
+                ],
+                "incumbentScore": 0.10436552706272391,
+                "fallbackScore": 0.10436552706272391
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  4,
+                  1
+                ],
+                "score": 0.7037538133519499,
+                "incumbentPoint": [
+                  4,
+                  3
+                ],
+                "incumbentScore": 0.2577727410174141,
+                "fallbackScore": 0.10216895893203198
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          },
+          {
+            "variant": "probe",
+            "repeat": 0,
+            "elapsedMs": 836.252199999999,
+            "move": [
+              4,
+              1
+            ],
+            "legalRoots": 13,
+            "policyCandidates": 5751,
+            "simulatedActions": 494,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 26,
+            "canonicalScoreCalls": 22,
+            "canonicalCacheHits": 4,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  4,
+                  3
+                ],
+                "score": 0.5599354448359837,
+                "incumbentPoint": [
+                  4,
+                  6
+                ],
+                "incumbentScore": 0.10436552706272391,
+                "fallbackScore": 0.10436552706272391
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  4,
+                  1
+                ],
+                "score": 0.7037538133519499,
+                "incumbentPoint": [
+                  4,
+                  3
+                ],
+                "incumbentScore": 0.2577727410174141,
+                "fallbackScore": 0.10216895893203198
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          },
+          {
+            "variant": "probe",
+            "repeat": 1,
+            "elapsedMs": 774.1848000000009,
+            "move": [
+              4,
+              1
+            ],
+            "legalRoots": 13,
+            "policyCandidates": 5751,
+            "simulatedActions": 494,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 26,
+            "canonicalScoreCalls": 22,
+            "canonicalCacheHits": 4,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  4,
+                  3
+                ],
+                "score": 0.5599354448359837,
+                "incumbentPoint": [
+                  4,
+                  6
+                ],
+                "incumbentScore": 0.10436552706272391,
+                "fallbackScore": 0.10436552706272391
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  4,
+                  1
+                ],
+                "score": 0.7037538133519499,
+                "incumbentPoint": [
+                  4,
+                  3
+                ],
+                "incumbentScore": 0.2577727410174141,
+                "fallbackScore": 0.10216895893203198
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          },
+          {
+            "variant": "original",
+            "repeat": 1,
+            "elapsedMs": 1186.7353999999996,
+            "move": [
+              4,
+              1
+            ],
+            "legalRoots": 13,
+            "policyCandidates": 5751,
+            "simulatedActions": 494,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 26,
+            "canonicalScoreCalls": 22,
+            "canonicalCacheHits": 4,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  4,
+                  3
+                ],
+                "score": 0.5599354448359837,
+                "incumbentPoint": [
+                  4,
+                  6
+                ],
+                "incumbentScore": 0.10436552706272391,
+                "fallbackScore": 0.10436552706272391
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  4,
+                  1
+                ],
+                "score": 0.7037538133519499,
+                "incumbentPoint": [
+                  4,
+                  3
+                ],
+                "incumbentScore": 0.2577727410174141,
+                "fallbackScore": 0.10216895893203198
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          },
+          {
+            "variant": "original",
+            "repeat": 2,
+            "elapsedMs": 1174.7106000000003,
+            "move": [
+              4,
+              1
+            ],
+            "legalRoots": 13,
+            "policyCandidates": 5751,
+            "simulatedActions": 494,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 26,
+            "canonicalScoreCalls": 22,
+            "canonicalCacheHits": 4,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  4,
+                  3
+                ],
+                "score": 0.5599354448359837,
+                "incumbentPoint": [
+                  4,
+                  6
+                ],
+                "incumbentScore": 0.10436552706272391,
+                "fallbackScore": 0.10436552706272391
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  4,
+                  1
+                ],
+                "score": 0.7037538133519499,
+                "incumbentPoint": [
+                  4,
+                  3
+                ],
+                "incumbentScore": 0.2577727410174141,
+                "fallbackScore": 0.10216895893203198
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          },
+          {
+            "variant": "probe",
+            "repeat": 2,
+            "elapsedMs": 838.3774000000012,
+            "move": [
+              4,
+              1
+            ],
+            "legalRoots": 13,
+            "policyCandidates": 5751,
+            "simulatedActions": 494,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 26,
+            "canonicalScoreCalls": 22,
+            "canonicalCacheHits": 4,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  4,
+                  3
+                ],
+                "score": 0.5599354448359837,
+                "incumbentPoint": [
+                  4,
+                  6
+                ],
+                "incumbentScore": 0.10436552706272391,
+                "fallbackScore": 0.10436552706272391
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  4,
+                  1
+                ],
+                "score": 0.7037538133519499,
+                "incumbentPoint": [
+                  4,
+                  3
+                ],
+                "incumbentScore": 0.2577727410174141,
+                "fallbackScore": 0.10216895893203198
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          }
+        ],
+        "exactOutput": true,
+        "originalMedianMs": 1174.7106000000003,
+        "probeMedianMs": 836.252199999999,
+        "speedup": 1.4047324479385546
+      },
+      {
+        "players": 5,
+        "size": 5,
+        "turn": 0,
+        "nodes": 61,
+        "rows": [
+          {
+            "variant": "original",
+            "repeat": 0,
+            "elapsedMs": 922.474299999998,
+            "move": [
+              4,
+              3
+            ],
+            "legalRoots": 13,
+            "policyCandidates": 4658,
+            "simulatedActions": 494,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 26,
+            "canonicalScoreCalls": 22,
+            "canonicalCacheHits": 4,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  5,
+                  0
+                ],
+                "score": 0.33721000326188527,
+                "incumbentPoint": [
+                  4,
+                  6
+                ],
+                "incumbentScore": 0.20608438381601601,
+                "fallbackScore": 0.20608438381601601
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  4,
+                  3
+                ],
+                "score": 0.49393556292677476,
+                "incumbentPoint": [
+                  5,
+                  0
+                ],
+                "incumbentScore": 0.0464578156812702,
+                "fallbackScore": 0.2702829860612702
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          },
+          {
+            "variant": "probe",
+            "repeat": 0,
+            "elapsedMs": 693.0565000000024,
+            "move": [
+              4,
+              3
+            ],
+            "legalRoots": 13,
+            "policyCandidates": 4658,
+            "simulatedActions": 494,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 26,
+            "canonicalScoreCalls": 22,
+            "canonicalCacheHits": 4,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  5,
+                  0
+                ],
+                "score": 0.33721000326188527,
+                "incumbentPoint": [
+                  4,
+                  6
+                ],
+                "incumbentScore": 0.20608438381601601,
+                "fallbackScore": 0.20608438381601601
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  4,
+                  3
+                ],
+                "score": 0.49393556292677476,
+                "incumbentPoint": [
+                  5,
+                  0
+                ],
+                "incumbentScore": 0.0464578156812702,
+                "fallbackScore": 0.2702829860612702
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          },
+          {
+            "variant": "probe",
+            "repeat": 1,
+            "elapsedMs": 685.9058999999979,
+            "move": [
+              4,
+              3
+            ],
+            "legalRoots": 13,
+            "policyCandidates": 4658,
+            "simulatedActions": 494,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 26,
+            "canonicalScoreCalls": 22,
+            "canonicalCacheHits": 4,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  5,
+                  0
+                ],
+                "score": 0.33721000326188527,
+                "incumbentPoint": [
+                  4,
+                  6
+                ],
+                "incumbentScore": 0.20608438381601601,
+                "fallbackScore": 0.20608438381601601
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  4,
+                  3
+                ],
+                "score": 0.49393556292677476,
+                "incumbentPoint": [
+                  5,
+                  0
+                ],
+                "incumbentScore": 0.0464578156812702,
+                "fallbackScore": 0.2702829860612702
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          },
+          {
+            "variant": "original",
+            "repeat": 1,
+            "elapsedMs": 920.890000000003,
+            "move": [
+              4,
+              3
+            ],
+            "legalRoots": 13,
+            "policyCandidates": 4658,
+            "simulatedActions": 494,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 26,
+            "canonicalScoreCalls": 22,
+            "canonicalCacheHits": 4,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  5,
+                  0
+                ],
+                "score": 0.33721000326188527,
+                "incumbentPoint": [
+                  4,
+                  6
+                ],
+                "incumbentScore": 0.20608438381601601,
+                "fallbackScore": 0.20608438381601601
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  4,
+                  3
+                ],
+                "score": 0.49393556292677476,
+                "incumbentPoint": [
+                  5,
+                  0
+                ],
+                "incumbentScore": 0.0464578156812702,
+                "fallbackScore": 0.2702829860612702
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          },
+          {
+            "variant": "original",
+            "repeat": 2,
+            "elapsedMs": 928.2382999999973,
+            "move": [
+              4,
+              3
+            ],
+            "legalRoots": 13,
+            "policyCandidates": 4658,
+            "simulatedActions": 494,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 26,
+            "canonicalScoreCalls": 22,
+            "canonicalCacheHits": 4,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  5,
+                  0
+                ],
+                "score": 0.33721000326188527,
+                "incumbentPoint": [
+                  4,
+                  6
+                ],
+                "incumbentScore": 0.20608438381601601,
+                "fallbackScore": 0.20608438381601601
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  4,
+                  3
+                ],
+                "score": 0.49393556292677476,
+                "incumbentPoint": [
+                  5,
+                  0
+                ],
+                "incumbentScore": 0.0464578156812702,
+                "fallbackScore": 0.2702829860612702
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          },
+          {
+            "variant": "probe",
+            "repeat": 2,
+            "elapsedMs": 726.8433999999979,
+            "move": [
+              4,
+              3
+            ],
+            "legalRoots": 13,
+            "policyCandidates": 4658,
+            "simulatedActions": 494,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 26,
+            "canonicalScoreCalls": 22,
+            "canonicalCacheHits": 4,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  5,
+                  0
+                ],
+                "score": 0.33721000326188527,
+                "incumbentPoint": [
+                  4,
+                  6
+                ],
+                "incumbentScore": 0.20608438381601601,
+                "fallbackScore": 0.20608438381601601
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 13,
+                "selectedPoint": [
+                  4,
+                  3
+                ],
+                "score": 0.49393556292677476,
+                "incumbentPoint": [
+                  5,
+                  0
+                ],
+                "incumbentScore": 0.0464578156812702,
+                "fallbackScore": 0.2702829860612702
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          }
+        ],
+        "exactOutput": true,
+        "originalMedianMs": 922.474299999998,
+        "probeMedianMs": 693.0565000000024,
+        "speedup": 1.331023228264932
+      },
+      {
+        "players": 6,
+        "size": 5,
+        "turn": 0,
+        "nodes": 61,
+        "rows": [
+          {
+            "variant": "original",
+            "repeat": 0,
+            "elapsedMs": 733.0319999999992,
+            "move": [
+              5,
+              0
+            ],
+            "legalRoots": 11,
+            "policyCandidates": 3199,
+            "simulatedActions": 418,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 22,
+            "canonicalScoreCalls": 18,
+            "canonicalCacheHits": 4,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 11,
+                "selectedPoint": [
+                  6,
+                  0
+                ],
+                "score": 0.41663804012252287,
+                "incumbentPoint": [
+                  4,
+                  6
+                ],
+                "incumbentScore": 0.1811995656989002,
+                "fallbackScore": 0.1811995656989002
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 11,
+                "selectedPoint": [
+                  5,
+                  0
+                ],
+                "score": 0.3761167816959953,
+                "incumbentPoint": [
+                  6,
+                  0
+                ],
+                "incumbentScore": 0.16067769715055055,
+                "fallbackScore": 0.07269349110457907
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          },
+          {
+            "variant": "probe",
+            "repeat": 0,
+            "elapsedMs": 568.8413,
+            "move": [
+              5,
+              0
+            ],
+            "legalRoots": 11,
+            "policyCandidates": 3199,
+            "simulatedActions": 418,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 22,
+            "canonicalScoreCalls": 18,
+            "canonicalCacheHits": 4,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 11,
+                "selectedPoint": [
+                  6,
+                  0
+                ],
+                "score": 0.41663804012252287,
+                "incumbentPoint": [
+                  4,
+                  6
+                ],
+                "incumbentScore": 0.1811995656989002,
+                "fallbackScore": 0.1811995656989002
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 11,
+                "selectedPoint": [
+                  5,
+                  0
+                ],
+                "score": 0.3761167816959953,
+                "incumbentPoint": [
+                  6,
+                  0
+                ],
+                "incumbentScore": 0.16067769715055055,
+                "fallbackScore": 0.07269349110457907
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          },
+          {
+            "variant": "probe",
+            "repeat": 1,
+            "elapsedMs": 535.7645999999986,
+            "move": [
+              5,
+              0
+            ],
+            "legalRoots": 11,
+            "policyCandidates": 3199,
+            "simulatedActions": 418,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 22,
+            "canonicalScoreCalls": 18,
+            "canonicalCacheHits": 4,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 11,
+                "selectedPoint": [
+                  6,
+                  0
+                ],
+                "score": 0.41663804012252287,
+                "incumbentPoint": [
+                  4,
+                  6
+                ],
+                "incumbentScore": 0.1811995656989002,
+                "fallbackScore": 0.1811995656989002
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 11,
+                "selectedPoint": [
+                  5,
+                  0
+                ],
+                "score": 0.3761167816959953,
+                "incumbentPoint": [
+                  6,
+                  0
+                ],
+                "incumbentScore": 0.16067769715055055,
+                "fallbackScore": 0.07269349110457907
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          },
+          {
+            "variant": "original",
+            "repeat": 1,
+            "elapsedMs": 702.2741999999998,
+            "move": [
+              5,
+              0
+            ],
+            "legalRoots": 11,
+            "policyCandidates": 3199,
+            "simulatedActions": 418,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 22,
+            "canonicalScoreCalls": 18,
+            "canonicalCacheHits": 4,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 11,
+                "selectedPoint": [
+                  6,
+                  0
+                ],
+                "score": 0.41663804012252287,
+                "incumbentPoint": [
+                  4,
+                  6
+                ],
+                "incumbentScore": 0.1811995656989002,
+                "fallbackScore": 0.1811995656989002
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 11,
+                "selectedPoint": [
+                  5,
+                  0
+                ],
+                "score": 0.3761167816959953,
+                "incumbentPoint": [
+                  6,
+                  0
+                ],
+                "incumbentScore": 0.16067769715055055,
+                "fallbackScore": 0.07269349110457907
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          },
+          {
+            "variant": "original",
+            "repeat": 2,
+            "elapsedMs": 711.7945,
+            "move": [
+              5,
+              0
+            ],
+            "legalRoots": 11,
+            "policyCandidates": 3199,
+            "simulatedActions": 418,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 22,
+            "canonicalScoreCalls": 18,
+            "canonicalCacheHits": 4,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 11,
+                "selectedPoint": [
+                  6,
+                  0
+                ],
+                "score": 0.41663804012252287,
+                "incumbentPoint": [
+                  4,
+                  6
+                ],
+                "incumbentScore": 0.1811995656989002,
+                "fallbackScore": 0.1811995656989002
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 11,
+                "selectedPoint": [
+                  5,
+                  0
+                ],
+                "score": 0.3761167816959953,
+                "incumbentPoint": [
+                  6,
+                  0
+                ],
+                "incumbentScore": 0.16067769715055055,
+                "fallbackScore": 0.07269349110457907
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          },
+          {
+            "variant": "probe",
+            "repeat": 2,
+            "elapsedMs": 544.8224999999984,
+            "move": [
+              5,
+              0
+            ],
+            "legalRoots": 11,
+            "policyCandidates": 3199,
+            "simulatedActions": 418,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 22,
+            "canonicalScoreCalls": 18,
+            "canonicalCacheHits": 4,
+            "completedPhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 11,
+                "selectedPoint": [
+                  6,
+                  0
+                ],
+                "score": 0.41663804012252287,
+                "incumbentPoint": [
+                  4,
+                  6
+                ],
+                "incumbentScore": 0.1811995656989002,
+                "fallbackScore": 0.1811995656989002
+              },
+              {
+                "rolloutPlies": 24,
+                "responsePolicies": 1,
+                "roots": 11,
+                "selectedPoint": [
+                  5,
+                  0
+                ],
+                "score": 0.3761167816959953,
+                "incumbentPoint": [
+                  6,
+                  0
+                ],
+                "incumbentScore": 0.16067769715055055,
+                "fallbackScore": 0.07269349110457907
+              }
+            ],
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "complete-phase",
+            "selectedEvaluation": "complete-root-phase",
+            "partialPhasePublished": false,
+            "usedFallback": false,
+            "timedOut": false
+          }
+        ],
+        "exactOutput": true,
+        "originalMedianMs": 711.7945,
+        "probeMedianMs": 544.8224999999984,
+        "speedup": 1.3064704559741973
+      }
+    ],
+    "budgeted": [
+      {
+        "players": 3,
+        "size": 15,
+        "turn": 128,
+        "tier": "hard",
+        "rows": [
+          {
+            "variant": "original",
+            "repeat": 0,
+            "elapsedMs": 651.6525000000001,
+            "move": [
+              7,
+              7
+            ],
+            "policyCandidates": 440,
+            "simulatedActions": 46,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 3,
+            "canonicalScoreCalls": 3,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 12,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 27.9362000000001,
+            "fallbackMs": 13.480400000000373,
+            "gnnFallbackPoint": null
+          },
+          {
+            "variant": "probe",
+            "repeat": 0,
+            "elapsedMs": 650.4254000000001,
+            "move": [
+              7,
+              7
+            ],
+            "policyCandidates": 453,
+            "simulatedActions": 47,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 3,
+            "canonicalScoreCalls": 3,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 12,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 29.79870000000301,
+            "fallbackMs": 15.970100000002276,
+            "gnnFallbackPoint": null
+          },
+          {
+            "variant": "probe",
+            "repeat": 1,
+            "elapsedMs": 650.6275999999998,
+            "move": [
+              7,
+              7
+            ],
+            "policyCandidates": 413,
+            "simulatedActions": 43,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 3,
+            "canonicalScoreCalls": 3,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 12,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 35.23319999999876,
+            "fallbackMs": 19.22320000000036,
+            "gnnFallbackPoint": null
+          },
+          {
+            "variant": "original",
+            "repeat": 1,
+            "elapsedMs": 650.2957000000024,
+            "move": [
+              7,
+              7
+            ],
+            "policyCandidates": 414,
+            "simulatedActions": 43,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 3,
+            "canonicalScoreCalls": 3,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 12,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 27.60689999999886,
+            "fallbackMs": 15.309400000001915,
+            "gnnFallbackPoint": null
+          },
+          {
+            "variant": "original",
+            "repeat": 2,
+            "elapsedMs": 650.2147999999979,
+            "move": [
+              7,
+              7
+            ],
+            "policyCandidates": 407,
+            "simulatedActions": 43,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 3,
+            "canonicalScoreCalls": 3,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 12,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 29.3833999999988,
+            "fallbackMs": 17.09519999999975,
+            "gnnFallbackPoint": null
+          },
+          {
+            "variant": "probe",
+            "repeat": 2,
+            "elapsedMs": 654.4623999999967,
+            "move": [
+              7,
+              7
+            ],
+            "policyCandidates": 424,
+            "simulatedActions": 45,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 3,
+            "canonicalScoreCalls": 3,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 12,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 32.583300000002055,
+            "fallbackMs": 16.136099999999715,
+            "gnnFallbackPoint": null
+          }
+        ]
+      },
+      {
+        "players": 3,
+        "size": 15,
+        "turn": 128,
+        "tier": "ultimate",
+        "rows": [
+          {
+            "variant": "original",
+            "repeat": 0,
+            "elapsedMs": 650.2963999999993,
+            "move": [
+              7,
+              7
+            ],
+            "policyCandidates": 382,
+            "simulatedActions": 39,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 2,
+            "canonicalScoreCalls": 3,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 12,
+            "completedRootComparisons": 1,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 12,
+                "evaluatedRoots": 2,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  7,
+                  7
+                ],
+                "entryIncumbentScore": 0.0002601153035730423,
+                "selectedPoint": [
+                  7,
+                  7
+                ],
+                "selectedScore": 0.0002601153035730423,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "complete-response-prefix",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 32.06130000000121,
+            "rootPreparationMs": 15.62449999999808,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              7,
+              7
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 0,
+            "elapsedMs": 650.2566999999981,
+            "move": [
+              7,
+              7
+            ],
+            "policyCandidates": 382,
+            "simulatedActions": 39,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 2,
+            "canonicalScoreCalls": 3,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 12,
+            "completedRootComparisons": 1,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 12,
+                "evaluatedRoots": 2,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  7,
+                  7
+                ],
+                "entryIncumbentScore": 0.0002601153035730423,
+                "selectedPoint": [
+                  7,
+                  7
+                ],
+                "selectedScore": 0.0002601153035730423,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "complete-response-prefix",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 30.777200000004086,
+            "rootPreparationMs": 14.146099999998114,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              7,
+              7
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 1,
+            "elapsedMs": 650.6630000000005,
+            "move": [
+              7,
+              7
+            ],
+            "policyCandidates": 382,
+            "simulatedActions": 39,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 2,
+            "canonicalScoreCalls": 3,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 12,
+            "completedRootComparisons": 1,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 12,
+                "evaluatedRoots": 2,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  7,
+                  7
+                ],
+                "entryIncumbentScore": 0.0002601153035730423,
+                "selectedPoint": [
+                  7,
+                  7
+                ],
+                "selectedScore": 0.0002601153035730423,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "complete-response-prefix",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 39.8179999999993,
+            "rootPreparationMs": 18.643700000000536,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              7,
+              7
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 1,
+            "elapsedMs": 650.4622999999992,
+            "move": [
+              7,
+              7
+            ],
+            "policyCandidates": 382,
+            "simulatedActions": 39,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 2,
+            "canonicalScoreCalls": 3,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 12,
+            "completedRootComparisons": 1,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 12,
+                "evaluatedRoots": 2,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  7,
+                  7
+                ],
+                "entryIncumbentScore": 0.0002601153035730423,
+                "selectedPoint": [
+                  7,
+                  7
+                ],
+                "selectedScore": 0.0002601153035730423,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "complete-response-prefix",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 30.832399999999325,
+            "rootPreparationMs": 16.28650000000198,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              7,
+              7
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 2,
+            "elapsedMs": 650.2116999999998,
+            "move": [
+              7,
+              7
+            ],
+            "policyCandidates": 382,
+            "simulatedActions": 39,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 2,
+            "canonicalScoreCalls": 3,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 12,
+            "completedRootComparisons": 1,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 12,
+                "evaluatedRoots": 2,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  7,
+                  7
+                ],
+                "entryIncumbentScore": 0.0002601153035730423,
+                "selectedPoint": [
+                  7,
+                  7
+                ],
+                "selectedScore": 0.0002601153035730423,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "complete-response-prefix",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 31.208699999995588,
+            "rootPreparationMs": 18.245800000004238,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              7,
+              7
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 2,
+            "elapsedMs": 650.2238999999972,
+            "move": [
+              7,
+              7
+            ],
+            "policyCandidates": 382,
+            "simulatedActions": 39,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 2,
+            "canonicalScoreCalls": 3,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 12,
+            "completedRootComparisons": 1,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 12,
+                "evaluatedRoots": 2,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  7,
+                  7
+                ],
+                "entryIncumbentScore": 0.0002601153035730423,
+                "selectedPoint": [
+                  7,
+                  7
+                ],
+                "selectedScore": 0.0002601153035730423,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "complete-response-prefix",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 29.269200000002456,
+            "rootPreparationMs": 18.519399999997404,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              7,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "players": 4,
+        "size": 15,
+        "turn": 128,
+        "tier": "hard",
+        "rows": [
+          {
+            "variant": "original",
+            "repeat": 0,
+            "elapsedMs": 651.791999999994,
+            "move": [
+              8,
+              13
+            ],
+            "policyCandidates": 236,
+            "simulatedActions": 2,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 30,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 174.86149999999907,
+            "fallbackMs": 95.51600000000326,
+            "gnnFallbackPoint": null
+          },
+          {
+            "variant": "probe",
+            "repeat": 0,
+            "elapsedMs": 651.5449999999983,
+            "move": [
+              8,
+              13
+            ],
+            "policyCandidates": 296,
+            "simulatedActions": 2,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 30,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 158.64910000000236,
+            "fallbackMs": 80.02410000000236,
+            "gnnFallbackPoint": null
+          },
+          {
+            "variant": "probe",
+            "repeat": 1,
+            "elapsedMs": 653.2462999999989,
+            "move": [
+              8,
+              13
+            ],
+            "policyCandidates": 310,
+            "simulatedActions": 2,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 30,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 174.61710000000312,
+            "fallbackMs": 87.45260000000417,
+            "gnnFallbackPoint": null
+          },
+          {
+            "variant": "original",
+            "repeat": 1,
+            "elapsedMs": 652.0999999999985,
+            "move": [
+              8,
+              13
+            ],
+            "policyCandidates": 230,
+            "simulatedActions": 2,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 30,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 177.12159999999858,
+            "fallbackMs": 97.70420000000013,
+            "gnnFallbackPoint": null
+          },
+          {
+            "variant": "original",
+            "repeat": 2,
+            "elapsedMs": 650.1670000000013,
+            "move": [
+              8,
+              13
+            ],
+            "policyCandidates": 223,
+            "simulatedActions": 2,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 30,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 183.76180000000022,
+            "fallbackMs": 97.67240000000311,
+            "gnnFallbackPoint": null
+          },
+          {
+            "variant": "probe",
+            "repeat": 2,
+            "elapsedMs": 651.1661000000022,
+            "move": [
+              8,
+              13
+            ],
+            "policyCandidates": 310,
+            "simulatedActions": 2,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 30,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 153.96370000000024,
+            "fallbackMs": 75.02429999999731,
+            "gnnFallbackPoint": null
+          }
+        ]
+      },
+      {
+        "players": 4,
+        "size": 15,
+        "turn": 128,
+        "tier": "ultimate",
+        "rows": [
+          {
+            "variant": "original",
+            "repeat": 0,
+            "elapsedMs": 652.0688000000009,
+            "move": [
+              4,
+              14
+            ],
+            "policyCandidates": 236,
+            "simulatedActions": 1,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 30,
+            "completedRootComparisons": 0,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 30,
+                "evaluatedRoots": 0,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  4,
+                  14
+                ],
+                "entryIncumbentScore": null,
+                "selectedPoint": [
+                  4,
+                  14
+                ],
+                "selectedScore": null,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 150.8712000000014,
+            "rootPreparationMs": 98.60150000000431,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              4,
+              14
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 0,
+            "elapsedMs": 651.903999999995,
+            "move": [
+              4,
+              14
+            ],
+            "policyCandidates": 301,
+            "simulatedActions": 2,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 30,
+            "completedRootComparisons": 0,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 30,
+                "evaluatedRoots": 0,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  4,
+                  14
+                ],
+                "entryIncumbentScore": null,
+                "selectedPoint": [
+                  4,
+                  14
+                ],
+                "selectedScore": null,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 155.9334000000017,
+            "rootPreparationMs": 94.14979999999923,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              4,
+              14
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 1,
+            "elapsedMs": 651.1370000000024,
+            "move": [
+              4,
+              14
+            ],
+            "policyCandidates": 279,
+            "simulatedActions": 2,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 30,
+            "completedRootComparisons": 0,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 30,
+                "evaluatedRoots": 0,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  4,
+                  14
+                ],
+                "entryIncumbentScore": null,
+                "selectedPoint": [
+                  4,
+                  14
+                ],
+                "selectedScore": null,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 140.4369000000006,
+            "rootPreparationMs": 91.35660000000644,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              4,
+              14
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 1,
+            "elapsedMs": 650.9026000000013,
+            "move": [
+              4,
+              14
+            ],
+            "policyCandidates": 215,
+            "simulatedActions": 1,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 30,
+            "completedRootComparisons": 0,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 30,
+                "evaluatedRoots": 0,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  4,
+                  14
+                ],
+                "entryIncumbentScore": null,
+                "selectedPoint": [
+                  4,
+                  14
+                ],
+                "selectedScore": null,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 165.11799999999494,
+            "rootPreparationMs": 128.96719999999914,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              4,
+              14
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 2,
+            "elapsedMs": 655.7949999999983,
+            "move": [
+              4,
+              14
+            ],
+            "policyCandidates": 226,
+            "simulatedActions": 1,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 30,
+            "completedRootComparisons": 0,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 30,
+                "evaluatedRoots": 0,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  4,
+                  14
+                ],
+                "entryIncumbentScore": null,
+                "selectedPoint": [
+                  4,
+                  14
+                ],
+                "selectedScore": null,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 152.64700000000448,
+            "rootPreparationMs": 102.26670000000013,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              4,
+              14
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 2,
+            "elapsedMs": 651.9035999999978,
+            "move": [
+              4,
+              14
+            ],
+            "policyCandidates": 274,
+            "simulatedActions": 2,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 30,
+            "completedRootComparisons": 0,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 30,
+                "evaluatedRoots": 0,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  4,
+                  14
+                ],
+                "entryIncumbentScore": null,
+                "selectedPoint": [
+                  4,
+                  14
+                ],
+                "selectedScore": null,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 152.16150000000198,
+            "rootPreparationMs": 86.3978999999963,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              4,
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "players": 5,
+        "size": 15,
+        "turn": 96,
+        "tier": "hard",
+        "rows": [
+          {
+            "variant": "original",
+            "repeat": 0,
+            "elapsedMs": 650.1592999999993,
+            "move": [
+              0,
+              19
+            ],
+            "policyCandidates": 2,
+            "simulatedActions": 1,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 169,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 635.9642000000022,
+            "fallbackMs": 377.56329999999434,
+            "gnnFallbackPoint": null
+          },
+          {
+            "variant": "probe",
+            "repeat": 0,
+            "elapsedMs": 652.6400999999969,
+            "move": [
+              0,
+              19
+            ],
+            "policyCandidates": 180,
+            "simulatedActions": 2,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 169,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 432.7797999999966,
+            "fallbackMs": 192.15120000000024,
+            "gnnFallbackPoint": null
+          },
+          {
+            "variant": "probe",
+            "repeat": 1,
+            "elapsedMs": 651.0126999999993,
+            "move": [
+              0,
+              19
+            ],
+            "policyCandidates": 189,
+            "simulatedActions": 2,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 169,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 417.0691000000006,
+            "fallbackMs": 206.8871999999974,
+            "gnnFallbackPoint": null
+          },
+          {
+            "variant": "original",
+            "repeat": 1,
+            "elapsedMs": 650.821299999996,
+            "move": [
+              0,
+              19
+            ],
+            "policyCandidates": 72,
+            "simulatedActions": 1,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 169,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 527.5108999999939,
+            "fallbackMs": 309.4693999999945,
+            "gnnFallbackPoint": null
+          },
+          {
+            "variant": "original",
+            "repeat": 2,
+            "elapsedMs": 650.5258000000031,
+            "move": [
+              0,
+              19
+            ],
+            "policyCandidates": 43,
+            "simulatedActions": 1,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 169,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 550.0367000000042,
+            "fallbackMs": 292.9175999999934,
+            "gnnFallbackPoint": null
+          },
+          {
+            "variant": "probe",
+            "repeat": 2,
+            "elapsedMs": 650.4671999999991,
+            "move": [
+              0,
+              19
+            ],
+            "policyCandidates": 181,
+            "simulatedActions": 2,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 169,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 438.3701000000001,
+            "fallbackMs": 194.19860000000335,
+            "gnnFallbackPoint": null
+          }
+        ]
+      },
+      {
+        "players": 5,
+        "size": 15,
+        "turn": 96,
+        "tier": "ultimate",
+        "rows": [
+          {
+            "variant": "original",
+            "repeat": 0,
+            "elapsedMs": 651.171199999997,
+            "move": [
+              13,
+              13
+            ],
+            "policyCandidates": 158,
+            "simulatedActions": 0,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 0,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 321.4348000000027,
+            "rootPreparationMs": null,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              13,
+              13
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 0,
+            "elapsedMs": 652.2861000000048,
+            "move": [
+              13,
+              13
+            ],
+            "policyCandidates": 339,
+            "simulatedActions": 2,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 169,
+            "completedRootComparisons": 0,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 169,
+                "evaluatedRoots": 0,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  13,
+                  13
+                ],
+                "entryIncumbentScore": null,
+                "selectedPoint": [
+                  13,
+                  13
+                ],
+                "selectedScore": null,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 239.86249999999563,
+            "rootPreparationMs": 203.42290000000503,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              13,
+              13
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 1,
+            "elapsedMs": 650.995799999997,
+            "move": [
+              13,
+              13
+            ],
+            "policyCandidates": 319,
+            "simulatedActions": 1,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 169,
+            "completedRootComparisons": 0,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 169,
+                "evaluatedRoots": 0,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  13,
+                  13
+                ],
+                "entryIncumbentScore": null,
+                "selectedPoint": [
+                  13,
+                  13
+                ],
+                "selectedScore": null,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 208.64660000000003,
+            "rootPreparationMs": 258.7011999999959,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              13,
+              13
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 1,
+            "elapsedMs": 651.1151000000027,
+            "move": [
+              13,
+              13
+            ],
+            "policyCandidates": 220,
+            "simulatedActions": 1,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 169,
+            "completedRootComparisons": 0,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 169,
+                "evaluatedRoots": 0,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  13,
+                  13
+                ],
+                "entryIncumbentScore": null,
+                "selectedPoint": [
+                  13,
+                  13
+                ],
+                "selectedScore": null,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 208.5074999999997,
+            "rootPreparationMs": 350.39100000000326,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              13,
+              13
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 2,
+            "elapsedMs": 652.6791000000012,
+            "move": [
+              13,
+              13
+            ],
+            "policyCandidates": 246,
+            "simulatedActions": 1,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 169,
+            "completedRootComparisons": 0,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 169,
+                "evaluatedRoots": 0,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  13,
+                  13
+                ],
+                "entryIncumbentScore": null,
+                "selectedPoint": [
+                  13,
+                  13
+                ],
+                "selectedScore": null,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 208.3087000000014,
+            "rootPreparationMs": 304.6284000000014,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              13,
+              13
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 2,
+            "elapsedMs": 650.5999000000011,
+            "move": [
+              13,
+              13
+            ],
+            "policyCandidates": 394,
+            "simulatedActions": 2,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 169,
+            "completedRootComparisons": 0,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 169,
+                "evaluatedRoots": 0,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  13,
+                  13
+                ],
+                "entryIncumbentScore": null,
+                "selectedPoint": [
+                  13,
+                  13
+                ],
+                "selectedScore": null,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 218.8660000000018,
+            "rootPreparationMs": 190.46779999999853,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              13,
+              13
+            ]
+          }
+        ]
+      },
+      {
+        "players": 6,
+        "size": 15,
+        "turn": 96,
+        "tier": "hard",
+        "rows": [
+          {
+            "variant": "original",
+            "repeat": 0,
+            "elapsedMs": 650.5236999999979,
+            "move": [
+              14,
+              15
+            ],
+            "policyCandidates": 67,
+            "simulatedActions": 1,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 179,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 502.546500000004,
+            "fallbackMs": 294.89880000000267,
+            "gnnFallbackPoint": null
+          },
+          {
+            "variant": "probe",
+            "repeat": 0,
+            "elapsedMs": 650.5227000000014,
+            "move": [
+              14,
+              15
+            ],
+            "policyCandidates": 212,
+            "simulatedActions": 3,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 179,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 391.14830000000075,
+            "fallbackMs": 182.83020000000397,
+            "gnnFallbackPoint": null
+          },
+          {
+            "variant": "probe",
+            "repeat": 1,
+            "elapsedMs": 650.1137000000017,
+            "move": [
+              14,
+              15
+            ],
+            "policyCandidates": 225,
+            "simulatedActions": 3,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 179,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 387.65989999999874,
+            "fallbackMs": 175.00569999999425,
+            "gnnFallbackPoint": null
+          },
+          {
+            "variant": "original",
+            "repeat": 1,
+            "elapsedMs": 652.0067000000054,
+            "move": [
+              14,
+              15
+            ],
+            "policyCandidates": 77,
+            "simulatedActions": 2,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 179,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 497.25700000000506,
+            "fallbackMs": 286.5323999999964,
+            "gnnFallbackPoint": null
+          },
+          {
+            "variant": "original",
+            "repeat": 2,
+            "elapsedMs": 650.9381999999969,
+            "move": [
+              14,
+              15
+            ],
+            "policyCandidates": 80,
+            "simulatedActions": 2,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 179,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 486.5728999999992,
+            "fallbackMs": 283.08580000000075,
+            "gnnFallbackPoint": null
+          },
+          {
+            "variant": "probe",
+            "repeat": 2,
+            "elapsedMs": 652.0690999999933,
+            "move": [
+              14,
+              15
+            ],
+            "policyCandidates": 248,
+            "simulatedActions": 3,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 179,
+            "completedRootComparisons": 0,
+            "anytimePhases": [],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "complete-phase",
+            "fallbackKind": "base-policy",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": null,
+            "rootPreparationMs": 379.78839999999764,
+            "fallbackMs": 175.18860000000132,
+            "gnnFallbackPoint": null
+          }
+        ]
+      },
+      {
+        "players": 6,
+        "size": 15,
+        "turn": 96,
+        "tier": "ultimate",
+        "rows": [
+          {
+            "variant": "original",
+            "repeat": 0,
+            "elapsedMs": 653.6126999999979,
+            "move": [
+              19,
+              11
+            ],
+            "policyCandidates": 239,
+            "simulatedActions": 1,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 179,
+            "completedRootComparisons": 0,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 179,
+                "evaluatedRoots": 0,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  19,
+                  11
+                ],
+                "entryIncumbentScore": null,
+                "selectedPoint": [
+                  19,
+                  11
+                ],
+                "selectedScore": null,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 199.5167000000074,
+            "rootPreparationMs": 332.43330000000424,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              19,
+              11
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 0,
+            "elapsedMs": 651.2890999999945,
+            "move": [
+              19,
+              11
+            ],
+            "policyCandidates": 383,
+            "simulatedActions": 3,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 179,
+            "completedRootComparisons": 0,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 179,
+                "evaluatedRoots": 0,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  19,
+                  11
+                ],
+                "entryIncumbentScore": null,
+                "selectedPoint": [
+                  19,
+                  11
+                ],
+                "selectedScore": null,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 207.3990999999951,
+            "rootPreparationMs": 185.39340000000084,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              19,
+              11
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 1,
+            "elapsedMs": 650.5572000000102,
+            "move": [
+              19,
+              11
+            ],
+            "policyCandidates": 388,
+            "simulatedActions": 3,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 179,
+            "completedRootComparisons": 0,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 179,
+                "evaluatedRoots": 0,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  19,
+                  11
+                ],
+                "entryIncumbentScore": null,
+                "selectedPoint": [
+                  19,
+                  11
+                ],
+                "selectedScore": null,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 191.57369999999355,
+            "rootPreparationMs": 172.30359999999928,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              19,
+              11
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 1,
+            "elapsedMs": 650.4447999999975,
+            "move": [
+              19,
+              11
+            ],
+            "policyCandidates": 256,
+            "simulatedActions": 2,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 179,
+            "completedRootComparisons": 0,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 179,
+                "evaluatedRoots": 0,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  19,
+                  11
+                ],
+                "entryIncumbentScore": null,
+                "selectedPoint": [
+                  19,
+                  11
+                ],
+                "selectedScore": null,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 176.8110999999917,
+            "rootPreparationMs": 299.9059999999881,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              19,
+              11
+            ]
+          },
+          {
+            "variant": "original",
+            "repeat": 2,
+            "elapsedMs": 651.236699999994,
+            "move": [
+              19,
+              11
+            ],
+            "policyCandidates": 245,
+            "simulatedActions": 2,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 179,
+            "completedRootComparisons": 0,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 179,
+                "evaluatedRoots": 0,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  19,
+                  11
+                ],
+                "entryIncumbentScore": null,
+                "selectedPoint": [
+                  19,
+                  11
+                ],
+                "selectedScore": null,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 190.51570000000356,
+            "rootPreparationMs": 316.4100000000035,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              19,
+              11
+            ]
+          },
+          {
+            "variant": "probe",
+            "repeat": 2,
+            "elapsedMs": 650.5976000000082,
+            "move": [
+              19,
+              11
+            ],
+            "policyCandidates": 391,
+            "simulatedActions": 3,
+            "terminalLeaves": 0,
+            "evaluatedLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalCacheHits": 0,
+            "completedPhases": [],
+            "legalRoots": 179,
+            "completedRootComparisons": 0,
+            "anytimePhases": [
+              {
+                "rolloutPlies": 12,
+                "responsePolicies": 1,
+                "roots": 179,
+                "evaluatedRoots": 0,
+                "completed": false,
+                "entryIncumbentPoint": [
+                  19,
+                  11
+                ],
+                "entryIncumbentScore": null,
+                "selectedPoint": [
+                  19,
+                  11
+                ],
+                "selectedScore": null,
+                "acceptedImprovements": 0
+              }
+            ],
+            "acceptedPartialImprovements": 0,
+            "publicationMode": "completed-comparisons",
+            "fallbackKind": "gnn-placement-argmax",
+            "decisionSource": "fallback",
+            "selectedEvaluation": "fallback-only",
+            "partialPhasePublished": false,
+            "usedFallback": true,
+            "timedOut": true,
+            "inferenceMs": 202.39450000000943,
+            "rootPreparationMs": 178.5411999999924,
+            "fallbackMs": 0,
+            "gnnFallbackPoint": [
+              19,
+              11
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "original": {
+      "requests": 24,
+      "medianMs": 650.9381999999969,
+      "maxMs": 655.7949999999983,
+      "completedPhases": 0,
+      "completedRootComparisons": 3,
+      "evaluatedLeaves": 15,
+      "simulatedActions": 273,
+      "overOneSecond": 0
+    },
+    "probe": {
+      "requests": 24,
+      "medianMs": 651.0126999999993,
+      "maxMs": 654.4623999999967,
+      "completedPhases": 0,
+      "completedRootComparisons": 3,
+      "evaluatedLeaves": 15,
+      "simulatedActions": 293,
+      "overOneSecond": 0
+    }
+  },
+  "method": "Four fixed large states: complete Fast 5 alternating pairs; native small boards complete Hard [12,24] unlimited 3 alternating pairs; actual loaded Hard/Ultimate 650ms 3 alternating pairs. Each case preceded by one warm pair.",
+  "limitations": [
+    "Node timing only; not browser Worker latency or playing-strength evidence.",
+    "Saturated 650ms calls measure completed work; their action changes do not establish strength.",
+    "Exact full-output and work equality are checked only for complete-work cases, including every legal root and scores.",
+    "One machine and finite fixtures cannot establish a universal one-second bound."
+  ]
+}

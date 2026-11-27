@@ -2,6 +2,15 @@
 
 这是可更新的工作索引，不是冻结实验协议或通过收据。更新于 2026-10-24。
 
+## 最新本地产品修复：2–6 人防连续切断、主动连续切断和 PASS
+
+- 双人 Minimax 现已在根层和递归层搜索 PASS，并加入有界的连续切断防守及主动第二刀支配规则；终局 PASS 使用原生面积和赢家。
+- 2–6 人 Worker 会在 PASS 可立即终局且当前玩家唯一获胜时主动跳过；ModelFree 保留 PASS，多人 Hard 另有一个非终局战略 PASS 固定见证。探测使用隔离棋局和60ms同步软窗口，失败或超限回退。
+- 3–6 人 Easy/Medium 的反切修补覆盖双规则、四个人数和两档难度共16个固定组合。多人证据只覆盖下一实际对手的完整回复域，不代表任意完整轮转都不可破解。
+- v3 本地产品包及三份受控 Worker 收据已独立核验通过；没有总体胜率、浏览器时延、推送、部署或发布结论。旧 `hard-early-comparison-v1-r1` 保持永久关闭，未重跑。
+- 末次进程核验中本轮相关 Worker 为0且无重复 Worker；历史 PID 41680 现已不存在，本轮没有启动或停止它。
+- 详见 `ai-cut-pass-product-result-20261024.md`。
+
 ## 最新唯一运行：early-comparison suite FAIL_CLOSED，禁止重跑
 
 - `hard-early-comparison-v1-r1`已唯一执行并关闭FAIL_CLOSED/NOT_RETRY。14规则、46发布、18数值及size6防守D分支共79/90单元完成；G分支在terminalG的PURPLE边集断言失败，实际多`1,1|4,1`。80条unit日志含1failure；32screen请求/16对、4战术factory、size8均0。不是NO_GAIN，收益门未评估，没有速度/棋力结论。见`hard-early-comparison-v1-suite-result.md`。

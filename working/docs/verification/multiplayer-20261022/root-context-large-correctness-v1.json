@@ -1,0 +1,135 @@
+{
+  "status": "PASS_ROOT_CONTEXT_LARGE_COMPLETE_VALIDATION_AND_FAULTS",
+  "sourceHashes": {
+    "../../web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../../web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../../web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "../../web前端/MultiplayerRollout.js": "7803eb76e9cb7ed35468af2ba0d9f18859ab07582091902045e5476a5372abbd",
+    "../../web前端/MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "./MultiplayerRootContextRollout.generated.mjs": "cf103b30628d15022b7189be8c25e00b7005ddfaa78f75521835f1d683856cc4",
+    "./verify-root-context-large.mjs": "263097830687e89ff12ee42be5985cabb471957c1a266c2b747dd4da7235e6f2"
+  },
+  "fixtureSha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+  "rows": [
+    {
+      "players": 3,
+      "size": 15,
+      "turn": 128,
+      "anytime": false,
+      "completePlacementRanking": 11,
+      "legalRoots": 12,
+      "returnedTopN": 5,
+      "rootPreparationComplete": true,
+      "fixedNodeBudget": 1
+    },
+    {
+      "players": 3,
+      "size": 15,
+      "turn": 128,
+      "anytime": true,
+      "completePlacementRanking": 11,
+      "legalRoots": 12,
+      "returnedTopN": 5,
+      "rootPreparationComplete": true,
+      "fixedNodeBudget": 1
+    },
+    {
+      "players": 4,
+      "size": 15,
+      "turn": 128,
+      "anytime": false,
+      "completePlacementRanking": 29,
+      "legalRoots": 30,
+      "returnedTopN": 5,
+      "rootPreparationComplete": true,
+      "fixedNodeBudget": 1
+    },
+    {
+      "players": 4,
+      "size": 15,
+      "turn": 128,
+      "anytime": true,
+      "completePlacementRanking": 29,
+      "legalRoots": 30,
+      "returnedTopN": 5,
+      "rootPreparationComplete": true,
+      "fixedNodeBudget": 1
+    },
+    {
+      "players": 5,
+      "size": 15,
+      "turn": 96,
+      "anytime": false,
+      "completePlacementRanking": 168,
+      "legalRoots": 169,
+      "returnedTopN": 5,
+      "rootPreparationComplete": true,
+      "fixedNodeBudget": 1
+    },
+    {
+      "players": 5,
+      "size": 15,
+      "turn": 96,
+      "anytime": true,
+      "completePlacementRanking": 168,
+      "legalRoots": 169,
+      "returnedTopN": 5,
+      "rootPreparationComplete": true,
+      "fixedNodeBudget": 1
+    },
+    {
+      "players": 6,
+      "size": 15,
+      "turn": 96,
+      "anytime": false,
+      "completePlacementRanking": 178,
+      "legalRoots": 179,
+      "returnedTopN": 5,
+      "rootPreparationComplete": true,
+      "fixedNodeBudget": 1
+    },
+    {
+      "players": 6,
+      "size": 15,
+      "turn": 96,
+      "anytime": true,
+      "completePlacementRanking": 178,
+      "legalRoots": 179,
+      "returnedTopN": 5,
+      "rootPreparationComplete": true,
+      "fixedNodeBudget": 1
+    }
+  ],
+  "faults": [
+    {
+      "players": 3,
+      "throwsDuringSecondRootValidation": true,
+      "callerReferencesAndStateUnchanged": true
+    },
+    {
+      "players": 4,
+      "throwsDuringSecondRootValidation": true,
+      "callerReferencesAndStateUnchanged": true
+    },
+    {
+      "players": 5,
+      "throwsDuringSecondRootValidation": true,
+      "callerReferencesAndStateUnchanged": true
+    },
+    {
+      "players": 6,
+      "throwsDuringSecondRootValidation": true,
+      "callerReferencesAndStateUnchanged": true
+    }
+  ],
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-root-context-large.mjs",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+    "docs/verification/multiplayer-20261022/root-context-large-correctness-v1.json"
+  ],
+  "limits": [
+    "Fixed node budget correctness; no wall-clock measurement or strength claim.",
+    "All root placements are natively validated before the deliberately interrupted first rollout action."
+  ]
+}

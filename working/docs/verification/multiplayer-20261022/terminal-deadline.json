@@ -1,0 +1,64 @@
+{
+  "status": "PASS-COMPLEX-TERMINAL-DEADLINE-AND-EXACT-SCORING",
+  "command": "node web/web前端/tests/verify-multiplayer-terminal-deadline.mjs",
+  "node": "v22.22.3",
+  "sourceHashes": {
+    "../GameEngine.js": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "../AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "../MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "../MultiplayerRuntime.js": "7b648c633ff1394e8c4ec6096eed23baa85e8231a0b72fa60cc79c9c5ba035b7",
+    "./verify-multiplayer-terminal-deadline.mjs": "f22aa3ee3f7343685226b05e04d5ae7a922347f42921ff7c86e14cbb2ddb91cb",
+    "./fixtures/multiplayer-terminal-deadline.json": "c26842259ca920fa3c707bbd10358650f56d60f9d16267311d0c79e987c85316"
+  },
+  "complex": {
+    "playerCount": 4,
+    "gridSize": 15,
+    "replayedActions": 128,
+    "genuinePasses": 3,
+    "elapsedMs": 666.848,
+    "scoring": {
+      "calls": 1,
+      "deadlineInterruptions": 1
+    },
+    "search": {
+      "nodes": 0,
+      "cutoffs": 0,
+      "completedDepth": 0,
+      "elapsedMs": 665.6712,
+      "timedOut": true,
+      "candidateCap": null,
+      "algorithm": "paranoid-alpha-beta",
+      "partialIterationDiscarded": false,
+      "terminalScoringInterrupted": true
+    },
+    "candidateCount": 5,
+    "scoreBounds": [
+      "heuristic"
+    ]
+  },
+  "small": {
+    "playerCount": 4,
+    "gridSize": 5,
+    "exactScoringCalls": 1,
+    "areas": {
+      "BLACK": 0,
+      "WHITE": 0,
+      "PURPLE": 6,
+      "GREEN": 0
+    },
+    "passUtility": -100000,
+    "search": {
+      "nodes": 0,
+      "cutoffs": 0,
+      "completedDepth": 1,
+      "elapsedMs": 24.687599999999975,
+      "timedOut": false,
+      "candidateCap": null,
+      "algorithm": "paranoid-alpha-beta",
+      "partialIterationDiscarded": false,
+      "terminalScoringInterrupted": false
+    }
+  },
+  "boundaries": "One canonical complex regression fixture and one small terminal parity case in Node; not an every-position or every-device one-second guarantee."
+}

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "command": "node --unhandled-rejections=strict web/web前端/tests/verify-web-render-cache.mjs",
+  "exitCode": 0,
+  "scope": "Canvas command equivalence; pixel acceptance is a separate browser check",
+  "cases": 6,
+  "comparisons": 536,
+  "skippedCollections": 24,
+  "maxDerivedEntries": 9,
+  "maxTerritoryPaths": 6,
+  "rendererSha256": "098137d623c5d3e9140f46ada435e7aa5fe083bbfb38b5c463e0d00fba1912a4",
+  "baselineRendererSha256": "4c75fcd31eef9c4190f1b23687f1db6c2c8bef1217dac83c4afdd10a9b6714f4"
+}

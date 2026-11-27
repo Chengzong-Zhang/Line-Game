@@ -1,0 +1,12 @@
+{
+  "release_id": "web-multiplayer-reconnection-20261022-r2",
+  "asset_version": "20261022-reconnection1",
+  "archive_sha256": "6fbf0dbc66fa2078ba879113244d48bc9fcbdd334bbabab2e815988c7344e170",
+  "archive_bytes": 178865,
+  "overlay_file_count": 29,
+  "runtime_file_count": 88,
+  "functional_files": [
+    "GameEngine.js"
+  ],
+  "unrelated_production_features_preserved": true
+}

@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "scope": "local browser / actual Canvas and module Workers",
+  "cases": [
+    {
+      "name": "triangle-15-two",
+      "gridSize": 15,
+      "playerCount": 2,
+      "plies": 20,
+      "samples": 1,
+      "original": {
+        "completeMs": 318.3,
+        "paintMs": 320.1,
+        "firstPaintMs": 320.1
+      },
+      "serial": {
+        "completeMs": 257.9,
+        "paintMs": 259.3,
+        "firstPaintMs": 39.3
+      },
+      "parallel": {
+        "completeMs": 212.4,
+        "paintMs": 213.7,
+        "firstPaintMs": 44.4
+      },
+      "selected": "parallel",
+      "exactPolygonAndArea": true,
+      "areas": {
+        "BLACK": 26,
+        "WHITE": 24
+      },
+      "paint": {
+        "fullPaintP50Ms": 2.8,
+        "cachedPathPaintP50Ms": 3.6,
+        "samples": 30
+      }
+    }
+  ],
+  "pixelChecks": 24,
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+  "hardwareConcurrency": 16,
+  "dirtyRectangleExperiment": {
+    "adopted": false,
+    "comparisons": 24,
+    "mismatches": 16,
+    "maximumChannelDifference": 255
+  },
+  "controller": {
+    "repeatedRefreshes": 30,
+    "workersCreated": 2,
+    "settledMs": 341.5,
+    "exactScores": true,
+    "destroyedWorkers": 2
+  }
+}

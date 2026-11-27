@@ -51,9 +51,11 @@ try {
     for (const color of PLAYER_ORDER.slice(0, count)) app.updateLocalPlayer({ color, patch: { choice: "human" } });
     const points = randomInitialPositions(5, count, () => .43, boardShape);
     const before = serializeRuleState(controller.engine);
+    const wasStarted = app.localMatchStarted.value;
     app.updateStartingPoints({ startingPointMode: "random", initialPositions: points });
     assert.deepEqual(serializeRuleState(controller.engine), before, "editing a preview preserves the live board");
-    assert.equal(app.localSetupPending.value, true);
+    assert.equal(app.localSetupPending.value, !wasStarted, "editing a preview keeps a started match playable");
+    assert.equal(app.localSettingsChanged.value, true, "the new opening remains an unapplied draft");
     assert.equal(await app.startLocalMatch(), true);
     assert.equal(controller.engine.boardShape, boardShape);
     assert.deepEqual(controller.engine.initialPositions, points, "Start uses the displayed random preview");
@@ -127,7 +129,8 @@ try {
   app.selectedBoardShape.value = "hexagon";
   settingsWatcher.callback(settingsWatcher.source.map(({ value }) => value), beforeShapeSettings);
   assert.deepEqual(serializeRuleState(controller.engine), liveBeforeShapeChange, "shape preview preserves the live match");
-  assert.equal(app.localSetupPending.value, true);
+  assert.equal(app.localSetupPending.value, false, "shape edits do not lock an active match");
+  assert.equal(app.localSettingsChanged.value, true, "the new shape is pending until Start");
   assert.deepEqual(app.selectedStartingPoints.value.initialPositions, resolveInitialPositions(5, 6, null, "hexagon"));
   await app.startLocalMatch();
   assert.equal(controller.engine.boardShape, "hexagon");

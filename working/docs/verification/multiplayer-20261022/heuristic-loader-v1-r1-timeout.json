@@ -1,0 +1,16 @@
+{
+  "schema": "lifeline-bounded-check-external-timeout-v1",
+  "status": "TIMEOUT_NO_COMPLETED_LOADER_RECEIPT",
+  "runRoot": "local_artifacts/multiplayer-20261023/heuristic-loader-v1-r1",
+  "expectedReceipt": "docs/verification/multiplayer-20261022/heuristic-loader-v1-r1.json",
+  "command": ["C:/msys64/mingw64/bin/python.exe", "-B", "web/tools/verify-multiplayer-heuristic-loader-v1.py", "--root", "local_artifacts/multiplayer-20261023/heuristic-loader-v1-r1", "--output", "docs/verification/multiplayer-20261022/heuristic-loader-v1-r1.json", "--data-root", "local_artifacts/multiplayer-20261023/heuristic-assembly-fixture-v1-r2/positive/assembled", "--assembly-audit", "local_artifacts/multiplayer-20261023/heuristic-assembly-fixture-v1-r2/positive/audit.json", "--cost-exclusions", "local_artifacts/multiplayer-20261023/conditional-assembly-fixture-v3-r3/cost-exclusions.json"],
+  "externalTimeoutMs": 10000,
+  "parentExitCode": 1,
+  "childPid": 88096,
+  "childExitCode": null,
+  "childSignal": "SIGTERM",
+  "parentError": "spawnSync C:/msys64/mingw64/bin/python.exe ETIMEDOUT",
+  "exactRunCommandProcessesAfterExit": 0,
+  "evidencePreserved": true,
+  "limits": ["The check did not complete. Intermediate malformed-input fixture files are not a PASS or a real-data result."]
+}

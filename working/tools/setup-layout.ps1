@@ -30,7 +30,10 @@ function Ensure-Link([string]$relative, [string]$target, [bool]$optional) {
     if (-not (Test-Path -LiteralPath $target -PathType Container)) {
         if ($optional) { Write-Output "UNAVAILABLE $relative"; return }
         if ($Check) { throw "Missing target: $target" }
+        # Some local-only destinations are absent in a fresh clone. Make their
+        # creation visible; an empty directory is not evidence of recovered data.
         New-Item -ItemType Directory -Path $target -Force | Out-Null
+        Write-Output "CREATED EMPTY TARGET $target"
     }
     $item = Get-Item -LiteralPath $path -Force -ErrorAction SilentlyContinue
     if ($item) {

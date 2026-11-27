@@ -1,0 +1,67 @@
+{
+  "schema": "lifeline-lazy-edge-composition-v1",
+  "status": "PASS_LAZY_SELECTION_AND_ROOT_PRIORS_WITH_NATIVE_EDGE_GEOMETRY",
+  "sourceHashes": {
+    "web/web前端/MultiplayerNativeGeometry.js": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+    "web/web前端/MultiplayerSearch.js": "e6b9b85a74436ecb04978c88c6a7081f9677e50d0d39187c1054963dc1331891",
+    "web/tools/experiments/NativeEdgeGeometryV1.mjs": "ee1d98a1046ee1a5165a0db03db79bda91d4f810a58843fcd8403e51d0ceaccf",
+    "web/tools/experiments/verify-lazy-edge-composition-v1.mjs": "2fdfecf6c4d2bcdd818b0755b70b69b0b8993a98fafb6f55df92bd4a595d9840"
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-lazy-edge-composition-v1.mjs",
+    "docs/verification/multiplayer-20261022/lazy-edge-composition-v1-r1.json"
+  ],
+  "maximumWallMs": 110000,
+  "children": [
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-multiplayer-lazy-gnn-argmax-v1.mjs",
+        "--output",
+        "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\lazy-edge-composition-v1-r1-argmax.json",
+        "--max-ms",
+        "45000",
+        "--scope",
+        "all"
+      ],
+      "pid": 37008,
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\lazy-edge-composition-v1-r1-argmax.json",
+      "stdout": "{\"status\":\"PASS_LAZY_GNN_ARGMAX_CORRECTNESS\",\"scope\":\"all\",\"checks\":118,\"elapsedMs\":6772.9044}\n",
+      "stderr": "",
+      "timedOut": false,
+      "exitCode": 0,
+      "elapsedMs": 6926.5416,
+      "sha256": "535c36c01a5c83ebd22c600e68a93ff93c1b52aaef883432df1461bdd7f4cdd9",
+      "status": "PASS_LAZY_GNN_ARGMAX_CORRECTNESS",
+      "checks": 118
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-multiplayer-lazy-rollout-v1.mjs",
+        "--output",
+        "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\lazy-edge-composition-v1-r1-roots.json",
+        "--max-ms",
+        "45000"
+      ],
+      "pid": 92492,
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\lazy-edge-composition-v1-r1-roots.json",
+      "stdout": "{\"status\":\"PASS_LAZY_ROLLOUT_EQUIVALENCE\",\"checks\":29,\"elapsedMs\":5925.0409}\n",
+      "stderr": "",
+      "timedOut": false,
+      "exitCode": 0,
+      "elapsedMs": 6060.941900000001,
+      "sha256": "09608e2bd696663e4dda9ae29e6dec025a662b9fd3be85e74c7f715ce9130931",
+      "status": "PASS_LAZY_ROLLOUT_EQUIVALENCE",
+      "checks": 29
+    }
+  ],
+  "limits": [
+    "Existing parent asset only; no newly trained candidate verification.",
+    "Exact selection and complete-root composition checks, not a speed or playing-strength result.",
+    "No production runtime, training input, admission registry or bundle is changed."
+  ],
+  "sourceHashesUnchanged": true,
+  "elapsedMs": 12999.329099999999
+}

@@ -1,0 +1,1024 @@
+{
+  "schema": "lifeline-metrics-loop-correctness-v2",
+  "status": "PASS_METRICS_LOOP_CORRECTNESS",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-metrics-loop-v2.mjs",
+    "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json",
+    "docs/verification/multiplayer-20261022/metrics-loop-correctness-v2-r1.json",
+    "local_artifacts/multiplayer-20261023/metrics-loop-correctness-v2-r1"
+  ],
+  "maximumWallMs": 110000,
+  "rows": [
+    {
+      "name": "exact-generated-source-and-unchanged-feature-formula",
+      "pass": true
+    },
+    {
+      "name": "unknown-number-component-frontier-and-native-read-order",
+      "pass": true
+    },
+    {
+      "name": "unknown-undefined-component-frontier-and-native-read-order",
+      "pass": true
+    },
+    {
+      "name": "unknown-inactive-player-component-frontier-and-native-read-order",
+      "pass": true
+    },
+    {
+      "name": "unknown-null-component-frontier-and-native-read-order",
+      "pass": true
+    },
+    {
+      "name": "unknown-string-component-frontier-and-native-read-order",
+      "pass": true
+    },
+    {
+      "name": "metric-isolated-semantics",
+      "pass": true
+    },
+    {
+      "name": "metric-occupied-semantics",
+      "pass": true
+    },
+    {
+      "name": "metric-resigned-semantics",
+      "pass": true
+    },
+    {
+      "name": "territory-v2-p3-t32-complete-enumeration",
+      "pass": true,
+      "candidates": 21,
+      "diagnostics": {
+        "potentialCandidates": 21,
+        "legalCandidates": 21,
+        "hashProbes": 21,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 21,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v2-p3-t96-complete-enumeration",
+      "pass": true,
+      "candidates": 4,
+      "diagnostics": {
+        "potentialCandidates": 4,
+        "legalCandidates": 4,
+        "hashProbes": 4,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 4,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v2-p3-t128-complete-enumeration",
+      "pass": true,
+      "candidates": 11,
+      "diagnostics": {
+        "potentialCandidates": 11,
+        "legalCandidates": 11,
+        "hashProbes": 11,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 11,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v2-p4-t32-complete-enumeration",
+      "pass": true,
+      "candidates": 169,
+      "diagnostics": {
+        "potentialCandidates": 169,
+        "legalCandidates": 169,
+        "hashProbes": 169,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 169,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v2-p4-t96-complete-enumeration",
+      "pass": true,
+      "candidates": 62,
+      "diagnostics": {
+        "potentialCandidates": 62,
+        "legalCandidates": 62,
+        "hashProbes": 62,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 62,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v2-p4-t128-complete-enumeration",
+      "pass": true,
+      "candidates": 29,
+      "diagnostics": {
+        "potentialCandidates": 29,
+        "legalCandidates": 29,
+        "hashProbes": 29,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 29,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v2-p5-t32-complete-enumeration",
+      "pass": true,
+      "candidates": 117,
+      "diagnostics": {
+        "potentialCandidates": 117,
+        "legalCandidates": 117,
+        "hashProbes": 117,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 117,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v2-p5-t96-complete-enumeration",
+      "pass": true,
+      "candidates": 168,
+      "diagnostics": {
+        "potentialCandidates": 168,
+        "legalCandidates": 168,
+        "hashProbes": 168,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 168,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v2-p5-t128-complete-enumeration",
+      "pass": true,
+      "candidates": 109,
+      "diagnostics": {
+        "potentialCandidates": 109,
+        "legalCandidates": 109,
+        "hashProbes": 109,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 109,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v2-p6-t32-complete-enumeration",
+      "pass": true,
+      "candidates": 148,
+      "diagnostics": {
+        "potentialCandidates": 148,
+        "legalCandidates": 148,
+        "hashProbes": 148,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 148,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v2-p6-t96-complete-enumeration",
+      "pass": true,
+      "candidates": 178,
+      "diagnostics": {
+        "potentialCandidates": 178,
+        "legalCandidates": 178,
+        "hashProbes": 178,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 178,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v2-p6-t128-complete-enumeration",
+      "pass": true,
+      "candidates": 91,
+      "diagnostics": {
+        "potentialCandidates": 91,
+        "legalCandidates": 91,
+        "hashProbes": 91,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 91,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v3-p3-t32-complete-enumeration",
+      "pass": true,
+      "candidates": 21,
+      "diagnostics": {
+        "potentialCandidates": 21,
+        "legalCandidates": 21,
+        "hashProbes": 21,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 21,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v3-p3-t96-complete-enumeration",
+      "pass": true,
+      "candidates": 4,
+      "diagnostics": {
+        "potentialCandidates": 4,
+        "legalCandidates": 4,
+        "hashProbes": 4,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 4,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v3-p3-t128-complete-enumeration",
+      "pass": true,
+      "candidates": 11,
+      "diagnostics": {
+        "potentialCandidates": 11,
+        "legalCandidates": 11,
+        "hashProbes": 11,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 11,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v3-p4-t32-complete-enumeration",
+      "pass": true,
+      "candidates": 169,
+      "diagnostics": {
+        "potentialCandidates": 169,
+        "legalCandidates": 169,
+        "hashProbes": 169,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 169,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v3-p4-t96-complete-enumeration",
+      "pass": true,
+      "candidates": 62,
+      "diagnostics": {
+        "potentialCandidates": 62,
+        "legalCandidates": 62,
+        "hashProbes": 62,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 62,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v3-p4-t128-complete-enumeration",
+      "pass": true,
+      "candidates": 29,
+      "diagnostics": {
+        "potentialCandidates": 29,
+        "legalCandidates": 29,
+        "hashProbes": 29,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 29,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v3-p5-t32-complete-enumeration",
+      "pass": true,
+      "candidates": 117,
+      "diagnostics": {
+        "potentialCandidates": 117,
+        "legalCandidates": 117,
+        "hashProbes": 117,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 117,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v3-p5-t96-complete-enumeration",
+      "pass": true,
+      "candidates": 168,
+      "diagnostics": {
+        "potentialCandidates": 168,
+        "legalCandidates": 168,
+        "hashProbes": 168,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 168,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v3-p5-t128-complete-enumeration",
+      "pass": true,
+      "candidates": 109,
+      "diagnostics": {
+        "potentialCandidates": 109,
+        "legalCandidates": 109,
+        "hashProbes": 109,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 109,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v3-p6-t32-complete-enumeration",
+      "pass": true,
+      "candidates": 148,
+      "diagnostics": {
+        "potentialCandidates": 148,
+        "legalCandidates": 148,
+        "hashProbes": 148,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 148,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v3-p6-t96-complete-enumeration",
+      "pass": true,
+      "candidates": 178,
+      "diagnostics": {
+        "potentialCandidates": 178,
+        "legalCandidates": 178,
+        "hashProbes": 178,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 178,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v3-p6-t128-complete-enumeration",
+      "pass": true,
+      "candidates": 91,
+      "diagnostics": {
+        "potentialCandidates": 91,
+        "legalCandidates": 91,
+        "hashProbes": 91,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 91,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "name": "territory-v2-p3-full-history-superko",
+      "pass": true,
+      "candidates": 10
+    },
+    {
+      "name": "territory-v2-p3-native-resignation-physical-and-feature-semantics",
+      "pass": true,
+      "candidates": 11
+    },
+    {
+      "name": "territory-v2-p3-all-exception-paths-restore-native-state-and-hash-method",
+      "pass": true
+    },
+    {
+      "name": "territory-v2-p4-full-history-superko",
+      "pass": true,
+      "candidates": 28
+    },
+    {
+      "name": "territory-v2-p4-native-resignation-physical-and-feature-semantics",
+      "pass": true,
+      "candidates": 29
+    },
+    {
+      "name": "territory-v2-p4-all-exception-paths-restore-native-state-and-hash-method",
+      "pass": true
+    },
+    {
+      "name": "territory-v2-p5-full-history-superko",
+      "pass": true,
+      "candidates": 108
+    },
+    {
+      "name": "territory-v2-p5-native-resignation-physical-and-feature-semantics",
+      "pass": true,
+      "candidates": 109
+    },
+    {
+      "name": "territory-v2-p5-all-exception-paths-restore-native-state-and-hash-method",
+      "pass": true
+    },
+    {
+      "name": "territory-v2-p6-full-history-superko",
+      "pass": true,
+      "candidates": 90
+    },
+    {
+      "name": "territory-v2-p6-native-resignation-physical-and-feature-semantics",
+      "pass": true,
+      "candidates": 91
+    },
+    {
+      "name": "territory-v2-p6-all-exception-paths-restore-native-state-and-hash-method",
+      "pass": true
+    },
+    {
+      "name": "territory-v3-p3-full-history-superko",
+      "pass": true,
+      "candidates": 10
+    },
+    {
+      "name": "territory-v3-p3-native-resignation-physical-and-feature-semantics",
+      "pass": true,
+      "candidates": 11
+    },
+    {
+      "name": "territory-v3-p3-all-exception-paths-restore-native-state-and-hash-method",
+      "pass": true
+    },
+    {
+      "name": "territory-v3-p4-full-history-superko",
+      "pass": true,
+      "candidates": 28
+    },
+    {
+      "name": "territory-v3-p4-native-resignation-physical-and-feature-semantics",
+      "pass": true,
+      "candidates": 29
+    },
+    {
+      "name": "territory-v3-p4-all-exception-paths-restore-native-state-and-hash-method",
+      "pass": true
+    },
+    {
+      "name": "territory-v3-p5-full-history-superko",
+      "pass": true,
+      "candidates": 108
+    },
+    {
+      "name": "territory-v3-p5-native-resignation-physical-and-feature-semantics",
+      "pass": true,
+      "candidates": 109
+    },
+    {
+      "name": "territory-v3-p5-all-exception-paths-restore-native-state-and-hash-method",
+      "pass": true
+    },
+    {
+      "name": "territory-v3-p6-full-history-superko",
+      "pass": true,
+      "candidates": 90
+    },
+    {
+      "name": "territory-v3-p6-native-resignation-physical-and-feature-semantics",
+      "pass": true,
+      "candidates": 91
+    },
+    {
+      "name": "territory-v3-p6-all-exception-paths-restore-native-state-and-hash-method",
+      "pass": true
+    },
+    {
+      "name": "territory-v2-p3-linear-hard-fixed-work-all-root-comparisons-and-final-ranking",
+      "pass": true,
+      "comparisons": 8,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 5,
+          "selectedPoint": [
+            2,
+            2
+          ],
+          "score": 0.5,
+          "incumbentPoint": [
+            2,
+            2
+          ],
+          "incumbentScore": 0.5,
+          "fallbackScore": 0.5
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 5,
+          "selectedPoint": [
+            2,
+            2
+          ],
+          "score": 0.5,
+          "incumbentPoint": [
+            2,
+            2
+          ],
+          "incumbentScore": 0.5,
+          "fallbackScore": 0.5
+        }
+      ],
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-correctness-v2-r1\\territory-v2-p3-linear-hard-fixed-work-all-root-comparisons-and-final-ranking.json",
+        "sha256": "b8ef499d89072ab0b02e75912df40b4f093018914caa3bd244ddd8009d893b1f"
+      }
+    },
+    {
+      "name": "territory-v2-p3-v4-hard-fixed-work-all-root-comparisons-and-final-ranking",
+      "pass": true,
+      "comparisons": 8,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 5,
+          "selectedPoint": [
+            2,
+            2
+          ],
+          "score": 0.5,
+          "incumbentPoint": [
+            2,
+            2
+          ],
+          "incumbentScore": 0.5,
+          "fallbackScore": 0.5
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 5,
+          "selectedPoint": [
+            2,
+            2
+          ],
+          "score": 0.5,
+          "incumbentPoint": [
+            2,
+            2
+          ],
+          "incumbentScore": 0.5,
+          "fallbackScore": 0.5
+        }
+      ],
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-correctness-v2-r1\\territory-v2-p3-v4-hard-fixed-work-all-root-comparisons-and-final-ranking.json",
+        "sha256": "b2c86ea0ad8e7ec29e0ce2e0b15467e0ad11042be257717992d63265a74676fb"
+      }
+    },
+    {
+      "name": "territory-v2-p4-linear-hard-fixed-work-all-root-comparisons-and-final-ranking",
+      "pass": true,
+      "comparisons": 11,
+      "completedPhases": [],
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-correctness-v2-r1\\territory-v2-p4-linear-hard-fixed-work-all-root-comparisons-and-final-ranking.json",
+        "sha256": "276f1ffd929a6fb3df7172a836a624551d0e222bb2393168f497065bb05a8a46"
+      }
+    },
+    {
+      "name": "territory-v2-p5-linear-hard-fixed-work-all-root-comparisons-and-final-ranking",
+      "pass": true,
+      "comparisons": 12,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            7,
+            5
+          ],
+          "score": 0.2770458856416144,
+          "incumbentPoint": [
+            0,
+            4
+          ],
+          "incumbentScore": 0.08254757987761219,
+          "fallbackScore": 0.08254757987761219
+        }
+      ],
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-correctness-v2-r1\\territory-v2-p5-linear-hard-fixed-work-all-root-comparisons-and-final-ranking.json",
+        "sha256": "2d30c28ef859d789edbe0c541c720b70f0801f84973d61b2b5fa1b3c512da051"
+      }
+    },
+    {
+      "name": "territory-v2-p6-linear-hard-fixed-work-all-root-comparisons-and-final-ranking",
+      "pass": true,
+      "comparisons": 11,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 11,
+          "selectedPoint": [
+            8,
+            2
+          ],
+          "score": 0.2764158487541117,
+          "incumbentPoint": [
+            2,
+            4
+          ],
+          "incumbentScore": 0.20809462297250184,
+          "fallbackScore": 0.20809462297250184
+        }
+      ],
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-correctness-v2-r1\\territory-v2-p6-linear-hard-fixed-work-all-root-comparisons-and-final-ranking.json",
+        "sha256": "00f4649deae8ba88c7cbf09af43aa97b0b345d172413547bc3c7be0c0b71f3dc"
+      }
+    },
+    {
+      "name": "territory-v3-p3-linear-hard-fixed-work-all-root-comparisons-and-final-ranking",
+      "pass": true,
+      "comparisons": 8,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 5,
+          "selectedPoint": [
+            2,
+            2
+          ],
+          "score": 0.5,
+          "incumbentPoint": [
+            2,
+            2
+          ],
+          "incumbentScore": 0.5,
+          "fallbackScore": 0.5
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 5,
+          "selectedPoint": [
+            2,
+            2
+          ],
+          "score": 0.5,
+          "incumbentPoint": [
+            2,
+            2
+          ],
+          "incumbentScore": 0.5,
+          "fallbackScore": 0.5
+        }
+      ],
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-correctness-v2-r1\\territory-v3-p3-linear-hard-fixed-work-all-root-comparisons-and-final-ranking.json",
+        "sha256": "a85133c5536145967a58291223abaae9e4e27dc2a112b9ce675004104a65d8e3"
+      }
+    },
+    {
+      "name": "territory-v3-p3-v4-hard-fixed-work-all-root-comparisons-and-final-ranking",
+      "pass": true,
+      "comparisons": 8,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 5,
+          "selectedPoint": [
+            2,
+            2
+          ],
+          "score": 0.5,
+          "incumbentPoint": [
+            2,
+            2
+          ],
+          "incumbentScore": 0.5,
+          "fallbackScore": 0.5
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 5,
+          "selectedPoint": [
+            2,
+            2
+          ],
+          "score": 0.5,
+          "incumbentPoint": [
+            2,
+            2
+          ],
+          "incumbentScore": 0.5,
+          "fallbackScore": 0.5
+        }
+      ],
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-correctness-v2-r1\\territory-v3-p3-v4-hard-fixed-work-all-root-comparisons-and-final-ranking.json",
+        "sha256": "df652ce3767f7786cfdbfafe06cdc4893f633949a13044871bc4c7d96323c3f0"
+      }
+    },
+    {
+      "name": "territory-v3-p4-linear-hard-fixed-work-all-root-comparisons-and-final-ranking",
+      "pass": true,
+      "comparisons": 11,
+      "completedPhases": [],
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-correctness-v2-r1\\territory-v3-p4-linear-hard-fixed-work-all-root-comparisons-and-final-ranking.json",
+        "sha256": "99f69f6c96f035f802c8214c29276649e27f2650cc12ea4d38468f247786820d"
+      }
+    },
+    {
+      "name": "territory-v3-p5-linear-hard-fixed-work-all-root-comparisons-and-final-ranking",
+      "pass": true,
+      "comparisons": 12,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            7,
+            5
+          ],
+          "score": 0.2770458856416144,
+          "incumbentPoint": [
+            0,
+            4
+          ],
+          "incumbentScore": 0.08254757987761219,
+          "fallbackScore": 0.08254757987761219
+        }
+      ],
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-correctness-v2-r1\\territory-v3-p5-linear-hard-fixed-work-all-root-comparisons-and-final-ranking.json",
+        "sha256": "25ec19acb8a0008b538e8b3740e44e9e251e07fac3cfd7d27233004b47b1dbb9"
+      }
+    },
+    {
+      "name": "territory-v3-p6-linear-hard-fixed-work-all-root-comparisons-and-final-ranking",
+      "pass": true,
+      "comparisons": 11,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 11,
+          "selectedPoint": [
+            8,
+            2
+          ],
+          "score": 0.2764158487541117,
+          "incumbentPoint": [
+            2,
+            4
+          ],
+          "incumbentScore": 0.20809462297250184,
+          "fallbackScore": 0.20809462297250184
+        }
+      ],
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-correctness-v2-r1\\territory-v3-p6-linear-hard-fixed-work-all-root-comparisons-and-final-ranking.json",
+        "sha256": "bc2d2b7112867698acd1409e48186bd663894c73d2065e33764c9609f3f832bc"
+      }
+    },
+    {
+      "name": "territory-v2-p3-native-pass-terminal-area-winner-resignation-and-restore",
+      "pass": true,
+      "areas": {
+        "BLACK": 0,
+        "WHITE": 0,
+        "PURPLE": 0
+      },
+      "winner": "DRAW",
+      "expected": {
+        "score": 0.3333333333333333,
+        "margin": 0
+      },
+      "terminalLeaves": 1,
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-correctness-v2-r1\\territory-v2-p3-native-pass-terminal-area-winner-resignation-and-restore.json",
+        "sha256": "54fea154622b4651e7dee06ae5a6dffbd58ddfd5111db24e61166abf8006e576"
+      }
+    },
+    {
+      "name": "territory-v2-p4-native-pass-terminal-area-winner-resignation-and-restore",
+      "pass": true,
+      "areas": {
+        "BLACK": 0,
+        "WHITE": 0,
+        "PURPLE": 0,
+        "GREEN": 0
+      },
+      "winner": "DRAW",
+      "expected": {
+        "score": 0.25,
+        "margin": 0
+      },
+      "terminalLeaves": 1,
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-correctness-v2-r1\\territory-v2-p4-native-pass-terminal-area-winner-resignation-and-restore.json",
+        "sha256": "4aa7f94fbd72ef6b3e0fb85a24d736ceaff19b7606ceafb7f79c85920c9fcd61"
+      }
+    },
+    {
+      "name": "territory-v2-p5-native-pass-terminal-area-winner-resignation-and-restore",
+      "pass": true,
+      "areas": {
+        "BLACK": 0,
+        "WHITE": 0,
+        "PURPLE": 0,
+        "GREEN": 0,
+        "ORANGE": 0
+      },
+      "winner": "DRAW",
+      "expected": {
+        "score": 0.2,
+        "margin": 0
+      },
+      "terminalLeaves": 1,
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-correctness-v2-r1\\territory-v2-p5-native-pass-terminal-area-winner-resignation-and-restore.json",
+        "sha256": "5d54be6b8794d6e7def3bb76b65fc757cfa6a8dfb5b813fd1b0f9c10f0cb5921"
+      }
+    },
+    {
+      "name": "territory-v2-p6-native-pass-terminal-area-winner-resignation-and-restore",
+      "pass": true,
+      "areas": {
+        "BLACK": 0,
+        "WHITE": 0,
+        "PURPLE": 0,
+        "GREEN": 0,
+        "ORANGE": 0,
+        "CYAN": 0
+      },
+      "winner": "DRAW",
+      "expected": {
+        "score": 0.16666666666666666,
+        "margin": 0
+      },
+      "terminalLeaves": 1,
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-correctness-v2-r1\\territory-v2-p6-native-pass-terminal-area-winner-resignation-and-restore.json",
+        "sha256": "5c06948cbb54a4323be516992c231bfa3b07db1210e7bf92d72fd84bba411e1f"
+      }
+    },
+    {
+      "name": "territory-v3-p3-native-pass-terminal-area-winner-resignation-and-restore",
+      "pass": true,
+      "areas": {
+        "BLACK": 2,
+        "WHITE": 1,
+        "PURPLE": 1
+      },
+      "winner": "BLACK",
+      "expected": {
+        "score": 1,
+        "margin": 0.06666666666666667
+      },
+      "terminalLeaves": 1,
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-correctness-v2-r1\\territory-v3-p3-native-pass-terminal-area-winner-resignation-and-restore.json",
+        "sha256": "4022ed06d586a727496b865a06a364df13c04c07e1c11b4fe4e35ed62cafd780"
+      }
+    },
+    {
+      "name": "territory-v3-p4-native-pass-terminal-area-winner-resignation-and-restore",
+      "pass": true,
+      "areas": {
+        "BLACK": 2,
+        "WHITE": 1,
+        "PURPLE": 1,
+        "GREEN": 1
+      },
+      "winner": "BLACK",
+      "expected": {
+        "score": 1,
+        "margin": 0.01639344262295082
+      },
+      "terminalLeaves": 1,
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-correctness-v2-r1\\territory-v3-p4-native-pass-terminal-area-winner-resignation-and-restore.json",
+        "sha256": "cfbfd763ac36a9d3ad71049ac6b803ed250d8c3d75ad022eeda3c9d1320f37db"
+      }
+    },
+    {
+      "name": "territory-v3-p5-native-pass-terminal-area-winner-resignation-and-restore",
+      "pass": true,
+      "areas": {
+        "BLACK": 2,
+        "WHITE": 1,
+        "PURPLE": 1,
+        "GREEN": 1,
+        "ORANGE": 1
+      },
+      "winner": "BLACK",
+      "expected": {
+        "score": 1,
+        "margin": 0.01639344262295082
+      },
+      "terminalLeaves": 1,
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-correctness-v2-r1\\territory-v3-p5-native-pass-terminal-area-winner-resignation-and-restore.json",
+        "sha256": "92ee7cd2e5a9d7be81a2c2da5ad3f53e310dabd05c3958739676c142cc2cc29a"
+      }
+    },
+    {
+      "name": "territory-v3-p6-native-pass-terminal-area-winner-resignation-and-restore",
+      "pass": true,
+      "areas": {
+        "BLACK": 2,
+        "WHITE": 1,
+        "PURPLE": 1,
+        "GREEN": 1,
+        "ORANGE": 1,
+        "CYAN": 1
+      },
+      "winner": "BLACK",
+      "expected": {
+        "score": 1,
+        "margin": 0.01639344262295082
+      },
+      "terminalLeaves": 1,
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-correctness-v2-r1\\territory-v3-p6-native-pass-terminal-area-winner-resignation-and-restore.json",
+        "sha256": "10f7611c9dc8387db7adce2e874b242e24479cba60dfe344a8e79289954e5725"
+      }
+    }
+  ],
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "predeclaredPerformanceGate": {
+    "overallHexMedianBaselineOverCandidateAtLeast": 1.05,
+    "eachPlayerMedianBaselineOverCandidateAtLeast": 0.9523809523809523,
+    "pairsPerPlayer": 7,
+    "meaning": "Each player count permits at most 5% candidate-over-baseline paired-time regression; all 21 hex ratios have median at least 1.05."
+  },
+  "limits": [
+    "Exact current metrics/search/fixed-work equivalence only; no latency or strength result.",
+    "No prior dense-metrics suite, training numerics or arena is rerun."
+  ],
+  "sourceHashes": {
+    "web/tools/experiments/metrics-loop-v2.manifest.json": "61d64985d7309fb19eb46a2c055e3d885f403b5fbf53e517096fc6f634254a43",
+    "docs/verification/multiplayer-20261022/metrics-loop-v2-verification-protocol.md": "8e068fee0ebde89ef3053cf1f72e995785f1f6ffd45fc2b24d469a0301184e37",
+    "web/tools/experiments/benchmark-metrics-loop-v2.mjs": "e7e6a45e6d57a11248a7ee726e7b7d5f28f094d01e86845d09f60f39221466fc",
+    "web/tools/experiments/generate-metrics-loop-v2.mjs": "8a6e49929322728bf21f339a219f53b6a79420dab36498ffbfd97c3f052f81da",
+    "web/tools/experiments/metrics-loop-v2-verification-common.mjs": "9257be3e7c8490a1ca53fe2e086b050d03c4a4359dbadfda03e387d73cbbe2dc",
+    "web/tools/experiments/MultiplayerMetricsLoopHardFallbackV2.generated.mjs": "ba518eabbd9cc8095fe4ba4c7c74b0cd85955a5605a95e31dd0edeb43131ac6f",
+    "web/tools/experiments/MultiplayerMetricsLoopHardRolloutV2.generated.mjs": "9951ffeee872a6b7a8d10d32c75aa0061cee3025fde37b650955b48f477daf9e",
+    "web/tools/experiments/MultiplayerMetricsLoopHardRuntimeV2.generated.mjs": "b00355ac316698842adc580222a78c347c46edff5a5e35416bf179bca6bb0f2b",
+    "web/tools/experiments/MultiplayerMetricsLoopSearchV2.generated.mjs": "407e13bb59730b2cfa8491c1c86ef76aec09539b026aea99deb5f46be39393ac",
+    "web/tools/experiments/MultiplayerMetricsLoopV1.mjs": "d176d2de086ea758f2902552b02745dff66c6cb7a3b87f89c2742f1e26c54c3c",
+    "web/tools/experiments/MultiplayerMetricsLoopV2.mjs": "f9c224ec1501697ced8ad3b10f91878cc304a615b2893bcf0dd4b61fb29612ff",
+    "web/tools/experiments/prepare-metrics-loop-v2-fixtures.mjs": "ce69150d05465917b459a9f0f72ba43c332460162e566fb2f9a1f394d51a3fd7",
+    "web/tools/experiments/verify-metrics-loop-v2.mjs": "abacd8cbc222121439f7eca84fc02348f857c12675025eff5d66f8237e2c7110",
+    "web/web前端/AIEngine.js": "fb77385d1676d1e32da704aa1cd81858986d1f34e2d1c74d08d42b32109b7359",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "web/web前端/assets/research-ai/three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "web/web前端/assets/research-ai/three-player-search-v4-round12.json": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+    "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "web/web前端/MultiplayerHardFallback.js": "0df510a7455f94c64d1d77db61b0acc31e14fefea661e83b2eb1c3e47e46a753",
+    "web/web前端/MultiplayerHardRollout.js": "3cdeeb39220041125038fcfe7c279740d14f84e1b563dd42416d3df121692c31",
+    "web/web前端/MultiplayerHardRuntime.js": "252452374945f9dcbb963a8201b83b163dbb8f8218542704aa20541c93f03c43",
+    "web/web前端/MultiplayerHardValue.js": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "web/web前端/MultiplayerNativeGeometry.js": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+    "web/web前端/MultiplayerSearch.js": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+    "web/web前端/ThreePlayerAI.js": "200c456a8e94198ce09dfa165af0f747960852ab7861a6e70ef8e01d77503a39",
+    "web/web前端/ThreePlayerSearchAI.js": "fbef96e73a25ef7378fbc0f5e73cb1eb9f4773813bf366eec8e3caa8a974ec34",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e"
+  },
+  "manifestSha256": "61d64985d7309fb19eb46a2c055e3d885f403b5fbf53e517096fc6f634254a43",
+  "workerSummary": {
+    "checks": 75,
+    "candidateVectors": 3166,
+    "hardComparisons": 100,
+    "terminalComparisons": 8,
+    "nativeV3FixtureRef": {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\metrics-loop-v3-fixtures-v2-r1.json",
+      "sha256": "759cae5fd80ec0fba3224b5924aa586d77c4c44c4fc7fe98942733b7d8703d53"
+    },
+    "lateFixturesPerRule": 12,
+    "hardCases": 10,
+    "terminalCases": 8
+  },
+  "workerTerminationExitCode": 0,
+  "workerTerminated": true,
+  "sourcesUnchanged": true,
+  "elapsedMs": 10452.3988
+}

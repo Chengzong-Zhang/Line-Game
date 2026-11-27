@@ -1,7 +1,7 @@
 import {
   captureWorkerRequest,
   isWorkerResultForRequest,
-} from "./AIStateProtocol.js?v=20261020-three1";
+} from "./AIStateProtocol.js?v=20261029-topology-round5";
 
 function noop() {}
 

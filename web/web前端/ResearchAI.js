@@ -1,5 +1,5 @@
-import { saveState, restoreState } from "./AIEngine.js?v=20261020-three1";
-import { GameEngine } from "./GameEngine.js?v=20261020-three1";
+import { saveState, restoreState } from "./AIEngine.js?v=20261029-topology-round5";
+import { GameEngine } from "./GameEngine.js?v=20261029-topology-round5";
 
 const FEATURE_COUNT = 11;
 const EPSILON = 1e-5;
@@ -410,7 +410,7 @@ export class NeuralPUCTAI {
     return best;
   }
 
-  getTopMoves(engine, aiPlayer, topN = 3) {
+  getTopMoves(engine, aiPlayer, topN = 3, options = {}) {
     if (engine.currentPlayer !== aiPlayer) throw new Error("神经 PUCT 只能分析当前行棋方。");
     if (!supportsResearchInference(this.model.spec, engine)) throw new Error("模型不支持此棋盘/规则/玩家数。");
     if (engine.gameOver) return [];
@@ -420,7 +420,17 @@ export class NeuralPUCTAI {
     try {
       const root = { action: null, prior: 1, parent: null, children: null, visits: 0, valueSum: 0, playerToAct: aiPlayer };
       this.expand(root, engine, aiPlayer);
+      const publish = () => {
+        if (typeof options.onProgress !== "function") return;
+        const leading = root.children.filter(child => child.action !== null)
+          .sort((a, b) => b.visits - a.visits || b.prior - a.prior)[0];
+        if (leading) options.onProgress({ point: leading.action, visits: leading.visits, prior: leading.prior,
+          score: leading.visits ? leading.valueSum / leading.visits : null });
+      };
+      publish();
+      let completedSimulations = 0;
       for (let simulation = 0; simulation < this.simulations; simulation += 1) {
+        if (Number.isFinite(options.deadline) && performance.now() >= options.deadline) break;
         restoreState(engine, rootSnapshot);
         let node = root;
         const path = [root];
@@ -445,7 +455,12 @@ export class NeuralPUCTAI {
           item.visits += 1;
           item.valueSum += value;
         }
+        completedSimulations++;
+        publish();
       }
+      if (Number.isFinite(options.deadline)) this.lastSearch = {
+        algorithm: "neural-puct", partial: completedSimulations < this.simulations, completedSimulations,
+      };
       return root.children
         .map((child) => ({ point: child.action === null ? null : [...child.action], type: child.action === null ? "pass" : "move", actionIndex: child.actionIndex, score: child.visits ? child.valueSum / child.visits : 0, meanValue: child.visits ? child.valueSum / child.visits : 0, visits: child.visits, prior: child.prior }))
         .sort((left, right) => right.visits - left.visits || right.meanValue - left.meanValue)

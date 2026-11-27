@@ -1,0 +1,244 @@
+{
+  "status": "COMPLETE_BOUNDED_MINIMUM_WALL_LEAF_DIAGNOSTIC",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-minimum-wall-leaf-v1.mjs",
+    "local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1",
+    "docs/verification/multiplayer-20261022/minimum-wall-leaf-v1.json"
+  ],
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\fixed-teacher-cost-v1-summary.json": "2806d9b925988231ce9d660f333b11079bb92154a4654480b863939ee9b6b473",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\frozen\\GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/MinimumWallTerritory.mjs": "4ee84370d818063ab6dcb556fa92eeec83a8d5a6216190e753ef1ca76bd20355",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/RowTerritoryFlood.mjs": "f232694b8d5c4c5bcbead5ac5ba87709a37188f965a9fc4b6e3c30669cf1b192",
+    "file:///C:/coding/py/line%20game/web/tools/multiplayer-data-lib.mjs": "339954d3f69b908430ead016b6b6785b71e57526137241ff24e98ea6aa81098c",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/verify-minimum-wall-leaf-v1.mjs": "74942fd34363a37fadbc452a905de5db988d94b6c71c238e6b68238889f5a78c",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p4-s15-r0-train-ply96\\candidate-0-h12-medium.checkpoint.json": "a6c92d609a9dbbae10e27dc3e65ea29f3384d4b0960309340cfdf430e5176bc4",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p4-s15-r0-train-ply96\\candidate-0-h12-medium.json": "8c342f5e1f24aa119bef5693df0744708baed20286554b4006d40d614b460f50",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p4-s15-r0-train-ply96\\candidate-0-h12-simple.checkpoint.json": "feceb6fb99f46f03a664fe3babe0967beb94cdb4bbe3e9a7c6a0e225a000fa54",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p4-s15-r0-train-ply96\\candidate-0-h12-simple.json": "72e652c2353d2e54feabc012ca12c3344525c81a578c1b342574d25a73a54129",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p4-s15-r0-train-ply96\\candidate-0-h24-medium.checkpoint.json": "50f2555b995b509758c9b2a31070b3a4f1f6bcaf7879195654957baf8ca1a10a",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p4-s15-r0-train-ply96\\candidate-0-h24-medium.json": "4611e3ab9c022411453cb49517c21fc55afd7118c4dc5a30d09be3beac927427",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p4-s15-r0-train-ply96\\candidate-0-h24-simple.checkpoint.json": "2d00ad2580903256835d0783f016ac24d45c72fa4bb391e116f3d6feb4ad1f07",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p4-s15-r0-train-ply96\\candidate-0-h24-simple.json": "ec5234f2a649b8ac7bb9680a702d8faea80823f37a42b3a194776c7db3bfd0f7",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p6-s15-r0-train-ply96\\candidate-0-h12-medium.checkpoint.json": "5f90d3b9ed03c42a43594dfa33bf11664661a4c2945a26b7ce2366b09c050bde",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p6-s15-r0-train-ply96\\candidate-0-h12-medium.json": "99ba9106b89cd65f3448335669d2681f8778b4dca164f1afdbf14905c74e1398"
+  },
+  "rows": [
+    {
+      "sampleId": "late-p4-s15-r0-train-ply96",
+      "players": 4,
+      "horizon": 12,
+      "response": "medium",
+      "exactNativeFullTerritoryComparison": false,
+      "candidatesEquivalent": false,
+      "originalCostStatus": "BUDGET_EXHAUSTED",
+      "pair": [
+        {
+          "variant": "native",
+          "complete": false,
+          "elapsedMs": 3000.4699,
+          "lookups": 2581440,
+          "minimumWallStatistics": {},
+          "areas": null
+        },
+        {
+          "variant": "minimum-only",
+          "complete": false,
+          "elapsedMs": 3000.2778,
+          "lookups": 2636480,
+          "sourceSha256": "8c43e1c8e12e2b080b4a99e4fe4d425ebbb75afe01ba6a9d33083298ea3be524",
+          "minimumWallStatistics": {
+            "queries": 5067
+          },
+          "areas": null
+        },
+        {
+          "variant": "minimum-and-scalar-row",
+          "complete": false,
+          "elapsedMs": 3000.330100000001,
+          "lookups": 7622976,
+          "sourceSha256": "19602e425e1c31ad4784f0a13638eecd6dc4e283701ff795b88d327b1d906358",
+          "minimumWallStatistics": {
+            "queries": 7287
+          },
+          "areas": null
+        }
+      ]
+    },
+    {
+      "sampleId": "late-p4-s15-r0-train-ply96",
+      "players": 4,
+      "horizon": 12,
+      "response": "simple",
+      "exactNativeFullTerritoryComparison": false,
+      "candidatesEquivalent": false,
+      "originalCostStatus": "BUDGET_EXHAUSTED",
+      "pair": [
+        {
+          "variant": "native",
+          "complete": false,
+          "elapsedMs": 3000.2505,
+          "lookups": 2388352,
+          "minimumWallStatistics": {},
+          "areas": null
+        },
+        {
+          "variant": "minimum-only",
+          "complete": false,
+          "elapsedMs": 3000.3229999999985,
+          "lookups": 2690432,
+          "sourceSha256": "8c43e1c8e12e2b080b4a99e4fe4d425ebbb75afe01ba6a9d33083298ea3be524",
+          "minimumWallStatistics": {
+            "queries": 5174
+          },
+          "areas": null
+        },
+        {
+          "variant": "minimum-and-scalar-row",
+          "complete": false,
+          "elapsedMs": 3000.3809,
+          "lookups": 7475456,
+          "sourceSha256": "19602e425e1c31ad4784f0a13638eecd6dc4e283701ff795b88d327b1d906358",
+          "minimumWallStatistics": {
+            "queries": 7148
+          },
+          "areas": null
+        }
+      ]
+    },
+    {
+      "sampleId": "late-p4-s15-r0-train-ply96",
+      "players": 4,
+      "horizon": 24,
+      "response": "medium",
+      "exactNativeFullTerritoryComparison": false,
+      "candidatesEquivalent": false,
+      "originalCostStatus": "BUDGET_EXHAUSTED",
+      "pair": [
+        {
+          "variant": "native",
+          "complete": false,
+          "elapsedMs": 3000.405899999998,
+          "lookups": 3703488,
+          "minimumWallStatistics": {},
+          "areas": null
+        },
+        {
+          "variant": "minimum-only",
+          "complete": false,
+          "elapsedMs": 3000.8639000000003,
+          "lookups": 4075904,
+          "sourceSha256": "8c43e1c8e12e2b080b4a99e4fe4d425ebbb75afe01ba6a9d33083298ea3be524",
+          "minimumWallStatistics": {
+            "queries": 8585
+          },
+          "areas": null
+        },
+        {
+          "variant": "minimum-and-scalar-row",
+          "complete": false,
+          "elapsedMs": 3000.4030999999995,
+          "lookups": 7804544,
+          "sourceSha256": "19602e425e1c31ad4784f0a13638eecd6dc4e283701ff795b88d327b1d906358",
+          "minimumWallStatistics": {
+            "queries": 12299
+          },
+          "areas": null
+        }
+      ]
+    },
+    {
+      "sampleId": "late-p4-s15-r0-train-ply96",
+      "players": 4,
+      "horizon": 24,
+      "response": "simple",
+      "exactNativeFullTerritoryComparison": false,
+      "candidatesEquivalent": false,
+      "originalCostStatus": "BUDGET_EXHAUSTED",
+      "pair": [
+        {
+          "variant": "native",
+          "complete": false,
+          "elapsedMs": 3000.3583,
+          "lookups": 4671872,
+          "minimumWallStatistics": {},
+          "areas": null
+        },
+        {
+          "variant": "minimum-only",
+          "complete": false,
+          "elapsedMs": 3000.3822999999975,
+          "lookups": 4783680,
+          "sourceSha256": "8c43e1c8e12e2b080b4a99e4fe4d425ebbb75afe01ba6a9d33083298ea3be524",
+          "minimumWallStatistics": {
+            "queries": 5683
+          },
+          "areas": null
+        },
+        {
+          "variant": "minimum-and-scalar-row",
+          "complete": false,
+          "elapsedMs": 3000.5913,
+          "lookups": 7462720,
+          "sourceSha256": "19602e425e1c31ad4784f0a13638eecd6dc4e283701ff795b88d327b1d906358",
+          "minimumWallStatistics": {
+            "queries": 6040
+          },
+          "areas": null
+        }
+      ]
+    },
+    {
+      "sampleId": "late-p6-s15-r0-train-ply96",
+      "players": 6,
+      "horizon": 12,
+      "response": "medium",
+      "exactNativeFullTerritoryComparison": false,
+      "candidatesEquivalent": false,
+      "originalCostStatus": "BUDGET_EXHAUSTED",
+      "pair": [
+        {
+          "variant": "native",
+          "complete": false,
+          "elapsedMs": 3000.3062999999966,
+          "lookups": 2042496,
+          "minimumWallStatistics": {},
+          "areas": null
+        },
+        {
+          "variant": "minimum-only",
+          "complete": false,
+          "elapsedMs": 3000.3812000000034,
+          "lookups": 3727104,
+          "sourceSha256": "8c43e1c8e12e2b080b4a99e4fe4d425ebbb75afe01ba6a9d33083298ea3be524",
+          "minimumWallStatistics": {
+            "queries": 14396
+          },
+          "areas": null
+        },
+        {
+          "variant": "minimum-and-scalar-row",
+          "complete": false,
+          "elapsedMs": 3000.292999999998,
+          "lookups": 6518848,
+          "sourceSha256": "19602e425e1c31ad4784f0a13638eecd6dc4e283701ff795b88d327b1d906358",
+          "minimumWallStatistics": {
+            "queries": 15190
+          },
+          "areas": null
+        }
+      ]
+    }
+  ],
+  "budgets": {
+    "scoringStopMs": 3000,
+    "perWorkerHardStopMs": 3900,
+    "workers": 15
+  },
+  "limits": [
+    "Exactly five originally failed cost-excluded size15 leaves; observed times are exploratory, not a robust benchmark.",
+    "Full canonical polygon/area equivalence requires both computations complete. Two timeouts are never equal.",
+    "No production change, teacher label, training or strength claim. Original timeouts remain immutable."
+  ]
+}

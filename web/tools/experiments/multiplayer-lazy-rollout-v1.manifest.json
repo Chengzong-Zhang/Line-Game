@@ -1,0 +1,21 @@
+{
+  "schema": "lifeline-lazy-rollout-derived-v1",
+  "original": {
+    "path": "../../web前端/MultiplayerRollout.js",
+    "sha256": "645356436f1900c69837e867e702ee63c5ff04a8494d3069faa9508b4202d805"
+  },
+  "generated": {
+    "path": "./MultiplayerLazyRolloutV1.generated.mjs",
+    "sha256": "f1077d85cce5776523e181fffa91203ac6e6b730485edf0b36d7c9bd390f0056"
+  },
+  "changes": [
+    "Import relocation",
+    "Optional rootPriorResolver after complete root collection before prior sort",
+    "Per-call resolved prior Map and exact normalized fallback restoration"
+  ],
+  "liveSourceChanged": false,
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true
+}

@@ -1,0 +1,29 @@
+{
+  "command": [
+    "C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe",
+    "-B",
+    "web/tools/verify-multiplayer-heuristic-entry-v1.py",
+    "--root",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-entry-v1-cuda-r2",
+    "--output",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\heuristic-entry-v1-cuda-r2.json",
+    "--device",
+    "cuda",
+    "--wall-seconds",
+    "200",
+    "--data-root",
+    "local_artifacts/multiplayer-20261023/heuristic-assembly-fixture-v1-r2/positive/assembled",
+    "--assembly-audit",
+    "local_artifacts/multiplayer-20261023/heuristic-assembly-fixture-v1-r2/positive/audit.json",
+    "--cost-exclusions",
+    "local_artifacts/multiplayer-20261023/conditional-assembly-fixture-v3-r3/cost-exclusions.json",
+    "--core-verification",
+    "docs/verification/multiplayer-20261022/conditional-recovery-v2-cuda-r1.json"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 106.453,
+  "outerMaximumWallSeconds": 240,
+  "timedOut": false,
+  "stdout": "{\"status\": \"PASS_UNQUALIFIED_HEURISTIC_CUDA_ENTRY_V1\", \"checks\": 9, \"seconds\": 99.875}\n",
+  "stderr": ""
+}

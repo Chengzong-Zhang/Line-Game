@@ -1,0 +1,19 @@
+{
+  "schema": "lifeline-multiplayer-training-v1",
+  "parent_model_id": "multiplayer-ultimate-v1",
+  "initialization_contract": "Verified first-stage GNN weights; new experiment with reset optimizer and RNG; original 300 updates are preserved",
+  "auxiliary_teacher": "sac-all-sizes-e2000",
+  "auxiliary_teacher_alpha": 0.35,
+  "production_basic_policy": "Retain independently verified first-stage basic policy; this refinement concerns only the ultimate GNN",
+  "updates": 100,
+  "candidate_interval": 25,
+  "batch_size": 8,
+  "validation_batch_size": 4,
+  "learning_rate": 0.0001,
+  "linear_learning_rate": 0.03,
+  "parent_kl": 0.1,
+  "gradient_clip": 1,
+  "seed": 20261023,
+  "threads": 1,
+  "device": "cuda"
+}

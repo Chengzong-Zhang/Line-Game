@@ -1,0 +1,16 @@
+{
+  "schema": "lifeline-multiplayer-training-v1",
+  "parent_model_id": "topology-gnn-transfer-v1-seed2026092202",
+  "parent_selection": "32-game common-opponent development screen followed by 12-game three-finalist PUCT4 round robin; selected parent scored 5/8, other finalists 4/8 and 3/8. Not a universal champion claim.",
+  "updates": 300,
+  "candidate_interval": 75,
+  "batch_size": 8,
+  "validation_batch_size": 4,
+  "learning_rate": 0.0002,
+  "linear_learning_rate": 0.03,
+  "parent_kl": 0.05,
+  "gradient_clip": 1,
+  "seed": 20261022,
+  "threads": 1,
+  "device": "cuda"
+}

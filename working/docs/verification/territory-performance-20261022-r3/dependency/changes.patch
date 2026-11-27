@@ -1,0 +1,228 @@
+diff --git a/local_artifacts/territory-performance-20261022-r3/baseline/web/GameEngine.js b/local_artifacts/territory-performance-20261022-r3/candidates/dependency/GameEngine.js
+index 1521dbb..176e775 100644
+--- a/local_artifacts/territory-performance-20261022-r3/baseline/web/GameEngine.js
++++ b/local_artifacts/territory-performance-20261022-r3/candidates/dependency/GameEngine.js
+@@ -1268,6 +1268,54 @@ export class GameEngine {
+   /** 从源点对整张棋盘做 BFS（整数下标），返回距离表和前驱表。
+    *  使用预计算的 _adjIdxList，避免热路径中的字符串操作。 */
+   _bfsFromSource(srcIdx, enemyIdxSet) {
++    if (!NATIVE_DEPENDENCY_METHODS.every(([name, method]) => this[name] === method)
++      || !(enemyIdxSet instanceof Set) || Object.getPrototypeOf(enemyIdxSet) !== Set.prototype
++      || enemyIdxSet.has !== Set.prototype.has || enemyIdxSet[Symbol.iterator] !== Set.prototype[Symbol.iterator]
++      || !Number.isInteger(srcIdx) || srcIdx < 0 || srcIdx >= this.validPositions.length) {
++      return this._territoryBfsUncached(srcIdx, enemyIdxSet);
++    }
++    const memo = dependencyMemo(this);
++    if (!memo.context) updateDependencyGeometry(this, memo);
++    const obstacleKey = memo.context?.enemyIdxSet === enemyIdxSet
++      ? memo.context.obstacleKey : [...enemyIdxSet].filter(index => Number.isInteger(index)
++        && index >= 0 && index < this.validPositions.length).sort((a, b) => a - b).join(',');
++    if (memo.context) Object.assign(memo.context, { enemyIdxSet, obstacleKey });
++    const exact = dependencyBfsGet(memo.bfs, obstacleKey, srcIdx);
++    if (exact) {
++      memo.stats.bfsExactHits++;
++      return unpackDependencyBfs(exact.result);
++    }
++    // A BFS reads obstacle membership only in neighbors of reached vertices.
++    // If that entire read set agrees, induction on the original queue proves
++    // identical distance/predecessor arrays, including predecessor order.
++    let checked = 0;
++    for (const [oldKey, group] of [...memo.bfs.groups].reverse()) {
++      const entry = group.entries.get(srcIdx);
++      if (!entry) continue;
++      if (++checked > 2) break;
++      if (entry.dependencies.every((state, index) => !state || enemyIdxSet.has(index) === (state === 2))) {
++        dependencyBfsGet(memo.bfs, oldKey, srcIdx);
++        memo.stats.bfsDependencyHits++;
++        dependencyBfsPut(memo.bfs, obstacleKey, srcIdx, entry);
++        return unpackDependencyBfs(entry.result);
++      }
++    }
++    memo.stats.bfsMisses++;
++    const result = this._territoryBfsUncached(srcIdx, enemyIdxSet);
++    // The per-view admission bound also avoids packing results that would be
++    // discarded immediately; the original caller still receives its result.
++    if ((memo.bfs.groups.get(obstacleKey)?.entries.size || 0) >= 6) return result;
++    const dependencies = new Uint8Array(this.validPositions.length);
++    for (let index = 0; index < result.dist.length; index++) {
++      if (result.dist[index] < 0) continue;
++      for (const next of this._adjIdxList[index]) dependencies[next] = enemyIdxSet.has(next) ? 2 : 1;
++    }
++    const units = result.dist.length * 3 + 1 + result.pred.reduce((sum, previous) => sum + (previous?.length || 0), 0);
++    dependencyBfsPut(memo.bfs, obstacleKey, srcIdx, { dependencies, units, result: packDependencyBfs(result) });
++    return result;
++  }
++
++  _territoryBfsUncached(srcIdx, enemyIdxSet) {
+     const gridN = this.validPositions.length;
+     const dist = new Int32Array(gridN).fill(-1);
+     const pred = new Array(gridN).fill(null);
+@@ -1397,6 +1445,50 @@ export class GameEngine {
+     friendlyLines,
+     rawEnemyPoints,
+     { requireClosedRegion = false, initialContour = null } = {},
++  ) {
++    const options = { requireClosedRegion, initialContour };
++    if (!NATIVE_DEPENDENCY_METHODS.every(([name, method]) => this[name] === method)) {
++      return this._rawTerritoryUncached(friendlyNodes, friendlyLines, rawEnemyPoints, options);
++    }
++    const nodeKey = dependencyPointsKey(friendlyNodes), lineKey = dependencyPointsKey(friendlyLines);
++    const enemyKey = dependencyPointsKey(rawEnemyPoints), contourKey = initialContour ? dependencyPointsKey(initialContour) : '';
++    if ([nodeKey, lineKey, enemyKey, contourKey].some(key => key === null)) {
++      return this._rawTerritoryUncached(friendlyNodes, friendlyLines, rawEnemyPoints, options);
++    }
++    const memo = dependencyMemo(this);
++    updateDependencyGeometry(this, memo);
++    // Friendly order and an explicit initial walk are preserved. Enemy order
++    // is irrelevant: the scorer consults only their union as obstacles and in
++    // boolean containment tests. This is a pure geometry memo, not a state or
++    // legality cache; Superko history, logical edges and turn state are unused.
++    const key = `${requireClosedRegion ? 1 : 0}|${nodeKey}|${lineKey}|${[...new Set(enemyKey.split(';'))].sort().join(';')}|${initialContour ? 1 : 0}:${contourKey}`;
++    const cached = dependencyGet(memo.raw, key);
++    if (cached) {
++      memo.stats.rawHits++;
++      return copyDependencyTerritory(cached);
++    }
++    memo.stats.rawMisses++;
++    const previousContext = memo.context;
++    memo.context = {};
++    try {
++      const result = this._rawTerritoryUncached(friendlyNodes, friendlyLines, rawEnemyPoints, options);
++      dependencyPut(memo.raw, key, copyDependencyTerritory(result), (result.polygon?.length || 0) * 2);
++      return result;
++    } finally { memo.context = previousContext; }
++  }
++
++  _getTerritoryDependencyStats() {
++    const memo = dependencyMemo(this);
++    return { ...memo.stats, rawEntries: memo.raw.entries.size, rawKeyCharacters: memo.raw.characters,
++      rawCoordinateUnits: memo.raw.units, bfsEntries: memo.bfs.entries, bfsObstacleGroups: memo.bfs.groups.size,
++      bfsKeyCharacters: memo.bfs.characters, bfsNumericUnits: memo.bfs.units };
++  }
++
++  _rawTerritoryUncached(
++    friendlyNodes,
++    friendlyLines,
++    rawEnemyPoints,
++    { requireClosedRegion = false, initialContour = null } = {},
+   ) {
+     const friendlyNodeKeys = new Set(friendlyNodes.map(pointKey));
+     // The envelope proof relies on the native predecessor-DAG enumerator and
+@@ -2261,7 +2353,116 @@ export class GameEngine {
+ // Capture native references once, so even prototype monkey-patches cannot
+ // accidentally activate the optimization for a different path/coverage oracle.
+ const NATIVE_TERRITORY_METHODS = Object.freeze([
+-  '_bfsFromSource', '_reconstructPaths', '_iterateReconstructedPaths', '_iterateTerritoryPaths', '_iterateCoveredTerritoryPaths', '_getCoveredPoints',
++  '_bfsFromSource', '_territoryBfsUncached', '_reconstructPaths', '_iterateReconstructedPaths', '_iterateTerritoryPaths', '_iterateCoveredTerritoryPaths', '_getCoveredPoints',
+ ].map(name => [name, GameEngine.prototype[name]]));
+ 
++// The memo survives undo/restore because every hit validates its dependencies.
++// Weak ownership excludes it from snapshots and lets temporary AI engines die.
++const TERRITORY_DEPENDENCY_MEMOS = new WeakMap();
++const NATIVE_DEPENDENCY_METHODS = Object.freeze([
++  '_pointToIndex', '_getWallSetKey', '_getOuterContourFromPoints', '_hasBoundaryCycle',
++  '_getCoveredPoints', '_bfsFromSource', '_territoryBfsUncached', '_rawTerritoryUncached',
++  '_reconstructPaths', '_iterateReconstructedPaths', '_iterateTerritoryPaths', '_iterateCoveredTerritoryPaths',
++].map(name => [name, GameEngine.prototype[name]]));
++
++function dependencyBucket(maxCharacters, maxUnits) {
++  return { entries: new Map(), characters: 0, units: 0, maxCharacters, maxUnits };
++}
++function dependencyMemo(engine) {
++  if (!TERRITORY_DEPENDENCY_MEMOS.has(engine)) TERRITORY_DEPENDENCY_MEMOS.set(engine, {
++    geometry: null, context: null, raw: dependencyBucket(131072, 16384), bfs: dependencyBfsBucket(),
++    stats: { rawHits: 0, rawMisses: 0, bfsExactHits: 0, bfsDependencyHits: 0, bfsMisses: 0, geometryChanges: 0 },
++  });
++  return TERRITORY_DEPENDENCY_MEMOS.get(engine);
++}
++function updateDependencyGeometry(engine, memo) {
++  // Include actual ordered topology, not just board size or object identity.
++  const geometry = JSON.stringify([engine.gridSize, engine.boardShape, engine.validPositions,
++    engine._adjIdxList, engine._boundaryIdxs, [...engine._keyToIdx], engine._rowIndexOffsets,
++    engine._rowIndexGridSize, engine._rowIndexBoardShape, engine._wallKeyWordCount]);
++  if (geometry !== memo.geometry) {
++    if (memo.geometry !== null) memo.stats.geometryChanges++;
++    memo.geometry = geometry;
++    memo.raw = dependencyBucket(131072, 16384);
++    memo.bfs = dependencyBfsBucket();
++  }
++}
++function dependencyGet(bucket, key) {
++  const record = bucket.entries.get(key);
++  if (!record) return null;
++  bucket.entries.delete(key); bucket.entries.set(key, record);
++  return record.value;
++}
++function dependencyPut(bucket, key, value, units) {
++  if (key.length > bucket.maxCharacters || units > bucket.maxUnits) return;
++  while (bucket.entries.size >= 64 || bucket.characters + key.length > bucket.maxCharacters || bucket.units + units > bucket.maxUnits) {
++    const [oldKey, record] = bucket.entries.entries().next().value;
++    bucket.entries.delete(oldKey); bucket.characters -= oldKey.length; bucket.units -= record.units;
++  }
++  bucket.entries.set(key, { value, units }); bucket.characters += key.length; bucket.units += units;
++}
++function dependencyPointsKey(points) {
++  if (!Array.isArray(points) || Object.getPrototypeOf(points) !== Array.prototype || points.length > 4096
++    || points.map !== Array.prototype.map || points[Symbol.iterator] !== Array.prototype[Symbol.iterator]) return null;
++  const parts = [];
++  for (let index = 0; index < points.length; index++) {
++    const descriptor = Object.getOwnPropertyDescriptor(points, String(index));
++    if (!descriptor || !('value' in descriptor)) return null;
++    const point = descriptor.value;
++    if (!Array.isArray(point) || point.length !== 2) return null;
++    const x = Object.getOwnPropertyDescriptor(point, '0'), y = Object.getOwnPropertyDescriptor(point, '1');
++    if (!x || !y || !('value' in x) || !('value' in y)
++      || !Number.isSafeInteger(x.value) || !Number.isSafeInteger(y.value)
++      || Object.is(x.value, -0) || Object.is(y.value, -0)) return null;
++    parts.push(`${x.value},${y.value}`);
++  }
++  return parts.join(';');
++}
++function copyDependencyTerritory(result) {
++  return { ...result, polygon: result.polygon ? result.polygon.map(clonePoint) : null };
++}
++function dependencyBfsBucket() {
++  return { groups: new Map(), entries: 0, characters: 0, units: 0 };
++}
++function dependencyBfsGet(bucket, obstacleKey, srcIdx) {
++  const group = bucket.groups.get(obstacleKey);
++  if (!group) return null;
++  bucket.groups.delete(obstacleKey); bucket.groups.set(obstacleKey, group);
++  return group.entries.get(srcIdx) || null;
++}
++function dependencyBfsPut(bucket, obstacleKey, srcIdx, entry) {
++  if (obstacleKey.length > 65536 || entry.units > 524288) return;
++  let group = bucket.groups.get(obstacleKey);
++  // Admission preserves the first six sources for each obstacle view instead
++  // of evicting them during a sequential contour scan. Twelve complete enemy
++  // views cover the two canonical orientations of six active players.
++  if (group?.entries.has(srcIdx) || (group && group.entries.size >= 6)) return;
++  while ((!group && bucket.groups.size >= 12) || bucket.characters + (group ? 0 : obstacleKey.length) > 65536
++    || bucket.units + entry.units > 524288) {
++    const [key, removed] = bucket.groups.entries().next().value;
++    bucket.groups.delete(key); bucket.characters -= key.length;
++    bucket.entries -= removed.entries.size; bucket.units -= removed.units;
++    if (key === obstacleKey) group = null;
++  }
++  if (!group) {
++    group = { entries: new Map(), units: 0 };
++    bucket.groups.set(obstacleKey, group); bucket.characters += obstacleKey.length;
++  }
++  group.entries.set(srcIdx, entry); group.units += entry.units;
++  bucket.entries++; bucket.units += entry.units;
++}
++function packDependencyBfs(result) {
++  const offsets = new Int32Array(result.pred.length + 1);
++  for (let index = 0; index < result.pred.length; index++) offsets[index + 1] = offsets[index] + (result.pred[index]?.length || 0);
++  const predecessors = new Int32Array(offsets[offsets.length - 1]);
++  for (let index = 0; index < result.pred.length; index++) if (result.pred[index]) predecessors.set(result.pred[index], offsets[index]);
++  return { dist: new Int32Array(result.dist), offsets, predecessors };
++}
++function unpackDependencyBfs(result) {
++  // Never expose retained typed arrays or iterator-specific extra metadata.
++  return { dist: new Int32Array(result.dist), pred: Array.from({length:result.dist.length}, (_, index) =>
++    result.offsets[index + 1] > result.offsets[index]
++      ? Array.from(result.predecessors.subarray(result.offsets[index], result.offsets[index + 1])) : null) };
++}
++
+ export default GameEngine;

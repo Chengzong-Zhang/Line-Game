@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-29T10:26:07.277Z",
+  "scope": "Node checks after Chrome-discovered missing effects; Chrome recheck pending site permission.",
+  "results": [
+    {
+      "name": "verify-topology-round5-replay-ui.mjs",
+      "command": "node web/web前端/tests/verify-topology-round5-replay-ui.mjs",
+      "status": 0,
+      "ms": 995
+    },
+    {
+      "name": "verify-local-ai-session.mjs",
+      "command": "node web/web前端/tests/verify-local-ai-session.mjs",
+      "status": 0,
+      "ms": 775
+    },
+    {
+      "name": "verify-topology-app-lifecycle-v1.mjs",
+      "command": "node web/web前端/tests/verify-topology-app-lifecycle-v1.mjs",
+      "status": 0,
+      "ms": 361
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "lifeline-metrics-loop-correctness-outer-v1",
+  "scriptHashes": {
+    "web/tools/experiments/verify-metrics-loop-v1.mjs": "4ed43b4ec4e8eb3d86849c41aa113672f2f590cbcb88139558fedbafd057c45b",
+    "web/tools/experiments/benchmark-metrics-loop-v1.mjs": "1a7a3a6c74946470d95e11d6704926e84b1c9ecbc4dc0596f4fe37326f832ef1",
+    "web/tools/experiments/metrics-loop-v1-verification-common.mjs": "7083309642c93e3f150e0da68a54903371ffee48e7a64b8ca52485defdc6c7b0"
+  },
+  "maximumWallMs": 120000,
+  "processId": 72748,
+  "timedOut": false,
+  "exitCode": 1,
+  "elapsedMs": 237.0573,
+  "reaped": true,
+  "output": "docs/verification/multiplayer-20261022/metrics-loop-correctness-v1-r1.json",
+  "rawDir": "local_artifacts/multiplayer-20261023/metrics-loop-correctness-v1-r1",
+  "stdout": "local_artifacts/multiplayer-20261023/metrics-loop-correctness-v1-r1.stdout.log",
+  "stderr": "local_artifacts/multiplayer-20261023/metrics-loop-correctness-v1-r1.stderr.log"
+}

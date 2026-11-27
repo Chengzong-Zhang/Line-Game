@@ -1,0 +1,174 @@
+{
+  "scope": "Node engine cost, not browser paint latency",
+  "samples": 3,
+  "cases": [
+    {
+      "name": "triangle-15-two",
+      "turn": 20,
+      "points": 120,
+      "methods": {
+        "baseline": {
+          "freshSnapshotMs": 15.840099999999978,
+          "repeatSnapshotMs": 16.0077,
+          "moveMs": 20.621499999999997
+        },
+        "snapshot-cache": {
+          "freshSnapshotMs": 17.899699999999996,
+          "repeatSnapshotMs": 0.32600000000002183,
+          "moveMs": 19.534899999999993
+        },
+        "local-neighbors": {
+          "freshSnapshotMs": 22.096900000000005,
+          "repeatSnapshotMs": 13.088300000000004,
+          "moveMs": 19.486799999999903
+        },
+        "probe-undo": {
+          "freshSnapshotMs": 11.52979999999991,
+          "repeatSnapshotMs": 11.209299999999985,
+          "moveMs": 15.331199999999967
+        },
+        "scan-reuse": {
+          "freshSnapshotMs": 9.882200000000012,
+          "repeatSnapshotMs": 9.445299999999975,
+          "moveMs": 14.589699999999993
+        },
+        "geometry-reuse": {
+          "freshSnapshotMs": 14.469699999999989,
+          "repeatSnapshotMs": 11.302800000000047,
+          "moveMs": 17.490999999999985
+        },
+        "combined": {
+          "freshSnapshotMs": 13.330299999999852,
+          "repeatSnapshotMs": 0.1778999999999087,
+          "moveMs": 16.243799999999965
+        }
+      }
+    },
+    {
+      "name": "triangle-15-three",
+      "turn": 15,
+      "points": 120,
+      "methods": {
+        "baseline": {
+          "freshSnapshotMs": 10.307600000000093,
+          "repeatSnapshotMs": 10.291300000000092,
+          "moveMs": 9.134900000000016
+        },
+        "snapshot-cache": {
+          "freshSnapshotMs": 11.436699999999973,
+          "repeatSnapshotMs": 0.17660000000000764,
+          "moveMs": 9.551299999999856
+        },
+        "local-neighbors": {
+          "freshSnapshotMs": 8.689600000000155,
+          "repeatSnapshotMs": 8.66619999999989,
+          "moveMs": 8.816499999999905
+        },
+        "probe-undo": {
+          "freshSnapshotMs": 13.12519999999995,
+          "repeatSnapshotMs": 12.226200000000063,
+          "moveMs": 9.407400000000052
+        },
+        "scan-reuse": {
+          "freshSnapshotMs": 8.896799999999985,
+          "repeatSnapshotMs": 13.811100000000124,
+          "moveMs": 12.011600000000044
+        },
+        "geometry-reuse": {
+          "freshSnapshotMs": 14.073599999999942,
+          "repeatSnapshotMs": 13.132600000000139,
+          "moveMs": 10.231899999999996
+        },
+        "combined": {
+          "freshSnapshotMs": 3.9190000000000964,
+          "repeatSnapshotMs": 0.13750000000004547,
+          "moveMs": 3.9921999999999116
+        }
+      }
+    },
+    {
+      "name": "hexagon-9-six",
+      "turn": 72,
+      "points": 217,
+      "methods": {
+        "baseline": {
+          "freshSnapshotMs": 24.73090000000002,
+          "repeatSnapshotMs": 24.52270000000044,
+          "moveMs": 30.189300000000003
+        },
+        "snapshot-cache": {
+          "freshSnapshotMs": 24.602800000000116,
+          "repeatSnapshotMs": 0.4863000000000284,
+          "moveMs": 36.39890000000014
+        },
+        "local-neighbors": {
+          "freshSnapshotMs": 20.054200000000037,
+          "repeatSnapshotMs": 18.08030000000008,
+          "moveMs": 27.690100000000257
+        },
+        "probe-undo": {
+          "freshSnapshotMs": 21.249300000000403,
+          "repeatSnapshotMs": 21.150199999999586,
+          "moveMs": 25.522199999999884
+        },
+        "scan-reuse": {
+          "freshSnapshotMs": 19.807200000000194,
+          "repeatSnapshotMs": 22.902399999999943,
+          "moveMs": 21.73810000000003
+        },
+        "geometry-reuse": {
+          "freshSnapshotMs": 24.226000000000113,
+          "repeatSnapshotMs": 23.1558,
+          "moveMs": 32.75700000000006
+        },
+        "combined": {
+          "freshSnapshotMs": 13.944300000000112,
+          "repeatSnapshotMs": 0.5174999999999272,
+          "moveMs": 16.850500000000466
+        }
+      }
+    },
+    {
+      "name": "hexagon-15-six",
+      "turn": 72,
+      "points": 631,
+      "methods": {
+        "baseline": {
+          "freshSnapshotMs": 294.9411999999993,
+          "repeatSnapshotMs": 286.820099999999,
+          "moveMs": 292.78689999999915
+        },
+        "snapshot-cache": {
+          "freshSnapshotMs": 314.71849999999904,
+          "repeatSnapshotMs": 1.1203000000004977,
+          "moveMs": 303.96529999999984
+        },
+        "local-neighbors": {
+          "freshSnapshotMs": 253.9359000000004,
+          "repeatSnapshotMs": 252.7550999999985,
+          "moveMs": 240.02960000000166
+        },
+        "probe-undo": {
+          "freshSnapshotMs": 256.3906999999999,
+          "repeatSnapshotMs": 249.89940000000024,
+          "moveMs": 256.948699999999
+        },
+        "scan-reuse": {
+          "freshSnapshotMs": 218.79139999999825,
+          "repeatSnapshotMs": 200.16510000000198,
+          "moveMs": 192.7518999999993
+        },
+        "geometry-reuse": {
+          "freshSnapshotMs": 248.65279999999984,
+          "repeatSnapshotMs": 270.1519999999982,
+          "moveMs": 251.09649999999965
+        },
+        "combined": {
+          "freshSnapshotMs": 51.75760000000082,
+          "repeatSnapshotMs": 0.7404999999998836,
+          "moveMs": 65.46780000000217
+        }
+      }
+    }
+  ]
+}

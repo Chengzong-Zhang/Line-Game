@@ -1,0 +1,13 @@
+{
+  "schema": "lifeline-hex-v4-supervisor-recovery-execution-v1",
+  "status": "PASS_CURRENT_RECOVERY_FIXTURES",
+  "command": "node --unhandled-rejections=strict web/web前端/tests/verify-supervised-three-player-job.mjs",
+  "exitCode": 0,
+  "cases": 13,
+  "checkedUtc": "2026-10-21T05:13:53.2386163Z",
+  "testArtifactDirectory": "C:/coding/py/line game/local_artifacts/three-player-supervisor-recovery-1792559575777",
+  "compactSummarySha256": "cb956777837ebe058bb225154d50209a8843e110e7f9327413ed76307e617e4f",
+  "remainingTestNodeProcesses": 0,
+  "sourceModified": false,
+  "scope": "Supervisor deterministic fixtures only. Real Hex runner and verifier recovery are separate gates."
+}

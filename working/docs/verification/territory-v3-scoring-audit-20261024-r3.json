@@ -1,0 +1,38 @@
+{
+  "schema": "lifeline-territory-v3-scoring-audit-v3",
+  "date": "2026-10-24",
+  "supersedes": "territory-v3-scoring-audit-20261024-r2.json",
+  "scope": "web rules-page source and embedded fallback parity; no browser, device, signing, store, or release verification",
+  "rawChineseRuleAssets": {
+    "web/web前端/guide/rule/essential rule.md": "869d3c4b5c70ad7535bd0933e64db66e5032fcffad221f41cc2c0fbcd516e078",
+    "web/web前端/guide/rule/war rule.md": "d10f637b8698ca18d502cce4ff6cd0e74a0c6d9d61a0419129d565a4401eabeb",
+    "finding": "Both fetched Chinese rule assets state that owned points count without closure, safe pockets are evaluated individually, donut holes count, enemy-containing pockets are excluded, points count once, and displayArea is presentation-only. The obsolete single-effective-loop scoring sentence has been replaced in the War rules paragraph."
+  },
+  "embeddedGuide": {
+    "file": "web/web前端/GuideContent.js",
+    "sha256": "00c405bc4916071a1f9731fdffc2d025079f66b4247d5f42ed48556b3b2d46d4",
+    "finding": "Chinese and English Essential and War fallback articles explicitly state the V3 pocket rules and that displayArea does not determine the official score."
+  },
+  "verifier": {
+    "file": "web/web前端/tests/verify-guide-content.mjs",
+    "sha256": "2273c72de0abd365148af5acd11375dee58e1d7c2835b07c0cac12dda01741f0",
+    "method": "Independent semantic regex assertions over raw Chinese essential/war assets and embedded Chinese/English essential/war text; no whole-paragraph snapshot matching.",
+    "result": "PASS"
+  },
+  "tests": {
+    "node web/web前端/tests/verify-guide-content.mjs": "PASS",
+    "node web/web前端/tests/verify-territory-v3.mjs": "PASS",
+    "node web/web前端/tests/verify-territory-v2.mjs": "PASS"
+  },
+  "hardWorkerClosure": {
+    "bundleSha256": "bea2a7c9587a8697e71a981a4e5f3cb92ff7bd92d8ad107b845ba6ba004e6911",
+    "manifestSha256": "65451533e0bedd23f5f1df5fc67fff4a5f99f0b116635befec9c2c4ce6895589",
+    "embeddedGameEngineSha256": "3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca",
+    "status": "V3_SOURCE_AND_ROUTE_VERIFIED; see territory-v3-scoring-audit-20261024-r2.json for build and Worker receipts"
+  },
+  "preEditCopies": "local_artifacts/territory-v3-guide-closure-20261024/prechange",
+  "remainingGates": [
+    "Mobile worktree migration and native package rebuild remain separate and unverified.",
+    "No browser timing, model strength, real-device, signing, store acceptance, or public release claim."
+  ]
+}

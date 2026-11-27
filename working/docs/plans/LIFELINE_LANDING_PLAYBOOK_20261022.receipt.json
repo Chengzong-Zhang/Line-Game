@@ -1,0 +1,55 @@
+{
+  "output": "C:\\coding\\py\\line game\\output\\pdf\\LIFELINE_Landing_Playbook_20261022.pdf",
+  "pages": 35,
+  "prompt_count": 35,
+  "route_prompt_count": 28,
+  "general_prompt_count": 6,
+  "competition_prompt_count": 1,
+  "source_sha256": "f582e386c3cd005438f77a165a51796640cae5a0e0dfde6472aef15a268d81ee",
+  "pdf_sha256": "bffd3d120ed313bac861eafcf8cdfb5173ec0565a685d12eddda2637a030a178",
+  "bytes": 743879,
+  "rendered_pages": 35,
+  "external_link_annotations": 27,
+  "official_source_urls": 15,
+  "financial_checks": [
+    {
+      "route": "P1",
+      "cash_break_even": 1,
+      "labor_break_even": 3,
+      "unit_contribution": 599.1
+    },
+    {
+      "route": "P2",
+      "cash_break_even": 1,
+      "labor_break_even": 2,
+      "unit_contribution": 2099.1
+    },
+    {
+      "route": "P3",
+      "cash_break_even": 14,
+      "labor_break_even": 67,
+      "unit_contribution": 26.1
+    },
+    {
+      "route": "P5",
+      "cash_break_even": 17,
+      "labor_break_even": 135,
+      "unit_contribution": 21.556800000000003
+    },
+    {
+      "route": "P6",
+      "cash_break_even": 52,
+      "labor_break_even": 214,
+      "unit_contribution": 21.556800000000003
+    }
+  ],
+  "p4_labor_break_even": 25,
+  "p7_cash_dau_break_even": 1334,
+  "p7_labor_dau_break_even": 5800,
+  "visual_review": "PASS: all 35 final rendered pages inspected via contact sheets; prompt, financial and source pages also inspected at full size; no clipping, overlap or missing Chinese glyphs observed",
+  "review_notes": [
+    "Independent reviewers checked product status, platform rules, economic assumptions and execution steps.",
+    "Shared 12h, cohort teaching hours, aftercare and actual ad days are counted.",
+    "Negative labor outcomes retained; scenarios are not sales forecasts."
+  ]
+}

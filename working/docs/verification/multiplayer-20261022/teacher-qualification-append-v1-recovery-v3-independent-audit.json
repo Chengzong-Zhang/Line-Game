@@ -1,0 +1,42 @@
+{
+  "schema": "lifeline-append-recovery-independent-file-audit-v1",
+  "status": "PASS_APPEND_RECOVERY_SOURCE_AND_REAL_PREPARE_CONTRACT_AUDIT",
+  "auditedAt": "2026-10-22T21:06:37.851Z",
+  "receipt": {
+    "path": "docs/verification/multiplayer-20261022/teacher-qualification-append-v1-recovery-v3.json",
+    "sha256": "bddfe8ea1b6e6dc0287043232a6ce384ad6b030330363a20163b1e60bf196c69"
+  },
+  "config": {
+    "path": "web/tools/configs/multiplayer-teacher-qualification-append-v1.json",
+    "sha256": "7df88d404f9560644dfe36da0e24c809be8596aae38049b52ea32686b9e35e34",
+    "maxAdditionalPlies": 512,
+    "maxTotalContinuedPlies": 768,
+    "maxWallSeconds": 3600,
+    "workerWallSeconds": 60
+  },
+  "sourceCount": 11,
+  "checks": 25,
+  "fixture": {
+    "inherited": 24,
+    "continued": 24,
+    "actions": 192,
+    "abnormalExits": 3,
+    "elapsedMs": 89861,
+    "cleanRecoveredResultAndAuditHashesIdentical": true
+  },
+  "parent": {
+    "protocolSha256": "1b6673943e5e3dff5702fddbbab56b7432353120c7634e4d06ff7712dfda17d0",
+    "verificationSha256": "cbb6d971d325ad89283293f6b850e5a35429eebd8540794130fa6963544f10e0",
+    "summarySha256": "36849c6c1d96d684755ae3cdd07a6ff7ab068492d1224193ecf1c6a6047c3884",
+    "qualificationPassed": false,
+    "naturalTerminals": 10,
+    "truncated": 38,
+    "actions": 10888
+  },
+  "boundaries": [
+    "File/hash/identity/arithmetic audit only; no recovery rerun or engine replay.",
+    "Recovery fixture uses explicit legal PASS to test inherited terminal evidence, not real-policy natural exhaustion.",
+    "Real append is a new 3600-second budget on the same 48 units, continuing only the 38 truncated units; failed parent evidence stays immutable.",
+    "This audit permits preparation/launch under existing authorization; it does not claim completed real append, teacher qualification, fitted models or strength."
+  ]
+}

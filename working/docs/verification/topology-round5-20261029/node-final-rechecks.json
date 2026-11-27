@@ -1,0 +1,48 @@
+{
+  "date": "2026-10-29T10:14:55.783Z",
+  "note": "Targeted rechecks after final UI and guide corrections; initial failures retained in node-regressions.json.",
+  "results": [
+    {
+      "name": "verify-topology-atlas-visual-v1.mjs",
+      "command": "node web/web前端/tests/verify-topology-atlas-visual-v1.mjs",
+      "status": 0,
+      "ms": 158
+    },
+    {
+      "name": "verify-topology-round3-opening.mjs",
+      "command": "node web/web前端/tests/verify-topology-round3-opening.mjs",
+      "status": 0,
+      "ms": 978
+    },
+    {
+      "name": "verify-topology-round5-replay-ui.mjs",
+      "command": "node web/web前端/tests/verify-topology-round5-replay-ui.mjs",
+      "status": 0,
+      "ms": 774
+    },
+    {
+      "name": "verify-guide-content.mjs",
+      "command": "node web/web前端/tests/verify-guide-content.mjs",
+      "status": 0,
+      "ms": 236
+    },
+    {
+      "name": "verify-topology-controller-render-v1.mjs",
+      "command": "node web/web前端/tests/verify-topology-controller-render-v1.mjs",
+      "status": 0,
+      "ms": 2111
+    },
+    {
+      "name": "verify-topology-round3-screenshots.mjs",
+      "command": "node web/web前端/tests/verify-topology-round3-screenshots.mjs",
+      "status": 0,
+      "ms": 598
+    },
+    {
+      "name": "sync-implementation-guides --check",
+      "command": "node web/tools/sync-implementation-guides.mjs --check",
+      "status": 0,
+      "ms": 171
+    }
+  ]
+}

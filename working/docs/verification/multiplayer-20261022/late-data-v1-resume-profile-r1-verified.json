@@ -1,0 +1,34 @@
+{
+  "status": "VERIFIED_RESUMED_PROGRESS_WITH_UNCHANGED_ORIGINAL_BUDGET",
+  "recordedEpochMs": 1792691921004,
+  "pauseDurationMs": 174994,
+  "priorPausedActions": 1125,
+  "priorPausedEpisodes": 5,
+  "budgetSha256": "fcc7abb46a92095debf96044853f581b439f63b37b0cf9c8fc9de5e786a1d30d",
+  "originalDeadlineEpochMs": 1792695079648,
+  "supervisorState": {
+    "schema": "lifeline-supervisor-state-v1",
+    "identity": "8b8c6d6a367f1786ba4573f4bf3b33bdf5ccb9ae99ec711518a41141697288eb",
+    "status": "RUNNING",
+    "attempts": 2,
+    "abnormal_exits": 0,
+    "no_progress_exits": 0,
+    "progress_units": 1228,
+    "worker_identity": "6c095740ba5918a4148e0641d7a440bdf8e715ac4c5b7a6fc60be98c79eee9d5",
+    "active_attempt": 2,
+    "deadline_epoch_ms": 1792695488020,
+    "supervisor_pid": 98884,
+    "supervisor_lease_port": 22017,
+    "attempt_start_units": 1125,
+    "worker_pid": 42672,
+    "updated_epoch_ms": 1792691920534
+  },
+  "launch": {
+    "attempt": 2,
+    "host_pid": 86788,
+    "worker_pid": 42672,
+    "started_epoch_ms": 1792691888677,
+    "identity": "8b8c6d6a367f1786ba4573f4bf3b33bdf5ccb9ae99ec711518a41141697288eb"
+  },
+  "clarification": "Earlier resume-profile-r1 receipt captured launcher dispatch before the supervisor state changed; this receipt confirms new worker identity and advancing progress. Existing supervisor resets its internal deadline, but worker and independent guard retain the immutable original deadline."
+}

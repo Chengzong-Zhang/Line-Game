@@ -10,6 +10,13 @@ var __export = (target, all) => {
 };
 
 // application-hard:GameEngine.js
+function getTopologyGameEngineFactory() {
+  const factory = globalThis[TOPOLOGY_GAME_ENGINE_FACTORY];
+  if (typeof factory !== "function") {
+    throw new Error("Topology board support is unavailable. Load TopologyGameEngine.js before creating a topology board.");
+  }
+  return factory;
+}
 function resolveBoardShape(playerCount = 2, boardShape = null) {
   const shape = boardShape ?? (playerCount >= 4 ? "hexagon" : "triangle");
   if (!["triangle", "hexagon"].includes(shape)) throw new Error("Unknown board shape.");
@@ -220,7 +227,11 @@ function dependencyPointsKey(points) {
   return parts.join(";");
 }
 function copyDependencyTerritory(result) {
-  return { ...result, polygon: result.polygon ? result.polygon.map(clonePoint) : null };
+  return {
+    ...result,
+    polygon: result.polygon ? result.polygon.map(clonePoint) : null,
+    ...Array.isArray(result.renderPoints) ? { renderPoints: result.renderPoints.map(clonePoint) } : {}
+  };
 }
 function dependencyBfsBucket() {
   return { groups: /* @__PURE__ */ new Map(), entries: 0, characters: 0, units: 0 };
@@ -264,10 +275,12 @@ function packDependencyBfs(result) {
 function unpackDependencyBfs(result) {
   return { dist: new Int32Array(result.dist), pred: Array.from({ length: result.dist.length }, (_, index) => result.offsets[index + 1] > result.offsets[index] ? Array.from(result.predecessors.subarray(result.offsets[index], result.offsets[index + 1])) : null) };
 }
-var DEFAULT_GRID_SIZE, MIN_GRID_SIZE, MAX_GRID_SIZE, TerritoryRulesVersion, SUPPORTED_TERRITORY_RULES, BARYCENTRIC_TRANSFORMS, Player, PointState, PLAYER_ORDER, DIRECTIONS, DIRS_CW, PLAYER_POINT_STATES, GameEngine, NATIVE_TERRITORY_METHODS, NATIVE_SHARED_TERRITORY_METHODS, NATIVE_FLOOD_COVERAGE, NATIVE_FLOOD_POINT_INDEX, TERRITORY_DEPENDENCY_MEMOS, NATIVE_DEPENDENCY_METHODS, GameEngine_default;
+var DEFAULT_GRID_SIZE, TOPOLOGY_GAME_ENGINE_FACTORY, MIN_GRID_SIZE, MAX_GRID_SIZE, TerritoryRulesVersion, TopologyRulesVersion, SUPPORTED_TERRITORY_RULES, StartProtectionRule, SUPPORTED_START_PROTECTION_RULES, BARYCENTRIC_TRANSFORMS, Player, PointState, PLAYER_ORDER, DIRECTIONS, DIRS_CW, PLAYER_POINT_STATES, GameEngine, NATIVE_TERRITORY_METHODS, NATIVE_SHARED_TERRITORY_METHODS, NATIVE_FLOOD_COVERAGE, NATIVE_FLOOD_POINT_INDEX, TERRITORY_DEPENDENCY_MEMOS, NATIVE_DEPENDENCY_METHODS, GameEngine_default;
 var init_GameEngine = __esm({
   "application-hard:GameEngine.js"() {
     DEFAULT_GRID_SIZE = 9;
+    TOPOLOGY_GAME_ENGINE_FACTORY = Symbol.for("lifeline.topology-game-engine-factory.v1");
+    __name(getTopologyGameEngineFactory, "getTopologyGameEngineFactory");
     MIN_GRID_SIZE = 5;
     MAX_GRID_SIZE = 15;
     TerritoryRulesVersion = Object.freeze({
@@ -275,7 +288,15 @@ var init_GameEngine = __esm({
       V2: "territory-v2",
       V3: "territory-v3"
     });
+    TopologyRulesVersion = Object.freeze({
+      SURFACE_V1: "surface-v1"
+    });
     SUPPORTED_TERRITORY_RULES = new Set(Object.values(TerritoryRulesVersion));
+    StartProtectionRule = Object.freeze({
+      SYMMETRIC: "symmetric-v1",
+      DUEL_FIRST_UNPROTECTED: "duel-first-unprotected-v1"
+    });
+    SUPPORTED_START_PROTECTION_RULES = new Set(Object.values(StartProtectionRule));
     BARYCENTRIC_TRANSFORMS = Object.freeze({
       IDENTITY: Object.freeze([0, 1, 2]),
       SWAP_XY: Object.freeze([1, 0, 2]),
@@ -372,6 +393,15 @@ var init_GameEngine = __esm({
         __name(this, "GameEngine");
       }
       constructor(options = {}) {
+        if (options.boardDefinition || options.compiledBoard) {
+          return getTopologyGameEngineFactory()(options, {
+            basePrototype: _GameEngine.prototype,
+            playerOrder: PLAYER_ORDER,
+            pointState: PointState,
+            playerPointStates: PLAYER_POINT_STATES,
+            surfaceRulesVersion: TopologyRulesVersion.SURFACE_V1
+          });
+        }
         this.gridSize = options.gridSize ?? DEFAULT_GRID_SIZE;
         if (!Number.isInteger(this.gridSize) || this.gridSize < MIN_GRID_SIZE || this.gridSize > MAX_GRID_SIZE) {
           throw new Error(`gridSize must be an integer between ${MIN_GRID_SIZE} and ${MAX_GRID_SIZE}.`);
@@ -382,6 +412,16 @@ var init_GameEngine = __esm({
         }
         Object.defineProperty(this, "rulesVersion", {
           value: rulesVersion,
+          enumerable: true,
+          writable: false,
+          configurable: false
+        });
+        const protectionRule = options.protectionRule ?? StartProtectionRule.SYMMETRIC;
+        if (!SUPPORTED_START_PROTECTION_RULES.has(protectionRule)) {
+          throw new Error(`Unsupported start protection rule: ${protectionRule}`);
+        }
+        Object.defineProperty(this, "protectionRule", {
+          value: protectionRule,
           enumerable: true,
           writable: false,
           configurable: false
@@ -410,7 +450,12 @@ var init_GameEngine = __esm({
         this._territoryCacheRevision = 0;
         this._isReplayingBatch = false;
         this.cachedTerritories = Object.fromEntries(
-          this.activePlayers.map((player) => [player, { polygon: null, area: 0, displayArea: 0 }])
+          this.activePlayers.map((player) => [player, {
+            polygon: null,
+            area: 0,
+            displayArea: 0,
+            ...this.rulesVersion === TerritoryRulesVersion.V3 ? { renderPoints: [] } : {}
+          }])
         );
         this.edges = Object.fromEntries(this.activePlayers.map((player) => [player, /* @__PURE__ */ new Set()]));
         this.historyHashes = /* @__PURE__ */ new Set();
@@ -420,7 +465,12 @@ var init_GameEngine = __esm({
         }
         if (this.rulesVersion === TerritoryRulesVersion.V3) {
           for (const player of this.activePlayers) {
-            this.cachedTerritories[player] = { polygon: null, area: 1, displayArea: 1 };
+            this.cachedTerritories[player] = {
+              polygon: null,
+              area: 1,
+              displayArea: 1,
+              renderPoints: [clonePoint(this.initialPositions[player])]
+            };
           }
         }
         this.historyHashes.add(this._computeStateHash(this.startPlayer));
@@ -545,7 +595,8 @@ var init_GameEngine = __esm({
             const territory = this.cachedTerritories[player];
             return [player, {
               ...territory,
-              polygon: territory.polygon ? territory.polygon.map(clonePoint) : null
+              polygon: territory.polygon ? territory.polygon.map(clonePoint) : null,
+              ...Array.isArray(territory.renderPoints) ? { renderPoints: territory.renderPoints.map(clonePoint) } : {}
             }];
           })
         );
@@ -560,7 +611,8 @@ var init_GameEngine = __esm({
             {
               area: scores[player].area,
               displayArea: scores[player].displayArea ?? scores[player].area,
-              polygon: scores[player].polygon ? scores[player].polygon.map(clonePoint) : null
+              polygon: scores[player].polygon ? scores[player].polygon.map(clonePoint) : null,
+              ...Array.isArray(scores[player].renderPoints) ? { renderPoints: scores[player].renderPoints.map(clonePoint) } : {}
             }
           ])
         );
@@ -577,6 +629,7 @@ var init_GameEngine = __esm({
           boardVertices: this.boardVertices.map(clonePoint),
           initialPositions: Object.fromEntries(this.activePlayers.map((player) => [player, this._getInitialPosition(player)])),
           rulesVersion: this.rulesVersion,
+          ...this.protectionRule !== StartProtectionRule.SYMMETRIC ? { protectionRule: this.protectionRule } : {},
           positionRevision: this.positionRevision,
           players: [...this.activePlayers],
           startPlayer: this.startPlayer,
@@ -649,16 +702,37 @@ var init_GameEngine = __esm({
             }
             polygon = [];
             for (const point of territory.polygon) {
-              if (!Array.isArray(point) || point.length !== 2 || !this.isValidPosition(point)) {
+              if (!Array.isArray(point) || point.length !== 2 || !point.every(Number.isInteger) || !this.isValidPosition(point)) {
                 return false;
               }
               polygon.push(clonePoint(point));
             }
           }
+          let renderPoints;
+          if (territory.renderPoints !== void 0) {
+            if (!Array.isArray(territory.renderPoints) || territory.renderPoints.length > this.validPositions.length) {
+              return false;
+            }
+            const keys = /* @__PURE__ */ new Set();
+            renderPoints = [];
+            for (const point of territory.renderPoints) {
+              if (!Array.isArray(point) || point.length !== 2 || !point.every(Number.isInteger) || !this.isValidPosition(point)) {
+                return false;
+              }
+              const key3 = pointKey(point);
+              if (keys.has(key3)) return false;
+              keys.add(key3);
+              renderPoints.push(clonePoint(point));
+            }
+          }
+          if (this.rulesVersion === TerritoryRulesVersion.V3 && (!renderPoints || renderPoints.length !== territory.area)) {
+            return false;
+          }
           nextTerritories[player] = {
             polygon,
             area: territory.area,
-            displayArea: territory.displayArea
+            displayArea: territory.displayArea,
+            ...renderPoints ? { renderPoints } : {}
           };
         }
         this.cachedTerritories = nextTerritories;
@@ -782,6 +856,9 @@ var init_GameEngine = __esm({
       _isInProtectionZone(point, player) {
         if (!this.isValidPosition(point)) return false;
         return this._getOpponents(player).some((opponent) => {
+          if (this.protectionRule === StartProtectionRule.DUEL_FIRST_UNPROTECTED && this.playerCount === 2 && this.boardShape === "triangle" && opponent === this.startPlayer) {
+            return false;
+          }
           const root = this.initialPositions[opponent];
           const dx = point[0] - root[0], dy = point[1] - root[1];
           return DIRECTIONS.some(([x, y]) => dx === x && dy === y);
@@ -1018,31 +1095,31 @@ var init_GameEngine = __esm({
         const endKey = pointKey(end);
         const queue = [clonePoint(start)];
         let qi = 0;
-        const distances = /* @__PURE__ */ new Map([[startKey, 0]]);
+        const distances2 = /* @__PURE__ */ new Map([[startKey, 0]]);
         const predecessors = /* @__PURE__ */ new Map();
         while (qi < queue.length) {
           const current = queue[qi++];
           const currentKey = pointKey(current);
-          const currentDistance = distances.get(currentKey);
+          const currentDistance = distances2.get(currentKey);
           for (const next of this.getAdjacentPositions(current)) {
             const nextKey = pointKey(next);
             if (blocked.has(nextKey)) {
               continue;
             }
             const nextDistance = currentDistance + 1;
-            if (!distances.has(nextKey)) {
-              distances.set(nextKey, nextDistance);
+            if (!distances2.has(nextKey)) {
+              distances2.set(nextKey, nextDistance);
               predecessors.set(nextKey, [currentKey]);
               queue.push(next);
-            } else if (distances.get(nextKey) === nextDistance) {
+            } else if (distances2.get(nextKey) === nextDistance) {
               predecessors.get(nextKey).push(currentKey);
             }
           }
         }
-        if (!distances.has(endKey)) {
+        if (!distances2.has(endKey)) {
           return [];
         }
-        if (distances.get(endKey) > maxEdges) {
+        if (distances2.get(endKey) > maxEdges) {
           return [];
         }
         const buildPaths = /* @__PURE__ */ __name((currentKey) => {
@@ -1819,6 +1896,43 @@ var init_GameEngine = __esm({
           territory: { ...canonicalTerritory, polygon }
         };
       }
+      /** Return every officially counted v3 point in stable board order.
+       *  Treat every friendly node/line point as a flood-fill wall. This handles
+       *  open chains, several pockets and ring-shaped structures with holes; no
+       *  single simple polygon is required for the score. */
+      _computeOwnedWallTerritory(ownedPoints, enemyPoints) {
+        const ownedKeys = new Set(ownedPoints.map(pointKey));
+        const enemyKeys = new Set(enemyPoints.map(pointKey));
+        const covered = this._getCoveredPoints(ownedPoints);
+        const visited = /* @__PURE__ */ new Set();
+        const includedKeys = new Set(ownedKeys);
+        for (const point of this.validPositions) {
+          const startKey = pointKey(point);
+          if (ownedKeys.has(startKey) || visited.has(startKey) || !covered.has(startKey)) continue;
+          const queue = [point];
+          visited.add(startKey);
+          let containsEnemy = false;
+          for (let head = 0; head < queue.length; head += 1) {
+            const current = queue[head];
+            const currentKey = pointKey(current);
+            if (enemyKeys.has(currentKey)) containsEnemy = true;
+            for (const neighbor of this.getAdjacentPositions(current)) {
+              const key3 = pointKey(neighbor);
+              if (ownedKeys.has(key3) || visited.has(key3) || !covered.has(key3)) continue;
+              visited.add(key3);
+              queue.push(neighbor);
+            }
+          }
+          if (!containsEnemy) {
+            for (const point2 of queue) includedKeys.add(pointKey(point2));
+          }
+        }
+        const renderPoints = this.validPositions.filter((point) => includedKeys.has(pointKey(point))).map(clonePoint);
+        return { area: renderPoints.length, renderPoints };
+      }
+      _computeOwnedWallArea(ownedPoints, enemyPoints) {
+        return this._computeOwnedWallTerritory(ownedPoints, enemyPoints).area;
+      }
       /** Public scoring dispatch. v1 is the frozen legacy implementation. v2
        *  requires an actual boundary cycle and scores every player in a canonical
        *  base-oriented coordinate view. Three-player scoring minimizes over the
@@ -1846,16 +1960,17 @@ var init_GameEngine = __esm({
         candidates.sort((left, right) => left.territory.area - right.territory.area || left.canonicalKey.localeCompare(right.canonicalKey));
         const territory = candidates[0].territory;
         if (this.rulesVersion === TerritoryRulesVersion.V2) return territory;
-        const owned = /* @__PURE__ */ new Set([
-          ...this._getPlayerNodes(player).map(pointKey),
-          ...this._getPlayerLines(player).map(pointKey)
+        const ownedPoints = [...this._getPlayerNodes(player), ...this._getPlayerLines(player)];
+        const enemyPoints = this._getOpponents(player).flatMap((opponent) => [
+          ...this._getPlayerNodes(opponent),
+          ...this._getPlayerLines(opponent)
         ]);
-        const covered = territory.polygon ? this._getCoveredPoints(territory.polygon) : null;
-        const uncoveredOwnedCount = covered ? [...owned].filter((key3) => !covered.has(key3)).length : owned.size;
+        const ownedTerritory = this._computeOwnedWallTerritory(ownedPoints, enemyPoints);
         return {
           ...territory,
-          area: (covered?.size ?? 0) + uncoveredOwnedCount,
-          displayArea: territory.polygon ? territory.displayArea : owned.size
+          area: ownedTerritory.area,
+          displayArea: territory.polygon ? territory.displayArea : ownedPoints.length,
+          renderPoints: ownedTerritory.renderPoints
         };
       }
       /** 将当前局面序列化为唯一字符串，用于 Superko 判断。
@@ -2103,7 +2218,8 @@ var init_GameEngine = __esm({
               const territory = this.cachedTerritories[player];
               return [player, {
                 ...territory,
-                polygon: territory.polygon ? territory.polygon.map(clonePoint) : null
+                polygon: territory.polygon ? territory.polygon.map(clonePoint) : null,
+                ...Array.isArray(territory.renderPoints) ? { renderPoints: territory.renderPoints.map(clonePoint) } : {}
               }];
             })
           )
@@ -2128,7 +2244,8 @@ var init_GameEngine = __esm({
             const territory = state.cachedTerritories[player];
             return [player, {
               ...territory,
-              polygon: territory.polygon ? territory.polygon.map(clonePoint) : null
+              polygon: territory.polygon ? territory.polygon.map(clonePoint) : null,
+              ...Array.isArray(territory.renderPoints) ? { renderPoints: territory.renderPoints.map(clonePoint) } : {}
             }];
           })
         );
@@ -2149,7 +2266,8 @@ var init_GameEngine = __esm({
           boardShape: this.boardShape,
           startPlayer: this.startPlayer,
           initialPositions: this.hasCustomInitialPositions ? this.initialPositions : void 0,
-          rulesVersion: this.rulesVersion
+          rulesVersion: this.rulesVersion,
+          protectionRule: this.protectionRule
         });
         transaction._restoreReplayState(this._captureReplayState());
         let result;
@@ -2320,7 +2438,8 @@ function cloneCachedTerritories(engine) {
         player,
         {
           ...territory,
-          polygon: territory.polygon ? territory.polygon.map((point) => [...point]) : null
+          polygon: territory.polygon ? territory.polygon.map((point) => [...point]) : null,
+          ...Array.isArray(territory.renderPoints) ? { renderPoints: territory.renderPoints.map((point) => [...point]) } : {}
         }
       ];
     })
@@ -2374,6 +2493,9 @@ function applyMoveForAI(engine, point, skipLeafAutoSkip = false) {
       engine._checkAndAutoSkip = originalAutoSkip;
     }
   }
+}
+function applyMinimaxAction(engine, point, skipLeafAutoSkip = false) {
+  return point === null ? engine.skipTurn().success : applyMoveForAI(engine, point, skipLeafAutoSkip);
 }
 function fastTerritoryBFS(engine, player) {
   const myStates = engine._getPlayerStates(player);
@@ -2456,10 +2578,21 @@ function orderMoves(engine, moves, player) {
   }
   return [...tiers[0], ...tiers[1], ...tiers[2]].slice(0, 20);
 }
-function cutThreats(engine, defender) {
-  const nodes = engine._getPlayerNodes(defender).length;
+function materialKeys(engine, player) {
+  const nodes = new Set(engine._getPlayerNodes(player).map(pointKey2));
+  const coverage = new Set(nodes);
+  for (const line of engine._getPlayerLines(player)) coverage.add(pointKey2(line));
+  return { nodes, coverage };
+}
+function lostKeys(before, after) {
+  return new Set([...before].filter((key3) => !after.has(key3)));
+}
+function weightedLoss(nodes, coverage) {
+  return MINIMAX_WEIGHTS.lostNodes * nodes.size + MINIMAX_WEIGHTS.lostCoverage * coverage.size;
+}
+function cutAnalysis(engine, defender) {
+  const before = materialKeys(engine, defender);
   const lines = engine._getPlayerLines(defender);
-  const coverage = nodes + lines.length;
   const threats = /* @__PURE__ */ new Map();
   for (const attacker of getOpponents(engine, defender)) {
     const sourceNodes = engine._getPlayerNodes(attacker);
@@ -2469,17 +2602,277 @@ function cutThreats(engine, defender) {
       try {
         engine.currentPlayer = attacker;
         if (!engine._addNode(point, sourceNodes)) continue;
-        const remainingNodes = engine._getPlayerNodes(defender).length;
-        const remainingCoverage = remainingNodes + engine._getPlayerLines(defender).length;
-        const loss = MINIMAX_WEIGHTS.lostNodes * Math.max(0, nodes - remainingNodes) + MINIMAX_WEIGHTS.lostCoverage * Math.max(0, coverage - remainingCoverage);
+        const after = materialKeys(engine, defender);
+        const lostNodes = lostKeys(before.nodes, after.nodes);
+        const lostCoverage = lostKeys(before.coverage, after.coverage);
+        const loss = weightedLoss(lostNodes, lostCoverage);
         const key3 = pointKey2(point);
-        threats.set(key3, Math.max(threats.get(key3) ?? 0, loss));
+        const previous = threats.get(key3);
+        if (!previous || loss > previous.loss) {
+          threats.set(key3, {
+            attacker,
+            point: [...point],
+            loss,
+            lostNodes,
+            lostCoverage
+          });
+        }
       } finally {
         restoreState(engine, snapshot);
       }
     }
   }
-  return threats;
+  const damaging = [...threats.values()].filter(({ loss }) => loss > 0);
+  const primary = damaging.reduce((best, threat) => !best || threat.loss > best.loss ? threat : best, null);
+  const immediate = primary?.loss ?? 0;
+  return { threats, immediate };
+}
+function cutThreats(engine, defender) {
+  return new Map([...cutAnalysis(engine, defender).threats].map(([key3, threat]) => [key3, threat.loss]));
+}
+function materialCounts(engine, player) {
+  const material = materialKeys(engine, player);
+  return { nodes: material.nodes.size, coverage: material.coverage.size };
+}
+function materialLoss(engine, player, reference) {
+  const remaining = materialCounts(engine, player);
+  return {
+    nodes: Math.max(0, reference.nodes - remaining.nodes),
+    coverage: Math.max(0, reference.coverage - remaining.coverage)
+  };
+}
+function survivingPlayers(engine) {
+  return engine.activePlayers.filter((player) => !engine.resignedPlayers.has(player));
+}
+function comparePersistentLoss(left, right) {
+  return left.nodes - right.nodes || left.coverage - right.coverage;
+}
+function boundedRootCutChainRisk(engine, defender) {
+  const remainingPlayers = survivingPlayers(engine);
+  if (remainingPlayers.length !== 2 || !remainingPlayers.includes(defender)) return null;
+  if (engine.gameOver || engine.currentPlayer === defender) {
+    return { nodes: 0, coverage: 0, firstCuts: 0, responses: 0, transitions: 0 };
+  }
+  const reference = materialCounts(engine, defender);
+  const origin = saveState(engine);
+  const budget = { firstCuts: 0, responses: 0, transitions: 0 };
+  const spendTransition = /* @__PURE__ */ __name(() => {
+    budget.transitions += 1;
+    if (budget.transitions > ROOT_CUT_CHAIN_LIMITS.maxTransitions) {
+      throw ROOT_CUT_CHAIN_LIMIT_REACHED;
+    }
+  }, "spendTransition");
+  let worstFirst = { nodes: 0, coverage: 0 };
+  try {
+    const firstPoints = engine._getPlayerLines(defender).map((point) => [...point]);
+    for (const firstPoint of firstPoints) {
+      const beforeFirst = saveState(engine);
+      try {
+        spendTransition();
+        if (!engine.playMove(firstPoint).success) continue;
+        const firstLoss = materialLoss(engine, defender, reference);
+        if (firstLoss.nodes === 0 && firstLoss.coverage === 0) continue;
+        budget.firstCuts += 1;
+        if (budget.firstCuts > ROOT_CUT_CHAIN_LIMITS.maxFirstCuts) {
+          throw ROOT_CUT_CHAIN_LIMIT_REACHED;
+        }
+        let responses;
+        if (engine.gameOver || engine.currentPlayer !== defender) {
+          responses = [null];
+        } else {
+          const sourceNodes = engine._getPlayerNodes(defender);
+          const potentialResponses = engine.validPositions.reduce((count, point) => count + (sourceNodes.some((node) => engine.canConnectWithBlocking(point, node, defender)) ? 1 : 0), 0);
+          if (potentialResponses > ROOT_CUT_CHAIN_LIMITS.maxPotentialResponses) {
+            throw ROOT_CUT_CHAIN_LIMIT_REACHED;
+          }
+          const legal = engine.getLegalMoves(defender).map(({ point }) => [...point]);
+          responses = [...legal, "PASS"];
+          if (responses.length > ROOT_CUT_CHAIN_LIMITS.maxResponsesPerCut) {
+            throw ROOT_CUT_CHAIN_LIMIT_REACHED;
+          }
+        }
+        budget.responses += responses.length;
+        let bestResponse = null;
+        for (const response of responses) {
+          const beforeResponse = saveState(engine);
+          try {
+            if (response === "PASS") {
+              spendTransition();
+              if (!engine.skipTurn().success) continue;
+            } else if (response !== null) {
+              spendTransition();
+              if (!engine.playMove(response).success) continue;
+            }
+            let worstSecond = materialLoss(engine, defender, reference);
+            if (!engine.gameOver && engine.currentPlayer !== defender) {
+              const secondPoints = engine._getPlayerLines(defender).map((point) => [...point]);
+              for (const secondPoint of secondPoints) {
+                const beforeSecond = saveState(engine);
+                try {
+                  spendTransition();
+                  if (!engine.playMove(secondPoint).success) continue;
+                  const secondLoss = materialLoss(engine, defender, reference);
+                  if (comparePersistentLoss(secondLoss, worstSecond) > 0) {
+                    worstSecond = secondLoss;
+                  }
+                } finally {
+                  restoreState(engine, beforeSecond);
+                }
+              }
+            }
+            if (bestResponse === null || comparePersistentLoss(worstSecond, bestResponse) < 0) {
+              bestResponse = worstSecond;
+            }
+          } finally {
+            restoreState(engine, beforeResponse);
+          }
+        }
+        if (bestResponse !== null && comparePersistentLoss(bestResponse, worstFirst) > 0) {
+          worstFirst = bestResponse;
+        }
+      } finally {
+        restoreState(engine, beforeFirst);
+      }
+    }
+    return { ...worstFirst, ...budget };
+  } catch (error) {
+    if (error === ROOT_CUT_CHAIN_LIMIT_REACHED) return null;
+    throw error;
+  } finally {
+    restoreState(engine, origin);
+  }
+}
+function boundedRootCutChainAttack(engine, attacker, defenderReference) {
+  const remainingPlayers = survivingPlayers(engine);
+  if (remainingPlayers.length !== 2 || !remainingPlayers.includes(attacker)) return null;
+  const defender = remainingPlayers.find((player) => player !== attacker);
+  if (!defender || !defenderReference) return null;
+  const origin = saveState(engine);
+  const budget = { responses: 0, secondCuts: 0, transitions: 0 };
+  const spendTransition = /* @__PURE__ */ __name(() => {
+    budget.transitions += 1;
+    if (budget.transitions > ROOT_CUT_CHAIN_LIMITS.maxTransitions) {
+      throw ROOT_CUT_CHAIN_LIMIT_REACHED;
+    }
+  }, "spendTransition");
+  try {
+    if (engine.gameOver) {
+      return { ...materialLoss(engine, defender, defenderReference), ...budget };
+    }
+    let responses;
+    if (engine.currentPlayer === attacker) {
+      responses = [null];
+    } else if (engine.currentPlayer === defender) {
+      const sourceNodes = engine._getPlayerNodes(defender);
+      const potentialResponses = engine.validPositions.reduce((count, point) => count + (sourceNodes.some((node) => engine.canConnectWithBlocking(point, node, defender)) ? 1 : 0), 0);
+      if (potentialResponses > ROOT_CUT_CHAIN_LIMITS.maxPotentialResponses) {
+        throw ROOT_CUT_CHAIN_LIMIT_REACHED;
+      }
+      const legal = engine.getLegalMoves(defender).map(({ point }) => [...point]);
+      responses = [...legal, "PASS"];
+      if (responses.length > ROOT_CUT_CHAIN_LIMITS.maxResponsesPerCut) {
+        throw ROOT_CUT_CHAIN_LIMIT_REACHED;
+      }
+    } else {
+      return null;
+    }
+    budget.responses += responses.length;
+    let forcedLoss = null;
+    for (const response of responses) {
+      const beforeResponse = saveState(engine);
+      try {
+        if (response === "PASS") {
+          spendTransition();
+          if (!engine.skipTurn().success) continue;
+        } else if (response !== null) {
+          spendTransition();
+          if (!engine.playMove(response).success) continue;
+        }
+        let bestContinuation = materialLoss(engine, defender, defenderReference);
+        if (!engine.gameOver && engine.currentPlayer === attacker) {
+          const secondPoints = engine._getPlayerLines(defender).map((point) => [...point]);
+          for (const secondPoint of secondPoints) {
+            const beforeSecond = saveState(engine);
+            try {
+              spendTransition();
+              if (!engine.playMove(secondPoint).success) continue;
+              const secondLoss = materialLoss(engine, defender, defenderReference);
+              if (comparePersistentLoss(secondLoss, bestContinuation) > 0) {
+                bestContinuation = secondLoss;
+              }
+              budget.secondCuts += 1;
+            } finally {
+              restoreState(engine, beforeSecond);
+            }
+          }
+        }
+        if (forcedLoss === null || comparePersistentLoss(bestContinuation, forcedLoss) < 0) {
+          forcedLoss = bestContinuation;
+        }
+      } finally {
+        restoreState(engine, beforeResponse);
+      }
+    }
+    return forcedLoss === null ? null : { ...forcedLoss, ...budget };
+  } catch (error) {
+    if (error === ROOT_CUT_CHAIN_LIMIT_REACHED) return null;
+    throw error;
+  } finally {
+    restoreState(engine, origin);
+  }
+}
+function applyRootCutChainPreference(engine, player, scoredMoves, eligibleKeys) {
+  const remainingPlayers = survivingPlayers(engine);
+  if (remainingPlayers.length !== 2 || !remainingPlayers.includes(player)) return scoredMoves;
+  if (!scoredMoves.length || scoredMoves[0].point === null) return scoredMoves;
+  const window = scoredMoves.filter(({ point }) => point !== null && eligibleKeys.has(pointKey2(point))).slice(0, ROOT_CUT_CHAIN_LIMITS.rankingWidth);
+  if (!window.length || pointKey2(window[0].point) !== pointKey2(scoredMoves[0].point)) {
+    return scoredMoves;
+  }
+  const opponent = remainingPlayers.find((candidate) => candidate !== player);
+  const opponentReference = materialCounts(engine, opponent);
+  const comparisons = /* @__PURE__ */ new Map();
+  for (const move of window) {
+    const snapshot = saveState(engine);
+    try {
+      if (!engine.playMove(move.point).success) return scoredMoves;
+      if (engine.gameOver || engine.currentPlayer === player) continue;
+      const risk = boundedRootCutChainRisk(engine, player);
+      if (risk === null) continue;
+      const attack = boundedRootCutChainAttack(engine, player, opponentReference);
+      if (attack === null) continue;
+      comparisons.set(pointKey2(move.point), {
+        risk,
+        attack,
+        netNodeGain: attack.nodes - risk.nodes
+      });
+    } finally {
+      restoreState(engine, snapshot);
+    }
+  }
+  const topKey = pointKey2(scoredMoves[0].point);
+  const top = comparisons.get(topKey);
+  if (!top) return scoredMoves;
+  const dominant = window.filter((move) => {
+    const comparison = comparisons.get(pointKey2(move.point));
+    if (!comparison) return false;
+    const riskComparison = comparePersistentLoss(comparison.risk, top.risk);
+    const attackComparison = comparePersistentLoss(comparison.attack, top.attack);
+    const defensiveDominance = comparison.netNodeGain >= top.netNodeGain && riskComparison < 0;
+    const offensiveDominance = riskComparison <= 0 && attackComparison > 0;
+    return defensiveDominance || offensiveDominance;
+  });
+  if (!dominant.length) return scoredMoves;
+  dominant.sort((left, right) => {
+    const leftComparison = comparisons.get(pointKey2(left.point));
+    const rightComparison = comparisons.get(pointKey2(right.point));
+    return rightComparison.netNodeGain - leftComparison.netNodeGain || comparePersistentLoss(rightComparison.attack, leftComparison.attack) || comparePersistentLoss(leftComparison.risk, rightComparison.risk) || window.indexOf(left) - window.indexOf(right);
+  });
+  const preferred = dominant[0];
+  const preferredIndex = scoredMoves.indexOf(preferred);
+  scoredMoves.splice(preferredIndex, 1);
+  scoredMoves.unshift(preferred);
+  return scoredMoves;
 }
 function opponentRiskMaterial(engine, player) {
   return getOpponents(engine, player).reduce((total, opponent) => {
@@ -2494,8 +2887,8 @@ function immediateRiskPenalty(engine, player, previousOpponentMaterial) {
     0,
     previousOpponentMaterial - opponentRiskMaterial(engine, player)
   );
-  const worstCut = Math.max(0, ...cutThreats(engine, player).values());
-  return Math.max(0, worstCut - capturedMaterial);
+  const pressure = cutAnalysis(engine, player).immediate;
+  return Math.max(0, pressure - capturedMaterial);
 }
 function evaluateMinimax(engine, player) {
   const opponents = getOpponents(engine, player);
@@ -2520,8 +2913,8 @@ function evaluateMinimax(engine, player) {
     }
   }
   const reach = fastTerritoryBFS(engine, player) - (mainOpponent === null ? 0 : fastTerritoryBFS(engine, mainOpponent));
-  const worstCut = Math.max(0, ...cutThreats(engine, player).values());
-  return MINIMAX_WEIGHTS.nodes * (myNodes.length - opponentNodes) + MINIMAX_WEIGHTS.coverage * (myNodes.length + myLines.length - opponentCoverage) + MINIMAX_WEIGHTS.reachableSpace * reach + MINIMAX_WEIGHTS.attackOpportunity * attacks - worstCut;
+  const defensivePressure = cutAnalysis(engine, player).immediate;
+  return MINIMAX_WEIGHTS.nodes * (myNodes.length - opponentNodes) + MINIMAX_WEIGHTS.coverage * (myNodes.length + myLines.length - opponentCoverage) + MINIMAX_WEIGHTS.reachableSpace * reach + MINIMAX_WEIGHTS.attackOpportunity * attacks - defensivePressure;
 }
 function orderMinimaxMoves(engine, moves, player) {
   const threats = cutThreats(engine, player);
@@ -2533,7 +2926,7 @@ function orderMinimaxMoves(engine, moves, player) {
     return { point, index, defense, tier };
   }).sort((left, right) => left.tier - right.tier || right.defense - left.defense || left.index - right.index).slice(0, 20).map(({ point }) => point);
 }
-var MINIMAX_WEIGHTS, MinimaxAI, GreedyAI, MCTSAI;
+var MINIMAX_WEIGHTS, ROOT_CUT_CHAIN_LIMITS, ROOT_CUT_CHAIN_LIMIT_REACHED, MINIMAX_DEADLINE, MinimaxAI, GreedyAI, MCTSAI;
 var init_AIEngine = __esm({
   "application-hard:AIEngine.js"() {
     init_GameEngine();
@@ -2543,6 +2936,7 @@ var init_AIEngine = __esm({
     __name(saveState, "saveState");
     __name(restoreState, "restoreState");
     __name(applyMoveForAI, "applyMoveForAI");
+    __name(applyMinimaxAction, "applyMinimaxAction");
     __name(fastTerritoryBFS, "fastTerritoryBFS");
     __name(evaluate, "evaluate");
     __name(orderMoves, "orderMoves");
@@ -2559,11 +2953,31 @@ var init_AIEngine = __esm({
       // This is a conservative root choice, in addition to the searched value.
       rootRiskAversion: 1.5
     });
+    __name(materialKeys, "materialKeys");
+    __name(lostKeys, "lostKeys");
+    __name(weightedLoss, "weightedLoss");
+    __name(cutAnalysis, "cutAnalysis");
     __name(cutThreats, "cutThreats");
+    ROOT_CUT_CHAIN_LIMITS = Object.freeze({
+      rankingWidth: 4,
+      maxFirstCuts: 4,
+      maxPotentialResponses: 40,
+      maxResponsesPerCut: 24,
+      maxTransitions: 512
+    });
+    ROOT_CUT_CHAIN_LIMIT_REACHED = Symbol("ROOT_CUT_CHAIN_LIMIT_REACHED");
+    __name(materialCounts, "materialCounts");
+    __name(materialLoss, "materialLoss");
+    __name(survivingPlayers, "survivingPlayers");
+    __name(comparePersistentLoss, "comparePersistentLoss");
+    __name(boundedRootCutChainRisk, "boundedRootCutChainRisk");
+    __name(boundedRootCutChainAttack, "boundedRootCutChainAttack");
+    __name(applyRootCutChainPreference, "applyRootCutChainPreference");
     __name(opponentRiskMaterial, "opponentRiskMaterial");
     __name(immediateRiskPenalty, "immediateRiskPenalty");
     __name(evaluateMinimax, "evaluateMinimax");
     __name(orderMinimaxMoves, "orderMinimaxMoves");
+    MINIMAX_DEADLINE = Symbol("minimax-deadline");
     MinimaxAI = class {
       static {
         __name(this, "MinimaxAI");
@@ -2578,35 +2992,31 @@ var init_AIEngine = __esm({
         return orderMinimaxMoves(engine, moves, player);
       }
       evaluate(engine, player) {
+        if (engine.gameOver) {
+          const winner = engine.getWinner();
+          if (winner === "DRAW") return 0;
+          return winner === player ? 1e6 : -1e6;
+        }
         return evaluateMinimax(engine, player);
       }
       minimax(engine, depth, alpha, beta, aiPlayer) {
+        this._checkDeadline?.();
         if (engine.gameOver || depth === 0) {
-          return this.evaluate(engine, aiPlayer);
+          const value = this.evaluate(engine, aiPlayer);
+          this._checkDeadline?.();
+          return value;
         }
         const legalMoves = this.getLegalMoves(engine, engine.currentPlayer);
-        if (legalMoves.length === 0) {
-          const snapshot = saveState(engine);
-          try {
-            engine.consecutiveSkips += 1;
-            if (engine.consecutiveSkips >= engine.activePlayers.length) {
-              engine.gameOver = true;
-            } else {
-              engine._switchPlayer();
-            }
-            return this.minimax(engine, depth - 1, alpha, beta, aiPlayer);
-          } finally {
-            restoreState(engine, snapshot);
-          }
-        }
         const ordered = this.orderMoves(engine, legalMoves, engine.currentPlayer);
+        const actions = [...ordered, null];
         const maximizingPlayer = engine.currentPlayer === aiPlayer;
         if (maximizingPlayer) {
           let bestValue2 = Number.NEGATIVE_INFINITY;
-          for (const point of ordered) {
+          for (const point of actions) {
+            this._checkDeadline?.();
             const snapshot = saveState(engine);
             try {
-              const applied = applyMoveForAI(engine, point, depth === 1);
+              const applied = applyMinimaxAction(engine, point, depth === 1);
               if (applied) {
                 const value = this.minimax(engine, depth - 1, alpha, beta, aiPlayer);
                 bestValue2 = Math.max(bestValue2, value);
@@ -2622,10 +3032,11 @@ var init_AIEngine = __esm({
           return bestValue2;
         }
         let bestValue = Number.POSITIVE_INFINITY;
-        for (const point of ordered) {
+        for (const point of actions) {
+          this._checkDeadline?.();
           const snapshot = saveState(engine);
           try {
-            const applied = applyMoveForAI(engine, point, depth === 1);
+            const applied = applyMinimaxAction(engine, point, depth === 1);
             if (applied) {
               const value = this.minimax(engine, depth - 1, alpha, beta, aiPlayer);
               bestValue = Math.min(bestValue, value);
@@ -2640,21 +3051,30 @@ var init_AIEngine = __esm({
         }
         return bestValue;
       }
-      getTopMoves(engine, aiPlayer, topN = 5) {
+      getTopMoves(engine, aiPlayer, topN = 5, options = {}) {
         const previousReplayFlag = engine._isReplayingBatch;
+        const previousCheck = this._checkDeadline;
+        const deadline = Number.isFinite(options.deadline) ? options.deadline : Infinity;
+        this._checkDeadline = () => {
+          if (performance.now() >= deadline) throw MINIMAX_DEADLINE;
+        };
+        this.lastSearch = null;
         engine._isReplayingBatch = true;
         try {
           const legalMoves = this.getLegalMoves(engine, aiPlayer);
-          if (legalMoves.length === 0) {
-            return [];
-          }
           const ordered = this.orderMoves(engine, legalMoves, aiPlayer);
+          const rootCutChainEligible = new Set(ordered.map(pointKey2));
           const previousOpponentMaterial = this.depth > 1 ? opponentRiskMaterial(engine, aiPlayer) : 0;
           const scoredMoves = [];
-          for (const point of ordered) {
+          let incomplete = false;
+          for (const point of [...ordered, null]) {
+            if (performance.now() >= deadline) {
+              incomplete = true;
+              break;
+            }
             const snapshot = saveState(engine);
             try {
-              const applied = applyMoveForAI(engine, point, this.depth <= 1);
+              const applied = applyMinimaxAction(engine, point, this.depth <= 1);
               if (applied) {
                 const immediateRisk = this.depth > 1 ? immediateRiskPenalty(engine, aiPlayer, previousOpponentMaterial) : 0;
                 const score = this.minimax(
@@ -2664,15 +3084,40 @@ var init_AIEngine = __esm({
                   Number.POSITIVE_INFINITY,
                   aiPlayer
                 );
-                scoredMoves.push({ point, score: score - MINIMAX_WEIGHTS.rootRiskAversion * immediateRisk });
+                scoredMoves.push({
+                  point,
+                  ...point === null ? { type: "pass" } : {},
+                  score: score - MINIMAX_WEIGHTS.rootRiskAversion * immediateRisk
+                });
+                if (typeof options.onProgress === "function") {
+                  const best = scoredMoves.filter((move) => move.point !== null).sort((a, b) => b.score - a.score)[0];
+                  if (best) options.onProgress(best, { reason: "partial-policy-candidate", complete: false });
+                }
               }
+            } catch (error) {
+              if (error !== MINIMAX_DEADLINE) throw error;
+              incomplete = true;
             } finally {
               restoreState(engine, snapshot);
             }
+            if (incomplete) break;
           }
           scoredMoves.sort((a, b) => b.score - a.score);
-          return scoredMoves.slice(0, topN);
+          if (!incomplete && performance.now() < deadline && this.depth > 1) {
+            applyRootCutChainPreference(engine, aiPlayer, scoredMoves, rootCutChainEligible);
+          }
+          if (Number.isFinite(options.deadline)) this.lastSearch = {
+            algorithm: "minimax",
+            requestedDepth: this.depth,
+            completedDepth: incomplete ? 0 : this.depth,
+            partial: incomplete,
+            evaluatedRoots: scoredMoves.length
+          };
+          const selectedPass = scoredMoves[0]?.point === null ? scoredMoves[0] : null;
+          const placementMoves = scoredMoves.filter(({ point }) => point !== null);
+          return (selectedPass ? [selectedPass, ...placementMoves] : placementMoves).slice(0, topN);
         } finally {
+          this._checkDeadline = previousCheck;
           engine._isReplayingBatch = previousReplayFlag;
         }
       }
@@ -2687,7 +3132,7 @@ var init_AIEngine = __esm({
       orderMoves(engine, moves, player) {
         return orderMoves(engine, moves, player);
       }
-      getTopMoves(engine, aiPlayer, topN = 5) {
+      getTopMoves(engine, aiPlayer, topN = 5, options = {}) {
         const previousReplayFlag = engine._isReplayingBatch;
         engine._isReplayingBatch = true;
         try {
@@ -2698,14 +3143,24 @@ var init_AIEngine = __esm({
           const ordered = this.orderMoves(engine, legalMoves, aiPlayer);
           const scoredMoves = [];
           for (const point of ordered) {
+            if (Number.isFinite(options.deadline) && performance.now() >= options.deadline) break;
             const snapshot = saveState(engine);
-            const applied = applyMoveForAI(engine, point, true);
-            if (applied) {
-              scoredMoves.push({ point, score: evaluate(engine, aiPlayer) });
+            try {
+              const applied = applyMoveForAI(engine, point, true);
+              if (applied) scoredMoves.push({ point, score: evaluate(engine, aiPlayer) });
+            } finally {
+              restoreState(engine, snapshot);
             }
-            restoreState(engine, snapshot);
+            if (scoredMoves.length && typeof options.onProgress === "function") {
+              options.onProgress([...scoredMoves].sort((a, b) => b.score - a.score)[0]);
+            }
           }
           scoredMoves.sort((a, b) => b.score - a.score);
+          if (Number.isFinite(options.deadline)) this.lastSearch = {
+            algorithm: "greedy",
+            partial: scoredMoves.length < ordered.length,
+            evaluatedRoots: scoredMoves.length
+          };
           return scoredMoves.slice(0, topN);
         } finally {
           engine._isReplayingBatch = previousReplayFlag;
@@ -2764,7 +3219,7 @@ var init_AIEngine = __esm({
         }
         return Math.tanh(evaluate(engine, rootPlayer) / 100);
       }
-      getTopMoves(engine, aiPlayer, topN = 5) {
+      getTopMoves(engine, aiPlayer, topN = 5, options = {}) {
         const previousReplayFlag = engine._isReplayingBatch;
         engine._isReplayingBatch = true;
         try {
@@ -2780,8 +3235,10 @@ var init_AIEngine = __esm({
             visits: 0,
             valueSum: 0
           };
+          let completedSimulations = 0;
           try {
             for (let simulation = 0; simulation < this.simulations; simulation += 1) {
+              if (Number.isFinite(options.deadline) && performance.now() >= options.deadline) break;
               restoreState(engine, rootSnapshot);
               let node = root;
               while (!engine.gameOver && !node.unexpandedActions.length && node.children.size) {
@@ -2810,10 +3267,24 @@ var init_AIEngine = __esm({
                 cursor.visits += 1;
                 cursor.valueSum += value;
               }
+              completedSimulations++;
+              if (typeof options.onProgress === "function" && root.children.size) {
+                const leading = [...root.children.values()].sort((a, b) => b.visits - a.visits || b.valueSum / b.visits - a.valueSum / a.visits)[0];
+                options.onProgress({
+                  point: leading.action,
+                  visits: leading.visits,
+                  score: leading.valueSum / leading.visits
+                });
+              }
             }
           } finally {
             restoreState(engine, rootSnapshot);
           }
+          if (Number.isFinite(options.deadline)) this.lastSearch = {
+            algorithm: "mcts",
+            partial: completedSimulations < this.simulations,
+            completedSimulations
+          };
           return rootActions.map((point) => {
             const child = root.children.get(pointKey2(point));
             const visits = child?.visits ?? 0;
@@ -2848,7 +3319,7 @@ function stateFeatures(engine) {
 function featuresForMove(engine, player, point, before, after, previousState) {
   const count = engine.validPositions.length;
   const opponents = engine.activePlayers.filter((other) => other !== player && !engine.resignedPlayers?.has(other));
-  const own = after[player];
+  const own3 = after[player];
   const maximum = /* @__PURE__ */ __name((field) => Math.max(0, ...opponents.map((other) => after[other][field])), "maximum");
   const lost = /* @__PURE__ */ __name((field) => opponents.reduce((total, other) => total + before[other][field] - after[other][field], 0), "lost");
   const scale = engine.gridSize - 1;
@@ -2857,22 +3328,22 @@ function featuresForMove(engine, player, point, before, after, previousState) {
   const distance = Math.max(Math.abs(dx), Math.abs(dy), Math.abs(dx + dy)) / scale;
   const barycentric = [point[0], point[1], scale - point[0] - point[1]];
   return [
-    own.nodes / count,
-    own.coverage / count,
-    own.reach / count,
-    (own.nodes - maximum("nodes")) / count,
-    (own.coverage - maximum("coverage")) / count,
-    (own.reach - maximum("reach")) / count,
+    own3.nodes / count,
+    own3.coverage / count,
+    own3.reach / count,
+    (own3.nodes - maximum("nodes")) / count,
+    (own3.coverage - maximum("coverage")) / count,
+    (own3.reach - maximum("reach")) / count,
     lost("nodes") / count,
     lost("coverage") / count,
-    (own.nodes - before[player].nodes) / count,
-    (own.coverage - before[player].coverage) / count,
+    (own3.nodes - before[player].nodes) / count,
+    (own3.coverage - before[player].coverage) / count,
     Number(opponents.some((other) => previousState === engine._getPlayerStates(other).line)),
     Number(previousState === engine._getPlayerStates(player).line),
     distance,
     3 * Math.min(...barycentric) / scale,
-    own.frontier / count,
-    (own.frontier - maximum("frontier")) / count
+    own3.frontier / count,
+    (own3.frontier - maximum("frontier")) / count
   ];
 }
 function threePlayerCandidates(engine, player = engine.currentPlayer) {
@@ -3080,28 +3551,38 @@ var init_ThreePlayerSearchAI = __esm({
         this.responses = s.opponents.map((opponent) => new ThreePlayerAI(linear(opponent)));
         this.lastSearch = null;
       }
-      getTopMoves(engine, player = engine.currentPlayer, topN = 5) {
+      getTopMoves(engine, player = engine.currentPlayer, topN = 5, options = {}) {
         this.lastSearch = { simulations: 0, simulatedActions: 0, terminalLeaves: 0, elapsedMs: 0, evaluated: [] };
         if (engine.playerCount !== 3 || !["territory-v2", "territory-v3"].includes(engine.rulesVersion) || engine.currentPlayer !== player || engine.gridSize < 5 || engine.gridSize > 15) throw new Error("INVALID v4 game contract");
         if (engine.gameOver) return [];
         const snapshot = saveState(engine), flag = engine._isReplayingBatch;
         engine._isReplayingBatch = true;
         const started = Date.now(), stats = { simulations: 0, simulatedActions: 0, terminalLeaves: 0 };
+        const timeout = Symbol("three-player-deadline");
+        const check2 = /* @__PURE__ */ __name(() => {
+          if (Number.isFinite(options.deadline) && performance.now() >= options.deadline) throw timeout;
+        }, "check");
+        let ranked = [];
         try {
-          const ranked = this.base.getTopMoves(engine, player, this.spec.search.rootWidth);
+          ranked = this.base.getTopMoves(engine, player, this.spec.search.rootWidth);
           if (!ranked.length) return [];
+          if (typeof options.onProgress === "function") options.onProgress(ranked[0]);
+          check2();
           if (ranked.length === 1) {
             this.lastSearch = { ...stats, elapsedMs: Date.now() - started, evaluated: [], forcedMove: true };
             return ranked.slice(0, Math.max(0, Math.floor(topN)));
           }
           const evaluated = [];
           for (const move of ranked) {
+            check2();
             const leaves = [];
             for (const opponent of this.responses) {
+              check2();
               restoreState(engine, snapshot);
               if (!engine.playMove(move.point).success) throw new Error("INVALID v4 root action");
               stats.simulatedActions++;
               for (let ply = 0; ply < this.spec.search.rolloutPlies && !engine.gameOver; ply++) {
+                check2();
                 const policy = engine.currentPlayer === player ? this.base : opponent;
                 const reply = policy.getTopMoves(engine, engine.currentPlayer, 1)[0]?.point ?? null;
                 const result = reply ? engine.playMove(reply) : engine.skipTurn();
@@ -3109,6 +3590,7 @@ var init_ThreePlayerSearchAI = __esm({
                 stats.simulatedActions++;
               }
               const leaf = positionUtilityV4(engine, player, this.spec.search);
+              check2();
               leaves.push(leaf);
               stats.simulations++;
               stats.terminalLeaves += Number(leaf.terminal);
@@ -3132,6 +3614,15 @@ var init_ThreePlayerSearchAI = __esm({
           const total = values.reduce((a, b) => a + b, 0);
           this.lastSearch = { ...stats, elapsedMs: Date.now() - started, evaluated: structuredClone(evaluated) };
           return evaluated.map((move, i) => ({ ...move, prior: values[i] / total })).slice(0, Math.max(0, Math.floor(topN)));
+        } catch (error) {
+          if (error !== timeout) throw error;
+          this.lastSearch = {
+            ...stats,
+            elapsedMs: Date.now() - started,
+            partial: true,
+            decisionSource: "base-policy-before-incomplete-rollout"
+          };
+          return ranked.slice(0, Math.max(0, Math.floor(topN)));
         } finally {
           restoreState(engine, snapshot);
           engine._isReplayingBatch = flag;
@@ -3263,7 +3754,7 @@ function stateFeatures2(engine) {
 function moveFeatures(engine, player, point, before, after, previousState) {
   const count = engine.validPositions.length;
   const opponents = engine.activePlayers.filter((other) => other !== player && !engine.resignedPlayers.has(other));
-  const own = after[player];
+  const own3 = after[player];
   const maximum = /* @__PURE__ */ __name((field) => Math.max(0, ...opponents.map((other) => after[other][field])), "maximum");
   const lost = /* @__PURE__ */ __name((field) => opponents.reduce((sum, other) => sum + before[other][field] - after[other][field], 0), "lost");
   const radius = engine.gridSize - 1;
@@ -3272,22 +3763,22 @@ function moveFeatures(engine, player, point, before, after, previousState) {
   const isHex = engine.playerCount >= 4;
   const centrality = isHex ? 1 - axialDistance(point[0] - radius, point[1] - radius) / radius : 3 * Math.min(point[0], point[1], radius - point[0] - point[1]) / radius;
   return [
-    own.nodes / count,
-    own.coverage / count,
-    own.reach / count,
-    (own.nodes - maximum("nodes")) / count,
-    (own.coverage - maximum("coverage")) / count,
-    (own.reach - maximum("reach")) / count,
+    own3.nodes / count,
+    own3.coverage / count,
+    own3.reach / count,
+    (own3.nodes - maximum("nodes")) / count,
+    (own3.coverage - maximum("coverage")) / count,
+    (own3.reach - maximum("reach")) / count,
     lost("nodes") / count,
     lost("coverage") / count,
-    (own.nodes - before[player].nodes) / count,
-    (own.coverage - before[player].coverage) / count,
+    (own3.nodes - before[player].nodes) / count,
+    (own3.coverage - before[player].coverage) / count,
     Number(opponents.some((other) => previousState === engine._getPlayerStates(other).line)),
     Number(previousState === engine._getPlayerStates(player).line),
     axialDistance(point[0] - home[0], point[1] - home[1]) / (radius * (isHex ? 2 : 1)),
     centrality,
-    own.frontier / count,
-    (own.frontier - maximum("frontier")) / count
+    own3.frontier / count,
+    (own3.frontier - maximum("frontier")) / count
   ];
 }
 function hexPlayerCandidates(engine, player = engine.currentPlayer) {
@@ -3432,6 +3923,48 @@ function evaluateNonterminalTeacher(metrics, actor, alive, boardPointCount, {
   const heuristicMargin = (heuristicStrengths[actor] - Math.max(0, ...alive.filter((player) => player !== actor).map((player) => heuristicStrengths[player]))) / boardPointCount;
   return { heuristicValue, heuristicMargin, heuristicStrengths };
 }
+function evaluateReplyResilience({
+  boardPointCount,
+  ownNodesAfterRoot,
+  retainedOwnNodes,
+  capturedNodesAfterRoot,
+  retainedCapturedNodes,
+  attackNodeSurvives,
+  followupCutNodes = 0
+}) {
+  const counts2 = [
+    boardPointCount,
+    ownNodesAfterRoot,
+    retainedOwnNodes,
+    capturedNodesAfterRoot,
+    retainedCapturedNodes,
+    followupCutNodes
+  ];
+  check(counts2.every(Number.isInteger) && boardPointCount > 0 && counts2.slice(1).every((value) => value >= 0 && value <= boardPointCount) && retainedOwnNodes <= ownNodesAfterRoot && retainedCapturedNodes <= capturedNodesAfterRoot && typeof attackNodeSurvives === "boolean", "Invalid reply-resilience counts");
+  const lostOwnNodes = ownNodesAfterRoot - retainedOwnNodes;
+  const sustainedCutNodes = attackNodeSurvives ? retainedCapturedNodes : 0;
+  return {
+    score: (retainedOwnNodes - lostOwnNodes + sustainedCutNodes + followupCutNodes) / (3 * boardPointCount),
+    cutRisk: lostOwnNodes / boardPointCount,
+    retainedOwnNodes,
+    lostOwnNodes,
+    sustainedCutNodes,
+    attackNodeSurvives,
+    followupCutNodes
+  };
+}
+function compareCompletedReplyResilience(candidate, incumbent, { anchor = incumbent } = {}) {
+  for (const packet of [candidate, incumbent, anchor]) {
+    check(
+      packet?.complete === true && packet.reason === "complete" && packet.terminalRoot === false && typeof packet.replyPlayer === "string" && Number.isInteger(packet.repliesCompleted) && packet.repliesCompleted > 0 && ["maximumNodeLoss", "maximumCoverageLoss", "minimumRetainedCapturedNodes"].every((name) => Number.isInteger(packet[name]) && packet[name] >= 0) && Number.isInteger(packet.worstNetNodeGain) && packet.worstNetNodeGain === packet.minimumRetainedCapturedNodes - packet.maximumNodeLoss && Number.isFinite(packet.minimumDefenseSignal) && typeof packet.rootWasAttack === "boolean" && typeof packet.allRepliesRetainAttackNode === "boolean" && typeof packet.conditionalFollowupComplete === "boolean" && (packet.conditionalFollowupComplete ? Number.isInteger(packet.minimumFollowupCutNodes) && packet.minimumFollowupCutNodes >= 0 && typeof packet.allRepliesRetainFollowupCut === "boolean" && packet.allRepliesRetainFollowupCut === packet.minimumFollowupCutNodes >= 1 : packet.minimumFollowupCutNodes === null && packet.allRepliesRetainFollowupCut === null) && (!packet.allRepliesRetainAttackNode || packet.rootWasAttack),
+      "Incomplete or invalid reply-resilience comparison"
+    );
+  }
+  if (candidate.maximumNodeLoss < anchor.maximumNodeLoss && candidate.worstNetNodeGain < anchor.worstNetNodeGain)
+    return 0;
+  const chain = /* @__PURE__ */ __name((packet) => packet.allRepliesRetainFollowupCut ? packet.minimumFollowupCutNodes : 0, "chain");
+  return incumbent.maximumNodeLoss - candidate.maximumNodeLoss || candidate.worstNetNodeGain - incumbent.worstNetNodeGain || incumbent.maximumCoverageLoss - candidate.maximumCoverageLoss || Number(candidate.allRepliesRetainAttackNode) - Number(incumbent.allRepliesRetainAttackNode) || (candidate.conditionalFollowupComplete && incumbent.conditionalFollowupComplete ? chain(candidate) - chain(incumbent) : 0);
+}
 var check;
 var init_MultiplayerHardValue = __esm({
   "application-hard:MultiplayerHardValue.js"() {
@@ -3439,6 +3972,8 @@ var init_MultiplayerHardValue = __esm({
       if (!condition) throw new Error(message);
     }, "check");
     __name(evaluateNonterminalTeacher, "evaluateNonterminalTeacher");
+    __name(evaluateReplyResilience, "evaluateReplyResilience");
+    __name(compareCompletedReplyResilience, "compareCompletedReplyResilience");
   }
 });
 
@@ -3542,24 +4077,23 @@ function boardGeometry(engine) {
 }
 function potentialMoves(engine, player = engine.currentPlayer) {
   if (engine.gameOver || engine.resignedPlayers.has(player)) return [];
-  const own = engine._getPlayerStates(player), indices = /* @__PURE__ */ new Set(), geo = boardGeometry(engine);
+  const own3 = engine._getPlayerStates(player), indices = /* @__PURE__ */ new Set(), geo = boardGeometry(engine);
   const states = geo.keys.map((k) => engine.grid.get(k));
   const enemy = new Set(engine._getOpponents(player).flatMap((p) => Object.values(engine._getPlayerStates(p))));
   const nodes = new Set(engine.activePlayers.map((p) => engine._getPlayerStates(p).node));
   for (let i = 0; i < states.length; i++) {
-    if (states[i] !== own.node) continue;
+    if (states[i] !== own3.node) continue;
     for (const ray of geo.rays[i]) for (const index of ray) {
       const state = states[index];
       if (!nodes.has(state)) indices.add(index);
       if (enemy.has(state)) break;
     }
   }
-  const protectedPoints = new Set(engine._getOpponents(player).flatMap((p) => engine._adjIdxList[engine._keyToIdx.get(key(engine.initialPositions[p]))]));
   return [...indices].sort((a, b) => a - b).filter((i) => {
-    if (protectedPoints.has(i)) return false;
+    if (engine._isInProtectionZone(engine.validPositions[i], player)) return false;
     if (enemy.has(states[i])) return true;
-    const adjacent = engine._adjIdxList[i].filter((j) => states[j] === own.node);
-    return adjacent.length < 2 && adjacent.every((j) => !engine._adjIdxList[j].some((k) => states[k] === own.node));
+    const adjacent = engine._adjIdxList[i].filter((j) => states[j] === own3.node);
+    return adjacent.length < 2 && adjacent.every((j) => !engine._adjIdxList[j].some((k) => states[k] === own3.node));
   }).map((i) => engine.validPositions[i]);
 }
 function isolatedSearchEngine(source) {
@@ -3570,6 +4104,7 @@ function isolatedSearchEngine(source) {
     initialPositions: source.initialPositions,
     startPlayer: source.startPlayer,
     rulesVersion: source.rulesVersion,
+    protectionRule: source.protectionRule,
     deferTerritoryUpdates: true
   });
   restoreState(engine, saveState(source));
@@ -3644,27 +4179,27 @@ function multiplayerMetrics(engine) {
 function multiplayerMoveFeatures(engine, player, point, before, after, previous) {
   const n = engine.validPositions.length, r = engine.gridSize - 1;
   const opponents = engine.activePlayers.filter((p) => p !== player && !engine.resignedPlayers.has(p));
-  const own = after[player], max = /* @__PURE__ */ __name((f) => Math.max(0, ...opponents.map((p) => after[p][f])), "max");
+  const own3 = after[player], max = /* @__PURE__ */ __name((f) => Math.max(0, ...opponents.map((p) => after[p][f])), "max");
   const lost = /* @__PURE__ */ __name((f) => opponents.reduce((v, p) => v + before[p][f] - after[p][f], 0), "lost");
   const home = engine.initialPositions[player], distance = /* @__PURE__ */ __name((x, y) => Math.max(Math.abs(x), Math.abs(y), Math.abs(x + y)), "distance");
   const hex = engine.boardShape === "hexagon";
   return [
-    own.nodes / n,
-    own.coverage / n,
-    own.reach / n,
-    (own.nodes - max("nodes")) / n,
-    (own.coverage - max("coverage")) / n,
-    (own.reach - max("reach")) / n,
+    own3.nodes / n,
+    own3.coverage / n,
+    own3.reach / n,
+    (own3.nodes - max("nodes")) / n,
+    (own3.coverage - max("coverage")) / n,
+    (own3.reach - max("reach")) / n,
     lost("nodes") / n,
     lost("coverage") / n,
-    (own.nodes - before[player].nodes) / n,
-    (own.coverage - before[player].coverage) / n,
+    (own3.nodes - before[player].nodes) / n,
+    (own3.coverage - before[player].coverage) / n,
     Number(opponents.some((p) => previous === engine._getPlayerStates(p).line)),
     Number(previous === engine._getPlayerStates(player).line),
     distance(point[0] - home[0], point[1] - home[1]) / (r * (hex ? 2 : 1)),
     hex ? 1 - distance(point[0] - r, point[1] - r) / r : 3 * Math.min(point[0], point[1], r - point[0] - point[1]) / r,
-    own.frontier / n,
-    (own.frontier - max("frontier")) / n
+    own3.frontier / n,
+    (own3.frontier - max("frontier")) / n
   ];
 }
 function checkpoint(engine) {
@@ -3771,6 +4306,237 @@ function fastPolicyCandidates(source, player = source.currentPlayer, options = {
   visitPolicyCandidates(engine, player, (candidate) => candidates.push(candidate), options);
   return candidates;
 }
+function probeMultiplayerReplyResilience(source, point, {
+  maxReplies = 32,
+  maxProbes = 256,
+  timeMs = 25,
+  now: now2 = /* @__PURE__ */ __name(() => performance.now(), "now"),
+  deadline = null,
+  followupMode = "full"
+} = {}) {
+  if (![3, 4, 5, 6].includes(source.playerCount) || !["territory-v2", "territory-v3"].includes(source.rulesVersion) || !Number.isInteger(source.gridSize) || source.gridSize < 5 || source.gridSize > 15 || source.gameOver || source.resignedPlayers.has(source.currentPlayer) || !Number.isInteger(maxReplies) || maxReplies < 1 || !Number.isInteger(maxProbes) || maxProbes < 1 || !Number.isFinite(timeMs) || timeMs < 0 || typeof now2 !== "function" || deadline !== null && !Number.isFinite(deadline) || !["full", "minimum", "none"].includes(followupMode))
+    throw new Error("Invalid bounded reply-resilience request");
+  const started = now2();
+  if (!Number.isFinite(started)) throw new Error("Invalid reply-resilience clock");
+  const end = Math.min(started + timeMs, deadline ?? Infinity);
+  const STOP = Symbol("bounded reply-resilience");
+  const result = {
+    complete: false,
+    reason: null,
+    player: source.currentPlayer,
+    rootPoint: point === null ? null : [...point],
+    replyPlayer: null,
+    repliesCompleted: 0,
+    probes: 0,
+    actions: 0,
+    followupActions: 0,
+    signal: null,
+    worstReply: null,
+    minimumFollowupCutNodes: null,
+    allRepliesRetainFollowupCut: null,
+    maximumNodeLoss: null,
+    maximumCoverageLoss: null,
+    allRepliesRetainAttackNode: null,
+    rootWasAttack: null,
+    minimumDefenseSignal: null,
+    defenseWorstReply: null,
+    minimumRetainedCapturedNodes: null,
+    worstNetNodeGain: null,
+    compositeSignalComplete: false,
+    followupMode,
+    conditionalFollowupComplete: false,
+    scope: "one-actual-next-opponent; conditional-actor-followup; topology-signal-only",
+    terminalRoot: false
+  };
+  const checkBudget = /* @__PURE__ */ __name(() => {
+    const time = now2();
+    if (!Number.isFinite(time)) throw new Error("Invalid reply-resilience clock");
+    if (time >= end) {
+      result.reason = "deadline";
+      throw STOP;
+    }
+  }, "checkBudget");
+  const engine = isolatedSearchEngine(source), actor = source.currentPlayer;
+  let knownZeroFollowup = false, omittedFollowups = false;
+  const boundProbes = /* @__PURE__ */ __name((target) => {
+    const nativeEvaluate = target._evaluateMove;
+    const descriptor = Object.getOwnPropertyDescriptor(target, "_evaluateMove");
+    target._evaluateMove = function(...args) {
+      checkBudget();
+      if (result.probes >= maxProbes) {
+        result.reason = "probe-limit";
+        throw STOP;
+      }
+      result.probes++;
+      const value = nativeEvaluate.apply(this, args);
+      checkBudget();
+      return value;
+    };
+    return () => {
+      if (descriptor) Object.defineProperty(target, "_evaluateMove", descriptor);
+      else delete target._evaluateMove;
+    };
+  }, "boundProbes");
+  const restoreEvaluate = boundProbes(engine);
+  const nodeKeys = /* @__PURE__ */ __name((player) => new Set(engine.validPositions.filter((p) => engine._getState(p) === engine._getPlayerStates(player).node).map(key)), "nodeKeys");
+  const apply = /* @__PURE__ */ __name((action, target = engine) => {
+    checkBudget();
+    result.actions++;
+    const outcome = action === null ? target.skipTurn() : target.playMove(action);
+    checkBudget();
+    if (!outcome.success) throw new Error(`Illegal reply-resilience action: ${outcome.reason}`);
+  }, "apply");
+  const bestConditionalFollowup = /* @__PURE__ */ __name(() => {
+    if (engine.gameOver || engine.resignedPlayers.has(actor)) return { nodes: 0, point: null };
+    const next = engine, replySnapshot = saveState(next);
+    next.currentPlayer = actor;
+    const start = saveState(next), opponents = next._getOpponents(actor);
+    const enemyNodes = next.validPositions.flatMap((p) => opponents.flatMap((player) => next._getState(p) === next._getPlayerStates(player).node ? [{ coordinate: key(p), player }] : []));
+    const nodes = next._getPlayerNodes(actor), hashOrder = next._getStateHashOrder();
+    let best = { nodes: 0, point: null };
+    try {
+      for (const candidate of potentialMoves(next, actor)) {
+        checkBudget();
+        if (!opponents.some((player) => next._getState(candidate) === next._getPlayerStates(player).line)) continue;
+        if (!next._evaluateMove(candidate, actor, nodes, hashOrder).legal) continue;
+        result.followupActions++;
+        apply(candidate, next);
+        const captured = enemyNodes.filter((row) => next.grid.get(row.coordinate) !== next._getPlayerStates(row.player).node).length;
+        if (captured > best.nodes) best = { nodes: captured, point: [...candidate] };
+        restoreState(next, start);
+      }
+      checkBudget();
+      return best;
+    } finally {
+      restoreState(next, replySnapshot);
+    }
+  }, "bestConditionalFollowup");
+  try {
+    checkBudget();
+    const enemyNodes = engine.activePlayers.filter((p) => p !== actor && !engine.resignedPlayers.has(p)).flatMap((p) => [...nodeKeys(p)].map((coordinate) => ({ player: p, coordinate })));
+    const isAttack = point !== null && engine._getOpponents(actor).some((p) => engine._getState(point) === engine._getPlayerStates(p).line);
+    apply(point);
+    const ownNodes = nodeKeys(actor);
+    const ownStates = engine._getPlayerStates(actor);
+    const ownCoverage = new Set(engine.validPositions.filter((p) => [ownStates.node, ownStates.line].includes(engine._getState(p))).map(key));
+    const captured = enemyNodes.filter((row) => engine.grid.get(row.coordinate) !== engine._getPlayerStates(row.player).node);
+    const snapshot = saveState(engine);
+    const measure = /* @__PURE__ */ __name((withFollowup = true) => {
+      checkBudget();
+      const connected = engine._getOpponentConnectedPieces(actor);
+      const retainedOwnNodes = [...ownNodes].filter((coordinate) => connected.has(coordinate) && engine.grid.get(coordinate) === engine._getPlayerStates(actor).node).length;
+      const retainedOwnCoverage = [...ownCoverage].filter((coordinate) => connected.has(coordinate) && [ownStates.node, ownStates.line].includes(engine.grid.get(coordinate))).length;
+      const retainedCapturedNodes = captured.filter((row) => engine.grid.get(row.coordinate) !== engine._getPlayerStates(row.player).node).length;
+      const attackNodeSurvives = Boolean(isAttack && connected.has(key(point)) && engine.grid.get(key(point)) === engine._getPlayerStates(actor).node);
+      const omitFollowup = withFollowup && (followupMode === "none" || followupMode === "minimum" && knownZeroFollowup);
+      const followup = withFollowup && !omitFollowup ? bestConditionalFollowup() : { nodes: 0, point: null };
+      omittedFollowups ||= omitFollowup;
+      if (withFollowup && !omitFollowup && followup.nodes === 0) knownZeroFollowup = true;
+      checkBudget();
+      const defense = evaluateReplyResilience({
+        boardPointCount: engine.validPositions.length,
+        ownNodesAfterRoot: ownNodes.size,
+        retainedOwnNodes,
+        capturedNodesAfterRoot: captured.length,
+        retainedCapturedNodes,
+        attackNodeSurvives
+      });
+      return {
+        ...evaluateReplyResilience({
+          boardPointCount: engine.validPositions.length,
+          ownNodesAfterRoot: ownNodes.size,
+          retainedOwnNodes,
+          capturedNodesAfterRoot: captured.length,
+          retainedCapturedNodes,
+          attackNodeSurvives,
+          followupCutNodes: followup.nodes
+        }),
+        followupCutPoint: followup.point,
+        retainedOwnCoverage,
+        lostOwnCoverage: ownCoverage.size - retainedOwnCoverage,
+        retainedCapturedNodes,
+        defenseScore: defense.score
+      };
+    }, "measure");
+    result.terminalRoot = engine.gameOver;
+    if (engine.gameOver || engine.currentPlayer === actor) {
+      result.signal = measure(false);
+      result.complete = true;
+      result.reason = engine.gameOver ? "terminal-root" : "no-immediate-opponent";
+      return result;
+    }
+    result.replyPlayer = engine.currentPlayer;
+    let worst = null, defenseWorst = null, minimumFollowupCutNodes = Infinity;
+    let maximumNodeLoss = 0, maximumCoverageLoss = 0, allRepliesRetainAttackNode = isAttack;
+    let minimumRetainedCapturedNodes = Infinity;
+    const evaluateReply = /* @__PURE__ */ __name((action) => {
+      let outcome;
+      if (action === null) {
+        outcome = engine.skipTurn();
+      } else {
+        checkBudget();
+        if (result.probes >= maxProbes) {
+          result.reason = "probe-limit";
+          throw STOP;
+        }
+        result.probes++;
+        outcome = engine.playMove(action);
+      }
+      checkBudget();
+      if (!outcome.success) {
+        restoreState(engine, snapshot);
+        if (action !== null && ["INVALID_MOVE", "SUPERKO_VIOLATION"].includes(outcome.reason)) return false;
+        throw new Error(`Illegal reply-resilience action: ${outcome.reason}`);
+      }
+      if (result.repliesCompleted >= maxReplies) {
+        result.reason = "reply-limit";
+        throw STOP;
+      }
+      result.actions++;
+      const signal = measure();
+      result.repliesCompleted++;
+      minimumFollowupCutNodes = Math.min(minimumFollowupCutNodes, signal.followupCutNodes);
+      maximumNodeLoss = Math.max(maximumNodeLoss, signal.lostOwnNodes);
+      maximumCoverageLoss = Math.max(maximumCoverageLoss, signal.lostOwnCoverage);
+      minimumRetainedCapturedNodes = Math.min(minimumRetainedCapturedNodes, signal.retainedCapturedNodes);
+      allRepliesRetainAttackNode &&= signal.attackNodeSurvives;
+      if (worst === null || signal.score < worst.signal.score)
+        worst = { action: action === null ? null : [...action], signal };
+      if (defenseWorst === null || signal.defenseScore < defenseWorst.signal.defenseScore)
+        defenseWorst = { action: action === null ? null : [...action], signal };
+      restoreState(engine, snapshot);
+      return true;
+    }, "evaluateReply");
+    for (const reply of potentialMoves(engine, result.replyPlayer)) {
+      checkBudget();
+      evaluateReply(reply);
+    }
+    evaluateReply(null);
+    checkBudget();
+    result.complete = true;
+    result.reason = "complete";
+    result.compositeSignalComplete = !omittedFollowups;
+    result.signal = omittedFollowups ? null : worst.signal;
+    result.worstReply = omittedFollowups ? null : worst.action;
+    result.conditionalFollowupComplete = followupMode !== "none";
+    result.minimumFollowupCutNodes = followupMode === "none" ? null : minimumFollowupCutNodes;
+    result.allRepliesRetainFollowupCut = followupMode === "none" ? null : minimumFollowupCutNodes >= 1;
+    result.maximumNodeLoss = maximumNodeLoss;
+    result.maximumCoverageLoss = maximumCoverageLoss;
+    result.allRepliesRetainAttackNode = allRepliesRetainAttackNode;
+    result.rootWasAttack = isAttack;
+    result.minimumDefenseSignal = defenseWorst.signal.defenseScore;
+    result.defenseWorstReply = defenseWorst.action;
+    result.minimumRetainedCapturedNodes = minimumRetainedCapturedNodes;
+    result.worstNetNodeGain = minimumRetainedCapturedNodes - maximumNodeLoss;
+  } catch (error) {
+    if (error !== STOP) throw error;
+  } finally {
+    restoreEvaluate();
+    result.elapsedMs = now2() - started;
+  }
+  return result;
+}
 function relativeUtility(engine, player, metrics = multiplayerMetrics(engine)) {
   const others = engine.activePlayers.filter((p) => p !== player && !engine.resignedPlayers.has(p));
   const strength = /* @__PURE__ */ __name((p) => 15 * metrics[p].nodes + 8 * metrics[p].coverage + 20 * metrics[p].reach, "strength");
@@ -3782,6 +4548,7 @@ var init_MultiplayerSearch = __esm({
     init_MultiplayerNativeGeometry();
     init_GameEngine();
     init_AIEngine();
+    init_MultiplayerHardValue();
     order = /* @__PURE__ */ __name((a, b) => a.point === null ? b.point === null ? 0 : 1 : b.point === null ? -1 : a.point[1] - b.point[1] || a.point[0] - b.point[0], "order");
     key = /* @__PURE__ */ __name((p) => p === null ? "PASS" : p.join(","), "key");
     TIMEOUT = Symbol("search deadline");
@@ -3797,6 +4564,7 @@ var init_MultiplayerSearch = __esm({
     defaultFeatures = /* @__PURE__ */ __name((engine, player, point, before, previous) => multiplayerMoveFeatures(engine, player, point, before, multiplayerMetrics(engine), previous), "defaultFeatures");
     __name(visitPolicyCandidates, "visitPolicyCandidates");
     __name(fastPolicyCandidates, "fastPolicyCandidates");
+    __name(probeMultiplayerReplyResilience, "probeMultiplayerReplyResilience");
     __name(relativeUtility, "relativeUtility");
     MultiplayerMinimaxAI = class {
       static {
@@ -3813,9 +4581,12 @@ var init_MultiplayerSearch = __esm({
         this.priorWeight = priorWeight;
         this.allowPass = allowPass;
       }
-      getTopMoves(source, player = source.currentPlayer, topN = 5) {
+      getTopMoves(source, player = source.currentPlayer, topN = 5, options = {}) {
         if (!["territory-v2", "territory-v3"].includes(source.rulesVersion) || source.currentPlayer !== player) throw new Error("Invalid multiplayer search state");
-        const started = performance.now(), deadline = started + this.timeMs;
+        const started = performance.now(), deadline = Math.min(
+          started + this.timeMs,
+          Number.isFinite(options.deadline) ? options.deadline : Infinity
+        );
         const engine = isolatedSearchEngine(source);
         const stats = this.lastSearch = {
           nodes: 0,
@@ -3862,8 +4633,8 @@ var init_MultiplayerSearch = __esm({
           return value;
         }, "evaluate");
         const rank = /* @__PURE__ */ __name((points, actor, preferred) => points.map((point) => {
-          const state = point === null ? 0 : engine._getState(point), own = engine._getPlayerStates(actor);
-          let score = state && state !== own.line ? 1e3 : state === own.line ? 1 : 0;
+          const state = point === null ? 0 : engine._getState(point), own3 = engine._getPlayerStates(actor);
+          let score = state && state !== own3.line ? 1e3 : state === own3.line ? 1 : 0;
           if (preferred?.point && key(point) === key(preferred.point)) score += 1e4;
           return { point, score };
         }).sort((a, b) => b.score - a.score || order(a, b)), "rank");
@@ -4471,11 +5242,11 @@ var init_MultiplayerHardFallback = __esm({
         this.lastSearch = null;
         this.fullRanking = null;
       }
-      getTopMoves(source, player = source.currentPlayer, topN = 5, { deadline = Infinity, now = /* @__PURE__ */ __name(() => performance.now(), "now") } = {}) {
+      getTopMoves(source, player = source.currentPlayer, topN = 5, { deadline = Infinity, now: now2 = /* @__PURE__ */ __name(() => performance.now(), "now") } = {}) {
         this.lastSearch = null;
         this.fullRanking = null;
         if (!["territory-v2", "territory-v3"].includes(source.rulesVersion) || player !== source.currentPlayer || ![3, 4, 5, 6].includes(source.playerCount) || this.searchV4 && source.playerCount !== 3 || Number.isNaN(deadline)) throw new Error("Invalid isolated Hard fallback state/budget");
-        const started = now();
+        const started = now2();
         const stats = this.lastSearch = {
           algorithm: this.searchV4 ? "interruptible-original-v4" : "interruptible-original-linear",
           elapsedMs: 0,
@@ -4502,7 +5273,7 @@ var init_MultiplayerHardFallback = __esm({
         }
         const engine = isolatedSearchEngine(source), snapshot = saveState(engine);
         const check2 = /* @__PURE__ */ __name(() => {
-          if (now() >= deadline) throw EXPIRED;
+          if (now2() >= deadline) throw EXPIRED;
         }, "check");
         const originalEvaluate = engine._evaluateMove, evaluateDescriptor = Object.getOwnPropertyDescriptor(engine, "_evaluateMove");
         engine._evaluateMove = function(...args) {
@@ -4603,7 +5374,7 @@ var init_MultiplayerHardFallback = __esm({
           else delete engine._evaluateMove;
           restoreState(engine, snapshot);
           stats.baselineCandidatesCompleted = baselineCandidates.length;
-          stats.elapsedMs = now() - started;
+          stats.elapsedMs = now2() - started;
         }
         if (!result.length) {
           result = [{ type: "pass", point: null, score: 0, visits: 1 }];
@@ -4611,7 +5382,7 @@ var init_MultiplayerHardFallback = __esm({
         }
         const moves = result.slice(0, Math.max(0, Math.floor(topN)));
         validateMoves(source, player, moves);
-        stats.elapsedMs = now() - started;
+        stats.elapsedMs = now2() - started;
         return moves;
       }
     };
@@ -4619,6 +5390,356 @@ var init_MultiplayerHardFallback = __esm({
 });
 
 // application-hard:MultiplayerHardRuntime.js
+function scanTacticalDirectCutRisk(source, roots, {
+  deadline,
+  now: now2 = /* @__PURE__ */ __name(() => performance.now(), "now"),
+  measurePlacementKeys = /* @__PURE__ */ new Set()
+}) {
+  const actor = source.currentPlayer, engine = isolatedSearchEngine(source), rootSnapshot = saveState(engine);
+  const stats = { complete: false, reason: null, probes: 0, rootsChecked: 0, terminalRoot: null, rows: [] };
+  const STOP = Symbol("Hard tactical-ordering deadline");
+  const check2 = /* @__PURE__ */ __name(() => {
+    const time = now2();
+    if (!Number.isFinite(time)) throw new Error("Invalid tactical-ordering clock");
+    if (time >= deadline) throw STOP;
+  }, "check");
+  const evaluate2 = engine._evaluateMove;
+  const descriptor = Object.getOwnPropertyDescriptor(engine, "_evaluateMove");
+  engine._evaluateMove = function(...args) {
+    check2();
+    stats.probes++;
+    const result = evaluate2.apply(this, args);
+    check2();
+    return result;
+  };
+  try {
+    const enemies = engine.activePlayers.filter((player) => player !== actor && !engine.resignedPlayers.has(player));
+    const enemyNodes = enemies.flatMap((player) => engine.validPositions.filter((point) => engine._getState(point) === engine._getPlayerStates(player).node).map((point) => ({ player, coordinate: pointKey3(point) })));
+    const byPoint = /* @__PURE__ */ new Map();
+    for (const root of roots) {
+      check2();
+      restoreState(engine, rootSnapshot);
+      stats.rootsChecked++;
+      const outcome = root.point === null ? engine.skipTurn() : engine.playMove(root.point);
+      check2();
+      if (!outcome.success) throw new Error(`Illegal Hard tactical-order root: ${outcome.reason}`);
+      if (engine.gameOver) {
+        stats.complete = true;
+        stats.reason = "terminal-requires-native-score";
+        stats.terminalRoot = { point: copyPoint(root.point) };
+        return { byPoint, stats };
+      }
+      if (root.kind === "placement" && !measurePlacementKeys.has(pointKey3(root.point))) continue;
+      const own3 = engine._getPlayerStates(actor);
+      const ownNodes = new Set(engine.validPositions.filter((point) => engine._getState(point) === own3.node).map(pointKey3));
+      const ownCoverage = new Set(engine.validPositions.filter((point) => [own3.node, own3.line].includes(engine._getState(point))).map(pointKey3));
+      const capturedNodes = enemyNodes.filter((row2) => engine.grid.get(row2.coordinate) !== engine._getPlayerStates(row2.player).node).length;
+      const row = {
+        point: copyPoint(root.point),
+        replyPlayer: null,
+        directCutReplies: 0,
+        maximumNodeLoss: 0,
+        maximumCoverageLoss: 0,
+        capturedNodes,
+        worstNetNodeGain: capturedNodes,
+        terminalRoot: false
+      };
+      if (engine.currentPlayer !== actor) {
+        row.replyPlayer = engine.currentPlayer;
+        const replySnapshot = saveState(engine);
+        for (const reply of potentialMoves(engine, row.replyPlayer)) {
+          check2();
+          if (engine._getState(reply) !== own3.line) continue;
+          stats.probes++;
+          const replyOutcome = engine.playMove(reply);
+          check2();
+          if (!replyOutcome.success) {
+            restoreState(engine, replySnapshot);
+            if (["INVALID_MOVE", "SUPERKO_VIOLATION"].includes(replyOutcome.reason)) continue;
+            throw new Error(`Illegal Hard tactical-order reply: ${replyOutcome.reason}`);
+          }
+          row.directCutReplies++;
+          const connected = engine._getOpponentConnectedPieces(actor);
+          const retainedNodes = [...ownNodes].filter((coordinate) => connected.has(coordinate) && engine.grid.get(coordinate) === own3.node).length;
+          const retainedCoverage = [...ownCoverage].filter((coordinate) => connected.has(coordinate) && [own3.node, own3.line].includes(engine.grid.get(coordinate))).length;
+          row.maximumNodeLoss = Math.max(row.maximumNodeLoss, ownNodes.size - retainedNodes);
+          row.maximumCoverageLoss = Math.max(row.maximumCoverageLoss, ownCoverage.size - retainedCoverage);
+          restoreState(engine, replySnapshot);
+        }
+      }
+      row.worstNetNodeGain = row.capturedNodes - row.maximumNodeLoss;
+      stats.rows.push(row);
+      byPoint.set(pointKey3(root.point), row);
+    }
+    check2();
+    stats.complete = true;
+    stats.reason = "complete";
+    return { byPoint, stats };
+  } catch (error) {
+    if (error !== STOP) throw error;
+    stats.reason = "deadline";
+    return { byPoint: /* @__PURE__ */ new Map(), stats };
+  } finally {
+    restoreState(engine, rootSnapshot);
+    if (descriptor) Object.defineProperty(engine, "_evaluateMove", descriptor);
+    else delete engine._evaluateMove;
+  }
+}
+function preflightImmediateTerminalRoots(source, roots, { deadline, now: now2 = /* @__PURE__ */ __name(() => performance.now(), "now") }) {
+  const stats = { complete: false, terminalRoot: null, attemptedRoots: 0, reason: null };
+  const engine = isolatedSearchEngine(source), snapshot = saveState(engine), STOP = Symbol("terminal preflight deadline");
+  const check2 = /* @__PURE__ */ __name(() => {
+    const time = now2();
+    if (!Number.isFinite(time)) throw new Error("Invalid terminal preflight clock");
+    if (time >= deadline) throw STOP;
+  }, "check");
+  const evaluate2 = engine._evaluateMove, descriptor = Object.getOwnPropertyDescriptor(engine, "_evaluateMove");
+  engine._evaluateMove = function(...args) {
+    check2();
+    const value = evaluate2.apply(this, args);
+    check2();
+    return value;
+  };
+  try {
+    for (const root of roots) {
+      check2();
+      stats.attemptedRoots++;
+      const outcome = root.point === null ? engine.skipTurn() : engine.playMove(root.point);
+      check2();
+      if (!outcome.success) throw new Error(`Illegal Hard terminal preflight root: ${outcome.reason}`);
+      if (engine.gameOver) {
+        stats.terminalRoot = { point: copyPoint(root.point) };
+        stats.reason = "terminal-requires-native-score";
+        return stats;
+      }
+      restoreState(engine, snapshot);
+    }
+    check2();
+    stats.complete = true;
+    stats.reason = "complete";
+    return stats;
+  } catch (error) {
+    if (error !== STOP) throw error;
+    stats.reason = "deadline";
+    return stats;
+  } finally {
+    if (descriptor) Object.defineProperty(engine, "_evaluateMove", descriptor);
+    else delete engine._evaluateMove;
+  }
+}
+function selectCompleteReplyResilience(source, {
+  anchor,
+  fullRanking,
+  deadline,
+  windowMs = HARD_REPLY_WINDOW_MS,
+  now: now2 = /* @__PURE__ */ __name(() => performance.now(), "now"),
+  probe = probeMultiplayerReplyResilience,
+  preflight = preflightImmediateTerminalRoots
+} = {}) {
+  const started = now2(), end = Math.min(deadline, started + windowMs);
+  const stats = {
+    scope: responseScope,
+    windowMs,
+    absoluteDeadline: end,
+    elapsedMs: 0,
+    reason: "no-complete-ranking",
+    accepted: false,
+    selected: null,
+    anchor: null,
+    candidateReachability: [],
+    attemptedRoots: [],
+    completedRoots: [],
+    followupAttempts: [],
+    partialRootDiscarded: false,
+    completeRootDomain: false,
+    orderingRiskScan: null,
+    terminalPreflight: null
+  };
+  let selected = null, anchorPacket = null;
+  try {
+    if (!Number.isFinite(started) || !Number.isFinite(deadline) || !Number.isFinite(windowMs) || windowMs < 0) throw new Error("Invalid Hard reply deadline");
+    if (!anchor || !Array.isArray(fullRanking)) return { moves: null, stats };
+    const roots = [...fullRanking];
+    if (!roots.some((move) => move.point === null)) roots.push({ point: null });
+    if (!roots.some((move) => pointKey3(move.point) === pointKey3(anchor.point)))
+      throw new Error("Hard reply anchor missing from complete root domain");
+    const own3 = source._getPlayerStates(source.currentPlayer);
+    const enemyLines = new Set(source._getOpponents(source.currentPlayer).map((player) => source._getPlayerStates(player).line));
+    const kind = /* @__PURE__ */ __name((point) => point === null ? "pass" : enemyLines.has(source._getState(point)) ? "attack" : source._getState(point) === own3.line ? "reinforcement" : "placement", "kind");
+    const indexed = roots.map((move, rank) => ({ point: copyPoint(move.point), rank, kind: kind(move.point) }));
+    const anchorRoot = indexed.find((move) => pointKey3(move.point) === pointKey3(anchor.point));
+    const others = indexed.filter((move) => move !== anchorRoot);
+    const provisionalOrder = [
+      anchorRoot,
+      ...others.filter((move) => move.kind === "pass"),
+      ...others.filter((move) => move.kind !== "pass")
+    ];
+    stats.candidateReachability = provisionalOrder.map((move, visitOrder) => ({
+      ...move,
+      visitOrder,
+      directCutPriority: false,
+      directCutRisk: null
+    }));
+    const riskScan = scanTacticalDirectCutRisk(source, indexed, {
+      deadline: end,
+      now: now2,
+      measurePlacementKeys: /* @__PURE__ */ new Set([pointKey3(anchorRoot.point)])
+    });
+    stats.orderingRiskScan = riskScan.stats;
+    if (!riskScan.stats.complete) {
+      stats.reason = riskScan.stats.reason;
+      return { moves: null, stats };
+    }
+    if (riskScan.stats.terminalRoot !== null) {
+      stats.terminalPreflight = {
+        complete: false,
+        terminalRoot: riskScan.stats.terminalRoot,
+        attemptedRoots: riskScan.stats.rootsChecked,
+        reason: "terminal-requires-native-score",
+        reusedOrderingScan: true
+      };
+      stats.reason = "terminal-requires-native-score";
+      return { moves: null, stats };
+    }
+    const risk = /* @__PURE__ */ __name((move) => riskScan.byPoint.get(pointKey3(move.point)), "risk");
+    const compareDirectRisk = /* @__PURE__ */ __name((left, right) => left.maximumNodeLoss - right.maximumNodeLoss || right.worstNetNodeGain - left.worstNetNodeGain || left.maximumCoverageLoss - right.maximumCoverageLoss, "compareDirectRisk");
+    const rankedTactical = others.filter((move) => move.kind !== "placement" && move.kind !== "pass").sort((left, right) => compareDirectRisk(risk(left), risk(right)) || left.rank - right.rank);
+    const priority = rankedTactical.find((move) => compareDirectRisk(risk(move), risk(anchorRoot)) < 0) ?? null;
+    const passes = others.filter((move) => move.kind === "pass");
+    const ordered = [
+      anchorRoot,
+      ...priority ? [priority] : [],
+      ...passes,
+      ...rankedTactical.filter((move) => move !== priority),
+      ...others.filter((move) => move.kind === "placement")
+    ];
+    if (new Set(ordered.map((move) => pointKey3(move.point))).size !== ordered.length)
+      throw new Error("Duplicate Hard reply roots");
+    stats.candidateReachability = ordered.map((move, visitOrder) => ({
+      ...move,
+      visitOrder,
+      directCutPriority: move === priority,
+      directCutRisk: riskScan.byPoint.has(pointKey3(move.point)) ? {
+        maximumNodeLoss: risk(move).maximumNodeLoss,
+        maximumCoverageLoss: risk(move).maximumCoverageLoss,
+        worstNetNodeGain: risk(move).worstNetNodeGain,
+        directCutReplies: risk(move).directCutReplies
+      } : null
+    }));
+    stats.terminalPreflight = preflight === preflightImmediateTerminalRoots ? {
+      complete: true,
+      terminalRoot: null,
+      attemptedRoots: riskScan.stats.rootsChecked,
+      reason: "complete",
+      reusedOrderingScan: true
+    } : preflight(source, ordered, { deadline: end, now: now2 });
+    if (!stats.terminalPreflight.complete || stats.terminalPreflight.terminalRoot !== null) {
+      stats.reason = stats.terminalPreflight.reason;
+      return { moves: null, stats };
+    }
+    stats.reason = "no-strict-improvement";
+    for (const root of ordered) {
+      const remaining = end - now2();
+      if (remaining <= 0) {
+        stats.reason = "deadline";
+        break;
+      }
+      const attempt = { point: copyPoint(root.point), rank: root.rank, kind: root.kind, complete: false };
+      stats.attemptedRoots.push(attempt);
+      let packet = probe(source, root.point, {
+        deadline: end,
+        timeMs: remaining,
+        now: now2,
+        maxReplies: source.validPositions.length + 1,
+        maxProbes: 16384,
+        followupMode: "none"
+      });
+      Object.assign(attempt, {
+        complete: packet.complete && packet.reason === "complete",
+        reason: packet.reason,
+        repliesCompleted: packet.repliesCompleted,
+        probes: packet.probes
+      });
+      if (packet.terminalRoot) {
+        selected = null;
+        stats.reason = "terminal-requires-native-score";
+        break;
+      }
+      if (!attempt.complete) {
+        stats.partialRootDiscarded = true;
+        if (!stats.anchor || packet.reason === "deadline") {
+          stats.reason = packet.reason;
+          break;
+        }
+        continue;
+      }
+      compareCompletedReplyResilience(packet, packet);
+      if (pointKey3(packet.rootPoint) !== pointKey3(root.point) || packet.player !== source.currentPlayer)
+        throw new Error("Hard reply packet belongs to another root or actor");
+      const summary = packetSummary(packet);
+      stats.completedRoots.push(summary);
+      if (!stats.anchor) {
+        stats.anchor = summary;
+        selected = packet;
+        anchorPacket = packet;
+      } else {
+        let comparison = compareCompletedReplyResilience(packet, selected, { anchor: anchorPacket });
+        const defenseTied = ["maximumNodeLoss", "maximumCoverageLoss", "worstNetNodeGain", "allRepliesRetainAttackNode"].every((name) => packet[name] === selected[name]);
+        if (comparison === 0 && defenseTied && packet.rootWasAttack && selected.rootWasAttack && packet.allRepliesRetainAttackNode && packet.minimumRetainedCapturedNodes > 0) {
+          const extend = /* @__PURE__ */ __name((prior) => {
+            if (prior.conditionalFollowupComplete || now2() >= end) return prior;
+            const extended = probe(source, prior.rootPoint, {
+              deadline: end,
+              timeMs: Math.max(0, end - now2()),
+              now: now2,
+              maxReplies: source.validPositions.length + 1,
+              maxProbes: 16384,
+              followupMode: "minimum"
+            });
+            stats.followupAttempts.push({
+              point: copyPoint(prior.rootPoint),
+              complete: extended.complete,
+              reason: extended.reason,
+              repliesCompleted: extended.repliesCompleted
+            });
+            if (!extended.complete || extended.reason !== "complete") {
+              stats.partialRootDiscarded = true;
+              return prior;
+            }
+            compareCompletedReplyResilience(extended, extended);
+            if (pointKey3(extended.rootPoint) !== pointKey3(prior.rootPoint) || extended.player !== prior.player || ["maximumNodeLoss", "maximumCoverageLoss", "worstNetNodeGain", "allRepliesRetainAttackNode"].some((name) => extended[name] !== prior[name])) throw new Error("Conditional replay changed complete defense packet");
+            return extended;
+          }, "extend");
+          selected = extend(selected);
+          if (selected.conditionalFollowupComplete) packet = extend(packet);
+          comparison = compareCompletedReplyResilience(packet, selected, { anchor: anchorPacket });
+        }
+        if (comparison > 0) selected = packet;
+      }
+    }
+    stats.completeRootDomain = stats.completedRoots.length === ordered.length;
+    stats.accepted = selected !== null && pointKey3(selected.rootPoint) !== pointKey3(anchor.point);
+    stats.selected = selected ? packetSummary(selected) : null;
+    if (stats.accepted && stats.reason === "no-strict-improvement") stats.reason = "complete-improvement";
+    if (!stats.accepted) return { moves: null, stats };
+    return { moves: [{
+      type: selected.rootPoint === null ? "pass" : "move",
+      point: copyPoint(selected.rootPoint),
+      score: selected.minimumDefenseSignal,
+      prior: 1,
+      visits: selected.repliesCompleted,
+      evaluation: "complete-next-opponent-resilience"
+    }], stats };
+  } catch (error) {
+    stats.reason = "error";
+    stats.error = { name: error.name, message: error.message };
+    stats.accepted = false;
+    stats.selected = null;
+    return { moves: null, stats };
+  } finally {
+    stats.elapsedMs = now2() - started;
+  }
+}
 function createHardRuntimeV2(engine, medium) {
   if (![3, 4, 5, 6].includes(engine.playerCount) || !Number.isInteger(engine.gridSize) || engine.gridSize < 5 || engine.gridSize > 15 || !["territory-v2", "territory-v3"].includes(engine.rulesVersion) || engine.boardShape !== (engine.playerCount === 3 ? "triangle" : "hexagon"))
     throw new Error("Unsupported isolated Hard v2 experiment configuration");
@@ -4629,10 +5750,13 @@ function createHardRuntimeV2(engine, medium) {
     ...HARD_EXPERIMENT_OPTIONS,
     lastSearch: null,
     fallbackPolicy: fallback,
-    getTopMoves(source, player = source.currentPlayer, topN = 5) {
-      const started = performance.now(), deadline = started + this.timeMs;
+    getTopMoves(source, player = source.currentPlayer, topN = 5, options = {}) {
+      const started = performance.now(), deadline = Math.min(
+        started + this.timeMs,
+        Number.isFinite(options.deadline) ? options.deadline : Infinity
+      );
       this.lastSearch = {
-        algorithm: "isolated-hard-heuristic-shared-deadline-v2",
+        algorithm: "hard-complete-next-opponent-resilience-v1",
         elapsedMs: 0,
         absoluteDeadline: deadline,
         fallbackChanged: false,
@@ -4640,9 +5764,10 @@ function createHardRuntimeV2(engine, medium) {
         baselineComplete: false
       };
       if (source.gameOver || topN <= 0) return [];
-      let search = null;
+      let search = null, tactical = null;
       try {
         const moves = fallback.getTopMoves(source, player, Math.max(1, topN), { deadline });
+        if (moves.length && typeof options.onProgress === "function") options.onProgress(moves[0]);
         const fallbackMs = performance.now() - started;
         if (performance.now() >= deadline) {
           this.lastSearch = {
@@ -4657,6 +5782,27 @@ function createHardRuntimeV2(engine, medium) {
             decisionSource: fallback.lastSearch.decisionSource
           };
           return moves;
+        }
+        if (fallback.lastSearch.baselineComplete) {
+          tactical = selectCompleteReplyResilience(source, {
+            anchor: moves[0],
+            fullRanking: fallback.fullRanking,
+            deadline
+          });
+          if (tactical.moves) {
+            this.lastSearch = {
+              ...this.lastSearch,
+              fallbackMs,
+              usedFallback: false,
+              selectedEvaluation: "complete-next-opponent-resilience",
+              decisionSource: "completed-reply-resilience-comparisons",
+              legalRoots: tactical.stats.candidateReachability.length,
+              completedRootComparisons: Math.max(0, tactical.stats.completedRoots.length - 1),
+              completedPhases: []
+            };
+            const selectedKey = pointKey3(tactical.moves[0].point);
+            return [...tactical.moves, ...moves.filter((move) => pointKey3(move.point) !== selectedKey)].slice(0, Math.max(1, Math.floor(topN)));
+          }
         }
         const readyFallback = { getTopMoves: /* @__PURE__ */ __name(() => moves, "getTopMoves") };
         if (!fallback.searchV4 && fallback.lastSearch.baselineComplete) {
@@ -4687,9 +5833,10 @@ function createHardRuntimeV2(engine, medium) {
         const details = fallback.lastSearch;
         this.lastSearch = {
           ...this.lastSearch,
-          algorithm: "isolated-hard-heuristic-shared-deadline-v2",
+          algorithm: "hard-complete-next-opponent-resilience-v1",
           elapsedMs: performance.now() - started,
           fallbackSearch: structuredClone(details),
+          tacticalSearch: tactical?.stats ?? null,
           baselineComplete: details?.baselineComplete ?? false,
           fallbackChanged: details?.fallbackChanged ?? false,
           partial: Boolean(details?.partial || search?.lastSearch?.timedOut || this.lastSearch.timedOut),
@@ -4699,23 +5846,28 @@ function createHardRuntimeV2(engine, medium) {
     }
   };
   return { ai, modelInfo: {
-    implementationId: "multiplayer-hard-heuristic-deadline-v2",
-    sourceManifestSha256: "8d89b9074be7a79b706a345eedfeda2d174337061e9424ebe8ff526ba41668bc",
+    implementationId: "multiplayer-hard-cut-resilience-v1",
+    baseSourceManifestSha256: "8d89b9074be7a79b706a345eedfeda2d174337061e9424ebe8ff526ba41668bc",
     evidenceTier: "unqualified-application-algorithm-candidate",
     lineage: medium.modelInfo.id,
     nonterminalEvaluation: "multiplayer-heuristic-value-v2",
     terminalEvaluation: `native-${engine.rulesVersion}`,
     publicationMode: "completed-comparisons",
     absoluteDeadlineMs: 650,
+    tacticalAlgorithm: "lexicographic-complete-next-opponent-resilience-v1",
+    responseScope,
     fallbackPolicy: "interruptible-original-v4-or-linear; explicit-partial-linear-or-deadline-pass",
     strengthPreservationClaim: false
   } };
 }
-var HARD_EXPERIMENT_OPTIONS;
+var HARD_EXPERIMENT_OPTIONS, HARD_REPLY_WINDOW_MS, pointKey3, copyPoint, responseScope, packetSummary;
 var init_MultiplayerHardRuntime = __esm({
   "application-hard:MultiplayerHardRuntime.js"() {
     init_MultiplayerHardRollout();
     init_MultiplayerHardFallback();
+    init_MultiplayerSearch();
+    init_MultiplayerHardValue();
+    init_AIEngine();
     HARD_EXPERIMENT_OPTIONS = Object.freeze({
       timeMs: 650,
       rolloutPlies: Object.freeze([12, 24]),
@@ -4724,6 +5876,28 @@ var init_MultiplayerHardRuntime = __esm({
       allowPass: true,
       rootPriors: null
     });
+    HARD_REPLY_WINDOW_MS = 220;
+    pointKey3 = /* @__PURE__ */ __name((point) => point === null ? "PASS" : point.join(","), "pointKey");
+    copyPoint = /* @__PURE__ */ __name((point) => point === null ? null : [...point], "copyPoint");
+    responseScope = "one-actual-next-opponent; conditional-actor-followup; topology-signal-only";
+    packetSummary = /* @__PURE__ */ __name((packet) => ({
+      point: copyPoint(packet.rootPoint),
+      replyPlayer: packet.replyPlayer,
+      repliesCompleted: packet.repliesCompleted,
+      maximumNodeLoss: packet.maximumNodeLoss,
+      maximumCoverageLoss: packet.maximumCoverageLoss,
+      rootWasAttack: packet.rootWasAttack,
+      allRepliesRetainAttackNode: packet.allRepliesRetainAttackNode,
+      minimumFollowupCutNodes: packet.minimumFollowupCutNodes,
+      allRepliesRetainFollowupCut: packet.allRepliesRetainFollowupCut,
+      conditionalFollowupComplete: packet.conditionalFollowupComplete,
+      minimumRetainedCapturedNodes: packet.minimumRetainedCapturedNodes,
+      worstNetNodeGain: packet.worstNetNodeGain,
+      minimumDefenseSignal: packet.minimumDefenseSignal
+    }), "packetSummary");
+    __name(scanTacticalDirectCutRisk, "scanTacticalDirectCutRisk");
+    __name(preflightImmediateTerminalRoots, "preflightImmediateTerminalRoots");
+    __name(selectCompleteReplyResilience, "selectCompleteReplyResilience");
     __name(createHardRuntimeV2, "createHardRuntimeV2");
   }
 });
@@ -4803,7 +5977,7 @@ __export(MultiplayerHardWorkerRuntime_exports, {
 });
 async function loadMultiplayerRuntime(modelId, engine) {
   if (modelId === HARD_MODEL_ID && supportsNativeHardContext(engine)) return loadNativeHardRuntime(engine);
-  const general = await import("./MultiplayerRuntime.js?v=20261023-hardbundle1");
+  const general = await import("./MultiplayerRuntime.js?v=20261029-topology-round5");
   return general.loadMultiplayerRuntime(modelId, engine);
 }
 var init_MultiplayerHardWorkerRuntime = __esm({
@@ -4896,10 +6070,4374 @@ var init_MultiplayerAIWarmup = __esm({
   }
 });
 
+// application-hard:BoardDefinition.js
+function compareStableIdentifiers(left, right) {
+  const normalizedLeft = String(left);
+  const normalizedRight = String(right);
+  if (normalizedLeft === normalizedRight) return 0;
+  return normalizedLeft < normalizedRight ? -1 : 1;
+}
+function isProtocolIdentifier(value) {
+  return typeof value === "string" && PROTOCOL_IDENTIFIER.test(value);
+}
+function hasProtocolSafeObjectKeys(value) {
+  if (value == null || typeof value !== "object") return true;
+  if (Array.isArray(value)) return value.every(hasProtocolSafeObjectKeys);
+  if (!isPlainObject(value)) return false;
+  return Object.entries(value).every(([key3, child]) => isProtocolIdentifier(key3) && hasProtocolSafeObjectKeys(child));
+}
+function edgeOccurrenceId(faceId, sideIndex) {
+  return String(faceId) + ":" + sideIndex;
+}
+function splitEdgeOccurrenceId(id) {
+  if (typeof id !== "string") return null;
+  const separator = id.lastIndexOf(":");
+  if (separator <= 0) return null;
+  const faceId = id.slice(0, separator);
+  const sideIndex = Number(id.slice(separator + 1));
+  return Number.isInteger(sideIndex) && sideIndex >= 0 ? { faceId, sideIndex } : null;
+}
+function undirectedKey(left, right) {
+  return String(left) < String(right) ? String(left) + "|" + String(right) : String(right) + "|" + String(left);
+}
+function triangularDirectionIndex(fromCoordinate, toCoordinate) {
+  if (!Array.isArray(fromCoordinate) || !Array.isArray(toCoordinate)) return -1;
+  const dx = toCoordinate[0] - fromCoordinate[0];
+  const dy = toCoordinate[1] - fromCoordinate[1];
+  return TRIANGULAR_UNIT_DIRECTIONS.findIndex(([x, y]) => x === dx && y === dy);
+}
+function makeBoardError(code, location, detail = "") {
+  return { code, location, detail };
+}
+function addError(errors, code, location, detail = "") {
+  errors.push(makeBoardError(code, location, detail));
+}
+function mergeLimits(limits = {}) {
+  const merged = { ...DEFAULT_BOARD_LIMITS };
+  if (isPlainObject(limits)) {
+    for (const [key3, value] of Object.entries(limits)) {
+      if (own(merged, key3) && Number.isInteger(value) && value > 0) merged[key3] = value;
+    }
+  }
+  return merged;
+}
+function getJsonByteLength(value) {
+  try {
+    return new TextEncoder().encode(JSON.stringify(value)).length;
+  } catch {
+    return Number.POSITIVE_INFINITY;
+  }
+}
+function signedFaceArea(verticesById, face) {
+  const [left, right, top] = face.vertices.map((id) => verticesById.get(id).coordinate);
+  return (right[0] - left[0]) * (top[1] - left[1]) - (right[1] - left[1]) * (top[0] - left[0]);
+}
+function buildOccurrences(faces) {
+  const occurrences = [];
+  const byId = /* @__PURE__ */ new Map();
+  const byRawEdge = /* @__PURE__ */ new Map();
+  for (const face of faces) {
+    for (let sideIndex = 0; sideIndex < face.vertices.length; sideIndex += 1) {
+      const vertices = [face.vertices[sideIndex], face.vertices[(sideIndex + 1) % face.vertices.length]];
+      const occurrence = {
+        id: edgeOccurrenceId(face.id, sideIndex),
+        faceId: face.id,
+        sideIndex,
+        vertices,
+        rawEdgeKey: undirectedKey(vertices[0], vertices[1])
+      };
+      occurrences.push(occurrence);
+      byId.set(occurrence.id, occurrence);
+      const group = byRawEdge.get(occurrence.rawEdgeKey) ?? [];
+      group.push(occurrence);
+      byRawEdge.set(occurrence.rawEdgeKey, group);
+    }
+  }
+  return { occurrences, byId, byRawEdge };
+}
+function findDisconnectedVertexIds(vertexIds, occurrences) {
+  if (!vertexIds.length) return vertexIds;
+  const adjacency = new Map(vertexIds.map((id) => [id, /* @__PURE__ */ new Set()]));
+  for (const occurrence of occurrences) {
+    const [left, right] = occurrence.vertices;
+    adjacency.get(left)?.add(right);
+    adjacency.get(right)?.add(left);
+  }
+  const reached = /* @__PURE__ */ new Set([vertexIds[0]]);
+  const pending2 = [vertexIds[0]];
+  while (pending2.length) {
+    const current = pending2.pop();
+    for (const next of adjacency.get(current) ?? []) {
+      if (!reached.has(next)) {
+        reached.add(next);
+        pending2.push(next);
+      }
+    }
+  }
+  return vertexIds.filter((id) => !reached.has(id));
+}
+function normalizeTopology(topology) {
+  return {
+    family: topology.family,
+    movementStrategy: topology.movementStrategy ?? "simple-rays-v1",
+    territoryStrategy: topology.territoryStrategy ?? "surface-discrete-v1",
+    specialVertexPolicy: topology.specialVertexPolicy ?? "stop",
+    ...typeof topology.preset === "string" ? { preset: topology.preset } : {}
+  };
+}
+function cloneAndSortDefinition(definition) {
+  const clone = {
+    schemaVersion: definition.schemaVersion,
+    coordinateSystem: definition.coordinateSystem,
+    topology: normalizeTopology(definition.topology),
+    vertices: definition.vertices.map((vertex) => ({
+      id: vertex.id,
+      coordinate: [vertex.coordinate[0], vertex.coordinate[1]]
+    })).sort((left, right) => compareStableIdentifiers(left.id, right.id)),
+    faces: definition.faces.map((face) => ({
+      id: face.id,
+      vertices: [...face.vertices]
+    })).sort((left, right) => compareStableIdentifiers(left.id, right.id)),
+    seamPairs: (definition.seamPairs ?? []).map((pair) => ({
+      id: pair.id,
+      edgeOccurrenceA: pair.edgeOccurrenceA,
+      edgeOccurrenceB: pair.edgeOccurrenceB,
+      endpointMap: [...pair.endpointMap]
+    })).sort((left, right) => compareStableIdentifiers(left.id, right.id)),
+    scoring: {
+      strategy: definition.scoring?.strategy ?? "canonical-vertices-v1",
+      ...isPlainObject(definition.scoring?.weights) ? { weights: Object.fromEntries(Object.entries(definition.scoring.weights).sort(([left], [right]) => compareStableIdentifiers(left, right))) } : {}
+    }
+  };
+  if (isPlainObject(definition.startingVertices)) {
+    clone.startingVertices = Object.fromEntries(Object.entries(definition.startingVertices).sort(([left], [right]) => compareStableIdentifiers(left, right)).map(([player, value]) => [player, Array.isArray(value) ? [...value].sort(compareStableIdentifiers) : value]));
+  }
+  if (isPlainObject(definition.generator)) {
+    clone.generator = JSON.parse(stableStringify(definition.generator));
+  }
+  return clone;
+}
+function stableStringify(value) {
+  if (value === null || typeof value !== "object") return JSON.stringify(value);
+  if (Array.isArray(value)) return "[" + value.map(stableStringify).join(",") + "]";
+  return "{" + Object.keys(value).sort(compareStableIdentifiers).map(
+    (key3) => JSON.stringify(key3) + ":" + stableStringify(value[key3])
+  ).join(",") + "}";
+}
+function rightRotate(value, bits) {
+  return value >>> bits | value << 32 - bits;
+}
+function sha256Hex(message) {
+  const bytes = new TextEncoder().encode(String(message));
+  const bitLength = bytes.length * 8;
+  const paddedLength = bytes.length + 9 + 63 >> 6 << 6;
+  const data = new Uint8Array(paddedLength);
+  data.set(bytes);
+  data[bytes.length] = 128;
+  const lengthHigh = Math.floor(bitLength / 4294967296);
+  const lengthLow = bitLength >>> 0;
+  data[paddedLength - 8] = lengthHigh >>> 24 & 255;
+  data[paddedLength - 7] = lengthHigh >>> 16 & 255;
+  data[paddedLength - 6] = lengthHigh >>> 8 & 255;
+  data[paddedLength - 5] = lengthHigh & 255;
+  data[paddedLength - 4] = lengthLow >>> 24 & 255;
+  data[paddedLength - 3] = lengthLow >>> 16 & 255;
+  data[paddedLength - 2] = lengthLow >>> 8 & 255;
+  data[paddedLength - 1] = lengthLow & 255;
+  const constants = [
+    1116352408,
+    1899447441,
+    3049323471,
+    3921009573,
+    961987163,
+    1508970993,
+    2453635748,
+    2870763221,
+    3624381080,
+    310598401,
+    607225278,
+    1426881987,
+    1925078388,
+    2162078206,
+    2614888103,
+    3248222580,
+    3835390401,
+    4022224774,
+    264347078,
+    604807628,
+    770255983,
+    1249150122,
+    1555081692,
+    1996064986,
+    2554220882,
+    2821834349,
+    2952996808,
+    3210313671,
+    3336571891,
+    3584528711,
+    113926993,
+    338241895,
+    666307205,
+    773529912,
+    1294757372,
+    1396182291,
+    1695183700,
+    1986661051,
+    2177026350,
+    2456956037,
+    2730485921,
+    2820302411,
+    3259730800,
+    3345764771,
+    3516065817,
+    3600352804,
+    4094571909,
+    275423344,
+    430227734,
+    506948616,
+    659060556,
+    883997877,
+    958139571,
+    1322822218,
+    1537002063,
+    1747873779,
+    1955562222,
+    2024104815,
+    2227730452,
+    2361852424,
+    2428436474,
+    2756734187,
+    3204031479,
+    3329325298
+  ];
+  let h0 = 1779033703;
+  let h1 = 3144134277;
+  let h2 = 1013904242;
+  let h3 = 2773480762;
+  let h4 = 1359893119;
+  let h5 = 2600822924;
+  let h6 = 528734635;
+  let h7 = 1541459225;
+  const words = new Uint32Array(64);
+  for (let offset = 0; offset < data.length; offset += 64) {
+    for (let index = 0; index < 16; index += 1) {
+      const start = offset + index * 4;
+      words[index] = data[start] << 24 | data[start + 1] << 16 | data[start + 2] << 8 | data[start + 3];
+    }
+    for (let index = 16; index < 64; index += 1) {
+      const s0 = rightRotate(words[index - 15], 7) ^ rightRotate(words[index - 15], 18) ^ words[index - 15] >>> 3;
+      const s1 = rightRotate(words[index - 2], 17) ^ rightRotate(words[index - 2], 19) ^ words[index - 2] >>> 10;
+      words[index] = words[index - 16] + s0 + words[index - 7] + s1 >>> 0;
+    }
+    let a = h0;
+    let b = h1;
+    let c = h2;
+    let d = h3;
+    let e = h4;
+    let f = h5;
+    let g = h6;
+    let h = h7;
+    for (let index = 0; index < 64; index += 1) {
+      const s1 = rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25);
+      const choice = e & f ^ ~e & g;
+      const temp1 = h + s1 + choice + constants[index] + words[index] >>> 0;
+      const s0 = rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22);
+      const majority = a & b ^ a & c ^ b & c;
+      const temp2 = s0 + majority >>> 0;
+      h = g;
+      g = f;
+      f = e;
+      e = d + temp1 >>> 0;
+      d = c;
+      c = b;
+      b = a;
+      a = temp1 + temp2 >>> 0;
+    }
+    h0 = h0 + a >>> 0;
+    h1 = h1 + b >>> 0;
+    h2 = h2 + c >>> 0;
+    h3 = h3 + d >>> 0;
+    h4 = h4 + e >>> 0;
+    h5 = h5 + f >>> 0;
+    h6 = h6 + g >>> 0;
+    h7 = h7 + h >>> 0;
+  }
+  return [h0, h1, h2, h3, h4, h5, h6, h7].map((word) => word.toString(16).padStart(8, "0")).join("");
+}
+function validateBoardDefinition(raw, limits = {}) {
+  const errors = [];
+  const resolvedLimits = mergeLimits(limits);
+  if (!isPlainObject(raw)) {
+    addError(errors, "INVALID_DEFINITION", "$", "Board definition must be a plain JSON object.");
+    return { ok: false, errors, limits: resolvedLimits };
+  }
+  if (getJsonByteLength(raw) > resolvedLimits.maxBytes) {
+    addError(errors, "LIMIT_EXCEEDED", "$", "Serialized board definition exceeds maxBytes.");
+  }
+  if (raw.schemaVersion !== BOARD_DEFINITION_SCHEMA_VERSION) {
+    addError(errors, "UNSUPPORTED_SCHEMA", "schemaVersion", "Expected schemaVersion 1.");
+  }
+  if (raw.coordinateSystem !== "triangular-axial-v1") {
+    addError(
+      errors,
+      "UNSUPPORTED_COORDINATE_SYSTEM",
+      "coordinateSystem",
+      "Expected triangular-axial-v1."
+    );
+  }
+  if (!isPlainObject(raw.topology) || !VALID_TOPOLOGY_FAMILIES.has(raw.topology.family)) {
+    addError(errors, "INVALID_TOPOLOGY", "topology.family", "Expected planar or surface.");
+  }
+  if (isPlainObject(raw.topology) && raw.topology.movementStrategy != null && !["simple-rays-v1", "simple-rays-v2", "simple-rays-v3"].includes(raw.topology.movementStrategy)) {
+    addError(errors, "UNSUPPORTED_MOVEMENT_STRATEGY", "topology.movementStrategy", "Expected simple-rays-v1, simple-rays-v2 or simple-rays-v3.");
+  }
+  if (!Array.isArray(raw.vertices) || raw.vertices.length === 0) {
+    addError(errors, "INVALID_VERTICES", "vertices", "At least one vertex is required.");
+  } else if (raw.vertices.length > resolvedLimits.maxVertices) {
+    addError(errors, "LIMIT_EXCEEDED", "vertices", "Too many vertices.");
+  }
+  const verticesById = /* @__PURE__ */ new Map();
+  const coordinateIds = /* @__PURE__ */ new Map();
+  if (Array.isArray(raw.vertices)) {
+    raw.vertices.forEach((vertex, index) => {
+      const location = "vertices[" + index + "]";
+      if (!isPlainObject(vertex) || !isProtocolIdentifier(vertex.id)) {
+        addError(
+          errors,
+          "INVALID_VERTEX_ID",
+          location + ".id",
+          "Vertex id must use the board-topology ASCII identifier grammar."
+        );
+        return;
+      }
+      if (verticesById.has(vertex.id)) {
+        addError(errors, "DUPLICATE_VERTEX_ID", location + ".id", vertex.id);
+        return;
+      }
+      if (!Array.isArray(vertex.coordinate) || vertex.coordinate.length !== 2 || !vertex.coordinate.every(Number.isInteger) || vertex.coordinate.some((value2) => Math.abs(value2) > resolvedLimits.coordinateAbs)) {
+        addError(
+          errors,
+          "INVALID_COORDINATE",
+          location + ".coordinate",
+          "Coordinate must be two bounded integers."
+        );
+        return;
+      }
+      const key3 = vertex.coordinate.join(",");
+      if (coordinateIds.has(key3)) {
+        addError(errors, "DUPLICATE_VERTEX_COORDINATE", location + ".coordinate", key3);
+        return;
+      }
+      verticesById.set(vertex.id, { id: vertex.id, coordinate: [...vertex.coordinate] });
+      coordinateIds.set(key3, vertex.id);
+    });
+  }
+  if (!Array.isArray(raw.faces) || raw.faces.length === 0) {
+    addError(errors, "INVALID_FACES", "faces", "At least one triangular face is required.");
+  } else if (raw.faces.length > resolvedLimits.maxFaces) {
+    addError(errors, "LIMIT_EXCEEDED", "faces", "Too many faces.");
+  }
+  const faces = [];
+  const faceIds = /* @__PURE__ */ new Set();
+  const seenFaceVertexSets = /* @__PURE__ */ new Set();
+  if (Array.isArray(raw.faces)) {
+    raw.faces.forEach((face, index) => {
+      const location = "faces[" + index + "]";
+      if (!isPlainObject(face) || !isProtocolIdentifier(face.id)) {
+        addError(
+          errors,
+          "INVALID_FACE_ID",
+          location + ".id",
+          "Face id must use the board-topology ASCII identifier grammar."
+        );
+        return;
+      }
+      if (faceIds.has(face.id)) {
+        addError(errors, "DUPLICATE_FACE_ID", location + ".id", face.id);
+        return;
+      }
+      faceIds.add(face.id);
+      if (!Array.isArray(face.vertices) || face.vertices.length !== 3 || !face.vertices.every((id) => typeof id === "string")) {
+        addError(
+          errors,
+          "INVALID_FACE_VERTICES",
+          location + ".vertices",
+          "Faces must have exactly three vertex ids."
+        );
+        return;
+      }
+      if (new Set(face.vertices).size !== 3) {
+        addError(errors, "DEGENERATE_FACE", location + ".vertices", "Repeated face vertex.");
+        return;
+      }
+      const unknown = face.vertices.find((id) => !verticesById.has(id));
+      if (unknown) {
+        addError(errors, "UNKNOWN_FACE_VERTEX", location + ".vertices", unknown);
+        return;
+      }
+      const stored = { id: face.id, vertices: [...face.vertices] };
+      if (signedFaceArea(verticesById, stored) === 0) {
+        addError(errors, "DEGENERATE_FACE", location + ".vertices", "Zero coordinate area.");
+        return;
+      }
+      for (let sideIndex = 0; sideIndex < stored.vertices.length; sideIndex += 1) {
+        const from = verticesById.get(stored.vertices[sideIndex]).coordinate;
+        const to = verticesById.get(stored.vertices[(sideIndex + 1) % stored.vertices.length]).coordinate;
+        if (triangularDirectionIndex(from, to) < 0) {
+          addError(
+            errors,
+            "NON_UNIT_TRIANGULAR_EDGE",
+            location + ".vertices[" + sideIndex + "]",
+            stored.vertices[sideIndex] + "->" + stored.vertices[(sideIndex + 1) % stored.vertices.length]
+          );
+        }
+      }
+      const faceSetKey = [...stored.vertices].sort(compareStableIdentifiers).join("|");
+      if (seenFaceVertexSets.has(faceSetKey)) {
+        addError(errors, "DUPLICATE_FACE", location + ".vertices", faceSetKey);
+        return;
+      }
+      seenFaceVertexSets.add(faceSetKey);
+      faces.push(stored);
+    });
+  }
+  const { occurrences, byId: occurrenceById, byRawEdge } = buildOccurrences(faces);
+  if (occurrences.length > resolvedLimits.maxEdgeOccurrences) {
+    addError(errors, "LIMIT_EXCEEDED", "faces", "Too many edge occurrences.");
+  }
+  for (const [rawEdgeKey3, group] of byRawEdge) {
+    if (group.length > 2) {
+      addError(
+        errors,
+        "NON_MANIFOLD_EDGE",
+        "edge:" + rawEdgeKey3,
+        "A raw edge has " + group.length + " face occurrences."
+      );
+    }
+  }
+  const seamPairs = [];
+  const seamIds = /* @__PURE__ */ new Set();
+  const pairedOccurrences = /* @__PURE__ */ new Set();
+  if (raw.seamPairs != null && !Array.isArray(raw.seamPairs)) {
+    addError(errors, "INVALID_SEAM_PAIRS", "seamPairs", "Expected an array.");
+  }
+  if (Array.isArray(raw.seamPairs)) {
+    if (raw.seamPairs.length > resolvedLimits.maxSeamPairs) {
+      addError(errors, "LIMIT_EXCEEDED", "seamPairs", "Too many seam pairs.");
+    }
+    raw.seamPairs.forEach((pair, index) => {
+      const location = "seamPairs[" + index + "]";
+      if (!isPlainObject(pair) || !isProtocolIdentifier(pair.id)) {
+        addError(
+          errors,
+          "INVALID_SEAM_ID",
+          location + ".id",
+          "Seam id must use the board-topology ASCII identifier grammar."
+        );
+        return;
+      }
+      if (seamIds.has(pair.id)) {
+        addError(errors, "DUPLICATE_SEAM_ID", location + ".id", pair.id);
+        return;
+      }
+      seamIds.add(pair.id);
+      const left = occurrenceById.get(pair.edgeOccurrenceA);
+      const right = occurrenceById.get(pair.edgeOccurrenceB);
+      if (!left || !right) {
+        addError(
+          errors,
+          "UNKNOWN_EDGE_OCCURRENCE",
+          location,
+          String(pair.edgeOccurrenceA) + "," + String(pair.edgeOccurrenceB)
+        );
+        return;
+      }
+      if (left.id === right.id) {
+        addError(errors, "SELF_SEAM", location, left.id);
+        return;
+      }
+      if (!VALID_ENDPOINT_MAPS.has(Array.isArray(pair.endpointMap) ? pair.endpointMap.join(",") : "")) {
+        addError(errors, "INVALID_ENDPOINT_MAP", location + ".endpointMap", "Expected [0,1] or [1,0].");
+        return;
+      }
+      if ((byRawEdge.get(left.rawEdgeKey) ?? []).length !== 1 || (byRawEdge.get(right.rawEdgeKey) ?? []).length !== 1) {
+        addError(
+          errors,
+          "SEAM_REQUIRES_BOUNDARY_EDGE",
+          location,
+          "Only raw boundary edge occurrences can be paired."
+        );
+        return;
+      }
+      for (const occurrence of [left.id, right.id]) {
+        if (pairedOccurrences.has(occurrence)) {
+          addError(errors, "DUPLICATE_SEAM_OCCURRENCE", location, occurrence);
+        }
+        pairedOccurrences.add(occurrence);
+      }
+      seamPairs.push({
+        id: pair.id,
+        edgeOccurrenceA: left.id,
+        edgeOccurrenceB: right.id,
+        endpointMap: [...pair.endpointMap]
+      });
+    });
+  }
+  let startingVertices = void 0;
+  if (raw.startingVertices != null) {
+    if (!isPlainObject(raw.startingVertices)) {
+      addError(errors, "INVALID_STARTING_VERTICES", "startingVertices", "Expected a player-to-vertex object.");
+    } else {
+      const entries = Object.entries(raw.startingVertices);
+      if (entries.length > resolvedLimits.maxStarts) {
+        addError(errors, "LIMIT_EXCEEDED", "startingVertices", "Too many starting vertices.");
+      }
+      const starts = /* @__PURE__ */ new Set();
+      startingVertices = {};
+      for (const [player, rawValue] of entries) {
+        if (!isProtocolIdentifier(player)) {
+          addError(errors, "INVALID_STARTING_PLAYER_ID", "startingVertices." + player, "Invalid player id.");
+          continue;
+        }
+        const values = Array.isArray(rawValue) ? rawValue : [rawValue];
+        if (!values.length || values.length > resolvedLimits.maxStarts) {
+          addError(errors, "INVALID_STARTING_VERTICES", "startingVertices." + player, "Expected one to six vertices.");
+          continue;
+        }
+        let valid = true;
+        for (const vertexId of values) {
+          if (typeof vertexId !== "string" || !verticesById.has(vertexId)) {
+            addError(errors, "UNKNOWN_START_VERTEX", "startingVertices." + player, String(vertexId));
+            valid = false;
+          } else if (starts.has(vertexId)) {
+            addError(errors, "DUPLICATE_START_VERTEX", "startingVertices." + player, vertexId);
+            valid = false;
+          } else starts.add(vertexId);
+        }
+        if (valid) startingVertices[player] = Array.isArray(rawValue) ? [...values] : values[0];
+      }
+    }
+  }
+  let scoring = { strategy: "canonical-vertices-v1" };
+  if (raw.scoring != null) {
+    if (!isPlainObject(raw.scoring) || raw.scoring.strategy != null && raw.scoring.strategy !== "canonical-vertices-v1") {
+      addError(errors, "INVALID_SCORING", "scoring", "Expected canonical-vertices-v1.");
+    } else {
+      scoring = { strategy: raw.scoring.strategy ?? "canonical-vertices-v1" };
+      if (raw.scoring.weights != null) {
+        if (!isPlainObject(raw.scoring.weights)) {
+          addError(errors, "INVALID_SAMPLE_WEIGHT", "scoring.weights", "Expected an object.");
+        } else {
+          scoring.weights = {};
+          for (const [vertexId, weight] of Object.entries(raw.scoring.weights)) {
+            if (!verticesById.has(vertexId) || !Number.isInteger(weight) || weight <= 0) {
+              addError(errors, "INVALID_SAMPLE_WEIGHT", "scoring.weights." + vertexId, String(weight));
+            } else {
+              scoring.weights[vertexId] = weight;
+            }
+          }
+        }
+      }
+    }
+  }
+  if (isPlainObject(raw.generator) && !hasProtocolSafeObjectKeys(raw.generator)) {
+    addError(
+      errors,
+      "INVALID_GENERATOR_KEY",
+      "generator",
+      "Generator object keys must use the board-topology ASCII identifier grammar."
+    );
+  }
+  const value = {
+    schemaVersion: BOARD_DEFINITION_SCHEMA_VERSION,
+    coordinateSystem: "triangular-axial-v1",
+    topology: normalizeTopology(isPlainObject(raw.topology) ? raw.topology : { family: "planar" }),
+    vertices: [...verticesById.values()],
+    faces,
+    seamPairs,
+    ...startingVertices ? { startingVertices } : {},
+    scoring,
+    ...isPlainObject(raw.generator) ? { generator: JSON.parse(stableStringify(raw.generator)) } : {}
+  };
+  return errors.length ? { ok: false, errors, limits: resolvedLimits } : { ok: true, value, errors: [], limits: resolvedLimits };
+}
+function canonicalizeBoard(definition, limits = {}) {
+  const validation = validateBoardDefinition(definition, limits);
+  if (!validation.ok) return validation;
+  const canonicalDefinition = cloneAndSortDefinition(validation.value);
+  const payload = {
+    hashSchemaVersion: BOARD_HASH_SCHEMA_VERSION,
+    definition: canonicalDefinition
+  };
+  return {
+    ok: true,
+    definition: canonicalDefinition,
+    boardHash: sha256Hex(stableStringify(payload)),
+    errors: [],
+    limits: validation.limits
+  };
+}
+function isLegacyPoint(point, gridSize, boardShape) {
+  const [x, y] = point;
+  const radius = gridSize - 1;
+  if (x < 0 || y < 0) return false;
+  if (boardShape === "hexagon") {
+    return x <= 2 * radius && y <= 2 * radius && x + y >= radius && x + y <= 3 * radius;
+  }
+  return x + y <= radius;
+}
+function legacyVertexId(x, y) {
+  return "v:" + x + "," + y;
+}
+function createLegacyBoardDefinition({
+  gridSize = 5,
+  boardShape = "triangle"
+} = {}) {
+  if (!Number.isInteger(gridSize) || gridSize < 3 || !["triangle", "hexagon"].includes(boardShape)) {
+    throw new Error("Legacy board adapter requires gridSize >= 3 and triangle or hexagon.");
+  }
+  const radius = gridSize - 1;
+  const extent = boardShape === "hexagon" ? 2 * radius : radius;
+  const vertices = [];
+  for (let y = 0; y <= extent; y += 1) {
+    for (let x = 0; x <= extent; x += 1) {
+      if (isLegacyPoint([x, y], gridSize, boardShape)) {
+        vertices.push({ id: legacyVertexId(x, y), coordinate: [x, y] });
+      }
+    }
+  }
+  const faces = [];
+  const addFace = /* @__PURE__ */ __name((id, coordinates) => {
+    if (coordinates.every((point) => isLegacyPoint(point, gridSize, boardShape))) {
+      faces.push({ id, vertices: coordinates.map(([x, y]) => legacyVertexId(x, y)) });
+    }
+  }, "addFace");
+  for (let y = 0; y < extent; y += 1) {
+    for (let x = 0; x < extent; x += 1) {
+      addFace("u:" + x + "," + y, [[x, y], [x + 1, y], [x, y + 1]]);
+      addFace("d:" + x + "," + y, [[x + 1, y], [x + 1, y + 1], [x, y + 1]]);
+    }
+  }
+  return {
+    schemaVersion: BOARD_DEFINITION_SCHEMA_VERSION,
+    coordinateSystem: "triangular-axial-v1",
+    topology: {
+      family: "planar",
+      movementStrategy: "simple-rays-v1",
+      territoryStrategy: "surface-discrete-v1",
+      specialVertexPolicy: "stop",
+      preset: "legacy-" + boardShape
+    },
+    vertices,
+    faces,
+    seamPairs: [],
+    scoring: { strategy: "canonical-vertices-v1" }
+  };
+}
+var BOARD_TOPOLOGY_CONTRACT_VERSION, PROTOCOL_IDENTIFIER, BOARD_DEFINITION_SCHEMA_VERSION, BOARD_HASH_SCHEMA_VERSION, TRIANGULAR_UNIT_DIRECTIONS, DEFAULT_BOARD_LIMITS, VALID_ENDPOINT_MAPS, VALID_TOPOLOGY_FAMILIES, isPlainObject, own;
+var init_BoardDefinition = __esm({
+  "application-hard:BoardDefinition.js"() {
+    BOARD_TOPOLOGY_CONTRACT_VERSION = "board-topology-v1";
+    PROTOCOL_IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9:,_-]{0,127}$/;
+    __name(compareStableIdentifiers, "compareStableIdentifiers");
+    __name(isProtocolIdentifier, "isProtocolIdentifier");
+    __name(hasProtocolSafeObjectKeys, "hasProtocolSafeObjectKeys");
+    BOARD_DEFINITION_SCHEMA_VERSION = 1;
+    BOARD_HASH_SCHEMA_VERSION = "board-hash-v1";
+    TRIANGULAR_UNIT_DIRECTIONS = Object.freeze([
+      [1, 0],
+      [0, 1],
+      [-1, 1],
+      [-1, 0],
+      [0, -1],
+      [1, -1]
+    ]);
+    DEFAULT_BOARD_LIMITS = Object.freeze({
+      maxBytes: 1024 * 1024,
+      maxVertices: 1024,
+      maxFaces: 2048,
+      maxEdgeOccurrences: 4096,
+      maxSeamPairs: 512,
+      maxStarts: 6,
+      maxSamples: 4096,
+      coordinateAbs: 32768
+    });
+    VALID_ENDPOINT_MAPS = /* @__PURE__ */ new Set(["0,1", "1,0"]);
+    VALID_TOPOLOGY_FAMILIES = /* @__PURE__ */ new Set(["planar", "surface"]);
+    isPlainObject = /* @__PURE__ */ __name((value) => value != null && typeof value === "object" && !Array.isArray(value), "isPlainObject");
+    own = /* @__PURE__ */ __name((object, key3) => Object.prototype.hasOwnProperty.call(object, key3), "own");
+    __name(edgeOccurrenceId, "edgeOccurrenceId");
+    __name(splitEdgeOccurrenceId, "splitEdgeOccurrenceId");
+    __name(undirectedKey, "undirectedKey");
+    __name(triangularDirectionIndex, "triangularDirectionIndex");
+    __name(makeBoardError, "makeBoardError");
+    __name(addError, "addError");
+    __name(mergeLimits, "mergeLimits");
+    __name(getJsonByteLength, "getJsonByteLength");
+    __name(signedFaceArea, "signedFaceArea");
+    __name(buildOccurrences, "buildOccurrences");
+    __name(findDisconnectedVertexIds, "findDisconnectedVertexIds");
+    __name(normalizeTopology, "normalizeTopology");
+    __name(cloneAndSortDefinition, "cloneAndSortDefinition");
+    __name(stableStringify, "stableStringify");
+    __name(rightRotate, "rightRotate");
+    __name(sha256Hex, "sha256Hex");
+    __name(validateBoardDefinition, "validateBoardDefinition");
+    __name(canonicalizeBoard, "canonicalizeBoard");
+    __name(isLegacyPoint, "isLegacyPoint");
+    __name(legacyVertexId, "legacyVertexId");
+    __name(createLegacyBoardDefinition, "createLegacyBoardDefinition");
+  }
+});
+
+// application-hard:BoardTopology.js
+function rawEdgeKey(left, right) {
+  return undirectedKey(left, right);
+}
+function makeOccurrences(definition) {
+  const byId = /* @__PURE__ */ new Map();
+  const byRawEdge = /* @__PURE__ */ new Map();
+  for (const face of definition.faces) {
+    for (let sideIndex = 0; sideIndex < face.vertices.length; sideIndex += 1) {
+      const occurrence = {
+        id: edgeOccurrenceId(face.id, sideIndex),
+        faceId: face.id,
+        sideIndex,
+        vertices: [face.vertices[sideIndex], face.vertices[(sideIndex + 1) % face.vertices.length]]
+      };
+      occurrence.rawEdgeKey = rawEdgeKey(occurrence.vertices[0], occurrence.vertices[1]);
+      byId.set(occurrence.id, occurrence);
+      const group = byRawEdge.get(occurrence.rawEdgeKey) ?? [];
+      group.push(occurrence);
+      byRawEdge.set(occurrence.rawEdgeKey, group);
+    }
+  }
+  return { byId, byRawEdge };
+}
+function makeOccurrenceUnion(byRawEdge, definition) {
+  const ids = [...byRawEdge.values()].flat().map((occurrence) => occurrence.id);
+  const unionFind = new UnionFind(ids);
+  for (const occurrences of byRawEdge.values()) {
+    if (occurrences.length === 2) unionFind.union(occurrences[0].id, occurrences[1].id);
+  }
+  for (const pair of definition.seamPairs ?? []) {
+    unionFind.union(pair.edgeOccurrenceA, pair.edgeOccurrenceB);
+  }
+  return unionFind;
+}
+function canonicalVertexGroups(vertexUnion, vertices) {
+  const groups = /* @__PURE__ */ new Map();
+  for (const vertex of vertices) {
+    const root = vertexUnion.find(vertex.id);
+    const group = groups.get(root) ?? [];
+    group.push(vertex.id);
+    groups.set(root, group);
+  }
+  const orderedGroups = [...groups.values()].map((ids) => ids.sort(compareStableIdentifiers)).sort((left, right) => compareStableIdentifiers(left[0], right[0]));
+  const rawToCanonical = /* @__PURE__ */ new Map();
+  const canonicalVertices = orderedGroups.map((sourceVertexIds, index) => {
+    const id = "cv:" + index;
+    for (const sourceId of sourceVertexIds) rawToCanonical.set(sourceId, id);
+    return { id, sourceVertexIds };
+  });
+  return { rawToCanonical, canonicalVertices };
+}
+function directionIndex(coordinatesById, fromVertexId, toVertexId) {
+  const from = coordinatesById.get(fromVertexId);
+  const to = coordinatesById.get(toVertexId);
+  if (!from || !to) return -1;
+  return triangularDirectionIndex(from, to);
+}
+function endpointMapInverse(endpointMap) {
+  const inverse = new Array(endpointMap.length);
+  endpointMap.forEach((targetIndex, sourceIndex) => {
+    inverse[targetIndex] = sourceIndex;
+  });
+  return inverse;
+}
+function oppositeDirection(direction) {
+  return direction < 0 ? -1 : (direction + 3) % TRIANGULAR_UNIT_DIRECTIONS.length;
+}
+function faceSideForOccurrence(occurrence, facesById, coordinatesById) {
+  const face = facesById.get(occurrence.faceId);
+  const interiorVertexId = face.vertices[(occurrence.sideIndex + 2) % face.vertices.length];
+  const [leftVertexId, rightVertexId] = occurrence.vertices;
+  const left = coordinatesById.get(leftVertexId);
+  const right = coordinatesById.get(rightVertexId);
+  const interior = coordinatesById.get(interiorVertexId);
+  const signedSide = (right[0] - left[0]) * (interior[1] - left[1]) - (right[1] - left[1]) * (interior[0] - left[0]);
+  const endpointInteriorDirections = [
+    directionIndex(coordinatesById, leftVertexId, interiorVertexId),
+    directionIndex(coordinatesById, rightVertexId, interiorVertexId)
+  ];
+  return {
+    faceId: occurrence.faceId,
+    edgeOccurrenceId: occurrence.id,
+    orientedVertices: [...occurrence.vertices],
+    interiorVertexId,
+    faceSide: signedSide > 0 ? "left" : signedSide < 0 ? "right" : "degenerate",
+    endpointInteriorDirections,
+    endpointExitDirections: endpointInteriorDirections.map(oppositeDirection)
+  };
+}
+function createDirectionTransition(source, target, endpointMap, coordinatesById, facesById) {
+  const sourceFaceSide = faceSideForOccurrence(source, facesById, coordinatesById);
+  const targetFaceSide = faceSideForOccurrence(target, facesById, coordinatesById);
+  const endpointTransport = endpointMap.map((targetEndpointIndex, sourceEndpointIndex) => ({
+    sourceEndpointIndex,
+    targetEndpointIndex,
+    sourceExitDirectionIndex: sourceFaceSide.endpointExitDirections[sourceEndpointIndex],
+    targetEntryDirectionIndex: targetFaceSide.endpointInteriorDirections[targetEndpointIndex]
+  }));
+  return {
+    fromEdgeOccurrenceId: source.id,
+    toEdgeOccurrenceId: target.id,
+    endpointMap: [...endpointMap],
+    transportKind: "endpoint-face-side-v1",
+    sourceFaceSide,
+    targetFaceSide,
+    endpointTransport
+  };
+}
+function connectedComponents(nodes, adjacency) {
+  const unseen = new Set(nodes);
+  const components = [];
+  while (unseen.size) {
+    const start = unseen.values().next().value;
+    unseen.delete(start);
+    const component = [start];
+    const queue = [start];
+    while (queue.length) {
+      const current = queue.pop();
+      for (const next of adjacency.get(current) ?? []) {
+        if (unseen.delete(next)) {
+          component.push(next);
+          queue.push(next);
+        }
+      }
+    }
+    components.push(component);
+  }
+  return components;
+}
+function analyzeOrientability(edgeClasses) {
+  const adjacency = /* @__PURE__ */ new Map();
+  for (const edgeClass of edgeClasses) {
+    if (edgeClass.occurrences.length !== 2) continue;
+    const [left, right] = edgeClass.occurrences;
+    const sameDirection = left.canonicalVertices[0] === right.canonicalVertices[0] && left.canonicalVertices[1] === right.canonicalVertices[1];
+    const factor = sameDirection ? -1 : 1;
+    const leftEdges = adjacency.get(left.faceId) ?? [];
+    leftEdges.push({ faceId: right.faceId, factor });
+    adjacency.set(left.faceId, leftEdges);
+    const rightEdges = adjacency.get(right.faceId) ?? [];
+    rightEdges.push({ faceId: left.faceId, factor });
+    adjacency.set(right.faceId, rightEdges);
+  }
+  const orientation = /* @__PURE__ */ new Map();
+  for (const faceId of adjacency.keys()) {
+    if (orientation.has(faceId)) continue;
+    orientation.set(faceId, 1);
+    const queue = [faceId];
+    while (queue.length) {
+      const current = queue.pop();
+      for (const relation of adjacency.get(current) ?? []) {
+        const expected = orientation.get(current) * relation.factor;
+        if (orientation.has(relation.faceId)) {
+          if (orientation.get(relation.faceId) !== expected) return false;
+        } else {
+          orientation.set(relation.faceId, expected);
+          queue.push(relation.faceId);
+        }
+      }
+    }
+  }
+  return true;
+}
+function analyzeVertexLinks(canonicalVertices, faces, edgeClassByOccurrence, rawToCanonical) {
+  const links = new Map(canonicalVertices.map((vertex) => [vertex.id, /* @__PURE__ */ new Map()]));
+  for (const face of faces) {
+    for (let corner = 0; corner < face.vertices.length; corner += 1) {
+      const canonicalVertexId = rawToCanonical.get(face.vertices[corner]);
+      const previousOccurrenceId = edgeOccurrenceId(face.id, (corner + face.vertices.length - 1) % face.vertices.length);
+      const nextOccurrenceId = edgeOccurrenceId(face.id, corner);
+      const previousEdgeClassId = edgeClassByOccurrence.get(previousOccurrenceId);
+      const nextEdgeClassId = edgeClassByOccurrence.get(nextOccurrenceId);
+      const graph = links.get(canonicalVertexId);
+      const previousNeighbors = graph.get(previousEdgeClassId) ?? [];
+      previousNeighbors.push(nextEdgeClassId);
+      graph.set(previousEdgeClassId, previousNeighbors);
+      const nextNeighbors = graph.get(nextEdgeClassId) ?? [];
+      nextNeighbors.push(previousEdgeClassId);
+      graph.set(nextEdgeClassId, nextNeighbors);
+    }
+  }
+  const results = [];
+  for (const vertex of canonicalVertices) {
+    const graph = links.get(vertex.id);
+    const nodes = [...graph.keys()];
+    if (!nodes.length) {
+      results.push({ id: vertex.id, manifold: false, kind: "empty" });
+      continue;
+    }
+    const adjacency = new Map(nodes.map((node) => [node, new Set(graph.get(node))]));
+    const components = connectedComponents(nodes, adjacency);
+    const degrees = nodes.map((node) => (graph.get(node) ?? []).length);
+    const oneDegreeCount = degrees.filter((degree) => degree === 1).length;
+    const legalDegrees = degrees.every((degree) => degree === 1 || degree === 2);
+    const kind = components.length !== 1 ? "disconnected" : !legalDegrees ? "branched" : oneDegreeCount === 0 ? "cycle" : oneDegreeCount === 2 ? "path" : "branched";
+    results.push({
+      id: vertex.id,
+      manifold: kind === "cycle" || kind === "path",
+      kind,
+      incidentEdgeClassCount: nodes.length,
+      components: components.length
+    });
+  }
+  return results;
+}
+function analyzeBoardTopology(definition) {
+  const errors = [];
+  const vertexIds = definition.vertices.map((vertex) => vertex.id);
+  const coordinatesById = new Map(definition.vertices.map((vertex) => [vertex.id, vertex.coordinate]));
+  const facesById = new Map(definition.faces.map((face) => [face.id, face]));
+  const { byId: occurrenceById, byRawEdge } = makeOccurrences(definition);
+  const vertexUnion = new UnionFind(vertexIds);
+  const seamPairsByOccurrence = /* @__PURE__ */ new Map();
+  for (const pair of definition.seamPairs ?? []) {
+    const left = occurrenceById.get(pair.edgeOccurrenceA);
+    const right = occurrenceById.get(pair.edgeOccurrenceB);
+    if (!left || !right) {
+      errors.push(makeBoardError(
+        "UNKNOWN_EDGE_OCCURRENCE",
+        "seamPairs." + pair.id,
+        "Pair references an occurrence that is absent from the face set."
+      ));
+      continue;
+    }
+    vertexUnion.union(left.vertices[0], right.vertices[pair.endpointMap[0]]);
+    vertexUnion.union(left.vertices[1], right.vertices[pair.endpointMap[1]]);
+    seamPairsByOccurrence.set(left.id, { pair, other: right, endpointMap: pair.endpointMap });
+    seamPairsByOccurrence.set(right.id, {
+      pair,
+      other: left,
+      endpointMap: endpointMapInverse(pair.endpointMap)
+    });
+  }
+  const { rawToCanonical, canonicalVertices } = canonicalVertexGroups(vertexUnion, definition.vertices);
+  const occurrenceUnion = makeOccurrenceUnion(byRawEdge, definition);
+  const edgeClassGroups = /* @__PURE__ */ new Map();
+  for (const occurrence of occurrenceById.values()) {
+    const root = occurrenceUnion.find(occurrence.id);
+    const group = edgeClassGroups.get(root) ?? [];
+    group.push(occurrence);
+    edgeClassGroups.set(root, group);
+  }
+  const edgeClassByOccurrence = /* @__PURE__ */ new Map();
+  const edgeClasses = [...edgeClassGroups.values()].map((occurrences) => occurrences.sort((left, right) => compareStableIdentifiers(left.id, right.id))).sort((left, right) => compareStableIdentifiers(left[0].id, right[0].id)).map((occurrences, index) => {
+    const id = "ce:" + index;
+    const mapped = occurrences.map((occurrence) => ({
+      ...occurrence,
+      canonicalVertices: occurrence.vertices.map((vertexId) => rawToCanonical.get(vertexId))
+    }));
+    for (const occurrence of mapped) edgeClassByOccurrence.set(occurrence.id, id);
+    return { id, occurrences: mapped };
+  });
+  const canonicalAdjacency = new Map(canonicalVertices.map((vertex) => [vertex.id, /* @__PURE__ */ new Set()]));
+  for (const edgeClass of edgeClasses) {
+    const [left, right] = edgeClass.occurrences[0].canonicalVertices;
+    edgeClass.canonicalVertices = [left, right];
+    if (left === right) {
+      errors.push(makeBoardError(
+        "DEGENERATE_QUOTIENT_EDGE",
+        "edgeClasses." + edgeClass.id,
+        "A glued edge has identical canonical endpoints."
+      ));
+      continue;
+    }
+    canonicalAdjacency.get(left).add(right);
+    canonicalAdjacency.get(right).add(left);
+  }
+  const realBoundaryEdgeClassIds = edgeClasses.filter((edgeClass) => edgeClass.occurrences.length === 1).map((edgeClass) => edgeClass.id);
+  const realBoundaryVertexIds = /* @__PURE__ */ new Set();
+  for (const edgeClass of edgeClasses) {
+    if (edgeClass.occurrences.length !== 1) continue;
+    edgeClass.canonicalVertices.forEach((vertexId) => realBoundaryVertexIds.add(vertexId));
+  }
+  const boundaryAdjacency = new Map([...realBoundaryVertexIds].map((id) => [id, /* @__PURE__ */ new Set()]));
+  for (const edgeClass of edgeClasses) {
+    if (edgeClass.occurrences.length !== 1 || edgeClass.canonicalVertices[0] === edgeClass.canonicalVertices[1]) continue;
+    const [left, right] = edgeClass.canonicalVertices;
+    boundaryAdjacency.get(left).add(right);
+    boundaryAdjacency.get(right).add(left);
+  }
+  const boundaryComponents = connectedComponents([...realBoundaryVertexIds], boundaryAdjacency);
+  const vertexLinks = analyzeVertexLinks(canonicalVertices, definition.faces, edgeClassByOccurrence, rawToCanonical);
+  const specialVertices = vertexLinks.filter((link) => !link.manifold || link.kind !== "cycle" || link.incidentEdgeClassCount !== 6).map((link) => ({ ...link, stopOnAmbiguousContinuation: true }));
+  const directionTransitions = [];
+  const seenTransitions = /* @__PURE__ */ new Set();
+  for (const [occurrenceId, seam] of seamPairsByOccurrence) {
+    const key3 = occurrenceId + ">" + seam.other.id;
+    if (!seenTransitions.has(key3)) {
+      seenTransitions.add(key3);
+      directionTransitions.push(createDirectionTransition(
+        occurrenceById.get(occurrenceId),
+        seam.other,
+        seam.endpointMap,
+        coordinatesById,
+        facesById
+      ));
+    }
+  }
+  const orientable = analyzeOrientability(edgeClasses);
+  const eulerCharacteristic = canonicalVertices.length - edgeClasses.length + definition.faces.length;
+  const occurrenceRecords = [...occurrenceById.values()].map((occurrence) => ({
+    ...occurrence,
+    canonicalVertices: occurrence.vertices.map((vertexId) => rawToCanonical.get(vertexId)),
+    edgeClassId: edgeClassByOccurrence.get(occurrence.id),
+    ...seamPairsByOccurrence.has(occurrence.id) ? { seamPairId: seamPairsByOccurrence.get(occurrence.id).pair.id } : {}
+  })).sort((left, right) => compareStableIdentifiers(left.id, right.id));
+  return {
+    ok: errors.length === 0,
+    errors,
+    canonicalVertices,
+    rawToCanonical,
+    edgeClasses,
+    edgeClassByOccurrence,
+    edgeOccurrences: occurrenceRecords,
+    canonicalAdjacency,
+    realBoundaryEdgeClassIds,
+    realBoundaryVertexIds: [...realBoundaryVertexIds].sort(),
+    boundaryComponents: boundaryComponents.map((component) => component.sort()),
+    eulerCharacteristic,
+    orientable,
+    vertexLinks,
+    specialVertices,
+    directionTransitions
+  };
+}
+function transportExitIntoTargetFace(transition, sourceEndpointIndex, sourceDirectionIndex) {
+  const rule = transition?.endpointTransport?.find(
+    (entry) => entry.sourceEndpointIndex === sourceEndpointIndex && entry.sourceExitDirectionIndex === sourceDirectionIndex
+  );
+  return rule ? {
+    targetEndpointIndex: rule.targetEndpointIndex,
+    directionState: rule.targetEntryDirectionIndex
+  } : null;
+}
+function directionTransitionTargetsTargetFaceInterior(transition) {
+  if (!transition || transition.transportKind !== "endpoint-face-side-v1" || !transition.sourceFaceSide || !transition.targetFaceSide || !Array.isArray(transition.endpointTransport)) return false;
+  return transition.endpointTransport.every(
+    (rule) => rule.sourceExitDirectionIndex === oppositeDirection(
+      transition.sourceFaceSide.endpointInteriorDirections[rule.sourceEndpointIndex]
+    ) && rule.targetEntryDirectionIndex === transition.targetFaceSide.endpointInteriorDirections[rule.targetEndpointIndex]
+  );
+}
+function directionTransitionIsInverse(forward2, backward) {
+  if (!directionTransitionTargetsTargetFaceInterior(forward2) || !directionTransitionTargetsTargetFaceInterior(backward)) return false;
+  if (forward2.toEdgeOccurrenceId !== backward.fromEdgeOccurrenceId || forward2.fromEdgeOccurrenceId !== backward.toEdgeOccurrenceId) return false;
+  return forward2.endpointTransport.every((rule) => {
+    const inverse = backward.endpointTransport.find(
+      (candidate) => candidate.sourceEndpointIndex === rule.targetEndpointIndex && candidate.targetEndpointIndex === rule.sourceEndpointIndex
+    );
+    return inverse != null && rule.sourceExitDirectionIndex === oppositeDirection(inverse.targetEntryDirectionIndex) && rule.targetEntryDirectionIndex === oppositeDirection(inverse.sourceExitDirectionIndex);
+  });
+}
+function occurrenceExists(definition, occurrenceId) {
+  const parsed = splitEdgeOccurrenceId(occurrenceId);
+  return parsed != null && definition.faces.some(
+    (face) => face.id === parsed.faceId && parsed.sideIndex < face.vertices.length
+  );
+}
+var UnionFind, TRIANGULAR_DIRECTION_VECTORS;
+var init_BoardTopology = __esm({
+  "application-hard:BoardTopology.js"() {
+    init_BoardDefinition();
+    UnionFind = class {
+      static {
+        __name(this, "UnionFind");
+      }
+      constructor(ids = []) {
+        this.parent = new Map(ids.map((id) => [id, id]));
+        this.rank = new Map(ids.map((id) => [id, 0]));
+      }
+      find(id) {
+        const parent = this.parent.get(id);
+        if (parent == null) throw new Error("Unknown union-find id: " + id);
+        if (parent === id) return id;
+        const root = this.find(parent);
+        this.parent.set(id, root);
+        return root;
+      }
+      union(left, right) {
+        let leftRoot = this.find(left);
+        let rightRoot = this.find(right);
+        if (leftRoot === rightRoot) return leftRoot;
+        const leftRank = this.rank.get(leftRoot) ?? 0;
+        const rightRank = this.rank.get(rightRoot) ?? 0;
+        if (leftRank < rightRank || leftRank === rightRank && String(leftRoot) > String(rightRoot)) {
+          [leftRoot, rightRoot] = [rightRoot, leftRoot];
+        }
+        this.parent.set(rightRoot, leftRoot);
+        if (leftRank === rightRank) this.rank.set(leftRoot, leftRank + 1);
+        return leftRoot;
+      }
+    };
+    __name(rawEdgeKey, "rawEdgeKey");
+    __name(makeOccurrences, "makeOccurrences");
+    __name(makeOccurrenceUnion, "makeOccurrenceUnion");
+    __name(canonicalVertexGroups, "canonicalVertexGroups");
+    __name(directionIndex, "directionIndex");
+    __name(endpointMapInverse, "endpointMapInverse");
+    __name(oppositeDirection, "oppositeDirection");
+    __name(faceSideForOccurrence, "faceSideForOccurrence");
+    __name(createDirectionTransition, "createDirectionTransition");
+    __name(connectedComponents, "connectedComponents");
+    __name(analyzeOrientability, "analyzeOrientability");
+    __name(analyzeVertexLinks, "analyzeVertexLinks");
+    __name(analyzeBoardTopology, "analyzeBoardTopology");
+    TRIANGULAR_DIRECTION_VECTORS = TRIANGULAR_UNIT_DIRECTIONS;
+    __name(transportExitIntoTargetFace, "transportExitIntoTargetFace");
+    __name(directionTransitionTargetsTargetFaceInterior, "directionTransitionTargetsTargetFaceInterior");
+    __name(directionTransitionIsInverse, "directionTransitionIsInverse");
+    __name(occurrenceExists, "occurrenceExists");
+  }
+});
+
+// application-hard:BoardCompiler.js
+function deepFreeze(value, seen = /* @__PURE__ */ new Set()) {
+  if (value == null || typeof value !== "object" || seen.has(value)) return value;
+  seen.add(value);
+  for (const child of Object.values(value)) deepFreeze(child, seen);
+  return Object.freeze(value);
+}
+function mapAdjacencyToObject(adjacency) {
+  return Object.fromEntries([...adjacency.entries()].sort(([left], [right]) => compareStableIdentifiers(left, right)).map(([vertexId, neighbors]) => [vertexId, [...neighbors].sort()]));
+}
+function canonicalStartingVertices(definition, rawToCanonical) {
+  const errors = [];
+  const result = {};
+  const occupied = /* @__PURE__ */ new Set();
+  for (const [player, rawValue] of Object.entries(definition.startingVertices ?? {})) {
+    const roots = [];
+    for (const rawVertexId of Array.isArray(rawValue) ? rawValue : [rawValue]) {
+      const canonicalVertexId = rawToCanonical.get(rawVertexId);
+      if (!canonicalVertexId) {
+        errors.push(makeBoardError("UNKNOWN_START_VERTEX", "startingVertices." + player, rawVertexId));
+      } else if (occupied.has(canonicalVertexId)) {
+        errors.push(makeBoardError("DUPLICATE_START_VERTEX", "startingVertices." + player, canonicalVertexId));
+      } else {
+        occupied.add(canonicalVertexId);
+        roots.push(canonicalVertexId);
+      }
+    }
+    result[player] = roots;
+  }
+  return { errors, value: result };
+}
+function sampleWeights(definition, canonicalVertices) {
+  const errors = [];
+  const weights = {};
+  const rawWeights = definition.scoring?.weights ?? {};
+  for (const canonicalVertex of canonicalVertices) {
+    const sourceWeights = canonicalVertex.sourceVertexIds.map((rawVertexId) => rawWeights[rawVertexId] ?? 1);
+    if (new Set(sourceWeights).size > 1) {
+      errors.push(makeBoardError(
+        "CONFLICTING_CANONICAL_WEIGHT",
+        "scoring.weights." + canonicalVertex.id,
+        canonicalVertex.sourceVertexIds.join(",")
+      ));
+      continue;
+    }
+    weights[canonicalVertex.id] = sourceWeights[0];
+  }
+  return { errors, value: weights };
+}
+function renderCanonicalVertices(definition, topology) {
+  const coordinatesById = new Map(definition.vertices.map((vertex) => [vertex.id, vertex.coordinate]));
+  return topology.canonicalVertices.map((vertex) => ({
+    id: vertex.id,
+    sourceVertexIds: [...vertex.sourceVertexIds],
+    atlasCoordinates: vertex.sourceVertexIds.map((sourceVertexId) => [...coordinatesById.get(sourceVertexId)])
+  }));
+}
+function buildCompiledBoard(definition, boardHash, topology) {
+  const starts = canonicalStartingVertices(definition, topology.rawToCanonical);
+  const weights = sampleWeights(definition, topology.canonicalVertices);
+  const errors = [...topology.errors, ...starts.errors, ...weights.errors];
+  if (errors.length) return { ok: false, errors };
+  const canonicalVertices = renderCanonicalVertices(definition, topology);
+  const rawVertexToCanonical = Object.fromEntries([...topology.rawToCanonical.entries()].sort(([left], [right]) => compareStableIdentifiers(left, right)));
+  const sampleAdjacency = mapAdjacencyToObject(topology.canonicalAdjacency);
+  const samples = canonicalVertices.map((vertex) => ({
+    id: vertex.id,
+    weight: weights.value[vertex.id]
+  }));
+  const compiled = {
+    contractVersion: BOARD_TOPOLOGY_CONTRACT_VERSION,
+    schemaVersion: definition.schemaVersion,
+    rules: {
+      movementStrategy: definition.topology.movementStrategy,
+      territoryStrategy: definition.topology.territoryStrategy,
+      specialVertexPolicy: definition.topology.specialVertexPolicy
+    },
+    definition,
+    boardHash,
+    canonicalVertices,
+    rawVertexToCanonical,
+    canonicalAdjacency: sampleAdjacency,
+    sampleIds: samples.map((sample) => sample.id),
+    sampleWeights: weights.value,
+    sampleAdjacency,
+    realBoundarySampleIds: [...topology.realBoundaryVertexIds],
+    startingVertices: Object.fromEntries(Object.entries(starts.value).map(([player, roots]) => [player, roots[0]])),
+    startingRoots: starts.value,
+    edgeOccurrences: topology.edgeOccurrences,
+    edgeClasses: topology.edgeClasses.map((edgeClass) => ({
+      id: edgeClass.id,
+      canonicalVertices: [...edgeClass.canonicalVertices],
+      occurrences: edgeClass.occurrences.map((occurrence) => ({
+        id: occurrence.id,
+        faceId: occurrence.faceId,
+        sideIndex: occurrence.sideIndex,
+        vertices: [...occurrence.vertices],
+        canonicalVertices: [...occurrence.canonicalVertices]
+      }))
+    })),
+    realBoundaryEdgeClassIds: [...topology.realBoundaryEdgeClassIds],
+    boundaryComponents: topology.boundaryComponents.map((component) => [...component]),
+    eulerCharacteristic: topology.eulerCharacteristic,
+    orientable: topology.orientable,
+    vertexLinks: topology.vertexLinks.map((link) => ({ ...link })),
+    specialVertices: topology.specialVertices.map((vertex) => ({ ...vertex })),
+    directionTransitions: topology.directionTransitions.map((transition) => ({
+      ...transition,
+      endpointMap: [...transition.endpointMap],
+      directionMap: transition.directionMap ? [...transition.directionMap] : null
+    })),
+    atlas: {
+      pointCopies: canonicalVertices.flatMap((vertex) => vertex.atlasCoordinates.map((coordinate, index) => ({
+        canonicalVertexId: vertex.id,
+        sourceVertexId: vertex.sourceVertexIds[index],
+        coordinate: [...coordinate]
+      })))
+    }
+  };
+  return { ok: true, value: deepFreeze(compiled), errors: [] };
+}
+function compileBoard(definition, limits = {}) {
+  const canonicalized = canonicalizeBoard(definition, limits);
+  if (!canonicalized.ok) return canonicalized;
+  return buildCompiledBoard(
+    canonicalized.definition,
+    canonicalized.boardHash,
+    analyzeBoardTopology(canonicalized.definition)
+  );
+}
+function compileBoardOrThrow(definition, limits = {}) {
+  const result = compileBoard(definition, limits);
+  if (result.ok) return result.value;
+  const summary = result.errors.map((error) => error.code + "@" + error.location).join(", ");
+  throw new Error("Board compilation failed: " + summary);
+}
+function compileLegacyBoard(options = {}) {
+  return compileBoard(createLegacyBoardDefinition(options));
+}
+var init_BoardCompiler = __esm({
+  "application-hard:BoardCompiler.js"() {
+    init_BoardDefinition();
+    init_BoardTopology();
+    __name(deepFreeze, "deepFreeze");
+    __name(mapAdjacencyToObject, "mapAdjacencyToObject");
+    __name(canonicalStartingVertices, "canonicalStartingVertices");
+    __name(sampleWeights, "sampleWeights");
+    __name(renderCanonicalVertices, "renderCanonicalVertices");
+    __name(buildCompiledBoard, "buildCompiledBoard");
+    __name(compileBoard, "compileBoard");
+    __name(compileBoardOrThrow, "compileBoardOrThrow");
+    __name(compileLegacyBoard, "compileLegacyBoard");
+  }
+});
+
+// application-hard:TopologyStateCodec.js
+var TopologyStateCodec_exports = {};
+__export(TopologyStateCodec_exports, {
+  DEFAULT_TOPOLOGY_STATE_LIMITS: () => DEFAULT_TOPOLOGY_STATE_LIMITS,
+  TOPOLOGY_RULE_STATE_VERSION: () => TOPOLOGY_RULE_STATE_VERSION,
+  TOPOLOGY_STATE_FORMAT: () => TOPOLOGY_STATE_FORMAT,
+  TOPOLOGY_STATE_SCHEMA_VERSION: () => TOPOLOGY_STATE_SCHEMA_VERSION,
+  TopologyStateError: () => TopologyStateError,
+  decodeTopologyState: () => decodeTopologyState,
+  encodeTopologyState: () => encodeTopologyState
+});
+function fail(code, message) {
+  throw new TopologyStateError(code, message);
+}
+function isPlainObject2(value) {
+  if (value == null || typeof value !== "object" || Array.isArray(value)) return false;
+  const prototype = Object.getPrototypeOf(value);
+  return prototype === Object.prototype || prototype === null;
+}
+function assertPlainObject(value, label) {
+  if (!isPlainObject2(value)) fail("INVALID_OBJECT", label + " must be a plain JSON object.");
+}
+function assertOnlyKeys(value, allowed, label) {
+  for (const key3 of Object.keys(value)) {
+    if (!allowed.has(key3)) fail("UNEXPECTED_FIELD", label + "." + key3 + " is not supported by this state schema.");
+  }
+}
+function assertRequiredKeys(value, keys, label) {
+  for (const key3 of keys) {
+    if (!Object.hasOwn(value, key3)) fail("MISSING_FIELD", label + "." + key3 + " is required.");
+  }
+}
+function assertJsonValue(value, label, seen = /* @__PURE__ */ new Set()) {
+  if (value === null || typeof value === "string" || typeof value === "boolean") return;
+  if (typeof value === "number") {
+    if (!Number.isFinite(value)) fail("NON_JSON_VALUE", label + " contains a non-finite number.");
+    return;
+  }
+  if (Array.isArray(value)) {
+    if (seen.has(value)) fail("NON_JSON_VALUE", label + " contains a cycle.");
+    seen.add(value);
+    value.forEach((item, index) => assertJsonValue(item, label + "[" + index + "]", seen));
+    seen.delete(value);
+    return;
+  }
+  if (!isPlainObject2(value)) fail("NON_JSON_VALUE", label + " must contain only JSON values.");
+  if (seen.has(value)) fail("NON_JSON_VALUE", label + " contains a cycle.");
+  seen.add(value);
+  for (const [key3, child] of Object.entries(value)) assertJsonValue(child, label + "." + key3, seen);
+  seen.delete(value);
+}
+function cloneJson(value, label) {
+  assertJsonValue(value, label);
+  return JSON.parse(JSON.stringify(value));
+}
+function stateByteLength(value) {
+  return new TextEncoder().encode(JSON.stringify(value)).length;
+}
+function mergeLimits2(limits = {}) {
+  const merged = { ...DEFAULT_TOPOLOGY_STATE_LIMITS };
+  if (isPlainObject2(limits)) {
+    for (const key3 of Object.keys(merged)) {
+      if (Number.isInteger(limits[key3]) && limits[key3] > 0) merged[key3] = limits[key3];
+    }
+  }
+  return merged;
+}
+function sortedObject(entries) {
+  return Object.fromEntries([...entries].sort(([left], [right]) => compareStableIdentifiers(left, right)));
+}
+function assertIdentifier(value, label) {
+  if (typeof value !== "string" || !value.length) fail("INVALID_IDENTIFIER", label + " must be a non-empty string.");
+  return value;
+}
+function assertNonNegativeInteger(value, label) {
+  if (!Number.isInteger(value) || value < 0) fail("INVALID_INTEGER", label + " must be a non-negative integer.");
+  return value;
+}
+function assertBoundedArray(value, label, maximum) {
+  if (!Array.isArray(value)) fail("INVALID_ARRAY", label + " must be an array.");
+  if (value.length > maximum) fail("LIMIT_EXCEEDED", label + " exceeds its configured limit.");
+  return value;
+}
+function compileOrThrow(definition, limits) {
+  const compiled = compileBoard(definition, limits);
+  if (!compiled.ok) {
+    const details = compiled.errors.map((error) => error.code + "@" + error.location).join(", ");
+    fail("INVALID_BOARD_DEFINITION", "The embedded board definition is invalid: " + details);
+  }
+  return compiled.value;
+}
+function canonicalBoardFromInput(board, limits) {
+  assertPlainObject(board, "board");
+  if (!Object.hasOwn(board, "definition") || !Object.hasOwn(board, "boardHash")) {
+    fail("INVALID_COMPILED_BOARD", "board must provide definition and boardHash.");
+  }
+  const compiled = compileOrThrow(board.definition, limits);
+  if (typeof board.boardHash !== "string" || board.boardHash !== compiled.boardHash) {
+    fail("BOARD_HASH_MISMATCH", "The compiled board hash does not match its definition.");
+  }
+  return compiled;
+}
+function normalizeStrategies(value, boardRules) {
+  assertPlainObject(value, "strategies");
+  assertOnlyKeys(value, STRATEGY_KEYS, "strategies");
+  assertRequiredKeys(value, STRATEGY_KEYS, "strategies");
+  const result = {};
+  for (const key3 of STRATEGY_KEYS) {
+    assertIdentifier(value[key3], "strategies." + key3);
+    if (value[key3] !== boardRules[key3]) {
+      fail("STRATEGY_MISMATCH", "strategies." + key3 + " does not match the board definition.");
+    }
+    result[key3] = value[key3];
+  }
+  return result;
+}
+function canonicalStarts(value, sampleIds, maximumPlayers, label) {
+  assertPlainObject(value, label);
+  const entries = Object.entries(value);
+  if (entries.length > maximumPlayers) fail("LIMIT_EXCEEDED", label + " exceeds maxPlayers.");
+  const values = /* @__PURE__ */ new Set();
+  for (const [player, raw] of entries) {
+    assertIdentifier(player, label + " player");
+    const roots = Array.isArray(raw) ? raw : [raw];
+    if (!roots.length || roots.length > 6) fail("INVALID_START_ROOT_COUNT", label + "." + player);
+    for (const vertexId of roots) {
+      assertIdentifier(vertexId, label + "." + player);
+      if (!sampleIds.has(vertexId)) fail("UNKNOWN_CANONICAL_VERTEX", label + "." + player + " references " + vertexId);
+      if (values.has(vertexId)) fail("DUPLICATE_START_VERTEX", label + " repeats " + vertexId);
+      values.add(vertexId);
+    }
+  }
+  return sortedObject(entries);
+}
+function sameJson(left, right) {
+  return stableStringify(left) === stableStringify(right);
+}
+function normalizeVertexState(value, sampleIds, limits) {
+  assertPlainObject(value, "ruleState.vertexStateById");
+  const entries = Object.entries(value);
+  if (entries.length > limits.maxVertexStates) {
+    fail("LIMIT_EXCEEDED", "ruleState.vertexStateById exceeds maxVertexStates.");
+  }
+  const result = {};
+  for (const [vertexId, state] of entries) {
+    if (!sampleIds.has(vertexId)) fail("UNKNOWN_CANONICAL_VERTEX", "ruleState.vertexStateById." + vertexId);
+    assertPlainObject(state, "ruleState.vertexStateById." + vertexId);
+    assertOnlyKeys(state, VERTEX_STATE_KEYS, "ruleState.vertexStateById." + vertexId);
+    assertRequiredKeys(state, VERTEX_STATE_KEYS, "ruleState.vertexStateById." + vertexId);
+    assertIdentifier(state.owner, "ruleState.vertexStateById." + vertexId + ".owner");
+    if (typeof state.node !== "boolean" || typeof state.line !== "boolean") {
+      fail("INVALID_VERTEX_STATE", "ruleState.vertexStateById." + vertexId + " needs boolean node and line flags.");
+    }
+    if (!state.node && !state.line) {
+      fail("INVALID_VERTEX_STATE", "ruleState.vertexStateById." + vertexId + " has no node or line coverage.");
+    }
+    result[vertexId] = { owner: state.owner, node: state.node, line: state.line };
+  }
+  return sortedObject(Object.entries(result));
+}
+function normalizeSeamCrossing(value, label, knownOccurrences) {
+  assertPlainObject(value, label);
+  assertOnlyKeys(value, SEAM_CROSSING_KEYS, label);
+  assertRequiredKeys(value, SEAM_CROSSING_KEYS, label);
+  for (const key3 of ["fromEdgeOccurrenceId", "toEdgeOccurrenceId", "sourceVertexId", "targetVertexId"]) {
+    assertIdentifier(value[key3], label + "." + key3);
+  }
+  if (!knownOccurrences.has(value.fromEdgeOccurrenceId) || !knownOccurrences.has(value.toEdgeOccurrenceId)) {
+    fail("UNKNOWN_EDGE_OCCURRENCE", label + " references an edge occurrence outside the board.");
+  }
+  for (const key3 of ["sourceEndpointIndex", "targetEndpointIndex", "sourceDirectionState", "targetDirectionState"]) {
+    assertNonNegativeInteger(value[key3], label + "." + key3);
+  }
+  return {
+    fromEdgeOccurrenceId: value.fromEdgeOccurrenceId,
+    toEdgeOccurrenceId: value.toEdgeOccurrenceId,
+    sourceVertexId: value.sourceVertexId,
+    targetVertexId: value.targetVertexId,
+    sourceEndpointIndex: value.sourceEndpointIndex,
+    targetEndpointIndex: value.targetEndpointIndex,
+    sourceDirectionState: value.sourceDirectionState,
+    targetDirectionState: value.targetDirectionState
+  };
+}
+function normalizePath(value, index, sampleIds, knownOccurrences, limits) {
+  const label = "ruleState.logicPaths[" + index + "]";
+  assertPlainObject(value, label);
+  assertOnlyKeys(value, PATH_KEYS, label);
+  assertRequiredKeys(value, PATH_KEYS, label);
+  const result = {
+    pathId: assertIdentifier(value.pathId, label + ".pathId"),
+    owner: assertIdentifier(value.owner, label + ".owner"),
+    startVertexId: assertIdentifier(value.startVertexId, label + ".startVertexId"),
+    endVertexId: assertIdentifier(value.endVertexId, label + ".endVertexId"),
+    vertices: [],
+    edgeOccurrences: [],
+    seamCrossings: [],
+    directionState: assertNonNegativeInteger(value.directionState, label + ".directionState")
+  };
+  for (const vertexId of [result.startVertexId, result.endVertexId]) {
+    if (!sampleIds.has(vertexId)) fail("UNKNOWN_CANONICAL_VERTEX", label + " references " + vertexId);
+  }
+  const vertices = assertBoundedArray(value.vertices, label + ".vertices", limits.maxPathVertices);
+  if (vertices.length < 2) fail("INVALID_LOGIC_PATH", label + ".vertices must include two endpoints.");
+  for (const vertexId of vertices) {
+    assertIdentifier(vertexId, label + ".vertices");
+    if (!sampleIds.has(vertexId)) fail("UNKNOWN_CANONICAL_VERTEX", label + ".vertices references " + vertexId);
+    result.vertices.push(vertexId);
+  }
+  if (result.vertices[0] !== result.startVertexId || result.vertices[result.vertices.length - 1] !== result.endVertexId) {
+    fail("PATH_ENDPOINT_MISMATCH", label + " endpoints do not match vertices.");
+  }
+  const occurrences = assertBoundedArray(value.edgeOccurrences, label + ".edgeOccurrences", limits.maxPathEdgeOccurrences);
+  for (const occurrenceId of occurrences) {
+    assertIdentifier(occurrenceId, label + ".edgeOccurrences");
+    if (!knownOccurrences.has(occurrenceId)) fail("UNKNOWN_EDGE_OCCURRENCE", label + ".edgeOccurrences references " + occurrenceId);
+    result.edgeOccurrences.push(occurrenceId);
+  }
+  const crossings = assertBoundedArray(value.seamCrossings, label + ".seamCrossings", limits.maxSeamCrossingsPerPath);
+  result.seamCrossings = crossings.map((crossing, crossingIndex) => normalizeSeamCrossing(crossing, label + ".seamCrossings[" + crossingIndex + "]", knownOccurrences));
+  return result;
+}
+function normalizePassHistory(value, limits) {
+  const entries = assertBoundedArray(value, "ruleState.passHistory", limits.maxPassHistory);
+  return entries.map((entry, index) => {
+    const label = "ruleState.passHistory[" + index + "]";
+    assertPlainObject(entry, label);
+    assertOnlyKeys(entry, PASS_ENTRY_KEYS, label);
+    assertRequiredKeys(entry, PASS_ENTRY_KEYS, label);
+    return {
+      player: assertIdentifier(entry.player, label + ".player"),
+      turn: assertNonNegativeInteger(entry.turn, label + ".turn")
+    };
+  });
+}
+function normalizeRuleState(value, compiledBoard, limits) {
+  assertPlainObject(value, "ruleState");
+  assertOnlyKeys(value, RULE_STATE_KEYS, "ruleState");
+  assertRequiredKeys(value, RULE_STATE_KEYS, "ruleState");
+  if (value.stateVersion !== TOPOLOGY_RULE_STATE_VERSION) {
+    fail("UNSUPPORTED_RULE_STATE", "ruleState.stateVersion is unsupported.");
+  }
+  assertIdentifier(value.rulesVersion, "ruleState.rulesVersion");
+  if (typeof value.currentPlayer !== "string" && value.currentPlayer !== null) {
+    fail("INVALID_CURRENT_PLAYER", "ruleState.currentPlayer must be a player id or null.");
+  }
+  if (value.currentPlayer !== null) assertIdentifier(value.currentPlayer, "ruleState.currentPlayer");
+  const sampleIds = new Set(compiledBoard.sampleIds);
+  const starts = canonicalStarts(value.startingVertices, sampleIds, limits.maxPlayers, "ruleState.startingVertices");
+  const expectedStarts = Object.fromEntries(Object.entries(compiledBoard.startingRoots ?? compiledBoard.startingVertices).map(([player, value2]) => {
+    const roots = Array.isArray(value2) ? value2 : [value2];
+    return [player, Array.isArray(compiledBoard.definition.startingVertices?.[player]) ? roots : roots[0]];
+  }));
+  if (!sameJson(starts, expectedStarts)) {
+    fail("STARTING_VERTICES_MISMATCH", "ruleState.startingVertices does not match the embedded board.");
+  }
+  const vertexStateById = normalizeVertexState(value.vertexStateById, sampleIds, limits);
+  const occurrenceIds = new Set((compiledBoard.edgeOccurrences ?? []).map((occurrence) => occurrence.id));
+  const rawPaths = assertBoundedArray(value.logicPaths, "ruleState.logicPaths", limits.maxLogicPaths);
+  const pathIds = /* @__PURE__ */ new Set();
+  const logicPaths = rawPaths.map((path, index) => {
+    const normalized = normalizePath(path, index, sampleIds, occurrenceIds, limits);
+    if (pathIds.has(normalized.pathId)) fail("DUPLICATE_PATH_ID", "ruleState.logicPaths repeats " + normalized.pathId);
+    pathIds.add(normalized.pathId);
+    return normalized;
+  });
+  const historyHashes = assertBoundedArray(value.historyHashes, "ruleState.historyHashes", limits.maxHistoryHashes);
+  const historySet = /* @__PURE__ */ new Set();
+  for (const hash of historyHashes) {
+    assertIdentifier(hash, "ruleState.historyHashes");
+    if (historySet.has(hash)) fail("DUPLICATE_HISTORY_HASH", "ruleState.historyHashes repeats " + hash);
+    historySet.add(hash);
+  }
+  if (value.superkoPolicy !== "enforce") {
+    fail("INVALID_SUPERKO_POLICY", "ruleState.superkoPolicy must be enforce.");
+  }
+  const consecutivePasses = assertNonNegativeInteger(value.consecutivePasses, "ruleState.consecutivePasses");
+  const passHistory = normalizePassHistory(value.passHistory, limits);
+  const resignedPlayers = assertBoundedArray(value.resignedPlayers, "ruleState.resignedPlayers", limits.maxResignedPlayers);
+  const resignedSet = /* @__PURE__ */ new Set();
+  for (const player of resignedPlayers) {
+    assertIdentifier(player, "ruleState.resignedPlayers");
+    if (resignedSet.has(player)) fail("DUPLICATE_RESIGNED_PLAYER", "ruleState.resignedPlayers repeats " + player);
+    resignedSet.add(player);
+  }
+  if (typeof value.gameOver !== "boolean") fail("INVALID_GAME_OVER", "ruleState.gameOver must be boolean.");
+  if (value.terminal !== null) assertPlainObject(value.terminal, "ruleState.terminal");
+  if (value.gameOver && value.terminal === null) {
+    fail("MISSING_TERMINAL", "A finished game must carry a terminal summary.");
+  }
+  if (!value.gameOver && value.terminal !== null) {
+    fail("UNEXPECTED_TERMINAL", "An unfinished game cannot carry a terminal summary.");
+  }
+  const terminal = value.terminal === null ? null : cloneJson(value.terminal, "ruleState.terminal");
+  return {
+    stateVersion: TOPOLOGY_RULE_STATE_VERSION,
+    rulesVersion: value.rulesVersion,
+    currentPlayer: value.currentPlayer,
+    startingVertices: starts,
+    vertexStateById,
+    logicPaths,
+    historyHashes: [...historyHashes],
+    superkoPolicy: "enforce",
+    consecutivePasses,
+    passHistory,
+    resignedPlayers: [...resignedPlayers],
+    gameOver: value.gameOver,
+    terminal,
+    turnCount: assertNonNegativeInteger(value.turnCount, "ruleState.turnCount"),
+    positionRevision: assertNonNegativeInteger(value.positionRevision, "ruleState.positionRevision")
+  };
+}
+function stateDocumentFromCompiledBoard(compiledBoard, ruleState, limits) {
+  const strategies = {
+    movementStrategy: compiledBoard.rules.movementStrategy,
+    territoryStrategy: compiledBoard.rules.territoryStrategy,
+    specialVertexPolicy: compiledBoard.rules.specialVertexPolicy
+  };
+  const normalizedRuleState = normalizeRuleState(ruleState, compiledBoard, limits);
+  return {
+    format: TOPOLOGY_STATE_FORMAT,
+    schemaVersion: TOPOLOGY_STATE_SCHEMA_VERSION,
+    contractVersion: BOARD_TOPOLOGY_CONTRACT_VERSION,
+    boardDefinition: cloneJson(compiledBoard.definition, "board.definition"),
+    boardHash: compiledBoard.boardHash,
+    strategies,
+    ruleState: normalizedRuleState
+  };
+}
+function assertDocumentEnvelope(document, limits) {
+  assertPlainObject(document, "topology state");
+  assertOnlyKeys(document, STATE_KEYS, "topology state");
+  assertRequiredKeys(document, STATE_KEYS, "topology state");
+  if (document.format !== TOPOLOGY_STATE_FORMAT) fail("UNSUPPORTED_FORMAT", "Unsupported topology state format.");
+  if (document.schemaVersion !== TOPOLOGY_STATE_SCHEMA_VERSION) {
+    fail("UNSUPPORTED_STATE_SCHEMA", "Unsupported topology state schema version.");
+  }
+  if (document.contractVersion !== BOARD_TOPOLOGY_CONTRACT_VERSION) {
+    fail("UNSUPPORTED_CONTRACT", "Topology contract version is unsupported.");
+  }
+  if (stateByteLength(document) > limits.maxStateBytes) {
+    fail("LIMIT_EXCEEDED", "Topology state exceeds maxStateBytes.");
+  }
+}
+function parseStateInput(json) {
+  if (typeof json === "string") {
+    try {
+      return JSON.parse(json);
+    } catch {
+      fail("INVALID_JSON", "Topology state text is not valid JSON.");
+    }
+  }
+  return json;
+}
+function encodeTopologyState(board, ruleState, limits = {}) {
+  const resolvedLimits = mergeLimits2(limits);
+  const compiledBoard = canonicalBoardFromInput(board, limits);
+  const document = stateDocumentFromCompiledBoard(compiledBoard, ruleState, resolvedLimits);
+  if (stateByteLength(document) > resolvedLimits.maxStateBytes) {
+    fail("LIMIT_EXCEEDED", "Topology state exceeds maxStateBytes.");
+  }
+  return cloneJson(document, "topology state");
+}
+function decodeTopologyState(json, limits = {}) {
+  const resolvedLimits = mergeLimits2(limits);
+  const input = parseStateInput(json);
+  assertDocumentEnvelope(input, resolvedLimits);
+  const definitionClone = cloneJson(input.boardDefinition, "boardDefinition");
+  const compiledBoard = compileOrThrow(definitionClone, limits);
+  if (input.boardHash !== compiledBoard.boardHash) {
+    fail("BOARD_HASH_MISMATCH", "Stored boardHash does not match the embedded definition.");
+  }
+  if (!sameJson(input.boardDefinition, compiledBoard.definition)) {
+    fail("NONCANONICAL_DEFINITION", "Stored boardDefinition is not canonical; it cannot be silently rewritten.");
+  }
+  const strategies = normalizeStrategies(input.strategies, compiledBoard.rules);
+  const ruleState = normalizeRuleState(input.ruleState, compiledBoard, resolvedLimits);
+  return {
+    format: TOPOLOGY_STATE_FORMAT,
+    schemaVersion: TOPOLOGY_STATE_SCHEMA_VERSION,
+    contractVersion: BOARD_TOPOLOGY_CONTRACT_VERSION,
+    board: compiledBoard,
+    boardDefinition: cloneJson(compiledBoard.definition, "compiled definition"),
+    boardHash: compiledBoard.boardHash,
+    strategies,
+    ruleState
+  };
+}
+var TOPOLOGY_STATE_FORMAT, TOPOLOGY_STATE_SCHEMA_VERSION, TOPOLOGY_RULE_STATE_VERSION, DEFAULT_TOPOLOGY_STATE_LIMITS, STATE_KEYS, STRATEGY_KEYS, RULE_STATE_KEYS, VERTEX_STATE_KEYS, PATH_KEYS, SEAM_CROSSING_KEYS, PASS_ENTRY_KEYS, TopologyStateError;
+var init_TopologyStateCodec = __esm({
+  "application-hard:TopologyStateCodec.js"() {
+    init_BoardDefinition();
+    init_BoardCompiler();
+    TOPOLOGY_STATE_FORMAT = "lifeline-topology-state";
+    TOPOLOGY_STATE_SCHEMA_VERSION = 1;
+    TOPOLOGY_RULE_STATE_VERSION = 1;
+    DEFAULT_TOPOLOGY_STATE_LIMITS = Object.freeze({
+      maxStateBytes: 1024 * 1024,
+      maxPlayers: 6,
+      maxVertexStates: 4096,
+      maxLogicPaths: 4096,
+      maxPathVertices: 4096,
+      maxPathEdgeOccurrences: 4096,
+      maxSeamCrossingsPerPath: 4096,
+      maxHistoryHashes: 32768,
+      maxPassHistory: 32768,
+      maxResignedPlayers: 6
+    });
+    STATE_KEYS = /* @__PURE__ */ new Set([
+      "format",
+      "schemaVersion",
+      "contractVersion",
+      "boardDefinition",
+      "boardHash",
+      "strategies",
+      "ruleState"
+    ]);
+    STRATEGY_KEYS = /* @__PURE__ */ new Set([
+      "movementStrategy",
+      "territoryStrategy",
+      "specialVertexPolicy"
+    ]);
+    RULE_STATE_KEYS = /* @__PURE__ */ new Set([
+      "stateVersion",
+      "rulesVersion",
+      "currentPlayer",
+      "startingVertices",
+      "vertexStateById",
+      "logicPaths",
+      "historyHashes",
+      "superkoPolicy",
+      "consecutivePasses",
+      "passHistory",
+      "resignedPlayers",
+      "gameOver",
+      "terminal",
+      "turnCount",
+      "positionRevision"
+    ]);
+    VERTEX_STATE_KEYS = /* @__PURE__ */ new Set(["owner", "node", "line"]);
+    PATH_KEYS = /* @__PURE__ */ new Set([
+      "pathId",
+      "owner",
+      "startVertexId",
+      "endVertexId",
+      "vertices",
+      "edgeOccurrences",
+      "seamCrossings",
+      "directionState"
+    ]);
+    SEAM_CROSSING_KEYS = /* @__PURE__ */ new Set([
+      "fromEdgeOccurrenceId",
+      "toEdgeOccurrenceId",
+      "sourceVertexId",
+      "targetVertexId",
+      "sourceEndpointIndex",
+      "targetEndpointIndex",
+      "sourceDirectionState",
+      "targetDirectionState"
+    ]);
+    PASS_ENTRY_KEYS = /* @__PURE__ */ new Set(["player", "turn"]);
+    TopologyStateError = class extends Error {
+      static {
+        __name(this, "TopologyStateError");
+      }
+      constructor(code, message) {
+        super(message);
+        this.name = "TopologyStateError";
+        this.code = code;
+      }
+    };
+    __name(fail, "fail");
+    __name(isPlainObject2, "isPlainObject");
+    __name(assertPlainObject, "assertPlainObject");
+    __name(assertOnlyKeys, "assertOnlyKeys");
+    __name(assertRequiredKeys, "assertRequiredKeys");
+    __name(assertJsonValue, "assertJsonValue");
+    __name(cloneJson, "cloneJson");
+    __name(stateByteLength, "stateByteLength");
+    __name(mergeLimits2, "mergeLimits");
+    __name(sortedObject, "sortedObject");
+    __name(assertIdentifier, "assertIdentifier");
+    __name(assertNonNegativeInteger, "assertNonNegativeInteger");
+    __name(assertBoundedArray, "assertBoundedArray");
+    __name(compileOrThrow, "compileOrThrow");
+    __name(canonicalBoardFromInput, "canonicalBoardFromInput");
+    __name(normalizeStrategies, "normalizeStrategies");
+    __name(canonicalStarts, "canonicalStarts");
+    __name(sameJson, "sameJson");
+    __name(normalizeVertexState, "normalizeVertexState");
+    __name(normalizeSeamCrossing, "normalizeSeamCrossing");
+    __name(normalizePath, "normalizePath");
+    __name(normalizePassHistory, "normalizePassHistory");
+    __name(normalizeRuleState, "normalizeRuleState");
+    __name(stateDocumentFromCompiledBoard, "stateDocumentFromCompiledBoard");
+    __name(assertDocumentEnvelope, "assertDocumentEnvelope");
+    __name(parseStateInput, "parseStateInput");
+    __name(encodeTopologyState, "encodeTopologyState");
+    __name(decodeTopologyState, "decodeTopologyState");
+  }
+});
+
+// application-hard:TopologyAIAdapter.js
+var TopologyAIAdapter_exports = {};
+__export(TopologyAIAdapter_exports, {
+  TOPOLOGY_AI_ADAPTER_VERSION: () => TOPOLOGY_AI_ADAPTER_VERSION,
+  TOPOLOGY_AI_PASS: () => TOPOLOGY_AI_PASS,
+  TOPOLOGY_AI_ROUTE: () => TOPOLOGY_AI_ROUTE,
+  TOPOLOGY_AI_STATE_VERSION: () => TOPOLOGY_AI_STATE_VERSION,
+  buildTopologyAIState: () => buildTopologyAIState,
+  computeTopologyDistances: () => computeTopologyDistances,
+  describeTopologyAI: () => describeTopologyAI,
+  rankTopologyCandidates: () => rankTopologyCandidates,
+  validateTopologyAIRequest: () => validateTopologyAIRequest
+});
+function adapterError(code, location, detail = "") {
+  return { code, location, detail };
+}
+function cloneJson2(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+function compiledSamples(board) {
+  if (!isPlainObject3(board) || typeof board.boardHash !== "string" || !board.boardHash) {
+    throw new TypeError("A compiled board with a boardHash is required.");
+  }
+  if (!Array.isArray(board.sampleIds) || board.sampleIds.length === 0 || board.sampleIds.some((id) => typeof id !== "string" || !id)) {
+    throw new TypeError("Compiled board sampleIds must be non-empty canonical strings.");
+  }
+  const samples = new Set(board.sampleIds);
+  if (samples.size !== board.sampleIds.length) {
+    throw new TypeError("Compiled board sampleIds must be unique.");
+  }
+  if (!isPlainObject3(board.sampleAdjacency) && !(board.sampleAdjacency instanceof Map)) {
+    throw new TypeError("Compiled board sampleAdjacency is required.");
+  }
+  return samples;
+}
+function adjacencyValues(adjacency, id) {
+  return adjacency instanceof Map ? adjacency.get(id) ?? [] : adjacency[id] ?? [];
+}
+function graphFor(board) {
+  const samples = compiledSamples(board);
+  const graph = /* @__PURE__ */ new Map();
+  for (const id of samples) {
+    const values = adjacencyValues(board.sampleAdjacency, id);
+    if (!Array.isArray(values)) throw new TypeError("sampleAdjacency." + id + " must be an array.");
+    const seen = /* @__PURE__ */ new Set();
+    for (const neighbor of values) {
+      if (typeof neighbor !== "string" || !samples.has(neighbor)) {
+        throw new TypeError("sampleAdjacency." + id + " references an unknown sample.");
+      }
+      if (neighbor === id || seen.has(neighbor)) {
+        throw new TypeError("sampleAdjacency." + id + " is not a simple graph neighborhood.");
+      }
+      seen.add(neighbor);
+    }
+    graph.set(id, [...seen].sort());
+  }
+  for (const [id, neighbors] of graph) {
+    for (const neighbor of neighbors) {
+      if (!graph.get(neighbor).includes(id)) {
+        throw new TypeError("sampleAdjacency must be symmetric: " + id + " / " + neighbor);
+      }
+    }
+  }
+  return { samples, graph };
+}
+function normalizeCanonicalIds(value, samples, location, { allowPass = false } = {}) {
+  if (!Array.isArray(value)) throw new TypeError(location + " must be an array.");
+  const result = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const id of value) {
+    if (id === TOPOLOGY_AI_PASS && allowPass) {
+      if (seen.has(id)) throw new TypeError(location + " contains duplicate PASS.");
+      seen.add(id);
+      result.push(id);
+      continue;
+    }
+    if (typeof id !== "string" || !samples.has(id)) {
+      throw new TypeError(location + " contains an unknown canonical vertex.");
+    }
+    if (seen.has(id)) throw new TypeError(location + " contains duplicate canonical vertices.");
+    seen.add(id);
+    result.push(id);
+  }
+  return result;
+}
+function normalizeCoverage(raw, samples) {
+  if (!isPlainObject3(raw)) throw new TypeError("coverageByPlayer must be a plain object.");
+  const result = {};
+  const owners = /* @__PURE__ */ new Map();
+  for (const playerId of Object.keys(raw).sort()) {
+    if (typeof playerId !== "string" || !playerId) {
+      throw new TypeError("coverageByPlayer has an invalid player identifier.");
+    }
+    const ids = normalizeCanonicalIds(raw[playerId], samples, "coverageByPlayer." + playerId);
+    for (const id of ids) {
+      const owner = owners.get(id);
+      if (owner && owner !== playerId) {
+        throw new TypeError("coverageByPlayer overlaps at " + id);
+      }
+      owners.set(id, playerId);
+    }
+    result[playerId] = ids.slice().sort();
+  }
+  return result;
+}
+function normalizeLogicalPaths(raw, samples) {
+  if (raw == null) return {};
+  if (!isPlainObject3(raw)) throw new TypeError("logicalPathsByPlayer must be a plain object.");
+  const result = {};
+  for (const playerId of Object.keys(raw).sort()) {
+    if (!Array.isArray(raw[playerId])) throw new TypeError("logicalPathsByPlayer." + playerId + " must be an array.");
+    const ids = /* @__PURE__ */ new Set();
+    result[playerId] = raw[playerId].map((path, index) => {
+      if (!isPlainObject3(path) || typeof path.pathId !== "string" || !path.pathId) {
+        throw new TypeError("logicalPathsByPlayer." + playerId + "[" + index + "].pathId is required.");
+      }
+      if (ids.has(path.pathId)) throw new TypeError("logicalPathsByPlayer." + playerId + " duplicates " + path.pathId);
+      ids.add(path.pathId);
+      const vertices = normalizeCanonicalIds(
+        path.vertices,
+        samples,
+        "logicalPathsByPlayer." + playerId + "[" + index + "].vertices"
+      );
+      if (vertices.length < 2) throw new TypeError("A logical path needs at least two vertices.");
+      return { ...cloneJson2(path), vertices };
+    }).sort((left, right) => compareStableIdentifiers(left.pathId, right.pathId));
+  }
+  return result;
+}
+function describeTopologyAI(board) {
+  compiledSamples(board);
+  const family = board.definition?.topology?.family ?? "unknown";
+  return Object.freeze({
+    adapterVersion: TOPOLOGY_AI_ADAPTER_VERSION,
+    boardHash: board.boardHash,
+    topologyFamily: family,
+    route: TOPOLOGY_AI_ROUTE,
+    requiresGenericGraphSearch: true,
+    fixedShapeModelsAllowed: false,
+    strengthVerified: false
+  });
+}
+function computeTopologyDistances(board, sourceVertexIds, options = {}) {
+  const { samples, graph } = graphFor(board);
+  const sources = normalizeCanonicalIds(sourceVertexIds, samples, "sourceVertexIds");
+  const blocked = new Set(normalizeCanonicalIds(options.blockedVertexIds ?? [], samples, "blockedVertexIds"));
+  const distances2 = Object.fromEntries([...samples].sort().map((id) => [id, null]));
+  const queue = [];
+  for (const source of sources) {
+    if (blocked.has(source) || distances2[source] !== null) continue;
+    distances2[source] = 0;
+    queue.push(source);
+  }
+  for (let cursor = 0; cursor < queue.length; cursor += 1) {
+    const current = queue[cursor];
+    for (const next of graph.get(current)) {
+      if (blocked.has(next) || distances2[next] !== null) continue;
+      distances2[next] = distances2[current] + 1;
+      queue.push(next);
+    }
+  }
+  return distances2;
+}
+function rankTopologyCandidates(board, legalMoveIds, options = {}) {
+  const { samples, graph } = graphFor(board);
+  const legal = normalizeCanonicalIds(legalMoveIds, samples, "legalMoveIds", { allowPass: true });
+  const anchors = normalizeCanonicalIds(options.anchorVertexIds ?? [], samples, "anchorVertexIds");
+  const distances2 = anchors.length ? computeTopologyDistances(board, anchors, {
+    blockedVertexIds: options.blockedVertexIds ?? []
+  }) : Object.fromEntries([...samples].map((id) => [id, null]));
+  const candidates = legal.filter((id) => id !== TOPOLOGY_AI_PASS).map((vertexId) => ({
+    vertexId,
+    distance: distances2[vertexId],
+    degree: graph.get(vertexId).length
+  })).sort((left, right) => {
+    const leftDistance = left.distance ?? Number.POSITIVE_INFINITY;
+    const rightDistance = right.distance ?? Number.POSITIVE_INFINITY;
+    return leftDistance - rightDistance || right.degree - left.degree || compareStableIdentifiers(left.vertexId, right.vertexId);
+  });
+  if (legal.includes(TOPOLOGY_AI_PASS)) {
+    candidates.push({ vertexId: TOPOLOGY_AI_PASS, distance: null, degree: 0, isPass: true });
+  }
+  return candidates;
+}
+function buildTopologyAIState(board, state) {
+  const samples = compiledSamples(board);
+  if (!isPlainObject3(state)) throw new TypeError("state must be a plain object.");
+  if (typeof state.rulesVersion !== "string" || !state.rulesVersion) {
+    throw new TypeError("state.rulesVersion is required.");
+  }
+  if (!Number.isInteger(state.positionRevision) || state.positionRevision < 0) {
+    throw new TypeError("state.positionRevision must be a non-negative integer.");
+  }
+  if (typeof state.currentPlayer !== "string" || !state.currentPlayer) {
+    throw new TypeError("state.currentPlayer is required.");
+  }
+  const legalMoveIds = normalizeCanonicalIds(state.legalMoveIds ?? [], samples, "state.legalMoveIds", { allowPass: true });
+  const coverageByPlayer = normalizeCoverage(state.coverageByPlayer ?? {}, samples);
+  const logicalPathsByPlayer = normalizeLogicalPaths(state.logicalPathsByPlayer, samples);
+  if (state.historyHashes != null && (!Array.isArray(state.historyHashes) || state.historyHashes.some((hash) => typeof hash !== "string" || !hash))) {
+    throw new TypeError("state.historyHashes must be an array of non-empty strings.");
+  }
+  const definition = board.definition ?? null;
+  if (!isPlainObject3(definition)) throw new TypeError("Compiled board definition is required.");
+  return {
+    contractVersion: TOPOLOGY_AI_STATE_VERSION,
+    boardHash: board.boardHash,
+    boardDefinition: cloneJson2(definition),
+    rulesVersion: state.rulesVersion,
+    positionRevision: state.positionRevision,
+    currentPlayer: state.currentPlayer,
+    legalMoveIds: [...legalMoveIds],
+    coverageByPlayer,
+    logicalPathsByPlayer,
+    historyHashes: [...state.historyHashes ?? []].sort()
+  };
+}
+function validateTopologyAIRequest(board, request, options = {}) {
+  const errors = [];
+  let samples;
+  try {
+    samples = compiledSamples(board);
+  } catch (error) {
+    return { ok: false, errors: [adapterError("INVALID_COMPILED_BOARD", "board", error.message)] };
+  }
+  if (!isPlainObject3(request)) {
+    return { ok: false, errors: [adapterError("INVALID_REQUEST", "$", "Expected a plain object.")] };
+  }
+  if (request.contractVersion !== TOPOLOGY_AI_ADAPTER_VERSION) {
+    errors.push(adapterError("UNSUPPORTED_CONTRACT", "contractVersion", TOPOLOGY_AI_ADAPTER_VERSION));
+  }
+  if (request.boardHash !== board.boardHash) {
+    errors.push(adapterError("BOARD_HASH_MISMATCH", "boardHash", String(request.boardHash ?? "")));
+  }
+  if (typeof request.rulesVersion !== "string" || !request.rulesVersion) {
+    errors.push(adapterError("MISSING_RULES_VERSION", "rulesVersion"));
+  } else if (options.rulesVersion && request.rulesVersion !== options.rulesVersion) {
+    errors.push(adapterError("RULES_VERSION_MISMATCH", "rulesVersion", request.rulesVersion));
+  }
+  if (!Number.isInteger(request.positionRevision) || request.positionRevision < 0) {
+    errors.push(adapterError("INVALID_POSITION_REVISION", "positionRevision"));
+  } else if (Number.isInteger(options.positionRevision) && request.positionRevision !== options.positionRevision) {
+    errors.push(adapterError("POSITION_REVISION_MISMATCH", "positionRevision", String(request.positionRevision)));
+  }
+  if (typeof request.currentPlayer !== "string" || !request.currentPlayer) {
+    errors.push(adapterError("MISSING_CURRENT_PLAYER", "currentPlayer"));
+  } else if (options.currentPlayer && request.currentPlayer !== options.currentPlayer) {
+    errors.push(adapterError("CURRENT_PLAYER_MISMATCH", "currentPlayer", request.currentPlayer));
+  }
+  if (request.modelRoute != null && request.modelRoute !== TOPOLOGY_AI_ROUTE) {
+    errors.push(adapterError("LEGACY_FIXED_SHAPE_ROUTE", "modelRoute", String(request.modelRoute)));
+  }
+  let legalMoveIds = null;
+  try {
+    legalMoveIds = normalizeCanonicalIds(request.legalMoveIds, samples, "legalMoveIds", { allowPass: true });
+  } catch (error) {
+    errors.push(adapterError("INVALID_LEGAL_MOVES", "legalMoveIds", error.message));
+  }
+  let state = null;
+  try {
+    state = buildTopologyAIState(board, request.state);
+  } catch (error) {
+    errors.push(adapterError("INVALID_TOPOLOGY_STATE", "state", error.message));
+  }
+  if (state && state.boardHash !== request.boardHash) {
+    errors.push(adapterError("STATE_BOARD_HASH_MISMATCH", "state.boardHash", state.boardHash));
+  }
+  if (state && (state.rulesVersion !== request.rulesVersion || state.positionRevision !== request.positionRevision || state.currentPlayer !== request.currentPlayer)) {
+    errors.push(adapterError(
+      "STATE_REQUEST_MISMATCH",
+      "state",
+      "rulesVersion, positionRevision and currentPlayer must match the request."
+    ));
+  }
+  if (state && legalMoveIds && JSON.stringify(state.legalMoveIds) !== JSON.stringify(legalMoveIds)) {
+    errors.push(adapterError("STATE_LEGAL_MOVES_MISMATCH", "state.legalMoveIds"));
+  }
+  return errors.length ? { ok: false, errors } : { ok: true, value: { ...cloneJson2(request), legalMoveIds, state }, errors: [] };
+}
+var TOPOLOGY_AI_ADAPTER_VERSION, TOPOLOGY_AI_STATE_VERSION, TOPOLOGY_AI_ROUTE, TOPOLOGY_AI_PASS, isPlainObject3, own2;
+var init_TopologyAIAdapter = __esm({
+  "application-hard:TopologyAIAdapter.js"() {
+    init_BoardDefinition();
+    TOPOLOGY_AI_ADAPTER_VERSION = "topology-ai-v1";
+    TOPOLOGY_AI_STATE_VERSION = "topology-ai-state-v1";
+    TOPOLOGY_AI_ROUTE = "topology-generic-search-v1";
+    TOPOLOGY_AI_PASS = "PASS";
+    isPlainObject3 = /* @__PURE__ */ __name((value) => value != null && typeof value === "object" && !Array.isArray(value), "isPlainObject");
+    own2 = /* @__PURE__ */ __name((value, key3) => Object.prototype.hasOwnProperty.call(value, key3), "own");
+    __name(adapterError, "adapterError");
+    __name(cloneJson2, "cloneJson");
+    __name(compiledSamples, "compiledSamples");
+    __name(adjacencyValues, "adjacencyValues");
+    __name(graphFor, "graphFor");
+    __name(normalizeCanonicalIds, "normalizeCanonicalIds");
+    __name(normalizeCoverage, "normalizeCoverage");
+    __name(normalizeLogicalPaths, "normalizeLogicalPaths");
+    __name(describeTopologyAI, "describeTopologyAI");
+    __name(computeTopologyDistances, "computeTopologyDistances");
+    __name(rankTopologyCandidates, "rankTopologyCandidates");
+    __name(buildTopologyAIState, "buildTopologyAIState");
+    __name(validateTopologyAIRequest, "validateTopologyAIRequest");
+  }
+});
+
+// application-hard:RootStability.js
+function stabilityPointKey(point) {
+  if (Array.isArray(point)) return `${point[0]},${point[1]}`;
+  if (point && typeof point === "object") return String(point.vertexId ?? point.id);
+  return String(point);
+}
+function explicitPaths(engine, player) {
+  const topologyPaths = engine.topologyPaths?.[player];
+  if (topologyPaths instanceof Map) {
+    return [...topologyPaths.values()].map((path) => ({
+      id: path.pathId,
+      from: path.startVertexId,
+      to: path.endVertexId,
+      vertices: path.vertices
+    }));
+  }
+  const paths = [];
+  for (const id of engine._getEdges?.(player) ?? engine.edges?.[player] ?? []) {
+    if (typeof id !== "string") continue;
+    const ends = id.split("|");
+    if (ends.length !== 2) continue;
+    const from = ends[0].split(",").map(Number), to = ends[1].split(",").map(Number);
+    if (from.length !== 2 || to.length !== 2 || ![...from, ...to].every(Number.isFinite)) continue;
+    paths.push({ id, from, to, vertices: engine.getLinePoints(from, to) });
+  }
+  return paths;
+}
+function computeRootStability(engine, player = engine.currentPlayer) {
+  const friendly = new Set((engine._getPlayerNodes?.(player) ?? []).map(stabilityPointKey));
+  const roots = engine.initialRoots?.[player] ?? engine.compiledBoard?.startingRoots?.[player] ?? (engine.initialPositions?.[player] ? [engine.initialPositions[player]] : []);
+  const rootKeys = [...new Set(roots.map(stabilityPointKey))].filter((key3) => friendly.has(key3));
+  const certified = new Set(rootKeys), queue = [...rootKeys];
+  const dependencies = /* @__PURE__ */ new Map(), rules = [], certifiedPaths = /* @__PURE__ */ new Set();
+  for (const path of explicitPaths(engine, player)) {
+    const from = stabilityPointKey(path.from), to = stabilityPointKey(path.to);
+    const vertices = (path.vertices ?? []).map(stabilityPointKey);
+    if (from === to || vertices.length < 2 || !friendly.has(from) || !friendly.has(to)) continue;
+    if (vertices[0] !== from || vertices.at(-1) !== to) {
+      if (vertices[0] !== to || vertices.at(-1) !== from) continue;
+      vertices.reverse();
+    }
+    const interior = vertices.slice(1, -1);
+    if (!interior.every((key3) => friendly.has(key3))) continue;
+    for (const [source, target] of [[from, to], [to, from]]) {
+      const required = /* @__PURE__ */ new Set([source, ...interior]);
+      if (required.has(target)) continue;
+      const rule = { target, pathId: path.id, remaining: required.size };
+      rules.push(rule);
+      for (const key3 of required) {
+        if (!dependencies.has(key3)) dependencies.set(key3, []);
+        dependencies.get(key3).push(rule);
+      }
+    }
+  }
+  for (let i = 0; i < queue.length; i += 1) {
+    for (const rule of dependencies.get(queue[i]) ?? []) {
+      rule.remaining -= 1;
+      if (rule.remaining !== 0) continue;
+      certifiedPaths.add(rule.pathId);
+      if (!certified.has(rule.target)) {
+        certified.add(rule.target);
+        queue.push(rule.target);
+      }
+    }
+  }
+  return {
+    version: ROOT_STABILITY_VERSION,
+    kind: "sufficient-only",
+    complete: true,
+    player,
+    rootKeys,
+    nodeKeys: [...certified],
+    nodeCount: certified.size,
+    certifiedPathIds: [...certifiedPaths]
+  };
+}
+var ROOT_STABILITY_VERSION;
+var init_RootStability = __esm({
+  "application-hard:RootStability.js"() {
+    ROOT_STABILITY_VERSION = "root-stability-v1";
+    __name(stabilityPointKey, "stabilityPointKey");
+    __name(explicitPaths, "explicitPaths");
+    __name(computeRootStability, "computeRootStability");
+  }
+});
+
+// application-hard:EncirclementFeatures.js
+function computeEncirclementFeatures(engine, owner, check2 = () => {
+}) {
+  const actor = engine.currentPlayer;
+  if (engine.gameOver || actor === owner || engine.resignedPlayers.has(actor)) {
+    return { pressure: 0, components: 0, enemyNodes: 0, legalMoves: 0, insideMoves: 0 };
+  }
+  const enemyNodes = new Set(engine._getPlayerNodes(actor).map(stabilityPointKey));
+  let components;
+  if (engine.isTopologyBoard) {
+    if (engine.hasPendingTerritoryUpdate()) engine._updateTerritories();
+    check2();
+    const all = engine.cachedTerritories[owner]?.components ?? [];
+    const closed = (engine.compiledBoard.realBoundarySampleIds ?? []).length === 0;
+    const maxSize = Math.max(0, ...all.map((c) => c.sampleIds.length));
+    components = all.filter((c) => !c.touchesRealBoundary && c.containsEnemy && (!closed || all.length > 1 && c.sampleIds.length < maxSize)).map((c) => new Set(c.sampleIds));
+  } else {
+    const positions = engine.validPositions, index = new Map(positions.map((point, i) => [stabilityPointKey(point), i]));
+    const wall = new Set([...engine._getPlayerNodes(owner), ...engine._getPlayerLines(owner)].map(stabilityPointKey));
+    const boundary = new Set(engine._boundaryIdxs), seen = /* @__PURE__ */ new Set(), found = [];
+    for (let i = 0; i < positions.length; i++) {
+      check2();
+      const id = stabilityPointKey(positions[i]);
+      if (wall.has(id) || seen.has(id)) continue;
+      const queue = [positions[i]], part = /* @__PURE__ */ new Set([id]);
+      seen.add(id);
+      let touches = boundary.has(i), contains = enemyNodes.has(id);
+      for (let cursor = 0; cursor < queue.length; cursor++) {
+        check2();
+        for (const next of engine.getAdjacentPositions(queue[cursor])) {
+          const nextKey = stabilityPointKey(next);
+          if (wall.has(nextKey) || seen.has(nextKey)) continue;
+          seen.add(nextKey);
+          part.add(nextKey);
+          queue.push(next);
+          touches ||= boundary.has(index.get(nextKey));
+          contains ||= enemyNodes.has(nextKey);
+        }
+      }
+      if (!touches && contains) found.push(part);
+    }
+    components = found;
+  }
+  const inside = new Set(components.flatMap((part) => [...part]));
+  const enclosedNodes = [...enemyNodes].filter((id) => inside.has(id)).length;
+  if (!enclosedNodes) return { pressure: 0, components: 0, enemyNodes: 0, legalMoves: 0, insideMoves: 0 };
+  let legalMoves = 0, insideMoves = 0;
+  for (const point of engine.validPositions) {
+    check2();
+    if (!engine._evaluateMove(point, actor).legal) continue;
+    legalMoves++;
+    if (inside.has(stabilityPointKey(point))) insideMoves++;
+  }
+  check2();
+  const freedom = 1 + legalMoves;
+  return {
+    pressure: enclosedNodes * (1 + insideMoves) / (freedom * freedom),
+    components: components.length,
+    enemyNodes: enclosedNodes,
+    legalMoves,
+    insideMoves
+  };
+}
+var init_EncirclementFeatures = __esm({
+  "application-hard:EncirclementFeatures.js"() {
+    init_RootStability();
+    __name(computeEncirclementFeatures, "computeEncirclementFeatures");
+  }
+});
+
+// application-hard:TopologySearchAI.js
+var TopologySearchAI_exports = {};
+__export(TopologySearchAI_exports, {
+  searchTopologyMoves: () => searchTopologyMoves
+});
+function searchTopologyMoves(engine, options = {}) {
+  if (!engine?.isTopologyBoard) throw new TypeError("Topology search requires a topology engine.");
+  const aiPlayer = options.aiPlayer ?? engine.currentPlayer;
+  if (engine.gameOver || engine.currentPlayer !== aiPlayer) {
+    throw new Error("Topology search requires the current player in an unfinished game.");
+  }
+  const started = now();
+  const timeLimitMs = Math.max(25, Math.min(5e3, Number(options.timeLimitMs) || 3e3));
+  const deadline = Number.isFinite(options.deadline) ? options.deadline : started + timeLimitMs;
+  const maxNodes = Math.max(1, Math.min(5e4, Math.floor(Number(options.maxNodes) || 5e4)));
+  const maxDepth = Math.max(1, Math.min(12, Math.floor(Number(options.maxDepth) || 2)));
+  const topN = Math.max(1, Math.min(10, Math.floor(Number(options.topN) || 1)));
+  const stabilityWeight = Number.isFinite(options.stabilityWeight) ? options.stabilityWeight : 100;
+  const original = engine._captureTopologyState();
+  const originalBatch = engine._isReplayingBatch;
+  const originalDefer = engine.deferTerritoryUpdates;
+  const hadOwnHasValidMoves = Object.hasOwn(engine, "_hasValidMoves");
+  const originalHasValidMoves = engine._hasValidMoves;
+  const players = [...engine.activePlayers];
+  const playerIndex = new Map(players.map((player, index) => [player, index]));
+  const aiIndex = playerIndex.get(aiPlayer);
+  let nodes = 0;
+  let completedDepth = 0;
+  let budgetExceeded = false;
+  let rootCount = 0;
+  let completed = [];
+  let partial = [];
+  let legalRoots = [];
+  let firstLegalRoot = null;
+  let legalEnumerationComplete = false;
+  let partialIterationDiscarded = false;
+  let opponentActions = 0;
+  let maxOpponentActionsOnVisitedPath = 0;
+  const opponentActionCounts = new Map(players.filter((player) => player !== aiPlayer && !engine.resignedPlayers.has(player)).map((player) => [player, 0]));
+  let maxOpponentRoundsOnVisitedPath = 0;
+  const checkBudget = /* @__PURE__ */ __name(() => {
+    if (nodes >= maxNodes || now() >= deadline) throw LIMIT;
+  }, "checkBudget");
+  const evaluate2 = /* @__PURE__ */ __name(() => {
+    checkBudget();
+    if (engine.hasPendingTerritoryUpdate()) engine._updateTerritories();
+    checkBudget();
+    const scores = engine.getScoreboard();
+    checkBudget();
+    const survivors = new Set(engine._getRemainingPlayers());
+    const winner = engine.gameOver ? engine.getWinner() : null;
+    return players.map((player) => {
+      if (!survivors.has(player)) return -1e8;
+      if (winner && winner !== "DRAW") return winner === player ? 1e8 : -1e8;
+      const strongestOpponent = Math.max(0, ...players.filter((other) => other !== player && survivors.has(other)).map((other) => scores[other]?.area ?? 0));
+      const stableNodes = engine.gameOver || stabilityWeight === 0 ? 0 : computeRootStability(engine, player).nodeCount;
+      checkBudget();
+      const pressure = engine.gameOver ? 0 : computeEncirclementFeatures(engine, player, checkBudget).pressure;
+      return 1e3 * ((scores[player]?.area ?? 0) - strongestOpponent) + stabilityWeight * stableNodes + 50 * pressure + (engine.gameOver ? 0 : engine._getPlayerNodes(player).length);
+    });
+  }, "evaluate");
+  const orderedActions = /* @__PURE__ */ __name(() => {
+    const actor = engine.currentPlayer;
+    const legal = [];
+    for (const vertexId of engine.validPositions) {
+      checkBudget();
+      const result = engine._evaluateMove(vertexId, actor);
+      if (result.legal) {
+        legal.push({ vertexId, isAttack: result.isAttack });
+        if (actor === aiPlayer && firstLegalRoot == null) firstLegalRoot = vertexId;
+      }
+    }
+    checkBudget();
+    const priorities = new Map(legal.map((move) => [move.vertexId, move.isAttack ? 1 : 0]));
+    const ordered = rankTopologyCandidates(engine.compiledBoard, legal.map((move) => move.vertexId), {
+      anchorVertexIds: engine._getPlayerNodes(actor)
+    }).map((move) => move.vertexId);
+    checkBudget();
+    ordered.sort((a, b) => priorities.get(b) - priorities.get(a));
+    return [...ordered, TOPOLOGY_AI_PASS];
+  }, "orderedActions");
+  const withAction = /* @__PURE__ */ __name((action, visit) => {
+    const state = engine._captureTopologyState();
+    const actor = engine.currentPlayer;
+    const isOpponentAction = actor !== aiPlayer;
+    let counted = false;
+    try {
+      const result = action === TOPOLOGY_AI_PASS ? engine.skipTurn() : engine.playMove(action);
+      if (!result.success) throw new Error("Search generated an illegal topology action: " + result.reason);
+      nodes += 1;
+      if (isOpponentAction) {
+        opponentActions++;
+        opponentActionCounts.set(actor, (opponentActionCounts.get(actor) ?? 0) + 1);
+        counted = true;
+      }
+      maxOpponentActionsOnVisitedPath = Math.max(maxOpponentActionsOnVisitedPath, opponentActions);
+      if (opponentActionCounts.size) {
+        maxOpponentRoundsOnVisitedPath = Math.max(
+          maxOpponentRoundsOnVisitedPath,
+          Math.min(...opponentActionCounts.values())
+        );
+      }
+      return visit();
+    } finally {
+      if (counted) {
+        opponentActions--;
+        opponentActionCounts.set(actor, opponentActionCounts.get(actor) - 1);
+      }
+      engine._restoreTopologyState(state);
+    }
+  }, "withAction");
+  const descend = /* @__PURE__ */ __name((depth) => {
+    checkBudget();
+    if (engine.gameOver || depth === 0) return evaluate2();
+    const actorIndex = playerIndex.get(engine.currentPlayer);
+    const actions = orderedActions();
+    let best = null;
+    for (const action of actions) {
+      checkBudget();
+      const value = withAction(action, () => descend(depth - 1));
+      if (best == null || value[actorIndex] > best[actorIndex]) best = value;
+    }
+    return best ?? evaluate2();
+  }, "descend");
+  const sortResults = /* @__PURE__ */ __name((results) => results.sort((a, b) => b.score - a.score || a.order - b.order), "sortResults");
+  try {
+    engine._isReplayingBatch = true;
+    engine.deferTerritoryUpdates = true;
+    engine._hasValidMoves = function(player) {
+      for (const vertexId of this.validPositions) {
+        checkBudget();
+        if (this._evaluateMove(vertexId, player).legal) return true;
+      }
+      return false;
+    };
+    try {
+      legalRoots = orderedActions();
+      legalEnumerationComplete = true;
+    } catch (error) {
+      if (error !== LIMIT) throw error;
+      budgetExceeded = true;
+      legalRoots = firstLegalRoot == null ? [] : [firstLegalRoot];
+    }
+    rootCount = legalRoots.length;
+    if (!budgetExceeded && engine.consecutiveSkips >= engine._getRemainingPlayers().length - 1) {
+      let winsByPass = false;
+      try {
+        checkBudget();
+        winsByPass = withAction(TOPOLOGY_AI_PASS, () => {
+          checkBudget();
+          const won = engine.gameOver && engine.getWinner() === aiPlayer;
+          checkBudget();
+          return won;
+        });
+      } catch (error) {
+        if (error !== LIMIT) throw error;
+        budgetExceeded = true;
+      }
+      if (winsByPass) {
+        completed = [{ action: TOPOLOGY_AI_PASS, score: 1e8, order: rootCount - 1 }];
+      }
+    }
+    if (!completed.length && !budgetExceeded) {
+      for (let depth = 1; depth <= maxDepth; depth += 1) {
+        const iteration = [];
+        const iterationStartNodes = nodes;
+        try {
+          for (let order3 = 0; order3 < legalRoots.length; order3 += 1) {
+            checkBudget();
+            const action = legalRoots[order3];
+            const value = withAction(action, () => descend(depth - 1));
+            iteration.push({ action, score: value[aiIndex], order: order3 });
+          }
+          completed = sortResults(iteration);
+          completedDepth = depth;
+        } catch (error) {
+          if (error !== LIMIT) throw error;
+          budgetExceeded = true;
+          if (!completed.length) partial = sortResults(iteration);
+          else partialIterationDiscarded = nodes > iterationStartNodes;
+          break;
+        }
+      }
+    }
+    const candidates = completed.length ? completed : partial;
+    const fallback = candidates.length ? candidates : legalRoots.length ? [{ action: legalRoots[0], score: null, order: 0 }] : [];
+    const moves = fallback.slice(0, topN).map(({ action, score }) => action === TOPOLOGY_AI_PASS ? { type: "pass", point: null, score } : { type: "move", point: action, vertexId: action, score });
+    return {
+      moves,
+      searchInfo: {
+        algorithm: "bounded-max-n-v1",
+        completedDepth,
+        requestedDepth: maxDepth,
+        nodes,
+        maxOpponentActionsOnVisitedPath,
+        maxOpponentRoundsOnVisitedPath,
+        rootCount,
+        evaluatedRoots: completedDepth ? rootCount : partial.length,
+        budgetExceeded,
+        legalEnumerationComplete,
+        partialIterationDiscarded,
+        selective: completedDepth === 0 && !completed.length,
+        fallback: !completed.length,
+        fallbackReason: !completed.length ? partial.length ? "partial-first-iteration" : legalRoots.length ? "legal-action-after-budget" : "no-action-before-budget" : null,
+        terminalPassWin: completedDepth === 0 && completed[0]?.action === TOPOLOGY_AI_PASS,
+        elapsedMs: Math.round((now() - started) * 100) / 100,
+        strengthVerified: false
+      }
+    };
+  } finally {
+    engine._restoreTopologyState(original);
+    engine._isReplayingBatch = originalBatch;
+    engine.deferTerritoryUpdates = originalDefer;
+    if (hadOwnHasValidMoves) engine._hasValidMoves = originalHasValidMoves;
+    else delete engine._hasValidMoves;
+  }
+}
+var now, LIMIT;
+var init_TopologySearchAI = __esm({
+  "application-hard:TopologySearchAI.js"() {
+    init_TopologyAIAdapter();
+    init_RootStability();
+    init_EncirclementFeatures();
+    now = /* @__PURE__ */ __name(() => globalThis.performance?.now?.() ?? Date.now(), "now");
+    LIMIT = Symbol("topology-search-budget");
+    __name(searchTopologyMoves, "searchTopologyMoves");
+  }
+});
+
+// application-hard:BoardPaths.js
+function pathError(code, message) {
+  const error = new Error(message);
+  error.code = code;
+  return error;
+}
+function isPlainObject4(value) {
+  return value != null && typeof value === "object" && !Array.isArray(value);
+}
+function coordinateKey(coordinate) {
+  return coordinate[0] + "," + coordinate[1];
+}
+function rawEdgeKey2(left, right) {
+  return undirectedKey(left, right);
+}
+function unfoldedDirection(index, transition, directionIndex2) {
+  const source = transition.sourceFaceSide;
+  const target = transition.targetFaceSide;
+  const coordinate = /* @__PURE__ */ __name((id) => index.rawCoordinates.get(id), "coordinate");
+  const s0 = coordinate(source.orientedVertices[0]);
+  const s1 = coordinate(source.orientedVertices[1]);
+  const t0 = coordinate(target.orientedVertices[transition.endpointMap[0]]);
+  const t1 = coordinate(target.orientedVertices[transition.endpointMap[1]]);
+  const si = coordinate(source.interiorVertexId);
+  const ti = coordinate(target.interiorVertexId);
+  const tangent = /* @__PURE__ */ __name((a, b) => triangularDirectionIndex(a, b), "tangent");
+  const side = /* @__PURE__ */ __name((a, b, p) => Math.sign((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])), "side");
+  const s = tangent(s0, s1), t = tangent(t0, t1);
+  const orientation = side(s0, s1, si) === side(t0, t1, ti) ? -1 : 1;
+  return ((t + orientation * (directionIndex2 - s)) % 6 + 6) % 6;
+}
+function deepCloneCoverage(position) {
+  return Object.fromEntries(Object.entries(position.coverageByPlayer).map(([playerId, vertexIds]) => [playerId, [...vertexIds]]));
+}
+function normalizeTopologyPosition(board, position) {
+  if (!isPlainObject4(position) || !isPlainObject4(position.coverageByPlayer)) {
+    throw pathError("INVALID_POSITION", "Position requires a coverageByPlayer object.");
+  }
+  const sampleIds = new Set(board.sampleIds ?? []);
+  const ownerByVertexId = /* @__PURE__ */ new Map();
+  const normalized = {};
+  for (const [playerId, coverage] of Object.entries(position.coverageByPlayer)) {
+    if (typeof playerId !== "string" || !Array.isArray(coverage)) {
+      throw pathError("INVALID_POSITION", "Each player coverage must be an array.");
+    }
+    const seen = /* @__PURE__ */ new Set();
+    normalized[playerId] = [];
+    for (const vertexId of coverage) {
+      if (typeof vertexId !== "string" || !sampleIds.has(vertexId)) {
+        throw pathError("UNKNOWN_POSITION_VERTEX", "Unknown canonical vertex: " + vertexId);
+      }
+      if (seen.has(vertexId)) {
+        throw pathError("DUPLICATE_POSITION_COVERAGE", "Duplicate coverage for " + vertexId);
+      }
+      seen.add(vertexId);
+      const existingOwner = ownerByVertexId.get(vertexId);
+      if (existingOwner && existingOwner !== playerId) {
+        throw pathError("POSITION_OVERLAP", "Multiple players cover " + vertexId);
+      }
+      ownerByVertexId.set(vertexId, playerId);
+      normalized[playerId].push(vertexId);
+    }
+  }
+  return { position: { coverageByPlayer: normalized }, ownerByVertexId };
+}
+function normalizeDirectionState(directionState) {
+  const value = Number.isInteger(directionState) ? { directionIndex: directionState } : directionState;
+  if (!isPlainObject4(value) || !Number.isInteger(value.directionIndex) || value.directionIndex < 0 || value.directionIndex >= TRIANGULAR_UNIT_DIRECTIONS.length) {
+    throw pathError("INVALID_DIRECTION_STATE", "directionState must be 0..5 or an object with directionIndex.");
+  }
+  if (value.atlasVertexId != null && typeof value.atlasVertexId !== "string") {
+    throw pathError("INVALID_DIRECTION_STATE", "atlasVertexId must be a source vertex id.");
+  }
+  if (value.maxSteps != null && (!Number.isInteger(value.maxSteps) || value.maxSteps < 1)) {
+    throw pathError("INVALID_DIRECTION_STATE", "maxSteps must be a positive integer.");
+  }
+  return {
+    directionIndex: value.directionIndex,
+    atlasVertexId: value.atlasVertexId ?? null,
+    maxSteps: value.maxSteps ?? null
+  };
+}
+function buildTraversalIndex(board) {
+  if (!board?.definition || !Array.isArray(board.definition.vertices) || !Array.isArray(board.definition.faces) || !board.rawVertexToCanonical) {
+    throw pathError("INVALID_COMPILED_BOARD", "A compiled board-definition-v1 board is required.");
+  }
+  const cached = traversalIndexCache.get(board);
+  if (cached) return cached;
+  const rawCoordinates = /* @__PURE__ */ new Map();
+  const rawVertexByCoordinate = /* @__PURE__ */ new Map();
+  for (const vertex of board.definition.vertices) {
+    rawCoordinates.set(vertex.id, vertex.coordinate);
+    rawVertexByCoordinate.set(coordinateKey(vertex.coordinate), vertex.id);
+  }
+  const rawAdjacency = new Map(board.definition.vertices.map((vertex) => [vertex.id, /* @__PURE__ */ new Set()]));
+  const rawEdgeOccurrences = /* @__PURE__ */ new Map();
+  for (const occurrence of board.edgeOccurrences ?? []) {
+    const [left, right] = occurrence.vertices;
+    rawAdjacency.get(left)?.add(right);
+    rawAdjacency.get(right)?.add(left);
+    const key3 = rawEdgeKey2(left, right);
+    const values = rawEdgeOccurrences.get(key3) ?? [];
+    values.push(occurrence.id);
+    rawEdgeOccurrences.set(key3, values);
+  }
+  for (const values of rawEdgeOccurrences.values()) values.sort();
+  const rawCopiesByCanonical = /* @__PURE__ */ new Map();
+  for (const [rawVertexId, canonicalVertexId] of Object.entries(board.rawVertexToCanonical)) {
+    const values = rawCopiesByCanonical.get(canonicalVertexId) ?? [];
+    values.push(rawVertexId);
+    rawCopiesByCanonical.set(canonicalVertexId, values);
+  }
+  for (const values of rawCopiesByCanonical.values()) values.sort();
+  const seamExits = /* @__PURE__ */ new Map();
+  for (const transition of board.directionTransitions ?? []) {
+    for (const rule of transition.endpointTransport ?? []) {
+      const sourceRawVertexId = transition.sourceFaceSide?.orientedVertices?.[rule.sourceEndpointIndex];
+      const targetRawVertexId = transition.targetFaceSide?.orientedVertices?.[rule.targetEndpointIndex];
+      if (!sourceRawVertexId || !targetRawVertexId) continue;
+      const key3 = sourceRawVertexId + "|" + rule.sourceExitDirectionIndex;
+      const values = seamExits.get(key3) ?? [];
+      values.push({
+        transition,
+        rule,
+        sourceRawVertexId,
+        targetRawVertexId
+      });
+      seamExits.set(key3, values);
+    }
+  }
+  const index = {
+    rawCoordinates,
+    rawVertexByCoordinate,
+    rawAdjacency,
+    rawEdgeOccurrences,
+    rawCopiesByCanonical,
+    seamExits,
+    realBoundary: new Set(board.realBoundarySampleIds ?? []),
+    specialVertices: new Set((board.specialVertices ?? []).map((vertex) => vertex.id)),
+    stopOnEntry: new Set((board.specialVertices ?? []).filter((v) => !v.manifold || v.kind === "cycle" && v.incidentEdgeClassCount !== 6).map((v) => v.id))
+  };
+  if (Object.isFrozen(board)) traversalIndexCache.set(board, index);
+  return index;
+}
+function transportDirectionAcrossSeam(board, transition, directionIndex2) {
+  if (!Number.isInteger(directionIndex2) || directionIndex2 < 0 || directionIndex2 >= 6) {
+    throw pathError("INVALID_DIRECTION_STATE", "directionIndex must be 0..5.");
+  }
+  return unfoldedDirection(buildTraversalIndex(board), transition, directionIndex2);
+}
+function regularStep(index, rawVertexId, directionIndex2) {
+  const coordinate = index.rawCoordinates.get(rawVertexId);
+  const [dx, dy] = TRIANGULAR_UNIT_DIRECTIONS[directionIndex2];
+  const nextRawVertexId = index.rawVertexByCoordinate.get(coordinateKey([coordinate[0] + dx, coordinate[1] + dy]));
+  if (!nextRawVertexId || !index.rawAdjacency.get(rawVertexId)?.has(nextRawVertexId)) return null;
+  const occurrenceIds = index.rawEdgeOccurrences.get(rawEdgeKey2(rawVertexId, nextRawVertexId)) ?? [];
+  return { nextRawVertexId, occurrenceIds };
+}
+function continuationKind(index, rawVertexId, directionIndex2) {
+  const direct = regularStep(index, rawVertexId, directionIndex2);
+  if (direct) return { kind: "regular", ...direct };
+  const exits = index.seamExits.get(rawVertexId + "|" + directionIndex2) ?? [];
+  if (exits.length === 1) return { kind: "seam", ...exits[0] };
+  if (exits.length > 1) return { kind: "ambiguous-seam" };
+  return { kind: "none" };
+}
+function selectInitialRawCopy(board, index, canonicalVertexId, direction) {
+  if (direction.atlasVertexId != null) {
+    if (board.rawVertexToCanonical[direction.atlasVertexId] !== canonicalVertexId) {
+      throw pathError("INVALID_ATLAS_VERTEX", "atlasVertexId is not a copy of " + canonicalVertexId);
+    }
+    return direction.atlasVertexId;
+  }
+  const copies = index.rawCopiesByCanonical.get(canonicalVertexId) ?? [];
+  const candidates = copies.filter(
+    (rawVertexId) => continuationKind(index, rawVertexId, direction.directionIndex).kind !== "none"
+  );
+  if (candidates.length === 1) return candidates[0];
+  if (candidates.length === 0 && copies.length === 1) return copies[0];
+  if (candidates.length === 0 && copies.length > 1) {
+    throw pathError("AMBIGUOUS_ATLAS_COPY", "No direction-selectable atlas copy exists for " + canonicalVertexId);
+  }
+  throw pathError(
+    "AMBIGUOUS_ATLAS_COPY",
+    "Multiple atlas copies could continue; provide directionState.atlasVertexId."
+  );
+}
+function defaultStepBudget(board) {
+  return Math.max(1, (board.sampleIds?.length ?? 1) * TRIANGULAR_UNIT_DIRECTIONS.length + (board.directionTransitions?.length ?? 0) * 2);
+}
+function stopResult({
+  vertices,
+  edgeOccurrences,
+  seamCrossings,
+  stopReason,
+  steps,
+  blockedVertexId = null,
+  blockedByPlayerId = null
+}) {
+  return {
+    vertices,
+    edgeOccurrences,
+    seamCrossings,
+    stopReason,
+    steps,
+    ...blockedVertexId ? { blockedVertexId } : {},
+    ...blockedByPlayerId ? { blockedByPlayerId } : {}
+  };
+}
+function traceRay(board, position, fromVertexId, directionState) {
+  const normalizedPosition = normalizeTopologyPosition(board, position);
+  const direction = normalizeDirectionState(directionState);
+  if (!(board.sampleIds ?? []).includes(fromVertexId)) {
+    throw pathError("UNKNOWN_START_VERTEX", "Unknown canonical start: " + fromVertexId);
+  }
+  const index = buildTraversalIndex(board);
+  const maxSteps = direction.maxSteps ?? defaultStepBudget(board);
+  let rawVertexId;
+  try {
+    rawVertexId = selectInitialRawCopy(board, index, fromVertexId, direction);
+  } catch (error) {
+    if (error?.code === "AMBIGUOUS_ATLAS_COPY") {
+      return stopResult({
+        vertices: [fromVertexId],
+        edgeOccurrences: [],
+        seamCrossings: [],
+        stopReason: RayStopReason.SPECIAL_VERTEX,
+        steps: 0
+      });
+    }
+    throw error;
+  }
+  let canonicalVertexId = fromVertexId;
+  let currentDirection = direction.directionIndex;
+  const vertices = [canonicalVertexId];
+  const edgeOccurrences = [];
+  const seamCrossings = [];
+  const visitedStates = /* @__PURE__ */ new Set();
+  let steps = 0;
+  while (steps < maxSteps) {
+    const stateKey = canonicalVertexId + "|" + rawVertexId + "|" + currentDirection;
+    if (visitedStates.has(stateKey)) {
+      return stopResult({
+        vertices,
+        edgeOccurrences,
+        seamCrossings,
+        stopReason: RayStopReason.REPEATED_STATE,
+        steps
+      });
+    }
+    visitedStates.add(stateKey);
+    const continuation = continuationKind(index, rawVertexId, currentDirection);
+    if (continuation.kind === "regular") {
+      steps += 1;
+      rawVertexId = continuation.nextRawVertexId;
+      canonicalVertexId = board.rawVertexToCanonical[rawVertexId];
+      edgeOccurrences.push(...continuation.occurrenceIds);
+      vertices.push(canonicalVertexId);
+      const owner = normalizedPosition.ownerByVertexId.get(canonicalVertexId);
+      if (owner) {
+        return stopResult({
+          vertices,
+          edgeOccurrences,
+          seamCrossings,
+          stopReason: RayStopReason.BLOCKED,
+          steps,
+          blockedVertexId: canonicalVertexId,
+          blockedByPlayerId: owner
+        });
+      }
+      if (index.stopOnEntry.has(canonicalVertexId)) {
+        return stopResult({
+          vertices,
+          edgeOccurrences,
+          seamCrossings,
+          stopReason: RayStopReason.SPECIAL_VERTEX,
+          steps
+        });
+      }
+      continue;
+    }
+    if (continuation.kind === "seam") {
+      steps += 1;
+      const { transition, rule, sourceRawVertexId, targetRawVertexId } = continuation;
+      seamCrossings.push({
+        fromEdgeOccurrenceId: transition.fromEdgeOccurrenceId,
+        toEdgeOccurrenceId: transition.toEdgeOccurrenceId,
+        sourceVertexId: sourceRawVertexId,
+        targetVertexId: targetRawVertexId,
+        sourceEndpointIndex: rule.sourceEndpointIndex,
+        targetEndpointIndex: rule.targetEndpointIndex,
+        sourceDirectionState: rule.sourceExitDirectionIndex,
+        targetDirectionState: rule.targetEntryDirectionIndex
+      });
+      rawVertexId = targetRawVertexId;
+      canonicalVertexId = board.rawVertexToCanonical[rawVertexId];
+      currentDirection = board.definition.topology.movementStrategy === "simple-rays-v3" ? unfoldedDirection(index, transition, currentDirection) : rule.targetEntryDirectionIndex;
+      seamCrossings[seamCrossings.length - 1].targetDirectionState = currentDirection;
+      continue;
+    }
+    if (continuation.kind === "ambiguous-seam") {
+      return stopResult({
+        vertices,
+        edgeOccurrences,
+        seamCrossings,
+        stopReason: RayStopReason.SPECIAL_VERTEX,
+        steps
+      });
+    }
+    if (index.realBoundary.has(canonicalVertexId)) {
+      return stopResult({
+        vertices,
+        edgeOccurrences,
+        seamCrossings,
+        stopReason: RayStopReason.REAL_BOUNDARY,
+        steps
+      });
+    }
+    if (index.specialVertices.has(canonicalVertexId)) {
+      return stopResult({
+        vertices,
+        edgeOccurrences,
+        seamCrossings,
+        stopReason: RayStopReason.SPECIAL_VERTEX,
+        steps
+      });
+    }
+    return stopResult({
+      vertices,
+      edgeOccurrences,
+      seamCrossings,
+      stopReason: RayStopReason.NO_CONTINUATION,
+      steps
+    });
+  }
+  return stopResult({
+    vertices,
+    edgeOccurrences,
+    seamCrossings,
+    stopReason: RayStopReason.BUDGET_EXCEEDED,
+    steps
+  });
+}
+function reverseSeamCrossingKey(crossing) {
+  return crossing.toEdgeOccurrenceId + ">" + crossing.fromEdgeOccurrenceId + "@" + crossing.targetVertexId + ":" + crossing.sourceVertexId;
+}
+function pathFingerprint(connection) {
+  const forward2 = [
+    connection.vertices.join(">"),
+    connection.edgeOccurrences.join(","),
+    connection.seamCrossings.map((crossing) => crossing.fromEdgeOccurrenceId + ">" + crossing.toEdgeOccurrenceId + "@" + crossing.sourceVertexId + ":" + crossing.targetVertexId).join(",")
+  ].join("|");
+  const reverse = [
+    [...connection.vertices].reverse().join(">"),
+    [...connection.edgeOccurrences].reverse().join(","),
+    [...connection.seamCrossings].reverse().map(reverseSeamCrossingKey).join(",")
+  ].join("|");
+  return forward2 < reverse ? forward2 : reverse;
+}
+function physicalPathKey(board, connection) {
+  let classByOccurrence = edgeClassIndexCache.get(board);
+  if (!classByOccurrence) {
+    classByOccurrence = /* @__PURE__ */ new Map();
+    for (const edgeClass of board.edgeClasses ?? []) {
+      for (const occurrence of edgeClass.occurrences ?? []) classByOccurrence.set(occurrence.id, edgeClass.id);
+    }
+    if (Object.isFrozen(board)) edgeClassIndexCache.set(board, classByOccurrence);
+  }
+  const classes = [];
+  for (const occurrenceId of connection.edgeOccurrences ?? []) {
+    const id = classByOccurrence.get(occurrenceId) ?? occurrenceId;
+    if (classes.at(-1) !== id) classes.push(id);
+  }
+  const vertices = connection.vertices ?? [];
+  const forward2 = JSON.stringify([vertices, classes]);
+  const reverse = JSON.stringify([[...vertices].reverse(), [...classes].reverse()]);
+  return forward2 < reverse ? forward2 : reverse;
+}
+function pendingPlacementPosition(position, playerId, newVertexId) {
+  const coverageByPlayer = deepCloneCoverage(position);
+  const coverage = coverageByPlayer[playerId] ?? [];
+  if (!coverage.includes(newVertexId)) coverage.push(newVertexId);
+  coverageByPlayer[playerId] = coverage;
+  return { coverageByPlayer };
+}
+function enumerateConnections(board, position, newVertexId, playerId, options = {}) {
+  if (typeof playerId !== "string" || !playerId) {
+    throw pathError("INVALID_PLAYER", "playerId must be a non-empty string.");
+  }
+  const normalizedPosition = normalizeTopologyPosition(board, position);
+  if (!(board.sampleIds ?? []).includes(newVertexId)) {
+    throw pathError("UNKNOWN_START_VERTEX", "Unknown canonical start: " + newVertexId);
+  }
+  if (normalizedPosition.ownerByVertexId.has(newVertexId)) return [];
+  const connections = [];
+  const fingerprints = /* @__PURE__ */ new Set();
+  const ownTargets = position.nodesByPlayer?.[playerId] ?? normalizedPosition.position.coverageByPlayer[playerId] ?? [];
+  const copies = board.canonicalVertices.find((vertex) => vertex.id === newVertexId)?.sourceVertexIds ?? [];
+  for (const target of ownTargets) {
+    if (target === newVertexId) continue;
+    if (!normalizedPosition.position.coverageByPlayer[playerId]?.includes(target)) {
+      throw pathError("INVALID_POSITION", "A node must be covered by its owner: " + target);
+    }
+    const coverageByPlayer = Object.fromEntries(Object.entries(normalizedPosition.position.coverageByPlayer).map(([owner, coverage]) => [owner, owner === playerId ? [target] : [...coverage]]));
+    const pending2 = pendingPlacementPosition({ coverageByPlayer }, playerId, newVertexId);
+    for (const atlasVertexId of copies) {
+      for (let directionIndex2 = 0; directionIndex2 < TRIANGULAR_UNIT_DIRECTIONS.length; directionIndex2 += 1) {
+        const trace = traceRay(board, pending2, newVertexId, { directionIndex: directionIndex2, atlasVertexId });
+        if (trace.stopReason !== RayStopReason.BLOCKED || trace.blockedByPlayerId !== playerId || trace.blockedVertexId !== target) continue;
+        const connection = {
+          startVertexId: newVertexId,
+          endVertexId: trace.blockedVertexId,
+          vertices: [...trace.vertices],
+          edgeOccurrences: [...trace.edgeOccurrences],
+          seamCrossings: trace.seamCrossings.map((crossing) => ({ ...crossing })),
+          directionState: directionIndex2
+        };
+        const fingerprint = pathFingerprint(connection);
+        if (fingerprints.has(fingerprint)) continue;
+        fingerprints.add(fingerprint);
+        connection.pathId = "path:v1:" + sha256Hex(fingerprint).slice(0, 24);
+        connections.push(connection);
+      }
+    }
+  }
+  connections.sort((left, right) => compareStableIdentifiers(left.pathId, right.pathId));
+  const strategy = board.definition.topology.movementStrategy;
+  if (strategy !== "simple-rays-v2" && strategy !== "simple-rays-v3" || options.geometryOnly) return connections;
+  const covered = new Set(normalizedPosition.position.coverageByPlayer[playerId] ?? []);
+  const selected = [];
+  const occupied = /* @__PURE__ */ new Set();
+  const interiors = /* @__PURE__ */ new Set();
+  const physicalPaths = /* @__PURE__ */ new Set();
+  for (const connection of connections) {
+    const tail = connection.vertices.slice(1);
+    const inner = connection.vertices.slice(1, -1);
+    if (new Set(connection.vertices).size !== connection.vertices.length) continue;
+    if (inner.some((id) => covered.has(id))) continue;
+    if (inner.some((id) => occupied.has(id)) || interiors.has(connection.endVertexId)) continue;
+    const physicalKey = strategy === "simple-rays-v3" ? physicalPathKey(board, connection) : null;
+    if (physicalKey != null && physicalPaths.has(physicalKey)) continue;
+    selected.push(connection);
+    if (physicalKey != null) physicalPaths.add(physicalKey);
+    for (const id of tail) occupied.add(id);
+    for (const id of inner) interiors.add(id);
+  }
+  return selected;
+}
+function indexConnectionCoverage(connections) {
+  const byVertexId = {};
+  const byEdgeOccurrenceId = {};
+  for (const connection of connections) {
+    for (const vertexId of connection.vertices) {
+      const values = byVertexId[vertexId] ?? [];
+      values.push(connection.pathId);
+      byVertexId[vertexId] = values;
+    }
+    for (const edgeOccurrenceId2 of connection.edgeOccurrences) {
+      const values = byEdgeOccurrenceId[edgeOccurrenceId2] ?? [];
+      values.push(connection.pathId);
+      byEdgeOccurrenceId[edgeOccurrenceId2] = values;
+    }
+  }
+  for (const values of Object.values(byVertexId)) values.sort();
+  for (const values of Object.values(byEdgeOccurrenceId)) values.sort();
+  return { byVertexId, byEdgeOccurrenceId };
+}
+var PATH_RULE_VERSION, RayStopReason, traversalIndexCache, edgeClassIndexCache;
+var init_BoardPaths = __esm({
+  "application-hard:BoardPaths.js"() {
+    init_BoardDefinition();
+    PATH_RULE_VERSION = "simple-rays-v1";
+    RayStopReason = Object.freeze({
+      REAL_BOUNDARY: "REAL_BOUNDARY",
+      BLOCKED: "BLOCKED",
+      REPEATED_STATE: "REPEATED_STATE",
+      SPECIAL_VERTEX: "SPECIAL_VERTEX",
+      BUDGET_EXCEEDED: "BUDGET_EXCEEDED",
+      NO_CONTINUATION: "NO_CONTINUATION"
+    });
+    __name(pathError, "pathError");
+    __name(isPlainObject4, "isPlainObject");
+    __name(coordinateKey, "coordinateKey");
+    __name(rawEdgeKey2, "rawEdgeKey");
+    __name(unfoldedDirection, "unfoldedDirection");
+    __name(deepCloneCoverage, "deepCloneCoverage");
+    __name(normalizeTopologyPosition, "normalizeTopologyPosition");
+    __name(normalizeDirectionState, "normalizeDirectionState");
+    traversalIndexCache = /* @__PURE__ */ new WeakMap();
+    __name(buildTraversalIndex, "buildTraversalIndex");
+    __name(transportDirectionAcrossSeam, "transportDirectionAcrossSeam");
+    __name(regularStep, "regularStep");
+    __name(continuationKind, "continuationKind");
+    __name(selectInitialRawCopy, "selectInitialRawCopy");
+    __name(defaultStepBudget, "defaultStepBudget");
+    __name(stopResult, "stopResult");
+    __name(traceRay, "traceRay");
+    __name(reverseSeamCrossingKey, "reverseSeamCrossingKey");
+    __name(pathFingerprint, "pathFingerprint");
+    edgeClassIndexCache = /* @__PURE__ */ new WeakMap();
+    __name(physicalPathKey, "physicalPathKey");
+    __name(pendingPlacementPosition, "pendingPlacementPosition");
+    __name(enumerateConnections, "enumerateConnections");
+    __name(indexConnectionCoverage, "indexConnectionCoverage");
+  }
+});
+
+// application-hard:SurfaceTerritory.js
+function valuesForKey(source, key3) {
+  if (source instanceof Map) return source.get(key3) ?? [];
+  return source?.[key3] ?? [];
+}
+function uniqueIds(value, label, allowed) {
+  if (!Array.isArray(value) && !(value instanceof Set)) {
+    throw new TypeError(label + " must be an array or Set.");
+  }
+  const result = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const id of value) {
+    if (typeof id !== "string") throw new TypeError(label + " contains a non-string sample ID.");
+    if (!allowed.has(id)) throw new Error("UNKNOWN_SAMPLE:" + id);
+    if (seen.has(id)) throw new Error("DUPLICATE_SAMPLE:" + id);
+    seen.add(id);
+    result.push(id);
+  }
+  return result;
+}
+function playerCoverage(position, playerId, allowed) {
+  const direct = valuesForKey(position.ownedSampleIdsByPlayer, playerId);
+  if (direct.length) return uniqueIds(direct, "ownedSampleIdsByPlayer." + playerId, allowed);
+  const detail = valuesForKey(position.samplesByPlayer, playerId);
+  if (detail && typeof detail === "object" && !Array.isArray(detail)) {
+    const nodes = detail.nodeSampleIds ?? [];
+    const lines = detail.lineSampleIds ?? [];
+    return uniqueIds([...nodes, ...lines], "samplesByPlayer." + playerId, allowed);
+  }
+  return [];
+}
+function allEnemyCoverage(position, playerId, allowed) {
+  const result = /* @__PURE__ */ new Set();
+  const direct = position.ownedSampleIdsByPlayer;
+  if (direct) {
+    for (const [owner, values] of asEntries(direct)) {
+      if (owner === playerId) continue;
+      for (const id of uniqueIds(values, "ownedSampleIdsByPlayer." + owner, allowed)) result.add(id);
+    }
+  }
+  const detailed = position.samplesByPlayer;
+  if (detailed) {
+    for (const [owner, detail] of asEntries(detailed)) {
+      if (owner === playerId || !detail || typeof detail !== "object") continue;
+      for (const id of uniqueIds(
+        [...detail.nodeSampleIds ?? [], ...detail.lineSampleIds ?? []],
+        "samplesByPlayer." + owner,
+        allowed
+      )) result.add(id);
+    }
+  }
+  return result;
+}
+function normalizeBoard(board) {
+  if (!board || typeof board !== "object") throw new TypeError("board is required.");
+  if (!Array.isArray(board.sampleIds) || board.sampleIds.length === 0) {
+    throw new TypeError("board.sampleIds must be a non-empty array.");
+  }
+  const sampleIds = uniqueIds(board.sampleIds, "board.sampleIds", new Set(board.sampleIds));
+  const samples = new Set(sampleIds);
+  const adjacency = /* @__PURE__ */ new Map();
+  for (const id of sampleIds) {
+    const neighbors = uniqueIds(valuesForKey(board.sampleAdjacency, id), "sampleAdjacency." + id, samples);
+    adjacency.set(id, neighbors);
+  }
+  for (const [id, neighbors] of adjacency) {
+    for (const neighbor of neighbors) {
+      if (!adjacency.get(neighbor).includes(id)) {
+        throw new Error("ASYMMETRIC_ADJACENCY:" + id + ":" + neighbor);
+      }
+    }
+  }
+  const realBoundary = new Set(uniqueIds(board.realBoundarySampleIds ?? [], "realBoundarySampleIds", samples));
+  const weights = /* @__PURE__ */ new Map();
+  for (const id of sampleIds) {
+    const rawWeight = board.sampleWeights instanceof Map ? board.sampleWeights.get(id) : board.sampleWeights?.[id];
+    const weight = rawWeight === void 0 ? 1 : rawWeight;
+    if (!Number.isFinite(weight) || weight <= 0) throw new Error("INVALID_SAMPLE_WEIGHT:" + id);
+    weights.set(id, weight);
+  }
+  return { sampleIds, samples, adjacency, realBoundary, weights };
+}
+function computeTerritory(board, position, playerId) {
+  if (typeof playerId !== "string" || !playerId) throw new TypeError("playerId is required.");
+  if (!position || typeof position !== "object") throw new TypeError("position is required.");
+  const normalized = normalizeBoard(board);
+  const ownedSampleIds = playerCoverage(position, playerId, normalized.samples);
+  const owned = new Set(ownedSampleIds);
+  const enemies = allEnemyCoverage(position, playerId, normalized.samples);
+  for (const id of owned) {
+    if (enemies.has(id)) throw new Error("POSITION_OVERLAP:" + id);
+  }
+  let area = 0;
+  for (const id of owned) area += normalized.weights.get(id);
+  const seen = new Set(owned);
+  const enclosedSampleIds = [];
+  const components = [];
+  for (const root of normalized.sampleIds) {
+    if (seen.has(root)) continue;
+    const queue = [root];
+    const sampleIds = [];
+    let cursor = 0;
+    let weight = 0;
+    let touchesRealBoundary = false;
+    let containsEnemy = false;
+    seen.add(root);
+    while (cursor < queue.length) {
+      const id = queue[cursor++];
+      sampleIds.push(id);
+      weight += normalized.weights.get(id);
+      touchesRealBoundary ||= normalized.realBoundary.has(id);
+      containsEnemy ||= enemies.has(id);
+      for (const neighbor of normalized.adjacency.get(id)) {
+        if (seen.has(neighbor) || owned.has(neighbor)) continue;
+        seen.add(neighbor);
+        queue.push(neighbor);
+      }
+    }
+    const counted = !touchesRealBoundary && !containsEnemy;
+    if (counted) {
+      area += weight;
+      enclosedSampleIds.push(...sampleIds);
+    }
+    components.push({
+      sampleIds,
+      weight,
+      touchesRealBoundary,
+      containsEnemy,
+      counted
+    });
+  }
+  return {
+    area,
+    ownedSampleIds,
+    enclosedSampleIds,
+    components
+  };
+}
+var asEntries;
+var init_SurfaceTerritory = __esm({
+  "application-hard:SurfaceTerritory.js"() {
+    asEntries = /* @__PURE__ */ __name((value) => value instanceof Map ? value.entries() : Object.entries(value ?? {}), "asEntries");
+    __name(valuesForKey, "valuesForKey");
+    __name(uniqueIds, "uniqueIds");
+    __name(playerCoverage, "playerCoverage");
+    __name(allEnemyCoverage, "allEnemyCoverage");
+    __name(normalizeBoard, "normalizeBoard");
+    __name(computeTerritory, "computeTerritory");
+  }
+});
+
+// application-hard:TopologyStartingPoints.js
+function prepareTopologyNewMatchSettings(settings) {
+  const definition = settings?.boardDefinition;
+  const strategy = definition?.topology?.movementStrategy ?? "simple-rays-v1";
+  if (!definition || !["simple-rays-v1", "simple-rays-v2"].includes(strategy)) return settings;
+  const candidate = JSON.parse(JSON.stringify(definition));
+  candidate.topology = { ...candidate.topology, movementStrategy: "simple-rays-v3" };
+  const result = compileBoard(candidate);
+  if (!result.ok) fail2("INVALID_NEW_MATCH_TOPOLOGY", result.errors.map((error) => `${error.code}@${error.location}`).join(", "));
+  return { ...settings, boardDefinition: result.value.definition, boardHash: result.value.boardHash };
+}
+function topologyStartingRoots(board) {
+  return Object.fromEntries(Object.entries(board.startingRoots ?? board.startingVertices ?? {}).map(([player, value]) => [player, [...array(value)]]));
+}
+function topologyStartingState(board) {
+  return Object.fromEntries(Object.entries(topologyStartingRoots(board)).map(([player, roots]) => [
+    player,
+    Array.isArray(board.definition?.startingVertices?.[player]) ? roots : roots[0]
+  ]));
+}
+function normalizeTopologyRoots(board, players, requested = {}) {
+  const samples = new Set(board.sampleIds);
+  const aliases = /* @__PURE__ */ new Map();
+  for (const copy of board.atlas.pointCopies) {
+    const key3 = copy.coordinate.join(",");
+    aliases.set(key3, aliases.has(key3) && aliases.get(key3) !== copy.canonicalVertexId ? null : copy.canonicalVertexId);
+  }
+  const resolve = /* @__PURE__ */ __name((value) => typeof value === "string" ? samples.has(value) ? value : board.rawVertexToCanonical[value] : Array.isArray(value) && value.length === 2 && value.every(Number.isInteger) ? aliases.get(value.join(",")) : null, "resolve");
+  const existing = topologyStartingRoots(board);
+  const claimed = /* @__PURE__ */ new Set();
+  const result = {};
+  for (const player of players) {
+    const raw = requested[player] ?? existing[player];
+    const values = Array.isArray(raw) && raw.length === 2 && raw.every(Number.isInteger) ? [raw] : array(raw);
+    if (!values.length || values.length > MAX_TOPOLOGY_ROOTS_PER_PLAYER) fail2("INVALID_START_ROOT_COUNT", player);
+    result[player] = values.map((value) => {
+      const vertex = resolve(value);
+      if (!vertex) fail2("UNKNOWN_START_VERTEX", player);
+      if (claimed.has(vertex)) fail2("DUPLICATE_START_VERTEX", player);
+      claimed.add(vertex);
+      return vertex;
+    }).sort(compareStableIdentifiers);
+  }
+  return result;
+}
+function distances(board, source) {
+  const result = /* @__PURE__ */ new Map([[source, 0]]), queue = [source];
+  for (let i = 0; i < queue.length; i += 1) {
+    for (const next of board.sampleAdjacency[queue[i]] ?? []) {
+      if (!result.has(next)) {
+        result.set(next, result.get(queue[i]) + 1);
+        queue.push(next);
+      }
+    }
+  }
+  return result;
+}
+function createTopologyStartingDefinition(board, options = {}) {
+  const playerCount = options.playerCount ?? Math.max(2, Object.keys(board.startingVertices ?? {}).length);
+  const count = options.countPerPlayer ?? 1;
+  const mode = options.mode ?? "default";
+  if (!Number.isInteger(playerCount) || playerCount < 2 || playerCount > 6) fail2("INVALID_PLAYER_COUNT");
+  if (!Number.isInteger(count) || count < 1 || count > MAX_TOPOLOGY_ROOTS_PER_PLAYER) fail2("INVALID_START_ROOT_COUNT");
+  if (!["default", "random", "custom", "append-random"].includes(mode)) fail2("INVALID_STARTING_POINT_MODE");
+  const players = PLAYERS.slice(0, playerCount);
+  let roots;
+  if (mode === "custom") {
+    roots = normalizeTopologyRoots(board, players, options.roots ?? {});
+  } else if (mode === "append-random") {
+    if (!players.includes(options.player)) fail2("INVALID_START_PLAYER");
+    roots = normalizeTopologyRoots(board, players);
+    if (roots[options.player].length >= MAX_TOPOLOGY_ROOTS_PER_PLAYER) fail2("START_ROOTS_FULL", options.player);
+    const claimed = new Set(Object.values(roots).flat());
+    const candidates = [...board.sampleIds].filter((id) => !claimed.has(id)).sort(compareStableIdentifiers);
+    if (!candidates.length) fail2("INSUFFICIENT_START_VERTICES");
+    const value = (options.random ?? Math.random)();
+    if (!(value >= 0 && value < 1)) fail2("INVALID_RANDOM_SAMPLE");
+    roots[options.player].push(candidates[Math.floor(value * candidates.length)]);
+    roots = normalizeTopologyRoots(board, players, roots);
+  } else {
+    if (playerCount * count > board.sampleIds.length) fail2("INSUFFICIENT_START_VERTICES");
+    const available = [...board.sampleIds].sort(compareStableIdentifiers);
+    const existing = topologyStartingRoots(board), claimed = /* @__PURE__ */ new Set(), distanceMaps = [];
+    roots = Object.fromEntries(players.map((player) => [player, []]));
+    const claim = /* @__PURE__ */ __name((player, vertex) => {
+      roots[player].push(vertex);
+      claimed.add(vertex);
+      distanceMaps.push(distances(board, vertex));
+    }, "claim");
+    if (mode === "default") {
+      for (const player of players) for (const vertex of (existing[player] ?? []).slice(0, count)) {
+        if (!claimed.has(vertex)) claim(player, vertex);
+      }
+    }
+    for (let slot = 0; slot < count; slot += 1) for (const player of players) {
+      if (roots[player].length > slot) continue;
+      const candidates = available.filter((id) => !claimed.has(id));
+      let best = candidates[0];
+      if (mode === "random") {
+        const value = (options.random ?? Math.random)();
+        if (!(value >= 0 && value < 1)) fail2("INVALID_RANDOM_SAMPLE");
+        best = candidates[Math.floor(value * candidates.length)];
+      } else {
+        let bestDistance = -1;
+        for (const candidate of candidates) {
+          const distance = distanceMaps.length ? Math.min(...distanceMaps.map((map) => map.get(candidate) ?? Infinity)) : 0;
+          if (distance > bestDistance) {
+            bestDistance = distance;
+            best = candidate;
+          }
+        }
+      }
+      claim(player, best);
+    }
+    roots = normalizeTopologyRoots(board, players, roots);
+  }
+  const sources = new Map(board.canonicalVertices.map((vertex) => [vertex.id, vertex.sourceVertexIds[0]]));
+  const definition = JSON.parse(JSON.stringify(board.definition));
+  definition.startingVertices = Object.fromEntries(players.map((player) => {
+    const raw = roots[player].map((id) => sources.get(id));
+    return [player, raw.length === 1 ? raw[0] : raw];
+  }));
+  const result = compileBoard(definition);
+  if (!result.ok) fail2("INVALID_STARTING_LAYOUT", result.errors.map((error) => `${error.code}@${error.location}`).join(", "));
+  return result.value.definition;
+}
+var PLAYERS, MAX_TOPOLOGY_ROOTS_PER_PLAYER, array, fail2;
+var init_TopologyStartingPoints = __esm({
+  "application-hard:TopologyStartingPoints.js"() {
+    init_BoardCompiler();
+    init_BoardDefinition();
+    PLAYERS = ["BLACK", "WHITE", "PURPLE", "GREEN", "ORANGE", "CYAN"];
+    MAX_TOPOLOGY_ROOTS_PER_PLAYER = 6;
+    array = /* @__PURE__ */ __name((value) => Array.isArray(value) ? value : value == null ? [] : [value], "array");
+    fail2 = /* @__PURE__ */ __name((code, detail = "") => {
+      const error = new Error(`${code}${detail ? ": " + detail : ""}`);
+      error.code = code;
+      throw error;
+    }, "fail");
+    __name(prepareTopologyNewMatchSettings, "prepareTopologyNewMatchSettings");
+    __name(topologyStartingRoots, "topologyStartingRoots");
+    __name(topologyStartingState, "topologyStartingState");
+    __name(normalizeTopologyRoots, "normalizeTopologyRoots");
+    __name(distances, "distances");
+    __name(createTopologyStartingDefinition, "createTopologyStartingDefinition");
+  }
+});
+
+// application-hard:TopologyGameEngine.js
+var TopologyGameEngine_exports = {};
+__export(TopologyGameEngine_exports, {
+  TopologyGameEngine: () => TopologyGameEngine,
+  createTopologyGameEngine: () => createTopologyGameEngine
+});
+function sameStringArray(left, right) {
+  return Array.isArray(left) && Array.isArray(right) && left.length === right.length && left.every((value, index) => value === right[index]);
+}
+function sameSeamCrossings(left, right) {
+  return Array.isArray(left) && Array.isArray(right) && left.length === right.length && left.every((crossing, index) => JSON.stringify(crossing) === JSON.stringify(right[index]));
+}
+function samePhysicalPath(left, right) {
+  const forward2 = sameStringArray(left.vertices, right.vertices);
+  const reverse = sameStringArray(left.vertices, [...right.vertices].reverse());
+  if (!forward2 && !reverse) return false;
+  if (!sameStringArray(sorted(left.edgeOccurrences), sorted(right.edgeOccurrences))) return false;
+  const seamKey = /* @__PURE__ */ __name((crossing) => [
+    [crossing.fromEdgeOccurrenceId, crossing.sourceVertexId].join("@"),
+    [crossing.toEdgeOccurrenceId, crossing.targetVertexId].join("@")
+  ].sort().join("|"), "seamKey");
+  return sameStringArray(
+    sorted((left.seamCrossings ?? []).map(seamKey)),
+    sorted((right.seamCrossings ?? []).map(seamKey))
+  );
+}
+function isExactCompiledConnection(left, right) {
+  return left.pathId === right.pathId && left.startVertexId === right.startVertexId && left.endVertexId === right.endVertexId && left.directionState === right.directionState && sameStringArray(left.vertices, right.vertices) && sameStringArray(left.edgeOccurrences, right.edgeOccurrences) && sameSeamCrossings(left.seamCrossings, right.seamCrossings);
+}
+function assertExactCompiledConnection(board, path) {
+  let candidates;
+  try {
+    candidates = enumerateConnections(board, {
+      coverageByPlayer: { [path.owner]: [path.endVertexId] }
+    }, path.startVertexId, path.owner, { geometryOnly: true });
+  } catch (error) {
+    throw topologyError("INVALID_LOGIC_PATH", path.pathId + ": " + (error?.code ?? error?.message ?? "cannot trace"));
+  }
+  if (!candidates.some((candidate) => isExactCompiledConnection(candidate, path))) {
+    throw topologyError("INVALID_LOGIC_PATH", path.pathId + ": does not reproduce a compiled ray");
+  }
+}
+function normalizeCompiledBoard(options) {
+  if (options.compiledBoard) {
+    const board = options.compiledBoard;
+    if (!board || typeof board !== "object" || typeof board.boardHash !== "string" || !Array.isArray(board.sampleIds) || !board.definition) {
+      throw topologyError("INVALID_COMPILED_BOARD");
+    }
+    const recompiled = compileBoard(board.definition);
+    if (!recompiled.ok || recompiled.value.boardHash !== board.boardHash) {
+      throw topologyError("INVALID_COMPILED_BOARD", "Definition does not reproduce boardHash.");
+    }
+    return recompiled.value;
+  }
+  const compiled = compileBoard(options.boardDefinition);
+  if (!compiled.ok) {
+    throw topologyError(
+      "INVALID_BOARD_DEFINITION",
+      compiled.errors.map((error) => error.code + "@" + error.location).join(", ")
+    );
+  }
+  return compiled.value;
+}
+function graphDistances(board, start) {
+  const distances2 = /* @__PURE__ */ new Map([[start, 0]]);
+  const queue = [start];
+  for (let index = 0; index < queue.length; index += 1) {
+    const current = queue[index];
+    for (const next of board.sampleAdjacency[current] ?? []) {
+      if (!distances2.has(next)) {
+        distances2.set(next, distances2.get(current) + 1);
+        queue.push(next);
+      }
+    }
+  }
+  return distances2;
+}
+function selectInitialPositions(board, players, requested, aliases) {
+  const starts = {};
+  const claimed = /* @__PURE__ */ new Set();
+  const resolve = /* @__PURE__ */ __name((value) => {
+    if (typeof value === "string") {
+      if (board.sampleIds.includes(value)) return value;
+      return board.rawVertexToCanonical[value] ?? null;
+    }
+    if (Array.isArray(value) && value.length === 2 && value.every(Number.isInteger)) {
+      return aliases.get(value.join(",")) ?? null;
+    }
+    return null;
+  }, "resolve");
+  for (const player of players) {
+    const value = requested?.[player] ?? board.startingRoots?.[player] ?? board.startingVertices?.[player];
+    if (value == null) continue;
+    const values = Array.isArray(value) && !(value.length === 2 && value.every(Number.isInteger)) ? value : [value];
+    if (!values.length || values.length > 6) throw topologyError("INVALID_START_ROOT_COUNT", player);
+    starts[player] = values.map((root) => {
+      const canonicalVertexId = resolve(root);
+      if (!canonicalVertexId) throw topologyError("UNKNOWN_START_VERTEX", player);
+      if (claimed.has(canonicalVertexId)) throw topologyError("DUPLICATE_START_VERTEX", player);
+      claimed.add(canonicalVertexId);
+      return canonicalVertexId;
+    }).sort(compareStableIdentifiers);
+  }
+  const candidates = sorted(board.sampleIds);
+  for (const player of players) {
+    if (starts[player]) continue;
+    const available = candidates.filter((id) => !claimed.has(id));
+    if (!available.length) throw topologyError("INSUFFICIENT_START_VERTICES");
+    if (!claimed.size) {
+      starts[player] = [available[0]];
+      claimed.add(available[0]);
+      continue;
+    }
+    let best = available[0];
+    let bestDistance = Number.NEGATIVE_INFINITY;
+    for (const candidate of available) {
+      const minimumDistance = Math.min(...[...claimed].map((source) => graphDistances(board, source).get(candidate) ?? Number.NEGATIVE_INFINITY));
+      if (minimumDistance > bestDistance || minimumDistance === bestDistance && compareStableIdentifiers(candidate, best) < 0) {
+        best = candidate;
+        bestDistance = minimumDistance;
+      }
+    }
+    starts[player] = [best];
+    claimed.add(best);
+  }
+  return starts;
+}
+function coordinateAliasesFor(board) {
+  const aliases = /* @__PURE__ */ new Map();
+  for (const copy of board.atlas.pointCopies) {
+    const key3 = copy.coordinate.join(",");
+    const existing = aliases.get(key3);
+    aliases.set(key3, existing && existing !== copy.canonicalVertexId ? null : copy.canonicalVertexId);
+  }
+  return aliases;
+}
+function compiledBoardWithStarts(board, starts) {
+  const current = topologyStartingRoots(board);
+  const same = Object.keys(current).length === Object.keys(starts).length && Object.entries(starts).every(([player, roots]) => stableStringify(current[player]) === stableStringify(roots));
+  if (same) return board;
+  const sourceByCanonical = new Map(board.canonicalVertices.map((vertex) => [vertex.id, vertex.sourceVertexIds[0]]));
+  const definition = cloneJson3(board.definition);
+  definition.startingVertices = Object.fromEntries(Object.entries(starts).map(([player, roots]) => {
+    const sources = roots.map((canonicalVertexId) => {
+      const source = sourceByCanonical.get(canonicalVertexId);
+      if (!source) throw topologyError("UNKNOWN_START_VERTEX", canonicalVertexId);
+      return source;
+    });
+    return [player, sources.length === 1 ? sources[0] : sources];
+  }));
+  const compiled = compileBoard(definition);
+  if (!compiled.ok) {
+    throw topologyError(
+      "INVALID_STARTING_LAYOUT",
+      compiled.errors.map((error) => error.code + "@" + error.location).join(", ")
+    );
+  }
+  return compiled.value;
+}
+function cloneTerritory(territory) {
+  return {
+    polygon: null,
+    area: territory.area,
+    displayArea: territory.displayArea ?? territory.area,
+    renderPoints: [...territory.renderPoints ?? []],
+    ...territory.components ? { components: territory.components.map((component) => ({
+      ...component,
+      sampleIds: [...component.sampleIds]
+    })) } : {}
+  };
+}
+function cloneTopologyPaths(paths) {
+  return Object.fromEntries(Object.entries(paths).map(([player, map]) => [
+    player,
+    [...map.values()].map(cloneConnection)
+  ]));
+}
+function buildTopologyViewBoard(board) {
+  const copyIdFor = /* @__PURE__ */ __name((sourceVertexId) => "copy:" + sourceVertexId, "copyIdFor");
+  const pointCopies = board.atlas.pointCopies.map((copy) => ({
+    id: copyIdFor(copy.sourceVertexId),
+    canonicalVertexId: copy.canonicalVertexId,
+    sourceVertexId: copy.sourceVertexId,
+    coordinate: [...copy.coordinate]
+  }));
+  const edgeOccurrenceById = new Map(board.edgeOccurrences.map((occurrence) => [occurrence.id, occurrence]));
+  const copiesForOccurrence = /* @__PURE__ */ __name((occurrence) => occurrence?.vertices?.map(copyIdFor) ?? [], "copiesForOccurrence");
+  const realBoundarySegments = board.edgeClasses.filter((edgeClass) => edgeClass.occurrences.length === 1).map((edgeClass) => {
+    const occurrence = edgeClass.occurrences[0];
+    return {
+      id: "boundary:" + edgeClass.id,
+      copyIds: copiesForOccurrence(occurrence)
+    };
+  });
+  const seamPairs = (board.definition.seamPairs ?? []).map((pair) => {
+    const left = edgeOccurrenceById.get(pair.edgeOccurrenceA);
+    const right = edgeOccurrenceById.get(pair.edgeOccurrenceB);
+    return {
+      id: pair.id,
+      edgeOccurrenceA: pair.edgeOccurrenceA,
+      edgeOccurrenceB: pair.edgeOccurrenceB,
+      endpointMap: [...pair.endpointMap],
+      copyIds: [...copiesForOccurrence(left), ...copiesForOccurrence(right)]
+    };
+  });
+  return {
+    pointCopies,
+    realBoundarySegments,
+    seamPairs,
+    faces: board.definition.faces.map((face) => ({
+      id: face.id,
+      copyIds: face.vertices.map(copyIdFor),
+      canonicalVertexIds: face.vertices.map((id) => board.rawVertexToCanonical[id])
+    })),
+    // Every occurrence is local to one chart and is safe to use as a guide
+    // edge.  Paired occurrences remain visually separated at seams.
+    displayEdges: board.edgeOccurrences.map((occurrence) => ({
+      id: "guide:" + occurrence.id,
+      copyIds: copiesForOccurrence(occurrence)
+    }))
+  };
+}
+function attachGameEnginePrototype(instance, basePrototype) {
+  if (Object.getPrototypeOf(TopologyGameEngine.prototype) !== basePrototype) {
+    Object.setPrototypeOf(TopologyGameEngine.prototype, basePrototype);
+  }
+  return instance;
+}
+function createTopologyGameEngine(options, runtime) {
+  return new TopologyGameEngine(options, runtime);
+}
+var cloneJson3, cloneConnection, topologyError, sorted, TopologyGameEngine, TOPOLOGY_GAME_ENGINE_FACTORY2;
+var init_TopologyGameEngine = __esm({
+  "application-hard:TopologyGameEngine.js"() {
+    init_BoardCompiler();
+    init_BoardDefinition();
+    init_BoardPaths();
+    init_SurfaceTerritory();
+    init_TopologyStartingPoints();
+    init_TopologyStateCodec();
+    cloneJson3 = /* @__PURE__ */ __name((value) => {
+      if (typeof structuredClone === "function") return structuredClone(value);
+      return JSON.parse(JSON.stringify(value));
+    }, "cloneJson");
+    cloneConnection = /* @__PURE__ */ __name((connection) => {
+      const { owner: _owner, ...path } = connection;
+      return {
+        ...path,
+        vertices: [...connection.vertices],
+        edgeOccurrences: [...connection.edgeOccurrences],
+        seamCrossings: (connection.seamCrossings ?? []).map((crossing) => ({ ...crossing }))
+      };
+    }, "cloneConnection");
+    __name(sameStringArray, "sameStringArray");
+    __name(sameSeamCrossings, "sameSeamCrossings");
+    __name(samePhysicalPath, "samePhysicalPath");
+    __name(isExactCompiledConnection, "isExactCompiledConnection");
+    __name(assertExactCompiledConnection, "assertExactCompiledConnection");
+    topologyError = /* @__PURE__ */ __name((code, detail = "") => {
+      const error = new Error(detail ? code + ": " + detail : code);
+      error.code = code;
+      return error;
+    }, "topologyError");
+    sorted = /* @__PURE__ */ __name((values) => [...values].sort((left, right) => compareStableIdentifiers(String(left), String(right))), "sorted");
+    __name(normalizeCompiledBoard, "normalizeCompiledBoard");
+    __name(graphDistances, "graphDistances");
+    __name(selectInitialPositions, "selectInitialPositions");
+    __name(coordinateAliasesFor, "coordinateAliasesFor");
+    __name(compiledBoardWithStarts, "compiledBoardWithStarts");
+    __name(cloneTerritory, "cloneTerritory");
+    __name(cloneTopologyPaths, "cloneTopologyPaths");
+    __name(buildTopologyViewBoard, "buildTopologyViewBoard");
+    __name(attachGameEnginePrototype, "attachGameEnginePrototype");
+    TopologyGameEngine = class {
+      static {
+        __name(this, "TopologyGameEngine");
+      }
+      constructor(options, runtime) {
+        attachGameEnginePrototype(this, runtime.basePrototype);
+        this._runtime = runtime;
+        this.compiledBoard = normalizeCompiledBoard(options);
+        this.rulesVersion = options.rulesVersion ?? runtime.surfaceRulesVersion;
+        if (this.rulesVersion !== runtime.surfaceRulesVersion) {
+          throw topologyError("UNSUPPORTED_TOPOLOGY_RULES_VERSION", String(this.rulesVersion));
+        }
+        this.boardShape = "custom";
+        this.isTopologyBoard = true;
+        this.playerCount = options.playerCount ?? Math.max(
+          2,
+          Object.keys(this.compiledBoard.startingVertices ?? {}).length || 2
+        );
+        if (!Number.isInteger(this.playerCount) || this.playerCount < 2 || this.playerCount > 6) {
+          throw topologyError("INVALID_PLAYER_COUNT");
+        }
+        this.activePlayers = runtime.playerOrder.slice(0, this.playerCount);
+        this.startPlayer = this.activePlayers.includes(options.startPlayer) ? options.startPlayer : this.activePlayers[0];
+        this.currentPlayer = this.startPlayer;
+        const provisionalAliases = coordinateAliasesFor(this.compiledBoard);
+        const selectedStarts = selectInitialPositions(
+          this.compiledBoard,
+          this.activePlayers,
+          options.initialPositions,
+          provisionalAliases
+        );
+        this.compiledBoard = compiledBoardWithStarts(this.compiledBoard, selectedStarts);
+        this.boardDefinition = cloneJson3(this.compiledBoard.definition);
+        this.boardHash = this.compiledBoard.boardHash;
+        this.topologyContractVersion = this.compiledBoard.contractVersion;
+        this._viewBoard = buildTopologyViewBoard(this.compiledBoard);
+        this.gridSize = options.gridSize ?? Math.max(1, this.compiledBoard.sampleIds.length);
+        this.boardVertices = this.compiledBoard.atlas.pointCopies.map((copy) => [...copy.coordinate]);
+        this.validPositions = [...this.compiledBoard.sampleIds];
+        this.positionKeys = new Set(this.validPositions);
+        this._coordinateAliases = coordinateAliasesFor(this.compiledBoard);
+        this.hasCustomInitialPositions = options.initialPositions != null;
+        this.initialPositions = { ...this.compiledBoard.startingVertices };
+        this.initialRoots = topologyStartingRoots(this.compiledBoard);
+        this.grid = new Map(this.validPositions.map((id) => [id, runtime.pointState.EMPTY]));
+        this.edges = Object.fromEntries(this.activePlayers.map((player) => [player, /* @__PURE__ */ new Set()]));
+        this.topologyPaths = Object.fromEntries(this.activePlayers.map((player) => [player, /* @__PURE__ */ new Map()]));
+        for (const player of this.activePlayers) {
+          for (const root of this.initialRoots[player]) this._setState(root, this._getPlayerStates(player).node);
+        }
+        this.historyHashes = /* @__PURE__ */ new Set();
+        this.resignedPlayers = /* @__PURE__ */ new Set();
+        this.gameOver = false;
+        this.consecutiveSkips = 0;
+        this.passHistory = [];
+        this.turnCount = 0;
+        this.positionRevision = 0;
+        this.deferTerritoryUpdates = Boolean(options.deferTerritoryUpdates);
+        this._territoryStateRevision = 0;
+        this._territoryCacheRevision = 0;
+        this._isReplayingBatch = false;
+        this.cachedTerritories = Object.fromEntries(this.activePlayers.map((player) => [player, {
+          polygon: null,
+          area: 0,
+          displayArea: 0,
+          renderPoints: []
+        }]));
+        this._updateTerritories();
+        this.historyHashes.add(this._computeStateHash(this.currentPlayer));
+      }
+      _canonicalId(value) {
+        if (typeof value === "string") {
+          if (this.positionKeys.has(value)) return value;
+          return this.compiledBoard.rawVertexToCanonical[value] ?? null;
+        }
+        if (Array.isArray(value) && value.length === 2 && value.every(Number.isInteger)) {
+          return this._coordinateAliases.get(value.join(",")) ?? null;
+        }
+        return null;
+      }
+      _getPlayerStates(player) {
+        return this._runtime.playerPointStates[player];
+      }
+      _getOpponents(player) {
+        return this.activePlayers.filter((candidate) => candidate !== player);
+      }
+      _getInitialPosition(player) {
+        return this.initialPositions[player];
+      }
+      _getInitialPositions(player) {
+        return [...this.initialRoots[player]];
+      }
+      _getState(point) {
+        const id = this._canonicalId(point);
+        return id ? this.grid.get(id) : void 0;
+      }
+      _setState(point, state) {
+        const id = this._canonicalId(point);
+        if (!id) throw topologyError("INVALID_TOPOLOGY_POSITION");
+        this.grid.set(id, state);
+      }
+      isValidPosition(point) {
+        return this._canonicalId(point) != null;
+      }
+      _assertValidPosition(point) {
+        if (!this.isValidPosition(point)) throw topologyError("INVALID_TOPOLOGY_POSITION");
+      }
+      getCurrentPlayer() {
+        return this.currentPlayer;
+      }
+      getValidPositions() {
+        return [...this.validPositions];
+      }
+      getStateAt(point) {
+        const id = this._canonicalId(point);
+        return id ? this.grid.get(id) : null;
+      }
+      getBoardMatrix() {
+        return [];
+      }
+      getAdjacentPositions(point) {
+        const id = this._canonicalId(point);
+        return id ? [...this.compiledBoard.sampleAdjacency[id] ?? []] : [];
+      }
+      canConnect(pointA, pointB) {
+        const start = this._canonicalId(pointA);
+        const end = this._canonicalId(pointB);
+        if (!start || !end || start === end) return false;
+        return enumerateConnections(this.compiledBoard, { coverageByPlayer: { BLACK: [end] } }, start, "BLACK").some((connection) => connection.endVertexId === end);
+      }
+      getLinePoints(start, end) {
+        const left = this._canonicalId(start);
+        const right = this._canonicalId(end);
+        if (!left || !right || left === right) return [];
+        for (const player of this.activePlayers) {
+          for (const connection of this.topologyPaths[player].values()) {
+            if (connection.startVertexId === left && connection.endVertexId === right || connection.startVertexId === right && connection.endVertexId === left) {
+              return [...connection.vertices];
+            }
+          }
+        }
+        const coverageByPlayer = { BLACK: [right] };
+        const candidate = enumerateConnections(this.compiledBoard, { coverageByPlayer }, left, "BLACK").find((connection) => connection.endVertexId === right);
+        return candidate ? [...candidate.vertices] : [];
+      }
+      canConnectWithBlocking(pointA, pointB, player = this.currentPlayer) {
+        const start = this._canonicalId(pointA);
+        const end = this._canonicalId(pointB);
+        if (!start || !end || start === end) return false;
+        const coverageByPlayer = this._coverageByPlayer(start);
+        for (const owner of this.activePlayers) {
+          coverageByPlayer[owner] = coverageByPlayer[owner].filter((id) => id !== end);
+        }
+        coverageByPlayer[player] ??= [];
+        if (!coverageByPlayer[player].includes(end)) coverageByPlayer[player].push(end);
+        return enumerateConnections(this.compiledBoard, { coverageByPlayer, nodesByPlayer: { [player]: [end] } }, start, player).some((connection) => connection.endVertexId === end);
+      }
+      _coverageByPlayer(excludedId = null) {
+        const coverageByPlayer = {};
+        for (const player of this.activePlayers) {
+          const { node, line } = this._getPlayerStates(player);
+          coverageByPlayer[player] = this.validPositions.filter((id) => id !== excludedId && (this.grid.get(id) === node || this.grid.get(id) === line));
+        }
+        return coverageByPlayer;
+      }
+      _getPlayerNodes(player) {
+        const node = this._getPlayerStates(player).node;
+        return this.validPositions.filter((id) => this.grid.get(id) === node);
+      }
+      _getPlayerLines(player) {
+        const line = this._getPlayerStates(player).line;
+        return this.validPositions.filter((id) => this.grid.get(id) === line);
+      }
+      _getEdges(player) {
+        return this.edges[player];
+      }
+      _checkThreePointLimitation(vertexId, player) {
+        const node = this._getPlayerStates(player).node;
+        const adjacentNodes = this.getAdjacentPositions(vertexId).filter((id) => this.grid.get(id) === node);
+        if (adjacentNodes.length >= 2) return false;
+        return adjacentNodes.every((id) => !this.getAdjacentPositions(id).some((next) => next !== vertexId && this.grid.get(next) === node));
+      }
+      _isInProtectionZone(vertexId, player) {
+        return this._getOpponents(player).some((opponent) => this.initialRoots[opponent].some((root) => this.getAdjacentPositions(root).includes(vertexId)));
+      }
+      _isEnemyState(state, player) {
+        return this._getOpponents(player).some((opponent) => {
+          const states = this._getPlayerStates(opponent);
+          return state === states.node || state === states.line;
+        });
+      }
+      _isEnemyLineState(state, player) {
+        return this._getOpponents(player).some((opponent) => state === this._getPlayerStates(opponent).line);
+      }
+      _isOwnLineState(state, player) {
+        return state === this._getPlayerStates(player).line;
+      }
+      _pathsIntactFor(player, connection) {
+        const states = this._getPlayerStates(player);
+        if (this.grid.get(connection.startVertexId) !== states.node || this.grid.get(connection.endVertexId) !== states.node) return false;
+        return connection.vertices.every((vertexId) => !this._isEnemyState(this.grid.get(vertexId), player));
+      }
+      _rebuildTopology() {
+        for (const player of this.activePlayers) {
+          const line = this._getPlayerStates(player).line;
+          for (const vertexId of this.validPositions) {
+            if (this.grid.get(vertexId) === line) this.grid.set(vertexId, this._runtime.pointState.EMPTY);
+          }
+        }
+        for (const player of this.activePlayers) {
+          const paths = this.topologyPaths[player];
+          for (const [pathId, connection] of [...paths]) {
+            if (!this._pathsIntactFor(player, connection)) paths.delete(pathId);
+          }
+          this.edges[player] = new Set(sorted(paths.keys()));
+          const line = this._getPlayerStates(player).line;
+          const node = this._getPlayerStates(player).node;
+          for (const connection of paths.values()) {
+            for (const vertexId of connection.vertices) {
+              if (this.grid.get(vertexId) === this._runtime.pointState.EMPTY) {
+                this.grid.set(vertexId, line);
+              } else if (this.grid.get(vertexId) === node) {
+              }
+            }
+          }
+        }
+        let removed = false;
+        for (const player of this.activePlayers) {
+          const states = this._getPlayerStates(player);
+          const roots = this.initialRoots[player];
+          const reachable = new Set(roots);
+          const queue = [...roots];
+          const adjacency = /* @__PURE__ */ new Map();
+          for (const connection of this.topologyPaths[player].values()) {
+            if (!adjacency.has(connection.startVertexId)) adjacency.set(connection.startVertexId, []);
+            if (!adjacency.has(connection.endVertexId)) adjacency.set(connection.endVertexId, []);
+            adjacency.get(connection.startVertexId).push(connection.endVertexId);
+            adjacency.get(connection.endVertexId).push(connection.startVertexId);
+          }
+          for (let index = 0; index < queue.length; index += 1) {
+            for (const next of adjacency.get(queue[index]) ?? []) {
+              if (!reachable.has(next)) {
+                reachable.add(next);
+                queue.push(next);
+              }
+            }
+          }
+          for (const vertexId of this.validPositions) {
+            if (this.grid.get(vertexId) === states.node && !reachable.has(vertexId)) {
+              this.grid.set(vertexId, this._runtime.pointState.EMPTY);
+              removed = true;
+            }
+          }
+        }
+        if (removed) {
+          for (const player of this.activePlayers) {
+            for (const [pathId, connection] of [...this.topologyPaths[player]]) {
+              if (!this._pathsIntactFor(player, connection)) this.topologyPaths[player].delete(pathId);
+            }
+          }
+          this._rebuildTopology();
+        }
+      }
+      _connectionsForPlacement(vertexId, player, originalState) {
+        const position = {
+          coverageByPlayer: this._coverageByPlayer(
+            this._isOwnLineState(originalState, player) || this._isEnemyLineState(originalState, player) ? vertexId : null
+          ),
+          nodesByPlayer: Object.fromEntries(this.activePlayers.map((owner) => [owner, this._getPlayerNodes(owner)]))
+        };
+        return enumerateConnections(this.compiledBoard, position, vertexId, player);
+      }
+      _crawlTopology(player) {
+        const nodes = this._getPlayerNodes(player);
+        const nodeSet = new Set(nodes);
+        for (const source of nodes) {
+          const coverageByPlayer = this._coverageByPlayer(source);
+          const candidates = enumerateConnections(this.compiledBoard, {
+            coverageByPlayer,
+            nodesByPlayer: { [player]: nodes.filter((id) => id !== source) }
+          }, source, player);
+          for (const path of candidates) {
+            if (path.vertices.slice(1, -1).some((id) => nodeSet.has(id))) continue;
+            if ([...this.topologyPaths[player].values()].some((existing) => this.boardDefinition.topology.movementStrategy === "simple-rays-v3" ? physicalPathKey(this.compiledBoard, existing) === physicalPathKey(this.compiledBoard, path) : samePhysicalPath(existing, path))) continue;
+            this.topologyPaths[player].set(path.pathId, cloneConnection(path));
+          }
+          this._rebuildTopology();
+        }
+      }
+      _addNode(point, player = this.currentPlayer) {
+        const vertexId = this._canonicalId(point);
+        if (!vertexId || this.resignedPlayers.has(player)) return false;
+        const originalState = this.grid.get(vertexId);
+        const empty = originalState === this._runtime.pointState.EMPTY;
+        const ownLine = this._isOwnLineState(originalState, player);
+        const enemyLine = this._isEnemyLineState(originalState, player);
+        if (!empty && !ownLine && !enemyLine) return false;
+        if (this._isInProtectionZone(vertexId, player)) return false;
+        const cutsEnemyPath = enemyLine && this._getOpponents(player).some((opponent) => [...this.topologyPaths[opponent].values()].some((path) => path.vertices.slice(1, -1).includes(vertexId) && this._pathsIntactFor(opponent, path)));
+        if (!cutsEnemyPath && !this._checkThreePointLimitation(vertexId, player)) return false;
+        const connections = this._connectionsForPlacement(vertexId, player, originalState);
+        if (!connections.length) return false;
+        this.grid.set(vertexId, this._getPlayerStates(player).node);
+        for (const connection of connections) {
+          this.topologyPaths[player].set(connection.pathId, cloneConnection(connection));
+        }
+        this._rebuildTopology();
+        if (cutsEnemyPath) {
+          this._crawlTopology(player);
+          for (const opponent of this._getOpponents(player)) this._crawlTopology(opponent);
+        }
+        return this.grid.get(vertexId) === this._getPlayerStates(player).node;
+      }
+      _computeStateHash(nextPlayer) {
+        const occupied = this.validPositions.filter((id) => this.grid.get(id) !== this._runtime.pointState.EMPTY).map((id) => [id, this.grid.get(id)]);
+        const paths = this.activePlayers.map((player) => [...this.topologyPaths[player].values()].sort((left, right) => compareStableIdentifiers(left.pathId, right.pathId)).map((connection) => [
+          connection.pathId,
+          connection.startVertexId,
+          connection.endVertexId,
+          connection.vertices
+        ]));
+        return JSON.stringify([
+          "topology-state-v1",
+          this.boardHash,
+          nextPlayer,
+          this.activePlayers.filter((player) => this.resignedPlayers.has(player)),
+          occupied,
+          paths
+        ]);
+      }
+      _captureTopologyState() {
+        return {
+          grid: new Map(this.grid),
+          edges: Object.fromEntries(this.activePlayers.map((player) => [player, new Set(this.edges[player])])),
+          topologyPaths: Object.fromEntries(this.activePlayers.map((player) => [
+            player,
+            new Map([...this.topologyPaths[player]].map(([pathId, connection]) => [pathId, cloneConnection(connection)]))
+          ])),
+          historyHashes: new Set(this.historyHashes),
+          currentPlayer: this.currentPlayer,
+          gameOver: this.gameOver,
+          consecutiveSkips: this.consecutiveSkips,
+          passHistory: this.passHistory.map((entry) => ({ ...entry })),
+          resignedPlayers: new Set(this.resignedPlayers),
+          turnCount: this.turnCount,
+          positionRevision: this.positionRevision,
+          territoryStateRevision: this._territoryStateRevision,
+          territoryCacheRevision: this._territoryCacheRevision,
+          cachedTerritories: Object.fromEntries(this.activePlayers.map((player) => [player, cloneTerritory(this.cachedTerritories[player])]))
+        };
+      }
+      _restoreTopologyState(state) {
+        this.grid = new Map(state.grid);
+        this.edges = Object.fromEntries(this.activePlayers.map((player) => [player, new Set(state.edges[player])]));
+        this.topologyPaths = Object.fromEntries(this.activePlayers.map((player) => [
+          player,
+          new Map([...state.topologyPaths[player]].map(([pathId, connection]) => [pathId, cloneConnection(connection)]))
+        ]));
+        this.historyHashes = new Set(state.historyHashes);
+        this.currentPlayer = state.currentPlayer;
+        this.gameOver = state.gameOver;
+        this.consecutiveSkips = state.consecutiveSkips;
+        this.passHistory = state.passHistory.map((entry) => ({ ...entry }));
+        this.resignedPlayers = new Set(state.resignedPlayers);
+        this.turnCount = state.turnCount;
+        this.positionRevision = state.positionRevision;
+        this._territoryStateRevision = state.territoryStateRevision;
+        this._territoryCacheRevision = state.territoryCacheRevision;
+        this.cachedTerritories = Object.fromEntries(this.activePlayers.map((player) => [player, cloneTerritory(state.cachedTerritories[player])]));
+      }
+      _evaluateMove(point, player = this.currentPlayer) {
+        if (this.resignedPlayers.has(player)) {
+          return { legal: false, reason: "PLAYER_RESIGNED", state: null, isAttack: false };
+        }
+        const vertexId = this._canonicalId(point);
+        if (!vertexId) return { legal: false, reason: "INVALID_MOVE", state: null, isAttack: false };
+        const originalState = this.grid.get(vertexId);
+        const state = this._captureTopologyState();
+        try {
+          if (!this._addNode(vertexId, player)) {
+            return { legal: false, reason: "INVALID_MOVE", state: originalState, isAttack: false };
+          }
+          const stateHash = this._computeStateHash(this._getNextPlayer(player));
+          if (this.historyHashes.has(stateHash)) {
+            return {
+              legal: false,
+              reason: "SUPERKO_VIOLATION",
+              state: originalState,
+              isAttack: this._isEnemyLineState(originalState, player)
+            };
+          }
+          return {
+            legal: true,
+            reason: null,
+            state: originalState,
+            isAttack: this._isEnemyLineState(originalState, player)
+          };
+        } finally {
+          this._restoreTopologyState(state);
+        }
+      }
+      getLegalMoves(player = this.currentPlayer) {
+        const moves = [];
+        for (const vertexId of this.validPositions) {
+          const evaluation = this._evaluateMove(vertexId, player);
+          if (evaluation.legal) moves.push({
+            point: vertexId,
+            vertexId,
+            state: evaluation.state,
+            isAttack: evaluation.isAttack
+          });
+        }
+        return moves;
+      }
+      _hasValidMoves(player) {
+        return this.getLegalMoves(player).length > 0;
+      }
+      _switchPlayer() {
+        const currentIndex = this.activePlayers.indexOf(this.currentPlayer);
+        for (let offset = 1; offset <= this.activePlayers.length; offset += 1) {
+          const next = this.activePlayers[(currentIndex + offset) % this.activePlayers.length];
+          if (!this.resignedPlayers.has(next)) {
+            this.currentPlayer = next;
+            return;
+          }
+        }
+      }
+      _getNextPlayer(player = this.currentPlayer) {
+        const currentIndex = this.activePlayers.indexOf(player);
+        for (let offset = 1; offset <= this.activePlayers.length; offset += 1) {
+          const next = this.activePlayers[(currentIndex + offset) % this.activePlayers.length];
+          if (!this.resignedPlayers.has(next)) return next;
+        }
+        return player;
+      }
+      _getRemainingPlayers() {
+        return this.activePlayers.filter((player) => !this.resignedPlayers.has(player));
+      }
+      _checkResignationFinish() {
+        const remaining = this._getRemainingPlayers();
+        if (remaining.length <= 1) {
+          this.gameOver = true;
+          if (remaining.length === 1) this.currentPlayer = remaining[0];
+          return true;
+        }
+        return false;
+      }
+      _checkAndAutoSkip() {
+        if (this.gameOver || this._checkResignationFinish()) return;
+        if (!this._hasValidMoves(this.currentPlayer)) {
+          this.consecutiveSkips += 1;
+          if (this.consecutiveSkips >= this._getRemainingPlayers().length) {
+            this.gameOver = true;
+          } else {
+            this._switchPlayer();
+            this._checkAndAutoSkip();
+          }
+        }
+      }
+      _topologyPositionForTerritory() {
+        return { ownedSampleIdsByPlayer: this._coverageByPlayer() };
+      }
+      _updateTerritories() {
+        const position = this._topologyPositionForTerritory();
+        for (const player of this.activePlayers) {
+          const result = computeTerritory(this.compiledBoard, position, player);
+          this.cachedTerritories[player] = {
+            polygon: null,
+            area: result.area,
+            displayArea: result.area,
+            renderPoints: sorted(/* @__PURE__ */ new Set([...result.ownedSampleIds, ...result.enclosedSampleIds])),
+            components: result.components.map((component) => ({
+              ...component,
+              sampleIds: [...component.sampleIds]
+            }))
+          };
+        }
+        this._territoryCacheRevision = this._territoryStateRevision;
+      }
+      _computeTerritory(player) {
+        return cloneTerritory(this.cachedTerritories[player]);
+      }
+      hasPendingTerritoryUpdate() {
+        return this._territoryCacheRevision !== this._territoryStateRevision;
+      }
+      getTerritoryStateRevision() {
+        return this._territoryStateRevision;
+      }
+      applyTerritoryCache(territories, territoryStateRevision = this._territoryStateRevision) {
+        if (territoryStateRevision !== this._territoryStateRevision || !territories) return false;
+        const next = {};
+        for (const player of this.activePlayers) {
+          const territory = territories[player];
+          if (!territory || !Number.isFinite(territory.area) || territory.area < 0 || !Array.isArray(territory.renderPoints) || territory.renderPoints.some((id) => !this.positionKeys.has(id))) return false;
+          if (territory.components != null && (!Array.isArray(territory.components) || territory.components.some((component) => !Array.isArray(component.sampleIds) || component.sampleIds.some((id) => !this.positionKeys.has(id)) || typeof component.counted !== "boolean"))) return false;
+          const components = territory.components ?? computeTerritory(this.compiledBoard, this._topologyPositionForTerritory(), player).components;
+          next[player] = {
+            polygon: null,
+            area: territory.area,
+            displayArea: Number.isFinite(territory.displayArea) ? territory.displayArea : territory.area,
+            renderPoints: [...new Set(territory.renderPoints)],
+            components: components.map((component) => ({ ...component, sampleIds: [...component.sampleIds] }))
+          };
+        }
+        this.cachedTerritories = next;
+        this._territoryCacheRevision = this._territoryStateRevision;
+        return true;
+      }
+      getScoreboard() {
+        return Object.fromEntries(this.activePlayers.map((player) => [player, cloneTerritory(this.cachedTerritories[player])]));
+      }
+      getWinner() {
+        if (!this.gameOver) return null;
+        if (this.hasPendingTerritoryUpdate()) this._updateTerritories();
+        const candidates = this._getRemainingPlayers();
+        const players = candidates.length ? candidates : this.activePlayers;
+        let winner = null;
+        let area = Number.NEGATIVE_INFINITY;
+        let draw = false;
+        for (const player of players) {
+          const value = this.cachedTerritories[player].area;
+          if (value > area) {
+            area = value;
+            winner = player;
+            draw = false;
+          } else if (value === area) {
+            draw = true;
+          }
+        }
+        return draw ? "DRAW" : winner;
+      }
+      _getSnapshotLegalMoves() {
+        return this.getLegalMoves(this.currentPlayer).map((move) => ({ ...move }));
+      }
+      getSnapshot() {
+        const scores = this.getScoreboard();
+        const paths = cloneTopologyPaths(this.topologyPaths);
+        return {
+          gridSize: this.gridSize,
+          playerCount: this.playerCount,
+          boardShape: this.boardShape,
+          isTopologyBoard: true,
+          boardHash: this.boardHash,
+          boardDefinition: cloneJson3(this.boardDefinition),
+          topologyContractVersion: this.topologyContractVersion,
+          topology: {
+            canonicalVertices: this.compiledBoard.canonicalVertices.map((vertex) => ({
+              id: vertex.id,
+              sourceVertexIds: [...vertex.sourceVertexIds],
+              atlasCoordinates: vertex.atlasCoordinates.map((coordinate) => [...coordinate])
+            })),
+            canonicalAdjacency: cloneJson3(this.compiledBoard.canonicalAdjacency),
+            realBoundarySampleIds: [...this.compiledBoard.realBoundarySampleIds],
+            pointCopies: this.compiledBoard.atlas.pointCopies.map((copy) => ({ ...copy, coordinate: [...copy.coordinate] })),
+            startingRoots: cloneJson3(this.initialRoots),
+            protectionZones: this.validPositions.map((canonicalVertexId) => ({
+              canonicalVertexId,
+              owners: this.activePlayers.filter((owner) => this.initialRoots[owner].some((root) => this.getAdjacentPositions(root).includes(canonicalVertexId)))
+            })).filter((entry) => entry.owners.length),
+            viewBoard: cloneJson3(this._viewBoard)
+          },
+          boardVertices: this.boardVertices.map((coordinate) => [...coordinate]),
+          initialPositions: { ...this.initialPositions },
+          initialRoots: cloneJson3(this.initialRoots),
+          rulesVersion: this.rulesVersion,
+          positionRevision: this.positionRevision,
+          players: [...this.activePlayers],
+          startPlayer: this.startPlayer,
+          currentPlayer: this.currentPlayer,
+          gameOver: this.gameOver,
+          territoryPending: this.hasPendingTerritoryUpdate(),
+          consecutiveSkips: this.consecutiveSkips,
+          passHistory: this.passHistory.map((entry) => ({ ...entry })),
+          resignedPlayers: [...this.resignedPlayers],
+          turnCount: this.turnCount,
+          boardMatrix: [],
+          boardStates: Object.fromEntries(this.validPositions.map((id) => [id, this.grid.get(id)])),
+          territories: scores,
+          edges: Object.fromEntries(this.activePlayers.map((player) => [player, sorted(this.edges[player])])),
+          topologyPaths: paths,
+          winner: this.getWinner(),
+          legalMoves: this._getSnapshotLegalMoves()
+        };
+      }
+      _createActionResult(success, reason) {
+        return { success, reason, snapshot: this._isReplayingBatch ? null : this.getSnapshot() };
+      }
+      playMove(point) {
+        if (this.gameOver) return this._createActionResult(false, "GAME_OVER");
+        const state = this._captureTopologyState();
+        if (!this._addNode(point, this.currentPlayer)) return this._createActionResult(false, "INVALID_MOVE");
+        const stateHash = this._computeStateHash(this._getNextPlayer(this.currentPlayer));
+        if (this.historyHashes.has(stateHash)) {
+          this._restoreTopologyState(state);
+          return this._createActionResult(false, "SUPERKO_VIOLATION");
+        }
+        this.historyHashes.add(stateHash);
+        this.turnCount += 1;
+        this.positionRevision += 1;
+        this._territoryStateRevision += 1;
+        this.consecutiveSkips = 0;
+        this._switchPlayer();
+        this._checkAndAutoSkip();
+        if (!this.deferTerritoryUpdates || this.gameOver) this._updateTerritories();
+        return this._createActionResult(true, null);
+      }
+      skipTurn() {
+        if (this.gameOver) return this._createActionResult(false, "GAME_OVER");
+        this.passHistory.push({ player: this.currentPlayer, turn: this.turnCount + this.passHistory.length + 1 });
+        this.consecutiveSkips += 1;
+        this.positionRevision += 1;
+        if (this.consecutiveSkips >= this._getRemainingPlayers().length) {
+          this.gameOver = true;
+        } else {
+          this._switchPlayer();
+          this._checkAndAutoSkip();
+        }
+        return this._createActionResult(true, null);
+      }
+      resignPlayer(player = this.currentPlayer) {
+        if (this.gameOver) return this._createActionResult(false, "GAME_OVER");
+        if (!this.activePlayers.includes(player)) return this._createActionResult(false, "UNKNOWN_PLAYER");
+        if (this.resignedPlayers.has(player)) return this._createActionResult(false, "PLAYER_ALREADY_RESIGNED");
+        this.resignedPlayers.add(player);
+        this.turnCount += 1;
+        this.positionRevision += 1;
+        this.consecutiveSkips = 0;
+        if (!this._checkResignationFinish() && this.currentPlayer === player) {
+          this._switchPlayer();
+          this._checkAndAutoSkip();
+        }
+        return this._createActionResult(true, null);
+      }
+      getTopologyRuleState() {
+        const vertexStateById = {};
+        for (const vertexId of this.validPositions) {
+          const state = this.grid.get(vertexId);
+          if (state === this._runtime.pointState.EMPTY) continue;
+          const owner = this.activePlayers.find((player) => {
+            const states2 = this._getPlayerStates(player);
+            return state === states2.node || state === states2.line;
+          });
+          if (!owner) throw topologyError("UNKNOWN_VERTEX_OWNER", vertexId);
+          const states = this._getPlayerStates(owner);
+          vertexStateById[vertexId] = {
+            owner,
+            node: state === states.node,
+            line: state === states.line
+          };
+        }
+        const logicPaths = this.activePlayers.flatMap((player) => [...this.topologyPaths[player].values()].sort((left, right) => compareStableIdentifiers(left.pathId, right.pathId)).map((connection) => ({ ...cloneConnection(connection), owner: player })));
+        return {
+          stateVersion: TOPOLOGY_RULE_STATE_VERSION,
+          rulesVersion: this.rulesVersion,
+          currentPlayer: this.currentPlayer,
+          startingVertices: topologyStartingState(this.compiledBoard),
+          vertexStateById,
+          logicPaths,
+          historyHashes: sorted(this.historyHashes),
+          superkoPolicy: "enforce",
+          consecutivePasses: this.consecutiveSkips,
+          passHistory: this.passHistory.map((entry) => ({ ...entry })),
+          resignedPlayers: [...this.resignedPlayers],
+          gameOver: this.gameOver,
+          terminal: this.gameOver ? {
+            winner: this.getWinner(),
+            territories: Object.fromEntries(this.activePlayers.map((player) => [
+              player,
+              { area: this.cachedTerritories[player].area }
+            ]))
+          } : null,
+          turnCount: this.turnCount,
+          positionRevision: this.positionRevision
+        };
+      }
+      encodeTopologyState(limits = {}) {
+        return encodeTopologyState(this.compiledBoard, this.getTopologyRuleState(), limits);
+      }
+      _restoreTopologyRuleState(ruleState) {
+        if (!ruleState || ruleState.rulesVersion !== this.rulesVersion) {
+          throw topologyError("RULES_VERSION_MISMATCH");
+        }
+        if (stableStringify(ruleState.startingVertices) !== stableStringify(topologyStartingState(this.compiledBoard))) {
+          throw topologyError("STARTING_VERTICES_MISMATCH");
+        }
+        if (ruleState.currentPlayer !== null && !this.activePlayers.includes(ruleState.currentPlayer)) {
+          throw topologyError("UNKNOWN_CURRENT_PLAYER");
+        }
+        const candidateGrid = new Map(this.validPositions.map((id) => [id, this._runtime.pointState.EMPTY]));
+        for (const [vertexId, state] of Object.entries(ruleState.vertexStateById)) {
+          if (!this.positionKeys.has(vertexId) || !this.activePlayers.includes(state.owner)) {
+            throw topologyError("INVALID_VERTEX_STATE", vertexId);
+          }
+          if (state.node && state.line) throw topologyError("UNSUPPORTED_COMBINED_VERTEX_STATE", vertexId);
+          const playerStates = this._getPlayerStates(state.owner);
+          candidateGrid.set(vertexId, state.node ? playerStates.node : playerStates.line);
+        }
+        for (const player of this.activePlayers) {
+          if (this.initialRoots[player].some((root) => candidateGrid.get(root) !== this._getPlayerStates(player).node)) {
+            throw topologyError("MISSING_START_NODE", player);
+          }
+        }
+        const candidatePaths = Object.fromEntries(this.activePlayers.map((player) => [player, /* @__PURE__ */ new Map()]));
+        for (const path of ruleState.logicPaths) {
+          if (!this.activePlayers.includes(path.owner) || candidatePaths[path.owner].has(path.pathId)) {
+            throw topologyError("INVALID_LOGIC_PATH", path.pathId);
+          }
+          assertExactCompiledConnection(this.compiledBoard, path);
+          if (["simple-rays-v2", "simple-rays-v3"].includes(this.compiledBoard.definition.topology.movementStrategy)) {
+            if (new Set(path.vertices).size !== path.vertices.length) throw topologyError("INVALID_LOGIC_PATH", "Self-crossing path");
+            const inner = new Set(path.vertices.slice(1, -1));
+            for (const other of candidatePaths[path.owner].values()) {
+              if (other.vertices.slice(1, -1).some((id) => inner.has(id))) {
+                throw topologyError("INVALID_LOGIC_PATH", "Crossing path interiors");
+              }
+            }
+          }
+          candidatePaths[path.owner].set(path.pathId, cloneConnection(path));
+        }
+        const before = this._captureTopologyState();
+        try {
+          this.grid = candidateGrid;
+          this.topologyPaths = candidatePaths;
+          this.edges = Object.fromEntries(this.activePlayers.map((player) => [player, /* @__PURE__ */ new Set()]));
+          this._rebuildTopology();
+          const restored = this.getTopologyRuleState();
+          if (stableStringify(restored.vertexStateById) !== stableStringify(ruleState.vertexStateById)) {
+            throw topologyError("INCONSISTENT_TOPOLOGY_STATE", "Path coverage does not reproduce vertex state.");
+          }
+          this.historyHashes = new Set(ruleState.historyHashes);
+          this.currentPlayer = ruleState.currentPlayer ?? this.startPlayer;
+          this.consecutiveSkips = ruleState.consecutivePasses;
+          this.passHistory = ruleState.passHistory.map((entry) => ({ ...entry }));
+          this.resignedPlayers = new Set(ruleState.resignedPlayers);
+          this.gameOver = ruleState.gameOver;
+          this.turnCount = ruleState.turnCount;
+          this.positionRevision = ruleState.positionRevision;
+          this._territoryStateRevision = this.positionRevision;
+          this._territoryCacheRevision = this.positionRevision;
+          this._updateTerritories();
+        } catch (error) {
+          this._restoreTopologyState(before);
+          throw error;
+        }
+      }
+      restoreTopologyState(json, limits = {}) {
+        const decoded = decodeTopologyState(json, limits);
+        if (decoded.boardHash !== this.boardHash) {
+          throw topologyError("BOARD_HASH_MISMATCH");
+        }
+        this._restoreTopologyRuleState(decoded.ruleState);
+        return true;
+      }
+      replayBatch(callback) {
+        if (typeof callback !== "function" || Object.prototype.toString.call(callback) === "[object AsyncFunction]") {
+          throw topologyError("INVALID_REPLAY_CALLBACK");
+        }
+        const transaction = createTopologyGameEngine({
+          compiledBoard: this.compiledBoard,
+          playerCount: this.playerCount,
+          startPlayer: this.startPlayer,
+          initialPositions: this.initialRoots,
+          rulesVersion: this.rulesVersion,
+          deferTerritoryUpdates: this.deferTerritoryUpdates
+        }, this._runtime);
+        transaction._restoreTopologyState(this._captureTopologyState());
+        transaction._isReplayingBatch = true;
+        let result;
+        try {
+          result = callback(transaction);
+          if (result && typeof result.then === "function") throw topologyError("INVALID_REPLAY_CALLBACK");
+        } finally {
+          transaction._isReplayingBatch = false;
+        }
+        if (!result?.success) {
+          return { ...result ?? {}, success: false, reason: result?.reason ?? "REPLAY_FAILED", snapshot: null };
+        }
+        transaction._updateTerritories();
+        const snapshot = transaction.getSnapshot();
+        this._restoreTopologyState(transaction._captureTopologyState());
+        return { ...result, snapshot };
+      }
+    };
+    __name(createTopologyGameEngine, "createTopologyGameEngine");
+    TOPOLOGY_GAME_ENGINE_FACTORY2 = Symbol.for("lifeline.topology-game-engine-factory.v1");
+    Object.defineProperty(globalThis, TOPOLOGY_GAME_ENGINE_FACTORY2, {
+      value: createTopologyGameEngine,
+      configurable: true,
+      writable: true
+    });
+  }
+});
+
 // application-hard:AIStateProtocol.js
 function serializeEngineState(engine) {
   if (!engine) {
     throw new Error("serializeEngineState requires a GameEngine instance.");
+  }
+  if (engine.isTopologyBoard) {
+    return {
+      isTopologyBoard: true,
+      boardHash: engine.boardHash,
+      topologyState: engine.encodeTopologyState(),
+      playerCount: engine.playerCount,
+      rulesVersion: engine.rulesVersion,
+      positionRevision: engine.positionRevision,
+      currentPlayer: engine.currentPlayer
+    };
   }
   return {
     gridSize: engine.gridSize,
@@ -4908,6 +10446,7 @@ function serializeEngineState(engine) {
     startPlayer: engine.startPlayer,
     ...engine.hasCustomInitialPositions ? { initialPositions: structuredClone(engine.initialPositions) } : {},
     rulesVersion: engine.rulesVersion,
+    ...engine.protectionRule !== "symmetric-v1" ? { protectionRule: engine.protectionRule } : {},
     positionRevision: engine.positionRevision,
     activePlayers: [...engine.activePlayers],
     gridEntries: [...engine.grid.entries()],
@@ -4936,7 +10475,7 @@ function deserializeEngineEdges(serializedState, players) {
 }
 function isWorkerResultCurrent(engine, message) {
   return Boolean(
-    engine && message && engine.positionRevision === message.positionRevision && engine.rulesVersion === message.rulesVersion && engine.currentPlayer === message.currentPlayer
+    engine && message && engine.positionRevision === message.positionRevision && engine.rulesVersion === message.rulesVersion && (engine.protectionRule ?? "symmetric-v1") === (message.protectionRule ?? "symmetric-v1") && engine.currentPlayer === message.currentPlayer && (!engine.isTopologyBoard || engine.boardHash === message.boardHash)
   );
 }
 function captureWorkerRequest(engine, requestId) {
@@ -4948,31 +10487,152 @@ function captureWorkerRequest(engine, requestId) {
     engine,
     positionRevision: engine.positionRevision,
     rulesVersion: engine.rulesVersion,
-    currentPlayer: engine.currentPlayer
+    protectionRule: engine.protectionRule ?? "symmetric-v1",
+    currentPlayer: engine.currentPlayer,
+    historySignature: workerHistorySignature(engine),
+    ...engine.isTopologyBoard ? { boardHash: engine.boardHash } : {}
   });
 }
 function isWorkerResultForRequest(engine, request, message) {
   return Boolean(
-    request && message && message.requestId === request.requestId && engine === request.engine && engine.positionRevision === request.positionRevision && engine.rulesVersion === request.rulesVersion && engine.currentPlayer === request.currentPlayer && message.positionRevision === request.positionRevision && message.rulesVersion === request.rulesVersion && message.currentPlayer === request.currentPlayer
+    request && message && message.requestId === request.requestId && engine === request.engine && engine.positionRevision === request.positionRevision && engine.rulesVersion === request.rulesVersion && (engine.protectionRule ?? "symmetric-v1") === (request.protectionRule ?? "symmetric-v1") && engine.currentPlayer === request.currentPlayer && workerHistorySignature(engine) === request.historySignature && message.positionRevision === request.positionRevision && message.rulesVersion === request.rulesVersion && (message.protectionRule ?? "symmetric-v1") === (request.protectionRule ?? "symmetric-v1") && message.currentPlayer === request.currentPlayer && (!request.boardHash || engine.isTopologyBoard && engine.boardHash === request.boardHash && message.boardHash === request.boardHash)
   );
 }
+var workerHistorySignature;
 var init_AIStateProtocol = __esm({
   "application-hard:AIStateProtocol.js"() {
     __name(serializeEngineState, "serializeEngineState");
     __name(deserializeEngineEdges, "deserializeEngineEdges");
     __name(isWorkerResultCurrent, "isWorkerResultCurrent");
+    workerHistorySignature = /* @__PURE__ */ __name((engine) => JSON.stringify([...engine?.historyHashes ?? []].sort()), "workerHistorySignature");
     __name(captureWorkerRequest, "captureWorkerRequest");
     __name(isWorkerResultForRequest, "isWorkerResultForRequest");
   }
 });
 
+// application-hard:RootTacticalOverlay.js
+function applyRootTacticalOverlay(engine, player, ranked, { deadline = clock() + 200 } = {}) {
+  const original = [...ranked];
+  const receipt = { status: "preserved", complete: false, candidates: 0, scope: "next-actor-cut-and-pass" };
+  if (engine.isTopologyBoard || original.length < 2 || original[0]?.point == null || original[1]?.point == null || engine.gameOver || engine.currentPlayer !== player) {
+    return { moves: original, receipt: { ...receipt, status: "not-applicable" } };
+  }
+  const originalState = engine._captureReplayState();
+  const originalBatch = engine._isReplayingBatch, originalDefer = engine.deferTerritoryUpdates;
+  const check2 = /* @__PURE__ */ __name(() => {
+    if (clock() >= deadline) throw LIMIT2;
+  }, "check");
+  const examine = /* @__PURE__ */ __name((move) => {
+    check2();
+    engine._restoreReplayState(originalState);
+    if (!engine.playMove(move.point).success) throw new Error("Policy produced an illegal candidate");
+    check2();
+    if (engine.gameOver || engine.currentPlayer === player || engine.consecutiveSkips > 0) throw LIMIT2;
+    const actor = engine.currentPlayer;
+    const stable = computeRootStability(engine, player).nodeCount;
+    const ownNodes = engine._getPlayerNodes(player).length;
+    const enemyNodes = engine.activePlayers.filter((other) => other !== player && !engine.resignedPlayers.has(other)).reduce((sum, other) => sum + engine._getPlayerNodes(other).length, 0);
+    const encirclement = computeEncirclementFeatures(engine, player, check2);
+    const afterCandidate = engine._captureReplayState();
+    let worstNodes = ownNodes, replies = 0;
+    for (const point of engine._getPlayerLines(player)) {
+      check2();
+      engine._restoreReplayState(afterCandidate);
+      if (!engine._evaluateMove(point, actor).legal) continue;
+      engine._restoreReplayState(afterCandidate);
+      if (!engine.playMove(point).success) throw new Error("Validated tactical reply failed");
+      check2();
+      worstNodes = Math.min(worstNodes, engine._getPlayerNodes(player).length);
+      replies += 1;
+    }
+    engine._restoreReplayState(afterCandidate);
+    check2();
+    if (!engine.skipTurn().success) throw new Error("Tactical PASS failed");
+    check2();
+    if (engine.gameOver) throw LIMIT2;
+    worstNodes = Math.min(worstNodes, engine._getPlayerNodes(player).length);
+    return { stable, ownNodes, enemyNodes, worstNodes, encirclement, replies: replies + 1 };
+  }, "examine");
+  try {
+    engine._isReplayingBatch = true;
+    engine.deferTerritoryUpdates = true;
+    const first = examine(original[0]);
+    const second = examine(original[1]);
+    receipt.complete = true;
+    receipt.candidates = 2;
+    receipt.first = first;
+    receipt.second = second;
+    if (second.ownNodes >= first.ownNodes && second.enemyNodes <= first.enemyNodes && second.worstNodes >= first.worstNodes && second.encirclement.pressure >= first.encirclement.pressure && (second.worstNodes > first.worstNodes || second.stable > first.stable || second.encirclement.pressure > first.encirclement.pressure)) {
+      [original[0], original[1]] = [original[1], original[0]];
+      receipt.status = "selected-verified-improvement";
+    } else receipt.status = "preserved-no-dominance";
+  } catch (error) {
+    receipt.status = error === LIMIT2 ? "preserved-budget-or-unsupported-position" : "preserved-probe-error";
+  } finally {
+    engine._restoreReplayState(originalState);
+    engine._isReplayingBatch = originalBatch;
+    engine.deferTerritoryUpdates = originalDefer;
+  }
+  return { moves: original, receipt };
+}
+var LIMIT2, clock;
+var init_RootTacticalOverlay = __esm({
+  "application-hard:RootTacticalOverlay.js"() {
+    init_RootStability();
+    init_EncirclementFeatures();
+    LIMIT2 = Symbol("root-tactical-budget");
+    clock = /* @__PURE__ */ __name(() => globalThis.performance?.now?.() ?? Date.now(), "clock");
+    __name(applyRootTacticalOverlay, "applyRootTacticalOverlay");
+  }
+});
+
 // application-hard:AIWorker.js
 var AIWorker_exports = {};
+function canonicalTerminalWinningPass(engine, player, now2 = () => performance.now()) {
+  try {
+    const started = now2();
+    if (!Number.isFinite(started)) return null;
+    const deadline = started + TERMINAL_WINNING_PASS_WINDOW_MS;
+    if (engine.gameOver || engine.currentPlayer !== player) return null;
+    const remaining = engine.activePlayers.filter((candidate) => !engine.resignedPlayers.has(candidate));
+    if (remaining.length < 2 || engine.consecutiveSkips !== remaining.length - 1) return null;
+    const isolated = new GameEngine({
+      gridSize: engine.gridSize,
+      playerCount: engine.playerCount,
+      boardShape: engine.boardShape,
+      startPlayer: engine.startPlayer,
+      initialPositions: engine.initialPositions,
+      rulesVersion: engine.rulesVersion,
+      protectionRule: engine.protectionRule,
+      deferTerritoryUpdates: true
+    });
+    restoreState(isolated, saveState(engine));
+    isolated._isReplayingBatch = true;
+    if (!isolated._hasValidMoves(player)) return null;
+    if (now2() >= deadline) return null;
+    const result = isolated.skipTurn();
+    if (!result.success || !isolated.gameOver) return null;
+    if (now2() >= deadline) return null;
+    GameEngine.prototype._updateTerritories.call(isolated);
+    if (now2() >= deadline) return null;
+    const bestArea = Math.max(...remaining.map((candidate) => isolated.cachedTerritories[candidate].area));
+    const winners = remaining.filter((candidate) => isolated.cachedTerritories[candidate].area === bestArea);
+    const winner = isolated.getWinner();
+    if (now2() >= deadline || winners.length !== 1 || winners[0] !== player || winner !== player) return null;
+    return { point: null, type: "pass", score: 1e6 };
+  } catch (_) {
+    return null;
+  }
+}
+var TERMINAL_WINNING_PASS_WINDOW_MS;
 var init_AIWorker = __esm({
   "application-hard:AIWorker.js"() {
     init_GameEngine();
     init_AIStateProtocol();
     init_AIEngine();
+    init_RootTacticalOverlay();
+    TERMINAL_WINNING_PASS_WINDOW_MS = 60;
+    __name(canonicalTerminalWinningPass, "canonicalTerminalWinningPass");
     self.onmessage = async (event) => {
       if (event.data?.type === "WARMUP") {
         try {
@@ -4986,6 +10646,7 @@ var init_AIWorker = __esm({
       if (event.data?.type !== "COMPUTE") {
         return;
       }
+      const requestStarted = globalThis.performance?.now?.() ?? Date.now();
       try {
         const {
           serializedState,
@@ -4995,13 +10656,105 @@ var init_AIWorker = __esm({
           strategy = "minimax",
           requestId = null
         } = event.data;
+        if (serializedState?.isTopologyBoard) {
+          const [topologyStateModule, topologyAiModule, topologySearchModule] = await Promise.all([
+            Promise.resolve().then(() => (init_TopologyStateCodec(), TopologyStateCodec_exports)),
+            Promise.resolve().then(() => (init_TopologyAIAdapter(), TopologyAIAdapter_exports)),
+            Promise.resolve().then(() => (init_TopologySearchAI(), TopologySearchAI_exports)),
+            Promise.resolve().then(() => (init_TopologyGameEngine(), TopologyGameEngine_exports))
+          ]);
+          const { decodeTopologyState: decodeTopologyState2 } = topologyStateModule;
+          const {
+            TOPOLOGY_AI_ADAPTER_VERSION: TOPOLOGY_AI_ADAPTER_VERSION2,
+            TOPOLOGY_AI_ROUTE: TOPOLOGY_AI_ROUTE2,
+            TOPOLOGY_AI_PASS: TOPOLOGY_AI_PASS2,
+            buildTopologyAIState: buildTopologyAIState2,
+            validateTopologyAIRequest: validateTopologyAIRequest2
+          } = topologyAiModule;
+          if (strategy !== "topology-generic") {
+            throw new Error("Topology boards require the explicit topology-generic AI route.");
+          }
+          const decoded = decodeTopologyState2(serializedState.topologyState);
+          if (decoded.boardHash !== serializedState.boardHash) {
+            throw new Error("Topology AI state boardHash does not match its encoded board.");
+          }
+          const engine2 = new GameEngine({
+            compiledBoard: decoded.board,
+            playerCount: Object.keys(decoded.ruleState.startingVertices).length,
+            startPlayer: decoded.ruleState.currentPlayer ?? void 0,
+            rulesVersion: decoded.ruleState.rulesVersion,
+            deferTerritoryUpdates: false
+          });
+          engine2.restoreTopologyState(serializedState.topologyState);
+          if (engine2.currentPlayer !== aiPlayer) {
+            throw new Error("Topology AI request player is not the current player.");
+          }
+          const coverageByPlayer = engine2._coverageByPlayer();
+          const logicalPathsByPlayer = Object.fromEntries(engine2.activePlayers.map((player) => [
+            player,
+            [...engine2.topologyPaths[player].values()].map((path) => ({ ...path }))
+          ]));
+          const state = buildTopologyAIState2(engine2.compiledBoard, {
+            rulesVersion: engine2.rulesVersion,
+            positionRevision: engine2.positionRevision,
+            currentPlayer: engine2.currentPlayer,
+            // Search generates rule-checked moves under the same absolute budget;
+            // do not perform a separate, unbounded duplicate legality scan here.
+            legalMoveIds: [TOPOLOGY_AI_PASS2],
+            coverageByPlayer,
+            logicalPathsByPlayer,
+            historyHashes: [...engine2.historyHashes]
+          });
+          const request = {
+            contractVersion: TOPOLOGY_AI_ADAPTER_VERSION2,
+            boardHash: engine2.boardHash,
+            rulesVersion: engine2.rulesVersion,
+            positionRevision: engine2.positionRevision,
+            currentPlayer: engine2.currentPlayer,
+            modelRoute: TOPOLOGY_AI_ROUTE2,
+            legalMoveIds: state.legalMoveIds,
+            state
+          };
+          const validation = validateTopologyAIRequest2(engine2.compiledBoard, request, {
+            rulesVersion: engine2.rulesVersion,
+            positionRevision: engine2.positionRevision,
+            currentPlayer: engine2.currentPlayer
+          });
+          if (!validation.ok) throw new Error("Invalid topology AI request: " + validation.errors.map((error) => error.code).join(","));
+          const topologyTimeLimitMs = Math.max(25, Math.min(5e3, Number(event.data.timeLimitMs) || 3e3));
+          const { moves: moves2, searchInfo } = topologySearchModule.searchTopologyMoves(engine2, {
+            aiPlayer,
+            maxDepth: event.data.depth ?? Math.max(3, 2 * engine2._getRemainingPlayers().length),
+            topN,
+            timeLimitMs: topologyTimeLimitMs,
+            deadline: requestStarted + topologyTimeLimitMs
+          });
+          self.postMessage({
+            type: "RESULT",
+            requestId,
+            strategy,
+            boardHash: engine2.boardHash,
+            positionRevision: engine2.positionRevision,
+            rulesVersion: engine2.rulesVersion,
+            currentPlayer: engine2.currentPlayer,
+            moves: moves2,
+            searchInfo,
+            modelInfo: {
+              id: TOPOLOGY_AI_ROUTE2,
+              route: TOPOLOGY_AI_ROUTE2,
+              strengthVerified: false
+            }
+          });
+          return;
+        }
         const engine = new GameEngine({
           gridSize: serializedState.gridSize,
           playerCount: serializedState.playerCount,
           boardShape: serializedState.boardShape,
           startPlayer: serializedState.startPlayer,
           initialPositions: serializedState.initialPositions,
-          rulesVersion: serializedState.rulesVersion
+          rulesVersion: serializedState.rulesVersion,
+          protectionRule: serializedState.protectionRule
         });
         restoreState(engine, {
           grid: new Map(serializedState.gridEntries),
@@ -5013,10 +10766,14 @@ var init_AIWorker = __esm({
           gameOver: serializedState.gameOver,
           turnCount: serializedState.turnCount,
           positionRevision: serializedState.positionRevision ?? 0,
+          // The compact worker protocol intentionally omits the display territory
+          // cache.  Mark it stale so a terminal leaf reached only by PASS still
+          // computes the exact native area instead of reading the fresh engine's
+          // initial 0/1-point cache.
+          territoryStateRevision: serializedState.territoryStateRevision ?? serializedState.positionRevision ?? 0,
+          territoryCacheRevision: serializedState.territoryCacheRevision ?? -1,
           cachedTerritories: engine.cachedTerritories
         });
-        engine._updateTerritories = () => {
-        };
         const nativeShape = engine.playerCount >= 4 ? "hexagon" : "triangle";
         if (engine.boardShape !== nativeShape && !["greedy", "minimax", "mcts", "multiplayer"].includes(strategy)) {
           throw new Error("\u5F53\u524D\u6A21\u578B\u4E0D\u652F\u6301\u6240\u9009\u68CB\u76D8\u5F62\u72B6\uFF0C\u8BF7\u9009\u62E9\u901A\u7528 AI\u3002");
@@ -5034,8 +10791,10 @@ var init_AIWorker = __esm({
             seed: event.data?.seed ?? 521288629
           });
         } else if (strategy === "neural-puct") {
-          const { loadResearchModel, NeuralPUCTAI } = await import("./ResearchAI.js?v=20261020-three1");
+          if (engine.playerCount !== 2) throw new Error("\u6A21\u578B\u4E0D\u652F\u6301\u6B64\u68CB\u76D8/\u89C4\u5219/\u73A9\u5BB6\u6570\u3002");
+          const { loadResearchModel, NeuralPUCTAI, supportsResearchInference } = await import("./ResearchAI.js?v=20261029-topology-round5");
           const model = await loadResearchModel(event.data?.modelId);
+          if (!supportsResearchInference(model.spec, engine)) throw new Error("\u6A21\u578B\u4E0D\u652F\u6301\u6B64\u68CB\u76D8/\u89C4\u5219/\u73A9\u5BB6\u6570\u3002");
           modelInfo = {
             id: model.spec.id,
             seed: model.spec.seed ?? 20260825,
@@ -5051,7 +10810,8 @@ var init_AIWorker = __esm({
             cPuct: event.data?.cPuct ?? 1.5
           });
         } else if (strategy === "model-free") {
-          const { loadModelFreeModel, ModelFreeAI } = await import("./ModelFreeAI.js?v=20261020-three1");
+          if (engine.playerCount !== 2) throw new Error("model-free \u7F51\u9875\u6A21\u578B\u4EC5\u652F\u6301\u53CC\u4EBA\u5C40\u9762\u3002");
+          const { loadModelFreeModel, ModelFreeAI } = await import("./ModelFreeAI.js?v=20261029-topology-round4a");
           const model = await loadModelFreeModel(event.data?.modelId);
           ai = new ModelFreeAI(model);
         } else if (strategy === "multiplayer") {
@@ -5066,7 +10826,7 @@ var init_AIWorker = __esm({
           ai = runtime.ai;
           modelInfo = runtime.modelInfo;
         } else if (strategy === "hex-player") {
-          const { loadHexPlayerRuntime } = await import("./HexPlayerRuntime.js?v=20261021-hexsearch5");
+          const { loadHexPlayerRuntime } = await import("./HexPlayerRuntime.js?v=20261029-topology-round5");
           const runtime = await loadHexPlayerRuntime(event.data?.modelId, engine);
           ai = runtime.ai;
           modelInfo = runtime.modelInfo;
@@ -5074,28 +10834,87 @@ var init_AIWorker = __esm({
         if (!ai) {
           throw new Error(`Unsupported AI strategy: ${strategy}`);
         }
-        if (strategy === "multiplayer") {
+        const exactWinningPass = topN > 0 ? canonicalTerminalWinningPass(engine, aiPlayer) : null;
+        const decisionStarted = globalThis.performance?.now?.() ?? Date.now();
+        if (strategy === "multiplayer" || event.data.enableProgress === true) {
           self.postMessage({
             type: "READY",
             requestId,
             strategy,
             positionRevision: serializedState.positionRevision ?? 0,
             rulesVersion: serializedState.rulesVersion,
+            protectionRule: serializedState.protectionRule,
             currentPlayer: serializedState.currentPlayer,
             modelInfo
           });
         }
-        const moves = ai.getTopMoves(engine, aiPlayer, topN);
+        const decisionDeadline = decisionStarted + Math.max(25, Math.min(5e3, Number(event.data.timeLimitMs) || 3e3));
+        let bestProgress = null;
+        let lastProgressAt = -Infinity, lastProgressReason = null;
+        const publishProgress = /* @__PURE__ */ __name((move, reason) => {
+          if (event.data.enableProgress !== true || !Array.isArray(move?.point) || move.point.length !== 2 || !move.point.every(Number.isInteger)) return;
+          const progressAt = globalThis.performance?.now?.() ?? Date.now();
+          if (reason === lastProgressReason && progressAt - lastProgressAt < 150) return;
+          bestProgress = { ...move, type: "move", point: [...move.point] };
+          lastProgressAt = progressAt;
+          lastProgressReason = reason;
+          self.postMessage({
+            type: "PROGRESS",
+            requestId,
+            strategy,
+            positionRevision: serializedState.positionRevision ?? 0,
+            rulesVersion: serializedState.rulesVersion,
+            protectionRule: serializedState.protectionRule,
+            currentPlayer: serializedState.currentPlayer,
+            modelInfo,
+            moves: [bestProgress],
+            searchInfo: { complete: false, fallback: true, fallbackReason: reason }
+          });
+        }, "publishProgress");
+        if (event.data.enableProgress === true && !exactWinningPass && topN > 0) {
+          for (const point of engine.validPositions) {
+            if ((globalThis.performance?.now?.() ?? Date.now()) >= decisionDeadline) break;
+            if (!engine._evaluateMove(point, aiPlayer).legal) continue;
+            publishProgress({ point, score: null }, "first-legal-action-not-policy");
+            break;
+          }
+        }
+        let rankedMoves = exactWinningPass ? [exactWinningPass] : ai.getTopMoves(
+          engine,
+          aiPlayer,
+          topN > 0 ? Math.max(2, topN) : topN,
+          {
+            terminalWinningPassPrechecked: strategy === "multiplayer",
+            deadline: decisionDeadline,
+            onProgress: /* @__PURE__ */ __name((move) => publishProgress(move, "partial-policy-candidate"), "onProgress")
+          }
+        );
+        const usedProgressFallback = topN > 0 && !rankedMoves.length && Boolean(bestProgress);
+        if (usedProgressFallback) rankedMoves = [bestProgress];
+        if (topN > 0 && !rankedMoves.length && event.data.enableProgress === true && (globalThis.performance?.now?.() ?? Date.now()) >= decisionDeadline) {
+          throw new Error("AI decision budget expired without a verified legal action.");
+        }
+        const overlayDeadline = Math.min(
+          decisionDeadline,
+          (globalThis.performance?.now?.() ?? Date.now()) + 200
+        );
+        const tactical = exactWinningPass || topN <= 0 ? { moves: rankedMoves, receipt: { status: "not-applicable", complete: false } } : applyRootTacticalOverlay(engine, aiPlayer, rankedMoves, { deadline: overlayDeadline });
+        const moves = tactical.moves.slice(0, Math.max(0, Math.floor(topN)));
         self.postMessage({
           type: "RESULT",
           requestId,
           strategy,
           positionRevision: serializedState.positionRevision ?? 0,
           rulesVersion: serializedState.rulesVersion,
+          protectionRule: serializedState.protectionRule,
           currentPlayer: serializedState.currentPlayer,
           moves,
           modelInfo,
-          ...ai.lastSearch ? { searchStats: ai.lastSearch } : {}
+          tacticalInfo: tactical.receipt,
+          ...ai.lastSearch || usedProgressFallback ? { searchStats: {
+            ...ai.lastSearch ?? {},
+            ...usedProgressFallback ? { partial: true, decisionSource: "verified-progress-fallback" } : {}
+          } } : {}
         });
       } catch (error) {
         self.postMessage({
@@ -5103,7 +10922,9 @@ var init_AIWorker = __esm({
           requestId: event.data?.requestId ?? null,
           positionRevision: event.data?.serializedState?.positionRevision ?? 0,
           rulesVersion: event.data?.serializedState?.rulesVersion,
+          protectionRule: event.data?.serializedState?.protectionRule,
           currentPlayer: event.data?.serializedState?.currentPlayer,
+          ...event.data?.serializedState?.isTopologyBoard ? { boardHash: event.data?.serializedState?.boardHash } : {},
           message: error instanceof Error ? error.message : String(error),
           ...typeof error?.code === "string" && error.code.startsWith("ULTIMATE_") ? { code: error.code } : {}
         });

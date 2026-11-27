@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "scope": "Exact engine boundary and ordered path differential; no browser/device or performance claim",
+  "hashes": {
+    "baseline": "1545a4678e488057d70b5b3f038a42c9393b17b125afb2e45f769acd45d85b5c",
+    "current": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0"
+  },
+  "rawCases": [
+    "simple",
+    "repeated-first-at-end",
+    "adjacent-duplicate",
+    "double-trace",
+    "closed-double-trace",
+    "interior-excursion",
+    "external-excursion"
+  ],
+  "rawComparisons": 168,
+  "pathComparisons": 243,
+  "referencePaths": 3132,
+  "retainedPaths": 2502,
+  "prunedPaths": 630,
+  "liveIncumbentCancellation": true,
+  "overrides": [
+    {
+      "name": "_bfsFromSource",
+      "calls": 7
+    },
+    {
+      "name": "_reconstructPaths",
+      "calls": 48
+    },
+    {
+      "name": "_iterateReconstructedPaths",
+      "calls": 48
+    },
+    {
+      "name": "_iterateTerritoryPaths",
+      "calls": 48
+    },
+    {
+      "name": "_getCoveredPoints",
+      "calls": 11
+    }
+  ],
+  "prototypeOverrideCalls": 48
+}

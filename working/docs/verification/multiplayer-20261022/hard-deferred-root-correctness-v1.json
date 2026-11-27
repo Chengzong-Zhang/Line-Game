@@ -1,0 +1,1128 @@
+{
+  "status": "PASS_DEFERRED_ROOT_FIXED_WORK_AND_NATIVE_RULES",
+  "schema": "lifeline-hard-deferred-root-verification-v1",
+  "sourceHashes": {
+    "../../web前端/MultiplayerRollout.js": "645356436f1900c69837e867e702ee63c5ff04a8494d3069faa9508b4202d805",
+    "../../web前端/MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "../../web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "../../web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../../web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../multiplayer-heuristic-value-v2.mjs": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "../../web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "../../web前端/ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "../../web前端/MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "../../web前端/ThreePlayerRuntime.js": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+    "../../web前端/ThreePlayerModels.js": "a8550793e8be9e58831f79f22af718c933ea99e1f7420b18053fe4d3a66ac3ca",
+    "../../web前端/ThreePlayerAI.js": "edfa92c657fa28a617f18586191a09686336af15843a8423a07b863743e0381b",
+    "../../web前端/ThreePlayerSearchAI.js": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+    "../../web前端/ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+    "../../web前端/HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "../../web前端/assets/research-ai/three-player-search-v4-round12.json": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+    "../../web前端/assets/research-ai/three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "../../web前端/assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "./prepare-hard-heuristic-anytime-v1.mjs": "5102778691de1c56f9a7f97766f1799d0daa2b21925561a4eb4f59cbdaa5fb10",
+    "./verify-hard-heuristic-anytime-v1.mjs": "0a1f0d406822133b08d580b324d81f717f26445d3ee8e31c313f1ac971b10d93",
+    "./MultiplayerHardHeuristicOracle.generated.mjs": "0ee626bea6ec4cbc9177c43608ab623c5610f2a2ae35ab4234e4208fedb84764",
+    "./MultiplayerHardHeuristicRollout.generated.mjs": "9c4b625fc8ea13ffb3f287af451a8006e1cae5f84f14e4fa3fd1ae881515f901",
+    "./MultiplayerHardHeuristicValue.generated.mjs": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "./MultiplayerHardHeuristicRuntime.generated.mjs": "a34e96206ea77281a0c763096b7133b0353026568d25e1e784fb7ebd2ec85363",
+    "./hard-heuristic-anytime-v1.manifest.json": "e509c359ce3ca93a93cbbcfc332b440eb4d27c18c7f867fa38ca0081557d2009",
+    "./HardDeadlineFallbackV2.mjs": "cdd43cceda9f75cd0fa6361563a34e8ec6fd07ba9115a16fc85997bd4d311da2",
+    "./MultiplayerHardHeuristicRuntimeV2.generated.mjs": "89d41f1181812f65010f8b913ff52cfd6f466da04eddf02120136eb019d22aed",
+    "./MultiplayerHardHeuristicRolloutV2.generated.mjs": "391f2f5f24fe19ea11120fb0300e846e37baacbc114a38757e03c15b3231bad2",
+    "./prepare-hard-heuristic-anytime-v2.mjs": "3fdfdff484f4782cd2b5eb57ef57dd97e016495248baa4af4839bc0e5c684538",
+    "./verify-hard-heuristic-anytime-v2.mjs": "de1cc9fd88498c6ca658a516e66b61dc48c981dd7f78a71736240ad445a29d1e",
+    "./hard-heuristic-anytime-v2.manifest.json": "8d89b9074be7a79b706a345eedfeda2d174337061e9424ebe8ff526ba41668bc",
+    "./prepare-hard-deferred-root-v1.mjs": "64f0a63561cbec8b3622020b323138cdeb500dc4d270bcb16baece529b4550b4",
+    "./MultiplayerHardDeferredRootRollout.generated.mjs": "83fa09780a7f0f06b3b1886476979a8cbd765dbc1fab11147ef40a85db4fd4d1",
+    "./MultiplayerHardDeferredRootRuntime.generated.mjs": "b7c72c4468ed83c2b22b8d25cd1d0a51c141ef1f5b2b07486fa020bc637806f8"
+  },
+  "manifestSha256": "8f1200906fd127a86500572413585824e4fdb6f2f2d72bf76f8c4b0d665f3da7",
+  "verifierSha256": "7d4ac5b6785ad66c93005eb42ef61616ba37d35136bcbd6f40c9b27c125e1bc1",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-hard-deferred-root-v1.mjs",
+    "docs/verification/multiplayer-20261022/hard-deferred-root-correctness-v1.json"
+  ],
+  "startedAt": "2026-10-22T20:57:34.036Z",
+  "rows": [
+    {
+      "name": "p3-fixed-work-identical",
+      "roots": 4,
+      "comparisons": 8,
+      "work": {
+        "policyCandidates": 112,
+        "simulatedActions": 70,
+        "terminalLeaves": 10,
+        "evaluatedLeaves": 10,
+        "canonicalScoreCalls": 4,
+        "completedPhases": [
+          {
+            "rolloutPlies": 12,
+            "responsePolicies": 1,
+            "roots": 5,
+            "selectedPoint": [
+              2,
+              2
+            ],
+            "score": 0.5,
+            "incumbentPoint": [
+              2,
+              2
+            ],
+            "incumbentScore": 0.5,
+            "fallbackScore": 0.5
+          },
+          {
+            "rolloutPlies": 24,
+            "responsePolicies": 1,
+            "roots": 5,
+            "selectedPoint": [
+              2,
+              2
+            ],
+            "score": 0.5,
+            "incumbentPoint": [
+              2,
+              2
+            ],
+            "incumbentScore": 0.5,
+            "fallbackScore": 0.5
+          }
+        ],
+        "legalRoots": 5,
+        "completedRootComparisons": 8,
+        "anytimePhases": [
+          {
+            "rolloutPlies": 12,
+            "responsePolicies": 1,
+            "roots": 5,
+            "evaluatedRoots": 5,
+            "completed": true,
+            "entryIncumbentPoint": [
+              2,
+              2
+            ],
+            "entryIncumbentScore": 0.5,
+            "selectedPoint": [
+              2,
+              2
+            ],
+            "selectedScore": 0.5,
+            "acceptedImprovements": 0,
+            "comparisons": [
+              {
+                "point": [
+                  2,
+                  0
+                ],
+                "score": 0.5,
+                "margin": 0,
+                "prior": 0,
+                "baseScore": -0.8759485739590787,
+                "entryScore": 0.5,
+                "selectedPoint": [
+                  2,
+                  2
+                ],
+                "selectedScore": 0.5,
+                "changed": false
+              },
+              {
+                "point": [
+                  3,
+                  0
+                ],
+                "score": 0,
+                "margin": -0.06666666666666667,
+                "prior": 0,
+                "baseScore": -1.6508943428240739,
+                "entryScore": 0.5,
+                "selectedPoint": [
+                  2,
+                  2
+                ],
+                "selectedScore": 0.5,
+                "changed": false
+              },
+              {
+                "point": [
+                  3,
+                  1
+                ],
+                "score": 0,
+                "margin": -0.2,
+                "prior": 0,
+                "baseScore": -1.6508943428240739,
+                "entryScore": 0.5,
+                "selectedPoint": [
+                  2,
+                  2
+                ],
+                "selectedScore": 0.5,
+                "changed": false
+              },
+              {
+                "point": null,
+                "score": 0.5,
+                "margin": 0,
+                "prior": 0,
+                "baseScore": null,
+                "entryScore": 0.5,
+                "selectedPoint": [
+                  2,
+                  2
+                ],
+                "selectedScore": 0.5,
+                "changed": false
+              }
+            ]
+          },
+          {
+            "rolloutPlies": 24,
+            "responsePolicies": 1,
+            "roots": 5,
+            "evaluatedRoots": 5,
+            "completed": true,
+            "entryIncumbentPoint": [
+              2,
+              2
+            ],
+            "entryIncumbentScore": 0.5,
+            "selectedPoint": [
+              2,
+              2
+            ],
+            "selectedScore": 0.5,
+            "acceptedImprovements": 0,
+            "comparisons": [
+              {
+                "point": [
+                  2,
+                  0
+                ],
+                "score": 0.5,
+                "margin": 0,
+                "prior": 0,
+                "baseScore": -0.8759485739590787,
+                "entryScore": 0.5,
+                "selectedPoint": [
+                  2,
+                  2
+                ],
+                "selectedScore": 0.5,
+                "changed": false
+              },
+              {
+                "point": [
+                  3,
+                  0
+                ],
+                "score": 0,
+                "margin": -0.06666666666666667,
+                "prior": 0,
+                "baseScore": -1.6508943428240739,
+                "entryScore": 0.5,
+                "selectedPoint": [
+                  2,
+                  2
+                ],
+                "selectedScore": 0.5,
+                "changed": false
+              },
+              {
+                "point": [
+                  3,
+                  1
+                ],
+                "score": 0,
+                "margin": -0.2,
+                "prior": 0,
+                "baseScore": -1.6508943428240739,
+                "entryScore": 0.5,
+                "selectedPoint": [
+                  2,
+                  2
+                ],
+                "selectedScore": 0.5,
+                "changed": false
+              },
+              {
+                "point": null,
+                "score": 0.5,
+                "margin": 0,
+                "prior": 0,
+                "baseScore": null,
+                "entryScore": 0.5,
+                "selectedPoint": [
+                  2,
+                  2
+                ],
+                "selectedScore": 0.5,
+                "changed": false
+              }
+            ]
+          }
+        ],
+        "decisionSource": "fallback",
+        "selectedEvaluation": "complete-response-prefix",
+        "usedFallback": true,
+        "acceptedPartialImprovements": 0
+      },
+      "actual": [
+        {
+          "type": "move",
+          "point": [
+            2,
+            2
+          ],
+          "score": 0.5,
+          "margin": 0,
+          "baseScore": -0.8154809941463059,
+          "prior": 0,
+          "visits": 1
+        }
+      ]
+    },
+    {
+      "name": "p4-fixed-work-identical",
+      "roots": 12,
+      "comparisons": 11,
+      "work": {
+        "policyCandidates": 1839,
+        "simulatedActions": 161,
+        "terminalLeaves": 0,
+        "evaluatedLeaves": 12,
+        "canonicalScoreCalls": 0,
+        "completedPhases": [],
+        "legalRoots": 13,
+        "completedRootComparisons": 11,
+        "anytimePhases": [
+          {
+            "rolloutPlies": 12,
+            "responsePolicies": 1,
+            "roots": 13,
+            "evaluatedRoots": 12,
+            "completed": false,
+            "entryIncumbentPoint": [
+              4,
+              2
+            ],
+            "entryIncumbentScore": 0.4856941283570296,
+            "selectedPoint": [
+              5,
+              7
+            ],
+            "selectedScore": 0.6380413321584347,
+            "acceptedImprovements": 1,
+            "comparisons": [
+              {
+                "point": [
+                  4,
+                  3
+                ],
+                "score": 0.4856941283570296,
+                "margin": 0.04003049942813577,
+                "prior": 0,
+                "baseScore": 4.8982162865478776,
+                "entryScore": 0.4856941283570296,
+                "selectedPoint": [
+                  4,
+                  2
+                ],
+                "selectedScore": 0.4856941283570296,
+                "changed": false
+              },
+              {
+                "point": [
+                  4,
+                  4
+                ],
+                "score": 0.12000318610900942,
+                "margin": -0.15897826915745333,
+                "prior": 0,
+                "baseScore": 4.622112894790875,
+                "entryScore": 0.4856941283570296,
+                "selectedPoint": [
+                  4,
+                  2
+                ],
+                "selectedScore": 0.4856941283570296,
+                "changed": false
+              },
+              {
+                "point": [
+                  4,
+                  5
+                ],
+                "score": 0.45083190305183407,
+                "margin": 0.06138009912314141,
+                "prior": 0,
+                "baseScore": 3.5253989501974226,
+                "entryScore": 0.4856941283570296,
+                "selectedPoint": [
+                  4,
+                  2
+                ],
+                "selectedScore": 0.4856941283570296,
+                "changed": false
+              },
+              {
+                "point": [
+                  8,
+                  4
+                ],
+                "score": 0.34052890087606574,
+                "margin": 0.010674799847502761,
+                "prior": 0,
+                "baseScore": 2.8570222875762017,
+                "entryScore": 0.4856941283570296,
+                "selectedPoint": [
+                  4,
+                  2
+                ],
+                "selectedScore": 0.4856941283570296,
+                "changed": false
+              },
+              {
+                "point": [
+                  4,
+                  6
+                ],
+                "score": 0.28035143551169817,
+                "margin": -0.010674799847502879,
+                "prior": 0,
+                "baseScore": 2.4286850056039695,
+                "entryScore": 0.4856941283570296,
+                "selectedPoint": [
+                  4,
+                  2
+                ],
+                "selectedScore": 0.4856941283570296,
+                "changed": false
+              },
+              {
+                "point": [
+                  7,
+                  5
+                ],
+                "score": 0.34052890087606574,
+                "margin": 0.010674799847502761,
+                "prior": 0,
+                "baseScore": 2.220161420017683,
+                "entryScore": 0.4856941283570296,
+                "selectedPoint": [
+                  4,
+                  2
+                ],
+                "selectedScore": 0.4856941283570296,
+                "changed": false
+              },
+              {
+                "point": [
+                  6,
+                  6
+                ],
+                "score": 0.45119359693193084,
+                "margin": 0.0907357987037743,
+                "prior": 0,
+                "baseScore": 1.55852665215081,
+                "entryScore": 0.4856941283570296,
+                "selectedPoint": [
+                  4,
+                  2
+                ],
+                "selectedScore": 0.4856941283570296,
+                "changed": false
+              },
+              {
+                "point": [
+                  2,
+                  8
+                ],
+                "score": 0.28964566853134865,
+                "margin": 0.01067479984750282,
+                "prior": 0,
+                "baseScore": 1.55852665215081,
+                "entryScore": 0.4856941283570296,
+                "selectedPoint": [
+                  4,
+                  2
+                ],
+                "selectedScore": 0.4856941283570296,
+                "changed": false
+              },
+              {
+                "point": [
+                  4,
+                  7
+                ],
+                "score": 0.3261774705199817,
+                "margin": 0.03278688524590164,
+                "prior": 0,
+                "baseScore": 1.3319710610105167,
+                "entryScore": 0.4856941283570296,
+                "selectedPoint": [
+                  4,
+                  2
+                ],
+                "selectedScore": 0.4856941283570296,
+                "changed": false
+              },
+              {
+                "point": [
+                  5,
+                  7
+                ],
+                "score": 0.6380413321584347,
+                "margin": 0.17232176896683185,
+                "prior": 0,
+                "baseScore": 0.8968918842839371,
+                "entryScore": 0.4856941283570296,
+                "selectedPoint": [
+                  5,
+                  7
+                ],
+                "selectedScore": 0.6380413321584347,
+                "changed": true
+              },
+              {
+                "point": [
+                  3,
+                  8
+                ],
+                "score": 0.10219343158224345,
+                "margin": -0.1707967975600458,
+                "prior": 0,
+                "baseScore": 0.8968918842839371,
+                "entryScore": 0.4856941283570296,
+                "selectedPoint": [
+                  5,
+                  7
+                ],
+                "selectedScore": 0.6380413321584347,
+                "changed": false
+              }
+            ]
+          }
+        ],
+        "decisionSource": "completed-comparison",
+        "selectedEvaluation": "complete-response-prefix",
+        "usedFallback": false,
+        "acceptedPartialImprovements": 1
+      },
+      "actual": [
+        {
+          "type": "move",
+          "point": [
+            5,
+            7
+          ],
+          "score": 0.6380413321584347,
+          "margin": 0.17232176896683185,
+          "baseScore": 0.8968918842839371,
+          "prior": 0,
+          "visits": 1
+        }
+      ]
+    },
+    {
+      "name": "p5-fixed-work-identical",
+      "roots": 12,
+      "comparisons": 12,
+      "work": {
+        "policyCandidates": 1814,
+        "simulatedActions": 186,
+        "terminalLeaves": 0,
+        "evaluatedLeaves": 13,
+        "canonicalScoreCalls": 0,
+        "completedPhases": [
+          {
+            "rolloutPlies": 12,
+            "responsePolicies": 1,
+            "roots": 13,
+            "selectedPoint": [
+              7,
+              5
+            ],
+            "score": 0.2770458856416144,
+            "incumbentPoint": [
+              0,
+              4
+            ],
+            "incumbentScore": 0.08254757987761219,
+            "fallbackScore": 0.08254757987761219
+          }
+        ],
+        "legalRoots": 13,
+        "completedRootComparisons": 12,
+        "anytimePhases": [
+          {
+            "rolloutPlies": 12,
+            "responsePolicies": 1,
+            "roots": 13,
+            "evaluatedRoots": 13,
+            "completed": true,
+            "entryIncumbentPoint": [
+              0,
+              4
+            ],
+            "entryIncumbentScore": 0.08254757987761219,
+            "selectedPoint": [
+              7,
+              5
+            ],
+            "selectedScore": 0.2770458856416144,
+            "acceptedImprovements": 4,
+            "comparisons": [
+              {
+                "point": [
+                  1,
+                  4
+                ],
+                "score": 0.08254757987761219,
+                "margin": -0.19290888295844455,
+                "prior": 0,
+                "baseScore": 5.444478441081162,
+                "entryScore": 0.08254757987761219,
+                "selectedPoint": [
+                  0,
+                  4
+                ],
+                "selectedScore": 0.08254757987761219,
+                "changed": false
+              },
+              {
+                "point": [
+                  2,
+                  4
+                ],
+                "score": 0.08254757987761219,
+                "margin": -0.19290888295844455,
+                "prior": 0,
+                "baseScore": 5.168375049324162,
+                "entryScore": 0.08254757987761219,
+                "selectedPoint": [
+                  0,
+                  4
+                ],
+                "selectedScore": 0.08254757987761219,
+                "changed": false
+              },
+              {
+                "point": [
+                  3,
+                  4
+                ],
+                "score": 0.08254757987761219,
+                "margin": -0.19290888295844455,
+                "prior": 0,
+                "baseScore": 4.89227165756716,
+                "entryScore": 0.08254757987761219,
+                "selectedPoint": [
+                  0,
+                  4
+                ],
+                "selectedScore": 0.08254757987761219,
+                "changed": false
+              },
+              {
+                "point": [
+                  4,
+                  4
+                ],
+                "score": 0.09212253978178546,
+                "margin": -0.14715974075486085,
+                "prior": 0,
+                "baseScore": 4.616168265810158,
+                "entryScore": 0.08254757987761219,
+                "selectedPoint": [
+                  0,
+                  4
+                ],
+                "selectedScore": 0.08254757987761219,
+                "changed": false
+              },
+              {
+                "point": [
+                  5,
+                  4
+                ],
+                "score": 0.1775768249590314,
+                "margin": -0.054136484940907455,
+                "prior": 0,
+                "baseScore": 3.5194543212167053,
+                "entryScore": 0.08254757987761219,
+                "selectedPoint": [
+                  5,
+                  4
+                ],
+                "selectedScore": 0.1775768249590314,
+                "changed": true
+              },
+              {
+                "point": [
+                  6,
+                  4
+                ],
+                "score": 0.16527678826060618,
+                "margin": -0.1402973694243233,
+                "prior": 0,
+                "baseScore": 2.4227403766232523,
+                "entryScore": 0.08254757987761219,
+                "selectedPoint": [
+                  5,
+                  4
+                ],
+                "selectedScore": 0.1775768249590314,
+                "changed": false
+              },
+              {
+                "point": [
+                  8,
+                  2
+                ],
+                "score": 0.10677839522767903,
+                "margin": -0.17804041174227989,
+                "prior": 0,
+                "baseScore": 1.5525820231700926,
+                "entryScore": 0.08254757987761219,
+                "selectedPoint": [
+                  5,
+                  4
+                ],
+                "selectedScore": 0.1775768249590314,
+                "changed": false
+              },
+              {
+                "point": [
+                  6,
+                  6
+                ],
+                "score": 0.17652410733189322,
+                "margin": -0.0484178421654594,
+                "prior": 0,
+                "baseScore": 1.5525820231700926,
+                "entryScore": 0.08254757987761219,
+                "selectedPoint": [
+                  5,
+                  4
+                ],
+                "selectedScore": 0.1775768249590314,
+                "changed": false
+              },
+              {
+                "point": [
+                  7,
+                  4
+                ],
+                "score": 0.24295606031380143,
+                "margin": -0.0019062142584826568,
+                "prior": 0,
+                "baseScore": 1.3260264320297994,
+                "entryScore": 0.08254757987761219,
+                "selectedPoint": [
+                  7,
+                  4
+                ],
+                "selectedScore": 0.24295606031380143,
+                "changed": true
+              },
+              {
+                "point": [
+                  8,
+                  3
+                ],
+                "score": 0.25846588620458505,
+                "margin": 0.004193671368661845,
+                "prior": 0,
+                "baseScore": 0.8909472553032197,
+                "entryScore": 0.08254757987761219,
+                "selectedPoint": [
+                  8,
+                  3
+                ],
+                "selectedScore": 0.25846588620458505,
+                "changed": true
+              },
+              {
+                "point": [
+                  7,
+                  5
+                ],
+                "score": 0.2770458856416144,
+                "margin": -0.010293556995806318,
+                "prior": 0,
+                "baseScore": 0.8909472553032197,
+                "entryScore": 0.08254757987761219,
+                "selectedPoint": [
+                  7,
+                  5
+                ],
+                "selectedScore": 0.2770458856416144,
+                "changed": true
+              },
+              {
+                "point": null,
+                "score": 0.23429857466493267,
+                "margin": -0.007624857033930627,
+                "prior": 0,
+                "baseScore": null,
+                "entryScore": 0.08254757987761219,
+                "selectedPoint": [
+                  7,
+                  5
+                ],
+                "selectedScore": 0.2770458856416144,
+                "changed": false
+              }
+            ]
+          },
+          {
+            "rolloutPlies": 24,
+            "responsePolicies": 1,
+            "roots": 13,
+            "evaluatedRoots": 0,
+            "completed": false,
+            "entryIncumbentPoint": [
+              7,
+              5
+            ],
+            "entryIncumbentScore": null,
+            "selectedPoint": [
+              7,
+              5
+            ],
+            "selectedScore": null,
+            "acceptedImprovements": 0,
+            "comparisons": []
+          }
+        ],
+        "decisionSource": "completed-comparison",
+        "selectedEvaluation": "complete-response-prefix",
+        "usedFallback": false,
+        "acceptedPartialImprovements": 4
+      },
+      "actual": [
+        {
+          "type": "move",
+          "point": [
+            7,
+            5
+          ],
+          "score": 0.2770458856416144,
+          "margin": -0.010293556995806318,
+          "baseScore": 0.8909472553032197,
+          "prior": 0,
+          "visits": 1
+        }
+      ]
+    },
+    {
+      "name": "p6-fixed-work-identical",
+      "roots": 10,
+      "comparisons": 11,
+      "work": {
+        "policyCandidates": 1789,
+        "simulatedActions": 211,
+        "terminalLeaves": 0,
+        "evaluatedLeaves": 13,
+        "canonicalScoreCalls": 0,
+        "completedPhases": [
+          {
+            "rolloutPlies": 12,
+            "responsePolicies": 1,
+            "roots": 11,
+            "selectedPoint": [
+              8,
+              2
+            ],
+            "score": 0.2764158487541117,
+            "incumbentPoint": [
+              2,
+              4
+            ],
+            "incumbentScore": 0.20809462297250184,
+            "fallbackScore": 0.20809462297250184
+          }
+        ],
+        "legalRoots": 11,
+        "completedRootComparisons": 11,
+        "anytimePhases": [
+          {
+            "rolloutPlies": 12,
+            "responsePolicies": 1,
+            "roots": 11,
+            "evaluatedRoots": 11,
+            "completed": true,
+            "entryIncumbentPoint": [
+              2,
+              4
+            ],
+            "entryIncumbentScore": 0.20809462297250184,
+            "selectedPoint": [
+              8,
+              2
+            ],
+            "selectedScore": 0.2764158487541117,
+            "acceptedImprovements": 3,
+            "comparisons": [
+              {
+                "point": [
+                  3,
+                  4
+                ],
+                "score": 0.20809462297250184,
+                "margin": -0.014868471216164695,
+                "prior": 0,
+                "baseScore": 4.886327028586442,
+                "entryScore": 0.20809462297250184,
+                "selectedPoint": [
+                  2,
+                  4
+                ],
+                "selectedScore": 0.20809462297250184,
+                "changed": false
+              },
+              {
+                "point": [
+                  4,
+                  4
+                ],
+                "score": 0.1038651376225522,
+                "margin": -0.1033168128097598,
+                "prior": 0,
+                "baseScore": 4.61022363682944,
+                "entryScore": 0.20809462297250184,
+                "selectedPoint": [
+                  2,
+                  4
+                ],
+                "selectedScore": 0.20809462297250184,
+                "changed": false
+              },
+              {
+                "point": [
+                  5,
+                  4
+                ],
+                "score": 0.23363847024042264,
+                "margin": 0.0213495996950057,
+                "prior": 0,
+                "baseScore": 3.513509692235988,
+                "entryScore": 0.20809462297250184,
+                "selectedPoint": [
+                  5,
+                  4
+                ],
+                "selectedScore": 0.23363847024042264,
+                "changed": true
+              },
+              {
+                "point": [
+                  6,
+                  4
+                ],
+                "score": 0.2422792823647502,
+                "margin": 0.0270682424704537,
+                "prior": 0,
+                "baseScore": 2.416795747642535,
+                "entryScore": 0.20809462297250184,
+                "selectedPoint": [
+                  6,
+                  4
+                ],
+                "selectedScore": 0.2422792823647502,
+                "changed": true
+              },
+              {
+                "point": [
+                  8,
+                  2
+                ],
+                "score": 0.2764158487541117,
+                "margin": 0.048417842165459454,
+                "prior": 0,
+                "baseScore": 1.5466373941893754,
+                "entryScore": 0.20809462297250184,
+                "selectedPoint": [
+                  8,
+                  2
+                ],
+                "selectedScore": 0.2764158487541117,
+                "changed": true
+              },
+              {
+                "point": [
+                  6,
+                  6
+                ],
+                "score": 0.23163017084635465,
+                "margin": 0.0213495996950057,
+                "prior": 0,
+                "baseScore": 1.5466373941893754,
+                "entryScore": 0.20809462297250184,
+                "selectedPoint": [
+                  8,
+                  2
+                ],
+                "selectedScore": 0.2764158487541117,
+                "changed": false
+              },
+              {
+                "point": [
+                  7,
+                  4
+                ],
+                "score": 0.1428148508674925,
+                "margin": -0.0411742279832253,
+                "prior": 0,
+                "baseScore": 1.320081803049082,
+                "entryScore": 0.20809462297250184,
+                "selectedPoint": [
+                  8,
+                  2
+                ],
+                "selectedScore": 0.2764158487541117,
+                "changed": false
+              },
+              {
+                "point": [
+                  8,
+                  3
+                ],
+                "score": 0.13622771010056395,
+                "margin": -0.07357987037743041,
+                "prior": 0,
+                "baseScore": 0.8850026263225024,
+                "entryScore": 0.20809462297250184,
+                "selectedPoint": [
+                  8,
+                  2
+                ],
+                "selectedScore": 0.2764158487541117,
+                "changed": false
+              },
+              {
+                "point": [
+                  7,
+                  5
+                ],
+                "score": 0.13148980533738067,
+                "margin": -0.09607319862752572,
+                "prior": 0,
+                "baseScore": 0.8850026263225024,
+                "entryScore": 0.20809462297250184,
+                "selectedPoint": [
+                  8,
+                  2
+                ],
+                "selectedScore": 0.2764158487541117,
+                "changed": false
+              },
+              {
+                "point": null,
+                "score": 0.1052549270071921,
+                "margin": -0.11284788410217308,
+                "prior": 0,
+                "baseScore": null,
+                "entryScore": 0.20809462297250184,
+                "selectedPoint": [
+                  8,
+                  2
+                ],
+                "selectedScore": 0.2764158487541117,
+                "changed": false
+              }
+            ]
+          },
+          {
+            "rolloutPlies": 24,
+            "responsePolicies": 1,
+            "roots": 11,
+            "evaluatedRoots": 2,
+            "completed": false,
+            "entryIncumbentPoint": [
+              8,
+              2
+            ],
+            "entryIncumbentScore": 0.38115329522846064,
+            "selectedPoint": [
+              8,
+              2
+            ],
+            "selectedScore": 0.38115329522846064,
+            "acceptedImprovements": 0,
+            "comparisons": [
+              {
+                "point": [
+                  2,
+                  4
+                ],
+                "score": 0.19723699415223006,
+                "margin": 0,
+                "prior": 0,
+                "baseScore": 5.162430420343444,
+                "entryScore": 0.38115329522846064,
+                "selectedPoint": [
+                  8,
+                  2
+                ],
+                "selectedScore": 0.38115329522846064,
+                "changed": false
+              }
+            ]
+          }
+        ],
+        "decisionSource": "completed-comparison",
+        "selectedEvaluation": "complete-response-prefix",
+        "usedFallback": false,
+        "acceptedPartialImprovements": 3
+      },
+      "actual": [
+        {
+          "type": "move",
+          "point": [
+            8,
+            2
+          ],
+          "score": 0.38115329522846064,
+          "margin": 0.04346168509340452,
+          "baseScore": 1.5466373941893754,
+          "prior": 0,
+          "visits": 1
+        }
+      ]
+    },
+    {
+      "name": "unreturned-occupied-root-rejected-by-native-application"
+    },
+    {
+      "name": "unreturned-superko-root-rejected-by-native-application"
+    },
+    {
+      "name": "p3-adapter-enables-only-complete-linear-native-on-use"
+    },
+    {
+      "name": "p4-adapter-enables-only-complete-linear-native-on-use"
+    },
+    {
+      "name": "p3-real-adapter-shared-expired-budget-and-source-isolation"
+    },
+    {
+      "name": "p4-real-adapter-shared-expired-budget-and-source-isolation"
+    },
+    {
+      "name": "p5-real-adapter-shared-expired-budget-and-source-isolation"
+    },
+    {
+      "name": "p6-real-adapter-shared-expired-budget-and-source-isolation"
+    }
+  ],
+  "workerTerminated": true,
+  "finishedAt": "2026-10-22T20:57:35.881Z",
+  "limits": [
+    "Fixed node work on size5; no timing, strength, browser or universal response guarantee.",
+    "Native-on-use flag is restricted to this isolated adapter and does not validate arbitrary external rankings."
+  ]
+}

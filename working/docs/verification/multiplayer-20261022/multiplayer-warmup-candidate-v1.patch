@@ -1,0 +1,141 @@
+--- a/web/web前端/AIWorker.js
++++ b/web/web前端/AIWorker.js
+@@ -3,6 +3,16 @@
+ import { GreedyAI, MCTSAI, MinimaxAI, restoreState } from "./AIEngine.js";
+ 
+ self.onmessage = async (event) => {
++  if (event.data?.type === "WARMUP") {
++    try {
++      const { warmMultiplayerResources } = await import("./MultiplayerAIWarmup.js?v=20261023-warmup1");
++      await warmMultiplayerResources(event.data);
++    } catch (_) {
++      // Resource failure is speculative, never a formal result or request error.
++      self.postMessage({ type: "WARMUP_FAILED" });
++    }
++    return;
++  }
+   if (event.data?.type !== "COMPUTE") {
+     return;
+   }
+--- a/web/web前端/OnlineApp.js
++++ b/web/web前端/OnlineApp.js
+@@ -1,3 +1,4 @@
++import { MultiplayerWarmupSession } from "./MultiplayerAIWarmup.js?v=20261023-warmup1";
+ import GameController from "./GameController.js?v=20261021-frame-latency2";
+ import { Player } from "./GameEngine.js?v=20261021-boardshapes1";
+ import { captureWorkerRequest, isWorkerResultForRequest, serializeEngineState } from "./AIStateProtocol.js?v=20261021-boardshapes1";
+@@ -3096,6 +3097,7 @@
+     let roomSnapshotRecoveryFailed = false;
+     let guideMarkdownLoadId = 0;
+     let aiWorker = null;
++    const multiplayerWarmup = new MultiplayerWarmupSession();
+     let aiTimeoutId = null;
+     let aiScheduleId = null;
+     let aiRequestSequence = 0;
+@@ -3167,6 +3169,13 @@
+         aiWorker = new Worker(new URL("./AIWorker.js?v=20261022-multiplayer1", import.meta.url), { type: "module" });
+         const worker = aiWorker;
+         aiWorker.onmessage = (event) => {
++          if (event.data?.type === "WARMUP_FAILED") {
++            if (aiWorker === worker && multiplayerWarmup.hasRequested(worker) && activeAiRequest === null && activeAiRequestId === null) {
++              worker.terminate();
++              aiWorker = null;
++            }
++            return;
++          }
+           if (event.data?.type === "READY") {
+             const request = activeAiRequest;
+             if (aiWorker !== worker || request?.strategy !== "multiplayer" || request.ready
+@@ -3255,6 +3264,12 @@
+         };
+         aiWorker.onerror = (event) => {
+           if (aiWorker !== worker || !canRunLocalAI()) return;
++          if (multiplayerWarmup.hasRequested(worker) && activeAiRequest === null && activeAiRequestId === null) {
++            // Keep any scheduled COMPUTE: it will create a fresh Worker.
++            worker.terminate();
++            aiWorker = null;
++            return;
++          }
+           console.error("AI worker failed.", event);
+           terminateAiWorker();
+           aiDuelPaused.value = true;
+@@ -3276,6 +3291,14 @@
+         }
+         return;
+       }
++      multiplayerWarmup.request({
++        started: localMatchStarted.value, allowed: true,
++        humanTurn: state.currentPlayer !== aiPlayer && controller.value?.engine?.currentPlayer === state.currentPlayer,
++        idle: !aiThinking.value && activeAiRequest === null && activeAiRequestId === null && aiScheduleId === null,
++        context: controller.value?.engine,
++        profiles: APP_ALL_PLAYERS.slice(0, activeLocalSettings.value.playerCount).map(player => selectedAiProfile(player)),
++        ensureWorker: ensureAiWorker,
++      });
+       if (state.currentPlayer !== aiPlayer || aiThinking.value || aiScheduleId !== null) {
+         return;
+       }
+--- /dev/null
++++ b/web/web前端/MultiplayerAIWarmup.js
+@@ -0,0 +1,62 @@
++// Resource-only prewarming for active local multiplayer matches.
++const MODEL_IDS = new Set(["multiplayer-easy-v1", "multiplayer-medium-v1", "multiplayer-hard-v1", "multiplayer-ultimate-v1"]);
++const contextOf = value => {
++  if (!value || !Number.isInteger(value.playerCount) || value.playerCount < 3 || value.playerCount > 6
++      || !Number.isInteger(value.gridSize) || value.gridSize < 5 || value.gridSize > 15
++      || !["triangle", "hexagon"].includes(value.boardShape) || value.rulesVersion !== "territory-v2") return null;
++  return { playerCount: value.playerCount, gridSize: value.gridSize, boardShape: value.boardShape, rulesVersion: value.rulesVersion };
++};
++const supported = profile => profile?.strategy === "multiplayer" && MODEL_IDS.has(profile.modelId);
++const identity = (modelId, context) => JSON.stringify([modelId, context.playerCount, context.gridSize, context.boardShape, context.rulesVersion]);
++
++export class MultiplayerWarmupSession {
++  constructor() { this.sent = new WeakMap(); }
++  hasRequested(worker) { return this.sent.has(worker); }
++  request({ started, allowed, humanTurn, idle, context: sourceContext, profiles, ensureWorker } = {}) {
++    if (!started || !allowed || !humanTurn || !idle) return 0;
++    const context = contextOf(sourceContext);
++    if (!context || !Array.isArray(profiles) || typeof ensureWorker !== "function") return 0;
++    const modelIds = [...new Set(profiles.filter(supported).map(profile => profile.modelId))];
++    if (!modelIds.length) return 0;
++    // Speculative startup cannot pause a match or replace its normal error path.
++    let worker;
++    try { worker = ensureWorker(); } catch (_) { return 0; }
++    if (!worker || typeof worker.postMessage !== "function") return 0;
++    let sent = this.sent.get(worker);
++    if (!sent) { sent = new Set(); this.sent.set(worker, sent); }
++    let count = 0;
++    for (const modelId of modelIds) {
++      const key = identity(modelId, context);
++      if (sent.has(key)) continue;
++      try {
++        worker.postMessage({ type: "WARMUP", strategy: "multiplayer", modelId, context });
++        sent.add(key); count++;
++      } catch (_) { /* A later formal request retains its existing recovery path. */ }
++    }
++    return count;
++  }
++}
++
++export function createMultiplayerWarmupLoader(importRuntime = () => import("./MultiplayerRuntime.js?v=20261022-multiplayer1")) {
++  const pending = new Map();
++  return message => {
++    const context = contextOf(message?.context);
++    if (message?.type !== "WARMUP" || !supported(message) || !context) return Promise.resolve(false);
++    const key = identity(message.modelId, context);
++    if (pending.has(key)) return pending.get(key);
++    const promise = Promise.resolve().then(importRuntime).then(async ({ loadMultiplayerRuntime }) => {
++      // All current multiplayer loaders use only these four context fields.
++      // Discard the runtime object: COMPUTE must construct its own fresh state
++      // and AI instance, and must repeat its normal model identity validation.
++      const runtime = await loadMultiplayerRuntime(message.modelId, context);
++      if (runtime?.modelInfo?.id !== message.modelId) throw new Error("Multiplayer warmup model identity mismatch");
++      return true;
++    }).catch(error => {
++      if (pending.get(key) === promise) pending.delete(key);
++      throw error;
++    });
++    pending.set(key, promise);
++    return promise;
++  };
++}
++export const warmMultiplayerResources = createMultiplayerWarmupLoader();

@@ -1,0 +1,287 @@
+{
+  "schema": "lifeline-hex-connectivity-signature-potential-v1",
+  "status": "PASS_FIXED_POOL_CONNECTIVITY_SIGNATURE_POTENTIAL",
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\web\\web前端\\AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "C:\\coding\\py\\line game\\web\\web前端\\AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerSearch.js": "e6b9b85a74436ecb04978c88c6a7081f9677e50d0d39187c1054963dc1331891",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerNativeGeometry.js": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\diagnose-hex-connectivity-signatures-v1.mjs": "d6f85c7a48595142a4bbaee007402df4dd5f980352ba17893b5637df77eecd6b"
+  },
+  "fixtureRef": {
+    "path": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+    "sha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e"
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\diagnose-hex-connectivity-signatures-v1.mjs",
+    "--output",
+    "docs/verification/multiplayer-20261022/hex-connectivity-signature-potential-v1-r1.json",
+    "--raw-dir",
+    "local_artifacts/multiplayer-20261023/hex-connectivity-signature-potential-v1-r1"
+  ],
+  "maximumWallMs": 30000,
+  "rows": [
+    {
+      "players": 4,
+      "gridSize": 15,
+      "turnCount": 128,
+      "fixtureStateSha256": "aebf592e4bcbdaeca211cb71b7707bd36809c20be41a86b5e2e1a2773d76c5d1",
+      "legalCandidates": 29,
+      "nativeCalls": 13,
+      "uniqueSignatures": 10,
+      "repeatSignatures": 3,
+      "missingRootCalls": 0,
+      "eligibleRepeatCalls": 3,
+      "orderedAliveMatchesEveryRepeat": true,
+      "candidatesAndAll16FeaturesUnchanged": true,
+      "completeRuleStatesUnchanged": true,
+      "helperRestored": true,
+      "baselineDiagnostics": {
+        "potentialCandidates": 29,
+        "legalCandidates": 29,
+        "hashProbes": 29,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 29,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "observedDiagnostics": {
+        "potentialCandidates": 29,
+        "legalCandidates": 29,
+        "hashProbes": 29,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 29,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "baselineEnumerationMs": 150.34770000000003,
+      "observedEnumerationMs": 104.18980000000005,
+      "observerMs": 4.376600000000053,
+      "observedEnumerationMinusObserverMs": 99.8132,
+      "helperInclusiveMs": 6.577899999999943,
+      "repeatHelperInclusiveMs": 2.8496000000000095,
+      "helperInclusiveShareOfObservedEnumeration": 0.06313381924142229,
+      "repeatHelperInclusiveShareOfObservedEnumeration": 0.02735008609288057,
+      "helperInclusiveShareAfterObserverSubtraction": 0.06590210513238673,
+      "repeatHelperInclusiveShareAfterObserverSubtraction": 0.0285493301487179,
+      "byOpponent": [
+        {
+          "opponent": "WHITE",
+          "nativeCalls": 8,
+          "uniqueSignatures": 5,
+          "repeatSignatures": 3,
+          "missingRootCalls": 0,
+          "helperInclusiveMs": 5.545299999999941,
+          "repeatHelperInclusiveMs": 2.8496000000000095
+        },
+        {
+          "opponent": "PURPLE",
+          "nativeCalls": 2,
+          "uniqueSignatures": 2,
+          "repeatSignatures": 0,
+          "missingRootCalls": 0,
+          "helperInclusiveMs": 0.30350000000009913,
+          "repeatHelperInclusiveMs": 0
+        },
+        {
+          "opponent": "GREEN",
+          "nativeCalls": 3,
+          "uniqueSignatures": 3,
+          "repeatSignatures": 0,
+          "missingRootCalls": 0,
+          "helperInclusiveMs": 0.729099999999903,
+          "repeatHelperInclusiveMs": 0
+        }
+      ],
+      "elapsedMs": 312.1556,
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hex-connectivity-signature-potential-v1-r1\\p4-s15-t128-connectivity-observations.json",
+        "sha256": "e0f5de7705e295c77d7a2e546dd18516993425e8ebd4380c1782bf49a78109e2"
+      }
+    },
+    {
+      "players": 5,
+      "gridSize": 15,
+      "turnCount": 128,
+      "fixtureStateSha256": "a9ad3e13633764b1ccf58efd6be8c7c3bc91e5c3e3ae7429f0a4e993801d12a9",
+      "legalCandidates": 109,
+      "nativeCalls": 18,
+      "uniqueSignatures": 12,
+      "repeatSignatures": 6,
+      "missingRootCalls": 0,
+      "eligibleRepeatCalls": 6,
+      "orderedAliveMatchesEveryRepeat": true,
+      "candidatesAndAll16FeaturesUnchanged": true,
+      "completeRuleStatesUnchanged": true,
+      "helperRestored": true,
+      "baselineDiagnostics": {
+        "potentialCandidates": 109,
+        "legalCandidates": 109,
+        "hashProbes": 109,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 109,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "observedDiagnostics": {
+        "potentialCandidates": 109,
+        "legalCandidates": 109,
+        "hashProbes": 109,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 109,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "baselineEnumerationMs": 159.52009999999996,
+      "observedEnumerationMs": 111.3922,
+      "observerMs": 1.6227000000002363,
+      "observedEnumerationMinusObserverMs": 109.76949999999977,
+      "helperInclusiveMs": 2.834899999999948,
+      "repeatHelperInclusiveMs": 0.7479999999999336,
+      "helperInclusiveShareOfObservedEnumeration": 0.025449717305160935,
+      "repeatHelperInclusiveShareOfObservedEnumeration": 0.006715012361726706,
+      "helperInclusiveShareAfterObserverSubtraction": 0.025825935255238967,
+      "repeatHelperInclusiveShareAfterObserverSubtraction": 0.006814279011928953,
+      "byOpponent": [
+        {
+          "opponent": "PURPLE",
+          "nativeCalls": 10,
+          "uniqueSignatures": 6,
+          "repeatSignatures": 4,
+          "missingRootCalls": 0,
+          "helperInclusiveMs": 2.352600000000052,
+          "repeatHelperInclusiveMs": 0.6852999999999838
+        },
+        {
+          "opponent": "WHITE",
+          "nativeCalls": 3,
+          "uniqueSignatures": 3,
+          "repeatSignatures": 0,
+          "missingRootCalls": 0,
+          "helperInclusiveMs": 0.36439999999993233,
+          "repeatHelperInclusiveMs": 0
+        },
+        {
+          "opponent": "ORANGE",
+          "nativeCalls": 5,
+          "uniqueSignatures": 3,
+          "repeatSignatures": 2,
+          "missingRootCalls": 0,
+          "helperInclusiveMs": 0.11789999999996326,
+          "repeatHelperInclusiveMs": 0.0626999999999498
+        }
+      ],
+      "elapsedMs": 299.2968000000001,
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hex-connectivity-signature-potential-v1-r1\\p5-s15-t128-connectivity-observations.json",
+        "sha256": "bf99db58f866abd0c506481c477af8248407ed1e934dc9809a0a6ce272a7e75b"
+      }
+    },
+    {
+      "players": 6,
+      "gridSize": 15,
+      "turnCount": 128,
+      "fixtureStateSha256": "a489abdce55569c871ac5701e9a965d5f0134866eac1d08e015f1a9bf494bd4d",
+      "legalCandidates": 91,
+      "nativeCalls": 17,
+      "uniqueSignatures": 11,
+      "repeatSignatures": 6,
+      "missingRootCalls": 0,
+      "eligibleRepeatCalls": 6,
+      "orderedAliveMatchesEveryRepeat": true,
+      "candidatesAndAll16FeaturesUnchanged": true,
+      "completeRuleStatesUnchanged": true,
+      "helperRestored": true,
+      "baselineDiagnostics": {
+        "potentialCandidates": 91,
+        "legalCandidates": 91,
+        "hashProbes": 91,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 91,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "observedDiagnostics": {
+        "potentialCandidates": 91,
+        "legalCandidates": 91,
+        "hashProbes": 91,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 91,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "baselineEnumerationMs": 89.22350000000006,
+      "observedEnumerationMs": 77.21399999999994,
+      "observerMs": 1.4979999999997062,
+      "observedEnumerationMinusObserverMs": 75.71600000000024,
+      "helperInclusiveMs": 1.625300000000152,
+      "repeatHelperInclusiveMs": 0.4684999999998354,
+      "helperInclusiveShareOfObservedEnumeration": 0.02104929157924927,
+      "repeatHelperInclusiveShareOfObservedEnumeration": 0.006067552516380912,
+      "helperInclusiveShareAfterObserverSubtraction": 0.021465740398332545,
+      "repeatHelperInclusiveShareAfterObserverSubtraction": 0.006187595752546806,
+      "byOpponent": [
+        {
+          "opponent": "WHITE",
+          "nativeCalls": 4,
+          "uniqueSignatures": 3,
+          "repeatSignatures": 1,
+          "missingRootCalls": 0,
+          "helperInclusiveMs": 0.7603000000000293,
+          "repeatHelperInclusiveMs": 0.16239999999993415
+        },
+        {
+          "opponent": "GREEN",
+          "nativeCalls": 13,
+          "uniqueSignatures": 8,
+          "repeatSignatures": 5,
+          "missingRootCalls": 0,
+          "helperInclusiveMs": 0.8650000000001228,
+          "repeatHelperInclusiveMs": 0.30609999999990123
+        }
+      ],
+      "elapsedMs": 191.64409999999998,
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hex-connectivity-signature-potential-v1-r1\\p6-s15-t128-connectivity-observations.json",
+        "sha256": "c61523f3f7efdb7bb07743da94ce7dd930ddb8015c584a069837c5a95646569a"
+      }
+    }
+  ],
+  "helperImplementation": "accepted-application-NativeEdgeGeometry-with-full-cleanup-and-BFS",
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "limits": [
+    "Observation only: every original helper executes; no cached answer or search variant is installed.",
+    "Helper inclusive timing contains mandatory cleanup, adjacency, BFS and alive expansion; it is not pure removable cost.",
+    "Repeat-helper inclusive share is only a generous potential indicator; cleanup must remain and real lookup/allocation costs are absent.",
+    "Observer-subtracted shares remove measured recording overhead only; they remain instrumented estimates, not speedups.",
+    "One observed enumeration after one reference enumeration per fixed position; no paired throughput or strength claim.",
+    "Only the existing 4/5/6-player hex size-15 turn-128 positions; this does not establish a universal latency bound.",
+    "Complete ordered edge signatures are scoped to one enumeration, include live root presence, and are never used as legality keys."
+  ],
+  "workerTerminationExitCode": 0,
+  "workerTerminated": true,
+  "sourcesUnchanged": true,
+  "elapsedMs": 1000.2103999999999,
+  "summary": {
+    "rows": 3,
+    "legalCandidates": 229,
+    "nativeCalls": 48,
+    "uniqueSignatures": 33,
+    "repeatSignatures": 15,
+    "missingRootCalls": 0,
+    "eligibleRepeatCalls": 15,
+    "helperInclusiveMs": 11.038100000000043,
+    "repeatHelperInclusiveMs": 4.0660999999997784,
+    "observedEnumerationMs": 292.796,
+    "observedEnumerationMinusObserverMs": 285.2987,
+    "helperInclusiveShareOfObservedEnumeration": 0.03769894397464461,
+    "repeatHelperInclusiveShareOfObservedEnumeration": 0.013887143266983766,
+    "helperInclusiveShareAfterObserverSubtraction": 0.038689625995491896,
+    "repeatHelperInclusiveShareAfterObserverSubtraction": 0.014252080363491942
+  }
+}

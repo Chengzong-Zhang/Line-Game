@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIFELINE 网页渲染缓存验证</title>
+<style>
+body{font:16px system-ui;background:#f6f1e8;color:#28334a;margin:24px}button{padding:12px 22px;font:inherit;border:0;border-radius:10px;background:#315ae9;color:white;cursor:pointer}
+#boards{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0}.frame{position:relative;width:390px;height:340px}pre{white-space:pre-wrap;font:13px monospace;background:white;padding:20px;border-radius:12px}#scratch{position:absolute;left:-10000px;top:0}
+</style>
+<h1>网页渲染缓存：同局面逐像素与耗时验证</h1>
+<p>使用冻结的优化前渲染器与六组真实棋局，对比领土分批到达、颜色重叠、教学标记、换尺寸与主题。不会修改保存的游戏。</p>
+<button id="run">运行渲染缓存检查</button> <span id="status">等待运行</span>
+<div id="boards"></div><div id="scratch"></div><pre id="report">尚未运行</pre>
+<script type="module" src="./web-render-cache-browser.mjs"></script></html>

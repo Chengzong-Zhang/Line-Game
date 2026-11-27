@@ -1,0 +1,27 @@
+{
+  "schema": "lifeline-bounded-real-loader-outer-v2",
+  "command": [
+    "C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe",
+    "-B",
+    "web/tools/verify-multiplayer-heuristic-real-loader-v2.py",
+    "--data-root",
+    "local_artifacts/multiplayer-20261023/heuristic-real-assembly-v2-r1/assembled",
+    "--assembly-audit",
+    "local_artifacts/multiplayer-20261023/heuristic-real-assembly-v2-r1/assembly-audit.json",
+    "--cost-exclusions",
+    "docs/verification/multiplayer-20261022/teacher-cost-exclusions-v1.json",
+    "--output",
+    "docs/verification/multiplayer-20261022/heuristic-real-loader-v2-r4.json"
+  ],
+  "timeoutSeconds": 90,
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "status": "KILLED_AND_REAPED_ON_TIMEOUT",
+  "exitCode": null,
+  "timedOut": true,
+  "stdout": "",
+  "stderr": "",
+  "outerElapsedSeconds": 90.14000000001397
+}

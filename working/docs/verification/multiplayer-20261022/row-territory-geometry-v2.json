@@ -1,0 +1,50 @@
+{
+  "status": "PASS_ROW_GEOMETRY_V2_SMALL_GUARD_CHECK",
+  "checks": [
+    "native-triangle-5-accepted",
+    "native-triangle-9-accepted",
+    "native-triangle-15-accepted",
+    "native-hexagon-5-accepted",
+    "native-hexagon-9-accepted",
+    "native-hexagon-15-accepted",
+    "changed-row-offset-rejected",
+    "stale-grid-metadata-rejected",
+    "stale-shape-metadata-rejected",
+    "duplicate-point-rejected",
+    "missing-point-rejected",
+    "non-native-coordinate-set-rejected",
+    "reordered-points-rejected",
+    "map-wrong-index-rejected",
+    "map-extra-alias-rejected",
+    "map-missing-key-rejected",
+    "position-set-extra-alias-rejected",
+    "point-index-mismatch-rejected",
+    "invalid-coordinate-index-mismatch-rejected",
+    "modified-adjacency-rejected",
+    "modified-boundary-rejected",
+    "wrong-wall-word-count-rejected",
+    "wrong-native-scratch-size-rejected",
+    "invalid-native-scratch-epoch-rejected",
+    "malformed-accessor-point-rejected",
+    "unsupported-rule-rejected",
+    "equivalent-budget-lookup-wrapper-accepted",
+    "geometry-deadline-propagates-without-fallback",
+    "point-index-deadline-propagates-without-fallback",
+    "area-preserves-every-64-live-lookup-deadline",
+    "row-propagation-also-polls-live-deadline",
+    "native-scalar-parity-after-early-returns",
+    "helper-reuse-rejects-live-index-mutation"
+  ],
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\frozen\\GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/RowTerritoryFloodV2.mjs": "ba8b16eab5aa99047dada951b75ab697fb9abdfecd43e20b4d7d023115b8b868",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/verify-row-territory-geometry-v2.mjs": "9abe1bd6f822c04e9ed941d0f34549fccc91a595b6c138f5b02e0711df4ba74e"
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-row-territory-geometry-v2.mjs",
+    "local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+    "docs/verification/multiplayer-20261022/row-territory-geometry-v2.json"
+  ],
+  "scope": "Strict geometry eligibility plus five scalar cases only; no complete size15 leaf, performance, label or production acceptance."
+}

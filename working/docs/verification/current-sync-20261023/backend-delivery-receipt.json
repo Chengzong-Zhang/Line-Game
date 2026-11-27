@@ -1,0 +1,28 @@
+{
+  "status": "PASS_LOCAL_SOURCE_AND_ISOLATED_VERIFICATION",
+  "engineComparisonStates": 54,
+  "actualValidatorChecks": 8,
+  "syntheticCollectorFixtures": 6,
+  "syntheticInboxRows": [
+    1,
+    5
+  ],
+  "engineSwapFaultTests": 5,
+  "sourceHashes": {
+    "audit-backend.py": "940d2a29c2e51565246d0bf5fe6033577f8ae4ac9967177fe1563ce585a6afb5",
+    "bind-collector-site.py": "b3e33c8386b94b782ea3c5907425c98237ccce4ab7b3f0f4b6cf8c212439192b",
+    "compare-service-engine.mjs": "20121f726d3e64d79dcbf0368fd26b49b684629ace372863ea6982b55eee4a31",
+    "guard-wechat-engine.py": "9b59a2ea323a966b9382bb602619bb28933dce716beddea493be879aaae0f260",
+    "preflight-wechat-engine.py": "45a3faee5c63c04d04c2d630d2cb19573c085cdd1779a7626512d5cca1a6e02b",
+    "profile-release-lock.py": "52c184d65ab21dcb4fb941b75298439b4c8d8f2df3c8737de7f8e68ca0798674",
+    "profile-source-baseline.json": "484e3d2d65d4fefde6220ff5283f5de3937c3b590ddba288f5f18eb1fcd7e76d",
+    "replace-wechat-engine.py": "9f3627e85ff8871302e2b51b35162fe1ae48e6880970174d884e438adfda3969",
+    "server-regression.json": "c91d9513b399a2908adbab38a1d5bafdeb77d92efa2dccedddde2ac0dad60f06",
+    "test-engine-replace.py": "2d7979f55b628b3f5cfd4749cbb718822f03276bca81f143cc3e5a4a11507e89",
+    "verify-backend-tools.py": "6a5f75bc68630a165576737e7d2001e7676c8b1d8919681d9b10ff7dd8f199bf"
+  },
+  "liveLinuxPermissionsAndUnitChecks": "NOT-RUN",
+  "productionModified": false,
+  "engineOnlyAllowedChange": "web/web前端/GameEngine.js",
+  "collectorPackage": "wechat-contribution-deploy-20261023-0121-02"
+}

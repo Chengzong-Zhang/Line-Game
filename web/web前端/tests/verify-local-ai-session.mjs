@@ -69,9 +69,10 @@ function nextRequest() {
 }
 function reply({ worker, message }, point = controller.engine.getLegalMoves(message.aiPlayer)[0]?.point, modelId = message.modelId) {
   worker.onmessage({ data: {
-    type: "RESULT", requestId: message.requestId,
+    type: "RESULT", requestId: message.requestId, strategy: message.strategy,
     positionRevision: message.serializedState.positionRevision,
     rulesVersion: message.serializedState.rulesVersion,
+    protectionRule: message.serializedState.protectionRule,
     currentPlayer: message.serializedState.currentPlayer,
     modelInfo: modelId ? { id: modelId } : null,
     moves: point ? [{ point }] : [{ type: "pass", point: null }],
@@ -91,6 +92,40 @@ try {
   await configure({ choice: "minimax", depth: 2 }, { choice: "topology-gnn", version: "2026092203" }, "WHITE");
   assert.equal(app.isLocalAiTurn(), true);
   assert.equal(app.skipDisabled.value, true);
+
+  const openingWhite = nextRequest();
+  assert.equal(openingWhite.message.aiPlayer, "WHITE");
+  assert.equal(openingWhite.message.modelId, "topology-gnn-transfer-v1-seed2026092203");
+  assert.equal(openingWhite.message.seed, 2026092203);
+  reply(openingWhite);
+
+  // A real Minimax RESULT with a deliberate PASS must reach GameController's
+  // canonical skip path even though legal placements remain.
+  const minimaxPass = nextRequest();
+  assert.equal(minimaxPass.message.aiPlayer, "BLACK");
+  assert.equal(minimaxPass.message.strategy, "minimax");
+  assert.ok([...timers.values()].some((timer) => timer.delay === 15000),
+    "two-player Worker requests must have a total timeout");
+  assert.ok(controller.engine.getLegalMoves("BLACK").length > 0,
+    "the local-session PASS witness must retain legal placements");
+  const passGridBefore = [...controller.engine.grid];
+  const passHistoryBefore = new Set(controller.engine.historyHashes);
+  const passTurnCountBefore = controller.engine.turnCount;
+  const passRevisionBefore = controller.engine.positionRevision;
+  reply(minimaxPass, null);
+  assert.deepEqual([...controller.engine.grid], passGridBefore,
+    "AI PASS must not place or remove a board point");
+  assert.deepEqual(controller.engine.historyHashes, passHistoryBefore,
+    "AI PASS must not fabricate a Superko placement hash");
+  assert.equal(controller.engine.turnCount, passTurnCountBefore,
+    "AI PASS must not increment placement turnCount");
+  assert.equal(controller.engine.positionRevision, passRevisionBefore + 1);
+  assert.equal(controller.engine.consecutiveSkips, 1);
+  assert.equal(controller.engine.currentPlayer, "WHITE");
+  assert.deepEqual(controller.lastAction, { type: "skip", player: "BLACK", point: null });
+  assert.deepEqual(app.localGameActions.value.at(-1), { type: "player_skip" },
+    "OnlineApp must persist the AI PASS as a real skip action");
+
   const players = new Set();
   for (let turn = 0; turn < 3; turn++) {
     const request = nextRequest(); players.add(request.message.aiPlayer);
@@ -147,7 +182,9 @@ try {
   app.updateLocalPlayer({ color: "WHITE", patch: { choice: "human" } });
   reply(beforeSwitch, [1, 0]);
   assert.equal(ruleState(), resetState, "switching to humans cancels outstanding AI results");
-  assert.equal(app.localSetupPending.value, true);
+  assert.equal(app.localSetupPending.value, false, "the active match remains playable while editing the next match");
+  assert.equal(app.localSettingsChanged.value, true, "the next-match draft remains visibly pending");
+  assert.equal(app.isLocalAiTurn(), true, "the current match keeps its active AI players until Start");
   await app.startLocalMatch();
   assert.equal(app.isLocalAiTurn(), false);
   assert.equal(app.skipDisabled.value, false);
@@ -191,6 +228,7 @@ try {
   try {
     failed.worker.onmessage({ data: { type: "ERROR", requestId: failed.message.requestId,
       positionRevision: failed.message.serializedState.positionRevision, rulesVersion: failed.message.serializedState.rulesVersion,
+      protectionRule: failed.message.serializedState.protectionRule,
       currentPlayer: failed.message.aiPlayer, message: "synthetic unavailable model" } });
   } finally { console.error = originalConsoleError; }
   assert.equal(ruleState(), beforeFailure, "model loading failure preserves the position");
@@ -205,6 +243,22 @@ try {
   try { reply(illegal, [99, 99]); } finally { console.error = originalConsoleError; }
   assert.equal(ruleState(), beforeIllegal, "illegal AI results must not change the board");
   assert.equal(app.aiDuelPaused.value, true, "invalid results stop automatic retries");
+  assert.equal([...timers.values()].some((timer) => timer.delay <= 400), false);
+
+  await configure({ choice: "minimax", depth: 2 }, { choice: "human" });
+  const rejectedPass = nextRequest();
+  const beforeRejectedPass = ruleState();
+  const originalSkipTurn = controller.skipTurn;
+  controller.skipTurn = () => ({ success: false, reason: "INJECTED_PASS_REJECTION",
+    state: controller.getGameState() });
+  console.error = () => {};
+  try { reply(rejectedPass, null); }
+  finally {
+    console.error = originalConsoleError;
+    controller.skipTurn = originalSkipTurn;
+  }
+  assert.equal(ruleState(), beforeRejectedPass, "a rejected AI PASS must preserve the position");
+  assert.equal(app.aiDuelPaused.value, true, "a rejected AI PASS must stop automatic retries");
   assert.equal([...timers.values()].some((timer) => timer.delay <= 400), false);
 
   app.selectedPlayerCount.value = 3;
@@ -261,17 +315,81 @@ try {
     reply(request);
   }
   assert.equal(controller.engine.gameOver, true);
-  const uploadDeadline = performance.now() + 5000;
-  while (uploads.length === 0 && performance.now() < uploadDeadline) await new Promise((done) => setImmediate(done));
-  assert.equal(uploads.length, 1, `one complete AI match must reach the contribution queue: ${JSON.stringify(app.contributionState.value)}`);
-  assert.ok(uploads[0].replay.terminal);
-  assert.deepEqual(uploads[0].context.actors, {
-    BLACK: { kind: "ai", strategy: "model-free", modelId: "dqn-all-sizes-e2000" },
-    WHITE: { kind: "ai", strategy: "model-free", modelId: "ppo-all-sizes-e2000" },
-  });
-  assert.equal(uploads[0].context.mixedProfiles, false);
-  assert.equal(uploads[0].context.hintsEnabled, false);
-  console.log("verify-local-ai-session: PASS (explicit start, red first, independent models/depths/seeds, saved roles/pause, swap cancellation, replay restoration, reset, complete-game upload and distinct AI labels)");
+  assert.equal(controller.engine.protectionRule, "duel-first-unprotected-v1");
+  await new Promise((done) => setImmediate(done));
+  assert.equal(uploads.length, 0, "new-rule games are excluded from the legacy training inbox");
+  // Live budget protocol: READY arms the decision clock and a placement is
+  // reusable only while the exact request, engine, history and actor remain.
+  const progressMessage = ({ message }, type, point) => ({ type, requestId: message.requestId,
+    strategy: message.strategy, positionRevision: message.serializedState.positionRevision,
+    rulesVersion: message.serializedState.rulesVersion, protectionRule: message.serializedState.protectionRule,
+    currentPlayer: message.aiPlayer, modelInfo: message.modelId ? { id: message.modelId } : null,
+    ...(type === "PROGRESS" ? { moves: [{ type: "move", point }],
+      searchInfo: { fallbackReason: "first-legal-action-not-policy", complete: false } } : {}) });
+  const beginProgress = (request) => {
+    assert.equal(request.message.enableProgress, true);
+    request.worker.onmessage({ data: progressMessage(request, "READY") });
+    const point = controller.engine.getLegalMoves(request.message.aiPlayer)[0].point;
+    request.worker.onmessage({ data: progressMessage(request, "PROGRESS", point) });
+    const timeout = [...timers].find(([, timer]) => timer.delay === 3300);
+    assert.ok(timeout, "READY starts the bounded decision clock");
+    return { point, timeout };
+  };
+  await configure({ choice: "minimax", depth: 4 }, { choice: "human" });
+  let budgetRequest = nextRequest();
+  let progress = beginProgress(budgetRequest), beforeBudgetRevision = controller.engine.positionRevision;
+  timers.delete(progress.timeout[0]); progress.timeout[1].callback();
+  assert.equal(controller.engine.positionRevision, beforeBudgetRevision + 1, "timeout applies a verified legal fallback");
+  assert.deepEqual(controller.lastAction.point, progress.point);
+  assert.match(app.localGameResumeNotice.value, /预算|budget/i, "fallback is disclosed as incomplete");
+  assert.equal(budgetRequest.worker.terminated, true);
+  const afterBudget = ruleState(); reply(budgetRequest, progress.point);
+  assert.equal(ruleState(), afterBudget, "a late result cannot apply after fallback");
+
+  await configure({ choice: "minimax", depth: 4 }, { choice: "human" });
+  budgetRequest = nextRequest(); progress = beginProgress(budgetRequest);
+  controller.engine.historyHashes.add("injected-different-history");
+  const changedHistory = ruleState();
+  timers.delete(progress.timeout[0]); progress.timeout[1].callback();
+  assert.equal(ruleState(), changedHistory, "history mismatch rejects an otherwise current progress result");
+  assert.equal(app.aiDuelPaused.value, true);
+
+  await configure({ choice: "minimax", depth: 4 }, { choice: "human" });
+  budgetRequest = nextRequest(); progress = beginProgress(budgetRequest);
+  await app.handleReset();
+  const resetAfterProgress = ruleState();
+  budgetRequest.worker.onmessage({ data: progressMessage(budgetRequest, "PROGRESS", progress.point) });
+  progress.timeout[1].callback();
+  assert.equal(ruleState(), resetAfterProgress, "reset cancels the old progress and deadline");
+  app.selectedUndoEnabled.value = true;
+  await configure({ choice: "human" }, { choice: "minimax", depth: 4 });
+  assert.equal(controller._applyMove(controller.engine.getLegalMoves()[0].point).success, true);
+  budgetRequest = nextRequest(); progress = beginProgress(budgetRequest);
+  assert.equal(app.requestUndo(), true, "a human move may be undone while AI thinks");
+  const undoneAfterProgress = ruleState();
+  budgetRequest.worker.onmessage({ data: progressMessage(budgetRequest, "PROGRESS", progress.point) });
+  progress.timeout[1].callback();
+  assert.equal(ruleState(), undoneAfterProgress, "undo cancels old progress and deadline");
+  await configure({ choice: "minimax", depth: 4 }, { choice: "minimax", depth: 2 });
+  const beforeReplayMove = nextRequest(); reply(beforeReplayMove);
+  budgetRequest = nextRequest(); progress = beginProgress(budgetRequest);
+  await app.handleStartReplay();
+  assert.equal(app.replayMode.value, true);
+  const replayAfterProgress = ruleState();
+  budgetRequest.worker.onmessage({ data: progressMessage(budgetRequest, "PROGRESS", progress.point) });
+  progress.timeout[1].callback();
+  assert.equal(ruleState(), replayAfterProgress, "entering replay cancels old progress");
+  app.handleExitReplay();
+  await configure({ choice: "minimax", depth: 4 }, { choice: "human" });
+  budgetRequest = nextRequest(); progress = beginProgress(budgetRequest);
+  app.roomStatus.value = "waiting";
+  const joinedAfterProgress = ruleState();
+  budgetRequest.worker.onmessage({ data: progressMessage(budgetRequest, "PROGRESS", progress.point) });
+  progress.timeout[1].callback();
+  assert.equal(ruleState(), joinedAfterProgress, "leaving solo play rejects old progress");
+  app.roomStatus.value = "solo";
+  console.log("PASS live AI budget fallback, history mismatch, reset, undo, replay, room transition and late result");
+  console.log("verify-local-ai-session: PASS (explicit start, AI PASS application, red first, independent models/depths/seeds, saved roles/pause, swap cancellation, replay restoration, reset, new-rule contribution exclusion)");
 } finally {
   for (const unmount of unmounts) unmount();
 }

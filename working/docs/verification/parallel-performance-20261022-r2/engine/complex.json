@@ -1,0 +1,120 @@
+{
+  "scope": "Exact engine computation only",
+  "hashes": {
+    "baseline": "1545a4678e488057d70b5b3f038a42c9393b17b125afb2e45f769acd45d85b5c",
+    "current": "36a29ec9aea590cf790fae6f8e36d486ff90574e5e1a4bbaa54a543661fde06b"
+  },
+  "cases": [
+    {
+      "spec": {
+        "gridSize": 7,
+        "playerCount": 2,
+        "plies": 20,
+        "name": "triangle-7-2-20"
+      },
+      "limitMs": 20000,
+      "variants": {
+        "baseline": {
+          "status": "PASS",
+          "stage": "complete",
+          "turn": 20,
+          "territoryMs": 19.509900000000016,
+          "actionsSha256": "ff0e19fed9e6b987b9f3c0f9f0ae749223bdbaa02d991927949feec81538a0f6",
+          "resultSha256": "09a0e3b3ce61fca4d8183d628ee08475389363487e4f25a5eb7b5a32155fe4b4"
+        },
+        "current": {
+          "status": "PASS",
+          "stage": "complete",
+          "turn": 20,
+          "territoryMs": 13.290500000000009,
+          "actionsSha256": "ff0e19fed9e6b987b9f3c0f9f0ae749223bdbaa02d991927949feec81538a0f6",
+          "resultSha256": "09a0e3b3ce61fca4d8183d628ee08475389363487e4f25a5eb7b5a32155fe4b4"
+        }
+      },
+      "exactResultMatched": true
+    },
+    {
+      "spec": {
+        "gridSize": 15,
+        "playerCount": 3,
+        "plies": 36,
+        "name": "triangle-15-3-36"
+      },
+      "limitMs": 20000,
+      "variants": {
+        "baseline": {
+          "status": "PASS",
+          "stage": "complete",
+          "turn": 36,
+          "territoryMs": 544.8940999999999,
+          "actionsSha256": "f7d82c7023f9af76afb14db246530f9c58eef06394e833e261d0724d2d1d7b7a",
+          "resultSha256": "fb6ac58679e897a433f44dae64e802ed60f30f4abbbd61719e910049fbf2f4de"
+        },
+        "current": {
+          "status": "PASS",
+          "stage": "complete",
+          "turn": 36,
+          "territoryMs": 107.80800000000022,
+          "actionsSha256": "f7d82c7023f9af76afb14db246530f9c58eef06394e833e261d0724d2d1d7b7a",
+          "resultSha256": "fb6ac58679e897a433f44dae64e802ed60f30f4abbbd61719e910049fbf2f4de"
+        }
+      },
+      "exactResultMatched": true
+    },
+    {
+      "spec": {
+        "gridSize": 9,
+        "playerCount": 6,
+        "plies": 48,
+        "name": "hexagon-9-6-48"
+      },
+      "limitMs": 20000,
+      "variants": {
+        "baseline": {
+          "status": "PASS",
+          "stage": "complete",
+          "turn": 48,
+          "territoryMs": 1143.1424000000002,
+          "actionsSha256": "890667bcfa9ac09f55d804f1cbc747dd3b77be676b3e61d6c7a34269f4024ce0",
+          "resultSha256": "c8dbda13109fc3fb3ca6811efb3e1c8c67ada4de01cd66b3a469326b632e8f48"
+        },
+        "current": {
+          "status": "PASS",
+          "stage": "complete",
+          "turn": 48,
+          "territoryMs": 240.85640000000058,
+          "actionsSha256": "890667bcfa9ac09f55d804f1cbc747dd3b77be676b3e61d6c7a34269f4024ce0",
+          "resultSha256": "c8dbda13109fc3fb3ca6811efb3e1c8c67ada4de01cd66b3a469326b632e8f48"
+        }
+      },
+      "exactResultMatched": true
+    },
+    {
+      "spec": {
+        "gridSize": 15,
+        "playerCount": 6,
+        "plies": 72,
+        "name": "hexagon-15-6-72"
+      },
+      "limitMs": 20000,
+      "variants": {
+        "baseline": {
+          "status": "TIMEOUT",
+          "stage": "player",
+          "player": "BLACK",
+          "turn": 72,
+          "actionsSha256": "894c3c40e5fc98f61fcfc497ddbe7f948a3fc3e9753d9a72b988adb07d0911a2",
+          "resultSha256": null
+        },
+        "current": {
+          "status": "TIMEOUT",
+          "stage": "player",
+          "player": "BLACK",
+          "turn": 72,
+          "actionsSha256": "894c3c40e5fc98f61fcfc497ddbe7f948a3fc3e9753d9a72b988adb07d0911a2",
+          "resultSha256": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "date": "2026-10-29",
+  "interpreter": "C:/Users/zcz/anaconda3/python.exe",
+  "scope": "Independent Python compiler/definition/hash and local server message tests; not Python v2 game arbitration or remote deployment",
+  "groups": [
+    {"command": "python -m pytest 'core algorithm/test_board_topology.py' 'core algorithm/test_topology_cross_language_contract.py' 'core algorithm/test_topology_product_entry.py' 'core algorithm/test_topology_round2_cross_language.py' 'core algorithm/test_topology_round3_poles.py' 'web/tests/test_topology_settings.py' -q -p no:cacheprovider", "status": "PASS", "passed": 33, "exitCode": 0, "warnings": "One cache_dir configuration warning and dependency deprecation warnings."},
+    {"command": "python -m pytest 'web/tests/test_topology_server_integration.py' 'web/tests/test_topology_websocket_protocol.py' -q -p no:cacheprovider -o faulthandler_timeout=30", "status": "PASS", "passed": 9, "exitCode": 0, "warnings": "One cache_dir configuration warning and FastAPI lifespan deprecation warnings.", "environmentNote": "Restricted run stalled in Windows asyncio socketpair setup; after bounded traceback and interruption, the same local tests passed with loopback permitted. No remote server was contacted."}
+  ],
+  "totalPassed": 42,
+  "compatibilityRepair": "Legacy cross-language seam fixtures explicitly remain simple-rays-v1; new v2 compiler/hash tests are separate. Python TopologyMatch explicitly rejects v2 and unsupported special-vertex arbitration."
+}

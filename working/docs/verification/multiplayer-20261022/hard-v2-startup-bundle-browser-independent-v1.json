@@ -1,0 +1,205 @@
+{
+  "schema": "lifeline-hard-v2-startup-bundle-browser-independent-audit-v1",
+  "status": "PASS_HARD_V2_BROWSER_LEGALITY_AND_MEASURED_UNDER_1000MS",
+  "preparationIdentity": "33e4461e23e05a014858c5ea9a08ae5260a1b9db2845a66b9edc902bc069d67b",
+  "preparationSha256": "10c7add022d1ed70980e2fe7536871ef1a044c5004b733632a0cc5d474eac188",
+  "modelId": "multiplayer-hard-heuristic-deadline-v2-experiment",
+  "hardManifestSha256": "8d89b9074be7a79b706a345eedfeda2d174337061e9424ebe8ff526ba41668bc",
+  "originalWorkerSha256": "d27211d121c3e17fdfaa94bf6a52ab1c94a323c0077748a4414f942fc69d961a",
+  "startupBootstrapSha256": "cdfd2043aeb0e21347137dbd56f0153cfbacba7dce13dd5c208f20e39ca25ed2",
+  "bundleSha256": "684eee4779c0f5322afd30bfc746bc7072eadf28aad4c5510dcacbf3c2490526",
+  "sourceMapSha256": "b03cf1315b48be06936c7855bb3b22035ede1e55053545bc6e40487b9f15060c",
+  "entrySha256": "ec7d18d376a4f66ec8f9dc49537876a2bfefcc3eb1178da248e408b2b3d88cea",
+  "bundleTool": {
+    "version": "0.25.12",
+    "package": {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\startup-bundle-build-tools\\node_modules\\esbuild\\package.json",
+      "sha256": "cb7d5b1fe478f8cbaae566a86031b6fdf5f7d444354f35d1cb3cba9adf6d2935"
+    },
+    "lock": {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\startup-bundle-build-tools\\package-lock.json",
+      "sha256": "1ffe32cf81289a766463b0a900ea7370b8a483df9c4fb299f944db39a0ebc625"
+    },
+    "binary": {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\startup-bundle-build-tools\\node_modules\\@esbuild\\win32-x64\\esbuild.exe",
+      "sha256": "cae1bbc86f4df800b01d99e28aea0a154b02243de6797e98f48a9b88a64a7be0"
+    }
+  },
+  "nodeVerification": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\hard-v2-startup-bundle-node-v1.json",
+    "sha256": "25c70b959bcbccf21f33c54227a740ed26f9a71d467947f6b7d5b3b2a4f04c8f",
+    "status": "PASS_BUNDLE_SOURCE_MAP_RESOURCE_SPECS_AND_EARLY_MESSAGES",
+    "checks": [
+      "19-sourcemap-inputs-match-exact-declared-transform",
+      "tool-lock-and-binary-hashes",
+      "no-internal-module-network-imports",
+      "actual-bundle-early-compute-and-warmup-queue",
+      "actual-bundle-formal-identity-ready-result-once",
+      "actual-bundle-first-asset-failure-retry",
+      "20-bundled-policy-specs-and-ids-equal-frozen-medium",
+      "bundled-clones-new-ai-budget-and-terminal-short-circuit"
+    ]
+  },
+  "newWorkerEntry": true,
+  "lifecycle": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-v2-startup-bundle-v1\\lifecycle-reports\\lifecycle-0-1792713308933-0.json",
+    "sha256": "c41c4f76c18e25a01e88c30d54c326c65b58e8ec721cd199e9ab74d685397bff",
+    "status": "PASS_NATIVE_WORKER_STARTUP_LIFECYCLE",
+    "checks": [
+      "fresh-worker-immediate-compute-result-once",
+      "formal-request-position-model-identity",
+      "native-same-context-resource-reuse",
+      "prepare-emits-no-formal-ready-result",
+      "original-error-path-no-ready-no-result",
+      "native-early-warmup-forwarded-once",
+      "native-queue-empty-after-completion",
+      "native-history-aware-result-legality",
+      "serialized-source-unchanged"
+    ]
+  },
+  "fullFixedPoolComplete": true,
+  "all40RequestsNativeLegal": true,
+  "candidatesNativeValidated": 167,
+  "all": {
+    "requests": 40,
+    "p50Ms": 657.7000000476837,
+    "p95Ms": 695.7000000476837,
+    "maxMs": 699.8999999761581,
+    "overOneSecond": 0,
+    "zeroCompletedComparisons": 21,
+    "completedRootComparisons": 137
+  },
+  "byMode": {
+    "resident": {
+      "requests": 28,
+      "p50Ms": 655.8000000119209,
+      "p95Ms": 668.4000000357628,
+      "maxMs": 699.8999999761581,
+      "overOneSecond": 0,
+      "zeroCompletedComparisons": 15,
+      "completedRootComparisons": 112
+    },
+    "cold": {
+      "requests": 12,
+      "p50Ms": 692.9000000357628,
+      "p95Ms": 695.7000000476837,
+      "maxMs": 698.8000000119209,
+      "overOneSecond": 0,
+      "zeroCompletedComparisons": 6,
+      "completedRootComparisons": 25
+    }
+  },
+  "largeMultiplayer": {
+    "requests": 24,
+    "p50Ms": 658.6999999880791,
+    "p95Ms": 695,
+    "maxMs": 698.8000000119209,
+    "overOneSecond": 0,
+    "zeroCompletedComparisons": 21,
+    "completedRootComparisons": 3
+  },
+  "sourceHashes": {
+    "startup-bundle-entry": "ec7d18d376a4f66ec8f9dc49537876a2bfefcc3eb1178da248e408b2b3d88cea",
+    "frozen/web/web前端/MultiplayerRollout.js": "645356436f1900c69837e867e702ee63c5ff04a8494d3069faa9508b4202d805",
+    "frozen/web/web前端/MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "frozen/web/web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "frozen/web/web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "frozen/web/web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "frozen/web/tools/multiplayer-heuristic-value-v2.mjs": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "frozen/web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "frozen/web/web前端/ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "frozen/web/web前端/MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "frozen/web/web前端/ThreePlayerRuntime.js": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+    "frozen/web/web前端/ThreePlayerModels.js": "a8550793e8be9e58831f79f22af718c933ea99e1f7420b18053fe4d3a66ac3ca",
+    "frozen/web/web前端/ThreePlayerAI.js": "edfa92c657fa28a617f18586191a09686336af15843a8423a07b863743e0381b",
+    "frozen/web/web前端/ThreePlayerSearchAI.js": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+    "frozen/web/web前端/ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+    "frozen/web/web前端/HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "frozen/web/web前端/assets/research-ai/three-player-search-v4-round12.json": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+    "frozen/web/web前端/assets/research-ai/three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "frozen/web/web前端/assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "frozen/web/tools/experiments/prepare-hard-heuristic-anytime-v1.mjs": "5102778691de1c56f9a7f97766f1799d0daa2b21925561a4eb4f59cbdaa5fb10",
+    "frozen/web/tools/experiments/verify-hard-heuristic-anytime-v1.mjs": "0a1f0d406822133b08d580b324d81f717f26445d3ee8e31c313f1ac971b10d93",
+    "frozen/web/tools/experiments/MultiplayerHardHeuristicOracle.generated.mjs": "0ee626bea6ec4cbc9177c43608ab623c5610f2a2ae35ab4234e4208fedb84764",
+    "frozen/web/tools/experiments/MultiplayerHardHeuristicRollout.generated.mjs": "9c4b625fc8ea13ffb3f287af451a8006e1cae5f84f14e4fa3fd1ae881515f901",
+    "frozen/web/tools/experiments/MultiplayerHardHeuristicValue.generated.mjs": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "frozen/web/tools/experiments/MultiplayerHardHeuristicRuntime.generated.mjs": "a34e96206ea77281a0c763096b7133b0353026568d25e1e784fb7ebd2ec85363",
+    "frozen/web/tools/experiments/hard-heuristic-anytime-v1.manifest.json": "e509c359ce3ca93a93cbbcfc332b440eb4d27c18c7f867fa38ca0081557d2009",
+    "frozen/web/tools/experiments/HardDeadlineFallbackV2.mjs": "cdd43cceda9f75cd0fa6361563a34e8ec6fd07ba9115a16fc85997bd4d311da2",
+    "frozen/web/tools/experiments/MultiplayerHardHeuristicRuntimeV2.generated.mjs": "89d41f1181812f65010f8b913ff52cfd6f466da04eddf02120136eb019d22aed",
+    "frozen/web/tools/experiments/MultiplayerHardHeuristicRolloutV2.generated.mjs": "391f2f5f24fe19ea11120fb0300e846e37baacbc114a38757e03c15b3231bad2",
+    "frozen/web/tools/experiments/prepare-hard-heuristic-anytime-v2.mjs": "3fdfdff484f4782cd2b5eb57ef57dd97e016495248baa4af4839bc0e5c684538",
+    "frozen/web/tools/experiments/verify-hard-heuristic-anytime-v2.mjs": "de1cc9fd88498c6ca658a516e66b61dc48c981dd7f78a71736240ad445a29d1e",
+    "frozen/web/tools/experiments/hard-heuristic-anytime-v2.manifest.json": "8d89b9074be7a79b706a345eedfeda2d174337061e9424ebe8ff526ba41668bc",
+    "worker-original-bytes": "d27211d121c3e17fdfaa94bf6a52ab1c94a323c0077748a4414f942fc69d961a",
+    "fixtures": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+    "hard-native-audit": "994c4d8d55ce822f6b33b36de3cd7fee0cedc4aeabd744d07f88867bbce2cae8",
+    "runtime-shim": "e6f04a86eb9de62bbc36c4ef7904ef013787db9690d03483bcfb0b01d17be132",
+    "startup/web/web前端/MultiplayerHardValue.js": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "startup/web/web前端/MultiplayerHardFallback.js": "e925d9e3d5427e952793bbf4ade101c0cabd5d9cf24d0b64e85e2dedc03eccea",
+    "startup/web/web前端/MultiplayerHardRollout.js": "f7208dcd794f684b80c8ffb2d8d6a5a1e06fda5a3a1a4ebf090b19dd8b9db5c7",
+    "startup/web/web前端/MultiplayerHardRuntime.js": "a8fdbd6038a5a0c9782b3d91f792f302796d13ccf24353a2b4eff2803a5d4322",
+    "startup-worker": "cdfd2043aeb0e21347137dbd56f0153cfbacba7dce13dd5c208f20e39ca25ed2",
+    "original-warmup-helper": "7bec1af1ef47905733728bdd5993a7dced1d8a727a0c9db7ae72b64aa13af320",
+    "browser-page": "900acb80d70d83fd139cb5b702effdcad93d57fed4e0a484c31798fa65014ea2",
+    "application-preparation": "9eab3356a71242a182069d5368504942a390009691422c0a8db5a5f86f3403df",
+    "application-independent-audit": "c6f7147b066a5f3c125d5a0fa90e92ebfbb42c0946e3c73b9526482a9db945be",
+    "startup-preparation-tool": "87bcd43cabbcf7f8e6297fb5fe24c795b6a1f4ecba16f63558f22842c6222467",
+    "browser-harness": "583fc38d381b0a4d39619a34645849c02aed2e572c7d23756b715a7192653c17",
+    "browser-lifecycle": "9208576b06456120a66fca88bdfc739fb4674f1a48c9eeff03f472504d26e7ca",
+    "server-source": "a6f5687786b46517a85f6b1292789410d7bc78783674ddc64db2c0c62e801ec8",
+    "startup-bundle": "684eee4779c0f5322afd30bfc746bc7072eadf28aad4c5510dcacbf3c2490526",
+    "startup-bundle-map": "b03cf1315b48be06936c7855bb3b22035ede1e55053545bc6e40487b9f15060c",
+    "startup-bundle-metafile": "21b29669bed1639cc6036fef67bc45daaa098bfc20c86bee7be6f94b391dd061",
+    "startup-bundle-preparation": "81bf306c94168ae5d5c1893a0218527eb063719c63c694eab76aceab211953ef"
+  },
+  "rawBatches": [
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-v2-startup-bundle-v1\\reports\\cold-0-1792713402229-3.json",
+      "sha256": "601ecade4c664388f633daff64b08b981e10ff74add6ceb3f6ac26740e57f34c",
+      "mode": "cold",
+      "batchIndex": 0,
+      "requests": 12,
+      "maximumMs": 698.8000000119209,
+      "overOneSecondCount": 0,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-v2-startup-bundle-v1\\reports\\resident-0-1792713351085-1.json",
+      "sha256": "1114fc4974973f3837fc6561841aae2399d869c79691fc6f65ebd86683a966a9",
+      "mode": "resident",
+      "batchIndex": 0,
+      "requests": 24,
+      "maximumMs": 668.6999999880791,
+      "overOneSecondCount": 0,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-v2-startup-bundle-v1\\reports\\resident-1-1792713379318-2.json",
+      "sha256": "0c36bb5e1eb79e0fd2c36812e9f153295aa946ef0bf74dafe0e04eae98590495",
+      "mode": "resident",
+      "batchIndex": 1,
+      "requests": 4,
+      "maximumMs": 699.8999999761581,
+      "overOneSecondCount": 0,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
+    }
+  ],
+  "measuredLatencyGate": "PASS",
+  "productionRouteChanged": false,
+  "teacherRuntimeChanged": false,
+  "auditorSha256": "c3b0e1a85ded34c83182f6b8f23974b4242fd2b5663342bd0a0ac90049ac2dac",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\audit-hard-v2-startup-bundle-browser-v1.generated.mjs",
+    "local_artifacts/multiplayer-20261023/hard-v2-startup-bundle-v1",
+    "docs/verification/multiplayer-20261022/hard-v2-startup-bundle-browser-independent-v1.json",
+    "docs/verification/multiplayer-20261022/hard-v2-startup-bundle-node-v1.json"
+  ],
+  "limits": [
+    "Real desktop browser running one emitted static bundle from pinned original AIWorker input, minimal resource loader and reverse-derived Hard factory; not a production difficulty integration or full interactive game.",
+    "Cold means a newly created Worker; network/browser caches were not flushed. Initial resident request includes worker creation.",
+    "Complete-result timing is reported by the browser; this audit independently verifies provenance, coverage, arithmetic and native legality.",
+    "A measured one-second pass does not establish a universal hardware/state bound, stronger decisions or unchanged playing strength on large boards."
+  ]
+}

@@ -1,0 +1,1544 @@
+{
+  "schema": "lifeline-teacher-qualification-summary-v3",
+  "status": "FAIL_DEVELOPMENT_TEACHER_QUALIFICATION",
+  "root": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-v3",
+  "protocolIdentity": "69884eb94e956a9ad8df202ee4395b9b36918983f775abbba77408eef25fb1af",
+  "teacherProtocolIdentity": "774e5101a9c346b21cfca69d0119d3f7056157cd468e9fa0aea260186ca63336",
+  "teacherCore": {
+    "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-v3.mjs",
+    "sha256": "2f7309cb9161fd2c3b0d93398444d7b7630d0c993eae41e1e9559393100f3bbd"
+  },
+  "proposalStrategyIdentity": "95a1a07041cabd45601b0d2b36544edb9fb0064754047a5d82790a08a32a8747",
+  "checks": {
+    "all48NaturalTerminals": false,
+    "allPairedComparisonsComplete": false,
+    "aboveMediumUnderEachResponse": false,
+    "aboveGnnUnderEachResponse": false
+  },
+  "byResponse": [
+    {
+      "response": "medium",
+      "completePairs": 1,
+      "teacherMinusMedium": -1,
+      "teacherMinusGnn": -1,
+      "paired": [
+        {
+          "sampleId": "late-p3-s15-r0-train-ply128",
+          "playerCount": 3,
+          "complete": true,
+          "teacherMinusMedium": -1,
+          "teacherMinusGnn": -1
+        },
+        {
+          "sampleId": "late-p3-s15-r2-train-ply96",
+          "playerCount": 3,
+          "complete": false,
+          "teacherMinusMedium": null,
+          "teacherMinusGnn": null
+        },
+        {
+          "sampleId": "late-p4-s15-r0-train-ply128",
+          "playerCount": 4,
+          "complete": false,
+          "teacherMinusMedium": null,
+          "teacherMinusGnn": null
+        },
+        {
+          "sampleId": "late-p4-s15-r1-train-ply96",
+          "playerCount": 4,
+          "complete": false,
+          "teacherMinusMedium": null,
+          "teacherMinusGnn": null
+        },
+        {
+          "sampleId": "late-p5-s15-r0-train-ply128",
+          "playerCount": 5,
+          "complete": false,
+          "teacherMinusMedium": null,
+          "teacherMinusGnn": null
+        },
+        {
+          "sampleId": "late-p5-s15-r1-train-ply96",
+          "playerCount": 5,
+          "complete": false,
+          "teacherMinusMedium": null,
+          "teacherMinusGnn": null
+        },
+        {
+          "sampleId": "late-p6-s15-r0-train-ply128",
+          "playerCount": 6,
+          "complete": false,
+          "teacherMinusMedium": null,
+          "teacherMinusGnn": null
+        },
+        {
+          "sampleId": "late-p6-s15-r1-train-ply96",
+          "playerCount": 6,
+          "complete": false,
+          "teacherMinusMedium": null,
+          "teacherMinusGnn": null
+        }
+      ]
+    },
+    {
+      "response": "simple",
+      "completePairs": 2,
+      "teacherMinusMedium": -0.5,
+      "teacherMinusGnn": -0.5,
+      "paired": [
+        {
+          "sampleId": "late-p3-s15-r0-train-ply128",
+          "playerCount": 3,
+          "complete": true,
+          "teacherMinusMedium": 0,
+          "teacherMinusGnn": 0
+        },
+        {
+          "sampleId": "late-p3-s15-r2-train-ply96",
+          "playerCount": 3,
+          "complete": true,
+          "teacherMinusMedium": -1,
+          "teacherMinusGnn": -1
+        },
+        {
+          "sampleId": "late-p4-s15-r0-train-ply128",
+          "playerCount": 4,
+          "complete": false,
+          "teacherMinusMedium": null,
+          "teacherMinusGnn": null
+        },
+        {
+          "sampleId": "late-p4-s15-r1-train-ply96",
+          "playerCount": 4,
+          "complete": false,
+          "teacherMinusMedium": null,
+          "teacherMinusGnn": null
+        },
+        {
+          "sampleId": "late-p5-s15-r0-train-ply128",
+          "playerCount": 5,
+          "complete": false,
+          "teacherMinusMedium": null,
+          "teacherMinusGnn": null
+        },
+        {
+          "sampleId": "late-p5-s15-r1-train-ply96",
+          "playerCount": 5,
+          "complete": false,
+          "teacherMinusMedium": null,
+          "teacherMinusGnn": null
+        },
+        {
+          "sampleId": "late-p6-s15-r0-train-ply128",
+          "playerCount": 6,
+          "complete": false,
+          "teacherMinusMedium": null,
+          "teacherMinusGnn": null
+        },
+        {
+          "sampleId": "late-p6-s15-r1-train-ply96",
+          "playerCount": 6,
+          "complete": false,
+          "teacherMinusMedium": null,
+          "teacherMinusGnn": null
+        }
+      ]
+    }
+  ],
+  "byPlayerCount": [
+    {
+      "playerCount": 3,
+      "units": 12,
+      "naturalTerminals": 10,
+      "truncated": 2,
+      "naturalContinuedPlies": {
+        "min": 86,
+        "median": 106.5,
+        "max": 139
+      }
+    },
+    {
+      "playerCount": 4,
+      "units": 12,
+      "naturalTerminals": 0,
+      "truncated": 12,
+      "naturalContinuedPlies": null
+    },
+    {
+      "playerCount": 5,
+      "units": 12,
+      "naturalTerminals": 0,
+      "truncated": 12,
+      "naturalContinuedPlies": null
+    },
+    {
+      "playerCount": 6,
+      "units": 12,
+      "naturalTerminals": 0,
+      "truncated": 12,
+      "naturalContinuedPlies": null
+    }
+  ],
+  "truncationDiagnostics": [
+    {
+      "id": "late-p3-s15-r2-train-ply96--medium--teacher",
+      "playerCount": 3,
+      "continuedPlies": 256,
+      "legalPlacements": 5,
+      "boardPoints": 120,
+      "historyLength": 354,
+      "nodeCount": 62,
+      "occupiedPointCoverage": 118,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 23,
+          "occupiedPointCoverage": 46
+        },
+        "WHITE": {
+          "nodes": 7,
+          "occupiedPointCoverage": 10
+        },
+        "PURPLE": {
+          "nodes": 32,
+          "occupiedPointCoverage": 62
+        }
+      },
+      "finalStateSha256": "80592606e4365d842011aa72b25403d580c16f199456daba84b544e0003ee419"
+    },
+    {
+      "id": "late-p3-s15-r2-train-ply96--medium--medium",
+      "playerCount": 3,
+      "continuedPlies": 256,
+      "legalPlacements": 17,
+      "boardPoints": 120,
+      "historyLength": 354,
+      "nodeCount": 50,
+      "occupiedPointCoverage": 82,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 14,
+          "occupiedPointCoverage": 29
+        },
+        "WHITE": {
+          "nodes": 25,
+          "occupiedPointCoverage": 39
+        },
+        "PURPLE": {
+          "nodes": 11,
+          "occupiedPointCoverage": 14
+        }
+      },
+      "finalStateSha256": "6705c1ee5353dc82dfa918319e2fdf5aadd73f8d274c4e52de25281212ec3db7"
+    },
+    {
+      "id": "late-p4-s15-r0-train-ply128--medium--teacher",
+      "playerCount": 4,
+      "continuedPlies": 256,
+      "legalPlacements": 51,
+      "boardPoints": 631,
+      "historyLength": 386,
+      "nodeCount": 28,
+      "occupiedPointCoverage": 113,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 9,
+          "occupiedPointCoverage": 52
+        },
+        "WHITE": {
+          "nodes": 3,
+          "occupiedPointCoverage": 8
+        },
+        "PURPLE": {
+          "nodes": 10,
+          "occupiedPointCoverage": 40
+        },
+        "GREEN": {
+          "nodes": 6,
+          "occupiedPointCoverage": 13
+        }
+      },
+      "finalStateSha256": "8a22e7559f368ad3979d03f27172a35fb2ebecf62a6b37f0318fc50fcfdb950a"
+    },
+    {
+      "id": "late-p4-s15-r0-train-ply128--medium--medium",
+      "playerCount": 4,
+      "continuedPlies": 256,
+      "legalPlacements": 51,
+      "boardPoints": 631,
+      "historyLength": 386,
+      "nodeCount": 28,
+      "occupiedPointCoverage": 113,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 9,
+          "occupiedPointCoverage": 52
+        },
+        "WHITE": {
+          "nodes": 3,
+          "occupiedPointCoverage": 8
+        },
+        "PURPLE": {
+          "nodes": 10,
+          "occupiedPointCoverage": 40
+        },
+        "GREEN": {
+          "nodes": 6,
+          "occupiedPointCoverage": 13
+        }
+      },
+      "finalStateSha256": "91a34a0da4267060cc5d76a013cdb856cf60e58db7ebd6b3f5355df2e7eafdde"
+    },
+    {
+      "id": "late-p4-s15-r0-train-ply128--medium--gnn",
+      "playerCount": 4,
+      "continuedPlies": 256,
+      "legalPlacements": 151,
+      "boardPoints": 631,
+      "historyLength": 386,
+      "nodeCount": 33,
+      "occupiedPointCoverage": 108,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 5,
+          "occupiedPointCoverage": 16
+        },
+        "WHITE": {
+          "nodes": 7,
+          "occupiedPointCoverage": 20
+        },
+        "PURPLE": {
+          "nodes": 15,
+          "occupiedPointCoverage": 59
+        },
+        "GREEN": {
+          "nodes": 6,
+          "occupiedPointCoverage": 13
+        }
+      },
+      "finalStateSha256": "d7459911217c33a9fbbadd86e2aaa4cf99f212fb34abcde6a244510079bcc423"
+    },
+    {
+      "id": "late-p4-s15-r0-train-ply128--simple--teacher",
+      "playerCount": 4,
+      "continuedPlies": 256,
+      "legalPlacements": 102,
+      "boardPoints": 631,
+      "historyLength": 386,
+      "nodeCount": 28,
+      "occupiedPointCoverage": 164,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 2,
+          "occupiedPointCoverage": 7
+        },
+        "WHITE": {
+          "nodes": 4,
+          "occupiedPointCoverage": 25
+        },
+        "PURPLE": {
+          "nodes": 18,
+          "occupiedPointCoverage": 103
+        },
+        "GREEN": {
+          "nodes": 4,
+          "occupiedPointCoverage": 29
+        }
+      },
+      "finalStateSha256": "1c03d3279306603075700cbfff4ee5e200f935ca048f9170b41ddb6b09628eaa"
+    },
+    {
+      "id": "late-p4-s15-r0-train-ply128--simple--medium",
+      "playerCount": 4,
+      "continuedPlies": 256,
+      "legalPlacements": 102,
+      "boardPoints": 631,
+      "historyLength": 386,
+      "nodeCount": 28,
+      "occupiedPointCoverage": 164,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 2,
+          "occupiedPointCoverage": 7
+        },
+        "WHITE": {
+          "nodes": 4,
+          "occupiedPointCoverage": 25
+        },
+        "PURPLE": {
+          "nodes": 18,
+          "occupiedPointCoverage": 103
+        },
+        "GREEN": {
+          "nodes": 4,
+          "occupiedPointCoverage": 29
+        }
+      },
+      "finalStateSha256": "d4536380e5566ad669a756b1ff9f5695f89c2144f8e76a3723494957719adffb"
+    },
+    {
+      "id": "late-p4-s15-r0-train-ply128--simple--gnn",
+      "playerCount": 4,
+      "continuedPlies": 256,
+      "legalPlacements": 80,
+      "boardPoints": 631,
+      "historyLength": 386,
+      "nodeCount": 30,
+      "occupiedPointCoverage": 191,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 14,
+          "occupiedPointCoverage": 96
+        },
+        "WHITE": {
+          "nodes": 8,
+          "occupiedPointCoverage": 49
+        },
+        "PURPLE": {
+          "nodes": 6,
+          "occupiedPointCoverage": 35
+        },
+        "GREEN": {
+          "nodes": 2,
+          "occupiedPointCoverage": 11
+        }
+      },
+      "finalStateSha256": "671e2c52c6b95c93ceab6c0f116ed69a61b2d09c7886a9b6a728dd4c6f008dd5"
+    },
+    {
+      "id": "late-p4-s15-r1-train-ply96--medium--teacher",
+      "playerCount": 4,
+      "continuedPlies": 256,
+      "legalPlacements": 158,
+      "boardPoints": 631,
+      "historyLength": 354,
+      "nodeCount": 29,
+      "occupiedPointCoverage": 98,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 5,
+          "occupiedPointCoverage": 16
+        },
+        "WHITE": {
+          "nodes": 8,
+          "occupiedPointCoverage": 32
+        },
+        "PURPLE": {
+          "nodes": 9,
+          "occupiedPointCoverage": 19
+        },
+        "GREEN": {
+          "nodes": 7,
+          "occupiedPointCoverage": 31
+        }
+      },
+      "finalStateSha256": "e31b662d01d1c2c7b1a703064c2813ce55d89bcc8a2158eff5d17a83397235b5"
+    },
+    {
+      "id": "late-p4-s15-r1-train-ply96--medium--medium",
+      "playerCount": 4,
+      "continuedPlies": 256,
+      "legalPlacements": 158,
+      "boardPoints": 631,
+      "historyLength": 354,
+      "nodeCount": 29,
+      "occupiedPointCoverage": 98,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 5,
+          "occupiedPointCoverage": 16
+        },
+        "WHITE": {
+          "nodes": 8,
+          "occupiedPointCoverage": 32
+        },
+        "PURPLE": {
+          "nodes": 9,
+          "occupiedPointCoverage": 19
+        },
+        "GREEN": {
+          "nodes": 7,
+          "occupiedPointCoverage": 31
+        }
+      },
+      "finalStateSha256": "e31b662d01d1c2c7b1a703064c2813ce55d89bcc8a2158eff5d17a83397235b5"
+    },
+    {
+      "id": "late-p4-s15-r1-train-ply96--medium--gnn",
+      "playerCount": 4,
+      "continuedPlies": 256,
+      "legalPlacements": 134,
+      "boardPoints": 631,
+      "historyLength": 354,
+      "nodeCount": 22,
+      "occupiedPointCoverage": 90,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 5,
+          "occupiedPointCoverage": 33
+        },
+        "WHITE": {
+          "nodes": 6,
+          "occupiedPointCoverage": 25
+        },
+        "PURPLE": {
+          "nodes": 8,
+          "occupiedPointCoverage": 19
+        },
+        "GREEN": {
+          "nodes": 3,
+          "occupiedPointCoverage": 13
+        }
+      },
+      "finalStateSha256": "8f2281524d4e71213a336a56eebb0433ed36b3651e1ea2e01bb78fef4a414835"
+    },
+    {
+      "id": "late-p4-s15-r1-train-ply96--simple--teacher",
+      "playerCount": 4,
+      "continuedPlies": 256,
+      "legalPlacements": 115,
+      "boardPoints": 631,
+      "historyLength": 354,
+      "nodeCount": 37,
+      "occupiedPointCoverage": 107,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 10,
+          "occupiedPointCoverage": 24
+        },
+        "WHITE": {
+          "nodes": 5,
+          "occupiedPointCoverage": 16
+        },
+        "PURPLE": {
+          "nodes": 11,
+          "occupiedPointCoverage": 29
+        },
+        "GREEN": {
+          "nodes": 11,
+          "occupiedPointCoverage": 38
+        }
+      },
+      "finalStateSha256": "eea85145db9a224454a235a30d890bebcf962c333770911379bb6ac2f199e49e"
+    },
+    {
+      "id": "late-p4-s15-r1-train-ply96--simple--medium",
+      "playerCount": 4,
+      "continuedPlies": 256,
+      "legalPlacements": 115,
+      "boardPoints": 631,
+      "historyLength": 354,
+      "nodeCount": 37,
+      "occupiedPointCoverage": 107,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 10,
+          "occupiedPointCoverage": 24
+        },
+        "WHITE": {
+          "nodes": 5,
+          "occupiedPointCoverage": 16
+        },
+        "PURPLE": {
+          "nodes": 11,
+          "occupiedPointCoverage": 29
+        },
+        "GREEN": {
+          "nodes": 11,
+          "occupiedPointCoverage": 38
+        }
+      },
+      "finalStateSha256": "eea85145db9a224454a235a30d890bebcf962c333770911379bb6ac2f199e49e"
+    },
+    {
+      "id": "late-p4-s15-r1-train-ply96--simple--gnn",
+      "playerCount": 4,
+      "continuedPlies": 256,
+      "legalPlacements": 147,
+      "boardPoints": 631,
+      "historyLength": 354,
+      "nodeCount": 39,
+      "occupiedPointCoverage": 133,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 13,
+          "occupiedPointCoverage": 29
+        },
+        "WHITE": {
+          "nodes": 7,
+          "occupiedPointCoverage": 37
+        },
+        "PURPLE": {
+          "nodes": 9,
+          "occupiedPointCoverage": 29
+        },
+        "GREEN": {
+          "nodes": 10,
+          "occupiedPointCoverage": 38
+        }
+      },
+      "finalStateSha256": "eb94a57c5af7a9fb76dcef6374ba346429c85785f23490b499eaa08ba2a393a5"
+    },
+    {
+      "id": "late-p5-s15-r0-train-ply128--medium--teacher",
+      "playerCount": 5,
+      "continuedPlies": 256,
+      "legalPlacements": 152,
+      "boardPoints": 631,
+      "historyLength": 386,
+      "nodeCount": 19,
+      "occupiedPointCoverage": 104,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 6,
+          "occupiedPointCoverage": 54
+        },
+        "WHITE": {
+          "nodes": 4,
+          "occupiedPointCoverage": 9
+        },
+        "PURPLE": {
+          "nodes": 3,
+          "occupiedPointCoverage": 13
+        },
+        "GREEN": {
+          "nodes": 4,
+          "occupiedPointCoverage": 15
+        },
+        "ORANGE": {
+          "nodes": 2,
+          "occupiedPointCoverage": 13
+        }
+      },
+      "finalStateSha256": "5c5201150798febfb93b38e6c510b413f5bb330d7c6292ae9b5719fdc3e517f9"
+    },
+    {
+      "id": "late-p5-s15-r0-train-ply128--medium--medium",
+      "playerCount": 5,
+      "continuedPlies": 256,
+      "legalPlacements": 29,
+      "boardPoints": 631,
+      "historyLength": 386,
+      "nodeCount": 29,
+      "occupiedPointCoverage": 127,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 1,
+          "occupiedPointCoverage": 1
+        },
+        "WHITE": {
+          "nodes": 5,
+          "occupiedPointCoverage": 22
+        },
+        "PURPLE": {
+          "nodes": 8,
+          "occupiedPointCoverage": 36
+        },
+        "GREEN": {
+          "nodes": 9,
+          "occupiedPointCoverage": 46
+        },
+        "ORANGE": {
+          "nodes": 6,
+          "occupiedPointCoverage": 22
+        }
+      },
+      "finalStateSha256": "5d90dd85cdb55d03a1a8753a55100bc02e3c0151e0b3a205bf020064fd18c65f"
+    },
+    {
+      "id": "late-p5-s15-r0-train-ply128--medium--gnn",
+      "playerCount": 5,
+      "continuedPlies": 256,
+      "legalPlacements": 29,
+      "boardPoints": 631,
+      "historyLength": 386,
+      "nodeCount": 29,
+      "occupiedPointCoverage": 127,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 1,
+          "occupiedPointCoverage": 1
+        },
+        "WHITE": {
+          "nodes": 5,
+          "occupiedPointCoverage": 22
+        },
+        "PURPLE": {
+          "nodes": 8,
+          "occupiedPointCoverage": 36
+        },
+        "GREEN": {
+          "nodes": 9,
+          "occupiedPointCoverage": 46
+        },
+        "ORANGE": {
+          "nodes": 6,
+          "occupiedPointCoverage": 22
+        }
+      },
+      "finalStateSha256": "5d90dd85cdb55d03a1a8753a55100bc02e3c0151e0b3a205bf020064fd18c65f"
+    },
+    {
+      "id": "late-p5-s15-r0-train-ply128--simple--teacher",
+      "playerCount": 5,
+      "continuedPlies": 256,
+      "legalPlacements": 44,
+      "boardPoints": 631,
+      "historyLength": 386,
+      "nodeCount": 54,
+      "occupiedPointCoverage": 319,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 5,
+          "occupiedPointCoverage": 27
+        },
+        "WHITE": {
+          "nodes": 6,
+          "occupiedPointCoverage": 9
+        },
+        "PURPLE": {
+          "nodes": 7,
+          "occupiedPointCoverage": 29
+        },
+        "GREEN": {
+          "nodes": 9,
+          "occupiedPointCoverage": 24
+        },
+        "ORANGE": {
+          "nodes": 27,
+          "occupiedPointCoverage": 230
+        }
+      },
+      "finalStateSha256": "41d36296406787ac50f06eb570b2ff5f394c9213a32d49bbf2ab1f2716fb347e"
+    },
+    {
+      "id": "late-p5-s15-r0-train-ply128--simple--medium",
+      "playerCount": 5,
+      "continuedPlies": 256,
+      "legalPlacements": 53,
+      "boardPoints": 631,
+      "historyLength": 386,
+      "nodeCount": 41,
+      "occupiedPointCoverage": 172,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 2,
+          "occupiedPointCoverage": 3
+        },
+        "WHITE": {
+          "nodes": 5,
+          "occupiedPointCoverage": 15
+        },
+        "PURPLE": {
+          "nodes": 9,
+          "occupiedPointCoverage": 28
+        },
+        "GREEN": {
+          "nodes": 10,
+          "occupiedPointCoverage": 26
+        },
+        "ORANGE": {
+          "nodes": 15,
+          "occupiedPointCoverage": 100
+        }
+      },
+      "finalStateSha256": "c87bf2579a6333688d7ad50f03e31674bc48a7421f75795a4d28ee8e9c6ce6d0"
+    },
+    {
+      "id": "late-p5-s15-r0-train-ply128--simple--gnn",
+      "playerCount": 5,
+      "continuedPlies": 256,
+      "legalPlacements": 53,
+      "boardPoints": 631,
+      "historyLength": 386,
+      "nodeCount": 41,
+      "occupiedPointCoverage": 172,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 2,
+          "occupiedPointCoverage": 3
+        },
+        "WHITE": {
+          "nodes": 5,
+          "occupiedPointCoverage": 15
+        },
+        "PURPLE": {
+          "nodes": 9,
+          "occupiedPointCoverage": 28
+        },
+        "GREEN": {
+          "nodes": 10,
+          "occupiedPointCoverage": 26
+        },
+        "ORANGE": {
+          "nodes": 15,
+          "occupiedPointCoverage": 100
+        }
+      },
+      "finalStateSha256": "c87bf2579a6333688d7ad50f03e31674bc48a7421f75795a4d28ee8e9c6ce6d0"
+    },
+    {
+      "id": "late-p5-s15-r1-train-ply96--medium--teacher",
+      "playerCount": 5,
+      "continuedPlies": 256,
+      "legalPlacements": 50,
+      "boardPoints": 631,
+      "historyLength": 354,
+      "nodeCount": 17,
+      "occupiedPointCoverage": 97,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 5,
+          "occupiedPointCoverage": 17
+        },
+        "WHITE": {
+          "nodes": 2,
+          "occupiedPointCoverage": 14
+        },
+        "PURPLE": {
+          "nodes": 3,
+          "occupiedPointCoverage": 26
+        },
+        "GREEN": {
+          "nodes": 2,
+          "occupiedPointCoverage": 13
+        },
+        "ORANGE": {
+          "nodes": 5,
+          "occupiedPointCoverage": 27
+        }
+      },
+      "finalStateSha256": "26db5bce1b71e2c7efad3b757840edf908688f8382150cc705abc17327b57db2"
+    },
+    {
+      "id": "late-p5-s15-r1-train-ply96--medium--medium",
+      "playerCount": 5,
+      "continuedPlies": 256,
+      "legalPlacements": 124,
+      "boardPoints": 631,
+      "historyLength": 354,
+      "nodeCount": 24,
+      "occupiedPointCoverage": 100,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 9,
+          "occupiedPointCoverage": 37
+        },
+        "WHITE": {
+          "nodes": 4,
+          "occupiedPointCoverage": 15
+        },
+        "PURPLE": {
+          "nodes": 3,
+          "occupiedPointCoverage": 14
+        },
+        "GREEN": {
+          "nodes": 4,
+          "occupiedPointCoverage": 21
+        },
+        "ORANGE": {
+          "nodes": 4,
+          "occupiedPointCoverage": 13
+        }
+      },
+      "finalStateSha256": "fd48d07622e116e45799b33849fcb9e189af47bd403ead27663fc44676a1819c"
+    },
+    {
+      "id": "late-p5-s15-r1-train-ply96--medium--gnn",
+      "playerCount": 5,
+      "continuedPlies": 256,
+      "legalPlacements": 50,
+      "boardPoints": 631,
+      "historyLength": 354,
+      "nodeCount": 17,
+      "occupiedPointCoverage": 97,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 5,
+          "occupiedPointCoverage": 17
+        },
+        "WHITE": {
+          "nodes": 2,
+          "occupiedPointCoverage": 14
+        },
+        "PURPLE": {
+          "nodes": 3,
+          "occupiedPointCoverage": 26
+        },
+        "GREEN": {
+          "nodes": 2,
+          "occupiedPointCoverage": 13
+        },
+        "ORANGE": {
+          "nodes": 5,
+          "occupiedPointCoverage": 27
+        }
+      },
+      "finalStateSha256": "26db5bce1b71e2c7efad3b757840edf908688f8382150cc705abc17327b57db2"
+    },
+    {
+      "id": "late-p5-s15-r1-train-ply96--simple--teacher",
+      "playerCount": 5,
+      "continuedPlies": 256,
+      "legalPlacements": 85,
+      "boardPoints": 631,
+      "historyLength": 354,
+      "nodeCount": 26,
+      "occupiedPointCoverage": 113,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 5,
+          "occupiedPointCoverage": 31
+        },
+        "WHITE": {
+          "nodes": 5,
+          "occupiedPointCoverage": 23
+        },
+        "PURPLE": {
+          "nodes": 3,
+          "occupiedPointCoverage": 29
+        },
+        "GREEN": {
+          "nodes": 4,
+          "occupiedPointCoverage": 15
+        },
+        "ORANGE": {
+          "nodes": 9,
+          "occupiedPointCoverage": 15
+        }
+      },
+      "finalStateSha256": "16c6ad0836375d36d6b995073553608298cee27fa34a6c6c284afd6f990d102e"
+    },
+    {
+      "id": "late-p5-s15-r1-train-ply96--simple--medium",
+      "playerCount": 5,
+      "continuedPlies": 256,
+      "legalPlacements": 14,
+      "boardPoints": 631,
+      "historyLength": 354,
+      "nodeCount": 23,
+      "occupiedPointCoverage": 83,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 6,
+          "occupiedPointCoverage": 7
+        },
+        "WHITE": {
+          "nodes": 2,
+          "occupiedPointCoverage": 13
+        },
+        "PURPLE": {
+          "nodes": 6,
+          "occupiedPointCoverage": 9
+        },
+        "GREEN": {
+          "nodes": 1,
+          "occupiedPointCoverage": 1
+        },
+        "ORANGE": {
+          "nodes": 8,
+          "occupiedPointCoverage": 53
+        }
+      },
+      "finalStateSha256": "a74281467a56afa1c30a95eb79ef4c8d290c7df75c055ed72c6ba8d0d0ce231a"
+    },
+    {
+      "id": "late-p5-s15-r1-train-ply96--simple--gnn",
+      "playerCount": 5,
+      "continuedPlies": 256,
+      "legalPlacements": 85,
+      "boardPoints": 631,
+      "historyLength": 354,
+      "nodeCount": 26,
+      "occupiedPointCoverage": 113,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 5,
+          "occupiedPointCoverage": 31
+        },
+        "WHITE": {
+          "nodes": 5,
+          "occupiedPointCoverage": 23
+        },
+        "PURPLE": {
+          "nodes": 3,
+          "occupiedPointCoverage": 29
+        },
+        "GREEN": {
+          "nodes": 4,
+          "occupiedPointCoverage": 15
+        },
+        "ORANGE": {
+          "nodes": 9,
+          "occupiedPointCoverage": 15
+        }
+      },
+      "finalStateSha256": "16c6ad0836375d36d6b995073553608298cee27fa34a6c6c284afd6f990d102e"
+    },
+    {
+      "id": "late-p6-s15-r0-train-ply128--medium--teacher",
+      "playerCount": 6,
+      "continuedPlies": 256,
+      "legalPlacements": 126,
+      "boardPoints": 631,
+      "historyLength": 386,
+      "nodeCount": 27,
+      "occupiedPointCoverage": 111,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 9,
+          "occupiedPointCoverage": 41
+        },
+        "WHITE": {
+          "nodes": 6,
+          "occupiedPointCoverage": 41
+        },
+        "PURPLE": {
+          "nodes": 6,
+          "occupiedPointCoverage": 15
+        },
+        "GREEN": {
+          "nodes": 2,
+          "occupiedPointCoverage": 8
+        },
+        "ORANGE": {
+          "nodes": 2,
+          "occupiedPointCoverage": 3
+        },
+        "CYAN": {
+          "nodes": 2,
+          "occupiedPointCoverage": 3
+        }
+      },
+      "finalStateSha256": "a0c8b2d2e47524ea6e9109cd1d11aafda9ae06968570a1050cd06d215dccf4a7"
+    },
+    {
+      "id": "late-p6-s15-r0-train-ply128--medium--medium",
+      "playerCount": 6,
+      "continuedPlies": 256,
+      "legalPlacements": 126,
+      "boardPoints": 631,
+      "historyLength": 386,
+      "nodeCount": 27,
+      "occupiedPointCoverage": 111,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 9,
+          "occupiedPointCoverage": 41
+        },
+        "WHITE": {
+          "nodes": 6,
+          "occupiedPointCoverage": 41
+        },
+        "PURPLE": {
+          "nodes": 6,
+          "occupiedPointCoverage": 15
+        },
+        "GREEN": {
+          "nodes": 2,
+          "occupiedPointCoverage": 8
+        },
+        "ORANGE": {
+          "nodes": 2,
+          "occupiedPointCoverage": 3
+        },
+        "CYAN": {
+          "nodes": 2,
+          "occupiedPointCoverage": 3
+        }
+      },
+      "finalStateSha256": "a0c8b2d2e47524ea6e9109cd1d11aafda9ae06968570a1050cd06d215dccf4a7"
+    },
+    {
+      "id": "late-p6-s15-r0-train-ply128--medium--gnn",
+      "playerCount": 6,
+      "continuedPlies": 256,
+      "legalPlacements": 106,
+      "boardPoints": 631,
+      "historyLength": 386,
+      "nodeCount": 29,
+      "occupiedPointCoverage": 140,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 9,
+          "occupiedPointCoverage": 44
+        },
+        "WHITE": {
+          "nodes": 7,
+          "occupiedPointCoverage": 44
+        },
+        "PURPLE": {
+          "nodes": 5,
+          "occupiedPointCoverage": 11
+        },
+        "GREEN": {
+          "nodes": 2,
+          "occupiedPointCoverage": 4
+        },
+        "ORANGE": {
+          "nodes": 4,
+          "occupiedPointCoverage": 23
+        },
+        "CYAN": {
+          "nodes": 2,
+          "occupiedPointCoverage": 14
+        }
+      },
+      "finalStateSha256": "0e874a8cba39ddb8fb943afd5b03cae3e728892baca313e44ae8361215653ed0"
+    },
+    {
+      "id": "late-p6-s15-r0-train-ply128--simple--teacher",
+      "playerCount": 6,
+      "continuedPlies": 256,
+      "legalPlacements": 23,
+      "boardPoints": 631,
+      "historyLength": 386,
+      "nodeCount": 23,
+      "occupiedPointCoverage": 132,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 12,
+          "occupiedPointCoverage": 98
+        },
+        "WHITE": {
+          "nodes": 2,
+          "occupiedPointCoverage": 13
+        },
+        "PURPLE": {
+          "nodes": 3,
+          "occupiedPointCoverage": 4
+        },
+        "GREEN": {
+          "nodes": 1,
+          "occupiedPointCoverage": 1
+        },
+        "ORANGE": {
+          "nodes": 4,
+          "occupiedPointCoverage": 15
+        },
+        "CYAN": {
+          "nodes": 1,
+          "occupiedPointCoverage": 1
+        }
+      },
+      "finalStateSha256": "8f5ffed3b01d7db0c425e91a9601edda162f0afc8b104d6f8f14adae10fc8b03"
+    },
+    {
+      "id": "late-p6-s15-r0-train-ply128--simple--medium",
+      "playerCount": 6,
+      "continuedPlies": 256,
+      "legalPlacements": 23,
+      "boardPoints": 631,
+      "historyLength": 386,
+      "nodeCount": 23,
+      "occupiedPointCoverage": 132,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 12,
+          "occupiedPointCoverage": 98
+        },
+        "WHITE": {
+          "nodes": 2,
+          "occupiedPointCoverage": 13
+        },
+        "PURPLE": {
+          "nodes": 3,
+          "occupiedPointCoverage": 4
+        },
+        "GREEN": {
+          "nodes": 1,
+          "occupiedPointCoverage": 1
+        },
+        "ORANGE": {
+          "nodes": 4,
+          "occupiedPointCoverage": 15
+        },
+        "CYAN": {
+          "nodes": 1,
+          "occupiedPointCoverage": 1
+        }
+      },
+      "finalStateSha256": "8f5ffed3b01d7db0c425e91a9601edda162f0afc8b104d6f8f14adae10fc8b03"
+    },
+    {
+      "id": "late-p6-s15-r0-train-ply128--simple--gnn",
+      "playerCount": 6,
+      "continuedPlies": 256,
+      "legalPlacements": 137,
+      "boardPoints": 631,
+      "historyLength": 386,
+      "nodeCount": 31,
+      "occupiedPointCoverage": 155,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 6,
+          "occupiedPointCoverage": 19
+        },
+        "WHITE": {
+          "nodes": 9,
+          "occupiedPointCoverage": 46
+        },
+        "PURPLE": {
+          "nodes": 5,
+          "occupiedPointCoverage": 15
+        },
+        "GREEN": {
+          "nodes": 2,
+          "occupiedPointCoverage": 13
+        },
+        "ORANGE": {
+          "nodes": 4,
+          "occupiedPointCoverage": 14
+        },
+        "CYAN": {
+          "nodes": 5,
+          "occupiedPointCoverage": 48
+        }
+      },
+      "finalStateSha256": "25ecfb264988696d10c8c19e361d7927c208f1f352d29a388e5ec6fd55b078b2"
+    },
+    {
+      "id": "late-p6-s15-r1-train-ply96--medium--teacher",
+      "playerCount": 6,
+      "continuedPlies": 256,
+      "legalPlacements": 37,
+      "boardPoints": 631,
+      "historyLength": 354,
+      "nodeCount": 20,
+      "occupiedPointCoverage": 121,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 3,
+          "occupiedPointCoverage": 15
+        },
+        "WHITE": {
+          "nodes": 1,
+          "occupiedPointCoverage": 1
+        },
+        "PURPLE": {
+          "nodes": 3,
+          "occupiedPointCoverage": 26
+        },
+        "GREEN": {
+          "nodes": 5,
+          "occupiedPointCoverage": 24
+        },
+        "ORANGE": {
+          "nodes": 6,
+          "occupiedPointCoverage": 52
+        },
+        "CYAN": {
+          "nodes": 2,
+          "occupiedPointCoverage": 3
+        }
+      },
+      "finalStateSha256": "6883eec3f54252a00b895937e516c184f10023e0563342ec386211dfc000fdb0"
+    },
+    {
+      "id": "late-p6-s15-r1-train-ply96--medium--medium",
+      "playerCount": 6,
+      "continuedPlies": 256,
+      "legalPlacements": 114,
+      "boardPoints": 631,
+      "historyLength": 354,
+      "nodeCount": 35,
+      "occupiedPointCoverage": 112,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 4,
+          "occupiedPointCoverage": 17
+        },
+        "WHITE": {
+          "nodes": 1,
+          "occupiedPointCoverage": 1
+        },
+        "PURPLE": {
+          "nodes": 3,
+          "occupiedPointCoverage": 5
+        },
+        "GREEN": {
+          "nodes": 9,
+          "occupiedPointCoverage": 30
+        },
+        "ORANGE": {
+          "nodes": 11,
+          "occupiedPointCoverage": 44
+        },
+        "CYAN": {
+          "nodes": 7,
+          "occupiedPointCoverage": 15
+        }
+      },
+      "finalStateSha256": "b3008da0cdb180d61fc0c6e4c7085122c6254c4a38bc67fed4d6fd214019e27d"
+    },
+    {
+      "id": "late-p6-s15-r1-train-ply96--medium--gnn",
+      "playerCount": 6,
+      "continuedPlies": 256,
+      "legalPlacements": 113,
+      "boardPoints": 631,
+      "historyLength": 354,
+      "nodeCount": 32,
+      "occupiedPointCoverage": 114,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 3,
+          "occupiedPointCoverage": 15
+        },
+        "WHITE": {
+          "nodes": 2,
+          "occupiedPointCoverage": 13
+        },
+        "PURPLE": {
+          "nodes": 3,
+          "occupiedPointCoverage": 5
+        },
+        "GREEN": {
+          "nodes": 8,
+          "occupiedPointCoverage": 23
+        },
+        "ORANGE": {
+          "nodes": 10,
+          "occupiedPointCoverage": 44
+        },
+        "CYAN": {
+          "nodes": 6,
+          "occupiedPointCoverage": 14
+        }
+      },
+      "finalStateSha256": "51f4ab789a14ce43f275a4006db9afe8e9f09d92a1f40dda4bfc9e96b8ed3a40"
+    },
+    {
+      "id": "late-p6-s15-r1-train-ply96--simple--teacher",
+      "playerCount": 6,
+      "continuedPlies": 256,
+      "legalPlacements": 84,
+      "boardPoints": 631,
+      "historyLength": 354,
+      "nodeCount": 23,
+      "occupiedPointCoverage": 116,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 2,
+          "occupiedPointCoverage": 13
+        },
+        "WHITE": {
+          "nodes": 2,
+          "occupiedPointCoverage": 3
+        },
+        "PURPLE": {
+          "nodes": 4,
+          "occupiedPointCoverage": 17
+        },
+        "GREEN": {
+          "nodes": 4,
+          "occupiedPointCoverage": 13
+        },
+        "ORANGE": {
+          "nodes": 8,
+          "occupiedPointCoverage": 34
+        },
+        "CYAN": {
+          "nodes": 3,
+          "occupiedPointCoverage": 36
+        }
+      },
+      "finalStateSha256": "da0c4c0a0e10ea860d23511ddf33b422abbee6fac4e2218174110bd405e82261"
+    },
+    {
+      "id": "late-p6-s15-r1-train-ply96--simple--medium",
+      "playerCount": 6,
+      "continuedPlies": 256,
+      "legalPlacements": 45,
+      "boardPoints": 631,
+      "historyLength": 354,
+      "nodeCount": 28,
+      "occupiedPointCoverage": 126,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 4,
+          "occupiedPointCoverage": 5
+        },
+        "WHITE": {
+          "nodes": 4,
+          "occupiedPointCoverage": 15
+        },
+        "PURPLE": {
+          "nodes": 4,
+          "occupiedPointCoverage": 37
+        },
+        "GREEN": {
+          "nodes": 4,
+          "occupiedPointCoverage": 14
+        },
+        "ORANGE": {
+          "nodes": 9,
+          "occupiedPointCoverage": 50
+        },
+        "CYAN": {
+          "nodes": 3,
+          "occupiedPointCoverage": 5
+        }
+      },
+      "finalStateSha256": "84ee382bf648d9523b1b767478eedf83bd0f8ee538577e48b3184cef4f7a02a8"
+    },
+    {
+      "id": "late-p6-s15-r1-train-ply96--simple--gnn",
+      "playerCount": 6,
+      "continuedPlies": 256,
+      "legalPlacements": 101,
+      "boardPoints": 631,
+      "historyLength": 354,
+      "nodeCount": 22,
+      "occupiedPointCoverage": 109,
+      "perPlayer": {
+        "BLACK": {
+          "nodes": 1,
+          "occupiedPointCoverage": 1
+        },
+        "WHITE": {
+          "nodes": 3,
+          "occupiedPointCoverage": 15
+        },
+        "PURPLE": {
+          "nodes": 7,
+          "occupiedPointCoverage": 48
+        },
+        "GREEN": {
+          "nodes": 3,
+          "occupiedPointCoverage": 15
+        },
+        "ORANGE": {
+          "nodes": 5,
+          "occupiedPointCoverage": 17
+        },
+        "CYAN": {
+          "nodes": 3,
+          "occupiedPointCoverage": 13
+        }
+      },
+      "finalStateSha256": "519c608cb5a29f5edb35d6a4d0b3bf5882d878201b2a15bb1791138a6f42e01c"
+    }
+  ],
+  "completed": 48,
+  "audited": 48,
+  "naturalTerminals": 10,
+  "truncated": 38,
+  "supervisorAttempts": 26,
+  "abnormalExits": 0,
+  "wallElapsedMs": 1456497,
+  "hashes": {
+    "protocol.json": "1b6673943e5e3dff5702fddbbab56b7432353120c7634e4d06ff7712dfda17d0",
+    "verification.json": "cbb6d971d325ad89283293f6b850e5a35429eebd8540794130fa6963544f10e0",
+    "supervisor-state.json": "768c3a6035d95be63b3486ce59430b57f32939d2dd7f917a5de5dcae70bf53b7",
+    "absolute-budget.json": "bf904644e8b506ec175883877e0816c506dc5f5996e2594dfd5a18db82e30d66",
+    "original-deadline-guard.json": "5725e9a3557f45bb719f2ea89ff184c357565a9a19dbc55f9c256d4a3902765b",
+    "units/late-p3-s15-r0-train-ply128--medium--teacher/result.json": "4dbf38cf8a1a2b1d4c75dd8dcc89bc262c28a85869ebfb410e8322e392c7659b",
+    "units/late-p3-s15-r0-train-ply128--medium--teacher/canonical-audit.json": "3c1dfc3e1ce63c0db30a0012813e716e9cf2497040a90810ae4ab01f70fac342",
+    "units/late-p3-s15-r0-train-ply128--medium--medium/result.json": "4d4ec8e4161a42ff3af5bf032887fd3bb32d96afdb65aa56112fb1b44a9bc2c0",
+    "units/late-p3-s15-r0-train-ply128--medium--medium/canonical-audit.json": "42c842ef351130342deb6b68a72168408d55479116f3462f25189e2218e90877",
+    "units/late-p3-s15-r0-train-ply128--medium--gnn/result.json": "05aa6641b4583e2350a392cc6976562de9731a56d509ab2cd7d3da176ed56a01",
+    "units/late-p3-s15-r0-train-ply128--medium--gnn/canonical-audit.json": "47b29b24580fd3acd69b0d4576f5f6f03ad0a068fde7477cf7b2b7e85a67d054",
+    "units/late-p3-s15-r0-train-ply128--simple--teacher/result.json": "dfb128add6c720b0357ac2514b380ec167de0c92e11d112b9541a7bcaccb01f9",
+    "units/late-p3-s15-r0-train-ply128--simple--teacher/canonical-audit.json": "c6f595c0a795f5c54a4d85d070b1a1b8c5fb2e5eb127b93a9a514c64bcead0ad",
+    "units/late-p3-s15-r0-train-ply128--simple--medium/result.json": "0e363e19321c03a231c1115b3b64c2cd5b938e37eb58dbbe2ca8e01fb87b18ff",
+    "units/late-p3-s15-r0-train-ply128--simple--medium/canonical-audit.json": "8166357a4f5964ce1876b9ce5a9308f0a6db3241c546963aa8fe134e5d504396",
+    "units/late-p3-s15-r0-train-ply128--simple--gnn/result.json": "744fd14791d2a44f6293d462981a1bf862707ddd87aa70fb6635033af75a3bd3",
+    "units/late-p3-s15-r0-train-ply128--simple--gnn/canonical-audit.json": "125e339eb0950209e7e8dac3e74086747982018ce4e7cf76214b9f58656d7ec3",
+    "units/late-p3-s15-r2-train-ply96--medium--teacher/result.json": "0942fd5637ac476904308879d405bec5403b899983d381c6b3c5386fefda69dd",
+    "units/late-p3-s15-r2-train-ply96--medium--teacher/canonical-audit.json": "2a3d32b6c31317f05450469ff3a35ebc86001b345a8797f490c7d780ddbb6491",
+    "units/late-p3-s15-r2-train-ply96--medium--medium/result.json": "f638efd6ae06e274fb82aec2f7398bb3e237a6406b26afa0c0a591c6b16f387a",
+    "units/late-p3-s15-r2-train-ply96--medium--medium/canonical-audit.json": "2c2348d706ff0f781f1597a79dd0fc01f1ea731a6800c14cee4d1215530d8260",
+    "units/late-p3-s15-r2-train-ply96--medium--gnn/result.json": "a79c1b569abee664dd115a1e6427a18450044a30fea155c64d448bf16074ebfa",
+    "units/late-p3-s15-r2-train-ply96--medium--gnn/canonical-audit.json": "17fa89d41a9e1411c76131c512583e8ab38e029fe87e13c6d99a29c1f93e02de",
+    "units/late-p3-s15-r2-train-ply96--simple--teacher/result.json": "3d66d0059dcf285bb08902892efa67ce61163fa947d48350d82a864d386229cb",
+    "units/late-p3-s15-r2-train-ply96--simple--teacher/canonical-audit.json": "f9890c91f5110f00314cf5b0e45b1251c17c37dcf21c41fb233e2a9da468b39a",
+    "units/late-p3-s15-r2-train-ply96--simple--medium/result.json": "5db4eb1a9bae49a68bd3268bc0b122a1b11d30d7d7c3b9e515c783d74bc0bb81",
+    "units/late-p3-s15-r2-train-ply96--simple--medium/canonical-audit.json": "3ff03fdca0933fcbe770db738c0d4054b7eca14dd28e254816c30f09a9bd31a2",
+    "units/late-p3-s15-r2-train-ply96--simple--gnn/result.json": "db30ac1f2da9b18d9c2370dba9e12cd024cac88b5074c859c7dafdb5279465d2",
+    "units/late-p3-s15-r2-train-ply96--simple--gnn/canonical-audit.json": "1813cf88b6305c432e503b68e24d8e654751e927d4e98bfd413a25d913c80b65",
+    "units/late-p4-s15-r0-train-ply128--medium--teacher/result.json": "731a4779c917ba0fe31daf0371a9f45a4e03bfdcce7ae1cac51895c8fbc6b2e8",
+    "units/late-p4-s15-r0-train-ply128--medium--teacher/canonical-audit.json": "f932efa40c65b6bc552e574eed78d07e91380211e2499ad33e65891951fe2b04",
+    "units/late-p4-s15-r0-train-ply128--medium--medium/result.json": "ee6629f5e5ddecad7aa918533479229af23f0ad647b222758d55d2f1829f3005",
+    "units/late-p4-s15-r0-train-ply128--medium--medium/canonical-audit.json": "26eebefd3dcbd591cbc9e042eefbf83a295c22453e2f75c3ba8ce680227c8821",
+    "units/late-p4-s15-r0-train-ply128--medium--gnn/result.json": "0c0155706b2b663d206c62fc144ea3c795376bcde5225a5969594bdfdda6acbc",
+    "units/late-p4-s15-r0-train-ply128--medium--gnn/canonical-audit.json": "cfb6ea84b48e009b7ea7f78e80a90cf6871db7728c81a2d891dd18709436ebbe",
+    "units/late-p4-s15-r0-train-ply128--simple--teacher/result.json": "39d8628243e1a5a0ecf6464b6f784bf653cbbd1d98147d7140b17ea763f7c8a4",
+    "units/late-p4-s15-r0-train-ply128--simple--teacher/canonical-audit.json": "84ed1ac3de80790ee13cb673a90f2d1e0c9ab75307f214740516e910dbef5bfb",
+    "units/late-p4-s15-r0-train-ply128--simple--medium/result.json": "42d75a91da17c68ebfbd3209a6ae3cfcf0a0c3d2484a12199397c7ea43261d7a",
+    "units/late-p4-s15-r0-train-ply128--simple--medium/canonical-audit.json": "2b5ca74d83ba317168d38e5b3a76df9eb0e3bdb96e439d21c7f81509b9ea0d3d",
+    "units/late-p4-s15-r0-train-ply128--simple--gnn/result.json": "5eb661b2b2d68a2302f8c9fcca7c5c35f48be8d70d5e0df3c6d28f5f4c02db64",
+    "units/late-p4-s15-r0-train-ply128--simple--gnn/canonical-audit.json": "1f136f749988d617dfd23345dc7bc00627faa47e70aa3c20fbcf8002a215ab93",
+    "units/late-p4-s15-r1-train-ply96--medium--teacher/result.json": "1e6592f52fae7e1ce9744bd04ce4b1f0a328702ea93a54a95268b156a652796d",
+    "units/late-p4-s15-r1-train-ply96--medium--teacher/canonical-audit.json": "06cff5b5e87b4b050807a4adc8ec3d7b2839765a63fa7500121b8c5a447a15fb",
+    "units/late-p4-s15-r1-train-ply96--medium--medium/result.json": "177fcc6eab760f73858b06a8ccd97258b7b87e110a1b847aa577b544f6246fe0",
+    "units/late-p4-s15-r1-train-ply96--medium--medium/canonical-audit.json": "83585b9526e941d2134b1b66f3a04cb7ab891f73b23d1858c44e605ba7aa0eb6",
+    "units/late-p4-s15-r1-train-ply96--medium--gnn/result.json": "ac3a3d47a1c2e57c3722e4f98b6dc265debf5165efe24a38e38c170338068237",
+    "units/late-p4-s15-r1-train-ply96--medium--gnn/canonical-audit.json": "5c7e086a0fa5eabcecd36c0ea35dbadc70ef2b0c34f13c9d5ba9fc8f48dd9abb",
+    "units/late-p4-s15-r1-train-ply96--simple--teacher/result.json": "084fd0f75d9aa12f4c08bab31724fd3235909a4baffd2cd0dae045f4eb02caec",
+    "units/late-p4-s15-r1-train-ply96--simple--teacher/canonical-audit.json": "c5b7a0af4bc0e1f27a02f75beb5c0a9452cd2788d440ece0259debb33dfc5704",
+    "units/late-p4-s15-r1-train-ply96--simple--medium/result.json": "e3d16cbe047795f98b3d5fbb1a62c843c481fe852971da7aa6b5e728b8bfba69",
+    "units/late-p4-s15-r1-train-ply96--simple--medium/canonical-audit.json": "41c5290cd272b399ea0db86ce1a653f293164707f2143aecd2325be5b584841d",
+    "units/late-p4-s15-r1-train-ply96--simple--gnn/result.json": "4a8ddc332c49d4ee1919b8c81b6224743919020511a57932d77fc126e711e9d6",
+    "units/late-p4-s15-r1-train-ply96--simple--gnn/canonical-audit.json": "dad2cd4f1623dadb9d9798584c7f0ecad125f132a1377e91b2bcbe2cc31e6217",
+    "units/late-p5-s15-r0-train-ply128--medium--teacher/result.json": "2e751aa175ce13024d45e3ecd54f018038310e1a54b340aa4510be2e1a37e9af",
+    "units/late-p5-s15-r0-train-ply128--medium--teacher/canonical-audit.json": "8ed8a8b73b0ec2d6ddeef1c522a4cb2687c16d522c4dfece3e6ba5e7d39c8135",
+    "units/late-p5-s15-r0-train-ply128--medium--medium/result.json": "dd5704f30ec12306d3f2b60342daddf6b7e4ba91125e4ff837374991fcee47b2",
+    "units/late-p5-s15-r0-train-ply128--medium--medium/canonical-audit.json": "d4222397fefa586b3838b84e0202271ac61d1dd9b3085a1ee817138e271a7ba6",
+    "units/late-p5-s15-r0-train-ply128--medium--gnn/result.json": "ef40795b18b9fe42de8c1012cd200a5aa72ff2c0ee77815b1adf78dfa82048fb",
+    "units/late-p5-s15-r0-train-ply128--medium--gnn/canonical-audit.json": "0659efaca9adae00d9af8436637b8875f1c682fb109a41528275adc60050432b",
+    "units/late-p5-s15-r0-train-ply128--simple--teacher/result.json": "7eefff3888288b548258b990f665f07232014be268acc946a161c7a6a138ef9b",
+    "units/late-p5-s15-r0-train-ply128--simple--teacher/canonical-audit.json": "c2b918157d7ad301faff94bb1e3a81793f0f0a9a2e56ec23997789f66664451e",
+    "units/late-p5-s15-r0-train-ply128--simple--medium/result.json": "77b3b1196146ab741a3f2bcf026abbd30f49c9fd972dffcf981f24db453e8974",
+    "units/late-p5-s15-r0-train-ply128--simple--medium/canonical-audit.json": "f85f3bf5dfea0957ea3ffc32ecc60ff8d3917f82680f1b2b730d96c8cde8ae53",
+    "units/late-p5-s15-r0-train-ply128--simple--gnn/result.json": "dc751d0f4c952b5d4ff4fdae70024040134756586b82072c354e6713a90121df",
+    "units/late-p5-s15-r0-train-ply128--simple--gnn/canonical-audit.json": "c8fffed7f497d22dcc5dd0a7f537a375e557080d86154f51eb7eced947a1e644",
+    "units/late-p5-s15-r1-train-ply96--medium--teacher/result.json": "b5c7240086364e87f62c1a214b6779f54f6036428974b74bbf93e301899fc3a5",
+    "units/late-p5-s15-r1-train-ply96--medium--teacher/canonical-audit.json": "32ab58deb9a115ed078ab31ba68404a6ae4d2beb7579b65e1ef1c78569e8d8b0",
+    "units/late-p5-s15-r1-train-ply96--medium--medium/result.json": "a8489d23838a5fae74d662cb3b7f46e39dd62ae0e6a8a28947c24b18874ad9f2",
+    "units/late-p5-s15-r1-train-ply96--medium--medium/canonical-audit.json": "19b0a992eae71571a5bb8e82c5bbf1cf1572b85fd010551c4c0b7c4ebdcc064a",
+    "units/late-p5-s15-r1-train-ply96--medium--gnn/result.json": "2154db6e99bcfb6501a7d63e3dbf7d325beae9704ae5c881c174a4c0a1539b6f",
+    "units/late-p5-s15-r1-train-ply96--medium--gnn/canonical-audit.json": "e05bfd2d33668888cf4cd683fcf04036df867a928d5ab2eeafcfcc6e3807af00",
+    "units/late-p5-s15-r1-train-ply96--simple--teacher/result.json": "cb92b6e686da1f1eb9eac66a06f0ea07fb9869fe50fa4d804701250d598df9dd",
+    "units/late-p5-s15-r1-train-ply96--simple--teacher/canonical-audit.json": "66c7fd92ea17c3460c10d79b39e7dfe8db9194e034a8ab9b17ba0b20b0b86695",
+    "units/late-p5-s15-r1-train-ply96--simple--medium/result.json": "82b4687e16faa7fc60934e8b572a1b3d5ded3016495af638a528c783b6c78165",
+    "units/late-p5-s15-r1-train-ply96--simple--medium/canonical-audit.json": "2998182a5871d2b8b008096e3bcfa0ee1157dbb03e7a10a53ddfbd85198dffe1",
+    "units/late-p5-s15-r1-train-ply96--simple--gnn/result.json": "79df32b9f7b2252489aeaedbab47101aaa6be33ce59b12ac19ab9e6d7f9f470c",
+    "units/late-p5-s15-r1-train-ply96--simple--gnn/canonical-audit.json": "9d0bdf38c4c3e21d25bc2b533b5808b393fc139136adc38826954d80e411282e",
+    "units/late-p6-s15-r0-train-ply128--medium--teacher/result.json": "531ed0b9c2dcafcc22acd564703ec6b3fa9e8524ff504d0f17e7ad2865204721",
+    "units/late-p6-s15-r0-train-ply128--medium--teacher/canonical-audit.json": "6268c4c62b4440cf501df6cab12e795f5a64aceb0239cca2dfd95c96b8349963",
+    "units/late-p6-s15-r0-train-ply128--medium--medium/result.json": "a0619328a184485698df99349df97fb8667f127cdaf3177a300b6abbff602884",
+    "units/late-p6-s15-r0-train-ply128--medium--medium/canonical-audit.json": "8f573bdcc07651504730d2578961e5221cfeb75f9b83fda2e4d0e32f5ef2502d",
+    "units/late-p6-s15-r0-train-ply128--medium--gnn/result.json": "b1a080f6a4296a392b5416145012f5bf924515fcce6549006b2a071e84815ac7",
+    "units/late-p6-s15-r0-train-ply128--medium--gnn/canonical-audit.json": "a6a411b6f378a6f4ca8a0dba23a6289a9901b26d9355a60fd48590656bb01e8e",
+    "units/late-p6-s15-r0-train-ply128--simple--teacher/result.json": "2f4e8f88b2d43bffcac6f03c095d4132701b816b028e895255537153ea5d4373",
+    "units/late-p6-s15-r0-train-ply128--simple--teacher/canonical-audit.json": "8c7b4fe66c1be5fa2ec6784ef41cd91549e2e78612952ef12ad569745d686f03",
+    "units/late-p6-s15-r0-train-ply128--simple--medium/result.json": "99a9c8eefbd7b9d24703624a7a903f60923bbe268936767726790075f4418fa3",
+    "units/late-p6-s15-r0-train-ply128--simple--medium/canonical-audit.json": "11c582f346b6ea329265b2ce049f3cddecb77b4d998c172f3de55f1305caf95c",
+    "units/late-p6-s15-r0-train-ply128--simple--gnn/result.json": "3b3c5dc42bbe6bd39a30a36c0710bd93e5428256c5d62e91cf3ec2f0b92548f7",
+    "units/late-p6-s15-r0-train-ply128--simple--gnn/canonical-audit.json": "0cd3989abb00601d1fcdd692ae50273c316e0d7e648c4fc1f7c3c919e0b49626",
+    "units/late-p6-s15-r1-train-ply96--medium--teacher/result.json": "6e598057b89c61de2eb6470970e1db7e4ed60c2da95be1a4879a0affac2a6e57",
+    "units/late-p6-s15-r1-train-ply96--medium--teacher/canonical-audit.json": "6732b76ef3ec3d724fea5656896d3b369276120a4b3d1a1caf37d900521d37e4",
+    "units/late-p6-s15-r1-train-ply96--medium--medium/result.json": "3b10a64bd251eb56bbeed855bac1fc13e570b5cc3731627ebfe0a7d50a8b536d",
+    "units/late-p6-s15-r1-train-ply96--medium--medium/canonical-audit.json": "49377243bc3f2e4a281430cebbc32b41488d299a3d4e75c91904dcefd9f4211b",
+    "units/late-p6-s15-r1-train-ply96--medium--gnn/result.json": "30bc36cf5c8efab7bfdecdee66652c614750d01a3802d8c65ec92cbcd59bb6af",
+    "units/late-p6-s15-r1-train-ply96--medium--gnn/canonical-audit.json": "353a2f380721f5b162c9f82923410bf0e9328e2a42cb38357f0e0c65a5aee9cb",
+    "units/late-p6-s15-r1-train-ply96--simple--teacher/result.json": "d5af5b8b166d4439f280cde5eab2ab79184d0d3731be9939baf58c178364c9ce",
+    "units/late-p6-s15-r1-train-ply96--simple--teacher/canonical-audit.json": "46a162f6d228315ddb725aa508f8d66b6d6cc9ca8f80dfd7fdcc5ff3e6f2cb93",
+    "units/late-p6-s15-r1-train-ply96--simple--medium/result.json": "94408d3bcfeb40ed3a2a0d7515b42e6983a2903580bf5a915100efc6df2f8963",
+    "units/late-p6-s15-r1-train-ply96--simple--medium/canonical-audit.json": "3ab3416bf8ca074b696da0dde53b83e8cf863a77225e33bf71b21fee61c94dba",
+    "units/late-p6-s15-r1-train-ply96--simple--gnn/result.json": "faa18e0c2e8ab4b40a88dd1a9e35810a560b5e6703f4b099133c84ed30b48d41",
+    "units/late-p6-s15-r1-train-ply96--simple--gnn/canonical-audit.json": "09ef351652be267a84ee6c020b29701200e675d3daf98bb0bc1c1939b021a30b"
+  },
+  "summarizerSha256": "7443182aa320f0f21d573ab18e0317e8176240457dea35cb56a0239b39238536",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\summarize-multiplayer-teacher-qualification-v3.mjs",
+    "local_artifacts/multiplayer-20261023/teacher-qualification-v3",
+    "docs/verification/multiplayer-20261022/teacher-qualification-v3-summary.json"
+  ],
+  "boundaries": [
+    "Eight fixed train states, paired forced first choices, two response policies. Development qualification only.",
+    "Artifact integrity and paired arithmetic checked here; native replay was performed by the qualification worker.",
+    "No heldout strength, full labels, new model fitting, mature-model promotion or browser performance claim."
+  ]
+}

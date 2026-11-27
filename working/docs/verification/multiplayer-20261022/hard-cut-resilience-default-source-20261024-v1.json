@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "kind": "short-source-regression",
+  "command": "node web/web前端/tests/verify-multiplayer-hard-reply-resilience.mjs",
+  "outerLimitMs": 20000,
+  "exitCode": 0,
+  "sourceStableDuringRun": true,
+  "sourceSha256": {
+    "web/web前端/MultiplayerHardRuntime.js": "194bdf31b4f5658e4ee7b26866cfc91409152751c885dfb76af8687fbc93d0e9",
+    "web/web前端/MultiplayerHardFallback.js": "0df510a7455f94c64d1d77db61b0acc31e14fefea661e83b2eb1c3e47e46a753",
+    "web/web前端/AIEngine.js": "50a6e1e2bd4ee5ba8df8f141e6a0b41e65c68910efcf3a13a79b3eaccfe44a02",
+    "web/web前端/tests/fixtures/multiplayer-cut-chain-defense-v1.json": "f220fd0a32a06d2dbbc9070f5fd8971a67576684e6f54e14a97abf57176dc634",
+    "web/web前端/tests/verify-multiplayer-hard-reply-resilience.mjs": "f6f6030d109b13737b2b7197127ca3fbb20afc4bb0a915e7066275f1119b23f1",
+    "web/web前端/GameEngine.js": "3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca",
+    "web/web前端/assets/research-ai/three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "web/web前端/MultiplayerHardValue.js": "6bb9dc21c72773b6dbca6a268173f5e93daebe83a7a4bb1ab21687269a7ea25e",
+    "web/web前端/MultiplayerHardRollout.js": "436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a",
+    "web/web前端/assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "web/web前端/MultiplayerSearch.js": "7d4c162801db2aad8621ba31ef3068493fb9d6205570d8c5f92d9f5754426105"
+  },
+  "result": {
+    "status": "PASS",
+    "scope": "native-legal-prefix-short-source-regression",
+    "noStrengthOrUniversalLatencyClaim": true,
+    "sourceOnlyNoBundleClaim": true,
+    "rows": [
+      {
+        "count": 3,
+        "fixture": "equal-capture-repair-before-second-cut",
+        "candidate": [
+          4,
+          2
+        ],
+        "alternative": [
+          6,
+          4
+        ],
+        "candidateRank": 1,
+        "alternativeRank": 2,
+        "selected": [
+          4,
+          2
+        ],
+        "decision": "completed-reply-resilience-comparisons",
+        "elapsedMs": 238.85749999999996,
+        "attempted": 12,
+        "completed": 11,
+        "accepted": true,
+        "reason": "deadline",
+        "candidateAttempted": true,
+        "candidateComplete": true,
+        "candidateLoss": 0,
+        "alternativeLoss": 4,
+        "minimumConditionalSecondCut": 0
+      },
+      {
+        "count": 3,
+        "fixture": "one-node-capture-loses-two-to-countercut",
+        "candidate": [
+          2,
+          4
+        ],
+        "alternative": [
+          4,
+          6
+        ],
+        "candidateRank": 22,
+        "alternativeRank": 2,
+        "selected": [
+          2,
+          4
+        ],
+        "decision": "completed-reply-resilience-comparisons",
+        "elapsedMs": 231.42579999999998,
+        "attempted": 15,
+        "completed": 14,
+        "accepted": true,
+        "reason": "deadline",
+        "candidateAttempted": true,
+        "candidateComplete": true,
+        "candidateLoss": 0,
+        "alternativeLoss": 2,
+        "minimumConditionalSecondCut": 1
+      },
+      {
+        "count": 3,
+        "fixture": "reinforced-loop-retains-a-second-cut",
+        "candidate": [
+          4,
+          6
+        ],
+        "alternative": [
+          6,
+          4
+        ],
+        "candidateRank": 3,
+        "alternativeRank": 2,
+        "selected": [
+          14,
+          0
+        ],
+        "decision": "completed-comparison",
+        "elapsedMs": 650.1355000000001,
+        "attempted": 0,
+        "completed": 0,
+        "accepted": false,
+        "reason": "terminal-requires-native-score",
+        "candidateAttempted": false,
+        "candidateComplete": false,
+        "candidateLoss": 0,
+        "alternativeLoss": 0,
+        "minimumConditionalSecondCut": 1
+      },
+      {
+        "count": 4,
+        "fixture": "equal-capture-repair-before-second-cut",
+        "candidate": [
+          8,
+          6
+        ],
+        "alternative": [
+          10,
+          8
+        ],
+        "candidateRank": 2,
+        "alternativeRank": 0,
+        "selected": [
+          8,
+          6
+        ],
+        "decision": "completed-reply-resilience-comparisons",
+        "elapsedMs": 232.89079999999967,
+        "attempted": 9,
+        "completed": 8,
+        "accepted": true,
+        "reason": "deadline",
+        "candidateAttempted": true,
+        "candidateComplete": true,
+        "candidateLoss": 0,
+        "alternativeLoss": 4,
+        "minimumConditionalSecondCut": 0
+      },
+      {
+        "count": 4,
+        "fixture": "one-node-capture-loses-two-to-countercut",
+        "candidate": [
+          6,
+          8
+        ],
+        "alternative": [
+          8,
+          10
+        ],
+        "candidateRank": 41,
+        "alternativeRank": 2,
+        "selected": [
+          6,
+          8
+        ],
+        "decision": "completed-reply-resilience-comparisons",
+        "elapsedMs": 230.77109999999993,
+        "attempted": 9,
+        "completed": 8,
+        "accepted": true,
+        "reason": "deadline",
+        "candidateAttempted": true,
+        "candidateComplete": true,
+        "candidateLoss": 0,
+        "alternativeLoss": 2,
+        "minimumConditionalSecondCut": 1
+      },
+      {
+        "count": 4,
+        "fixture": "reinforced-loop-retains-a-second-cut",
+        "candidate": [
+          8,
+          10
+        ],
+        "alternative": [
+          10,
+          8
+        ],
+        "candidateRank": 3,
+        "alternativeRank": 1,
+        "selected": [
+          16,
+          4
+        ],
+        "decision": "completed-comparison",
+        "elapsedMs": 650.2893999999997,
+        "attempted": 0,
+        "completed": 0,
+        "accepted": false,
+        "reason": "terminal-requires-native-score",
+        "candidateAttempted": false,
+        "candidateComplete": false,
+        "candidateLoss": 0,
+        "alternativeLoss": 0,
+        "minimumConditionalSecondCut": 1
+      },
+      {
+        "count": 5,
+        "fixture": "equal-capture-repair-before-second-cut",
+        "candidate": [
+          8,
+          6
+        ],
+        "alternative": [
+          10,
+          8
+        ],
+        "candidateRank": 2,
+        "alternativeRank": 0,
+        "selected": [
+          8,
+          6
+        ],
+        "decision": "completed-reply-resilience-comparisons",
+        "elapsedMs": 233.91309999999976,
+        "attempted": 9,
+        "completed": 8,
+        "accepted": true,
+        "reason": "deadline",
+        "candidateAttempted": true,
+        "candidateComplete": true,
+        "candidateLoss": 0,
+        "alternativeLoss": 4,
+        "minimumConditionalSecondCut": 0
+      },
+      {
+        "count": 5,
+        "fixture": "one-node-capture-loses-two-to-countercut",
+        "candidate": [
+          6,
+          8
+        ],
+        "alternative": [
+          8,
+          10
+        ],
+        "candidateRank": 41,
+        "alternativeRank": 2,
+        "selected": [
+          6,
+          8
+        ],
+        "decision": "completed-reply-resilience-comparisons",
+        "elapsedMs": 227.70730000000003,
+        "attempted": 8,
+        "completed": 7,
+        "accepted": true,
+        "reason": "deadline",
+        "candidateAttempted": true,
+        "candidateComplete": true,
+        "candidateLoss": 0,
+        "alternativeLoss": 2,
+        "minimumConditionalSecondCut": 1
+      },
+      {
+        "count": 5,
+        "fixture": "reinforced-loop-retains-a-second-cut",
+        "candidate": [
+          8,
+          10
+        ],
+        "alternative": [
+          10,
+          8
+        ],
+        "candidateRank": 3,
+        "alternativeRank": 1,
+        "selected": [
+          10,
+          9
+        ],
+        "decision": "completed-comparison",
+        "elapsedMs": 650.2746999999999,
+        "attempted": 0,
+        "completed": 0,
+        "accepted": false,
+        "reason": "terminal-requires-native-score",
+        "candidateAttempted": false,
+        "candidateComplete": false,
+        "candidateLoss": 0,
+        "alternativeLoss": 0,
+        "minimumConditionalSecondCut": 1
+      },
+      {
+        "count": 6,
+        "fixture": "equal-capture-repair-before-second-cut",
+        "candidate": [
+          8,
+          6
+        ],
+        "alternative": [
+          10,
+          8
+        ],
+        "candidateRank": 2,
+        "alternativeRank": 0,
+        "selected": [
+          8,
+          6
+        ],
+        "decision": "completed-reply-resilience-comparisons",
+        "elapsedMs": 235.9964,
+        "attempted": 9,
+        "completed": 8,
+        "accepted": true,
+        "reason": "deadline",
+        "candidateAttempted": true,
+        "candidateComplete": true,
+        "candidateLoss": 0,
+        "alternativeLoss": 4,
+        "minimumConditionalSecondCut": 0
+      },
+      {
+        "count": 6,
+        "fixture": "one-node-capture-loses-two-to-countercut",
+        "candidate": [
+          6,
+          8
+        ],
+        "alternative": [
+          8,
+          10
+        ],
+        "candidateRank": 41,
+        "alternativeRank": 2,
+        "selected": [
+          6,
+          8
+        ],
+        "decision": "completed-reply-resilience-comparisons",
+        "elapsedMs": 230.57880000000114,
+        "attempted": 9,
+        "completed": 8,
+        "accepted": true,
+        "reason": "deadline",
+        "candidateAttempted": true,
+        "candidateComplete": true,
+        "candidateLoss": 0,
+        "alternativeLoss": 2,
+        "minimumConditionalSecondCut": 1
+      },
+      {
+        "count": 6,
+        "fixture": "reinforced-loop-retains-a-second-cut",
+        "candidate": [
+          8,
+          10
+        ],
+        "alternative": [
+          10,
+          8
+        ],
+        "candidateRank": 3,
+        "alternativeRank": 1,
+        "selected": [
+          10,
+          6
+        ],
+        "decision": "fallback",
+        "elapsedMs": 650.1882999999998,
+        "attempted": 0,
+        "completed": 0,
+        "accepted": false,
+        "reason": "terminal-requires-native-score",
+        "candidateAttempted": false,
+        "candidateComplete": false,
+        "candidateLoss": 0,
+        "alternativeLoss": 0,
+        "minimumConditionalSecondCut": 1
+      }
+    ],
+    "publicationControls": [
+      "best-completed-retained-at-deadline",
+      "best-not-first",
+      "incomplete-exception-invalid-terminal-fail-closed",
+      "integer-loss-lexicographic-order",
+      "all-replies-chain-gate",
+      "accepted-packet-bypasses-rollout"
+    ],
+    "elapsedMs": 10525.993900000001
+  }
+}

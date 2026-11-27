@@ -43,6 +43,25 @@ try:
 except ImportError:
     from online_bots import BotBridgeUnavailable, evaluate_room
 
+try:
+    from .board_validation import (
+        SURFACE_RULES_VERSION,
+        TOPOLOGY_BOARD_SHAPE,
+        TOPOLOGY_ROOM_PROTOCOL_VERSION,
+        canonicalize_topology_room_settings,
+        topology_canonical_vertex_ids,
+        topology_settings_requested,
+    )
+except ImportError:
+    from board_validation import (
+        SURFACE_RULES_VERSION,
+        TOPOLOGY_BOARD_SHAPE,
+        TOPOLOGY_ROOM_PROTOCOL_VERSION,
+        canonicalize_topology_room_settings,
+        topology_canonical_vertex_ids,
+        topology_settings_requested,
+    )
+
 
 # 这个服务负责账号、静态资源、房间、连接和动作同步，
 # 普通真人房间仍采用转发协议；含 AI 的房间复用 Web GameEngine 校验完整动作历史。
@@ -59,8 +78,12 @@ TURN_TIMER_MAX_SECONDS = 200
 DEFAULT_TURN_TIMER_SECONDS = 60
 TERRITORY_RULE_V1 = "territory-v1"
 TERRITORY_RULE_V2 = "territory-v2"
-DEFAULT_RULES_VERSION = TERRITORY_RULE_V2
-ALLOWED_RULES_VERSIONS = {TERRITORY_RULE_V1, TERRITORY_RULE_V2}
+TERRITORY_RULE_V3 = "territory-v3"
+DEFAULT_RULES_VERSION = TERRITORY_RULE_V3
+ALLOWED_RULES_VERSIONS = {TERRITORY_RULE_V1, TERRITORY_RULE_V2, TERRITORY_RULE_V3, SURFACE_RULES_VERSION}
+START_PROTECTION_SYMMETRIC = "symmetric-v1"
+START_PROTECTION_DUEL_FIRST_UNPROTECTED = "duel-first-unprotected-v1"
+ALLOWED_PROTECTION_RULES = {START_PROTECTION_SYMMETRIC, START_PROTECTION_DUEL_FIRST_UNPROTECTED}
 CHAT_EMOJI_MAX_CONTENT_LENGTH = 32
 CHAT_EMOJI_MIN_DURATION_MS = 300
 CHAT_EMOJI_MAX_DURATION_MS = 3000
@@ -78,6 +101,43 @@ JWT_ALGORITHM = "HS256"
 JWT_EXPIRE_DAYS = 7
 PASSWORD_HASH_PREFIX = "bcrypt_sha256$"
 SENSITIVE_FILTER_VERSION = "v2"
+
+
+class RoomSettingsError(ValueError):
+    """A safe, user-visible rejection while preserving the current room."""
+
+    def __init__(self, code: str, message: str, errors: Optional[list[Dict[str, str]]] = None):
+        super().__init__(message)
+        self.code = code
+        self.message = message
+        self.errors = errors or []
+
+    def payload(self) -> Dict[str, Any]:
+        return {
+            "type": "ERROR",
+            "code": self.code,
+            "message": self.message,
+            **({"errors": self.errors} if self.errors else {}),
+        }
+
+
+def _topology_capabilities(value: Any) -> set[str]:
+    if not isinstance(value, list):
+        return set()
+    return {
+        capability
+        for capability in value
+        if isinstance(capability, str) and capability == TOPOLOGY_ROOM_PROTOCOL_VERSION
+    }
+
+
+def _is_topology_room_settings(settings: Any) -> bool:
+    return isinstance(settings, dict) and (
+        settings.get("rulesVersion") == SURFACE_RULES_VERSION
+        or settings.get("boardShape") == TOPOLOGY_BOARD_SHAPE
+        or "boardDefinition" in settings
+        or "boardHash" in settings
+    )
 
 
 def _resolve_bcrypt_rounds() -> int:
@@ -275,6 +335,7 @@ class PlayerSession:
     connected: bool = False
     last_seen: float = field(default_factory=time.time)
     is_bot: bool = False
+    topology_capabilities: set[str] = field(default_factory=set)
 
 
 @dataclass
@@ -285,6 +346,10 @@ class Room:
     settings: Dict[str, Any] = field(default_factory=dict)
     host_player_id: Optional[str] = None
     reset_votes: set[str] = field(default_factory=set)
+    undo_votes: set[str] = field(default_factory=set)
+    undo_target: Optional[int] = None
+    undo_action_index: Optional[int] = None
+    undo_used_count: int = 0
     ready_players: set[str] = field(default_factory=set)
     match_started: bool = False
     countdown_started_at: Optional[float] = None
@@ -377,6 +442,7 @@ class ConnectionManager:
                 websocket,
                 username=self._authenticated_username(websocket),
                 settings=message.get("settings"),
+                topology_capabilities=message.get("topologyCapabilities"),
             )
             return
 
@@ -386,13 +452,19 @@ class ConnectionManager:
                 websocket,
                 room_id=room_id,
                 username=self._authenticated_username(websocket),
+                topology_capabilities=message.get("topologyCapabilities"),
             )
             return
 
         if message_type == "player_move":
             point = message.get("point")
             if not await self._route_bot_room_action(websocket, "player_move", point):
-                await self.forward_move(websocket, point)
+                await self.forward_move(
+                    websocket,
+                    point,
+                    vertex_id=message.get("vertexId"),
+                    board_hash=message.get("boardHash"),
+                )
             return
 
         if message_type == "player_skip":
@@ -416,6 +488,10 @@ class ConnectionManager:
             await self.forward_reset(websocket, message.get("reason"))
             return
 
+        if message_type == "player_undo":
+            await self.forward_undo(websocket, message.get("accept", True))
+            return
+
         if message_type == "player_ready":
             await self.set_player_ready(websocket, message.get("ready"))
             return
@@ -425,7 +501,11 @@ class ConnectionManager:
             return
 
         if message_type == "update_room_settings":
-            await self.update_room_settings(websocket, message.get("settings"))
+            await self.update_room_settings(
+                websocket,
+                message.get("settings"),
+                topology_capabilities=message.get("topologyCapabilities"),
+            )
             return
 
         if message_type == "update_start_player":
@@ -454,8 +534,21 @@ class ConnectionManager:
         websocket: WebSocket,
         username: str,
         settings: Optional[Dict[str, Any]] = None,
+        topology_capabilities: Any = None,
     ) -> None:
-        normalized_settings = self._normalize_room_settings(settings)
+        try:
+            normalized_settings = self._normalize_room_settings(settings)
+        except RoomSettingsError as error:
+            await self.send_json(websocket, error.payload())
+            return
+        capabilities = _topology_capabilities(topology_capabilities)
+        if _is_topology_room_settings(normalized_settings) and TOPOLOGY_ROOM_PROTOCOL_VERSION not in capabilities:
+            await self.send_json(websocket, {
+                "type": "ERROR",
+                "code": "TOPOLOGY_CAPABILITY_REQUIRED",
+                "message": "This room requires board-topology-v1 support.",
+            })
+            return
         async with self.lock:
             current_room_id = self.player_room_index.get(username)
             if current_room_id:
@@ -473,6 +566,7 @@ class ConnectionManager:
                 color=PLAYER_BLACK,
                 websocket=websocket,
                 connected=True,
+                topology_capabilities=capabilities,
             )
             room = Room(
                 room_id=room_id,
@@ -488,7 +582,13 @@ class ConnectionManager:
         await self.send_json(websocket, self._room_payload("ROOM_CREATED", room, your_player_id=username))
         logger.info("room created room=%s player=%s color=%s", room_id, username, player.color)
 
-    async def join_room(self, websocket: WebSocket, room_id: str, username: str) -> None:
+    async def join_room(
+        self,
+        websocket: WebSocket,
+        room_id: str,
+        username: str,
+        topology_capabilities: Any = None,
+    ) -> None:
         if not room_id:
             await self.send_json(
                 websocket,
@@ -501,6 +601,7 @@ class ConnectionManager:
             return
 
         reconnected = False
+        capabilities = _topology_capabilities(topology_capabilities)
         async with self.lock:
             self._cleanup_stale_rooms_locked()
             room = self.rooms.get(room_id)
@@ -512,6 +613,18 @@ class ConnectionManager:
                         "type": "ERROR",
                         "code": "ROOM_NOT_FOUND",
                         "message": f"Room {room_id} does not exist.",
+                    },
+                )
+                return
+
+            if (_is_topology_room_settings(room.settings)
+                and TOPOLOGY_ROOM_PROTOCOL_VERSION not in capabilities):
+                await self.send_json(
+                    websocket,
+                    {
+                        "type": "ERROR",
+                        "code": "TOPOLOGY_CAPABILITY_REQUIRED",
+                        "message": "This room requires board-topology-v1 support.",
                     },
                 )
                 return
@@ -562,12 +675,14 @@ class ConnectionManager:
                     color=assigned_color,
                     websocket=websocket,
                     connected=True,
+                    topology_capabilities=capabilities,
                 )
                 room.players[session.player_id] = session
 
             session.websocket = websocket
             session.connected = True
             session.last_seen = time.time()
+            session.topology_capabilities = capabilities
             room.updated_at = time.time()
             room.reset_votes.clear()
             self.websocket_index[websocket] = (room_id, session.player_id)
@@ -629,6 +744,12 @@ class ConnectionManager:
         )
 
     def _configure_bots_locked(self, room: Room) -> None:
+        if _is_topology_room_settings(room.settings):
+            # Validation rejects topology bot requests. Keep a defensive guard
+            # in case a future caller attempts to mutate settings in memory.
+            room.players = {key: player for key, player in room.players.items() if not player.is_bot}
+            room.ready_players.intersection_update(room.players)
+            return
         room.players = {key: player for key, player in room.players.items() if not player.is_bot}
         room.ready_players.intersection_update(room.players)
         for index in range(int(room.settings.get("botCount", 0))):
@@ -644,6 +765,9 @@ class ConnectionManager:
         room.generation += 1
         room.game_over = False
         room.bot_error = None
+        room.undo_votes.clear()
+        room.undo_target = None
+        room.undo_action_index = None
         room.ready_players.update(player.player_id for player in room.players.values() if player.is_bot)
 
     def _cancel_bot_task_locked(self, room: Room) -> None:
@@ -652,7 +776,9 @@ class ConnectionManager:
             room.bot_task = None
 
     def _schedule_bots_locked(self, room: Room) -> None:
-        if not room.has_bots() or not room.match_started or room.game_over or not room.all_humans_connected():
+        if _is_topology_room_settings(room.settings):
+            return
+        if not room.has_bots() or not room.match_started or room.game_over or room.undo_target is not None or not room.all_humans_connected():
             return
         if room.bot_task is None or room.bot_task.done():
             room.bot_task = asyncio.create_task(self._run_bot_turns(room))
@@ -671,6 +797,7 @@ class ConnectionManager:
             and room.generation == snapshot["generation"]
             and len(room.actions) == len(snapshot["actions"])
             and room.match_started
+            and room.undo_target is None
             and room.all_humans_connected()
         )
 
@@ -724,6 +851,15 @@ class ConnectionManager:
     async def _route_bot_room_action(self, websocket, action_type, point=None) -> bool:
         identity = self.websocket_index.get(websocket)
         room = self.rooms.get(identity[0]) if identity else None
+        if room is not None and _is_topology_room_settings(room.settings):
+            if room.has_bots():
+                await self.send_json(websocket, {
+                    "type": "ERROR",
+                    "code": "TOPOLOGY_BOTS_UNSUPPORTED",
+                    "message": "Topology rooms do not support server bots.",
+                })
+                return True
+            return False
         if room is None or not room.has_bots():
             return False
         async with room.action_lock:
@@ -734,6 +870,9 @@ class ConnectionManager:
                     snapshot = None
                 elif not room.all_humans_connected():
                     error = {"code": "OPPONENT_OFFLINE", "message": "Waiting for the other human player to reconnect."}
+                    snapshot = None
+                elif room.undo_target is not None:
+                    error = {"code": "UNDO_PENDING", "message": "Resolve the undo vote before playing."}
                     snapshot = None
                 else:
                     sender = prepared["sender"]
@@ -757,6 +896,7 @@ class ConnectionManager:
             async with self.lock:
                 valid = (
                     self._bot_snapshot_current_locked(room, snapshot)
+                    and room.undo_target is None
                     and self.websocket_index.get(websocket) == identity
                 )
                 if valid and result.get("success"):
@@ -829,18 +969,14 @@ class ConnectionManager:
             if room.bot_task is asyncio.current_task():
                 room.bot_task = None
 
-    async def forward_move(self, websocket: WebSocket, point: Any) -> None:
-        if not self._is_valid_point(point):
-            await self.send_json(
-                websocket,
-                {
-                    "type": "ERROR",
-                    "code": "INVALID_POINT",
-                    "message": "point must be a two-item integer array like [x, y].",
-                },
-            )
-            return
-
+    async def forward_move(
+        self,
+        websocket: WebSocket,
+        point: Any = None,
+        *,
+        vertex_id: Any = None,
+        board_hash: Any = None,
+    ) -> None:
         room_and_player = self.websocket_index.get(websocket)
         if room_and_player is None:
             await self.send_json(
@@ -867,13 +1003,60 @@ class ConnectionManager:
                 )
                 return
 
+            if room.undo_target is not None:
+                await self.send_json(websocket, {"type": "ERROR", "code": "UNDO_PENDING", "message": "Resolve the undo vote before playing."})
+                return
+
+            is_topology_room = _is_topology_room_settings(room.settings)
+            if is_topology_room:
+                if not isinstance(vertex_id, str) or not vertex_id:
+                    await self.send_json(websocket, {
+                        "type": "ERROR",
+                        "code": "TOPOLOGY_VERTEX_ID_REQUIRED",
+                        "message": "Topology moves require a non-empty vertexId.",
+                    })
+                    return
+                if not isinstance(board_hash, str) or board_hash != room.settings.get("boardHash"):
+                    await self.send_json(websocket, {
+                        "type": "ERROR",
+                        "code": "BOARD_HASH_MISMATCH",
+                        "message": "Topology move boardHash does not match this room.",
+                    })
+                    return
+                # Topology clients put only compiler-issued canonical IDs on
+                # the wire.  Do not relay raw aliases or a syntactically
+                # plausible but out-of-range cv:<n>: the relay service cannot
+                # adjudicate gameplay, but it can prevent an impossible move
+                # from contaminating the room action log.
+                valid_vertex_ids = topology_canonical_vertex_ids(room.settings.get("boardDefinition"))
+                if vertex_id not in valid_vertex_ids:
+                    await self.send_json(websocket, {
+                        "type": "ERROR",
+                        "code": "UNKNOWN_TOPOLOGY_VERTEX_ID",
+                        "message": "Topology vertexId is not a canonical vertex on this room board.",
+                    })
+                    return
+                move_fields = {"vertexId": vertex_id, "boardHash": board_hash}
+            else:
+                if not self._is_valid_point(point):
+                    await self.send_json(
+                        websocket,
+                        {
+                            "type": "ERROR",
+                            "code": "INVALID_POINT",
+                            "message": "point must be a two-item integer array like [x, y].",
+                        },
+                    )
+                    return
+                move_fields = {"point": [int(point[0]), int(point[1])]}
+
             sender = room.players[sender_id]
             sender.last_seen = time.time()
             room.updated_at = time.time()
             room.actions.append(
                 {
                     "type": "player_move",
-                    "point": [int(point[0]), int(point[1])],
+                    **move_fields,
                     "playerId": sender.player_id,
                     "color": sender.color,
                 }
@@ -899,7 +1082,7 @@ class ConnectionManager:
         payload = {
             "type": "OPPONENT_MOVE",
             "roomId": room_id,
-            "point": [int(point[0]), int(point[1])],
+            **move_fields,
             "playerId": sender.player_id,
             "color": sender.color,
         }
@@ -990,6 +1173,7 @@ class ConnectionManager:
 
                 if restart_reason == "normal_restart":
                     room.actions = []
+                    room.undo_used_count = 0
                     room.match_started = False
                     room.ready_players.clear()
                     self._reset_bot_state_locked(room)
@@ -1010,6 +1194,7 @@ class ConnectionManager:
                         None,
                     )
                     room.actions = []
+                    room.undo_used_count = 0
                     room.match_started = False
                     room.ready_players.clear()
                     self._reset_bot_state_locked(room)
@@ -1038,6 +1223,87 @@ class ConnectionManager:
 
         for target_websocket, payload in payloads:
             await self.send_json(target_websocket, payload)
+
+    async def forward_undo(self, websocket: WebSocket, accept: Any) -> None:
+        async with self.lock:
+            action = self._prepare_room_member_locked(websocket)
+            if action["error"] is not None:
+                error_payload = action["error"]
+                payloads = []
+            else:
+                room = action["room"]
+                sender = action["sender"]
+                humans = {player.player_id for player in room.players.values() if not player.is_bot}
+                if not room.match_started or not room.settings.get("undoEnabled") or not room.actions:
+                    error_payload = {"type": "ERROR", "code": "UNDO_UNAVAILABLE", "message": "Undo is unavailable for this match."}
+                    payloads = []
+                elif room.undo_used_count >= room.settings.get("undoMaxCount", 3):
+                    error_payload = {"type": "ERROR", "code": "UNDO_LIMIT", "message": "The undo limit has been reached."}
+                    payloads = []
+                elif not room.all_humans_connected():
+                    error_payload = {"type": "ERROR", "code": "OPPONENT_OFFLINE", "message": "Wait for every player to reconnect before undoing."}
+                    payloads = []
+                elif accept is not True and accept is not False:
+                    error_payload = {"type": "ERROR", "code": "INVALID_UNDO_VOTE", "message": "Invalid undo vote."}
+                    payloads = []
+                elif accept is False and room.undo_target is None:
+                    error_payload = {"type": "ERROR", "code": "UNDO_NOT_PENDING", "message": "There is no undo request."}
+                    payloads = []
+                elif accept is True and room.undo_target is None and not any(
+                    item.get("type") == "player_move" and item.get("color") == sender.color
+                    for item in room.actions
+                ):
+                    error_payload = {"type": "ERROR", "code": "UNDO_UNAVAILABLE", "message": "You have no move to take back."}
+                    payloads = []
+                else:
+                    error_payload = None
+                    if accept is False:
+                        room.undo_votes.clear()
+                        room.undo_target = None
+                        room.undo_action_index = None
+                        event_type = "UNDO_STATUS"
+                    else:
+                        if room.undo_target is None:
+                            room.undo_target = len(room.actions)
+                            # Freeze the requester's own latest placement, including every reply after it.
+                            room.undo_action_index = next(
+                                index for index in range(len(room.actions) - 1, -1, -1)
+                                if room.actions[index].get("type") == "player_move"
+                                and room.actions[index].get("color") == sender.color
+                            )
+                            self._cancel_bot_task_locked(room)
+                            room.generation += 1
+                        if (room.undo_target != len(room.actions) or room.undo_action_index is None
+                                or not 0 <= room.undo_action_index < len(room.actions)):
+                            room.undo_votes.clear()
+                            room.undo_target = None
+                            room.undo_action_index = None
+                            error_payload = {"type": "ERROR", "code": "UNDO_STALE", "message": "The match changed. Request undo again."}
+                            payloads = []
+                        else:
+                            room.undo_votes.add(sender.player_id)
+                            if humans <= room.undo_votes:
+                                del room.actions[room.undo_action_index:]
+                                room.undo_used_count += 1
+                                room.undo_votes.clear()
+                                room.undo_target = None
+                                room.undo_action_index = None
+                                self._reset_bot_state_locked(room)
+                                event_type = "ROOM_UNDO"
+                            else:
+                                event_type = "UNDO_STATUS"
+                    if error_payload is None:
+                        room.updated_at = time.time()
+                        payloads = self._connected_room_payloads_with_identity(room, event_type)
+
+        if error_payload is not None:
+            await self.send_json(websocket, error_payload)
+            return
+        for target_websocket, payload in payloads:
+            await self.send_json(target_websocket, payload)
+        if event_type == "ROOM_UNDO" or accept is False:
+            async with self.lock:
+                self._schedule_bots_locked(room)
 
     async def player_leave(self, websocket: WebSocket, reason: str = "player_leave") -> None:
         async with self.lock:
@@ -1103,7 +1369,13 @@ class ConnectionManager:
         for target_websocket, payload in payloads:
             await self.send_json(target_websocket, payload)
 
-    async def update_room_settings(self, websocket: WebSocket, settings: Any) -> None:
+    async def update_room_settings(
+        self,
+        websocket: WebSocket,
+        settings: Any,
+        topology_capabilities: Any = None,
+    ) -> None:
+        capabilities = _topology_capabilities(topology_capabilities)
         async with self.lock:
             action = self._prepare_room_member_locked(websocket)
             if action["error"] is not None:
@@ -1112,6 +1384,8 @@ class ConnectionManager:
             else:
                 room = action["room"]
                 sender = action["sender"]
+                if topology_capabilities is not None:
+                    sender.topology_capabilities = capabilities
                 if sender.player_id != room.host_player_id:
                     error_payload = {
                         "type": "ERROR",
@@ -1127,33 +1401,53 @@ class ConnectionManager:
                     }
                     payloads = []
                 else:
-                    normalized_settings = self._normalize_room_settings(settings)
-                    allowed_colors = PLAYER_COLORS[: int(normalized_settings["playerCount"])]
-                    humans = [player for player in room.players.values() if not player.is_bot]
-                    if len(humans) + normalized_settings["botCount"] > int(normalized_settings["playerCount"]) or any(
-                        player.color not in allowed_colors for player in humans
-                    ):
-                        error_payload = {
-                            "type": "ERROR",
-                            "code": "ROOM_CAPACITY_CONFLICT",
-                            "message": "The new player count is smaller than the current room roster.",
-                        }
+                    try:
+                        normalized_settings = self._normalize_room_settings(settings)
+                    except RoomSettingsError as error:
+                        error_payload = error.payload()
                         payloads = []
                     else:
-                        room.settings = normalized_settings
-                        room.actions = []
-                        room.match_started = False
-                        room.ready_players.clear()
-                        self._configure_bots_locked(room)
-                        self._reset_bot_state_locked(room)
-                        room.reset_votes.clear()
-                        self._cancel_countdown_locked(room)
-                        room.updated_at = time.time()
-                        payloads = self._connected_room_payloads(
-                            room,
-                            self._room_payload("ROOM_STATE", room, reason="settings_updated"),
+                        allowed_colors = PLAYER_COLORS[: int(normalized_settings["playerCount"])]
+                        humans = [player for player in room.players.values() if not player.is_bot]
+                        topology_capability_missing = (
+                            _is_topology_room_settings(normalized_settings)
+                            and any(
+                                TOPOLOGY_ROOM_PROTOCOL_VERSION not in player.topology_capabilities
+                                for player in humans
+                            )
                         )
-                        error_payload = None
+                        if topology_capability_missing:
+                            error_payload = {
+                                "type": "ERROR",
+                                "code": "TOPOLOGY_CAPABILITY_REQUIRED",
+                                "message": "Every room player must support board-topology-v1 before switching to a topology board.",
+                            }
+                            payloads = []
+                        elif len(humans) + normalized_settings["botCount"] > int(normalized_settings["playerCount"]) or any(
+                            player.color not in allowed_colors for player in humans
+                        ):
+                            error_payload = {
+                                "type": "ERROR",
+                                "code": "ROOM_CAPACITY_CONFLICT",
+                                "message": "The new player count is smaller than the current room roster.",
+                            }
+                            payloads = []
+                        else:
+                            room.settings = normalized_settings
+                            room.actions = []
+                            room.undo_used_count = 0
+                            room.match_started = False
+                            room.ready_players.clear()
+                            self._configure_bots_locked(room)
+                            self._reset_bot_state_locked(room)
+                            room.reset_votes.clear()
+                            self._cancel_countdown_locked(room)
+                            room.updated_at = time.time()
+                            payloads = self._connected_room_payloads(
+                                room,
+                                self._room_payload("ROOM_STATE", room, reason="settings_updated"),
+                            )
+                            error_payload = None
 
         if error_payload is not None:
             await self.send_json(websocket, error_payload)
@@ -1223,23 +1517,28 @@ class ConnectionManager:
                     }
                     payloads = []
                 else:
-                    normalized_settings = self._normalize_room_settings(
-                        {
-                            **room.settings,
-                            "startPlayer": start_player,
-                        }
-                    )
-                    room.settings = normalized_settings
-                    room.ready_players.clear()
-                    self._reset_bot_state_locked(room)
-                    room.reset_votes.clear()
-                    self._cancel_countdown_locked(room)
-                    room.updated_at = time.time()
-                    payloads = self._connected_room_payloads(
-                        room,
-                        self._room_payload("ROOM_STATE", room, reason="settings_updated"),
-                    )
-                    error_payload = None
+                    try:
+                        normalized_settings = self._normalize_room_settings(
+                            {
+                                **room.settings,
+                                "startPlayer": start_player,
+                            }
+                        )
+                    except RoomSettingsError as error:
+                        error_payload = error.payload()
+                        payloads = []
+                    else:
+                        room.settings = normalized_settings
+                        room.ready_players.clear()
+                        self._reset_bot_state_locked(room)
+                        room.reset_votes.clear()
+                        self._cancel_countdown_locked(room)
+                        room.updated_at = time.time()
+                        payloads = self._connected_room_payloads(
+                            room,
+                            self._room_payload("ROOM_STATE", room, reason="settings_updated"),
+                        )
+                        error_payload = None
 
         if error_payload is not None:
             await self.send_json(websocket, error_payload)
@@ -1350,6 +1649,12 @@ class ConnectionManager:
             "countdownEndsAt": self._countdown_ends_at_ms(room),
             "serverTimestamp": int(room.updated_at * 1000),
             "botError": room.bot_error,
+            "undo": {
+                "usedCount": room.undo_used_count,
+                "pending": room.undo_target is not None,
+                "votes": list(room.undo_votes),
+                "requiredVotes": len([player for player in room.players.values() if not player.is_bot]),
+            },
         }
         if reason:
             payload["reason"] = reason
@@ -1392,6 +1697,7 @@ class ConnectionManager:
                     return
 
                 room.actions = []
+                room.undo_used_count = 0
                 self._reset_bot_state_locked(room)
                 room.match_started = True
                 room.reset_votes.clear()
@@ -1487,6 +1793,9 @@ class ConnectionManager:
         self._cancel_bot_task_locked(room)
         room.updated_at = time.time()
         room.reset_votes.clear()
+        room.undo_votes.clear()
+        room.undo_target = None
+        room.undo_action_index = None
         # 永久离开时才重置 match_started 和 ready 状态；临时断线只取消倒计时。
         if remove_player:
             room.ready_players.discard(player_id)
@@ -1569,6 +1878,8 @@ class ConnectionManager:
                     "message": "The room is still in the lobby. Wait for everyone to get ready.",
                 },
             }
+        if room.undo_target is not None:
+            return {"error": {"type": "ERROR", "code": "UNDO_PENDING", "message": "Resolve the undo vote before playing."}}
         opponents = [
             player
             for player in self._find_other_players(room, sender_id)
@@ -1726,11 +2037,64 @@ class ConnectionManager:
         if not isinstance(settings, dict):
             settings = {}
 
+        # Detect custom/surface input before applying any legacy fallback.
+        # A malformed topology request must be rejected, never interpreted as
+        # a default triangular room.
+        if topology_settings_requested(settings):
+            player_count = settings.get("playerCount", 2)
+            if type(player_count) is not int or player_count not in (2, 3, 4, 5, 6):
+                raise RoomSettingsError(
+                    "INVALID_ROOM_PLAYERS",
+                    "Topology rooms require a playerCount from two through six.",
+                )
+            canonical = canonicalize_topology_room_settings(
+                settings,
+                list(PLAYER_COLORS[:player_count]),
+            )
+            if not canonical["ok"]:
+                first = canonical["errors"][0] if canonical["errors"] else {}
+                raise RoomSettingsError(
+                    str(first.get("code", "INVALID_TOPOLOGY_SETTINGS")),
+                    str(first.get("detail", "Topology room settings are invalid.")),
+                    list(canonical["errors"]),
+                )
+            start_player = settings.get("startPlayer", PLAYER_BLACK)
+            allowed_players = PLAYER_COLORS[:player_count]
+            if start_player not in allowed_players:
+                start_player = allowed_players[0]
+            turn_time_limit_seconds = settings.get("turnTimeLimitSeconds", DEFAULT_TURN_TIMER_SECONDS)
+            if not isinstance(turn_time_limit_seconds, int):
+                try:
+                    turn_time_limit_seconds = int(turn_time_limit_seconds)
+                except (TypeError, ValueError):
+                    turn_time_limit_seconds = DEFAULT_TURN_TIMER_SECONDS
+            turn_time_limit_seconds = max(
+                TURN_TIMER_MIN_SECONDS,
+                min(TURN_TIMER_MAX_SECONDS, turn_time_limit_seconds),
+            )
+            return {
+                "playerCount": player_count,
+                "gridSize": settings.get("gridSize", 9) if isinstance(settings.get("gridSize", 9), int) else 9,
+                "startPlayer": start_player,
+                "turnTimerEnabled": bool(settings.get("turnTimerEnabled", False)),
+                "turnTimeLimitSeconds": turn_time_limit_seconds,
+                "botCount": 0,
+                "undoEnabled": settings.get("undoEnabled") is True,
+                "undoMaxCount": max(1, min(100, settings.get("undoMaxCount", 3))) if type(settings.get("undoMaxCount", 3)) is int else 3,
+                **canonical["settings"],
+            }
+
         player_count = settings.get("playerCount", 2)
         grid_size = settings.get("gridSize", 9)
         start_player = settings.get("startPlayer", PLAYER_BLACK)
         rules_version = settings.get("rulesVersion", DEFAULT_RULES_VERSION)
+        protection_rule = settings.get("protectionRule", START_PROTECTION_SYMMETRIC)
         bot_count = settings.get("botCount", 0)
+        board_shape = settings.get("boardShape")
+        starting_mode = settings.get("startingPointMode", "default")
+        initial_positions = settings.get("initialPositions")
+        undo_enabled = settings.get("undoEnabled") is True
+        undo_max_count = settings.get("undoMaxCount", 3)
         turn_timer_enabled = bool(settings.get("turnTimerEnabled", False))
         turn_time_limit_seconds = settings.get("turnTimeLimitSeconds", DEFAULT_TURN_TIMER_SECONDS)
 
@@ -1752,19 +2116,50 @@ class ConnectionManager:
             start_player = allowed_players[0]
         if not isinstance(rules_version, str) or rules_version not in ALLOWED_RULES_VERSIONS:
             rules_version = DEFAULT_RULES_VERSION
+        if not isinstance(protection_rule, str) or protection_rule not in ALLOWED_PROTECTION_RULES:
+            protection_rule = START_PROTECTION_SYMMETRIC
         if type(bot_count) is not int or player_count < 3 or not 0 <= bot_count < player_count:
             bot_count = 0
+        if board_shape not in ("triangle", "hexagon"):
+            board_shape = "hexagon" if player_count >= 4 else "triangle"
+        if type(undo_max_count) is not int:
+            undo_max_count = 3
+        undo_max_count = max(1, min(100, undo_max_count))
+        starts = {}
+        if starting_mode in ("random", "custom") and isinstance(initial_positions, dict):
+            radius = grid_size - 1
+            used = set()
+            valid = set(initial_positions) == set(allowed_players)
+            for color in allowed_players:
+                point = initial_positions.get(color)
+                if not isinstance(point, list) or len(point) != 2 or any(type(axis) is not int for axis in point):
+                    valid = False
+                    break
+                x, y = point
+                on_board = (0 <= x <= 2 * radius and 0 <= y <= 2 * radius and radius <= x + y <= 3 * radius) if board_shape == "hexagon" else (x >= 0 and y >= 0 and x + y <= radius)
+                if not on_board or (x, y) in used:
+                    valid = False
+                    break
+                used.add((x, y))
+            if valid:
+                starts = {"startingPointMode": starting_mode, "initialPositions": {color: list(initial_positions[color]) for color in allowed_players}}
         if bot_count:
-            rules_version = TERRITORY_RULE_V2
+            if rules_version == TERRITORY_RULE_V1:
+                rules_version = DEFAULT_RULES_VERSION
 
         return {
             "playerCount": player_count,
+            "boardShape": board_shape,
             "gridSize": grid_size,
             "startPlayer": start_player,
             "rulesVersion": rules_version,
+            "protectionRule": protection_rule,
             "turnTimerEnabled": turn_timer_enabled,
             "turnTimeLimitSeconds": turn_time_limit_seconds,
             "botCount": bot_count,
+            "undoEnabled": undo_enabled,
+            "undoMaxCount": undo_max_count,
+            **starts,
         }
 
     def _room_snapshot(self, room: Room) -> Dict[str, Any]:

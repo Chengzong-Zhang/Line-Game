@@ -1,0 +1,125 @@
+{
+  "schema": "lifeline-heuristic-cell-exhaustion-observation-v1",
+  "status": "OBSERVED_FIRST_BUDGET_EXHAUSTION_NOT_REPAIRED",
+  "recordedAt": "2026-10-22T22:58:54.567Z",
+  "run": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1",
+  "protocolIdentity": "d3a4b8333118b852a6b37c57c95e99c2449c2c279eb0b85b31a86b82c5326b55",
+  "sampleId": "late-p4-s15-r4-validation-ply96",
+  "cell": "candidate-1-h12-medium",
+  "budget": {
+    "schema": "lifeline-heuristic-distillation-unqualified-cell-absolute-budget-v1",
+    "identity": "d3a4b8333118b852a6b37c57c95e99c2449c2c279eb0b85b31a86b82c5326b55",
+    "cellIdentity": "781941c514de39fd3934da77568e18df12b05c350f4aa650bb1cb31e276f6ab1",
+    "timeMs": 30000,
+    "createdEpochMs": 1792709726824,
+    "originalDeadlineEpochMs": 1792709756824,
+    "noResumeBudgetExtension": true
+  },
+  "result": {
+    "schema": "lifeline-heuristic-distillation-unqualified-cell-record-v1",
+    "identity": "d3a4b8333118b852a6b37c57c95e99c2449c2c279eb0b85b31a86b82c5326b55",
+    "leafContractIdentity": "a692a33cef18892f711f6c3e0df6a48c2f36a3eb73ad10ef3376c407557b9e82",
+    "cellBudgetSha256": "70a59f9bbffa4f0b58ecf0bc6ef2a504170fe5f634b1c2b164f92ac7d2a79978",
+    "elapsedWallMs": 30004,
+    "status": "BUDGET_EXHAUSTED",
+    "actions": 11,
+    "point": [
+      15,
+      25
+    ],
+    "horizon": 12,
+    "response": "medium",
+    "elapsedMs": 2062.432099999998,
+    "checkpointCellIdentity": "781941c514de39fd3934da77568e18df12b05c350f4aa650bb1cb31e276f6ab1",
+    "eligible": false
+  },
+  "checkpointSummary": {
+    "actions": 11,
+    "elapsedMs": 1906.6114000000016,
+    "mtimeMs": 1792709756673.2983
+  },
+  "segments": [
+    {
+      "launch": {
+        "attempt": 131,
+        "host_pid": 77784,
+        "worker_pid": 100264,
+        "started_epoch_ms": 1792709696769,
+        "identity": "b202299a1baceb4627d5abc9f551d7d68c8239ccfe8a07cae60295ada217dd3a"
+      },
+      "exit": {
+        "attempt": 131,
+        "host_pid": 77784,
+        "worker_pid": 100264,
+        "started_epoch_ms": 1792709696769,
+        "identity": "b202299a1baceb4627d5abc9f551d7d68c8239ccfe8a07cae60295ada217dd3a",
+        "exit_code": 75,
+        "signal": null,
+        "cancelled": null,
+        "finished_epoch_ms": 1792709726965
+      }
+    },
+    {
+      "launch": {
+        "attempt": 132,
+        "host_pid": 34536,
+        "worker_pid": 71876,
+        "started_epoch_ms": 1792709729371,
+        "identity": "b202299a1baceb4627d5abc9f551d7d68c8239ccfe8a07cae60295ada217dd3a"
+      },
+      "exit": {
+        "attempt": 132,
+        "host_pid": 34536,
+        "worker_pid": 71876,
+        "started_epoch_ms": 1792709729371,
+        "identity": "b202299a1baceb4627d5abc9f551d7d68c8239ccfe8a07cae60295ada217dd3a",
+        "exit_code": 75,
+        "signal": null,
+        "cancelled": null,
+        "finished_epoch_ms": 1792709759599
+      }
+    }
+  ],
+  "timing": {
+    "cellCreatedDuringAttempt": 131,
+    "createdToYieldExitMs": 141,
+    "noWorkerBetweenSegmentsMs": 2406,
+    "nextWorkerStartToResultMs": 27457,
+    "diagnosticCumulativeCellEvaluationMs": 2062.432099999998,
+    "minimumNextWorkerTimeOutsideCurrentCellEvaluationMs": 25394.567900000002,
+    "wallDeadlineOverrunMs": 4
+  },
+  "findings": [
+    "Original cell absolute deadline was retained across expected exit75/YIELD; neither pause nor abnormal exit occurred in these two attempts.",
+    "Only the 2406ms interval from attempt131 exit to attempt132 worker start is proven to have no worker; the rest is not claimed to be idle.",
+    "The cell diagnostic timer bounds the current evaluateCell invocation including state clone/replay/native action and callback time; missing earlier pre-checkpoint work can only make this conservative.",
+    "At least 25394.5679ms after the new worker start occurred before this current cell evaluation. Existing worker recovery/context/source verification/counter restoration/preceding-unit reconstruction are in that region, but this receipt does not identify their individual costs.",
+    "The frozen job continues with this state omitted, without retries, new cell budget, relabel, replacement sample or threshold change."
+  ],
+  "coverageObservation": {
+    "recordedAt": "2026-10-22T22:57:54.275Z",
+    "affectedBucket": "p4/validation/late",
+    "fixedStates": 4,
+    "exhaustedStates": 1,
+    "eligibleAlreadyComplete": 0,
+    "pendingStates": 3,
+    "nonemptyGateStillPossible": true,
+    "boundary": "Actual final coverage is not yet established; requires full union and independent assembly audit. Other p5/p6 validation buckets were also still pending."
+  },
+  "refs": {
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r4-validation-ply96\\candidate-1-h12-medium.budget.json": "70a59f9bbffa4f0b58ecf0bc6ef2a504170fe5f634b1c2b164f92ac7d2a79978",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r4-validation-ply96\\candidate-1-h12-medium.json": "ef3c29b837fddab5852c538a037f7da91689ef16758bc0d2ea09e98468061b4a",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r4-validation-ply96\\candidate-1-h12-medium.checkpoint.json": "7b0aeb1859878f9be88398faeb50742e989e6a6c938213606a0af86ed74e4890",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\worker-131.launch.json": "c762251a57a12e5e09de7419ead1d0a59a6d589c98a65b7fe3eafe02676e9190",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\worker-131.exit.json": "85f11a75d8265ea002cd189a7457ce3f640d7353a52c0f869cb11d989e9becfa",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\worker-132.launch.json": "4fdfc7bbe5b8a6a0ef6a4c9fe3ee0c69bfa286cd9209388ec13d9785227b6978",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\worker-132.exit.json": "c2f667ab6d87c5cab533b2f7626f7eed408cccabebffee24ba745e2468f2179c",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v1.mjs": "55b8706e302fa904aaae9b49b2f8b6a29b1b82503d702b786d2d0e5f4c31ea06",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-v3.mjs": "2f7309cb9161fd2c3b0d93398444d7b7630d0c993eae41e1e9559393100f3bbd",
+    "C:\\coding\\py\\line game\\web\\tools\\assemble-multiplayer-heuristic-v1.mjs": "bf8b98ab52ecb712345f2f6a4552e82b5cc410cde552c369fe95f6c738a728fc"
+  },
+  "limits": [
+    "Read-only provenance/timing observation; not a full run audit or exact per-phase profile.",
+    "The current active run and all frozen implementations are unchanged."
+  ]
+}

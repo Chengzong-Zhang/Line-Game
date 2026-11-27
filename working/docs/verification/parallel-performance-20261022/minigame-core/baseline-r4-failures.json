@@ -1,0 +1,35 @@
+{
+  "status": "BASELINE_ALREADY_FAILING",
+  "scope": "Exact unchanged frozen-r4 suite, pre-integration engine injected at bundle load only",
+  "baselineSha256": "9d88e2716134355b1388a98f9a36679e3f68f370c6cb00e4501d4cf8cdf3758e",
+  "suiteSha256": "206bb234fc04de7b6004baa028db06491d3ac807249e0453abb6c44e0b93219c",
+  "wrapperSha256": "14401f98fa2f1eb6c3238c7bf8ab4bedfe8064892e521e0c1d1a5e6fd290b481",
+  "adaptedSha256": "026afd2789634a363c2c0db06c9223d01901501d072a86e3a0b39d3a97021942",
+  "baselineExitCode": 1,
+  "baselinePass": 5,
+  "baselineFail": 3,
+  "sameFailureNamesAndAssertions": true,
+  "injectedEngineLoads": {
+    "paths": [
+      "C:\\Users\\zcz\\.codex\\worktrees\\wechat-minigame\\line game\\web\\web前端\\GameEngine.js",
+      "C:\\Users\\zcz\\.codex\\worktrees\\wechat-minigame\\line game\\web\\web前端\\GameEngine.js"
+    ],
+    "sourceSha256": "9d88e2716134355b1388a98f9a36679e3f68f370c6cb00e4501d4cf8cdf3758e"
+  },
+  "integrationPass": 53,
+  "integrationFail": 3,
+  "failures": [
+    {
+      "name": "all 302 rule and snapshot checkpoints match frozen r4, including all six starters and precise terminal areas",
+      "assertion": "    3p-5-black-moves/6\n    + actual - expected\n    ... Skipped lines\n    \n      {\n        area: {\n          BLACK: 0,\n          PURPLE: 0,\n          WHITE: 6\n    ...\n        gameOver: false,\n    +   snapshotHash: 'sha256:46dcf7e35cda7a741d992c348bd7022be0be39b2626756d58a29c773955ac546',\n    +   stateHash: 'sha256:b0e925302f61fea4129c021c2b3ff0dc049d027f9cba6e858bf3d22cb94816c3',\n    -   snapshotHash: 'sha256:569b4179a4b627bdba2250b19730149643877dd6f5a57b8dcdfba3f688c94e17',\n    -   stateHash: 'sha256:6eec0af124c692a1d2cb17ec704f92132415aed3c04557fb7ac7da32c42bbdc9',\n        turnCount: 6,\n        winner: null\n      }\n    "
+    },
+    {
+      "name": "every replay preserves frozen hashes and imports through the canonical hash adapter",
+      "assertion": "    3p-5-black-moves\n    + actual - expected\n    \n      {\n    +   canonicalDocumentHash: 'sha256:68a4719e75402e43525c0ae8f3af603dea4de9aee9b2e7c773b604b7f29efca3',\n    -   canonicalDocumentHash: 'sha256:a602ecb3a712a508e7cb4d269e12d2a1509b73e7934b48a286f9b92d2977e769',\n        eventCount: 6,\n    +   finalEventHash: 'sha256:06265b28ae4d2d22dac692be5dfc7e40d04e0e4500d40595f4eb25247b388a53',\n    +   finalStateHash: 'sha256:b0e925302f61fea4129c021c2b3ff0dc049d027f9cba6e858bf3d22cb94816c3'\n    -   finalEventHash: 'sha256:44832a5f9675f21273c9d15d149d473baaf5d9280ea8678d836f2f0749325981',\n    -   finalStateHash: 'sha256:6eec0af124c692a1d2cb17ec704f92132415aed3c04557fb7ac7da32c42bbdc9'\n      }\n    "
+    },
+    {
+      "name": "six-seat settings round-trip through the existing local-session schema without adding Web role data",
+      "assertion": "    Expected values to be strictly equal:\n    + actual - expected\n    \n    + 'sha256:b0e925302f61fea4129c021c2b3ff0dc049d027f9cba6e858bf3d22cb94816c3'\n    - 'sha256:6eec0af124c692a1d2cb17ec704f92132415aed3c04557fb7ac7da32c42bbdc9'\n    "
+    }
+  ]
+}

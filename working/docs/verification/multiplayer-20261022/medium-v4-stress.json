@@ -1,0 +1,528 @@
+{
+  "status": "PASS-MEDIUM-V4-SIX-MID-LATE-POSITIONS",
+  "command": "node web/web前端/tests/benchmark-multiplayer-medium-v4.mjs",
+  "sourceHashes": {
+    "GameEngine.js": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "MultiplayerModel.js": "e045e67ae0c3789ca88e602727672b7807d92a92718770dfcf107fcd95321747",
+    "MultiplayerRuntime.js": "7b648c633ff1394e8c4ec6096eed23baa85e8231a0b72fa60cc79c9c5ba035b7",
+    "ThreePlayerRuntime.js": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+    "ThreePlayerModels.js": "a8550793e8be9e58831f79f22af718c933ea99e1f7420b18053fe4d3a66ac3ca",
+    "ThreePlayerAI.js": "edfa92c657fa28a617f18586191a09686336af15843a8423a07b863743e0381b",
+    "ThreePlayerSearchAI.js": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+    "ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+    "HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "three-player-search-v4-round12.json": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+    "benchmark-multiplayer-medium-v4.mjs": "ed182b90dff875c92324611e83a4ffcecf839d2a1100037a9d975714e6a12ffe"
+  },
+  "node": "v22.22.3",
+  "workerDecisionTimeoutMs": 3000,
+  "rows": [
+    {
+      "id": "p3-s7-middle",
+      "gridSize": 7,
+      "actions": 12,
+      "generatingGameActions": 35,
+      "generatingGameTerminal": true,
+      "fixture_sha256": "59f70dccfac1e1e3b35c2cfdfe391a57d0a09200eba81f8a3d8f57e3f61af4e9",
+      "status": "COMPLETE",
+      "elapsedMs": 275.4289,
+      "legal": true,
+      "sourceUnchanged": true,
+      "modelId": "three-player-search-v4-round12",
+      "chosen": [
+        2,
+        4
+      ],
+      "search": {
+        "simulations": 6,
+        "simulatedActions": 78,
+        "terminalLeaves": 0,
+        "elapsedMs": 274,
+        "evaluated": [
+          {
+            "point": [
+              2,
+              4
+            ],
+            "baseScore": 1.3349589365351548,
+            "score": 0.6807249520506887,
+            "margin": 0.10714285714285714,
+            "leaves": [
+              {
+                "value": 0.7343903537215493,
+                "margin": 0.10714285714285714,
+                "terminal": false,
+                "areas": {
+                  "BLACK": 13,
+                  "WHITE": 0,
+                  "PURPLE": 10
+                }
+              },
+              {
+                "value": 0.6270595503798282,
+                "margin": 0.10714285714285714,
+                "terminal": false,
+                "areas": {
+                  "BLACK": 10,
+                  "WHITE": 7,
+                  "PURPLE": 7
+                }
+              }
+            ],
+            "visits": 2
+          },
+          {
+            "point": [
+              2,
+              1
+            ],
+            "baseScore": 1.904080949145766,
+            "score": 0.01044222080456079,
+            "margin": -0.4107142857142857,
+            "leaves": [
+              {
+                "value": 0.01373122242650505,
+                "margin": -0.35714285714285715,
+                "terminal": false,
+                "areas": {
+                  "BLACK": 0,
+                  "WHITE": 10,
+                  "PURPLE": 10
+                }
+              },
+              {
+                "value": 0.007153219182616531,
+                "margin": -0.4642857142857143,
+                "terminal": false,
+                "areas": {
+                  "BLACK": 0,
+                  "WHITE": 13,
+                  "PURPLE": 9
+                }
+              }
+            ],
+            "visits": 2
+          },
+          {
+            "point": [
+              3,
+              2
+            ],
+            "baseScore": 0.6257994277778163,
+            "score": 0.004115096767670679,
+            "margin": -0.48214285714285715,
+            "leaves": [
+              {
+                "value": 0.00399666178108472,
+                "margin": -0.4642857142857143,
+                "terminal": false,
+                "areas": {
+                  "BLACK": 0,
+                  "WHITE": 13,
+                  "PURPLE": 12
+                }
+              },
+              {
+                "value": 0.0042335317542566385,
+                "margin": -0.5,
+                "terminal": false,
+                "areas": {
+                  "BLACK": 0,
+                  "WHITE": 9,
+                  "PURPLE": 14
+                }
+              }
+            ],
+            "visits": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "p3-s7-late",
+      "gridSize": 7,
+      "actions": 23,
+      "generatingGameActions": 35,
+      "generatingGameTerminal": true,
+      "fixture_sha256": "f76b9312e177b78d8b10728ff102efc9a8406a79b7d09765d18cc123adbd860d",
+      "status": "COMPLETE",
+      "elapsedMs": 169.0148999999999,
+      "legal": true,
+      "sourceUnchanged": true,
+      "modelId": "three-player-search-v4-round12",
+      "chosen": [
+        4,
+        1
+      ],
+      "search": {
+        "simulations": 4,
+        "simulatedActions": 45,
+        "terminalLeaves": 4,
+        "elapsedMs": 167,
+        "evaluated": [
+          {
+            "point": [
+              4,
+              1
+            ],
+            "baseScore": -0.8510445367649836,
+            "score": 1,
+            "margin": 0.25,
+            "leaves": [
+              {
+                "value": 1,
+                "margin": 0.25,
+                "terminal": true,
+                "areas": {
+                  "BLACK": 4,
+                  "WHITE": 14,
+                  "PURPLE": 7
+                }
+              },
+              {
+                "value": 1,
+                "margin": 0.25,
+                "terminal": true,
+                "areas": {
+                  "BLACK": 4,
+                  "WHITE": 14,
+                  "PURPLE": 7
+                }
+              }
+            ],
+            "visits": 2
+          },
+          {
+            "point": [
+              0,
+              3
+            ],
+            "baseScore": -0.9705642417699339,
+            "score": 1,
+            "margin": 0.25,
+            "leaves": [
+              {
+                "value": 1,
+                "margin": 0.25,
+                "terminal": true,
+                "areas": {
+                  "BLACK": 4,
+                  "WHITE": 14,
+                  "PURPLE": 7
+                }
+              },
+              {
+                "value": 1,
+                "margin": 0.25,
+                "terminal": true,
+                "areas": {
+                  "BLACK": 4,
+                  "WHITE": 14,
+                  "PURPLE": 7
+                }
+              }
+            ],
+            "visits": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "p3-s7-last-nonterminal",
+      "gridSize": 7,
+      "actions": 34,
+      "generatingGameActions": 35,
+      "generatingGameTerminal": true,
+      "fixture_sha256": "7dae1e3f225da4cd9cd930bfddf41ab442515690a3295616688e740a8cd10dbc",
+      "status": "COMPLETE",
+      "elapsedMs": 5.454200000000128,
+      "legal": true,
+      "sourceUnchanged": true,
+      "modelId": "three-player-search-v4-round12",
+      "chosen": [
+        0,
+        2
+      ],
+      "search": {
+        "simulations": 0,
+        "simulatedActions": 0,
+        "terminalLeaves": 0,
+        "elapsedMs": 4,
+        "evaluated": [],
+        "forcedMove": true
+      }
+    },
+    {
+      "id": "p3-s9-middle",
+      "gridSize": 9,
+      "actions": 17,
+      "generatingGameActions": 52,
+      "generatingGameTerminal": true,
+      "fixture_sha256": "4871878f1aa45a175900a881488dc9ea6eee4bac83a300184d0e8cd7ca63a8c1",
+      "status": "COMPLETE",
+      "elapsedMs": 413.68309999999997,
+      "legal": true,
+      "sourceUnchanged": true,
+      "modelId": "three-player-search-v4-round12",
+      "chosen": [
+        3,
+        3
+      ],
+      "search": {
+        "simulations": 6,
+        "simulatedActions": 78,
+        "terminalLeaves": 0,
+        "elapsedMs": 411,
+        "evaluated": [
+          {
+            "point": [
+              3,
+              3
+            ],
+            "baseScore": 0.2115536847209799,
+            "score": 0.09500221292464742,
+            "margin": -0.26666666666666666,
+            "leaves": [
+              {
+                "value": 0.1785179926875159,
+                "margin": -0.13333333333333333,
+                "terminal": false,
+                "areas": {
+                  "BLACK": 15,
+                  "WHITE": 0,
+                  "PURPLE": 9
+                }
+              },
+              {
+                "value": 0.011486433161778935,
+                "margin": -0.4,
+                "terminal": false,
+                "areas": {
+                  "BLACK": 0,
+                  "WHITE": 27,
+                  "PURPLE": 9
+                }
+              }
+            ],
+            "visits": 2
+          },
+          {
+            "point": [
+              2,
+              3
+            ],
+            "baseScore": 0.1639633508528714,
+            "score": 0.049013804952585636,
+            "margin": -0.3333333333333333,
+            "leaves": [
+              {
+                "value": 0.003956728282663834,
+                "margin": -0.5111111111111111,
+                "terminal": false,
+                "areas": {
+                  "BLACK": 31,
+                  "WHITE": 0,
+                  "PURPLE": 8
+                }
+              },
+              {
+                "value": 0.09407088162250744,
+                "margin": -0.15555555555555556,
+                "terminal": false,
+                "areas": {
+                  "BLACK": 14,
+                  "WHITE": 16,
+                  "PURPLE": 9
+                }
+              }
+            ],
+            "visits": 2
+          },
+          {
+            "point": [
+              2,
+              2
+            ],
+            "baseScore": 0.796179553383901,
+            "score": 0.04435594386625695,
+            "margin": -0.25555555555555554,
+            "leaves": [
+              {
+                "value": 0.04562956165097839,
+                "margin": -0.24444444444444444,
+                "terminal": false,
+                "areas": {
+                  "BLACK": 18,
+                  "WHITE": 15,
+                  "PURPLE": 7
+                }
+              },
+              {
+                "value": 0.04308232608153552,
+                "margin": -0.26666666666666666,
+                "terminal": false,
+                "areas": {
+                  "BLACK": 20,
+                  "WHITE": 13,
+                  "PURPLE": 8
+                }
+              }
+            ],
+            "visits": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "p3-s9-late",
+      "gridSize": 9,
+      "actions": 34,
+      "generatingGameActions": 52,
+      "generatingGameTerminal": true,
+      "fixture_sha256": "9d2f879693ad31ff88d539d5f9e889484a8ce04c476eeb0e18be0fa2614ef96f",
+      "status": "COMPLETE",
+      "elapsedMs": 364.4214999999999,
+      "legal": true,
+      "sourceUnchanged": true,
+      "modelId": "three-player-search-v4-round12",
+      "chosen": [
+        4,
+        2
+      ],
+      "search": {
+        "simulations": 6,
+        "simulatedActions": 78,
+        "terminalLeaves": 2,
+        "elapsedMs": 362,
+        "evaluated": [
+          {
+            "point": [
+              4,
+              2
+            ],
+            "baseScore": 3.4423119244343394,
+            "score": 1,
+            "margin": 0.3111111111111111,
+            "leaves": [
+              {
+                "value": 1,
+                "margin": 0.3111111111111111,
+                "terminal": true,
+                "areas": {
+                  "BLACK": 10,
+                  "WHITE": 24,
+                  "PURPLE": 10
+                }
+              },
+              {
+                "value": 1,
+                "margin": 0.3111111111111111,
+                "terminal": true,
+                "areas": {
+                  "BLACK": 10,
+                  "WHITE": 24,
+                  "PURPLE": 10
+                }
+              }
+            ],
+            "visits": 2
+          },
+          {
+            "point": [
+              5,
+              2
+            ],
+            "baseScore": 2.400428156802441,
+            "score": 0.9142046961404143,
+            "margin": 0.24444444444444444,
+            "leaves": [
+              {
+                "value": 0.9142046961404143,
+                "margin": 0.24444444444444444,
+                "terminal": false,
+                "areas": {
+                  "BLACK": 12,
+                  "WHITE": 23,
+                  "PURPLE": 9
+                }
+              },
+              {
+                "value": 0.9142046961404143,
+                "margin": 0.24444444444444444,
+                "terminal": false,
+                "areas": {
+                  "BLACK": 12,
+                  "WHITE": 23,
+                  "PURPLE": 9
+                }
+              }
+            ],
+            "visits": 2
+          },
+          {
+            "point": [
+              5,
+              0
+            ],
+            "baseScore": 2.5860980123859787,
+            "score": 0.901557065371353,
+            "margin": 0.24444444444444444,
+            "leaves": [
+              {
+                "value": 0.8840829912684344,
+                "margin": 0.2222222222222222,
+                "terminal": false,
+                "areas": {
+                  "BLACK": 10,
+                  "WHITE": 22,
+                  "PURPLE": 12
+                }
+              },
+              {
+                "value": 0.9190311394742717,
+                "margin": 0.26666666666666666,
+                "terminal": false,
+                "areas": {
+                  "BLACK": 10,
+                  "WHITE": 23,
+                  "PURPLE": 11
+                }
+              }
+            ],
+            "visits": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "p3-s9-last-nonterminal",
+      "gridSize": 9,
+      "actions": 51,
+      "generatingGameActions": 52,
+      "generatingGameTerminal": true,
+      "fixture_sha256": "143f0484de440ad1a7b86267b5f755b2c1d934be4129e4651e3457c156e252f3",
+      "status": "COMPLETE",
+      "elapsedMs": 6.6150000000002365,
+      "legal": true,
+      "sourceUnchanged": true,
+      "modelId": "three-player-search-v4-round12",
+      "chosen": [
+        5,
+        0
+      ],
+      "search": {
+        "simulations": 0,
+        "simulatedActions": 0,
+        "terminalLeaves": 0,
+        "elapsedMs": 5,
+        "evaluated": [],
+        "forcedMove": true
+      }
+    }
+  ],
+  "boundaries": "Six deterministic canonical random prefixes on 3-player size 7/9, production medium v4. Decision time includes complete getTopMoves but excludes asset load and fixture replay; Node workers, not browser interaction or every position."
+}

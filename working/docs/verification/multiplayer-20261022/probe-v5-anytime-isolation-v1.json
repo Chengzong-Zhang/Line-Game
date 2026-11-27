@@ -1,0 +1,120 @@
+{
+  "status": "PASS_INDEPENDENT_ANYTIME_CALLER_CACHE_AND_EXCEPTION_ISOLATION",
+  "mode": "live-opt-in",
+  "sourceHashes": {
+    "../GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "../../tools/experiments/MultiplayerAnytimeRollout.mjs": "8528c840430fb34c4a2f92c3fec97bd86b5860cc26442ffa11ddcd25cfb5593f",
+    "./verify-multiplayer-anytime-isolation.mjs": "1658fe13c7d79a9288690800a2e8c5079668690f66715d12b4942f4a511d85ca",
+    "../MultiplayerRollout.js": "7803eb76e9cb7ed35468af2ba0d9f18859ab07582091902045e5476a5372abbd"
+  },
+  "rows": [
+    {
+      "players": 3,
+      "mode": "native-poll-timeout",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": true,
+      "nativeTraversalMethodsUnchanged": true
+    },
+    {
+      "players": 3,
+      "mode": "canonical-exception",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": true,
+      "nativeTraversalMethodsUnchanged": true
+    },
+    {
+      "players": 3,
+      "mode": "policy-exception",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": false,
+      "nativeTraversalMethodsUnchanged": null
+    },
+    {
+      "players": 4,
+      "mode": "native-poll-timeout",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": true,
+      "nativeTraversalMethodsUnchanged": true
+    },
+    {
+      "players": 4,
+      "mode": "canonical-exception",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": true,
+      "nativeTraversalMethodsUnchanged": true
+    },
+    {
+      "players": 4,
+      "mode": "policy-exception",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": false,
+      "nativeTraversalMethodsUnchanged": null
+    },
+    {
+      "players": 5,
+      "mode": "native-poll-timeout",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": true,
+      "nativeTraversalMethodsUnchanged": true
+    },
+    {
+      "players": 5,
+      "mode": "canonical-exception",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": true,
+      "nativeTraversalMethodsUnchanged": true
+    },
+    {
+      "players": 5,
+      "mode": "policy-exception",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": false,
+      "nativeTraversalMethodsUnchanged": null
+    },
+    {
+      "players": 6,
+      "mode": "native-poll-timeout",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": true,
+      "nativeTraversalMethodsUnchanged": true
+    },
+    {
+      "players": 6,
+      "mode": "canonical-exception",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": true,
+      "nativeTraversalMethodsUnchanged": true
+    },
+    {
+      "players": 6,
+      "mode": "policy-exception",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": false,
+      "nativeTraversalMethodsUnchanged": null
+    }
+  ],
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-anytime-isolation.mjs",
+    "--live",
+    "docs/verification/multiplayer-20261022/probe-v5-anytime-isolation-v1.json"
+  ],
+  "boundaries": [
+    "Deterministic fault injection, not a wall-clock or strength benchmark.",
+    "Audits the opt-in live rollout mode; performs no runtime edit."
+  ]
+}

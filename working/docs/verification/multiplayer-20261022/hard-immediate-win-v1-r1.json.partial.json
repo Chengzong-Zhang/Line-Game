@@ -1,0 +1,59 @@
+{
+  "schema": "lifeline-hard-immediate-win-regression-v1",
+  "status": "RUNNING",
+  "expectedCases": 32,
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-hard-immediate-win-v1.mjs",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\hard-immediate-win-v1-r1.json"
+  ],
+  "output": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\hard-immediate-win-v1-r1.json",
+  "journalName": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\hard-immediate-win-v1-r1.json.cases.ndjson",
+  "baseline": "C:\\coding\\py\\line game\\web\\web前端\\tests\\fixtures\\MultiplayerHardRollout.before-immediate-win-v1.txt",
+  "baselineSha256": "3cdeeb39220041125038fcfe7c279740d14f84e1b563dd42416d3df121692c31",
+  "sourceHashesBefore": {
+    "AIEngine.js": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+    "AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "baseline-fixture": "3cdeeb39220041125038fcfe7c279740d14f84e1b563dd42416d3df121692c31",
+    "GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "MultiplayerHardRollout.js": "436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a",
+    "MultiplayerHardValue.js": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "MultiplayerNativeGeometry.js": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+    "MultiplayerSearch.js": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+    "tests/verify-multiplayer-hard-immediate-win-v1.mjs": "4a4f0eabb0a8bba2d1a6cba03f906a3388107420a126fda6d741a6cb7cdde6d1"
+  },
+  "parameters": {
+    "gridSize": 5,
+    "playerCounts": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "thresholds": [
+      0.02,
+      1
+    ],
+    "publicationModes": [
+      false,
+      true
+    ],
+    "responsePolicies": 2,
+    "ordinaryRolloutPlies": [
+      0
+    ],
+    "ordinaryTimeMs": 10000,
+    "ordinaryNodeBudget": 50000,
+    "safetyWallMs": 60000,
+    "maxCases": 32
+  },
+  "limits": [
+    "Exactly 32 bounded size-5 correctness cases; not training, strength, browser, bundle or speed evidence.",
+    "Threshold 1 is a legal controlled sticky-incumbent trigger, not a reproduced natural loss at the default 0.02.",
+    "Future-terminal scheduling, deadline and exception injections are test-only; they do not establish native policy strength.",
+    "The deadline replacement runs 64 artificial index probes at the _updateTerritories entry before nativeUpdate runs; it tests the real canonical deadline wrapper and cleanup, not interruption inside native scoring work.",
+    "The 60-second boundary check cannot preempt synchronous work and is not an AI latency acceptance threshold.",
+    "An independent parent process must enforce the admitted 55-second execution plus 5-second cleanup limit; no automatic retries.",
+    "Only complete individual case records are durable. A partial report or terminated process is not a passing regression."
+  ]
+}

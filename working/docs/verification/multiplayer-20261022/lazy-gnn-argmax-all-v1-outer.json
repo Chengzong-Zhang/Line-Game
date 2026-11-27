@@ -1,0 +1,18 @@
+{
+  "command": [
+    "node",
+    "web/tools/experiments/verify-multiplayer-lazy-gnn-argmax-v1.mjs",
+    "--scope",
+    "all",
+    "--max-ms",
+    "60000",
+    "--output",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\lazy-gnn-argmax-all-v1.json"
+  ],
+  "exitCode": 0,
+  "timedOut": false,
+  "outerMaximumWallSeconds": 75,
+  "elapsedSeconds": 7.172,
+  "stdout": "{\"status\":\"PASS_LAZY_GNN_ARGMAX_CORRECTNESS\",\"scope\":\"all\",\"checks\":118,\"elapsedMs\":7037.398300000001}\n",
+  "stderr": ""
+}

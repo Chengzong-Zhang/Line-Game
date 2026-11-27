@@ -1,0 +1,408 @@
+{
+  "schema": "lifeline-hard-edge-policy-throughput-v1",
+  "status": "PASS_FIXED_WORK_THROUGHPUT",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\benchmark-hard-edge-policy-v1.mjs",
+    "docs/verification/multiplayer-20261022/hard-edge-policy-throughput-v1.json"
+  ],
+  "manifestSha256": "ff7d22c9d38d4286311c33f8cb4f08a5a6fd58b6d37a3b4a678e351a8d65a59e",
+  "sourceHashes": {
+    "../../web前端/MultiplayerRollout.js": "645356436f1900c69837e867e702ee63c5ff04a8494d3069faa9508b4202d805",
+    "../../web前端/MultiplayerRuntime.js": "f7c63ec64a32a9af50b4861b77d41594e4dd73f890fbd5b72a39ca8d59a63f7f",
+    "../../web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "../../web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../../web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../multiplayer-heuristic-value-v2.mjs": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "../../web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "../../web前端/ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "../../web前端/MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "../../web前端/ThreePlayerRuntime.js": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+    "../../web前端/ThreePlayerModels.js": "a8550793e8be9e58831f79f22af718c933ea99e1f7420b18053fe4d3a66ac3ca",
+    "../../web前端/ThreePlayerAI.js": "edfa92c657fa28a617f18586191a09686336af15843a8423a07b863743e0381b",
+    "../../web前端/ThreePlayerSearchAI.js": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+    "../../web前端/ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+    "../../web前端/HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "../../web前端/assets/research-ai/three-player-search-v4-round12.json": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+    "../../web前端/assets/research-ai/three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "../../web前端/assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "./prepare-hard-heuristic-anytime-v1.mjs": "5102778691de1c56f9a7f97766f1799d0daa2b21925561a4eb4f59cbdaa5fb10",
+    "./verify-hard-heuristic-anytime-v1.mjs": "0a1f0d406822133b08d580b324d81f717f26445d3ee8e31c313f1ac971b10d93",
+    "./MultiplayerHardHeuristicOracle.generated.mjs": "0ee626bea6ec4cbc9177c43608ab623c5610f2a2ae35ab4234e4208fedb84764",
+    "./MultiplayerHardHeuristicRollout.generated.mjs": "9c4b625fc8ea13ffb3f287af451a8006e1cae5f84f14e4fa3fd1ae881515f901",
+    "./MultiplayerHardHeuristicValue.generated.mjs": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "./MultiplayerHardHeuristicRuntime.generated.mjs": "a34e96206ea77281a0c763096b7133b0353026568d25e1e784fb7ebd2ec85363",
+    "./hard-heuristic-anytime-v1.manifest.json": "e509c359ce3ca93a93cbbcfc332b440eb4d27c18c7f867fa38ca0081557d2009",
+    "./HardDeadlineFallbackV2.mjs": "cdd43cceda9f75cd0fa6361563a34e8ec6fd07ba9115a16fc85997bd4d311da2",
+    "./MultiplayerHardHeuristicRuntimeV2.generated.mjs": "89d41f1181812f65010f8b913ff52cfd6f466da04eddf02120136eb019d22aed",
+    "./MultiplayerHardHeuristicRolloutV2.generated.mjs": "391f2f5f24fe19ea11120fb0300e846e37baacbc114a38757e03c15b3231bad2",
+    "./prepare-hard-heuristic-anytime-v2.mjs": "3fdfdff484f4782cd2b5eb57ef57dd97e016495248baa4af4839bc0e5c684538",
+    "./verify-hard-heuristic-anytime-v2.mjs": "de1cc9fd88498c6ca658a516e66b61dc48c981dd7f78a71736240ad445a29d1e",
+    "./hard-heuristic-anytime-v2.manifest.json": "8d89b9074be7a79b706a345eedfeda2d174337061e9424ebe8ff526ba41668bc",
+    "./prepare-hard-deferred-root-v1.mjs": "64f0a63561cbec8b3622020b323138cdeb500dc4d270bcb16baece529b4550b4",
+    "./MultiplayerHardDeferredRootRollout.generated.mjs": "83fa09780a7f0f06b3b1886476979a8cbd765dbc1fab11147ef40a85db4fd4d1",
+    "./MultiplayerHardDeferredRootRuntime.generated.mjs": "b7c72c4468ed83c2b22b8d25cd1d0a51c141ef1f5b2b07486fa020bc637806f8",
+    "./hard-deferred-root-v1.manifest.json": "8f1200906fd127a86500572413585824e4fdb6f2f2d72bf76f8c4b0d665f3da7",
+    "../../web前端/MultiplayerUltimateAdmission.js": "609b90a50690fbfb72701a78ac054ec4b774593dc2688866916568d30afa278f",
+    "./NativeEdgeGeometryV1.mjs": "ee1d98a1046ee1a5165a0db03db79bda91d4f810a58843fcd8403e51d0ceaccf",
+    "./prepare-hard-edge-geometry-v1.mjs": "5891349fd2280756b9ae94f4d40f2613a1e66e629355888603d01399504c8cde",
+    "./MultiplayerEdgeGeometrySearch.generated.mjs": "b6fcc70b462a56ce48b60284abedf36dabf400a88fa27115e5c702f25e2483d3",
+    "./HardEdgeGeometryFallback.generated.mjs": "d028a970dd857c990bafa6bbdb2ba91fb7e3f67fb946acbb3a967f0fa8957265",
+    "./MultiplayerHardEdgeGeometryRollout.generated.mjs": "ded7503e7277c248fdb84b436a75768e3ac864c55519160a74efd1a274cb76c0",
+    "./MultiplayerHardEdgeGeometryRuntime.generated.mjs": "095e211ee2e5e2467b4a440807c0a482f65a36ce6a5d035a5249e8513ed82fd8"
+  },
+  "sourceHashesUnchanged": true,
+  "harnessSha256": "694ff68a3b3b72b378c1c7dbf5450d56413d60ee0f59144eaaadac7e93223af0",
+  "fixtureSha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+  "protocol": {
+    "repetitions": 7,
+    "warmupsPerVariant": 1,
+    "pairedOrder": "alternate by player count and repeat",
+    "minimumPairedRatio": 1.1,
+    "minimumWinsOfSeven": 6,
+    "maximumMedianRegressionRatio": 1.05,
+    "outerBudgetMs": 45000
+  },
+  "rows": [
+    {
+      "playerCount": 3,
+      "gridSize": 15,
+      "turnCount": 128,
+      "candidates": 11,
+      "cold": {
+        "baseline": 20.495900000000006,
+        "candidate": 24.804399999999987
+      },
+      "pairs": [
+        {
+          "repeat": 0,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 16.068200000000047,
+          "baseline": 22.842599999999948
+        },
+        {
+          "repeat": 1,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 15.73230000000001,
+          "candidate": 10.785599999999931
+        },
+        {
+          "repeat": 2,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 8.158500000000004,
+          "baseline": 13.693700000000035
+        },
+        {
+          "repeat": 3,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 21.601600000000076,
+          "candidate": 10.138299999999958
+        },
+        {
+          "repeat": 4,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 5.560900000000061,
+          "baseline": 11.987300000000005
+        },
+        {
+          "repeat": 5,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 12.023900000000026,
+          "candidate": 6.019900000000007
+        },
+        {
+          "repeat": 6,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 7.997600000000034,
+          "baseline": 9.543299999999931
+        }
+      ],
+      "baselineMedianMs": 13.693700000000035,
+      "candidateMedianMs": 8.158500000000004,
+      "pairedMedianRatio": 1.6784580498866248,
+      "candidateWins": 7,
+      "improved": true,
+      "noMaterialRegression": true,
+      "exactCandidatesAndFeatures": true,
+      "stateUnchanged": true
+    },
+    {
+      "playerCount": 4,
+      "gridSize": 15,
+      "turnCount": 128,
+      "candidates": 29,
+      "cold": {
+        "candidate": 75.40149999999994,
+        "baseline": 77.80770000000007
+      },
+      "pairs": [
+        {
+          "repeat": 0,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 61.58979999999997,
+          "candidate": 44.11699999999996
+        },
+        {
+          "repeat": 1,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 37.23069999999984,
+          "baseline": 52.1241
+        },
+        {
+          "repeat": 2,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 63.08420000000001,
+          "candidate": 33.94959999999992
+        },
+        {
+          "repeat": 3,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 32.26440000000002,
+          "baseline": 47.61130000000003
+        },
+        {
+          "repeat": 4,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 56.31119999999987,
+          "candidate": 42.86759999999981
+        },
+        {
+          "repeat": 5,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 54.86239999999998,
+          "baseline": 57.73109999999997
+        },
+        {
+          "repeat": 6,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 50.38059999999996,
+          "candidate": 34.14889999999991
+        }
+      ],
+      "baselineMedianMs": 56.31119999999987,
+      "candidateMedianMs": 37.23069999999984,
+      "pairedMedianRatio": 1.400030082700573,
+      "candidateWins": 7,
+      "improved": true,
+      "noMaterialRegression": true,
+      "exactCandidatesAndFeatures": true,
+      "stateUnchanged": true
+    },
+    {
+      "playerCount": 5,
+      "gridSize": 15,
+      "turnCount": 128,
+      "candidates": 109,
+      "cold": {
+        "baseline": 117.76209999999992,
+        "candidate": 97.91719999999987
+      },
+      "pairs": [
+        {
+          "repeat": 0,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 78.17209999999977,
+          "baseline": 108.3442
+        },
+        {
+          "repeat": 1,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 105.07779999999957,
+          "candidate": 82.41350000000011
+        },
+        {
+          "repeat": 2,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 97.30729999999994,
+          "baseline": 113.26909999999998
+        },
+        {
+          "repeat": 3,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 111.9693000000002,
+          "candidate": 93.35219999999981
+        },
+        {
+          "repeat": 4,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 91.27469999999994,
+          "baseline": 108.70309999999972
+        },
+        {
+          "repeat": 5,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 122.18259999999964,
+          "candidate": 98.52029999999968
+        },
+        {
+          "repeat": 6,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 99.19340000000011,
+          "baseline": 109.2826
+        }
+      ],
+      "baselineMedianMs": 109.2826,
+      "candidateMedianMs": 93.35219999999981,
+      "pairedMedianRatio": 1.1994286155012996,
+      "candidateWins": 7,
+      "improved": true,
+      "noMaterialRegression": true,
+      "exactCandidatesAndFeatures": true,
+      "stateUnchanged": true
+    },
+    {
+      "playerCount": 6,
+      "gridSize": 15,
+      "turnCount": 128,
+      "candidates": 91,
+      "cold": {
+        "candidate": 85.84820000000036,
+        "baseline": 122.03899999999976
+      },
+      "pairs": [
+        {
+          "repeat": 0,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 92.1875,
+          "candidate": 72.66229999999996
+        },
+        {
+          "repeat": 1,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 76.80909999999949,
+          "baseline": 94.41910000000007
+        },
+        {
+          "repeat": 2,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 92.70879999999943,
+          "candidate": 77.1238999999996
+        },
+        {
+          "repeat": 3,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 73.23809999999958,
+          "baseline": 90.26080000000002
+        },
+        {
+          "repeat": 4,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 94.11689999999999,
+          "candidate": 66.50919999999951
+        },
+        {
+          "repeat": 5,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 72.97860000000037,
+          "baseline": 87.48570000000018
+        },
+        {
+          "repeat": 6,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 91.66089999999986,
+          "candidate": 76.40049999999974
+        }
+      ],
+      "baselineMedianMs": 92.1875,
+      "candidateMedianMs": 73.23809999999958,
+      "pairedMedianRatio": 1.2292697089277274,
+      "candidateWins": 7,
+      "improved": true,
+      "noMaterialRegression": true,
+      "exactCandidatesAndFeatures": true,
+      "stateUnchanged": true
+    }
+  ],
+  "error": null,
+  "workerTerminated": true,
+  "elapsedMs": 5902.227800000001,
+  "limits": [
+    "Four preexisting diagnostic positions only; same full policy work, not a strength or all-state claim.",
+    "Timing excludes construction, browser/resource loading, message transfer and UI work.",
+    "Requires exclusive CPU timing; no score/root/depth/candidate change."
+  ]
+}

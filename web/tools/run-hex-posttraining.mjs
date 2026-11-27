@@ -1,3 +1,4 @@
+import { rejectRetiredTrainingEntry } from "./training-policy-v1.mjs";
 import { readFile, mkdir, readdir, rename, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import { resolve, dirname } from "node:path";
@@ -115,6 +116,7 @@ try {
   if (!(maxSeconds > 0 && maxSeconds <= 1800) || !Number.isInteger(maxUnits) || maxUnits < 0) throw new Error("Invalid invocation budget.");
   const configBytes = await readFile(configPath);
   config = validateProtocol(JSON.parse(configBytes));
+  if (config.mode !== "FINAL") rejectRetiredTrainingEntry("run-hex-posttraining-v2");
   parent = await readModel(parentPath, "hex-player-policy-v1");
   if (canonical(parent.model.features) !== canonical(HEX_PLAYER_FEATURES)) throw new Error("Feature identity mismatch.");
   if (config.mode === "FINAL") {

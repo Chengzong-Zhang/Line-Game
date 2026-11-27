@@ -1,0 +1,62 @@
+{
+  "schema": "lifeline-unqualified-heuristic-training-draft-v1",
+  "status": "DRAFT_PENDING_FULL_MODEL_THROUGHPUT_AND_REAL_ASSEMBLY",
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "parent": {
+    "output": "local_artifacts/multiplayer-20261022/training-rollout-v1/output",
+    "verification": "local_artifacts/multiplayer-20261022/training-rollout-v1/numerical-verification.json",
+    "expectedManifestSha256": "90ac7f4ad52dab88e1406eead556cfb0e59c94269bd0480b8a5872fb0d1c02e9",
+    "expectedAssetSha256": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a",
+    "expectedVerificationSha256": "ea1ae91207ac3735d0941e70effb15863e42ab0f07f0b4aa99695b978432715e",
+    "lineage": "Continue the current multiplayer GNN parent (300 minimax/light-policy updates, 100 SAC-label refinement updates, selected 75 rollout-label updates); SAC enters through policy replay, never direct incompatible tensor copying."
+  },
+  "trainingConfig": {
+    "schema": "lifeline-heuristic-distillation-unqualified-training-v1",
+    "fixture": false,
+    "teacherQualified": false,
+    "strengthVerified": false,
+    "productionPromoted": false,
+    "candidateOnly": true,
+    "updates": 400,
+    "batchSize": 2,
+    "validationBatchSize": 4,
+    "candidateInterval": 5,
+    "seed": 2026102302,
+    "threads": 1,
+    "device": "cuda",
+    "learningRate": 0.0001,
+    "parentKL": 0.1,
+    "gradientClip": 1,
+    "workerWallSeconds": 60,
+    "maxWallSeconds": null,
+    "assemblyAuditSha256": null,
+    "recoveryVerificationSha256": "b6257841edaa387e471307d639138a9e6237e6e8a6f51808d29cab0265d6dc07",
+    "entryVerificationSha256": null,
+    "validationReserveSeconds": 40
+  },
+  "expectedSamplingUpdates": {
+    "newConditional": 240,
+    "oldMultiplayer": 120,
+    "sacReplay": 40,
+    "newPly96Plus": 192,
+    "newPly32Or64": 48,
+    "perPlayerNewPly96Plus": 48,
+    "perPlayerNewPly32Or64": 12
+  },
+  "notYetAccepted": [
+    "Actual full-model CUDA update and complete validation throughput within 60-second worker segments.",
+    "Complete fixed 109-state label selection, original omissions, and exact independent real assembly audit.",
+    "Current device-specific new-entry recovery and new typed launcher checks.",
+    "Freeze the measured absolute wall budget and actual input/proof hashes in a new runnable config; this draft must not be passed to preparation.",
+    "Candidate-specific numerical export and Node parity; original strength and browser gates remain separate."
+  ],
+  "operationalConstraint": "New adapter reserves validationReserveSeconds before full validation and checks time/markers between batches. Both initial loader plus reserve and actual full validation cost must fit the recovered 60-second segment; otherwise preparation remains blocked pending a separately validated change.",
+  "planningBudget": {
+    "proposedMaximumWallSeconds": 7200,
+    "frozen": false,
+    "basis": "At most 80 five-update candidate intervals, proxy validation 32.906 seconds, and conservative 60-second segment/restart overhead. Actual loader plus validation reserve must fit a fresh segment before launch. No time guarantee from repeated tensors."
+  }
+}

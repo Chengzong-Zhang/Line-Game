@@ -1,0 +1,2346 @@
+{
+  "status": "PASS_MATCHED_INPUT_BUDGET_PROBE",
+  "evidenceTier": "DIAGNOSTIC_ONLY",
+  "manifestSha256": "da06c748c90dae09328a964688aeea0031578d40dddfce97f70b0c7054d93506",
+  "identity": "3cc8e44e0a831ede104e15f44fe8e7d923b36a545f7f1462e05007f702c36c20",
+  "cases": [
+    {
+      "game": "ultimate-vs-hard-p6-seat0",
+      "ordinal": 0,
+      "player": "BLACK",
+      "originalPoint": [
+        5,
+        0
+      ],
+      "originalInferenceMs": 6.276799999992363,
+      "originalPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 11,
+          "selectedPoint": [
+            6,
+            0
+          ],
+          "score": 0.41663804012252287,
+          "incumbentPoint": [
+            4,
+            6
+          ],
+          "incumbentScore": 0.1811995656989002,
+          "fallbackScore": 0.1811995656989002
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 11,
+          "selectedPoint": [
+            5,
+            0
+          ],
+          "score": 0.3761167816959953,
+          "incumbentPoint": [
+            6,
+            0
+          ],
+          "incumbentScore": 0.16067769715055055,
+          "fallbackScore": 0.07269349110457907
+        }
+      ],
+      "gameSha256": "c3e10f8bf3546e15f53d7f0c09fad688aa83fd95aeee4766586fd9270b1a0563",
+      "previousStepSha256": null,
+      "variants": {
+        "full": {
+          "budgetMs": 650,
+          "elapsedMs": 652.3068,
+          "point": [
+            6,
+            0
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 11,
+              "selectedPoint": [
+                6,
+                0
+              ],
+              "score": 0.41663804012252287,
+              "incumbentPoint": [
+                4,
+                6
+              ],
+              "incumbentScore": 0.1811995656989002,
+              "fallbackScore": 0.1811995656989002
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": true,
+          "rootPreparationMs": 14.357499999999987
+        },
+        "deducted": {
+          "budgetMs": 643.7232000000076,
+          "elapsedMs": 644.2294999999999,
+          "point": [
+            6,
+            0
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 11,
+              "selectedPoint": [
+                6,
+                0
+              ],
+              "score": 0.41663804012252287,
+              "incumbentPoint": [
+                4,
+                6
+              ],
+              "incumbentScore": 0.1811995656989002,
+              "fallbackScore": 0.1811995656989002
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": true,
+          "rootPreparationMs": 5.59680000000003
+        }
+      },
+      "sameFullAndDeducted": true,
+      "fullMatchesOriginalUltimate": false
+    },
+    {
+      "game": "ultimate-vs-hard-p6-seat0",
+      "ordinal": 6,
+      "player": "BLACK",
+      "originalPoint": [
+        4,
+        2
+      ],
+      "originalInferenceMs": 7.255299999960698,
+      "originalPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 10,
+          "selectedPoint": [
+            4,
+            2
+          ],
+          "score": 0.42721051953592176,
+          "incumbentPoint": [
+            5,
+            6
+          ],
+          "incumbentScore": 0.3306349073940385,
+          "fallbackScore": 0.3306349073940385
+        }
+      ],
+      "gameSha256": "c3e10f8bf3546e15f53d7f0c09fad688aa83fd95aeee4766586fd9270b1a0563",
+      "previousStepSha256": "343a017b07403199c21b3b142ba006ff648a9b711207d5ec191820dd97491e1e",
+      "variants": {
+        "deducted": {
+          "budgetMs": 642.7447000000393,
+          "elapsedMs": 643.3755000000001,
+          "point": [
+            4,
+            2
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 10,
+              "selectedPoint": [
+                4,
+                2
+              ],
+              "score": 0.42721051953592176,
+              "incumbentPoint": [
+                5,
+                6
+              ],
+              "incumbentScore": 0.3306349073940385,
+              "fallbackScore": 0.3306349073940385
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": true,
+          "rootPreparationMs": 4.94809999999984
+        },
+        "full": {
+          "budgetMs": 650,
+          "elapsedMs": 650.4265,
+          "point": [
+            4,
+            2
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 10,
+              "selectedPoint": [
+                4,
+                2
+              ],
+              "score": 0.42721051953592176,
+              "incumbentPoint": [
+                5,
+                6
+              ],
+              "incumbentScore": 0.3306349073940385,
+              "fallbackScore": 0.3306349073940385
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": true,
+          "rootPreparationMs": 3.3333999999999833
+        }
+      },
+      "sameFullAndDeducted": true,
+      "fullMatchesOriginalUltimate": true
+    },
+    {
+      "game": "ultimate-vs-hard-p6-seat0",
+      "ordinal": 12,
+      "player": "BLACK",
+      "originalPoint": [
+        6,
+        2
+      ],
+      "originalInferenceMs": 8.460199999972247,
+      "originalPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            6,
+            2
+          ],
+          "score": 0.4381389047740931,
+          "incumbentPoint": [
+            5,
+            6
+          ],
+          "incumbentScore": 0.23644868515799092,
+          "fallbackScore": 0.23644868515799092
+        }
+      ],
+      "gameSha256": "c3e10f8bf3546e15f53d7f0c09fad688aa83fd95aeee4766586fd9270b1a0563",
+      "previousStepSha256": "c05cea90df092263895584cd5073edd2463b941c59e5e4340475d5f4ffadc560",
+      "variants": {
+        "full": {
+          "budgetMs": 650,
+          "elapsedMs": 651.1092000000003,
+          "point": [
+            6,
+            2
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 13,
+              "selectedPoint": [
+                6,
+                2
+              ],
+              "score": 0.4381389047740931,
+              "incumbentPoint": [
+                5,
+                6
+              ],
+              "incumbentScore": 0.23644868515799092,
+              "fallbackScore": 0.23644868515799092
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": true,
+          "rootPreparationMs": 3.4248999999999796
+        },
+        "deducted": {
+          "budgetMs": 641.5398000000278,
+          "elapsedMs": 646.8019999999997,
+          "point": [
+            6,
+            2
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 13,
+              "selectedPoint": [
+                6,
+                2
+              ],
+              "score": 0.4381389047740931,
+              "incumbentPoint": [
+                5,
+                6
+              ],
+              "incumbentScore": 0.23644868515799092,
+              "fallbackScore": 0.23644868515799092
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": true,
+          "rootPreparationMs": 8.604100000000017
+        }
+      },
+      "sameFullAndDeducted": true,
+      "fullMatchesOriginalUltimate": true
+    },
+    {
+      "game": "ultimate-vs-hard-p6-seat0",
+      "ordinal": 18,
+      "player": "BLACK",
+      "originalPoint": [
+        3,
+        3
+      ],
+      "originalInferenceMs": 8.584700000006706,
+      "originalPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 8,
+          "selectedPoint": [
+            3,
+            3
+          ],
+          "score": 0.40782997525279757,
+          "incumbentPoint": [
+            6,
+            3
+          ],
+          "incumbentScore": 0.20478523789792696,
+          "fallbackScore": 0.20478523789792696
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 8,
+          "selectedPoint": [
+            3,
+            3
+          ],
+          "score": 0.28979890006742975,
+          "incumbentPoint": [
+            3,
+            3
+          ],
+          "incumbentScore": 0.28979890006742975,
+          "fallbackScore": 0.13624503932208107
+        }
+      ],
+      "gameSha256": "c3e10f8bf3546e15f53d7f0c09fad688aa83fd95aeee4766586fd9270b1a0563",
+      "previousStepSha256": "0d504003e54a16f224c915b9d7407879a6d4beb9bce37e057b578501e56fe033",
+      "variants": {
+        "deducted": {
+          "budgetMs": 641.4152999999933,
+          "elapsedMs": 642.3242,
+          "point": [
+            3,
+            3
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 8,
+              "selectedPoint": [
+                3,
+                3
+              ],
+              "score": 0.40782997525279757,
+              "incumbentPoint": [
+                6,
+                3
+              ],
+              "incumbentScore": 0.20478523789792696,
+              "fallbackScore": 0.20478523789792696
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": true,
+          "rootPreparationMs": 25.678600000000188
+        },
+        "full": {
+          "budgetMs": 650,
+          "elapsedMs": 650.8572999999997,
+          "point": [
+            3,
+            3
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 8,
+              "selectedPoint": [
+                3,
+                3
+              ],
+              "score": 0.40782997525279757,
+              "incumbentPoint": [
+                6,
+                3
+              ],
+              "incumbentScore": 0.20478523789792696,
+              "fallbackScore": 0.20478523789792696
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": true,
+          "rootPreparationMs": 7.006600000000617
+        }
+      },
+      "sameFullAndDeducted": true,
+      "fullMatchesOriginalUltimate": true
+    },
+    {
+      "game": "ultimate-vs-hard-p6-seat0",
+      "ordinal": 24,
+      "player": "BLACK",
+      "originalPoint": [
+        4,
+        4
+      ],
+      "originalInferenceMs": 7.8030000000144355,
+      "originalPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 10,
+          "selectedPoint": [
+            4,
+            4
+          ],
+          "score": 0.2792298171711168,
+          "incumbentPoint": [
+            3,
+            6
+          ],
+          "incumbentScore": 0.18677064058391674,
+          "fallbackScore": 0.18677064058391674
+        }
+      ],
+      "gameSha256": "c3e10f8bf3546e15f53d7f0c09fad688aa83fd95aeee4766586fd9270b1a0563",
+      "previousStepSha256": "230f89da588b34e157e49248c2e3aeb6f4913d7ddcb28423b4f18a3914e8a2dc",
+      "variants": {
+        "full": {
+          "budgetMs": 650,
+          "elapsedMs": 650.8471,
+          "point": [
+            4,
+            4
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 10,
+              "selectedPoint": [
+                4,
+                4
+              ],
+              "score": 0.2792298171711168,
+              "incumbentPoint": [
+                3,
+                6
+              ],
+              "incumbentScore": 0.18677064058391674,
+              "fallbackScore": 0.18677064058391674
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": true,
+          "rootPreparationMs": 5.04989999999998
+        },
+        "deducted": {
+          "budgetMs": 642.1969999999856,
+          "elapsedMs": 643.4683999999997,
+          "point": [
+            4,
+            4
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 10,
+              "selectedPoint": [
+                4,
+                4
+              ],
+              "score": 0.2792298171711168,
+              "incumbentPoint": [
+                3,
+                6
+              ],
+              "incumbentScore": 0.18677064058391674,
+              "fallbackScore": 0.18677064058391674
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": true,
+          "rootPreparationMs": 3.9266999999999825
+        }
+      },
+      "sameFullAndDeducted": true,
+      "fullMatchesOriginalUltimate": true
+    },
+    {
+      "game": "ultimate-vs-hard-p6-seat0",
+      "ordinal": 30,
+      "player": "BLACK",
+      "originalPoint": [
+        5,
+        3
+      ],
+      "originalInferenceMs": 7.1732999999658205,
+      "originalPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 7,
+          "selectedPoint": [
+            3,
+            6
+          ],
+          "score": 0.1900988700181368,
+          "incumbentPoint": [
+            3,
+            6
+          ],
+          "incumbentScore": 0.1900988700181368,
+          "fallbackScore": 0.1900988700181368
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 7,
+          "selectedPoint": [
+            5,
+            3
+          ],
+          "score": 0.25647522218244295,
+          "incumbentPoint": [
+            3,
+            6
+          ],
+          "incumbentScore": 0.2165950750194535,
+          "fallbackScore": 0.2165950750194535
+        }
+      ],
+      "gameSha256": "c3e10f8bf3546e15f53d7f0c09fad688aa83fd95aeee4766586fd9270b1a0563",
+      "previousStepSha256": "67704b2d7782d16eafbd5d7497e0b99e5ecd45b2e551947edcc050cb0a0a554b",
+      "variants": {
+        "deducted": {
+          "budgetMs": 642.8267000000342,
+          "elapsedMs": 643.8419999999996,
+          "point": [
+            3,
+            6
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 7,
+              "selectedPoint": [
+                3,
+                6
+              ],
+              "score": 0.1900988700181368,
+              "incumbentPoint": [
+                3,
+                6
+              ],
+              "incumbentScore": 0.1900988700181368,
+              "fallbackScore": 0.1900988700181368
+            }
+          ],
+          "usedFallback": true,
+          "timedOut": true,
+          "rootPreparationMs": 8.381099999999606
+        },
+        "full": {
+          "budgetMs": 650,
+          "elapsedMs": 650.7809000000007,
+          "point": [
+            3,
+            6
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 7,
+              "selectedPoint": [
+                3,
+                6
+              ],
+              "score": 0.1900988700181368,
+              "incumbentPoint": [
+                3,
+                6
+              ],
+              "incumbentScore": 0.1900988700181368,
+              "fallbackScore": 0.1900988700181368
+            }
+          ],
+          "usedFallback": true,
+          "timedOut": true,
+          "rootPreparationMs": 5.338999999999942
+        }
+      },
+      "sameFullAndDeducted": true,
+      "fullMatchesOriginalUltimate": false
+    },
+    {
+      "game": "ultimate-vs-hard-p6-seat0",
+      "ordinal": 36,
+      "player": "BLACK",
+      "originalPoint": [
+        2,
+        4
+      ],
+      "originalInferenceMs": 18.626900000032037,
+      "originalPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 5,
+          "selectedPoint": [
+            2,
+            4
+          ],
+          "score": 0.16416499215054448,
+          "incumbentPoint": [
+            4,
+            5
+          ],
+          "incumbentScore": 0.09907237798892221,
+          "fallbackScore": 0.09907237798892221
+        }
+      ],
+      "gameSha256": "c3e10f8bf3546e15f53d7f0c09fad688aa83fd95aeee4766586fd9270b1a0563",
+      "previousStepSha256": "9f6893d24602440c12a3fdd787e72952d43c02e432f16d3ce105cb543f297cd3",
+      "variants": {
+        "full": {
+          "budgetMs": 650,
+          "elapsedMs": 384.04049999999916,
+          "point": [
+            2,
+            4
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 5,
+              "selectedPoint": [
+                2,
+                4
+              ],
+              "score": 0.16416499215054448,
+              "incumbentPoint": [
+                4,
+                5
+              ],
+              "incumbentScore": 0.09907237798892221,
+              "fallbackScore": 0.09907237798892221
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 5,
+              "selectedPoint": [
+                2,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": false,
+          "rootPreparationMs": 3.9816000000000713
+        },
+        "deducted": {
+          "budgetMs": 631.373099999968,
+          "elapsedMs": 578.9485000000004,
+          "point": [
+            2,
+            4
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 5,
+              "selectedPoint": [
+                2,
+                4
+              ],
+              "score": 0.16416499215054448,
+              "incumbentPoint": [
+                4,
+                5
+              ],
+              "incumbentScore": 0.09907237798892221,
+              "fallbackScore": 0.09907237798892221
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 5,
+              "selectedPoint": [
+                2,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": false,
+          "rootPreparationMs": 4.850599999999758
+        }
+      },
+      "sameFullAndDeducted": true,
+      "fullMatchesOriginalUltimate": true
+    },
+    {
+      "game": "ultimate-vs-hard-p6-seat0",
+      "ordinal": 42,
+      "player": "BLACK",
+      "originalPoint": [
+        5,
+        3
+      ],
+      "originalInferenceMs": 14.54270000004908,
+      "originalPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 2,
+          "selectedPoint": [
+            5,
+            3
+          ],
+          "score": 0.0820769010217327,
+          "incumbentPoint": [
+            5,
+            3
+          ],
+          "incumbentScore": 0.0820769010217327,
+          "fallbackScore": 0.0820769010217327
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 2,
+          "selectedPoint": [
+            5,
+            3
+          ],
+          "score": 0,
+          "incumbentPoint": [
+            5,
+            3
+          ],
+          "incumbentScore": 0,
+          "fallbackScore": 0
+        },
+        {
+          "rolloutPlies": 36,
+          "responsePolicies": 1,
+          "roots": 2,
+          "selectedPoint": [
+            5,
+            3
+          ],
+          "score": 0,
+          "incumbentPoint": [
+            5,
+            3
+          ],
+          "incumbentScore": 0,
+          "fallbackScore": 0
+        }
+      ],
+      "gameSha256": "c3e10f8bf3546e15f53d7f0c09fad688aa83fd95aeee4766586fd9270b1a0563",
+      "previousStepSha256": "e6ce4cca298037de5e707c5bbe3d8eea51a9ff7119d1baa2b62a9ad4998c74a6",
+      "variants": {
+        "deducted": {
+          "budgetMs": 635.4572999999509,
+          "elapsedMs": 129.77399999999943,
+          "point": [
+            5,
+            3
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                5,
+                3
+              ],
+              "score": 0.0820769010217327,
+              "incumbentPoint": [
+                5,
+                3
+              ],
+              "incumbentScore": 0.0820769010217327,
+              "fallbackScore": 0.0820769010217327
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                5,
+                3
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                5,
+                3
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ],
+          "usedFallback": true,
+          "timedOut": false,
+          "rootPreparationMs": 1.5532000000002881
+        },
+        "full": {
+          "budgetMs": 650,
+          "elapsedMs": 124.18459999999868,
+          "point": [
+            5,
+            3
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                5,
+                3
+              ],
+              "score": 0.0820769010217327,
+              "incumbentPoint": [
+                5,
+                3
+              ],
+              "incumbentScore": 0.0820769010217327,
+              "fallbackScore": 0.0820769010217327
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                5,
+                3
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                5,
+                3
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ],
+          "usedFallback": true,
+          "timedOut": false,
+          "rootPreparationMs": 0.7919000000001688
+        }
+      },
+      "sameFullAndDeducted": true,
+      "fullMatchesOriginalUltimate": true
+    },
+    {
+      "game": "ultimate-vs-hard-p6-seat0",
+      "ordinal": 47,
+      "player": "BLACK",
+      "originalPoint": [
+        5,
+        4
+      ],
+      "originalInferenceMs": 11.230099999986123,
+      "originalPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 2,
+          "selectedPoint": [
+            5,
+            4
+          ],
+          "score": 0,
+          "incumbentPoint": [
+            5,
+            4
+          ],
+          "incumbentScore": 0,
+          "fallbackScore": 0
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 2,
+          "selectedPoint": [
+            5,
+            4
+          ],
+          "score": 0,
+          "incumbentPoint": [
+            5,
+            4
+          ],
+          "incumbentScore": 0,
+          "fallbackScore": 0
+        },
+        {
+          "rolloutPlies": 36,
+          "responsePolicies": 1,
+          "roots": 2,
+          "selectedPoint": [
+            5,
+            4
+          ],
+          "score": 0,
+          "incumbentPoint": [
+            5,
+            4
+          ],
+          "incumbentScore": 0,
+          "fallbackScore": 0
+        }
+      ],
+      "gameSha256": "c3e10f8bf3546e15f53d7f0c09fad688aa83fd95aeee4766586fd9270b1a0563",
+      "previousStepSha256": "0ad61599e9bf68ffeae8353d040f163ac2c6252271de48c780e065a698bb0165",
+      "variants": {
+        "full": {
+          "budgetMs": 650,
+          "elapsedMs": 117.21680000000015,
+          "point": [
+            5,
+            4
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                5,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                5,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                5,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                5,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ],
+          "usedFallback": true,
+          "timedOut": false,
+          "rootPreparationMs": 4.3233000000000175
+        },
+        "deducted": {
+          "budgetMs": 638.7699000000139,
+          "elapsedMs": 111.17230000000018,
+          "point": [
+            5,
+            4
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                5,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                5,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                5,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                5,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ],
+          "usedFallback": true,
+          "timedOut": false,
+          "rootPreparationMs": 2.4233000000003813
+        }
+      },
+      "sameFullAndDeducted": true,
+      "fullMatchesOriginalUltimate": true
+    },
+    {
+      "game": "ultimate-vs-hard-p6-seat5",
+      "ordinal": 5,
+      "player": "CYAN",
+      "originalPoint": [
+        0,
+        5
+      ],
+      "originalInferenceMs": 20.734299999952782,
+      "originalPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 8,
+          "selectedPoint": [
+            0,
+            5
+          ],
+          "score": 0.220691406848112,
+          "incumbentPoint": [
+            4,
+            4
+          ],
+          "incumbentScore": 0.0773119529258346,
+          "fallbackScore": 0.0773119529258346
+        }
+      ],
+      "gameSha256": "754a99884ee988cf9af4a6750bfde72b9e1eb1d0eda78cbfc599b8efe8dc83e6",
+      "previousStepSha256": "27d697154982e3a063a5a00f16878da0c1a64da8236beae70a90b4e89fbb78a8",
+      "variants": {
+        "deducted": {
+          "budgetMs": 629.2657000000472,
+          "elapsedMs": 566.6745999999985,
+          "point": [
+            0,
+            5
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 8,
+              "selectedPoint": [
+                0,
+                5
+              ],
+              "score": 0.220691406848112,
+              "incumbentPoint": [
+                4,
+                4
+              ],
+              "incumbentScore": 0.0773119529258346,
+              "fallbackScore": 0.0773119529258346
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 8,
+              "selectedPoint": [
+                0,
+                5
+              ],
+              "score": 0.34942227477252336,
+              "incumbentPoint": [
+                0,
+                5
+              ],
+              "incumbentScore": 0.34942227477252336,
+              "fallbackScore": 0.17537776590296925
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": false,
+          "rootPreparationMs": 3.7694999999985157
+        },
+        "full": {
+          "budgetMs": 650,
+          "elapsedMs": 565.6902000000009,
+          "point": [
+            0,
+            5
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 8,
+              "selectedPoint": [
+                0,
+                5
+              ],
+              "score": 0.220691406848112,
+              "incumbentPoint": [
+                4,
+                4
+              ],
+              "incumbentScore": 0.0773119529258346,
+              "fallbackScore": 0.0773119529258346
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 8,
+              "selectedPoint": [
+                0,
+                5
+              ],
+              "score": 0.34942227477252336,
+              "incumbentPoint": [
+                0,
+                5
+              ],
+              "incumbentScore": 0.34942227477252336,
+              "fallbackScore": 0.17537776590296925
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": false,
+          "rootPreparationMs": 4.352899999999863
+        }
+      },
+      "sameFullAndDeducted": true,
+      "fullMatchesOriginalUltimate": true
+    },
+    {
+      "game": "ultimate-vs-hard-p6-seat5",
+      "ordinal": 11,
+      "player": "CYAN",
+      "originalPoint": [
+        3,
+        2
+      ],
+      "originalInferenceMs": 9.867800000007264,
+      "originalPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 14,
+          "selectedPoint": [
+            3,
+            2
+          ],
+          "score": 0.5254732131369018,
+          "incumbentPoint": [
+            6,
+            5
+          ],
+          "incumbentScore": 0.3179851211054284,
+          "fallbackScore": 0.3179851211054284
+        }
+      ],
+      "gameSha256": "754a99884ee988cf9af4a6750bfde72b9e1eb1d0eda78cbfc599b8efe8dc83e6",
+      "previousStepSha256": "c56b3c3163bfa7e1bd358b0b2b2243912701b4dbc453124feb31eceaa847c12b",
+      "variants": {
+        "full": {
+          "budgetMs": 650,
+          "elapsedMs": 650.6277000000009,
+          "point": [
+            3,
+            2
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 14,
+              "selectedPoint": [
+                3,
+                2
+              ],
+              "score": 0.5254732131369018,
+              "incumbentPoint": [
+                6,
+                5
+              ],
+              "incumbentScore": 0.3179851211054284,
+              "fallbackScore": 0.3179851211054284
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": true,
+          "rootPreparationMs": 4.012500000000728
+        },
+        "deducted": {
+          "budgetMs": 640.1321999999927,
+          "elapsedMs": 641.8040999999994,
+          "point": [
+            3,
+            2
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 14,
+              "selectedPoint": [
+                3,
+                2
+              ],
+              "score": 0.5254732131369018,
+              "incumbentPoint": [
+                6,
+                5
+              ],
+              "incumbentScore": 0.3179851211054284,
+              "fallbackScore": 0.3179851211054284
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": true,
+          "rootPreparationMs": 4.6158000000014
+        }
+      },
+      "sameFullAndDeducted": true,
+      "fullMatchesOriginalUltimate": true
+    },
+    {
+      "game": "ultimate-vs-hard-p6-seat5",
+      "ordinal": 17,
+      "player": "CYAN",
+      "originalPoint": [
+        2,
+        5
+      ],
+      "originalInferenceMs": 7.926500000001397,
+      "originalPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 10,
+          "selectedPoint": [
+            2,
+            5
+          ],
+          "score": 0.29393831379719565,
+          "incumbentPoint": [
+            4,
+            4
+          ],
+          "incumbentScore": 0.08745727092225654,
+          "fallbackScore": 0.08745727092225654
+        }
+      ],
+      "gameSha256": "754a99884ee988cf9af4a6750bfde72b9e1eb1d0eda78cbfc599b8efe8dc83e6",
+      "previousStepSha256": "c81f62cf8a5eb6fdf54101058fb0661990af19a018d5c1d1951856b506cf0949",
+      "variants": {
+        "deducted": {
+          "budgetMs": 642.0734999999986,
+          "elapsedMs": 643.4884000000002,
+          "point": [
+            2,
+            5
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 10,
+              "selectedPoint": [
+                2,
+                5
+              ],
+              "score": 0.29393831379719565,
+              "incumbentPoint": [
+                4,
+                4
+              ],
+              "incumbentScore": 0.08745727092225654,
+              "fallbackScore": 0.08745727092225654
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": true,
+          "rootPreparationMs": 5.83140000000094
+        },
+        "full": {
+          "budgetMs": 650,
+          "elapsedMs": 650.4752000000008,
+          "point": [
+            2,
+            5
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 10,
+              "selectedPoint": [
+                2,
+                5
+              ],
+              "score": 0.29393831379719565,
+              "incumbentPoint": [
+                4,
+                4
+              ],
+              "incumbentScore": 0.08745727092225654,
+              "fallbackScore": 0.08745727092225654
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": true,
+          "rootPreparationMs": 6.145800000000236
+        }
+      },
+      "sameFullAndDeducted": true,
+      "fullMatchesOriginalUltimate": true
+    },
+    {
+      "game": "ultimate-vs-hard-p6-seat5",
+      "ordinal": 23,
+      "player": "CYAN",
+      "originalPoint": [
+        3,
+        5
+      ],
+      "originalInferenceMs": 8.193700000003446,
+      "originalPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 8,
+          "selectedPoint": [
+            3,
+            5
+          ],
+          "score": 0.29559834114562505,
+          "incumbentPoint": [
+            4,
+            2
+          ],
+          "incumbentScore": 0.19477607618460535,
+          "fallbackScore": 0.19477607618460535
+        }
+      ],
+      "gameSha256": "754a99884ee988cf9af4a6750bfde72b9e1eb1d0eda78cbfc599b8efe8dc83e6",
+      "previousStepSha256": "946f9ec614d98136bd42d5af652ad99d2a1da899414d5e0b55776275b5860184",
+      "variants": {
+        "full": {
+          "budgetMs": 650,
+          "elapsedMs": 651.4590000000007,
+          "point": [
+            3,
+            5
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 8,
+              "selectedPoint": [
+                3,
+                5
+              ],
+              "score": 0.29559834114562505,
+              "incumbentPoint": [
+                4,
+                2
+              ],
+              "incumbentScore": 0.19477607618460535,
+              "fallbackScore": 0.19477607618460535
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": true,
+          "rootPreparationMs": 3.995600000000195
+        },
+        "deducted": {
+          "budgetMs": 641.8062999999966,
+          "elapsedMs": 642.3064000000013,
+          "point": [
+            3,
+            5
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 8,
+              "selectedPoint": [
+                3,
+                5
+              ],
+              "score": 0.29559834114562505,
+              "incumbentPoint": [
+                4,
+                2
+              ],
+              "incumbentScore": 0.19477607618460535,
+              "fallbackScore": 0.19477607618460535
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": true,
+          "rootPreparationMs": 4.281300000000556
+        }
+      },
+      "sameFullAndDeducted": true,
+      "fullMatchesOriginalUltimate": true
+    },
+    {
+      "game": "ultimate-vs-hard-p6-seat5",
+      "ordinal": 29,
+      "player": "CYAN",
+      "originalPoint": [
+        2,
+        2
+      ],
+      "originalInferenceMs": 9.523000000044703,
+      "originalPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 7,
+          "selectedPoint": [
+            2,
+            2
+          ],
+          "score": 0.2363579049339469,
+          "incumbentPoint": [
+            2,
+            5
+          ],
+          "incumbentScore": 0.17805378301968888,
+          "fallbackScore": 0.17805378301968888
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 7,
+          "selectedPoint": [
+            2,
+            2
+          ],
+          "score": 0.14585827239485488,
+          "incumbentPoint": [
+            2,
+            2
+          ],
+          "incumbentScore": 0.14585827239485488,
+          "fallbackScore": 0.09110034673455829
+        }
+      ],
+      "gameSha256": "754a99884ee988cf9af4a6750bfde72b9e1eb1d0eda78cbfc599b8efe8dc83e6",
+      "previousStepSha256": "e5d8a9ebbc5433439598abcf0c50f9bf1ed66aaab4b4ff33740e8bb0da0f4f0c",
+      "variants": {
+        "deducted": {
+          "budgetMs": 640.4769999999553,
+          "elapsedMs": 641.1834999999992,
+          "point": [
+            2,
+            2
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 7,
+              "selectedPoint": [
+                2,
+                2
+              ],
+              "score": 0.2363579049339469,
+              "incumbentPoint": [
+                2,
+                5
+              ],
+              "incumbentScore": 0.17805378301968888,
+              "fallbackScore": 0.17805378301968888
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": true,
+          "rootPreparationMs": 4.932199999999284
+        },
+        "full": {
+          "budgetMs": 650,
+          "elapsedMs": 650.5356000000011,
+          "point": [
+            2,
+            2
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 7,
+              "selectedPoint": [
+                2,
+                2
+              ],
+              "score": 0.2363579049339469,
+              "incumbentPoint": [
+                2,
+                5
+              ],
+              "incumbentScore": 0.17805378301968888,
+              "fallbackScore": 0.17805378301968888
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": true,
+          "rootPreparationMs": 2.4147999999986496
+        }
+      },
+      "sameFullAndDeducted": true,
+      "fullMatchesOriginalUltimate": true
+    },
+    {
+      "game": "ultimate-vs-hard-p6-seat5",
+      "ordinal": 35,
+      "player": "CYAN",
+      "originalPoint": null,
+      "originalInferenceMs": 8.715100000030361,
+      "originalPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 4,
+          "selectedPoint": null,
+          "score": 0.11136898038338604,
+          "incumbentPoint": [
+            2,
+            5
+          ],
+          "incumbentScore": 0.08512458307849452,
+          "fallbackScore": 0.08512458307849452
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 4,
+          "selectedPoint": null,
+          "score": 0,
+          "incumbentPoint": null,
+          "incumbentScore": 0,
+          "fallbackScore": 0
+        },
+        {
+          "rolloutPlies": 36,
+          "responsePolicies": 1,
+          "roots": 4,
+          "selectedPoint": null,
+          "score": 0,
+          "incumbentPoint": null,
+          "incumbentScore": 0,
+          "fallbackScore": 0
+        }
+      ],
+      "gameSha256": "754a99884ee988cf9af4a6750bfde72b9e1eb1d0eda78cbfc599b8efe8dc83e6",
+      "previousStepSha256": "889d384d9f61b1ae28a68079e5b9b8942acb59292f88804f6793c2743066a505",
+      "variants": {
+        "full": {
+          "budgetMs": 650,
+          "elapsedMs": 416.35569999999825,
+          "point": null,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": null,
+              "score": 0.11136898038338604,
+              "incumbentPoint": [
+                2,
+                5
+              ],
+              "incumbentScore": 0.08512458307849452,
+              "fallbackScore": 0.08512458307849452
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": null,
+              "score": 0,
+              "incumbentPoint": null,
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": false,
+          "rootPreparationMs": 2.0302000000010594
+        },
+        "deducted": {
+          "budgetMs": 641.2848999999696,
+          "elapsedMs": 421.65690000000177,
+          "point": null,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": null,
+              "score": 0.11136898038338604,
+              "incumbentPoint": [
+                2,
+                5
+              ],
+              "incumbentScore": 0.08512458307849452,
+              "fallbackScore": 0.08512458307849452
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": null,
+              "score": 0,
+              "incumbentPoint": null,
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ],
+          "usedFallback": false,
+          "timedOut": false,
+          "rootPreparationMs": 1.7163999999993393
+        }
+      },
+      "sameFullAndDeducted": true,
+      "fullMatchesOriginalUltimate": true
+    },
+    {
+      "game": "ultimate-vs-hard-p6-seat5",
+      "ordinal": 41,
+      "player": "CYAN",
+      "originalPoint": [
+        4,
+        4
+      ],
+      "originalInferenceMs": 9.674100000003818,
+      "originalPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 5,
+          "selectedPoint": [
+            4,
+            4
+          ],
+          "score": 0.1504033344393477,
+          "incumbentPoint": [
+            4,
+            4
+          ],
+          "incumbentScore": 0.1504033344393477,
+          "fallbackScore": 0.1504033344393477
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 5,
+          "selectedPoint": [
+            4,
+            4
+          ],
+          "score": 0,
+          "incumbentPoint": [
+            4,
+            4
+          ],
+          "incumbentScore": 0,
+          "fallbackScore": 0
+        },
+        {
+          "rolloutPlies": 36,
+          "responsePolicies": 1,
+          "roots": 5,
+          "selectedPoint": [
+            4,
+            4
+          ],
+          "score": 0,
+          "incumbentPoint": [
+            4,
+            4
+          ],
+          "incumbentScore": 0,
+          "fallbackScore": 0
+        }
+      ],
+      "gameSha256": "754a99884ee988cf9af4a6750bfde72b9e1eb1d0eda78cbfc599b8efe8dc83e6",
+      "previousStepSha256": "51b7635246b9ebf401079ed3f8cac3b7e684719607c5a563aed7878fec552e7c",
+      "variants": {
+        "deducted": {
+          "budgetMs": 640.3258999999962,
+          "elapsedMs": 451.7933000000012,
+          "point": [
+            4,
+            4
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 5,
+              "selectedPoint": [
+                4,
+                4
+              ],
+              "score": 0.1504033344393477,
+              "incumbentPoint": [
+                4,
+                4
+              ],
+              "incumbentScore": 0.1504033344393477,
+              "fallbackScore": 0.1504033344393477
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 5,
+              "selectedPoint": [
+                4,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                4,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ],
+          "usedFallback": true,
+          "timedOut": false,
+          "rootPreparationMs": 2.180899999999383
+        },
+        "full": {
+          "budgetMs": 650,
+          "elapsedMs": 519.4236000000019,
+          "point": [
+            4,
+            4
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 5,
+              "selectedPoint": [
+                4,
+                4
+              ],
+              "score": 0.1504033344393477,
+              "incumbentPoint": [
+                4,
+                4
+              ],
+              "incumbentScore": 0.1504033344393477,
+              "fallbackScore": 0.1504033344393477
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 5,
+              "selectedPoint": [
+                4,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                4,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ],
+          "usedFallback": true,
+          "timedOut": false,
+          "rootPreparationMs": 2.5927000000010594
+        }
+      },
+      "sameFullAndDeducted": true,
+      "fullMatchesOriginalUltimate": true
+    },
+    {
+      "game": "ultimate-vs-hard-p6-seat5",
+      "ordinal": 47,
+      "player": "CYAN",
+      "originalPoint": [
+        2,
+        4
+      ],
+      "originalInferenceMs": 8.038499999966007,
+      "originalPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 2,
+          "selectedPoint": [
+            2,
+            4
+          ],
+          "score": 0,
+          "incumbentPoint": [
+            2,
+            4
+          ],
+          "incumbentScore": 0,
+          "fallbackScore": 0
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 2,
+          "selectedPoint": [
+            2,
+            4
+          ],
+          "score": 0,
+          "incumbentPoint": [
+            2,
+            4
+          ],
+          "incumbentScore": 0,
+          "fallbackScore": 0
+        },
+        {
+          "rolloutPlies": 36,
+          "responsePolicies": 1,
+          "roots": 2,
+          "selectedPoint": [
+            2,
+            4
+          ],
+          "score": 0,
+          "incumbentPoint": [
+            2,
+            4
+          ],
+          "incumbentScore": 0,
+          "fallbackScore": 0
+        }
+      ],
+      "gameSha256": "754a99884ee988cf9af4a6750bfde72b9e1eb1d0eda78cbfc599b8efe8dc83e6",
+      "previousStepSha256": "43899be7dd8d83be6bc0dd74cd30581f470fd207626f5a4004f858452986da26",
+      "variants": {
+        "full": {
+          "budgetMs": 650,
+          "elapsedMs": 144.1216999999997,
+          "point": [
+            2,
+            4
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                2,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                2,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ],
+          "usedFallback": true,
+          "timedOut": false,
+          "rootPreparationMs": 4.719900000000052
+        },
+        "deducted": {
+          "budgetMs": 641.961500000034,
+          "elapsedMs": 139.6872000000003,
+          "point": [
+            2,
+            4
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                2,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                2,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ],
+          "usedFallback": true,
+          "timedOut": false,
+          "rootPreparationMs": 2.6353999999992084
+        }
+      },
+      "sameFullAndDeducted": true,
+      "fullMatchesOriginalUltimate": true
+    },
+    {
+      "game": "ultimate-vs-hard-p6-seat5",
+      "ordinal": 53,
+      "player": "CYAN",
+      "originalPoint": [
+        2,
+        5
+      ],
+      "originalInferenceMs": 8.585599999991246,
+      "originalPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 2,
+          "selectedPoint": [
+            2,
+            5
+          ],
+          "score": 0,
+          "incumbentPoint": [
+            2,
+            5
+          ],
+          "incumbentScore": 0,
+          "fallbackScore": 0
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 2,
+          "selectedPoint": [
+            2,
+            5
+          ],
+          "score": 0,
+          "incumbentPoint": [
+            2,
+            5
+          ],
+          "incumbentScore": 0,
+          "fallbackScore": 0
+        },
+        {
+          "rolloutPlies": 36,
+          "responsePolicies": 1,
+          "roots": 2,
+          "selectedPoint": [
+            2,
+            5
+          ],
+          "score": 0,
+          "incumbentPoint": [
+            2,
+            5
+          ],
+          "incumbentScore": 0,
+          "fallbackScore": 0
+        }
+      ],
+      "gameSha256": "754a99884ee988cf9af4a6750bfde72b9e1eb1d0eda78cbfc599b8efe8dc83e6",
+      "previousStepSha256": "05712eb91511801deff7b3f5e83da7d6df94363ca94bfbb9f023b1f50269a767",
+      "variants": {
+        "deducted": {
+          "budgetMs": 641.4144000000088,
+          "elapsedMs": 83.99090000000069,
+          "point": [
+            2,
+            5
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                2,
+                5
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                5
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                2,
+                5
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                5
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ],
+          "usedFallback": true,
+          "timedOut": false,
+          "rootPreparationMs": 2.5128999999978987
+        },
+        "full": {
+          "budgetMs": 650,
+          "elapsedMs": 85.92889999999898,
+          "point": [
+            2,
+            5
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                2,
+                5
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                5
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                2,
+                5
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                5
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ],
+          "usedFallback": true,
+          "timedOut": false,
+          "rootPreparationMs": 5.384299999997893
+        }
+      },
+      "sameFullAndDeducted": true,
+      "fullMatchesOriginalUltimate": true
+    },
+    {
+      "game": "ultimate-vs-hard-p6-seat5",
+      "ordinal": 56,
+      "player": "CYAN",
+      "originalPoint": [
+        1,
+        6
+      ],
+      "originalInferenceMs": 8.355500000005122,
+      "originalPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 2,
+          "selectedPoint": [
+            1,
+            6
+          ],
+          "score": 0,
+          "incumbentPoint": [
+            1,
+            6
+          ],
+          "incumbentScore": 0,
+          "fallbackScore": 0
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 2,
+          "selectedPoint": [
+            1,
+            6
+          ],
+          "score": 0,
+          "incumbentPoint": [
+            1,
+            6
+          ],
+          "incumbentScore": 0,
+          "fallbackScore": 0
+        },
+        {
+          "rolloutPlies": 36,
+          "responsePolicies": 1,
+          "roots": 2,
+          "selectedPoint": [
+            1,
+            6
+          ],
+          "score": 0,
+          "incumbentPoint": [
+            1,
+            6
+          ],
+          "incumbentScore": 0,
+          "fallbackScore": 0
+        }
+      ],
+      "gameSha256": "754a99884ee988cf9af4a6750bfde72b9e1eb1d0eda78cbfc599b8efe8dc83e6",
+      "previousStepSha256": "a2b04cd5587c4204b3fd2201a3a9ddaf6645159279776f656cbfe4c499d83849",
+      "variants": {
+        "full": {
+          "budgetMs": 650,
+          "elapsedMs": 58.385300000001735,
+          "point": [
+            1,
+            6
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                1,
+                6
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                1,
+                6
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                1,
+                6
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                1,
+                6
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ],
+          "usedFallback": true,
+          "timedOut": false,
+          "rootPreparationMs": 2.9582999999984168
+        },
+        "deducted": {
+          "budgetMs": 641.6444999999949,
+          "elapsedMs": 55.79030000000057,
+          "point": [
+            1,
+            6
+          ],
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                1,
+                6
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                1,
+                6
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                1,
+                6
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                1,
+                6
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ],
+          "usedFallback": true,
+          "timedOut": false,
+          "rootPreparationMs": 2.331900000001042
+        }
+      },
+      "sameFullAndDeducted": true,
+      "fullMatchesOriginalUltimate": true
+    }
+  ],
+  "summary": {
+    "states": 19,
+    "fullAndDeductedSameAction": 19,
+    "fullMatchesOriginalUltimate": 17,
+    "fullPhases": {
+      "12": 19,
+      "24": 9
+    },
+    "deductedPhases": {
+      "12": 19,
+      "24": 9
+    },
+    "elapsedMs": 18039.7868
+  },
+  "sourceHashes": {
+    "GameEngine.js": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "MultiplayerRuntime.js": "6e8c5ed0ca8bf182ffef50af6a9e901c61d78b0669dfe41d1d2420d405e1bff3",
+    "ThreePlayerRuntime.js": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+    "ThreePlayerModels.js": "a8550793e8be9e58831f79f22af718c933ea99e1f7420b18053fe4d3a66ac3ca",
+    "ThreePlayerAI.js": "edfa92c657fa28a617f18586191a09686336af15843a8423a07b863743e0381b",
+    "ThreePlayerSearchAI.js": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+    "ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+    "HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "MultiplayerRollout.js": "95afdcabfe421e1ca372d2e4dfa35546b9d2e1583692d09c5fb9d0adf721b329",
+    "assets\\research-ai\\hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "assets\\research-ai\\hex-player-policy-v1.training-receipt.json": "60dc0d22edcbbc41aad88cbe12eda54e6847f2805b1b504a74c95ae34d671adf",
+    "assets\\research-ai\\hex-player-search-v5.json": "e19d45b26e5fb7e2783e392993622bede692838043a9cb4d5af91d170f8448b5",
+    "assets\\research-ai\\manifest.json": "e8908ce0d22b54fb31d3bdac5c97eb88b3aa6e3068a7599a7c8be517f3b42250",
+    "assets\\research-ai\\model-free-manifest.json": "0762301fad905a62d1381777f2dd58bfe883d3320faeba94faa09fd19880e83d",
+    "assets\\research-ai\\three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "assets\\research-ai\\three-player-policy-v1.training-receipt.json": "97fd8f7de56606b1b78c68c6cb892533f6e34aa71ed15a49220f52e73c570463",
+    "assets\\research-ai\\three-player-policy-v2.json": "00fc241c500dfd01ff85b5e2a4f1907cc5a9d8307d68bb78be64b0aad129f56e",
+    "assets\\research-ai\\three-player-policy-v2.training-receipt.json": "b7a88c0d48efcf259f858e77b12a65ee1e40efa958c5278b96cec5cfd7ae5c78",
+    "assets\\research-ai\\three-player-policy-v3.json": "1335fdaaedc227a8176696b720b2e93827fef4baed79790630c59fbe5a3e08b9",
+    "assets\\research-ai\\three-player-policy-v3.training-receipt.json": "cb0e92fa03abff7b70ee9ab8492fc5ae819e8bd717079d599a25d503f0351b86",
+    "assets\\research-ai\\three-player-search-v4-round12.json": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+    "assets\\research-ai\\multiplayer-v1\\manifest.json": "3a8ec6cd3be8852bfe1d69cc43fbe02736d1c472bbc51d6bfa37b31cb94cd714",
+    "assets\\research-ai\\multiplayer-v1\\multiplayer-ultimate-v1.f32": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a"
+  },
+  "command": [
+    "node",
+    "web/tools/diagnose-multiplayer-v3-matched-budget.mjs",
+    "local_artifacts/multiplayer-20261022/runtime-pilot-v3",
+    "docs/verification/multiplayer-20261022/runtime-pilot-v3-matched-budget.json"
+  ],
+  "boundaries": [
+    "19 recorded six-player ultimate states, both variants using the hard policy and identical frozen inputs.",
+    "One alternating-order pair per state; wall-clock noise means differences are not isolated causal estimates.",
+    "Deducted budget uses that original decision's recorded GNN inference cost; neither variant performs GNN inference.",
+    "Actions and phase completion are diagnostics, not counterfactual game outcomes or playing-strength estimates."
+  ]
+}

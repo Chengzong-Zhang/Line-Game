@@ -1,0 +1,26 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "web/tools/verify-multiplayer-heuristic-launch-v2.mjs",
+    "--root",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-launch-v2-cuda-r1",
+    "--output",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\heuristic-launch-v2-cuda-r1.json",
+    "--python",
+    "C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe",
+    "--entry-verification",
+    "docs/verification/multiplayer-20261022/heuristic-entry-v2-cuda-r1.json",
+    "--data-root",
+    "local_artifacts/multiplayer-20261023/heuristic-assembly-fixture-v2-r3/positive/assembled",
+    "--assembly-audit",
+    "local_artifacts/multiplayer-20261023/heuristic-assembly-fixture-v2-r3/positive/audit.json",
+    "--cost-exclusions",
+    "local_artifacts/multiplayer-20261023/conditional-assembly-fixture-v3-r3/cost-exclusions.json"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 85.594,
+  "outerMaximumWallSeconds": 220,
+  "timedOut": false,
+  "stdout": "{\"status\":\"PASS_UNQUALIFIED_HEURISTIC_V2_LAUNCH_FIXTURE\",\"checks\":10,\"elapsedMs\":85481}\n",
+  "stderr": ""
+}

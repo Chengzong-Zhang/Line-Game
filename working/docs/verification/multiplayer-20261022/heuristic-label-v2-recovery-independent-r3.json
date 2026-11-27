@@ -1,0 +1,800 @@
+{
+  "schema": "lifeline-heuristic-recovery-r3-readonly-delta-v1",
+  "status": "PASS_CURRENT_SOURCE_SNAPSHOTS_INVOCATIONS_AND_PREFLIGHT_BOUNDARY",
+  "receiptRef": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\heuristic-label-v2-recovery-r3.json",
+    "sha256": "8f1d1b327e738091bbbf6c974073b46ca556a3da5cfed8d7b12d6d553a975cff"
+  },
+  "priorAuditRef": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\heuristic-label-v2-recovery-independent-r2.json",
+    "sha256": "c1138ceabeaa06ad7299e9196a0fb10b4cfe27e0aa088c76cf9f7bdd493466af"
+  },
+  "sourceCount": 13,
+  "sources": [
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\source-snapshot\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+      "sha256": "55401a0739d7920dfb12bba1c9d914f754b927b7b62e6eaceb91586286121a19"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-lib-v2.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\source-snapshot\\web\\tools\\multiplayer-heuristic-distillation-unqualified-lib-v2.mjs",
+      "sha256": "be8d689d3bfd8e0e7386f50d1b8228e177307ee9f281105a48e4a063731987cd"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-launch-v2.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\source-snapshot\\web\\tools\\multiplayer-heuristic-distillation-unqualified-launch-v2.mjs",
+      "sha256": "a995faf60f747a166347b42c97504f95c81c81e7c59baf60859d81cdce2a9533"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-lib-v1.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\source-snapshot\\web\\tools\\multiplayer-heuristic-distillation-unqualified-lib-v1.mjs",
+      "sha256": "f3ba8450d1c6dffa359ab2ae7ba0bceb56e9295af75777bdb065d8205aaf20c8"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-v3.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\source-snapshot\\web\\tools\\multiplayer-fixed-teacher-v3.mjs",
+      "sha256": "2f7309cb9161fd2c3b0d93398444d7b7630d0c993eae41e1e9559393100f3bbd"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-value-v2.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\source-snapshot\\web\\tools\\multiplayer-heuristic-value-v2.mjs",
+      "sha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-lib.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\source-snapshot\\web\\tools\\multiplayer-data-lib.mjs",
+      "sha256": "339954d3f69b908430ead016b6b6785b71e57526137241ff24e98ea6aa81098c"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-late-data-lib.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\source-snapshot\\web\\tools\\multiplayer-late-data-lib.mjs",
+      "sha256": "67c164a471bb5ec796a4ffbb1e1b2367146c0186222b29352c73d00bc7cb310c"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-launch-v1.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\source-snapshot\\web\\tools\\multiplayer-fixed-teacher-launch-v1.mjs",
+      "sha256": "4af167c5741df86553765088130489de761d23d80e8b86749708787c92095287"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\supervise-three-player-job.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\source-snapshot\\web\\tools\\supervise-three-player-job.mjs",
+      "sha256": "c0101c8c7e3276a3dca180ccf35073a6608f9afc6438092b9a40176307fe4389"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-deadline-guard.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\source-snapshot\\web\\tools\\multiplayer-data-deadline-guard.mjs",
+      "sha256": "1728594daddfcccce27dfcf84fece3d00ccd6e849b37b06241a402f17d326219"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\watch-multiplayer-teacher-proposal-v2.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\source-snapshot\\web\\tools\\watch-multiplayer-teacher-proposal-v2.mjs",
+      "sha256": "69763c6f6d44f9513344b3bc9f5f696bc7eb10cdc135de7ab678abd976803b17"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-heuristic-distillation-unqualified-recovery-v2.mjs",
+      "snapshotPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\source-snapshot\\web\\tools\\verify-multiplayer-heuristic-distillation-unqualified-recovery-v2.mjs",
+      "sha256": "4f141361948f2906de7e29fdf600261abf2762d2b2c23f74f7ff863e0baa6703"
+    }
+  ],
+  "invocationCount": 36,
+  "calls": [
+    {
+      "id": 1,
+      "case": "synthetic-v1-parent",
+      "action": "prepare",
+      "code": 0,
+      "elapsedMs": 536,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\001.json",
+        "sha256": "cc278834b72c0950b02a952492dc379aaf520a2dcc277bb3487b5646517f18ea"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v1.mjs",
+        "prepare",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\synthetic-v1-parent",
+        "--config",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\synthetic-parent-config.json"
+      ]
+    },
+    {
+      "id": 2,
+      "case": "synthetic-v1-parent",
+      "action": "run",
+      "code": 72,
+      "elapsedMs": 1356,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\002.json",
+        "sha256": "882235f78b57e297d657288593d508d58bf5a3c4714936a60a2ba4fdeda7e0bb"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v1.mjs",
+        "run",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\synthetic-v1-parent",
+        "--test-crash-after-cells",
+        "1"
+      ]
+    },
+    {
+      "id": 3,
+      "case": "synthetic-v1-parent",
+      "action": "run",
+      "code": 71,
+      "elapsedMs": 440,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\003.json",
+        "sha256": "a9fb3e5d0990700b0834bdcc4d3544f47eb4c39b98e4221a505cd2a2c5717f77"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v1.mjs",
+        "run",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\synthetic-v1-parent",
+        "--test-crash-after-actions",
+        "5"
+      ]
+    },
+    {
+      "id": 4,
+      "case": "clean",
+      "action": "prepare",
+      "code": 0,
+      "elapsedMs": 548,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\004.json",
+        "sha256": "4504c4b1718bf2790f77260d909346137c2288f4935884c52c52f0a5c50da423"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "prepare",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\clean",
+        "--config",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\clean-config.json"
+      ]
+    },
+    {
+      "id": 5,
+      "case": "clean",
+      "action": "run",
+      "code": 0,
+      "elapsedMs": 1424,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\005.json",
+        "sha256": "e440525e10a00127ce2e6542f6cdc717d7b0baf9512ce2cc160e6121857a5173"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "run",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\clean"
+      ]
+    },
+    {
+      "id": 6,
+      "case": "resumed",
+      "action": "prepare",
+      "code": 0,
+      "elapsedMs": 503,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\006.json",
+        "sha256": "38e0db39ffd2147f9301e51ede8b2d9a44b01db680fb2bebe2788f3ff5e9764f"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "prepare",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\resumed",
+        "--config",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\resumed-config.json"
+      ]
+    },
+    {
+      "id": 7,
+      "case": "resumed",
+      "action": "run",
+      "code": 71,
+      "elapsedMs": 559,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\007.json",
+        "sha256": "4844edb85082bf3dd72fe77dc884eaa440cd64d1ae803667da73f9515c2d95f7"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "run",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\resumed",
+        "--test-crash-after-actions",
+        "2"
+      ]
+    },
+    {
+      "id": 8,
+      "case": "resumed",
+      "action": "run",
+      "code": 0,
+      "elapsedMs": 2730,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\008.json",
+        "sha256": "9ca1e0321a7c92a7eed4a60c67b270e3d9ed8669deb45c01ea5b2e0bc8526fad"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "run",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\resumed"
+      ]
+    },
+    {
+      "id": 9,
+      "case": "after-cell",
+      "action": "prepare",
+      "code": 0,
+      "elapsedMs": 527,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\009.json",
+        "sha256": "a675cc01f65cf734a3528c1ab4f882a9c419f70ac0bb9badbd865e43e80b4c4b"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "prepare",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\after-cell",
+        "--config",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\after-cell-config.json"
+      ]
+    },
+    {
+      "id": 10,
+      "case": "after-cell",
+      "action": "run",
+      "code": 72,
+      "elapsedMs": 572,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\010.json",
+        "sha256": "8abbc897c5ec6d0b3690198e6fdb76149b8b26497d3191cb412ea16106854e50"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "run",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\after-cell",
+        "--test-crash-after-cells",
+        "1"
+      ]
+    },
+    {
+      "id": 11,
+      "case": "after-cell",
+      "action": "run",
+      "code": 0,
+      "elapsedMs": 1322,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\011.json",
+        "sha256": "57098a397fe33c33f2cdbc9347d84bb1f02b57ee4610ef43f8398cf897ee7bbc"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "run",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\after-cell"
+      ]
+    },
+    {
+      "id": 12,
+      "case": "after-cell",
+      "action": "run",
+      "code": 0,
+      "elapsedMs": 780,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\012.json",
+        "sha256": "b262152f8333e59468a0e0d4f2e2dfdeb5f65ff1d8ecb40b7872a2adb327693f"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "run",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\after-cell"
+      ]
+    },
+    {
+      "id": 13,
+      "case": "corrupt-checkpoint",
+      "action": "prepare",
+      "code": 0,
+      "elapsedMs": 877,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\013.json",
+        "sha256": "a83ea91ab05645022723a466bcc49637be55391c0604c0ee98cceb5c0882c5fe"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "prepare",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\corrupt-checkpoint",
+        "--config",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\corrupt-checkpoint-config.json"
+      ]
+    },
+    {
+      "id": 14,
+      "case": "corrupt-checkpoint",
+      "action": "run",
+      "code": 71,
+      "elapsedMs": 747,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\014.json",
+        "sha256": "93768ded9d913c090ecc89d94f9e0aef8c36f90707459c11a55a0cc5341a9ea4"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "run",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\corrupt-checkpoint",
+        "--test-crash-after-actions",
+        "2"
+      ]
+    },
+    {
+      "id": 15,
+      "case": "corrupt-checkpoint",
+      "action": "run",
+      "code": 78,
+      "elapsedMs": 357,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\015.json",
+        "sha256": "cb17f5bde4d6713602a7ccede0e6642a228af6e2fca77c3c7d4851b5fb4236ff"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "run",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\corrupt-checkpoint"
+      ]
+    },
+    {
+      "id": 16,
+      "case": "corrupt-result",
+      "action": "prepare",
+      "code": 0,
+      "elapsedMs": 832,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\016.json",
+        "sha256": "0eb9d2d35ed572bdc108e25f66f2ec4035d8bf43d2a4f7e0f5924d16785df477"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "prepare",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\corrupt-result",
+        "--config",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\corrupt-result-config.json"
+      ]
+    },
+    {
+      "id": 17,
+      "case": "corrupt-result",
+      "action": "run",
+      "code": 72,
+      "elapsedMs": 577,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\017.json",
+        "sha256": "025fb7aedb49bb3f974c504645347c0764b48eacb9ca80b22d81308dd2e2515e"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "run",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\corrupt-result",
+        "--test-crash-after-cells",
+        "1"
+      ]
+    },
+    {
+      "id": 18,
+      "case": "corrupt-result",
+      "action": "run",
+      "code": 78,
+      "elapsedMs": 383,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\018.json",
+        "sha256": "588548afe69bfc3b25c4881e64cf28a7fda6f710ecda13f8733255808c0be8ad"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "run",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\corrupt-result"
+      ]
+    },
+    {
+      "id": 19,
+      "case": "corrupt-input",
+      "action": "prepare",
+      "code": 0,
+      "elapsedMs": 531,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\019.json",
+        "sha256": "bf6b10b6e846fed943b7126a088d178b87011f0326d92b2c7bb6dbc73f1ff77a"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "prepare",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\corrupt-input",
+        "--config",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\corrupt-input-config.json"
+      ]
+    },
+    {
+      "id": 20,
+      "case": "corrupt-input",
+      "action": "run",
+      "code": 78,
+      "elapsedMs": 180,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\020.json",
+        "sha256": "98f67d2d2ce384b2b4a38bce06a7d94a967662a33c8249c11c3fd6a91034c949"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "run",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\corrupt-input"
+      ]
+    },
+    {
+      "id": 21,
+      "case": "wrong-failure",
+      "action": "prepare",
+      "code": 78,
+      "elapsedMs": 378,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\021.json",
+        "sha256": "b2589b2c343c69712e434703140f7e28296b7c0eb118ecc30bd5c594ba46602a"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "prepare",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\wrong-failure",
+        "--config",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\wrong-failure-config.json"
+      ]
+    },
+    {
+      "id": 22,
+      "case": "duplicate",
+      "action": "prepare",
+      "code": 0,
+      "elapsedMs": 934,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\022.json",
+        "sha256": "53ec4f01e3ca8ae7b89eebdc24896347a8712a211a7bbeaebd4fa1676e19775f"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "prepare",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\duplicate",
+        "--config",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\duplicate-config.json"
+      ]
+    },
+    {
+      "id": 23,
+      "case": "duplicate",
+      "action": "run",
+      "code": 76,
+      "elapsedMs": 169,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\023.json",
+        "sha256": "3cc4f426d082e6f9c8ac8abd6a42a192eea2b9c0469ff1831cf94442d75980ed"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "run",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\duplicate"
+      ]
+    },
+    {
+      "id": 24,
+      "case": "controls",
+      "action": "prepare",
+      "code": 0,
+      "elapsedMs": 820,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\024.json",
+        "sha256": "d17453432df40d64a9d121fe306d33bd4d61e36b050f1e5497e5c2bc88f8458b"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "prepare",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\controls",
+        "--config",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\controls-config.json"
+      ]
+    },
+    {
+      "id": 25,
+      "case": "controls",
+      "action": "run",
+      "code": 0,
+      "elapsedMs": 362,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\025.json",
+        "sha256": "87d11820acd3b4ef871a16d7997ab8ddc5e5d24c2d6d21e1a6112b697999bc6b"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "run",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\controls"
+      ]
+    },
+    {
+      "id": 26,
+      "case": "controls",
+      "action": "run",
+      "code": 0,
+      "elapsedMs": 357,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\026.json",
+        "sha256": "c3243f7a729ac57a5326d82edd71dcc26ca01618d0b13e52a14848dc2ce229d9"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "run",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\controls"
+      ]
+    },
+    {
+      "id": 27,
+      "case": "supervised",
+      "action": "prepare",
+      "code": 0,
+      "elapsedMs": 533,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\027.json",
+        "sha256": "0d825943d6a7fa1f3113addfaf1bfa22f60ca88510ad929d9b3100cfdc91ad29"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "prepare",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\supervised",
+        "--config",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\supervised-config.json"
+      ]
+    },
+    {
+      "id": 28,
+      "case": "supervised",
+      "action": "--root",
+      "code": 0,
+      "elapsedMs": 1976,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\028.json",
+        "sha256": "81d82ba79877045acfdeba82740263fc46b95049efd9d017d94fd126fcf1c0e4"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-launch-v2.mjs",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\supervised"
+      ]
+    },
+    {
+      "id": 29,
+      "case": "paused-launch",
+      "action": "prepare",
+      "code": 0,
+      "elapsedMs": 540,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\029.json",
+        "sha256": "292afa2cec51f1413e7f45ce1cde1f1ecb4b9a6dd463e821d8fa2bb2a2b96d8a"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "prepare",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\paused-launch",
+        "--config",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\paused-launch-config.json"
+      ]
+    },
+    {
+      "id": 30,
+      "case": "paused-launch",
+      "action": "--root",
+      "code": 0,
+      "elapsedMs": 2091,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\030.json",
+        "sha256": "b00ac9da72849ba67bf11948c75db1fb2a96553aae9553071791a937a2967b96"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-launch-v2.mjs",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\paused-launch"
+      ]
+    },
+    {
+      "id": 31,
+      "case": "paused-launch",
+      "action": "--root",
+      "code": 0,
+      "elapsedMs": 1547,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\031.json",
+        "sha256": "f88ec4df48320da8b0af47e17b4b956d605dec3b3bd5ab93b86c65dce1b225bd"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-launch-v2.mjs",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\paused-launch",
+        "--resume"
+      ]
+    },
+    {
+      "id": 32,
+      "case": "lost-ack",
+      "action": "prepare",
+      "code": 0,
+      "elapsedMs": 550,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\032.json",
+        "sha256": "99ed9564f6ee20027434c71dab6e00c72b3f8e1ba6d3ac6d88d9ba6e29b0bc1b"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "prepare",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\lost-ack",
+        "--config",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\lost-ack-config.json"
+      ]
+    },
+    {
+      "id": 33,
+      "case": "lost-ack",
+      "action": "--root",
+      "code": 1,
+      "elapsedMs": 1915,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\033.json",
+        "sha256": "22c0f2da5befb9db8615e0a4e360befcd7fcfca017cbb9078df0294fc1382709"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-launch-v2.mjs",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\lost-ack",
+        "--test-drop-transport-ack"
+      ]
+    },
+    {
+      "id": 34,
+      "case": "cost-only",
+      "action": "prepare-cost",
+      "code": 0,
+      "elapsedMs": 989,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\034.json",
+        "sha256": "d0224744cc5d3fb4fb66def2aab33fb185a011a89433848051b60a95a11348a8"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "prepare-cost",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\cost-only",
+        "--config",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\cost-only-config.json"
+      ]
+    },
+    {
+      "id": 35,
+      "case": "cost-only",
+      "action": "restore-cost",
+      "code": 0,
+      "elapsedMs": 763,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\035.json",
+        "sha256": "ead02fbdd46f8ec36f85e42bc26a7d2a055ebd59a6cd5d63b80bda6032944a8f"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "restore-cost",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\cost-only"
+      ]
+    },
+    {
+      "id": 36,
+      "case": "cost-only",
+      "action": "run",
+      "code": 78,
+      "elapsedMs": 345,
+      "ref": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\invocations\\036.json",
+        "sha256": "31324b21f20092f8be7918b5717c53783dc3a1fce32f6b2749553a4b142159b1"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+        "run",
+        "--root",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\cost-only"
+      ]
+    }
+  ],
+  "costOnly": {
+    "receiptRef": {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\cost-only\\restoration-cost.json",
+      "sha256": "f72aff9a0bae3e901cd7839a00da6daae48d2056c4c8e0bc7463842fa988c453"
+    },
+    "status": "PREFLIGHT_FIRST_MISSING_CELL_ADMISSIBLE_NO_COMPUTATION",
+    "newCellBudgetsCreated": 0,
+    "newCellsComputed": 0,
+    "unitsDirectoryAbsent": true
+  },
+  "originalGlobalBudgetEvidence": {
+    "originalGlobalDeadline": 1792712033927,
+    "resumedSupervisorDeadline": 1792712037811,
+    "guardReceiptRef": {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-KXpMpg\\paused-launch\\original-deadline-guard.json",
+      "sha256": "608295ec85d66051d3f33247fb899d065ae4f61daf88f7a3252e08e2d9fe523c"
+    },
+    "boundary": "Original budget is enforced by its immutable guard and worker; generic supervisor relative resume deadline is not claimed unchanged."
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\audit-heuristic-label-recovery-r3-delta.mjs",
+    "docs/verification/multiplayer-20261022/heuristic-label-v2-recovery-r3.json",
+    "docs/verification/multiplayer-20261022/heuristic-label-v2-recovery-independent-r3.json"
+  ],
+  "limits": [
+    "Only changed r3 source snapshots, raw invocation exit records and preflight-only separation independently checked; historical r2 artifact review is referenced, not replayed.",
+    "The two in-process segment-clock checks and heldout alias check remain producer assertions backed by the frozen verifier source; they are not child invocations.",
+    "Static worker-deadline check and immutable guard receipt supplement the deliberately reset generic supervisor deadline.",
+    "No model execution, training, fault injection, browser run or real large-inheritance cost was performed by this audit."
+  ]
+}

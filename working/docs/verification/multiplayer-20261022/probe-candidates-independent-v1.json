@@ -1,0 +1,133 @@
+{
+  "status": "PASS_PROBE_INDEPENDENT_FAIL_CLOSED_AND_ISOLATION",
+  "sourceHashes": {
+    "../GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "../../tools/experiments/MultiplayerProbeCandidates.mjs": "36722481f4c7005cf6d541e2a652575e55f72ad7e42b52f580e55f5b0a994a3e",
+    "./verify-multiplayer-probe-independent.mjs": "80cb68e15c628c81c20a68f52b60245dba6c0b6afb6b2558df96405b4be97512"
+  },
+  "rows": [
+    {
+      "playerCount": 3,
+      "mode": "feature-throw",
+      "sourceUnchanged": true,
+      "privateRuleStateRestored": true,
+      "rejected": true
+    },
+    {
+      "playerCount": 3,
+      "mode": "visitor-throw",
+      "sourceUnchanged": true,
+      "privateRuleStateRestored": true,
+      "rejected": true
+    },
+    {
+      "playerCount": 3,
+      "mode": "double-native-hash",
+      "sourceUnchanged": true,
+      "privateRuleStateRestored": true,
+      "rejected": true
+    },
+    {
+      "playerCount": 3,
+      "mode": "legal-revoked-after-hash",
+      "sourceUnchanged": true,
+      "privateRuleStateRestored": true,
+      "rejected": true
+    },
+    {
+      "playerCount": 4,
+      "mode": "feature-throw",
+      "sourceUnchanged": true,
+      "privateRuleStateRestored": true,
+      "rejected": true
+    },
+    {
+      "playerCount": 4,
+      "mode": "visitor-throw",
+      "sourceUnchanged": true,
+      "privateRuleStateRestored": true,
+      "rejected": true
+    },
+    {
+      "playerCount": 4,
+      "mode": "double-native-hash",
+      "sourceUnchanged": true,
+      "privateRuleStateRestored": true,
+      "rejected": true
+    },
+    {
+      "playerCount": 4,
+      "mode": "legal-revoked-after-hash",
+      "sourceUnchanged": true,
+      "privateRuleStateRestored": true,
+      "rejected": true
+    },
+    {
+      "playerCount": 5,
+      "mode": "feature-throw",
+      "sourceUnchanged": true,
+      "privateRuleStateRestored": true,
+      "rejected": true
+    },
+    {
+      "playerCount": 5,
+      "mode": "visitor-throw",
+      "sourceUnchanged": true,
+      "privateRuleStateRestored": true,
+      "rejected": true
+    },
+    {
+      "playerCount": 5,
+      "mode": "double-native-hash",
+      "sourceUnchanged": true,
+      "privateRuleStateRestored": true,
+      "rejected": true
+    },
+    {
+      "playerCount": 5,
+      "mode": "legal-revoked-after-hash",
+      "sourceUnchanged": true,
+      "privateRuleStateRestored": true,
+      "rejected": true
+    },
+    {
+      "playerCount": 6,
+      "mode": "feature-throw",
+      "sourceUnchanged": true,
+      "privateRuleStateRestored": true,
+      "rejected": true
+    },
+    {
+      "playerCount": 6,
+      "mode": "visitor-throw",
+      "sourceUnchanged": true,
+      "privateRuleStateRestored": true,
+      "rejected": true
+    },
+    {
+      "playerCount": 6,
+      "mode": "double-native-hash",
+      "sourceUnchanged": true,
+      "privateRuleStateRestored": true,
+      "rejected": true
+    },
+    {
+      "playerCount": 6,
+      "mode": "legal-revoked-after-hash",
+      "sourceUnchanged": true,
+      "privateRuleStateRestored": true,
+      "rejected": true
+    }
+  ],
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-probe-independent.mjs",
+    "docs/verification/multiplayer-20261022/probe-candidates-independent-v1.json"
+  ],
+  "limits": [
+    "Initial size5 positions plus injected future native-contract changes.",
+    "Complements the author attack/Superko/full-rollout equivalence receipt; no latency or strength claim."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "scope": "Exact engine computation only; not browser or device frame latency",
+  "hashes": {
+    "baseline": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "current": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238"
+  },
+  "cases": [
+    {
+      "name": "triangle-15-two",
+      "turn": 20,
+      "points": 120
+    },
+    {
+      "name": "triangle-15-three",
+      "turn": 15,
+      "points": 120
+    },
+    {
+      "name": "hexagon-9-six",
+      "turn": 72,
+      "points": 217
+    },
+    {
+      "name": "hexagon-15-six",
+      "turn": 72,
+      "points": 631
+    }
+  ],
+  "differential": {
+    "geometries": 22,
+    "pointIndices": 19624,
+    "walls": 1408,
+    "positions": 316,
+    "territories": 1250,
+    "games": 20,
+    "attacks": 101,
+    "captures": 94,
+    "terminal": 20
+  }
+}

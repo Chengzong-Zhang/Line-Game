@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "baseline": "19221448d92798d88877b3b9a9c955c2da2a22bd",
+  "positions": 360,
+  "legalMovesCompared": 5086,
+  "attacks": 99,
+  "captures": 82,
+  "games": 20,
+  "terminal": 20,
+  "checks": [
+    "v1/v2",
+    "2-6 players",
+    "triangle/hexagon",
+    "legal ordering and flags",
+    "full state and hash bytes",
+    "attacks and captures",
+    "skips and resignations",
+    "terminal scores and winner",
+    "same-revision Superko mutation",
+    "snapshot isolation",
+    "exception rollback",
+    "mature large-board territories"
+  ]
+}

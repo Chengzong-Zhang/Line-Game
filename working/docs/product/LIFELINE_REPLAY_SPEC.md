@@ -25,7 +25,7 @@
 | 配置 | `gridSize`、玩家数/顺序、`startPlayer`、`rulesVersion`、引擎族 | 是 |
 | 规则状态 | 棋盘、显式逻辑边、Superko 历史、当前行动方、跳过计数、认输集合、终局标记、`turnCount` | 是 |
 | 动作日志 | 已接受的 `move`、`skip`、`resign` 事件及其承诺 | 是 |
-| 派生状态 | 合法动作、领土、多边形、分数、赢家、事件说明 | 否，必须可重算 |
+| 派生状态 | 合法动作、正式领土集合 `renderPoints`、`area`、诊断 `polygon`/`displayArea`、赢家、事件说明 | 否，必须可重算 |
 | 运行时状态 | `positionRevision`、`territoryStateRevision`、Worker request、Canvas/Vue/网络连接状态 | 否，不进入规则等价判断 |
 | 研究观测 | `grid`/`topology`/`topology_history` observation 及 legal mask | 否；它是状态投影，不是恢复凭据 |
 
@@ -74,7 +74,7 @@
 
 - `format` 必须等于 `lifeline-replay`。
 - `schemaVersion: 1` 只表示棋谱容器格式，不表示规则版本。
-- `rulesVersion` 当前允许 `territory-v1`、`territory-v2`，必须与 `GameEngine` 的值逐字一致。规则实现发生变化时，即使 JSON 结构不变也必须升规则版本或更换 `engineFamily`。
+- `rulesVersion` 当前允许 `territory-v1`、`territory-v2`、`territory-v3`，必须与 `GameEngine` 的值逐字一致。规则实现发生变化时，即使 JSON 结构不变也必须升规则版本或更换 `engineFamily`。v3 的正式分数由离散集合 `renderPoints` 决定并满足 `area === renderPoints.length`；`polygon`/`displayArea` 只作诊断和旧规则兼容。
 - `engineFamily: web-game-engine` 表示由 Web `GameEngine` 回放；研究 Python 实现使用独立值，例如 `research-lifeline-rl`，不可仅凭字段名互相加载。
 - `engineBuild.id` 在导出时必须是可追溯的提交、发布构建 ID 或源文件 SHA-256；缺失时可以作为“结构可读”导入，但不能标记为 exact verification。
 - 不支持的 schema 或 rules 版本必须 fail closed：可展示文件元数据和“需要升级/兼容包”，不得执行动作、不得把未知字段当成已知动作。
@@ -125,7 +125,7 @@
 - `edges[player]` 使用端点坐标升序后以 `|` 连接，边集合按字符串排序。边必须对应当前双方节点和规则允许的连线；不能只由当前棋盘重新猜边。
 - `historyKeys` 必须包含初始键及所有已接受落子后的键，按稳定的 canonical JSON 排序；键中至少包含 `nextPlayer`、非空棋盘和所有玩家的逻辑边。若某规则版本的历史键还包含其他规则字段，必须全部包含。
 - `currentPlayer`、`gameOver`、`consecutiveSkips`、`resignedPlayers`、`turnCount` 必须与引擎结果一致。`resignedPlayers` 去重并按玩家顺序保存。
-- `territories`、polygon、`legalMoves`、`winner` 不放在 `ruleState`；它们在 checkpoint/terminal 中可作为派生审计副本，但验证器必须重算。
+- `territories`（包括 v3 的 `renderPoints`/`area`）、诊断 `polygon`/`displayArea`、`legalMoves`、`winner` 不放在 `ruleState`；它们在 checkpoint/terminal 中可作为派生审计副本，但验证器必须重算。重放 v3 时必须从规则状态重建 `renderPoints`，不能拿旧 polygon 代替。
 - `positionRevision`、territory cache revision 不属于跨实现状态等价；可以在 `diagnostics` 记录，不能作为回放失败依据。
 
 `stateHash = SHA-256(canonicalJson(ruleState))`。canonical JSON 固定 UTF-8、排序键、无多余空白、有限数值；实现必须记录哈希算法名称，禁止使用语言内置随机 hash。
@@ -190,7 +190,7 @@
 }
 ```
 
-`reason` 至少区分 `all_remaining_players_skipped`、`resignation` 和 `unknown_legacy`。`winner` 为玩家颜色、`DRAW` 或 `null`；分数和 polygon 必须由终局规则重算。`verified` 只有独立验证器完成全量回放、最终状态承诺和摘要比对后才能为 `true`；导出程序不能仅因为自己写出了文件就填写 `true`。
+`reason` 至少区分 `all_remaining_players_skipped`、`resignation` 和 `unknown_legacy`。`winner` 为玩家颜色、`DRAW` 或 `null`；v3 的正式 `area`/`renderPoints` 以及诊断 `polygon`/`displayArea` 必须由终局规则重算。`verified` 只有独立验证器完成全量回放、最终状态承诺和摘要比对后才能为 `true`；导出程序不能仅因为自己写出了文件就填写 `true`。
 
 ## 7. 导出、写入和检查点
 
@@ -261,7 +261,7 @@
 
 - `AIStateProtocol` 当前没有公开棋谱的 `schemaVersion`、`engineFamily`、canonical hash、事件链或导入错误分类；它是内部 Worker transport，不是长期文件格式。
 - `serializeEngineState` 中的 `positionRevision` 是运行时计数，不能作为跨实现规则身份；`engine` 引用、request ID、Worker session 和 deferred cache 更不能落盘。
-- Worker 只计算显示用 territory；`territoryPending`、polygon、`displayArea` 和迟到结果不改变落子合法性或 Superko 历史。终局分数必须由主规则引擎同步结算。
+- Worker 可计算短生命周期的派生领土缓存。territory-v3 的 `area` 与 `renderPoints` 必须来自同一正式集合、满足 `area === renderPoints.length`，并随 Worker 结果一起完整校验和深复制；`polygon`/`displayArea` 仅为诊断兼容。`territoryPending` 和迟到结果不改变落子合法性或 Superko 历史，终局分数仍由主规则引擎同步结算。
 - `getSnapshot()` 是 UI/网络视图，含 `legalMoves`、territories 和 `winner`，但没有完整 Superko history 与显式内部边的稳定公开 schema，不能单独作为可恢复棋谱。
 
 边界原则：公开棋谱重放依赖“动作日志 + 规则引擎”；Worker snapshot 只作为短生命周期加速缓存。二者都可有自己的版本和哈希，但不能互相冒充。

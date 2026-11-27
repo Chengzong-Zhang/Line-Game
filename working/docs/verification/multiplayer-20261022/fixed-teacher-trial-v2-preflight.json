@@ -1,0 +1,24 @@
+{
+  "status": "PASS_FROZEN_V2_TRIAL_SOURCE_IDENTITIES_BEFORE_LAUNCH",
+  "protocolSha256": "0c87053649b8ebcd90351630599dadfe7b742e5167ea917a1838a08d90801083",
+  "jobSha256": "109f2d9cdcf4f48116a884075d1a77a2647aa69753dc78899f863bfb92e2d071",
+  "trialConfigSha256": "1757423b2c98c0ce8dd5a13e57c1a09141bba9ff237e824ea02b2fb9abe02e54",
+  "recoveryReceiptSha256": "e9268373b1c84b91ec10ce27ce3b1887bce325b64cc57ab2160d0fab05081e18",
+  "selections": 16,
+  "maximumCells": 256,
+  "expectedApproximateCellsAtTwoCandidates": 128,
+  "leafContractIdentity": "a692a33cef18892f711f6c3e0df6a48c2f36a3eb73ad10ef3376c407557b9e82",
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-job-v2.mjs": "e5d5b9f62d462b3822b581b960079639a68f2be63372e9c82dadf96f3badae9b",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-v2.mjs": "4a951ec0ab3125f392e5fe0445a38af49ed89f0da405528ae1251d259555ed44",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-value-v2.mjs": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-launch-v1.mjs": "4af167c5741df86553765088130489de761d23d80e8b86749708787c92095287",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-late-data-lib.mjs": "67c164a471bb5ec796a4ffbb1e1b2367146c0186222b29352c73d00bc7cb310c",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-lib.mjs": "339954d3f69b908430ead016b6b6785b71e57526137241ff24e98ea6aa81098c",
+    "C:\\coding\\py\\line game\\web\\tools\\supervise-three-player-job.mjs": "c0101c8c7e3276a3dca180ccf35073a6608f9afc6438092b9a40176307fe4389",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-launch-v2.mjs": "6de9f026e63fd7c47b0f9515542d4e9b529848afdc8e16857df8f307e971a64e",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-deadline-guard.mjs": "1728594daddfcccce27dfcf84fece3d00ccd6e849b37b06241a402f17d326219",
+    "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-fixed-teacher-recovery-v2.mjs": "8bc295edeef757369bc2e0fa41c0e4863c32795089d96f29598f2019c63d8c86"
+  },
+  "boundary": "Preparation and hash preflight only; no real trial labels, qualification games or model fitting yet."
+}

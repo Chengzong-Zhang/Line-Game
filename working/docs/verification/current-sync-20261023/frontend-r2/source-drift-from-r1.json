@@ -1,0 +1,63 @@
+{
+  "r1_release_id": "web-current-sync-20261023",
+  "r2_release_id": "web-current-sync-20261023-r2",
+  "recorded_epoch": 1792689720.5938108,
+  "changes": [
+    {
+      "path": "GuideArticleFormat.js",
+      "r1_source_sha256": "1c801d20f362895bbf822d88e8f2bae31fe98c0a7bf86f24af9a8ac5c1e1c049",
+      "r2_source_sha256": "46a88f8001ad4d4519c55653323e719d195cb1f788e2a9d22de39ad76c30b1ec"
+    },
+    {
+      "path": "GuideContent.js",
+      "r1_source_sha256": "0ea2a70f41e66616306071b3986b7e3e28fc13a20dfdf3a71b6bb873d7bc1280",
+      "r2_source_sha256": "9749405a639a2fa70cd674f504e63695aedfc1031436de55200fd28baa6d8368"
+    },
+    {
+      "path": "GuideImplementation.js",
+      "r1_source_sha256": "715dd36f3fb4bfdfbda1bd5911b818fa5393bcc4cd11754161c5aead6b08b0d4",
+      "r2_source_sha256": "ae32417fbd17c2f61739f8cac1ea88756e9aa2206ea53374f8d9315c0bfc5d7e"
+    },
+    {
+      "path": "GuideMathChapters.js",
+      "r1_source_sha256": "687aa706efd582b009eadc83aed5c3f0e6184d6318afec49ffc6e595cbcd7151",
+      "r2_source_sha256": "fdbddcc7de464bb62bd6c24076e4f2e9ee4c760f48a2e61d3f56d914af864ab8"
+    },
+    {
+      "path": "MultiplayerRollout.js",
+      "r1_source_sha256": "5b949da8c06fe4791a07c06c68004c604b072291597931c000626b2979d5ee67",
+      "r2_source_sha256": "7803eb76e9cb7ed35468af2ba0d9f18859ab07582091902045e5476a5372abbd"
+    },
+    {
+      "path": "MultiplayerSearch.js",
+      "r1_source_sha256": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+      "r2_source_sha256": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5"
+    },
+    {
+      "path": "OnlineApp.js",
+      "r1_source_sha256": "0b4b3674c5d551bd4b81a551f70622e5070b5ad5640122cc0aadfc010261ba03",
+      "r2_source_sha256": "4b7559ca8aa9ff03bcd9c44652e90bf5c65ffe9d883b6cb4f7a41d9061b7d2aa"
+    },
+    {
+      "path": "guide/interesting/why-code.en.md",
+      "r1_source_sha256": "8048852c74e84c96ad1829145d0cd94728826776cf4c8cf190730a8ff4a5e9d3",
+      "r2_source_sha256": "3a38974e6d329cd31c2f3cfb6b7002b279818c1b8733ac5c0c9e61c864b8b8a1"
+    },
+    {
+      "path": "guide/interesting/why-code.zh.md",
+      "r1_source_sha256": "5b5aaebd43046e90509df45edfa31dd753ad682924d882172e4b671493a00852",
+      "r2_source_sha256": "7b573b7c425e994357f9a72937d2fb671b3366394727bcfeebafcd9b996a8af2"
+    },
+    {
+      "path": "guide/rule/math rule.en.md",
+      "r1_source_sha256": "bb7aaa85f764dc4793a69b9e88f69fdd012924fb688d3cba130f8b358bd05369",
+      "r2_source_sha256": "b17c4aa965e49d99c9431fa7e7cf9e641859b0c83c00fbfa65ea4b939c122e18"
+    },
+    {
+      "path": "guide/rule/math rule.md",
+      "r1_source_sha256": "d8186718c3f2dfaa705b970008af4c70f9575cf2b8d6677b9fd59f34ccd7ba4f",
+      "r2_source_sha256": "830c73b9923b43b91ac9298bfa465da4a8ebcd2c6961946a08e8827d94a96ad4"
+    }
+  ],
+  "same_source_count": 94
+}

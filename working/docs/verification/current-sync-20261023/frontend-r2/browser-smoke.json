@@ -1,0 +1,21 @@
+{
+  "status": "PASS_CANDIDATE_BROWSER_SMOKE",
+  "verifiedLocalDate": "2026-10-23",
+  "url": "http://127.0.0.1:8801/",
+  "manifestSha256": "9361a392f17ef1cfe7ad901949d3c28c89d91d054df0892db718bb37d4a72e7f",
+  "checks": [
+    "Reload restored the six-player hexagon local game and current actor",
+    "Code guide displays clickable mathematics, algorithm and AI chapter links",
+    "Clicking 2.6 territory tightening scrolls its heading to visible y=160.453125",
+    "Territory algorithm text and pseudocode displayed correctly",
+    "No captured browser error logs"
+  ],
+  "screenshot": "candidate-browser.jpg",
+  "screenshotSha256": "8f04bc58c769c8c768275ac854fca4e863b4cf450ee5c26a6cd95fd5b811f895",
+  "limits": [
+    "Local desktop browser only",
+    "Not a dense-territory performance measurement",
+    "Not WeChat real-device acceptance",
+    "Not public production verification"
+  ]
+}

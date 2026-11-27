@@ -1,0 +1,277 @@
+{
+  "status": "PASS_EXPERIMENTAL_ANYTIME_FULL_SWEEP_AND_ATOMIC_ROOTS",
+  "sourceHashes": {
+    "../GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "../MultiplayerRollout.js": "95afdcabfe421e1ca372d2e4dfa35546b9d2e1583692d09c5fb9d0adf721b329",
+    "../../tools/experiments/MultiplayerAnytimeRollout.mjs": "8528c840430fb34c4a2f92c3fec97bd86b5860cc26442ffa11ddcd25cfb5593f",
+    "./verify-multiplayer-anytime-experiment.mjs": "91b9e5fa9a63f7cfc1b9fcfb2a061e31f84751b13cadde2e8b969d97b410aab1"
+  },
+  "parity": [
+    {
+      "players": 3,
+      "prefix": 0,
+      "threshold": 0,
+      "roots": 5,
+      "phases": 4
+    },
+    {
+      "players": 3,
+      "prefix": 0,
+      "threshold": 0.02,
+      "roots": 5,
+      "phases": 4
+    },
+    {
+      "players": 3,
+      "prefix": 0,
+      "threshold": 0.08844073751207743,
+      "roots": 5,
+      "phases": 4
+    },
+    {
+      "players": 3,
+      "prefix": 4,
+      "threshold": 0,
+      "roots": 2,
+      "phases": 4
+    },
+    {
+      "players": 3,
+      "prefix": 4,
+      "threshold": 0.02,
+      "roots": 2,
+      "phases": 4
+    },
+    {
+      "players": 3,
+      "prefix": 4,
+      "threshold": 0.08844073751207743,
+      "roots": 2,
+      "phases": 4
+    },
+    {
+      "players": 4,
+      "prefix": 0,
+      "threshold": 0,
+      "roots": 13,
+      "phases": 4
+    },
+    {
+      "players": 4,
+      "prefix": 0,
+      "threshold": 0.02,
+      "roots": 13,
+      "phases": 4
+    },
+    {
+      "players": 4,
+      "prefix": 0,
+      "threshold": 0.08844073751207743,
+      "roots": 13,
+      "phases": 4
+    },
+    {
+      "players": 4,
+      "prefix": 4,
+      "threshold": 0,
+      "roots": 15,
+      "phases": 4
+    },
+    {
+      "players": 4,
+      "prefix": 4,
+      "threshold": 0.02,
+      "roots": 15,
+      "phases": 4
+    },
+    {
+      "players": 4,
+      "prefix": 4,
+      "threshold": 0.08844073751207743,
+      "roots": 15,
+      "phases": 4
+    },
+    {
+      "players": 4,
+      "prefix": 8,
+      "threshold": 0,
+      "roots": 16,
+      "phases": 4
+    },
+    {
+      "players": 4,
+      "prefix": 8,
+      "threshold": 0.02,
+      "roots": 16,
+      "phases": 4
+    },
+    {
+      "players": 4,
+      "prefix": 8,
+      "threshold": 0.08844073751207743,
+      "roots": 16,
+      "phases": 4
+    },
+    {
+      "players": 5,
+      "prefix": 0,
+      "threshold": 0,
+      "roots": 13,
+      "phases": 4
+    },
+    {
+      "players": 5,
+      "prefix": 0,
+      "threshold": 0.02,
+      "roots": 13,
+      "phases": 4
+    },
+    {
+      "players": 5,
+      "prefix": 0,
+      "threshold": 0.08844073751207743,
+      "roots": 13,
+      "phases": 4
+    },
+    {
+      "players": 5,
+      "prefix": 4,
+      "threshold": 0,
+      "roots": 13,
+      "phases": 4
+    },
+    {
+      "players": 5,
+      "prefix": 4,
+      "threshold": 0.02,
+      "roots": 13,
+      "phases": 4
+    },
+    {
+      "players": 5,
+      "prefix": 4,
+      "threshold": 0.08844073751207743,
+      "roots": 13,
+      "phases": 4
+    },
+    {
+      "players": 5,
+      "prefix": 8,
+      "threshold": 0,
+      "roots": 9,
+      "phases": 4
+    },
+    {
+      "players": 5,
+      "prefix": 8,
+      "threshold": 0.02,
+      "roots": 9,
+      "phases": 4
+    },
+    {
+      "players": 5,
+      "prefix": 8,
+      "threshold": 0.08844073751207743,
+      "roots": 9,
+      "phases": 4
+    },
+    {
+      "players": 6,
+      "prefix": 0,
+      "threshold": 0,
+      "roots": 11,
+      "phases": 4
+    },
+    {
+      "players": 6,
+      "prefix": 0,
+      "threshold": 0.02,
+      "roots": 11,
+      "phases": 4
+    },
+    {
+      "players": 6,
+      "prefix": 0,
+      "threshold": 0.08844073751207743,
+      "roots": 11,
+      "phases": 4
+    },
+    {
+      "players": 6,
+      "prefix": 4,
+      "threshold": 0,
+      "roots": 11,
+      "phases": 4
+    },
+    {
+      "players": 6,
+      "prefix": 4,
+      "threshold": 0.02,
+      "roots": 11,
+      "phases": 4
+    },
+    {
+      "players": 6,
+      "prefix": 4,
+      "threshold": 0.08844073751207743,
+      "roots": 11,
+      "phases": 4
+    },
+    {
+      "players": 6,
+      "prefix": 8,
+      "threshold": 0,
+      "roots": 11,
+      "phases": 4
+    },
+    {
+      "players": 6,
+      "prefix": 8,
+      "threshold": 0.02,
+      "roots": 11,
+      "phases": 4
+    },
+    {
+      "players": 6,
+      "prefix": 8,
+      "threshold": 0.08844073751207743,
+      "roots": 11,
+      "phases": 4
+    }
+  ],
+  "deadlines": [
+    {
+      "expireAt": 1,
+      "completedComparisons": 0,
+      "partialImprovementPreserved": false,
+      "selected": null,
+      "interruptedLeafDiscarded": true,
+      "privateIndexRestored": true
+    },
+    {
+      "expireAt": 3,
+      "completedComparisons": 1,
+      "partialImprovementPreserved": true,
+      "selected": [
+        2,
+        0
+      ],
+      "interruptedLeafDiscarded": true,
+      "privateIndexRestored": true
+    }
+  ],
+  "exceptionsPropagateAndCleanup": true,
+  "callerUnchanged": true,
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-anytime-experiment.mjs",
+    "docs/verification/multiplayer-20261022/anytime-experiment-correctness-v1.json"
+  ],
+  "boundaries": [
+    "Experiment only; live Runtime/Rollout unchanged.",
+    "Fixed proxy objective improves, not a guarantee of real playing strength.",
+    "Interrupted comparisons test atomic publication; no universal wall-clock bound."
+  ]
+}

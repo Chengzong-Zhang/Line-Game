@@ -1,0 +1,181 @@
+{
+  "schema": "lifeline-heuristic-strength-v3-source-derivation",
+  "status": "TEXT_DERIVED_NOT_EXECUTED",
+  "algorithmVersion": "hard-anchor-gnn-order-v1",
+  "oldSourcesUnchanged": true,
+  "candidatePackageVersion": "unqualified-heuristic-numerics-v2",
+  "originalDevelopmentGate": "four-tier-development-screen-v2",
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "files": [
+    {
+      "source": "heuristic-strength-v2.mjs",
+      "sourceSha256": "fbd0877ddd84f493a2144d4757b7485d80aa3668639d25d7eeb85491446eeec3",
+      "target": "heuristic-strength-v3.mjs",
+      "targetSha256": "19bfdc282e9fa53ab0c4002c0e97fd4db5ac8384fefb8471f9d91f181e454aa7",
+      "changes": [
+        {
+          "from": "heuristic-strength-recovery-v2",
+          "to": "heuristic-strength-recovery-v3",
+          "count": 1
+        },
+        {
+          "from": "heuristic-strength-launch-v2",
+          "to": "heuristic-strength-launch-v3",
+          "count": 1
+        },
+        {
+          "from": "heuristic-strength-v2",
+          "to": "heuristic-strength-v3",
+          "count": 3
+        },
+        {
+          "from": "multiplayer-ultimate-heuristic-unqualified-v2-experiment",
+          "to": "multiplayer-ultimate-hard-anchor-gnn-order-v1-experiment",
+          "count": 1
+        },
+        {
+          "from": "heuristic-v2-lazy-gnn-anytime-v1",
+          "to": "hard-anchor-gnn-order-v1",
+          "count": 1
+        },
+        {
+          "from": "MultiplayerHeuristicCandidateRuntimeV2.mjs",
+          "to": "MultiplayerHardAnchorGnnOrderRuntimeV1.mjs",
+          "count": 1
+        },
+        {
+          "from": "PASS_HEURISTIC_CANDIDATE_RUNTIME_V2",
+          "to": "PASS_HARD_ANCHOR_GNN_ORDER_RUNTIME_V1",
+          "count": 1
+        },
+        {
+          "from": "adapter.loadHeuristicCandidateRuntime(engine,{model,experimentIdentity:identity,variant:'heuristic',candidateIdentity:protocol.candidateIdentity})",
+          "to": "adapter.loadHardAnchorGnnOrderRuntime(engine,{model,experimentIdentity:identity,candidateIdentity:protocol.candidateIdentity})",
+          "count": 1
+        },
+        {
+          "from": "Candidate heuristic leaf evaluation is a new algorithm, not a pure speed-equivalence change.",
+          "to": "Hard-anchored GNN root visit ordering is a new algorithm, not a strength-equivalence or causal diagnosis claim.",
+          "count": 1
+        },
+        {
+          "from": "Unchanged four-tier-development-screen-v2; original runtime-pilot-v4 protocol remains immutable.",
+          "to": "Unchanged four-tier-development-screen-v2; original runtime-pilot-v4 and heuristic-strength-v2 evidence remain immutable.",
+          "count": 1
+        },
+        {
+          "schemaSuffixV2ToV3": 12
+        },
+        {
+          "arenaStatusSuffixV2ToV3": 2
+        }
+      ]
+    },
+    {
+      "source": "heuristic-strength-launch-v2.mjs",
+      "sourceSha256": "17b4dc96bb3b2946578f143fc3ebf3e089cd4255781fc585175a7220e8281104",
+      "target": "heuristic-strength-launch-v3.mjs",
+      "targetSha256": "def0ec2e9b3310a58d71ce6b0038ccad8080bea8e2c7899e93de20979d984427",
+      "changes": [
+        {
+          "from": "heuristic-strength-v2",
+          "to": "heuristic-strength-v3",
+          "count": 1
+        },
+        {
+          "schemaSuffixV2ToV3": 2
+        },
+        {
+          "arenaStatusSuffixV2ToV3": 1
+        }
+      ]
+    },
+    {
+      "source": "verify-heuristic-strength-v2.mjs",
+      "sourceSha256": "3f2202596fb2586c1c571cd9c90d19a47fc8c8a37acfadbbfea644ff62ceea45",
+      "target": "verify-heuristic-strength-v3.mjs",
+      "targetSha256": "03efc4606271afd6dff65a9aaa9c1906609a87732265c9c2c5344e29966636f6",
+      "changes": [
+        {
+          "from": "heuristic-strength-v2",
+          "to": "heuristic-strength-v3",
+          "count": 1
+        },
+        {
+          "from": "multiplayer-ultimate-heuristic-unqualified-v2-experiment",
+          "to": "multiplayer-ultimate-hard-anchor-gnn-order-v1-experiment",
+          "count": 1
+        },
+        {
+          "from": "heuristic-v2-lazy-gnn-anytime-v1",
+          "to": "hard-anchor-gnn-order-v1",
+          "count": 1
+        },
+        {
+          "from": "Heuristic candidate is a new algorithm; no canonical-lazy performance-equivalence claim.",
+          "to": "Hard-anchored GNN root visit ordering is a new algorithm; no strength-equivalence or single-factor causal claim.",
+          "count": 1
+        },
+        {
+          "schemaSuffixV2ToV3": 5
+        },
+        {
+          "arenaStatusSuffixV2ToV3": 2
+        }
+      ]
+    },
+    {
+      "source": "verify-heuristic-strength-recovery-v2.mjs",
+      "sourceSha256": "082982a69e14fd62af1d6cf3e4eafe554072496bb0856965bbc52c5931aaf241",
+      "target": "verify-heuristic-strength-recovery-v3.mjs",
+      "targetSha256": "cf147bb1da23312ca4d8f7ae38e79551705007025a5a6021294f489c33aa783c",
+      "changes": [
+        {
+          "from": "heuristic-strength-recovery-v2",
+          "to": "heuristic-strength-recovery-v3",
+          "count": 1
+        },
+        {
+          "from": "heuristic-strength-launch-v2",
+          "to": "heuristic-strength-launch-v3",
+          "count": 1
+        },
+        {
+          "from": "heuristic-strength-v2",
+          "to": "heuristic-strength-v3",
+          "count": 3
+        },
+        {
+          "schemaSuffixV2ToV3": 3
+        },
+        {
+          "arenaStatusSuffixV2ToV3": 2
+        }
+      ]
+    },
+    {
+      "source": "heuristic-strength-v2.config.json",
+      "sourceSha256": "5f4276b06fa8be94f583878e328b9653da3427293ed86f73a50f3b39253c1804",
+      "target": "heuristic-strength-v3.config.json",
+      "targetSha256": "d60b98bc3d59673c6dec74b40b110acd3a84a81f6b93a272c991723376fbf3c6",
+      "changes": [
+        {
+          "from": "heuristic-v2-lazy-gnn-anytime-v1",
+          "to": "hard-anchor-gnn-order-v1",
+          "count": 1
+        },
+        {
+          "schemaSuffixV2ToV3": 1
+        },
+        {
+          "arenaStatusSuffixV2ToV3": 0
+        }
+      ]
+    }
+  ],
+  "generatorSha256": "a0e4ccdce48e22cc7f60cf0874993d015331b1c8fd079fa40e54aa2eddbfb94a",
+  "boundary": "Text-only candidate adapter and arena version derivation. No syntax, recovery, inference, game or strength verification."
+}

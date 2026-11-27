@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "scope": "Exact boolean flood query and ordered raw scorer differential; no browser or formal performance claim",
+  "hashes": {
+    "baseline": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "candidate": "b143c4539d3691e6dc529de01518567e58833d577215d2c961ce86c84e4aa155",
+    "verifier": "341f66aa0ecf841190ac3fe0d0d87c69308a06680f6a9086268d52915b2e82d1"
+  },
+  "coverageComparisons": 504,
+  "rawComparisons": 432,
+  "snapshotsRetained": 384,
+  "exceptionalInputs": 3,
+  "earlyExit": {
+    "candidateAdjacencyReads": 0,
+    "referenceAdjacencyReads": 217
+  },
+  "bothEpochRolloverPaths": true,
+  "overrides": [
+    {
+      "name": "_getCoveredPoints",
+      "target": "instance",
+      "calls": 12
+    },
+    {
+      "name": "_getCoveredPoints",
+      "target": "prototype",
+      "calls": 12
+    },
+    {
+      "name": "_pointToIndex",
+      "target": "instance",
+      "calls": 278
+    },
+    {
+      "name": "_pointToIndex",
+      "target": "prototype",
+      "calls": 278
+    }
+  ]
+}

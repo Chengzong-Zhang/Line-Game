@@ -1,0 +1,41 @@
+{
+  "schema": "lifeline-teacher-qualification-v3-source-budget-check-v1",
+  "status": "PASS_COVERAGE_RECOVERY_SOURCE_AND_BUDGET_BEFORE_PREPARE",
+  "configPath": "C:\\coding\\py\\line game\\web\\tools\\configs\\multiplayer-teacher-qualification-v3.json",
+  "configSha256": "093305c1678f95e633f786a9bf45bca32d557e7e73434df4c0cfa80697351c08",
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-teacher-qualification-v3.mjs": "a98791bd6942840eb0482874d389c05e19c465bbbf5563b6981daf28fb76cebd",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-teacher-qualification-launch-v3.mjs": "326ea8c3d7d6276784ae296833be87f0ebba09ec87da0424b0a011740b7a2d7b",
+    "C:\\coding\\py\\line game\\web\\tools\\supervise-three-player-job.mjs": "c0101c8c7e3276a3dca180ccf35073a6608f9afc6438092b9a40176307fe4389",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-deadline-guard.mjs": "1728594daddfcccce27dfcf84fece3d00ccd6e849b37b06241a402f17d326219",
+    "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-teacher-qualification-recovery-v3.mjs": "674bd5cc29a3b98c201f349bc14f40c07695d01300cf0f970ebb54c4f4420a81"
+  },
+  "selectionSha256": "5a8f642e8cf5c9f07279346a413e3655d9427fc54720796738190c6dd73c22fe",
+  "originalFixedStates": 8,
+  "plannedContinuations": 48,
+  "budget": {
+    "maxContinuedPlies": 256,
+    "maxWallSeconds": 1800,
+    "workerWallSeconds": 60,
+    "originalDeadlineNoExtension": true
+  },
+  "trialCoverage": {
+    "path": "docs/verification/multiplayer-20261022/fixed-teacher-trial-v3-summary.json",
+    "sha256": "a27cfc4c0676cb9f77aac6ad1668cc606876ee1b09e381fcb65a172a4ef669dc"
+  },
+  "qualificationRecovery": {
+    "path": "docs/verification/multiplayer-20261022/teacher-qualification-v3-recovery-v2.json",
+    "sha256": "128a918689ba56ad161750febdaea49a4a63765e73aaec0b9a1f0d8853fe6caf"
+  },
+  "teacherCore": {
+    "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-v3.mjs",
+    "sha256": "2f7309cb9161fd2c3b0d93398444d7b7630d0c993eae41e1e9559393100f3bbd"
+  },
+  "proposalStrategyIdentity": "95a1a07041cabd45601b0d2b36544edb9fb0064754047a5d82790a08a32a8747",
+  "riskBoundary": "The prior trial mainly measures heuristic nonterminal leaves. Exact natural-terminal area remains necessary and may exhaust the original wall budget or bounded retries; this check does not promise completion.",
+  "scriptSha256": "c3e6f935c372f45b7b72e810a77cc2e7313be3b77caaa99172a602b8bdecdb22",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\freeze-teacher-qualification-v3.mjs"
+  ]
+}

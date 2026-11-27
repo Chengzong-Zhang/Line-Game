@@ -1,0 +1,18 @@
+{
+  "status": "PASS_ROLLOUT_OVERLAY_RECOVERY",
+  "cases": [
+    "actual-unexpected-exit-resume-preserves-committed-label-bytes",
+    "partial-label-write-quarantined",
+    "committed-label-corruption-fails-closed",
+    "protocol-drift-fails-closed",
+    "pause-and-stop-without-label-generation",
+    "duplicate-worker-excluded-and-actual-kill-resumed",
+    "independent-supervisor-automatically-recovers-unexpected-worker-exit",
+    "actual-complete-zero-ply-teacher-clean-and-recovered-targets-identical"
+  ],
+  "scriptSha256": "5f36919ceb60dab723001afa26a772ddf73c9ee30dde046d781e2003c10f4cd6",
+  "librarySha256": "339954d3f69b908430ead016b6b6785b71e57526137241ff24e98ea6aa81098c",
+  "supervisorSha256": "c0101c8c7e3276a3dca180ccf35073a6608f9afc6438092b9a40176307fe4389",
+  "protocolSha256": "658006cacb3903b12580da42a089cf019fe8de5c36ca51b41dc3c2d14c81691e",
+  "scope": "Four real states, complete canonical zero-ply teacher; time-limited uncommitted labels are not required to be deterministic"
+}

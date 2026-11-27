@@ -1,0 +1,1504 @@
+{
+  "status": "PASS_ISOLATED_NATIVE_PROBE_CANDIDATE_EQUIVALENCE",
+  "sourceHashes": {
+    "../GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "../MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "../MultiplayerRollout.js": "5b949da8c06fe4791a07c06c68004c604b072291597931c000626b2979d5ee67",
+    "../../tools/experiments/MultiplayerProbeCandidates.mjs": "36722481f4c7005cf6d541e2a652575e55f72ad7e42b52f580e55f5b0a994a3e",
+    "../../tools/experiments/MultiplayerProbeRollout.generated.mjs": "af0ada8301fa247bc9428dde211d9ff9fa91d73c76a6b6de57eabb232d596cab",
+    "../../tools/experiments/generate-probe-rollout.mjs": "a51ee77b50621674024b1a608d3e22c77dade0769ea548f4c2bbb297f622690e",
+    "./verify-multiplayer-probe-candidates.mjs": "68668dc6c807022fbf4ae752f0ccb46e5ff7cddb04b598f25461e647b2be5318"
+  },
+  "rows": [
+    {
+      "players": 3,
+      "turn": 0,
+      "actions": [],
+      "legal": 4,
+      "attacks": 0,
+      "diagnostics": {
+        "potentialCandidates": 4,
+        "legalCandidates": 4,
+        "hashProbes": 4,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 4,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 3,
+      "turn": 4,
+      "actions": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "legal": 1,
+      "attacks": 1,
+      "diagnostics": {
+        "potentialCandidates": 1,
+        "legalCandidates": 1,
+        "hashProbes": 1,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 1,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 4,
+      "turn": 0,
+      "actions": [],
+      "legal": 12,
+      "attacks": 0,
+      "diagnostics": {
+        "potentialCandidates": 12,
+        "legalCandidates": 12,
+        "hashProbes": 12,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 12,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 4,
+      "turn": 2,
+      "actions": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "legal": 10,
+      "attacks": 1,
+      "diagnostics": {
+        "potentialCandidates": 10,
+        "legalCandidates": 10,
+        "hashProbes": 10,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 10,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 4,
+      "turn": 4,
+      "actions": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "legal": 18,
+      "attacks": 0,
+      "diagnostics": {
+        "potentialCandidates": 18,
+        "legalCandidates": 18,
+        "hashProbes": 18,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 18,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 4,
+      "turn": 8,
+      "actions": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "legal": 18,
+      "attacks": 1,
+      "diagnostics": {
+        "potentialCandidates": 18,
+        "legalCandidates": 18,
+        "hashProbes": 18,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 18,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 4,
+      "turn": 12,
+      "actions": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "legal": 17,
+      "attacks": 0,
+      "diagnostics": {
+        "potentialCandidates": 17,
+        "legalCandidates": 17,
+        "hashProbes": 17,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 17,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 4,
+      "turn": 20,
+      "actions": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "legal": 21,
+      "attacks": 1,
+      "diagnostics": {
+        "potentialCandidates": 21,
+        "legalCandidates": 21,
+        "hashProbes": 21,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 21,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 4,
+      "turn": 24,
+      "actions": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "legal": 12,
+      "attacks": 2,
+      "diagnostics": {
+        "potentialCandidates": 12,
+        "legalCandidates": 12,
+        "hashProbes": 12,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 12,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 5,
+      "turn": 0,
+      "actions": [],
+      "legal": 12,
+      "attacks": 0,
+      "diagnostics": {
+        "potentialCandidates": 12,
+        "legalCandidates": 12,
+        "hashProbes": 12,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 12,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 5,
+      "turn": 4,
+      "actions": [
+        [
+          4,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          3,
+          8
+        ]
+      ],
+      "legal": 12,
+      "attacks": 0,
+      "diagnostics": {
+        "potentialCandidates": 12,
+        "legalCandidates": 12,
+        "hashProbes": 12,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 12,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 5,
+      "turn": 7,
+      "actions": [
+        [
+          4,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "legal": 15,
+      "attacks": 2,
+      "diagnostics": {
+        "potentialCandidates": 15,
+        "legalCandidates": 15,
+        "hashProbes": 15,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 15,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 5,
+      "turn": 8,
+      "actions": [
+        [
+          4,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "legal": 12,
+      "attacks": 0,
+      "diagnostics": {
+        "potentialCandidates": 12,
+        "legalCandidates": 12,
+        "hashProbes": 12,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 12,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 5,
+      "turn": 12,
+      "actions": [
+        [
+          4,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          8,
+          2
+        ]
+      ],
+      "legal": 11,
+      "attacks": 3,
+      "diagnostics": {
+        "potentialCandidates": 11,
+        "legalCandidates": 11,
+        "hashProbes": 11,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 11,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 5,
+      "turn": 20,
+      "actions": [
+        [
+          4,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "legal": 17,
+      "attacks": 0,
+      "diagnostics": {
+        "potentialCandidates": 17,
+        "legalCandidates": 17,
+        "hashProbes": 17,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 17,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 5,
+      "turn": 24,
+      "actions": [
+        [
+          4,
+          2
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "legal": 17,
+      "attacks": 2,
+      "diagnostics": {
+        "potentialCandidates": 17,
+        "legalCandidates": 17,
+        "hashProbes": 17,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 17,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 6,
+      "turn": 0,
+      "actions": [],
+      "legal": 10,
+      "attacks": 0,
+      "diagnostics": {
+        "potentialCandidates": 10,
+        "legalCandidates": 10,
+        "hashProbes": 10,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 10,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 6,
+      "turn": 4,
+      "actions": [
+        [
+          4,
+          3
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "legal": 10,
+      "attacks": 0,
+      "diagnostics": {
+        "potentialCandidates": 10,
+        "legalCandidates": 10,
+        "hashProbes": 10,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 10,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 6,
+      "turn": 6,
+      "actions": [
+        [
+          4,
+          3
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "legal": 14,
+      "attacks": 1,
+      "diagnostics": {
+        "potentialCandidates": 14,
+        "legalCandidates": 14,
+        "hashProbes": 14,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 14,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 6,
+      "turn": 8,
+      "actions": [
+        [
+          4,
+          3
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          6,
+          2
+        ]
+      ],
+      "legal": 11,
+      "attacks": 0,
+      "diagnostics": {
+        "potentialCandidates": 11,
+        "legalCandidates": 11,
+        "hashProbes": 11,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 11,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 6,
+      "turn": 12,
+      "actions": [
+        [
+          4,
+          3
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "legal": 10,
+      "attacks": 0,
+      "diagnostics": {
+        "potentialCandidates": 10,
+        "legalCandidates": 10,
+        "hashProbes": 10,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 10,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 6,
+      "turn": 20,
+      "actions": [
+        [
+          4,
+          3
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "legal": 2,
+      "attacks": 1,
+      "diagnostics": {
+        "potentialCandidates": 2,
+        "legalCandidates": 2,
+        "hashProbes": 2,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 2,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    },
+    {
+      "players": 6,
+      "turn": 24,
+      "actions": [
+        [
+          4,
+          3
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "legal": 13,
+      "attacks": 0,
+      "diagnostics": {
+        "potentialCandidates": 13,
+        "legalCandidates": 13,
+        "hashProbes": 13,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 13,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      }
+    }
+  ],
+  "superko": [
+    {
+      "players": 3,
+      "turn": 0,
+      "forbidden": [
+        1,
+        0
+      ],
+      "hashSha256": "09710b3adaf7feb14d80fb11a4578a45a8bd87c624374ec6cd30f83deff94598",
+      "rejections": 1
+    },
+    {
+      "players": 4,
+      "turn": 0,
+      "forbidden": [
+        5,
+        0
+      ],
+      "hashSha256": "91b1d61fba11e3397ba29e78a34b26314282f9d6b8774aedee4eb9393beeefe5",
+      "rejections": 1
+    },
+    {
+      "players": 4,
+      "turn": 8,
+      "forbidden": [
+        2,
+        7
+      ],
+      "hashSha256": "e4d8fb9a4bd72678ebac8446913086945a390077fb4fe3a273d69be8d040f5fa",
+      "rejections": 1
+    },
+    {
+      "players": 5,
+      "turn": 0,
+      "forbidden": [
+        5,
+        0
+      ],
+      "hashSha256": "ff8aa13aa537f4f5195974a613bf66513e6a250120c00900eaa6c6e6164998b4",
+      "rejections": 1
+    },
+    {
+      "players": 5,
+      "turn": 8,
+      "forbidden": [
+        3,
+        2
+      ],
+      "hashSha256": "0f54433071cae05b4770fe95750ba0d8ff2266db7926a6cfc071de0333d6748d",
+      "rejections": 1
+    },
+    {
+      "players": 6,
+      "turn": 0,
+      "forbidden": [
+        5,
+        0
+      ],
+      "hashSha256": "b2941921e979de54f85c5ff3451d154d0ca0b4f410cac81f73bf35235a08ec08",
+      "rejections": 1
+    },
+    {
+      "players": 6,
+      "turn": 8,
+      "forbidden": [
+        7,
+        2
+      ],
+      "hashSha256": "0b86ef7a82f23c90bef7887cad8ea1052f294258edd5cadace141a578d85a31f",
+      "rejections": 1
+    }
+  ],
+  "rollouts": [
+    {
+      "players": 3,
+      "turn": 0,
+      "anytime": false,
+      "roots": 5
+    },
+    {
+      "players": 3,
+      "turn": 0,
+      "anytime": true,
+      "roots": 5
+    },
+    {
+      "players": 4,
+      "turn": 0,
+      "anytime": false,
+      "roots": 13
+    },
+    {
+      "players": 4,
+      "turn": 0,
+      "anytime": true,
+      "roots": 13
+    },
+    {
+      "players": 4,
+      "turn": 8,
+      "anytime": false,
+      "roots": 19
+    },
+    {
+      "players": 4,
+      "turn": 8,
+      "anytime": true,
+      "roots": 19
+    },
+    {
+      "players": 5,
+      "turn": 0,
+      "anytime": false,
+      "roots": 13
+    },
+    {
+      "players": 5,
+      "turn": 0,
+      "anytime": true,
+      "roots": 13
+    },
+    {
+      "players": 5,
+      "turn": 8,
+      "anytime": false,
+      "roots": 13
+    },
+    {
+      "players": 5,
+      "turn": 8,
+      "anytime": true,
+      "roots": 13
+    },
+    {
+      "players": 6,
+      "turn": 0,
+      "anytime": false,
+      "roots": 11
+    },
+    {
+      "players": 6,
+      "turn": 0,
+      "anytime": true,
+      "roots": 11
+    },
+    {
+      "players": 6,
+      "turn": 8,
+      "anytime": false,
+      "roots": 12
+    },
+    {
+      "players": 6,
+      "turn": 8,
+      "anytime": true,
+      "roots": 12
+    }
+  ],
+  "recovery": [
+    {
+      "players": 3,
+      "featureExceptionPreserved": true,
+      "descriptorRestored": true,
+      "boundaryInterruptionPreserved": true,
+      "allSourceReferencesAndCachesPreserved": true,
+      "followingEnumerationMatches": true
+    },
+    {
+      "players": 4,
+      "featureExceptionPreserved": true,
+      "descriptorRestored": true,
+      "boundaryInterruptionPreserved": true,
+      "allSourceReferencesAndCachesPreserved": true,
+      "followingEnumerationMatches": true
+    },
+    {
+      "players": 5,
+      "featureExceptionPreserved": true,
+      "descriptorRestored": true,
+      "boundaryInterruptionPreserved": true,
+      "allSourceReferencesAndCachesPreserved": true,
+      "followingEnumerationMatches": true
+    },
+    {
+      "players": 6,
+      "featureExceptionPreserved": true,
+      "descriptorRestored": true,
+      "boundaryInterruptionPreserved": true,
+      "allSourceReferencesAndCachesPreserved": true,
+      "followingEnumerationMatches": true
+    }
+  ],
+  "totals": {
+    "positions": 23,
+    "featureScalars": 4464,
+    "attackCandidates": 15,
+    "superkoStates": 7,
+    "rolloutComparisons": 14
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-probe-candidates.mjs",
+    "docs/verification/multiplayer-20261022/probe-candidates-equivalence-v1.json"
+  ],
+  "boundaries": [
+    "Small deterministic correctness fixtures, not performance or playing-strength evidence.",
+    "Superko edge cases append the exact candidate post-state hash to history; no rule or candidate is weakened.",
+    "Production GameEngine/Search/Runtime/Worker are unchanged. Generated rollout changes only candidate enumeration."
+  ]
+}

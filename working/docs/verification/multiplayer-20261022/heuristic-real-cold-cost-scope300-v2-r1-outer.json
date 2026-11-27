@@ -1,0 +1,32 @@
+{
+  "schema": "lifeline-unqualified-heuristic-real-cost-outer-v2",
+  "command": [
+    "C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe",
+    "-B",
+    "C:\\coding\\py\\line game\\web\\tools\\measure-multiplayer-heuristic-real-cost-v2.py",
+    "--phase",
+    "cold-baseline",
+    "--data-root",
+    "local_artifacts/multiplayer-20261023/heuristic-real-assembly-v2-r1/assembled",
+    "--assembly-audit",
+    "local_artifacts/multiplayer-20261023/heuristic-real-assembly-v2-r1/assembly-audit.json",
+    "--cost-exclusions",
+    "docs/verification/multiplayer-20261022/teacher-cost-exclusions-v1.json",
+    "--entry-verification",
+    "docs/verification/multiplayer-20261022/heuristic-scope-v2-cuda-r1.json",
+    "--output",
+    "docs/verification/multiplayer-20261022/heuristic-real-cold-cost-scope300-v2-r1.json"
+  ],
+  "hardTimeoutSeconds": 270,
+  "timedOut": false,
+  "exitCode": 0,
+  "stdoutLog": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\cost-process-logs\\heuristic-real-cold-cost-scope300-v2-r1-outer.stdout.log",
+  "stderrLog": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\cost-process-logs\\heuristic-real-cold-cost-scope300-v2-r1-outer.stderr.log",
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "elapsedSeconds": 101.28100000001723,
+  "status": "PASS_REAL_COST_PROCESS_EXIT_V2",
+  "outerSourceSha256": "60ded712edff335f8a291a66a10a1a88a586eb23d2245bab439496c440af6cee"
+}

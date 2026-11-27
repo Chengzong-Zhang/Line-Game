@@ -1,0 +1,34 @@
+{
+  "schema": "lifeline-teacher-qualification-append-prelaunch-v1",
+  "status": "PREPARED_WITH_CURRENT_RECOVERY_AND_INDEPENDENT_AUDIT",
+  "runRoot": "local_artifacts/multiplayer-20261023/teacher-qualification-append-v1",
+  "protocol": {
+    "path": "local_artifacts/multiplayer-20261023/teacher-qualification-append-v1/protocol.json",
+    "sha256": "85e6fef80d73f7642c838c34b8b25053def81908259cd7dc170d86658c388107",
+    "identity": "f9f601b9efd10f3a47a293a492768c45e9a40654ab99623faac5eb491f4f5346"
+  },
+  "config": {
+    "path": "web/tools/configs/multiplayer-teacher-qualification-append-v1.json",
+    "sha256": "7df88d404f9560644dfe36da0e24c809be8596aae38049b52ea32686b9e35e34"
+  },
+  "recoveryVerification": {
+    "path": "docs/verification/multiplayer-20261022/teacher-qualification-append-v1-recovery-v3.json",
+    "sha256": "bddfe8ea1b6e6dc0287043232a6ce384ad6b030330363a20163b1e60bf196c69",
+    "boundInsideProtocol": true
+  },
+  "independentAudit": {
+    "path": "docs/verification/multiplayer-20261022/teacher-qualification-append-v1-recovery-v3-independent-audit.json",
+    "sha256": "18891587e96236e4028ab640f570e9d397c5b63873d9b592f287bd58bc03d475",
+    "status": "PASS_APPEND_RECOVERY_SOURCE_AND_REAL_PREPARE_CONTRACT_AUDIT",
+    "binding": "This compact prelaunch receipt binds the independent audit and prepared protocol without changing either frozen artifact."
+  },
+  "inheritedNaturalTerminals": 10,
+  "continuedTruncations": 38,
+  "maxAdditionalPlies": 512,
+  "maxTotalContinuedPlies": 768,
+  "maxWallSeconds": 3600,
+  "workerWallSeconds": 60,
+  "prepareExitCode": 0,
+  "budgetCreated": false,
+  "boundary": "Prepared only. Launch creates the new nonrefundable absolute deadline. Original failed v3 evidence and all first choices remain unchanged."
+}

@@ -1,0 +1,291 @@
+{
+  "schema": "lifeline-hard-application-bundle-verification-v1",
+  "status": "PASS_APPLICATION_BUNDLE_CONTRACT",
+  "buildReceipt": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-application-build-v1\\build-receipt.json",
+    "sha256": "9e25c6c6ab74c85d27f653da2b04097f1927e0e178054e8889bca26e50ce261c",
+    "integrity": "e454877a8258bbfb298318da8e9bc76d13f71a2b209144eef3f559f31b12e05a"
+  },
+  "bundleSha256": "d1bf3a99596beea8edea68c66ad819417486eab3337da8ef3fc10ffdf005acea",
+  "checks": [
+    "actual-bundle-early-public-id-ready-result-once",
+    "current-worker-handler-captured-without-double-dispatch",
+    "rejected-resource-promise-is-retryable",
+    "20-medium-policy-specs-identical",
+    "direct-runtime-and-bundle-use-same-hard-implementation",
+    "fresh-ai-fixed-budget-terminal-behavior",
+    "external-general-runtime-easy-medium-and-generic-hard",
+    "ultimate-admission-and-unknown-id-refusal-retained"
+  ],
+  "contexts": [
+    {
+      "playerCount": 3,
+      "gridSize": 5,
+      "boardShape": "triangle",
+      "rulesVersion": "territory-v2",
+      "mediumPolicyId": "three-player-search-v4-round12",
+      "policySha256": "69d7ed64f69b778a65cf64f58ee5974154396f355e924ff06691e39829592c8d"
+    },
+    {
+      "playerCount": 3,
+      "gridSize": 7,
+      "boardShape": "triangle",
+      "rulesVersion": "territory-v2",
+      "mediumPolicyId": "three-player-search-v4-round12",
+      "policySha256": "69d7ed64f69b778a65cf64f58ee5974154396f355e924ff06691e39829592c8d"
+    },
+    {
+      "playerCount": 3,
+      "gridSize": 9,
+      "boardShape": "triangle",
+      "rulesVersion": "territory-v2",
+      "mediumPolicyId": "three-player-search-v4-round12",
+      "policySha256": "69d7ed64f69b778a65cf64f58ee5974154396f355e924ff06691e39829592c8d"
+    },
+    {
+      "playerCount": 3,
+      "gridSize": 11,
+      "boardShape": "triangle",
+      "rulesVersion": "territory-v2",
+      "mediumPolicyId": "three-player-policy-v1",
+      "policySha256": "53413091708489582c81701dc6cb4a91459f2712c4faa560c44515d70d81d8ad"
+    },
+    {
+      "playerCount": 3,
+      "gridSize": 15,
+      "boardShape": "triangle",
+      "rulesVersion": "territory-v2",
+      "mediumPolicyId": "three-player-policy-v1",
+      "policySha256": "53413091708489582c81701dc6cb4a91459f2712c4faa560c44515d70d81d8ad"
+    },
+    {
+      "playerCount": 4,
+      "gridSize": 5,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "mediumPolicyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 4,
+      "gridSize": 7,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "mediumPolicyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 4,
+      "gridSize": 9,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "mediumPolicyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 4,
+      "gridSize": 11,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "mediumPolicyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 4,
+      "gridSize": 15,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "mediumPolicyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 5,
+      "gridSize": 5,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "mediumPolicyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 5,
+      "gridSize": 7,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "mediumPolicyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 5,
+      "gridSize": 9,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "mediumPolicyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 5,
+      "gridSize": 11,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "mediumPolicyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 5,
+      "gridSize": 15,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "mediumPolicyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 6,
+      "gridSize": 5,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "mediumPolicyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 6,
+      "gridSize": 7,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "mediumPolicyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 6,
+      "gridSize": 9,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "mediumPolicyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 6,
+      "gridSize": 11,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "mediumPolicyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 6,
+      "gridSize": 15,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "mediumPolicyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    }
+  ],
+  "fetches": [
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/three-player-search-v4-round12.json",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/three-player-search-v4-round12.json",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/three-player-search-v4-round12.json",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/three-player-policy-v1.json?v=20261020-three1",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/three-player-policy-v1.json?v=20261020-three1",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/multiplayer-v1/manifest.json",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/multiplayer-v1/manifest.json",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32"
+  ],
+  "earlyMessages": [
+    {
+      "type": "READY",
+      "requestId": 1,
+      "strategy": "multiplayer",
+      "positionRevision": 0,
+      "rulesVersion": "territory-v2",
+      "currentPlayer": "BLACK",
+      "modelInfo": {
+        "implementationId": "multiplayer-hard-heuristic-deadline-v2",
+        "sourceManifestSha256": "8d89b9074be7a79b706a345eedfeda2d174337061e9424ebe8ff526ba41668bc",
+        "evidenceTier": "unqualified-application-algorithm-candidate",
+        "lineage": "hex-player-policy-v1",
+        "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+        "terminalEvaluation": "native-territory-v2",
+        "publicationMode": "completed-comparisons",
+        "absoluteDeadlineMs": 650,
+        "fallbackPolicy": "interruptible-original-v4-or-linear; explicit-partial-linear-or-deadline-pass",
+        "strengthPreservationClaim": false,
+        "id": "multiplayer-hard-v1",
+        "compatibility": "territory-v2 native 3–6 players; size 5–15",
+        "startup": {
+          "loaderEnteredMs": 134.9769,
+          "resourceWaitMs": 9.641900000000021,
+          "resourcePromiseReused": true,
+          "factoryMs": 0.40330000000000155,
+          "mediumPolicyId": "hex-player-policy-v1",
+          "implementation": "native-hard-minimal-resources-v1"
+        }
+      },
+      "startupStats": {
+        "queuedBeforeHandler": true,
+        "formalDispatchCount": 1,
+        "requestReceivedMs": 105.495,
+        "formalDispatchMs": 132.0861,
+        "bootstrapEnteredMs": 105.3099,
+        "implementation": "application-single-file-hard-v1"
+      }
+    },
+    {
+      "type": "RESULT",
+      "requestId": 1,
+      "strategy": "multiplayer",
+      "positionRevision": 0,
+      "rulesVersion": "territory-v2",
+      "currentPlayer": "BLACK",
+      "moves": [],
+      "modelInfo": {
+        "implementationId": "multiplayer-hard-heuristic-deadline-v2",
+        "sourceManifestSha256": "8d89b9074be7a79b706a345eedfeda2d174337061e9424ebe8ff526ba41668bc",
+        "evidenceTier": "unqualified-application-algorithm-candidate",
+        "lineage": "hex-player-policy-v1",
+        "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+        "terminalEvaluation": "native-territory-v2",
+        "publicationMode": "completed-comparisons",
+        "absoluteDeadlineMs": 650,
+        "fallbackPolicy": "interruptible-original-v4-or-linear; explicit-partial-linear-or-deadline-pass",
+        "strengthPreservationClaim": false,
+        "id": "multiplayer-hard-v1",
+        "compatibility": "territory-v2 native 3–6 players; size 5–15",
+        "startup": {
+          "loaderEnteredMs": 134.9769,
+          "resourceWaitMs": 9.641900000000021,
+          "resourcePromiseReused": true,
+          "factoryMs": 0.40330000000000155,
+          "mediumPolicyId": "hex-player-policy-v1",
+          "implementation": "native-hard-minimal-resources-v1"
+        }
+      },
+      "searchStats": {
+        "algorithm": "isolated-hard-heuristic-shared-deadline-v2",
+        "elapsedMs": 0,
+        "absoluteDeadline": 795.4599000000001,
+        "fallbackChanged": false,
+        "partial": false,
+        "baselineComplete": false
+      },
+      "startupStats": {
+        "queuedBeforeHandler": true,
+        "formalDispatchCount": 1,
+        "requestReceivedMs": 105.495,
+        "formalDispatchMs": 132.0861,
+        "bootstrapEnteredMs": 105.3099,
+        "implementation": "application-single-file-hard-v1"
+      }
+    }
+  ],
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-hard-application-bundle.mjs",
+    "local_artifacts/multiplayer-20261023/hard-application-build-v1",
+    "docs/verification/multiplayer-20261022/hard-application-bundle-node-v1.json"
+  ],
+  "verifierSha256": "00fe02f6e686afda0edda6015e69f3e7d4104510a9638ce8bacad7b3bf0245b9",
+  "limits": [
+    "Controlled Worker surface and file-backed assets, only topN-zero/terminal Hard decisions; no nontrivial search, browser scheduling, playing strength or latency claim."
+  ]
+}

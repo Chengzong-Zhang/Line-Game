@@ -1,0 +1,244 @@
+{
+  "schema": "lifeline-hard-v2-startup-resource-lifecycle-v1",
+  "status": "PASS_RESOURCE_SPECS_AND_CONTROLLED_MESSAGE_LIFECYCLE",
+  "preparationIdentity": "69dfc6663a62cef96411c77cf2d4ec08c6d1e8499944795c930d2fb786da088f",
+  "sourceHashes": {
+    "frozen/web/web前端/MultiplayerRollout.js": "645356436f1900c69837e867e702ee63c5ff04a8494d3069faa9508b4202d805",
+    "frozen/web/web前端/MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "frozen/web/web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "frozen/web/web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "frozen/web/web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "frozen/web/tools/multiplayer-heuristic-value-v2.mjs": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "frozen/web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "frozen/web/web前端/ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "frozen/web/web前端/MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "frozen/web/web前端/ThreePlayerRuntime.js": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+    "frozen/web/web前端/ThreePlayerModels.js": "a8550793e8be9e58831f79f22af718c933ea99e1f7420b18053fe4d3a66ac3ca",
+    "frozen/web/web前端/ThreePlayerAI.js": "edfa92c657fa28a617f18586191a09686336af15843a8423a07b863743e0381b",
+    "frozen/web/web前端/ThreePlayerSearchAI.js": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+    "frozen/web/web前端/ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+    "frozen/web/web前端/HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "frozen/web/web前端/assets/research-ai/three-player-search-v4-round12.json": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+    "frozen/web/web前端/assets/research-ai/three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "frozen/web/web前端/assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "frozen/web/tools/experiments/prepare-hard-heuristic-anytime-v1.mjs": "5102778691de1c56f9a7f97766f1799d0daa2b21925561a4eb4f59cbdaa5fb10",
+    "frozen/web/tools/experiments/verify-hard-heuristic-anytime-v1.mjs": "0a1f0d406822133b08d580b324d81f717f26445d3ee8e31c313f1ac971b10d93",
+    "frozen/web/tools/experiments/MultiplayerHardHeuristicOracle.generated.mjs": "0ee626bea6ec4cbc9177c43608ab623c5610f2a2ae35ab4234e4208fedb84764",
+    "frozen/web/tools/experiments/MultiplayerHardHeuristicRollout.generated.mjs": "9c4b625fc8ea13ffb3f287af451a8006e1cae5f84f14e4fa3fd1ae881515f901",
+    "frozen/web/tools/experiments/MultiplayerHardHeuristicValue.generated.mjs": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "frozen/web/tools/experiments/MultiplayerHardHeuristicRuntime.generated.mjs": "a34e96206ea77281a0c763096b7133b0353026568d25e1e784fb7ebd2ec85363",
+    "frozen/web/tools/experiments/hard-heuristic-anytime-v1.manifest.json": "e509c359ce3ca93a93cbbcfc332b440eb4d27c18c7f867fa38ca0081557d2009",
+    "frozen/web/tools/experiments/HardDeadlineFallbackV2.mjs": "cdd43cceda9f75cd0fa6361563a34e8ec6fd07ba9115a16fc85997bd4d311da2",
+    "frozen/web/tools/experiments/MultiplayerHardHeuristicRuntimeV2.generated.mjs": "89d41f1181812f65010f8b913ff52cfd6f466da04eddf02120136eb019d22aed",
+    "frozen/web/tools/experiments/MultiplayerHardHeuristicRolloutV2.generated.mjs": "391f2f5f24fe19ea11120fb0300e846e37baacbc114a38757e03c15b3231bad2",
+    "frozen/web/tools/experiments/prepare-hard-heuristic-anytime-v2.mjs": "3fdfdff484f4782cd2b5eb57ef57dd97e016495248baa4af4839bc0e5c684538",
+    "frozen/web/tools/experiments/verify-hard-heuristic-anytime-v2.mjs": "de1cc9fd88498c6ca658a516e66b61dc48c981dd7f78a71736240ad445a29d1e",
+    "frozen/web/tools/experiments/hard-heuristic-anytime-v2.manifest.json": "8d89b9074be7a79b706a345eedfeda2d174337061e9424ebe8ff526ba41668bc",
+    "worker-original-bytes": "d27211d121c3e17fdfaa94bf6a52ab1c94a323c0077748a4414f942fc69d961a",
+    "fixtures": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+    "hard-native-audit": "994c4d8d55ce822f6b33b36de3cd7fee0cedc4aeabd744d07f88867bbce2cae8",
+    "runtime-shim": "e6f04a86eb9de62bbc36c4ef7904ef013787db9690d03483bcfb0b01d17be132",
+    "startup/web/web前端/MultiplayerHardValue.js": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "startup/web/web前端/MultiplayerHardFallback.js": "e925d9e3d5427e952793bbf4ade101c0cabd5d9cf24d0b64e85e2dedc03eccea",
+    "startup/web/web前端/MultiplayerHardRollout.js": "f7208dcd794f684b80c8ffb2d8d6a5a1e06fda5a3a1a4ebf090b19dd8b9db5c7",
+    "startup/web/web前端/MultiplayerHardRuntime.js": "a8fdbd6038a5a0c9782b3d91f792f302796d13ccf24353a2b4eff2803a5d4322",
+    "startup-worker": "cdfd2043aeb0e21347137dbd56f0153cfbacba7dce13dd5c208f20e39ca25ed2",
+    "original-warmup-helper": "7bec1af1ef47905733728bdd5993a7dced1d8a727a0c9db7ae72b64aa13af320",
+    "browser-harness": "bec569e4d1a4a5447d83b17e09686c67a52bc37d78bbbf56c285298b3a4e682b",
+    "browser-page": "900acb80d70d83fd139cb5b702effdcad93d57fed4e0a484c31798fa65014ea2",
+    "browser-lifecycle": "efcc4e7f3734c90121d571f60338a15dc8bac847af6df9b553c67dc45b9817cd",
+    "server-source": "a6f5687786b46517a85f6b1292789410d7bc78783674ddc64db2c0c62e801ec8",
+    "application-preparation": "9eab3356a71242a182069d5368504942a390009691422c0a8db5a5f86f3403df",
+    "application-independent-audit": "c6f7147b066a5f3c125d5a0fa90e92ebfbb42c0946e3c73b9526482a9db945be",
+    "startup-preparation-tool": "87bcd43cabbcf7f8e6297fb5fe24c795b6a1f4ecba16f63558f22842c6222467"
+  },
+  "contexts": [
+    {
+      "playerCount": 3,
+      "gridSize": 5,
+      "boardShape": "triangle",
+      "rulesVersion": "territory-v2",
+      "policyId": "three-player-search-v4-round12",
+      "policySha256": "69d7ed64f69b778a65cf64f58ee5974154396f355e924ff06691e39829592c8d"
+    },
+    {
+      "playerCount": 3,
+      "gridSize": 7,
+      "boardShape": "triangle",
+      "rulesVersion": "territory-v2",
+      "policyId": "three-player-search-v4-round12",
+      "policySha256": "69d7ed64f69b778a65cf64f58ee5974154396f355e924ff06691e39829592c8d"
+    },
+    {
+      "playerCount": 3,
+      "gridSize": 9,
+      "boardShape": "triangle",
+      "rulesVersion": "territory-v2",
+      "policyId": "three-player-search-v4-round12",
+      "policySha256": "69d7ed64f69b778a65cf64f58ee5974154396f355e924ff06691e39829592c8d"
+    },
+    {
+      "playerCount": 3,
+      "gridSize": 11,
+      "boardShape": "triangle",
+      "rulesVersion": "territory-v2",
+      "policyId": "three-player-policy-v1",
+      "policySha256": "53413091708489582c81701dc6cb4a91459f2712c4faa560c44515d70d81d8ad"
+    },
+    {
+      "playerCount": 3,
+      "gridSize": 15,
+      "boardShape": "triangle",
+      "rulesVersion": "territory-v2",
+      "policyId": "three-player-policy-v1",
+      "policySha256": "53413091708489582c81701dc6cb4a91459f2712c4faa560c44515d70d81d8ad"
+    },
+    {
+      "playerCount": 4,
+      "gridSize": 5,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 4,
+      "gridSize": 7,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 4,
+      "gridSize": 9,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 4,
+      "gridSize": 11,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 4,
+      "gridSize": 15,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 5,
+      "gridSize": 5,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 5,
+      "gridSize": 7,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 5,
+      "gridSize": 9,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 5,
+      "gridSize": 11,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 5,
+      "gridSize": 15,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 6,
+      "gridSize": 5,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 6,
+      "gridSize": 7,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 6,
+      "gridSize": 9,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 6,
+      "gridSize": 11,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 6,
+      "gridSize": 15,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    }
+  ],
+  "checks": [
+    "20-native-context-policy-specs-equal",
+    "fresh-ai-and-fallback-per-compute",
+    "650ms-12-24-options-unchanged",
+    "terminal-and-topN0-short-circuit",
+    "same-context-resource-deduplication",
+    "distinct-context-cache-key",
+    "cloned-policy-data",
+    "resource-failure-retry",
+    "preparation-does-not-create-ai-or-search",
+    "invalid-context-and-model-rejected",
+    "forced-early-compute-and-warmup-queued-once",
+    "later-compute-dispatched-once",
+    "no-native-double-handler",
+    "request-metadata-and-ready-result-once"
+  ],
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-hard-v2-startup-resources-v1.mjs",
+    "local_artifacts/multiplayer-20261023/hard-v2-startup-v1-r2",
+    "docs/verification/multiplayer-20261022/hard-v2-startup-resources-v1.json"
+  ],
+  "verifierSha256": "9e4b22e1af0897d243fd6717d3096458eafa99fa4780c4fc55539940e12a316c",
+  "limits": [
+    "Actual frozen loader/spec equality and constructor identity checked; no nontrivial search, rollout, strength or latency measurement.",
+    "Queue proof uses controlled fake import completion and original bootstrap body; real browser delivery is a separate required check."
+  ]
+}

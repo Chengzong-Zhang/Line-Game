@@ -1,0 +1,17 @@
+{
+  "schema": "lifeline-unqualified-heuristic-real-loader-interruption-v2",
+  "status": "INTERRUPTED_SLOW_REAL_LOADER_NOT_VERIFIED",
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "pid": 60788,
+  "observedElapsedSeconds": 205.0145424,
+  "processCpuSeconds": 20.09375,
+  "command": "\"C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe\" -B web/tools/verify-multiplayer-heuristic-real-loader-v2.py --data-root local_artifacts/multiplayer-20261023/heuristic-real-assembly-v2-r1/assembled --assembly-audit local_artifacts/multiplayer-20261023/heuristic-real-assembly-v2-r1/assembly-audit.json --cost-exclusions docs/verification/multiplayer-20261022/teacher-cost-exclusions-v1.json --output docs/verification/multiplayer-20261022/heuristic-real-loader-v2-r1.json",
+  "reason": "Stopped after more than 180 seconds to investigate real audited-input loading; this cap was applied after slow-progress observation, not a preregistered timing result.",
+  "assemblyPreserved": true,
+  "independentAuditPreserved": true,
+  "loaderPass": false,
+  "fittingStarted": false
+}

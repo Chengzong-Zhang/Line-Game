@@ -1,0 +1,551 @@
+{
+  "schema": "lifeline-hard-restore-edge-correctness-v1",
+  "status": "PASS",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-hard-restore-edges-v1.mjs",
+    "docs/verification/multiplayer-20261022/hard-restore-edges-correctness-r1.json"
+  ],
+  "sourceHashes": {
+    "./verify-hard-restore-edges-v1.mjs": "0a273f2988e22b23c522e5ed013f10b370ce97025dbeee77ad79ad2bec39bd51",
+    "./NativeRestoreEdgesV1.mjs": "8b912d849a9d6e988efa371a9b7f7cdbe3947b0842bc4bac6a107d70182bca94",
+    "./MultiplayerRestoreEdgesSearchV1.generated.mjs": "81e3cec035aaf750b048f521d7f2050ee1791a873e3d9a78fec7ef7c0d4caa87",
+    "./MultiplayerEdgeGeometrySearch.generated.mjs": "b6fcc70b462a56ce48b60284abedf36dabf400a88fa27115e5c702f25e2483d3",
+    "./NativeEdgeGeometryV1.mjs": "ee1d98a1046ee1a5165a0db03db79bda91d4f810a58843fcd8403e51d0ceaccf",
+    "../../web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../../web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../../web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5"
+  },
+  "sourceHashesUnchanged": true,
+  "fixtureSha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+  "rows": [
+    {
+      "kind": "CASE",
+      "label": "p3-ply32",
+      "candidates": 21,
+      "restoreCalls": 30
+    },
+    {
+      "kind": "CASE",
+      "label": "p3-ply64",
+      "candidates": 5,
+      "restoreCalls": 13
+    },
+    {
+      "kind": "CASE",
+      "label": "p3-ply128",
+      "candidates": 11,
+      "restoreCalls": 16
+    },
+    {
+      "kind": "CASE",
+      "label": "p3-exception-restoration"
+    },
+    {
+      "kind": "CASE",
+      "label": "p3-full-superko",
+      "candidates": 10,
+      "restoreCalls": 16
+    },
+    {
+      "kind": "CASE",
+      "label": "p3-preexisting-broken-edge",
+      "candidates": 11,
+      "restoreCalls": 18
+    },
+    {
+      "kind": "CASE",
+      "label": "p3-restore-empty-gap",
+      "writes": 5,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p3-restore-friendly-interior",
+      "writes": 4,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p3-restore-late-line-blocker",
+      "writes": 0,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p3-restore-late-node-blocker",
+      "writes": 0,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p3-restore-missing-endpoint",
+      "writes": 0,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p3-restore-already-present",
+      "writes": 0,
+      "cache": {
+        "calls": 0,
+        "hits": 0,
+        "misses": 0,
+        "evictions": 0,
+        "size": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p3-restore-non-collinear",
+      "writes": 0,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p3-restore-snapshot-order",
+      "writes": 8,
+      "cache": {
+        "calls": 3,
+        "hits": 0,
+        "misses": 3,
+        "evictions": 2,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p4-ply32",
+      "candidates": 169,
+      "restoreCalls": 40
+    },
+    {
+      "kind": "CASE",
+      "label": "p4-ply64",
+      "candidates": 127,
+      "restoreCalls": 76
+    },
+    {
+      "kind": "CASE",
+      "label": "p4-ply128",
+      "candidates": 29,
+      "restoreCalls": 44
+    },
+    {
+      "kind": "CASE",
+      "label": "p4-exception-restoration"
+    },
+    {
+      "kind": "CASE",
+      "label": "p4-full-superko",
+      "candidates": 28,
+      "restoreCalls": 44
+    },
+    {
+      "kind": "CASE",
+      "label": "p4-preexisting-broken-edge",
+      "candidates": 31,
+      "restoreCalls": 44
+    },
+    {
+      "kind": "CASE",
+      "label": "p4-restore-empty-gap",
+      "writes": 15,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p4-restore-friendly-interior",
+      "writes": 14,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p4-restore-late-line-blocker",
+      "writes": 0,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p4-restore-late-node-blocker",
+      "writes": 0,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p4-restore-missing-endpoint",
+      "writes": 0,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p4-restore-already-present",
+      "writes": 0,
+      "cache": {
+        "calls": 0,
+        "hits": 0,
+        "misses": 0,
+        "evictions": 0,
+        "size": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p4-restore-non-collinear",
+      "writes": 0,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p4-restore-snapshot-order",
+      "writes": 11,
+      "cache": {
+        "calls": 3,
+        "hits": 0,
+        "misses": 3,
+        "evictions": 2,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p5-ply32",
+      "candidates": 117,
+      "restoreCalls": 95
+    },
+    {
+      "kind": "CASE",
+      "label": "p5-ply64",
+      "candidates": 94,
+      "restoreCalls": 40
+    },
+    {
+      "kind": "CASE",
+      "label": "p5-ply128",
+      "candidates": 109,
+      "restoreCalls": 90
+    },
+    {
+      "kind": "CASE",
+      "label": "p5-exception-restoration"
+    },
+    {
+      "kind": "CASE",
+      "label": "p5-full-superko",
+      "candidates": 108,
+      "restoreCalls": 90
+    },
+    {
+      "kind": "CASE",
+      "label": "p5-preexisting-broken-edge",
+      "candidates": 109,
+      "restoreCalls": 90
+    },
+    {
+      "kind": "CASE",
+      "label": "p5-restore-empty-gap",
+      "writes": 13,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p5-restore-friendly-interior",
+      "writes": 12,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p5-restore-late-line-blocker",
+      "writes": 0,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p5-restore-late-node-blocker",
+      "writes": 0,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p5-restore-missing-endpoint",
+      "writes": 0,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p5-restore-already-present",
+      "writes": 0,
+      "cache": {
+        "calls": 0,
+        "hits": 0,
+        "misses": 0,
+        "evictions": 0,
+        "size": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p5-restore-non-collinear",
+      "writes": 0,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p5-restore-snapshot-order",
+      "writes": 18,
+      "cache": {
+        "calls": 3,
+        "hits": 0,
+        "misses": 3,
+        "evictions": 2,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p6-ply32",
+      "candidates": 148,
+      "restoreCalls": 60
+    },
+    {
+      "kind": "CASE",
+      "label": "p6-ply64",
+      "candidates": 108,
+      "restoreCalls": 90
+    },
+    {
+      "kind": "CASE",
+      "label": "p6-ply128",
+      "candidates": 91,
+      "restoreCalls": 98
+    },
+    {
+      "kind": "CASE",
+      "label": "p6-exception-restoration"
+    },
+    {
+      "kind": "CASE",
+      "label": "p6-full-superko",
+      "candidates": 90,
+      "restoreCalls": 98
+    },
+    {
+      "kind": "CASE",
+      "label": "p6-preexisting-broken-edge",
+      "candidates": 91,
+      "restoreCalls": 98
+    },
+    {
+      "kind": "CASE",
+      "label": "p6-restore-empty-gap",
+      "writes": 5,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p6-restore-friendly-interior",
+      "writes": 4,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p6-restore-late-line-blocker",
+      "writes": 0,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p6-restore-late-node-blocker",
+      "writes": 0,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p6-restore-missing-endpoint",
+      "writes": 0,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p6-restore-already-present",
+      "writes": 0,
+      "cache": {
+        "calls": 0,
+        "hits": 0,
+        "misses": 0,
+        "evictions": 0,
+        "size": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p6-restore-non-collinear",
+      "writes": 0,
+      "cache": {
+        "calls": 1,
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p6-restore-snapshot-order",
+      "writes": 15,
+      "cache": {
+        "calls": 3,
+        "hits": 0,
+        "misses": 3,
+        "evictions": 2,
+        "size": 1
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "native-install-and-runtime-guards"
+    }
+  ],
+  "error": null,
+  "elapsedMs": 4900.8409,
+  "workerTerminated": true,
+  "boundary": "Private native engines only. Full candidate/feature equality and focused native restoration comparisons; no full-runtime, performance, strength or promotion claim."
+}

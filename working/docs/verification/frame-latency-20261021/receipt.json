@@ -1,0 +1,167 @@
+{
+  "status": "PASS_LOCAL_COMPUTATION_BROWSER_PENDING",
+  "recordedAt": "2026-10-21T14:30:58.927Z",
+  "git": {
+    "branch": "codex/ai-improvement-recovery-20261021",
+    "head": "19221448d92798d88877b3b9a9c955c2da2a22bd",
+    "committed": false,
+    "pushed": false,
+    "deployed": false
+  },
+  "environment": {
+    "node": "v22.22.3",
+    "platform": "win32",
+    "arch": "x64",
+    "logicalCpus": 16
+  },
+  "baseline": {
+    "engineCommit": "19221448d92798d88877b3b9a9c955c2da2a22bd",
+    "engineSha256": "513e0cbc99ec6d25614a4487b1ac1b5860a50b13af2472b7f5c79bcd2240c639",
+    "undo": "Pre-change LocalUndo replayBatch algorithm retained as referenceTimeline in verify-undo-timeline-latency.mjs"
+  },
+  "sources": {
+    "web/web前端/GameEngine.js": "75ed9fafa771fb648049e7afb74ec20b4dcb8e1169834dd4282b78dcb8789521",
+    "web/web前端/GameController.js": "f05fcadbb9b20ae0bc5b5676e4e20c5517a8f5abc47e63b212dc2473319c27d0",
+    "web/web前端/LocalUndo.js": "8844fce34d440128e0e57982b0903cfe85ddacce62fd4a353aae3f39be7528c7",
+    "web/web前端/OnlineApp.js": "7dba6369af9ecaf1f23d139e7fb670f97379c5ab1b8d3422f2b7a3ace2185aed",
+    "web/web前端/Renderer.js": "4c75fcd31eef9c4190f1b23687f1db6c2c8bef1217dac83c4afdd10a9b6714f4",
+    "web/web前端/TerritoryWorker.js": "aa41002ca435f0e8e6bf0467f1562402ccd9bc10f967d551f2d66b1c2f81f2ff",
+    "web/web前端/TerritoryWorkerPool.js": "109452dfb937627b94d36196478c1b66d5f78d636d07990c0a245339ef4d35fd",
+    "web/web前端/main.js": "c4f2dfd5faf02daf96f669c8425a10d0343c6425ddcef317006b2f550aa303e4",
+    "web/web前端/index.html": "ef09b9d1b83af186727b29a43a1a71478529299cbf167ddb4f246ee65ce27743",
+    "web/web前端/tests/prepare-frame-latency-baseline.mjs": "e9636e24ea73b69c3c62ae161a8e63b50cf107c7c41dbdc2ab31c7cbff3f4bca",
+    "web/web前端/tests/frame-latency-fixtures.mjs": "2ded3ffe4ac2e4a04752d3208cce66f736462e063fbae1cb41e11b673a5b2522",
+    "web/web前端/tests/benchmark-frame-latency.mjs": "68a3185ad375cbf1033298f32642b25b632623a165ba80dfb1f28c5db07d050d",
+    "web/web前端/tests/verify-frame-latency.mjs": "03ab259937b1bd50ff193003e185bcaf34dc4c41360502126991e9c480c3e0c5",
+    "web/web前端/tests/verify-undo-timeline-latency.mjs": "7e13310d3f1005bcde904c4bd650d587c25a56f3f177c797a70d22beb23f1c98",
+    "web/web前端/tests/frame-latency-browser.mjs": "8f38d9a58cdeac8695f3730f97ea41724ef952e70a3813656b674f27bcc86d80",
+    "web/web前端/tests/frame-latency-browser.html": "67135dcb8aa088aab940697fc2d876e1c85e124e228cd34f8969c363817242c4",
+    "web/web前端/tests/frame-latency-fixture-worker.mjs": "4f3ae740d3af1b6b71cd0dc231e304c1c1cc7ecfc2053cc0d26e32ca57041c97",
+    "web/web前端/tests/verify-online-recovery.mjs": "5a52234f3d20c18c3ab752b545a29dd7cbf5d75a0e0c632365b6c6f245b4aa72"
+  },
+  "unchangedTerritoryMethods": {
+    "_computeRawTerritory": "af8f5cbac6e983d86d027464b94208b049162b773cb35ab94fbe0aeef15e61d5",
+    "_computeTerritory": "5ee42d53747500d716a1ab63ddfcbd4911eab3286e9df4e3a394ff58926f2171",
+    "_computeCanonicalTerritoryCandidate": "e02c3b325d1241fcf42dc2e8575827584b7f419348ba7a4f3b183afb7075b28e",
+    "_getCanonicalTerritoryTransforms": "e3bd16ebcaccca1594d19cbe401626817163ad232154cc5b8a1a9b0a718b6813",
+    "_getCoveredPoints": "025c607e3b22c5436af1faaa9077d017bd8099f8e740a91cd24a037cc42f7ae8",
+    "_getOuterContour": "1b0033ad3cf986ad4396375c3d6dcf7b947a694a22d7e3e796cbe635243ca25e",
+    "getAllShortestGridPaths": "e28cee61ab95efddf6bfa75a5077dbed6de14f020945c4a1ee45095b5ea23186"
+  },
+  "rules": {
+    "status": "PASS",
+    "baseline": "19221448d92798d88877b3b9a9c955c2da2a22bd",
+    "positions": 360,
+    "legalMovesCompared": 5086,
+    "attacks": 99,
+    "captures": 82,
+    "games": 20,
+    "terminal": 20,
+    "checks": [
+      "v1/v2",
+      "2-6 players",
+      "triangle/hexagon",
+      "legal ordering and flags",
+      "full state and hash bytes",
+      "attacks and captures",
+      "skips and resignations",
+      "terminal scores and winner",
+      "same-revision Superko mutation",
+      "snapshot isolation",
+      "exception rollback",
+      "mature large-board territories"
+    ]
+  },
+  "checks": [
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-frame-latency.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-undo-timeline-latency.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-ai-search-15.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-ai-control-flow.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-territory-v2.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-territory-pool.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-hex-render-worker.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-local-undo.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-starting-points.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-territory-worker.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-replay-codec.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-local-game-session.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-online-recovery.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-board-input.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-local-ai-session.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-hex-ai-session.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/guide/interesting/verify-superko-history-divergence.mjs'",
+      "exitCode": 0
+    }
+  ],
+  "benchmark": {
+    "command": "node --unhandled-rejections=strict 'web/web前端/tests/benchmark-frame-latency.mjs'",
+    "exitCode": 0,
+    "samplesPerMethod": 3
+  },
+  "localServing": {
+    "url": "http://127.0.0.1:8765/",
+    "sevenServedAssetsEqualDisk": true,
+    "browserExecutionProven": false
+  },
+  "browser": {
+    "status": "NOT_RUN_TOOL_UNAVAILABLE",
+    "error": "Codex app tool request failed",
+    "attempted": [
+      "IAB createBrowserTab",
+      "browser inventory",
+      "reset browser tool session",
+      "Edge createBrowserTab",
+      "later inventory retry"
+    ],
+    "pending": "http://127.0.0.1:8765/tests/frame-latency-browser.html"
+  }
+}

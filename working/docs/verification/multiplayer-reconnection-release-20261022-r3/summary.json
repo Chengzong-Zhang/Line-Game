@@ -1,0 +1,20 @@
+{
+  "status": "PASS_WEB_SERVER_RULE_SYNC_AND_MINIGAME_DEVELOPMENT_UPLOAD",
+  "release_id": "web-multiplayer-reconnection-20261022-r3",
+  "asset_version": "20261022-reconnection1",
+  "web_candidate_checks": 8,
+  "reconnection_scenarios": 87,
+  "server_runtime_files_verified": 88,
+  "public_files_verified": 29,
+  "installed_validator_probes": 3,
+  "server_engine_sha256": "4678601dee90dc29f37128fd6ff7abe603a94f0fe9fb8ff674bb72b4cde98b60",
+  "mini_version": "0.11.2",
+  "mini_status": "CODE_UPLOADED_EXPERIENCE_NOT_CONFIGURED",
+  "services_healthy": true,
+  "service_processes_unchanged": true,
+  "browser_interaction": "NOT_RUN",
+  "physical_mobile": "NOT_RUN",
+  "git_pushed": false,
+  "source_committed": false,
+  "verified_epoch": 1792679293.833001
+}

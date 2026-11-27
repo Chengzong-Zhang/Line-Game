@@ -1,0 +1,133 @@
+{
+  "status": "COMPLETE_BOUNDED_ROW_LEAF_DIAGNOSTIC",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-row-territory-leaf-v1.mjs",
+    "local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1",
+    "docs/verification/multiplayer-20261022/row-flood-leaf-v1.json"
+  ],
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\frozen\\GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/RowTerritoryFlood.mjs": "f232694b8d5c4c5bcbead5ac5ba87709a37188f965a9fc4b6e3c30669cf1b192",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/verify-row-territory-leaf-v1.mjs": "4acf7de3972fd4140bfccfb31ca492a4b98a44fdc95f1d329d9a331a6fd76ff7",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p3-s15-r0-train-ply96\\candidate-0-h12-medium.checkpoint.json": "6585a411279046ae875afaa373488a7a9f69a6e4c90b51f0497796d8e01415e5",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p3-s15-r0-train-ply96\\candidate-0-h12-medium.json": "01de687525c8df0186f82adea32d5d35dac5c55039e9c4cc0d937c123a2940c8",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p4-s15-r0-train-ply96\\candidate-0-h12-medium.checkpoint.json": "a6c92d609a9dbbae10e27dc3e65ea29f3384d4b0960309340cfdf430e5176bc4",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p4-s15-r0-train-ply96\\candidate-0-h12-medium.json": "8c342f5e1f24aa119bef5693df0744708baed20286554b4006d40d614b460f50",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p5-s15-r0-train-ply96\\candidate-0-h12-medium.checkpoint.json": "f67cf45f4d386b7abfd6fca852a5955558c6c81f4de23dc19fdac2bcddb6e4d9",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p5-s15-r0-train-ply96\\candidate-0-h12-medium.json": "672b4a7adaa11caebc7a12db4f3fb242d9e3d34b5cf4a52a0c27048d61c545cd",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p6-s15-r0-train-ply96\\candidate-0-h12-medium.checkpoint.json": "5f90d3b9ed03c42a43594dfa33bf11664661a4c2945a26b7ce2366b09c050bde",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p6-s15-r0-train-ply96\\candidate-0-h12-medium.json": "99ba9106b89cd65f3448335669d2681f8778b4dca164f1afdbf14905c74e1398"
+  },
+  "rows": [
+    {
+      "players": 3,
+      "exactFullTerritoryComparison": true,
+      "originalCostStatus": "COMPLETE",
+      "pair": [
+        {
+          "variant": "native",
+          "complete": true,
+          "elapsedMs": 68.7346,
+          "lookups": 22253,
+          "areas": {
+            "BLACK": 40,
+            "WHITE": 13,
+            "PURPLE": 18
+          }
+        },
+        {
+          "variant": "row",
+          "complete": true,
+          "elapsedMs": 57.06920000000002,
+          "lookups": 27302,
+          "areas": {
+            "BLACK": 40,
+            "WHITE": 13,
+            "PURPLE": 18
+          }
+        }
+      ]
+    },
+    {
+      "players": 4,
+      "exactFullTerritoryComparison": false,
+      "originalCostStatus": "BUDGET_EXHAUSTED",
+      "pair": [
+        {
+          "variant": "native",
+          "complete": false,
+          "elapsedMs": 4500.4454000000005,
+          "lookups": 3821376,
+          "areas": null
+        },
+        {
+          "variant": "row",
+          "complete": false,
+          "elapsedMs": 4500.282999999999,
+          "lookups": 10762944,
+          "areas": null
+        }
+      ]
+    },
+    {
+      "players": 5,
+      "exactFullTerritoryComparison": true,
+      "originalCostStatus": "COMPLETE",
+      "pair": [
+        {
+          "variant": "native",
+          "complete": true,
+          "elapsedMs": 524.2987000000012,
+          "lookups": 193499,
+          "areas": {
+            "BLACK": 0,
+            "WHITE": 29,
+            "PURPLE": 0,
+            "GREEN": 41,
+            "ORANGE": 61
+          }
+        },
+        {
+          "variant": "row",
+          "complete": true,
+          "elapsedMs": 497.54219999999987,
+          "lookups": 302568,
+          "areas": {
+            "BLACK": 0,
+            "WHITE": 29,
+            "PURPLE": 0,
+            "GREEN": 41,
+            "ORANGE": 61
+          }
+        }
+      ]
+    },
+    {
+      "players": 6,
+      "exactFullTerritoryComparison": false,
+      "originalCostStatus": "BUDGET_EXHAUSTED",
+      "pair": [
+        {
+          "variant": "native",
+          "complete": false,
+          "elapsedMs": 4500.2657,
+          "lookups": 3942016,
+          "areas": null
+        },
+        {
+          "variant": "row",
+          "complete": false,
+          "elapsedMs": 4500.436600000001,
+          "lookups": 10776960,
+          "areas": null
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "One native/row pair per excluded size15 cost leaf; timing is exploratory, not a robust benchmark.",
+    "Both computations must finish to establish full canonical polygon/area equivalence. Unfinished results do not count as equal.",
+    "No production change, label, training or strength claim. Original timeouts remain immutable."
+  ]
+}

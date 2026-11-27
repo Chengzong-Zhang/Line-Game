@@ -1,0 +1,18 @@
+{
+  "schema": "lifeline-heuristic-unique-loader-io-failure-v2",
+  "status": "FAIL_NEGATIVE_FIXTURE_ERROR_ORDER_ASSERTION",
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "fixture": true,
+  "runDirectory": "local_artifacts/multiplayer-20261023/heuristic-loader-unique-io-v2-r2",
+  "verifier": "web/tools/verify-multiplayer-heuristic-loader-io-v2.py",
+  "passedBeforeFailure": ["Exact manifest, rows, and files match original loader snapshot", "Overlapping raw reference hashed once", "Canonical alias hashed once", "Raw hash conflict rejected"],
+  "failedAt": "Alias hash conflict negative fixture error-message assertion",
+  "exception": "AssertionError: Frozen audited input drift",
+  "cause": "Sorted sealed JSON placed the deliberately wrong alias hash before the correct canonical hash; the loader rejected byte drift before encountering the cache conflict.",
+  "exitCode": 1,
+  "repair": "Use a lexically later equivalent alias and assert ordering, to exercise the cached canonical alias conflict explicitly.",
+  "limits": ["The loader rejected the incorrect input. This was a verifier error-order expectation failure, not acceptance of corrupted data.", "No fitting, recovery, real-input timing, or strength result."]
+}

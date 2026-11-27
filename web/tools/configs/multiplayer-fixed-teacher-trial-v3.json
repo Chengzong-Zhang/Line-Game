@@ -1,0 +1,154 @@
+{
+  "schema": "lifeline-fixed-teacher-job-v3",
+  "mode": "labels",
+  "dataRoot": "local_artifacts/multiplayer-20261023/late-data-v1",
+  "runtimeSourceRun": "local_artifacts/multiplayer-20261023/fixed-teacher-cost-v2",
+  "selections": [
+    {
+      "path": "episodes/late-p3-s15-r0-train.json",
+      "sampleId": "late-p3-s15-r0-train-ply128"
+    },
+    {
+      "path": "episodes/late-p3-s15-r2-train.json",
+      "sampleId": "late-p3-s15-r2-train-ply96"
+    },
+    {
+      "path": "episodes/late-p3-s15-r3-train.json",
+      "sampleId": "late-p3-s15-r3-train-ply96"
+    },
+    {
+      "path": "episodes/late-p3-s15-r0-train.json",
+      "sampleId": "late-p3-s15-r0-train-ply160"
+    },
+    {
+      "path": "episodes/late-p4-s15-r0-train.json",
+      "sampleId": "late-p4-s15-r0-train-ply128"
+    },
+    {
+      "path": "episodes/late-p4-s15-r1-train.json",
+      "sampleId": "late-p4-s15-r1-train-ply96"
+    },
+    {
+      "path": "episodes/late-p4-s15-r2-train.json",
+      "sampleId": "late-p4-s15-r2-train-ply96"
+    },
+    {
+      "path": "episodes/late-p4-s15-r3-train.json",
+      "sampleId": "late-p4-s15-r3-train-ply96"
+    },
+    {
+      "path": "episodes/late-p5-s15-r0-train.json",
+      "sampleId": "late-p5-s15-r0-train-ply128"
+    },
+    {
+      "path": "episodes/late-p5-s15-r1-train.json",
+      "sampleId": "late-p5-s15-r1-train-ply96"
+    },
+    {
+      "path": "episodes/late-p5-s15-r2-train.json",
+      "sampleId": "late-p5-s15-r2-train-ply96"
+    },
+    {
+      "path": "episodes/late-p5-s15-r3-train.json",
+      "sampleId": "late-p5-s15-r3-train-ply96"
+    },
+    {
+      "path": "episodes/late-p6-s15-r0-train.json",
+      "sampleId": "late-p6-s15-r0-train-ply128"
+    },
+    {
+      "path": "episodes/late-p6-s15-r1-train.json",
+      "sampleId": "late-p6-s15-r1-train-ply96"
+    },
+    {
+      "path": "episodes/late-p6-s15-r2-train.json",
+      "sampleId": "late-p6-s15-r2-train-ply96"
+    },
+    {
+      "path": "episodes/late-p6-s15-r3-train.json",
+      "sampleId": "late-p6-s15-r3-train-ply96"
+    }
+  ],
+  "horizons": [
+    12,
+    24
+  ],
+  "responses": [
+    "medium",
+    "simple"
+  ],
+  "cellTimeMs": 30000,
+  "minimaxNodes": 1200,
+  "temperature": 0.12,
+  "maxWallSeconds": 1800,
+  "workerWallSeconds": 60,
+  "singleRoot": false,
+  "acceptance": {
+    "canonicalAudit": {
+      "path": "docs/verification/multiplayer-20261022/late-data-v1-canonical.json",
+      "sha256": "a69ebab08bc55f1556087f4f8c7bc495f18989312fd6c29112aebf93c48a81e4",
+      "status": "PASS_LATE_DATA_CANONICAL_REPLAY_AND_DISJOINT_INPUTS",
+      "verifierSha256": "4924a53da913f4ce0bd2af2a0768394c3b6bc4420bae9c3d98ab391426dfc120"
+    },
+    "dataset": {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-data-v1\\manifest.json",
+      "sha256": "408301889d59183c8ffcf2e74aa74e82f16e64dda5ba3d2da777836a751c2298",
+      "identity": "6c095740ba5918a4148e0641d7a440bdf8e715ac4c5b7a6fc60be98c79eee9d5"
+    },
+    "costExclusions": {
+      "path": "docs/verification/multiplayer-20261022/teacher-cost-exclusions-v1.json",
+      "sha256": "1ddfe006398fd81416c4b5546b20fe5d939495ad0d51407a7ad800e5851b4c22"
+    },
+    "runtimeIndexSha256": "2594770e7d2b1feb5f090bf5a5a0953677c41900f4256a653cca9baf1be95510",
+    "scope": "Exactly the same sixteen preselected train states; original four first choices plus each origin second placement, at most eight deduplicated candidates; both h12/h24 and medium/simple responses. No state replacement, fitting, validation access or heldout access. At least twelve eligible and all fixed eight qualification labels precede the unchanged 48 native continuations.",
+    "runtimeSourceProtocolSha256": "2f433087a5be522666776c3610af4c9065fb0a635760a37e220906671477a400",
+    "leafContractIdentity": "a692a33cef18892f711f6c3e0df6a48c2f36a3eb73ad10ef3376c407557b9e82",
+    "coreUnit": {
+      "path": "docs/verification/multiplayer-20261022/fixed-teacher-v3-core-unit-v2.json",
+      "sha256": "431665003ac09ed2593081d67ebbac8ddc78fa96c6d8ffe14ffa5639d6365932"
+    },
+    "jobRecovery": {
+      "path": "docs/verification/multiplayer-20261022/fixed-teacher-v3-recovery-v1.json",
+      "sha256": "fa71cc26abb7193f1eef9c98099f2820a4b63bca0f8fdae71573d0dc5c9999ca"
+    },
+    "qualificationRecovery": {
+      "path": "docs/verification/multiplayer-20261022/teacher-qualification-v3-recovery-v2.json",
+      "sha256": "128a918689ba56ad161750febdaea49a4a63765e73aaec0b9a1f0d8853fe6caf"
+    },
+    "costEvidence": {
+      "path": "docs/verification/multiplayer-20261022/fixed-teacher-cost-v2-summary.json",
+      "sha256": "262dd44471525155b079e46ff7784e0124f9ace45ee220c4ef691dfb6d5a9eac",
+      "status": "COMPLETE_V2_COST_CALIBRATION_ALL_CELLS"
+    },
+    "priorTrialCost": {
+      "path": "docs/verification/multiplayer-20261022/fixed-teacher-trial-v2-summary.json",
+      "sha256": "65c64745d6547e83cde6db5e5d83698d1f58d79ddd9f2737b958f3c6932e40b1"
+    },
+    "teacherCore": {
+      "path": "web/tools/multiplayer-fixed-teacher-v3.mjs",
+      "sha256": "2f7309cb9161fd2c3b0d93398444d7b7630d0c993eae41e1e9559393100f3bbd"
+    },
+    "proposalStrategy": {
+      "schema": "lifeline-fixed-teacher-proposal-strategy-v3",
+      "firstChoices": 4,
+      "secondPlacementPerOrigin": 1,
+      "additionalPlacementRank": 2,
+      "maxCandidates": 8,
+      "minimaxSearch": "one-configured-budget-completed-ranking",
+      "passPolicy": "original-first-choice-only",
+      "insufficientLegalPlacements": "ineligible-no-substitution"
+    },
+    "proposalStrategyIdentity": "95a1a07041cabd45601b0d2b36544edb9fb0064754047a5d82790a08a32a8747"
+  },
+  "leafSettings": {
+    "nodeWeight": 0.3488372093023256,
+    "coverageWeight": 0.18604651162790697,
+    "reachWeight": 0.46511627906976744,
+    "valueTemperature": 0.12
+  },
+  "selectionPath": "docs/verification/multiplayer-20261022/teacher-qualification-selection-v1.json",
+  "expectedSelectionSha256": "5a8f642e8cf5c9f07279346a413e3655d9427fc54720796738190c6dd73c22fe",
+  "exclusionsPath": "docs/verification/multiplayer-20261022/teacher-cost-exclusions-v1.json",
+  "expectedExclusionsSha256": "1ddfe006398fd81416c4b5546b20fe5d939495ad0d51407a7ad800e5851b4c22",
+  "labelScope": "trial"
+}

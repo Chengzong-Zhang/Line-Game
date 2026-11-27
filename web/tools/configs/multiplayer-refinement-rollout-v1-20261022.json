@@ -1,0 +1,18 @@
+{
+  "schema": "lifeline-multiplayer-training-v1",
+  "parent_model_id": "multiplayer-ultimate-v1",
+  "initialization_contract": "Verified 300+100 update SAC-assisted GNN weights; new optimizer and RNG; 100 further policy updates",
+  "teacher_contract": "Original 3323 samples including all SAC labels retained; up to 176 unique midpoint/last multiplayer states, each explicitly weighted by eight copies; complete all-root rollout24 or disclosed medium fallback; placement-conditioned softmax excludes PASS",
+  "production_basic_policy": "Retain independently verified first-stage 300-update simple policy",
+  "updates": 100,
+  "candidate_interval": 25,
+  "batch_size": 8,
+  "validation_batch_size": 4,
+  "learning_rate": 0.0001,
+  "linear_learning_rate": 0.03,
+  "parent_kl": 0.1,
+  "gradient_clip": 1,
+  "seed": 20261024,
+  "threads": 1,
+  "device": "cuda"
+}

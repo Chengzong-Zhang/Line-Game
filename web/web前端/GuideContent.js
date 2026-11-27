@@ -122,6 +122,8 @@ The game is not a simple occupation race. It asks the player to balance efficien
 
 const WHY_CODE_EN = implementationMarkdown("whyCode", "en");
 
+// Legacy key remains an alias; the only topology article lives in rulesMath.
+
 const WHY_THEORY_EN = `# Theory: A Simple Law, a Deep Search Space
 
 The advantage over classical games such as chess, Go, and checkers is not the crude claim that the intrinsic position count is always larger. The advantage is structural density: a small geometric board produces a much richer long-range relation graph. For reference, checkers is commonly placed around $5\times 10^{20}$ states and roughly $10^{31}$ game-tree complexity; chess is often estimated around $10^{43}$ to $10^{50}$ states and $10^{120}$ game-tree complexity; 19x19 Go has $2.08\times 10^{170}$ legal positions and is often estimated near $10^{360}$ game-tree complexity. At side length $n=15$, this game has only $V=120$ physical lattice points, but already has $E=1680$ potential long-range visibility edges, giving an explicit representation upper bound of about $6.49\times 10^{885}$.
@@ -190,19 +192,19 @@ CNNs see local texture. This game is valued by base connectivity, bridges, artic
 const GUIDE_MARKDOWN = Object.freeze({
   zh: Object.freeze({
     rulesEssential: `【胜利条件】
-双方轮流在三角网格落子。己方节点和连线经过的格点直接计入领土；由己方点线围住、与棋盘外界隔绝且不含敌方元素的每个空腔也计入，包括甜甜圈形状的内孔；含敌方元素的空腔不计。无需形成单一闭环；开链和单线仍按己方点数计分。同一格点只算一次。显示轮廓（displayArea）仅用于展示，不决定正式分数；最终格点数多者获胜。
+玩家轮流在三角网格落子。己方节点和连线经过的格点直接计入领土；由己方点线隔开、不接触真实边界且不含敌方元素的每个空腔也计入，包括甜甜圈形状的内孔；含敌方元素的空腔不计。无需形成单一闭环；开链和单线仍按己方点数计分。同一格点只算一次。显示轮廓（displayArea）仅用于展示，不决定正式分数；最终格点数多者获胜。
 ![可落子区域示意](./guide-images/可以走的区域png.png)
 
 【核心机制】
-相邻且无遮挡的己方节点会自动连线，盘面上所有的节点与连线必须与己方初始点保持物理连通。玩家可落子于敌方连线上将其切断，一旦连线断裂导致敌方部分节点或连线失去与初始点的连通路径，这些断联的元素将立即从棋盘上彻底清除。
+沿三角网格直线可见、且符合阻挡与禁交叉规则的己方节点会自动连线，不要求两点相邻。盘面结构必须沿实际存在的逻辑边连回己方任一起点。玩家可合法落子于敌方连线上将其切断；失去所有起点连通路径的敌方节点与线立即清除。粘合边两侧显示的是同一棋位，直线跨缝后按接缝方向继续。
 ![切断示意一](./guide-images/切断1.png)
 ![切断示意二](./guide-images/切断2.png)
 
 【限制规则】
-为保证博弈的平衡与推进，游戏设定了三项强制约束。首先是起步保护，靠近初始点的两个相邻位置绝对禁止敌方落子。
+首先是起步保护：受保护起点的距离 1 实际邻点禁止敌方落子。新局中，双人普通三角棋盘的先手没有禁区；其他情况保留保护。旧棋谱按保存的规则版本解释。
 ![起点限制示意](./guide-images/起点限制.png)
 
-其次是阵型限制，禁止主动形成三个节点互相紧挨的最小三角形阵型，除非该次落子直接切断了敌方的连线。
+其次是三点限制：禁止主动形成三个己方节点构成的相邻链或簇，不仅限于小三角形；只有本次落子实际切断敌方连线时才豁免。
 ![三点限制示意](./guide-images/三点限制.png)
 
 最后是同形禁手，禁止任何会使全局节点与连线状态恢复至历史重复局面的落子，以防止双方陷入无限互相切断的死循环`,
@@ -212,23 +214,24 @@ const GUIDE_MARKDOWN = Object.freeze({
 
 仔细观察你眼前的这片三角战场，它形似二战时期的苏德战场，从狭窄的波德平原一路向广阔的东欧平原延伸。这种特殊的地形里隐藏着这场战争最本质的战略张力：越靠近你的大本营，战线越窄，虽然极易防守，但你能掌控的领土也十分可怜；而越向战场中央挺进，天地越广阔，圈占的领土越大，但拉长的防线也会暴露出致命的破绽。你越想激进进攻，破绽就越多；越想保守防御，就越容易被对方死死围住。是稳扎稳打，还是狂飙突进，全在你的一念之间。
 
-为了防止总司令部一开局就被敌方的闪电战彻底封锁，你的大本营周围驻扎着极其强大的禁卫军。敌方绝对无法在你大本营最靠近的区域落子，有了这层绝对的保护，你可以安心地从这里向外发兵。
+起点的禁区像大本营的卫队：敌方不能落在受保护起点距离 1 的实际邻点。双人普通三角棋盘的新局中，先手没有这层禁区，其他情况保留；旧战报仍按原规则重放。
 ![起点限制示意](./guide-images/起点限制.png)
 
-随着战役打响，你需要和敌军轮流派出士兵，占据新的网格点。只要视线不被阻挡，你的新兵就会和原有的部队自动拉起一条相互呼应的补给线。
+随着战役打响，各方轮流占据网格点。新兵只能沿三角网格直线建立合法、无遮挡且不交叉的补给线，前线必须沿实际补给线连回己方任一大本营。
 ![可落子区域示意](./guide-images/可以走的区域png.png)
 
-你的终极目标是尽可能扩大你的安全领土。在这片战场上，士兵所在格点和补给线经过的格点始终计分，不要求闭合。己方点线隔开的安全空腔也计分；多个空腔和甜甜圈内孔分别计算，含敌军的空腔不计。同一格点只算一次。显示轮廓（displayArea）仅用于展示，不决定正式分数。参谋部仍可收紧可视边界，同时保护全部己方节点。
+你的终极目标是尽可能扩大安全领土。士兵所在格点和补给线经过的格点始终计分，不要求闭合。己方点线隔开且不接触真实边界的安全空腔也计分；多个空腔和甜甜圈内孔分别计算，含敌军的空腔不计。同一格点只算一次。填色保留凸包与收紧轮廓，再裁剪到实际棋盘范围，排除外部与孔洞；单根补给线不铺领土色。显示轮廓（displayArea）仅用于展示，不决定正式分数。
 
-在这场鏖战中，战备资源十分紧张。为了避免兵力浪费，你不能把三个士兵紧挨着挤在一个小三角里。
+在这场鏖战中，你不能主动把三个己方士兵排成紧挨着的链或簇；这项限制不只针对小三角形。
 ![三点限制示意](./guide-images/三点限制.png)
 
 但是战场瞬息万变，如果你这一步是直接踩在敌军的补给线上，狠狠切断了他们的粮草，那就相当于抢夺了敌方的物资。这说明该地段战况极其激烈，此时你就可以打破常规，不受不能拥挤的限制，大举集结兵力发起猛攻。
 ![切断示意一](./guide-images/切断1.png)
 ![切断示意二](./guide-images/切断2.png)
 
-当所有的硝烟散去，双方都无兵可派、无地可占时，谁控制的领土格点更多，谁就是这场战争真正的赢家。去吧，指挥官，愿你的防线坚不可摧。`,
+当仍在场的玩家连续各跳过一回合时，按正式领土格点结算；若只剩一方仍在场，则该方获胜。去吧，指挥官，愿你的防线坚不可摧。`,
     rulesMath: implementationMarkdown("rulesMath", "zh"),
+    topologyGuide: implementationMarkdown("rulesMath", "zh"),
     whyTalk: WHY_TALK_ZH,
     whyCode: WHY_CODE_ZH,
     whyTheory: WHY_THEORY_ZH,
@@ -249,19 +252,19 @@ UE设计师：zcz, LeoYan, Codex(GPT5.4), Pigeon
   }),
   en: Object.freeze({
     rulesEssential: `【Victory Condition】
-Players take turns placing nodes on a triangular grid. Your nodes and link points always count. Every enemy-free pocket cut off from the board exterior by friendly points also counts, including the inner hole of a donut-shaped structure; pockets containing an enemy are excluded. No single closed loop is required; an open chain or single line still scores its owned points. Each point counts once. The displayed outline (displayArea) is for presentation and does not determine the official score; the higher total wins.
+Players take turns placing nodes on a triangular grid. Your nodes and link points always count. Every enemy-free pocket separated by friendly points and not touching a true boundary also counts, including the inner hole of a donut-shaped structure; pockets containing an enemy are excluded. No single closed loop is required; an open chain or single line still scores its owned points. Each point counts once. The displayed outline (displayArea) is for presentation and does not determine the official score. The higher total wins.
 ![Playable area example](./guide-images/可以走的区域png.png)
 
 【Core Mechanic】
-Adjacent friendly nodes connect automatically as long as nothing blocks the line of sight. Every node and every link on the board must remain physically connected to that side's starting node. You may place a node directly on an enemy link to cut it. If that cut causes part of the enemy structure to lose all connection back to its starting node, the disconnected nodes and links are removed from the board immediately.
+Friendly nodes connect along legal straight triangular-grid paths subject to blocking and crossing rules; endpoints need not be adjacent. Structures must connect through actual logical links to at least one friendly root. A legal move on an enemy link cuts it; enemy nodes and links that lose every route to their roots are removed. Copies on glued boundaries represent the same position, and a path continues across a seam using its direction transform.
 ![Cut example one](./guide-images/切断1.png)
 ![Cut example two](./guide-images/切断2.png)
 
 【Restriction Rules】
-To keep the game balanced and moving, three constraints always apply. First, there is opening protection: the two positions adjacent to a player's starting node are absolutely forbidden to the opponent.
+First, opening protection forbids enemy moves on the actual distance-one neighbors of a protected root. In new two-player games on the ordinary triangular board, the first player has no protected zone; other configurations retain protection. Old replays keep their saved rule version.
 ![Starting-point restriction](./guide-images/起点限制.png)
 
-Second, there is a formation restriction: you may not voluntarily create the smallest triangle made of three mutually adjacent nodes, unless that move directly cuts an enemy link.
+Second, you may not voluntarily create an adjacent chain or cluster of three friendly nodes; the restriction is not limited to small triangles. It is waived only when this move actually cuts an enemy link.
 ![Three-point restriction](./guide-images/三点限制.png)
 
 Third, there is a superko-style repetition ban: any move that recreates a previously seen global node-and-link state is illegal, preventing endless cut-and-recut loops.`,
@@ -271,23 +274,24 @@ There is an old rule of war: supply must move before the army does. On this batt
 
 Look carefully at the shape of this battlefield. It resembles a front that opens from a narrow approach into a wide plain. That geometry creates the deepest tension in the game: the closer you stay to home base, the easier your line is to defend, but the less land you can truly control. The farther you push toward the center, the larger the territory you may claim, but the longer your line becomes, and the more weak points you expose. The more aggressively you expand, the more cracks you create. The more cautiously you turtle, the easier it is for your opponent to box you in. Whether you advance steadily or charge forward recklessly is always your call.
 
-To prevent headquarters from being sealed off on turn one, a powerful guard protects the area nearest your base. The enemy simply cannot play there. That absolute shield gives you a safe zone from which to begin your outward march.
+The protected zone is your headquarters' guard: enemies cannot occupy the actual distance-one neighbors of a protected root. The first player has no such zone in a new two-player game on the ordinary triangular board; other configurations retain it. Old battle records keep their saved rules.
 ![Starting-point restriction](./guide-images/起点限制.png)
 
-As the campaign unfolds, you and your opponent alternate sending units to occupy new grid points. Whenever sight lines remain open, a new unit automatically links up with the rest of its side's formation and extends the supply network.
+As the campaign unfolds, players take turns occupying grid points. Supply lines follow legal straight triangular-grid paths, subject to blocking and crossing rules. Every front must connect through actual supply lines to at least one friendly headquarters.
 ![Playable area example](./guide-images/可以走的区域png.png)
 
-Your ultimate objective is to expand secure territory. Your troops and supply lines always count their grid points. Enemy-free pockets cut off from the board exterior also count; multiple pockets and donut holes are evaluated separately, while a pocket containing an enemy is excluded. No loop is required to score owned points. Each point counts once. The displayed outline (displayArea) is for presentation and does not determine the official score. The staff may tighten the displayed boundary while keeping every friendly node protected.
+Your ultimate objective is to expand secure territory. Your troops and supply lines always count their grid points. Enemy-free pockets separated by friendly structures and not touching a true boundary also count; multiple pockets and donut holes are evaluated separately, while a pocket containing an enemy is excluded. No loop is required to score owned points. Each point counts once. Shading keeps the hull and tightened outlines, then clips them to the board, excluding its exterior and removed holes; a single supply line receives no territory fill. The displayed outline (displayArea) is for presentation and does not determine the official score.
 
-Resources are tight in a drawn-out war. To avoid waste, you cannot crowd three soldiers into the smallest possible triangle.
+You cannot voluntarily crowd three friendly soldiers into an adjacent chain or cluster; this restriction is not limited to small triangles.
 ![Three-point restriction](./guide-images/三点限制.png)
 
 But the battlefield changes instantly. If your move lands directly on an enemy supply line and cuts it, that is treated as a decisive tactical strike. In such a fierce moment, normal crowding restrictions are waived and concentrated force becomes legal.
 ![Cut example one](./guide-images/切断1.png)
 ![Cut example two](./guide-images/切断2.png)
 
-When the smoke clears and neither side has any move or expansion left, the side controlling more territory grid points is the true winner. Go on, Commander. May your lines hold.`,
+When all surviving players pass consecutively, the game is settled by official territory points. If only one player remains, that player wins. Go on, Commander. May your lines hold.`,
     rulesMath: implementationMarkdown("rulesMath", "en"),
+    topologyGuide: implementationMarkdown("rulesMath", "en"),
     whyTalk: WHY_TALK_EN,
     whyCode: WHY_CODE_EN,
     whyTheory: WHY_THEORY_EN,

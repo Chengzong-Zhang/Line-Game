@@ -1,0 +1,351 @@
+{
+  "schema": "lifeline-hard-v2-startup-bundle-node-v1",
+  "status": "PASS_BUNDLE_SOURCE_MAP_RESOURCE_SPECS_AND_EARLY_MESSAGES",
+  "preparationIdentity": "33e4461e23e05a014858c5ea9a08ae5260a1b9db2845a66b9edc902bc069d67b",
+  "bundleSha256": "684eee4779c0f5322afd30bfc746bc7072eadf28aad4c5510dcacbf3c2490526",
+  "sourceMapSha256": "b03cf1315b48be06936c7855bb3b22035ede1e55053545bc6e40487b9f15060c",
+  "tool": {
+    "version": "0.25.12",
+    "package": {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\startup-bundle-build-tools\\node_modules\\esbuild\\package.json",
+      "sha256": "cb7d5b1fe478f8cbaae566a86031b6fdf5f7d444354f35d1cb3cba9adf6d2935"
+    },
+    "lock": {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\startup-bundle-build-tools\\package-lock.json",
+      "sha256": "1ffe32cf81289a766463b0a900ea7370b8a483df9c4fb299f944db39a0ebc625"
+    },
+    "binary": {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\startup-bundle-build-tools\\node_modules\\@esbuild\\win32-x64\\esbuild.exe",
+      "sha256": "cae1bbc86f4df800b01d99e28aea0a154b02243de6797e98f48a9b88a64a7be0"
+    }
+  },
+  "checks": [
+    "19-sourcemap-inputs-match-exact-declared-transform",
+    "tool-lock-and-binary-hashes",
+    "no-internal-module-network-imports",
+    "actual-bundle-early-compute-and-warmup-queue",
+    "actual-bundle-formal-identity-ready-result-once",
+    "actual-bundle-first-asset-failure-retry",
+    "20-bundled-policy-specs-and-ids-equal-frozen-medium",
+    "bundled-clones-new-ai-budget-and-terminal-short-circuit"
+  ],
+  "contexts": [
+    {
+      "playerCount": 3,
+      "gridSize": 5,
+      "boardShape": "triangle",
+      "rulesVersion": "territory-v2",
+      "policyId": "three-player-search-v4-round12",
+      "policySha256": "69d7ed64f69b778a65cf64f58ee5974154396f355e924ff06691e39829592c8d"
+    },
+    {
+      "playerCount": 3,
+      "gridSize": 7,
+      "boardShape": "triangle",
+      "rulesVersion": "territory-v2",
+      "policyId": "three-player-search-v4-round12",
+      "policySha256": "69d7ed64f69b778a65cf64f58ee5974154396f355e924ff06691e39829592c8d"
+    },
+    {
+      "playerCount": 3,
+      "gridSize": 9,
+      "boardShape": "triangle",
+      "rulesVersion": "territory-v2",
+      "policyId": "three-player-search-v4-round12",
+      "policySha256": "69d7ed64f69b778a65cf64f58ee5974154396f355e924ff06691e39829592c8d"
+    },
+    {
+      "playerCount": 3,
+      "gridSize": 11,
+      "boardShape": "triangle",
+      "rulesVersion": "territory-v2",
+      "policyId": "three-player-policy-v1",
+      "policySha256": "53413091708489582c81701dc6cb4a91459f2712c4faa560c44515d70d81d8ad"
+    },
+    {
+      "playerCount": 3,
+      "gridSize": 15,
+      "boardShape": "triangle",
+      "rulesVersion": "territory-v2",
+      "policyId": "three-player-policy-v1",
+      "policySha256": "53413091708489582c81701dc6cb4a91459f2712c4faa560c44515d70d81d8ad"
+    },
+    {
+      "playerCount": 4,
+      "gridSize": 5,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 4,
+      "gridSize": 7,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 4,
+      "gridSize": 9,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 4,
+      "gridSize": 11,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 4,
+      "gridSize": 15,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 5,
+      "gridSize": 5,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 5,
+      "gridSize": 7,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 5,
+      "gridSize": 9,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 5,
+      "gridSize": 11,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 5,
+      "gridSize": 15,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 6,
+      "gridSize": 5,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 6,
+      "gridSize": 7,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 6,
+      "gridSize": 9,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 6,
+      "gridSize": 11,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    },
+    {
+      "playerCount": 6,
+      "gridSize": 15,
+      "boardShape": "hexagon",
+      "rulesVersion": "territory-v2",
+      "policyId": "hex-player-policy-v1",
+      "policySha256": "d00ad2ee70e953990fc7e4355c5771ce4e6daf1f0de04df1fddeabb397763682"
+    }
+  ],
+  "fetchCalls": [
+    "https://isolated.invalid/isolated/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+    "https://isolated.invalid/isolated/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/three-player-search-v4-round12.json",
+    "https://isolated.invalid/isolated/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/three-player-search-v4-round12.json",
+    "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/hard-v2-startup-bundle-v1/served/isolated/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/three-player-search-v4-round12.json",
+    "https://isolated.invalid/isolated/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/three-player-policy-v1.json?v=20261020-three1",
+    "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/hard-v2-startup-bundle-v1/served/isolated/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/three-player-policy-v1.json?v=20261020-three1",
+    "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/hard-v2-startup-bundle-v1/served/isolated/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1"
+  ],
+  "earlyMessages": [
+    {
+      "type": "READY",
+      "requestId": 1,
+      "strategy": "multiplayer",
+      "positionRevision": 0,
+      "rulesVersion": "territory-v2",
+      "currentPlayer": "BLACK",
+      "modelInfo": {
+        "implementationId": "multiplayer-hard-heuristic-deadline-v2",
+        "sourceManifestSha256": "8d89b9074be7a79b706a345eedfeda2d174337061e9424ebe8ff526ba41668bc",
+        "evidenceTier": "unqualified-isolated-algorithm-candidate",
+        "lineage": "hex-player-policy-v1",
+        "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+        "terminalEvaluation": "native-territory-v2",
+        "publicationMode": "completed-comparisons",
+        "absoluteDeadlineMs": 650,
+        "fallbackPolicy": "interruptible-original-v4-or-linear; explicit-partial-linear-or-deadline-pass",
+        "strengthPreservationClaim": false,
+        "id": "multiplayer-hard-heuristic-deadline-v2-experiment",
+        "startup": {
+          "loaderEnteredMs": 229.7912,
+          "resourceWaitMs": 46.73980000000003,
+          "resourcePromiseReused": true,
+          "factoryMs": 0.38510000000002265,
+          "mediumPolicyId": "hex-player-policy-v1",
+          "implementation": "isolated-minimal-dependencies-and-resource-prefetch-v1"
+        }
+      },
+      "startupStats": {
+        "bootstrapEnteredMs": 224.0903,
+        "moduleReadyMs": 224.8316,
+        "originalHandlerRegisteredMs": 224.8366,
+        "requestReceivedMs": 224.4324,
+        "resourcePreparationCompletedMs": 277.0045,
+        "queuedBeforeHandler": true,
+        "formalDispatchMs": 225.383,
+        "formalDispatchCount": 1,
+        "readyMs": 277.2315,
+        "untilReadyWithinWorkerMs": 52.79909999999998,
+        "stateRestoreAndRuntimeImportMs": 4.408199999999994,
+        "resourceAndFactory": {
+          "loaderEnteredMs": 229.7912,
+          "resourceWaitMs": 46.73980000000003,
+          "resourcePromiseReused": true,
+          "factoryMs": 0.38510000000002265,
+          "mediumPolicyId": "hex-player-policy-v1",
+          "implementation": "isolated-minimal-dependencies-and-resource-prefetch-v1"
+        },
+        "resources": [],
+        "clock": "Worker performance.now; parent creation-to-RESULT timing remains authoritative"
+      }
+    },
+    {
+      "type": "RESULT",
+      "requestId": 1,
+      "strategy": "multiplayer",
+      "positionRevision": 0,
+      "rulesVersion": "territory-v2",
+      "currentPlayer": "BLACK",
+      "moves": [],
+      "modelInfo": {
+        "implementationId": "multiplayer-hard-heuristic-deadline-v2",
+        "sourceManifestSha256": "8d89b9074be7a79b706a345eedfeda2d174337061e9424ebe8ff526ba41668bc",
+        "evidenceTier": "unqualified-isolated-algorithm-candidate",
+        "lineage": "hex-player-policy-v1",
+        "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+        "terminalEvaluation": "native-territory-v2",
+        "publicationMode": "completed-comparisons",
+        "absoluteDeadlineMs": 650,
+        "fallbackPolicy": "interruptible-original-v4-or-linear; explicit-partial-linear-or-deadline-pass",
+        "strengthPreservationClaim": false,
+        "id": "multiplayer-hard-heuristic-deadline-v2-experiment",
+        "startup": {
+          "loaderEnteredMs": 229.7912,
+          "resourceWaitMs": 46.73980000000003,
+          "resourcePromiseReused": true,
+          "factoryMs": 0.38510000000002265,
+          "mediumPolicyId": "hex-player-policy-v1",
+          "implementation": "isolated-minimal-dependencies-and-resource-prefetch-v1"
+        }
+      },
+      "searchStats": {
+        "algorithm": "isolated-hard-heuristic-shared-deadline-v2",
+        "elapsedMs": 0,
+        "absoluteDeadline": 927.7995000000001,
+        "fallbackChanged": false,
+        "partial": false,
+        "baselineComplete": false
+      },
+      "startupStats": {
+        "bootstrapEnteredMs": 224.0903,
+        "moduleReadyMs": 224.8316,
+        "originalHandlerRegisteredMs": 224.8366,
+        "requestReceivedMs": 224.4324,
+        "resourcePreparationCompletedMs": 277.0045,
+        "queuedBeforeHandler": true,
+        "formalDispatchMs": 225.383,
+        "formalDispatchCount": 1,
+        "readyMs": 277.2315,
+        "untilReadyWithinWorkerMs": 52.79909999999998,
+        "stateRestoreAndRuntimeImportMs": 4.408199999999994,
+        "resourceAndFactory": {
+          "loaderEnteredMs": 229.7912,
+          "resourceWaitMs": 46.73980000000003,
+          "resourcePromiseReused": true,
+          "factoryMs": 0.38510000000002265,
+          "mediumPolicyId": "hex-player-policy-v1",
+          "implementation": "isolated-minimal-dependencies-and-resource-prefetch-v1"
+        },
+        "resources": [],
+        "clock": "Worker performance.now; parent creation-to-RESULT timing remains authoritative"
+      }
+    },
+    {
+      "type": "HARD_STARTUP_DIAGNOSTICS",
+      "diagnosticRequestId": 2,
+      "originalHandlerRegisteredMs": 224.8366,
+      "pendingCount": 0,
+      "forwarded": [
+        {
+          "type": "WARMUP",
+          "requestId": null,
+          "queuedBeforeHandler": true,
+          "dispatchCount": 1,
+          "dispatchedMs": 224.9222
+        },
+        {
+          "type": "COMPUTE",
+          "requestId": 1,
+          "queuedBeforeHandler": true,
+          "dispatchCount": 1,
+          "dispatchedMs": 225.3785
+        }
+      ]
+    }
+  ],
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-hard-v2-startup-bundle-v1.mjs",
+    "local_artifacts/multiplayer-20261023/hard-v2-startup-bundle-v1",
+    "docs/verification/multiplayer-20261022/hard-v2-startup-bundle-node-v1.json"
+  ],
+  "verifierSha256": "cef44ef155b39bd5ba52bdf94245a2db5036fee8a560ce7698fe1e744c7f7eb9",
+  "limits": [
+    "Actual emitted bundle was imported and exercised with file-backed asset responses and a controlled Worker surface.",
+    "Only topN=0/terminal paths execute; no nontrivial search, rollout strength, native browser scheduling or latency claim."
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "status": "PASS_LOCAL_R2_WITH_DOCUMENTED_LIMITATIONS",
+  "recordedAtUtc": "2026-10-22T15:04:12.403Z",
+  "sourceHashCheck": "Current Web core and Renderer match final agent receipts; current Mini sources match tested build receipt; Web/Mini cores are identical.",
+  "sourceHashes": {
+    "web/web前端/GameEngine.js": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "web/web前端/GameController.js": "3ad551e95cd030abc379941b90f2ee7fe4471d76cf26c58abb16dc396d23d298",
+    "web/web前端/Renderer.js": "c318d960b5562840c16da0bdcadbd854a5f8b80860c93e2f2e89ca313f176048",
+    "web/web前端/TerritoryWorkerPool.js": "cd845530d2e44715089dff43c94b01895a7f699ed91e4f15ce16ff1dafc81be2",
+    "web/web前端/TerritoryWorker.js": "aa41002ca435f0e8e6bf0467f1562402ccd9bc10f967d551f2d66b1c2f81f2ff",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2"
+  },
+  "testAndHarnessHashes": {
+    "web/web前端/tests/verify-controller-refresh-r2.mjs": "1a2a7fd69e606c35048020078b90f5bdb4bc43d0ccddeab069c8eb424276046a",
+    "web/web前端/tests/verify-territory-pool.mjs": "648e9733aea7f813c1858b5ff500375a0593b94f1be50711dfd4603cbe732c87",
+    "web/web前端/tests/verify-territory-worker.mjs": "42d612631a3913508f0544c27c70d0ab28cd2dd09489e1a3890254ac17652e33",
+    "web/web前端/tests/performance-r2-browser.mjs": "ffe036b71fff2a03774e050553fdc6efd1b790fee9b640ec395c6862fd5deeeb",
+    "web/web前端/tests/performance-r2-browser.html": "0bbabf723aadde7eb2fddd42235e2b2707e2b232a9ce4a56448ffa09e3827195",
+    "web/web前端/tests/performance-r2-fixture-worker.mjs": "91e21301adaefedcfa7771f9c5511908c02a8b0fd4a0aafeb9b6c9014d32395c",
+    "web/web前端/tests/prepare-performance-r2-browser.mjs": "a30c64d2732379ad138213ae289875edd2c988e0e94c0583976cc22e6ad783ff"
+  },
+  "parentChecks": [
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-controller-refresh-r2.mjs'",
+      "exitCode": 0,
+      "result": {
+        "duplicateSyncs": 100,
+        "serializationBefore": 101,
+        "serializationAfter": 1,
+        "previews": 5,
+        "settled": 1,
+        "identityChanges": 5,
+        "reset": true,
+        "stalePaints": 0
+      }
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-territory-pool.mjs'",
+      "exitCode": 0,
+      "result": {
+        "queuedRevisions": 40,
+        "exactSubsetReplies": 34,
+        "warmReuse": true,
+        "errorRecovery": true,
+        "timeout": true,
+        "staleFields": true
+      }
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-territory-worker.mjs'",
+      "exitCode": 0,
+      "result": "Existing one-shot protocol, stale guards, terminal states, actual Worker module and exact Controller snapshot checks pass.",
+      "testChange": "The obsolete forceRender flag assertion failed first, then was replaced with the complete exact render snapshot assertion. Rendering itself is validated by independent semantic and browser pixel checks."
+    },
+    {
+      "command": "git diff --check -- 'web/web前端/GameController.js' 'web/web前端/GameEngine.js' 'web/web前端/Renderer.js' 'web/web前端/tests/verify-territory-worker.mjs'",
+      "exitCode": 0
+    }
+  ],
+  "browserPipeline": {
+    "full": {
+      "evidence": "browser-pipeline-background.json",
+      "clickEvents": 64,
+      "exactSnapshots": true,
+      "stalePaints": 0,
+      "displayTimingEligible": false,
+      "note": "Raw original report predates readiness and timing-qualification fields. Approximately 1 second frame scheduling makes display timings ineligible. Filename does not establish hidden document state."
+    },
+    "ready": {
+      "evidence": "browser-pipeline-ready.json",
+      "clickEvents": 16,
+      "displayTimingEligible": false,
+      "visibilityAtStart": "visible",
+      "visibilityAtEnd": "visible",
+      "timingScope": "exactReadyMs measures the state callback before animation-frame drawing; it is not screen latency. Display timings require a foreground scheduling window.",
+      "rounds": [
+        {
+          "variant": "baseline",
+          "exactReadyWarmMedianMs": 353.6
+        },
+        {
+          "variant": "optimized",
+          "exactReadyWarmMedianMs": 155.2
+        },
+        {
+          "variant": "optimized",
+          "exactReadyWarmMedianMs": 170
+        },
+        {
+          "variant": "baseline",
+          "exactReadyWarmMedianMs": 413.4
+        }
+      ]
+    },
+    "actualDomEventDispatch": true,
+    "physicalHumanBoardClicks": false
+  },
+  "miniWorktree": {
+    "path": "C:/Users/zcz/.codex/worktrees/wechat-minigame/line game",
+    "finalReceipt": "docs/verification/minigame-render-perf-20261022-r2/final-integration.json",
+    "receiptSha256": "21cf7277dd1ef5f44edf659f1ced402705e9e915f68dfea4c794d40fad877f69",
+    "buildExitCode": 0,
+    "regression": {
+      "tests": 61,
+      "pass": 58,
+      "fail": 3,
+      "rawExitCode": 1,
+      "classification": "Three strictly matched existing r4 fixture failures; not all-green."
+    },
+    "browserIntegrated": {
+      "receipt": "docs/verification/minigame-render-perf-20261022-r2/browser-integrated-receipt.json",
+      "receiptSha256": "d69f6844eeb7cd035a42c67cba36385adc921bc415f7cb6e017c3220b32c9ae7",
+      "reportSha256": "89cd48570b8546f302897e4dde705bca1d652f7232289c0aa1c77fed28dc3cce",
+      "cases": 4,
+      "completeResponses": 96,
+      "exactOutputHashes": true,
+      "scope": "Combined core and runtime, actual Chrome Worker messaging; not wx.createWorker or Canvas.",
+      "timing": "Three samples per variant, diagnostic only.",
+      "temporaryServerStopped": true
+    },
+    "documentHashes": {
+      "README.md": "40a7f12b14dc550b6584feda9036a90442eb72f28b9751e3b928ff09615f7e56",
+      "receipt.json": "57090240953578eee2b448f0819c292ebfa074f74dc9a7f2b6e714171e0a7128",
+      "benchmark.json": "3863d7ed5a68a4a33d7ccb14a9999b1f0d940de7ed024076b19aff029ce1a30a",
+      "final-integration.json": "21cf7277dd1ef5f44edf659f1ced402705e9e915f68dfea4c794d40fad877f69",
+      "browser-integrated.json": "89cd48570b8546f302897e4dde705bca1d652f7232289c0aa1c77fed28dc3cce",
+      "browser-integrated-receipt.json": "d69f6844eeb7cd035a42c67cba36385adc921bc415f7cb6e017c3220b32c9ae7"
+    }
+  },
+  "risks": [
+    "The hardest dispersed six-player case still takes roughly 9 seconds and lacks an old-baseline complete result comparison.",
+    "Browser frame scheduling prevented a valid input-to-screen latency conclusion.",
+    "Mini Game Node and Chrome checks do not establish WeChat device behavior."
+  ],
+  "deployed": false,
+  "uploaded": false,
+  "committed": false,
+  "pushed": false,
+  "independentReview": {
+    "reviewer": "web_render_performance",
+    "scope": "Parent pipeline timing interpretation and replacement of the obsolete forceRender implementation assertion",
+    "result": "No blocking findings; exactReady is state readiness only and dispatchEvent clicks are synthetic DOM events."
+  },
+  "evidenceHashes": {
+    "baseline.json": "c36ecbc7328034066a9641a4d7ad92cf6d134bcab154ac96a06c1926de8f735a",
+    "browser-pipeline-background.json": "6519f1287a8e50329a08040bdf77636331ff8e8a52ca0ab98b192abc4657e479",
+    "browser-pipeline-ready.json": "4dd260bd29984aaf2fcf2b59c8d53a79b50148df4fb6137a59c5b7b4ad011be0",
+    "changes.patch": "e96106e50de1aca3f92cd39a29aff8e615d32b43b82d3080c07236c80bca7cb0",
+    "engine/benchmark.json": "10cd5bbbb840f8559aa0ea1c048f67e8035f5c7258b89a02320aa6f4e4480f2f",
+    "engine/complex-final.json": "825d47f7c39d80fa4411d114d8a2455e0f27a47947430cd78f688e35a133feb8",
+    "engine/complex-live-perimeter.json": "12527427c4fb1f2d1123665f44fcfab38defeeb2b70880ce5f9dddca1e1626ee",
+    "engine/complex-subtree.json": "4504a59e6e27839692e4e59e96be4289cc6514f88da635805db43c5ac663a654",
+    "engine/complex.json": "90aa5adfb1bd4c69602be1008d3baf5de2c15c3d7cbaac2bfec870b7edc5c9ea",
+    "engine/edgecases.json": "eab694ffbeb8e2120412f2053f33b0b99ea9e45d240e414f4267dbd01b85bf87",
+    "engine/equivalence.json": "ea25652072c91c5c431b1cfbceec2d6475e89a857eec5795456721cd851a116d",
+    "engine/README.md": "91dd2c5303064dd2d00bded9c4f04ca5396b82dfcd04e714cc366a76fcbf509b",
+    "engine/receipt.json": "973c8857f280b8926443eb53c3324ccd4fbcfd2ee69176b6d3495dae73e0c823",
+    "minigame-core/equivalence.json": "6aae973546d4d253413a8b38e9a525bbf33f29da4db63adeedce885811239fc2",
+    "minigame-core/README.md": "692eb5812aa000e25ebfe8ab70a687d79144066650722db2f7cd75e175222a67",
+    "minigame-core/receipt.json": "8de6246da9df0ee93cc96c35dff94afb97795b43f973caa2c9fc2556ea092152",
+    "minigame-core/verify.mjs": "50be26233db118e40097980408c9d6e75e2e68e0db2064e88fd818daa4759a9d",
+    "README.md": "ff690226d09553a868b6cd96a56d160d23c776e85405e4d77dc077cd3dec764f",
+    "web/browser-full.json": "ba2bfd642fb8cf8eb2988a4bb9e513973af6f16b46e523ebaa54bdd2a3c0465d",
+    "web/browser-quick.json": "74e8e7739f5797c4c1c6f01e863edec570e53990ba57ce33d97003564986f5aa",
+    "web/browser-source-hashes.json": "f064726b89bf5c319c8029bd625daeae442047df1c5e4dad9fc3a9b8ebd7860d",
+    "web/command-check.json": "8cbb5f38eeba4dc6f312e425f7a745cca81119e829dc19b831fe0a2bef4e1da4",
+    "web/README.md": "5bb0e8da61152aafa03e73479bb667067e1fbd57f23694369f9c1570fd22aa7d",
+    "web/receipt.json": "cba3db39c02984c99930760700637cea223182c151dbb6bb7447131ec120ef40"
+  }
+}

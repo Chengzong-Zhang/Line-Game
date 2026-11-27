@@ -1,4 +1,4 @@
-import { getBoardPositions, PLAYER_ORDER, resolveInitialPositions } from "./GameEngine.js?v=20261021-boardshapes1";
+import { getBoardPositions, PLAYER_ORDER, resolveInitialPositions } from "./GameEngine.js?v=20261029-topology-round5";
 
 export const STARTING_POINT_MODES = Object.freeze(["default", "random", "custom"]);
 

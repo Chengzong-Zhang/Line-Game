@@ -1,0 +1,26 @@
+{
+  "schema": "lifeline-teacher-qualification-config-v3",
+  "teacherRoot": "local_artifacts/multiplayer-20261023/fixed-teacher-trial-v3",
+  "selectionPath": "docs/verification/multiplayer-20261022/teacher-qualification-selection-v1.json",
+  "expectedTeacherProtocolSha256": "819d1b48cf26d6579fdf9641794a2624b49af6f0fb94f023ae526ccfcea2b970",
+  "expectedTeacherVerificationSha256": "66ff57b8a3cdbab512be8dd8bb3f281a110a66c46a867af82ccf4f24c7fe4bfe",
+  "maxContinuedPlies": 256,
+  "maxWallSeconds": 1800,
+  "workerWallSeconds": 60,
+  "acceptance": {
+    "trialCoverage": {
+      "path": "docs/verification/multiplayer-20261022/fixed-teacher-trial-v3-summary.json",
+      "sha256": "a27cfc4c0676cb9f77aac6ad1668cc606876ee1b09e381fcb65a172a4ef669dc"
+    },
+    "qualificationRecovery": {
+      "path": "docs/verification/multiplayer-20261022/teacher-qualification-v3-recovery-v2.json",
+      "sha256": "128a918689ba56ad161750febdaea49a4a63765e73aaec0b9a1f0d8853fe6caf"
+    },
+    "teacherCore": {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-v3.mjs",
+      "sha256": "2f7309cb9161fd2c3b0d93398444d7b7630d0c993eae41e1e9559393100f3bbd"
+    },
+    "proposalStrategyIdentity": "95a1a07041cabd45601b0d2b36544edb9fb0064754047a5d82790a08a32a8747",
+    "boundary": "Fixed original eight train states, three forced first-choice variants, two response policies, 48 natural-terminal continuations and native replay. Truncations have no scores. No replacement or original-deadline extension."
+  }
+}

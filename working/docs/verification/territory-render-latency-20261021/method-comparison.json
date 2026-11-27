@@ -1,0 +1,234 @@
+{
+  "status": "PASS",
+  "scope": "local browser / actual Canvas and module Workers",
+  "cases": [
+    {
+      "name": "triangle-15-two",
+      "gridSize": 15,
+      "playerCount": 2,
+      "plies": 20,
+      "samples": 3,
+      "original": {
+        "completeMs": 319.6,
+        "paintMs": 321.3,
+        "firstPaintMs": 321.3
+      },
+      "serial": {
+        "completeMs": 309.1,
+        "paintMs": 310,
+        "firstPaintMs": 49
+      },
+      "parallel": {
+        "completeMs": 271,
+        "paintMs": 272.3,
+        "firstPaintMs": 51
+      },
+      "selected": "serial",
+      "exactPolygonAndArea": true,
+      "areas": {
+        "BLACK": 26,
+        "WHITE": 24
+      },
+      "paint": {
+        "fullPaintP50Ms": 2.9,
+        "cachedPathPaintP50Ms": 2.8,
+        "samples": 30
+      }
+    },
+    {
+      "name": "triangle-15-three",
+      "gridSize": 15,
+      "playerCount": 3,
+      "plies": 15,
+      "samples": 3,
+      "original": {
+        "completeMs": 101.1,
+        "paintMs": 102.1,
+        "firstPaintMs": 102.1
+      },
+      "serial": {
+        "completeMs": 48.4,
+        "paintMs": 55.5,
+        "firstPaintMs": 40
+      },
+      "parallel": {
+        "completeMs": 43.6,
+        "paintMs": 46.1,
+        "firstPaintMs": 16.4
+      },
+      "selected": "parallel",
+      "exactPolygonAndArea": true,
+      "areas": {
+        "BLACK": 25,
+        "WHITE": 13,
+        "PURPLE": 13
+      },
+      "paint": {
+        "fullPaintP50Ms": 3.8,
+        "cachedPathPaintP50Ms": 3.3,
+        "samples": 30
+      }
+    },
+    {
+      "name": "hexagon-9-four",
+      "gridSize": 9,
+      "playerCount": 4,
+      "plies": 48,
+      "samples": 3,
+      "original": {
+        "completeMs": 795.9,
+        "paintMs": 797.9,
+        "firstPaintMs": 797.9
+      },
+      "serial": {
+        "completeMs": 706.4,
+        "paintMs": 707.7,
+        "firstPaintMs": 171.3
+      },
+      "parallel": {
+        "completeMs": 353.8,
+        "paintMs": 354.7,
+        "firstPaintMs": 51.4
+      },
+      "selected": "parallel",
+      "exactPolygonAndArea": true,
+      "areas": {
+        "BLACK": 34,
+        "WHITE": 33,
+        "PURPLE": 31,
+        "GREEN": 29
+      },
+      "paint": {
+        "fullPaintP50Ms": 4.7,
+        "cachedPathPaintP50Ms": 4.9,
+        "samples": 30
+      }
+    },
+    {
+      "name": "hexagon-9-five",
+      "gridSize": 9,
+      "playerCount": 5,
+      "plies": 60,
+      "samples": 3,
+      "original": {
+        "completeMs": 843.6,
+        "paintMs": 844.5,
+        "firstPaintMs": 844.5
+      },
+      "serial": {
+        "completeMs": 691.1,
+        "paintMs": 692.3,
+        "firstPaintMs": 168.1
+      },
+      "parallel": {
+        "completeMs": 280.8,
+        "paintMs": 281.8,
+        "firstPaintMs": 117.2
+      },
+      "selected": "parallel",
+      "exactPolygonAndArea": true,
+      "areas": {
+        "BLACK": 30,
+        "WHITE": 28,
+        "PURPLE": 28,
+        "GREEN": 34,
+        "ORANGE": 32
+      },
+      "paint": {
+        "fullPaintP50Ms": 5.5,
+        "cachedPathPaintP50Ms": 5.2,
+        "samples": 30
+      }
+    },
+    {
+      "name": "hexagon-9-six",
+      "gridSize": 9,
+      "playerCount": 6,
+      "plies": 72,
+      "samples": 3,
+      "original": {
+        "completeMs": 619.8,
+        "paintMs": 621,
+        "firstPaintMs": 621
+      },
+      "serial": {
+        "completeMs": 524.3,
+        "paintMs": 525.6,
+        "firstPaintMs": 62.6
+      },
+      "parallel": {
+        "completeMs": 238.8,
+        "paintMs": 239.7,
+        "firstPaintMs": 60.2
+      },
+      "selected": "parallel",
+      "exactPolygonAndArea": true,
+      "areas": {
+        "BLACK": 33,
+        "WHITE": 30,
+        "PURPLE": 29,
+        "GREEN": 29,
+        "ORANGE": 31,
+        "CYAN": 28
+      },
+      "paint": {
+        "fullPaintP50Ms": 5.3,
+        "cachedPathPaintP50Ms": 5.5,
+        "samples": 30
+      }
+    },
+    {
+      "name": "hexagon-15-six",
+      "gridSize": 15,
+      "playerCount": 6,
+      "plies": 72,
+      "samples": 3,
+      "original": {
+        "completeMs": 597.2,
+        "paintMs": 599.3,
+        "firstPaintMs": 599.3
+      },
+      "serial": {
+        "completeMs": 712.2,
+        "paintMs": 714.1,
+        "firstPaintMs": 96.8
+      },
+      "parallel": {
+        "completeMs": 317.4,
+        "paintMs": 318.7,
+        "firstPaintMs": 102.1
+      },
+      "selected": "parallel",
+      "exactPolygonAndArea": true,
+      "areas": {
+        "BLACK": 29,
+        "WHITE": 33,
+        "PURPLE": 31,
+        "GREEN": 30,
+        "ORANGE": 29,
+        "CYAN": 34
+      },
+      "paint": {
+        "fullPaintP50Ms": 6.9,
+        "cachedPathPaintP50Ms": 6.4,
+        "samples": 30
+      }
+    }
+  ],
+  "pixelChecks": 256,
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+  "hardwareConcurrency": 16,
+  "dirtyRectangleExperiment": {
+    "adopted": false,
+    "comparisons": 256,
+    "mismatches": 208,
+    "maximumChannelDifference": 255
+  },
+  "controller": {
+    "repeatedRefreshes": 30,
+    "workersCreated": 1,
+    "settledMs": 576.1,
+    "exactScores": true,
+    "destroyedWorkers": 1
+  }
+}

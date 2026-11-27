@@ -1,0 +1,21 @@
+{
+  "status": "PREPARED_NOT_UPLOADED",
+  "release_id": "web-multiplayer-reconnection-20261022-r3",
+  "artifact_hashes": {
+    "frontend-overlay.zip": "323f2ef7d997d1e108bd710239acc7381bb21fdcaff1afc8ec9b9442c1db2e63",
+    "release-manifest.json": "9e64707b994309a808b1adcd16804a12fe795e0c3ee885fcb58233392c1478f4",
+    "bundle-receipt.json": "ec80118ab7a13730cc44c5921e5f97373c9a15ec388ba71c0b7441af0ff52472",
+    "atomic_frontend_release.py": "49525fe31720e5abcaaa26a4aea2b957cc58ca177dec8c72a8f65cea0fec0fe4",
+    "remote-release.py": "af733fb4595dcd099edbbc187776a11a71cfcc06281eef74ce65ca4014f7c092",
+    "cross-target-checks.json": "b3702c93abfbc115e2637ab0d45cad4172524733680fd6d3b94f3fd5741b8dbc",
+    "verify-server-rules.mjs": "e778d0777e0973c687136e6dfe0abb6437a569ecdf2a047e78d2610de7116b76",
+    "verify-installed-validator.mjs": "5869f5a3aaf9b3c5f493531fd83e85a6a2a3821cf64516e69a1af5984bff128e",
+    "server-regression.json": "c91d9513b399a2908adbab38a1d5bafdeb77d92efa2dccedddde2ac0dad60f06",
+    "server-patch-manifest.json": "7dc4f7c0e9bcc71057b9b05d070bea2aab796442bb7848e2ae4f68d46f566943",
+    "server-GameEngine.js": "4678601dee90dc29f37128fd6ff7abe603a94f0fe9fb8ff674bb72b4cde98b60"
+  },
+  "bootstrap_sha256": "785ffeb08f266b3c7d2e1a327e90c13e4080d986f1ad5fb8c3412d26fd13bf52",
+  "runner_sha256": "ce5b680837fbb521e3ce1b88bed89e9162fb627a99e41e576608b637c27a48d7",
+  "credentials_read_or_stored": false,
+  "interactive_authentication_required": true
+}

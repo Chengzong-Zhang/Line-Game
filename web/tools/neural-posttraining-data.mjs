@@ -1,3 +1,4 @@
+import { rejectRetiredTrainingEntry } from "./training-policy-v1.mjs";
 // Web-rule data generation. No Python rule approximation enters teacher labels.
 import { createHash } from "node:crypto";
 import { createServer } from "node:net";
@@ -87,6 +88,7 @@ export function teacherSample(engine, config, ply) {
     target, modelFreeState: modelFreeState(engine) };
 }
 export async function dataMain(args) {
+  rejectRetiredTrainingEntry("neural-posttraining-data-v1");
   const opt = (name, fallback) => { const i = args.indexOf(name); return i < 0 ? fallback : args[i + 1]; };
   const runRoot = resolve(root, opt("--run-root", "local_artifacts/all-ai-posttraining-20261021/neural-data"));
   const configPath = resolve(root, opt("--config", "web/tools/configs/neural-posttraining-data-20261021.json"));

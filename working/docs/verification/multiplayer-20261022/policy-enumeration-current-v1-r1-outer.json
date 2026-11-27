@@ -1,0 +1,14 @@
+{
+  "schema": "lifeline-current-policy-attribution-outer-v1",
+  "scriptSha256": "c2186a4e121803ec41d5a11848fa4120120e6e5d6bbe085328f47485b72e2dd5",
+  "maximumWallMs": 30000,
+  "processId": 5264,
+  "timedOut": false,
+  "exitCode": 0,
+  "elapsedMs": 1272.0674,
+  "reaped": true,
+  "output": "docs/verification/multiplayer-20261022/policy-enumeration-current-v1-r1.json",
+  "rawDir": "local_artifacts/multiplayer-20261023/policy-enumeration-current-v1-r1",
+  "stdout": "local_artifacts/multiplayer-20261023/policy-enumeration-current-v1-r1.stdout.log",
+  "stderr": "local_artifacts/multiplayer-20261023/policy-enumeration-current-v1-r1.stderr.log"
+}

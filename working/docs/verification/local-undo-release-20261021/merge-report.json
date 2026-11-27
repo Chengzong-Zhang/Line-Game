@@ -1,0 +1,127 @@
+{
+  "status": "SCOPED_MERGE_OK",
+  "predecessor": "web-board-shapes-20261021",
+  "version": "20261021-undo-release1",
+  "functional_files": [
+    "OnlineApp.js",
+    "OnlineAppI18n.js",
+    "OnlineAppState.js",
+    "LocalGameSession.js",
+    "styles.css",
+    "LocalUndo.js"
+  ],
+  "cache_version_files": [
+    {
+      "file": "AIEngine.js",
+      "sha256": "03b93019ad17d1266359d327e214bc556326e5c3fee5afa06c6145459fb34851"
+    },
+    {
+      "file": "AIWorker.js",
+      "sha256": "459d6026964e068d30b29507a8bfee96f3ec8ae0751248d002c21a37e03c8a27"
+    },
+    {
+      "file": "CrossPlatformNetwork.js",
+      "sha256": "04085919a56c63a5ab8d1c03677b372525dbc5f00d552eaf88e8f5596e228f90"
+    },
+    {
+      "file": "GameController.js",
+      "sha256": "1b48a56cb6f3c6a616f13c67fbf18ff1e6d3d059239295ff5ba5d76e0b66e6c6"
+    },
+    {
+      "file": "HexPlayerAI.js",
+      "sha256": "e538003ed5973d5ce493f03ad775887426daeb801729a7863c2270c9f13af017"
+    },
+    {
+      "file": "HintWorkerSession.js",
+      "sha256": "4c1d47e6c2194865437ede731c3c3aec65d8cfec037b328cca5ed3c0493f4cd2"
+    },
+    {
+      "file": "index.html",
+      "sha256": "c7b87ecfdf0b273f62a492851ca87bf3732696cac6efb991fac4e1bd8340cc04"
+    },
+    {
+      "file": "LocalAIModes.js",
+      "sha256": "fd0565b87ce7785991b0370ed0909688f541b30e403e1fdfe1559a5d10532caf"
+    },
+    {
+      "file": "LocalGameSession.js",
+      "sha256": "917edadaeaffd94f1c654e5f817278fbc7fd770bc634fdb5fc5af780ab25e00b"
+    },
+    {
+      "file": "LocalPlayerSetup.js",
+      "sha256": "a4047da90af3ea5d8df9b7c006285f8b55fc238582cff264ceaca0fb0ce18501"
+    },
+    {
+      "file": "LocalUndo.js",
+      "sha256": "7249a6a44b263dfb4770574e43fd6b930a12bb8cf29e341f1be840b7cde6dd39"
+    },
+    {
+      "file": "main.js",
+      "sha256": "e66cc833193d717cc3af2d2173de12a4ceb146d6f1bd7f93b5d7b20daf0a8778"
+    },
+    {
+      "file": "OnlineApp.js",
+      "sha256": "2bc702a9e239e4c142d9ddb2a14a072bd719ab07252d78de31f31b2194c40d78"
+    },
+    {
+      "file": "OnlineAppI18n.js",
+      "sha256": "d3387752e1cab556a0e0342577a584263eb5ca242ea8cc04924ecda6ded19ce2"
+    },
+    {
+      "file": "OnlineAppState.js",
+      "sha256": "0646dd3c77cba970184d5c13ff4cfa5917c365e221d01cf6cff0faf8ed13c5e9"
+    },
+    {
+      "file": "Renderer.js",
+      "sha256": "b6f8caaf29b85fa741cd7869332a67044e539bc05785b0416b433023a1c35bf0"
+    },
+    {
+      "file": "ReplayCodec.js",
+      "sha256": "320b16ccd12c6e748690bffa8ffbd554bbac64b27fd9228302fcba8f74c79251"
+    },
+    {
+      "file": "ResearchAI.js",
+      "sha256": "c738f07206864e5688afb82966d39eea9dcd26ae55eac436213a212e2d1bd1d9"
+    },
+    {
+      "file": "SharedRoomClient.js",
+      "sha256": "e099ef7fa6e1cabfb074dd46c4d6931f8e75c2f97108d00665e96b4ac121c5c4"
+    },
+    {
+      "file": "StartingPoints.js",
+      "sha256": "94552fec6fe3ab493e95bd714b45723c68d7d908ec4345ac88c2064be0c83826"
+    },
+    {
+      "file": "StartingPointSetup.js",
+      "sha256": "17ca05308abadb2a494193927b576be15ef93556a806c87cd538c67b0409d0f6"
+    },
+    {
+      "file": "styles.css",
+      "sha256": "7a678bdb55eee3d98c489dc93a41a1c1e76feb572f6a0079f20f2d94467542ef"
+    },
+    {
+      "file": "TerritoryWorker.js",
+      "sha256": "9560114ce79abe8efef6e06f36abcd997b3206768251d3af168f319054d8856b"
+    },
+    {
+      "file": "TerritoryWorkerSession.js",
+      "sha256": "dc33b7b7ff2d22836d12e04f2a96a4e7d83c1c096db153ccd335d8485bc96ae8"
+    },
+    {
+      "file": "ThreePlayerAI.js",
+      "sha256": "4ee4f1b8c1d80b833bebb49bdbd17344b69612bda3ec855bf18ecec81fc15dd1"
+    },
+    {
+      "file": "ThreePlayerModels.js",
+      "sha256": "7c6f1060037ca6edcb3b5330397e01ebfee2cb6c142e75bb943ccafaa0fffe52"
+    },
+    {
+      "file": "ThreePlayerSearchAI.js",
+      "sha256": "9ab11026648e031ce22df19068423317efadb1d9530244a6bf4a6fcad05faa95"
+    },
+    {
+      "file": "TrainingContribution.js",
+      "sha256": "7e3d91e28a6675c8d08add0446d07f8af2762871591af0e361068f1bcad0843e"
+    }
+  ]
+}

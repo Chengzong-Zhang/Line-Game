@@ -1,0 +1,34 @@
+{
+  "status": "LOCAL_OPTIMIZATIONS_COMPLETE_WITH_DOCUMENTED_BASELINE_FAILURES",
+  "date": "2026-10-22",
+  "taskLanes": [
+    "engine_performance",
+    "web_render_performance",
+    "minigame_render_performance"
+  ],
+  "ruleSemanticsChanged": false,
+  "aiBudgetChanged": false,
+  "webBrowserPixelComparison": "PASS_1860_COMPARISONS",
+  "miniCoreDifferential": "PASS_1250_TERRITORIES",
+  "miniIntegration": {
+    "passed": 53,
+    "failed": 3,
+    "existingBaselineFailures": 3,
+    "newFailuresObserved": 0
+  },
+  "minigameDevice": "NOT_RUN",
+  "deployed": false,
+  "uploaded": false,
+  "committed": false,
+  "pushed": false,
+  "evidenceSha256": {
+    "engine/receipt.json": "79268b92ba798555eea7bb99db2e1ada5f117a7fb36804ab8e913ac69a26b228",
+    "web/receipt.json": "8c915670277e7d4119707b1344a5d6d4f079f5131d9217e8789c4a26f94de2cf",
+    "web/browser-source-hashes.json": "7de26f3809d2ae47fa79f08cef89b2401bf33c9ab43125076b0df7a79ed6c309",
+    "minigame-core/receipt.json": "83c2085535bd73714c1aeb2db467ec93a01ed0914e108bd0321ada722ef67ec7",
+    "minigame-core/baseline-r4-failures.json": "0ad25b7d8d5efd855e55f7762bf5faff2f1fad86f2eba48de0f79e845f09a5ae",
+    "integration-web.json": "6536c8735c46d3843c5a2939c9d914238f4e8075ae175e61f64fa17514cf4255",
+    "README.md": "caf6b9bdf804561722d264436dc60df57733596d532dfa512fae43119f8006cf",
+    "web-source-changes.patch": "0d623a2f36afd3408e7afa66a56aa803c8941e0b20d940336c4386c4ef4e6ff0"
+  }
+}

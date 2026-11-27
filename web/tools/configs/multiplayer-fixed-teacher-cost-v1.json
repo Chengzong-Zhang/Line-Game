@@ -1,0 +1,57 @@
+{
+  "schema": "lifeline-fixed-teacher-job-v1",
+  "mode": "cost-calibration",
+  "dataRoot": "local_artifacts/multiplayer-20261023/late-data-v1",
+  "runtimeSourceRun": "local_artifacts/multiplayer-20261023/teacher-runtime-v5",
+  "selections": [
+    {
+      "path": "episodes/late-p3-s15-r0-train.json",
+      "sampleId": "late-p3-s15-r0-train-ply96"
+    },
+    {
+      "path": "episodes/late-p4-s15-r0-train.json",
+      "sampleId": "late-p4-s15-r0-train-ply96"
+    },
+    {
+      "path": "episodes/late-p5-s15-r0-train.json",
+      "sampleId": "late-p5-s15-r0-train-ply96"
+    },
+    {
+      "path": "episodes/late-p6-s15-r0-train.json",
+      "sampleId": "late-p6-s15-r0-train-ply96"
+    }
+  ],
+  "horizons": [
+    12,
+    24
+  ],
+  "responses": [
+    "medium",
+    "simple"
+  ],
+  "cellTimeMs": 30000,
+  "minimaxNodes": 1200,
+  "temperature": 0.12,
+  "maxWallSeconds": 1200,
+  "workerWallSeconds": 60,
+  "singleRoot": true,
+  "acceptance": {
+    "canonicalAudit": {
+      "path": "docs/verification/multiplayer-20261022/late-data-v1-canonical.json",
+      "sha256": "a69ebab08bc55f1556087f4f8c7bc495f18989312fd6c29112aebf93c48a81e4",
+      "status": "PASS_LATE_DATA_CANONICAL_REPLAY_AND_DISJOINT_INPUTS",
+      "verifierSha256": "4924a53da913f4ce0bd2af2a0768394c3b6bc4420bae9c3d98ab391426dfc120"
+    },
+    "dataset": {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-data-v1\\manifest.json",
+      "sha256": "408301889d59183c8ffcf2e74aa74e82f16e64dda5ba3d2da777836a751c2298",
+      "identity": "6c095740ba5918a4148e0641d7a440bdf8e715ac4c5b7a6fc60be98c79eee9d5"
+    },
+    "costExclusions": {
+      "path": "docs/verification/multiplayer-20261022/teacher-cost-exclusions-v1.json",
+      "sha256": "1ddfe006398fd81416c4b5546b20fe5d939495ad0d51407a7ad800e5851b4c22"
+    },
+    "runtimeIndexSha256": "2594770e7d2b1feb5f090bf5a5a0953677c41900f4256a653cca9baf1be95510",
+    "scope": "Cost calibration only; all four train sample IDs and observations remain permanently excluded from fitting; no label or strength claim."
+  }
+}

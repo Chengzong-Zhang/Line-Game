@@ -1,11 +1,12 @@
-import { localPlayerChoices, MULTIPLAYER_ULTIMATE_AVAILABLE, usesGenericBoardAI, normalizeLocalPlayers } from "./LocalAIModes.js?v=20261022-multiplayer1";
+import { localPlayerChoices, MULTIPLAYER_ULTIMATE_AVAILABLE, usesGenericBoardAI, normalizeLocalPlayers } from "./LocalAIModes.js?v=20261029-topology-round5";
 import { RESEARCH_FAMILIES, TRANSFER_SEEDS } from "./ResearchAIOptions.js?v=20261020-three1";
 
 export default {
   name: "LocalPlayerSetup",
-  emits: ["update-player", "update:start-player", "swap", "start"],
+  emits: ["update-player", "update:start-player", "swap", "start", "open-topology-guide"],
   props: {
     texts: { type: Object, required: true },
+    language: { type: String, default: "zh" },
     players: { type: Object, required: true },
     playerCount: { type: Number, required: true },
     boardShape: { type: String, required: true },
@@ -42,6 +43,7 @@ export default {
       }),
       choiceLabel: (choice) => ({
         human: props.texts.localHuman, minimax: "Minimax", greedy: props.texts.localGenericAI,
+        "topology-generic": props.texts.localTopologyGenericAI ?? props.texts.localGenericAI,
         "three-player": props.texts.localThreeAI,
         "hex-player": props.texts.localHexAI,
         "ai-easy": props.texts.localEasyAI, "ai-medium": props.texts.localMediumAI,
@@ -49,6 +51,19 @@ export default {
         "padded-cnn": "Padded-CNN + PUCT", "grid-gnn": "Grid-GNN + PUCT", "topology-gnn": "Topology-GNN + PUCT",
       }[choice] ?? choice.toUpperCase()),
       difficultyLabel: (depth) => ({ 2: props.texts.aiDifficultyEasy, 3: props.texts.aiDifficultyMedium, 4: props.texts.aiDifficultyHard }[depth]),
+      formatStartingPosition: (position) => {
+        // A topology board uses a canonical vertex ID (for example `cv:12`),
+        // rather than a pair of chart coordinates.  Do not index that string
+        // as if it were `[x, y]`: both the label and the identity must remain
+        // faithful to the quotient board the player is about to enter.
+        if (typeof position === "string") return position;
+        if (Array.isArray(position) && position.every((item) => typeof item === "string")) return position.join(", ");
+        if (Array.isArray(position) && position.length === 2
+          && position.every(Number.isInteger)) {
+          return `(${position[0] + 1}, ${position[1] + 1})`;
+        }
+        return "";
+      },
     };
   },
   template: `
@@ -59,14 +74,13 @@ export default {
             <h3 :id="'local-player-heading-' + side.color">{{ side.name }}</h3>
             <span v-if="startPlayer === side.color || playerCount === 2" class="local-turn-badge">{{ startPlayer === side.color ? texts.localFirst : texts.localSecond }}</span>
           </div>
-          <p v-if="initialPositions?.[side.color]" class="help-copy local-seat-label">{{ texts.startingPointLabel }} ({{ initialPositions[side.color][0] + 1 }}, {{ initialPositions[side.color][1] + 1 }})</p>
+          <p v-if="initialPositions?.[side.color]" class="help-copy local-seat-label">{{ texts.startingPointLabel }} {{ formatStartingPosition(initialPositions[side.color]) }}</p>
           <p v-else-if="boardShape === 'hexagon'" class="help-copy local-seat-label">{{ texts.hexVertex(side.vertex) }}</p>
           <p v-else-if="side.midpoint > 0" class="help-copy local-seat-label">{{ texts.triangleMidpoint(side.midpoint) }}</p>
           <label class="field-label" :for="'local-player-' + side.color">{{ texts.localController }}</label>
-          <select :id="'local-player-' + side.color" class="input-field local-player-select" :value="side.choice" :disabled="locked" @change="$emit('update-player', { color: side.color, patch: { choice: $event.target.value } })">
+          <select :id="'local-player-' + side.color" class="input-field local-player-select" :value="side.choice" :disabled="locked" :title="side.choice === 'human' ? texts.localHumanDescription : texts.aiModelDescriptions[side.choice]" @change="$emit('update-player', { color: side.color, patch: { choice: $event.target.value } })">
             <option v-for="choice in choicesForSide(side.choice)" :key="choice" :value="choice" :disabled="!choiceAvailable(choice)">{{ choiceLabel(choice) }}{{ choiceAvailable(choice) ? '' : ' · ' + texts.localAIUnavailable }}</option>
           </select>
-          <p class="help-copy local-player-description">{{ side.choice === 'human' ? texts.localHumanDescription : texts.aiModelDescriptions[side.choice] }}</p>
           <div v-if="side.choice === 'minimax'" class="local-player-difficulty">
             <label class="field-label" :id="'local-depth-label-' + side.color">{{ texts.aiDifficulty }}</label>
             <div class="board-choice-grid board-choice-grid-3col" role="group" :aria-labelledby="'local-depth-label-' + side.color">
@@ -86,7 +100,11 @@ export default {
           </template>
         </section>
       </div>
-      <p v-if="genericAI" class="help-copy">{{ playerCount >= 3 ? texts.localMultiplayerGenericNote : texts.localGenericNote }}</p>
+      <div v-if="boardShape === 'custom'" class="topology-ai-scope">
+        <p class="help-copy">{{ language === 'zh' ? '练习模式 · 棋力未评测' : 'Practice mode · Strength untested' }}</p>
+        <button type="button" class="text-button" @click="$emit('open-topology-guide')">{{ language === 'zh' ? 'AI 榜与适用范围' : 'AI ladder and eligibility' }}</button>
+      </div>
+      <p v-else-if="genericAI" class="help-copy">{{ playerCount >= 3 ? texts.localMultiplayerGenericNote : texts.localGenericNote }}</p>
       <p v-else-if="playerCount === 3" class="help-copy">{{ texts.localThreeHuman }}</p>
       <p v-else-if="playerCount >= 4" class="help-copy">{{ texts.localHexHuman }}</p>
       <div class="local-match-toolbar">
@@ -98,7 +116,8 @@ export default {
         </div>
         <slot name="contribution" />
       </div>
-      <p class="help-copy" role="status">{{ pending ? texts.localPendingSettings : texts.localAppliedSettings }}</p>
+      <button v-if="boardShape === 'custom'" type="button" class="action-button action-button-primary local-topology-start"
+        :disabled="locked" @click="$emit('start')">{{ started ? texts.localStartNew : texts.localStart }}</button>
     </div>
   `,
 };

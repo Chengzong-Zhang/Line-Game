@@ -2,6 +2,22 @@ import assert from "node:assert/strict";
 import * as setup from "../LocalAIModes.js";
 import { createLocalGameSession, appendLocalGameAction, persistLocalGameSession, loadLocalGameSession } from "../LocalGameSession.js";
 
+// The setup component keeps topology starts as canonical IDs, whereas legacy
+// boards use coordinate pairs.  Exercise the presentation helper directly so
+// a `cv:N` identity can never be rendered as two string characters.
+globalThis.Vue ??= { computed: (getter) => ({ get value() { return getter(); } }) };
+const { default: LocalPlayerSetup } = await import("../LocalPlayerSetup.js");
+const setupView = LocalPlayerSetup.setup({
+  texts: {}, players: {}, playerCount: 2, boardShape: "custom", startPlayer: "BLACK",
+});
+assert.equal(setupView.formatStartingPosition("cv:12"), "cv:12");
+assert.equal(setupView.formatStartingPosition([0, 3]), "(1, 4)");
+assert.match(LocalPlayerSetup.template, /v-if="boardShape === 'custom'"[\s\S]*@click="\$emit\('start'\)"/,
+  "custom topology boards need their own local start action because they do not use coordinate starting-point setup");
+assert.match(LocalPlayerSetup.template, /:title="side\.choice === 'human' \? texts\.localHumanDescription : texts\.aiModelDescriptions\[side\.choice\]"/);
+assert.doesNotMatch(LocalPlayerSetup.template, /local-player-description/);
+assert.match(LocalPlayerSetup.template, /练习模式 · 棋力未评测/);
+
 assert.equal(typeof setup.localPlayerProfile, "function", "each side needs its own AI profile");
 assert.equal(setup.LOCAL_PLAYER_CHOICES.length, 10);
 const players = setup.normalizeLocalPlayers({

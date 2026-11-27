@@ -1,0 +1,27 @@
+{
+  "schema": "lifeline-bounded-real-loader-outer-v2",
+  "command": [
+    "C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe",
+    "-B",
+    "web/tools/verify-multiplayer-heuristic-real-loader-v2.py",
+    "--data-root",
+    "local_artifacts/multiplayer-20261023/heuristic-real-assembly-v2-r1/assembled",
+    "--assembly-audit",
+    "local_artifacts/multiplayer-20261023/heuristic-real-assembly-v2-r1/assembly-audit.json",
+    "--cost-exclusions",
+    "docs/verification/multiplayer-20261022/teacher-cost-exclusions-v1.json",
+    "--output",
+    "docs/verification/multiplayer-20261022/heuristic-real-loader-v2-r5.json"
+  ],
+  "timeoutSeconds": 240,
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "status": "EXITED",
+  "exitCode": 0,
+  "timedOut": false,
+  "stdout": "{\"status\": \"PASS_REAL_UNQUALIFIED_HEURISTIC_LOADER_V2\", \"samples\": 3431, \"episodes\": 129, \"elapsedSeconds\": 128.90700000000652}\n",
+  "stderr": "",
+  "outerElapsedSeconds": 129.7970000000205
+}

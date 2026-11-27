@@ -1,0 +1,2589 @@
+{
+  "status": "FAIL_ROOT_CONTEXT_44_SECOND_BUDGET",
+  "progress": [
+    {
+      "type": "sample",
+      "case": "complex-3-128",
+      "group": "root-preparation",
+      "variant": "original",
+      "repeat": 0,
+      "elapsedMs": 49.34259999999995,
+      "rootPreparationMs": 43.9606,
+      "fallbackMs": 23.396600000000035,
+      "move": [
+        7,
+        7
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 12,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-3-128",
+      "group": "root-preparation",
+      "variant": "context",
+      "repeat": 0,
+      "elapsedMs": 48.65340000000003,
+      "rootPreparationMs": 43.25559999999996,
+      "fallbackMs": 22.621999999999957,
+      "move": [
+        7,
+        7
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 12,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-3-128",
+      "group": "root-preparation",
+      "variant": "context",
+      "repeat": 1,
+      "elapsedMs": 32.53559999999993,
+      "rootPreparationMs": 29.68369999999993,
+      "fallbackMs": 18.355099999999993,
+      "move": [
+        7,
+        7
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 12,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-3-128",
+      "group": "root-preparation",
+      "variant": "original",
+      "repeat": 1,
+      "elapsedMs": 31.91300000000001,
+      "rootPreparationMs": 29.199600000000032,
+      "fallbackMs": 17.396600000000035,
+      "move": [
+        7,
+        7
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 12,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-3-128",
+      "group": "root-preparation",
+      "variant": "original",
+      "repeat": 2,
+      "elapsedMs": 33.0471,
+      "rootPreparationMs": 29.048400000000015,
+      "fallbackMs": 14.7817,
+      "move": [
+        7,
+        7
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 12,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-3-128",
+      "group": "root-preparation",
+      "variant": "context",
+      "repeat": 2,
+      "elapsedMs": 29.160699999999906,
+      "rootPreparationMs": 25.15039999999999,
+      "fallbackMs": 12.545000000000073,
+      "move": [
+        7,
+        7
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 12,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-3-128",
+      "group": "root-preparation",
+      "variant": "context",
+      "repeat": 3,
+      "elapsedMs": 25.658500000000004,
+      "rootPreparationMs": 22.264800000000037,
+      "fallbackMs": 11.55219999999997,
+      "move": [
+        7,
+        7
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 12,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-3-128",
+      "group": "root-preparation",
+      "variant": "original",
+      "repeat": 3,
+      "elapsedMs": 27.000699999999938,
+      "rootPreparationMs": 22.989000000000033,
+      "fallbackMs": 11.807999999999993,
+      "move": [
+        7,
+        7
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 12,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-3-128",
+      "group": "root-preparation",
+      "variant": "original",
+      "repeat": 4,
+      "elapsedMs": 29.173900000000003,
+      "rootPreparationMs": 25.243799999999965,
+      "fallbackMs": 13.660600000000045,
+      "move": [
+        7,
+        7
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 12,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-3-128",
+      "group": "root-preparation",
+      "variant": "context",
+      "repeat": 4,
+      "elapsedMs": 31.257799999999975,
+      "rootPreparationMs": 27.53690000000006,
+      "fallbackMs": 14.958599999999933,
+      "move": [
+        7,
+        7
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 12,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "case",
+      "name": "complex-3-128",
+      "group": "root-preparation",
+      "originalMs": 29.048400000000015,
+      "contextMs": 27.53690000000006,
+      "speedup": 1.0548899839851236
+    },
+    {
+      "type": "sample",
+      "case": "complex-4-128",
+      "group": "root-preparation",
+      "variant": "original",
+      "repeat": 0,
+      "elapsedMs": 339.2925,
+      "rootPreparationMs": 331.2696000000001,
+      "fallbackMs": 175.4303,
+      "move": [
+        8,
+        13
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 30,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-4-128",
+      "group": "root-preparation",
+      "variant": "context",
+      "repeat": 0,
+      "elapsedMs": 250.74389999999994,
+      "rootPreparationMs": 244.32320000000004,
+      "fallbackMs": 125.84530000000018,
+      "move": [
+        8,
+        13
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 30,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-4-128",
+      "group": "root-preparation",
+      "variant": "context",
+      "repeat": 1,
+      "elapsedMs": 208.10389999999984,
+      "rootPreparationMs": 200.7922000000001,
+      "fallbackMs": 115.9873,
+      "move": [
+        8,
+        13
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 30,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-4-128",
+      "group": "root-preparation",
+      "variant": "original",
+      "repeat": 1,
+      "elapsedMs": 387.7134000000001,
+      "rootPreparationMs": 361.6773000000003,
+      "fallbackMs": 124.18019999999979,
+      "move": [
+        8,
+        13
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 30,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-4-128",
+      "group": "root-preparation",
+      "variant": "original",
+      "repeat": 2,
+      "elapsedMs": 267.97410000000036,
+      "rootPreparationMs": 248.31809999999996,
+      "fallbackMs": 97.3442,
+      "move": [
+        8,
+        13
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 30,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-4-128",
+      "group": "root-preparation",
+      "variant": "context",
+      "repeat": 2,
+      "elapsedMs": 250.31489999999985,
+      "rootPreparationMs": 243.57450000000017,
+      "fallbackMs": 143.17790000000014,
+      "move": [
+        8,
+        13
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 30,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-4-128",
+      "group": "root-preparation",
+      "variant": "context",
+      "repeat": 3,
+      "elapsedMs": 276.2302999999997,
+      "rootPreparationMs": 257.42430000000013,
+      "fallbackMs": 120.69159999999965,
+      "move": [
+        8,
+        13
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 30,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-4-128",
+      "group": "root-preparation",
+      "variant": "original",
+      "repeat": 3,
+      "elapsedMs": 208.29249999999956,
+      "rootPreparationMs": 201.08010000000013,
+      "fallbackMs": 108.82559999999967,
+      "move": [
+        8,
+        13
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 30,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-4-128",
+      "group": "root-preparation",
+      "variant": "original",
+      "repeat": 4,
+      "elapsedMs": 214.67610000000013,
+      "rootPreparationMs": 207.24929999999995,
+      "fallbackMs": 103.45730000000003,
+      "move": [
+        8,
+        13
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 30,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-4-128",
+      "group": "root-preparation",
+      "variant": "context",
+      "repeat": 4,
+      "elapsedMs": 209.54749999999967,
+      "rootPreparationMs": 201.27469999999994,
+      "fallbackMs": 114.14740000000029,
+      "move": [
+        8,
+        13
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 30,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "case",
+      "name": "complex-4-128",
+      "group": "root-preparation",
+      "originalMs": 248.31809999999996,
+      "contextMs": 243.57450000000017,
+      "speedup": 1.019474945037349
+    },
+    {
+      "type": "sample",
+      "case": "terminal-threat-5-15",
+      "group": "root-preparation",
+      "variant": "original",
+      "repeat": 0,
+      "elapsedMs": 730.9353000000001,
+      "rootPreparationMs": 718.0697999999993,
+      "fallbackMs": 384.8699999999999,
+      "move": [
+        7,
+        21
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 168,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "terminal-threat-5-15",
+      "group": "root-preparation",
+      "variant": "context",
+      "repeat": 0,
+      "elapsedMs": 570.8692000000001,
+      "rootPreparationMs": 556.1401000000005,
+      "fallbackMs": 319.1394,
+      "move": [
+        7,
+        21
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 168,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "terminal-threat-5-15",
+      "group": "root-preparation",
+      "variant": "context",
+      "repeat": 1,
+      "elapsedMs": 611.7145,
+      "rootPreparationMs": 599.4744000000001,
+      "fallbackMs": 354.8644999999997,
+      "move": [
+        7,
+        21
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 168,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "terminal-threat-5-15",
+      "group": "root-preparation",
+      "variant": "original",
+      "repeat": 1,
+      "elapsedMs": 689.9508999999998,
+      "rootPreparationMs": 678.3478000000005,
+      "fallbackMs": 292.03390000000036,
+      "move": [
+        7,
+        21
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 168,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "terminal-threat-5-15",
+      "group": "root-preparation",
+      "variant": "original",
+      "repeat": 2,
+      "elapsedMs": 895.7127999999993,
+      "rootPreparationMs": 885.2699000000002,
+      "fallbackMs": 450.8172000000004,
+      "move": [
+        7,
+        21
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 168,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "terminal-threat-5-15",
+      "group": "root-preparation",
+      "variant": "context",
+      "repeat": 2,
+      "elapsedMs": 639.9355999999989,
+      "rootPreparationMs": 630.3548999999985,
+      "fallbackMs": 377.08070000000043,
+      "move": [
+        7,
+        21
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 168,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "terminal-threat-5-15",
+      "group": "root-preparation",
+      "variant": "context",
+      "repeat": 3,
+      "elapsedMs": 540.3765000000003,
+      "rootPreparationMs": 528.6585000000014,
+      "fallbackMs": 308.77030000000013,
+      "move": [
+        7,
+        21
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 168,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "terminal-threat-5-15",
+      "group": "root-preparation",
+      "variant": "original",
+      "repeat": 3,
+      "elapsedMs": 694.1715000000004,
+      "rootPreparationMs": 684.4525000000012,
+      "fallbackMs": 332.8222000000005,
+      "move": [
+        7,
+        21
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 168,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "terminal-threat-5-15",
+      "group": "root-preparation",
+      "variant": "original",
+      "repeat": 4,
+      "elapsedMs": 633.3040999999994,
+      "rootPreparationMs": 623.4364000000005,
+      "fallbackMs": 297.4223000000002,
+      "move": [
+        7,
+        21
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 168,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "terminal-threat-5-15",
+      "group": "root-preparation",
+      "variant": "context",
+      "repeat": 4,
+      "elapsedMs": 688.6422999999995,
+      "rootPreparationMs": 677.869200000001,
+      "fallbackMs": 420.97210000000086,
+      "move": [
+        7,
+        21
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 168,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "case",
+      "name": "terminal-threat-5-15",
+      "group": "root-preparation",
+      "originalMs": 684.4525000000012,
+      "contextMs": 599.4744000000001,
+      "speedup": 1.1417543434715496
+    },
+    {
+      "type": "sample",
+      "case": "complex-6-96",
+      "group": "root-preparation",
+      "variant": "original",
+      "repeat": 0,
+      "elapsedMs": 572.0494999999992,
+      "rootPreparationMs": 565.9639999999999,
+      "fallbackMs": 276.28490000000056,
+      "move": [
+        14,
+        15
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 179,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-6-96",
+      "group": "root-preparation",
+      "variant": "context",
+      "repeat": 0,
+      "elapsedMs": 420.20750000000044,
+      "rootPreparationMs": 415.4973000000009,
+      "fallbackMs": 263.97230000000127,
+      "move": [
+        14,
+        15
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 179,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-6-96",
+      "group": "root-preparation",
+      "variant": "context",
+      "repeat": 1,
+      "elapsedMs": 384.40370000000075,
+      "rootPreparationMs": 378.7009999999991,
+      "fallbackMs": 236.51970000000074,
+      "move": [
+        14,
+        15
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 179,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-6-96",
+      "group": "root-preparation",
+      "variant": "original",
+      "repeat": 1,
+      "elapsedMs": 544.8670999999995,
+      "rootPreparationMs": 539.4864999999991,
+      "fallbackMs": 261.0410000000011,
+      "move": [
+        14,
+        15
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 179,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-6-96",
+      "group": "root-preparation",
+      "variant": "original",
+      "repeat": 2,
+      "elapsedMs": 479.4896000000008,
+      "rootPreparationMs": 474.3037999999997,
+      "fallbackMs": 227.48220000000038,
+      "move": [
+        14,
+        15
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 179,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-6-96",
+      "group": "root-preparation",
+      "variant": "context",
+      "repeat": 2,
+      "elapsedMs": 450.8891000000003,
+      "rootPreparationMs": 444.3768999999993,
+      "fallbackMs": 234.67279999999846,
+      "move": [
+        14,
+        15
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 179,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-6-96",
+      "group": "root-preparation",
+      "variant": "context",
+      "repeat": 3,
+      "elapsedMs": 475.9307000000008,
+      "rootPreparationMs": 469.6329999999998,
+      "fallbackMs": 285.4500000000007,
+      "move": [
+        14,
+        15
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 179,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-6-96",
+      "group": "root-preparation",
+      "variant": "original",
+      "repeat": 3,
+      "elapsedMs": 556.2723999999998,
+      "rootPreparationMs": 551.1642999999985,
+      "fallbackMs": 260.34439999999995,
+      "move": [
+        14,
+        15
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 179,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-6-96",
+      "group": "root-preparation",
+      "variant": "original",
+      "repeat": 4,
+      "elapsedMs": 591.3165999999983,
+      "rootPreparationMs": 586.4929999999986,
+      "fallbackMs": 307.60869999999704,
+      "move": [
+        14,
+        15
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 179,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complex-6-96",
+      "group": "root-preparation",
+      "variant": "context",
+      "repeat": 4,
+      "elapsedMs": 473.8091000000022,
+      "rootPreparationMs": 468.83120000000054,
+      "fallbackMs": 247.78340000000026,
+      "move": [
+        14,
+        15
+      ],
+      "policyCandidates": 0,
+      "simulatedActions": 1,
+      "evaluatedLeaves": 0,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 0,
+      "canonicalCacheHits": 0,
+      "completedPhases": [],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": true,
+      "timedOut": true,
+      "legalRoots": 179,
+      "selectedEvaluation": "fallback-only",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "case",
+      "name": "complex-6-96",
+      "group": "root-preparation",
+      "originalMs": 551.1642999999985,
+      "contextMs": 444.3768999999993,
+      "speedup": 1.2403081708342611
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-3-6",
+      "group": "complete-hard",
+      "variant": "original",
+      "repeat": 0,
+      "elapsedMs": 219.7423000000017,
+      "rootPreparationMs": 1.8734999999978754,
+      "fallbackMs": 1.1147000000019034,
+      "move": [
+        0,
+        3
+      ],
+      "policyCandidates": 927,
+      "simulatedActions": 246,
+      "evaluatedLeaves": 14,
+      "terminalLeaves": 3,
+      "canonicalScoreCalls": 14,
+      "canonicalCacheHits": 0,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 7,
+          "selectedPoint": [
+            1,
+            0
+          ],
+          "score": 0.2848429049846273,
+          "incumbentPoint": [
+            3,
+            0
+          ],
+          "incumbentScore": 0.005362451025593505,
+          "fallbackScore": 0.005362451025593505
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 7,
+          "selectedPoint": [
+            0,
+            3
+          ],
+          "score": 0.9601293136910961,
+          "incumbentPoint": [
+            1,
+            0
+          ],
+          "incumbentScore": 0.062248260019302504,
+          "fallbackScore": 0
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 7,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-3-6",
+      "group": "complete-hard",
+      "variant": "context",
+      "repeat": 0,
+      "elapsedMs": 223.49179999999978,
+      "rootPreparationMs": 1.5014000000010128,
+      "fallbackMs": 0.960399999999936,
+      "move": [
+        0,
+        3
+      ],
+      "policyCandidates": 927,
+      "simulatedActions": 246,
+      "evaluatedLeaves": 14,
+      "terminalLeaves": 3,
+      "canonicalScoreCalls": 14,
+      "canonicalCacheHits": 0,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 7,
+          "selectedPoint": [
+            1,
+            0
+          ],
+          "score": 0.2848429049846273,
+          "incumbentPoint": [
+            3,
+            0
+          ],
+          "incumbentScore": 0.005362451025593505,
+          "fallbackScore": 0.005362451025593505
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 7,
+          "selectedPoint": [
+            0,
+            3
+          ],
+          "score": 0.9601293136910961,
+          "incumbentPoint": [
+            1,
+            0
+          ],
+          "incumbentScore": 0.062248260019302504,
+          "fallbackScore": 0
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 7,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-3-6",
+      "group": "complete-hard",
+      "variant": "context",
+      "repeat": 1,
+      "elapsedMs": 240.9341999999997,
+      "rootPreparationMs": 2.7518999999992957,
+      "fallbackMs": 2.0848000000005413,
+      "move": [
+        0,
+        3
+      ],
+      "policyCandidates": 927,
+      "simulatedActions": 246,
+      "evaluatedLeaves": 14,
+      "terminalLeaves": 3,
+      "canonicalScoreCalls": 14,
+      "canonicalCacheHits": 0,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 7,
+          "selectedPoint": [
+            1,
+            0
+          ],
+          "score": 0.2848429049846273,
+          "incumbentPoint": [
+            3,
+            0
+          ],
+          "incumbentScore": 0.005362451025593505,
+          "fallbackScore": 0.005362451025593505
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 7,
+          "selectedPoint": [
+            0,
+            3
+          ],
+          "score": 0.9601293136910961,
+          "incumbentPoint": [
+            1,
+            0
+          ],
+          "incumbentScore": 0.062248260019302504,
+          "fallbackScore": 0
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 7,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-3-6",
+      "group": "complete-hard",
+      "variant": "original",
+      "repeat": 1,
+      "elapsedMs": 210.84159999999974,
+      "rootPreparationMs": 1.5306999999993423,
+      "fallbackMs": 0.8358000000007451,
+      "move": [
+        0,
+        3
+      ],
+      "policyCandidates": 927,
+      "simulatedActions": 246,
+      "evaluatedLeaves": 14,
+      "terminalLeaves": 3,
+      "canonicalScoreCalls": 14,
+      "canonicalCacheHits": 0,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 7,
+          "selectedPoint": [
+            1,
+            0
+          ],
+          "score": 0.2848429049846273,
+          "incumbentPoint": [
+            3,
+            0
+          ],
+          "incumbentScore": 0.005362451025593505,
+          "fallbackScore": 0.005362451025593505
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 7,
+          "selectedPoint": [
+            0,
+            3
+          ],
+          "score": 0.9601293136910961,
+          "incumbentPoint": [
+            1,
+            0
+          ],
+          "incumbentScore": 0.062248260019302504,
+          "fallbackScore": 0
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 7,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-3-6",
+      "group": "complete-hard",
+      "variant": "original",
+      "repeat": 2,
+      "elapsedMs": 283.16879999999946,
+      "rootPreparationMs": 1.705599999997503,
+      "fallbackMs": 1.0390999999981432,
+      "move": [
+        0,
+        3
+      ],
+      "policyCandidates": 927,
+      "simulatedActions": 246,
+      "evaluatedLeaves": 14,
+      "terminalLeaves": 3,
+      "canonicalScoreCalls": 14,
+      "canonicalCacheHits": 0,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 7,
+          "selectedPoint": [
+            1,
+            0
+          ],
+          "score": 0.2848429049846273,
+          "incumbentPoint": [
+            3,
+            0
+          ],
+          "incumbentScore": 0.005362451025593505,
+          "fallbackScore": 0.005362451025593505
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 7,
+          "selectedPoint": [
+            0,
+            3
+          ],
+          "score": 0.9601293136910961,
+          "incumbentPoint": [
+            1,
+            0
+          ],
+          "incumbentScore": 0.062248260019302504,
+          "fallbackScore": 0
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 7,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-3-6",
+      "group": "complete-hard",
+      "variant": "context",
+      "repeat": 2,
+      "elapsedMs": 227.416500000003,
+      "rootPreparationMs": 1.363600000000588,
+      "fallbackMs": 0.8243000000002212,
+      "move": [
+        0,
+        3
+      ],
+      "policyCandidates": 927,
+      "simulatedActions": 246,
+      "evaluatedLeaves": 14,
+      "terminalLeaves": 3,
+      "canonicalScoreCalls": 14,
+      "canonicalCacheHits": 0,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 7,
+          "selectedPoint": [
+            1,
+            0
+          ],
+          "score": 0.2848429049846273,
+          "incumbentPoint": [
+            3,
+            0
+          ],
+          "incumbentScore": 0.005362451025593505,
+          "fallbackScore": 0.005362451025593505
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 7,
+          "selectedPoint": [
+            0,
+            3
+          ],
+          "score": 0.9601293136910961,
+          "incumbentPoint": [
+            1,
+            0
+          ],
+          "incumbentScore": 0.062248260019302504,
+          "fallbackScore": 0
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 7,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "case",
+      "name": "complete-hard-3-6",
+      "group": "complete-hard",
+      "originalMs": 219.7423000000017,
+      "contextMs": 227.416500000003,
+      "speedup": 0.9662548671710224
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-4-5",
+      "group": "complete-hard",
+      "variant": "original",
+      "repeat": 0,
+      "elapsedMs": 1221.1953999999969,
+      "rootPreparationMs": 5.280299999998533,
+      "fallbackMs": 2.24920000000202,
+      "move": [
+        4,
+        1
+      ],
+      "policyCandidates": 5751,
+      "simulatedActions": 494,
+      "evaluatedLeaves": 26,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 22,
+      "canonicalCacheHits": 4,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            4,
+            3
+          ],
+          "score": 0.5599354448359837,
+          "incumbentPoint": [
+            4,
+            6
+          ],
+          "incumbentScore": 0.10436552706272391,
+          "fallbackScore": 0.10436552706272391
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            4,
+            1
+          ],
+          "score": 0.7037538133519499,
+          "incumbentPoint": [
+            4,
+            3
+          ],
+          "incumbentScore": 0.2577727410174141,
+          "fallbackScore": 0.10216895893203198
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 13,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-4-5",
+      "group": "complete-hard",
+      "variant": "context",
+      "repeat": 0,
+      "elapsedMs": 1717.5439000000006,
+      "rootPreparationMs": 4.420600000001286,
+      "fallbackMs": 3.0411999999996624,
+      "move": [
+        4,
+        1
+      ],
+      "policyCandidates": 5751,
+      "simulatedActions": 494,
+      "evaluatedLeaves": 26,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 22,
+      "canonicalCacheHits": 4,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            4,
+            3
+          ],
+          "score": 0.5599354448359837,
+          "incumbentPoint": [
+            4,
+            6
+          ],
+          "incumbentScore": 0.10436552706272391,
+          "fallbackScore": 0.10436552706272391
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            4,
+            1
+          ],
+          "score": 0.7037538133519499,
+          "incumbentPoint": [
+            4,
+            3
+          ],
+          "incumbentScore": 0.2577727410174141,
+          "fallbackScore": 0.10216895893203198
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 13,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-4-5",
+      "group": "complete-hard",
+      "variant": "context",
+      "repeat": 1,
+      "elapsedMs": 1035.1090000000004,
+      "rootPreparationMs": 8.281899999998132,
+      "fallbackMs": 4.574499999998807,
+      "move": [
+        4,
+        1
+      ],
+      "policyCandidates": 5751,
+      "simulatedActions": 494,
+      "evaluatedLeaves": 26,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 22,
+      "canonicalCacheHits": 4,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            4,
+            3
+          ],
+          "score": 0.5599354448359837,
+          "incumbentPoint": [
+            4,
+            6
+          ],
+          "incumbentScore": 0.10436552706272391,
+          "fallbackScore": 0.10436552706272391
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            4,
+            1
+          ],
+          "score": 0.7037538133519499,
+          "incumbentPoint": [
+            4,
+            3
+          ],
+          "incumbentScore": 0.2577727410174141,
+          "fallbackScore": 0.10216895893203198
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 13,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-4-5",
+      "group": "complete-hard",
+      "variant": "original",
+      "repeat": 1,
+      "elapsedMs": 1384.8703999999998,
+      "rootPreparationMs": 3.869199999997363,
+      "fallbackMs": 2.3764999999984866,
+      "move": [
+        4,
+        1
+      ],
+      "policyCandidates": 5751,
+      "simulatedActions": 494,
+      "evaluatedLeaves": 26,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 22,
+      "canonicalCacheHits": 4,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            4,
+            3
+          ],
+          "score": 0.5599354448359837,
+          "incumbentPoint": [
+            4,
+            6
+          ],
+          "incumbentScore": 0.10436552706272391,
+          "fallbackScore": 0.10436552706272391
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            4,
+            1
+          ],
+          "score": 0.7037538133519499,
+          "incumbentPoint": [
+            4,
+            3
+          ],
+          "incumbentScore": 0.2577727410174141,
+          "fallbackScore": 0.10216895893203198
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 13,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-4-5",
+      "group": "complete-hard",
+      "variant": "original",
+      "repeat": 2,
+      "elapsedMs": 1410.0096000000012,
+      "rootPreparationMs": 4.379999999997381,
+      "fallbackMs": 2.815099999999802,
+      "move": [
+        4,
+        1
+      ],
+      "policyCandidates": 5751,
+      "simulatedActions": 494,
+      "evaluatedLeaves": 26,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 22,
+      "canonicalCacheHits": 4,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            4,
+            3
+          ],
+          "score": 0.5599354448359837,
+          "incumbentPoint": [
+            4,
+            6
+          ],
+          "incumbentScore": 0.10436552706272391,
+          "fallbackScore": 0.10436552706272391
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            4,
+            1
+          ],
+          "score": 0.7037538133519499,
+          "incumbentPoint": [
+            4,
+            3
+          ],
+          "incumbentScore": 0.2577727410174141,
+          "fallbackScore": 0.10216895893203198
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 13,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-4-5",
+      "group": "complete-hard",
+      "variant": "context",
+      "repeat": 2,
+      "elapsedMs": 1206.3754999999983,
+      "rootPreparationMs": 3.0089000000007218,
+      "fallbackMs": 1.9589999999989232,
+      "move": [
+        4,
+        1
+      ],
+      "policyCandidates": 5751,
+      "simulatedActions": 494,
+      "evaluatedLeaves": 26,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 22,
+      "canonicalCacheHits": 4,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            4,
+            3
+          ],
+          "score": 0.5599354448359837,
+          "incumbentPoint": [
+            4,
+            6
+          ],
+          "incumbentScore": 0.10436552706272391,
+          "fallbackScore": 0.10436552706272391
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            4,
+            1
+          ],
+          "score": 0.7037538133519499,
+          "incumbentPoint": [
+            4,
+            3
+          ],
+          "incumbentScore": 0.2577727410174141,
+          "fallbackScore": 0.10216895893203198
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 13,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "case",
+      "name": "complete-hard-4-5",
+      "group": "complete-hard",
+      "originalMs": 1384.8703999999998,
+      "contextMs": 1206.3754999999983,
+      "speedup": 1.147959652695203
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-5-5",
+      "group": "complete-hard",
+      "variant": "original",
+      "repeat": 0,
+      "elapsedMs": 1005.7111000000004,
+      "rootPreparationMs": 3.234599999999773,
+      "fallbackMs": 1.7206999999980326,
+      "move": [
+        4,
+        3
+      ],
+      "policyCandidates": 4658,
+      "simulatedActions": 494,
+      "evaluatedLeaves": 26,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 22,
+      "canonicalCacheHits": 4,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            5,
+            0
+          ],
+          "score": 0.33721000326188527,
+          "incumbentPoint": [
+            4,
+            6
+          ],
+          "incumbentScore": 0.20608438381601601,
+          "fallbackScore": 0.20608438381601601
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            4,
+            3
+          ],
+          "score": 0.49393556292677476,
+          "incumbentPoint": [
+            5,
+            0
+          ],
+          "incumbentScore": 0.0464578156812702,
+          "fallbackScore": 0.2702829860612702
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 13,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-5-5",
+      "group": "complete-hard",
+      "variant": "context",
+      "repeat": 0,
+      "elapsedMs": 1039.4563000000053,
+      "rootPreparationMs": 4.185400000002119,
+      "fallbackMs": 2.9673000000038883,
+      "move": [
+        4,
+        3
+      ],
+      "policyCandidates": 4658,
+      "simulatedActions": 494,
+      "evaluatedLeaves": 26,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 22,
+      "canonicalCacheHits": 4,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            5,
+            0
+          ],
+          "score": 0.33721000326188527,
+          "incumbentPoint": [
+            4,
+            6
+          ],
+          "incumbentScore": 0.20608438381601601,
+          "fallbackScore": 0.20608438381601601
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            4,
+            3
+          ],
+          "score": 0.49393556292677476,
+          "incumbentPoint": [
+            5,
+            0
+          ],
+          "incumbentScore": 0.0464578156812702,
+          "fallbackScore": 0.2702829860612702
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 13,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-5-5",
+      "group": "complete-hard",
+      "variant": "context",
+      "repeat": 1,
+      "elapsedMs": 979.0356000000029,
+      "rootPreparationMs": 5.008500000003551,
+      "fallbackMs": 3.2422000000005937,
+      "move": [
+        4,
+        3
+      ],
+      "policyCandidates": 4658,
+      "simulatedActions": 494,
+      "evaluatedLeaves": 26,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 22,
+      "canonicalCacheHits": 4,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            5,
+            0
+          ],
+          "score": 0.33721000326188527,
+          "incumbentPoint": [
+            4,
+            6
+          ],
+          "incumbentScore": 0.20608438381601601,
+          "fallbackScore": 0.20608438381601601
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            4,
+            3
+          ],
+          "score": 0.49393556292677476,
+          "incumbentPoint": [
+            5,
+            0
+          ],
+          "incumbentScore": 0.0464578156812702,
+          "fallbackScore": 0.2702829860612702
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 13,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-5-5",
+      "group": "complete-hard",
+      "variant": "original",
+      "repeat": 1,
+      "elapsedMs": 1194.529499999997,
+      "rootPreparationMs": 2.784700000003795,
+      "fallbackMs": 1.2005999999964843,
+      "move": [
+        4,
+        3
+      ],
+      "policyCandidates": 4658,
+      "simulatedActions": 494,
+      "evaluatedLeaves": 26,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 22,
+      "canonicalCacheHits": 4,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            5,
+            0
+          ],
+          "score": 0.33721000326188527,
+          "incumbentPoint": [
+            4,
+            6
+          ],
+          "incumbentScore": 0.20608438381601601,
+          "fallbackScore": 0.20608438381601601
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            4,
+            3
+          ],
+          "score": 0.49393556292677476,
+          "incumbentPoint": [
+            5,
+            0
+          ],
+          "incumbentScore": 0.0464578156812702,
+          "fallbackScore": 0.2702829860612702
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 13,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-5-5",
+      "group": "complete-hard",
+      "variant": "original",
+      "repeat": 2,
+      "elapsedMs": 1031.9844000000012,
+      "rootPreparationMs": 4.603499999997439,
+      "fallbackMs": 2.7151000000012573,
+      "move": [
+        4,
+        3
+      ],
+      "policyCandidates": 4658,
+      "simulatedActions": 494,
+      "evaluatedLeaves": 26,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 22,
+      "canonicalCacheHits": 4,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            5,
+            0
+          ],
+          "score": 0.33721000326188527,
+          "incumbentPoint": [
+            4,
+            6
+          ],
+          "incumbentScore": 0.20608438381601601,
+          "fallbackScore": 0.20608438381601601
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            4,
+            3
+          ],
+          "score": 0.49393556292677476,
+          "incumbentPoint": [
+            5,
+            0
+          ],
+          "incumbentScore": 0.0464578156812702,
+          "fallbackScore": 0.2702829860612702
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 13,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-5-5",
+      "group": "complete-hard",
+      "variant": "context",
+      "repeat": 2,
+      "elapsedMs": 879.1785000000018,
+      "rootPreparationMs": 3.025900000000547,
+      "fallbackMs": 1.647900000003574,
+      "move": [
+        4,
+        3
+      ],
+      "policyCandidates": 4658,
+      "simulatedActions": 494,
+      "evaluatedLeaves": 26,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 22,
+      "canonicalCacheHits": 4,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            5,
+            0
+          ],
+          "score": 0.33721000326188527,
+          "incumbentPoint": [
+            4,
+            6
+          ],
+          "incumbentScore": 0.20608438381601601,
+          "fallbackScore": 0.20608438381601601
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 13,
+          "selectedPoint": [
+            4,
+            3
+          ],
+          "score": 0.49393556292677476,
+          "incumbentPoint": [
+            5,
+            0
+          ],
+          "incumbentScore": 0.0464578156812702,
+          "fallbackScore": 0.2702829860612702
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 13,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "case",
+      "name": "complete-hard-5-5",
+      "group": "complete-hard",
+      "originalMs": 1031.9844000000012,
+      "contextMs": 979.0356000000029,
+      "speedup": 1.0540826094577134
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-6-5",
+      "group": "complete-hard",
+      "variant": "original",
+      "repeat": 0,
+      "elapsedMs": 847.6651000000056,
+      "rootPreparationMs": 4.151499999999942,
+      "fallbackMs": 2.621400000003632,
+      "move": [
+        5,
+        0
+      ],
+      "policyCandidates": 3199,
+      "simulatedActions": 418,
+      "evaluatedLeaves": 22,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 18,
+      "canonicalCacheHits": 4,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 11,
+          "selectedPoint": [
+            6,
+            0
+          ],
+          "score": 0.41663804012252287,
+          "incumbentPoint": [
+            4,
+            6
+          ],
+          "incumbentScore": 0.1811995656989002,
+          "fallbackScore": 0.1811995656989002
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 11,
+          "selectedPoint": [
+            5,
+            0
+          ],
+          "score": 0.3761167816959953,
+          "incumbentPoint": [
+            6,
+            0
+          ],
+          "incumbentScore": 0.16067769715055055,
+          "fallbackScore": 0.07269349110457907
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 11,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-6-5",
+      "group": "complete-hard",
+      "variant": "context",
+      "repeat": 0,
+      "elapsedMs": 754.9251000000004,
+      "rootPreparationMs": 2.78349999999773,
+      "fallbackMs": 1.6730999999999767,
+      "move": [
+        5,
+        0
+      ],
+      "policyCandidates": 3199,
+      "simulatedActions": 418,
+      "evaluatedLeaves": 22,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 18,
+      "canonicalCacheHits": 4,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 11,
+          "selectedPoint": [
+            6,
+            0
+          ],
+          "score": 0.41663804012252287,
+          "incumbentPoint": [
+            4,
+            6
+          ],
+          "incumbentScore": 0.1811995656989002,
+          "fallbackScore": 0.1811995656989002
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 11,
+          "selectedPoint": [
+            5,
+            0
+          ],
+          "score": 0.3761167816959953,
+          "incumbentPoint": [
+            6,
+            0
+          ],
+          "incumbentScore": 0.16067769715055055,
+          "fallbackScore": 0.07269349110457907
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 11,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-6-5",
+      "group": "complete-hard",
+      "variant": "context",
+      "repeat": 1,
+      "elapsedMs": 931.1892999999982,
+      "rootPreparationMs": 4.370300000002317,
+      "fallbackMs": 2.169099999999162,
+      "move": [
+        5,
+        0
+      ],
+      "policyCandidates": 3199,
+      "simulatedActions": 418,
+      "evaluatedLeaves": 22,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 18,
+      "canonicalCacheHits": 4,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 11,
+          "selectedPoint": [
+            6,
+            0
+          ],
+          "score": 0.41663804012252287,
+          "incumbentPoint": [
+            4,
+            6
+          ],
+          "incumbentScore": 0.1811995656989002,
+          "fallbackScore": 0.1811995656989002
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 11,
+          "selectedPoint": [
+            5,
+            0
+          ],
+          "score": 0.3761167816959953,
+          "incumbentPoint": [
+            6,
+            0
+          ],
+          "incumbentScore": 0.16067769715055055,
+          "fallbackScore": 0.07269349110457907
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 11,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    },
+    {
+      "type": "sample",
+      "case": "complete-hard-6-5",
+      "group": "complete-hard",
+      "variant": "original",
+      "repeat": 1,
+      "elapsedMs": 688.5597999999954,
+      "rootPreparationMs": 3.0094000000026426,
+      "fallbackMs": 1.6639999999970314,
+      "move": [
+        5,
+        0
+      ],
+      "policyCandidates": 3199,
+      "simulatedActions": 418,
+      "evaluatedLeaves": 22,
+      "terminalLeaves": 0,
+      "canonicalScoreCalls": 18,
+      "canonicalCacheHits": 4,
+      "completedPhases": [
+        {
+          "rolloutPlies": 12,
+          "responsePolicies": 1,
+          "roots": 11,
+          "selectedPoint": [
+            6,
+            0
+          ],
+          "score": 0.41663804012252287,
+          "incumbentPoint": [
+            4,
+            6
+          ],
+          "incumbentScore": 0.1811995656989002,
+          "fallbackScore": 0.1811995656989002
+        },
+        {
+          "rolloutPlies": 24,
+          "responsePolicies": 1,
+          "roots": 11,
+          "selectedPoint": [
+            5,
+            0
+          ],
+          "score": 0.3761167816959953,
+          "incumbentPoint": [
+            6,
+            0
+          ],
+          "incumbentScore": 0.16067769715055055,
+          "fallbackScore": 0.07269349110457907
+        }
+      ],
+      "anytimePhases": [],
+      "completedRootComparisons": 0,
+      "partialPhasePublished": false,
+      "usedFallback": false,
+      "timedOut": false,
+      "legalRoots": 11,
+      "selectedEvaluation": "complete-root-phase",
+      "reusedLinearRootRanking": true
+    }
+  ],
+  "failure": null,
+  "windowElapsedMs": 44155.087400000004,
+  "measurementWorkerExitCode": 1,
+  "expired": true
+}

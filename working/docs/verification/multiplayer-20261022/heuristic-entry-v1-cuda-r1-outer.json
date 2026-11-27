@@ -1,0 +1,28 @@
+{
+  "command": [
+    "C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe",
+    "-B",
+    "web/tools/verify-multiplayer-heuristic-entry-v1.py",
+    "--root",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-entry-v1-cuda-r1",
+    "--output",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\heuristic-entry-v1-cuda-r1.json",
+    "--device",
+    "cuda",
+    "--wall-seconds",
+    "200",
+    "--data-root",
+    "local_artifacts/multiplayer-20261023/heuristic-assembly-fixture-v1-r2/positive/assembled",
+    "--assembly-audit",
+    "local_artifacts/multiplayer-20261023/heuristic-assembly-fixture-v1-r2/positive/audit.json",
+    "--cost-exclusions",
+    "local_artifacts/multiplayer-20261023/conditional-assembly-fixture-v3-r3/cost-exclusions.json",
+    "--core-verification",
+    "docs/verification/multiplayer-20261022/conditional-recovery-v2-cuda-r1.json"
+  ],
+  "exitCode": 1,
+  "elapsedSeconds": 90.375,
+  "outerMaximumWallSeconds": 240,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-heuristic-entry-v1.py\", line 188, in <module>\n    main()\n  File \"C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-heuristic-entry-v1.py\", line 147, in main\n    wrong_audit = training.sealed(args.assembly_audit.resolve())\n  File \"C:\\coding\\py\\line game\\web\\tools\\train-multiplayer-conditional-v2.py\", line 79, in sealed\n    require(value.get(\"integrity\") == expected, f\"Corrupt sealed JSON: {path}\")\n  File \"C:\\coding\\py\\line game\\web\\tools\\train-multiplayer-conditional-v2.py\", line 50, in require\n    raise FatalError(message)\nfrozen_conditional_training_v2.FatalError: Corrupt sealed JSON: C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-assembly-fixture-v1-r2\\positive\\audit.json\n"
+}

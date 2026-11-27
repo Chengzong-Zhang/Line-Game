@@ -1,0 +1,44 @@
+{
+  "schema": "lifeline-teacher-qualification-append-stop-receipt-v1",
+  "status": "STOPPED_PARTIAL_RUN_FIXED_NATURAL_TERMINAL_GATE_FALSE",
+  "root": "local_artifacts/multiplayer-20261023/teacher-qualification-append-v1",
+  "protocolIdentity": "f9f601b9efd10f3a47a293a492768c45e9a40654ab99623faac5eb491f4f5346",
+  "protocolSha256": "85e6fef80d73f7642c838c34b8b25053def81908259cd7dc170d86658c388107",
+  "stopReason": "Two immutable completed four-player continuations again truncated after the fixed 512 additional plies. The required all-48-natural-terminal condition can no longer pass; root explicitly directed stopping rather than spending the remaining budget.",
+  "supervisorStatus": "STOPPED",
+  "workerPid": null,
+  "guardStatus": "TERMINAL_SUPERVISOR",
+  "guardFinishedEpochMs": 1792703471956,
+  "matchingProcessesRemaining": 0,
+  "actualCimProcessCheckCompleted": true,
+  "attempts": 4,
+  "abnormalExits": 0,
+  "durableNewActions": 1527,
+  "completedResults": 14,
+  "plannedUnits": 48,
+  "completedFullRunNativeAudits": 0,
+  "reportedInheritedNaturalTerminals": 10,
+  "reportedNewNaturalTerminals": 2,
+  "reportedNewTruncations": 2,
+  "truncatedUnits": [
+    "late-p4-s15-r0-train-ply128--medium--teacher",
+    "late-p4-s15-r0-train-ply128--medium--medium"
+  ],
+  "inFlight": {
+    "id": "late-p4-s15-r0-train-ply128--medium--gnn",
+    "suffixActions": 437,
+    "checkpointSha256": "2b35154d1143e060e3abb4177424e046cf5960cb769f6343f48669187ab142cf",
+    "outcomeAssigned": false
+  },
+  "originalDeadlineEpochMs": 1792706875686,
+  "absoluteBudgetSha256": "ff270a67eedf48b6050e31caaa09c3f52271b73187740335f6f52776ba299e88",
+  "originalBudgetUnchanged": true,
+  "all48NaturalTerminals": false,
+  "fullLabelsUnlocked": false,
+  "modelFittingUnlocked": false,
+  "boundaries": [
+    "The append is a stopped partial run, not a completed 48-unit evaluation. No full verification.json is created.",
+    "New result terminal flags above are pending a separate bounded partial native suffix audit; the original parent proofs stay unchanged.",
+    "Completed results, in-flight checkpoint, all logs, STOP marker and original absolute deadline remain preserved."
+  ]
+}

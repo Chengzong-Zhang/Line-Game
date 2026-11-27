@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "scope": "Instrumented deterministic operation counts; no timing claim",
+  "hashes": {
+    "baseline": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "current": "213a07a3f8b12fe327c5e1892410248ef26d7783f25bbfe4f9496e90d8c20901"
+  },
+  "instrumentedHashes": {
+    "baseline": "3d83009b81b1cb787ec064b824ccb6066a85023d6d124a0839fd7cd5ec08d9fe",
+    "current": "6bd2da1183fa593c53fbafdb27217db707f2836fb4f801986a2aac6301dc5160"
+  },
+  "cases": [
+    {
+      "name": "triangle-15-two",
+      "baseline": {
+        "candidateSides": 2611,
+        "floodCalls": 4041
+      },
+      "candidate": {
+        "candidateSides": 2611,
+        "floodCalls": 4041
+      }
+    },
+    {
+      "name": "triangle-15-three",
+      "baseline": {
+        "candidateSides": 277,
+        "floodCalls": 1478
+      },
+      "candidate": {
+        "candidateSides": 277,
+        "floodCalls": 1478
+      }
+    },
+    {
+      "name": "hexagon-9-six",
+      "baseline": {
+        "candidateSides": 416,
+        "floodCalls": 6054
+      },
+      "candidate": {
+        "candidateSides": 416,
+        "floodCalls": 6054
+      }
+    },
+    {
+      "name": "hexagon-15-six",
+      "baseline": {
+        "candidateSides": 405,
+        "floodCalls": 3137
+      },
+      "candidate": {
+        "candidateSides": 405,
+        "floodCalls": 3137
+      }
+    }
+  ]
+}

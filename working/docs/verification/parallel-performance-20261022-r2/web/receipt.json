@@ -1,0 +1,44 @@
+{
+  "status": "PASS_NODE_AND_FULL_BROWSER",
+  "date": "2026-10-22",
+  "productionSourcesChangedByWebSubtask": ["web/web前端/Renderer.js"],
+  "baselineRendererSha256": "098137d623c5d3e9140f46ada435e7aa5fe083bbfb38b5c463e0d00fba1912a4",
+  "rendererSha256": "c318d960b5562840c16da0bdcadbd854a5f8b80860c93e2f2e89ca313f176048",
+  "fixtureSnapshotsSha256": "6774a0099ae988d0491b93adaa380bd297358a84d722b8c6660a0d01bbb8cedc",
+  "checks": [
+    {"command": "node --unhandled-rejections=strict web/web前端/tests/verify-web-render-r2.mjs", "exitCode": 0, "comparisons": 820, "evidence": "command-check.json"},
+    {"command": "node --unhandled-rejections=strict web/web前端/tests/verify-web-render-cache.mjs", "exitCode": 0, "comparisons": 536, "scope": "minimal Path2D original-command fallback"}
+  ],
+  "browserQuick": {
+    "status": "PASS", "evidence": "browser-quick.json", "frames": 26,
+    "layerPixelComparisons": 114, "gameSwitches": 2,
+    "timingAcceptance": false,
+    "note": "Other agents were running CPU tasks; quick timings are diagnostic only."
+  },
+  "browserFull": {
+    "status": "PASS", "evidence": "browser-full.json", "frames": 584,
+    "layerPixelComparisons": 2508, "gameSwitches": 12, "pixelDifferences": 0,
+    "fixtures": 6, "cssSizeDprCombinationsPerFixture": 4,
+    "samplesPerImplementationPerFixture": 48,
+    "timingAcceptance": "local diagnostic Canvas stages only; other optimization agents paused CPU tests",
+    "timingReadFrequently": false,
+    "largestFixture": {
+      "name": "hexagon-15-six",
+      "commandSubmitP50Ms": {"baseline": 0.5, "optimized": 0.3},
+      "submissionAndReadbackP50Ms": {"baseline": 2.9, "optimized": 2.5},
+      "unchangedRefreshP50Ms": {"baseline": 0.05, "optimized": 0.06}
+    },
+    "regressions": [
+      {"fixture": "triangle-15-three", "metric": "submissionAndReadbackP50Ms", "baseline": 1.9, "optimized": 2.0},
+      {"fixture": "hexagon-15-six", "metric": "unchangedRefreshP50Ms", "baseline": 0.05, "optimized": 0.06}
+    ],
+    "boundary": "No input-to-display, GPU-only, phone FPS, territory calculation, or Worker performance claim"
+  },
+  "territoryRulesChanged": false,
+  "paintGroupingOrderOrAlphaChanged": false,
+  "newBitmapLayer": false,
+  "currentPathPreserved": true,
+  "newPathCacheLimit": 13,
+  "maximumObservedPathEntries": 12,
+  "deployed": false
+}

@@ -1,3 +1,5 @@
+import { rejectRetiredTrainingEntry } from "./training-policy-v1.mjs";
+rejectRetiredTrainingEntry("run-hex-distillation-v3");
 import assert from "node:assert/strict";
 import { readFile, mkdir, readdir, rename } from "node:fs/promises";
 import { createServer } from "node:net";

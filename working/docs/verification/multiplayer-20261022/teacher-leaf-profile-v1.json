@@ -1,0 +1,206 @@
+{
+  "status": "BOUNDED_TEACHER_LEAF_PROFILE",
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p4-s15-r0-train-ply96\\candidate-0-h12-medium.checkpoint.json": "a6c92d609a9dbbae10e27dc3e65ea29f3384d4b0960309340cfdf430e5176bc4",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\frozen\\GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\frozen\\MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-lib.mjs": "339954d3f69b908430ead016b6b6785b71e57526137241ff24e98ea6aa81098c",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/profile-teacher-leaf-v1.mjs": "547d8a2d875243e4bf2bc0e81e45464598af51d08c7d147f6574ac76ee7832df"
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\profile-teacher-leaf-v1.mjs",
+    "local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1",
+    "local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/units/late-p4-s15-r0-train-ply96/candidate-0-h12-medium.checkpoint.json",
+    "docs/verification/multiplayer-20261022/teacher-leaf-profile-v1.json",
+    "local_artifacts/multiplayer-20261023/teacher-leaf-profile-v1.cpuprofile"
+  ],
+  "result": {
+    "complete": false,
+    "elapsedMs": 4500.425,
+    "lookups": 3834752,
+    "hot": [
+      {
+        "function": "_getValidatedTerritoryArea",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1334,
+        "selfMs": 2010.244
+      },
+      {
+        "function": "_hasBoundaryCycle",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1174,
+        "selfMs": 628.081
+      },
+      {
+        "function": "_getWallSetKey",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 416,
+        "selfMs": 303.221
+      },
+      {
+        "function": "considerFullyValidatedCandidate",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1735,
+        "selfMs": 236.916
+      },
+      {
+        "function": "_rawTerritoryUncached",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1662,
+        "selfMs": 171.344
+      },
+      {
+        "function": "(garbage collector)",
+        "url": "",
+        "line": 0,
+        "selfMs": 134.471
+      },
+      {
+        "function": "index.get",
+        "url": "file:///C:/coding/py/line%20game/web/tools/experiments/profile-teacher-leaf-v1.mjs",
+        "line": 18,
+        "selfMs": 116.117
+      },
+      {
+        "function": "_coversFriendlyNodes",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1274,
+        "selfMs": 71.272
+      },
+      {
+        "function": "visit",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1565,
+        "selfMs": 68.71
+      },
+      {
+        "function": "post",
+        "url": "node:inspector",
+        "line": 118,
+        "selfMs": 64.53
+      },
+      {
+        "function": "visit",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1565,
+        "selfMs": 61.371
+      },
+      {
+        "function": "visit",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1565,
+        "selfMs": 54.066
+      },
+      {
+        "function": "",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1585,
+        "selfMs": 53.047
+      },
+      {
+        "function": "visit",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1565,
+        "selfMs": 50.715
+      },
+      {
+        "function": "visit",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1565,
+        "selfMs": 39.727
+      },
+      {
+        "function": "_coversFriendlyNodes",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1274,
+        "selfMs": 32.078
+      },
+      {
+        "function": "_computeRawTerritory",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1618,
+        "selfMs": 28.296
+      },
+      {
+        "function": "_iterateCoveredTerritoryPaths",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1504,
+        "selfMs": 27.844
+      },
+      {
+        "function": "visit",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1565,
+        "selfMs": 26.177
+      },
+      {
+        "function": "visit",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1565,
+        "selfMs": 24.128
+      },
+      {
+        "function": "_coversFriendlyNodes",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1274,
+        "selfMs": 22.087
+      },
+      {
+        "function": "visit",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1565,
+        "selfMs": 20.187
+      },
+      {
+        "function": "_coversFriendlyNodes",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1274,
+        "selfMs": 18.197
+      },
+      {
+        "function": "visit",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1565,
+        "selfMs": 16.781
+      },
+      {
+        "function": "visit",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1565,
+        "selfMs": 14.15
+      },
+      {
+        "function": "",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1585,
+        "selfMs": 13.716
+      },
+      {
+        "function": "visit",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1565,
+        "selfMs": 12.995
+      },
+      {
+        "function": "visit",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1565,
+        "selfMs": 12.364
+      },
+      {
+        "function": "visit",
+        "url": "file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+        "line": 1565,
+        "selfMs": 12.155
+      },
+      {
+        "function": "now",
+        "url": "",
+        "line": 0,
+        "selfMs": 10.309
+      }
+    ]
+  },
+  "scope": "Cost-excluded persisted leaf only; profiling overhead included; no labels, no latency or strength claim."
+}

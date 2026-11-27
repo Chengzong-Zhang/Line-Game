@@ -1,4 +1,4 @@
-import { createReplayDocument } from "./ReplayCodec.js?v=20261021-boardshapes1";
+import { createReplayDocument } from "./ReplayCodec.js?v=20261029-topology-round5";
 
 export const CONTRIBUTION_POLICY = "anonymous-replay-training-v1";
 export const CONTRIBUTION_STORAGE = "lifeline-training-contribution-v1";
@@ -42,6 +42,7 @@ export class TrainingContribution {
   }
   async enqueue(settings, actions, context) {
     if (!this.enabled) return false;
+    if (settings?.protectionRule && settings.protectionRule !== "symmetric-v1") return false;
     // The current reviewed-data pipeline encodes triangular boards only.
     // Hexagonal games remain exportable replays without entering that inbox.
     if (Number(settings?.playerCount) >= 4 || settings?.boardShape === "hexagon" || settings?.initialPositions) return false;

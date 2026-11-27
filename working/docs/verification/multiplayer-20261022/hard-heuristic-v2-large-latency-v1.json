@@ -1,0 +1,3489 @@
+{
+  "schema": "lifeline-hard-heuristic-v2-bounded-latency-v1",
+  "status": "COMPLETE_NATIVE_LEGAL_TIMING",
+  "group": "large",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\benchmark-hard-heuristic-v2.mjs",
+    "large",
+    "docs/verification/multiplayer-20261022/hard-heuristic-v2-large-latency-v1.json"
+  ],
+  "sourceHashes": {
+    "../../web前端/MultiplayerRollout.js": "645356436f1900c69837e867e702ee63c5ff04a8494d3069faa9508b4202d805",
+    "../../web前端/MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "../../web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "../../web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../../web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../multiplayer-heuristic-value-v2.mjs": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "../../web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "../../web前端/ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "../../web前端/MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "../../web前端/ThreePlayerRuntime.js": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+    "../../web前端/ThreePlayerModels.js": "a8550793e8be9e58831f79f22af718c933ea99e1f7420b18053fe4d3a66ac3ca",
+    "../../web前端/ThreePlayerAI.js": "edfa92c657fa28a617f18586191a09686336af15843a8423a07b863743e0381b",
+    "../../web前端/ThreePlayerSearchAI.js": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+    "../../web前端/ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+    "../../web前端/HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "../../web前端/assets/research-ai/three-player-search-v4-round12.json": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+    "../../web前端/assets/research-ai/three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "../../web前端/assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "./prepare-hard-heuristic-anytime-v1.mjs": "5102778691de1c56f9a7f97766f1799d0daa2b21925561a4eb4f59cbdaa5fb10",
+    "./verify-hard-heuristic-anytime-v1.mjs": "0a1f0d406822133b08d580b324d81f717f26445d3ee8e31c313f1ac971b10d93",
+    "./MultiplayerHardHeuristicOracle.generated.mjs": "0ee626bea6ec4cbc9177c43608ab623c5610f2a2ae35ab4234e4208fedb84764",
+    "./MultiplayerHardHeuristicRollout.generated.mjs": "9c4b625fc8ea13ffb3f287af451a8006e1cae5f84f14e4fa3fd1ae881515f901",
+    "./MultiplayerHardHeuristicValue.generated.mjs": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "./MultiplayerHardHeuristicRuntime.generated.mjs": "a34e96206ea77281a0c763096b7133b0353026568d25e1e784fb7ebd2ec85363",
+    "./hard-heuristic-anytime-v1.manifest.json": "e509c359ce3ca93a93cbbcfc332b440eb4d27c18c7f867fa38ca0081557d2009",
+    "./HardDeadlineFallbackV2.mjs": "cdd43cceda9f75cd0fa6361563a34e8ec6fd07ba9115a16fc85997bd4d311da2",
+    "./MultiplayerHardHeuristicRuntimeV2.generated.mjs": "89d41f1181812f65010f8b913ff52cfd6f466da04eddf02120136eb019d22aed",
+    "./MultiplayerHardHeuristicRolloutV2.generated.mjs": "391f2f5f24fe19ea11120fb0300e846e37baacbc114a38757e03c15b3231bad2",
+    "./prepare-hard-heuristic-anytime-v2.mjs": "3fdfdff484f4782cd2b5eb57ef57dd97e016495248baa4af4839bc0e5c684538",
+    "./verify-hard-heuristic-anytime-v2.mjs": "de1cc9fd88498c6ca658a516e66b61dc48c981dd7f78a71736240ad445a29d1e"
+  },
+  "inputs": {
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e"
+  },
+  "manifestSha256": "8d89b9074be7a79b706a345eedfeda2d174337061e9424ebe8ff526ba41668bc",
+  "harnessSha256": "2ecc39e02ca69461db88a0481d297576cd7c7ec2f7ed465dc152cd84e6a59a0a",
+  "node": "v22.22.3",
+  "startedAt": "2026-10-22T20:43:13.018Z",
+  "settings": {
+    "topN": 5,
+    "decisionTargetMs": 1000,
+    "outerRunMs": 45000,
+    "preparationStopMs": 5000,
+    "decisionStopMs": 2000,
+    "validationStopMs": 2000,
+    "order": "one alternating pair per existing diagnostic position",
+    "setupIncludedInDecision": false
+  },
+  "rows": [
+    {
+      "index": 0,
+      "fixture": "p3-s15-t32",
+      "variant": "baseline-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 3,
+        "gridSize": 15,
+        "turnCount": 32,
+        "sourceStateSha256": "061a7a3c350481c365784666aa7e31b3489cdc04b28b226d490e7fafceafc271",
+        "modelInfo": {
+          "id": "multiplayer-hard-canonical-v1-oracle",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "three-player-policy-v1",
+          "nonterminalEvaluation": "canonical-area-plus-graph",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "complete-phase",
+          "rootOrder": "unchanged-prior-base-y-x-PASS-last",
+          "evaluationOrder": "existing-root-order"
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 651.646,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 651.646,
+        "moves": [
+          {
+            "point": [
+              2,
+              6
+            ],
+            "score": 1.9645449653898974,
+            "visits": 1,
+            "prior": 0.10721098536776337
+          },
+          {
+            "point": [
+              2,
+              4
+            ],
+            "score": 1.8503902426026613,
+            "visits": 1,
+            "prior": 0.09564505503798923
+          },
+          {
+            "point": [
+              6,
+              6
+            ],
+            "score": 1.7867045100851162,
+            "visits": 1,
+            "prior": 0.0897437389136568
+          },
+          {
+            "point": [
+              3,
+              6
+            ],
+            "score": 1.7570491155995327,
+            "visits": 1,
+            "prior": 0.08712142794482573
+          },
+          {
+            "point": [
+              3,
+              3
+            ],
+            "score": 1.6307246851600783,
+            "visits": 1,
+            "prior": 0.07678262968551952
+          }
+        ],
+        "stats": {
+          "algorithm": "selfish-policy-rollout-canonical-area",
+          "elapsedMs": 650.4985999999999,
+          "fallbackMs": 28.60880000000003,
+          "policyCandidates": 975,
+          "simulatedActions": 39,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 2,
+          "canonicalScoreCalls": 3,
+          "canonicalCacheHits": 0,
+          "completedPhases": [],
+          "legalRoots": 22,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": true,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 46.64490000000001,
+          "publicationMode": "complete-phase",
+          "fallbackKind": "base-policy",
+          "decisionSource": "fallback",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": false,
+          "partialPhasePublished": false
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 0,
+      "fixture": "p3-s15-t32",
+      "variant": "candidate-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 3,
+        "gridSize": 15,
+        "turnCount": 32,
+        "sourceStateSha256": "061a7a3c350481c365784666aa7e31b3489cdc04b28b226d490e7fafceafc271",
+        "modelInfo": {
+          "id": "multiplayer-hard-heuristic-deadline-v2-experiment",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "three-player-policy-v1",
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "completed-comparisons",
+          "absoluteDeadlineMs": 650,
+          "fallbackPolicy": "interruptible-original-v4-or-linear; explicit-partial-linear-or-deadline-pass",
+          "strengthPreservationClaim": false
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 650.5249999999999,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 650.5249999999999,
+        "moves": [
+          {
+            "type": "move",
+            "point": [
+              2,
+              6
+            ],
+            "score": 0.8188134822010421,
+            "margin": 0.22519379844961246,
+            "baseScore": 1.9645449653898974,
+            "prior": 0,
+            "visits": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              3,
+              6
+            ],
+            "score": 0.8188134822010421,
+            "margin": 0.22519379844961246,
+            "baseScore": 1.7570491155995327,
+            "prior": 0,
+            "visits": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              2,
+              4
+            ],
+            "score": 0.46452354806055485,
+            "margin": 0.028100775193798454,
+            "baseScore": 1.8503902426026613,
+            "prior": 0,
+            "visits": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              3,
+              3
+            ],
+            "score": 0.46452354806055485,
+            "margin": 0.028100775193798454,
+            "baseScore": 1.6307246851600783,
+            "prior": 0,
+            "visits": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              6,
+              6
+            ],
+            "score": 0.2755747491468463,
+            "margin": -0.07383720930232561,
+            "baseScore": 1.7867045100851162,
+            "prior": 0,
+            "visits": 1
+          }
+        ],
+        "stats": {
+          "algorithm": "isolated-hard-heuristic-shared-deadline-v2",
+          "elapsedMs": 650.174,
+          "fallbackMs": 37.692999999999984,
+          "policyCandidates": 1824,
+          "simulatedActions": 72,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 5,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "heuristicLeaves": 5,
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "heuristicSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+          "heuristicWeights": {
+            "nodes": 0.3488372093023256,
+            "coverage": 0.18604651162790697,
+            "reach": 0.46511627906976744,
+            "temperature": 0.12
+          },
+          "completedPhases": [],
+          "legalRoots": 22,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 15.992100000000164,
+          "publicationMode": "completed-comparisons",
+          "fallbackKind": "base-policy",
+          "decisionSource": "fallback",
+          "selectedEvaluation": "complete-response-prefix",
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 22,
+              "evaluatedRoots": 5,
+              "completed": false,
+              "entryIncumbentPoint": [
+                2,
+                6
+              ],
+              "entryIncumbentScore": 0.8188134822010421,
+              "selectedPoint": [
+                2,
+                6
+              ],
+              "selectedScore": 0.8188134822010421,
+              "acceptedImprovements": 0
+            }
+          ],
+          "completedRootComparisons": 4,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": true,
+          "partialPhasePublished": false,
+          "absoluteDeadline": 2013.4382,
+          "fallbackSearch": {
+            "algorithm": "interruptible-original-linear",
+            "elapsedMs": 37.2485999999999,
+            "absoluteDeadline": 2013.4382,
+            "baselineComplete": true,
+            "completed": true,
+            "partial": false,
+            "fallbackChanged": false,
+            "timedOut": false,
+            "decisionSource": "original-linear",
+            "simulatedActions": 0,
+            "simulations": 0,
+            "terminalLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalScoringInterrupted": false,
+            "terminalScoringInterrupted": false,
+            "partialRootDiscarded": false,
+            "evaluated": [],
+            "baselineCandidatesCompleted": 21,
+            "forcedMove": false
+          },
+          "baselineComplete": true,
+          "fallbackChanged": false,
+          "partial": true
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 1,
+      "fixture": "p3-s15-t96",
+      "variant": "candidate-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 3,
+        "gridSize": 15,
+        "turnCount": 96,
+        "sourceStateSha256": "f7b32bb5dd4c2fccaac37fe414094f6d095b6e0e30849beac06f9514833c8a80",
+        "modelInfo": {
+          "id": "multiplayer-hard-heuristic-deadline-v2-experiment",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "three-player-policy-v1",
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "completed-comparisons",
+          "absoluteDeadlineMs": 650,
+          "fallbackPolicy": "interruptible-original-v4-or-linear; explicit-partial-linear-or-deadline-pass",
+          "strengthPreservationClaim": false
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 650.8022000000001,
+        "moveCount": 4
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 650.8022000000001,
+        "moves": [
+          {
+            "type": "move",
+            "point": [
+              9,
+              2
+            ],
+            "score": 0.9551326916010908,
+            "margin": 0.44457364341085265,
+            "baseScore": 2.2242265297648443,
+            "prior": 0,
+            "visits": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              3,
+              8
+            ],
+            "score": 0.8964187572581762,
+            "margin": 0.30310077519379847,
+            "baseScore": 2.0809287389744164,
+            "prior": 0,
+            "visits": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              2,
+              6
+            ],
+            "score": 0.8676594688714696,
+            "margin": 0.27228682170542634,
+            "baseScore": 1.9765503904225459,
+            "prior": 0,
+            "visits": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              7,
+              5
+            ],
+            "score": 0.8475114048679708,
+            "margin": 0.24728682170542635,
+            "baseScore": 2.3198357935567264,
+            "prior": 0,
+            "visits": 1
+          }
+        ],
+        "stats": {
+          "algorithm": "isolated-hard-heuristic-shared-deadline-v2",
+          "elapsedMs": 650.3422999999998,
+          "fallbackMs": 41.81530000000021,
+          "policyCandidates": 755,
+          "simulatedActions": 62,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 4,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "heuristicLeaves": 4,
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "heuristicSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+          "heuristicWeights": {
+            "nodes": 0.3488372093023256,
+            "coverage": 0.18604651162790697,
+            "reach": 0.46511627906976744,
+            "temperature": 0.12
+          },
+          "completedPhases": [],
+          "legalRoots": 5,
+          "candidateCap": null,
+          "partialPhaseDiscarded": false,
+          "timedOut": true,
+          "usedFallback": false,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 12.371700000000146,
+          "publicationMode": "completed-comparisons",
+          "fallbackKind": "base-policy",
+          "decisionSource": "completed-comparison",
+          "selectedEvaluation": "complete-response-prefix",
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 5,
+              "evaluatedRoots": 4,
+              "completed": false,
+              "entryIncumbentPoint": [
+                7,
+                5
+              ],
+              "entryIncumbentScore": 0.8475114048679708,
+              "selectedPoint": [
+                9,
+                2
+              ],
+              "selectedScore": 0.9551326916010908,
+              "acceptedImprovements": 1
+            }
+          ],
+          "completedRootComparisons": 3,
+          "acceptedPartialImprovements": 1,
+          "partialRootDiscarded": true,
+          "partialPhasePublished": true,
+          "absoluteDeadline": 2896.7309,
+          "fallbackSearch": {
+            "algorithm": "interruptible-original-linear",
+            "elapsedMs": 40.86840000000029,
+            "absoluteDeadline": 2896.7309,
+            "baselineComplete": true,
+            "completed": true,
+            "partial": false,
+            "fallbackChanged": false,
+            "timedOut": false,
+            "decisionSource": "original-linear",
+            "simulatedActions": 0,
+            "simulations": 0,
+            "terminalLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalScoringInterrupted": false,
+            "terminalScoringInterrupted": false,
+            "partialRootDiscarded": false,
+            "evaluated": [],
+            "baselineCandidatesCompleted": 4,
+            "forcedMove": false
+          },
+          "baselineComplete": true,
+          "fallbackChanged": false,
+          "partial": true
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 1,
+      "fixture": "p3-s15-t96",
+      "variant": "baseline-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 3,
+        "gridSize": 15,
+        "turnCount": 96,
+        "sourceStateSha256": "f7b32bb5dd4c2fccaac37fe414094f6d095b6e0e30849beac06f9514833c8a80",
+        "modelInfo": {
+          "id": "multiplayer-hard-canonical-v1-oracle",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "three-player-policy-v1",
+          "nonterminalEvaluation": "canonical-area-plus-graph",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "complete-phase",
+          "rootOrder": "unchanged-prior-base-y-x-PASS-last",
+          "evaluationOrder": "existing-root-order"
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 651.2302999999997,
+        "moveCount": 4
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 651.2302999999997,
+        "moves": [
+          {
+            "point": [
+              7,
+              5
+            ],
+            "score": 2.3198357935567264,
+            "visits": 1,
+            "prior": 0.2936216997065837
+          },
+          {
+            "point": [
+              9,
+              2
+            ],
+            "score": 2.2242265297648443,
+            "visits": 1,
+            "prior": 0.26684899571718573
+          },
+          {
+            "point": [
+              3,
+              8
+            ],
+            "score": 2.0809287389744164,
+            "visits": 1,
+            "prior": 0.23122358631061565
+          },
+          {
+            "point": [
+              2,
+              6
+            ],
+            "score": 1.9765503904225459,
+            "visits": 1,
+            "prior": 0.20830571826561498
+          }
+        ],
+        "stats": {
+          "algorithm": "selfish-policy-rollout-canonical-area",
+          "elapsedMs": 650.2505999999998,
+          "fallbackMs": 25.861700000000383,
+          "policyCandidates": 342,
+          "simulatedActions": 26,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 1,
+          "canonicalScoreCalls": 2,
+          "canonicalCacheHits": 0,
+          "completedPhases": [],
+          "legalRoots": 5,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": true,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 38.78099999999995,
+          "publicationMode": "complete-phase",
+          "fallbackKind": "base-policy",
+          "decisionSource": "fallback",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": false,
+          "partialPhasePublished": false
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 2,
+      "fixture": "p3-s15-t128",
+      "variant": "baseline-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 3,
+        "gridSize": 15,
+        "turnCount": 128,
+        "sourceStateSha256": "53081dc234c358234d85d3f94b112fa9cb89fdd657ad75415d688a757809c3df",
+        "modelInfo": {
+          "id": "multiplayer-hard-canonical-v1-oracle",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "three-player-policy-v1",
+          "nonterminalEvaluation": "canonical-area-plus-graph",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "complete-phase",
+          "rootOrder": "unchanged-prior-base-y-x-PASS-last",
+          "evaluationOrder": "existing-root-order"
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 653.3094000000001,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 653.3094000000001,
+        "moves": [
+          {
+            "point": [
+              7,
+              7
+            ],
+            "score": 1.1999391287915284,
+            "visits": 1,
+            "prior": 0.16856299301184755
+          },
+          {
+            "point": [
+              1,
+              7
+            ],
+            "score": 1.0493260024489752,
+            "visits": 1,
+            "prior": 0.14499458535653212
+          },
+          {
+            "point": [
+              6,
+              5
+            ],
+            "score": 0.9427456334169872,
+            "visits": 1,
+            "prior": 0.13033603895177923
+          },
+          {
+            "point": [
+              2,
+              7
+            ],
+            "score": 0.9348198962897389,
+            "visits": 1,
+            "prior": 0.12930711265471034
+          },
+          {
+            "point": [
+              5,
+              6
+            ],
+            "score": 0.8133305136623536,
+            "visits": 1,
+            "prior": 0.11451443793738843
+          }
+        ],
+        "stats": {
+          "algorithm": "selfish-policy-rollout-canonical-area",
+          "elapsedMs": 652.1364000000003,
+          "fallbackMs": 41.52300000000014,
+          "policyCandidates": 327,
+          "simulatedActions": 33,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 2,
+          "canonicalScoreCalls": 2,
+          "canonicalCacheHits": 0,
+          "completedPhases": [],
+          "legalRoots": 12,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 68.16669999999976,
+          "publicationMode": "complete-phase",
+          "fallbackKind": "base-policy",
+          "decisionSource": "fallback",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": false,
+          "partialPhasePublished": false
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 2,
+      "fixture": "p3-s15-t128",
+      "variant": "candidate-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 3,
+        "gridSize": 15,
+        "turnCount": 128,
+        "sourceStateSha256": "53081dc234c358234d85d3f94b112fa9cb89fdd657ad75415d688a757809c3df",
+        "modelInfo": {
+          "id": "multiplayer-hard-heuristic-deadline-v2-experiment",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "three-player-policy-v1",
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "completed-comparisons",
+          "absoluteDeadlineMs": 650,
+          "fallbackPolicy": "interruptible-original-v4-or-linear; explicit-partial-linear-or-deadline-pass",
+          "strengthPreservationClaim": false
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 655.9453000000003,
+        "moveCount": 2
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 655.9453000000003,
+        "moves": [
+          {
+            "type": "move",
+            "point": [
+              7,
+              7
+            ],
+            "score": 0.008170398018920121,
+            "margin": -0.5744186046511628,
+            "baseScore": 1.1999391287915284,
+            "prior": 0,
+            "visits": 1
+          },
+          {
+            "type": "move",
+            "point": [
+              1,
+              7
+            ],
+            "score": 0.01623137678261821,
+            "margin": -0.491860465116279,
+            "baseScore": 1.0493260024489752,
+            "prior": 0,
+            "visits": 1
+          }
+        ],
+        "stats": {
+          "algorithm": "isolated-hard-heuristic-shared-deadline-v2",
+          "elapsedMs": 655.5028000000002,
+          "fallbackMs": 93.22640000000047,
+          "policyCandidates": 360,
+          "simulatedActions": 38,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 2,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "heuristicLeaves": 2,
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "heuristicSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+          "heuristicWeights": {
+            "nodes": 0.3488372093023256,
+            "coverage": 0.18604651162790697,
+            "reach": 0.46511627906976744,
+            "temperature": 0.12
+          },
+          "completedPhases": [],
+          "legalRoots": 12,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 34.45559999999932,
+          "publicationMode": "completed-comparisons",
+          "fallbackKind": "base-policy",
+          "decisionSource": "fallback",
+          "selectedEvaluation": "complete-response-prefix",
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 12,
+              "evaluatedRoots": 2,
+              "completed": false,
+              "entryIncumbentPoint": [
+                7,
+                7
+              ],
+              "entryIncumbentScore": 0.008170398018920121,
+              "selectedPoint": [
+                7,
+                7
+              ],
+              "selectedScore": 0.008170398018920121,
+              "acceptedImprovements": 0
+            }
+          ],
+          "completedRootComparisons": 1,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": true,
+          "partialPhasePublished": false,
+          "absoluteDeadline": 5659.3655,
+          "fallbackSearch": {
+            "algorithm": "interruptible-original-linear",
+            "elapsedMs": 92.45610000000033,
+            "absoluteDeadline": 5659.3655,
+            "baselineComplete": true,
+            "completed": true,
+            "partial": false,
+            "fallbackChanged": false,
+            "timedOut": false,
+            "decisionSource": "original-linear",
+            "simulatedActions": 0,
+            "simulations": 0,
+            "terminalLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalScoringInterrupted": false,
+            "terminalScoringInterrupted": false,
+            "partialRootDiscarded": false,
+            "evaluated": [],
+            "baselineCandidatesCompleted": 11,
+            "forcedMove": false
+          },
+          "baselineComplete": true,
+          "fallbackChanged": false,
+          "partial": true
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 3,
+      "fixture": "p4-s15-t32",
+      "variant": "candidate-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 4,
+        "gridSize": 15,
+        "turnCount": 32,
+        "sourceStateSha256": "f3486131165beee11f8a133dbaf95df9190646cb7fc7289500f40fdc79334f6c",
+        "modelInfo": {
+          "id": "multiplayer-hard-heuristic-deadline-v2-experiment",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "hex-player-policy-v1",
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "completed-comparisons",
+          "absoluteDeadlineMs": 650,
+          "fallbackPolicy": "interruptible-original-v4-or-linear; explicit-partial-linear-or-deadline-pass",
+          "strengthPreservationClaim": false
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 652.2110000000002,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 652.2110000000002,
+        "moves": [
+          {
+            "point": [
+              14,
+              23
+            ],
+            "score": 7.432196839577177,
+            "visits": 1,
+            "prior": 0.09721068446751957
+          },
+          {
+            "point": [
+              10,
+              28
+            ],
+            "score": 7.363667198923866,
+            "visits": 1,
+            "prior": 0.09077201082637856
+          },
+          {
+            "point": [
+              14,
+              20
+            ],
+            "score": 7.1609350645914525,
+            "visits": 1,
+            "prior": 0.07411506759136592
+          },
+          {
+            "point": [
+              14,
+              19
+            ],
+            "score": 7.125267385448075,
+            "visits": 1,
+            "prior": 0.071518143574901
+          },
+          {
+            "point": [
+              5,
+              25
+            ],
+            "score": 6.862163734312543,
+            "visits": 1,
+            "prior": 0.054973295044171484
+          }
+        ],
+        "stats": {
+          "algorithm": "isolated-hard-heuristic-shared-deadline-v2",
+          "elapsedMs": 651.7704000000003,
+          "fallbackMs": 224.6156000000001,
+          "policyCandidates": 467,
+          "simulatedActions": 5,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 0,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "heuristicLeaves": 0,
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "heuristicSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+          "heuristicWeights": {
+            "nodes": 0.3488372093023256,
+            "coverage": 0.18604651162790697,
+            "reach": 0.46511627906976744,
+            "temperature": 0.12
+          },
+          "completedPhases": [],
+          "legalRoots": 170,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 78.66859999999997,
+          "publicationMode": "completed-comparisons",
+          "fallbackKind": "base-policy",
+          "decisionSource": "original-linear",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 170,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                14,
+                23
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                14,
+                23
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": true,
+          "partialPhasePublished": false,
+          "absoluteDeadline": 6593.795,
+          "fallbackSearch": {
+            "algorithm": "interruptible-original-linear",
+            "elapsedMs": 223.95150000000012,
+            "absoluteDeadline": 6593.795,
+            "baselineComplete": true,
+            "completed": true,
+            "partial": false,
+            "fallbackChanged": false,
+            "timedOut": false,
+            "decisionSource": "original-linear",
+            "simulatedActions": 0,
+            "simulations": 0,
+            "terminalLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalScoringInterrupted": false,
+            "terminalScoringInterrupted": false,
+            "partialRootDiscarded": false,
+            "evaluated": [],
+            "baselineCandidatesCompleted": 169,
+            "forcedMove": false
+          },
+          "baselineComplete": true,
+          "fallbackChanged": false,
+          "partial": true
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 3,
+      "fixture": "p4-s15-t32",
+      "variant": "baseline-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 4,
+        "gridSize": 15,
+        "turnCount": 32,
+        "sourceStateSha256": "f3486131165beee11f8a133dbaf95df9190646cb7fc7289500f40fdc79334f6c",
+        "modelInfo": {
+          "id": "multiplayer-hard-canonical-v1-oracle",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "hex-player-policy-v1",
+          "nonterminalEvaluation": "canonical-area-plus-graph",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "complete-phase",
+          "rootOrder": "unchanged-prior-base-y-x-PASS-last",
+          "evaluationOrder": "existing-root-order"
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 651.7903999999999,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 651.7903999999999,
+        "moves": [
+          {
+            "point": [
+              14,
+              23
+            ],
+            "score": 7.432196839577177,
+            "visits": 1,
+            "prior": 0.09721068446751957
+          },
+          {
+            "point": [
+              10,
+              28
+            ],
+            "score": 7.363667198923866,
+            "visits": 1,
+            "prior": 0.09077201082637856
+          },
+          {
+            "point": [
+              14,
+              20
+            ],
+            "score": 7.1609350645914525,
+            "visits": 1,
+            "prior": 0.07411506759136592
+          },
+          {
+            "point": [
+              14,
+              19
+            ],
+            "score": 7.125267385448075,
+            "visits": 1,
+            "prior": 0.071518143574901
+          },
+          {
+            "point": [
+              5,
+              25
+            ],
+            "score": 6.862163734312543,
+            "visits": 1,
+            "prior": 0.054973295044171484
+          }
+        ],
+        "stats": {
+          "algorithm": "selfish-policy-rollout-canonical-area",
+          "elapsedMs": 650.4982,
+          "fallbackMs": 232.64640000000054,
+          "policyCandidates": 447,
+          "simulatedActions": 5,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 0,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "completedPhases": [],
+          "legalRoots": 170,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 305.3652999999995,
+          "publicationMode": "complete-phase",
+          "fallbackKind": "base-policy",
+          "decisionSource": "fallback",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": false,
+          "partialPhasePublished": false
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 4,
+      "fixture": "p4-s15-t96",
+      "variant": "baseline-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 4,
+        "gridSize": 15,
+        "turnCount": 96,
+        "sourceStateSha256": "86515e017b0e058005d671fae8745ed99b39aaf50d23718c6da3b4636da6599e",
+        "modelInfo": {
+          "id": "multiplayer-hard-canonical-v1-oracle",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "hex-player-policy-v1",
+          "nonterminalEvaluation": "canonical-area-plus-graph",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "complete-phase",
+          "rootOrder": "unchanged-prior-base-y-x-PASS-last",
+          "evaluationOrder": "existing-root-order"
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 654.0936000000002,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 654.0936000000002,
+        "moves": [
+          {
+            "point": [
+              6,
+              14
+            ],
+            "score": 3.8444967248438395,
+            "visits": 1,
+            "prior": 0.187842703406686
+          },
+          {
+            "point": [
+              3,
+              15
+            ],
+            "score": 3.6668316225676842,
+            "visits": 1,
+            "prior": 0.1572661866936081
+          },
+          {
+            "point": [
+              8,
+              12
+            ],
+            "score": 3.524310952907334,
+            "visits": 1,
+            "prior": 0.1363764609274395
+          },
+          {
+            "point": [
+              14,
+              8
+            ],
+            "score": 3.3308226733961193,
+            "visits": 1,
+            "prior": 0.11238504501728461
+          },
+          {
+            "point": [
+              17,
+              3
+            ],
+            "score": 2.320410783838385,
+            "visits": 1,
+            "prior": 0.04091591010794628
+          }
+        ],
+        "stats": {
+          "algorithm": "selfish-policy-rollout-canonical-area",
+          "elapsedMs": 653.1909000000005,
+          "fallbackMs": 138.24009999999998,
+          "policyCandidates": 328,
+          "simulatedActions": 2,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 0,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "completedPhases": [],
+          "legalRoots": 63,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 217.13070000000062,
+          "publicationMode": "complete-phase",
+          "fallbackKind": "base-policy",
+          "decisionSource": "fallback",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": false,
+          "partialPhasePublished": false
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 4,
+      "fixture": "p4-s15-t96",
+      "variant": "candidate-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 4,
+        "gridSize": 15,
+        "turnCount": 96,
+        "sourceStateSha256": "86515e017b0e058005d671fae8745ed99b39aaf50d23718c6da3b4636da6599e",
+        "modelInfo": {
+          "id": "multiplayer-hard-heuristic-deadline-v2-experiment",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "hex-player-policy-v1",
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "completed-comparisons",
+          "absoluteDeadlineMs": 650,
+          "fallbackPolicy": "interruptible-original-v4-or-linear; explicit-partial-linear-or-deadline-pass",
+          "strengthPreservationClaim": false
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 651.3693000000003,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 651.3693000000003,
+        "moves": [
+          {
+            "point": [
+              6,
+              14
+            ],
+            "score": 3.8444967248438395,
+            "visits": 1,
+            "prior": 0.187842703406686
+          },
+          {
+            "point": [
+              3,
+              15
+            ],
+            "score": 3.6668316225676842,
+            "visits": 1,
+            "prior": 0.1572661866936081
+          },
+          {
+            "point": [
+              8,
+              12
+            ],
+            "score": 3.524310952907334,
+            "visits": 1,
+            "prior": 0.1363764609274395
+          },
+          {
+            "point": [
+              14,
+              8
+            ],
+            "score": 3.3308226733961193,
+            "visits": 1,
+            "prior": 0.11238504501728461
+          },
+          {
+            "point": [
+              17,
+              3
+            ],
+            "score": 2.320410783838385,
+            "visits": 1,
+            "prior": 0.04091591010794628
+          }
+        ],
+        "stats": {
+          "algorithm": "isolated-hard-heuristic-shared-deadline-v2",
+          "elapsedMs": 650.9390999999996,
+          "fallbackMs": 207.13580000000002,
+          "policyCandidates": 233,
+          "simulatedActions": 2,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 0,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "heuristicLeaves": 0,
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "heuristicSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+          "heuristicWeights": {
+            "nodes": 0.3488372093023256,
+            "coverage": 0.18604651162790697,
+            "reach": 0.46511627906976744,
+            "temperature": 0.12
+          },
+          "completedPhases": [],
+          "legalRoots": 63,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 72.39319999999861,
+          "publicationMode": "completed-comparisons",
+          "fallbackKind": "base-policy",
+          "decisionSource": "original-linear",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 63,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                6,
+                14
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                6,
+                14
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": true,
+          "partialPhasePublished": false,
+          "absoluteDeadline": 9497.1355,
+          "fallbackSearch": {
+            "algorithm": "interruptible-original-linear",
+            "elapsedMs": 206.21360000000095,
+            "absoluteDeadline": 9497.1355,
+            "baselineComplete": true,
+            "completed": true,
+            "partial": false,
+            "fallbackChanged": false,
+            "timedOut": false,
+            "decisionSource": "original-linear",
+            "simulatedActions": 0,
+            "simulations": 0,
+            "terminalLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalScoringInterrupted": false,
+            "terminalScoringInterrupted": false,
+            "partialRootDiscarded": false,
+            "evaluated": [],
+            "baselineCandidatesCompleted": 62,
+            "forcedMove": false
+          },
+          "baselineComplete": true,
+          "fallbackChanged": false,
+          "partial": true
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 5,
+      "fixture": "p4-s15-t128",
+      "variant": "candidate-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 4,
+        "gridSize": 15,
+        "turnCount": 128,
+        "sourceStateSha256": "aebf592e4bcbdaeca211cb71b7707bd36809c20be41a86b5e2e1a2773d76c5d1",
+        "modelInfo": {
+          "id": "multiplayer-hard-heuristic-deadline-v2-experiment",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "hex-player-policy-v1",
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "completed-comparisons",
+          "absoluteDeadlineMs": 650,
+          "fallbackPolicy": "interruptible-original-v4-or-linear; explicit-partial-linear-or-deadline-pass",
+          "strengthPreservationClaim": false
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 651.0707999999995,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 651.0707999999995,
+        "moves": [
+          {
+            "point": [
+              8,
+              13
+            ],
+            "score": 3.8816254636660372,
+            "visits": 1,
+            "prior": 0.15642967071563585
+          },
+          {
+            "point": [
+              6,
+              14
+            ],
+            "score": 3.8728035399991603,
+            "visits": 1,
+            "prior": 0.1550557294147109
+          },
+          {
+            "point": [
+              9,
+              12
+            ],
+            "score": 3.6831369786640864,
+            "visits": 1,
+            "prior": 0.12826751392865865
+          },
+          {
+            "point": [
+              4,
+              14
+            ],
+            "score": 3.638343382045888,
+            "visits": 1,
+            "prior": 0.12264873281763423
+          },
+          {
+            "point": [
+              1,
+              16
+            ],
+            "score": 3.594971528286517,
+            "visits": 1,
+            "prior": 0.11744293842440462
+          }
+        ],
+        "stats": {
+          "algorithm": "isolated-hard-heuristic-shared-deadline-v2",
+          "elapsedMs": 650.600199999999,
+          "fallbackMs": 251.41100000000006,
+          "policyCandidates": 198,
+          "simulatedActions": 1,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 0,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "heuristicLeaves": 0,
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "heuristicSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+          "heuristicWeights": {
+            "nodes": 0.3488372093023256,
+            "coverage": 0.18604651162790697,
+            "reach": 0.46511627906976744,
+            "temperature": 0.12
+          },
+          "completedPhases": [],
+          "legalRoots": 30,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 108.87850000000071,
+          "publicationMode": "completed-comparisons",
+          "fallbackKind": "base-policy",
+          "decisionSource": "original-linear",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 30,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                8,
+                13
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                8,
+                13
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": true,
+          "partialPhasePublished": false,
+          "absoluteDeadline": 10500.7258,
+          "fallbackSearch": {
+            "algorithm": "interruptible-original-linear",
+            "elapsedMs": 250.73619999999937,
+            "absoluteDeadline": 10500.7258,
+            "baselineComplete": true,
+            "completed": true,
+            "partial": false,
+            "fallbackChanged": false,
+            "timedOut": false,
+            "decisionSource": "original-linear",
+            "simulatedActions": 0,
+            "simulations": 0,
+            "terminalLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalScoringInterrupted": false,
+            "terminalScoringInterrupted": false,
+            "partialRootDiscarded": false,
+            "evaluated": [],
+            "baselineCandidatesCompleted": 29,
+            "forcedMove": false
+          },
+          "baselineComplete": true,
+          "fallbackChanged": false,
+          "partial": true
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 5,
+      "fixture": "p4-s15-t128",
+      "variant": "baseline-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 4,
+        "gridSize": 15,
+        "turnCount": 128,
+        "sourceStateSha256": "aebf592e4bcbdaeca211cb71b7707bd36809c20be41a86b5e2e1a2773d76c5d1",
+        "modelInfo": {
+          "id": "multiplayer-hard-canonical-v1-oracle",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "hex-player-policy-v1",
+          "nonterminalEvaluation": "canonical-area-plus-graph",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "complete-phase",
+          "rootOrder": "unchanged-prior-base-y-x-PASS-last",
+          "evaluationOrder": "existing-root-order"
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 653.8391999999985,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 653.8391999999985,
+        "moves": [
+          {
+            "point": [
+              8,
+              13
+            ],
+            "score": 3.8816254636660372,
+            "visits": 1,
+            "prior": 0.15642967071563585
+          },
+          {
+            "point": [
+              6,
+              14
+            ],
+            "score": 3.8728035399991603,
+            "visits": 1,
+            "prior": 0.1550557294147109
+          },
+          {
+            "point": [
+              9,
+              12
+            ],
+            "score": 3.6831369786640864,
+            "visits": 1,
+            "prior": 0.12826751392865865
+          },
+          {
+            "point": [
+              4,
+              14
+            ],
+            "score": 3.638343382045888,
+            "visits": 1,
+            "prior": 0.12264873281763423
+          },
+          {
+            "point": [
+              1,
+              16
+            ],
+            "score": 3.594971528286517,
+            "visits": 1,
+            "prior": 0.11744293842440462
+          }
+        ],
+        "stats": {
+          "algorithm": "selfish-policy-rollout-canonical-area",
+          "elapsedMs": 652.1625999999997,
+          "fallbackMs": 223.77349999999933,
+          "policyCandidates": 197,
+          "simulatedActions": 1,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 0,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "completedPhases": [],
+          "legalRoots": 30,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 335.3632999999991,
+          "publicationMode": "complete-phase",
+          "fallbackKind": "base-policy",
+          "decisionSource": "fallback",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": false,
+          "partialPhasePublished": false
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 6,
+      "fixture": "p5-s15-t32",
+      "variant": "baseline-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 5,
+        "gridSize": 15,
+        "turnCount": 32,
+        "sourceStateSha256": "d03ec06fe71c6fbe3fb42b3368ad4e3736b8c9527c4ef966a7d4ee2f01ab579f",
+        "modelInfo": {
+          "id": "multiplayer-hard-canonical-v1-oracle",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "hex-player-policy-v1",
+          "nonterminalEvaluation": "canonical-area-plus-graph",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "complete-phase",
+          "rootOrder": "unchanged-prior-base-y-x-PASS-last",
+          "evaluationOrder": "existing-root-order"
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 651.3780999999999,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 651.3780999999999,
+        "moves": [
+          {
+            "point": [
+              2,
+              26
+            ],
+            "score": 7.064256966561781,
+            "visits": 1,
+            "prior": 0.15921881249922273
+          },
+          {
+            "point": [
+              9,
+              19
+            ],
+            "score": 6.796300197431087,
+            "visits": 1,
+            "prior": 0.12179297368093271
+          },
+          {
+            "point": [
+              11,
+              17
+            ],
+            "score": 6.719741120536603,
+            "visits": 1,
+            "prior": 0.11281661105733298
+          },
+          {
+            "point": [
+              14,
+              14
+            ],
+            "score": 6.604902505194877,
+            "visits": 1,
+            "prior": 0.10057713786414038
+          },
+          {
+            "point": [
+              16,
+              12
+            ],
+            "score": 6.370442347241606,
+            "visits": 1,
+            "prior": 0.07955628957423731
+          }
+        ],
+        "stats": {
+          "algorithm": "selfish-policy-rollout-canonical-area",
+          "elapsedMs": 650.2196999999996,
+          "fallbackMs": 197.7569999999996,
+          "policyCandidates": 451,
+          "simulatedActions": 5,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 0,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "completedPhases": [],
+          "legalRoots": 118,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 288.84559999999874,
+          "publicationMode": "complete-phase",
+          "fallbackKind": "base-policy",
+          "decisionSource": "fallback",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": false,
+          "partialPhasePublished": false
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 6,
+      "fixture": "p5-s15-t32",
+      "variant": "candidate-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 5,
+        "gridSize": 15,
+        "turnCount": 32,
+        "sourceStateSha256": "d03ec06fe71c6fbe3fb42b3368ad4e3736b8c9527c4ef966a7d4ee2f01ab579f",
+        "modelInfo": {
+          "id": "multiplayer-hard-heuristic-deadline-v2-experiment",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "hex-player-policy-v1",
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "completed-comparisons",
+          "absoluteDeadlineMs": 650,
+          "fallbackPolicy": "interruptible-original-v4-or-linear; explicit-partial-linear-or-deadline-pass",
+          "strengthPreservationClaim": false
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 652.6240999999991,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 652.6240999999991,
+        "moves": [
+          {
+            "point": [
+              2,
+              26
+            ],
+            "score": 7.064256966561781,
+            "visits": 1,
+            "prior": 0.15921881249922273
+          },
+          {
+            "point": [
+              9,
+              19
+            ],
+            "score": 6.796300197431087,
+            "visits": 1,
+            "prior": 0.12179297368093271
+          },
+          {
+            "point": [
+              11,
+              17
+            ],
+            "score": 6.719741120536603,
+            "visits": 1,
+            "prior": 0.11281661105733298
+          },
+          {
+            "point": [
+              14,
+              14
+            ],
+            "score": 6.604902505194877,
+            "visits": 1,
+            "prior": 0.10057713786414038
+          },
+          {
+            "point": [
+              16,
+              12
+            ],
+            "score": 6.370442347241606,
+            "visits": 1,
+            "prior": 0.07955628957423731
+          }
+        ],
+        "stats": {
+          "algorithm": "isolated-hard-heuristic-shared-deadline-v2",
+          "elapsedMs": 652.1895000000004,
+          "fallbackMs": 184.40620000000126,
+          "policyCandidates": 480,
+          "simulatedActions": 5,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 0,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "heuristicLeaves": 0,
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "heuristicSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+          "heuristicWeights": {
+            "nodes": 0.3488372093023256,
+            "coverage": 0.18604651162790697,
+            "reach": 0.46511627906976744,
+            "temperature": 0.12
+          },
+          "completedPhases": [],
+          "legalRoots": 118,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 75.34189999999944,
+          "publicationMode": "completed-comparisons",
+          "fallbackKind": "base-policy",
+          "decisionSource": "original-linear",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 118,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                2,
+                26
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                2,
+                26
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": true,
+          "partialPhasePublished": false,
+          "absoluteDeadline": 13536.2362,
+          "fallbackSearch": {
+            "algorithm": "interruptible-original-linear",
+            "elapsedMs": 183.8801000000003,
+            "absoluteDeadline": 13536.2362,
+            "baselineComplete": true,
+            "completed": true,
+            "partial": false,
+            "fallbackChanged": false,
+            "timedOut": false,
+            "decisionSource": "original-linear",
+            "simulatedActions": 0,
+            "simulations": 0,
+            "terminalLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalScoringInterrupted": false,
+            "terminalScoringInterrupted": false,
+            "partialRootDiscarded": false,
+            "evaluated": [],
+            "baselineCandidatesCompleted": 117,
+            "forcedMove": false
+          },
+          "baselineComplete": true,
+          "fallbackChanged": false,
+          "partial": true
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 7,
+      "fixture": "p5-s15-t96",
+      "variant": "candidate-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 5,
+        "gridSize": 15,
+        "turnCount": 96,
+        "sourceStateSha256": "a5e8b636cbaa2b4badade83e4aa1fedfb60407151a3a0b4484c149ed22cdd4d6",
+        "modelInfo": {
+          "id": "multiplayer-hard-heuristic-deadline-v2-experiment",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "hex-player-policy-v1",
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "completed-comparisons",
+          "absoluteDeadlineMs": 650,
+          "fallbackPolicy": "interruptible-original-v4-or-linear; explicit-partial-linear-or-deadline-pass",
+          "strengthPreservationClaim": false
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 651.0491999999995,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 651.0491999999995,
+        "moves": [
+          {
+            "point": [
+              0,
+              19
+            ],
+            "score": 6.580514989629155,
+            "visits": 1,
+            "prior": 0.05016524728371882
+          },
+          {
+            "point": [
+              0,
+              18
+            ],
+            "score": 6.576661163521489,
+            "visits": 1,
+            "prior": 0.04997229119246527
+          },
+          {
+            "point": [
+              7,
+              24
+            ],
+            "score": 6.555481973292718,
+            "visits": 1,
+            "prior": 0.04892504756266648
+          },
+          {
+            "point": [
+              1,
+              16
+            ],
+            "score": 6.52188904070527,
+            "visits": 1,
+            "prior": 0.04730881079321372
+          },
+          {
+            "point": [
+              5,
+              26
+            ],
+            "score": 6.520063174995292,
+            "visits": 1,
+            "prior": 0.047222510068549196
+          }
+        ],
+        "stats": {
+          "algorithm": "isolated-hard-heuristic-shared-deadline-v2",
+          "elapsedMs": 650.5956000000006,
+          "fallbackMs": 352.5146999999997,
+          "policyCandidates": 85,
+          "simulatedActions": 1,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 0,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "heuristicLeaves": 0,
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "heuristicSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+          "heuristicWeights": {
+            "nodes": 0.3488372093023256,
+            "coverage": 0.18604651162790697,
+            "reach": 0.46511627906976744,
+            "temperature": 0.12
+          },
+          "completedPhases": [],
+          "legalRoots": 169,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 176.19859999999971,
+          "publicationMode": "completed-comparisons",
+          "fallbackKind": "base-policy",
+          "decisionSource": "original-linear",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 169,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                0,
+                19
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                0,
+                19
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": true,
+          "partialPhasePublished": false,
+          "absoluteDeadline": 14531.0846,
+          "fallbackSearch": {
+            "algorithm": "interruptible-original-linear",
+            "elapsedMs": 351.76610000000073,
+            "absoluteDeadline": 14531.0846,
+            "baselineComplete": true,
+            "completed": true,
+            "partial": false,
+            "fallbackChanged": false,
+            "timedOut": false,
+            "decisionSource": "original-linear",
+            "simulatedActions": 0,
+            "simulations": 0,
+            "terminalLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalScoringInterrupted": false,
+            "terminalScoringInterrupted": false,
+            "partialRootDiscarded": false,
+            "evaluated": [],
+            "baselineCandidatesCompleted": 168,
+            "forcedMove": false
+          },
+          "baselineComplete": true,
+          "fallbackChanged": false,
+          "partial": true
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 7,
+      "fixture": "p5-s15-t96",
+      "variant": "baseline-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 5,
+        "gridSize": 15,
+        "turnCount": 96,
+        "sourceStateSha256": "a5e8b636cbaa2b4badade83e4aa1fedfb60407151a3a0b4484c149ed22cdd4d6",
+        "modelInfo": {
+          "id": "multiplayer-hard-canonical-v1-oracle",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "hex-player-policy-v1",
+          "nonterminalEvaluation": "canonical-area-plus-graph",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "complete-phase",
+          "rootOrder": "unchanged-prior-base-y-x-PASS-last",
+          "evaluationOrder": "existing-root-order"
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 652.0051999999996,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 652.0051999999996,
+        "moves": [
+          {
+            "point": [
+              0,
+              19
+            ],
+            "score": 6.580514989629155,
+            "visits": 1,
+            "prior": 0.05016524728371882
+          },
+          {
+            "point": [
+              0,
+              18
+            ],
+            "score": 6.576661163521489,
+            "visits": 1,
+            "prior": 0.04997229119246527
+          },
+          {
+            "point": [
+              7,
+              24
+            ],
+            "score": 6.555481973292718,
+            "visits": 1,
+            "prior": 0.04892504756266648
+          },
+          {
+            "point": [
+              1,
+              16
+            ],
+            "score": 6.52188904070527,
+            "visits": 1,
+            "prior": 0.04730881079321372
+          },
+          {
+            "point": [
+              5,
+              26
+            ],
+            "score": 6.520063174995292,
+            "visits": 1,
+            "prior": 0.047222510068549196
+          }
+        ],
+        "stats": {
+          "algorithm": "selfish-policy-rollout-canonical-area",
+          "elapsedMs": 650.6352999999999,
+          "fallbackMs": 329.7640999999985,
+          "policyCandidates": 109,
+          "simulatedActions": 1,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 0,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "completedPhases": [],
+          "legalRoots": 169,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 516.1432999999997,
+          "publicationMode": "complete-phase",
+          "fallbackKind": "base-policy",
+          "decisionSource": "fallback",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": false,
+          "partialPhasePublished": false
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 8,
+      "fixture": "p5-s15-t128",
+      "variant": "baseline-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 5,
+        "gridSize": 15,
+        "turnCount": 128,
+        "sourceStateSha256": "a9ad3e13633764b1ccf58efd6be8c7c3bc91e5c3e3ae7429f0a4e993801d12a9",
+        "modelInfo": {
+          "id": "multiplayer-hard-canonical-v1-oracle",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "hex-player-policy-v1",
+          "nonterminalEvaluation": "canonical-area-plus-graph",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "complete-phase",
+          "rootOrder": "unchanged-prior-base-y-x-PASS-last",
+          "evaluationOrder": "existing-root-order"
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 651.2039000000004,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 651.2039000000004,
+        "moves": [
+          {
+            "point": [
+              12,
+              15
+            ],
+            "score": 5.9886528541937185,
+            "visits": 1,
+            "prior": 0.09595645424697313
+          },
+          {
+            "point": [
+              7,
+              17
+            ],
+            "score": 5.888115311664467,
+            "visits": 1,
+            "prior": 0.08677833072170485
+          },
+          {
+            "point": [
+              14,
+              15
+            ],
+            "score": 5.757874594344791,
+            "visits": 1,
+            "prior": 0.07618131534027064
+          },
+          {
+            "point": [
+              15,
+              15
+            ],
+            "score": 5.658257171402372,
+            "visits": 1,
+            "prior": 0.06895808140906726
+          },
+          {
+            "point": [
+              16,
+              15
+            ],
+            "score": 5.552677563122087,
+            "visits": 1,
+            "prior": 0.062048677371389166
+          }
+        ],
+        "stats": {
+          "algorithm": "selfish-policy-rollout-canonical-area",
+          "elapsedMs": 650.2276999999995,
+          "fallbackMs": 283.0141000000003,
+          "policyCandidates": 117,
+          "simulatedActions": 2,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 0,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "completedPhases": [],
+          "legalRoots": 110,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 433.95180000000073,
+          "publicationMode": "complete-phase",
+          "fallbackKind": "base-policy",
+          "decisionSource": "fallback",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": false,
+          "partialPhasePublished": false
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 8,
+      "fixture": "p5-s15-t128",
+      "variant": "candidate-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 5,
+        "gridSize": 15,
+        "turnCount": 128,
+        "sourceStateSha256": "a9ad3e13633764b1ccf58efd6be8c7c3bc91e5c3e3ae7429f0a4e993801d12a9",
+        "modelInfo": {
+          "id": "multiplayer-hard-heuristic-deadline-v2-experiment",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "hex-player-policy-v1",
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "completed-comparisons",
+          "absoluteDeadlineMs": 650,
+          "fallbackPolicy": "interruptible-original-v4-or-linear; explicit-partial-linear-or-deadline-pass",
+          "strengthPreservationClaim": false
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 651.7124000000003,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 651.7124000000003,
+        "moves": [
+          {
+            "point": [
+              12,
+              15
+            ],
+            "score": 5.9886528541937185,
+            "visits": 1,
+            "prior": 0.09595645424697313
+          },
+          {
+            "point": [
+              7,
+              17
+            ],
+            "score": 5.888115311664467,
+            "visits": 1,
+            "prior": 0.08677833072170485
+          },
+          {
+            "point": [
+              14,
+              15
+            ],
+            "score": 5.757874594344791,
+            "visits": 1,
+            "prior": 0.07618131534027064
+          },
+          {
+            "point": [
+              15,
+              15
+            ],
+            "score": 5.658257171402372,
+            "visits": 1,
+            "prior": 0.06895808140906726
+          },
+          {
+            "point": [
+              16,
+              15
+            ],
+            "score": 5.552677563122087,
+            "visits": 1,
+            "prior": 0.062048677371389166
+          }
+        ],
+        "stats": {
+          "algorithm": "isolated-hard-heuristic-shared-deadline-v2",
+          "elapsedMs": 651.201100000002,
+          "fallbackMs": 446.27219999999943,
+          "policyCandidates": 0,
+          "simulatedActions": 1,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 0,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "heuristicLeaves": 0,
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "heuristicSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+          "heuristicWeights": {
+            "nodes": 0.3488372093023256,
+            "coverage": 0.18604651162790697,
+            "reach": 0.46511627906976744,
+            "temperature": 0.12
+          },
+          "completedPhases": [],
+          "legalRoots": 110,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 191.91379999999845,
+          "publicationMode": "completed-comparisons",
+          "fallbackKind": "base-policy",
+          "decisionSource": "original-linear",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 110,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                12,
+                15
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                12,
+                15
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": true,
+          "partialPhasePublished": false,
+          "absoluteDeadline": 17543.3524,
+          "fallbackSearch": {
+            "algorithm": "interruptible-original-linear",
+            "elapsedMs": 445.4268000000011,
+            "absoluteDeadline": 17543.3524,
+            "baselineComplete": true,
+            "completed": true,
+            "partial": false,
+            "fallbackChanged": false,
+            "timedOut": false,
+            "decisionSource": "original-linear",
+            "simulatedActions": 0,
+            "simulations": 0,
+            "terminalLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalScoringInterrupted": false,
+            "terminalScoringInterrupted": false,
+            "partialRootDiscarded": false,
+            "evaluated": [],
+            "baselineCandidatesCompleted": 109,
+            "forcedMove": false
+          },
+          "baselineComplete": true,
+          "fallbackChanged": false,
+          "partial": true
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 9,
+      "fixture": "p6-s15-t32",
+      "variant": "candidate-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 6,
+        "gridSize": 15,
+        "turnCount": 32,
+        "sourceStateSha256": "65d80c62c27855672e7f1c3a98614409ee67df35f85b25b87d8bd208317aa5db",
+        "modelInfo": {
+          "id": "multiplayer-hard-heuristic-deadline-v2-experiment",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "hex-player-policy-v1",
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "completed-comparisons",
+          "absoluteDeadlineMs": 650,
+          "fallbackPolicy": "interruptible-original-v4-or-linear; explicit-partial-linear-or-deadline-pass",
+          "strengthPreservationClaim": false
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 651.4258999999984,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 651.4258999999984,
+        "moves": [
+          {
+            "point": [
+              6,
+              9
+            ],
+            "score": 7.270872762415261,
+            "visits": 1,
+            "prior": 0.15186021075876924
+          },
+          {
+            "point": [
+              8,
+              14
+            ],
+            "score": 6.660248683677051,
+            "visits": 1,
+            "prior": 0.08246189871417896
+          },
+          {
+            "point": [
+              5,
+              20
+            ],
+            "score": 6.619647453485736,
+            "visits": 1,
+            "prior": 0.07918090115474664
+          },
+          {
+            "point": [
+              11,
+              11
+            ],
+            "score": 6.400839300982587,
+            "visits": 1,
+            "prior": 0.06361994171644586
+          },
+          {
+            "point": [
+              19,
+              2
+            ],
+            "score": 6.0328524423579,
+            "visits": 1,
+            "prior": 0.044033033410803876
+          }
+        ],
+        "stats": {
+          "algorithm": "isolated-hard-heuristic-shared-deadline-v2",
+          "elapsedMs": 650.9946000000018,
+          "fallbackMs": 196.6892000000007,
+          "policyCandidates": 399,
+          "simulatedActions": 4,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 0,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "heuristicLeaves": 0,
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "heuristicSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+          "heuristicWeights": {
+            "nodes": 0.3488372093023256,
+            "coverage": 0.18604651162790697,
+            "reach": 0.46511627906976744,
+            "temperature": 0.12
+          },
+          "completedPhases": [],
+          "legalRoots": 149,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 69.46630000000005,
+          "publicationMode": "completed-comparisons",
+          "fallbackKind": "base-policy",
+          "decisionSource": "original-linear",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 149,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                6,
+                9
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                6,
+                9
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": true,
+          "partialPhasePublished": false,
+          "absoluteDeadline": 18534.8651,
+          "fallbackSearch": {
+            "algorithm": "interruptible-original-linear",
+            "elapsedMs": 196.09140000000116,
+            "absoluteDeadline": 18534.8651,
+            "baselineComplete": true,
+            "completed": true,
+            "partial": false,
+            "fallbackChanged": false,
+            "timedOut": false,
+            "decisionSource": "original-linear",
+            "simulatedActions": 0,
+            "simulations": 0,
+            "terminalLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalScoringInterrupted": false,
+            "terminalScoringInterrupted": false,
+            "partialRootDiscarded": false,
+            "evaluated": [],
+            "baselineCandidatesCompleted": 148,
+            "forcedMove": false
+          },
+          "baselineComplete": true,
+          "fallbackChanged": false,
+          "partial": true
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 9,
+      "fixture": "p6-s15-t32",
+      "variant": "baseline-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 6,
+        "gridSize": 15,
+        "turnCount": 32,
+        "sourceStateSha256": "65d80c62c27855672e7f1c3a98614409ee67df35f85b25b87d8bd208317aa5db",
+        "modelInfo": {
+          "id": "multiplayer-hard-canonical-v1-oracle",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "hex-player-policy-v1",
+          "nonterminalEvaluation": "canonical-area-plus-graph",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "complete-phase",
+          "rootOrder": "unchanged-prior-base-y-x-PASS-last",
+          "evaluationOrder": "existing-root-order"
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 653.4472000000023,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 653.4472000000023,
+        "moves": [
+          {
+            "point": [
+              6,
+              9
+            ],
+            "score": 7.270872762415261,
+            "visits": 1,
+            "prior": 0.15186021075876924
+          },
+          {
+            "point": [
+              8,
+              14
+            ],
+            "score": 6.660248683677051,
+            "visits": 1,
+            "prior": 0.08246189871417896
+          },
+          {
+            "point": [
+              5,
+              20
+            ],
+            "score": 6.619647453485736,
+            "visits": 1,
+            "prior": 0.07918090115474664
+          },
+          {
+            "point": [
+              11,
+              11
+            ],
+            "score": 6.400839300982587,
+            "visits": 1,
+            "prior": 0.06361994171644586
+          },
+          {
+            "point": [
+              19,
+              2
+            ],
+            "score": 6.0328524423579,
+            "visits": 1,
+            "prior": 0.044033033410803876
+          }
+        ],
+        "stats": {
+          "algorithm": "selfish-policy-rollout-canonical-area",
+          "elapsedMs": 651.6611000000012,
+          "fallbackMs": 237.87920000000304,
+          "policyCandidates": 216,
+          "simulatedActions": 2,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 0,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "completedPhases": [],
+          "legalRoots": 149,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 332.488400000002,
+          "publicationMode": "complete-phase",
+          "fallbackKind": "base-policy",
+          "decisionSource": "fallback",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": false,
+          "partialPhasePublished": false
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 10,
+      "fixture": "p6-s15-t96",
+      "variant": "baseline-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 6,
+        "gridSize": 15,
+        "turnCount": 96,
+        "sourceStateSha256": "9b6347500c36825ccebab277bf06b7e2f9ac0d937ffd32e869e2a1068bc7af56",
+        "modelInfo": {
+          "id": "multiplayer-hard-canonical-v1-oracle",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "hex-player-policy-v1",
+          "nonterminalEvaluation": "canonical-area-plus-graph",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "complete-phase",
+          "rootOrder": "unchanged-prior-base-y-x-PASS-last",
+          "evaluationOrder": "existing-root-order"
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 806.320499999998,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 806.320499999998,
+        "moves": [
+          {
+            "point": [
+              14,
+              15
+            ],
+            "score": 6.273684713763328,
+            "visits": 1,
+            "prior": 0.06605967938366923
+          },
+          {
+            "point": [
+              16,
+              14
+            ],
+            "score": 6.263579347124309,
+            "visits": 1,
+            "prior": 0.06539548372597055
+          },
+          {
+            "point": [
+              13,
+              14
+            ],
+            "score": 6.151948972398679,
+            "visits": 1,
+            "prior": 0.05848807136617706
+          },
+          {
+            "point": [
+              18,
+              12
+            ],
+            "score": 6.056381274076668,
+            "visits": 1,
+            "prior": 0.053157283221737545
+          },
+          {
+            "point": [
+              21,
+              11
+            ],
+            "score": 6.041491595011917,
+            "visits": 1,
+            "prior": 0.0523716517495084
+          }
+        ],
+        "stats": {
+          "algorithm": "selfish-policy-rollout-canonical-area",
+          "elapsedMs": 805.059699999998,
+          "fallbackMs": 719.6519999999982,
+          "policyCandidates": 0,
+          "simulatedActions": 0,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 0,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "completedPhases": [],
+          "legalRoots": 0,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": true,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": false,
+          "rootPreparationMs": null,
+          "publicationMode": "complete-phase",
+          "fallbackKind": "base-policy",
+          "decisionSource": "fallback",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": false,
+          "partialPhasePublished": false
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 10,
+      "fixture": "p6-s15-t96",
+      "variant": "candidate-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 6,
+        "gridSize": 15,
+        "turnCount": 96,
+        "sourceStateSha256": "9b6347500c36825ccebab277bf06b7e2f9ac0d937ffd32e869e2a1068bc7af56",
+        "modelInfo": {
+          "id": "multiplayer-hard-heuristic-deadline-v2-experiment",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "hex-player-policy-v1",
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "completed-comparisons",
+          "absoluteDeadlineMs": 650,
+          "fallbackPolicy": "interruptible-original-v4-or-linear; explicit-partial-linear-or-deadline-pass",
+          "strengthPreservationClaim": false
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 656.3940000000002,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 656.3940000000002,
+        "moves": [
+          {
+            "point": [
+              14,
+              15
+            ],
+            "score": 6.273684713763328,
+            "visits": 1,
+            "prior": 0.06605967938366923
+          },
+          {
+            "point": [
+              16,
+              14
+            ],
+            "score": 6.263579347124309,
+            "visits": 1,
+            "prior": 0.06539548372597055
+          },
+          {
+            "point": [
+              13,
+              14
+            ],
+            "score": 6.151948972398679,
+            "visits": 1,
+            "prior": 0.05848807136617706
+          },
+          {
+            "point": [
+              18,
+              12
+            ],
+            "score": 6.056381274076668,
+            "visits": 1,
+            "prior": 0.053157283221737545
+          },
+          {
+            "point": [
+              21,
+              11
+            ],
+            "score": 6.041491595011917,
+            "visits": 1,
+            "prior": 0.0523716517495084
+          }
+        ],
+        "stats": {
+          "algorithm": "isolated-hard-heuristic-shared-deadline-v2",
+          "elapsedMs": 655.8568000000014,
+          "fallbackMs": 371.1283000000003,
+          "policyCandidates": 22,
+          "simulatedActions": 1,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 0,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "heuristicLeaves": 0,
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "heuristicSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+          "heuristicWeights": {
+            "nodes": 0.3488372093023256,
+            "coverage": 0.18604651162790697,
+            "reach": 0.46511627906976744,
+            "temperature": 0.12
+          },
+          "completedPhases": [],
+          "legalRoots": 179,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 192.95270000000164,
+          "publicationMode": "completed-comparisons",
+          "fallbackKind": "base-policy",
+          "decisionSource": "original-linear",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 179,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                14,
+                15
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                14,
+                15
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": true,
+          "partialPhasePublished": false,
+          "absoluteDeadline": 22637.5895,
+          "fallbackSearch": {
+            "algorithm": "interruptible-original-linear",
+            "elapsedMs": 370.41609999999855,
+            "absoluteDeadline": 22637.5895,
+            "baselineComplete": true,
+            "completed": true,
+            "partial": false,
+            "fallbackChanged": false,
+            "timedOut": false,
+            "decisionSource": "original-linear",
+            "simulatedActions": 0,
+            "simulations": 0,
+            "terminalLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalScoringInterrupted": false,
+            "terminalScoringInterrupted": false,
+            "partialRootDiscarded": false,
+            "evaluated": [],
+            "baselineCandidatesCompleted": 178,
+            "forcedMove": false
+          },
+          "baselineComplete": true,
+          "fallbackChanged": false,
+          "partial": true
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 11,
+      "fixture": "p6-s15-t128",
+      "variant": "candidate-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 6,
+        "gridSize": 15,
+        "turnCount": 128,
+        "sourceStateSha256": "a489abdce55569c871ac5701e9a965d5f0134866eac1d08e015f1a9bf494bd4d",
+        "modelInfo": {
+          "id": "multiplayer-hard-heuristic-deadline-v2-experiment",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "hex-player-policy-v1",
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "completed-comparisons",
+          "absoluteDeadlineMs": 650,
+          "fallbackPolicy": "interruptible-original-v4-or-linear; explicit-partial-linear-or-deadline-pass",
+          "strengthPreservationClaim": false
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 653.984199999999,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 653.984199999999,
+        "moves": [
+          {
+            "point": [
+              14,
+              15
+            ],
+            "score": 5.95944055905402,
+            "visits": 1,
+            "prior": 0.12463308971037472
+          },
+          {
+            "point": [
+              13,
+              18
+            ],
+            "score": 5.767342501082121,
+            "visits": 1,
+            "prior": 0.10285045917738792
+          },
+          {
+            "point": [
+              13,
+              19
+            ],
+            "score": 5.698479100207277,
+            "visits": 1,
+            "prior": 0.09600619107459607
+          },
+          {
+            "point": [
+              13,
+              21
+            ],
+            "score": 5.4103408330232,
+            "visits": 1,
+            "prior": 0.0719718026584048
+          },
+          {
+            "point": [
+              13,
+              22
+            ],
+            "score": 5.298512457401002,
+            "visits": 1,
+            "prior": 0.06435702115464714
+          }
+        ],
+        "stats": {
+          "algorithm": "isolated-hard-heuristic-shared-deadline-v2",
+          "elapsedMs": 652.9282000000021,
+          "fallbackMs": 524.902900000001,
+          "policyCandidates": 0,
+          "simulatedActions": 0,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 0,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "heuristicLeaves": 0,
+          "nonterminalEvaluation": "multiplayer-heuristic-value-v2",
+          "terminalEvaluation": "native-territory-v2",
+          "heuristicSourceSha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+          "heuristicWeights": {
+            "nodes": 0.3488372093023256,
+            "coverage": 0.18604651162790697,
+            "reach": 0.46511627906976744,
+            "temperature": 0.12
+          },
+          "completedPhases": [],
+          "legalRoots": 0,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": false,
+          "rootPreparationMs": null,
+          "publicationMode": "completed-comparisons",
+          "fallbackKind": "base-policy",
+          "decisionSource": "original-linear",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": true,
+          "partialPhasePublished": false,
+          "absoluteDeadline": 23904.8323,
+          "fallbackSearch": {
+            "algorithm": "interruptible-original-linear",
+            "elapsedMs": 523.7062000000005,
+            "absoluteDeadline": 23904.8323,
+            "baselineComplete": true,
+            "completed": true,
+            "partial": false,
+            "fallbackChanged": false,
+            "timedOut": false,
+            "decisionSource": "original-linear",
+            "simulatedActions": 0,
+            "simulations": 0,
+            "terminalLeaves": 0,
+            "canonicalScoreCalls": 0,
+            "canonicalScoringInterrupted": false,
+            "terminalScoringInterrupted": false,
+            "partialRootDiscarded": false,
+            "evaluated": [],
+            "baselineCandidatesCompleted": 91,
+            "forcedMove": false
+          },
+          "baselineComplete": true,
+          "fallbackChanged": false,
+          "partial": true
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    },
+    {
+      "index": 11,
+      "fixture": "p6-s15-t128",
+      "variant": "baseline-hard",
+      "status": "COMPLETE",
+      "ready": {
+        "kind": "READY",
+        "playerCount": 6,
+        "gridSize": 15,
+        "turnCount": 128,
+        "sourceStateSha256": "a489abdce55569c871ac5701e9a965d5f0134866eac1d08e015f1a9bf494bd4d",
+        "modelInfo": {
+          "id": "multiplayer-hard-canonical-v1-oracle",
+          "evidenceTier": "unqualified-isolated-algorithm-candidate",
+          "lineage": "hex-player-policy-v1",
+          "nonterminalEvaluation": "canonical-area-plus-graph",
+          "terminalEvaluation": "native-territory-v2",
+          "publicationMode": "complete-phase",
+          "rootOrder": "unchanged-prior-base-y-x-PASS-last",
+          "evaluationOrder": "existing-root-order"
+        }
+      },
+      "pendingDecision": {
+        "kind": "DECIDED",
+        "elapsedMs": 656.994200000001,
+        "moveCount": 5
+      },
+      "result": {
+        "kind": "COMPLETE",
+        "elapsedMs": 656.994200000001,
+        "moves": [
+          {
+            "point": [
+              14,
+              15
+            ],
+            "score": 5.95944055905402,
+            "visits": 1,
+            "prior": 0.12463308971037472
+          },
+          {
+            "point": [
+              13,
+              18
+            ],
+            "score": 5.767342501082121,
+            "visits": 1,
+            "prior": 0.10285045917738792
+          },
+          {
+            "point": [
+              13,
+              19
+            ],
+            "score": 5.698479100207277,
+            "visits": 1,
+            "prior": 0.09600619107459607
+          },
+          {
+            "point": [
+              13,
+              21
+            ],
+            "score": 5.4103408330232,
+            "visits": 1,
+            "prior": 0.0719718026584048
+          },
+          {
+            "point": [
+              13,
+              22
+            ],
+            "score": 5.298512457401002,
+            "visits": 1,
+            "prior": 0.06435702115464714
+          }
+        ],
+        "stats": {
+          "algorithm": "selfish-policy-rollout-canonical-area",
+          "elapsedMs": 655.4987000000001,
+          "fallbackMs": 306.7442999999985,
+          "policyCandidates": 36,
+          "simulatedActions": 1,
+          "terminalLeaves": 0,
+          "evaluatedLeaves": 0,
+          "canonicalScoreCalls": 0,
+          "canonicalCacheHits": 0,
+          "completedPhases": [],
+          "legalRoots": 92,
+          "candidateCap": null,
+          "partialPhaseDiscarded": true,
+          "timedOut": true,
+          "usedFallback": true,
+          "fallbackBudgetExceeded": false,
+          "terminalScoringInterrupted": false,
+          "canonicalScoringInterrupted": false,
+          "reusedLinearRootRanking": true,
+          "rootPreparationMs": 519.0247000000018,
+          "publicationMode": "complete-phase",
+          "fallbackKind": "base-policy",
+          "decisionSource": "fallback",
+          "selectedEvaluation": "fallback-only",
+          "anytimePhases": [],
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialRootDiscarded": false,
+          "partialPhasePublished": false
+        },
+        "legal": true,
+        "callerUnchanged": true,
+        "belowSecond": true
+      },
+      "workerTerminated": true
+    }
+  ],
+  "limits": [
+    "Isolated algorithm candidate; no strength or promotion claim.",
+    "Single native decision per variant/position; diagnostic timings, not a statistical speedup claim.",
+    "Excludes browser, resource loading, UI scheduling and device variation; not an all-state one-second guarantee.",
+    "Requires coordinator-granted exclusive CPU window. Partial units remain explicit."
+  ],
+  "endSourceHashes": {
+    "../../web前端/MultiplayerRollout.js": "645356436f1900c69837e867e702ee63c5ff04a8494d3069faa9508b4202d805",
+    "../../web前端/MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "../../web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "../../web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../../web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../multiplayer-heuristic-value-v2.mjs": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "../../web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "../../web前端/ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "../../web前端/MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "../../web前端/ThreePlayerRuntime.js": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+    "../../web前端/ThreePlayerModels.js": "a8550793e8be9e58831f79f22af718c933ea99e1f7420b18053fe4d3a66ac3ca",
+    "../../web前端/ThreePlayerAI.js": "edfa92c657fa28a617f18586191a09686336af15843a8423a07b863743e0381b",
+    "../../web前端/ThreePlayerSearchAI.js": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+    "../../web前端/ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+    "../../web前端/HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "../../web前端/assets/research-ai/three-player-search-v4-round12.json": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+    "../../web前端/assets/research-ai/three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "../../web前端/assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "./prepare-hard-heuristic-anytime-v1.mjs": "5102778691de1c56f9a7f97766f1799d0daa2b21925561a4eb4f59cbdaa5fb10",
+    "./verify-hard-heuristic-anytime-v1.mjs": "0a1f0d406822133b08d580b324d81f717f26445d3ee8e31c313f1ac971b10d93",
+    "./MultiplayerHardHeuristicOracle.generated.mjs": "0ee626bea6ec4cbc9177c43608ab623c5610f2a2ae35ab4234e4208fedb84764",
+    "./MultiplayerHardHeuristicRollout.generated.mjs": "9c4b625fc8ea13ffb3f287af451a8006e1cae5f84f14e4fa3fd1ae881515f901",
+    "./MultiplayerHardHeuristicValue.generated.mjs": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "./MultiplayerHardHeuristicRuntime.generated.mjs": "a34e96206ea77281a0c763096b7133b0353026568d25e1e784fb7ebd2ec85363",
+    "./hard-heuristic-anytime-v1.manifest.json": "e509c359ce3ca93a93cbbcfc332b440eb4d27c18c7f867fa38ca0081557d2009",
+    "./HardDeadlineFallbackV2.mjs": "cdd43cceda9f75cd0fa6361563a34e8ec6fd07ba9115a16fc85997bd4d311da2",
+    "./MultiplayerHardHeuristicRuntimeV2.generated.mjs": "89d41f1181812f65010f8b913ff52cfd6f466da04eddf02120136eb019d22aed",
+    "./MultiplayerHardHeuristicRolloutV2.generated.mjs": "391f2f5f24fe19ea11120fb0300e846e37baacbc114a38757e03c15b3231bad2",
+    "./prepare-hard-heuristic-anytime-v2.mjs": "3fdfdff484f4782cd2b5eb57ef57dd97e016495248baa4af4839bc0e5c684538",
+    "./verify-hard-heuristic-anytime-v2.mjs": "de1cc9fd88498c6ca658a516e66b61dc48c981dd7f78a71736240ad445a29d1e"
+  },
+  "sourcesUnchanged": true,
+  "finishedAt": "2026-10-22T20:43:38.106Z",
+  "elapsedMs": 25089.8629,
+  "summary": {
+    "baseline-hard": {
+      "requested": 12,
+      "complete": 12,
+      "belowSecond": 12,
+      "candidateCount": 59,
+      "maxMs": 806.320499999998,
+      "fallbackOnly": 12,
+      "completedComparisons": 0
+    },
+    "candidate-hard": {
+      "requested": 12,
+      "complete": 12,
+      "belowSecond": 12,
+      "candidateCount": 56,
+      "maxMs": 656.3940000000002,
+      "fallbackOnly": 9,
+      "completedComparisons": 8
+    }
+  },
+  "candidateUnderSecondOnThisPool": true
+}

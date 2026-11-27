@@ -1,0 +1,19 @@
+{
+  "status": "PASS_LIVE_REPLAY_V2_SUPERVISOR_RECOVERY",
+  "fixture": "one actual 2p/5 episode; recovery evidence only",
+  "sourceHashes": {
+    "web/web前端/tests/verify-multiplayer-dataset-live-rules-v2.mjs": "a6887bcf34d5151e5fbe017cd06fca35139dfbd510b65a69a8903a37d4d5806e",
+    "web/tools/multiplayer-live-audit-launch.mjs": "6f63a93a27e3d8b48866131297cfdb76130460a9fd9880c9d33f9c5d9e2f0530",
+    "web/tools/supervise-three-player-job.mjs": "a4f05cb802ad9479faae0e7121bce0ad66bc81f56fe5bbdeaa4d33e0bb63fe8c"
+  },
+  "workerExitCodes": [
+    86,
+    0
+  ],
+  "progressAtExit": [
+    8,
+    8
+  ],
+  "completedReceiptUnchangedAcrossRestart": true,
+  "runRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\live-audit-v2-recovery-run"
+}

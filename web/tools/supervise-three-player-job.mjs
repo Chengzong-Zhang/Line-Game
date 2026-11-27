@@ -253,7 +253,10 @@ async function supervisorMain(jobPath, resume) {
         await save(); await sleep(Math.max(250, job.poll_ms));
         continue;
       }
-      const code = outcome?.exit_code ?? hostExit.code;
+      // A signal-killed worker has a deliberate null exit code. The host can
+      // still exit cleanly after reaping it; do not substitute that host's 0
+      // and misclassify a bounded worker segment as an incomplete success.
+      const code = outcome ? outcome.exit_code : hostExit.code;
       await event("WORKER_EXIT", { attempt, code, signal: outcome?.signal ?? hostExit.signal,
         cancellation, progress_units: state.progress_units });
       const last = await progress();

@@ -1,0 +1,1054 @@
+{
+  "status": "PASS_MULTIPLAYER_OVERLAY_MEDIUM_RUNTIME",
+  "createdAt": "2026-10-22T15:49:04.192Z",
+  "manifestSha256": "31d049e3784655075608dc0b0006a99448be5aa0f3dc3de0fef37b3e75ea85c6",
+  "identity": "88e4504f250bc6705015419fce1a86ee2b07dcf2a4815e806f6a7449aa596cf3",
+  "selections": 176,
+  "routingIdentitiesMatched": true,
+  "routes": {
+    "three-player-search-v4-round12": 12,
+    "three-player-policy-v1": 32,
+    "hex-player-policy-v1": 132
+  },
+  "allFallbackLabelsRecomputedFromActualRuntime": true,
+  "fallbackLabels": 148,
+  "maxScoreError": 0,
+  "callerStatePreserved": true,
+  "fallbackRows": [
+    {
+      "id": "p3-s10-r0-16",
+      "mediumId": "three-player-policy-v1",
+      "actions": 12
+    },
+    {
+      "id": "p3-s10-r0-31",
+      "mediumId": "three-player-policy-v1",
+      "actions": 8
+    },
+    {
+      "id": "p3-s10-r1-16",
+      "mediumId": "three-player-policy-v1",
+      "actions": 28
+    },
+    {
+      "id": "p3-s11-r0-16",
+      "mediumId": "three-player-policy-v1",
+      "actions": 13
+    },
+    {
+      "id": "p3-s11-r0-31",
+      "mediumId": "three-player-policy-v1",
+      "actions": 6
+    },
+    {
+      "id": "p3-s11-r1-16",
+      "mediumId": "three-player-policy-v1",
+      "actions": 22
+    },
+    {
+      "id": "p3-s11-r1-31",
+      "mediumId": "three-player-policy-v1",
+      "actions": 13
+    },
+    {
+      "id": "p3-s12-r0-16",
+      "mediumId": "three-player-policy-v1",
+      "actions": 9
+    },
+    {
+      "id": "p3-s12-r0-31",
+      "mediumId": "three-player-policy-v1",
+      "actions": 30
+    },
+    {
+      "id": "p3-s12-r1-31",
+      "mediumId": "three-player-policy-v1",
+      "actions": 39
+    },
+    {
+      "id": "p3-s13-r0-16",
+      "mediumId": "three-player-policy-v1",
+      "actions": 17
+    },
+    {
+      "id": "p3-s13-r0-31",
+      "mediumId": "three-player-policy-v1",
+      "actions": 13
+    },
+    {
+      "id": "p3-s13-r1-16",
+      "mediumId": "three-player-policy-v1",
+      "actions": 11
+    },
+    {
+      "id": "p3-s13-r1-31",
+      "mediumId": "three-player-policy-v1",
+      "actions": 46
+    },
+    {
+      "id": "p3-s14-r0-16",
+      "mediumId": "three-player-policy-v1",
+      "actions": 29
+    },
+    {
+      "id": "p3-s14-r0-31",
+      "mediumId": "three-player-policy-v1",
+      "actions": 23
+    },
+    {
+      "id": "p3-s14-r1-16",
+      "mediumId": "three-player-policy-v1",
+      "actions": 5
+    },
+    {
+      "id": "p3-s14-r1-31",
+      "mediumId": "three-player-policy-v1",
+      "actions": 43
+    },
+    {
+      "id": "p3-s15-r0-16",
+      "mediumId": "three-player-policy-v1",
+      "actions": 17
+    },
+    {
+      "id": "p3-s15-r0-31",
+      "mediumId": "three-player-policy-v1",
+      "actions": 41
+    },
+    {
+      "id": "p3-s15-r1-16",
+      "mediumId": "three-player-policy-v1",
+      "actions": 37
+    },
+    {
+      "id": "p3-s15-r1-31",
+      "mediumId": "three-player-policy-v1",
+      "actions": 36
+    },
+    {
+      "id": "p4-s5-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 9
+    },
+    {
+      "id": "p4-s5-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 16
+    },
+    {
+      "id": "p4-s6-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 21
+    },
+    {
+      "id": "p4-s6-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 5
+    },
+    {
+      "id": "p4-s6-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 11
+    },
+    {
+      "id": "p4-s6-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 7
+    },
+    {
+      "id": "p4-s7-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 14
+    },
+    {
+      "id": "p4-s7-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 4
+    },
+    {
+      "id": "p4-s7-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 22
+    },
+    {
+      "id": "p4-s7-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 39
+    },
+    {
+      "id": "p4-s8-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 16
+    },
+    {
+      "id": "p4-s8-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 35
+    },
+    {
+      "id": "p4-s8-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 31
+    },
+    {
+      "id": "p4-s8-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 50
+    },
+    {
+      "id": "p4-s9-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 16
+    },
+    {
+      "id": "p4-s9-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 60
+    },
+    {
+      "id": "p4-s9-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 21
+    },
+    {
+      "id": "p4-s9-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 58
+    },
+    {
+      "id": "p4-s10-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 34
+    },
+    {
+      "id": "p4-s10-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 63
+    },
+    {
+      "id": "p4-s10-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 46
+    },
+    {
+      "id": "p4-s10-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 33
+    },
+    {
+      "id": "p4-s11-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 74
+    },
+    {
+      "id": "p4-s11-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 63
+    },
+    {
+      "id": "p4-s11-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 43
+    },
+    {
+      "id": "p4-s11-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 86
+    },
+    {
+      "id": "p4-s12-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 85
+    },
+    {
+      "id": "p4-s12-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 82
+    },
+    {
+      "id": "p4-s12-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 8
+    },
+    {
+      "id": "p4-s12-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 89
+    },
+    {
+      "id": "p4-s13-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 150
+    },
+    {
+      "id": "p4-s13-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 59
+    },
+    {
+      "id": "p4-s13-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 20
+    },
+    {
+      "id": "p4-s13-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 101
+    },
+    {
+      "id": "p4-s14-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 91
+    },
+    {
+      "id": "p4-s14-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 201
+    },
+    {
+      "id": "p4-s14-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 35
+    },
+    {
+      "id": "p4-s14-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 129
+    },
+    {
+      "id": "p4-s15-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 41
+    },
+    {
+      "id": "p4-s15-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 172
+    },
+    {
+      "id": "p4-s15-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 62
+    },
+    {
+      "id": "p4-s15-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 96
+    },
+    {
+      "id": "p5-s5-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 9
+    },
+    {
+      "id": "p5-s5-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 12
+    },
+    {
+      "id": "p5-s6-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 13
+    },
+    {
+      "id": "p5-s6-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 21
+    },
+    {
+      "id": "p5-s6-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 21
+    },
+    {
+      "id": "p5-s6-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 9
+    },
+    {
+      "id": "p5-s7-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 13
+    },
+    {
+      "id": "p5-s7-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 20
+    },
+    {
+      "id": "p5-s7-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 16
+    },
+    {
+      "id": "p5-s7-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 29
+    },
+    {
+      "id": "p5-s8-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 7
+    },
+    {
+      "id": "p5-s8-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 46
+    },
+    {
+      "id": "p5-s8-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 27
+    },
+    {
+      "id": "p5-s8-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 42
+    },
+    {
+      "id": "p5-s9-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 31
+    },
+    {
+      "id": "p5-s9-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 27
+    },
+    {
+      "id": "p5-s9-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 36
+    },
+    {
+      "id": "p5-s9-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 64
+    },
+    {
+      "id": "p5-s10-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 12
+    },
+    {
+      "id": "p5-s10-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 29
+    },
+    {
+      "id": "p5-s10-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 9
+    },
+    {
+      "id": "p5-s10-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 24
+    },
+    {
+      "id": "p5-s11-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 45
+    },
+    {
+      "id": "p5-s11-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 34
+    },
+    {
+      "id": "p5-s11-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 50
+    },
+    {
+      "id": "p5-s11-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 54
+    },
+    {
+      "id": "p5-s12-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 55
+    },
+    {
+      "id": "p5-s12-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 70
+    },
+    {
+      "id": "p5-s12-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 14
+    },
+    {
+      "id": "p5-s12-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 74
+    },
+    {
+      "id": "p5-s13-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 21
+    },
+    {
+      "id": "p5-s13-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 72
+    },
+    {
+      "id": "p5-s13-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 12
+    },
+    {
+      "id": "p5-s13-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 39
+    },
+    {
+      "id": "p5-s14-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 31
+    },
+    {
+      "id": "p5-s14-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 97
+    },
+    {
+      "id": "p5-s14-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 60
+    },
+    {
+      "id": "p5-s14-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 39
+    },
+    {
+      "id": "p5-s15-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 50
+    },
+    {
+      "id": "p5-s15-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 68
+    },
+    {
+      "id": "p5-s15-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 63
+    },
+    {
+      "id": "p5-s15-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 64
+    },
+    {
+      "id": "p6-s5-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 15
+    },
+    {
+      "id": "p6-s5-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 18
+    },
+    {
+      "id": "p6-s6-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 19
+    },
+    {
+      "id": "p6-s6-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 11
+    },
+    {
+      "id": "p6-s6-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 12
+    },
+    {
+      "id": "p6-s6-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 19
+    },
+    {
+      "id": "p6-s7-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 19
+    },
+    {
+      "id": "p6-s7-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 4
+    },
+    {
+      "id": "p6-s7-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 31
+    },
+    {
+      "id": "p6-s7-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 8
+    },
+    {
+      "id": "p6-s8-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 23
+    },
+    {
+      "id": "p6-s8-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 19
+    },
+    {
+      "id": "p6-s8-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 6
+    },
+    {
+      "id": "p6-s8-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 28
+    },
+    {
+      "id": "p6-s9-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 15
+    },
+    {
+      "id": "p6-s9-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 11
+    },
+    {
+      "id": "p6-s9-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 24
+    },
+    {
+      "id": "p6-s9-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 2
+    },
+    {
+      "id": "p6-s10-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 26
+    },
+    {
+      "id": "p6-s10-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 40
+    },
+    {
+      "id": "p6-s10-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 21
+    },
+    {
+      "id": "p6-s10-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 14
+    },
+    {
+      "id": "p6-s11-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 35
+    },
+    {
+      "id": "p6-s11-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 51
+    },
+    {
+      "id": "p6-s11-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 79
+    },
+    {
+      "id": "p6-s11-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 30
+    },
+    {
+      "id": "p6-s12-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 54
+    },
+    {
+      "id": "p6-s12-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 29
+    },
+    {
+      "id": "p6-s12-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 45
+    },
+    {
+      "id": "p6-s12-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 42
+    },
+    {
+      "id": "p6-s13-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 61
+    },
+    {
+      "id": "p6-s13-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 14
+    },
+    {
+      "id": "p6-s13-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 80
+    },
+    {
+      "id": "p6-s13-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 11
+    },
+    {
+      "id": "p6-s14-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 109
+    },
+    {
+      "id": "p6-s14-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 49
+    },
+    {
+      "id": "p6-s14-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 52
+    },
+    {
+      "id": "p6-s14-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 47
+    },
+    {
+      "id": "p6-s15-r0-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 25
+    },
+    {
+      "id": "p6-s15-r0-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 37
+    },
+    {
+      "id": "p6-s15-r1-16",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 69
+    },
+    {
+      "id": "p6-s15-r1-31",
+      "mediumId": "hex-player-policy-v1",
+      "actions": 37
+    }
+  ],
+  "inputHashes": {
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\protocol.json": "1169f77fcf987eb32a932bf2ec08c454783c2cc511a09b60ecbadbbf2f6b292a",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\manifest.json": "31d049e3784655075608dc0b0006a99448be5aa0f3dc3de0fef37b3e75ea85c6",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerRuntime.js": "617a9096cdf8d0ac880f039f295ac88087704cabb01c388eb819a289675ff842",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerRollout.js": "e367789674e78af40d39e8ebf7d70d19e2d2456cf80642a2981071d03389ed55",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "C:\\coding\\py\\line game\\web\\web前端\\AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "C:\\coding\\py\\line game\\web\\web前端\\AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "C:\\coding\\py\\line game\\web\\web前端\\ThreePlayerRuntime.js": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+    "C:\\coding\\py\\line game\\web\\web前端\\ThreePlayerModels.js": "a8550793e8be9e58831f79f22af718c933ea99e1f7420b18053fe4d3a66ac3ca",
+    "C:\\coding\\py\\line game\\web\\web前端\\ThreePlayerAI.js": "edfa92c657fa28a617f18586191a09686336af15843a8423a07b863743e0381b",
+    "C:\\coding\\py\\line game\\web\\web前端\\ThreePlayerSearchAI.js": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+    "C:\\coding\\py\\line game\\web\\web前端\\ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+    "C:\\coding\\py\\line game\\web\\web前端\\HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s5-r0.json": "a1afa208b73cef3813c2ee90b9b6376631495dcbc589c2465fd39469b44d0a5a",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s5-r0-3.json": "3681ef7fc13226a2b07c543463222d6ba9ddf37c0ca71338c5759785d9ef26fe",
+    "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\three-player-search-v4-round12.json": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s5-r0-6.json": "041c15e1fa5e9918e4e119b2e922f4dc17e52b84cfc29bb2247b9656b2e1ec2c",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s5-r1.json": "b0b5a949e244f991ec73adb7512b871e9e9d294ca3df82b167e557e13da5a8b5",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s5-r1-4.json": "8c5e4f3c59fff911287a6eda2cfae231ebca6e6cfdc9e4975c8dd25d765c5057",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s5-r1-8.json": "9050a12573f8c77ae8797f6c65f7d8572351de303bf195da99eb673e0b02f9c5",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s6-r0.json": "f7288226d6b34b4d53bdaf40220877b9ce1f57fb24489a8906a58191d91ce16e",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s6-r0-11.json": "00a979fbeabfb7b30a1aad438d68a27cc88acd995ebb26998acbec2d6d26e1a0",
+    "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s6-r0-21.json": "6706b632d4011509ff726d44f67e176f798c99477fd746bb37916f4ac2043f38",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s6-r1.json": "e35471089f656d856ab2f2fb56c95ff22a9f764c7db1fca64f2d9c41b4ad6532",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s6-r1-8.json": "c308c0e97ea29f7640e982b0d2b024d4dc85754e240904efdb4072409aeffe56",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s6-r1-16.json": "fcaae6a372ed9d907c6fb1325ade22d3bab16da9fe16c0f3f4af552b49ea426f",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s7-r0.json": "874f1fd29c17eddec34be73c0bf010a46e0edfea30b6041eef91d22b55b5ae4a",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s7-r0-11.json": "db1599140b6455a48a1485bd12ed3dbe0f234c4caff8374fe00f1a7ceee2a056",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s7-r0-21.json": "121e79c42a2af40657d18459abf5b83652a8f5ccc12569607a050a2cc601bf8a",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s7-r1.json": "dd9be0ee9a28215d212109fa0d99396794b691701377059bae50a77cea2f03dc",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s7-r1-15.json": "ae80097c9e960bf273ad1f2d4c9afead6e062871bd6bf9c898dc6aaded2f3253",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s7-r1-29.json": "845cf27f10652a95f5fdf10166895f56ac1d14b5de98d9ffeebba8624987b775",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s8-r0.json": "cd1ad659162df484801b4dbb48857aa617a6a85e4c1cc7840c3589549e448bd9",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s8-r0-16.json": "30d7c6d7f2b6080e91a1279adb74b2ab0d8c949fb4b0a4a69b74da5acadf0188",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s8-r0-31.json": "7083392f2fd71a4de6239ae51c6d656e5d13413ab0897dde83b2942bf5df91cd",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s8-r1.json": "dbe16d2bb24abaa3398c163432b8a9f37ebaaafa4a3c7f520b70d3c347adadae",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s8-r1-16.json": "7ff13f36812b5a0005a03a0c16a19280ce9f20efa8e97ab83d8cbd467008f676",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s8-r1-31.json": "fcb94bc5c42cab9d5a7cd31623834b4668ba6af3a097f4a947c1a89b7d53c7bd",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s9-r0.json": "7017ee8f335924b0d6613496acd00e3f7f8615883354a16974a597abadb78213",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s9-r0-16.json": "12d8e78e77e173496088adb026c996e81b9bf91ade788e81a7b8ae92ba174311",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s9-r0-31.json": "8085714da6110b7a4abeee05c69078ae8d9b4aea0e73b89b297695ec5cf3e694",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s9-r1.json": "7bab9f5e73a54e2472867520a3739da87077db6924ad7e41c8958768158186cd",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s9-r1-16.json": "700225148efd67b3b6f51136c24066d1d35200dd707dd6fb8bde075a716480c6",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s9-r1-31.json": "e8030f506ca4c869d5da61440acfb8241ea93de86aa071c9ba3e61eae423d580",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s10-r0.json": "dc6e95a3b479430c7ffe809b082d8289424f79b83d98b49c51a854fa423fd6b9",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s10-r0-16.json": "d61f390b254b85a381d1ab3c8aa449edbebab03b501c33ee7cc1b17b6405266e",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s10-r0-31.json": "762cf9b0db523a88f852a8507bc60402255d7bed66c18bad7a65f9bb21b35138",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s10-r1.json": "17f31d5277fa725a13e8209fdf49c4a1becb585cb85a33f6dc49c40c673c73c0",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s10-r1-16.json": "6bbaae7ee9dd5afc1796ed6e8f3578ea15e2eda2ee09dd1bf9d4dd699496b40a",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s10-r1-31.json": "2a23e61da71d08dd33156e3150fb776a132bed6834160a5f075fa2ce3d43f27c",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s11-r0.json": "6f9d6d291ec32c32884b9a293197e045d04716d435c6ac2b73931f1ee644cdcb",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s11-r0-16.json": "2200fa353a1ddd2aea301649d1c6bfc522155274b3cefe56652cc31c5524e4f7",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s11-r0-31.json": "939302ccf43a67c479b476fff331f20c5e1799d7138db19608422dbbcb22c804",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s11-r1.json": "1a2e49dd4daa4e4bcb30d3c89d7b7593e8a0035974564362b3cbbe67e4db903a",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s11-r1-16.json": "5e7dc63e9ef30fb36ed7270e199aa9d315a7ed4f3acb03304290f257e821d7c5",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s11-r1-31.json": "c813a8158be0555b08296ec06c1b41aafc0b4467265a2b495554be4203681543",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s12-r0.json": "49efca0f6cfee881bea2f33c382452a099fe641f7edee4eb5f6f88ebe19727cf",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s12-r0-16.json": "8d77b666a2cccd7eb60a2b1bb7a17866d42f9968eaf4d55832db37e3d53fed29",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s12-r0-31.json": "9278f5ffc2ba90f91f277ac8e9a50f39f30061f664b68643e2c0428c472d0731",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s12-r1.json": "e0f16a8d4c2206e3306b53b53542f8bf7ece619a92043deabad94a3d31139de1",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s12-r1-16.json": "d3adaaec5f6a60644cc651f5ac8a06912657d09ac96abc1e48d7feb2b92c34bd",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s12-r1-31.json": "7467c37759032d98e455580db79d572997abb062fefe16f6a6e7fb0dda6aa354",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s13-r0.json": "54ca6a24094193159b6855dd4568cdaf49f595b85ac6faa7e65001fb51df89b0",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s13-r0-16.json": "67422a886784eca39f216f2fbbdc5b4da66e6732c550045a8ad142479c00c4c3",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s13-r0-31.json": "38e7c1df0ce4dad20538b21ac8ebeafd1342b05518309f4278799f9245a0ef15",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s13-r1.json": "322f611e60c18b37b4f9250cc889c8c6a265afeaab505681bf7522d7c84ca1f2",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s13-r1-16.json": "52e801e181e55527b7a9e2feac3b7d99e1f7c282e7a71c729b95ce158fac32f9",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s13-r1-31.json": "8b96cdc38a9fbd2c07a6b9ee95da8628a3b96bcf9a9dc1a7480966a3c52d83e4",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s14-r0.json": "20dff032a2edd0ccabacc210d9ecf9f3e450c223da7481f25b7efbb6cc4e2ec6",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s14-r0-16.json": "53f06e39c5b86c905c9c422fd3c46db40241cdd7dd10d7176561ff81e531fb71",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s14-r0-31.json": "ae93a7ed80ae8523e0f17c2c116a4f12ce2b36c85a58bf0a6cfdc394bf320dbc",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s14-r1.json": "202dc40d2a03f5a96d04ed70c1a398e69c5dfc060f89dc3e4366775d8e26fdcc",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s14-r1-16.json": "d017de12064e54452a78fd3473e4a60b2907166a068709696468714e770b077c",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s14-r1-31.json": "d7ec9a478ff4c07b8473ce6b553be48200e487ce65ffc030ebded2c5028286cd",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s15-r0.json": "e99e2293cc60d8b798624145264257f2f281a5b971c8edb3a06ba927d557e4aa",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s15-r0-16.json": "3ad13ffc5ad03c067334ae8b19f2268fa3a3206ab734b8ef6b40b0b3346aa229",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s15-r0-31.json": "31ce2cfb178abe88318d633d28a3ca941a05f1cef3c2966a26c3c6f5dbc2c553",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p3-s15-r1.json": "c3dc2e4386eb69080ff31e040f2a011b5951e6eae46997de3a93a19aa5019eae",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s15-r1-16.json": "66afba092ca1af7798576020a209d32ff4ca21c5a7e5afa7d181a084c18b84cd",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p3-s15-r1-31.json": "7142b6e61969b80a742974bb52745956ec2738fb5a43d7269adcde5d9ea7c345",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s5-r0.json": "314be795cfabe6f82775778967d11945d6e57a78590995b443c4e83e7c64d8c0",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s5-r0-16.json": "ebd6cbb893f497a453d4b2cf35bc7c2d6eaa20c4cd58fe23ddab0f86caba9fa5",
+    "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s5-r0-31.json": "10733e10e2fafcde938727489598e1c263139bb41b6157729cab6668023e5a42",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s5-r1.json": "68c11e61f9505905bb67d466f1be6f542b7392d805f7d32f0840b9c45627c3b0",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s5-r1-16.json": "177fd9f39df71c4de287b2bfd6c2eca80701d2dbd8058364e3a650a6b413eb66",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s5-r1-31.json": "812edf1c8879af07ee70c97836906a7ecda2c87bc11913f136f8c7d09209c238",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s6-r0.json": "22cfc67ecb696d2b6d8e228bd2755b3f297d3487818f4a78ae07c9a370c36caa",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s6-r0-16.json": "7e4d37261e1ec91fcad069399dfd001def45e400fdbaf87f205b6f6cdee8c4ef",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s6-r0-31.json": "a4d3eefbd50af0dc4a56d2ceb3d128670d254c0abaeb853019413d96243be964",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s6-r1.json": "c024e6ca3d27dc3053abd8451fe1d8a299cf57757eb907d2bd5e739a73d66f99",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s6-r1-16.json": "2b88606c3f7ca8513da121f28e998b4f4d1623c96de01880616c236e6c8ba026",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s6-r1-31.json": "31b9c7fc0d00919538728d5384bdae6b02f5cafd32b83462f1231acad61069cf",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s7-r0.json": "8a8c7f2e7c0be133e95cce0265cf0b6172b08f83ab078f844a6ea4b5cb2d17f5",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s7-r0-16.json": "3e82d8df97317d50a0328ddf2f871630dd7752bce8f705ed797bb8a17c6ddec3",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s7-r0-31.json": "9caf2e44b421eb4598ff359d6ec79134e02a4db2490204eba944be877f0ab3ab",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s7-r1.json": "5a4a7554ecd665eb214e01cdf56fb4cbd44056147327ec828e4b232805e0a25d",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s7-r1-16.json": "5a5847b72f01df18cfec8399137582a3bae99428c56bd913ac41c58595a2a6ae",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s7-r1-31.json": "491d1640966bf40c9140cb015399be989b7bc515ed59b62a99771b1cfcc4d85d",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s8-r0.json": "92144d3e211d8f5c16d26cad085587a26bb6b93279aae2ebf6e6d3a80052bdcc",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s8-r0-16.json": "7f8df29e06d50568db00fdfc7736f4cfb19a79a28d4b172904e5fb8922c1203b",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s8-r0-31.json": "8a028b8c63fe555fe0dcb8d7b3e8240613ca0991480080546a858c3c2da5f4d1",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s8-r1.json": "685a8081143499d47cff526f4c625ab16b83b0e20412753c363b34a3ccfe5f37",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s8-r1-16.json": "365a8d746ca8ef55508e2b7f5e1bfedcc3ecf1f864d1731fdbbb2d65b3403980",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s8-r1-31.json": "573f803a23b7baad464c71fd84f62d0948f02f71e1500c60de4ef4af90164d08",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s9-r0.json": "32e6b0558e0a92afdc369e15bcfaf1ac4929a9a4d8f0dac85045c8ba9fd6ec56",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s9-r0-16.json": "1bd225749415dbbd31d1c266c7cdf577a1df1dc41f1df1d4f75ce2f05c8e59ec",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s9-r0-31.json": "5588b4d8ba9704bc295daf900ac9e1436be3f3952a48b8be155cf401c2ea706d",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s9-r1.json": "23b936f135c6718d27564f165d77d2423dbc03118e812bdb0dd5a82f85bee6ac",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s9-r1-16.json": "3e2680b615bebdbf78a7bab81dddaa163b2fefcad342891e355371685d240993",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s9-r1-31.json": "6904d01a3d27ac2d2bfa79d3cb37445f2a5ad10efe3e74817c8c8df240883056",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s10-r0.json": "d6189894a17abc127defe7d3f83bebf8c74c4166c57fc155a2da32f799f57abc",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s10-r0-16.json": "ae3389487a0b5951a4b8ebb9cdfe759fe316500c22973c2a63b8ea60711e47ce",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s10-r0-31.json": "b8654d7dd54aecb7364af120cc9f8b473bedeb6b9475fcff408f2c621a4fd726",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s10-r1.json": "01a104fcae2ad3276fef9fd25f359305fcfe3766b9d563b02d708eebd2831730",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s10-r1-16.json": "67b312c39948a9a229cd99268492151bc29415498b8dc5e85059197c3b105cc9",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s10-r1-31.json": "4c917b4c7ee23d04d5d82bb7276a87aeb275015ebde1b059c2cfc4fb177afe3e",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s11-r0.json": "6596b9e5c6c57fb35bf070831e5f478c678e1fcceb8d640e73b781b200763390",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s11-r0-16.json": "c8d7738f98d585c9047f1bd07ef5aedf48b277ea93b33cadada4768882138476",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s11-r0-31.json": "91fc928c1ea7f432f9befa5916323f67a25620ef2d36d32516746903de9ccfd4",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s11-r1.json": "b3506bca7e41da6f06ff79c61fc19b2153281adccacc8dc482ed84184da81340",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s11-r1-16.json": "4bf3570876fff3697b1aa0705f450dee15a1697b352d243b4b94e3e01eb9c6ee",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s11-r1-31.json": "1a9d960c9d715efab4f1eeacfbbe8d0adb900fe882d0423da5a0c052e43be3b9",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s12-r0.json": "bd4927afa2deb19225eb5750c4b2a2a9bac9bcb1cf61d6d1bb7b03217ab7ed92",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s12-r0-16.json": "10b912ae5d3d2a89e6a17e8e8ce9d5c15c26a560ada857caba21ce7280bf4b1f",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s12-r0-31.json": "e5672be61ab2ca5073957e83fb4bfc234b5aecea1140617bf5025ccb56d4d7bc",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s12-r1.json": "5a2d80a6aab427b23baf3f897962d3562a04b62fa277d089f03f84eff160ebee",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s12-r1-16.json": "5a2ac511536d52baa01fe4a631de2300eb524744be207ba72fa145914e98c9eb",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s12-r1-31.json": "a3eb43f721d8c1ea85f5ce1302aa97ac0647c88bf0dcabd867401c604190b262",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s13-r0.json": "dfbdc760d0ce22167bc58cf9efb19a8d27946e6b26c62b2c4fc901260431d1e2",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s13-r0-16.json": "a010ce94e2a1e9c3ced7d6e1a7e861848b9726b3b1ea0a65c838a79eaf8a346b",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s13-r0-31.json": "405e483e1472eea702b65891d1780702299f8fa0f03091cf0d5457a039b0b58b",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s13-r1.json": "acd429fa3a52a8c6dc2c18b9799fb5e349aa2914b311199c7a54c00a272af211",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s13-r1-16.json": "509bd948cf0f09583287de8ed8688ad189317a4edcbaa10cf0c9739030568749",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s13-r1-31.json": "634252142a9dc83ecde8920b1d418282ae2917463167a6131c565c30163d67ee",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s14-r0.json": "96865f1fa89c3d39fbd10032c472c71846a60151ddb79705d113034e4e273508",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s14-r0-16.json": "8678b1e21a7349e6cf86e189ed51dcf7cdb17ab07ccf8cc0e4ef22e1b0e4db01",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s14-r0-31.json": "3a61ed1073b80d218f624f80d6f2c72ec442fca9dddba49ed0376b1a462ee7b5",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s14-r1.json": "cf690a60250f664b8d82cf925e725b1bba7275598cc468ed6f55321644844e8b",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s14-r1-16.json": "95a68a770f602a82711f8c75f6eb175e4ff37e8a093d8be182622ed4d3012d0b",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s14-r1-31.json": "bae4c9ff19d85cdf5b851b30bf80e50c837e6b1a431d78dd2fe20ba019d3f676",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s15-r0.json": "e6fd4a039ed8a4196a10e87049ad1d14ad4ca503dbdb18ad3534d0bd2537e699",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s15-r0-16.json": "aa91e2f01f769a7f6773be80e4b1ee73acf47df49109081a5ac0c26fb981a4bb",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s15-r0-31.json": "bb0a92ed4360aaae3f97c9603cb14f5862f4461891400343cee96306affb4217",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p4-s15-r1.json": "d22b4e48974102f92e0b23fc7ea89dd503da233a891e617a042ec28c7dc52f2f",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s15-r1-16.json": "7110ec13be7f1dc892d122d09671b025bf6a29e2d24ed61b54e38df67d2d3cc1",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p4-s15-r1-31.json": "d4926b2feeec0123221a61d063f885c156b4a8399a26c066e8905ad70bcd22c2",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s5-r0.json": "54757cdf2e92e9296abec34c00aea753cb8156824babfae3946e3a34879cd1f0",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s5-r0-16.json": "afbd0eb7e0e12a7afd5d841fea29ebeb679333ac4ecec585c422b3952768ec76",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s5-r0-31.json": "510e59601a70380dd695a4a04741ecbd6c8010f672b3c648fa06c22d646cfd6a",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s5-r1.json": "2d8673df30e26df8dc571527da6915b75c795eeec2852f15790f42428b10ac1a",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s5-r1-16.json": "3989e8a8c7db3b29fc0682c8a740aa67e84031d920ca74af85a95059eacaee53",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s5-r1-31.json": "8957c201521aceaaa0a1e771701f4789a75493f20dbf983860cbb700b34c46d2",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s6-r0.json": "c78ce4606d8f6239a8316699a98825159b9eeb36924113c71a9dc97ddac3685b",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s6-r0-16.json": "ab071879141350892e6689ecc14eb1ed578b7b50fe7160cab3d50a5256412450",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s6-r0-31.json": "eae04872b77a0585b12784af1b964c319965bde71a9ee7e283913dedd060e5fa",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s6-r1.json": "f3a3d36d7f87690ddbdbd6e07c90dd85aa3e99ca47cd848a6912067d43079b48",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s6-r1-16.json": "6e16209ebc3d5559c4a30a5e497bf5cfd8d724de44e7059ae9dc133ee2fdabfb",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s6-r1-31.json": "caa430b4712058160029114de504f0cd9dbe93d24146d108939187f90798c527",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s7-r0.json": "94e65ec93e785ab21d352a0f58b6059688119b7c24f11bef606500d5f94af050",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s7-r0-16.json": "eb689a27fbc00ab72c2b75cc348eb2b93813c6857d096745e3c50017387d85d7",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s7-r0-31.json": "9bea1a17325dcf5131b963cb9c867481ab25b4c9fe930a2435c3f2f039b5da35",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s7-r1.json": "b7f2b4d0c18a4874004ae283d4165429fa310dcd5d21fcf6ca1ad03eb0058b40",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s7-r1-16.json": "b599308aaa959c07c0e35054df7bd5dc87462c6147bbb49a6f19cdd6475aec08",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s7-r1-31.json": "3fed4c3342bbac01037c5b170d945996aefbb66a4c119fa2bddd30523c359395",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s8-r0.json": "c4f4763daf5a9129d42be082433fae4b7702545d2461ff8d54fa16f213f82054",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s8-r0-16.json": "d9a4966ff1e257789e2bd6d257f738491f9a84a688f3cb97fa03d22ff88af93f",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s8-r0-31.json": "de00f646106c28b2c53ee5d3ce2add92ed8146beebb0a0019c2c658aa0884888",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s8-r1.json": "a1e891caea5e371d44672b0fe2c5de195895bc22aadd240c282c7d6ce795ab7f",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s8-r1-16.json": "359f3e3da61f40bf08393112288c25ee4b5f72fb66f0ebafc69c4703aeed7466",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s8-r1-31.json": "96680bc8bcba4b37ae9fa95a360d65f98e1ad873adc49c18cab72288267eaa15",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s9-r0.json": "1031fcd84473c58638ffd8380fe1900f9aeb0f7fd0190f71f42069c985ba55d4",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s9-r0-16.json": "2cd1c49e62f8de9c1246b7f22f5bddb91ae37a7fe613d8ac163f2bcbad96c601",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s9-r0-31.json": "26a9bc0a4ef4b34aeec48f4b3461399c3732ffe1d3b22853bd6d4b6b0bb28b50",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s9-r1.json": "88d88f0f8836d9fc2e6a48ea224f84d45fd4fe07a1283183cbe8b33c84ce0e2a",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s9-r1-16.json": "f35db2408da7cd592c09865741e8e5beb7c8352b891113df5032ef46e2b7401d",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s9-r1-31.json": "437e3ed7ff95d06484af29085b19f465d97f5bc3a367b4a4a835aa3b5031bf2e",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s10-r0.json": "54f092a5e60c877680431d65899f8aecb78532c8e4d2e4e19e93ea5efad9aef3",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s10-r0-16.json": "f67110048a9730ee49b52b3dd82d7d224b83f7440e21efec87f59269829026ee",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s10-r0-31.json": "cd20d05caf99ae2a448245cb90a6bc9d940f03d2b75326a4ff85e4f01f1a9d0f",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s10-r1.json": "4085d7484376ce92a94d5590b474678316a5bcd21e1074976f5ba9ad33fa7e4f",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s10-r1-16.json": "f8995f34775051c9bf78d34bc0289ae1907458765391d78736e06ee691bc7d01",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s10-r1-31.json": "77c1f8b80227148d145f39aca881a97bdac040d68c035c282322828687141a07",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s11-r0.json": "236bd31dfbb0a5d70a323d75d6b21bbcd2bee46568673ac91884719bd122a8cd",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s11-r0-16.json": "d5655d45abfc3121173d4b09f53eb5e2076158f298978e3bbc32c33f2f5f70b4",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s11-r0-31.json": "55fe8dab29f7171df49f3243c3de6bcda5240eb767ecc195a961f5c7cad2317b",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s11-r1.json": "adfaca3516525e7cea7ce5fa44fbac758e7e17709ee01c36380b9fa4f537d3b6",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s11-r1-16.json": "34ae1c93ebd9c4fcb5d1258d91d9126da0a2a90b190f955d4ad6e2d74c12c031",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s11-r1-31.json": "ccf40b41df74ebf500c8ca1e8880d28c72afa33dd71b8e1c0a334a12ab22c5b5",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s12-r0.json": "e7d5cd5b1ce49e994c3e18333fddfeb9430113895a7ab01ef41f03e17d1b9e8f",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s12-r0-16.json": "fe4eb1e42b023e02ba37b6190fe8863c10439f75c15dbea40f42f6f7c1b42fa1",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s12-r0-31.json": "877d50ddbfda9705ef425b62024701870953f1fe3e7e468ba1821e83301be1e0",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s12-r1.json": "e6a8ab70b6d45a412ea7ffd7926d8324e741032489ce0e6e0fd7bbb154ef908e",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s12-r1-16.json": "83b3c7bbf2079b15da3aa362ed6383517f7b5292723ede3b42d99390ca24e2a6",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s12-r1-31.json": "900cf849e59411d8c0e8740876f21ad45c27992ca08b21af4818c7ef6f1c8247",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s13-r0.json": "d6c9ee0dc165b0a8d2176a98bdd746414fc3649a3b89e7c0d54707f1ce0b6d29",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s13-r0-16.json": "add3e7cf0a363f671e0efc1d0a5625989bdc4fd1547735449ae932801451ff40",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s13-r0-31.json": "82bc3342ab9f588c79b10f33bac9a74ef0fa0243a6bd49db4f409f8edfeafb8b",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s13-r1.json": "3f0274da9c5ca26a68ee9a7ca234cf0f158fe6f1c12e2e178d4609a2f4290b7f",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s13-r1-16.json": "08cef520552b399e4c13ac1d6386307d8a9074545ca09699528e2af7ddf63e96",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s13-r1-31.json": "8d55170e4e86a555b256d2b053bfccc4c0e82c5c0f0cea252a02b14a0535c500",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s14-r0.json": "6bf95e46ae2ba1e954b7f0e467f2a72bc427e83223c320130cf115179f756040",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s14-r0-16.json": "b9d4ebb2a5168c28e487c7831a74890c096891a6aaa8e6644ca5c7937fb259a1",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s14-r0-31.json": "af1ff36949ed6975a4a82fc67f71c23002fa9c8d13970b7c15760424b155d847",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s14-r1.json": "209aac783be7baf224a2caa04074f3c1f333ac83e1cf8e3fef0a8284dce9dab1",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s14-r1-16.json": "4f288666a7ebc1bc0314897fd02beeacf4f55561dca83406ed85a59e7fcf9e9d",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s14-r1-31.json": "e278b0b0cb90ffe1b065f5baed1aa76d59b1be1d0d05a47960343a60f3689781",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s15-r0.json": "fead22a3c8b0fe5120ff0cf8ac21b510400e4aea8e4e57006efaa6e128a6d712",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s15-r0-16.json": "d67b2bb3837ff45adb59e819077534ef1f3fb59026b75ff5d25c0d01e8a64024",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s15-r0-31.json": "9b1f4415a81a0d7e885b8133e3e24fb98e8a523599d8bf32ca32d68cfa9aadb8",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p5-s15-r1.json": "70b56aafffb4462560c42665aeadaf1dc686eb2541048532f8010a5d1df9b205",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s15-r1-16.json": "1102fb1f7ab3217de75d387bf93b0897a588b97c31a2a6a3715ff3c8225de381",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p5-s15-r1-31.json": "2f0b9c418b13e5f1fd7720f19693ddd2d4e8cc0c7052334d908735cbd115ac87",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s5-r0.json": "ad9e7dad6c42d650462bb146f5ff690ffc791e6f1a05951170f2402b961b5b25",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s5-r0-16.json": "a8739a061dc0d4262fea700662424ed262bd469cc08b9b44ffa62c78fb842bab",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s5-r0-31.json": "6d47c3f59ad33b2bc905067ab27386ffc3ab05d349d968917d2fc932ae195612",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s5-r1.json": "880878d25942dd1019a7ace3a330b0bc345013ac9c046fdc102ebeeb906f9ca5",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s5-r1-16.json": "23a1288a55179898a5c1739a6b02741c876d36fb9260c83fbee756c74bc23500",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s5-r1-31.json": "165b076285761d97b1b0d8c0e2b28451e800e3e9be8c2259292daa7d37dc7322",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s6-r0.json": "bd1a63aac3616c84de01e7a8a724f956f4b7524191a5e2958070b2c0fa6a750b",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s6-r0-16.json": "9a75af51757ba063d42f3308f6ca9c71d4dec6c0a0a01dc735430fb45dbed491",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s6-r0-31.json": "cda2eb59c7ba9876b7e8a0b0d6a9ba04497185800f36a5a9153b3879436262c4",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s6-r1.json": "0c2f958737d687f9068990b04b6e427fe489449305925d43e4d115003597211b",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s6-r1-16.json": "92a6e93f33e05d52eb3d79eabe6a4c7bd9248af2a4e27e928d421805af8b7766",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s6-r1-31.json": "bfb0db35d7bddadcfd5cd922a95179ba52080c95f7748dfc35f7486655fce62d",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s7-r0.json": "13771dda4812b658fc1d140904eaef2b7dc5618aa49c0b23abf689f44c6e814e",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s7-r0-16.json": "67688f4e84c5b59995a7b6cf9c768c7ec35384b537b55eb19599503b76616175",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s7-r0-31.json": "a98a400fc995c5eff4fc0398a78335d8e62b63a9b9661fbfd40a13d4ec187d40",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s7-r1.json": "8b8fb6e335cf6ebce37b523e3f8d64bc740664ddfc342b68e2afbe9134494986",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s7-r1-16.json": "886cdad2d8be8b7863a30ad84bbdb4d8f959100586d5379080163b459311fa31",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s7-r1-31.json": "40015c93d61c6fbade537a86dc96a34ff94b58e6c365df17b362337b7735a0fa",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s8-r0.json": "32822f8b9ecd11c2a9d084d625d91848746faf4475395b8577e64f11f06f89b9",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s8-r0-16.json": "64b9b12b4b577411e0403d9c96d601b4c88251a5089269b1fe075bb2a3e430c1",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s8-r0-31.json": "5ff58d2d82154c196b87cbb6b9d765e682f3b27ef7c23e22b55eeceb069c76e1",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s8-r1.json": "87cb9b1d025de94d0a11894e7f7b8383a639406c38a33b66f299df5e2c9b98a6",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s8-r1-16.json": "4d7f1ac43c2297afe20d6449ed596fc5465e1c7733357c665633ca3ec7b044b0",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s8-r1-31.json": "aab375b6899a073f00e05569291448896ae636ce1ef1121cef4a648a9bc8b235",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s9-r0.json": "9edeb9cb0c75889e842a97446965d102faed7373fc5df36824c064368b48741f",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s9-r0-16.json": "f43b9a5a0f3e98210b7ad91fcfa49da438a9c78ec0110416f17e79d33b5104eb",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s9-r0-31.json": "9ac7bc9fac82944efe8f708da3b3eff92a26fbff1d31d69d43146103dd109c13",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s9-r1.json": "077cc6c5329b31a0a4a7c3df80587a6500ecaabec59dfaa823c736f14eec905e",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s9-r1-16.json": "f6adeb403ec728967438eb8d4b8f637471d547e78c058ca03e856ec2836112e4",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s9-r1-31.json": "5a1859dcf38e409515f55683492d42e55f9ca44c9ada7a1925a1641254097b7a",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s10-r0.json": "bf9693d40068e899b502eade3db5de3d86d4e3578dae2e2ef8bfd956ac51e4c3",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s10-r0-16.json": "cdb5acb99355388d03359d704062319cc4d1d272210b60575f9e12f2dc51de72",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s10-r0-31.json": "bb54f8bf4c31036dbb80b61541a2c16e32097b4bef6800bdcf50baf1a0b206b0",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s10-r1.json": "51fadc236e2a5a46327764e60ed49bc6fcad8975e21d5bd75e090a8353909ca8",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s10-r1-16.json": "ed73faa8abc52874433eb406d3549c7ed571660e912568635b04be84734103de",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s10-r1-31.json": "3c8040137e69949c846ee1019ebdfd1208da73f5b63d3109e0cfea635065e31b",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s11-r0.json": "ec43d0dcda70e036a8b5071cfc27445491bd2b541ac91acc0607826e76afc7bb",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s11-r0-16.json": "5c2ae1926e1913e30d96398fc8602b4d545b802326314a3f45b1b5afb62d31b7",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s11-r0-31.json": "20a40934db354618ca0bf7d3841b6916e1a6a8889c0bb38d35336fd22a8ba9fc",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s11-r1.json": "2506a16197906b11a1423c6a6b35d7fab75cea611a6761785780642c16ab588b",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s11-r1-16.json": "c1fa3aefb9e35eea08632ca6794e87a765e92874c787e34387eebbb83ca0ab46",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s11-r1-31.json": "dbe360e2401d0e1f2950606437501f73e41d5ecafee27bb738e534e4269799c6",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s12-r0.json": "831ffb5307d6160262c22a2f150566bafed5700fe7776a18c4e61db6a599eff1",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s12-r0-16.json": "6f7eb61ecfbc49f69f721e89c281ac76ddf4943e00378d1b561155444c197f60",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s12-r0-31.json": "9916cc9003965cbcba05a2552ffc3d1c5c4b18127d63148ce5a5187dd515b914",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s12-r1.json": "ca69a3d414c5ea92ed5ca7d02ff0ebcaceb4ae234b4f8209576edc0666e91931",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s12-r1-16.json": "5f54da47d76b109255a88f74135abb73a3e783730f844fbb3916e04fb16f8e09",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s12-r1-31.json": "fd87302ad49c656906adad7cae5096d7bfe191c791025a3387cf894f74613d3e",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s13-r0.json": "7512a41e036ba39ce064de89c433d3aa359ed41fa12abaec513bdf6b8956f98b",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s13-r0-16.json": "b106d23806883392de850df56cf6bc3c825bb22b581d2a07ac983c6d6dc329b4",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s13-r0-31.json": "ed99513312228b6f0e8b1ff727caee700fc75cc989aa4e12d94e6b17d501e900",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s13-r1.json": "88cfc6e8a36401e1838ecda8e925f49f9b3128260a44a36f490152d3c3a31f9e",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s13-r1-16.json": "cc92c34fb605dfe5fc298c5455edb89bd746b73fd9039d2ab214ccebb6efe8b1",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s13-r1-31.json": "bb438f13e49b15772b7473730d2eec3ad2721602398b2ec7178cdb30ce0065b3",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s14-r0.json": "a81f27ca791a8db9578f1d57fc1f84a1e5a68bbc2cac0235a9bf7e8a9557a8dc",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s14-r0-16.json": "ab8703e3ad6ade4e755d80e2ab5f2faf1e37704710360908416f4ba04ff19023",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s14-r0-31.json": "0ab8ace1ae369904f7601217c9579c6ad5ed87cbf71e1e331ada4ab814e39850",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s14-r1.json": "e6144d9d388323b574c9e4abf2c9eaefeea01165cf511e9697ddf21f800c2202",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s14-r1-16.json": "d4f92fbbd381988b7d527a1e97543813d9704d223d7c642f30e67a1d5b1f87b6",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s14-r1-31.json": "388ecb77da168372e1c97d643fdd44cbb7127be63be67e32cc9c1cd49cf89132",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s15-r0.json": "5064b2ba08a664813892b5cbfe02941686eb5d3e1872ab0d516cad0d715479ba",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s15-r0-16.json": "49e0265f1a22e3a5d19051df7a9b4d76a31d232baa76434e02ff4b7f1ec45b5a",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s15-r0-31.json": "61014f713b93e522ab816ba22f9b614630eee0dc33b9a8d852415e2aa95721bc",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\\episodes\\p6-s15-r1.json": "d8ba68af5931c4674dbf1721f9d025d4b0a4c47fcfcd565dfdce9351ecbfd110",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s15-r1-16.json": "48b5972dc85790eafe328cb16110e827b3aaf8fc446ed5dab66d2f65bda7eb11",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\\labels\\p6-s15-r1-31.json": "f594ab21bededb9a27a14ee7ffe31ba3dc2e1f233bcffd36924f7a2f42a07d44"
+  },
+  "verifierSha256": "3dc49f906b86208f782a20006a443ce07202c7cc8bb69690692ac48a2a2f42de",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-overlay-medium-runtime.mjs",
+    "local_artifacts/multiplayer-20261022/data-rollout-overlay-v1",
+    "docs/verification/multiplayer-20261022/rollout-overlay-medium-runtime-v1.json"
+  ],
+  "limitations": [
+    "Read-only local asset-backed runtime inference; no browser UI or strength claim.",
+    "Only fallback labels have medium scores; completed rollout labels are covered by the separate overlay audit."
+  ]
+}

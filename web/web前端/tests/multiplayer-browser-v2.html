@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIFELINE 多人 AI：五候选浏览器验证</title>
+<style>
+  body{font:16px system-ui;max-width:1050px;margin:30px auto;padding:0 16px;background:#f5f2ea;color:#24364b}
+  button{font:inherit;padding:12px 18px;margin:6px 12px 6px 0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:18px;border-radius:10px}
+  p{line-height:1.6}
+</style>
+<h1>多人 AI：前 5 个候选的浏览器验证</h1>
+<p>使用真实 AI Worker，覆盖简单、中等、困难和终极模型。每次点击最多运行 24 个请求，记录完整返回结果并逐项检查合法性。终极模型在此用于候选验证，不代表已通过强度门槛或已向玩家开放。</p>
+<p>常驻模式保留原来的 28 个局面，共 112 个请求、5 批；冷启动模式保留 12 个大盘局面，共 48 个请求、2 批。常驻 Worker 在本批中复用，冷启动每个请求新建。返回数可能少于 5，报告会保留实际数量。</p>
+<button id="resident">常驻 Worker：运行第 1 批（最多 24 请求）</button>
+<button id="cold">冷启动 Worker：运行第 1 批（24 请求）</button>
+<p id="status" role="status">等待运行。合法性完成与是否全部小于 1 秒分别记录。</p>
+<pre id="report">尚未运行。每批结束后报告保存到本地验证服务；失败或预算停止也会保留已完成记录。</pre>
+<script type="module" src="./multiplayer-browser-v2.mjs"></script>
+</html>

@@ -1,0 +1,17 @@
+{
+  "status": "PREPARED_NOT_UPLOADED",
+  "release_id": "web-multiplayer-reconnection-20261022",
+  "artifact_hashes": {
+    "frontend-overlay.zip": "1fb2e822ccf1d3582a5785a6e17bb135f06e2790d7a9e9d4287beaee2c322381",
+    "release-manifest.json": "4f552fcce6d7d9420522f3f5d6924895776c2bad4e4650f0af2dd991e12e390c",
+    "bundle-receipt.json": "bcbce83fdf49fc8c33e1eae1915d086e08d746f50f735a55f0910cf0b965df54",
+    "atomic_frontend_release.py": "49525fe31720e5abcaaa26a4aea2b957cc58ca177dec8c72a8f65cea0fec0fe4",
+    "remote-release.py": "35ac01b9b3ac9931056dc2e2a6e813713402b54742c577d836b7104d76265ae3",
+    "cross-target-checks.json": "b3702c93abfbc115e2637ab0d45cad4172524733680fd6d3b94f3fd5741b8dbc",
+    "verify-server-rules.mjs": "8d4ebc1f812849090798db7645b6f13cdf264caf3137c756b1158852326a09bd"
+  },
+  "bootstrap_sha256": "d3b323735562dde13509154ae8e63fb35ccc8e46ec388d4174628fe0b583c541",
+  "runner_sha256": "64266d822d4549dc468b1f45e73862104b50e2e0a7970eb3fa2778f9b1208f7d",
+  "credentials_read_or_stored": false,
+  "interactive_authentication_required": true
+}

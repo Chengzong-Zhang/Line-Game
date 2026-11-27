@@ -1,0 +1,72 @@
+{
+  "status": "COMPLETE_FIXED_COLLECTION_CANONICAL_PENDING",
+  "recordedEpochMs": 1792693089265,
+  "manifestSha256": "408301889d59183c8ffcf2e74aa74e82f16e64dda5ba3d2da777836a751c2298",
+  "actions": 5810,
+  "samples": 137,
+  "trajectories": 24,
+  "naturalTerminal": 3,
+  "truncated": 21,
+  "supervisor": {
+    "schema": "lifeline-supervisor-state-v1",
+    "identity": "8b8c6d6a367f1786ba4573f4bf3b33bdf5ccb9ae99ec711518a41141697288eb",
+    "status": "COMPLETE",
+    "attempts": 4,
+    "abnormal_exits": 0,
+    "no_progress_exits": 0,
+    "progress_units": 5810,
+    "worker_identity": "6c095740ba5918a4148e0641d7a440bdf8e715ac4c5b7a6fc60be98c79eee9d5",
+    "active_attempt": null,
+    "deadline_epoch_ms": 1792696163865,
+    "supervisor_pid": 59552,
+    "supervisor_lease_port": 22017,
+    "attempt_start_units": 3796,
+    "worker_pid": null,
+    "updated_epoch_ms": 1792693010462
+  },
+  "guard": {
+    "schema": "lifeline-original-deadline-guard-v1",
+    "status": "COMPLETE_BEFORE_ORIGINAL_DEADLINE",
+    "run": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-data-v1",
+    "originalDeadlineEpochMs": 1792695079648,
+    "stopMarkerAtEpochMs": 1792695069648,
+    "supervisorIdentity": "8b8c6d6a367f1786ba4573f4bf3b33bdf5ccb9ae99ec711518a41141697288eb",
+    "workerIdentity": "6c095740ba5918a4148e0641d7a440bdf8e715ac4c5b7a6fc60be98c79eee9d5",
+    "startedEpochMs": 1792691481531,
+    "pid": 88236,
+    "guardSha256": "1728594daddfcccce27dfcf84fece3d00ccd6e849b37b06241a402f17d326219",
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-deadline-guard.mjs",
+      "--run-root",
+      "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-data-v1",
+      "--deadline-ms",
+      "1792695079648"
+    ],
+    "supervisorStatus": "COMPLETE",
+    "finishedEpochMs": 1792693010945,
+    "progressUnits": 5810,
+    "completedWithinOriginalDeadline": true
+  },
+  "totalWallMsIncludingPauses": 1530814,
+  "remainingOriginalBudgetMs": 2069186,
+  "pauses": [
+    {
+      "file": "late-data-v1-resume-profile-r1-verified.json",
+      "pauseDurationMs": 174994,
+      "budgetSha256": "fcc7abb46a92095debf96044853f581b439f63b37b0cf9c8fc9de5e786a1d30d"
+    },
+    {
+      "file": "late-data-v1-resume-profile-r2.json",
+      "pauseDurationMs": 46674,
+      "budgetSha256": "fcc7abb46a92095debf96044853f581b439f63b37b0cf9c8fc9de5e786a1d30d"
+    },
+    {
+      "file": "late-data-v1-resume-profile-r3.json",
+      "pauseDurationMs": 34301,
+      "budgetSha256": "fcc7abb46a92095debf96044853f581b439f63b37b0cf9c8fc9de5e786a1d30d"
+    }
+  ],
+  "totalRecordedPauseMs": 255969,
+  "boundary": "Collection is complete; canonical replay, teacher labels, fitting and strength gates are separate and not claimed here."
+}

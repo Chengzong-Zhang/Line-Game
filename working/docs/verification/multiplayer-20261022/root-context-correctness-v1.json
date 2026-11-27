@@ -1,0 +1,422 @@
+{
+  "status": "PASS_ISOLATED_NEXT_SPEED_EQUIVALENCE",
+  "onlyVariant": "root-context",
+  "sourceHashes": {
+    "../../web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../../web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "../../web前端/MultiplayerRollout.js": "7803eb76e9cb7ed35468af2ba0d9f18859ab07582091902045e5476a5372abbd",
+    "../../web前端/MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "./MultiplayerDenseMetrics.mjs": "ac26ea5d5284726045febacf8041727baf39f1435854839d3c9a0976e9937c6d",
+    "./MultiplayerDenseSearch.generated.mjs": "53b44ecb6349909b56996769c698e14e18980bcb731eff7b37a50381f74e1684",
+    "./MultiplayerDenseRollout.generated.mjs": "d5155033df0f2b3ae5ec78923dce8d2a46c5f9634f81dc9f134a4ac3fdb7d4b3",
+    "./MultiplayerRootContextRollout.generated.mjs": "cf103b30628d15022b7189be8c25e00b7005ddfaa78f75521835f1d683856cc4",
+    "./MultiplayerCombinedRollout.generated.mjs": "2ea782762a9b116caf1c18d5cbc8089614d365ed0d93b952809d56435447b446",
+    "./MultiplayerDenseRuntime.generated.mjs": "4a5c58777eb861b516c4fb3f8c7f22204defea55eedf112444a91803258e4036",
+    "./prepare-next-speed-experiments.mjs": "69253dd72b1aab08057011ec6b44ff9f37139c0207a3384ec9acf19e5beab466",
+    "./verify-next-speed-experiments.mjs": "a7721091175cd45348a2c5dd93a6bbddcf1a5597806cf41d63636d29722dcb0f"
+  },
+  "fixtureSha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+  "metricRows": [],
+  "rolloutRows": [
+    {
+      "players": 3,
+      "turn": 0,
+      "anytime": false,
+      "nodeBudget": 1,
+      "variant": "root-context"
+    },
+    {
+      "players": 3,
+      "turn": 0,
+      "anytime": false,
+      "nodeBudget": 30,
+      "variant": "root-context"
+    },
+    {
+      "players": 3,
+      "turn": 0,
+      "anytime": false,
+      "nodeBudget": "unlimited",
+      "variant": "root-context"
+    },
+    {
+      "players": 3,
+      "turn": 0,
+      "anytime": true,
+      "nodeBudget": 1,
+      "variant": "root-context"
+    },
+    {
+      "players": 3,
+      "turn": 0,
+      "anytime": true,
+      "nodeBudget": 30,
+      "variant": "root-context"
+    },
+    {
+      "players": 3,
+      "turn": 0,
+      "anytime": true,
+      "nodeBudget": "unlimited",
+      "variant": "root-context"
+    },
+    {
+      "players": 4,
+      "turn": 0,
+      "anytime": false,
+      "nodeBudget": 1,
+      "variant": "root-context"
+    },
+    {
+      "players": 4,
+      "turn": 0,
+      "anytime": false,
+      "nodeBudget": 30,
+      "variant": "root-context"
+    },
+    {
+      "players": 4,
+      "turn": 0,
+      "anytime": false,
+      "nodeBudget": "unlimited",
+      "variant": "root-context"
+    },
+    {
+      "players": 4,
+      "turn": 0,
+      "anytime": true,
+      "nodeBudget": 1,
+      "variant": "root-context"
+    },
+    {
+      "players": 4,
+      "turn": 0,
+      "anytime": true,
+      "nodeBudget": 30,
+      "variant": "root-context"
+    },
+    {
+      "players": 4,
+      "turn": 0,
+      "anytime": true,
+      "nodeBudget": "unlimited",
+      "variant": "root-context"
+    },
+    {
+      "players": 4,
+      "turn": 8,
+      "anytime": false,
+      "nodeBudget": 1,
+      "variant": "root-context"
+    },
+    {
+      "players": 4,
+      "turn": 8,
+      "anytime": false,
+      "nodeBudget": 30,
+      "variant": "root-context"
+    },
+    {
+      "players": 4,
+      "turn": 8,
+      "anytime": false,
+      "nodeBudget": "unlimited",
+      "variant": "root-context"
+    },
+    {
+      "players": 4,
+      "turn": 8,
+      "anytime": true,
+      "nodeBudget": 1,
+      "variant": "root-context"
+    },
+    {
+      "players": 4,
+      "turn": 8,
+      "anytime": true,
+      "nodeBudget": 30,
+      "variant": "root-context"
+    },
+    {
+      "players": 4,
+      "turn": 8,
+      "anytime": true,
+      "nodeBudget": "unlimited",
+      "variant": "root-context"
+    },
+    {
+      "players": 5,
+      "turn": 0,
+      "anytime": false,
+      "nodeBudget": 1,
+      "variant": "root-context"
+    },
+    {
+      "players": 5,
+      "turn": 0,
+      "anytime": false,
+      "nodeBudget": 30,
+      "variant": "root-context"
+    },
+    {
+      "players": 5,
+      "turn": 0,
+      "anytime": false,
+      "nodeBudget": "unlimited",
+      "variant": "root-context"
+    },
+    {
+      "players": 5,
+      "turn": 0,
+      "anytime": true,
+      "nodeBudget": 1,
+      "variant": "root-context"
+    },
+    {
+      "players": 5,
+      "turn": 0,
+      "anytime": true,
+      "nodeBudget": 30,
+      "variant": "root-context"
+    },
+    {
+      "players": 5,
+      "turn": 0,
+      "anytime": true,
+      "nodeBudget": "unlimited",
+      "variant": "root-context"
+    },
+    {
+      "players": 5,
+      "turn": 8,
+      "anytime": false,
+      "nodeBudget": 1,
+      "variant": "root-context"
+    },
+    {
+      "players": 5,
+      "turn": 8,
+      "anytime": false,
+      "nodeBudget": 30,
+      "variant": "root-context"
+    },
+    {
+      "players": 5,
+      "turn": 8,
+      "anytime": false,
+      "nodeBudget": "unlimited",
+      "variant": "root-context"
+    },
+    {
+      "players": 5,
+      "turn": 8,
+      "anytime": true,
+      "nodeBudget": 1,
+      "variant": "root-context"
+    },
+    {
+      "players": 5,
+      "turn": 8,
+      "anytime": true,
+      "nodeBudget": 30,
+      "variant": "root-context"
+    },
+    {
+      "players": 5,
+      "turn": 8,
+      "anytime": true,
+      "nodeBudget": "unlimited",
+      "variant": "root-context"
+    },
+    {
+      "players": 6,
+      "turn": 0,
+      "anytime": false,
+      "nodeBudget": 1,
+      "variant": "root-context"
+    },
+    {
+      "players": 6,
+      "turn": 0,
+      "anytime": false,
+      "nodeBudget": 30,
+      "variant": "root-context"
+    },
+    {
+      "players": 6,
+      "turn": 0,
+      "anytime": false,
+      "nodeBudget": "unlimited",
+      "variant": "root-context"
+    },
+    {
+      "players": 6,
+      "turn": 0,
+      "anytime": true,
+      "nodeBudget": 1,
+      "variant": "root-context"
+    },
+    {
+      "players": 6,
+      "turn": 0,
+      "anytime": true,
+      "nodeBudget": 30,
+      "variant": "root-context"
+    },
+    {
+      "players": 6,
+      "turn": 0,
+      "anytime": true,
+      "nodeBudget": "unlimited",
+      "variant": "root-context"
+    },
+    {
+      "players": 6,
+      "turn": 8,
+      "anytime": false,
+      "nodeBudget": 1,
+      "variant": "root-context"
+    },
+    {
+      "players": 6,
+      "turn": 8,
+      "anytime": false,
+      "nodeBudget": 30,
+      "variant": "root-context"
+    },
+    {
+      "players": 6,
+      "turn": 8,
+      "anytime": false,
+      "nodeBudget": "unlimited",
+      "variant": "root-context"
+    },
+    {
+      "players": 6,
+      "turn": 8,
+      "anytime": true,
+      "nodeBudget": 1,
+      "variant": "root-context"
+    },
+    {
+      "players": 6,
+      "turn": 8,
+      "anytime": true,
+      "nodeBudget": 30,
+      "variant": "root-context"
+    },
+    {
+      "players": 6,
+      "turn": 8,
+      "anytime": true,
+      "nodeBudget": "unlimited",
+      "variant": "root-context"
+    }
+  ],
+  "rejections": [
+    {
+      "players": 3,
+      "mode": "same-board-superko-fallback"
+    },
+    {
+      "players": 3,
+      "mode": "illegal"
+    },
+    {
+      "players": 3,
+      "mode": "duplicate"
+    },
+    {
+      "players": 3,
+      "mode": "nonfinite"
+    },
+    {
+      "players": 4,
+      "mode": "same-board-superko-fallback"
+    },
+    {
+      "players": 4,
+      "mode": "illegal"
+    },
+    {
+      "players": 4,
+      "mode": "duplicate"
+    },
+    {
+      "players": 4,
+      "mode": "nonfinite"
+    },
+    {
+      "players": 5,
+      "mode": "same-board-superko-fallback"
+    },
+    {
+      "players": 5,
+      "mode": "illegal"
+    },
+    {
+      "players": 5,
+      "mode": "duplicate"
+    },
+    {
+      "players": 5,
+      "mode": "nonfinite"
+    },
+    {
+      "players": 6,
+      "mode": "same-board-superko-fallback"
+    },
+    {
+      "players": 6,
+      "mode": "illegal"
+    },
+    {
+      "players": 6,
+      "mode": "duplicate"
+    },
+    {
+      "players": 6,
+      "mode": "nonfinite"
+    }
+  ],
+  "faults": [
+    {
+      "players": 3,
+      "visitorExceptionRestored": true,
+      "superkoHistoryRespected": true
+    },
+    {
+      "players": 4,
+      "visitorExceptionRestored": true,
+      "superkoHistoryRespected": true
+    },
+    {
+      "players": 5,
+      "visitorExceptionRestored": true,
+      "superkoHistoryRespected": true
+    },
+    {
+      "players": 6,
+      "visitorExceptionRestored": true,
+      "superkoHistoryRespected": true
+    }
+  ],
+  "totals": {
+    "metricPositions": 0,
+    "featureScalars": 0,
+    "attacks": 0,
+    "rolloutComparisons": 42
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-next-speed-experiments.mjs",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+    "docs/verification/multiplayer-20261022/root-context-correctness-v1.json",
+    "root-context"
+  ],
+  "limits": [
+    "Exact correctness only; no latency or strength claim.",
+    "Original Engine uses fixed geometry for each private engine lifetime.",
+    "All expected values are computed by hash-guarded v5, never by generated dense metrics."
+  ]
+}

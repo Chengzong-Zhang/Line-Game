@@ -1,0 +1,53 @@
+{
+  "schema": "lifeline-metrics-loop-syntax-v1",
+  "status": "PASS_SYNTAX_ONLY",
+  "rows": [
+    {
+      "path": "web/tools/experiments/verify-metrics-loop-v1.mjs",
+      "sha256": "4141de101a84b83d546aabccb2b2fd25c4ab0f07ceadfd622f0e5b559991bdf5",
+      "exitCode": 0
+    },
+    {
+      "path": "web/tools/experiments/benchmark-metrics-loop-v1.mjs",
+      "sha256": "1a7a3a6c74946470d95e11d6704926e84b1c9ecbc4dc0596f4fe37326f832ef1",
+      "exitCode": 0
+    },
+    {
+      "path": "web/tools/experiments/metrics-loop-v1-verification-common.mjs",
+      "sha256": "7083309642c93e3f150e0da68a54903371ffee48e7a64b8ca52485defdc6c7b0",
+      "exitCode": 0
+    },
+    {
+      "path": "web/tools/experiments/generate-metrics-loop-v1.mjs",
+      "sha256": "e90fa39303ad5ab210f6deb3de67bc5a9a3f8fc1d9027b339dcb3d4e1a3609a4",
+      "exitCode": 0
+    },
+    {
+      "path": "web/tools/experiments/MultiplayerMetricsLoopV1.mjs",
+      "sha256": "d176d2de086ea758f2902552b02745dff66c6cb7a3b87f89c2742f1e26c54c3c",
+      "exitCode": 0
+    },
+    {
+      "path": "web/tools/experiments/MultiplayerMetricsLoopSearchV1.generated.mjs",
+      "sha256": "0382b65c24e420a1459ecba459e50aad40e21bfe2bd003ead4b405925172e3c9",
+      "exitCode": 0
+    },
+    {
+      "path": "web/tools/experiments/MultiplayerMetricsLoopHardRolloutV1.generated.mjs",
+      "sha256": "7563913fa22c7081a000849a18d1dba5932a8c2522590b2dbe7c34d078669ad3",
+      "exitCode": 0
+    },
+    {
+      "path": "web/tools/experiments/MultiplayerMetricsLoopHardFallbackV1.generated.mjs",
+      "sha256": "ee9253aa4a607e965f66936e2ec4e4cfe55a03d15c3ec3d6e0aeaddabfe33007",
+      "exitCode": 0
+    },
+    {
+      "path": "web/tools/experiments/MultiplayerMetricsLoopHardRuntimeV1.generated.mjs",
+      "sha256": "1e9158fb4c9942e87a38a6bf057473032845f7fcc1cd48997ef9da0bcba19b2e",
+      "exitCode": 0
+    }
+  ],
+  "preservedFirstFailure": "docs/verification/multiplayer-20261022/metrics-loop-correctness-v1-r1-outer.json",
+  "repair": "Closed the graph arrow function after its returned object; no candidate, test case, budget or gate change."
+}

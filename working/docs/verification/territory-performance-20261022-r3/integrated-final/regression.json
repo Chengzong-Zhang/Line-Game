@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "node": "v22.22.3",
+  "sourceHashes": {
+    "web/web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "web/web前端/GameController.js": "3ad551e95cd030abc379941b90f2ee7fe4471d76cf26c58abb16dc396d23d298",
+    "web/web前端/Renderer.js": "c318d960b5562840c16da0bdcadbd854a5f8b80860c93e2f2e89ca313f176048",
+    "web/web前端/TerritoryWorker.js": "aa41002ca435f0e8e6bf0467f1562402ccd9bc10f967d551f2d66b1c2f81f2ff",
+    "web/web前端/TerritoryWorkerPool.js": "cd845530d2e44715089dff43c94b01895a7f699ed91e4f15ce16ff1dafc81be2",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3"
+  },
+  "testHashes": {
+    "web/web前端/tests/verify-territory-v2.mjs": "7ab12a1a82bde41a05a650fd4e36ce65d5adc437c7e9035531c016feb49f891c",
+    "web/web前端/tests/verify-hexagon-engine.mjs": "3197e6a5d2cfe432eeef85857dbce2436d07106f9434d50a4290ad42efcabdfd",
+    "web/web前端/tests/verify-ai-search-15.mjs": "28cd3783b2534e8257a44fbadfee956e88d60596c7aece6ea0970afc3b0be3d9",
+    "web/web前端/tests/verify-controller-refresh-r2.mjs": "1a2a7fd69e606c35048020078b90f5bdb4bc43d0ccddeab069c8eb424276046a",
+    "web/web前端/tests/verify-territory-pool.mjs": "648e9733aea7f813c1858b5ff500375a0593b94f1be50711dfd4603cbe732c87",
+    "web/web前端/tests/verify-territory-worker.mjs": "42d612631a3913508f0544c27c70d0ab28cd2dd09489e1a3890254ac17652e33"
+  },
+  "checks": [
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-territory-v2.mjs'",
+      "exitCode": 0,
+      "error": null,
+      "outputSha256": "4cda5b8bfb7cfd2a753d1f320ecab76d40a7e3584bb51d215d71ec777c471792",
+      "outputTail": "{\n  \"legacyContract\": {\n    \"degenerateLineArea\": 3,\n    \"mirrorAreas\": [\n      {\n        \"BLACK\": 10,\n        \"WHITE\": 10\n      },\n      {\n        \"BLACK\": 11,\n        \"WHITE\": 10\n      }\n    ]\n  },\n  \"territoryV2\": {\n    \"degenerateLineArea\": 0,\n    \"mirrorAreas\": [\n      {\n        \"BLACK\": 10,\n        \"WHITE\": 11\n      },\n      {\n        \"BLACK\": 11,\n        \"WHITE\": 10\n      }\n    ],\n    \"d3PermutationsVerified\": 6,\n    \"hotPathFixturesVerified\": 4\n  },\n  \"pageContract\": {\n    \"discreteScorePreferred\": true,\n    \"engineReplacementFingerprintVerified\": true,\n    \"isolatedHintLayerVerified\": true,\n    \"controllerSingleSnapshotVerified\": true,\n    \"workerRoundTripVerified\": true,\n    \"staleStateFieldsRoundTripped\": true\n  }\n}\n"
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-hexagon-engine.mjs'",
+      "exitCode": 0,
+      "error": null,
+      "outputSha256": "0cb2d0df0041bc8dbb496bade10ac672ed8090533c50f5850a03c4fa2d0fcd9e",
+      "outputTail": "{\"status\":\"PASS\",\"playerCounts\":[2,3,4,5,6],\"sideLengths\":[5,9,15],\"coverage\":[\"vertices\",\"regular hex geometry\",\"six-side flood\",\"D6 territory symmetry\",\"turns\",\"skips\",\"resignation\",\"all-color cuts\",\"AI state preservation\",\"Superko\"]}\n"
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-ai-search-15.mjs'",
+      "exitCode": 0,
+      "error": null,
+      "outputSha256": "52d03c902ddf8d43c5e483d6e392e388e90abb3ed401a98969fbee002ff39eaf",
+      "outputTail": "{\n  \"fixture\": \"two-player-15-midgame\",\n  \"gridSize\": 15,\n  \"depth\": 2,\n  \"topN\": 5,\n  \"elapsedMs\": 2277.809,\n  \"legalMoveScans\": 21,\n  \"speculativeSnapshotCalls\": 0,\n  \"moves\": [\n    {\n      \"point\": [\n        2,\n        5\n      ],\n      \"score\": 164\n    },\n    {\n      \"point\": [\n        4,\n        3\n      ],\n      \"score\": 156\n    },\n    {\n      \"point\": [\n        3,\n        2\n      ],\n      \"score\": -1502\n    },\n    {\n      \"point\": [\n        3,\n        1\n      ],\n      \"score\": -1605\n    },\n    {\n      \"point\": [\n        4,\n        1\n      ],\n      \"score\": -1605\n    }\n  ],\n  \"ruleStatePreserved\": true,\n  \"replayStatePreserved\": true,\n  \"replayFlagRestoredAfterFailure\": true\n}\n"
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-controller-refresh-r2.mjs'",
+      "exitCode": 0,
+      "error": null,
+      "outputSha256": "1623e13b78644282f05a48475419395cccedd0ba946a6614a7d3e738686d63bc",
+      "outputTail": "{\"status\":\"PASS\",\"duplicateSyncs\":100,\"serializationBefore\":101,\"serializationAfter\":1,\"previews\":5,\"settled\":1,\"identityChanges\":5,\"reset\":true,\"stalePaints\":0}\n"
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-territory-pool.mjs'",
+      "exitCode": 0,
+      "error": null,
+      "outputSha256": "a0c1731dc3f6869717f1af367d8c6d916512623f700f69eebfdca4a15ff654a9",
+      "outputTail": "{\"status\":\"PASS\",\"duplicateSyncs\":30,\"queuedRevisions\":40,\"currentOnlyProgress\":true,\"warmReuse\":true,\"reset\":true,\"errorRecovery\":true,\"timeout\":true,\"staleFields\":true,\"duplicateLateReply\":true}\n{\"status\":\"PASS\",\"exactSubsetReplies\":34,\"rules\":[\"v1\",\"v2\"],\"shapes\":[\"triangle\",\"hexagon\"]}\n"
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-territory-worker.mjs'",
+      "exitCode": 0,
+      "error": null,
+      "outputSha256": "3a3b70dfdae50401c17322215dab9f55a47f0cdfef604b2fda97e392d54ea495",
+      "outputTail": "{\n  \"oneShotTerritoryWorker\": true,\n  \"requestGuardFields\": [\n    \"requestId\",\n    \"engineIdentity\",\n    \"positionRevision\",\n    \"rulesVersion\",\n    \"currentPlayer\",\n    \"territoryStateRevision\",\n    \"gameOver\",\n    \"workerEchoes\"\n  ],\n  \"terminalPaths\": [\n    \"result\",\n    \"stale\",\n    \"cancelled\",\n    \"worker-error\",\n    \"worker-message-error\",\n    \"post-message-error\",\n    \"protocol-error\",\n    \"duplicate-terminal-ignored\"\n  ],\n  \"parityFixtures\": [\n    \"two-player-15-midgame\",\n    \"three-player-15-midgame\"\n  ],\n  \"controllerIntegration\": [\n    \"15x15-default-deferred\",\n    \"accepted-result-exact-snapshot\",\n    \"stale-result-no-render\"\n  ],\n  \"terminalSnapshotRegression\": [\n    \"skip\",\n    \"resign\"\n  ],\n  \"executionBoundary\": \"actual Worker module under a Node self shim; no browser Worker-thread or canvas timing coverage\"\n}\n"
+    }
+  ]
+}

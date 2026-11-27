@@ -1,0 +1,48 @@
+{
+  "status": "PASS_BOUNDED_AREA_SURROGATE_DIAGNOSTIC",
+  "evidenceTier": "DIAGNOSTIC_ONLY",
+  "sourceHashes": {
+    "GameEngine.js": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda"
+  },
+  "states": 55,
+  "playerAreas": 256,
+  "canonicalTimeoutStates": 0,
+  "metrics": {
+    "reach": {
+      "mae": 9.77734375,
+      "exactMatch": 0.01953125,
+      "pearson": 0.6458650147140551
+    },
+    "coverage": {
+      "mae": 1.5703125,
+      "exactMatch": 0.484375,
+      "pearson": 0.9652434425019346
+    },
+    "enclosure": {
+      "mae": 0.2265625,
+      "exactMatch": 0.85546875,
+      "pearson": 0.9962694291390493
+    },
+    "nodeHull": {
+      "mae": 3.48046875,
+      "exactMatch": 0.6328125,
+      "pearson": 0.4610032069557244
+    }
+  },
+  "timing": {
+    "cheapP50Ms": 0.8070999999999913,
+    "cheapP95Ms": 2.4091999999999416,
+    "canonicalP50Ms": 11.715900000000033,
+    "canonicalP95Ms": 30.56219999999999
+  },
+  "command": "C:\\Program Files\\nodejs\\node.exe C:\\coding\\py\\line game\\web\\tools\\probe-multiplayer-area-surrogates.mjs local_artifacts/multiplayer-20261022/runtime-pilot local_artifacts/multiplayer-20261022/area-surrogate-diagnostic-v1.json",
+  "limitations": [
+    "Selected size-5 pilot states and at most first/last three legal actions per state.",
+    "Enclosure and nodeHull are heuristic estimates, not exact canonical area or safe pruning bounds.",
+    "Area correlation is not evidence of winning strength. Terminal outcome labels must retain canonical scoring."
+  ],
+  "raw_report_sha256": "df4ef834132cb154e5970046d5c941c6e84857e5db4596ffb992a6701ffc82a8",
+  "raw_report_path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\area-surrogate-diagnostic-v1.json",
+  "probe_source_sha256": "f178cc284f91ed1c6c8d0af35d8839db51c9581ec4e7afd387772bc36af94d91"
+}

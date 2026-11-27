@@ -1,15 +1,16 @@
-import GameEngine from "./GameEngine.js?v=20261021-frame-latency2";
+import GameEngine from "./GameEngine.js?v=20261029-topology-round5";
 
 // Ask the rule engine for actors: automatic skips can change the turn order.
 const COLORS = ["BLACK", "WHITE", "PURPLE", "GREEN", "ORANGE", "CYAN"];
 export const UNDO_MAX_COUNT_MIN = 1;
-export const UNDO_MAX_COUNT_MAX = 10;
+export const UNDO_MAX_COUNT_MAX = 100;
 export const DEFAULT_UNDO_MAX_COUNT = 3;
 
 export function normalizeUndoUsage(value = {}) {
   return {
     usedCount: Number.isInteger(value?.usedCount) && value.usedCount >= 0 ? value.usedCount : 0,
-    blockedPlayers: COLORS.filter((color) => Array.isArray(value?.blockedPlayers) && value.blockedPlayers.includes(color)),
+    // Retain the old save shape, but an earlier undo never blocks another one.
+    blockedPlayers: [],
   };
 }
 
@@ -46,7 +47,13 @@ export function createLocalUndoTimeline() {
       for (let index = actionKeys.length; index < actions.length; index++) {
         const action = actions[index];
         const player = action.type === "player_resign" ? action.color : candidate.currentPlayer;
-        const result = action.type === "player_move" ? candidate.playMove(action.point)
+        // A topology replay stores its canonical vertex under `vertexId`,
+        // while legacy games retain their coordinate `point`.  Both are rule
+        // positions, and the candidate engine is the only authority that may
+        // decide whether either is legal.  Dropping the former made a valid
+        // topology history look unreplayable, disabling local undo entirely.
+        const move = action.vertexId ?? action.point;
+        const result = action.type === "player_move" ? candidate.playMove(move)
           : action.type === "player_skip" ? candidate.skipTurn()
             : action.type === "player_resign" ? candidate.resignPlayer(action.color) : null;
         if (!result?.success) { engine = null; return null; }
@@ -67,13 +74,14 @@ export function planLocalUndo({ settings, actions, players, currentPlayer, usage
   // During an AI reply, the last human who acted can still take that move back.
   const player = humans.includes(currentPlayer) ? currentPlayer
     : [...timeline].reverse().find((action) => humans.includes(action.player))?.player;
-  if (!player || normalizeUndoUsage(usage).blockedPlayers.includes(player)) return null;
-  const index = timeline.findLastIndex((action) => action.player === player);
+  if (!player) return null;
+  let index = timeline.length - 1;
+  while (index >= 0 && (timeline[index].player !== player || timeline[index].type !== "player_move")) index--;
   if (index < 0 || timeline[index].type !== "player_move") return null;
   return { player, actionIndex: index, affectedPlayers: [...new Set(timeline.slice(index).map((action) => action.player))] };
 }
 
 export function consumeLocalUndo(usage, plan) {
   const next = normalizeUndoUsage(usage);
-  return { usedCount: next.usedCount + 1, blockedPlayers: [...new Set([...next.blockedPlayers, ...plan.affectedPlayers])] };
+  return { usedCount: next.usedCount + 1, blockedPlayers: [] };
 }

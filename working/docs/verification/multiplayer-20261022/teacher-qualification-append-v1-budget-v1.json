@@ -1,0 +1,64 @@
+{
+  "schema": "lifeline-teacher-qualification-append-budget-review-v1",
+  "status": "FROZEN_PLANNING_CAP_NOT_LAUNCHED",
+  "evidenceTier": "DEVELOPMENT_COST_PLANNING",
+  "config": {
+    "path": "web/tools/configs/multiplayer-teacher-qualification-append-v1.json",
+    "sha256": "7df88d404f9560644dfe36da0e24c809be8596aae38049b52ea32686b9e35e34"
+  },
+  "parent": {
+    "root": "local_artifacts/multiplayer-20261023/teacher-qualification-v3",
+    "protocolSha256": "1b6673943e5e3dff5702fddbbab56b7432353120c7634e4d06ff7712dfda17d0",
+    "verificationSha256": "cbb6d971d325ad89283293f6b850e5a35429eebd8540794130fa6963544f10e0",
+    "summaryPath": "docs/verification/multiplayer-20261022/teacher-qualification-v3-summary.json",
+    "summarySha256": "36849c6c1d96d684755ae3cdd07a6ff7ab068492d1224193ecf1c6a6047c3884",
+    "qualificationStatus": "FAIL_DEVELOPMENT_TEACHER_QUALIFICATION",
+    "units": 48,
+    "nativeAudits": 48,
+    "naturalTerminals": 10,
+    "truncations": 38,
+    "actions": 10888,
+    "wallElapsedMs": 1456497,
+    "continuedPlyLimit": 256,
+    "absoluteWallSeconds": 1800
+  },
+  "newLimits": {
+    "unchangedUnits": 48,
+    "inheritedNaturalTerminals": 10,
+    "continuedTruncations": 38,
+    "maxAdditionalPliesPerTruncation": 512,
+    "maxTotalContinuedPlies": 768,
+    "maximumNewActions": 19456,
+    "absoluteWallSeconds": 3600,
+    "workerWallSeconds": 60,
+    "budgetCreatedOnlyAtLaunch": true,
+    "noResumeBudgetExtension": true
+  },
+  "planningEstimate": {
+    "formula": "maximumNewActions / (parent.actions / (parent.wallElapsedMs / 1000))",
+    "parentActionsPerWallSecond": 7.475470255002241,
+    "linearWorstActionSeconds": 2602.645631153564,
+    "planningMarginFraction": 0.3,
+    "linearSecondsWithMargin": 3383.439320499633,
+    "method": "Whole parent-run observed throughput, including its checkpoint, audit and supervision time, used only as a linear planning estimate. No extrapolation guarantee."
+  },
+  "truncatedParentLegalPlacements": {
+    "3": { "min": 5, "max": 17 },
+    "4": { "min": 51, "max": 158 },
+    "5": { "min": 14, "max": 152 },
+    "6": { "min": 23, "max": 137 }
+  },
+  "launchGates": [
+    "Bounded append-specific recovery verification passes and matches current implementation hashes.",
+    "Independent static review accepts the same implementation and recovery receipt hashes.",
+    "CPU ownership explicitly returns to the append job before preparation and launch."
+  ],
+  "boundaries": [
+    "This receipt freezes a new append planning cap only; it is not an absolute-budget.json and starts no clock.",
+    "Original v3 protocol, 256-ply/1800-second budget, result bytes, native audit bytes and failed qualification remain immutable.",
+    "The original 48 unit IDs, forced first choices and response policies are unchanged; no behavior-key deduplication is applied.",
+    "Only the 38 audited truncated final states may be continued. Ten parent natural-terminal proofs are inherited without new policy decisions or rescoring.",
+    "The 4-6 player states retain many legal placements. Neither another 512 plies nor 3600 seconds guarantees natural termination or a passing qualification gate.",
+    "Truncation retains outcome=null. No heuristic terminal label, heldout selection, full-label unlock, model fitting or strength claim follows from this budget review."
+  ]
+}

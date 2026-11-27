@@ -1,0 +1,544 @@
+{
+  "schema": "lifeline-fixed-teacher-trial-summary-v3",
+  "status": "COMPLETE_FIXED_TRIAL_COVERAGE_GATE_PASSED",
+  "createdAt": "2026-10-22T20:12:29.194Z",
+  "root": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-trial-v3",
+  "protocolIdentity": "774e5101a9c346b21cfca69d0119d3f7056157cd468e9fa0aea260186ca63336",
+  "leafContractIdentity": "a692a33cef18892f711f6c3e0df6a48c2f36a3eb73ad10ef3376c407557b9e82",
+  "teacherCore": {
+    "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-v3.mjs",
+    "sha256": "2f7309cb9161fd2c3b0d93398444d7b7630d0c993eae41e1e9559393100f3bbd"
+  },
+  "proposalStrategy": {
+    "schema": "lifeline-fixed-teacher-proposal-strategy-v3",
+    "firstChoices": 4,
+    "secondPlacementPerOrigin": 1,
+    "additionalPlacementRank": 2,
+    "maxCandidates": 8,
+    "minimaxSearch": "one-configured-budget-completed-ranking",
+    "passPolicy": "original-first-choice-only",
+    "insufficientLegalPlacements": "ineligible-no-substitution"
+  },
+  "proposalStrategyIdentity": "95a1a07041cabd45601b0d2b36544edb9fb0064754047a5d82790a08a32a8747",
+  "rows": [
+    {
+      "sampleId": "late-p3-s15-r0-train-ply128",
+      "playerCount": 3,
+      "ply": 128,
+      "qualificationMember": true,
+      "candidates": 4,
+      "completedCells": 16,
+      "exhaustedCells": 0,
+      "completeLabel": true,
+      "eligible": true,
+      "selectedPass": false,
+      "selectedPoint": [
+        2,
+        5
+      ],
+      "ineligibleReason": null,
+      "comparisonIndices": [
+        58,
+        66,
+        67,
+        75
+      ],
+      "comparisonCoverage": 0.14285714285714285,
+      "scoreKinds": [
+        "heuristic-nonterminal"
+      ]
+    },
+    {
+      "sampleId": "late-p3-s15-r2-train-ply96",
+      "playerCount": 3,
+      "ply": 96,
+      "qualificationMember": true,
+      "candidates": 6,
+      "completedCells": 24,
+      "exhaustedCells": 0,
+      "completeLabel": true,
+      "eligible": true,
+      "selectedPass": false,
+      "selectedPoint": [
+        3,
+        4
+      ],
+      "ineligibleReason": null,
+      "comparisonIndices": [
+        24,
+        38,
+        48,
+        50,
+        57,
+        59
+      ],
+      "comparisonCoverage": 0.25,
+      "scoreKinds": [
+        "heuristic-nonterminal"
+      ]
+    },
+    {
+      "sampleId": "late-p3-s15-r3-train-ply96",
+      "playerCount": 3,
+      "ply": 96,
+      "qualificationMember": false,
+      "candidates": 3,
+      "completedCells": 12,
+      "exhaustedCells": 0,
+      "completeLabel": true,
+      "eligible": true,
+      "selectedPass": false,
+      "selectedPoint": [
+        8,
+        2
+      ],
+      "ineligibleReason": null,
+      "comparisonIndices": [
+        37,
+        50,
+        116
+      ],
+      "comparisonCoverage": 0.2,
+      "scoreKinds": [
+        "heuristic-nonterminal"
+      ]
+    },
+    {
+      "sampleId": "late-p3-s15-r0-train-ply160",
+      "playerCount": 3,
+      "ply": 160,
+      "qualificationMember": false,
+      "candidates": 5,
+      "completedCells": 20,
+      "exhaustedCells": 0,
+      "completeLabel": true,
+      "eligible": true,
+      "selectedPass": false,
+      "selectedPoint": [
+        6,
+        3
+      ],
+      "ineligibleReason": null,
+      "comparisonIndices": [
+        34,
+        48,
+        60,
+        101,
+        112
+      ],
+      "comparisonCoverage": 0.2,
+      "scoreKinds": [
+        "heuristic-nonterminal"
+      ]
+    },
+    {
+      "sampleId": "late-p4-s15-r0-train-ply128",
+      "playerCount": 4,
+      "ply": 128,
+      "qualificationMember": true,
+      "candidates": 5,
+      "completedCells": 20,
+      "exhaustedCells": 0,
+      "completeLabel": true,
+      "eligible": true,
+      "selectedPass": false,
+      "selectedPoint": [
+        23,
+        19
+      ],
+      "ineligibleReason": null,
+      "comparisonIndices": [
+        42,
+        459,
+        525,
+        531,
+        565
+      ],
+      "comparisonCoverage": 0.026595744680851064,
+      "scoreKinds": [
+        "heuristic-nonterminal"
+      ]
+    },
+    {
+      "sampleId": "late-p4-s15-r1-train-ply96",
+      "playerCount": 4,
+      "ply": 96,
+      "qualificationMember": true,
+      "candidates": 7,
+      "completedCells": 28,
+      "exhaustedCells": 0,
+      "completeLabel": true,
+      "eligible": true,
+      "selectedPass": false,
+      "selectedPoint": [
+        1,
+        26
+      ],
+      "ineligibleReason": null,
+      "comparisonIndices": [
+        9,
+        300,
+        369,
+        426,
+        437,
+        567,
+        584
+      ],
+      "comparisonCoverage": 0.03932584269662921,
+      "scoreKinds": [
+        "heuristic-nonterminal"
+      ]
+    },
+    {
+      "sampleId": "late-p4-s15-r2-train-ply96",
+      "playerCount": 4,
+      "ply": 96,
+      "qualificationMember": false,
+      "candidates": 5,
+      "completedCells": 20,
+      "exhaustedCells": 0,
+      "completeLabel": true,
+      "eligible": true,
+      "selectedPass": false,
+      "selectedPoint": [
+        19,
+        0
+      ],
+      "ineligibleReason": null,
+      "comparisonIndices": [
+        5,
+        69,
+        301,
+        359,
+        385
+      ],
+      "comparisonCoverage": 0.1282051282051282,
+      "scoreKinds": [
+        "heuristic-nonterminal"
+      ]
+    },
+    {
+      "sampleId": "late-p4-s15-r3-train-ply96",
+      "playerCount": 4,
+      "ply": 96,
+      "qualificationMember": false,
+      "candidates": 6,
+      "completedCells": 24,
+      "exhaustedCells": 0,
+      "completeLabel": true,
+      "eligible": true,
+      "selectedPass": false,
+      "selectedPoint": [
+        26,
+        16
+      ],
+      "ineligibleReason": null,
+      "comparisonIndices": [
+        12,
+        315,
+        358,
+        384,
+        425,
+        585
+      ],
+      "comparisonCoverage": 0.06060606060606061,
+      "scoreKinds": [
+        "heuristic-nonterminal"
+      ]
+    },
+    {
+      "sampleId": "late-p5-s15-r0-train-ply128",
+      "playerCount": 5,
+      "ply": 128,
+      "qualificationMember": true,
+      "candidates": 3,
+      "completedCells": 12,
+      "exhaustedCells": 0,
+      "completeLabel": true,
+      "eligible": true,
+      "selectedPass": false,
+      "selectedPoint": [
+        15,
+        24
+      ],
+      "ineligibleReason": null,
+      "comparisonIndices": [
+        268,
+        429,
+        561
+      ],
+      "comparisonCoverage": 0.075,
+      "scoreKinds": [
+        "heuristic-nonterminal"
+      ]
+    },
+    {
+      "sampleId": "late-p5-s15-r1-train-ply96",
+      "playerCount": 5,
+      "ply": 96,
+      "qualificationMember": true,
+      "candidates": 5,
+      "completedCells": 20,
+      "exhaustedCells": 0,
+      "completeLabel": true,
+      "eligible": true,
+      "selectedPass": false,
+      "selectedPoint": [
+        22,
+        14
+      ],
+      "ineligibleReason": null,
+      "comparisonIndices": [
+        133,
+        323,
+        526,
+        531,
+        582
+      ],
+      "comparisonCoverage": 0.029411764705882353,
+      "scoreKinds": [
+        "heuristic-nonterminal"
+      ]
+    },
+    {
+      "sampleId": "late-p5-s15-r2-train-ply96",
+      "playerCount": 5,
+      "ply": 96,
+      "qualificationMember": false,
+      "candidates": 5,
+      "completedCells": 20,
+      "exhaustedCells": 0,
+      "completeLabel": true,
+      "eligible": true,
+      "selectedPass": false,
+      "selectedPoint": [
+        14,
+        3
+      ],
+      "ineligibleReason": null,
+      "comparisonIndices": [
+        5,
+        51,
+        254,
+        455,
+        484
+      ],
+      "comparisonCoverage": 0.041666666666666664,
+      "scoreKinds": [
+        "heuristic-nonterminal"
+      ]
+    },
+    {
+      "sampleId": "late-p5-s15-r3-train-ply96",
+      "playerCount": 5,
+      "ply": 96,
+      "qualificationMember": false,
+      "candidates": 3,
+      "completedCells": 12,
+      "exhaustedCells": 0,
+      "completeLabel": true,
+      "eligible": true,
+      "selectedPass": false,
+      "selectedPoint": [
+        14,
+        10
+      ],
+      "ineligibleReason": null,
+      "comparisonIndices": [
+        39,
+        205,
+        405
+      ],
+      "comparisonCoverage": 0.05172413793103448,
+      "scoreKinds": [
+        "heuristic-nonterminal"
+      ]
+    },
+    {
+      "sampleId": "late-p6-s15-r0-train-ply128",
+      "playerCount": 6,
+      "ply": 128,
+      "qualificationMember": true,
+      "candidates": 4,
+      "completedCells": 16,
+      "exhaustedCells": 0,
+      "completeLabel": true,
+      "eligible": true,
+      "selectedPass": false,
+      "selectedPoint": [
+        24,
+        14
+      ],
+      "ineligibleReason": null,
+      "comparisonIndices": [
+        325,
+        326,
+        354,
+        355
+      ],
+      "comparisonCoverage": 0.10526315789473684,
+      "scoreKinds": [
+        "heuristic-nonterminal"
+      ]
+    },
+    {
+      "sampleId": "late-p6-s15-r1-train-ply96",
+      "playerCount": 6,
+      "ply": 96,
+      "qualificationMember": true,
+      "candidates": 3,
+      "completedCells": 12,
+      "exhaustedCells": 0,
+      "completeLabel": true,
+      "eligible": true,
+      "selectedPass": false,
+      "selectedPoint": [
+        20,
+        9
+      ],
+      "ineligibleReason": null,
+      "comparisonIndices": [
+        186,
+        307,
+        525
+      ],
+      "comparisonCoverage": 0.03571428571428571,
+      "scoreKinds": [
+        "heuristic-nonterminal"
+      ]
+    },
+    {
+      "sampleId": "late-p6-s15-r2-train-ply96",
+      "playerCount": 6,
+      "ply": 96,
+      "qualificationMember": false,
+      "candidates": 3,
+      "completedCells": 12,
+      "exhaustedCells": 0,
+      "completeLabel": true,
+      "eligible": true,
+      "selectedPass": false,
+      "selectedPoint": [
+        12,
+        14
+      ],
+      "ineligibleReason": null,
+      "comparisonIndices": [
+        303,
+        305,
+        313
+      ],
+      "comparisonCoverage": 0.027522935779816515,
+      "scoreKinds": [
+        "heuristic-nonterminal"
+      ]
+    },
+    {
+      "sampleId": "late-p6-s15-r3-train-ply96",
+      "playerCount": 6,
+      "ply": 96,
+      "qualificationMember": false,
+      "candidates": 7,
+      "completedCells": 28,
+      "exhaustedCells": 0,
+      "completeLabel": true,
+      "eligible": true,
+      "selectedPass": false,
+      "selectedPoint": [
+        0,
+        25
+      ],
+      "ineligibleReason": null,
+      "comparisonIndices": [
+        6,
+        288,
+        460,
+        483,
+        531,
+        550,
+        565
+      ],
+      "comparisonCoverage": 0.03804347826086957,
+      "scoreKinds": [
+        "heuristic-nonterminal"
+      ]
+    }
+  ],
+  "byPlayerCount": [
+    {
+      "playerCount": 3,
+      "eligible": 4,
+      "completedLabels": 4
+    },
+    {
+      "playerCount": 4,
+      "eligible": 4,
+      "completedLabels": 4
+    },
+    {
+      "playerCount": 5,
+      "eligible": 4,
+      "completedLabels": 4
+    },
+    {
+      "playerCount": 6,
+      "eligible": 4,
+      "completedLabels": 4
+    }
+  ],
+  "checks": {
+    "atLeastTwelveEligible": true,
+    "atLeastTwoPerPlayerCount": true,
+    "allEightFixedQualificationStatesEligible": true
+  },
+  "totals": {
+    "states": 16,
+    "completedCells": 296,
+    "exhaustedCells": 0,
+    "completeComparisons": 16,
+    "eligibleLabels": 16,
+    "nativeTerminalCells": 0,
+    "heuristicNonterminalCells": 296,
+    "proposalTotalMs": 33214.9798,
+    "supervisorAttempts": 19,
+    "abnormalExits": 0,
+    "wallElapsedMs": 570783
+  },
+  "originalDeadlineEpochMs": 1792701142116,
+  "absoluteBudgetSha256": "ff46dbd1c1a629456e6f203afec9d4b7bb395b0f5be563e6ff1a55fe681764b6",
+  "hashes": {
+    "protocol.json": "819d1b48cf26d6579fdf9641794a2624b49af6f0fb94f023ae526ccfcea2b970",
+    "verification.json": "66ff57b8a3cdbab512be8dd8bb3f281a110a66c46a867af82ccf4f24c7fe4bfe",
+    "supervisor-state.json": "1bf9cc7c9cf761844347c98fe5d84c25695e999d0b9028aa82b44eb5fbdc00a9",
+    "absolute-budget.json": "ff46dbd1c1a629456e6f203afec9d4b7bb395b0f5be563e6ff1a55fe681764b6",
+    "proposal-budget-watch.json": "af9490c3173cf31fa81d4041a283fb821a17af186ba9a7b3ec8aba0b4468c6c6",
+    "units/late-p3-s15-r0-train-ply128/label.json": "d36f8529e55a3040273189718aa0d4447282e54dc2671add3ab9201c38a77259",
+    "units/late-p3-s15-r2-train-ply96/label.json": "9829c9bf539fb1f0fc6110b026c6b5a09e756f2ca9b7130e55b24e2246347be3",
+    "units/late-p3-s15-r3-train-ply96/label.json": "20d4d25e141ad984caf386fed9a4aa0e3051e38b4ae9294eceb9993f37a5544a",
+    "units/late-p3-s15-r0-train-ply160/label.json": "b8c85de51e99cf4b45a77372cc05ed0f50956a0549bdf36d660e3c0e74ce329e",
+    "units/late-p4-s15-r0-train-ply128/label.json": "ad9c135c2ead66906594961d43ce704f0f148c01b6afcfa6a69c24e621a4b350",
+    "units/late-p4-s15-r1-train-ply96/label.json": "e76b0df7d6c1d78d2d734030e61a0d1e89fc9d5bf706f86c8eb28ecfe45c9ade",
+    "units/late-p4-s15-r2-train-ply96/label.json": "75d8f7ec025bee41f195995d515b987412c2d5b8e7af28c6884cbeec6bcdcbc8",
+    "units/late-p4-s15-r3-train-ply96/label.json": "3ece238c30190f6580ad50e0fc0f5c9e4c36641b0030cce65701939891f975f8",
+    "units/late-p5-s15-r0-train-ply128/label.json": "3e22a1f0effbb3b701176337de417fdd3dfec408c3ed33c1cea00cc1d3f8fbff",
+    "units/late-p5-s15-r1-train-ply96/label.json": "c461264b1402659daec01251eb73890a2ef8c943f6cdc154b86f1f30e1b64a47",
+    "units/late-p5-s15-r2-train-ply96/label.json": "c6ebef8963fef571971468a25b093f152300aa8fd3ebf0fa223d9efca841a7b0",
+    "units/late-p5-s15-r3-train-ply96/label.json": "238d04dc3a0f7f143f563691157a37db6604f1086240b54b7f1a18fb4e46ca6b",
+    "units/late-p6-s15-r0-train-ply128/label.json": "8e811370861be1f9e81abd4b916582aa55c1d3db10cfe33134a2ffe9b1d5f629",
+    "units/late-p6-s15-r1-train-ply96/label.json": "772826b3aa10274416f253650803b41bb34c985dc271f24adcaba3ad315c4eff",
+    "units/late-p6-s15-r2-train-ply96/label.json": "cc2a47f69ee1d56ab59a8c9976992af8b499902557aedcda661f89157322d5c0",
+    "units/late-p6-s15-r3-train-ply96/label.json": "86c069ba820ab580054a27d66fc515dbe1f986b2a8d70b17b8212746edebd2ec"
+  },
+  "summarizerSha256": "fb8f1d31a2127276b1cd634e4fb6743c5f0855a3efcf039b696830402bed5c1b",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\summarize-multiplayer-fixed-teacher-trial-v3.mjs",
+    "local_artifacts/multiplayer-20261023/fixed-teacher-trial-v3",
+    "docs/verification/multiplayer-20261022/fixed-teacher-trial-v3-summary.json"
+  ],
+  "boundaries": [
+    "Fixed sixteen late train states. No replacement of failed, missing or PASS labels.",
+    "This gate only establishes label coverage; the separate unchanged 48 natural-terminal native-replay qualification gate has not run.",
+    "No validation/heldout fitting, full-label assembly, model training or strength promotion follows from this receipt."
+  ]
+}

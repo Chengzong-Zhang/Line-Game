@@ -1,4 +1,4 @@
-import { fastTerritoryBFS, restoreState, saveState } from "./AIEngine.js?v=20261020-three1";
+import { fastTerritoryBFS, restoreState, saveState } from "./AIEngine.js?v=20261029-topology-round5";
 
 export const THREE_PLAYER_MODEL_ID = "three-player-policy-v1";
 export const THREE_PLAYER_FEATURES = Object.freeze([

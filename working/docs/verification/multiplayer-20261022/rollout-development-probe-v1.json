@@ -1,0 +1,324 @@
+{
+  "status": "PASS_BOUNDED_SELFISH_ROLLOUT_DIAGNOSTICS",
+  "evidenceTier": "DIAGNOSTIC_ONLY",
+  "sourceHashes": {
+    "GameEngine.js": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "MultiplayerRollout.js": "92888e4ecb747b2e9a7324959a1b518677d2a1d9e1e5b1e6d462ce14340bf504",
+    "MultiplayerRuntime.js": "be593410d382d5370107803bfb8d6884be47a049a4921c4d8c0adaab90a41f89",
+    "assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b"
+  },
+  "cases": [
+    {
+      "id": "hard-vs-medium-p6-seat5",
+      "ordinal": 74,
+      "player": "CYAN",
+      "gameSha256": "607d4e26cea06a5008903365c5e6522e99b80668474f91693fd43c291a61ba3d",
+      "stepSha256": "dfbe8f862a94c68b69dda8cea4b24f4946a6c2ee695b4fb3710f9f21678d6ffd",
+      "recorded": null,
+      "medium": [
+        6,
+        1
+      ],
+      "deterministicStats": {
+        "algorithm": "selfish-policy-rollout-canonical-area",
+        "elapsedMs": 150.1012,
+        "fallbackMs": 0,
+        "policyCandidates": 44,
+        "simulatedActions": 23,
+        "terminalLeaves": 2,
+        "evaluatedLeaves": 2,
+        "canonicalScoreCalls": 1,
+        "canonicalCacheHits": 1,
+        "completedPhases": [
+          {
+            "rolloutPlies": 12,
+            "responsePolicies": 1,
+            "roots": 2,
+            "selectedPoint": [
+              6,
+              1
+            ],
+            "score": 0,
+            "fallbackScore": 0
+          }
+        ],
+        "legalRoots": 2,
+        "candidateCap": null,
+        "partialPhaseDiscarded": false,
+        "timedOut": false,
+        "usedFallback": true,
+        "fallbackBudgetExceeded": false,
+        "terminalScoringInterrupted": false,
+        "canonicalScoringInterrupted": false
+      },
+      "timedStats": {
+        "algorithm": "selfish-policy-rollout-canonical-area",
+        "elapsedMs": 81.93039999999996,
+        "fallbackMs": 0,
+        "policyCandidates": 44,
+        "simulatedActions": 23,
+        "terminalLeaves": 2,
+        "evaluatedLeaves": 2,
+        "canonicalScoreCalls": 1,
+        "canonicalCacheHits": 1,
+        "completedPhases": [
+          {
+            "rolloutPlies": 12,
+            "responsePolicies": 1,
+            "roots": 2,
+            "selectedPoint": [
+              6,
+              1
+            ],
+            "score": 0,
+            "fallbackScore": 0
+          }
+        ],
+        "legalRoots": 2,
+        "candidateCap": null,
+        "partialPhaseDiscarded": false,
+        "timedOut": false,
+        "usedFallback": true,
+        "fallbackBudgetExceeded": false,
+        "terminalScoringInterrupted": false,
+        "canonicalScoringInterrupted": false
+      },
+      "branches": [
+        {
+          "point": null,
+          "label": "recorded-challenger",
+          "terminal": true,
+          "continuation": "all seats original medium linear policy",
+          "actions": 11,
+          "outcome": {
+            "scores": {
+              "BLACK": 0,
+              "WHITE": 9,
+              "PURPLE": 15,
+              "GREEN": 10,
+              "ORANGE": 8,
+              "CYAN": 13
+            },
+            "leaders": [
+              "PURPLE"
+            ],
+            "shares": {
+              "BLACK": 0,
+              "WHITE": 0,
+              "PURPLE": 1,
+              "GREEN": 0,
+              "ORANGE": 0,
+              "CYAN": 0
+            }
+          }
+        },
+        {
+          "point": [
+            6,
+            1
+          ],
+          "label": "rollout-12",
+          "terminal": true,
+          "continuation": "all seats original medium linear policy",
+          "actions": 10,
+          "outcome": {
+            "scores": {
+              "BLACK": 0,
+              "WHITE": 9,
+              "PURPLE": 15,
+              "GREEN": 10,
+              "ORANGE": 8,
+              "CYAN": 13
+            },
+            "leaders": [
+              "PURPLE"
+            ],
+            "shares": {
+              "BLACK": 0,
+              "WHITE": 0,
+              "PURPLE": 1,
+              "GREEN": 0,
+              "ORANGE": 0,
+              "CYAN": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ultimate-vs-medium-p5-seat4",
+      "ordinal": 56,
+      "player": "ORANGE",
+      "gameSha256": "875cb4fda40768335757d81db509c527506dafa79005524bba7b6b7f221164e5",
+      "stepSha256": "b5a91878da9ea32461105d75681dd584c274db424684147fb79d470b25dd78cb",
+      "recorded": null,
+      "medium": [
+        1,
+        6
+      ],
+      "deterministicStats": {
+        "algorithm": "selfish-policy-rollout-canonical-area",
+        "elapsedMs": 308.3706000000001,
+        "fallbackMs": 0,
+        "policyCandidates": 212,
+        "simulatedActions": 52,
+        "terminalLeaves": 0,
+        "evaluatedLeaves": 4,
+        "canonicalScoreCalls": 4,
+        "canonicalCacheHits": 0,
+        "completedPhases": [
+          {
+            "rolloutPlies": 12,
+            "responsePolicies": 1,
+            "roots": 4,
+            "selectedPoint": [
+              0,
+              7
+            ],
+            "score": 0.28008781949168343,
+            "fallbackScore": 0.2533852887462265
+          }
+        ],
+        "legalRoots": 4,
+        "candidateCap": null,
+        "partialPhaseDiscarded": false,
+        "timedOut": false,
+        "usedFallback": false,
+        "fallbackBudgetExceeded": false,
+        "terminalScoringInterrupted": false,
+        "canonicalScoringInterrupted": false
+      },
+      "timedStats": {
+        "algorithm": "selfish-policy-rollout-canonical-area",
+        "elapsedMs": 203.2645,
+        "fallbackMs": 0,
+        "policyCandidates": 212,
+        "simulatedActions": 52,
+        "terminalLeaves": 0,
+        "evaluatedLeaves": 4,
+        "canonicalScoreCalls": 4,
+        "canonicalCacheHits": 0,
+        "completedPhases": [
+          {
+            "rolloutPlies": 12,
+            "responsePolicies": 1,
+            "roots": 4,
+            "selectedPoint": [
+              0,
+              7
+            ],
+            "score": 0.28008781949168343,
+            "fallbackScore": 0.2533852887462265
+          }
+        ],
+        "legalRoots": 4,
+        "candidateCap": null,
+        "partialPhaseDiscarded": false,
+        "timedOut": false,
+        "usedFallback": false,
+        "fallbackBudgetExceeded": false,
+        "terminalScoringInterrupted": false,
+        "canonicalScoringInterrupted": false
+      },
+      "branches": [
+        {
+          "point": null,
+          "label": "recorded-challenger",
+          "terminal": true,
+          "continuation": "all seats original medium linear policy",
+          "actions": 18,
+          "outcome": {
+            "scores": {
+              "BLACK": 6,
+              "WHITE": 6,
+              "PURPLE": 5,
+              "GREEN": 29,
+              "ORANGE": 5
+            },
+            "leaders": [
+              "GREEN"
+            ],
+            "shares": {
+              "BLACK": 0,
+              "WHITE": 0,
+              "PURPLE": 0,
+              "GREEN": 1,
+              "ORANGE": 0
+            }
+          }
+        },
+        {
+          "point": [
+            1,
+            6
+          ],
+          "label": "medium",
+          "terminal": true,
+          "continuation": "all seats original medium linear policy",
+          "actions": 17,
+          "outcome": {
+            "scores": {
+              "BLACK": 6,
+              "WHITE": 6,
+              "PURPLE": 5,
+              "GREEN": 29,
+              "ORANGE": 5
+            },
+            "leaders": [
+              "GREEN"
+            ],
+            "shares": {
+              "BLACK": 0,
+              "WHITE": 0,
+              "PURPLE": 0,
+              "GREEN": 1,
+              "ORANGE": 0
+            }
+          }
+        },
+        {
+          "point": [
+            0,
+            7
+          ],
+          "label": "rollout-12",
+          "terminal": true,
+          "continuation": "all seats original medium linear policy",
+          "actions": 26,
+          "outcome": {
+            "scores": {
+              "BLACK": 6,
+              "WHITE": 6,
+              "PURPLE": 5,
+              "GREEN": 21,
+              "ORANGE": 15
+            },
+            "leaders": [
+              "GREEN"
+            ],
+            "shares": {
+              "BLACK": 0,
+              "WHITE": 0,
+              "PURPLE": 0,
+              "GREEN": 1,
+              "ORANGE": 0
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "command": "C:\\Program Files\\nodejs\\node.exe C:\\coding\\py\\line game\\web\\tools\\probe-multiplayer-selfish-rollout.mjs local_artifacts/multiplayer-20261022/runtime-pilot local_artifacts/multiplayer-20261022/rollout-diagnostic-v1.json",
+  "limitations": [
+    "Two selected failure positions; no win-rate or promotion claim.",
+    "Counterfactuals use fixed medium continuation, not the original challenger.",
+    "Finite playouts and opponent assumptions do not prove optimal play. All legal roots are retained.",
+    "650ms checks are cooperative; this report is not a universal wall-clock bound."
+  ],
+  "raw_report_sha256": "6e9b06bf9f406c3ce2de20c9eea70b1b6a4080cfd033aebdfe84f5609190e464",
+  "raw_report_path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\rollout-diagnostic-v1.json",
+  "probe_source_sha256": "e0bc9a3d5993239b2ee7b375772d0c33a3f67a93afe7fde684eb28efe2dc83f3"
+}

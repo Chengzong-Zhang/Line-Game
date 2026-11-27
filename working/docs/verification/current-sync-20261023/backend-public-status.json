@@ -1,0 +1,39 @@
+{
+  "checkedAtUtc": "2026-10-22T16:48:26.3772607Z",
+  "client": "PowerShell system certificate trust",
+  "writeRequests": 0,
+  "checks": [
+    {
+      "url": "https://lifelinegame.cn/api/health",
+      "httpStatus": 200,
+      "response": {
+        "status": "ok",
+        "sensitiveFilterVersion": "v2",
+        "sensitiveFilterReady": true
+      }
+    },
+    {
+      "url": "https://lifelinegame.cn/api/training/contributions/status",
+      "httpStatus": 200,
+      "response": {
+        "enabled": true,
+        "consent_policy": "anonymous-replay-training-v1"
+      }
+    },
+    {
+      "url": "https://lifelinegame.cn/api/wechat/status",
+      "httpStatus": 200,
+      "response": {
+        "enabled": true,
+        "protocol": 1,
+        "rulesVersion": "territory-v2",
+        "accounts": true,
+        "webLogin": true,
+        "accountProfile": true,
+        "accountLinking": true,
+        "webAuthMode": "password",
+        "passwordLogin": true
+      }
+    }
+  ]
+}

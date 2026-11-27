@@ -1,0 +1,50 @@
+{
+  "schema": "lifeline-fixed-teacher-v2-recovery-verification-v1",
+  "evidenceTier": "RECOVERY-FIXTURE",
+  "status": "PASS_BOUNDED_FIXED_TEACHER_V2_JOB_RECOVERY",
+  "checks": [
+    "pause-after-recovery-preserves-monotonic-progress",
+    "actual-exit-after-committed-action-resumes-same-actions-state-scores",
+    "partial-write-quarantined",
+    "completed-cells-preserved-byte-for-byte",
+    "exit-after-immutable-cell-result-preserves-completed-unit",
+    "checkpoint-corruption-fails-closed",
+    "resealed-wrong-actor-rejected-by-replay",
+    "frozen-index-mismatch-fails-before-runtime-import",
+    "configuration-drift-fails-closed",
+    "duplicate-worker-lease",
+    "pause-before-proposal",
+    "stop-before-proposal",
+    "normal-budget-exhaustion-is-terminal-never-retried-or-labelled",
+    "independent-supervisor-recovers-actual-worker-exit",
+    "supervisor-death-reaps-child-and-restarts-from-action-checkpoint",
+    "real-detached-launch-pause-resume-retains-original-absolute-deadline",
+    "expired-original-budget-refuses-launcher-and-direct-worker-resume"
+  ],
+  "cellsPerFixture": 4,
+  "root": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-v2-recovery-uqBWN0",
+  "dataFixture": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-recovery-uIOl7O\\clean",
+  "sampleId": "late-p4-s5-r0-train-ply1",
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-job-v2.mjs": "946fde67ab9a8534702ae7fe34fe4c252b4aba1aec5104fb6638a9774771cd81",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-v2.mjs": "4a951ec0ab3125f392e5fe0445a38af49ed89f0da405528ae1251d259555ed44",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-value-v2.mjs": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-launch-v1.mjs": "4af167c5741df86553765088130489de761d23d80e8b86749708787c92095287",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-late-data-lib.mjs": "67c164a471bb5ec796a4ffbb1e1b2367146c0186222b29352c73d00bc7cb310c",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-lib.mjs": "339954d3f69b908430ead016b6b6785b71e57526137241ff24e98ea6aa81098c",
+    "C:\\coding\\py\\line game\\web\\tools\\supervise-three-player-job.mjs": "c0101c8c7e3276a3dca180ccf35073a6608f9afc6438092b9a40176307fe4389",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-launch-v2.mjs": "6de9f026e63fd7c47b0f9515542d4e9b529848afdc8e16857df8f307e971a64e",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-deadline-guard.mjs": "1728594daddfcccce27dfcf84fece3d00ccd6e849b37b06241a402f17d326219",
+    "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-fixed-teacher-recovery-v2.mjs": "aadd84f796826e91c23c5c2884d1d52846f1f79b84e15a6e3495417cb13084f4"
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-fixed-teacher-recovery-v2.mjs",
+    "local_artifacts/multiplayer-20261023/late-recovery-uIOl7O/clean",
+    "docs/verification/multiplayer-20261022/fixed-teacher-v2-recovery-v1.json"
+  ],
+  "limits": [
+    "Size5 real frozen GNN/medium/simple fixture; not late-board cost or teacher-quality qualification.",
+    "Fixture minimax budget is 20 nodes. Cost calibration must use its independently frozen intended budget."
+  ]
+}

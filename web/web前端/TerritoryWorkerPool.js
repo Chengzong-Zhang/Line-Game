@@ -1,4 +1,4 @@
-import { captureWorkerRequest, isWorkerResultForRequest } from "./AIStateProtocol.js?v=20261021-boardshapes1";
+import { captureWorkerRequest, isWorkerResultForRequest } from "./AIStateProtocol.js?v=20261029-topology-round5";
 
 const noop = () => {};
 
@@ -6,14 +6,26 @@ function matches(engine, request) {
   return engine === request.engine
     && engine?.positionRevision === request.positionRevision
     && engine?.rulesVersion === request.rulesVersion
+    && (engine?.protectionRule ?? "symmetric-v1") === (request.protectionRule ?? "symmetric-v1")
     && engine?.currentPlayer === request.currentPlayer
     && engine?.getTerritoryStateRevision() === request.territoryStateRevision
     && Boolean(engine?.gameOver) === request.gameOver;
 }
 
 function validTerritory(engine, territory) {
+  const renderPoints = territory?.renderPoints;
+  const renderPointKeys = Array.isArray(renderPoints)
+    ? renderPoints.map(point => `${point?.[0]},${point?.[1]}`) : [];
+  const validRenderPoints = renderPoints === undefined || (Array.isArray(renderPoints)
+    && renderPoints.length <= engine.validPositions.length
+    && renderPoints.every(point => Array.isArray(point) && point.length === 2
+      && point.every(Number.isInteger) && engine.isValidPosition(point))
+    && new Set(renderPointKeys).size === renderPoints.length);
   return territory && Number.isInteger(territory.area) && territory.area >= 0
     && Number.isFinite(territory.displayArea)
+    && validRenderPoints
+    && (engine.rulesVersion !== "territory-v3"
+      || (Array.isArray(renderPoints) && renderPoints.length === territory.area))
     && (territory.polygon === null || (Array.isArray(territory.polygon)
       && territory.polygon.length >= 3
       && territory.polygon.every(point => Array.isArray(point) && point.length === 2

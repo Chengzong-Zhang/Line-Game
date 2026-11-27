@@ -1,0 +1,38 @@
+{
+  "schema": "lifeline-heuristic-distillation-unqualified-job-v1",
+  "mode": "labels",
+  "fixture": false,
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "dataRoot": "local_artifacts/multiplayer-20261023/late-data-v1",
+  "runtimeSourceRun": "local_artifacts/multiplayer-20261023/fixed-teacher-cost-v2",
+  "trialRoot": "local_artifacts/multiplayer-20261023/fixed-teacher-trial-v3",
+  "originalSelectionPath": "docs/verification/multiplayer-20261022/teacher-qualification-selection-v1.json",
+  "expectedOriginalSelectionSha256": "5a8f642e8cf5c9f07279346a413e3655d9427fc54720796738190c6dd73c22fe",
+  "exclusionsPath": "docs/verification/multiplayer-20261022/teacher-cost-exclusions-v1.json",
+  "expectedExclusionsSha256": "1ddfe006398fd81416c4b5546b20fe5d939495ad0d51407a7ad800e5851b4c22",
+  "canonicalAuditPath": "docs/verification/multiplayer-20261022/late-data-v1-canonical.json",
+  "expectedCanonicalAuditSha256": "a69ebab08bc55f1556087f4f8c7bc495f18989312fd6c29112aebf93c48a81e4",
+  "selectionPath": "docs/verification/multiplayer-20261022/heuristic-unqualified-selection-v1.json",
+  "horizons": [12,24],
+  "responses": ["medium","simple"],
+  "cellTimeMs": 30000,
+  "minimaxNodes": 1200,
+  "temperature": 0.12,
+  "maxWallSeconds": 7200,
+  "workerWallSeconds": 60,
+  "leafSettings": {
+    "nodeWeight": 0.3488372093023256,
+    "coverageWeight": 0.18604651162790697,
+    "reachWeight": 0.46511627906976744,
+    "valueTemperature": 0.12
+  },
+  "qualificationFailureRefs": [
+    {"path":"local_artifacts/multiplayer-20261023/teacher-qualification-v3/verification.json","sha256":"cbb6d971d325ad89283293f6b850e5a35429eebd8540794130fa6963544f10e0","sealed":true},
+    {"path":"docs/verification/multiplayer-20261022/teacher-qualification-append-v1-stop-v1.json","sha256":"a1f4cf5bb4ad2e802052d9b28457dadf68d170ee648ad31e0659fe18c1f98f15","sealed":false},
+    {"path":"docs/verification/multiplayer-20261022/teacher-qualification-append-v1-partial-native-v1.json","sha256":"07cb006b007ee6815d62f471abde4007ef6d20a9e350b8d40eebdb50e8585f81","sealed":false}
+  ],
+  "scope": "Explicitly unqualified heuristic candidate only. Exhaust original train/validation after permanent cost ID OR observation exclusions. Inherit sixteen v3 labels byte-for-byte; no heldout bodies, replacements, fabricated outcomes, qualification or strength claim."
+}

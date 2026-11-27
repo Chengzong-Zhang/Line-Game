@@ -1,0 +1,83 @@
+{
+  "status": "PASS_LOCAL_ENGINE",
+  "date": "2026-10-22",
+  "scope": "Local exact GameEngine implementation and Node computation; no browser/device/deployment claim",
+  "runtime": {
+    "node": "v22.22.3",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 9 8945HS w/ Radeon 780M Graphics",
+    "logicalCPUs": 16
+  },
+  "baseline": {
+    "path": "local_artifacts/parallel-performance-20261022/baseline/web/GameEngine.js",
+    "sha256": "cd2409dd18d29c81cc6cb092d9b1b65d5cdb1561eddef4e3018abfe79ed4d6bb",
+    "includes": ["2026-10-21 territory and frame optimizations", "2026-10-22 multiplayer reconnection correction"],
+    "oldHeadIsNotThisBaseline": true
+  },
+  "sha256": {
+    "web/web前端/GameEngine.js": "1545a4678e488057d70b5b3f038a42c9393b17b125afb2e45f769acd45d85b5c",
+    "web/web前端/tests/engine-perf-20261022.mjs": "2e0c61c4013193bd8b5d21724e7c6563d9324924c36b3ec3f00b74683c48923f",
+    "web/web前端/tests/frame-latency-fixtures.mjs": "2ded3ffe4ac2e4a04752d3208cce66f736462e063fbae1cb41e11b673a5b2522",
+    "web/web前端/tests/territory-v2-fixtures.mjs": "c475f899de2700ef4bd26807c070f5ee4e9f606727d42f283a51b7b37c02ce0b",
+    "web/web前端/tests/verify-ai-search-15.mjs": "28cd3783b2534e8257a44fbadfee956e88d60596c7aece6ea0970afc3b0be3d9",
+    "web/web前端/tests/verify-multiplayer-reconnection.mjs": "be111ff84f72f37737dd04e6dc10a63b3f1871a3ed81598e848599f891d424ae",
+    "web/web前端/tests/verify-starting-points.mjs": "13fee7900663338a089e434f10611a1a0bf8e9ec18d0c565caef028b97d3acf1",
+    "web/web前端/tests/verify-hexagon-engine.mjs": "3197e6a5d2cfe432eeef85857dbce2436d07106f9434d50a4290ad42efcabdfd"
+  },
+  "checks": [
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/engine-perf-20261022.mjs --verify",
+      "exitCode": 0,
+      "evidence": "equivalence.json",
+      "coverage": ["22 geometries / 19624 index checks", "1408 exact flood wall comparisons", "316 positions / 1250 ordered territories", "20 v1/v2 games / 101 attacks / 94 captures / 20 terminal positions", "custom roots / full history bytes / cache isolation / exception rollback"]
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/engine-perf-20261022.mjs --benchmark",
+      "exitCode": 0,
+      "evidence": "benchmark.json",
+      "samplesPerVariant": 9,
+      "warmupRounds": 2,
+      "order": "alternating baseline/current per round",
+      "teamHeavyTestsPaused": true
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-multiplayer-reconnection.mjs",
+      "exitCode": 0,
+      "scenarios": 87
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-starting-points.mjs",
+      "exitCode": 0,
+      "openings": 30,
+      "cutCases": 10,
+      "workerCases": 5
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-ai-search-15.mjs",
+      "exitCode": 0,
+      "depth": 2,
+      "topN": 5,
+      "points": [[2,5],[4,3],[3,2],[3,1],[4,1]],
+      "scores": [164,156,-1502,-1605,-1605],
+      "ruleStatePreserved": true,
+      "replayStatePreserved": true
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-hexagon-engine.mjs",
+      "exitCode": 0,
+      "coverage": ["2-6 players / sizes 5,9,15", "vertices / regular hex geometry", "six-side flood", "D6 territory symmetry", "turns / skips / resignation", "all-color cuts / AI state preservation / Superko"]
+    },
+    {
+      "command": "git diff --check -- web/web前端/GameEngine.js",
+      "exitCode": 0
+    }
+  ],
+  "parentIntegrationCheck": {
+    "command": "node --unhandled-rejections=strict web/web前端/tests/verify-territory-v2.mjs",
+    "initialExitCode": 1,
+    "initialFailure": "Worker probe data-URL loader could not resolve concurrent MultiplayerRuntime.js import; engine-rule assertions were not reported failing",
+    "followup": "Parent fixes the loader stub and records its integration rerun separately"
+  },
+  "limits": ["No browser or device latency inferred from Node results", "Three-player triangle case was effectively unchanged", "Unmodified legal enumeration timing is not claimed as a gain", "Source not committed, pushed or deployed by this subtask"]
+}

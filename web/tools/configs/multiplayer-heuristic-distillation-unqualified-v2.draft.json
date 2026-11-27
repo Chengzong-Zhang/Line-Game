@@ -1,0 +1,34 @@
+{
+  "schema": "lifeline-heuristic-distillation-unqualified-job-v2",
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "fixture": false,
+  "parentProtocolRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\protocol.json",
+    "sha256": "605b2b5903b34792c338ef4de65029abce1a3eed0dd87ea6f680c17c32d4d3d9",
+    "identity": "d3a4b8333118b852a6b37c57c95e99c2449c2c279eb0b85b31a86b82c5326b55"
+  },
+  "parentStopSummaryRef": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\heuristic-unqualified-partial-stop-v1.json",
+    "sha256": "56134f07b367f3e8564feb3f3ef2f013706b1bee72d129613ea8d865f33cce4b"
+  },
+  "parentCoverageFailureRef": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\heuristic-fixed-bucket-failure-v1.json",
+    "sha256": "633d231340e6b1add61fecc2957819e8de21cb080ca1da6fb43f58232ab21d5a"
+  },
+  "restoreCostRef": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\heuristic-v2-actual-restoration-cost-r2.json",
+    "sha256": "8aa3e5c00b410e51582f5db9ea5435c3a16d7ef77faf780311b5152ef0c4762b"
+  },
+  "maxWallSeconds": 7200,
+  "workerWallSeconds": 60,
+  "segmentSafetyMs": 2000,
+  "cellStartMarginMs": 2000,
+  "prelaunchReviewRef": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\heuristic-v2-prelaunch-review-v1.json",
+    "sha256": "63fd7c12b260660917afc5bbcac95501c3242bcb2b450a8fd55ec50710328fab"
+  },
+  "draftOnly": "This measured-only cost reference is intentionally not an approved budget receipt. Replace it only after root review; this draft cannot pass prepare."
+}

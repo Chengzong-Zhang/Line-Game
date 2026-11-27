@@ -75,6 +75,15 @@ falseEffects.actions[0].effects.capturedPoints = [[5, 0]];
 assert.equal((await validateReplayDocument(rehash(falseEffects))).success, false, "rehashed false captures must be rejected");
 const complete = await createReplayDocument(settings, [{ type: "skip" }, { type: "skip" }]);
 assert.equal((await validateReplayDocument(complete)).success, true);
+const completeV3 = await createReplayDocument(
+  { ...settings, rulesVersion: "territory-v3" },
+  [{ type: "skip" }, { type: "skip" }],
+);
+assert.equal((await validateReplayDocument(completeV3)).success, true);
+for (const score of Object.values(completeV3.terminal.scores)) {
+  assert.deepEqual(Object.keys(score).sort(), ["area", "displayArea", "polygon"]);
+  assert.equal(Object.hasOwn(score, "renderPoints"), false, "render-only geometry must not change replay schema v1");
+}
 const falseTerminal = structuredClone(complete);
 falseTerminal.terminal.winner = "FAKE";
 falseTerminal.terminal.scores = { BLACK: { area: 999999 } };

@@ -1,0 +1,73 @@
+{
+  "status": "OBSERVED_BROWSER_SIX_PLAYER_THREE_ENABLED_TIERS_SAVE_AND_REPLAY",
+  "timestamp": "2026-10-22T17:50:46.712Z",
+  "url": "http://127.0.0.1:8782/",
+  "browser": "Chrome 155 Windows",
+  "sourceHashesAtCompletion": {
+    "GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "AIWorker.js": "06ea847818f03d1f06368000a7f4f63bdde9179d075977e519fcc72244356926",
+    "OnlineApp.js": "4b7559ca8aa9ff03bcd9c44652e90bf5c65ffe9d883b6cb4f7a41d9061b7d2aa",
+    "LocalAIModes.js": "52ecf53c4aa958eb5e9188faedb35728947fb18a8f2431d81869ff2edd0c2bd8",
+    "LocalGameSession.js": "3854b45666de983b62223acf38bdf704931751ea1b3cbcd400c67bddf123ae9b",
+    "ReplayCodec.js": "14608dfac0b57d43488524e48ef81c4f61071ebef290a3fbb995f97ce7f094df",
+    "MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "MultiplayerRollout.js": "7803eb76e9cb7ed35468af2ba0d9f18859ab07582091902045e5476a5372abbd",
+    "MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f"
+  },
+  "settings": {
+    "players": 6,
+    "gridSize": 5,
+    "boardShape": "hexagon",
+    "rules": "territory-v2",
+    "seats": [
+      "easy",
+      "medium",
+      "hard",
+      "human",
+      "human",
+      "human"
+    ]
+  },
+  "observations": [
+    "Started from visible six-player setup with three distinct selected AI levels",
+    "AI seats made three real moves and turn passed to human GREEN",
+    "Reload and skip introductory tutorial restored GREEN turn and all three selected AI levels",
+    "Replay showed 3 steps; jumped to beginning and stepped through all three actions",
+    "Ultimate remained disabled throughout"
+  ],
+  "replayedActions": [
+    {
+      "ply": 1,
+      "side": "BLACK",
+      "point": [
+        4,
+        6
+      ]
+    },
+    {
+      "ply": 2,
+      "side": "WHITE",
+      "point": [
+        4,
+        4
+      ]
+    },
+    {
+      "ply": 3,
+      "side": "PURPLE",
+      "point": [
+        5,
+        4
+      ]
+    }
+  ],
+  "screenshot": "local_artifacts/multiplayer-20261023/ui-v5-six-player-replay.png",
+  "screenshotSha256": "7fd7d5227a3f4de0e057319b9d274bfad8488563979fc7968023b9e74cebf4b0",
+  "limits": [
+    "Real UI observations; no browser instrumentation of individual thinking durations in this flow",
+    "Three enabled tiers only; Ultimate availability gate still failed",
+    "Not a full-game strength, touch/device, production deployment, or all-state performance test",
+    "Source hashes read at completion; this receipt is not an isolated before/after source-drift test"
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "status": "PASS_TRAINED_NUMERICALLY_VERIFIED_ASSEMBLED_STRENGTH_PENDING",
+  "scope": "Local bounded development candidate; no promotion or playing-strength result claimed by this report.",
+  "basic": {
+    "source": "first-stage linear-16",
+    "updates": 300,
+    "validation_ce_before": 2.993416259374963,
+    "validation_ce_after": 1.8546931704483836,
+    "spec_sha256": "92c173a1a613bed26ee35d5e2b866a1961f466bb85203a2545b77d8e7a72bc9c"
+  },
+  "ultimate": {
+    "backbone_parent": "topology-gnn-transfer-v1-seed2026092202",
+    "first_stage_updates": 300,
+    "refinement_executed_updates": 100,
+    "refinement_selected_updates": 100,
+    "selected_total_updates": 400,
+    "auxiliary_teacher": "sac-all-sizes-e2000",
+    "auxiliary_teacher_alpha": 0.35,
+    "first_stage_validation_ce_before": 2.661599175039544,
+    "first_stage_validation_ce_after": 1.924388379361256,
+    "refinement_validation_ce_before": 1.990002685390323,
+    "refinement_validation_ce_after": 1.949391985011388,
+    "cross_stage_ce_comparable": false,
+    "asset_sha256": "5bddac4bc411a01d263bb7deda410946c99bf24faa635578ec0db6bbcfc49508",
+    "asset_bytes": 252684
+  },
+  "data": {
+    "episodes": 110,
+    "samples": 3323,
+    "train_episodes": 55,
+    "validation_episodes": 55,
+    "train_samples": 1663,
+    "validation_samples": 1660,
+    "player_counts": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "board_sizes": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "actual_terminal_episodes": 17,
+    "truncated_without_outcome_labels": 93,
+    "shared_serialized_states_between_trajectory_splits": 177,
+    "depth2_teacher_samples": 3246,
+    "depth1_teacher_samples": 77
+  },
+  "recovery": {
+    "first_stage": "PASS; 8 real CUDA failure/control cases",
+    "refinement": "PASS; 8 real CUDA failure/control cases",
+    "exact_resume": "model, linear policy, both optimizers, Python/Torch/CUDA RNG",
+    "supervision": "independent node supervisor with bounded restart and lifetime; both runs complete on attempt 1",
+    "control": "Create PAUSE or STOP file inside the chosen run root; explicit --resume on supervisor removes markers after user authorization."
+  },
+  "numerics": {
+    "stage1_js_probes": 88,
+    "stage2_js_probes": 88,
+    "coverage": "3-6 players x every integer size 5-15 x beginning/final sampled state",
+    "final_max_probability_error": 2.4490698979917624e-07,
+    "final_max_logit_error": 1.1324882507324219e-06,
+    "full_engine_state_preserved": true,
+    "changed_tensor_count": 25,
+    "value_pass_head_tensors_frozen": true,
+    "all_592_current_web_sac_labels_independently_recomputed": true
+  },
+  "delivery": {
+    "directory": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\final-output",
+    "manifest_sha256": "82b2ad48fb8e0f0074225558e87cbf5d97041a83679bebe103dc9d7f9092e7c5",
+    "simple_spec_exactly_preserved": true,
+    "refinement_linear_byproduct_excluded": true
+  },
+  "limitations": [
+    "Held-out policy CE and numerical parity are not playing strength.",
+    "Whole trajectories are disjoint; 177 serialized states occur in both splits.",
+    "Only 17 terminal rewards are recorded; truncated episodes have no fabricated terminal outcome.",
+    "Training is point-policy distillation; inherited value/pass tensors are frozen and values are not calibrated.",
+    "SAC knowledge transfers by auxiliary labels, not direct MLP-to-GNN weight copying.",
+    "SAC parent is the winner of the bounded current-asset development comparison, not a universal champion.",
+    "No production asset was copied or deployed by this training work."
+  ],
+  "evidence_files": {
+    "training-numerical-stage2.json": "f378ff8293373b8627869aa59d6196f9910852df8a67aae75255078d9ef7fd94",
+    "training-runtime-sources-stage2.json": "242aa7ba7db0843e07c9a276fd1b5f47e16a3e9f0b1ac23d2685aa3a69b94fd0",
+    "training-receipt-stage2.json": "8ae8606cafc3ebb8751203f879a4565793e065e38cd1e0d996b48f5834c41f00",
+    "training-final-assembly.json": "91f6e267d32ce21b4ce7a2a091647eb1e2a9d47a5b67d826337096a45441720b",
+    "training-supervisor-stage1.json": "b34d629f4500b57da0200c15b200ad2c4817e7721e1f6236c84d10b390567d72",
+    "training-supervisor-stage2.json": "e1bd5df9b3d5ff1f6b8baf64aa9ea3abc1e076ac7de62f38013a02fdde167090",
+    "training-worker-exit-stage1.json": "f7e3c40e2b41ec83e5f9ddd6050a0879e061595e6dc437c20e33a45fba21ee1f",
+    "training-worker-exit-stage2.json": "2e17ee30ace53d5d87e1afa08b8f4c6cb4f87f9781e00c84c135694aa3379fda",
+    "training-numerical-stage1.json": "5d606d9468ad46310ee907266ce847299b8e5130b3ad4d9cc957c986bf1d36ac",
+    "training-receipt-stage1.json": "44bd818302f9d3bc9d57c2267b6937f34a071e8d35b627ea549e0aa32d984681",
+    "training-recovery.json": "ad3b9a796036a3b1e1ab1a5c3d1ee77809ce9ea0ac4f24f13bf5f58b1d01f2dd",
+    "refinement-recovery.json": "9ee102ca521a4be7c496f9b8ab1e18a01db86f2d4c671bca848d2741b23b9442",
+    "sac-overlay.json": "e3d7582a8ed2340ebc5570329e6007455185f19020557901b20ad93fb9a92bb8",
+    "sac-overlay-protocol.json": "267fe85d4dd82b72480d08100feb3209dafcc368db25e78e9ddc73cda562e5f7",
+    "refinement-gates.json": "c2d0d395dc973635a2fc6af852e41de848fd886e705173308088569d9be99ac7",
+    "refinement-job.json": "7e2fcdaf6e43530b21abd59ebc06b87efb28d4f33c117af5638675690a417f60",
+    "sac-overlay-independent.json": "2f688d78f6d02f62a51d25c816ee42da891ff8b2615abcdb91075b88e301f85d"
+  }
+}

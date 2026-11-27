@@ -1,5 +1,5 @@
-import { Player } from "./GameEngine.js?v=20261021-boardshapes1";
-import { ALL_PLAYERS } from "./OnlineAppState.js?v=20261021-boardshapes1";
+import { Player } from "./GameEngine.js?v=20261029-topology-round5";
+import { ALL_PLAYERS } from "./OnlineAppState.js?v=20261029-topology-round5";
 
 // 文案、比分格式化和错误提示都集中放在这里，避免 UI 文件里散落大量字符串。
 
@@ -26,12 +26,12 @@ function inferUiStyleFromHostname(hostname = globalThis.location?.hostname) {
 }
 
 const EN_TEXTS = Object.freeze({
-  pageTitle: "生命补给线",
+  pageTitle: "生命线策略棋",
   languageLabel: "Language",
   uiStyleLabel: "Terminology",
   uiStyleCasualAction: "Casual",
   uiStyleAcademicAction: "Academic",
-  heroTitle: "生命补给线",
+  heroTitle: "生命线策略棋",
   heroCopy: "Rules still run in the browser. The FastAPI relay server only creates rooms and forwards match actions.",
   statusLabel: "Match Feed",
   stageFocusEyebrow: "Center Stage",
@@ -39,7 +39,7 @@ const EN_TEXTS = Object.freeze({
   boardDockCopy: "Setup, status, and local actions",
   guideDockTitle: "Guide Deck",
   guideDockCopy: "Rules, design notes, and credits",
-  guideDockBadge: "3 groups",
+  guideDockBadge: "4 groups",
   networkDockTitle: "Lobby Deck",
   localShort: "Local",
   networkDockCopy: "Online rooms and account",
@@ -55,6 +55,8 @@ const EN_TEXTS = Object.freeze({
   guideRuleWarSubtitle: "Understand it as a war story",
   guideRuleMathTitle: "Abstract",
   guideRuleMathSubtitle: "Graph theory and game theory flavor",
+  guideTopologyTitle: "Topology boards",
+  guideTopologySubtitle: "Seams, real boundaries, and safe surface play",
   guideWhyEyebrow: "Why It Works",
   guideWhyTitle: "Why It Works",
   guideWhySubtitle: "What makes this game special",
@@ -251,7 +253,7 @@ const EN_TEXTS = Object.freeze({
   localCyanPlayer: "Cyan player",
   cyanTerritory: "Cyan Territory",
   hexBoardTitle: "Regular Hexagonal Board",
-  hexBoardAriaLabel: "生命补给线 regular hexagonal board",
+  hexBoardAriaLabel: "生命线策略棋 regular hexagonal board",
   hexVertex: (vertex) => `Vertex ${vertex}`,
   startingPointLabel: "Start",
   localHexHuman: "Choose a human or an AI difficulty for each player. Multiple AIs and all-AI matches are supported. AI hints and training contributions are not available for this board.",
@@ -260,6 +262,7 @@ const EN_TEXTS = Object.freeze({
   hexagonBoard: "Hexagon",
   triangleMidpoint: (edge) => `Outer edge ${edge} · midpoint`,
   localGenericAI: "General AI",
+  localTopologyGenericAI: "Topology General AI",
   localGenericNote: "This shape and player count support human players or General AI. General AI chooses from legal moves using the current board.",
   boardGeometry: (count, shape = count >= 4 ? "hexagon" : "triangle") => shape === "hexagon"
     ? `Regular hexagon · ${count} players · default vertices ${count === 2 ? "1, 4" : count === 3 ? "1, 3, 5" : count === 4 ? "1, 2, 4, 5" : count === 5 ? "1–5" : "1–6"}. Numbered clockwise from the upper left.`
@@ -297,6 +300,7 @@ const EN_TEXTS = Object.freeze({
     "ai-hard": "Looks further ahead to compare territory and opponents' responses, with a short thinking budget.",
     "ai-ultimate": "A new multiplayer model trained from minimax and lightweight AI games, combined with search. Playing strength is still being evaluated.",
     greedy: "Evaluates legal moves on the current board and chooses one with a higher score.",
+    "topology-generic": "Uses bounded Max-n search over legal topology moves and PASS, primarily comparing discrete area differences. Search may stop early; its playing strength has not been evaluated.",
     "three-player": "A lightweight trained policy that considers both opponents.",
     "hex-player": "A policy for four- to six-player hexagonal boards that considers all opponents. Playing strength has not been independently evaluated.",
     minimax: "Searches ahead to choose a move.",
@@ -323,10 +327,10 @@ const EN_TEXTS = Object.freeze({
   undoSwitchLabel: "Undo",
   undoMaxCountLabel: "Undo Count",
   undoRemaining: (count) => `Undo (${count})`,
-  undoHelp: "Local matches only. Before your next move, take back your latest move and all replies. Each move can be undone once; the quota is shared for this match.",
+  undoHelp: "Return to the position before your latest move, including all replies. You can undo repeatedly within the shared match quota (up to 100).",
   undoSuccess: "Your latest move and all replies were undone. Play again.",
   undoFailed: "Could not undo. The current match and undo quota were preserved.",
-  onlineUndoHelp: "Online matches: undo the latest action only after every human player agrees. The quota is shared by the room.",
+  onlineUndoHelp: "Online matches: every human must agree to return to the position before the requester’s latest move, including all replies. Repeated undo is allowed within the shared room quota (up to 100).",
   onlineUndoAgree: "Agree to undo",
   onlineUndoReject: "Reject undo",
   onlineUndoCancel: "Cancel request",
@@ -336,12 +340,12 @@ const EN_TEXTS = Object.freeze({
 });
 
 const ZH_TEXTS = Object.freeze({
-  pageTitle: "生命补给线",
+  pageTitle: "生命线策略棋",
   languageLabel: "语言",
   uiStyleLabel: "术语风格",
   uiStyleCasualAction: "生活直观",
   uiStyleAcademicAction: "学术研究",
-  heroTitle: "生命补给线",
+  heroTitle: "生命线策略棋",
   heroCopy: "规则计算仍在浏览器内完成，FastAPI 中继服务只负责创建房间、同步状态和转发对局操作。",
   statusLabel: "对局播报",
   stageFocusEyebrow: "核心棋盘",
@@ -349,7 +353,7 @@ const ZH_TEXTS = Object.freeze({
   boardDockCopy: "收纳设置、状态与本地操作",
   guideDockTitle: "指南舱",
   guideDockCopy: "收纳规则、设计妙处与致谢",
-  guideDockBadge: "3组",
+  guideDockBadge: "4组",
   networkDockTitle: "联机舱",
   localShort: "本地",
   networkDockCopy: "收纳联机对局与账号系统",
@@ -365,6 +369,8 @@ const ZH_TEXTS = Object.freeze({
   guideRuleWarSubtitle: "用战争故事来理解",
   guideRuleMathTitle: "抽象废话版",
   guideRuleMathSubtitle: "图论、博弈论与强化学习视角",
+  guideTopologyTitle: "拓扑棋盘",
+  guideTopologySubtitle: "接缝、真实边界与曲面对局",
   guideWhyEyebrow: "妙处",
   guideWhyTitle: "妙处",
   guideWhySubtitle: "这个游戏好在哪",
@@ -561,7 +567,7 @@ const ZH_TEXTS = Object.freeze({
   localCyanPlayer: "青方玩家",
   cyanTerritory: "青方领地",
   hexBoardTitle: "正六边形棋盘",
-  hexBoardAriaLabel: "生命补给线正六边形棋盘",
+  hexBoardAriaLabel: "生命线策略棋正六边形棋盘",
   hexVertex: (vertex) => `顶点 ${vertex}`,
   startingPointLabel: "起点",
   localHexHuman: "每位玩家都可选择人类或不同难度的AI，支持一人对战多个AI，也支持全AI对战；暂不提供AI提示与训练数据贡献。",
@@ -570,6 +576,7 @@ const ZH_TEXTS = Object.freeze({
   hexagonBoard: "六边形",
   triangleMidpoint: (edge) => `外边 ${edge} · 中点`,
   localGenericAI: "通用 AI",
+  localTopologyGenericAI: "拓扑通用 AI",
   localGenericNote: "当前人数与形状组合支持人类或通用 AI。通用 AI 会按当前棋盘的合法落点评分并选择行动。",
   boardGeometry: (count, shape = count >= 4 ? "hexagon" : "triangle") => shape === "hexagon"
     ? `正六边形 · ${count} 人 · 默认占据 ${count === 2 ? "1、4" : count === 3 ? "1、3、5" : count === 4 ? "1、2、4、5" : count === 5 ? "1—5" : "1—6"} 号顶点，自左上角起顺时针编号。`
@@ -607,6 +614,7 @@ const ZH_TEXTS = Object.freeze({
     "ai-hard": "推演后续领土变化与各方应对，在短时间内比较走法。",
     "ai-ultimate": "用 Minimax 与轻量AI对局训练的新多人模型，结合搜索选择行动；棋力仍在评估。",
     greedy: "比较当前棋盘的合法落子，选择评分较高的一步。",
+    "topology-generic": "对合法拓扑落子和跳过使用有预算的多人搜索，主要比较离散得分差；搜索可能提前结束，棋力尚未评测。",
     "three-player": "经过训练的轻量策略，会同时考虑另外两方的局面。",
     "hex-player": "用于四至六人正六边形棋盘，同时考虑各对手的局面；棋力尚未独立评估。",
     minimax: "推演双方后续落子，择优行动。",
@@ -633,10 +641,10 @@ const ZH_TEXTS = Object.freeze({
   undoSwitchLabel: "悔棋开关",
   undoMaxCountLabel: "悔棋次数",
   undoRemaining: (count) => `悔棋（${count}）`,
-  undoHelp: "仅本地对局：自己下一手落子前，可撤回自己最近一手及其后其他方的行动。同一手只能撤回一次，次数为本局共用额度。",
+  undoHelp: "回到自己最近一次落子前，并撤回其后所有回应；可连续悔棋，次数为本局共用额度，上限100次。",
   undoSuccess: "已撤回自己最近一手及其后其他方的行动，请重新落子。",
   undoFailed: "悔棋失败，当前棋局和剩余次数已保留。",
-  onlineUndoHelp: "联机对局：所有真人玩家同意后撤回最近一步；次数为房间共用额度。",
+  onlineUndoHelp: "联机对局：所有真人同意后，回到申请者最近一次落子前，并撤回其后所有回应；可连续悔棋，次数为房间共用额度，上限100次。",
   onlineUndoAgree: "同意悔棋",
   onlineUndoReject: "拒绝悔棋",
   onlineUndoCancel: "取消申请",

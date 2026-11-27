@@ -1,0 +1,842 @@
+--- production/GameController.js
++++ candidate/GameController.js
+@@ -3,9 +3,9 @@
+ import { ServerEvent } from "./NetworkManager.js?v=VERSION";
+ import { serializeEngineState } from "./AIStateProtocol.js?v=VERSION";
+ import {
+-  OneShotTerritoryWorker,
+   applyTerritoryWorkerResult,
+ } from "./TerritoryWorkerSession.js?v=VERSION";
++import TerritoryWorkerPool from "./TerritoryWorkerPool.js?v=VERSION";
+ 
+ // GameController 鏄墠绔殑鈥滆兌姘村眰鈥濓細
+ // 瀹冩妸 Model(GameEngine)銆乂iew(Renderer) 鍜岃仈鏈哄眰(NetworkManager) 涓茶捣鏉ワ紝
+@@ -62,7 +62,9 @@
+           )
+         : null);
+     this._territoryWorkerSession = createTerritoryWorker
+-      ? new OneShotTerritoryWorker(createTerritoryWorker)
++      ? new TerritoryWorkerPool(createTerritoryWorker, {
++          size: Math.max(1, Math.min(3, (globalThis.navigator?.hardwareConcurrency ?? 4) - 1)),
++        })
+       : null;
+     this._territoryFallbackToken = 0;
+     this.engine = this._createEngine(this.options.engine);
+@@ -115,7 +117,7 @@
+       ...(engineOptions ?? {}),
+     };
+     const deferTerritoryUpdates = normalizedOptions.deferTerritoryUpdates
+-      ?? (normalizedOptions.gridSize >= ASYNC_TERRITORY_MIN_GRID_SIZE || resolveBoardShape(normalizedOptions.playerCount, normalizedOptions.boardShape) === "hexagon");
++      ?? (normalizedOptions.gridSize >= ASYNC_TERRITORY_MIN_GRID_SIZE || normalizedOptions.playerCount >= 3 || resolveBoardShape(normalizedOptions.playerCount, normalizedOptions.boardShape) === "hexagon");
+     return new GameEngine({
+       ...normalizedOptions,
+       deferTerritoryUpdates,
+@@ -123,6 +125,7 @@
+   }
+ 
+   _cancelTerritoryRefresh() {
++    this._territoryPreview = null;
+     this._territoryFallbackToken = (this._territoryFallbackToken ?? 0) + 1;
+     return this._territoryWorkerSession?.cancel?.() ?? false;
+   }
+@@ -160,12 +163,15 @@
+       !engine?.deferTerritoryUpdates
+       || !engine.hasPendingTerritoryUpdate?.()
+     ) {
+-      this._cancelTerritoryRefresh();
++      this._territoryPreview = null;
++      // Leave idle workers warm. Explicit reset/destroy still terminates them.
++      if (this._territoryWorkerSession?.cancelPending) this._territoryWorkerSession.cancelPending();
++      else this._cancelTerritoryRefresh();
+       return;
+     }
+ 
+-    // A new position invalidates any queued fallback; OneShotTerritoryWorker
+-    // itself cancels an older in-flight Worker before starting this request.
++    // Invalidate fallback work; the pool coalesces duplicate/current requests
++    // and queues only the latest board behind any already-running calculation.
+     this._territoryFallbackToken = (this._territoryFallbackToken ?? 0) + 1;
+     if (!this._territoryWorkerSession) {
+       this._scheduleTerritoryFallback(engine);
+@@ -180,7 +186,15 @@
+           type: "COMPUTE_TERRITORIES",
+           serializedState: serializeEngineState(engine),
+         },
++        onProgress: (response) => {
++          this._territoryPreview = { engine, ...response };
++          const snapshot = this.renderer.lastSnapshot;
++          if (snapshot?.positionRevision === response.positionRevision) {
++            this.renderer.render({ ...snapshot, renderTerritories: response.territories }, { force: true });
++          }
++        },
+         onResult: (response) => {
++          this._territoryPreview = null;
+           const applied = applyTerritoryWorkerResult({
+             engine,
+             territories: response.territories,
+@@ -639,8 +653,16 @@
+   }
+ 
+   _syncSnapshot(snapshot, { forceRender = false, scheduleTerritory = true } = {}) {
++    const preview = this._territoryPreview;
++    const renderTerritories = snapshot.territoryPending && preview?.engine === this.engine
++      && preview.positionRevision === snapshot.positionRevision
++      && preview.rulesVersion === snapshot.rulesVersion
++      && preview.currentPlayer === snapshot.currentPlayer
++      && preview.territoryStateRevision === this.engine.getTerritoryStateRevision()
++      ? preview.territories : null;
+     this.renderer.render({
+       ...snapshot,
++      renderTerritories,
+       legalMoves: this.readOnlyMode ? [] : snapshot.legalMoves,
+       renderEpoch: this._engineEpoch,
+       lastAction: this._cloneLastAction(),
+--- production/GameEngine.js
++++ candidate/GameEngine.js
+@@ -426,7 +426,13 @@
+   }
+ 
+   _setState(point, state) {
+-    this.grid.set(pointKey(point), state);
++    const key = pointKey(point);
++    // A legality probe only needs to undo the cells it actually touches.
++    // Keep the first value even when a cut/reconnection writes a cell twice.
++    if (this._moveProbeUndo && !this._moveProbeUndo.has(key)) {
++      this._moveProbeUndo.set(key, this.grid.get(key));
++    }
++    this.grid.set(key, state);
+   }
+ 
+   _getPlayerStates(player) {
+@@ -531,8 +537,28 @@
+       territories,
+       edges,
+       winner,
+-      legalMoves: this.getLegalMoves(this.currentPlayer),
++      legalMoves: this._getSnapshotLegalMoves(),
+     };
++  }
++
++  _getSnapshotLegalMoves() {
++    // UI events and territory completions often request the same position.
++    // Compare full rule inputs, not just revision: search/replay clients can
++    // edit Maps/Sets in place, and Superko history changes legality by itself.
++    // This single-entry cache is only for snapshots; search enumeration keeps
++    // using getLegalMoves directly, without constructing cache keys per node.
++    const key = JSON.stringify([
++      this.gridSize, this.boardShape, this.rulesVersion, this.activePlayers,
++      this.positionRevision, this.startPlayer, this.turnCount, this.gameOver, this.consecutiveSkips,
++      this.currentPlayer, this.initialPositions, this.validPositions, [...this.positionKeys],
++      [...this.grid], this.activePlayers.map(player => [...this._getEdges(player)]),
++      [...this.historyHashes], [...this.resignedPlayers],
++    ]);
++    if (this._snapshotLegalCache?.key !== key) {
++      this._snapshotLegalCache = { key, moves: this.getLegalMoves(this.currentPlayer) };
++    }
++    // Snapshots are detached: a UI caller must not be able to poison the cache.
++    return this._snapshotLegalCache.moves.map(move => ({ ...move, point: clonePoint(move.point) }));
+   }
+ 
+   /** Whether the cached display territory belongs to the current board.
+@@ -694,15 +720,15 @@
+     }
+ 
+     const linePoints = this.getLinePoints(pointA, pointB);
++    const opponentStates = this._getOpponents(player).map(opponent => this._getPlayerStates(opponent));
+ 
+     for (const point of linePoints) {
+       if (pointEquals(point, pointA) || pointEquals(point, pointB)) {
+         continue;
+       }
+       const state = this._getState(point);
+-      for (const opponent of this._getOpponents(player)) {
+-        const opponentStates = this._getPlayerStates(opponent);
+-        if (state === opponentStates.node || state === opponentStates.line) {
++      for (const states of opponentStates) {
++        if (state === states.node || state === states.line) {
+           return false;
+         }
+       }
+@@ -711,16 +737,15 @@
+   }
+ 
+   _checkThreePointLimitation(newPoint, player) {
+-    const currentNodes = this._getPlayerNodes(player);
+-    const nodeKeys = new Set(currentNodes.map(pointKey));
+-    const adjacentNodes = this.getAdjacentPositions(newPoint).filter((point) => nodeKeys.has(pointKey(point)));
++    const nodeState = this._getPlayerStates(player).node;
++    const adjacentNodes = this.getAdjacentPositions(newPoint).filter((point) => this._getState(point) === nodeState);
+ 
+     if (adjacentNodes.length >= 2) {
+       return false;
+     }
+ 
+     for (const adjacentNode of adjacentNodes) {
+-      const adjacentExistingNodes = this.getAdjacentPositions(adjacentNode).filter((point) => nodeKeys.has(pointKey(point)));
++      const adjacentExistingNodes = this.getAdjacentPositions(adjacentNode).filter((point) => this._getState(point) === nodeState);
+       if (adjacentExistingNodes.length >= 1) {
+         return false;
+       }
+@@ -730,9 +755,11 @@
+   }
+ 
+   _isInProtectionZone(point, player) {
++    if (!this.isValidPosition(point)) return false;
+     return this._getOpponents(player).some((opponent) => {
+-      const protectedPoints = this.getAdjacentPositions(this._getInitialPosition(opponent));
+-      return protectedPoints.some((protectedPoint) => pointEquals(protectedPoint, point));
++      const root = this.initialPositions[opponent];
++      const dx = point[0] - root[0], dy = point[1] - root[1];
++      return DIRECTIONS.some(([x, y]) => dx === x && dy === y);
+     });
+   }
+ 
+@@ -896,8 +923,28 @@
+     }
+   }
+ 
++  _getCrawlRays(node) {
++    // Geometry is fixed for the lifetime of an engine. Reuse the six ordered
++    // rays; occupancy and stopping conditions are still read on every crawl.
++    this._crawlRays ??= new Map();
++    const key = pointKey(node);
++    if (!this._crawlRays.has(key)) {
++      const rays = DIRECTIONS.map(([dx, dy]) => {
++        const ray = [];
++        let x = node[0] + dx, y = node[1] + dy;
++        while (this.isValidPosition([x, y])) {
++          ray.push({ point: [x, y], key: `${x},${y}` });
++          x += dx; y += dy;
++        }
++        return ray;
++      });
++      this._crawlRays.set(key, rays);
++    }
++    return this._crawlRays.get(key);
++  }
++
+   /** 攻击结束后，沿6个方向爬行重建所有被解锁的连线 */
+-  _connectAllCrawl(player) {
++  _connectAllCrawl(player, knownNodes = null) {
+     const { node: nodeState, line: lineState } = this._getPlayerStates(player);
+     const oppStates = this._getOpponents(player).flatMap((opp) => {
+       const s = this._getPlayerStates(opp);
+@@ -905,33 +952,26 @@
+     });
+     const isEnemy = (state) => oppStates.includes(state);
+     const edgeSet = this._getEdges(player);
+-    const nodes = this._getPlayerNodes(player);
++    const nodes = knownNodes ?? this._getPlayerNodes(player);
+ 
+     for (const node of nodes) {
+-      const [x, y] = node;
+-      for (const [dx, dy] of DIRECTIONS) {
+-        let cx = x + dx;
+-        let cy = y + dy;
+-        const pathPts = [];
+-        while (this.isValidPosition([cx, cy])) {
+-          const st = this._getState([cx, cy]);
++      for (const ray of this._getCrawlRays(node)) {
++        for (let index = 0; index < ray.length; index++) {
++          const st = this.grid.get(ray[index].key);
+           if (isEnemy(st)) break;
+           if (st === nodeState) {
+-            const other = [cx, cy];
++            const other = ray[index].point;
+             const ek = this._edgeKey(node, other);
+             if (!edgeSet.has(ek)) {
+-              for (const pt of pathPts) {
+-                if (this._getState(pt) === PointState.EMPTY) {
+-                  this._setState(pt, lineState);
++              for (let before = 0; before < index; before++) {
++                if (this.grid.get(ray[before].key) === PointState.EMPTY) {
++                  this._setState(ray[before].point, lineState);
+                 }
+               }
+               edgeSet.add(ek);
+             }
+             break;
+           }
+-          pathPts.push([cx, cy]);
+-          cx += dx;
+-          cy += dy;
+         }
+       }
+     }
+@@ -1616,22 +1656,34 @@
+ 
+   /** 将当前局面序列化为唯一字符串，用于 Superko 判断。
+    *  包含：网格物理层（非空点）、逻辑拓扑层（各方边集合）、即将行棋方。 */
+-  _computeStateHash(nextPlayer) {
++  _getStateHashOrder() {
++    this._stateHashCoordinates ??= new Map();
++    return [...this.grid.keys()].map(key => {
++      if (!this._stateHashCoordinates.has(key)) {
++        const [x, y] = key.split(",").map(Number);
++        this._stateHashCoordinates.set(key, { key, x, y, cells: new Map() });
++      }
++      return this._stateHashCoordinates.get(key);
++    }).sort((a, b) => a.x - b.x || a.y - b.y);
++  }
++
++  _computeStateHash(nextPlayer, orderedPoints = this._getStateHashOrder()) {
+     const gridEntries = [];
+-    for (const [key, state] of this.grid.entries()) {
+-      if (state !== PointState.EMPTY) {
+-        const [x, y] = key.split(",").map(Number);
+-        gridEntries.push([x, y, state]);
+-      }
+-    }
+-    gridEntries.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
++    for (const entry of orderedPoints) {
++      const state = this.grid.get(entry.key);
++      if (state === PointState.EMPTY) continue;
++      if (!entry.cells.has(state)) entry.cells.set(state, JSON.stringify([entry.x, entry.y, state]));
++      gridEntries.push(entry.cells.get(state));
++    }
+ 
+     const edgeLists = this.activePlayers.map((player) =>
+       [...this._getEdges(player)].sort(),
+     );
+ 
+     const resignedPlayers = this.activePlayers.filter((player) => this.resignedPlayers.has(player));
+-    return JSON.stringify([nextPlayer, resignedPlayers, gridEntries, edgeLists]);
++    // Exactly the original JSON bytes, with cached cell serialization. Each
++    // probe still checks the full board/edge/player hash against full history.
++    return `[${JSON.stringify(nextPlayer)},${JSON.stringify(resignedPlayers)},[${gridEntries.join(",")}],${JSON.stringify(edgeLists)}]`;
+   }
+ 
+   _updateTerritories() {
+@@ -1680,7 +1732,7 @@
+     return false;
+   }
+ 
+-  _evaluateMove(point, player = this.currentPlayer) {
++  _evaluateMove(point, player = this.currentPlayer, sourceNodes = null, hashOrder = undefined) {
+     if (this.resignedPlayers.has(player)) {
+       return { legal: false, reason: "PLAYER_RESIGNED", state: null, isAttack: false };
+     }
+@@ -1695,19 +1747,22 @@
+     );
+     const isAttackingMove = attackableLineStates.has(originalState);
+     const currentPlayerSnapshot = this.currentPlayer;
+-    const gridSnapshot = new Map(this.grid);
++    const gridSnapshot = this.grid;
++    const previousUndo = this._moveProbeUndo;
++    const undo = new Map();
+     const edgesSnapshot = Object.fromEntries(
+       this.activePlayers.map((candidate) => [candidate, new Set(this._getEdges(candidate))]),
+     );
+ 
+     try {
++      this._moveProbeUndo = undo;
+       this.currentPlayer = player;
+-      const success = this._addNode(point);
++      const success = this._addNode(point, sourceNodes);
+       if (!success) {
+         return { legal: false, reason: "INVALID_MOVE", state: originalState, isAttack: isAttackingMove };
+       }
+ 
+-      const stateHash = this._computeStateHash(this._getNextPlayer(player));
++      const stateHash = this._computeStateHash(this._getNextPlayer(player), hashOrder);
+       if (this.historyHashes.has(stateHash)) {
+         return {
+           legal: false,
+@@ -1720,6 +1775,11 @@
+       return { legal: true, reason: null, state: originalState, isAttack: isAttackingMove };
+     } finally {
+       this.grid = gridSnapshot;
++      for (const [key, state] of undo) {
++        if (state === undefined) this.grid.delete(key);
++        else this.grid.set(key, state);
++      }
++      this._moveProbeUndo = previousUndo;
+       for (const candidate of this.activePlayers) {
+         this.edges[candidate] = edgesSnapshot[candidate];
+       }
+@@ -1732,8 +1792,10 @@
+       return false;
+     }
+ 
++    const sourceNodes = this._getPlayerNodes(player);
++    const hashOrder = this._getStateHashOrder();
+     for (const point of this.validPositions) {
+-      if (this._evaluateMove(point, player).legal) {
++      if (this._evaluateMove(point, player, sourceNodes, hashOrder).legal) {
+         return true;
+       }
+     }
+@@ -1743,9 +1805,12 @@
+ 
+   getLegalMoves(player = this.currentPlayer) {
+     const result = [];
+-
++    // A probe restores the position in finally, so these source nodes remain
++    // valid throughout this enumeration. No cross-position node cache.
++    const sourceNodes = this._getPlayerNodes(player);
++    const hashOrder = this._getStateHashOrder();
+     for (const point of this.validPositions) {
+-      const evaluation = this._evaluateMove(point, player);
++      const evaluation = this._evaluateMove(point, player, sourceNodes, hashOrder);
+       if (evaluation.legal) {
+         result.push({
+           point: clonePoint(point),
+@@ -1784,7 +1849,7 @@
+     }
+   }
+ 
+-  _addNode(point) {
++  _addNode(point, sourceNodes = null) {
+     if (!this.isValidPosition(point)) {
+       return false;
+     }
+@@ -1811,7 +1876,7 @@
+ 
+     this._setState(point, currentStates.node);
+ 
+-    const existingNodes = this._getPlayerNodes(this.currentPlayer).filter((node) => !pointEquals(node, point));
++    const existingNodes = sourceNodes ?? this._getPlayerNodes(this.currentPlayer).filter((node) => !pointEquals(node, point));
+     let connected = false;
+ 
+     for (const node of existingNodes) {
+@@ -1841,7 +1906,11 @@
+     }
+ 
+     this._handleBlockingAttack(point, this.currentPlayer, originalState);
+-    this._connectAllCrawl(this.currentPlayer);
++    // Blocking attacks only remove the opponent's nodes. Preserve the original
++    // row-major crawl order, including the newly placed node.
++    const crawlNodes = sourceNodes
++      ? [...sourceNodes, point].sort((a, b) => a[1] - b[1] || a[0] - b[0]) : null;
++    this._connectAllCrawl(this.currentPlayer, crawlNodes);
+     return true;
+   }
+ 
+--- production/LocalUndo.js
++++ candidate/LocalUndo.js
+@@ -20,20 +20,45 @@
+ }
+ 
+ export function localUndoTimeline(settings, actions) {
+-  const engine = new GameEngine({ ...settings, deferTerritoryUpdates: true });
+-  const timeline = [];
+-  const replay = engine.replayBatch((candidate) => {
+-    for (const action of actions) {
+-      const player = action.type === "player_resign" ? action.color : candidate.currentPlayer;
+-      const result = action.type === "player_move" ? candidate.playMove(action.point)
+-        : action.type === "player_skip" ? candidate.skipTurn()
+-          : action.type === "player_resign" ? candidate.resignPlayer(action.color) : null;
+-      if (!result?.success) return { success: false };
+-      timeline.push({ player, type: action.type });
++  return createLocalUndoTimeline()(settings, actions);
++}
++
++// One private recorder per UI. Nothing here mutates the controller's engine.
++// An unchanged prefix is already validated; append only the new actions.
++// Rewinds, edited history and settings changes rebuild from the initial state.
++export function createLocalUndoTimeline() {
++  let engine = null, settingsKey = null, actionKeys = [], timeline = [];
++  return (settings, actions) => {
++    const nextSettingsKey = JSON.stringify(settings);
++    const nextActionKeys = actions.map(action => JSON.stringify(action));
++    if (!engine || settingsKey !== nextSettingsKey || actionKeys.length > actions.length
++      || actionKeys.some((key, index) => key !== nextActionKeys[index])) {
++      engine = new GameEngine({ ...settings, deferTerritoryUpdates: true });
++      settingsKey = nextSettingsKey;
++      actionKeys = [];
++      timeline = [];
+     }
+-    return { success: true };
+-  });
+-  return replay.success ? timeline : null;
++    // Only actor order is needed. Use the same play/skip/resign path and auto
++    // skips as replayBatch, without its final territory or UI snapshot work.
++    const candidate = engine;
++    candidate._isReplayingBatch = true;
++    try {
++      for (let index = actionKeys.length; index < actions.length; index++) {
++        const action = actions[index];
++        const player = action.type === "player_resign" ? action.color : candidate.currentPlayer;
++        const result = action.type === "player_move" ? candidate.playMove(action.point)
++          : action.type === "player_skip" ? candidate.skipTurn()
++            : action.type === "player_resign" ? candidate.resignPlayer(action.color) : null;
++        if (!result?.success) { engine = null; return null; }
++        timeline.push({ player, type: action.type });
++      }
++      actionKeys = nextActionKeys;
++      return timeline.map(action => ({ ...action }));
++    } catch (error) {
++      engine = null;
++      throw error;
++    } finally { candidate._isReplayingBatch = false; }
++  };
+ }
+ 
+ export function planLocalUndo({ settings, actions, players, currentPlayer, usage, timeline = localUndoTimeline(settings, actions) }) {
+--- production/OnlineApp.js
++++ candidate/OnlineApp.js
+@@ -72,7 +72,7 @@
+ import StartingPointSetup from "./StartingPointSetup.js?v=VERSION";
+ import { randomInitialPositions, startingPointSettings } from "./StartingPoints.js?v=VERSION";
+ import { resolveInitialPositions, resolveBoardShape } from "./GameEngine.js?v=VERSION";
+-import { normalizeUndoUsage, recordUndoAction, localUndoTimeline, planLocalUndo, consumeLocalUndo } from "./LocalUndo.js?v=VERSION";
++import { normalizeUndoUsage, recordUndoAction, createLocalUndoTimeline, planLocalUndo, consumeLocalUndo } from "./LocalUndo.js?v=VERSION";
+ 
+ const {
+   computed,
+@@ -3274,7 +3274,8 @@
+             if (event.data.moves?.length) {
+               const move = event.data.moves[0];
+               if (move.type === "pass" && move.point === null) controller.value.skipTurn();
+-              else if (controller.value.engine.getLegalMoves(aiPlayer).some((legal) => legal.point.join(",") === move.point?.join(","))) controller.value._applyMove(move.point);
++              else if (Array.isArray(move.point) && move.point.length === 2 && move.point.every(Number.isInteger)
++                && controller.value.engine._evaluateMove(move.point, aiPlayer).legal) controller.value._applyMove(move.point);
+               else throw new Error("AI 返回非法动作。");
+             } else {
+               controller.value.skipTurn();
+@@ -4351,7 +4352,8 @@
+     const hintMaxCount = computed(() => effectiveGameSettings.value.hintMaxCount);
+     const undoEnabled = computed(() => !tutorialActive.value && roomStatus.value === "solo" && effectiveGameSettings.value.undoEnabled);
+     const undoRemainingCount = computed(() => Math.max(0, effectiveGameSettings.value.undoMaxCount - undoUsage.value.usedCount));
+-    const undoTimeline = computed(() => undoEnabled.value ? localUndoTimeline(activeLocalSettings.value, localGameActions.value) : []);
++    const getUndoTimeline = createLocalUndoTimeline();
++    const undoTimeline = computed(() => undoEnabled.value ? getUndoTimeline(activeLocalSettings.value, localGameActions.value) : []);
+     const undoPlan = computed(() => planLocalUndo({
+       settings: activeLocalSettings.value, actions: localGameActions.value,
+       players: activeLocalPlayers.value, currentPlayer: gameState.value.currentPlayer, usage: undoUsage.value,
+--- production/Renderer.js
++++ candidate/Renderer.js
+@@ -112,6 +112,8 @@
+     this._pendingRafHandle = null;
+     this._pendingOptions = {};
+     this._lastRenderFingerprint = "";
++    this.cacheTerritoryPaths = options.cacheTerritoryPaths !== false;
++    this._territoryPaths = new Map();
+     this.hintPoint = null;
+     this._hintPulsePhase = 0;
+     this._lastHintTimestamp = 0;
+@@ -199,6 +201,7 @@
+   invalidate() {
+     this._lastRenderFingerprint = "";
+     this._staticLayerKey = "";
++    this._territoryPaths?.clear();
+   }
+ 
+   _scheduleResize() {
+@@ -718,14 +721,14 @@
+   }
+ 
+   _drawTerritories(snapshot, layout) {
+-    // A large-board result can be settling in a Worker. Do not paint the
+-    // prior position's polygons during that brief interval.
+-    if (snapshot.territoryPending) {
+-      return;
+-    }
++    // During calculation, only independently completed CURRENT-position
++    // polygons are visible. Never substitute the previous board's score cache.
++    const visible = snapshot.territoryPending ? snapshot.renderTerritories : snapshot.territories;
++    if (!visible) return;
+     const ctx = this.ctx;
+     const territories = PLAYER_ORDER.map((player) => ({
+-      data: snapshot.territories?.[player],
++      player,
++      data: visible?.[player],
+       fill: this._getPlayerStyle(player, "TerritoryFill"),
+       stroke: this._getPlayerStyle(player, "TerritoryStroke"),
+     }));
+@@ -737,24 +740,40 @@
+       }
+ 
+       ctx.save();
+-      ctx.beginPath();
+-      polygon.forEach(([gx, gy], index) => {
+-        const [x, y] = this._gridToPixel(gx, gy, layout);
+-        if (index === 0) {
+-          ctx.moveTo(x, y);
+-        } else {
+-          ctx.lineTo(x, y);
++      this._territoryPaths ??= new Map();
++      let path = null;
++      if (this.cacheTerritoryPaths !== false && typeof Path2D === "function") {
++        const cached = this._territoryPaths.get(territory.player);
++        const unchanged = cached?.scale === layout.scale && cached?.offsetX === layout.offsetX
++          && cached?.offsetY === layout.offsetY && cached.points.length === polygon.length
++          && polygon.every((point, index) => point[0] === cached.points[index][0] && point[1] === cached.points[index][1]);
++        if (unchanged) path = cached.path;
++        else {
++          path = new Path2D();
++          this._traceTerritory(path, polygon, layout);
++          this._territoryPaths.set(territory.player, { path, scale: layout.scale,
++            offsetX: layout.offsetX, offsetY: layout.offsetY, points: polygon.map(point => [...point]) });
+         }
+-      });
+-      ctx.closePath();
++      } else {
++        ctx.beginPath();
++        this._traceTerritory(ctx, polygon, layout);
++      }
+       ctx.globalAlpha = 1;
+       ctx.fillStyle = territory.fill;
+-      ctx.fill();
++      if (path) ctx.fill(path); else ctx.fill();
+       ctx.strokeStyle = territory.stroke;
+       ctx.lineWidth = layout.territoryLineWidth;
+-      ctx.stroke();
++      if (path) ctx.stroke(path); else ctx.stroke();
+       ctx.restore();
+     }
++  }
++
++  _traceTerritory(target, polygon, layout) {
++    polygon.forEach(([gx, gy], index) => {
++      const [x, y] = this._gridToPixel(gx, gy, layout);
++      if (index === 0) target.moveTo(x, y); else target.lineTo(x, y);
++    });
++    target.closePath();
+   }
+ 
+   _drawStartingPoints(snapshot, layout) {
+--- production/TerritoryWorker.js
++++ candidate/TerritoryWorker.js
+@@ -1,9 +1,9 @@
+ import { GameEngine } from "./GameEngine.js?v=VERSION";
+ import { deserializeEngineEdges } from "./AIStateProtocol.js?v=VERSION";
+ 
+-function cloneTerritories(engine) {
++function cloneTerritories(engine, players = engine.activePlayers) {
+   return Object.fromEntries(
+-    engine.activePlayers.map((player) => {
++    players.map((player) => {
+       const territory = engine.cachedTerritories[player];
+       return [player, {
+         polygon: territory.polygon ? territory.polygon.map((point) => [...point]) : null,
+@@ -26,6 +26,11 @@
+   engine.positionRevision = serializedState.positionRevision ?? 0;
+ }
+ 
++// Keep topology buffers and the module/JIT warm between exact calculations.
++// Rule code and candidate order remain entirely inside GameEngine.
++let reusableEngine = null;
++let reusableConfig = "";
++
+ self.onmessage = (event) => {
+   if (event.data?.type !== "COMPUTE_TERRITORIES") {
+     return;
+@@ -41,17 +46,28 @@
+       throw new Error("Territory worker received an invalid state payload.");
+     }
+ 
+-    const engine = new GameEngine({
++    const options = {
+       gridSize: serializedState.gridSize,
+       playerCount: serializedState.playerCount,
+       boardShape: serializedState.boardShape,
+       startPlayer: serializedState.startPlayer,
+       initialPositions: serializedState.initialPositions,
+       rulesVersion: serializedState.rulesVersion,
+-    });
++    };
++    const config = JSON.stringify(options);
++    if (!reusableEngine || config !== reusableConfig) {
++      reusableEngine = new GameEngine(options);
++      reusableConfig = config;
++    }
++    const engine = reusableEngine;
+     restoreSerializedState(engine, serializedState);
+     engine._territoryStateRevision = territoryStateRevision;
+-    engine._updateTerritories();
++    const players = event.data.players ?? engine.activePlayers;
++    if (!Array.isArray(players) || !players.length || players.some(player => !engine.activePlayers.includes(player))) {
++      throw new Error("Territory worker received invalid players.");
++    }
++    const started = performance.now();
++    for (const player of players) engine.cachedTerritories[player] = engine._computeTerritory(player);
+ 
+     self.postMessage({
+       type: "RESULT",
+@@ -61,7 +77,8 @@
+       currentPlayer: serializedState.currentPlayer,
+       territoryStateRevision,
+       gameOver,
+-      territories: cloneTerritories(engine),
++      territories: cloneTerritories(engine, players),
++      computeMs: performance.now() - started,
+     });
+   } catch (error) {
+     self.postMessage({
+--- production/TerritoryWorkerPool.js
++++ candidate/TerritoryWorkerPool.js
+@@ -0,0 +1,173 @@
++import { captureWorkerRequest, isWorkerResultForRequest } from "./AIStateProtocol.js?v=VERSION";
++
++const noop = () => {};
++
++function matches(engine, request) {
++  return engine === request.engine
++    && engine?.positionRevision === request.positionRevision
++    && engine?.rulesVersion === request.rulesVersion
++    && engine?.currentPlayer === request.currentPlayer
++    && engine?.getTerritoryStateRevision() === request.territoryStateRevision
++    && Boolean(engine?.gameOver) === request.gameOver;
++}
++
++function validTerritory(engine, territory) {
++  return territory && Number.isInteger(territory.area) && territory.area >= 0
++    && Number.isFinite(territory.displayArea)
++    && (territory.polygon === null || (Array.isArray(territory.polygon)
++      && territory.polygon.length >= 3
++      && territory.polygon.every(point => Array.isArray(point) && point.length === 2
++        && engine.isValidPosition(point))));
++}
++
++/** Warm, bounded pool. Each job calls the unchanged exact scorer for one seat.
++ * Busy jobs finish; only the latest position is queued. Repeated UI syncs never
++ * restart a calculation. Completed seats may paint before the slowest seat,
++ * but scores are committed only after the entire current position is ready.
++ */
++export class TerritoryWorkerPool {
++  constructor(createWorker, { size = 3, timeoutMs = 60000 } = {}) {
++    this.createWorker = createWorker;
++    this.size = Math.max(1, Math.min(3, Math.floor(size) || 1));
++    this.timeoutMs = timeoutMs;
++    this.sequence = 0;
++    this.active = null;
++    this.engine = null;
++    this.slots = [];
++  }
++
++  get activeRequestId() { return this.active?.request.requestId ?? null; }
++
++  cancelPending(status = "cancelled") {
++    const active = this.active;
++    this.active = null;
++    active?.onFinish({ status, requestId: active.request.requestId });
++    return Boolean(active);
++  }
++
++  cancel() {
++    const cancelled = this.cancelPending();
++    for (const slot of this.slots) this._dispose(slot);
++    this.slots = [];
++    this.engine = null;
++    return cancelled;
++  }
++
++  _dispose(slot) {
++    clearTimeout(slot.timer);
++    slot.worker.onmessage = null;
++    slot.worker.onerror = null;
++    slot.worker.terminate();
++    slot.job = null;
++  }
++
++  start({ engine, getCurrentEngine = () => engine, message,
++    onProgress = noop, onResult = noop, onError = noop, onFinish = noop }) {
++    if (!engine || !message?.serializedState) throw new Error("Territory pool requires a serialized engine.");
++    if (this.active && matches(engine, this.active.request)) return this.active.request.requestId;
++    if (this.engine && this.engine !== engine) this.cancel();
++    else this.cancelPending();
++    this.engine = engine;
++    const requestId = ++this.sequence;
++    this.active = {
++      request: { ...captureWorkerRequest(engine, requestId),
++        territoryStateRevision: engine.getTerritoryStateRevision(), gameOver: Boolean(engine.gameOver) },
++      getCurrentEngine, message, onProgress, onResult, onError, onFinish,
++      queued: [...engine.activePlayers], territories: {},
++    };
++    this._pump();
++    return requestId;
++  }
++
++  _fail(slot, error) {
++    const job = slot.job;
++    this._dispose(slot);
++    this.slots = this.slots.filter(candidate => candidate !== slot);
++    if (job?.active === this.active) {
++      const active = this.active;
++      this.active = null;
++      this.cancel();
++      try { active.onError(error instanceof Error ? error : new Error(error?.message ?? String(error))); }
++      finally { active.onFinish({ status: "error", requestId: active.request.requestId }); }
++    } else this._pump();
++  }
++
++  _receive(slot, response) {
++    const job = slot.job;
++    if (!job) return;
++    // A duplicate from a completed job must not cancel the next job on a warm
++    // worker. A genuinely missing/malformed reply is handled by its timeout.
++    if (response?.requestId !== job.id) return;
++    clearTimeout(slot.timer);
++    slot.job = null;
++    const active = this.active;
++    if (job.active !== active || !matches(active.getCurrentEngine(), active.request)) {
++      // A newer board takes the next available slot; never paint the old one.
++      if (job.active === active) this.cancelPending("stale");
++      this._pump();
++      return;
++    }
++    const request = { ...active.request, requestId: job.id };
++    if (!isWorkerResultForRequest(active.getCurrentEngine(), request, response)
++      || response.territoryStateRevision !== request.territoryStateRevision
++      || response.gameOver !== request.gameOver
++      || !["RESULT", "ERROR"].includes(response.type)) {
++      slot.job = job;
++      this._fail(slot, new Error("Territory worker returned a mismatched response."));
++      return;
++    }
++    if (response.type === "ERROR" || !validTerritory(request.engine, response.territories?.[job.player])) {
++      slot.job = job;
++      this._fail(slot, new Error(response.message ?? "Territory worker returned invalid geometry."));
++      return;
++    }
++    active.territories[job.player] = response.territories[job.player];
++    const result = { ...response, requestId: request.requestId,
++      territories: { ...active.territories } };
++    if (Object.keys(active.territories).length === request.engine.activePlayers.length) {
++      this.active = null;
++      active.onResult(result);
++      active.onFinish({ status: "result", requestId: request.requestId });
++    } else active.onProgress(result);
++    this._pump();
++  }
++
++  _pump() {
++    const active = this.active;
++    if (!active || !matches(active.getCurrentEngine(), active.request)) return;
++    while (active.queued.length) {
++      let slot = this.slots.find(candidate => !candidate.job);
++      if (!slot) {
++        const limit = Math.min(this.size, active.request.engine.activePlayers.length);
++        if (this.slots.length >= limit) break;
++        try {
++          slot = { worker: this.createWorker(), job: null, timer: null };
++        } catch (error) {
++          this.active = null;
++          this.cancel();
++          try { active.onError(error); }
++          finally { active.onFinish({ status: "error", requestId: active.request.requestId }); }
++          return;
++        }
++        this.slots.push(slot);
++        slot.worker.onmessage = event => this._receive(slot, event.data);
++        slot.worker.onerror = error => this._fail(slot, error);
++      }
++      const player = active.queued.shift();
++      const id = `${active.request.requestId}:${player}`;
++      slot.job = { active, player, id };
++      if (this.timeoutMs > 0) {
++        slot.timer = setTimeout(() => this._fail(slot, new Error("Territory worker timed out.")), this.timeoutMs);
++      }
++      try {
++        slot.worker.postMessage({ ...active.message, players: [player], requestId: id,
++          territoryStateRevision: active.request.territoryStateRevision, gameOver: active.request.gameOver });
++      } catch (error) {
++        this._fail(slot, error);
++        return;
++      }
++    }
++  }
++}
++
++export default TerritoryWorkerPool;

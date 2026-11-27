@@ -1,0 +1,22 @@
+{
+  "schema": "lifeline-numerics-rehash-helper-fixture-v2",
+  "status": "PASS_NUMERICS_REHASH_HELPER_V2",
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "checks": [
+    "complete-multichunk-short-empty-and-ordered-map",
+    "unchanged-fresh-second-pass",
+    "cross-pass-last-chunk-mutation-rejected",
+    "missing-input-rejected",
+    "fresh-restored-inputs-and-source-unchanged"
+  ],
+  "sourcePath": "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-heuristic-numerics-v2.py",
+  "sourceSha256": "d13c30a25804610c7fc85fe7bf0ff381cc864588ace3914987c780e21b1742b5",
+  "elapsedSeconds": 0.07800000003771856,
+  "workRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-numerics-rehash-v2-r1",
+  "limits": [
+    "Stdlib hash-helper checks only; no model, numerical parity or strength acceptance."
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "lifeline-fixed-teacher-cost-readiness-v1",
+  "status": "PREPARED_NOT_STARTED",
+  "createdAt": "2026-10-22T18:26:32.849Z",
+  "run": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1",
+  "configPath": "C:\\coding\\py\\line game\\web\\tools\\configs\\multiplayer-fixed-teacher-cost-v1.json",
+  "configSha256": "cbc88a6ab8f70167465d536a39ae3b56279dd7acd83832acc6de8530185ea2d9",
+  "protocolSha256": "b284e86a826d1521d3e066a0e007608eaac6e804d558974f2c11a21eee4cbbf4",
+  "jobSha256": "6e915d56812350c60f1bca46ac4977d9727134f11861136e32c5a67a22dc6c05",
+  "acceptance": {
+    "canonicalAudit": {
+      "path": "docs/verification/multiplayer-20261022/late-data-v1-canonical.json",
+      "sha256": "a69ebab08bc55f1556087f4f8c7bc495f18989312fd6c29112aebf93c48a81e4",
+      "status": "PASS_LATE_DATA_CANONICAL_REPLAY_AND_DISJOINT_INPUTS",
+      "verifierSha256": "4924a53da913f4ce0bd2af2a0768394c3b6bc4420bae9c3d98ab391426dfc120"
+    },
+    "dataset": {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-data-v1\\manifest.json",
+      "sha256": "408301889d59183c8ffcf2e74aa74e82f16e64dda5ba3d2da777836a751c2298",
+      "identity": "6c095740ba5918a4148e0641d7a440bdf8e715ac4c5b7a6fc60be98c79eee9d5"
+    },
+    "costExclusions": {
+      "path": "docs/verification/multiplayer-20261022/teacher-cost-exclusions-v1.json",
+      "sha256": "1ddfe006398fd81416c4b5546b20fe5d939495ad0d51407a7ad800e5851b4c22"
+    },
+    "runtimeIndexSha256": "2594770e7d2b1feb5f090bf5a5a0953677c41900f4256a653cca9baf1be95510",
+    "scope": "Cost calibration only; all four train sample IDs and observations remain permanently excluded from fitting; no label or strength claim."
+  },
+  "selections": [
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-data-v1\\episodes\\late-p3-s15-r0-train.json",
+      "sampleId": "late-p3-s15-r0-train-ply96",
+      "sampleSha256": "a9e461aa8a78b37bae13c6cfd31db82d265e5ea22f2f8d3d6098756be789d983",
+      "playerCount": 3,
+      "split": "train",
+      "ply": 96
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-data-v1\\episodes\\late-p4-s15-r0-train.json",
+      "sampleId": "late-p4-s15-r0-train-ply96",
+      "sampleSha256": "c24c1208d833f98f9c684e1c5cd0538bfe632c6289dd1e97bfb12f1f774706ed",
+      "playerCount": 4,
+      "split": "train",
+      "ply": 96
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-data-v1\\episodes\\late-p5-s15-r0-train.json",
+      "sampleId": "late-p5-s15-r0-train-ply96",
+      "sampleSha256": "6ec473ca9f7f9c04916811a51c2c4a8da381d03e4c366c9049de69e7d8378a1d",
+      "playerCount": 5,
+      "split": "train",
+      "ply": 96
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-data-v1\\episodes\\late-p6-s15-r0-train.json",
+      "sampleId": "late-p6-s15-r0-train-ply96",
+      "sampleSha256": "749dae4669d9e88cf48e258fd51476171a618b48aef9ae535f5310a5788b8d40",
+      "playerCount": 6,
+      "split": "train",
+      "ply": 96
+    }
+  ],
+  "frozenRuntimeFiles": 28,
+  "implementationHashes": {
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-job-v1.mjs": "42ae7656f14b3214c3dc32556cf96b59dbbe518dd6abd1f67dd7ad2104bf41a5",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-v1.mjs": "4929af479a076d24a31c92553f48f00770f5ae8f5656c54ce094ebb69d132c77",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-lib.mjs": "339954d3f69b908430ead016b6b6785b71e57526137241ff24e98ea6aa81098c",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-late-data-lib.mjs": "67c164a471bb5ec796a4ffbb1e1b2367146c0186222b29352c73d00bc7cb310c",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-launch-v1.mjs": "4af167c5741df86553765088130489de761d23d80e8b86749708787c92095287",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-deadline-guard.mjs": "1728594daddfcccce27dfcf84fece3d00ccd6e849b37b06241a402f17d326219"
+  },
+  "externalWallSeconds": 1200,
+  "workerWallSeconds": 60,
+  "ports": {
+    "worker": 42487,
+    "supervisor": 37019,
+    "workerHost": 49113,
+    "guard": 53355,
+    "launcher": 42223
+  },
+  "portsPreflight": "All five listener ports were absent immediately before prepare; launch will recheck.",
+  "unresolvedBoundaries": [
+    "No runtime work or absolute budget started.",
+    "Propose still synchronously runs 1200-node minimax; its wall time is not node-bounded and no proposal checkpoint exists.",
+    "Normal cell budget exhaustion is permanent and produces no label; unexpected proposal termination must not be described as a completed cost sample.",
+    "All four input IDs and modelObservationHash values remain excluded from fitting."
+  ]
+}

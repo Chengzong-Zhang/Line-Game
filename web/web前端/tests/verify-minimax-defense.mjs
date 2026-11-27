@@ -93,6 +93,96 @@ function canonicalNextAttackLoss(engine, point, player) {
   return result;
 }
 
+function compareLoss(left, right) {
+  return left.maxNodeLoss - right.maxNodeLoss
+    || left.maxCoverageLoss - right.maxCoverageLoss;
+}
+
+function lossFrom(reference, engine, player) {
+  const remaining = counts(engine, player);
+  return {
+    maxNodeLoss: Math.max(0, reference.nodes - remaining.nodes),
+    maxCoverageLoss: Math.max(0, reference.coverage - remaining.coverage),
+  };
+}
+
+function canonicalDirectCuts(engine, defender, reference) {
+  if (engine.gameOver || engine.currentPlayer === defender) return [];
+  const ownLine = engine._getPlayerStates(defender).line;
+  const cuts = [];
+  for (const { point } of engine.getLegalMoves()) {
+    if (engine._getState(point) !== ownLine) continue;
+    const after = copyEngine(engine);
+    assert.equal(after.playMove(point).success, true,
+      `direct cut ${key(point)} must stay legal on the replay copy`);
+    const loss = lossFrom(reference, after, defender);
+    if (loss.maxNodeLoss > 0 || loss.maxCoverageLoss > 0) {
+      cuts.push({ point, after, loss });
+    }
+  }
+  return cuts;
+}
+
+function canonicalTwoCutRisk(engine, point, player) {
+  // Exact bounded oracle for this fixture: root move, every damaging reply,
+  // every defender move plus PASS, then every damaging second cut. It uses
+  // only isolated GameEngine playMove/skipTurn transitions and does not call
+  // the production cut-pressure estimator.
+  const afterRoot = copyEngine(engine);
+  const opponent = engine._getOpponents(player)[0];
+  const opponentBefore = counts(engine, opponent);
+  assert.equal(afterRoot.playMove(point).success, true,
+    `root move ${key(point)} must be legal for the two-cut oracle`);
+  const reference = counts(afterRoot, player);
+  const opponentAfter = counts(afterRoot, opponent);
+  const firstCuts = canonicalDirectCuts(afterRoot, player, reference);
+  let worstFirst = { maxNodeLoss: 0, maxCoverageLoss: 0 };
+  let responseBranches = 0;
+  let secondCuts = 0;
+
+  for (const first of firstCuts) {
+    let responses;
+    if (first.after.gameOver || first.after.currentPlayer !== player) {
+      responses = [{ point: null, after: copyEngine(first.after) }];
+    } else {
+      responses = first.after.getLegalMoves(player).map(({ point: response }) => {
+        const after = copyEngine(first.after);
+        assert.equal(after.playMove(response).success, true,
+          `defensive response ${key(response)} must stay legal`);
+        return { point: response, after };
+      });
+      const afterPass = copyEngine(first.after);
+      assert.equal(afterPass.skipTurn().success, true, "defensive PASS must stay legal");
+      responses.push({ point: null, after: afterPass });
+    }
+    responseBranches += responses.length;
+
+    let bestResponse = null;
+    for (const response of responses) {
+      let worstSecond = lossFrom(reference, response.after, player);
+      const replies = canonicalDirectCuts(response.after, player, reference);
+      secondCuts += replies.length;
+      for (const reply of replies) {
+        if (compareLoss(reply.loss, worstSecond) > 0) worstSecond = reply.loss;
+      }
+      if (bestResponse === null || compareLoss(worstSecond, bestResponse) < 0) {
+        bestResponse = worstSecond;
+      }
+    }
+    if (bestResponse !== null && compareLoss(bestResponse, worstFirst) > 0) {
+      worstFirst = bestResponse;
+    }
+  }
+
+  return {
+    ...worstFirst,
+    enemyCapturedNodes: opponentBefore.nodes - opponentAfter.nodes,
+    firstCuts: firstCuts.length,
+    responseBranches,
+    secondCuts,
+  };
+}
+
 const results = [];
 const failures = [];
 for (const rulesVersion of [TerritoryRulesVersion.V2, TerritoryRulesVersion.V3]) {
@@ -117,6 +207,46 @@ for (const rulesVersion of [TerritoryRulesVersion.V2, TerritoryRulesVersion.V3])
     }
     assert.deepEqual(captureEngine(engine), baselineState, `${label}: search changed caller state`);
     const selected = canonicalNextAttackLoss(engine, choices[0].point, fixture.player);
+    let continuousCut = null;
+    let netGainControl = null;
+    if (fixture.id === "reinforce-before-second-node-loss") {
+      const legacyChain = canonicalTwoCutRisk(engine, fixture.legacyMove, fixture.player);
+      const selectedChain = canonicalTwoCutRisk(engine, choices[0].point, fixture.player);
+      const legacyChoice = choices.find(({ point }) => key(point) === key(fixture.legacyMove));
+      assert.ok(legacyChoice, `${label}: the original top move must remain in the comparison window`);
+      assert.deepEqual(choices[0].point, [4, 3],
+        `${label}: dominance comparison must select the stable response`);
+      assert.equal(legacyChain.maxNodeLoss, 1,
+        `${label}: legacy two-cut line must retain one node loss after the best defense`);
+      assert.equal(selectedChain.maxNodeLoss, 0,
+        `${label}: selected ${key(choices[0].point)} must remove node loss through the bounded two-cut line; ${JSON.stringify(selectedChain)}`);
+      const legacyNetNodeGain = legacyChain.enemyCapturedNodes - legacyChain.maxNodeLoss;
+      const selectedNetNodeGain = selectedChain.enemyCapturedNodes - selectedChain.maxNodeLoss;
+      assert.ok(selectedNetNodeGain >= legacyNetNodeGain,
+      `${label}: stable defense must preserve the legacy line's net captured-node gain`);
+      assert.ok(legacyChoice.score > choices[0].score,
+        `${label}: the dominance reorder must preserve original search scores instead of subtracting the persistent loss twice`);
+      continuousCut = {
+        legacy: { ...legacyChain, score: legacyChoice.score, netNodeGain: legacyNetNodeGain },
+        selected: { ...selectedChain, score: choices[0].score, netNodeGain: selectedNetNodeGain },
+      };
+    }
+    if (fixture.id === "occupy-vulnerable-supply-point") {
+      const attackChain = canonicalTwoCutRisk(engine, fixture.legacyMove, fixture.player);
+      const saferChain = canonicalTwoCutRisk(engine, fixture.defensiveWitness, fixture.player);
+      const attackNetNodeGain = attackChain.enemyCapturedNodes - attackChain.maxNodeLoss;
+      const saferNetNodeGain = saferChain.enemyCapturedNodes - saferChain.maxNodeLoss;
+      assert.ok(compareLoss(saferChain, attackChain) < 0,
+        `${label}: control requires a defense with less persistent loss`);
+      assert.ok(saferNetNodeGain < attackNetNodeGain,
+        `${label}: control requires that safer defense to give up net node gain`);
+      assert.deepEqual(choices[0].point, fixture.legacyMove,
+        `${label}: lower-risk move must not replace a root action with greater net node gain`);
+      netGainControl = {
+        selected: { ...attackChain, netNodeGain: attackNetNodeGain },
+        rejectedSaferMove: { point: fixture.defensiveWitness, ...saferChain, netNodeGain: saferNetNodeGain },
+      };
+    }
     // A reduced own loss is not automatically a better move: a profitable
     // capture can justify a counter-cut. Only the uncompensated fixtures
     // require lower exposure; exchange fixtures compare the resulting node
@@ -144,6 +274,8 @@ for (const rulesVersion of [TerritoryRulesVersion.V2, TerritoryRulesVersion.V3])
       selectedEnemyCaptured: selected.enemyCaptured,
       selectedWorstNodeDifference: selected.worstNodeDifference,
       defensiveWitnessWorstNodeDifference: witness.worstNodeDifference,
+      ...(continuousCut ? { continuousCut } : {}),
+      ...(netGainControl ? { netGainControl } : {}),
     });
   }
 }

@@ -1,0 +1,315 @@
+{
+  "schema": "lifeline-lazy-rollout-equivalence-v1",
+  "maximumWallMs": 60000,
+  "sourceHashes": {
+    "./MultiplayerLazyRootPriorsV1.mjs": "a64c22f40eac12cce08cc2e8d6bcf449ac7cb40beb0f667a9e78745eee4f9972",
+    "./MultiplayerLazyRolloutV1.generated.mjs": "f1077d85cce5776523e181fffa91203ac6e6b730485edf0b36d7c9bd390f0056",
+    "./multiplayer-lazy-rollout-v1.manifest.json": "b160a6e987950fab9ee49295a52cd93753709ba4aadef5fefaf9603107dcbe72",
+    "./generate-multiplayer-lazy-rollout-v1.mjs": "e1632bfddff468625946ccccc7942cf8b73aadfc40dcdde0b2477c7143379098",
+    "./MultiplayerLazyGnnArgmaxV1.mjs": "da39cd8292f964ce8c1f2a491e424e7b606fa6c80e1ca0e7a4498e7a819379c6",
+    "./verify-multiplayer-lazy-rollout-v1.mjs": "bab978753832cdfad3bc50f09cbb1583e49c16dbe133766f457d7795123c1a0f",
+    "../../web前端/MultiplayerRollout.js": "645356436f1900c69837e867e702ee63c5ff04a8494d3069faa9508b4202d805",
+    "../../web前端/MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "../../web前端/ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "../../web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../../web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "../../web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../../web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2"
+  },
+  "pinnedInputs": {
+    "probesPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\training-rollout-v1\\parity-probes.json",
+    "fixturesPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\latency\\fixtures.json",
+    "assetPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\training-rollout-v1\\candidates\\step-000075\\multiplayer-ultimate-v1.f32",
+    "hashes": {
+      "probes": "8d9d1f965fbd89659e04909c0644eb8533b269e64af4a809cc1159e90ea675f4",
+      "fixtures": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+      "asset": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a"
+    }
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-multiplayer-lazy-rollout-v1.mjs",
+    "--output",
+    "docs/verification/multiplayer-20261022/lazy-rollout-v1.json",
+    "--max-ms",
+    "60000"
+  ],
+  "limits": [
+    "Fixed-work correctness experiment only; elapsed is not timing acceptance.",
+    "Original lazy argmax, original Rollout, live runtime, training and admission unchanged.",
+    "No pruning, strength, qualification, promotion or universal latency claim."
+  ],
+  "status": "RUNNING",
+  "rows": [
+    {
+      "name": "p3-complete-phases-0-1",
+      "pass": true,
+      "players": 3,
+      "size": 5,
+      "turn": 0,
+      "roots": 5,
+      "completedPhases": 2,
+      "comparisons": 8,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "p3-fixed-work-12-24",
+      "pass": true,
+      "players": 3,
+      "size": 5,
+      "turn": 0,
+      "roots": 5,
+      "completedPhases": 2,
+      "comparisons": 8,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "p3-partial-root-keeps-original-argmax-with-explicit-logit",
+      "pass": true
+    },
+    {
+      "name": "p4-complete-phases-0-1",
+      "pass": true,
+      "players": 4,
+      "size": 5,
+      "turn": 0,
+      "roots": 13,
+      "completedPhases": 2,
+      "comparisons": 24,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "p4-fixed-work-12-24",
+      "pass": true,
+      "players": 4,
+      "size": 5,
+      "turn": 0,
+      "roots": 13,
+      "completedPhases": 0,
+      "comparisons": 8,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "p4-partial-root-keeps-original-argmax-with-explicit-logit",
+      "pass": true
+    },
+    {
+      "name": "p5-complete-phases-0-1",
+      "pass": true,
+      "players": 5,
+      "size": 5,
+      "turn": 0,
+      "roots": 13,
+      "completedPhases": 2,
+      "comparisons": 24,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "p5-fixed-work-12-24",
+      "pass": true,
+      "players": 5,
+      "size": 5,
+      "turn": 0,
+      "roots": 13,
+      "completedPhases": 0,
+      "comparisons": 10,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "p5-partial-root-keeps-original-argmax-with-explicit-logit",
+      "pass": true
+    },
+    {
+      "name": "p6-complete-phases-0-1",
+      "pass": true,
+      "players": 6,
+      "size": 5,
+      "turn": 0,
+      "roots": 11,
+      "completedPhases": 2,
+      "comparisons": 20,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "p6-fixed-work-12-24",
+      "pass": true,
+      "players": 6,
+      "size": 5,
+      "turn": 0,
+      "roots": 11,
+      "completedPhases": 1,
+      "comparisons": 10,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "p6-partial-root-keeps-original-argmax-with-explicit-logit",
+      "pass": true
+    },
+    {
+      "name": "late-p3-turn32-complete-roots",
+      "pass": true,
+      "players": 3,
+      "size": 15,
+      "turn": 32,
+      "roots": 22,
+      "completedPhases": 0,
+      "comparisons": 0,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "late-p3-turn96-complete-roots",
+      "pass": true,
+      "players": 3,
+      "size": 15,
+      "turn": 96,
+      "roots": 5,
+      "completedPhases": 0,
+      "comparisons": 0,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "late-p3-turn128-complete-roots",
+      "pass": true,
+      "players": 3,
+      "size": 15,
+      "turn": 128,
+      "roots": 12,
+      "completedPhases": 0,
+      "comparisons": 0,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "late-p4-turn32-complete-roots",
+      "pass": true,
+      "players": 4,
+      "size": 15,
+      "turn": 32,
+      "roots": 170,
+      "completedPhases": 0,
+      "comparisons": 0,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "late-p4-turn96-complete-roots",
+      "pass": true,
+      "players": 4,
+      "size": 15,
+      "turn": 96,
+      "roots": 63,
+      "completedPhases": 0,
+      "comparisons": 0,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "late-p4-turn128-complete-roots",
+      "pass": true,
+      "players": 4,
+      "size": 15,
+      "turn": 128,
+      "roots": 30,
+      "completedPhases": 0,
+      "comparisons": 0,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "late-p5-turn32-complete-roots",
+      "pass": true,
+      "players": 5,
+      "size": 15,
+      "turn": 32,
+      "roots": 118,
+      "completedPhases": 0,
+      "comparisons": 0,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "late-p5-turn96-complete-roots",
+      "pass": true,
+      "players": 5,
+      "size": 15,
+      "turn": 96,
+      "roots": 169,
+      "completedPhases": 0,
+      "comparisons": 0,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "late-p5-turn128-complete-roots",
+      "pass": true,
+      "players": 5,
+      "size": 15,
+      "turn": 128,
+      "roots": 110,
+      "completedPhases": 0,
+      "comparisons": 0,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "late-p6-turn32-complete-roots",
+      "pass": true,
+      "players": 6,
+      "size": 15,
+      "turn": 32,
+      "roots": 149,
+      "completedPhases": 0,
+      "comparisons": 0,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "late-p6-turn96-complete-roots",
+      "pass": true,
+      "players": 6,
+      "size": 15,
+      "turn": 96,
+      "roots": 179,
+      "completedPhases": 0,
+      "comparisons": 0,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "late-p6-turn128-complete-roots",
+      "pass": true,
+      "players": 6,
+      "size": 15,
+      "turn": 128,
+      "roots": 92,
+      "completedPhases": 0,
+      "comparisons": 0,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "synthetic-rounded-tie-exact-complete-phase",
+      "pass": true,
+      "players": 4,
+      "size": 5,
+      "turn": 0,
+      "roots": 13,
+      "completedPhases": 1,
+      "comparisons": 12,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "synthetic-underflow-exact-complete-phase",
+      "pass": true,
+      "players": 4,
+      "size": 5,
+      "turn": 0,
+      "roots": 13,
+      "completedPhases": 1,
+      "comparisons": 12,
+      "rootOrderAndPriorsExact": true
+    },
+    {
+      "name": "stale-history-rejected",
+      "pass": true
+    },
+    {
+      "name": "stale-spec-rejected",
+      "pass": true
+    },
+    {
+      "name": "stale-evaluate-rejected",
+      "pass": true
+    }
+  ]
+}

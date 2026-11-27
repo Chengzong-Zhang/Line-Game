@@ -1,5 +1,5 @@
-import { HEX_PLAYER_MODEL_ID, HexPlayerAI, loadHexPlayerModel } from "./HexPlayerAI.js";
-import { HexFastSearchAI } from "./HexFastSearchAI.js";
+import { HEX_PLAYER_MODEL_ID, HexPlayerAI, loadHexPlayerModel } from "./HexPlayerAI.js?v=20261029-topology-round5";
+import { HexFastSearchAI } from "./HexFastSearchAI.js?v=20261029-topology-round5";
 import { HEX_SEARCH_MODEL_ID, HEX_SEARCH_MODEL_SHA256, HEX_SEARCH_SIZES, HEX_SEARCH_PLAYER_COUNTS } from "./HexSearchOptions.js";
 
 // Workers may explicitly request this candidate; default selection remains v1.

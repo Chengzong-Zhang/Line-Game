@@ -1,0 +1,29 @@
+{
+  "release_id": "web-local-undo-20261021",
+  "status": "ACTIVATED_HASHES_HEALTH_VERIFIED",
+  "started": 1792591131.5086272,
+  "backend_changed": false,
+  "database_changed": false,
+  "service_restart_requested": false,
+  "swapped": true,
+  "health_before": {
+    "game": "PASS",
+    "collector": "PASS",
+    "wechat": "PASS"
+  },
+  "predecessor_tree_sha256": "32cb87394508d0827ba1145044a8388115d9372237c66373b0599c9c6dee1d63",
+  "health_after": {
+    "game": "PASS",
+    "collector": "PASS",
+    "wechat": "PASS"
+  },
+  "services": {
+    "lifeline-game.service": "MainPID=936369\nNRestarts=0\nActiveState=active",
+    "lifeline-training-contributions.service": "MainPID=936372\nNRestarts=0\nActiveState=active",
+    "lifeline-wechat.service": "MainPID=973795\nNRestarts=0\nActiveState=active"
+  },
+  "service_processes_unchanged": true,
+  "active_tree_sha256": "feacac44d6a3b5f1d640695b4ac370388b8b6d58fd23b7d7c73220349f3bf69a",
+  "rollback_frontend": "/home/ubuntu/line-game/.deploy-artifacts/web-local-undo-20261021.rollback-web前端",
+  "finished": 1792591133.8396697
+}

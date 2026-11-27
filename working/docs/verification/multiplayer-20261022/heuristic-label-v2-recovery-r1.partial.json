@@ -1,0 +1,8 @@
+{
+  "status": "FAILED_V2_RECOVERY_FIXTURE",
+  "fixture": true,
+  "checks": [],
+  "elapsedMs": 694,
+  "root": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-h0Z7A2",
+  "error": "AssertionError [ERR_ASSERTION]: AssertionError [ERR_ASSERTION]: Unchanged inherited teacher setting cellTimeMs\n\n20000 !== 2500\n\n    at prepare (file:///C:/coding/py/line%20game/web/tools/multiplayer-heuristic-distillation-unqualified-job-v1.mjs:76:109)\n    at async file:///C:/coding/py/line%20game/web/tools/multiplayer-heuristic-distillation-unqualified-job-v1.mjs:332:43\n\n\n78 !== 0\n\n    at file:///C:/coding/py/line%20game/web/tools/verify-multiplayer-heuristic-distillation-unqualified-recovery-v2.mjs:60:106\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+}

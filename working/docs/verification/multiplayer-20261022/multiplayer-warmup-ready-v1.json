@@ -1,0 +1,103 @@
+{
+  "status": "PASS_MULTIPLAYER_WORKER_LOADING_READY",
+  "sourceHashes": {
+    "AIWorker.js": "d27211d121c3e17fdfaa94bf6a52ab1c94a323c0077748a4414f942fc69d961a",
+    "OnlineApp.js": "e31fceeb27aefa674313c28271e5b60a9369f58a2121ec9058a362884f2c7fb3",
+    "OnlineAppI18n.js": "5b54edb43e39d6bd7625fb00960128e634431cbd79d55b5f10240c23fff08569",
+    "GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "MultiplayerRollout.js": "645356436f1900c69837e867e702ee63c5ff04a8494d3069faa9508b4202d805",
+    "MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "assets/research-ai/multiplayer-v1/manifest.json": "d7560db53483ab9ee2a7c423509142924545f1679ec35201b369e3b91fe161a0",
+    "assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a",
+    "tests/verify-multiplayer-worker-ready.mjs": "392ceb625bb40eba11ae2b35d3b6bc4ce4028d2e9c840934ac04ba6408e1bf38",
+    "tests/verify-multiplayer-ui-session.mjs": "c77e491a5cdfdb0292b7c709a28977d986983f58a1c95a744980f9b09452c13a",
+    "tests/multiplayer-browser.mjs": "ac6ac727661eefb4786b5ac5b0798b988fea481a6eebe82930bbe42df45f8370"
+  },
+  "rows": [
+    {
+      "name": "easy-delayed-manifest",
+      "players": 3,
+      "loads": 1,
+      "readyCount": 1,
+      "replyType": "RESULT",
+      "readyElapsedMs": 2389.5382,
+      "decisionElapsedMs": 6.997400000000198,
+      "totalElapsedMs": 2396.5356,
+      "deliberateLoadDelayMs": 2300,
+      "inputUnchanged": true
+    },
+    {
+      "name": "ultimate-delayed-weights",
+      "players": 4,
+      "loads": 3,
+      "readyCount": 1,
+      "replyType": "RESULT",
+      "readyElapsedMs": 2407.2672,
+      "decisionElapsedMs": 652.7450000000008,
+      "totalElapsedMs": 3060.0122000000006,
+      "deliberateLoadDelayMs": 2300,
+      "inputUnchanged": true
+    },
+    {
+      "name": "medium-ready",
+      "players": 3,
+      "loads": 1,
+      "readyCount": 1,
+      "replyType": "RESULT",
+      "readyElapsedMs": 84.83320000000003,
+      "decisionElapsedMs": 85.27539999999954,
+      "totalElapsedMs": 170.10859999999957,
+      "deliberateLoadDelayMs": 0,
+      "inputUnchanged": true
+    },
+    {
+      "name": "hard-ready",
+      "players": 6,
+      "loads": 1,
+      "readyCount": 1,
+      "replyType": "RESULT",
+      "readyElapsedMs": 92.86380000000008,
+      "decisionElapsedMs": 651.7325000000001,
+      "totalElapsedMs": 744.5963000000002,
+      "deliberateLoadDelayMs": 0,
+      "inputUnchanged": true
+    },
+    {
+      "name": "load-error-no-ready",
+      "players": 3,
+      "loads": 1,
+      "readyCount": 0,
+      "replyType": "ERROR",
+      "readyElapsedMs": null,
+      "decisionElapsedMs": null,
+      "totalElapsedMs": 87.34050000000025,
+      "deliberateLoadDelayMs": 0,
+      "inputUnchanged": true
+    },
+    {
+      "name": "legacy-minimax-no-ready",
+      "players": 2,
+      "loads": 0,
+      "readyCount": 0,
+      "replyType": "RESULT",
+      "readyElapsedMs": null,
+      "decisionElapsedMs": null,
+      "totalElapsedMs": 13.218300000000454,
+      "deliberateLoadDelayMs": 0,
+      "inputUnchanged": true
+    }
+  ],
+  "command": "node web/web前端/tests/verify-multiplayer-worker-ready.mjs <new-report-path>",
+  "scope": "Actual AIWorker module and native Node Workers; file-backed model assets with intentional load delays; no browser/network speed claim",
+  "checks": [
+    "all four multiplayer model identities send READY before RESULT",
+    "2300 ms loading succeeds before the separate 2-second decision deadline",
+    "no READY for failed assets",
+    "legacy minimax keeps RESULT-only protocol",
+    "real legal moves and caller state preserved"
+  ]
+}

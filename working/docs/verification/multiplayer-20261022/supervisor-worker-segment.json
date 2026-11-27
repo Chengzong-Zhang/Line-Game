@@ -1,0 +1,43 @@
+{
+  "status": "PASS-SIGNAL-KILLED-WORKER-SEGMENT-RECOVERY",
+  "command": "node web/web前端/tests/verify-supervisor-worker-segment.mjs",
+  "supervisor_sha256": "c0101c8c7e3276a3dca180ccf35073a6608f9afc6438092b9a40176307fe4389",
+  "worker_sha256": "9df6d885462f4bb6cdcb83331838edaa24e311d75055762e774d80bef9133648",
+  "runRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\segment-recovery-1792681772782",
+  "attempts": 5,
+  "completedUnits": 12,
+  "checkpointByteContentEqual": true,
+  "exits": [
+    {
+      "attempt": 1,
+      "exit_code": null,
+      "signal": "SIGKILL",
+      "cancelled": "WORKER_TIMEOUT"
+    },
+    {
+      "attempt": 2,
+      "exit_code": null,
+      "signal": "SIGKILL",
+      "cancelled": "WORKER_TIMEOUT"
+    },
+    {
+      "attempt": 3,
+      "exit_code": null,
+      "signal": "SIGKILL",
+      "cancelled": "WORKER_TIMEOUT"
+    },
+    {
+      "attempt": 4,
+      "exit_code": null,
+      "signal": "SIGKILL",
+      "cancelled": "WORKER_TIMEOUT"
+    },
+    {
+      "attempt": 5,
+      "exit_code": 0,
+      "signal": null,
+      "cancelled": null
+    }
+  ],
+  "fixtureOnly": true
+}

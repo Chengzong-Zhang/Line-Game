@@ -1,0 +1,200 @@
+{
+  "status": "PASS_LOCAL_GUIDES_AND_READER",
+  "verifiedAt": "2026-10-22T16:22:36.183Z",
+  "chapterCounts": {
+    "zh": 23,
+    "en": 23
+  },
+  "sharedGuides": [
+    {
+      "file": "web/web前端/GuideImplementation.js",
+      "sha256": "3ba32d3f4f5f26b8bdbbffdd0891569386bee1f76edcfa578bb67c02bd1f818f",
+      "identicalInBothCheckouts": true
+    },
+    {
+      "file": "web/tools/sync-implementation-guides.mjs",
+      "sha256": "8003022ea59c2250b4357052fc57285856ae22e373917f279017af7e7455aacc",
+      "identicalInBothCheckouts": true
+    },
+    {
+      "file": "web/web前端/guide/rule/math rule.md",
+      "sha256": "724da57d9036f60e8e25423dd7f049a0c9676d9652a8e6596c02e85ef6e645a6",
+      "identicalInBothCheckouts": true
+    },
+    {
+      "file": "web/web前端/guide/rule/math rule.en.md",
+      "sha256": "7dafd7777db28242915b02cc24535ef032ebb30223b959ed1c5e435222903da9",
+      "identicalInBothCheckouts": true
+    },
+    {
+      "file": "web/web前端/guide/interesting/why-code.zh.md",
+      "sha256": "291a16ee8611868f759694110eb5ab228c3a5bed88429dea9e2209cdd1bff510",
+      "identicalInBothCheckouts": true
+    },
+    {
+      "file": "web/web前端/guide/interesting/why-code.en.md",
+      "sha256": "5c8890895417268fea9c3db78a35f32da51b2603fed95de31e03c393bf73d75e",
+      "identicalInBothCheckouts": true
+    }
+  ],
+  "guideSourceHashes": [
+    {
+      "checkout": "web",
+      "file": "web/web前端/GuideContent.js",
+      "sha256": "0ea2a70f41e66616306071b3986b7e3e28fc13a20dfdf3a71b6bb873d7bc1280"
+    },
+    {
+      "checkout": "web",
+      "file": "web/web前端/tests/verify-guide-content.mjs",
+      "sha256": "b874ea40bb8ca91c532fcc934d0325663bf7311d61b2696f02ae1e6ada57c28e"
+    },
+    {
+      "checkout": "minigame",
+      "file": "web/web前端/GuideContent.js",
+      "sha256": "1be627dd15d4b9902ccc71413058e5d99349773da35e0f8e3f02eab9c1a59c6e"
+    },
+    {
+      "checkout": "minigame",
+      "file": "wechat/minigame/src/guide-content.js",
+      "sha256": "8e99a251d10eff580de01397f7818f9c675da590da6c37e776f599cbffab9f10"
+    },
+    {
+      "checkout": "minigame",
+      "file": "wechat/minigame/src/help-ui.js",
+      "sha256": "332ffeae8eadd2351e6178ec51f89dbed3b5209b944e812897679ad000b2c782"
+    },
+    {
+      "checkout": "minigame",
+      "file": "wechat/minigame/tests/guide-cabin.test.mjs",
+      "sha256": "b92abd9e776b9681f700d6073d9521ad52700045ecc9749a4d3598ac2df5bf00"
+    }
+  ],
+  "engineComparison": [
+    {
+      "checkout": "minigame",
+      "file": "web/web前端/GameEngine.js",
+      "before": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+      "current": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+      "unchanged": false
+    },
+    {
+      "checkout": "minigame",
+      "file": "web/web前端/AIEngine.js",
+      "before": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+      "current": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+      "unchanged": true
+    },
+    {
+      "checkout": "minigame",
+      "file": "web/web前端/ResearchAI.js",
+      "before": "5a6a184947c6ef2d0be1d964e5d554f9841081d9df427eae04bb1f3821fe7166",
+      "current": "5a6a184947c6ef2d0be1d964e5d554f9841081d9df427eae04bb1f3821fe7166",
+      "unchanged": true
+    },
+    {
+      "checkout": "minigame",
+      "file": "web/web前端/ModelFreeAI.js",
+      "before": "5589c9449210367a42859649d94424b75dd592994af47bd276fd26bf8ae4659d",
+      "current": "5589c9449210367a42859649d94424b75dd592994af47bd276fd26bf8ae4659d",
+      "unchanged": true
+    },
+    {
+      "checkout": "minigame",
+      "file": "web/web前端/ThreePlayerSearchAI.js",
+      "before": "4e104439fc3d048edbfe67ec89b03ff4ac95c35dc2f1785cd7d0d4a25e473ce2",
+      "current": "4e104439fc3d048edbfe67ec89b03ff4ac95c35dc2f1785cd7d0d4a25e473ce2",
+      "unchanged": true
+    },
+    {
+      "checkout": "minigame",
+      "file": "web/web前端/HexFastSearchAI.js",
+      "before": "4a4a4d5a664fbd7046fbcc84697647a8e5d2e948be72bcff67a7936debb82a04",
+      "current": "4a4a4d5a664fbd7046fbcc84697647a8e5d2e948be72bcff67a7936debb82a04",
+      "unchanged": true
+    },
+    {
+      "checkout": "web",
+      "file": "web/web前端/GameEngine.js",
+      "before": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+      "current": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+      "unchanged": true
+    },
+    {
+      "checkout": "web",
+      "file": "web/web前端/AIEngine.js",
+      "before": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+      "current": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+      "unchanged": true
+    },
+    {
+      "checkout": "web",
+      "file": "web/web前端/ResearchAI.js",
+      "before": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+      "current": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+      "unchanged": true
+    },
+    {
+      "checkout": "web",
+      "file": "web/web前端/ModelFreeAI.js",
+      "before": "f17771f1af1b94ad637b61407e81af485f0c53b0137551a1eaf8a57d0eca01be",
+      "current": "f17771f1af1b94ad637b61407e81af485f0c53b0137551a1eaf8a57d0eca01be",
+      "unchanged": true
+    },
+    {
+      "checkout": "web",
+      "file": "web/web前端/ThreePlayerSearchAI.js",
+      "before": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+      "current": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+      "unchanged": true
+    },
+    {
+      "checkout": "web",
+      "file": "web/web前端/HexFastSearchAI.js",
+      "before": "04860f6957f226a67c114bac3482c27b3bb6cda332f9fc26c45d6e76193698f8",
+      "current": "04860f6957f226a67c114bac3482c27b3bb6cda332f9fc26c45d6e76193698f8",
+      "unchanged": true
+    }
+  ],
+  "tests": {
+    "webGuideContent": "PASS",
+    "generatedArticlesBothCheckouts": "PASS",
+    "minigame": {
+      "passed": 7,
+      "failed": 0,
+      "durationMs": 68600.0057
+    },
+    "browserInteraction": "PASS_LOCAL_CANVAS_ONLY"
+  },
+  "screenshots": [
+    {
+      "file": "math-zh-contents.png",
+      "sha256": "c5e5d8d445d8ba45aa04998f36553728b7ceae4db059ea5d9e078cc67dbe59c1",
+      "bytes": 29874
+    },
+    {
+      "file": "math-zh-territory.png",
+      "sha256": "67ccde49ef440965a9a96757755ed0ce37bd5f942e7ea255c3981239f53ea6b3",
+      "bytes": 54806
+    },
+    {
+      "file": "code-en-contents-small.png",
+      "sha256": "7a8ea60610232a3a545d0b2c3116db7d03dca270457fe98f51e3d50272907a46",
+      "bytes": 23789
+    },
+    {
+      "file": "code-en-connections-small.png",
+      "sha256": "d51537411dce5c9d8cd79f4b2fe568fad5eb683b55c88d6da7de90dba5678a56",
+      "bytes": 35458
+    }
+  ],
+  "scope": {
+    "engineWritesByThisTask": false,
+    "wechatDeviceTest": false,
+    "officialUpload": false,
+    "serverDeployment": false,
+    "publication": false,
+    "commit": false,
+    "push": false
+  },
+  "engineDriftNote": "Mini Game GameEngine.js changed outside this documentation task; its current hash equals the unchanged primary engine. Other eleven compared source hashes are unchanged."
+}

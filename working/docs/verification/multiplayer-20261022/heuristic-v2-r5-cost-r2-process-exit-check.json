@@ -1,0 +1,12 @@
+{
+  "schema": "lifeline-bounded-process-exit-observation-v1",
+  "checkedAt": "2026-10-22T23:50:57.0608441Z",
+  "runNames": [
+    "heuristic-v2-recovery-psQS9d",
+    "heuristic-v2-actual-restoration-yGRvGF"
+  ],
+  "processFilter": "Win32_Process; node.exe; exact unique fixture/preflight run names",
+  "matchingProcessCount": 0,
+  "matchingProcesses": [],
+  "boundary": "Read-only process snapshot after r5 verifier exit0 and actual typed-launcher preflight COMPLETE; no performance or strength claim."
+}

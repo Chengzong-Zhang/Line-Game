@@ -19,10 +19,10 @@ const CONTROL_SKIP_PREFIX = Object.freeze([
 ]);
 
 const CONTROL_SKIP_EXPECTED_SCORES = Object.freeze([
-  Object.freeze(["0,2", 185]),
-  Object.freeze(["2,0", 185]),
-  Object.freeze(["3,0", 146]),
-  Object.freeze(["3,1", 185]),
+  Object.freeze(["0,2", 1_000_000]),
+  Object.freeze(["2,0", 1_000_000]),
+  Object.freeze(["3,0", 1_000_000]),
+  Object.freeze(["3,1", 1_000_000]),
 ]);
 
 const MIN_CONTROL_SKIP_PREFIX = Object.freeze([
@@ -38,7 +38,7 @@ const MIN_CONTROL_SKIP_EXPECTED_SCORES = Object.freeze([
 ]);
 
 function pointKey(point) {
-  return `${point[0]},${point[1]}`;
+  return point === null ? "PASS" : `${point[0]},${point[1]}`;
 }
 
 function captureEngineState(engine) {
@@ -83,31 +83,19 @@ function referenceMinimax(ai, engine, depth, alpha, beta, aiPlayer) {
   }
 
   const legalMoves = ai.getLegalMoves(engine, engine.currentPlayer);
-  if (legalMoves.length === 0) {
-    const snapshot = saveState(engine);
-    try {
-      engine.consecutiveSkips += 1;
-      if (engine.consecutiveSkips >= engine.activePlayers.length) {
-        engine.gameOver = true;
-      } else {
-        engine._switchPlayer();
-      }
-      return referenceMinimax(ai, engine, depth - 1, alpha, beta, aiPlayer);
-    } finally {
-      restoreState(engine, snapshot);
-    }
-  }
-
   const maximizingPlayer = engine.currentPlayer === aiPlayer;
   const orderedMoves = ai.orderMoves(engine, legalMoves, engine.currentPlayer);
+  const actions = [...orderedMoves, null];
   let bestValue = maximizingPlayer
     ? Number.NEGATIVE_INFINITY
     : Number.POSITIVE_INFINITY;
 
-  for (const point of orderedMoves) {
+  for (const point of actions) {
     const snapshot = saveState(engine);
     try {
-      applyMoveOrThrow(engine, point, "reference search");
+      const result = point === null ? engine.skipTurn() : engine.playMove(point);
+      assert.equal(result.success, true,
+        `reference search: ${pointKey(point)} failed with ${result.reason}`);
       const value = referenceMinimax(ai, engine, depth - 1, alpha, beta, aiPlayer);
       if (maximizingPlayer) {
         bestValue = Math.max(bestValue, value);
@@ -179,13 +167,16 @@ function referenceTopMoves(ai, engine, aiPlayer) {
   const opponentMaterialBefore = referenceOpponentMaterial(engine, aiPlayer);
   const scoredMoves = [];
 
-  for (const point of orderedMoves) {
+  for (const point of [...orderedMoves, null]) {
     const snapshot = saveState(engine);
     try {
-      applyMoveOrThrow(engine, point, "reference root");
+      const result = point === null ? engine.skipTurn() : engine.playMove(point);
+      assert.equal(result.success, true,
+        `reference root: ${pointKey(point)} failed with ${result.reason}`);
       const rootPenalty = referenceRootPenalty(engine, aiPlayer, ai.depth, opponentMaterialBefore);
       scoredMoves.push({
-        point: [...point],
+        point: point === null ? null : [...point],
+        ...(point === null ? { type: "pass" } : {}),
         score: referenceMinimax(
           ai,
           engine,
@@ -201,7 +192,9 @@ function referenceTopMoves(ai, engine, aiPlayer) {
   }
 
   scoredMoves.sort((left, right) => right.score - left.score);
-  return scoredMoves;
+  const selectedPass = scoredMoves[0]?.point === null ? scoredMoves[0] : null;
+  const placements = scoredMoves.filter(({ point }) => point !== null);
+  return selectedPass ? [selectedPass, ...placements] : placements;
 }
 
 function sortedScoreEntries(moves) {

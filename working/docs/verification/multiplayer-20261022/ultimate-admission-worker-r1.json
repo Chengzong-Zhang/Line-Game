@@ -1,0 +1,78 @@
+{
+  "status": "PASS_MULTIPLAYER_WORKER_ULTIMATE_ADMISSION",
+  "sourceHashes": {
+    "AIWorker.js": "b6e8aea8a805fa01d793f545cccb62c6e4ccdb52982fa60702f0c5dc5e267f26",
+    "OnlineApp.js": "0196a22d17f7e7bcc6fa0d76d324d65443f296b3d2597fb47f5913e0077f3840",
+    "OnlineAppI18n.js": "b41d25dc72b673f229a7b520881432b14603a7aba7228a6377f8afdd64474d21",
+    "GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "MultiplayerRuntime.js": "f7c63ec64a32a9af50b4861b77d41594e4dd73f890fbd5b72a39ca8d59a63f7f",
+    "MultiplayerUltimateAdmission.js": "7743c1a4ce99a0b4b8b1dbed5aa8c496ef66b467588ed6bb8bc75c8a4a4a7b69",
+    "MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "MultiplayerRollout.js": "645356436f1900c69837e867e702ee63c5ff04a8494d3069faa9508b4202d805",
+    "MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "assets/research-ai/multiplayer-v1/manifest.json": "d7560db53483ab9ee2a7c423509142924545f1679ec35201b369e3b91fe161a0",
+    "assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a",
+    "tests/verify-multiplayer-worker-ready.mjs": "2814a3da2ddab50052ad6775dfbf869858196e81ee69df07c904aa0b0443dcfb",
+    "tests/verify-multiplayer-ui-session.mjs": "fbfc75832464cca81f45622657a1f1b000325116dc5e54a0525e57509d369abc",
+    "tests/multiplayer-browser.mjs": "ac6ac727661eefb4786b5ac5b0798b988fea481a6eebe82930bbe42df45f8370"
+  },
+  "rows": [
+    {
+      "name": "ultimate-unqualified-p3",
+      "players": 3,
+      "loads": 2,
+      "readyCount": 0,
+      "replyType": "ERROR",
+      "readyElapsedMs": null,
+      "decisionElapsedMs": null,
+      "totalElapsedMs": 82.77279999999999,
+      "deliberateLoadDelayMs": 0,
+      "inputUnchanged": true
+    },
+    {
+      "name": "ultimate-unqualified-p4",
+      "players": 4,
+      "loads": 2,
+      "readyCount": 0,
+      "replyType": "ERROR",
+      "readyElapsedMs": null,
+      "decisionElapsedMs": null,
+      "totalElapsedMs": 104.87350000000004,
+      "deliberateLoadDelayMs": 0,
+      "inputUnchanged": true
+    },
+    {
+      "name": "ultimate-unqualified-p5",
+      "players": 5,
+      "loads": 2,
+      "readyCount": 0,
+      "replyType": "ERROR",
+      "readyElapsedMs": null,
+      "decisionElapsedMs": null,
+      "totalElapsedMs": 93.0471,
+      "deliberateLoadDelayMs": 0,
+      "inputUnchanged": true
+    },
+    {
+      "name": "ultimate-unqualified-p6",
+      "players": 6,
+      "loads": 2,
+      "readyCount": 0,
+      "replyType": "ERROR",
+      "readyElapsedMs": null,
+      "decisionElapsedMs": null,
+      "totalElapsedMs": 92.93589999999995,
+      "deliberateLoadDelayMs": 0,
+      "inputUnchanged": true
+    }
+  ],
+  "command": "node web/web前端/tests/verify-multiplayer-worker-ready.mjs <new-report-path> [--admission-only]",
+  "scope": "Actual AIWorker module and native Node Workers; file-backed model assets with intentional load delays; no browser/network speed claim",
+  "checks": [
+    "unqualified Ultimate refused for 3-6 players",
+    "no READY or RESULT for refused models",
+    "typed reason and unchanged caller snapshot"
+  ]
+}

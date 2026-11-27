@@ -1,0 +1,308 @@
+{
+  "schema": "lifeline-heuristic-distillation-unqualified-partial-stop-v1",
+  "status": "STOPPED_FIXED_BUCKET_FAILED_NOT_COMPLETE",
+  "recordedAt": "2026-10-22T23:08:40.587Z",
+  "run": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1",
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "protocolIdentity": "d3a4b8333118b852a6b37c57c95e99c2449c2c279eb0b85b31a86b82c5326b55",
+  "originalDeadlineEpochMs": 1792712561465,
+  "stopMarker": "Authorized stop at 2026-10-22T23:06:43.119Z: fixed p4 validation late nonempty bucket is impossible after four immutable exhausted cells. Evidence docs/verification/multiplayer-20261022/heuristic-fixed-bucket-failure-v1.json SHA256 633d231340e6b1add61fecc2957819e8de21cb080ca1da6fb43f58232ab21d5a. Preserve all completed units and original deadlines; this is not complete or resumable as successful data.",
+  "supervisor": {
+    "status": "STOPPED",
+    "attempts": 152,
+    "abnormalExits": 0,
+    "noProgressExits": 0,
+    "workerPid": null
+  },
+  "lastWorkerExit": {
+    "attempt": 152,
+    "host_pid": 14664,
+    "worker_pid": 86240,
+    "started_epoch_ms": 1792710389030,
+    "identity": "b202299a1baceb4627d5abc9f551d7d68c8239ccfe8a07cae60295ada217dd3a",
+    "exit_code": null,
+    "signal": "SIGKILL",
+    "cancelled": "STOPPED",
+    "finished_epoch_ms": 1792710406855
+  },
+  "guard": {
+    "status": "TERMINAL_SUPERVISOR",
+    "finishedEpochMs": 1792710407175
+  },
+  "watcher": {
+    "status": "FINISHED_WITHOUT_UNCOMMITTED_PROPOSAL_TIMEOUT",
+    "finishedAt": "2026-10-22T23:06:47.401Z",
+    "checkedAttempts": 152
+  },
+  "processCheck": {
+    "checkedAt": "2026-10-22T23:06:56.526Z",
+    "method": "Win32_Process matching exact run name, excluding observer PowerShell",
+    "matchingProcesses": 0
+  },
+  "fixedSelection": {
+    "total": 109,
+    "inherited": 16,
+    "new": 93,
+    "train": 85,
+    "validation": 24
+  },
+  "durableProducerProgress": {
+    "status": "RUNNING",
+    "progressUnits": 26969,
+    "newCompletedCells": 1363,
+    "newExhaustedCells": 4,
+    "newCompleteLabels": 77,
+    "newEligibleLabels": 76,
+    "inheritedEligibleLabels": 16
+  },
+  "buckets": {
+    "train/p3/early": {
+      "complete": 7,
+      "eligible": 6
+    },
+    "train/p3/late": {
+      "complete": 5,
+      "eligible": 5
+    },
+    "train/p4/early": {
+      "complete": 8,
+      "eligible": 8
+    },
+    "train/p4/late": {
+      "complete": 11,
+      "eligible": 11
+    },
+    "train/p5/early": {
+      "complete": 8,
+      "eligible": 8
+    },
+    "train/p5/late": {
+      "complete": 11,
+      "eligible": 11
+    },
+    "train/p6/early": {
+      "complete": 8,
+      "eligible": 8
+    },
+    "train/p6/late": {
+      "complete": 11,
+      "eligible": 11
+    },
+    "validation/p3/early": {
+      "complete": 2,
+      "eligible": 2
+    },
+    "validation/p3/late": {
+      "complete": 4,
+      "eligible": 4
+    },
+    "validation/p4/early": {
+      "complete": 2,
+      "eligible": 2
+    }
+  },
+  "omittedCompletedLabels": [
+    {
+      "sampleId": "late-p3-s15-r1-train-ply32",
+      "eligible": false,
+      "reason": "teacher-selected-pass"
+    }
+  ],
+  "newSelectionsWithoutLabel": [
+    {
+      "sampleId": "late-p4-s15-r4-validation-ply96",
+      "playerCount": 4,
+      "split": "validation",
+      "ply": 96
+    },
+    {
+      "sampleId": "late-p4-s15-r4-validation-ply128",
+      "playerCount": 4,
+      "split": "validation",
+      "ply": 128
+    },
+    {
+      "sampleId": "late-p4-s15-r4-validation-ply160",
+      "playerCount": 4,
+      "split": "validation",
+      "ply": 160
+    },
+    {
+      "sampleId": "late-p4-s15-r4-validation-ply192",
+      "playerCount": 4,
+      "split": "validation",
+      "ply": 192
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "playerCount": 5,
+      "split": "validation",
+      "ply": 32
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply64",
+      "playerCount": 5,
+      "split": "validation",
+      "ply": 64
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply96",
+      "playerCount": 5,
+      "split": "validation",
+      "ply": 96
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply128",
+      "playerCount": 5,
+      "split": "validation",
+      "ply": 128
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply160",
+      "playerCount": 5,
+      "split": "validation",
+      "ply": 160
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply192",
+      "playerCount": 5,
+      "split": "validation",
+      "ply": 192
+    },
+    {
+      "sampleId": "late-p6-s15-r4-validation-ply32",
+      "playerCount": 6,
+      "split": "validation",
+      "ply": 32
+    },
+    {
+      "sampleId": "late-p6-s15-r4-validation-ply64",
+      "playerCount": 6,
+      "split": "validation",
+      "ply": 64
+    },
+    {
+      "sampleId": "late-p6-s15-r4-validation-ply96",
+      "playerCount": 6,
+      "split": "validation",
+      "ply": 96
+    },
+    {
+      "sampleId": "late-p6-s15-r4-validation-ply128",
+      "playerCount": 6,
+      "split": "validation",
+      "ply": 128
+    },
+    {
+      "sampleId": "late-p6-s15-r4-validation-ply160",
+      "playerCount": 6,
+      "split": "validation",
+      "ply": 160
+    },
+    {
+      "sampleId": "late-p6-s15-r4-validation-ply192",
+      "playerCount": 6,
+      "split": "validation",
+      "ply": 192
+    }
+  ],
+  "completeUnionWritten": false,
+  "producerCompletionProofWritten": false,
+  "assemblyPerformed": false,
+  "fitPerformed": false,
+  "failureRef": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\heuristic-fixed-bucket-failure-v1.json",
+    "sha256": "633d231340e6b1add61fecc2957819e8de21cb080ca1da6fb43f58232ab21d5a"
+  },
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\protocol.json": "605b2b5903b34792c338ef4de65029abce1a3eed0dd87ea6f680c17c32d4d3d9",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\progress.json": "954409a0facc2a0998f8e3ab8c518ebd6267c25fb4608ecfecf5ba600f524c2e",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\supervisor-state.json": "16587c0a0b0299b43f2fe1f432fe7f4a1247835884cad605e9da6109022efbf1",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\original-deadline-guard.json": "ed9db91bd36c258ba1f046d89f2a6c102b78a091c28f9f45d4ae3f947efd3ed8",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\proposal-budget-watch.json": "ae9e80796e35001c710ce43570044f964ca9e95b356ad98e44b7dde8396c4f54",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\absolute-budget.json": "b0c55cbb1049eda77b6f85645913bf87af10dd0ab6331f124f9ea33a036d4a4c",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\worker-152.exit.json": "21c589c681d77da787d6c2841b002a8e3c979793e4f27afb8e119c1ec8610efd",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p3-s15-r0-train-ply32\\label.json": "9446ae41c88f54cfe735433204be37438d482a0b1c5204fb2fa4d0a20a606d47",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p3-s15-r0-train-ply64\\label.json": "4e6cb20495a335bcb7f83e3c35ea9a91857869cbbbbe700fe59aa406406597b7",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p3-s15-r0-train-ply192\\label.json": "7e86d643c69cf950fdc7f28ab4de4b5a731ebb8af5f10a6c6bfc1ff6c6a51cb6",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p3-s15-r1-train-ply32\\label.json": "298a9776aad9524fca38e6325b98c4ac75746ed7752082259c7a3c11404c8921",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p3-s15-r2-train-ply32\\label.json": "6acb93ee245786c213384d02cbefa02ed77f52839b8103293bfd7f9f7cc56f63",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p3-s15-r2-train-ply64\\label.json": "ae13bd9a66173309e60003e4fde44a9910160b29399bfb429d3e5a6411dc843d",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p3-s15-r2-train-ply128\\label.json": "8d276f1c461361763d320cb4effbfeacc984ce653bc3a609adb39b39677261db",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p3-s15-r3-train-ply32\\label.json": "052bf35d0e74d5c1320bdb2f3d938082b625178c9e3f6863b14fce318fd6c611",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p3-s15-r3-train-ply64\\label.json": "8e2743a10f73dd46723e78844e7098ca5bac7ff8854161867faa0941aee8559e",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p3-s15-r3-train-ply128\\label.json": "f4687d4ac4005cafad6bb99511dba68bc7c9e0a0004789768b3e28f1b29cb703",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p3-s15-r3-train-ply160\\label.json": "05d1e63af959631930cb0e9664d1a47673469ae4af8aeb21c154ea38458569cd",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p3-s15-r3-train-ply192\\label.json": "f49ef0842ed436115ec36611df860c55ac10c5d371bf95805fa03c2b34a20317",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r0-train-ply32\\label.json": "703ab799eb01b5e7eceaa772cee26b67406ffa0c7549cb2f06f3fdd680ea34c4",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r0-train-ply64\\label.json": "35c5d8d0282187c3144c71491a9f72be845c602ce5b3e4b26d0c9b70d26ec647",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r0-train-ply160\\label.json": "80d5c55d25accdfe9c3e81890b38766a6021d0e2b55f51480f377a816966db94",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r0-train-ply192\\label.json": "1b14fd2aa432438014744a71901147c9a203101f680b40c7470839b47b2b52a3",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r1-train-ply32\\label.json": "6063f0ae16e62295f583c5ea5e4d8f896f291ab6ac8b5e693143803dd86d4072",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r1-train-ply64\\label.json": "3676009ddbed63ff86664dbe5ac00fea89b4e0bab68f1dcf1b7710493aba235b",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r1-train-ply128\\label.json": "afe246c8d6c31cca990460544c7a9755bcd9f866ab4e7f3be9e7a18126e0ac7a",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r1-train-ply160\\label.json": "23ae7f26962db70ea366fc33da07ac15fc6ca3c31edcc054c8e3d184260d77d9",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r1-train-ply192\\label.json": "715c1e66208ff692be46b46f650a2dceca9a1de09348d60f09703063432640d0",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r2-train-ply32\\label.json": "f832d4c5791f1be049d4150a7eb0324fd8d43d8642fd69c049c21d610bc209d7",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r2-train-ply64\\label.json": "c3b8784c39e7c8cf5a8faa935367218c5e0f380c20aa20ff1ebc94e0e0ece45c",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r2-train-ply128\\label.json": "c8ed41cb8daf6282704f283eff6470eb0a376932635ca37cc13bf35606feb363",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r2-train-ply160\\label.json": "2a1d5f716ff6e8aba3f850942133f5450fa6b3d24b6a91cbf0dafb95452726ad",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r2-train-ply192\\label.json": "aaf78bf5f9dd7f81336c200803ea89370963d09fe18c83e393324a2a7d7feed0",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r3-train-ply32\\label.json": "4bea7becec66bbc2218a885820a20b71d8fd834fd886be65ff860c05fbb418f8",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r3-train-ply64\\label.json": "64bc87fe85b95de67227c8f60bab8069c2c0792aed0ab6b59b09d2a97414233c",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r3-train-ply128\\label.json": "2f667c56f1fce7c7022002804637243a4d5953b4fae1fa3def309b85b3b95f0a",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r3-train-ply160\\label.json": "f139f831eedfdf898fd6d4337a924f887d54433ca6a722b433eed94ea3a5e91c",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r3-train-ply192\\label.json": "a6d30c954d74d1c05ba1c10c865c06bdce9991e4ce9648eb701595e1706ac16f",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p5-s15-r0-train-ply32\\label.json": "c4f009be1aa1d4e14fce7650489bacd351b02f6d4ff86a7920b73eb043867b56",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p5-s15-r0-train-ply64\\label.json": "461d86d23de0dd703ba2cf471cff54ac44f66e399c05d1170b8f487df0368d7d",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p5-s15-r0-train-ply160\\label.json": "a79cea25df120e3bbe26e77825b25a03272711be9ea96bbc09f84f587e530e27",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p5-s15-r0-train-ply192\\label.json": "a6b8e161138d6da90bdbc609a81c122af73977f0fd2888b604e2e9e602e12acf",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p5-s15-r1-train-ply32\\label.json": "10e85eb2554ed2b7497096147d2e87a4837de71a56644e652725d7ab70962922",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p5-s15-r1-train-ply64\\label.json": "4aaaeb25e4ad96dee4c6b4854dd3c90fd36537b367e61eb75fd7d3effbd2d5a0",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p5-s15-r1-train-ply128\\label.json": "e958c288f6416488f70f5c3d9e3b1222b5262cc01f1e644def76f07f270dc610",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p5-s15-r1-train-ply160\\label.json": "c2bb46567e3183f1c52cd4a8c0feccea53b9516809e8f189d2c900cc11caea04",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p5-s15-r1-train-ply192\\label.json": "27fea8e6786e042a1c542e11c40ddf9f03b5b8bd70584c09f61e118e2cb3f66a",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p5-s15-r2-train-ply32\\label.json": "7e597728089620fab089f64b7d4bd3280de9b9397035f6867e4af8695ca16135",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p5-s15-r2-train-ply64\\label.json": "9d0685b2ee0ae1734b1d9092dea5c4ac57615f441feb32868f2c8062285e3d7a",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p5-s15-r2-train-ply128\\label.json": "98b8aede2e705aef38a017eba77359cac64d2523054f32511bb85fb04942c45a",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p5-s15-r2-train-ply160\\label.json": "5a9258468b74dbc017f31dedff507e713702e9156623c00e40eaba6bc4e84274",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p5-s15-r2-train-ply192\\label.json": "5aee39519e9b3593cdb8a4accdbc2276483d9126c3c3711ba5edac72e4982777",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p5-s15-r3-train-ply32\\label.json": "d9557d7b8316f19fcfeab5cb6d2481294f20760a276282f028046d55b37dc2d5",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p5-s15-r3-train-ply64\\label.json": "a41eb8cd0005cd4132bf6fd84a0fb605f148bf653e477a71173bffc18c865e03",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p5-s15-r3-train-ply128\\label.json": "2fac1cb7cfc2276939ee3ef2130e35e8698523fccde15f7571e79f293d8181c2",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p5-s15-r3-train-ply160\\label.json": "b53aa36c07c933364cdf2928e6d75979dda71792defd599d17651844b089760a",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p5-s15-r3-train-ply192\\label.json": "5cf8e9dac2804fdfb70d5c14f4712b2e9257d36dccd06174ad6a12aac9a4ea07",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p6-s15-r0-train-ply32\\label.json": "945276fe953fa7c66aa6baa4acd91e86904defd575c9c73f0e30f1ee9491b4e1",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p6-s15-r0-train-ply64\\label.json": "a84d37f5708076a89828bed938a92a55785133abfc4fcffd43d397f764ea9ada",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p6-s15-r0-train-ply160\\label.json": "ffa1fba4c21d89436a988ea138436128093901f75b2def4da9c0e375f9d4d8ac",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p6-s15-r0-train-ply192\\label.json": "e9a2d65b8bcfce5dcb86b9062fcece64a3c8375e07c6168f74954162e361e3be",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p6-s15-r1-train-ply32\\label.json": "3b870d9d453886574c9ba60a2c305d4c43245721c902ee55d1496f1d7a80abed",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p6-s15-r1-train-ply64\\label.json": "0d00f6fa7c65d1acec852ad0e23f21a796c218292267b2af0ecf8e2362ef05a5",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p6-s15-r1-train-ply128\\label.json": "358c6fc1c8e16767c2ee5dfcf763bed63a1f34ef0e71df02d367328826c31e16",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p6-s15-r1-train-ply160\\label.json": "c9d3de9130a8f53c16fc0e0f07e04cb2daed32e238d283c24945b79f969043e7",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p6-s15-r1-train-ply192\\label.json": "77c964f31bddd56c91558208f71d2b7e05be67374557e6b730c2da2eea289290",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p6-s15-r2-train-ply32\\label.json": "57d810baac4322eba9a23f6dac938a3d36b5848fe7d7aa72fd4625aa485dbca6",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p6-s15-r2-train-ply64\\label.json": "38ea14200b6af6d57df3899f60fe5b09d8c1b7b3fbaab55ced8f27f2d8aa60e3",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p6-s15-r2-train-ply128\\label.json": "4a3d339e387b9e4a9f235204abe806635726f8e79d24897655f5353986336045",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p6-s15-r2-train-ply160\\label.json": "9e91c5380884e068210dd85aeece2a01e6c71e99dec485ab27d60e0713675c9d",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p6-s15-r2-train-ply192\\label.json": "1a5b7bd11fe20abd59a0c12fe047302fbee9861f09859539478c09f944b45f40",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p6-s15-r3-train-ply32\\label.json": "2e49b8ca0e05b438cef1acf39ab577024808ff3c892feae7567b487634bc3566",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p6-s15-r3-train-ply64\\label.json": "baf1b91feb2fcd2e6ff23aa2ee13536b08fad8702faa4736f85291186485e11e",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p6-s15-r3-train-ply128\\label.json": "f1c231e94eb5c6a8f8673a4ef392cebee4b981c41115e534466fdffc81540364",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p6-s15-r3-train-ply160\\label.json": "edae9c27fa1ec59c6d84106cb2441b670ccf424c0fe718077a96e68b7b85bdc8",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p6-s15-r3-train-ply192\\label.json": "a7f01fb61f616b7940068c13a353267bba4555b2c0fc0217e9df0023fb4d9abb",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p3-s15-r4-validation-ply32\\label.json": "c1d1f1210fb5d727f91cfbacedfc650ecc6b0e0bbe0cd6358ebf2df665b2dd11",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p3-s15-r4-validation-ply64\\label.json": "b9d3274d21aeb51ab0907c0553148a7236f38a57caf76f0debcbd4109bbbdeb4",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p3-s15-r4-validation-ply96\\label.json": "25ec253ba06c0c1dcd74489aa5787e72b596b6dde3f26d73ad0bc429a0f468b3",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p3-s15-r4-validation-ply128\\label.json": "a03b89749d1cf8da03b0909ccb0595f482f4f33fa9026c282b4ef7d4cf2982bc",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p3-s15-r4-validation-ply160\\label.json": "8170662faa1b2ca0ae5babb468f45c1415e65b858ae3115fdb29984edc80f2f6",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p3-s15-r4-validation-ply192\\label.json": "c5193c3e1f4ea62af29dd32aa9deb3c473ea5090a1b8a1bb581555f20a7d8f7f",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r4-validation-ply32\\label.json": "3915a20b901fdbbf4b47182c3d31ef1085c0172068ab5b1975a51cb5d6529c2d",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p4-s15-r4-validation-ply64\\label.json": "cefc5b07a5673e71599a990cf78f4e09e89ace69cfb6fbad3db0e5be894b04b5",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\STOP": "6b7a1dc903474c869dcdcb1e4a39eee03880a0f109c1c7315dc01d4b7f461369"
+  },
+  "boundary": "Compact partial/failure snapshot only. The stopped supervisor and missing complete artifacts are distinct from the worker progress file, whose last status remains RUNNING because the authorized STOP cancelled the worker during reconstruction. Completed cells and labels remain immutable; all old exhausted/incomplete results remain failures. New experiments require explicit new protocol and recovery checks."
+}

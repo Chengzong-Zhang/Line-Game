@@ -1,0 +1,14 @@
+{
+  "status": "INCOMPLETE_EXTERNAL_TIMEOUT_NO_LOADER_PASS",
+  "fixtureRoot": "local_artifacts/multiplayer-20261023/conditional-loader-v2-r2",
+  "dataRoot": "local_artifacts/multiplayer-20261023/conditional-append-fixture-v1-r1/positive/assembled",
+  "externalTimeoutMilliseconds": 5000,
+  "error": "spawnSync C:/msys64/mingw64/bin/python.exe ETIMEDOUT",
+  "terminatedPid": 1980,
+  "processConfirmedExited": true,
+  "completionReceiptExists": false,
+  "preservedNegativeFiles": ["generic-PASS-status-rejected.json", "different-manifest-bytes-rejected.json"],
+  "nextAttempt": "conditional-loader-v2-r3.json",
+  "sourceChangesBeforeRetry": false,
+  "limits": ["An external timeout does not establish a contract failure or a completed verification."]
+}

@@ -1,0 +1,18 @@
+{
+  "status": "WEB_READY_FOR_SERVER_LOGIN_MINIGAME_DEVELOPMENT_UPLOADED",
+  "release_id": "web-multiplayer-reconnection-20261022",
+  "asset_version": "20261022-reconnection1",
+  "web_candidate_checks": 8,
+  "web_reconnection_scenarios": 87,
+  "mini_version": "0.11.2",
+  "mini_status": "CODE_UPLOADED_EXPERIENCE_NOT_CONFIGURED",
+  "mini_upload_exit_code": 0,
+  "mini_receipt": "C:\\Users\\zcz\\.codex\\worktrees\\wechat-minigame\\line game\\docs\\verification\\wechat-0112-reconnection-20261022\\candidate-checks.json",
+  "server_deployment": "NOT_RUN_AWAITING_INTERACTIVE_SSH_LOGIN",
+  "authentication_probe": "Permission denied (publickey,password) in BatchMode",
+  "login_script": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-reconnection-release-20261022\\server-login.ps1",
+  "browser": "NOT_RUN",
+  "physical_mobile": "NOT_RUN",
+  "git_pushed": false,
+  "source_committed": false
+}

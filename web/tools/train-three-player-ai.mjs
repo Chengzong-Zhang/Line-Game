@@ -1,3 +1,5 @@
+import { rejectRetiredTrainingEntry } from "./training-policy-v1.mjs";
+rejectRetiredTrainingEntry("train-three-player-ai-v1");
 // Bounded CPU behavior cloning: existing two-player Minimax -> three-player MaxN.
 // Raw examples/checkpoints remain in local_artifacts; only model + receipt ship.
 import { createHash } from "node:crypto";

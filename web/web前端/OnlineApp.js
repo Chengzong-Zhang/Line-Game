@@ -1,17 +1,21 @@
-import GameController from "./GameController.js?v=20261021-boardshapes1";
-import { Player } from "./GameEngine.js?v=20261021-boardshapes1";
-import { captureWorkerRequest, isWorkerResultForRequest, serializeEngineState } from "./AIStateProtocol.js?v=20261021-boardshapes1";
+import { MultiplayerWarmupSession } from "./MultiplayerAIWarmup.js?v=20261029-topology-round5";
+import { createLocalAIWorker } from "./LocalAIWorkerFactory.js?v=20261029-topology-round5";
+import GameController from "./GameController.js?v=20261029-topology-round5";
+import Renderer from "./Renderer.js?v=20261029-topology-round5";
+import GameEngine, { Player, PointState } from "./GameEngine.js?v=20261029-topology-round5";
+import { captureWorkerRequest, isWorkerResultForRequest, serializeEngineState } from "./AIStateProtocol.js?v=20261029-topology-round5";
 import { RESEARCH_FAMILIES, TRANSFER_SEEDS, researchProfile } from "./ResearchAIOptions.js?v=20261020-three1";
 import {
   OneShotHintWorker,
   applyHintWorkerResult,
-} from "./HintWorkerSession.js?v=20261020-three1";
-import NetworkManager, { ClientEvent, ServerEvent, resolveWebSocketUrl } from "./NetworkManager.js?v=20261020-three1";
+} from "./HintWorkerSession.js?v=20261029-topology-round5";
+import NetworkManager, { ClientEvent, ServerEvent, TOPOLOGY_ROOM_CAPABILITY, resolveWebSocketUrl } from "./NetworkManager.js?v=20261029-topology-round5";
 import {
   applyRoomSnapshotWithPostCommit,
   coordinateControllerRoomSnapshot,
   registerRoomSnapshotResponseListeners,
-} from "./OnlineRoomSync.js?v=20261020-three1";
+  validateTopologyRoomSnapshot,
+} from "./OnlineRoomSync.js?v=20261029-topology-round5";
 import {
   createEmptyAuth as createAppEmptyAuth,
   GRID_SIZE_OPTIONS as APP_GRID_SIZE_OPTIONS,
@@ -26,10 +30,11 @@ import {
   loadStoredAuth as loadAppStoredAuth,
   loadStoredSession as loadAppStoredSession,
   getPrimaryScores as getDisplayScores,
+  isTopologyGameSettings,
   normalizeGameSettings as normalizeAppGameSettings,
   persistAuth as persistAppAuth,
   persistSession as persistAppSession,
-} from "./OnlineAppState.js?v=20261021-boardshapes1";
+} from "./OnlineAppState.js?v=20261029-topology-round5";
 import {
   formatArea as formatAppArea,
   formatConnectionState as formatAppConnectionState,
@@ -43,8 +48,9 @@ import {
   UI_STYLE_STORAGE_KEY,
   UI_STYLE_ACADEMIC,
   localizeErrorMessage as localizeAppErrorMessage,
-} from "./OnlineAppI18n.js?v=20261021-boardshapes1";
-import { ensureGuideRuleImages, getGuideMarkdown, getGuideMarkdownAsset, parseGuideMarkdown } from "./GuideContent.js?v=20261020-three1";
+} from "./OnlineAppI18n.js?v=20261029-topology-round5";
+import { ensureGuideRuleImages, getGuideMarkdown, getGuideMarkdownAsset, parseGuideMarkdown } from "./GuideContent.js?v=20261029-topology-round5";
+import { getGuideChapterLinks } from "./GuideArticleFormat.js?v=20261031-guide-reading";
 import {
   TUTORIAL_LEVELS,
   getTutorialEngineSettings,
@@ -52,25 +58,55 @@ import {
   getTutorialLevel,
   isTutorialTarget,
   isTutorialRestrictionAttempt,
-} from "./TutorialRunner.js?v=20261020-three1";
+} from "./TutorialRunner.js?v=20261029-topology-round5";
 import {
   appendLocalGameAction,
+  appendTopologyLocalGameAction,
   clearLocalGameSession,
+  clearTopologyLocalGameSession,
   createLocalGameSession,
+  createTopologyLocalGameSession,
   loadLocalGameSession,
+  loadTopologyLocalGameSession,
   persistLocalGameSession,
-} from "./LocalGameSession.js?v=20261021-boardshapes1";
+  persistTopologyLocalGameSession,
+} from "./LocalGameSession.js?v=20261029-topology-round5";
 import {
   createReplayDocument,
+  createTopologyReplayDocument,
   downloadReplayDocument,
   parseAndValidateReplay,
-} from "./ReplayCodec.js?v=20261021-boardshapes1";
-import { TrainingContribution, ContributionPanel } from "./TrainingContribution.js?v=20261021-boardshapes1";
-import { localAIPlayer, localMatchActors, localMatchMode, localPlayerProfile, normalizeLocalPlayers, loadLocalMatchPreferences, persistLocalMatchPreferences } from "./LocalAIModes.js?v=20261021-boardshapes1";
-import LocalPlayerSetup from "./LocalPlayerSetup.js?v=20261021-boardshapes1";
-import StartingPointSetup from "./StartingPointSetup.js?v=20261021-boardshapes1";
-import { randomInitialPositions, startingPointSettings } from "./StartingPoints.js?v=20261021-boardshapes1";
-import { resolveInitialPositions, resolveBoardShape } from "./GameEngine.js?v=20261021-boardshapes1";
+  TOPOLOGY_REPLAY_FORMAT,
+  validateTopologyReplayDocument,
+} from "./ReplayCodec.js?v=20261029-topology-round5";
+import { TrainingContribution, ContributionPanel, supportsContributionActors } from "./TrainingContribution.js?v=20261029-topology-round5";
+import { localAIPlayer, localMatchActors, localMatchMode, localPlayerProfile, normalizeLocalPlayers, loadLocalMatchPreferences, persistLocalMatchPreferences } from "./LocalAIModes.js?v=20261029-topology-round5";
+import LocalPlayerSetup from "./LocalPlayerSetup.js?v=20261029-topology-round5";
+import StartingPointSetup from "./StartingPointSetup.js?v=20261029-topology-round5";
+import TopologyStartingPointSetup, { topologyDefaultDefinition } from "./TopologyStartingPointSetup.js?v=20261029-topology-round5";
+import { createTopologyStartingDefinition, prepareTopologyNewMatchSettings } from "./TopologyStartingPoints.js?v=20261029-topology-round5";
+import { randomInitialPositions, startingPointSettings } from "./StartingPoints.js?v=20261029-topology-round5";
+import { resolveInitialPositions, resolveBoardShape } from "./GameEngine.js?v=20261029-topology-round5";
+import { normalizeUndoUsage, recordUndoAction, createLocalUndoTimeline, planLocalUndo, consumeLocalUndo } from "./LocalUndo.js?v=20261029-topology-round5";
+import { compileBoard } from "./BoardCompiler.js?v=20261029-topology-round5";
+import { createSurfacePreset } from "./BoardPresets.js?v=20261029-topology-round5";
+import { generateBoard, randomBoardGeometrySignature } from "./RandomBoard.js?v=20261029-topology-round5";
+import { TOPOLOGY_AI_ROUTE } from "./TopologyAIAdapter.js?v=20261029-topology-round5";
+import { TopologyGraphicEditor } from "./TopologyGraphicEditor.js?v=20261029-topology-round5";
+import { SharedLadderPanel } from "./SharedLadder.js?v=20261029-topology-round5";
+import { mountTopologySurface3D } from "./TopologySurface3D.js?v=20261029-topology-round5";
+import { TOPOLOGY_TUTORIAL_STEPS, topologyTutorialText } from "./TopologyTutorial.js?v=20261029-topology-round5";
+import {
+  addBoundaryVertex,
+  addSeamPair,
+  cancelBoardDraft,
+  closeBoundaryDraft,
+  createBoardDraft,
+  startBoundaryRing,
+  deleteBoundaryRing,
+  undoBoundaryVertex,
+} from "./BoardEditor.js?v=20261029-topology-round5";
+import { decodeTopologyState } from "./TopologyStateCodec.js?v=20261029-topology-round5";
 
 const {
   computed,
@@ -219,6 +255,7 @@ async function postAuthJson(serverUrl, path, payload) {
   return {
     ...data,
     apiBaseUrl: activeApiBaseUrl,
+    authOrigin: new URL(response.url || activeApiBaseUrl).origin,
   };
 }
 
@@ -300,6 +337,7 @@ function createEmptyRoomInfo() {
     settings: normalizeAppGameSettings(),
     countdownEndsAt: null,
     matchPhase: "solo",
+    undo: { usedCount: 0, pending: false, votes: [], requiredVotes: 0 },
   };
 }
 
@@ -634,6 +672,8 @@ const SetupPanel = {
     "update:turn-time-limit-seconds",
     "update:hint-enabled",
     "update:hint-max-count",
+    "update:undo-enabled",
+    "update:undo-max-count",
     "update-local-player",
     "update:start-player",
     "swap-local-players",
@@ -641,6 +681,7 @@ const SetupPanel = {
     "toggle-contributions",
     "retry-contributions",
     "update-starting-points",
+    "open-topology-guide",
   ],
   props: {
     language: {
@@ -676,6 +717,8 @@ const SetupPanel = {
       type: Number,
       default: 3,
     },
+    undoEnabled: { type: Boolean, default: false },
+    undoMaxCount: { type: Number, default: 3 },
     localPlayers: { type: Object, required: true },
     startPlayer: { type: String, required: true },
     localPending: { type: Boolean, default: true },
@@ -686,6 +729,7 @@ const SetupPanel = {
       type: Boolean,
       default: true,
     },
+    onlineAvailable: { type: Boolean, default: false },
     settingsLocked: {
       type: Boolean,
       default: false,
@@ -700,6 +744,7 @@ const SetupPanel = {
 
     return {
       texts,
+      contributionSupported: computed(() => supportsContributionActors(localMatchActors(props.localPlayers, props.playerCount, props.gridSize, props.boardShape))),
       PLAYER_COUNT_OPTIONS: APP_PLAYER_COUNT_OPTIONS,
       GRID_SIZE_OPTIONS: APP_GRID_SIZE_OPTIONS,
       TURN_TIMER_MAX_SECONDS: APP_TURN_TIMER_MAX_SECONDS,
@@ -782,25 +827,14 @@ const SetupPanel = {
               </button>
             </div>
           </div>
-          <div v-if="aiAvailable" class="settings-grid-item-wide">
-            <label id="board-shape-label" class="field-label">{{ texts.boardShapeLabel }}</label>
-            <div id="board-shape" class="language-switcher language-switcher-inline" role="radiogroup" aria-labelledby="board-shape-label">
-              <button v-for="shape in ['triangle', 'hexagon']" :key="shape" type="button" class="language-button"
-                :class="{ 'is-active': boardShape === shape }" role="radio" :aria-checked="boardShape === shape"
-                :data-board-shape="shape" :disabled="busy || settingsLocked" @click="$emit('update:board-shape', shape)">
-                {{ shape === 'triangle' ? texts.triangleBoard : texts.hexagonBoard }}
-              </button>
-            </div>
-          </div>
-          <p class="help-copy settings-grid-item-wide board-geometry-summary">{{ texts.boardGeometry(playerCount, boardShape) }}</p>
           <div class="settings-grid-item-wide" v-if="aiAvailable">
-            <LocalPlayerSetup :texts="texts" :players="localPlayers" :player-count="playerCount" :board-shape="boardShape"
+            <LocalPlayerSetup :texts="texts" :language="language" :players="localPlayers" :player-count="playerCount" :board-shape="boardShape"
               :initial-positions="startingPoints.initialPositions"
               :start-player="startPlayer" :pending="localPending" :started="localStarted" :locked="busy || settingsLocked"
               @update-player="$emit('update-local-player', $event)" @update:start-player="$emit('update:start-player', $event)"
-              @swap="$emit('swap-local-players')" @start="$emit('start-local-match')">
+              @swap="$emit('swap-local-players')" @start="$emit('start-local-match')" @open-topology-guide="$emit('open-topology-guide')">
               <template #contribution>
-                <ContributionPanel v-if="playerCount <= 3 && boardShape === 'triangle' && !startingPoints.initialPositions" :language="language" :state="contributionState" @toggle="$emit('toggle-contributions', $event)" @retry="$emit('retry-contributions')" />
+                <ContributionPanel v-if="playerCount <= 3 && boardShape === 'triangle' && !startingPoints.initialPositions" :language="language" :state="contributionState" :supported="contributionSupported" @toggle="$emit('toggle-contributions', $event)" @retry="$emit('retry-contributions')" />
               </template>
             </LocalPlayerSetup>
           </div>
@@ -830,7 +864,21 @@ const SetupPanel = {
               </button>
             </div>
           </div>
-          <StartingPointSetup v-if="aiAvailable" class="settings-grid-item-wide" :texts="texts" :language="language"
+          <div v-if="aiAvailable || onlineAvailable" class="settings-grid-item-wide">
+            <label id="board-shape-label" class="field-label">{{ texts.boardShapeLabel }}</label>
+            <div id="board-shape" class="language-switcher language-switcher-inline" role="radiogroup" aria-labelledby="board-shape-label">
+              <button v-for="shape in ['triangle', 'hexagon', 'custom']" :key="shape" type="button" class="language-button"
+                :class="{ 'is-active': boardShape === shape }" role="radio" :aria-checked="boardShape === shape"
+                :data-board-shape="shape" :disabled="busy || settingsLocked" @click="$emit('update:board-shape', shape)">
+                {{ shape === 'triangle' ? texts.triangleBoard : shape === 'hexagon' ? texts.hexagonBoard : (language === 'zh' ? '拓扑棋盘' : 'Topology board') }}
+              </button>
+            </div>
+          </div>
+          <div v-if="boardShape === 'custom'" class="settings-grid-item-wide"><slot name="topology-feedback"></slot></div>
+          <div v-if="boardShape === 'custom'" class="settings-grid-item-wide topology-setup-slot">
+            <slot name="topology"></slot>
+          </div>
+          <StartingPointSetup v-if="(aiAvailable || onlineAvailable) && boardShape !== 'custom'" class="settings-grid-item-wide" :texts="texts" :language="language" :online="onlineAvailable"
             :player-count="playerCount" :board-shape="boardShape" :grid-size="gridSize" :selection="startingPoints" :locked="busy || settingsLocked"
             @update="$emit('update-starting-points', $event)" @start="$emit('start-local-match')" />
           <div class="settings-grid-item-wide settings-timing-row">
@@ -861,7 +909,7 @@ const SetupPanel = {
               @change="$emit('update:turn-time-limit-seconds', Number($event.target.value))"
             />
           </div>
-          <div v-if="playerCount <= 3 && boardShape === 'triangle'">
+          <div v-if="(playerCount <= 3 && boardShape === 'triangle') || boardShape === 'custom'">
             <label class="field-label" for="hint-enabled">{{ texts.hintSwitchLabel }}</label>
             <label class="toggle-field" for="hint-enabled">
               <input
@@ -874,7 +922,7 @@ const SetupPanel = {
               <span>{{ hintEnabled ? texts.toggleOn : texts.toggleOff }}</span>
             </label>
           </div>
-          <div v-if="playerCount <= 3 && boardShape === 'triangle'">
+          <div v-if="(playerCount <= 3 && boardShape === 'triangle') || boardShape === 'custom'">
             <label class="field-label" for="hint-max-count">{{ texts.hintMaxCountLabel }}</label>
             <input
               id="hint-max-count"
@@ -887,10 +935,170 @@ const SetupPanel = {
               @change="$emit('update:hint-max-count', Number($event.target.value))"
             />
           </div>
+          <div v-if="aiAvailable || onlineAvailable">
+            <label class="field-label" for="undo-enabled">{{ texts.undoSwitchLabel }}</label>
+            <label class="toggle-field" for="undo-enabled">
+              <input id="undo-enabled" type="checkbox" :checked="undoEnabled"
+                :disabled="busy || settingsLocked" @change="$emit('update:undo-enabled', $event.target.checked)" />
+              <span>{{ undoEnabled ? texts.toggleOn : texts.toggleOff }}</span>
+            </label>
+          </div>
+          <div v-if="aiAvailable || onlineAvailable">
+            <label class="field-label" for="undo-max-count">{{ texts.undoMaxCountLabel }}</label>
+            <input id="undo-max-count" class="input-field input-field-compact" type="number" min="1" max="100"
+              :value="undoMaxCount" :disabled="busy || settingsLocked || !undoEnabled"
+              @change="$emit('update:undo-max-count', Number($event.target.value))" />
+          </div>
             </div>
+            <p v-if="(aiAvailable || onlineAvailable) && undoEnabled" class="help-copy">{{ onlineAvailable ? texts.onlineUndoHelp : texts.undoHelp }}</p>
           </div>
         </div>
       </div>
+    </section>
+  `,
+};
+
+// Surface boards deliberately have a small, separate setup surface.  The
+// legacy board-shape control only represents the fixed triangle/hexagon
+// families; exposing a custom definition there would invite the old matrix
+// normaliser to reinterpret it.  This panel produces a draft only.  The App
+// compiles and freezes the definition (including all active starting seats)
+// before it may be used for a local match or room.
+const TopologySetupPanel = {
+  name: "TopologySetupPanel",
+  components: { TopologyGraphicEditor, TopologyStartingPointSetup },
+  emits: [
+    "select-preset",
+    "generate-random",
+    "update:seed",
+    "update:draft-x",
+    "update:draft-y",
+    "update:definition-text",
+    "draft-add",
+    "draft-undo",
+    "draft-close",
+    "draft-reset",
+    "draft-add-seam",
+    "draft-new-ring",
+    "draft-delete-ring",
+    "update-starts",
+    "definition-load",
+  ],
+  props: {
+    language: { type: String, required: true },
+    gridSize: { type: Number, required: true },
+    playerCount: { type: Number, required: true },
+    definition: { type: Object, default: null },
+    boardHash: { type: String, default: "" },
+    source: { type: String, default: "" },
+    message: { type: String, default: "" },
+    seed: { type: String, default: "surface-1" },
+    draft: { type: Object, required: true },
+    draftX: { type: Number, default: 0 },
+    draftY: { type: Number, default: 0 },
+    definitionText: { type: String, default: "" },
+    locked: { type: Boolean, default: false },
+    busy: { type: Boolean, default: false },
+  },
+  setup(props) {
+    const tutorialStep = ref(-1);
+    const seamA = ref("");
+    const seamB = ref("");
+    const seamDirection = ref("same");
+    const zh = computed(() => props.language === "zh");
+    const boundaryOccurrences = computed(() => props.draft?.boundaryOccurrenceIds ?? []);
+    const canAddSeam = computed(() => Boolean(
+      props.draft?.closed && seamA.value && seamB.value && seamA.value !== seamB.value,
+    ));
+    const formattedPath = computed(() => (props.draft?.path ?? [])
+      .map((coordinate) => `(${coordinate[0]}, ${coordinate[1]})`).join(" → "));
+    const addSeam = () => {
+      if (!canAddSeam.value) return;
+      props.draft && globalThis.Vue.nextTick(() => {
+        // The parent allocates the stable seam ID after checking the current
+        // compiled definition, so duplicate clicks cannot reuse stale input.
+      });
+    };
+    return {
+      zh,
+      tutorialStep,
+      seamA,
+      seamB,
+      seamDirection,
+      boundaryOccurrences,
+      canAddSeam,
+      formattedPath,
+      addSeam,
+      presetNames: ["cylinder", "mobius", "torus", "klein-bottle", "tetrahedron", "cone", "sphere"],
+      topologyTutorialSteps: TOPOLOGY_TUTORIAL_STEPS,
+      topologyTutorialText: (step) => topologyTutorialText(step, props.language),
+      presetLabel: (name) => (zh.value ? {
+        cylinder: "圆柱", mobius: "莫比乌斯带", torus: "环面",
+        "klein-bottle": "克莱因瓶", tetrahedron: "三角锥", cone: "圆锥", sphere: "球面",
+      } : {
+        cylinder: "Cylinder", mobius: "Möbius strip", torus: "Torus",
+        "klein-bottle": "Klein bottle", tetrahedron: "Tetrahedron", cone: "Cone", sphere: "Sphere",
+      })[name] ?? name,
+      sourceLabel: (source) => ({
+        "随机棋盘": zh.value ? "随机棋盘" : "random board", "random board": zh.value ? "随机棋盘" : "random board",
+        "自定义起点": zh.value ? "自定义起点" : "custom starts", "custom starts": zh.value ? "自定义起点" : "custom starts",
+        "绘制边界": zh.value ? "手绘轮廓" : "drawn contour", "drawn boundary": zh.value ? "手绘轮廓" : "drawn contour",
+        "绘制边界粘合": zh.value ? "手绘轮廓粘合" : "drawn contour seams", "drawn boundary seams": zh.value ? "手绘轮廓粘合" : "drawn contour seams",
+        "导入 JSON": zh.value ? "导入 JSON" : "imported JSON", "imported JSON": zh.value ? "导入 JSON" : "imported JSON",
+      })[source] ?? ((zh.value ? {cylinder:"圆柱",mobius:"莫比乌斯带",torus:"环面","klein-bottle":"克莱因瓶",tetrahedron:"三角锥",cone:"圆锥",sphere:"球面"} : {cylinder:"Cylinder",mobius:"Möbius strip",torus:"Torus","klein-bottle":"Klein bottle",tetrahedron:"Tetrahedron",cone:"Cone",sphere:"Sphere"})[source] ?? (zh.value ? "自定义棋盘" : "custom board")),
+    };
+  },
+  template: `
+    <section class="topology-setup" :aria-label="zh ? '拓扑棋盘设置' : 'Topology board setup'">
+      <div class="panel-head panel-head-inline">
+        <h2>{{ zh ? '拓扑棋盘' : 'Topology board' }}</h2>
+      </div>
+      <div class="topology-tutorial">
+        <button type="button" class="action-button action-button-secondary" :disabled="locked || busy" @click="tutorialStep = 0; $emit('select-preset', 'cylinder')">{{ zh ? '开始拓扑新手引导' : 'Start topology tutorial' }}</button>
+        <div v-if="tutorialStep >= 0" role="status">
+          <strong>{{ topologyTutorialText(topologyTutorialSteps[tutorialStep]).title }}</strong>
+          <p>{{ topologyTutorialText(topologyTutorialSteps[tutorialStep]).instruction }}</p>
+          <button type="button" class="language-button" @click="tutorialStep = -1">{{ zh ? '退出引导' : 'Exit tutorial' }}</button>
+          <button v-if="tutorialStep < topologyTutorialSteps.length - 1" type="button" class="language-button" :disabled="locked || busy" @click="tutorialStep++; if (topologyTutorialSteps[tutorialStep].action.type === 'select-preset') $emit('select-preset', topologyTutorialSteps[tutorialStep].action.preset)">{{ zh ? '下一步' : 'Next' }}</button>
+        </div>
+      </div>
+
+      <div class="settings-cluster settings-cluster-standalone">
+        <label class="field-label">{{ zh ? '曲面预设' : 'Surface presets' }}</label>
+        <div class="board-choice-grid board-choice-grid-3col" role="group" :aria-label="zh ? '曲面预设' : 'Surface presets'">
+          <button v-for="name in presetNames" :key="name" type="button" class="board-choice-option board-choice-size"
+            :disabled="locked || busy" @click="$emit('select-preset', name)">{{ presetLabel(name) }}</button>
+        </div>
+        <p v-if="gridSize % 2 === 0 && ['tetrahedron', 'cone', 'sphere'].includes(definition?.topology?.preset)" class="help-copy topology-preset-effective-size" role="status">
+          {{ zh ? '实际细分点数：' + (gridSize - 1) : 'Actual subdivision points: ' + (gridSize - 1) }}
+        </p>
+
+        <div class="actions">
+          <button type="button" class="action-button action-button-secondary" :disabled="locked || busy"
+            @click="$emit('generate-random')">{{ zh ? '生成随机棋盘' : 'Generate random board' }}</button>
+        </div>
+
+        <details class="local-player-advanced">
+          <summary>{{ zh ? '自定义地图' : 'Custom map' }}</summary>
+          <TopologyGraphicEditor :draft="draft" :language="language" :grid-size="gridSize" :message="message" :disabled="locked || busy"
+            @vertex="$emit('draft-add', $event)" @close="$emit('draft-close')"
+            @undo="$emit('draft-undo')" @reset="$emit('draft-reset')" @seam="$emit('draft-add-seam', $event)"
+            @new-ring="$emit('draft-new-ring')" @delete-ring="$emit('draft-delete-ring', $event)" />
+        </details>
+
+        <details class="local-player-advanced">
+          <summary>{{ zh ? '导入完整棋盘 JSON' : 'Load complete board JSON' }}</summary>
+          <p class="help-copy">{{ zh ? '高级入口：可表达任意合法的单位边粘合。错误定义不会替换当前棋盘。' : 'Advanced path: express any valid unit-edge pairing. An invalid definition never replaces the current board.' }}</p>
+          <textarea class="input-field" :aria-label="zh ? '完整棋盘 JSON' : 'Complete board JSON'" rows="10" :value="definitionText" :disabled="locked || busy"
+            @input="$emit('update:definition-text', $event.target.value)"></textarea>
+          <div class="actions"><button type="button" class="action-button action-button-secondary" :disabled="locked || busy || !definitionText.trim()"
+            @click="$emit('definition-load')">{{ zh ? '验证并使用 JSON' : 'Validate and use JSON' }}</button></div>
+        </details>
+      </div>
+      <TopologyStartingPointSetup v-if="definition" :definition="definition" :player-count="playerCount" :language="language" :locked="locked || busy" @change="$emit('update-starts', $event)" />
+      <p v-if="definition" class="success-copy">{{ zh ? '已选择：' : 'Selected: ' }}{{ sourceLabel(source) }}</p>
+      <p v-if="message" :class="message.startsWith('ERROR:') ? 'error-copy' : 'help-copy'">{{ message.replace(/^ERROR:\s*/, '') }}</p>
+
     </section>
   `,
 };
@@ -1309,7 +1517,7 @@ const RoomPanel = {
 
 const ControlPanel = {
   name: "ControlPanel",
-  emits: ["skip", "reset", "emoji", "hint", "toggle-ai-duel"],
+  emits: ["skip", "reset", "emoji", "hint", "undo", "undo-reject", "toggle-ai-duel"],
   props: {
     aiDuel: { type: Boolean, default: false },
     aiDuelPaused: { type: Boolean, default: false },
@@ -1357,6 +1565,10 @@ const ControlPanel = {
       type: Boolean,
       default: false,
     },
+    aiLoading: {
+      type: Boolean,
+      default: false,
+    },
     multiplayerEnabled: {
       type: Boolean,
       default: false,
@@ -1369,6 +1581,13 @@ const ControlPanel = {
       type: Number,
       default: 3,
     },
+    undoEnabled: { type: Boolean, default: false },
+    undoRemainingCount: { type: Number, default: 0 },
+    undoDisabled: { type: Boolean, default: true },
+    onlineUndoPending: { type: Boolean, default: false },
+    onlineUndoVoted: { type: Boolean, default: false },
+    onlineUndoVotes: { type: Number, default: 0 },
+    onlineUndoRequiredVotes: { type: Number, default: 0 },
     hintThinking: {
       type: Boolean,
       default: false,
@@ -1455,7 +1674,7 @@ const ControlPanel = {
           <div class="turn-banner duel-turn-banner" :class="turnBannerClass">
             <span class="turn-dot"></span>
             <strong>{{ currentPlayerLabel }}{{ texts.turnSuffix }}</strong>
-            <small v-if="aiThinking" class="duel-timer-copy">{{ texts.aiThinking }}</small>
+            <small v-if="aiThinking" class="duel-timer-copy">{{ aiLoading ? texts.aiLoading : texts.aiThinking }}</small>
             <small v-if="hintFeedback && !multiplayerEnabled && hintEnabled" class="duel-timer-copy">{{ hintFeedback }}</small>
             <small v-if="resumeNotice" class="duel-timer-copy">{{ resumeNotice }}</small>
             <small v-if="turnTimerEnabled" class="duel-timer-copy">{{ turnTimerLabel }}</small>
@@ -1472,6 +1691,13 @@ const ControlPanel = {
           >
             {{ hintLabel }}
           </button>
+          <button v-if="undoEnabled" type="button" class="action-button action-button-primary"
+            :disabled="undoDisabled" :title="multiplayerEnabled ? texts.onlineUndoHelp : texts.undoHelp" @click="$emit('undo')">
+            {{ multiplayerEnabled && onlineUndoPending ? (onlineUndoVoted ? texts.onlineUndoWaiting : texts.onlineUndoAgree) : texts.undoRemaining(undoRemainingCount) }}
+          </button>
+          <button v-if="multiplayerEnabled && undoEnabled && onlineUndoPending" type="button" class="action-button action-button-secondary"
+            @click="$emit('undo-reject')">{{ onlineUndoVoted ? texts.onlineUndoCancel : texts.onlineUndoReject }}</button>
+          <small v-if="multiplayerEnabled && undoEnabled && onlineUndoPending" role="status">{{ texts.onlineUndoVotes(onlineUndoVotes, onlineUndoRequiredVotes) }}</small>
           <button class="action-button action-button-primary" :class="{ 'tutorial-action-target': tutorialSkipTarget }" :disabled="skipDisabled" @click="$emit('skip')">
             {{ texts.skipTurnAction }}
           </button>
@@ -1558,7 +1784,6 @@ const ReplayPanel = {
       <div class="replay-panel-head">
         <div>
           <p class="panel-kicker">{{ copy.title }}</p>
-          <p class="replay-panel-description">{{ copy.description }}</p>
         </div>
         <span class="status-pill" v-if="replayMode">{{ copy.active }}</span>
       </div>
@@ -1581,6 +1806,55 @@ const ReplayPanel = {
   `,
 };
 
+function formatReplayMovePosition(event) {
+  const position = event?.vertexId ?? event?.point;
+  if (Array.isArray(position) && position.length === 2) return `(${position.join(", ")})`;
+  if (typeof position === "string" && position) return `(${position})`;
+  return "";
+}
+
+const REPLAY_NODE_STATES = new Set([
+  PointState.BLACK_NODE, PointState.WHITE_NODE, PointState.PURPLE_NODE,
+  PointState.GREEN_NODE, PointState.ORANGE_NODE, PointState.CYAN_NODE,
+]);
+
+// Topology replay events deliberately contain only committed actions and
+// hashes. Derive presentation-only effects in an isolated engine, leaving the
+// signed document and the live/review controller untouched.
+export function topologyReplayInspectionEffects(document, cursor) {
+  if (!document?.initialState?.topologyState || !Number.isInteger(cursor) || cursor < 1 || cursor > document.actions?.length) return null;
+  const decoded = decodeTopologyState(document.initialState.topologyState);
+  const engine = new GameEngine({
+    compiledBoard: decoded.board,
+    playerCount: Object.keys(decoded.ruleState.startingVertices).length,
+    startPlayer: decoded.ruleState.currentPlayer,
+    rulesVersion: decoded.ruleState.rulesVersion,
+    deferTerritoryUpdates: false,
+  });
+  engine.restoreTopologyState(document.initialState.topologyState);
+  let before, after;
+  for (let i = 0; i < cursor; i += 1) {
+    const event = document.actions[i];
+    if (i === cursor - 1) before = engine.getSnapshot();
+    const result = event.type === "move" ? engine.playMove(event.vertexId)
+      : event.type === "skip" ? engine.skipTurn()
+        : event.type === "resign" ? engine.resignPlayer(event.actor) : null;
+    if (!result?.success) throw new Error("Topology replay inspection could not reproduce an action.");
+    if (i === cursor - 1) after = engine.getSnapshot();
+  }
+  const capturedPoints = Object.entries(before.boardStates ?? {})
+    .filter(([id, state]) => REPLAY_NODE_STATES.has(state) && after.boardStates?.[id] !== state)
+    .map(([id]) => id);
+  const addedEdgesByPlayer = Object.fromEntries((before.players ?? []).map((player) => {
+    const previous = new Set(before.edges?.[player] ?? []);
+    return [player, (after.edges?.[player] ?? []).filter(edge => !previous.has(edge))];
+  }));
+  const territoryDelta = Object.fromEntries((before.players ?? []).map((player) => [
+    player, Number(after.territories?.[player]?.area ?? 0) - Number(before.territories?.[player]?.area ?? 0),
+  ]));
+  return { capturedPoints, addedEdgesByPlayer, territoryDelta, gameEnded: Boolean(after.gameOver && !before.gameOver) };
+}
+
 const ReplayControls = {
   name: "ReplayControls",
   emits: ["seek", "toggle-play", "toggle-inspector", "exit-review"],
@@ -1602,21 +1876,20 @@ const ReplayControls = {
       const event = props.event;
       if (!event) return copy.value.start;
       const player = formatAppPlayerName(event.actor, props.language, props.uiStyle);
-      const action = event.type === "move" ? `${copy.value.move} (${event.point?.join(", ")})` : event.type === "skip" ? copy.value.skip : copy.value.resign;
+      const position = formatReplayMovePosition(event);
+      const action = event.type === "move" ? `${copy.value.move}${position ? ` ${position}` : ""}` : event.type === "skip" ? copy.value.skip : copy.value.resign;
       return `${player} · ${action}`;
     });
     return { copy, summary };
   },
   template: `
-    <section class="panel replay-controls" aria-label="Replay controls">
+    <section class="panel replay-controls" :aria-label="language === 'zh' ? '复盘控制' : 'Replay controls'">
       <div class="replay-controls-head">
         <div class="replay-controls-copy">
           <strong>{{ copy.mode }} · {{ cursor }} / {{ replayDocument.actions.length }}</strong>
-          <span>{{ summary }}</span>
         </div>
         <div class="replay-controls-actions">
           <button type="button" class="action-button action-button-secondary" @click="$emit('exit-review')">{{ copy.exit }}</button>
-          <button type="button" class="action-button action-button-ghost" :aria-expanded="inspectorOpen" @click="$emit('toggle-inspector')">{{ inspectorOpen ? copy.hideDetails : copy.details }}</button>
         </div>
       </div>
       <div class="replay-transport">
@@ -1642,6 +1915,7 @@ const ReplayInspectorPanel = {
     gameState: { type: Object, required: true },
     event: { type: Object, default: null },
     cursor: { type: Number, default: 0 },
+    selectedPoint: { type: [Array, String], default: null },
     aiComparison: { type: Object, default: null },
     aiComparisonBusy: { type: Boolean, default: false },
     aiComparisonError: { type: String, default: "" },
@@ -1659,7 +1933,7 @@ const ReplayInspectorPanel = {
           changed: "规则效果",
           captured: "清除节点",
           edges: "新增连线",
-          territory: "领土变化",
+          territoryDelta: "领土变化",
           capturedDetail: "清除",
           edgeDetail: "连线",
           currentPlayer: "当前行动方",
@@ -1690,6 +1964,7 @@ const ReplayInspectorPanel = {
           aiPlayer: "分析方",
           aiNoMoves: "该局面没有可比较的候选点。",
           none: "本步没有检测到清除或领土变化。",
+          effectsUnavailable: "本步变化信息暂不可用。",
           ended: "本步触发了终局结算。",
         }
       : {
@@ -1703,7 +1978,7 @@ const ReplayInspectorPanel = {
           changed: "Rule effects",
           captured: "nodes cleared",
           edges: "new edges",
-          territory: "territory delta",
+          territoryDelta: "territory delta",
           capturedDetail: "Cleared",
           edgeDetail: "Edge",
           currentPlayer: "Current player",
@@ -1734,24 +2009,27 @@ const ReplayInspectorPanel = {
           aiPlayer: "Analyzed player",
           aiNoMoves: "This position has no candidates to compare.",
           none: "No clearing or territory change was detected for this step.",
+          effectsUnavailable: "Changes for this step are unavailable.",
           ended: "This step triggered terminal settlement.",
         });
     const playerName = (player) => APP_ALL_PLAYERS.includes(player) ? formatAppPlayerName(player, props.language, props.uiStyle) : player ?? "—";
-    const occupiedCount = computed(() => (
-      props.gameState.snapshot?.boardMatrix?.flat?.().filter((state) => Number(state) > 0).length ?? 0
-    ));
-    const selectedCandidate = ref(null);
+    const occupiedCount = computed(() => {
+      const snapshot = props.gameState.snapshot;
+      const states = snapshot?.isTopologyBoard
+        ? Object.values(snapshot.boardStates ?? {})
+        : (snapshot?.boardMatrix?.flat?.() ?? []);
+      return states.filter(state => REPLAY_NODE_STATES.has(state)).length;
+    });
     const candidatePoints = computed(() => (props.gameState.legalMoves ?? [])
-      .map((move) => (Array.isArray(move) ? move : move?.point))
-      .filter((point) => Array.isArray(point) && point.length === 2)
-      .slice(0, 12));
+      .map((move) => (Array.isArray(move) || typeof move === "string" ? move : (move?.vertexId ?? move?.point)))
+      .filter((point) => typeof point === "string" || (Array.isArray(point) && point.length === 2)));
     const structureStats = computed(() => (props.gameState.players ?? []).map((player) => ({
       player,
       edges: props.gameState.snapshot?.edges?.[player]?.length ?? 0,
       territory: props.gameState.snapshot?.territories?.[player]?.area ?? 0,
     })));
-    const selectedCandidateLabel = computed(() => selectedCandidate.value
-      ? `${copy.value.selected}：(${selectedCandidate.value[0]}, ${selectedCandidate.value[1]})`
+    const selectedCandidateLabel = computed(() => props.selectedPoint
+      ? `${copy.value.selected}：${pointLabel(props.selectedPoint)}`
       : "");
     const aiRunLabel = (run) => run.label ?? (run.strategy === "greedy"
       ? copy.value.aiGreedy
@@ -1778,20 +2056,21 @@ const ReplayInspectorPanel = {
         }
       }
       for (const [player, delta] of Object.entries(effects.territoryDelta ?? {})) {
-        if (delta) details.push(`${copy.value.territory} ${playerName(player)} ${delta > 0 ? "+" : ""}${delta}`);
+        if (delta) details.push(`${copy.value.territoryDelta} ${playerName(player)} ${delta > 0 ? "+" : ""}${delta}`);
       }
       return details;
     });
     const selectCandidate = (point) => {
-      selectedCandidate.value = [...point];
-      emit("inspect-point", [...point]);
+      emit("inspect-point", Array.isArray(point) ? [...point] : point);
     };
     const eventSummary = computed(() => {
       if (!props.event) return copy.value.start;
-      const effects = props.event.effects ?? {};
       const actionLabel = props.event.type === "move" ? copy.value.move : props.event.type === "skip" ? copy.value.skip : copy.value.resign;
       const actor = playerName(props.event.actor);
-      const point = props.event.point ? ` (${props.event.point[0]}, ${props.event.point[1]})` : "";
+      const position = props.event.type === "move" ? formatReplayMovePosition(props.event) : "";
+      const point = position ? ` ${position}` : "";
+      if (!props.event.effects) return `${actionLabel} · ${actor}${point}。${copy.value.effectsUnavailable}`;
+      const effects = props.event.effects;
       const capturedCount = effects.capturedPoints?.length ?? 0;
       const edgeCount = Object.values(effects.addedEdgesByPlayer ?? {}).flat().length;
       const territoryText = Object.entries(effects.territoryDelta ?? {})
@@ -1801,7 +2080,7 @@ const ReplayInspectorPanel = {
       const details = [];
       if (capturedCount) details.push(`${capturedCount} ${copy.value.captured}`);
       if (edgeCount) details.push(`${edgeCount} ${copy.value.edges}`);
-      if (territoryText) details.push(`${copy.value.territory}：${territoryText}`);
+      if (territoryText) details.push(`${copy.value.territoryDelta}：${territoryText}`);
       if (!details.length) details.push(copy.value.none);
       if (effects.gameEnded) details.push(copy.value.ended);
       return `${actionLabel} · ${actor}${point}。${copy.value.changed}：${details.join("；")}`;
@@ -1832,8 +2111,8 @@ const ReplayInspectorPanel = {
       <p class="replay-event-summary">{{ eventSummary }}</p>
       <div class="replay-overlay-legend" :aria-label="copy.title">
         <span><i class="replay-legend-mark is-selected"></i>{{ copy.overlaySelected }}</span>
-        <span><i class="replay-legend-mark is-captured"></i>{{ copy.overlayCaptured }}</span>
-        <span><i class="replay-legend-mark is-edge"></i>{{ copy.overlayEdges }}</span>
+        <span v-if="!gameState.isTopologyBoard"><i class="replay-legend-mark is-captured"></i>{{ copy.overlayCaptured }}</span>
+        <span v-if="!gameState.isTopologyBoard"><i class="replay-legend-mark is-edge"></i>{{ copy.overlayEdges }}</span>
       </div>
       <ul v-if="effectDetails.length" class="replay-effect-details">
         <li v-for="detail in effectDetails" :key="detail">{{ detail }}</li>
@@ -1856,8 +2135,8 @@ const ReplayInspectorPanel = {
         <p class="replay-inspector-label">{{ copy.candidates }}</p>
         <p class="replay-panel-description">{{ copy.candidateHint }}</p>
         <div class="replay-candidate-list">
-          <button v-for="point in candidatePoints" :key="point.join(',')" type="button" class="replay-candidate-button" @click="selectCandidate(point)">
-            ({{ point[0] }}, {{ point[1] }})
+          <button v-for="point in candidatePoints" :key="pointLabel(point)" type="button" class="replay-candidate-button" @click="selectCandidate(point)">
+            {{ pointLabel(point) }}
           </button>
           <span v-if="!candidatePoints.length" class="help-copy">—</span>
         </div>
@@ -1867,9 +2146,9 @@ const ReplayInspectorPanel = {
         <div class="replay-ai-head">
           <div>
             <p class="replay-inspector-label">{{ copy.aiTitle }}</p>
-            <p class="replay-panel-description">{{ gameState.playerCount >= 4 ? (language === "zh" ? "多人棋盘支持逐步复盘与规则检查；暂不提供 AI 对比。" : "Multiplayer boards support step-by-step replay and rule inspection. AI comparison is not available yet.") : copy.aiDescription }}</p>
+            <p class="replay-panel-description">{{ gameState.isTopologyBoard ? (language === "zh" ? "比较拓扑通用 AI 在不同搜索深度下的候选；预算可能使搜索不完整。" : "Compare topology AI candidates at different depths; the search budget may leave results incomplete.") : gameState.playerCount >= 4 ? (language === "zh" ? "多人棋盘支持逐步复盘与规则检查；暂不提供 AI 对比。" : "Multiplayer boards support step-by-step replay and rule inspection. AI comparison is not available yet.") : copy.aiDescription }}</p>
           </div>
-          <button type="button" class="action-button action-button-secondary" :disabled="aiComparisonBusy || gameState.playerCount >= 4 || !gameState.legalMoves?.length" @click="$emit('compare-ai')">
+          <button type="button" class="action-button action-button-secondary" :disabled="aiComparisonBusy || (!gameState.isTopologyBoard && gameState.playerCount >= 4) || !gameState.legalMoves?.length" @click="$emit('compare-ai')">
             {{ aiComparisonBusy ? copy.aiRunning : copy.aiRun }}
           </button>
         </div>
@@ -1881,14 +2160,16 @@ const ReplayInspectorPanel = {
               <strong>{{ aiRunLabel(run) }}</strong>
               <span>{{ run.elapsedMs }} ms</span>
             </div>
+            <p v-if="run.searchInfo && (run.searchInfo.budgetExceeded || run.searchInfo.selective || !run.searchInfo.legalEnumerationComplete || run.searchInfo.partialIterationDiscarded)" class="help-copy">{{ language === 'zh' ? '搜索未完整覆盖请求深度或全部候选；结果仅供参考。' : 'Search did not fully cover the requested depth or all candidates; results are indicative.' }}</p>
             <ol v-if="run.moves.length" class="replay-ai-moves">
-              <li v-for="(move, index) in run.moves" :key="run.id + '-' + (move.point ? move.point.join(',') : 'PASS')">
+              <li v-for="(move, index) in run.moves" :key="run.id + '-' + (move.point ? pointLabel(move.point) : 'PASS')">
                 <span>#{{ index + 1 }} {{ move.type === 'pass' ? 'PASS' : pointLabel(move.point) }}</span>
                 <strong v-if="run.strategy === 'mcts' || run.strategy === 'neural-puct'">{{ copy.aiVisits }} {{ move.visits }} · {{ copy.aiValue }} {{ move.meanValue }}<template v-if="move.prior !== null"> · {{ copy.aiPrior }} {{ move.prior }}</template></strong>
                 <strong v-else>{{ copy.aiScore }} {{ move.score }}</strong>
               </li>
             </ol>
             <p v-else-if="run.unavailableMessage" class="help-copy">{{ run.unavailableMessage }}</p>
+            <p v-else-if="run.searchInfo?.fallbackReason === 'no-action-before-budget'" class="help-copy">{{ language === 'zh' ? '预算内未能完成任何合法动作的检查，请重试。' : 'No legal action could be checked within the budget; please retry.' }}</p>
             <p v-else class="help-copy">{{ copy.aiNoMoves }}</p>
           </div>
         </div>
@@ -1975,8 +2256,49 @@ const TutorialCard = {
   `,
 };
 
+const TopologySurfacePreview = {
+  props: { snapshot: { type: Object, required: true }, language: String },
+  setup(props) {
+    const host = ref(null);
+    let surface = null;
+    onMounted(() => { surface = mountTopologySurface3D(host.value, props.snapshot, { language: props.language }); });
+    watch(() => [props.snapshot, props.language], ([snapshot, language]) => surface?.update(snapshot, { language }));
+    onBeforeUnmount(() => { surface?.destroy(); surface = null; });
+    return { host };
+  },
+  template: `<div ref="host" class="topology-surface-preview"></div>`,
+};
+
+const TopologySurfaceExpandable = {
+  components: { TopologySurfacePreview },
+  props: { snapshot: { type: Object, required: true }, language: String },
+  setup() { return { opened: ref(false) }; },
+  template: `<details class="topology-live-preview" @toggle="opened = $event.target.open">
+    <summary>{{ language === 'zh' ? '查看曲面与领地' : 'View surface and territory' }}</summary>
+    <TopologySurfacePreview v-if="opened" :snapshot="snapshot" :language="language" />
+  </details>`,
+};
+
+const SettlementBoardPreview = {
+  name: "SettlementBoardPreview",
+  props: { snapshot: { type: Object, required: true }, language: { type: String, required: true } },
+  setup(props) {
+    const canvas = ref(null);
+    let renderer = null;
+    onMounted(() => {
+      renderer = new Renderer(canvas.value, { minCssWidth: 1, minCssHeight: 1 });
+      renderer.render(props.snapshot);
+    });
+    watch(() => props.snapshot, (snapshot) => { if (renderer && snapshot?.boardMatrix) renderer.render(snapshot); });
+    onBeforeUnmount(() => { renderer?.destroy(); renderer = null; });
+    return { canvas };
+  },
+  template: `<div><div class="settlement-board-preview"><canvas ref="canvas" :aria-label="language === 'zh' ? '终局领土预览' : 'Final territory preview'"></canvas></div><p class="help-copy">{{ language === 'zh' ? '填色帮助理解领土，比分以离散计分为准。' : 'Fill illustrates territory; the displayed score uses the discrete rule.' }}</p></div>`,
+};
+
 const ResultModal = {
   name: "ResultModal",
+  components: { TopologySurfacePreview, SettlementBoardPreview },
   emits: ["action", "close", "leave"],
   props: {
     gameState: {
@@ -2156,6 +2478,8 @@ const ResultModal = {
             </template>
           </p>
           <p v-else class="result-summary">{{ summary }}</p>
+          <TopologySurfacePreview v-if="gameState.isTopologyBoard" :snapshot="gameState.snapshot" :language="language" />
+          <SettlementBoardPreview v-else-if="gameState.gameOver && gameState.snapshot?.boardMatrix" :snapshot="gameState.snapshot" :language="language" />
           <button
             class="action-button action-button-primary"
             :disabled="overlayResult ? false : !allowReset"
@@ -2287,6 +2611,7 @@ const GuideInlineText = {
       <strong v-if="token.type === 'strong'">{{ token.text }}</strong>
       <span v-else-if="token.type === 'math'" class="guide-inline-math">{{ formatGuideInlineMath(token.text) }}</span>
       <code v-else-if="token.type === 'code'" class="guide-inline-code">{{ token.text }}</code>
+      <a v-else-if="token.type === 'anchor'" class="guide-inline-link" :href="token.href">{{ token.text }}</a>
       <a v-else-if="token.type === 'link'" class="guide-inline-link" :href="token.href" target="_blank" rel="noopener noreferrer">{{ token.text }}</a>
       <span v-else>{{ token.text }}</span>
     </template>
@@ -2310,6 +2635,10 @@ const GuidePanel = {
       required: true,
     },
     ruleEntry: {
+      type: Object,
+      default: null,
+    },
+    topologyEntry: {
       type: Object,
       default: null,
     },
@@ -2424,6 +2753,7 @@ const GuideReaderModal = {
       type: String,
       required: true,
     },
+    initialKey: { type: String, default: "" },
   },
   setup(props) {
     const activeSubKey = ref("");
@@ -2435,6 +2765,8 @@ const GuideReaderModal = {
       return subEntries.find((item) => item.key === activeSubKey.value) ?? subEntries[0];
     });
     const displayBlocks = computed(() => buildGuideDisplayBlocks(activeReadableEntry.value?.blocks ?? []));
+    const chapterLinks = computed(() => getGuideChapterLinks(displayBlocks.value));
+    const goToChapter = (id) => document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "auto" });
 
     const typesetGuideMath = () => {
       nextTick?.(() => {
@@ -2448,9 +2780,11 @@ const GuideReaderModal = {
       });
     };
 
-    watch(() => props.entry?.key, () => {
-      activeSubKey.value = props.entry?.subEntries?.[0]?.key ?? "";
+    watch(() => [props.entry?.key, props.initialKey], () => {
+      const requested = props.initialKey === "rules-math-topology" ? "rules-math" : props.initialKey;
+      activeSubKey.value = props.entry?.subEntries?.some(item => item.key === requested) ? requested : (props.entry?.subEntries?.[0]?.key ?? "");
       typesetGuideMath();
+      if (props.initialKey === "rules-math-topology") nextTick?.(() => document.getElementById("rulesMath-topology")?.scrollIntoView?.({ block: "start" }));
     }, { immediate: true });
 
     watch(activeSubKey, () => {
@@ -2465,6 +2799,8 @@ const GuideReaderModal = {
       activeReadableEntry,
       activeSubKey,
       displayBlocks,
+      chapterLinks,
+      goToChapter,
       formatGuideDisplayMath,
       highlightGuideCode,
       texts: computed(() => getAppTexts(props.language, props.uiStyle)),
@@ -2502,11 +2838,17 @@ const GuideReaderModal = {
                 <span>{{ subEntry.subtitle }}</span>
               </button>
             </div>
+            <details v-if="chapterLinks.length > 1" :key="activeReadableEntry?.key" class="guide-chapter-contents">
+              <summary>{{ language === 'zh' ? '文章目录' : 'Contents' }} · {{ chapterLinks.length }}</summary>
+              <nav class="guide-chapter-nav" :aria-label="language === 'zh' ? '文章目录' : 'Article contents'">
+                <button v-for="chapter in chapterLinks" :key="chapter.id" type="button" @click="goToChapter(chapter.id)"><GuideInlineText :tokens="chapter.tokens" /></button>
+              </nav>
+            </details>
             <div class="guide-reader-body">
               <template v-for="(block, index) in displayBlocks" :key="(activeReadableEntry?.key || entry.key) + '-' + index">
-                <h3 v-if="block.type === 'heading1'" class="guide-block-heading-xl"><GuideInlineText :tokens="block.tokens" /></h3>
-                <h4 v-else-if="block.type === 'heading2'" class="guide-block-heading"><GuideInlineText :tokens="block.tokens" /></h4>
-                <h5 v-else-if="block.type === 'heading3'" class="guide-block-subheading"><GuideInlineText :tokens="block.tokens" /></h5>
+                <h3 v-if="block.type === 'heading1'" :id="block.id" class="guide-block-heading-xl"><GuideInlineText :tokens="block.tokens" /></h3>
+                <h4 v-else-if="block.type === 'heading2'" :id="block.id" class="guide-block-heading"><GuideInlineText :tokens="block.tokens" /></h4>
+                <h5 v-else-if="block.type === 'heading3'" :id="block.id" class="guide-block-subheading"><GuideInlineText :tokens="block.tokens" /></h5>
                 <h5 v-else-if="block.type === 'callout'" class="guide-block-callout"><GuideInlineText :tokens="block.tokens" /></h5>
                 <blockquote v-else-if="block.type === 'quote'" class="guide-block-quote">
                   <p><GuideInlineText :tokens="block.tokens" /></p>
@@ -2762,6 +3104,15 @@ function createGuideEntries(language = "zh", uiStyle = "casual", guideMarkdownOv
       blocks: ruleSubEntries[0]?.blocks ?? [],
     },
     {
+      key: "topology",
+      group: "topology",
+      eyebrow: texts.guideTopologyTitle,
+      title: texts.guideTopologyTitle,
+      subtitle: texts.guideTopologySubtitle,
+      showIllustration: false,
+      blocks: parseGuideMarkdown(resolveGuideMarkdown("topologyGuide", language, guideMarkdownOverrides)),
+    },
+    {
       key: "why-this",
       group: "why",
       eyebrow: texts.guideWhyTitle,
@@ -2887,6 +3238,11 @@ const BoardCanvas = {
   `,
 };
 
+// A received room is historical authority; absence of a rule field means legacy.
+const normalizeReceivedGameSettings = (settings = {}) => normalizeAppGameSettings({
+  ...settings, protectionRule: settings?.protectionRule ?? "symmetric-v1",
+});
+
 const App = {
   name: "TriangularGameOnlineApp",
   components: {
@@ -2898,18 +3254,32 @@ const App = {
     UtilityModal,
     GuideReaderModal,
     ResultModal,
+    TopologySurfacePreview,
+    TopologySurfaceExpandable,
     ReplayPanel,
     ReplayControls,
     ReplayInspectorPanel,
     RoomPanel,
     ScorePanel,
     SetupPanel,
+    TopologySetupPanel,
+    SharedLadderPanel,
     TutorialCard,
   },
   setup() {
     const storedAuth = loadAppStoredAuth();
     const storedSession = loadAppStoredSession();
     const storedLocalGame = loadLocalGameSession();
+    const storedTopologyGame = loadTopologyLocalGameSession();
+    let storedTopologyDecoded = null;
+    try {
+      if (storedTopologyGame) storedTopologyDecoded = decodeTopologyState(storedTopologyGame.topologyState);
+    } catch (_) {
+      // The topology-session reader already validates its envelope.  Keep the
+      // legacy local match available if a browser extension/storage race makes
+      // an additional decode fail here.
+      storedTopologyDecoded = null;
+    }
     const storedMatchPreferences = loadLocalMatchPreferences();
     const firstTutorialLevel = getTutorialLevel(0);
     const standaloneTutorial = new URLSearchParams(globalThis.location?.search ?? "").get("tutorial") === "1";
@@ -2919,16 +3289,68 @@ const App = {
       settings: storedSession.settings,
       url: initialServerUrl,
     };
-    const normalGameSettings = normalizeAppGameSettings(storedLocalGame?.settings ?? storedMatchPreferences?.settings ?? normalizedStoredSession.settings);
+    const topologySettingsFromState = (decoded, topologySession = null) => normalizeAppGameSettings({
+      playerCount: Object.keys(decoded.ruleState.startingVertices ?? {}).length,
+      boardShape: "custom",
+      rulesVersion: "surface-v1",
+      topologyProtocolVersion: "board-topology-v1",
+      // Board identity comes only from the validated topology state.  The
+      // envelope may retain local UI controls (undo/hint/timer) but cannot
+      // override its definition, hash, starts or rules.
+      ...(topologySession?.settings ?? {}),
+      boardDefinition: decoded.board.definition,
+      boardHash: decoded.boardHash,
+      // The saved current player is a position property, not the opening
+      // player.  The topology-session envelope retains the latter; starts are
+      // canonical IDs and must not pass through legacy coordinate helpers.
+      startPlayer: topologySession?.startPlayer ?? "BLACK",
+      initialPositions: { ...decoded.ruleState.startingVertices },
+    });
+    const storedTopologySettings = storedTopologyDecoded
+      ? topologySettingsFromState(storedTopologyDecoded, storedTopologyGame) : null;
+    const normalGameSettings = normalizeAppGameSettings(storedTopologySettings ?? storedLocalGame?.settings ?? storedMatchPreferences?.settings ?? normalizedStoredSession.settings);
     const initialSettings = normalizeAppGameSettings(getTutorialEngineSettings(firstTutorialLevel));
-    let tutorialReturnSession = storedLocalGame ?? createLocalGameSession(normalGameSettings);
+    // A saved *draft* topology definition is neither a legacy coordinate
+    // session nor a full topology session yet.  In particular, never send it
+    // through createLocalGameSession(), which deliberately rejects custom
+    // board settings.  It is restored as an unstarted topology board when the
+    // tutorial closes below.
+    let tutorialReturnSession = storedLocalGame ?? (storedTopologyDecoded || isTopologyGameSettings(normalGameSettings)
+      ? null
+      : createLocalGameSession(normalGameSettings));
+    let tutorialReturnTopologySession = storedTopologyDecoded ? storedTopologyGame : null;
+    const storedLocalMatch = storedTopologyDecoded ? storedTopologyGame?.match : storedLocalGame?.match;
     let tutorialReturnHintCount = normalGameSettings.hintEnabled ? normalGameSettings.hintMaxCount : 0;
     let pendingRoomReconnect = !standaloneTutorial && Boolean(
       storedAuth.token && normalizedStoredSession.roomId && normalizedStoredSession.playerId && normalizedStoredSession.url,
     );
     const controller = shallowRef(null);
     const gameState = ref(createAppDefaultGameState());
+    const defaultTopologyChart = () => globalThis.matchMedia?.("(max-width: 700px)")?.matches ? "front" : "both";
+    const topologyChart = ref(defaultTopologyChart());
+    const hasDoubleTopologyChart = computed(() => ["double-torus", "double-sphere"].includes(gameState.value.snapshot?.boardDefinition?.topology?.preset));
+    const topologyChartLatest = computed(() => {
+      const snapshot = gameState.value.snapshot;
+      const moves = Object.values(gameState.value.lastMoves ?? {}).filter(point => typeof point === "string");
+      if (!moves.length && typeof gameState.value.lastAction?.point === "string") moves.push(gameState.value.lastAction.point);
+      const latest = new Set(moves);
+      const result = { front: false, back: false };
+      for (const copy of snapshot?.topology?.viewBoard?.pointCopies ?? []) {
+        if (latest.has(copy.canonicalVertexId)) result[String(copy.sourceVertexId ?? "").startsWith("back:") ? "back" : "front"] = true;
+      }
+      return result;
+    });
+    const setTopologyChart = (chart) => {
+      if (!["both", "front", "back"].includes(chart)) return;
+      topologyChart.value = chart;
+      controller.value?.renderer?.setTopologyChart?.(chart);
+    };
+    watch(() => gameState.value.snapshot?.boardHash, () => setTopologyChart(defaultTopologyChart()));
     const tutorialActive = ref(true);
+    // Existing games restore through the same isolated tutorial-exit path,
+    // but do not expose the first-run lesson while restoration is pending.
+    const tutorialAutoRestoring = ref(!standaloneTutorial && Boolean(storedTopologyDecoded || storedLocalGame));
+    let startupRestorePromise = null;
     const tutorialSuccess = ref(false);
     const tutorialAttempts = ref(0);
     const tutorialLevelIndex = ref(0);
@@ -2936,6 +3358,7 @@ const App = {
     const tutorialResultSnapshot = shallowRef(null);
     const tutorialRestrictionObserved = ref(false);
     const localGameActions = ref([]);
+    let topologyLocalSession = storedTopologyDecoded ? storedTopologyGame : null;
     const contributionState = ref({ enabled: false, pending: 0, status: "off", receipt: null });
     const contribution = new TrainingContribution({ onChange: (state) => { contributionState.value = state; } });
     contributionState.value = contribution.snapshot();
@@ -2961,11 +3384,22 @@ const App = {
     const aiComparison = ref(null);
     const aiComparisonBusy = ref(false);
     const aiComparisonError = ref("");
-    const currentReplayEvent = computed(() => (
-      replayCursor.value > 0
-        ? replayDocument.value?.actions?.[replayCursor.value - 1] ?? null
-        : null
-    ));
+    const topologyInspectionCache = new WeakMap();
+    const currentReplayEvent = computed(() => {
+      const document = replayDocument.value;
+      const cursor = replayCursor.value;
+      const event = cursor > 0 ? document?.actions?.[cursor - 1] ?? null : null;
+      if (!event || document.format !== TOPOLOGY_REPLAY_FORMAT) return event;
+      let cache = topologyInspectionCache.get(document);
+      if (!cache) { cache = new Map(); topologyInspectionCache.set(document, cache); }
+      if (!cache.has(cursor)) {
+        try {
+          const effects = topologyReplayInspectionEffects(document, cursor);
+          if (effects) cache.set(cursor, effects);
+        } catch (error) { console.warn("Topology replay inspection failed:", error); }
+      }
+      return { ...event, effects: cache.get(cursor) ?? null };
+    });
     const replayInspectionOverlay = computed(() => {
       if (!replayMode.value) {
         return null;
@@ -2984,6 +3418,9 @@ const App = {
     const selectedHintEnabled = ref(initialSettings.hintEnabled);
     const selectedHintMaxCount = ref(initialSettings.hintMaxCount);
     const hintRemainingCount = ref(0);
+    const selectedUndoEnabled = ref(initialSettings.undoEnabled);
+    const selectedUndoMaxCount = ref(initialSettings.undoMaxCount);
+    const undoUsage = ref(normalizeUndoUsage(storedLocalMatch?.undo));
     const hintThinking = ref(false);
     const hintFeedback = ref("");
     const actionFeedback = ref("");
@@ -2991,7 +3428,11 @@ const App = {
     const language = ref(getAppInitialLanguage());
     const uiStyle = ref(getAppInitialUiStyle());
     const guideMarkdownOverrides = ref({});
-    const networkManager = new NetworkManager();
+    // Declare this explicitly instead of relying on NetworkManager's default:
+    // reconnects must negotiate the same topology capability as new rooms.
+    const networkManager = new NetworkManager({
+      topologyCapabilities: [TOPOLOGY_ROOM_CAPABILITY],
+    });
     networkManager.setAuthToken(storedAuth.token);
     networkManager.hydrateSession(normalizedStoredSession);
     const serverUrl = ref(initialServerUrl);
@@ -3008,21 +3449,42 @@ const App = {
     const selectedGridSize = ref(initialSettings.gridSize);
     const selectedStartPlayer = ref(initialSettings.startPlayer);
     const selectedStartingPoints = ref(startingPointSettings(initialSettings));
+    const selectedTopologyDefinition = shallowRef(null);
+    const topologyDefaultSelection = shallowRef(null);
+    const selectedTopologyHash = ref("");
+    const selectedTopologyGridSize = ref(initialSettings.gridSize);
+    const selectedTopologySource = ref("");
+    const topologySetupMessage = ref("");
+    const topologyRandomSeed = ref("surface-1");
+    const topologyDraft = shallowRef(createBoardDraft());
+    const topologyDraftsBySize = new Map();
+    const topologyDraftX = ref(0);
+    const topologyDraftY = ref(0);
+    const topologyDefinitionText = ref("");
     let startingPointPreviewFresh = false;
     const selectedRulesVersion = ref(initialSettings.rulesVersion ?? APP_DEFAULT_RULES_VERSION);
     const selectedTurnTimerEnabled = ref(initialSettings.turnTimerEnabled);
     const selectedTurnTimeLimitSeconds = ref(initialSettings.turnTimeLimitSeconds);
-    const selectedLocalPlayers = ref(normalizeLocalPlayers(storedLocalGame?.match?.players ?? storedMatchPreferences?.players, initialSettings.playerCount, initialSettings.boardShape));
-    const activeLocalPlayers = ref(normalizeLocalPlayers(storedLocalGame?.match?.players, normalGameSettings.playerCount, normalGameSettings.boardShape));
+    const selectedLocalPlayers = ref(normalizeLocalPlayers(storedLocalMatch?.players ?? storedMatchPreferences?.players, initialSettings.playerCount, initialSettings.boardShape));
+    const activeLocalPlayers = ref(normalizeLocalPlayers(storedLocalMatch?.players, normalGameSettings.playerCount, normalGameSettings.boardShape));
     const selectedRoomBotCount = ref(0);
     const activeLocalSettings = ref(normalGameSettings);
-    const localMatchStarted = ref(storedLocalGame?.match?.started ?? Boolean(storedLocalGame?.actions.length));
-    const localSetupPending = computed(() => !localMatchStarted.value
-      || JSON.stringify(selectedLocalPlayers.value) !== JSON.stringify(activeLocalPlayers.value)
-      || JSON.stringify(normalizeAppGameSettings(draftGameSettings())) !== JSON.stringify(activeLocalSettings.value));
+    const localMatchStarted = ref(storedLocalMatch?.started ?? Boolean(storedTopologyDecoded ? storedTopologyGame?.actions.length : storedLocalGame?.actions.length));
+    const localSetupSettingsSignature = (settings) => {
+      const normalized = normalizeAppGameSettings(settings);
+      // Protection belongs to a match version, not to editable setup fields.
+      delete normalized.protectionRule;
+      return JSON.stringify(normalized);
+    };
+    // A changed draft is reviewable in the setup panel, while the active game
+    // stays playable until Start explicitly commits the new settings.
+    const localSettingsChanged = computed(() => JSON.stringify(selectedLocalPlayers.value) !== JSON.stringify(activeLocalPlayers.value)
+      || localSetupSettingsSignature(draftGameSettings()) !== localSetupSettingsSignature(activeLocalSettings.value));
+    const localSetupPending = computed(() => !localMatchStarted.value);
     const selectedAiMode = computed(() => localMatchMode(activeLocalPlayers.value, activeLocalSettings.value.playerCount, activeLocalSettings.value.boardShape));
-    const aiDuelPaused = ref(storedLocalGame?.match?.paused ?? false);
+    const aiDuelPaused = ref(storedLocalMatch?.paused ?? false);
     const aiThinking = ref(false);
+    const aiLoading = ref(false);
     const session = ref(networkManager.getSession());
     const connectionState = ref("idle");
     const roomStatus = ref("solo");
@@ -3059,16 +3521,17 @@ const App = {
     let roomSnapshotRecoveryFailed = false;
     let guideMarkdownLoadId = 0;
     let aiWorker = null;
+    const multiplayerWarmup = new MultiplayerWarmupSession();
     let aiTimeoutId = null;
     let aiScheduleId = null;
     let aiRequestSequence = 0;
     let activeAiRequestId = null;
     let activeAiRequest = null;
     const hintWorkerSession = new OneShotHintWorker(
-      () => new Worker(new URL("./AIWorker.js?v=20261021-boardshapes1", import.meta.url), { type: "module" }),
+      () => new Worker(new URL("./AIWorker.js?v=20261029-topology-round5", import.meta.url), { type: "module" }),
     );
     const aiComparisonWorkerSession = new OneShotHintWorker(
-      () => new Worker(new URL("./AIWorker.js?v=20261021-boardshapes1", import.meta.url), { type: "module" }),
+      () => new Worker(new URL("./AIWorker.js?v=20261029-topology-round5", import.meta.url), { type: "module" }),
     );
     const chatEmojiTimeoutIds = new Set();
 
@@ -3095,6 +3558,7 @@ const App = {
       activeAiRequestId = null;
       activeAiRequest = null;
       aiThinking.value = false;
+      aiLoading.value = false;
     };
 
     const canRunLocalAI = (state = gameState.value) => (
@@ -3112,17 +3576,82 @@ const App = {
       && !controller.value?.multiplayerEnabled
     );
 
+    const armAiTimeout = (requestId, loading, delay) => {
+      if (aiTimeoutId !== null) globalThis.clearTimeout(aiTimeoutId);
+      aiTimeoutId = globalThis.setTimeout(() => {
+        if (activeAiRequestId !== requestId) return;
+        const request = activeAiRequest, progress = request?.progress, worker = aiWorker;
+        const engine = controller.value?.engine;
+        if (!loading && worker && request?.ready && progress
+            && isWorkerResultForRequest(engine, request, progress)
+            && request.profileSignature === JSON.stringify(selectedAiProfile())
+            && canRunLocalAI() && getAiPlayer() === progress.currentPlayer) {
+          const previousRevision = engine.positionRevision;
+          // Reuse the ordinary RESULT path, including the final legality and
+          // identity checks. Terminate the still-computing Worker afterwards.
+          worker.onmessage({ data: { ...progress, type: "RESULT" } });
+          if (aiWorker === worker) { worker.terminate(); aiWorker = null; }
+          if (engine.positionRevision !== previousRevision) {
+            showLocalGameNotice(language.value === "zh"
+              ? "AI 思考预算已到，采用已验证的合法候选；原策略搜索未完成。"
+              : "AI time budget reached; a verified legal fallback was played before the strategy finished.");
+          }
+          return;
+        }
+        terminateAiWorker();
+        aiDuelPaused.value = true;
+        saveLocalMatch();
+        const texts = getAppTexts(language.value, uiStyle.value);
+        showLocalGameNotice(loading ? texts.localAiLoadingTimeout : texts.localAiThinkingTimeout);
+      }, delay);
+    };
+
     const ensureAiWorker = () => {
       if (!aiWorker && canRunLocalAI()) {
-        aiWorker = new Worker(new URL("./AIWorker.js?v=20261021-boardshapes1", import.meta.url), { type: "module" });
+        aiWorker = createLocalAIWorker(controller.value?.engine,
+          APP_ALL_PLAYERS.slice(0, activeLocalSettings.value.playerCount).map(player => selectedAiProfile(player)));
         const worker = aiWorker;
         aiWorker.onmessage = (event) => {
+          if (aiWorker !== worker) return;
+          if (event.data?.type === "WARMUP_FAILED") {
+            if (aiWorker === worker && multiplayerWarmup.hasRequested(worker) && activeAiRequest === null && activeAiRequestId === null) {
+              worker.terminate();
+              aiWorker = null;
+            }
+            return;
+          }
+          if (event.data?.type === "READY") {
+            const request = activeAiRequest;
+            if (aiWorker !== worker || !request || request.ready
+                || event.data.requestId !== activeAiRequestId || event.data.strategy !== request.strategy
+                || (request.strategy === "multiplayer" && event.data.modelInfo?.id !== request.modelId)
+                || !isWorkerResultForRequest(controller.value?.engine, request, event.data)
+                || request.profileSignature !== JSON.stringify(selectedAiProfile())
+                || !canRunLocalAI() || getAiPlayer() !== event.data.currentPlayer) return;
+            request.ready = true;
+            aiLoading.value = false;
+            armAiTimeout(request.requestId, false, 3300);
+            return;
+          }
+          if (event.data?.type === "PROGRESS") {
+            const request = activeAiRequest, engine = controller.value?.engine, move = event.data.moves?.[0];
+            if (!request?.ready || event.data.strategy !== request.strategy
+                || !isWorkerResultForRequest(engine, request, event.data)
+                || request.profileSignature !== JSON.stringify(selectedAiProfile())
+                || !canRunLocalAI() || getAiPlayer() !== event.data.currentPlayer
+                || !Array.isArray(move?.point) || move.point.length !== 2
+                || !move.point.every(Number.isInteger) || !engine._evaluateMove(move.point, event.data.currentPlayer).legal) return;
+            request.progress = structuredClone(event.data);
+            return;
+          }
           if (event.data?.type !== "RESULT" && event.data?.type !== "ERROR") {
             return;
           }
           if (event.data.requestId !== activeAiRequestId) {
             return;
           }
+          // A result cannot bypass this request's loading/identity handshake.
+          if (event.data.type === "RESULT" && activeAiRequest?.strategy === "multiplayer" && !activeAiRequest.ready) return;
           if (aiTimeoutId !== null) {
             globalThis.clearTimeout(aiTimeoutId);
             aiTimeoutId = null;
@@ -3151,7 +3680,9 @@ const App = {
                   if (contributionContext) contributionContext.mixedProfiles = true;
                   persistLocalMatchPreferences(selectedLocalPlayers.value, draftGameSettings());
                 } else aiDuelPaused.value = true;
-                showLocalGameNotice(getAppTexts(language.value, uiStyle.value).localAiFailure(formatAppPlayerName(side, language.value, uiStyle.value), fallback));
+                const texts = getAppTexts(language.value, uiStyle.value);
+                showLocalGameNotice(event.data.code?.startsWith("ULTIMATE_") ? texts.localUltimateUnavailable
+                  : texts.localAiFailure(formatAppPlayerName(side, language.value, uiStyle.value), fallback));
                 saveLocalMatch();
                 if (fallback) scheduleAiMove(gameState.value);
               }
@@ -3159,18 +3690,51 @@ const App = {
             }
 
             const appliedProfile = selectedAiProfile();
-            if (["three-player", "hex-player"].includes(appliedProfile?.strategy)
-                && event.data.modelInfo?.id !== appliedProfile.modelId) {
-              const label = appliedProfile.strategy === "hex-player" ? "六边形" : "三人";
-              throw new Error(`${label} AI 返回的模型身份与当前选择不一致。`);
+            if (["three-player", "hex-player", "multiplayer"].includes(appliedProfile?.strategy)
+                && (event.data.strategy !== appliedProfile.strategy || event.data.modelInfo?.id !== appliedProfile.modelId)) {
+              throw new Error("AI 返回的模型身份与当前选择不一致。");
             }
+            if (appliedProfile?.strategy === "topology-generic"
+                && (event.data.strategy !== "topology-generic"
+                  || event.data.modelInfo?.route !== TOPOLOGY_AI_ROUTE
+                  || event.data.boardHash !== controller.value.engine.boardHash)) {
+              throw new Error("拓扑 AI 返回的棋盘身份或路由不一致。");
+            }
+            const applyAiPass = () => {
+              const passResult = controller.value.skipTurn();
+              if (!passResult?.success) {
+                throw new Error(`AI PASS 未能应用：${passResult?.reason ?? "UNKNOWN"}`);
+              }
+            };
             if (event.data.moves?.length) {
               const move = event.data.moves[0];
-              if (move.type === "pass" && move.point === null) controller.value.skipTurn();
-              else if (controller.value.engine.getLegalMoves(aiPlayer).some((legal) => legal.point.join(",") === move.point?.join(","))) controller.value._applyMove(move.point);
+              if (move.type === "pass" && move.point === null) applyAiPass();
+              else if (controller.value.engine.isTopologyBoard) {
+                const vertexId = move.vertexId ?? move.point;
+                if (typeof vertexId !== "string"
+                  || event.data.boardHash !== controller.value.engine.boardHash
+                  || !controller.value.engine._evaluateMove(vertexId, aiPlayer).legal) {
+                  throw new Error("AI 返回非法拓扑动作。");
+                }
+                const moveResult = controller.value._applyMove(vertexId);
+                if (!moveResult?.success) throw new Error(`拓扑 AI 落子未能应用：${moveResult?.reason ?? "UNKNOWN"}`);
+              }
+              else if (Array.isArray(move.point) && move.point.length === 2 && move.point.every(Number.isInteger)
+                && controller.value.engine._evaluateMove(move.point, aiPlayer).legal) {
+                const moveResult = controller.value._applyMove(move.point);
+                if (!moveResult?.success) throw new Error(`AI 落子未能应用：${moveResult?.reason ?? "UNKNOWN"}`);
+              }
               else throw new Error("AI 返回非法动作。");
+            } else if (["multiplayer", "topology-generic"].includes(appliedProfile?.strategy)) {
+              throw new Error("AI 未返回有效动作。");
             } else {
-              controller.value.skipTurn();
+              applyAiPass();
+            }
+            if (event.data.searchStats?.partial || event.data.searchInfo?.fallbackReason === "partial-policy-candidate"
+                || event.data.searchInfo?.fallbackReason === "first-legal-action-not-policy") {
+              showLocalGameNotice(language.value === "zh"
+                ? "AI 思考预算已到，本次使用未完成搜索的候选。"
+                : "AI time budget reached; this move came from an incomplete search.");
             }
           } catch (error) {
             console.error("AI result could not be applied.", error);
@@ -3180,6 +3744,7 @@ const App = {
             showLocalGameNotice(getAppTexts(language.value, uiStyle.value).localAiFailure(formatAppPlayerName(gameState.value.currentPlayer, language.value, uiStyle.value), false));
           } finally {
             aiThinking.value = false;
+            aiLoading.value = false;
             if (event.data.type === "RESULT") {
               scheduleAiMove(gameState.value);
             }
@@ -3187,6 +3752,12 @@ const App = {
         };
         aiWorker.onerror = (event) => {
           if (aiWorker !== worker || !canRunLocalAI()) return;
+          if (multiplayerWarmup.hasRequested(worker) && activeAiRequest === null && activeAiRequestId === null) {
+            // Keep any scheduled COMPUTE: it will create a fresh Worker.
+            worker.terminate();
+            aiWorker = null;
+            return;
+          }
           console.error("AI worker failed.", event);
           terminateAiWorker();
           aiDuelPaused.value = true;
@@ -3208,6 +3779,14 @@ const App = {
         }
         return;
       }
+      multiplayerWarmup.request({
+        started: localMatchStarted.value, allowed: true,
+        humanTurn: state.currentPlayer !== aiPlayer && controller.value?.engine?.currentPlayer === state.currentPlayer,
+        idle: !aiThinking.value && activeAiRequest === null && activeAiRequestId === null && aiScheduleId === null,
+        context: controller.value?.engine,
+        profiles: APP_ALL_PLAYERS.slice(0, activeLocalSettings.value.playerCount).map(player => selectedAiProfile(player)),
+        ensureWorker: ensureAiWorker,
+      });
       if (state.currentPlayer !== aiPlayer || aiThinking.value || aiScheduleId !== null) {
         return;
       }
@@ -3234,26 +3813,23 @@ const App = {
           const requestId = ++aiRequestSequence;
           activeAiRequestId = requestId;
           const profile = selectedAiProfile(nextAiPlayer);
-          activeAiRequest = { ...captureWorkerRequest(controller.value.engine, requestId), profileSignature: JSON.stringify(profile) };
+          activeAiRequest = { ...captureWorkerRequest(controller.value.engine, requestId), profileSignature: JSON.stringify(profile),
+            strategy: profile.strategy, modelId: profile.modelId, ready: false };
+          aiLoading.value = profile.strategy === "multiplayer";
+          // Every Worker request must have a total bound. Multiplayer replaces
+          // this loading bound with its shorter decision bound after READY;
+          // two-player and legacy workers have no READY handshake, so this is
+          // also their protection against an endless "thinking" state.
+          armAiTimeout(requestId, profile.strategy === "multiplayer", 15000);
           worker.postMessage({
             type: "COMPUTE",
             requestId,
             serializedState: serializeEngineState(controller.value.engine),
             aiPlayer: nextAiPlayer,
             ...profile,
+            enableProgress: profile.strategy !== "topology-generic",
             topN: 5,
           });
-          if (["three-player", "hex-player"].includes(profile.strategy)) {
-            aiTimeoutId = globalThis.setTimeout(() => {
-              if (activeAiRequestId !== requestId) return;
-              terminateAiWorker();
-              aiDuelPaused.value = true;
-              saveLocalMatch();
-              showLocalGameNotice(language.value === "zh"
-                ? "AI 响应超时，棋局已保留。点击“继续 AI”重试。"
-                : "AI timed out. Your match is saved. Press Resume AI to retry.");
-            }, 15000);
-          }
         } catch (error) {
           console.error("Could not start AI worker.", error);
           terminateAiWorker();
@@ -3261,7 +3837,7 @@ const App = {
           saveLocalMatch();
           showLocalGameNotice(getAppTexts(language.value, uiStyle.value).localAiFailure(formatAppPlayerName(gameState.value.currentPlayer, language.value, uiStyle.value), false));
         }
-      }, selectedAiMode.value === "ai_duel" ? 400 : 0);
+      }, activeLocalSettings.value.playerCount >= 3 ? 0 : selectedAiMode.value === "ai_duel" ? 400 : 0);
     };
 
     const restartLocalAiWorker = () => {
@@ -3321,7 +3897,7 @@ const App = {
       authFeedbackTone.value = "error";
     });
 
-    watch([selectedPlayerCount, selectedBoardShape, selectedGridSize, selectedStartPlayer, selectedRulesVersion, selectedTurnTimerEnabled, selectedTurnTimeLimitSeconds, selectedHintEnabled, selectedHintMaxCount], ([
+    watch([selectedPlayerCount, selectedBoardShape, selectedGridSize, selectedStartPlayer, selectedRulesVersion, selectedTurnTimerEnabled, selectedTurnTimeLimitSeconds, selectedHintEnabled, selectedHintMaxCount, selectedUndoEnabled, selectedUndoMaxCount], ([
       playerCount,
       boardShape,
       gridSize,
@@ -3331,6 +3907,8 @@ const App = {
       turnTimeLimitSeconds,
       hintEnabled,
       hintMaxCount,
+      undoEnabled,
+      undoMaxCount,
     ], [
       previousPlayerCount,
       previousBoardShape,
@@ -3341,37 +3919,66 @@ const App = {
       previousTurnTimeLimitSeconds,
       previousHintEnabled,
       previousHintMaxCount,
+      previousUndoEnabled,
+      previousUndoMaxCount,
     ] = []) => {
       if (syncingRemoteSettings || tutorialActive.value) {
         return;
       }
 
-      if (roomStatus.value === "solo") {
+      const wantsTopology = boardShape === "custom" || rulesVersion === "surface-v1";
+      let settingsInput;
+      if (wantsTopology) {
+        if (!selectedTopologyDefinition.value) {
+          // Keep an incomplete custom selection visibly incomplete.  It must
+          // fail at the match boundary rather than being normalized into a
+          // playable triangle by the legacy settings path.
+          settingsInput = {
+            playerCount, boardShape: "custom", gridSize, startPlayer,
+            rulesVersion: "surface-v1", topologyProtocolVersion: "board-topology-v1",
+            turnTimerEnabled, turnTimeLimitSeconds, hintEnabled, hintMaxCount,
+            undoEnabled, undoMaxCount, botCount: 0,
+          };
+        } else {
+          try {
+            const materialized = materializeTopologyDefinition(selectedTopologyDefinition.value, playerCount, startPlayer);
+            selectedTopologyDefinition.value = materialized.definition;
+            selectedTopologyHash.value = materialized.boardHash;
+            selectedStartingPoints.value = { startingPointMode: "topology" };
+            settingsInput = {
+              playerCount, boardShape: "custom", gridSize, startPlayer,
+              rulesVersion: "surface-v1", topologyProtocolVersion: "board-topology-v1",
+              boardDefinition: materialized.definition, boardHash: materialized.boardHash,
+              initialPositions: materialized.initialPositions,
+              turnTimerEnabled, turnTimeLimitSeconds, hintEnabled, hintMaxCount,
+              undoEnabled, undoMaxCount, botCount: 0,
+            };
+          } catch (error) {
+            setTopologySetupMessage(error?.message ?? String(error), true);
+            return;
+          }
+        }
+      } else {
         try {
           if (boardShape !== previousBoardShape && previousBoardShape) throw new Error("Board changed");
           startingPointSettings({ ...selectedStartingPoints.value, playerCount, gridSize, boardShape });
-        }
-        catch (_) {
+        } catch (_) {
           const mode = selectedStartingPoints.value.startingPointMode ?? "default";
           selectedStartingPoints.value = mode === "default" ? {} : {
             startingPointMode: mode,
             initialPositions: mode === "random" ? randomInitialPositions(gridSize, playerCount, Math.random, boardShape) : resolveInitialPositions(gridSize, playerCount, null, boardShape),
           };
         }
+        settingsInput = {
+          playerCount, boardShape, gridSize, startPlayer, rulesVersion,
+          ...(roomStatus.value !== "solo"
+            ? { protectionRule: roomInfo.value.settings?.protectionRule ?? "symmetric-v1" } : {}),
+          turnTimerEnabled, turnTimeLimitSeconds, hintEnabled, hintMaxCount,
+          undoEnabled, undoMaxCount, ...selectedStartingPoints.value,
+        };
       }
 
-      const normalized = normalizeAppGameSettings({
-        playerCount,
-        boardShape: roomStatus.value === "solo" ? boardShape : resolveBoardShape(playerCount),
-        gridSize,
-        startPlayer,
-        rulesVersion,
-        turnTimerEnabled,
-        turnTimeLimitSeconds,
-        hintEnabled,
-        hintMaxCount,
-        ...(roomStatus.value === "solo" ? selectedStartingPoints.value : {}),
-      });
+      const normalized = normalizeAppGameSettings(settingsInput);
       selectedPlayerCount.value = normalized.playerCount;
       selectedBoardShape.value = normalized.boardShape;
       selectedRoomBotCount.value = normalizeAppGameSettings({ ...normalized, botCount: selectedRoomBotCount.value }).botCount;
@@ -3385,6 +3992,8 @@ const App = {
       selectedTurnTimeLimitSeconds.value = normalized.turnTimeLimitSeconds;
       selectedHintEnabled.value = normalized.hintEnabled;
       selectedHintMaxCount.value = normalized.hintMaxCount;
+      selectedUndoEnabled.value = normalized.undoEnabled;
+      selectedUndoMaxCount.value = normalized.undoMaxCount;
       syncSession();
 
       const gameAffectingChanged = normalized.playerCount !== previousPlayerCount
@@ -3395,7 +4004,9 @@ const App = {
         || normalized.turnTimerEnabled !== previousTurnTimerEnabled
         || normalized.turnTimeLimitSeconds !== previousTurnTimeLimitSeconds;
       const hintChanged = normalized.hintEnabled !== previousHintEnabled
-        || normalized.hintMaxCount !== previousHintMaxCount;
+        || normalized.hintMaxCount !== previousHintMaxCount
+        || normalized.undoEnabled !== previousUndoEnabled
+        || normalized.undoMaxCount !== previousUndoMaxCount;
 
       if (roomStatus.value === "solo" && controller.value) {
         // Settings are a draft until Start; keep the live board and saved evidence.
@@ -3403,16 +4014,20 @@ const App = {
           cancelHintRequest();
           terminateAiWorker();
           persistLocalMatchPreferences(selectedLocalPlayers.value, normalized);
+          if (localMatchStarted.value) scheduleAiMove(gameState.value);
         }
         return;
       }
 
       if (isHost.value && roomStatus.value !== "solo" && roomStatus.value !== "inProgress" && roomStatus.value !== "countdown") {
         const settingsChanged = normalized.playerCount !== previousPlayerCount
+          || normalized.boardShape !== previousBoardShape
           || normalized.gridSize !== previousGridSize
           || normalized.rulesVersion !== previousRulesVersion
           || normalized.turnTimerEnabled !== previousTurnTimerEnabled
-          || normalized.turnTimeLimitSeconds !== previousTurnTimeLimitSeconds;
+          || normalized.turnTimeLimitSeconds !== previousTurnTimeLimitSeconds
+          || normalized.undoEnabled !== previousUndoEnabled
+          || normalized.undoMaxCount !== previousUndoMaxCount;
         const starterChanged = normalized.startPlayer !== previousStartPlayer;
 
         if (settingsChanged) {
@@ -3441,6 +4056,22 @@ const App = {
       terminateAiWorker();
       if (!pending) scheduleAiMove(gameState.value);
     });
+    const handleBoardShapeChange = (shape) => {
+      if (!['triangle', 'hexagon', 'custom'].includes(shape) || settingsLocked.value) return;
+      if (shape === "custom") {
+        if (!selectedTopologyDefinition.value || selectedTopologyGridSize.value !== selectedGridSize.value) selectTopologyPreset("cylinder");
+        else selectTopologyDefinition(selectedTopologyDefinition.value, selectedTopologySource.value || "custom");
+        return;
+      }
+      // Leaving a surface draft must also leave its version marker; otherwise
+      // normalizeGameSettings correctly (but unexpectedly for this click)
+      // continues to treat a legacy button press as an incomplete topology
+      // request.
+      selectedBoardShape.value = shape;
+      selectedRulesVersion.value = APP_DEFAULT_RULES_VERSION;
+      selectedStartingPoints.value = {};
+      setTopologySetupMessage("");
+    };
     const updateLocalPlayer = ({ color, patch }) => {
       if (settingsLocked.value || roomStatus.value !== "solo" || !APP_ALL_PLAYERS.slice(0, selectedPlayerCount.value).includes(color)) return;
       terminateAiWorker();
@@ -3455,12 +4086,14 @@ const App = {
       persistLocalMatchPreferences(selectedLocalPlayers.value, draftGameSettings());
     };
     const updateStartingPoints = (selection) => {
-      if (settingsLocked.value || roomStatus.value !== "solo" || tutorialActive.value || replayMode.value) return;
+      if (settingsLocked.value || tutorialActive.value || replayMode.value) return;
+      if (selectedBoardShape.value === "custom" || selectedRulesVersion.value === "surface-v1") return;
       selectedStartingPoints.value = startingPointSettings({ ...selection, gridSize: selectedGridSize.value, playerCount: selectedPlayerCount.value, boardShape: selectedBoardShape.value });
       startingPointPreviewFresh = true;
       cancelHintRequest();
       terminateAiWorker();
-      persistLocalMatchPreferences(selectedLocalPlayers.value, draftGameSettings());
+      if (roomStatus.value === "solo") persistLocalMatchPreferences(selectedLocalPlayers.value, draftGameSettings());
+      else void networkManager.updateRoomSettings(normalizeAppGameSettings({ ...draftGameSettings(), botCount: roomInfo.value.settings?.botCount ?? 0 })).catch(handleNetworkError);
     };
     const toggleAiDuel = () => {
       if (selectedAiMode.value === "none" || localSetupPending.value || roomStatus.value !== "solo" || tutorialActive.value || replayMode.value || gameState.value.gameOver) return;
@@ -3500,19 +4133,19 @@ const App = {
     const syncSession = () => {
       // Lesson settings must not replace the saved match or online room settings.
       if (tutorialActive.value) return;
+      const sourceSettings = roomStatus.value === "solo"
+        ? currentGameSettings()
+        : roomInfo.value.settings;
+      const normalizedSettings = normalizeAppGameSettings(sourceSettings);
+      const boardDefinition = normalizedSettings.boardDefinition;
+      const boardHash = normalizedSettings.boardHash;
       session.value = {
         ...createAppEmptySession(),
         ...networkManager.getSession(),
         settings: {
-          playerCount: selectedPlayerCount.value,
-          boardShape: selectedBoardShape.value,
-          gridSize: selectedGridSize.value,
-          startPlayer: selectedStartPlayer.value,
-          rulesVersion: selectedRulesVersion.value,
-          turnTimerEnabled: selectedTurnTimerEnabled.value,
-          turnTimeLimitSeconds: selectedTurnTimeLimitSeconds.value,
-          hintEnabled: selectedHintEnabled.value,
-          hintMaxCount: selectedHintMaxCount.value,
+          ...normalizedSettings,
+          ...(boardDefinition ? { boardDefinition } : {}),
+          ...(boardHash ? { boardHash } : {}),
         },
       };
       if (!standaloneTutorial) persistAppSession(session.value);
@@ -3563,10 +4196,11 @@ const App = {
     const guideDockBadge = computed(() => getAppTexts(language.value, uiStyle.value).guideDockBadge);
     const guideEntries = computed(() => createGuideEntries(language.value, uiStyle.value, guideMarkdownOverrides.value));
     const ruleGuideEntry = computed(() => guideEntries.value.find((entry) => entry.key === "rules") ?? null);
+    const topologyGuideEntry = computed(() => guideEntries.value.find((entry) => entry.key === "topology") ?? null);
     const whyGuideEntry = computed(() => guideEntries.value.find((entry) => entry.group === "why") ?? null);
     const thanksGuideEntry = computed(() => guideEntries.value.find((entry) => entry.group === "thanks") ?? null);
     const activeGuideEntry = computed(() => (
-      guideEntries.value.find((entry) => entry.key === activeGuideKey.value) ?? null
+      guideEntries.value.find((entry) => entry.key === activeGuideKey.value || entry.subEntries?.some((sub) => sub.key === activeGuideKey.value || (activeGuideKey.value === "rules-math-topology" && sub.key === "rules-math"))) ?? null
     ));
     const localReady = computed(() => {
       return Boolean(
@@ -3584,52 +4218,489 @@ const App = {
       }));
     });
 
-    function draftGameSettings() {
+    const cloneTopologyJson = (value) => {
+      if (typeof structuredClone === "function") return structuredClone(value);
+      return JSON.parse(JSON.stringify(value));
+    };
+
+    const topologyCompileError = (errors = []) => errors
+      .map((error) => `${error.code ?? "INVALID"}${error.location ? ` @ ${error.location}` : ""}`)
+      .join("; ") || (language.value === "zh" ? "棋盘定义无效。" : "Invalid board definition.");
+
+    // The board definition must name every active seat before it becomes a
+    // room identity.  TopologyGameEngine contains the deterministic graph
+    // distance selector used by normal local creation, so use an isolated
+    // instance to materialize those starts rather than inventing a second
+    // (and potentially server-incompatible) selection rule in the UI.
+    const materializeTopologyDefinition = (definition, playerCount = selectedPlayerCount.value,
+      startPlayer = selectedStartPlayer.value) => {
+      const compiled = compileBoard(definition);
+      if (!compiled.ok) throw new Error(topologyCompileError(compiled.errors));
+      const engine = new GameEngine({
+        compiledBoard: compiled.value,
+        playerCount,
+        startPlayer,
+        rulesVersion: "surface-v1",
+        deferTerritoryUpdates: false,
+      });
+      if (!engine.isTopologyBoard || !engine.boardHash || !engine.boardDefinition) {
+        throw new Error("Topology board runtime did not produce a canonical board identity.");
+      }
+      const finalCheck = compileBoard(engine.boardDefinition);
+      if (!finalCheck.ok || finalCheck.value.boardHash !== engine.boardHash) {
+        throw new Error("Topology board starts did not reproduce a canonical board hash.");
+      }
       return {
-      playerCount: selectedPlayerCount.value,
-      boardShape: selectedBoardShape.value,
-      gridSize: selectedGridSize.value,
-      startPlayer: selectedStartPlayer.value,
-      rulesVersion: selectedRulesVersion.value,
-      turnTimerEnabled: selectedTurnTimerEnabled.value,
-      turnTimeLimitSeconds: selectedTurnTimeLimitSeconds.value,
-      hintEnabled: selectedHintEnabled.value,
-      hintMaxCount: selectedHintMaxCount.value,
-      ...(roomStatus.value === "solo" ? selectedStartingPoints.value : {}),
+        definition: cloneTopologyJson(engine.boardDefinition),
+        boardHash: engine.boardHash,
+        initialPositions: { ...engine.initialPositions },
+      };
+    };
+
+    const selectedTopologySettings = () => {
+      if (!selectedTopologyDefinition.value) {
+        throw new Error("Select, draw, generate, or import a topology board before starting.");
+      }
+      const materialized = materializeTopologyDefinition(selectedTopologyDefinition.value);
+      return {
+        playerCount: selectedPlayerCount.value,
+        boardShape: "custom",
+        botCount: 0,
+        gridSize: selectedGridSize.value,
+        startPlayer: selectedStartPlayer.value,
+        rulesVersion: "surface-v1",
+        topologyProtocolVersion: "board-topology-v1",
+        boardDefinition: materialized.definition,
+        boardHash: materialized.boardHash,
+        // The definition itself carries the fixed raw starts; this duplicate
+        // is canonical IDs for the runtime only and never goes through the
+        // coordinate-only legacy starting-point helper.
+        initialPositions: materialized.initialPositions,
+        turnTimerEnabled: selectedTurnTimerEnabled.value,
+        turnTimeLimitSeconds: selectedTurnTimeLimitSeconds.value,
+        hintEnabled: selectedHintEnabled.value,
+        hintMaxCount: selectedHintMaxCount.value,
+        undoEnabled: selectedUndoEnabled.value,
+        undoMaxCount: selectedUndoMaxCount.value,
+      };
+    };
+
+    function draftGameSettings() {
+      if (selectedBoardShape.value === "custom" || selectedRulesVersion.value === "surface-v1") {
+        // Preserve the topology identity even while an incomplete selection is
+        // being edited.  Callers that would construct a match catch the
+        // explicit missing-definition error above; nothing falls back to a
+        // legacy triangle.
+        if (selectedTopologyDefinition.value) return selectedTopologySettings();
+        return {
+          playerCount: selectedPlayerCount.value,
+          boardShape: "custom",
+          botCount: 0,
+          gridSize: selectedGridSize.value,
+          startPlayer: selectedStartPlayer.value,
+          rulesVersion: "surface-v1",
+          topologyProtocolVersion: "board-topology-v1",
+          turnTimerEnabled: selectedTurnTimerEnabled.value,
+          turnTimeLimitSeconds: selectedTurnTimeLimitSeconds.value,
+          hintEnabled: selectedHintEnabled.value,
+          hintMaxCount: selectedHintMaxCount.value,
+          undoEnabled: selectedUndoEnabled.value,
+          undoMaxCount: selectedUndoMaxCount.value,
+        };
+      }
+      return {
+        playerCount: selectedPlayerCount.value,
+        boardShape: selectedBoardShape.value,
+        gridSize: selectedGridSize.value,
+        startPlayer: selectedStartPlayer.value,
+        rulesVersion: selectedRulesVersion.value,
+        ...(roomStatus.value !== "solo"
+          ? { protectionRule: roomInfo.value.settings?.protectionRule ?? "symmetric-v1" } : {}),
+        turnTimerEnabled: selectedTurnTimerEnabled.value,
+        turnTimeLimitSeconds: selectedTurnTimeLimitSeconds.value,
+        hintEnabled: selectedHintEnabled.value,
+        hintMaxCount: selectedHintMaxCount.value,
+        undoEnabled: selectedUndoEnabled.value,
+        undoMaxCount: selectedUndoMaxCount.value,
+        ...selectedStartingPoints.value,
       };
     }
+
+    const setTopologySetupMessage = (message, error = false) => {
+      topologySetupMessage.value = error ? `ERROR: ${message}` : message;
+    };
+    // Transient feedback is produced in the active language; clear it on a
+    // language switch so an old error cannot linger in the other language.
+    watch(language, () => { topologySetupMessage.value = ""; });
+    const removedSeamMessage = (ids) => ids?.length
+      ? (language.value === "zh" ? `轮廓改变使 ${ids.length} 对粘边失效，已移除：${ids.join("、")}。` : `Contour change invalidated ${ids.length} seam pair(s), removed: ${ids.join(", ")}.`)
+      : "";
+
+    const selectTopologyDefinition = (definition, source = "custom") => {
+      try {
+        const priorShape = selectedBoardShape.value;
+        const materialized = materializeTopologyDefinition(definition);
+        syncingRemoteSettings = true;
+        try {
+          selectedTopologyDefinition.value = materialized.definition;
+          selectedTopologyGridSize.value = selectedGridSize.value;
+          if (source !== "自定义起点" && source !== "custom starts") topologyDefaultSelection.value = cloneTopologyJson(materialized.definition);
+          selectedTopologyHash.value = materialized.boardHash;
+          selectedTopologySource.value = source;
+          topologyDefinitionText.value = JSON.stringify(materialized.definition, null, 2);
+          selectedBoardShape.value = "custom";
+          selectedRulesVersion.value = "surface-v1";
+          // Starts are fixed inside the definition.  Keeping canonical IDs out
+          // of the legacy setup component prevents coordinate coercion.
+          selectedStartingPoints.value = { startingPointMode: "topology", initialPositions: materialized.initialPositions };
+          selectedRoomBotCount.value = 0;
+          selectedLocalPlayers.value = normalizeLocalPlayers(
+            selectedLocalPlayers.value,
+            selectedPlayerCount.value,
+            "custom",
+          );
+        } finally {
+          syncingRemoteSettings = false;
+        }
+        if (priorShape === "custom" && isHost.value && roomStatus.value !== "solo"
+          && roomStatus.value !== "inProgress" && roomStatus.value !== "countdown") {
+          void networkManager.updateRoomSettings(normalizeAppGameSettings({ ...draftGameSettings(), botCount: 0 })).catch(handleNetworkError);
+        }
+        setTopologySetupMessage(language.value === "zh" ? "棋盘已验证。" : "Board validated.");
+        return materialized;
+      } catch (error) {
+        setTopologySetupMessage(language.value === "zh" ? `棋盘验证失败，请检查轮廓、粘边和起点。${topologyCompileError(error?.errors ?? [])}` : (error?.message ?? String(error)), true);
+        return null;
+      }
+    };
+
+    const selectTopologyPreset = (name) => {
+      try {
+        const definition = createSurfacePreset(name, { gridSize: selectedGridSize.value });
+        return selectTopologyDefinition(definition, name);
+      } catch (error) {
+        setTopologySetupMessage(language.value === "zh" ? "无法生成这个曲面预设，请检查尺寸后重试。" : (error?.message ?? String(error)), true);
+        return null;
+      }
+    };
+
+    const topologyGeometrySignature = (definition) => JSON.stringify({
+      faces: randomBoardGeometrySignature(definition),
+      seams: (definition?.seamPairs ?? []).map(pair => {
+        const edges = [pair.edgeOccurrenceA, pair.edgeOccurrenceB].sort();
+        return [edges, pair.endpointMap];
+      }).sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))),
+    });
+    let topologyRandomCounter = 0;
+    const generateTopologyBoard = () => {
+      const entropy = new Uint32Array(2);
+      if (globalThis.crypto?.getRandomValues) globalThis.crypto.getRandomValues(entropy);
+      else { entropy[0] = Math.floor(Math.random() * 0x100000000); entropy[1] = Date.now() >>> 0; }
+      topologyRandomSeed.value = `${Date.now()}-${++topologyRandomCounter}-${entropy[0]}-${entropy[1]}`;
+      const generated = generateBoard({
+        gridSize: selectedGridSize.value,
+        playerCount: selectedPlayerCount.value,
+        roughness: 0.45,
+        minimumChannelWidth: 2,
+        minStartDistance: 2,
+        maxAttempts: 24,
+      }, topologyRandomSeed.value, "random-board-v4");
+      if (!generated.ok) {
+        setTopologySetupMessage(topologyCompileError(generated.errors), true);
+        return null;
+      }
+      if (selectedTopologyDefinition.value && topologyGeometrySignature(generated.definition) === topologyGeometrySignature(selectedTopologyDefinition.value)) {
+        setTopologySetupMessage(language.value === "zh" ? "生成结果与当前棋盘相同，请重试。" : "The generated board matches the current board; please retry.", true);
+        return null;
+      }
+      const selected = selectTopologyDefinition(generated.definition, language.value === "zh" ? "随机棋盘" : "random board");
+      if (selected) {
+        setTopologySetupMessage(language.value === "zh" ? "随机棋盘已生成。" : "Random board generated.");
+      }
+      return selected;
+    };
+
+    const handleGridSizeChange = (size) => {
+      if (settingsLocked.value || !APP_GRID_SIZE_OPTIONS.includes(size) || size === selectedGridSize.value) return;
+      const previousSize = selectedGridSize.value;
+      const previousDraft = topologyDraft.value;
+      topologyDraftsBySize.set(previousSize, previousDraft);
+      topologyDraft.value = topologyDraftsBySize.get(size) ?? createBoardDraft();
+      selectedGridSize.value = size;
+      if (selectedBoardShape.value === "custom") {
+        // Rebuild a selected preset at the new size. Random maps remain
+        // random; hand-drawn drafts stay cached separately for each size.
+        const oldDefinition = selectedTopologyDefinition.value;
+        const oldPreset = oldDefinition?.topology?.preset;
+        const supportedPreset = ["cylinder", "mobius", "torus", "klein-bottle", "tetrahedron", "cone", "sphere"].includes(oldPreset);
+        const wasRandom = Boolean(oldDefinition?.generator);
+        const selected = supportedPreset ? selectTopologyPreset(oldPreset)
+          : wasRandom ? generateTopologyBoard() : selectTopologyPreset("cylinder");
+        if (!selected) {
+          selectedGridSize.value = previousSize;
+          topologyDraft.value = previousDraft;
+          return;
+        }
+        setTopologySetupMessage(language.value === "zh"
+          ? (supportedPreset ? "尺寸已更改，保留所选曲面并恢复其默认起点；手绘草稿按尺寸保留。"
+            : wasRandom ? "尺寸已更改，已生成新的随机地图及默认起点；手绘草稿按尺寸保留。"
+            : "尺寸已更改，已选圆柱；手绘草稿按尺寸保留，可切回原尺寸继续编辑。")
+          : (supportedPreset ? "Size changed; the selected surface is retained with its default starts. Drawn drafts are kept per size."
+            : wasRandom ? "Size changed; a new random map and its starts were generated. Drawn drafts are kept per size."
+            : "Size changed; a cylinder was selected. Drawn drafts are kept per size and can be resumed at the original size."));
+      }
+    };
+    const updateTopologyStarts = (options) => {
+      if (settingsLocked.value || !selectedTopologyDefinition.value) return;
+      try {
+        const compiled = compileBoard(options.mode === "default"
+          ? (topologyDefaultSelection.value ?? topologyDefaultDefinition(selectedTopologyDefinition.value, selectedGridSize.value)) : selectedTopologyDefinition.value);
+        if (!compiled.ok) throw new Error(topologyCompileError(compiled.errors));
+        const definition = createTopologyStartingDefinition(compiled.value, { ...options, playerCount: selectedPlayerCount.value });
+        selectTopologyDefinition(definition, language.value === "zh" ? "自定义起点" : "custom starts");
+      } catch (error) {
+        const messages = { START_ROOTS_FULL: ["该方已有 6 个起点。", "This player already has 6 starts."], INSUFFICIENT_START_VERTICES: ["没有可用棋位，起点未更改。", "No unclaimed point is available; starts were not changed."], INVALID_START_PLAYER: ["请先选择一方。", "Select a player first."] };
+        const message = messages[error?.code];
+        setTopologySetupMessage(message ? message[language.value === "zh" ? 0 : 1] : (language.value === "zh" ? "起点无效，请检查各方起点数量及位置。" : (error?.message ?? String(error))), true);
+      }
+    };
+    const addTopologyDraftVertex = (coordinate = [topologyDraftX.value, topologyDraftY.value]) => {
+      const result = addBoundaryVertex(topologyDraft.value, coordinate);
+      if (!result.ok) {
+        const messages = { NON_LATTICE_EDGE: "请沿相邻的点画边。", SELF_TOUCH: "边界不能重复经过同一个点。", SELF_INTERSECTION: "边界不能与已有线段相交。" };
+        setTopologySetupMessage(language.value === "zh" ? (messages[result.code] ?? `无法修改轮廓。（${result.code}）`) : (result.detail ?? result.code), true);
+        return false;
+      }
+      topologyDraft.value = result.draft;
+      setTopologySetupMessage("");
+      return true;
+    };
+
+    const undoTopologyDraftVertex = () => {
+      const result = undoBoundaryVertex(topologyDraft.value);
+      if (!result.ok) {
+        setTopologySetupMessage(language.value === "zh" ? `无法撤销当前操作。（${result.code}）` : (result.detail ?? result.code), true);
+        return false;
+      }
+      if (result.definition && !selectTopologyDefinition(result.definition, language.value === "zh" ? "绘制边界粘合" : "drawn boundary seams")) return false;
+      topologyDraft.value = result.draft;
+      setTopologySetupMessage("");
+      return true;
+    };
+
+    const resetTopologyDraft = () => {
+      const result = cancelBoardDraft(topologyDraft.value);
+      topologyDraft.value = result.draft;
+      setTopologySetupMessage("");
+      return true;
+    };
+
+    const newTopologyDraftRing = () => {
+      const result = startBoundaryRing(topologyDraft.value);
+      if (!result.ok) { setTopologySetupMessage(language.value === "zh" ? `请先闭合当前轮廓。（${result.code}）` : (result.detail ?? result.code), true); return false; }
+      topologyDraft.value = result.draft;
+      setTopologySetupMessage(language.value === "zh" ? "新轮廓闭合前保留当前已选地图。" : "The selected board remains in place until the new contour is closed.");
+      return true;
+    };
+    const deleteTopologyDraftRing = (index) => {
+      const result = deleteBoundaryRing(topologyDraft.value, index);
+      if (!result.ok) { setTopologySetupMessage(language.value === "zh" ? `无法删除轮廓。（${result.code}）` : (result.detail ?? result.code), true); return false; }
+      if (result.definition) {
+        const compiled = compileBoard(result.definition);
+        if (!compiled.ok) { setTopologySetupMessage(topologyCompileError(compiled.errors), true); return false; }
+        if (!selectTopologyDefinition(result.definition, language.value === "zh" ? "绘制边界" : "drawn boundary")) return false;
+      }
+      topologyDraft.value = result.draft;
+      if (result.removedSeams?.length) setTopologySetupMessage(removedSeamMessage(result.removedSeams));
+      else if (!result.definition) setTopologySetupMessage(language.value === "zh" ? "轮廓草稿已更新；当前已选地图保留到新轮廓闭合。" : "Draft updated; the selected board remains until a new contour is closed.");
+      return true;
+    };
+    const closeTopologyDraft = () => {
+      const result = closeBoundaryDraft(topologyDraft.value);
+      if (!result.ok) {
+        const messages = { DEGENERATE_BOUNDARY: "边界至少需要三个不共线的点。", OPEN_BOUNDARY: "请先画到起点旁的相邻点，再点击起点闭合。", SELF_INTERSECTION: "闭合线不能与已有边界相交。", EMPTY_INTERIOR: "边界内需要包含可用的三角格。" };
+        setTopologySetupMessage(language.value === "zh" ? (messages[result.code] ?? `无法闭合轮廓。（${result.code}）`) : (result.detail ?? result.code), true);
+        return false;
+      }
+      const compiled = compileBoard(result.definition);
+      if (!compiled.ok) {
+        setTopologySetupMessage(topologyCompileError(compiled.errors), true);
+        return false;
+      }
+      const selected = selectTopologyDefinition(result.definition, language.value === "zh" ? "绘制边界" : "drawn boundary");
+      if (!selected) return false;
+      topologyDraft.value = result.draft;
+      if (result.removedSeams?.length) setTopologySetupMessage(removedSeamMessage(result.removedSeams));
+      return true;
+    };
+
+    const addTopologyDraftSeam = ({ edgeOccurrenceA, edgeOccurrenceB, endpointMap } = {}) => {
+      const usedIds = new Set((topologyDraft.value.seamPairs ?? []).map(pair => pair.id));
+      let seamNumber = 1;
+      while (usedIds.has(`seam:${seamNumber}`)) seamNumber += 1;
+      const nextSeamId = `seam:${seamNumber}`;
+      const result = addSeamPair(topologyDraft.value, {
+        id: nextSeamId,
+        edgeOccurrenceA,
+        edgeOccurrenceB,
+        endpointMap,
+      });
+      if (!result.ok) {
+        setTopologySetupMessage(language.value === "zh" ? `无法粘合：请检查边是否已使用，并尝试更换边或箭头方向。（${result.code}）` : (result.detail ?? result.code), true);
+        return false;
+      }
+      // Compile before committing either the visible draft or the active
+      // selection, so an illegal surface never replaces an already playable
+      // board merely because it was clicked in the editor.
+      const selected = selectTopologyDefinition(result.definition,
+        language.value === "zh" ? "绘制边界粘合" : "drawn boundary seams");
+      if (!selected) {
+        if (language.value === "zh") topologySetupMessage.value = `ERROR: 无法按此方向粘合，请重新选择边或反转箭头。${topologySetupMessage.value.replace(/^ERROR:\s*/, "")}`;
+        return false;
+      }
+      topologyDraft.value = result.draft;
+      return true;
+    };
+
+    const loadTopologyDefinitionText = () => {
+      try {
+        const definition = JSON.parse(topologyDefinitionText.value);
+        return Boolean(selectTopologyDefinition(definition,
+          language.value === "zh" ? "导入 JSON" : "imported JSON"));
+      } catch (error) {
+        setTopologySetupMessage(language.value === "zh" ? "无法读取棋盘 JSON，请检查格式。" : (error?.message ?? String(error)), true);
+        return false;
+      }
+    };
+
     const currentGameSettings = () => roomStatus.value === "solo" && !tutorialActive.value
       ? { ...activeLocalSettings.value } : draftGameSettings();
-    const currentLocalMatch = () => ({ players: activeLocalPlayers.value, started: localMatchStarted.value, paused: aiDuelPaused.value });
+    const currentLocalMatch = () => ({ players: activeLocalPlayers.value, started: localMatchStarted.value, paused: aiDuelPaused.value, undo: undoUsage.value });
+    const topologySessionMetadata = () => ({
+      startPlayer: activeLocalSettings.value?.startPlayer,
+      settings: {
+        turnTimerEnabled: activeLocalSettings.value?.turnTimerEnabled,
+        turnTimeLimitSeconds: activeLocalSettings.value?.turnTimeLimitSeconds,
+        hintEnabled: activeLocalSettings.value?.hintEnabled,
+        hintMaxCount: activeLocalSettings.value?.hintMaxCount,
+        undoEnabled: activeLocalSettings.value?.undoEnabled,
+        undoMaxCount: activeLocalSettings.value?.undoMaxCount,
+      },
+      match: currentLocalMatch(),
+    });
+    const isTopologyLocalMatch = () => Boolean(controller.value?.engine?.isTopologyBoard
+      || isTopologyGameSettings(currentGameSettings()));
+    const topologyActionFromControllerAction = (action, boardHash = controller.value?.engine?.boardHash) => {
+      if (!action?.type) return null;
+      if (action.type === "move" || action.type === "player_move") {
+        const vertexId = action.vertexId ?? action.point;
+        return typeof vertexId === "string" && typeof boardHash === "string"
+          ? { type: "player_move", vertexId, boardHash }
+          : null;
+      }
+      if (action.type === "skip" || action.type === "player_skip") return { type: "player_skip" };
+      if (action.type === "resign" || action.type === "player_resign") {
+        const color = action.color ?? action.player;
+        return typeof color === "string" ? { type: "player_resign", color } : null;
+      }
+      return null;
+    };
+    const topologyActionsForController = (actions, boardHash) => actions.map((action) => {
+      const normalized = topologyActionFromControllerAction(action, boardHash);
+      if (!normalized) throw new Error("Topology action history is malformed.");
+      return normalized;
+    });
+    const persistTopologyMatch = () => {
+      const engine = controller.value?.engine;
+      if (!engine?.isTopologyBoard) return false;
+      try {
+        const session = createTopologyLocalGameSession(
+          engine.encodeTopologyState(),
+          topologyActionsForController(localGameActions.value, engine.boardHash),
+          topologySessionMetadata(),
+        );
+        topologyLocalSession = session;
+        return persistTopologyLocalGameSession(session);
+      } catch (error) {
+        console.warn("Could not persist topology local match.", error);
+        return false;
+      }
+    };
     const saveLocalMatch = () => {
       if (roomStatus.value !== "solo" || tutorialActive.value || localGameRestoring.value || replayMode.value) return;
+      if (isTopologyLocalMatch()) {
+        persistTopologyMatch();
+        return;
+      }
       persistLocalGameSession(createLocalGameSession(currentGameSettings(), localGameActions.value, currentLocalMatch()));
     };
     const startLocalMatch = async () => {
       if (!controller.value || settingsLocked.value || roomStatus.value !== "solo" || localGameRestoring.value) return false;
-      terminateAiWorker();
-      cancelHintRequest();
       clearLocalGameNotice();
       setActionFeedback("", "neutral");
       localGameRestoring.value = true;
+      let stoppedSearch = false;
       try {
         // A new random match gets a fresh opening. A pending preview is used
         // exactly as displayed, and saved matches never reroll on restoration.
-        if (!localSetupPending.value && !startingPointPreviewFresh && selectedStartingPoints.value.startingPointMode === "random") {
+        if (selectedBoardShape.value !== "custom" && localMatchStarted.value && !localSettingsChanged.value
+          && !startingPointPreviewFresh && selectedStartingPoints.value.startingPointMode === "random") {
           selectedStartingPoints.value = { startingPointMode: "random", initialPositions: randomInitialPositions(selectedGridSize.value, selectedPlayerCount.value, Math.random, selectedBoardShape.value) };
         }
-        activeLocalSettings.value = normalizeAppGameSettings(draftGameSettings());
-        activeLocalPlayers.value = normalizeLocalPlayers(selectedLocalPlayers.value, activeLocalSettings.value.playerCount, activeLocalSettings.value.boardShape);
+        const pendingSettings = draftGameSettings();
+        if (isTopologyGameSettings(pendingSettings) && !pendingSettings.boardDefinition) {
+          throw new Error(language.value === "zh"
+            ? "请先选择、绘制、生成或导入一个有效的拓扑棋盘。"
+            : "Select, draw, generate, or import a valid topology board first.");
+        }
+        const nextSettings = prepareTopologyNewMatchSettings(normalizeAppGameSettings(pendingSettings));
+        const nextPlayers = normalizeLocalPlayers(selectedLocalPlayers.value, nextSettings.playerCount, nextSettings.boardShape);
+        if (isTopologyGameSettings(nextSettings)) {
+          // Check every seat on an isolated initial position. Use precisely the
+          // definition that will be committed, including all user-chosen roots.
+          // The controller also removes the legacy first-root fields when the
+          // definition carries its complete roots.
+          const candidateOptions = { ...nextSettings, deferTerritoryUpdates: false };
+          if (Object.keys(candidateOptions.boardDefinition?.startingVertices ?? {}).length) delete candidateOptions.initialPositions;
+          const candidate = new GameEngine(candidateOptions);
+          const blockedPlayers = candidate.activePlayers.filter((player) => candidate.getLegalMoves(player).length === 0);
+          if (blockedPlayers.length) {
+            const names = blockedPlayers.map((player) => formatAppPlayerName(player, language.value, uiStyle.value)).join(language.value === "zh" ? "、" : ", ");
+            const message = language.value === "zh"
+              ? `该尺寸和起点布局使部分玩家开局无路可走（${names}），请增大棋盘、减少人数或调整起点。`
+              : `Some players have no legal opening move at this size and starting layout (${names}). Choose a larger board, fewer players, or different starts.`;
+            setTopologySetupMessage(message, true);
+            throw new Error(message);
+          }
+          if (topologySetupMessage.value.startsWith("ERROR:")) setTopologySetupMessage("");
+        }
+        terminateAiWorker();
+        cancelHintRequest();
+        stoppedSearch = true;
+        // Construct the candidate first. A rejected configuration must not
+        // erase the saved match or replace its active player/settings metadata.
+        const nextState = controller.value.setGameConfig(nextSettings, true);
+        if (isTopologyGameSettings(nextSettings)) {
+          selectedTopologyDefinition.value = cloneTopologyJson(nextSettings.boardDefinition);
+          selectedTopologyHash.value = nextSettings.boardHash;
+        }
+        activeLocalSettings.value = nextSettings;
+        activeLocalPlayers.value = nextPlayers;
         localMatchStarted.value = true;
         aiDuelPaused.value = false;
         clearSavedLocalGame();
-        gameState.value = controller.value.setGameConfig(activeLocalSettings.value, true);
+        gameState.value = nextState;
         startingPointPreviewFresh = false;
         localGamePositionRevision.value = gameState.value.positionRevision;
         overlayResult.value = null;
         resultModalDismissed.value = false;
         resetHintUsage();
         await nextTick();
+      } catch (error) {
+        setActionFeedback(error?.message ?? String(error), "error");
+        localGameRestoring.value = false;
+        if (stoppedSearch) scheduleAiMove(gameState.value);
+        return false;
       } finally { localGameRestoring.value = false; }
       persistLocalMatchPreferences(selectedLocalPlayers.value, draftGameSettings());
       saveLocalMatch();
@@ -3661,11 +4732,14 @@ const App = {
 
     const clearSavedLocalGame = () => {
       localGameActions.value = [];
+      undoUsage.value = normalizeUndoUsage();
       contributionContext = null;
       contributionAssisted = false;
       contributionProfileSignature = null;
       localGamePositionRevision.value = -1;
+      topologyLocalSession = null;
       clearLocalGameSession();
+      clearTopologyLocalGameSession();
     };
 
     const persistCurrentLocalGame = (nextState) => {
@@ -3687,31 +4761,71 @@ const App = {
         return;
       }
 
+      if (controller.value?.engine?.isTopologyBoard) {
+        const engine = controller.value.engine;
+        const topologyAction = topologyActionFromControllerAction(action, engine.boardHash);
+        if (!topologyAction) {
+          console.warn("Topology controller emitted an invalid local action.", action);
+          return;
+        }
+        let nextSession;
+        try {
+          const encodedState = engine.encodeTopologyState();
+          const baseSession = topologyLocalSession ?? createTopologyLocalGameSession(
+            encodedState,
+            topologyActionsForController(localGameActions.value, engine.boardHash),
+            topologySessionMetadata(),
+          );
+          // appendTopologyLocalGameAction validates the action family and the
+          // canonical board identity while the state is still isolated.
+          nextSession = appendTopologyLocalGameAction(
+            baseSession,
+            topologyAction,
+            encodedState,
+            topologySessionMetadata(),
+          );
+        } catch (error) {
+          console.warn("Could not append topology local action.", error);
+          return;
+        }
+        if (!nextSession) return;
+        const nextUndoUsage = recordUndoAction(undoUsage.value, action.player);
+        persistTopologyLocalGameSession(nextSession);
+        topologyLocalSession = nextSession;
+        undoUsage.value = nextUndoUsage;
+        localGameActions.value = [...localGameActions.value, topologyAction];
+        localGamePositionRevision.value = nextState.positionRevision;
+        return;
+      }
+
+      const nextUndoUsage = recordUndoAction(undoUsage.value, action.player);
+      const nextMatch = { ...currentLocalMatch(), undo: nextUndoUsage };
       const nextSession = localGameActions.value.length === 0
-        ? createLocalGameSession(currentGameSettings(), [action], currentLocalMatch())
+        ? createLocalGameSession(currentGameSettings(), [action], nextMatch)
         : appendLocalGameAction(
-          createLocalGameSession(currentGameSettings(), localGameActions.value, currentLocalMatch()),
+          createLocalGameSession(currentGameSettings(), localGameActions.value, nextMatch),
           action,
         );
       if (!nextSession) {
         return;
       }
 
-      if (persistLocalGameSession(nextSession)) {
-        localGameActions.value = nextSession.actions;
-        localGamePositionRevision.value = nextState.positionRevision;
-        if (contribution.enabled) {
-          const actors = localMatchActors(activeLocalPlayers.value, activeLocalSettings.value.playerCount, activeLocalSettings.value.gridSize, activeLocalSettings.value.boardShape);
-          const signature = JSON.stringify(actors);
-          if (!contributionContext) {
-            contributionContext = { source: "local", actors, mixedProfiles: nextSession.actions.length > 1, hintsEnabled: selectedHintEnabled.value || contributionAssisted };
-            contributionProfileSignature = signature;
-          } else if (signature !== contributionProfileSignature) contributionContext.mixedProfiles = true;
-          contributionContext.hintsEnabled ||= selectedHintEnabled.value || contributionAssisted;
-          if (nextState.gameOver) {
-            void contribution.enqueue(currentGameSettings(), nextSession.actions, contributionContext)
-              .then(retryContributions).catch(() => { contribution.status = "retry"; contribution.save(); });
-          }
+      // Keep the in-memory history usable even if browser storage is full.
+      persistLocalGameSession(nextSession);
+      undoUsage.value = nextUndoUsage;
+      localGameActions.value = nextSession.actions;
+      localGamePositionRevision.value = nextState.positionRevision;
+      if (contribution.enabled) {
+        const actors = localMatchActors(activeLocalPlayers.value, activeLocalSettings.value.playerCount, activeLocalSettings.value.gridSize, activeLocalSettings.value.boardShape);
+        const signature = JSON.stringify(actors);
+        if (!contributionContext) {
+          contributionContext = { source: "local", actors, mixedProfiles: nextSession.actions.length > 1, hintsEnabled: selectedHintEnabled.value || contributionAssisted };
+          contributionProfileSignature = signature;
+        } else if (signature !== contributionProfileSignature) contributionContext.mixedProfiles = true;
+        contributionContext.hintsEnabled ||= selectedHintEnabled.value || contributionAssisted;
+        if (nextState.gameOver) {
+          void contribution.enqueue(currentGameSettings(), nextSession.actions, contributionContext)
+            .then(retryContributions).catch(() => { contribution.status = "retry"; contribution.save(); });
         }
       }
     };
@@ -3721,6 +4835,13 @@ const App = {
       actionFeedbackTone.value = tone;
     };
 
+    // Transient feedback is already formatted in the language active when it
+    // was produced. Clear it on a language change without touching the match.
+    watch(language, () => {
+      clearLocalGameNotice();
+      setActionFeedback("");
+    });
+
     const stopReplayPlayback = () => {
       if (replayPlaybackId !== null) {
         globalThis.clearInterval(replayPlaybackId);
@@ -3729,22 +4850,52 @@ const App = {
       replayPlaying.value = false;
     };
 
-    const toControllerReplayActions = (document) => document.actions.map((action) => ({
-      type: action.type === "move" ? "player_move" : action.type === "skip" ? "player_skip" : "player_resign",
-      ...(action.type === "move" ? { point: [...action.point] } : {}),
-      ...(action.type === "resign" ? { color: action.actor } : {}),
-    }));
+    const isTopologyReplayDocument = (document) => document?.format === TOPOLOGY_REPLAY_FORMAT;
+    const topologyReplaySettings = (document) => {
+      const decoded = decodeTopologyState(document?.initialState?.topologyState);
+      return normalizeAppGameSettings({
+        playerCount: Object.keys(decoded.ruleState.startingVertices ?? {}).length,
+        boardShape: "custom",
+        rulesVersion: "surface-v1",
+        topologyProtocolVersion: "board-topology-v1",
+        boardDefinition: decoded.board.definition,
+        boardHash: decoded.boardHash,
+        startPlayer: decoded.ruleState.currentPlayer ?? "BLACK",
+        initialPositions: decoded.ruleState.startingVertices,
+      });
+    };
+    const toControllerReplayActions = (document) => {
+      if (isTopologyReplayDocument(document)) {
+        return document.actions.map((action) => ({
+          type: action.type === "move" ? "player_move" : action.type === "skip" ? "player_skip" : "player_resign",
+          ...(action.type === "move" ? { vertexId: action.vertexId, boardHash: document.boardHash } : {}),
+          ...(action.type === "resign" ? { color: action.actor } : {}),
+        }));
+      }
+      return document.actions.map((action) => ({
+        type: action.type === "move" ? "player_move" : action.type === "skip" ? "player_skip" : "player_resign",
+        ...(action.type === "move" ? { point: [...action.point] } : {}),
+        ...(action.type === "resign" ? { color: action.actor } : {}),
+      }));
+    };
 
     const restoreReplayPrefix = (cursor = replayCursor.value) => {
       if (!controller.value || !replayDocument.value) {
         return false;
       }
+      cancelAiComparison();
+      aiComparison.value = null;
+      aiComparisonError.value = "";
+      replayInspectionPoint.value = null;
       const boundedCursor = Math.max(0, Math.min(Number(cursor) || 0, replayActions.value.length));
       replayRestoring.value = true;
       terminateAiWorker();
       try {
+        const settings = isTopologyReplayDocument(replayDocument.value)
+          ? topologyReplaySettings(replayDocument.value)
+          : replayDocument.value.config;
         const restored = controller.value.restoreMatchState({
-          settings: replayDocument.value.config,
+          settings,
           actions: replayActions.value.slice(0, boundedCursor),
         });
         if (!restored.success) {
@@ -3769,8 +4920,15 @@ const App = {
       replayBusy.value = true;
       replayError.value = "";
       try {
-        const document = await createReplayDocument(currentGameSettings(), localGameActions.value);
-        downloadReplayDocument(document);
+        const settings = currentGameSettings();
+        const document = isTopologyGameSettings(settings)
+          ? await createTopologyReplayDocument(settings,
+            topologyActionsForController(localGameActions.value, settings.boardHash))
+          : await createReplayDocument(settings, localGameActions.value, {
+            actors: localMatchActors(activeLocalPlayers.value, settings.playerCount, settings.gridSize, settings.boardShape),
+          });
+        downloadReplayDocument(document, isTopologyGameSettings(settings)
+          ? "lifeline-topology-replay.json" : "lifeline-replay.json");
         setActionFeedback(language.value === "zh" ? "棋谱已导出。" : "Replay exported.", "success");
       } catch (error) {
         replayError.value = error?.message ?? String(error);
@@ -3784,7 +4942,15 @@ const App = {
       replayBusy.value = true;
       replayError.value = "";
       try {
-        const result = await parseAndValidateReplay(text);
+        let parsed;
+        try {
+          parsed = JSON.parse(String(text));
+        } catch {
+          parsed = null;
+        }
+        const result = parsed?.format === TOPOLOGY_REPLAY_FORMAT
+          ? await validateTopologyReplayDocument(parsed)
+          : await parseAndValidateReplay(text);
         if (!result.success) {
           replayError.value = language.value === "zh"
             ? (result.eventSeq ? `棋谱校验失败（第 ${result.eventSeq} 步）：${result.reason}` : `棋谱校验失败：${result.reason}`)
@@ -3794,13 +4960,19 @@ const App = {
         if (replayMode.value || roomStatus.value !== "solo" || tutorialActive.value) return;
         replayDocument.value = result.document;
         replaySource.value = "imported";
-        replayActions.value = result.actions;
+        replayActions.value = isTopologyReplayDocument(result.document)
+          ? result.actions.map((action) => ({
+            ...action,
+            ...(action.type === "player_move" ? { boardHash: result.boardHash } : {}),
+          }))
+          : result.actions;
         replayCursor.value = 0;
         cancelAiComparison();
         aiComparison.value = null;
         aiComparisonError.value = "";
         replayInspectionPoint.value = null;
-        setActionFeedback(language.value === "zh" ? `棋谱已验证，共 ${result.eventCount} 步。点击“复盘导入棋谱”查看。` : `Replay verified: ${result.eventCount} steps. Choose “Review imported replay” to inspect it.`, "success");
+        const eventCount = result.eventCount ?? result.actions?.length ?? 0;
+        setActionFeedback(language.value === "zh" ? `棋谱已验证，共 ${eventCount} 步。点击“复盘导入棋谱”查看。` : `Replay verified: ${eventCount} steps. Choose “Review imported replay” to inspect it.`, "success");
       } catch (error) {
         replayError.value = error?.message ?? String(error);
       } finally {
@@ -3824,7 +4996,12 @@ const App = {
           const sourceRevision = gameState.value.positionRevision;
           const sourceSettings = currentGameSettings();
           const sourceActions = JSON.parse(JSON.stringify(localGameActions.value));
-          const document = await createReplayDocument(sourceSettings, sourceActions);
+          const document = isTopologyGameSettings(sourceSettings)
+            ? await createTopologyReplayDocument(sourceSettings,
+              topologyActionsForController(sourceActions, sourceSettings.boardHash))
+            : await createReplayDocument(sourceSettings, sourceActions, {
+              actors: localMatchActors(activeLocalPlayers.value, sourceSettings.playerCount, sourceSettings.gridSize, sourceSettings.boardShape),
+            });
           if (roomStatus.value !== "solo" || networkBusy.value || tutorialActive.value
             || sourceController !== controller.value || sourceEngine !== controller.value?.engine
             || sourceRevision !== gameState.value.positionRevision
@@ -3840,6 +5017,13 @@ const App = {
         liveReplayRestore = {
           settings: currentGameSettings(),
           actions: [...localGameActions.value],
+          // A topology match needs its complete rule state, including roots,
+          // Superko history and current player; local actions are not a
+          // legacy coordinate replay and must not be coerced into one.
+          ...(controller.value.engine?.isTopologyBoard ? {
+            topologyState: controller.value.engine.encodeTopologyState(),
+            lastAction: controller.value.lastAction ? cloneTopologyJson(controller.value.lastAction) : null,
+          } : {}),
           hintRemainingCount: hintRemainingCount.value,
         };
         stopReplayPlayback();
@@ -3878,7 +5062,12 @@ const App = {
       replayInspectionPoint.value = null;
       replayRestoring.value = true;
       try {
-        const restored = controller.value.restoreMatchState(liveReplayRestore);
+        const restored = liveReplayRestore.topologyState
+          ? controller.value.restoreTopologyState(liveReplayRestore.topologyState, {
+            startPlayer: liveReplayRestore.settings?.startPlayer,
+            lastAction: liveReplayRestore.lastAction,
+          })
+          : controller.value.restoreMatchState(liveReplayRestore);
         if (!restored.success) {
           replayError.value = language.value === "zh"
             ? `退出复盘时无法恢复当前对局：${restored.reason}`
@@ -3960,7 +5149,8 @@ const App = {
     });
 
     const runAiComparison = async () => {
-      if (aiComparisonBusy.value || !replayMode.value || !controller.value?.engine || controller.value.engine.playerCount >= 4) {
+      if (aiComparisonBusy.value || !replayMode.value || !controller.value?.engine
+        || (!controller.value.engine.isTopologyBoard && controller.value.engine.playerCount >= 4)) {
         return;
       }
 
@@ -3974,7 +5164,10 @@ const App = {
       const runs = [];
 
       try {
-        const configurations = [
+        const configurations = sourceEngine.isTopologyBoard ? [
+          { id: "topology-2", strategy: "topology-generic", label: language.value === "zh" ? "拓扑搜索 · 深度 2" : "Topology search · depth 2", depth: 2, timeLimitMs: 3000 },
+          { id: "topology-3", strategy: "topology-generic", label: language.value === "zh" ? "拓扑搜索 · 深度 3" : "Topology search · depth 3", depth: 3, timeLimitMs: 3000 },
+        ] : [
           { id: "greedy", strategy: "greedy", depth: 1 },
           { id: "mcts-64", strategy: "mcts", depth: 0, simulations: 64, rolloutDepth: 40 },
           { id: "minimax-2", strategy: "minimax", depth: 2 },
@@ -3984,7 +5177,7 @@ const App = {
         const neuralUnsupported = sourceEngine.playerCount !== 2 || sourceEngine.boardShape !== "triangle" || sourceEngine.gridSize < 5 || sourceEngine.gridSize > 15
           ? "研究神经模型仅支持双人 5–15 边长三角形棋盘。"
           : "";
-        configurations.push(...[
+        if (!sourceEngine.isTopologyBoard) configurations.push(...[
           ...RESEARCH_FAMILIES.flatMap((family) => ["legacy", ...TRANSFER_SEEDS.map(String)].map((version) => {
             const profile = researchProfile(family, version);
             return { ...profile, id: profile.modelId, unavailableMessage: neuralUnsupported };
@@ -4045,13 +5238,14 @@ const App = {
             rolloutDepth: configuration.rolloutDepth ?? null,
             elapsedMs: Math.max(0, Math.round(finishedAt - startedAt)),
             moves: (result.message.moves ?? []).map((move) => ({
-              point: Array.isArray(move.point) ? [...move.point] : null,
+              point: typeof move.vertexId === "string" ? move.vertexId : typeof move.point === "string" ? move.point : Array.isArray(move.point) ? [...move.point] : null,
               type: move.type ?? "move",
               score: Number.isFinite(move.score) ? move.score : null,
               visits: Number.isInteger(move.visits) ? move.visits : null,
               meanValue: Number.isFinite(move.meanValue) ? move.meanValue : null,
               prior: Number.isFinite(move.prior) ? move.prior : null,
-            })).filter((move) => Array.isArray(move.point) || move.type === "pass"),
+            })).filter((move) => typeof move.point === "string" || Array.isArray(move.point) || move.type === "pass"),
+            searchInfo: result.message.searchInfo ?? null,
           });
           aiComparison.value = {
             player: aiPlayer,
@@ -4151,17 +5345,91 @@ const App = {
     const leaveTutorial = async (completed) => {
       if (!tutorialActive.value || !controller.value || localGameRestoring.value) return false;
       let restore = tutorialReturnSession;
+      let restoredSettings = null;
+      let restoredMatch = null;
+      let restoredActions = [];
       let savedMatchUnavailable = false;
       localGameRestoring.value = true;
       try {
         controller.value.setReadOnlyMode(false);
-        let restored = controller.value.restoreMatchState(restore);
-        if (!restored.success) {
-          savedMatchUnavailable = true;
-          restore = createLocalGameSession(normalGameSettings);
+        let restored;
+        if (tutorialReturnTopologySession) {
+          // A topology session is a full rules state, not a coordinate replay
+          // prefix.  Do not send it through restoreMatchState: that legacy
+          // route can discard Superko/history and may recreate a triangle
+          // using a current player as an opening player.
+          let decoded;
+          try {
+            decoded = decodeTopologyState(tutorialReturnTopologySession.topologyState);
+            restoredSettings = topologySettingsFromState(decoded, tutorialReturnTopologySession);
+          } catch (error) {
+            savedMatchUnavailable = true;
+            setActionFeedback(
+              language.value === "zh"
+                ? "原拓扑对局无法读取，存档已保留，请刷新后重试。"
+                : "The previous topology match could not be read. Its save is intact; reload to retry.",
+              "error",
+            );
+            return false;
+          }
+          restored = controller.value.restoreTopologyState(tutorialReturnTopologySession.topologyState, {
+            startPlayer: tutorialReturnTopologySession.startPlayer,
+          });
+          restoredMatch = tutorialReturnTopologySession.match;
+          restoredActions = [...tutorialReturnTopologySession.actions];
+          if (restored.success) {
+            // Update setup controls without resetting the just-restored engine.
+            applySettingsToController(restoredSettings, false, false);
+            selectedTopologySource.value = language.value === "zh" ? "已恢复的本地对局" : "restored local match";
+            topologyDefinitionText.value = JSON.stringify(restoredSettings.boardDefinition, null, 2);
+            topologyLocalSession = tutorialReturnTopologySession;
+          }
+        } else if (isTopologyGameSettings(normalGameSettings)) {
+          if (!normalGameSettings.boardDefinition) {
+            savedMatchUnavailable = true;
+            setActionFeedback(
+              language.value === "zh"
+                ? "保存的拓扑棋盘草稿不完整，未替换当前教学棋局。"
+                : "The saved topology-board draft is incomplete; the tutorial board was left unchanged.",
+              "error",
+            );
+            return false;
+          }
+          // Preferences can retain a fully compiled topology draft before the
+          // user has begun a match.  It must become a pending custom board,
+          // rather than a fabricated legacy replay/session on tutorial exit.
+          restoredSettings = normalGameSettings;
+          restored = {
+            success: true,
+            state: controller.value.setGameConfig(restoredSettings, true),
+          };
+          selectedTopologySource.value = language.value === "zh" ? "已恢复的棋盘草稿" : "restored board draft";
+          topologyDefinitionText.value = JSON.stringify(restoredSettings.boardDefinition, null, 2);
+        } else {
           restored = controller.value.restoreMatchState(restore);
+          if (!restored.success) {
+            savedMatchUnavailable = true;
+            restore = createLocalGameSession(normalGameSettings);
+            restored = controller.value.restoreMatchState(restore);
+          }
+          restoredSettings = restore.settings;
+          restoredMatch = restore.match;
+          restoredActions = [...restore.actions];
         }
         if (!restored.success) {
+          // A corrupted topology save must never be silently downgraded to a
+          // fresh legacy board.  The candidate restore left the live tutorial
+          // engine intact, and the persisted topology session remains intact.
+          if (tutorialReturnTopologySession) {
+            savedMatchUnavailable = true;
+            setActionFeedback(
+              language.value === "zh"
+                ? "原拓扑对局无法恢复，存档已保留，请刷新后重试。"
+                : "The previous topology match could not be restored. Its save is intact; reload to retry.",
+              "error",
+            );
+            return false;
+          }
           setActionFeedback(
             language.value === "zh"
               ? "原对局暂时无法恢复，存档已保留，请刷新后重试。"
@@ -4170,14 +5438,16 @@ const App = {
           );
           return false;
         }
-        applySettingsToController(restore.settings, false, false);
-        activeLocalSettings.value = normalizeAppGameSettings(restore.settings);
-        activeLocalPlayers.value = normalizeLocalPlayers(restore.match?.players, restore.settings.playerCount, restore.settings.boardShape);
-        selectedLocalPlayers.value = normalizeLocalPlayers(restore.match?.players ?? selectedLocalPlayers.value, restore.settings.playerCount, restore.settings.boardShape);
-        localMatchStarted.value = restore.match?.started ?? Boolean(restore.actions.length);
-        aiDuelPaused.value = restore.match?.paused ?? false;
+        if (!tutorialReturnTopologySession) applySettingsToController(restoredSettings, false, false);
+        activeLocalSettings.value = normalizeAppGameSettings(restoredSettings);
+        activeLocalPlayers.value = normalizeLocalPlayers(restoredMatch?.players, restoredSettings.playerCount, restoredSettings.boardShape);
+        selectedLocalPlayers.value = normalizeLocalPlayers(restoredMatch?.players ?? selectedLocalPlayers.value, restoredSettings.playerCount, restoredSettings.boardShape);
+        localMatchStarted.value = restoredMatch?.started ?? Boolean(restoredActions.length);
+        aiDuelPaused.value = restoredMatch?.paused ?? false;
+        undoUsage.value = normalizeUndoUsage(restoredMatch?.undo);
+        contributionAssisted = undoUsage.value.usedCount > 0;
         gameState.value = restored.state;
-        localGameActions.value = [...restore.actions];
+        localGameActions.value = restoredActions;
         localGamePositionRevision.value = restored.state.positionRevision;
         // Flush lesson-setting watchers before allowing normal match changes again.
         await nextTick();
@@ -4193,7 +5463,7 @@ const App = {
       setActionFeedback(
         savedMatchUnavailable
           ? (language.value === "zh" ? "原对局无法恢复，存档已保留；已打开新棋局。" : "The previous match could not be restored. Its save was kept and a fresh board is ready.")
-          : restore.actions.length > 0
+          : restoredActions.length > 0
             ? (language.value === "zh" ? "已回到原来的对局，可以继续下棋。" : "Your previous match is restored. Continue playing.")
             : completed
               ? (language.value === "zh" ? "教学完成，开始你的第一局。" : "Tutorial complete. Start your first match.")
@@ -4211,7 +5481,7 @@ const App = {
     };
 
     const finishTutorial = () => leaveTutorial(true);
-    const skipTutorial = () => leaveTutorial(false);
+    const skipTutorial = () => startupRestorePromise ?? leaveTutorial(false);
 
     const effectiveGameSettings = computed(() => (
       roomStatus.value === "solo"
@@ -4220,8 +5490,76 @@ const App = {
     ));
     const turnTimerEnabled = computed(() => effectiveGameSettings.value.turnTimerEnabled);
     const turnTimeLimitSeconds = computed(() => effectiveGameSettings.value.turnTimeLimitSeconds);
-    const hintEnabled = computed(() => effectiveGameSettings.value.playerCount <= 3 && effectiveGameSettings.value.boardShape === "triangle" && effectiveGameSettings.value.hintEnabled);
+    const hintEnabled = computed(() => Boolean(
+      effectiveGameSettings.value.hintEnabled
+      && (isTopologyGameSettings(effectiveGameSettings.value)
+        || (effectiveGameSettings.value.playerCount <= 3
+          && effectiveGameSettings.value.boardShape === "triangle")),
+    ));
     const hintMaxCount = computed(() => effectiveGameSettings.value.hintMaxCount);
+    const undoEnabled = computed(() => !tutorialActive.value && effectiveGameSettings.value.undoEnabled);
+    const undoRemainingCount = computed(() => Math.max(0, effectiveGameSettings.value.undoMaxCount - (roomStatus.value === "solo" ? undoUsage.value.usedCount : roomInfo.value.undo?.usedCount ?? 0)));
+    const onlineUndoPending = computed(() => Boolean(roomInfo.value.undo?.pending));
+    const onlineUndoVoted = computed(() => (roomInfo.value.undo?.votes ?? []).includes(session.value.playerId));
+    const getUndoTimeline = createLocalUndoTimeline();
+    const undoTimeline = computed(() => undoEnabled.value ? getUndoTimeline(activeLocalSettings.value, localGameActions.value) : []);
+    const undoPlan = computed(() => planLocalUndo({
+      settings: activeLocalSettings.value, actions: localGameActions.value,
+      players: activeLocalPlayers.value, currentPlayer: gameState.value.currentPlayer, usage: undoUsage.value,
+      timeline: undoTimeline.value,
+    }));
+    const undoDisabled = computed(() => roomStatus.value !== "solo"
+      ? !undoEnabled.value || undoRemainingCount.value <= 0 || !session.value.roomId || !networkManager.isConnected()
+        || roomStatus.value !== "inProgress" || roomSnapshotRecoveryFailed || networkBusy.value
+        || onlineUndoVoted.value || (!onlineUndoPending.value && gameState.value.positionRevision <= 0)
+      : !controller.value || !undoEnabled.value || undoRemainingCount.value <= 0
+        || !undoPlan.value || gameState.value.gameOver || networkBusy.value
+        || replayMode.value || replayRestoring.value || replayBusy.value || localGameRestoring.value || localSetupPending.value);
+
+    const requestUndo = () => {
+      if (undoDisabled.value) return false;
+      if (roomStatus.value !== "solo") {
+        return networkManager.sendUndo(true).then(() => true).catch((error) => { handleNetworkError(error); return false; });
+      }
+      const plan = undoPlan.value;
+      const actions = localGameActions.value.slice(0, plan.actionIndex);
+      terminateAiWorker();
+      cancelHintRequest();
+      clearActiveHint();
+      clearHintFeedback();
+      clearTurnTimer();
+      localGameRestoring.value = true;
+      let success = false;
+      try {
+        // Restore validates on an isolated engine before replacing the live board.
+        const restored = controller.value.restoreMatchState({ settings: currentGameSettings(), actions });
+        if (!restored.success) {
+          setActionFeedback(getAppTexts(language.value, uiStyle.value).undoFailed, "error");
+          return false;
+        }
+        undoUsage.value = consumeLocalUndo(undoUsage.value, plan);
+        localGameActions.value = actions;
+        gameState.value = restored.state;
+        localGamePositionRevision.value = restored.state.positionRevision;
+        contributionAssisted = true;
+        if (contributionContext) contributionContext.hintsEnabled = true;
+        overlayResult.value = null;
+        resultModalDismissed.value = false;
+        setActionFeedback(getAppTexts(language.value, uiStyle.value).undoSuccess, "success");
+        success = true;
+      } finally {
+        localGameRestoring.value = false;
+        restartTurnTimer();
+        scheduleAiMove(gameState.value);
+      }
+      if (success) saveLocalMatch();
+      return success;
+    };
+    const rejectUndo = async () => {
+      if (roomStatus.value === "solo" || !onlineUndoPending.value || !networkManager.isConnected()) return;
+      try { await networkManager.sendUndo(false); }
+      catch (error) { handleNetworkError(error); }
+    };
 
     const applySettingsToController = (settings, reset = true, commitToController = true) => {
       cancelHintRequest();
@@ -4232,11 +5570,26 @@ const App = {
         selectedBoardShape.value = normalized.boardShape;
         selectedGridSize.value = normalized.gridSize;
         selectedStartPlayer.value = normalized.startPlayer;
-        selectedStartingPoints.value = startingPointSettings(normalized);
+        // A surface board owns canonical string IDs after its quotient has
+        // been compiled.  The legacy starting-point helper only understands
+        // triangle/hex coordinate pairs and would either throw on `cv:*` or,
+        // worse, replace a negotiated map with a legacy opening.
+        if (isTopologyGameSettings(normalized)) {
+          selectedTopologyDefinition.value = normalized.boardDefinition ?? selectedTopologyDefinition.value;
+          selectedTopologyGridSize.value = normalized.gridSize;
+          selectedTopologyHash.value = normalized.boardHash ?? selectedTopologyHash.value;
+          selectedStartingPoints.value = normalized.initialPositions
+            ? { startingPointMode: "topology", initialPositions: { ...normalized.initialPositions } }
+            : { startingPointMode: "topology" };
+        } else {
+          selectedStartingPoints.value = startingPointSettings(normalized);
+        }
         startingPointPreviewFresh = false;
         selectedRulesVersion.value = normalized.rulesVersion;
         selectedTurnTimerEnabled.value = normalized.turnTimerEnabled;
         selectedTurnTimeLimitSeconds.value = normalized.turnTimeLimitSeconds;
+        selectedUndoEnabled.value = normalized.undoEnabled;
+        selectedUndoMaxCount.value = normalized.undoMaxCount;
         if (settings && Object.prototype.hasOwnProperty.call(settings, "hintEnabled")) {
           selectedHintEnabled.value = normalized.hintEnabled;
         }
@@ -4315,9 +5668,29 @@ const App = {
       }
       if (!tutorialActive.value) {
         tutorialReturnHintCount = hintRemainingCount.value;
-        tutorialReturnSession = replayMode.value && liveReplayRestore
-          ? createLocalGameSession(liveReplayRestore.settings, liveReplayRestore.actions, currentLocalMatch())
-          : createLocalGameSession(currentGameSettings(), localGameActions.value, currentLocalMatch());
+        if (controller.value.engine?.isTopologyBoard) {
+          try {
+            tutorialReturnTopologySession = createTopologyLocalGameSession(
+              controller.value.engine.encodeTopologyState(),
+              topologyActionsForController(localGameActions.value, controller.value.engine.boardHash),
+              topologySessionMetadata(),
+            );
+            tutorialReturnSession = null;
+          } catch (error) {
+            setActionFeedback(
+              language.value === "zh"
+                ? `无法安全保存当前拓扑对局：${error?.message ?? String(error)}`
+                : `Could not safely save the current topology match: ${error?.message ?? String(error)}`,
+              "error",
+            );
+            return;
+          }
+        } else {
+          tutorialReturnTopologySession = null;
+          tutorialReturnSession = replayMode.value && liveReplayRestore
+            ? createLocalGameSession(liveReplayRestore.settings, liveReplayRestore.actions, currentLocalMatch())
+            : createLocalGameSession(currentGameSettings(), localGameActions.value, currentLocalMatch());
+        }
       }
       stopReplayPlayback();
       tutorialActive.value = true;
@@ -4572,12 +5945,14 @@ const App = {
           status: nextStatusReset || roomInfo.value.status,
           hostPlayerId: payload?.hostPlayerId ?? roomInfo.value.hostPlayerId,
           players: Array.isArray(payload?.players) ? payload.players : roomInfo.value.players,
-          settings: normalizeAppGameSettings(payload?.settings ?? roomInfo.value.settings),
+          settings: normalizeReceivedGameSettings(payload?.settings ?? roomInfo.value.settings),
           countdownEndsAt: payload?.countdownEndsAt ?? null,
           matchPhase: normalizeMatchPhase(
             readPayloadMatchPhase(payload, roomInfo.value.matchPhase),
             nextStatusReset,
           ),
+          undo: payload?.undo ?? roomInfo.value.undo,
+          matchState: payload?.matchState ?? roomInfo.value.matchState,
         };
         resultModalDismissed.value = false;
         return true;
@@ -4608,9 +5983,11 @@ const App = {
         status: nextStatus || roomInfo.value.status,
         hostPlayerId: payload?.hostPlayerId ?? roomInfo.value.hostPlayerId,
         players: Array.isArray(payload?.players) ? payload.players : roomInfo.value.players,
-        settings: normalizeAppGameSettings(payload?.settings ?? roomInfo.value.settings),
+        settings: normalizeReceivedGameSettings(payload?.settings ?? roomInfo.value.settings),
         countdownEndsAt: payload?.countdownEndsAt ?? null,
         matchPhase: nextPhase,
+        undo: payload?.undo ?? roomInfo.value.undo,
+        matchState: payload?.matchState ?? roomInfo.value.matchState,
       };
       resultModalDismissed.value = false;
       return true;
@@ -4642,7 +6019,7 @@ const App = {
         return;
       }
 
-      const normalizedSettings = normalizeAppGameSettings(payload?.settings ?? roomInfo.value.settings);
+      const normalizedSettings = normalizeReceivedGameSettings(payload?.settings ?? roomInfo.value.settings);
       const players = Array.isArray(payload?.players) ? payload.players : roomInfo.value.players;
       const normalizedStatus = normalizeRoomStatus(payload?.status ?? roomStatus.value);
       const normalizedPhase = normalizeMatchPhase(readPayloadMatchPhase(payload, roomInfo.value.matchPhase), normalizedStatus);
@@ -4662,13 +6039,34 @@ const App = {
     };
 
     const applyRoomSnapshot = (payload, resetController = true) => {
+      // Validate raw authority before committing it to roomInfo.  Normalizing
+      // first would turn a malformed surface board into a legacy triangle and
+      // make that downgrade look authoritative to reconnecting clients.
+      const rawIncomingSettings = payload?.settings
+        ?? payload?.matchState?.settings
+        ?? currentGameSettings();
+      const topologyPreflight = validateTopologyRoomSnapshot(
+        payload,
+        rawIncomingSettings,
+        networkManager.topologyCapabilities,
+      );
+      if (!topologyPreflight.ok) {
+        controller.value?.setAuthoritativeSnapshotValid?.(false);
+        controller.value?.setMultiplayerState?.({
+          roomReady: false,
+          opponentConnected: false,
+        }, false);
+        roomSnapshotRecoveryFailed = true;
+        networkError.value = topologyPreflight.code;
+        return false;
+      }
       if (!applyRoomPayload(payload)) {
         return false;
       }
       cancelHintRequest();
       roomIdInput.value = payload?.roomId ?? roomIdInput.value;
       syncSession();
-      const incomingSettings = normalizeAppGameSettings(
+      const incomingSettings = normalizeReceivedGameSettings(
         payload?.settings ?? payload?.matchState?.settings ?? currentGameSettings(),
       );
       const controllerResult = coordinateControllerRoomSnapshot({
@@ -4678,6 +6076,7 @@ const App = {
         resetController,
         syncOnlineController,
         applySettingsToController,
+        topologyCapabilities: networkManager.topologyCapabilities,
       });
       if (controllerResult.state) {
         gameState.value = controllerResult.state;
@@ -4792,12 +6191,17 @@ const App = {
 
     const handleLogout = async () => {
       authBusy.value = true;
+      // Clear the local identity immediately, including its persisted copy.
+      // A failed or delayed room leave must not keep an account logged in.
+      clearAuthState();
+      persistAppAuth(auth.value);
+      networkManager.clearAuthToken();
 
       try {
         clearReconnectTimer();
         resetRoomContext();
         connectionState.value = "idle";
-        await networkManager.leaveRoom();
+        try { await networkManager.leaveRoom(); } catch (_error) { /* Local logout still completes. */ }
         networkManager.disconnect(1000, "logout");
         networkManager.clearAuthToken();
         networkManager.url = null;
@@ -4814,7 +6218,6 @@ const App = {
         }
         persistAppSession(createAppEmptySession());
         syncSession();
-        clearAuthState();
       } finally {
         authBusy.value = false;
       }
@@ -4855,11 +6258,27 @@ const App = {
 
     const handleControllerReady = (instance) => {
       controller.value = instance;
+      controller.value.renderer?.setTopologyChart?.(topologyChart.value);
       controller.value.setNetworkErrorListener(handleNetworkError);
       controller.value.setActionFeedbackListener(handleActionFeedback);
       gameState.value = instance.setGameConfig(currentGameSettings(), true);
       localGamePositionRevision.value = gameState.value.positionRevision ?? 0;
 
+      if (tutorialAutoRestoring.value) {
+        startupRestorePromise = leaveTutorial(false).then((restored) => {
+          if (!restored) {
+            const restoreError = actionFeedback.value;
+            loadTutorialLevel(0);
+            resetHintUsage();
+            setActionFeedback(restoreError, "error");
+          }
+          return restored;
+        }).finally(() => {
+          tutorialAutoRestoring.value = false;
+          startupRestorePromise = null;
+        });
+        return startupRestorePromise;
+      }
       loadTutorialLevel(0);
       resetHintUsage();
     };
@@ -4918,6 +6337,7 @@ const App = {
             type: "COMPUTE",
             serializedState: serializeEngineState(sourceEngine),
             aiPlayer: currentPlayer,
+            ...(sourceEngine.isTopologyBoard ? { strategy: "topology-generic" } : {}),
             depth: 2,
             topN: 1,
           },
@@ -4996,6 +6416,7 @@ const App = {
         setAuthState({
           token: payload.token ?? null,
           username: payload.username ?? username,
+          authOrigin: payload.authOrigin,
         });
         authUsername.value = payload.username ?? username;
         authPassword.value = "";
@@ -5039,7 +6460,7 @@ const App = {
 
       try {
         await ensureConnected();
-        await networkManager.createRoom(normalizeAppGameSettings({ ...draftGameSettings(), boardShape: resolveBoardShape(selectedPlayerCount.value), startingPointMode: "default", initialPositions: undefined, botCount: selectedRoomBotCount.value }));
+        await networkManager.createRoom(normalizeAppGameSettings({ ...draftGameSettings(), botCount: selectedRoomBotCount.value }));
       } catch (error) {
         handleNetworkError(error);
       } finally {
@@ -5605,7 +7026,7 @@ const App = {
     };
 
     const handleOpenGuideEntry = (entryKey) => {
-      activeGuideKey.value = entryKey;
+      activeGuideKey.value = entryKey === "topology" ? "rules-math-topology" : entryKey;
     };
 
     const handleCloseGuideEntry = () => {
@@ -5772,6 +7193,16 @@ const App = {
         });
       }),
     );
+    unsubscribers.push(networkManager.on(ServerEvent.UNDO_STATUS, (payload) => {
+      if (payload?.roomId === session.value.roomId) roomInfo.value = { ...roomInfo.value, undo: payload.undo ?? roomInfo.value.undo };
+    }));
+    unsubscribers.push(networkManager.on(ServerEvent.ROOM_UNDO, (payload) => {
+      if (payload?.roomId !== session.value.roomId) return;
+      if (applyRoomSnapshot(payload)) {
+        networkError.value = "";
+        setActionFeedback(getAppTexts(language.value, uiStyle.value).onlineUndoSuccess, "success");
+      }
+    }));
 
     unsubscribers.push(
       networkManager.on(ServerEvent.CHAT_EMOJI, (payload) => {
@@ -5862,7 +7293,20 @@ const App = {
       boardDockBadge,
       controller,
       gameState,
+      topologyChart,
+      hasDoubleTopologyChart,
+      topologyChartLatest,
+      setTopologyChart,
       hintRemainingCount,
+      undoEnabled,
+      undoRemainingCount,
+      undoDisabled,
+      requestUndo,
+      rejectUndo,
+      onlineUndoPending,
+      onlineUndoVoted,
+      selectedUndoEnabled,
+      selectedUndoMaxCount,
       hintThinking,
       hintFeedback,
       localGameResumeNotice,
@@ -5889,6 +7333,7 @@ const App = {
       guideDockBadge,
       activeGuideEntry,
       ruleGuideEntry,
+      topologyGuideEntry,
       whyGuideEntry,
       thanksGuideEntry,
       isAuthenticated,
@@ -5899,6 +7344,28 @@ const App = {
       roomIdInput,
       selectedPlayerCount,
       selectedBoardShape,
+      handleBoardShapeChange,
+      selectedTopologyDefinition,
+      selectedTopologyHash,
+      selectedTopologySource,
+      topologySetupMessage,
+      topologyRandomSeed,
+      topologyDraft,
+      topologyDraftX,
+      topologyDraftY,
+      topologyDefinitionText,
+      selectTopologyPreset,
+      generateTopologyBoard,
+      handleGridSizeChange,
+      updateTopologyStarts,
+      newTopologyDraftRing,
+      deleteTopologyDraftRing,
+      addTopologyDraftVertex,
+      undoTopologyDraftVertex,
+      closeTopologyDraft,
+      resetTopologyDraft,
+      addTopologyDraftSeam,
+      loadTopologyDefinitionText,
       selectedRoomBotCount,
       retryRoomBots: () => networkManager.retryBots().catch(handleNetworkError),
       selectedGridSize,
@@ -5914,6 +7381,7 @@ const App = {
       activeLocalPlayers,
       localMatchStarted,
       localSetupPending,
+      localSettingsChanged,
       updateLocalPlayer,
       swapLocalPlayers,
       startLocalMatch,
@@ -5924,6 +7392,7 @@ const App = {
       toggleContributions,
       retryContributions,
       aiThinking,
+      aiLoading,
       session,
       connectionState,
       roomStatus,
@@ -5952,6 +7421,7 @@ const App = {
       hintEnabled,
       hintMaxCount,
       tutorialActive,
+      tutorialAutoRestoring,
       tutorialSuccess,
       tutorialAttempts,
       tutorialRestrictionObserved,
@@ -6002,7 +7472,7 @@ const App = {
           </header>
 
           <TutorialCard
-            v-if="tutorialActive"
+            v-if="tutorialActive && !tutorialAutoRestoring"
             :language="language"
             :level="currentTutorialLevel"
             :success="tutorialSuccess"
@@ -6032,7 +7502,6 @@ const App = {
                   variant="board"
                   :title="getTexts(language, uiStyle).boardDockTitle"
                   :compact-title="language === 'zh' ? '棋盘舱' : 'Board'"
-                  :copy="getTexts(language, uiStyle).boardDockCopy"
                   :badge="boardDockBadge"
                   @open="handleOpenUtilityDeck('board')"
                 />
@@ -6063,6 +7532,14 @@ const App = {
               </aside>
             </template>
           </BoardCanvas>
+
+          <div v-if="hasDoubleTopologyChart" class="topology-chart-switch" role="group" :aria-label="language === 'zh' ? '展开图显示' : 'Atlas view'">
+            <button v-for="chart in ['front', 'back', 'both']" :key="chart" type="button" class="language-button" :class="{ 'is-active': topologyChart === chart }" :aria-pressed="topologyChart === chart" @click="setTopologyChart(chart)">
+              {{ chart === 'front' ? (language === 'zh' ? '正面' : 'Front') : chart === 'back' ? (language === 'zh' ? '反面' : 'Back') : (language === 'zh' ? '双面' : 'Both') }}<span v-if="chart !== 'both' && topologyChartLatest[chart]" :aria-label="language === 'zh' ? '包含最近落点' : 'Contains a recent move'"> ●</span>
+            </button>
+          </div>
+
+          <TopologySurfaceExpandable v-if="gameState.isTopologyBoard" :snapshot="gameState.snapshot" :language="language" />
 
           <ReplayControls
             v-if="replayMode && replayDocument"
@@ -6097,8 +7574,16 @@ const App = {
             :turn-timer-phase="turnTimerPhase"
             :turn-timer-remaining="turnTimerRemaining"
             :ai-thinking="aiThinking"
+            :ai-loading="aiLoading"
             :multiplayer-enabled="gameState.multiplayerEnabled"
             :hint-enabled="hintEnabled"
+            :undo-enabled="undoEnabled"
+            :undo-remaining-count="undoRemainingCount"
+            :undo-disabled="undoDisabled"
+            :online-undo-pending="onlineUndoPending"
+            :online-undo-voted="onlineUndoVoted"
+            :online-undo-votes="roomInfo.undo?.votes?.length ?? 0"
+            :online-undo-required-votes="roomInfo.undo?.requiredVotes ?? 0"
             :hint-remaining-count="hintRemainingCount"
             :hint-thinking="hintThinking"
             :hint-disabled="hintDisabled"
@@ -6110,25 +7595,30 @@ const App = {
             :emoji-disabled="chatEmojiDisabled"
             @skip="handleSkip"
             @hint="requestHint"
+            @undo="requestUndo"
+            @undo-reject="rejectUndo"
             @reset="handleReset"
             @emoji="handleChatEmoji"
             @toggle-ai-duel="toggleAiDuel"
           />
         </section>
 
-        <aside v-if="replayMode && replayInspectorOpen" class="replay-detail">
+
+        <details v-if="replayMode" class="replay-detail replay-details-fold" @toggle="replayInspectorOpen = $event.target.open">
+          <summary>{{ language === 'zh' ? '着法与分析' : 'Moves and analysis' }}</summary>
           <ReplayInspectorPanel
             :language="language"
             :game-state="gameState"
             :event="currentReplayEvent"
             :cursor="replayCursor"
+            :selected-point="replayInspectionPoint"
             :ai-comparison="aiComparison"
             :ai-comparison-busy="aiComparisonBusy"
             :ai-comparison-error="aiComparisonError"
             @inspect-point="replayInspectionPoint = $event"
             @compare-ai="runAiComparison"
           />
-        </aside>
+        </details>
       </section>
 
       <UtilityModal
@@ -6136,7 +7626,6 @@ const App = {
         :visible="activeUtilityDeck === 'board'"
         :eyebrow="getTexts(language, uiStyle).stageFocusEyebrow"
         :title="getTexts(language, uiStyle).boardDockTitle"
-        :description="getTexts(language, uiStyle).boardDockCopy"
         :close-label="getTexts(language, uiStyle).closePanel"
         @close="handleCloseUtilityDeck"
       >
@@ -6151,32 +7640,75 @@ const App = {
             :turn-time-limit-seconds="selectedTurnTimeLimitSeconds"
             :hint-enabled="selectedHintEnabled"
             :hint-max-count="selectedHintMaxCount"
+            :undo-enabled="selectedUndoEnabled"
+            :undo-max-count="selectedUndoMaxCount"
             :local-players="selectedLocalPlayers"
             :start-player="selectedStartPlayer"
-            :local-pending="localSetupPending"
+            :local-pending="localSetupPending || localSettingsChanged"
             :local-started="localMatchStarted"
             :starting-points="selectedStartingPoints"
             :contribution-state="contributionState"
             :ai-available="roomStatus === 'solo' && !tutorialActive"
+            :online-available="roomStatus !== 'solo' && !tutorialActive"
             :settings-locked="settingsLocked"
             :busy="networkBusy"
             @update:language="language = $event"
             @update:ui-style="uiStyle = $event"
             @update:player-count="selectedPlayerCount = $event"
-            @update:board-shape="selectedBoardShape = $event"
-            @update:grid-size="selectedGridSize = $event"
+            @update:board-shape="handleBoardShapeChange"
+            @update:grid-size="handleGridSizeChange"
             @update:turn-timer-enabled="selectedTurnTimerEnabled = $event"
             @update:turn-time-limit-seconds="selectedTurnTimeLimitSeconds = $event"
             @update:hint-enabled="selectedHintEnabled = $event"
             @update:hint-max-count="selectedHintMaxCount = $event"
+            @update:undo-enabled="selectedUndoEnabled = $event"
+            @update:undo-max-count="selectedUndoMaxCount = $event"
             @update-local-player="updateLocalPlayer"
             @update:start-player="selectedStartPlayer = $event"
             @swap-local-players="swapLocalPlayers"
             @start-local-match="startLocalMatch"
             @update-starting-points="updateStartingPoints"
+            @open-topology-guide="handleOpenGuideEntry('topology')"
             @toggle-contributions="toggleContributions"
             @retry-contributions="retryContributions"
+          >
+            <template #topology-feedback>
+              <p v-if="topologySetupMessage.startsWith('ERROR:')" class="error-copy" role="alert">{{ topologySetupMessage.slice(6).trimStart() }}</p>
+            </template>
+            <template #topology>
+          <TopologySetupPanel v-if="selectedBoardShape === 'custom'"
+            :language="language"
+            :grid-size="selectedGridSize"
+            :player-count="selectedPlayerCount"
+            :definition="selectedTopologyDefinition"
+            :board-hash="selectedTopologyHash"
+            :source="selectedTopologySource"
+            :message="topologySetupMessage"
+            :seed="topologyRandomSeed"
+            :draft="topologyDraft"
+            :draft-x="topologyDraftX"
+            :draft-y="topologyDraftY"
+            :definition-text="topologyDefinitionText"
+            :locked="settingsLocked"
+            :busy="networkBusy"
+            @select-preset="selectTopologyPreset"
+            @generate-random="generateTopologyBoard"
+            @update:seed="topologyRandomSeed = $event"
+            @update:draft-x="topologyDraftX = $event"
+            @update:draft-y="topologyDraftY = $event"
+            @update:definition-text="topologyDefinitionText = $event"
+            @draft-add="addTopologyDraftVertex"
+            @draft-undo="undoTopologyDraftVertex"
+            @draft-close="closeTopologyDraft"
+            @draft-reset="resetTopologyDraft"
+            @draft-add-seam="addTopologyDraftSeam"
+            @draft-new-ring="newTopologyDraftRing"
+            @draft-delete-ring="deleteTopologyDraftRing"
+            @update-starts="updateTopologyStarts"
+            @definition-load="loadTopologyDefinitionText"
           />
+            </template>
+          </SetupPanel>
 
           <div class="board-status-stack">
           <ScorePanel
@@ -6234,6 +7766,8 @@ const App = {
             @logout="handleLogout"
           />
 
+          <SharedLadderPanel :language="language" :auth="auth" />
+
           <RoomPanel
             :player-count="selectedPlayerCount"
             :board-shape="selectedBoardShape"
@@ -6283,6 +7817,7 @@ const App = {
           :language="language"
           :ui-style="uiStyle"
           :rule-entry="ruleGuideEntry"
+          :topology-entry="topologyGuideEntry"
           :why-entry="whyGuideEntry"
           :thanks-entry="thanksGuideEntry"
           @open-entry="handleOpenGuideEntry"
@@ -6291,6 +7826,7 @@ const App = {
 
       <GuideReaderModal
         :entry="activeGuideEntry"
+        :initial-key="activeGuideKey"
         :language="language"
         :ui-style="uiStyle"
         @close="handleCloseGuideEntry"

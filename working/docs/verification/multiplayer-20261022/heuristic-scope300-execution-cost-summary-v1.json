@@ -1,0 +1,104 @@
+{
+  "schema": "lifeline-heuristic-scope300-execution-cost-summary-v1",
+  "status": "PASS_REAL_PROCESS_COSTS_PENDING_SUPERVISED_COLD",
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "datasetIdentity": "445388db7ba21aed357f1aff6ceaf046af10decef4aef0bf006f16ad8c87cff9",
+  "actualScope": {
+    "workerWallSeconds": 300,
+    "candidateInterval": 25,
+    "threads": 1,
+    "batchSize": 2,
+    "validationBatchSize": 4,
+    "validationReserveSeconds": 40,
+    "device": "cuda"
+  },
+  "evidence": {
+    "loader": {
+      "path": "docs/verification/multiplayer-20261022/heuristic-real-loader-v2-r5.json",
+      "sha256": "c6151a1a7899b699a0c5564cd48b583f3df4efd6c5a3fdee22b1008cb904b8aa",
+      "status": "PASS_REAL_UNQUALIFIED_HEURISTIC_LOADER_V2"
+    },
+    "scope": {
+      "path": "docs/verification/multiplayer-20261022/heuristic-scope-v2-cuda-r1.json",
+      "sha256": "75ba8b7b39e988f21cd53980184c3364ad7a44d2e4ba9b9c039db16f66d8b8bf",
+      "status": "PASS_UNQUALIFIED_HEURISTIC_CUDA_SCOPE_RECOVERY_V2"
+    },
+    "cold": {
+      "path": "docs/verification/multiplayer-20261022/heuristic-real-cold-cost-scope300-v2-r1.json",
+      "sha256": "b1207de65a2fb33638da306310f9e9580c134bea8a7b8dedcc11b505366b55c2",
+      "status": "PASS_REAL_LOADER_AND_VALIDATION_COST_V2",
+      "measurements": {
+        "elapsedSeconds": 99.71899999998277,
+        "loaderSeconds": 70.96799999999348,
+        "secondsAtModelAndOptimizerReady": 81.29700000002049,
+        "secondsAtValidationStart": 82.23399999999674,
+        "secondsAtValidationEnd": 96.20299999997951,
+        "fullRealValidationSeconds": 13.96899999998277,
+        "finalContentRehashSeconds": 3.48499999998603,
+        "validationSamples": 1392,
+        "expectedValidationBatches": 348,
+        "updatesMeasured": 0,
+        "medianUpdateSeconds": null,
+        "maxUpdateSeconds": null,
+        "medianTotalStepSeconds": null,
+        "maxTotalStepSeconds": null,
+        "totalInputControlSeconds": 0,
+        "totalCheckpointSeconds": 0,
+        "checkpointWritten": false,
+        "segmentCostChecks": {
+          "completeValidationFitsReserve": true,
+          "freshProcessPreValidationAndReserveFit": true,
+          "freshProcessThroughCompleteValidationFit": true,
+          "startupAndReserveFit": true
+        }
+      },
+      "boundInputCount": 5985,
+      "boundWorkerSourcesSha256": "0b07275de61366cf898a0f03c5c285ca2be6b0a0f39789138e4e8609ba09752a"
+    },
+    "candidate": {
+      "path": "docs/verification/multiplayer-20261022/heuristic-real-candidate-cost-scope300-v2-r1.json",
+      "sha256": "99b06f44be56699ef190fd30e8299e40fbed2b7ff982ad3f9324d7b30b77b526",
+      "status": "PASS_REAL_LOADER_AND_VALIDATION_COST_V2",
+      "measurements": {
+        "elapsedSeconds": 137.51600000000326,
+        "loaderSeconds": 68.48399999999674,
+        "secondsAtModelAndOptimizerReady": 78.125,
+        "secondsAtValidationStart": 120.32799999997951,
+        "secondsAtValidationEnd": 134.06199999997625,
+        "fullRealValidationSeconds": 13.73399999999674,
+        "finalContentRehashSeconds": 3.422000000020489,
+        "validationSamples": 1392,
+        "expectedValidationBatches": 348,
+        "updatesMeasured": 25,
+        "medianUpdateSeconds": 0.062000000034458935,
+        "maxUpdateSeconds": 0.25,
+        "medianTotalStepSeconds": 0.9839999999967404,
+        "maxTotalStepSeconds": 1.4679999999934807,
+        "totalInputControlSeconds": 20.14100000000326,
+        "totalCheckpointSeconds": 4.6559999998426065,
+        "checkpointWritten": true,
+        "segmentCostChecks": {
+          "completeValidationFitsReserve": true,
+          "freshProcessPreValidationAndReserveFit": true,
+          "freshProcessThroughCompleteValidationFit": true,
+          "startupAndReserveFit": true
+        },
+        "parentBaselineValidationSeconds": 13.875
+      },
+      "boundInputCount": 5985,
+      "boundWorkerSourcesSha256": "0b07275de61366cf898a0f03c5c285ca2be6b0a0f39789138e4e8609ba09752a"
+    }
+  },
+  "formalFitStarted": false,
+  "supervisedColdAccepted": false,
+  "maximumProposedFitBudgetSeconds": 7200,
+  "limits": [
+    "Process measurements are complete; full shared-supervisor cold overhead is still pending.",
+    "Candidate total step timings include input controls and durable cost-only optimizer checkpoints; those cannot resume formal training.",
+    "The phase-tracked loader is an integrity acceptance timing, not an exclusive performance benchmark.",
+    "No teacher qualification, game-strength, production or Ultimate admission is established."
+  ]
+}

@@ -1,10 +1,10 @@
 # Code：LIFELINE 算法技术报告
 
-摘要：本报告按数学、算法、AI 三大章组织。重点是数据结构、执行顺序、伪代码、源码摘录、复杂度与实现边界；让读者能从一条规则追踪到实际函数及返回值。
+摘要：本报告按数学、算法、AI、拓扑棋盘四大章组织。重点是数据结构、执行顺序、伪代码、源码摘录、复杂度与实现边界；让读者能从一条规则追踪到实际函数及返回值。
 
-2026-10-23 源码核对版。编号伪代码是控制流说明，标明来源的摘录才是原始代码。模型训练、导出推理和 Web/小程序可用性分别说明；配套数学版给出定义、命题与证明。
+2026-10-25 基础报告；拓扑第四章于 2026-10-29 补充并核对源码。编号伪代码是控制流说明，标明来源的摘录才是原始代码。模型训练、导出推理和 Web/小程序可用性分别说明；配套数学版给出定义、命题与证明。
 
-阅读路径：第一章建立符号和完整状态，第二章讨论规则算法，第三章讨论 AI。目录可直接定位各章与小节。territory-v3 始终计算己方占点，并逐个加入与外界隔绝且无敌方点的空腔；旧棋谱保留原规则版本。
+阅读路径：第一章建立符号和完整状态，第二章讨论规则算法，第三章讨论 AI，第四章给出三角剖分、代数拓扑、双把手构造与稳固连接证书。目录可直接定位各章与小节。territory-v3 始终计算己方占点，并逐个加入与外界隔绝且无敌方点的空腔；正式集合给出 area 与 renderPoints；显示领土可另用与棋盘面片取交的凸包／收紧轮廓，不沿单线铺色，孔洞和真实外部不染色。显示不能改变分数，旧棋谱保留原规则版本。
 
 **目录**
 
@@ -26,7 +26,7 @@
 
 - [2.4 Superko 提交](#24-superko-提交)
 
-- [2.5 轮廓与闭环判定](#25-轮廓与闭环判定)
+- [2.5 兼容轮廓与闭环判定](#25-兼容轮廓与闭环判定)
 
 - [2.6 领土收紧](#26-领土收紧)
 
@@ -64,6 +64,18 @@
 
 - [3.12 调度与可复现性](#312-调度与可复现性)
 
+[第四章 拓扑棋盘的工程实现](#第四章-拓扑棋盘的工程实现)
+
+- [4.1 编译与同调诊断](#41-编译与同调诊断)
+
+- [4.2 稳固核心与战术层](#42-稳固核心与战术层)
+
+- [4.3 分类别随机与完整棋盘保存](#43-分类别随机与完整棋盘保存)
+
+- [4.4 同一规则网格的二维与三维](#44-同一规则网格的二维与三维)
+
+- [4.5 版本、回放与验证](#45-版本回放与验证)
+
 ## 第一章 数学
 
 这一章把数学对象映射为工程数据与不变量。后文伪代码用于讲清控制流，使用带行号的语言无关步骤；标为“源码摘录”的片段才是当前工作区的原文。完整证明见配套抽象废话版。
@@ -82,7 +94,8 @@
 03 edges[player]: Set<canonicalEndpointPair>
 04 historyHashes: Set<serializedTrialKey>
 05 turn = {currentPlayer, consecutiveSkips, resignedPlayers, gameOver}
-06 display = {cachedTerritories, territoryRevision, positionRevision}
+06 territoryV3 = {area, renderPoints, polygon?, displayArea}
+07 display = {cachedTerritories, territoryRevision, positionRevision}
 ```
 
 工程上必须区分三种身份：规则状态用于判断下一手，几何依赖用于领土缓存，修订号/请求号用于拒绝异步旧结果。相同 grid 不意味着相同 edges；相同 grid+edges 不意味着相同历史；同一规则局面也可能来自不同 UI 请求。
@@ -91,7 +104,7 @@
 
 ### 1.2 分数与不变量
 
-接口约定：area 是正式计分，displayArea 是鞋带表达式对应的几何量，reach 是 AI 特征。它们即使都叫“面积”也不可互换。用类型或命名保持区分，终局读取规范领土，不能直接拿 evaluate 返回值判胜负。
+接口约定：area 是正式计分，renderPoints 是同一正式集合的稳定格点枚举，必须满足 area=renderPoints.length；polygon 与鞋带式 displayArea 是诊断/旧规则兼容字段，reach 是 AI 特征。它们不可互换。territory-v3 的画面逐格读取 renderPoints，终局读取 area；二者由同一次洪水结果产生。
 
 $$
 \operatorname{coverage}_i=|F_i|,\qquad \operatorname{area}_i=|F_i|+|B_i|,\qquad \operatorname{reach}_i=|\operatorname{Reach}_{G_0\setminus O_i}(F_i)|.
@@ -103,7 +116,7 @@ $$
 
 ### 1.3 快照与恢复成本
 
-AIEngine 的 saveState 复制 grid、各方 edges、历史 Set 与轮转字段，并复制领土缓存；restoreState 重建棋盘/边/历史容器，但把 snapshot.cachedTerritories 直接赋回。随后要刷新精确领土的分支必须拥有自己的缓存对象，V4/V5 因而有额外隔离。只复制最外层对象会让分支互相污染。
+AIEngine 的 saveState 复制 grid、各方 edges、历史 Set 与轮转字段，并复制领土缓存；v3 缓存里的 renderPoints 与 polygon 都是可变坐标数组，跨快照或 Worker 边界必须逐点深复制。restoreState 重建棋盘/边/历史容器，但把 snapshot.cachedTerritories 直接赋回；随后要刷新精确领土的分支必须拥有自己的缓存对象。只复制最外层对象会让分支互相污染，甚至出现 area 已更新而着色仍属于旧局面。
 
 源码摘录：这些字段正是同一盘面仍可能具有不同合法性的原因。
 
@@ -121,7 +134,7 @@ AIEngine 的 saveState 复制 grid、各方 edges、历史 Set 与轮转字段�
 
 ## 第二章 算法
 
-按一次落子经过的路径拆解：合法性 → 自动连线 → 切断清理 → Superko 提交 → 轮转 → 计分。每节列输入、核心步骤、输出与源码入口；领土的外轮廓、收紧和洪水是三个不同阶段。
+按一次落子经过的路径拆解：合法性 → 自动连线 → 切断清理 → Superko 提交 → 轮转 → 计分。每节列输入、核心步骤、输出与源码入口。territory-v3 的正式集合由洪水产生并逐格渲染；外轮廓与收紧仍是独立的诊断/兼容阶段。
 
 ### 2.1 合法性试走
 
@@ -242,13 +255,13 @@ AIEngine 的 saveState 复制 grid、各方 edges、历史 Set 与轮转字段�
 
 源码定位：web/web前端/GameEngine.js → _computeStateHash, _getStateHashOrder, playMove。
 
-### 2.5 轮廓与闭环判定
+### 2.5 兼容轮廓与闭环判定
 
-显示轮廓先收集己方节点与线点，并把其他各方的节点和线点作为敌方元素。_getOuterContourFromPoints 按固定顺时针邻接顺序，用右手摸墙式遍历取得外轮廓。轮廓是一条格点闭合游走，可以沿枝条走出去再折返，因此同一个格点可能在游走序列中出现多次；这条轮廓不再定义正式计分。
+兼容轮廓先收集己方节点与线点，并把其他各方的节点和线点作为敌方元素。_getOuterContourFromPoints 按固定顺时针邻接顺序，用右手摸墙式遍历取得外轮廓。轮廓是一条格点闭合游走，可以沿枝条走出去再折返，因此同一个格点可能在游走序列中出现多次；这个单 polygon 只保留给几何诊断与旧规则兼容，不再定义 territory-v3 的正式计分或填色。
 
 闭合游走不一定围出真正的区域。A—B—C—B—A 只是来回走了一条线。_hasBoundaryCycle 用于轮廓候选与显示诊断，但正式计分不依赖它。territory-v3 将全部己方节点和线点作为墙，按边界洪水找出所有空腔；无闭环时仍计己方占点，多个空腔和甜甜圈内孔也会独立判断。
 
-轮廓仍用于画面诊断，但正式分数不依赖它能否形成单一闭环。计分会把全部己方节点和线点当墙，从棋盘边界注水；所有不连通外界的空腔逐一计数，含敌方元素的空腔排除。开链、多个环和甜甜圈内孔都由同一连通分量判定处理。
+territory-v3 不再用这个单轮廓填充画面。正式洪水计算同时产生计分集合 R=F∪B；renderPoints 是 R 的稳定格点枚举，渲染器逐格着色，所以开链、多个独立空腔和甜甜圈内孔都会与分数同步显示。polygon 与 displayArea 仍可供诊断和旧版本兼容，但都不决定 v3 的填色或胜负。
 
 ```text
 01 Walk the outer boundary using the fixed clockwise neighbor order
@@ -274,7 +287,7 @@ _computeRawTerritory 对当前轮廓反复寻找捷径。选取轮廓上的两�
 
 覆盖格点由下一节的洪水法计算。为了避免重复工作，实现会复用同一源点的 BFS、相同边界的覆盖检查，并用周长下界和可覆盖性条件排除不可能改善的路径。它不会简单地只保留某个随意固定数量的最短路径来冒充精确检查。
 
-这是一套确定性贪心收紧程序。它在自己的候选与接受规则下停止，不能据此宣称已经找到所有可能多边形中的全局最短周长或全局最小覆盖面积。收紧也可能使用原本为空的网格点，因此最终计分边界不必逐段等于原有的实体连线。
+这是一套确定性贪心收紧程序。它在自己的候选与接受规则下停止，不能据此宣称已经找到所有可能多边形中的全局最短周长或全局最小覆盖面积。收紧也可能使用原本为空的网格点，因此所得 polygon 只是几何诊断/兼容结果；territory-v3 的正式集合与逐格填色不由它决定。
 
 ```text
 01 rho <- initial valid contour
@@ -298,17 +311,17 @@ _computeRawTerritory 对当前轮廓反复寻找捷径。选取轮廓上的两�
 
 ### 2.7 洪水与计分
 
-_computeOwnedWallArea 把己方节点与线点标成墙，并调用 _getCoveredPoints 从棋盘边界注水。再对未被水访问的非墙点做分量 BFS；分量含敌方点时不计，否则计入。单线没有空腔但占点照常计分。
+_computeOwnedWallTerritory 把己方节点与线点标成墙，并调用 _getCoveredPoints 从棋盘边界注水。再对未被水访问的非墙点做分量 BFS；分量含敌方点时整块不计，否则把分量加入正式集合。最后按棋盘稳定次序枚举该集合，一次返回 area 与 renderPoints；_computeOwnedWallArea 只是读取同一结果的 area。单线没有空腔但占点照常计分。
 
 令 V 为全棋盘格点，F 为己方节点与线点，删除 F 后从棋盘边界洪水可达的点为 X；Qₖ 是 V\(F∪X) 的各连通分量，B 为不含敌方节点或线点的 Qₖ 之并。territory-v3 的 area=|F|+|B|。这一定义无需有效闭环，因此开链和单线照常计占点；多个空腔及甜甜圈内孔分别计入，敌方所在空腔整块排除。同一点只算一次。这里数格点，不数最小三角形。
 
 旧 territory-v2 六人截图曾得到格点分数 25、10、11、13、8、8，以及几何诊断 6、2、2、4、2、2；这些不是新规则的复核分数。新规则中青方即使只有未闭合的三个己方格点，也应得 3。
 
-引擎另用鞋带公式计算 displayArea，单位对应最小三角形面积。它是几何诊断；比分与终局比较读取 area。洪水法只是给定墙后区分内外，计分单位由被遍历的对象决定：在格点图上注水与在小三角面之间注水，并不是同一个计数问题。
+引擎另用鞋带公式计算 displayArea，单位对应最小三角形面积。它与 polygon 都是几何诊断/旧版兼容字段；比分读取 area，territory-v3 着色读取同源的 renderPoints，并保持 area=renderPoints.length。洪水法只是给定墙后区分内外，计分单位由被遍历的对象决定：在格点图上注水与在小三角面之间注水，并不是同一个计数问题。
 
 ```text
 01 wall <- distinct valid friendly NODE and LINE points
-02 outside <- empty; Q <- empty
+02 included <- copy(wall); outside <- empty; Q <- empty
 03 For every board boundary point b not in wall: mark/enqueue b
 04 WHILE Q is nonempty:
 05   u <- pop Q
@@ -316,37 +329,46 @@ _computeOwnedWallArea 把己方节点与线点标成墙，并调用 _getCoveredP
 07     mark outside[v]; enqueue v
 08 END WHILE
 09 enclosed <- all board points minus outside minus wall
-10 area <- number of distinct wall points
-11 For each connected component q of enclosed points:
-12   If q contains no enemy NODE or LINE: area <- area + |q|
-13 Return area; no cycle or single-polygon requirement
+10 For each connected component q of enclosed points:
+11   If q contains no enemy NODE or LINE: included <- included union q
+12 renderPoints <- board points filtered by included, in stable board order
+13 area <- renderPoints.length
+14 Return {area, renderPoints}; no cycle or single-polygon requirement
+15 Validate v3 result: all points valid and unique; length equals area
+16 Renderer: trace one compact cell tile per renderPoint
+17 Legacy v1/v2 only: polygon fill remains the fallback
 ```
 
-实现将己方全部节点和线点作为墙，从棋盘边界注水，再逐个遍历未连到外界的空腔。含敌方节点或线点的整块空腔排除；其余空腔全部加入己方占点数。因而无需先找到有效闭环：开链、单线按占点计分，多个空腔与甜甜圈内孔分别统计。整数索引、预分配队列与访问标记只优化运行成本，不改变计分定义。鞋带式只用于 displayArea。
+实现将己方全部节点和线点作为墙，从棋盘边界注水，再逐个遍历未连到外界的空腔。含敌方节点或线点的整块空腔排除；其余空腔加入 included，最后一次性导出 area 与 renderPoints。因而开链、单线、多个空腔和甜甜圈内孔都由同一个集合决定分数与着色。Web 以格点为中心描出紧凑六边形 tile；Python 底层同样逐格绘制。单 polygon 不再承担 v3 填色，鞋带式 displayArea 只作诊断。
 
-源码定位：web/web前端/GameEngine.js → _getCoveredPoints, _getValidatedTerritoryArea, computeTriangularPolygonArea。
+领土 Worker、运行时缓存和引擎/搜索快照传播完整 renderPoints，并在接收端校验坐标有效、无重复及长度等于 area。渲染路径缓存把模式、缩放、点半径、偏移和点集都放入键；局面 revision 或请求身份不匹配时丢弃结果。版本化 Replay 可不保存这个可重算派生集合，但加载后必须由规则引擎重建。这样“分数正确、颜色仍旧”不能由部分更新悄悄发生。
+
+源码定位：web/web前端/GameEngine.js → _computeOwnedWallTerritory, _computeOwnedWallArea, _computeTerritory。
+
+源码定位：web/web前端/Renderer.js → _drawTerritories, _traceTerritoryCells。
 
 ### 2.8 规范方向与缓存
 
-固定方向的轮廓遍历可能偏向某席位。territory-v3 沿用 v2 的规范朝向生成用于显示的闭环轮廓，并独立从全部己方点线计算正式空腔分数。三角棋盘使用重心坐标置换；六边形使用 D6 旋转与反射。规范候选轮廓的选择不决定正式 area。
+固定方向的轮廓遍历可能偏向某席位。territory-v3 沿用 v2 的规范朝向生成诊断/兼容 polygon，并从全部己方点线直接计算正式集合 R、area 与 renderPoints。三角棋盘使用重心坐标置换；六边形使用 D6 旋转与反射。规范候选轮廓的选择不决定正式 area，也不决定 v3 的逐格填色。
 
-精确领土需要轮廓、最短路径和洪水检查，通常比简单数棋子昂贵。实现使用整数格点下标、预计算邻接表、可复用 TypedArray 队列与 epoch 标记，减少字符串、集合与数组分配。它们改变计算成本，不改变 area 的单位。
+正式集合的边界洪水是 O(M)；兼容 polygon 的轮廓、最短路径与收紧可能更昂贵。整数格点下标、预计算邻接表、可复用 TypedArray 队列与 epoch 标记减少字符串、集合与数组分配。它们改变计算成本，不改变 area 的单位或 renderPoints 的成员。
 
-显示层可以缓存领土或交给 Worker 计算，但结果必须带着正确的局面修订号回来。旧局面的结果不能覆盖新棋盘；终局判胜必须取得当前局面的精确得分。fastTerritoryBFS 等 AI 估计不能填进正式领土缓存。
+显示层可以缓存领土或交给 Worker 计算，但结果必须带着正确的局面修订号回来。v3 结果还必须满足 renderPoints 全部有效、互异且长度等于 area；复制运行时引擎/搜索快照和 Worker 回传时要深复制这组坐标。Replay 文档可按版本省略这种可重算派生集合，但加载后必须由规则引擎重算。旧局面的结果不能覆盖新棋盘；fastTerritoryBFS 等 AI 估计不能填进正式领土缓存。
 
 ```text
 01 transforms <- seat-specific canonical transforms
 02 FOR g in transforms:
 03   transform own NODEs/LINEs and all enemy occupancy
 04   run raw tightening with a required real cycle
-05   save display polygon and canonical polygon key; inverse-transform output
+05   save diagnostic/compatibility polygon and canonical polygon key; inverse-transform output
 06 END FOR
-07 Choose display contour by closed-contour coverage, then canonical polygon key
-08 area <- CountOwnedWallArea(all friendly NODE/LINE points, all enemy NODE/LINE points)
-09 Return display contour and official area; scoring is independent of contour
+07 Choose diagnostic polygon by closed-contour coverage, then canonical key
+08 {area, renderPoints} <- OwnedWallTerritory(all friendly walls, all enemies)
+09 Return {polygon, displayArea, area, renderPoints}
+10 V3 renderer uses renderPoints; polygon is diagnostic/legacy only
 ```
 
-几何缓存键包括形状/尺寸、规则和规范方向依赖、己方节点/线点、敌方障碍并集及显式初始轮廓的相关次序。搜索缓存还需完整历史和轮转信息。缓存返回可变多边形时需复制；对覆盖了核心方法的诊断/子类对象，源码保留未优化路径，避免把原生方法的剪枝证明误用于不同语义。
+几何缓存键包括形状/尺寸、规则和规范方向依赖、己方节点/线点、敌方障碍并集及显式初始轮廓的相关次序。搜索缓存还需完整历史和轮转信息。缓存返回 polygon 与 renderPoints 时都需逐点复制；v3 接收端强制 area=renderPoints.length。对覆盖了核心方法的诊断/子类对象，源码保留未优化路径，避免把原生方法的剪枝证明误用于不同语义。
 
 源码定位：web/web前端/GameEngine.js → _getCanonicalTerritoryTransforms, _computeCanonicalTerritoryCandidate, _computeTerritory, dependencyMemo。
 
@@ -376,7 +398,7 @@ _computeOwnedWallArea 把己方节点与线点标成墙，并调用 _getCoveredP
 
 引擎主路径在 web/web前端/GameEngine.js；搜索与快照在 AIEngine.js；跨 Worker 状态协议在 AIStateProtocol.js；棋谱恢复在 ReplayCodec.js 与 LocalGameSession.js。微信阅读/任务调度分别在 wechat/minigame/src/guide-content.js、help-ui.js 和 Worker 会话模块。后续多人开发路径见第三章，不把 Web 候选存在等同于手机已装入。
 
-建议验证顺序：固定动作重放 → 比较 grid/edges/history/turn → 精确面积与胜者 → 原状态恢复 → Worker 迟到结果拒绝 → 实际界面目录/公式/代码阅读。普通文档修改只运行相关检查；冻结实验与已有发布收据不改写。本报告源码摘录通过与当前文件逐字匹配检查；缩进规范化不改变代码标记。
+建议验证顺序：固定动作重放 → 比较 grid/edges/history/turn → 对开链、甜甜圈、多空腔和敌方空腔逐项比较 area 与 renderPoints → 检查逐格画面 → 原状态恢复 → Worker 迟到结果拒绝 → 实际界面目录/公式/代码阅读。普通文档修改只运行相关检查；冻结实验与已有发布收据不改写。本报告源码摘录通过与当前文件逐字匹配检查。
 
 ```text
 node web/tools/sync-implementation-guides.mjs --check
@@ -394,7 +416,7 @@ node --test --test-timeout=180000 wechat/minigame/tests/guide-cabin.test.mjs
 
 当前 AIEngine 的评价为 F=15Δ节点+8Δ覆盖+20Δ可达+12可攻击线点+10起点连通质量。覆盖是节点数加线点数；双人时差值针对对手，多人通用贪心会把部分对手计数求和，而可达差选择节点最多的主要对手。可攻击线点必须经真实合法性检查，包括 Superko。连通质量逐个检查己方节点是否能沿逻辑边回到起点。
 
-fastTerritoryBFS 从己方全部节点和线点向外扩张，敌方元素作为障碍，统计能到达的格点。这是一项活动空间特征，即使没有闭环也可能很大；它不等于“从棋盘边缘往内注水”得到的正式领土。AI 评价、显示色块和终局 area 因而必须分开解释。
+fastTerritoryBFS 从己方全部节点和线点向外扩张，敌方元素作为障碍，统计能到达的格点。这是一项活动空间特征，即使没有闭环也可能很大；它不等于“从棋盘边缘往内注水”得到的正式领土。AI 评价必须与正式集合分开解释；territory-v3 的逐格色块则直接可视化正式 renderPoints，终局 area 是同一集合的基数。polygon/displayArea 仍是另一套诊断几何量。
 
 ```text
 01 legal <- engine.getLegalMoves(actor)
@@ -707,3 +729,68 @@ Worker 内恢复局面时可缓存同一配置、同一动作前缀的引擎，�
 把“模型名称、训练循环、导出文件、运行时策略、证据等级”分别记录，是排查结果差异的最短路径。完整状态与完整比较条件是算法合同；目录、分页、公式的显示则属于阅读合同。两篇文章可独立维护叙述，但关键公式、预算和源代码引用必须随版本重新核对。
 
 源码定位：web/web前端/AIStateProtocol.js / ReplayCodec.js → state identity, full restoration and isolated replay validation。
+
+## 第四章 拓扑棋盘的工程实现
+
+本章对应数学版第四章。所有算法以规范点、边等价类、面发生关系和版本化完整状态为输入；图册与渲染细分只作为派生视图。代码示意明确标为伪代码，精确实现以列出的模块为准。
+
+### 4.1 编译与同调诊断
+
+流水线：输入定义 → 校验三角面与有向配对 → union-find 合并规范点／边发生项 → 保留多重边的 edgeClasses → 计算顶点 link、方向传播、真实边界 → TopologyAlgebra 的 F₂ 链矩阵。不能从 sampleAdjacency 重建一维胞腔，因为它会合并平行边。诊断按不可变 compiledBoard 缓存，不进入每手正式计分。
+
+```text
+// Pseudocode; see TopologyAlgebra.js
+for each edge class e: d1[e] = XOR(bits of canonical endpoints)
+for each face f: d2[f] = XOR(bits of its edge occurrences' classes)
+assert d1 * d2 == 0
+r1, r2 = exact_GF2_column_rank(d1), exact_GF2_column_rank(d2)
+betti = [V-r1, E-r1-r2, F-r2]
+assert betti[0]-betti[1]+betti[2] == V-E+F
+classify genus only if connected && all vertex links are circles/intervals
+```
+
+analyzeBoardAlgebra(board,{relativeBoundary}) 返回 field、cellCounts、boundaryRanks、betti、chainCondition、Euler 与曲面诊断。相对版本删除边界胞腔的基向量，不能只删显示轮廓。analyzeEdgeCycle 对输入边 ID 按奇偶消去，先验是否为周期，再判断是否属于 im∂₂；separating 仅在闭合连通曲面的单嵌入圈上解释。当前不计算整数 Smith 标准形，因此不输出扭结群。位消元是多项式诊断，不应把它描述成线性时间。
+
+### 4.2 稳固核心与战术层
+
+RootStability.computeRootStability 只读现有节点与真实逻辑路径；普通棋盘适配显式端点边及内部格点，拓扑棋盘直接读 topologyPaths，不能只调用 getLinePoints(a,b) 猜多重绕行。使用依赖计数：每条有向认证规则依赖一个起点和所有内部节点，依赖全认证时把另一端入队。各点仅入队一次，各依赖仅释放一次。
+
+```text
+// Pseudocode; sufficient certificate, never a capture oracle
+P = friendly roots; queue = roots
+for (path a -> b):
+  if every interior sample is a friendly NODE:
+    register dependency {a} union interior(path) => b
+while queue not empty:
+  for rule waiting on queue.pop():
+    if --rule.remaining == 0 and rule.target not in P:
+      P.add(rule.target); queue.push(rule.target)
+return {version:'root-stability-v1', kind:'sufficient-only', nodeKeys:[...P]}
+```
+
+策略接入与模型身份分离：稳固核心用于非终局特征，最终胜负仍用正式分数。围困来自真实邻接分量，不把其中的敌方计为领土。合法回复、Superko 与行动方均交给真实引擎；预算内只完成部分反击时，不发布“已证明安全”。约三秒统一截止要涵盖候选枚举、原策略和战术复核，Worker 超时及过期响应检查与之配套；生成 Worker bundle 后也须验证实际入口。
+
+### 4.3 分类别随机与完整棋盘保存
+
+RandomBoard 的旧生成器 v1–v3 保留；v4 先求当前尺寸／人数已验证支持的类别，再按数学版概率条件化抽样，在固定类别中有界重试。输出保存 category、展示分支、requested/effective distribution、excludedCategories、版本、种子、完整 definition 与 hash。闭曲面起点按规范邻接距离选取，并用真实引擎逐席检查至少有合法开局，不能从不存在的真实边界采样。
+
+验收不是“编译成功”四个字：核对连通性、每个 link、边界圈、可定向性、Euler 与 Betti。N=5 的六人小图可能只支持部分构造，这必须如实记录为生成器支持范围。保存／房间／复盘冻结生成结果，其他客户端不能各自重抽。修改概率或生成序列要升生成器版本，不修改历史种子的含义。
+
+### 4.4 同一规则网格的二维与三维
+
+正反展开片共享 canonical ID；渲染过滤、屏幕投影与 hit-test 使用相同的当前片选择，跨缝副本仍同步。3D 接口必须带原 faceId 与重心坐标，不能仅传一个平面坐标猜它来自哪片。双倍平面孔洞构造的每原三角分成六个渲染三角，内部边中点和面中心有正高度，边界高度零；背面高度取负。
+
+面片颜色、线段与节点使用同一嵌入，粘边对应点必须三维重合。曲面遮挡用 WebGL 深度缓冲，不能靠平均深度排序冒充凹曲面的正确遮挡。渲染细分不写回规则样本，不改变合法行动或离散分数。上下文不可用时显示可理解的二维回退状态；不能显示一个假的立体成功状态。
+
+### 4.5 版本、回放与验证
+
+源码与内容同源生成：GuideTopologyChapters → GuideMathChapters／GuideTechnicalChapters → GuideImplementation → 四篇双语 Markdown。旧 topologyGuide 入口转到 rules-math 的 rulesMath-topology 锚点，不维护两份正文。UI 的着法列表与分析默认收起，播放和拖动进度共用隔离恢复逻辑，清掉旧候选与异步请求。拓扑候选使用 canonical vertexId，全部展开副本同步高亮。
+
+```text
+node web/tools/sync-implementation-guides.mjs --check
+node web/web前端/tests/verify-guide-content.mjs
+node web/web前端/tests/verify-topology-algebra.mjs
+node web/web前端/tests/verify-root-stability.mjs
+```
+
+其他验证覆盖随机生成的旧种子与 v4 可复现性、N=5/9/15 与 2–6 人、双孔面／边映射、完整棋局保存恢复、三秒预算及取消、真实浏览器的设置／复盘／旋转。Node 回归、浏览器截图、发布、远程排名与正式棋力评测分别报告；本次源码更新本身不表示已经跨端发布或训练新模型。

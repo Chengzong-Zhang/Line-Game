@@ -1,0 +1,9 @@
+{
+  "schema": "lifeline-loader-diagnostic-outer-v2",
+  "maximumChildSeconds": 30,
+  "cooperativeObservationSeconds": 25,
+  "timedOut": false,
+  "exitCode": 75,
+  "elapsedSeconds": 25.53100000001723,
+  "report": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\heuristic-real-loader-io-diagnostic-v2-r1.json"
+}

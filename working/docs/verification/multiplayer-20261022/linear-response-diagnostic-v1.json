@@ -1,0 +1,574 @@
+{
+  "status": "PASS_FIXED_STATE_LINEAR_RESPONSE_DIAGNOSTIC",
+  "sourceHashes": {
+    "local_artifacts/multiplayer-20261022/training/output/manifest.json": "87537f7a040a92cec0e8426911c46ba7aeb971e1738cdf0aab3ea29406724c67",
+    "local_artifacts/multiplayer-20261022/training-rollout-v1/candidate-manifest.json": "95a32fd138a030febc5ca9e48eaad73ad5c9d4c27658ea166049920f381c6f1f",
+    "web/web前端/assets/research-ai/multiplayer-v1/manifest.json": "3a8ec6cd3be8852bfe1d69cc43fbe02736d1c472bbc51d6bfa37b31cb94cd714",
+    "web/web前端/assets/research-ai/three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "web/web前端/assets/research-ai/three-player-search-v4-round12.json": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+    "web/web前端/assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+    "web/tools/train-multiplayer-models.py": "d3ad0fc5f5117755f7244105f823882c4321c70d057e5fffa043b252f4b560ba",
+    "web/tools/train-multiplayer-refine.py": "54ea736869b3d84020b1c8618471093f0d24be7196b8f6067b86d017a052989b",
+    "web/tools/train-multiplayer-rollout-overlay.mjs": "5f36919ceb60dab723001afa26a772ddf73c9ee30dde046d781e2003c10f4cd6",
+    "web/web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "web/web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/MultiplayerRuntime.js": "6e8c5ed0ca8bf182ffef50af6a9e901c61d78b0669dfe41d1d2420d405e1bff3",
+    "web/web前端/MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "web/tools/diagnose-multiplayer-linear-response.mjs": "888032fd745428d9c7e372328517bd8a05622e7addb7b26521fbedc95683b102"
+  },
+  "training": {
+    "initialization": "Independent zero vector for each training stage; GNN alone is warm started",
+    "selectedLinearUpdates": 75,
+    "selection": {
+      "basis": "minimum held-out trajectory policy cross entropy; playing strength pending",
+      "step": 75
+    },
+    "basicTargets": "Original minimax basicTarget preserved; eight copies reweight selected states; rollout/medium target only trains the GNN",
+    "validationCrossEntropyBefore": 2.986456044434291,
+    "validationCrossEntropyAfter": 2.0946743810287787,
+    "applicationEasyUnchanged300": true
+  },
+  "weightComparisons": [
+    {
+      "other": "stage1",
+      "l2Difference": 6.600355087280615,
+      "cosine": 0.9222806225038795,
+      "exactSame": false
+    },
+    {
+      "other": "three",
+      "l2Difference": 3.476879249574603,
+      "cosine": 0.7636100438448454,
+      "exactSame": false
+    },
+    {
+      "other": "threeV4",
+      "l2Difference": 6.329641189773296,
+      "cosine": 0.5323057894831211,
+      "exactSame": false
+    },
+    {
+      "other": "hex",
+      "l2Difference": 4.208764154409644,
+      "cosine": 0.7358242526063211,
+      "exactSame": false
+    }
+  ],
+  "summary": {
+    "states": 12,
+    "differingTop1FromStage1": 1,
+    "differingTop1FromRoutedLegacyLinear": 7,
+    "stage3MaxMs": 275.6116000000002,
+    "byPlayers": {
+      "3": {
+        "states": 3,
+        "differingTop1FromLegacy": 3,
+        "meanSpearmanVsLegacy": 0.6341991341991341
+      },
+      "4": {
+        "states": 3,
+        "differingTop1FromLegacy": 1,
+        "meanSpearmanVsLegacy": 0.9578721162419276
+      },
+      "5": {
+        "states": 3,
+        "differingTop1FromLegacy": 2,
+        "meanSpearmanVsLegacy": 0.9165059909821123
+      },
+      "6": {
+        "states": 3,
+        "differingTop1FromLegacy": 1,
+        "meanSpearmanVsLegacy": 0.9775514637135468
+      }
+    }
+  },
+  "rows": [
+    {
+      "playerCount": 3,
+      "gridSize": 15,
+      "turnCount": 32,
+      "stateSha256": "061a7a3c350481c365784666aa7e31b3489cdc04b28b226d490e7fafceafc271",
+      "legalPlacements": 21,
+      "legacyLinear": "three",
+      "elapsedMs": {
+        "stage1": 35.8938,
+        "stage3": 26.71889999999999,
+        "three": 16.182299999999998,
+        "threeV4": 19.581700000000012
+      },
+      "top1": {
+        "stage1": [
+          6,
+          6
+        ],
+        "stage3": [
+          3,
+          6
+        ],
+        "three": [
+          2,
+          6
+        ],
+        "threeV4": [
+          6,
+          6
+        ]
+      },
+      "vsStage1": {
+        "sameTop1": false,
+        "spearmanDeterministicRanks": 0.9688311688311688,
+        "top5Overlap": 5
+      },
+      "vsLegacy": {
+        "sameTop1": false,
+        "spearmanDeterministicRanks": 0.8753246753246753,
+        "top5Overlap": 4
+      },
+      "vsThreeV4WeightsOnly": {
+        "sameTop1": false,
+        "spearmanDeterministicRanks": 0.7441558441558442,
+        "top5Overlap": 2
+      }
+    },
+    {
+      "playerCount": 3,
+      "gridSize": 15,
+      "turnCount": 96,
+      "stateSha256": "f7b32bb5dd4c2fccaac37fe414094f6d095b6e0e30849beac06f9514833c8a80",
+      "legalPlacements": 4,
+      "legacyLinear": "three",
+      "elapsedMs": {
+        "stage1": 9.025100000000009,
+        "stage3": 9.928600000000017,
+        "three": 12.82990000000001,
+        "threeV4": 7.634500000000003
+      },
+      "top1": {
+        "stage1": [
+          3,
+          8
+        ],
+        "stage3": [
+          3,
+          8
+        ],
+        "three": [
+          7,
+          5
+        ],
+        "threeV4": [
+          3,
+          8
+        ]
+      },
+      "vsStage1": {
+        "sameTop1": true,
+        "spearmanDeterministicRanks": 1,
+        "top5Overlap": 4
+      },
+      "vsLegacy": {
+        "sameTop1": false,
+        "spearmanDeterministicRanks": 0.4,
+        "top5Overlap": 4
+      },
+      "vsThreeV4WeightsOnly": {
+        "sameTop1": true,
+        "spearmanDeterministicRanks": 0.19999999999999996,
+        "top5Overlap": 4
+      }
+    },
+    {
+      "playerCount": 3,
+      "gridSize": 15,
+      "turnCount": 128,
+      "stateSha256": "53081dc234c358234d85d3f94b112fa9cb89fdd657ad75415d688a757809c3df",
+      "legalPlacements": 11,
+      "legacyLinear": "three",
+      "elapsedMs": {
+        "stage1": 17.94780000000003,
+        "stage3": 19.471900000000005,
+        "three": 16.501800000000003,
+        "threeV4": 16.825500000000034
+      },
+      "top1": {
+        "stage1": [
+          6,
+          5
+        ],
+        "stage3": [
+          6,
+          5
+        ],
+        "three": [
+          7,
+          7
+        ],
+        "threeV4": [
+          2,
+          7
+        ]
+      },
+      "vsStage1": {
+        "sameTop1": true,
+        "spearmanDeterministicRanks": 0.990909090909091,
+        "top5Overlap": 5
+      },
+      "vsLegacy": {
+        "sameTop1": false,
+        "spearmanDeterministicRanks": 0.6272727272727272,
+        "top5Overlap": 4
+      },
+      "vsThreeV4WeightsOnly": {
+        "sameTop1": false,
+        "spearmanDeterministicRanks": 0.9,
+        "top5Overlap": 5
+      }
+    },
+    {
+      "playerCount": 4,
+      "gridSize": 15,
+      "turnCount": 32,
+      "stateSha256": "f3486131165beee11f8a133dbaf95df9190646cb7fc7289500f40fdc79334f6c",
+      "legalPlacements": 169,
+      "legacyLinear": "hex",
+      "elapsedMs": {
+        "stage1": 182.2048000000001,
+        "stage3": 170.74209999999994,
+        "hex": 149.3173999999999
+      },
+      "top1": {
+        "stage1": [
+          14,
+          23
+        ],
+        "stage3": [
+          14,
+          23
+        ],
+        "hex": [
+          14,
+          23
+        ]
+      },
+      "vsStage1": {
+        "sameTop1": true,
+        "spearmanDeterministicRanks": 0.9598428720600667,
+        "top5Overlap": 5
+      },
+      "vsLegacy": {
+        "sameTop1": true,
+        "spearmanDeterministicRanks": 0.9239769280493262,
+        "top5Overlap": 4
+      }
+    },
+    {
+      "playerCount": 4,
+      "gridSize": 15,
+      "turnCount": 96,
+      "stateSha256": "86515e017b0e058005d671fae8745ed99b39aaf50d23718c6da3b4636da6599e",
+      "legalPlacements": 62,
+      "legacyLinear": "hex",
+      "elapsedMs": {
+        "stage1": 73.4822999999999,
+        "stage3": 73.02010000000018,
+        "hex": 90.66730000000007
+      },
+      "top1": {
+        "stage1": [
+          14,
+          8
+        ],
+        "stage3": [
+          14,
+          8
+        ],
+        "hex": [
+          6,
+          14
+        ]
+      },
+      "vsStage1": {
+        "sameTop1": true,
+        "spearmanDeterministicRanks": 0.9674145702702022,
+        "top5Overlap": 4
+      },
+      "vsLegacy": {
+        "sameTop1": false,
+        "spearmanDeterministicRanks": 0.9565359724005943,
+        "top5Overlap": 5
+      }
+    },
+    {
+      "playerCount": 4,
+      "gridSize": 15,
+      "turnCount": 128,
+      "stateSha256": "aebf592e4bcbdaeca211cb71b7707bd36809c20be41a86b5e2e1a2773d76c5d1",
+      "legalPlacements": 29,
+      "legacyLinear": "hex",
+      "elapsedMs": {
+        "stage1": 71.89959999999996,
+        "stage3": 75.77250000000004,
+        "hex": 71.6271999999999
+      },
+      "top1": {
+        "stage1": [
+          8,
+          13
+        ],
+        "stage3": [
+          8,
+          13
+        ],
+        "hex": [
+          8,
+          13
+        ]
+      },
+      "vsStage1": {
+        "sameTop1": true,
+        "spearmanDeterministicRanks": 0.983743842364532,
+        "top5Overlap": 5
+      },
+      "vsLegacy": {
+        "sameTop1": true,
+        "spearmanDeterministicRanks": 0.993103448275862,
+        "top5Overlap": 5
+      }
+    },
+    {
+      "playerCount": 5,
+      "gridSize": 15,
+      "turnCount": 32,
+      "stateSha256": "d03ec06fe71c6fbe3fb42b3368ad4e3736b8c9527c4ef966a7d4ee2f01ab579f",
+      "legalPlacements": 117,
+      "legacyLinear": "hex",
+      "elapsedMs": {
+        "stage1": 131.44939999999997,
+        "stage3": 114.03240000000005,
+        "hex": 119.97380000000021
+      },
+      "top1": {
+        "stage1": [
+          14,
+          14
+        ],
+        "stage3": [
+          14,
+          14
+        ],
+        "hex": [
+          2,
+          26
+        ]
+      },
+      "vsStage1": {
+        "sameTop1": true,
+        "spearmanDeterministicRanks": 0.8313027319456309,
+        "top5Overlap": 5
+      },
+      "vsLegacy": {
+        "sameTop1": false,
+        "spearmanDeterministicRanks": 0.9046141857363366,
+        "top5Overlap": 4
+      }
+    },
+    {
+      "playerCount": 5,
+      "gridSize": 15,
+      "turnCount": 96,
+      "stateSha256": "a5e8b636cbaa2b4badade83e4aa1fedfb60407151a3a0b4484c149ed22cdd4d6",
+      "legalPlacements": 168,
+      "legacyLinear": "hex",
+      "elapsedMs": {
+        "stage1": 244.64969999999994,
+        "stage3": 256.0787,
+        "hex": 260.38819999999987
+      },
+      "top1": {
+        "stage1": [
+          13,
+          15
+        ],
+        "stage3": [
+          13,
+          15
+        ],
+        "hex": [
+          0,
+          19
+        ]
+      },
+      "vsStage1": {
+        "sameTop1": true,
+        "spearmanDeterministicRanks": 0.874122422947849,
+        "top5Overlap": 5
+      },
+      "vsLegacy": {
+        "sameTop1": false,
+        "spearmanDeterministicRanks": 0.8511219319602553,
+        "top5Overlap": 1
+      }
+    },
+    {
+      "playerCount": 5,
+      "gridSize": 15,
+      "turnCount": 128,
+      "stateSha256": "a9ad3e13633764b1ccf58efd6be8c7c3bc91e5c3e3ae7429f0a4e993801d12a9",
+      "legalPlacements": 109,
+      "legacyLinear": "hex",
+      "elapsedMs": {
+        "stage1": 172.72029999999995,
+        "stage3": 175.91700000000037,
+        "hex": 164.73200000000088
+      },
+      "top1": {
+        "stage1": [
+          12,
+          15
+        ],
+        "stage3": [
+          12,
+          15
+        ],
+        "hex": [
+          12,
+          15
+        ]
+      },
+      "vsStage1": {
+        "sameTop1": true,
+        "spearmanDeterministicRanks": 0.9384579742377908,
+        "top5Overlap": 5
+      },
+      "vsLegacy": {
+        "sameTop1": true,
+        "spearmanDeterministicRanks": 0.9937818552497452,
+        "top5Overlap": 5
+      }
+    },
+    {
+      "playerCount": 6,
+      "gridSize": 15,
+      "turnCount": 32,
+      "stateSha256": "65d80c62c27855672e7f1c3a98614409ee67df35f85b25b87d8bd208317aa5db",
+      "legalPlacements": 148,
+      "legacyLinear": "hex",
+      "elapsedMs": {
+        "stage1": 154.98749999999927,
+        "stage3": 180.28340000000026,
+        "hex": 195.41139999999996
+      },
+      "top1": {
+        "stage1": [
+          6,
+          9
+        ],
+        "stage3": [
+          6,
+          9
+        ],
+        "hex": [
+          6,
+          9
+        ]
+      },
+      "vsStage1": {
+        "sameTop1": true,
+        "spearmanDeterministicRanks": 0.9814834694988098,
+        "top5Overlap": 4
+      },
+      "vsLegacy": {
+        "sameTop1": true,
+        "spearmanDeterministicRanks": 0.9790291592784401,
+        "top5Overlap": 4
+      }
+    },
+    {
+      "playerCount": 6,
+      "gridSize": 15,
+      "turnCount": 96,
+      "stateSha256": "9b6347500c36825ccebab277bf06b7e2f9ac0d937ffd32e869e2a1068bc7af56",
+      "legalPlacements": 178,
+      "legacyLinear": "hex",
+      "elapsedMs": {
+        "stage1": 261.27809999999954,
+        "stage3": 275.6116000000002,
+        "hex": 256.3166000000001
+      },
+      "top1": {
+        "stage1": [
+          12,
+          13
+        ],
+        "stage3": [
+          12,
+          13
+        ],
+        "hex": [
+          14,
+          15
+        ]
+      },
+      "vsStage1": {
+        "sameTop1": true,
+        "spearmanDeterministicRanks": 0.9507218098388283,
+        "top5Overlap": 4
+      },
+      "vsLegacy": {
+        "sameTop1": false,
+        "spearmanDeterministicRanks": 0.989028958570275,
+        "top5Overlap": 3
+      }
+    },
+    {
+      "playerCount": 6,
+      "gridSize": 15,
+      "turnCount": 128,
+      "stateSha256": "a489abdce55569c871ac5701e9a965d5f0134866eac1d08e015f1a9bf494bd4d",
+      "legalPlacements": 91,
+      "legacyLinear": "hex",
+      "elapsedMs": {
+        "stage1": 142.5660000000007,
+        "stage3": 149.3062,
+        "hex": 132.78669999999966
+      },
+      "top1": {
+        "stage1": [
+          14,
+          15
+        ],
+        "stage3": [
+          14,
+          15
+        ],
+        "hex": [
+          14,
+          15
+        ]
+      },
+      "vsStage1": {
+        "sameTop1": true,
+        "spearmanDeterministicRanks": 0.8444497531454054,
+        "top5Overlap": 5
+      },
+      "vsLegacy": {
+        "sameTop1": true,
+        "spearmanDeterministicRanks": 0.9645962732919254,
+        "top5Overlap": 5
+      }
+    }
+  ],
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\diagnose-multiplayer-linear-response.mjs",
+    "docs/verification/multiplayer-20261022/linear-response-diagnostic-v1.json"
+  ],
+  "boundaries": [
+    "Read-only deterministic fixed states, not playing-strength evaluation or independent holdout selection.",
+    "threeV4 is scored as a linear vector here; its deployed 12-ply search is not measured.",
+    "A second opponent response adds computation; action diversity alone does not establish value or stronger play.",
+    "Local Node timings, not browser end-to-end or universal time guarantees."
+  ]
+}

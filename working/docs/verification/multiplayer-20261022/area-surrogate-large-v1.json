@@ -1,0 +1,661 @@
+{
+  "status": "COMPLETE_BOUNDED_LARGE_AREA_DIAGNOSTIC",
+  "evidenceTier": "DIAGNOSTIC_ONLY",
+  "sourceHashes": {
+    "web/web前端/GameEngine.js": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "web/web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "web/tools/probe-multiplayer-large-area.mjs": "70eae7e43bac3351bee67d3ffd3f090c03e799910e116cb77158d18f46c45422"
+  },
+  "fixturesSha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+  "rows": [
+    {
+      "ordinal": 0,
+      "players": 3,
+      "gridSize": 15,
+      "actions": 32,
+      "workerWallCapMs": 5000,
+      "cheapMs": 3.6644000000000005,
+      "estimates": {
+        "BLACK": {
+          "enclosure": 28,
+          "cycle": true,
+          "coverage": 21,
+          "reach": 32
+        },
+        "WHITE": {
+          "enclosure": 46,
+          "cycle": true,
+          "coverage": 37,
+          "reach": 63
+        },
+        "PURPLE": {
+          "enclosure": 29,
+          "cycle": true,
+          "coverage": 28,
+          "reach": 42
+        }
+      },
+      "areas": {
+        "BLACK": 28,
+        "WHITE": 47,
+        "PURPLE": 34
+      },
+      "playerCanonicalMs": {
+        "BLACK": 34.82599999999999,
+        "WHITE": 55.73559999999998,
+        "PURPLE": 45.70999999999998
+      },
+      "complete": true,
+      "canonicalMs": 136.4806,
+      "workerWallMs": 288.644
+    },
+    {
+      "ordinal": 1,
+      "players": 3,
+      "gridSize": 15,
+      "actions": 96,
+      "workerWallCapMs": 5000,
+      "cheapMs": 5.218000000000018,
+      "estimates": {
+        "BLACK": {
+          "enclosure": 48,
+          "cycle": true,
+          "coverage": 47,
+          "reach": 51
+        },
+        "WHITE": {
+          "enclosure": 22,
+          "cycle": true,
+          "coverage": 22,
+          "reach": 26
+        },
+        "PURPLE": {
+          "enclosure": 45,
+          "cycle": true,
+          "coverage": 44,
+          "reach": 49
+        }
+      },
+      "areas": {
+        "BLACK": 48,
+        "WHITE": 23,
+        "PURPLE": 45
+      },
+      "playerCanonicalMs": {
+        "BLACK": 44.41849999999994,
+        "WHITE": 22.158300000000054,
+        "PURPLE": 18.180599999999913
+      },
+      "complete": true,
+      "canonicalMs": 84.95490000000001,
+      "workerWallMs": 253.2813
+    },
+    {
+      "ordinal": 2,
+      "players": 3,
+      "gridSize": 15,
+      "actions": 128,
+      "workerWallCapMs": 5000,
+      "cheapMs": 3.1505999999999403,
+      "estimates": {
+        "BLACK": {
+          "enclosure": 62,
+          "cycle": true,
+          "coverage": 62,
+          "reach": 70
+        },
+        "WHITE": {
+          "enclosure": 21,
+          "cycle": true,
+          "coverage": 21,
+          "reach": 28
+        },
+        "PURPLE": {
+          "enclosure": 29,
+          "cycle": true,
+          "coverage": 29,
+          "reach": 32
+        }
+      },
+      "areas": {
+        "BLACK": 62,
+        "WHITE": 23,
+        "PURPLE": 29
+      },
+      "playerCanonicalMs": {
+        "BLACK": 55.15250000000003,
+        "WHITE": 15.028999999999996,
+        "PURPLE": 19.167699999999968
+      },
+      "complete": true,
+      "canonicalMs": 89.52879999999993,
+      "workerWallMs": 262.514
+    },
+    {
+      "ordinal": 3,
+      "players": 4,
+      "gridSize": 15,
+      "actions": 32,
+      "workerWallCapMs": 5000,
+      "cheapMs": 9.453899999999976,
+      "estimates": {
+        "BLACK": {
+          "enclosure": 72,
+          "cycle": true,
+          "coverage": 44,
+          "reach": 521
+        },
+        "WHITE": {
+          "enclosure": 47,
+          "cycle": true,
+          "coverage": 46,
+          "reach": 393
+        },
+        "PURPLE": {
+          "enclosure": 38,
+          "cycle": true,
+          "coverage": 38,
+          "reach": 487
+        },
+        "GREEN": {
+          "enclosure": 25,
+          "cycle": true,
+          "coverage": 21,
+          "reach": 128
+        }
+      },
+      "areas": {},
+      "playerCanonicalMs": {},
+      "complete": false,
+      "canonicalMs": 4500.5326000000005,
+      "workerWallMs": 4641.767900000001
+    },
+    {
+      "ordinal": 4,
+      "players": 4,
+      "gridSize": 15,
+      "actions": 96,
+      "workerWallCapMs": 5000,
+      "cheapMs": 20.78319999999985,
+      "estimates": {
+        "BLACK": {
+          "enclosure": 43,
+          "cycle": true,
+          "coverage": 34,
+          "reach": 114
+        },
+        "WHITE": {
+          "enclosure": 162,
+          "cycle": true,
+          "coverage": 128,
+          "reach": 285
+        },
+        "PURPLE": {
+          "enclosure": 180,
+          "cycle": true,
+          "coverage": 113,
+          "reach": 339
+        },
+        "GREEN": {
+          "enclosure": 85,
+          "cycle": true,
+          "coverage": 71,
+          "reach": 192
+        }
+      },
+      "areas": {
+        "BLACK": 43,
+        "WHITE": 190,
+        "PURPLE": 197,
+        "GREEN": 94
+      },
+      "playerCanonicalMs": {
+        "BLACK": 289.73199999999997,
+        "WHITE": 2522.184300000001,
+        "PURPLE": 1312.8774999999987,
+        "GREEN": 232.48409999999967
+      },
+      "complete": true,
+      "canonicalMs": 4357.630099999999,
+      "workerWallMs": 4695.01
+    },
+    {
+      "ordinal": 5,
+      "players": 4,
+      "gridSize": 15,
+      "actions": 128,
+      "workerWallCapMs": 5000,
+      "cheapMs": 12.190199999999095,
+      "estimates": {
+        "BLACK": {
+          "enclosure": 42,
+          "cycle": true,
+          "coverage": 38,
+          "reach": 79
+        },
+        "WHITE": {
+          "enclosure": 200,
+          "cycle": true,
+          "coverage": 150,
+          "reach": 274
+        },
+        "PURPLE": {
+          "enclosure": 172,
+          "cycle": true,
+          "coverage": 137,
+          "reach": 273
+        },
+        "GREEN": {
+          "enclosure": 106,
+          "cycle": true,
+          "coverage": 96,
+          "reach": 143
+        }
+      },
+      "areas": {
+        "BLACK": 45,
+        "WHITE": 228,
+        "PURPLE": 191,
+        "GREEN": 106
+      },
+      "playerCanonicalMs": {
+        "BLACK": 204.33800000000156,
+        "WHITE": 2092.8999999999996,
+        "PURPLE": 1534.7358999999997,
+        "GREEN": 96.1185000000005
+      },
+      "complete": true,
+      "canonicalMs": 3928.3901000000005,
+      "workerWallMs": 4090.7281999999996
+    },
+    {
+      "ordinal": 6,
+      "players": 5,
+      "gridSize": 15,
+      "actions": 32,
+      "workerWallCapMs": 5000,
+      "cheapMs": 13.441000000000713,
+      "estimates": {
+        "BLACK": {
+          "enclosure": 46,
+          "cycle": true,
+          "coverage": 43,
+          "reach": 290
+        },
+        "WHITE": {
+          "enclosure": 47,
+          "cycle": true,
+          "coverage": 41,
+          "reach": 291
+        },
+        "PURPLE": {
+          "enclosure": 50,
+          "cycle": true,
+          "coverage": 44,
+          "reach": 206
+        },
+        "GREEN": {
+          "enclosure": 46,
+          "cycle": true,
+          "coverage": 40,
+          "reach": 166
+        },
+        "ORANGE": {
+          "enclosure": 42,
+          "cycle": true,
+          "coverage": 42,
+          "reach": 377
+        }
+      },
+      "areas": {
+        "BLACK": 70
+      },
+      "playerCanonicalMs": {
+        "BLACK": 396.3706000000002
+      },
+      "complete": false,
+      "canonicalMs": 4502.7798999999995,
+      "workerWallMs": 4659.511900000001
+    },
+    {
+      "ordinal": 7,
+      "players": 5,
+      "gridSize": 15,
+      "actions": 96,
+      "workerWallCapMs": 5000,
+      "cheapMs": 22.110100000001694,
+      "estimates": {
+        "BLACK": {
+          "enclosure": 114,
+          "cycle": true,
+          "coverage": 95,
+          "reach": 205
+        },
+        "WHITE": {
+          "enclosure": 87,
+          "cycle": true,
+          "coverage": 86,
+          "reach": 232
+        },
+        "PURPLE": {
+          "enclosure": 108,
+          "cycle": true,
+          "coverage": 84,
+          "reach": 241
+        },
+        "GREEN": {
+          "enclosure": 123,
+          "cycle": true,
+          "coverage": 104,
+          "reach": 219
+        },
+        "ORANGE": {
+          "enclosure": 0,
+          "cycle": false,
+          "coverage": 9,
+          "reach": 91
+        }
+      },
+      "areas": {
+        "BLACK": 118,
+        "WHITE": 101,
+        "PURPLE": 143,
+        "GREEN": 133,
+        "ORANGE": 0
+      },
+      "playerCanonicalMs": {
+        "BLACK": 1433.3341,
+        "WHITE": 1656.824700000001,
+        "PURPLE": 494.3281999999999,
+        "GREEN": 261.2387999999992,
+        "ORANGE": 4.144200000002456
+      },
+      "complete": true,
+      "canonicalMs": 3850.2333,
+      "workerWallMs": 4023.800299999999
+    },
+    {
+      "ordinal": 8,
+      "players": 5,
+      "gridSize": 15,
+      "actions": 128,
+      "workerWallCapMs": 5000,
+      "cheapMs": 14.654500000000553,
+      "estimates": {
+        "BLACK": {
+          "enclosure": 130,
+          "cycle": true,
+          "coverage": 110,
+          "reach": 189
+        },
+        "WHITE": {
+          "enclosure": 72,
+          "cycle": true,
+          "coverage": 71,
+          "reach": 196
+        },
+        "PURPLE": {
+          "enclosure": 128,
+          "cycle": true,
+          "coverage": 110,
+          "reach": 215
+        },
+        "GREEN": {
+          "enclosure": 111,
+          "cycle": true,
+          "coverage": 102,
+          "reach": 194
+        },
+        "ORANGE": {
+          "enclosure": 27,
+          "cycle": true,
+          "coverage": 24,
+          "reach": 65
+        }
+      },
+      "areas": {
+        "BLACK": 134,
+        "WHITE": 87,
+        "PURPLE": 158,
+        "GREEN": 117,
+        "ORANGE": 32
+      },
+      "playerCanonicalMs": {
+        "BLACK": 811.2383999999984,
+        "WHITE": 1909.611100000002,
+        "PURPLE": 793.0181000000011,
+        "GREEN": 430.1124999999993,
+        "ORANGE": 99.5038999999997
+      },
+      "complete": true,
+      "canonicalMs": 4043.8932999999997,
+      "workerWallMs": 4202.190300000002
+    },
+    {
+      "ordinal": 9,
+      "players": 6,
+      "gridSize": 15,
+      "actions": 32,
+      "workerWallCapMs": 5000,
+      "cheapMs": 15.82470000000103,
+      "estimates": {
+        "BLACK": {
+          "enclosure": 56,
+          "cycle": true,
+          "coverage": 41,
+          "reach": 428
+        },
+        "WHITE": {
+          "enclosure": 49,
+          "cycle": true,
+          "coverage": 29,
+          "reach": 451
+        },
+        "PURPLE": {
+          "enclosure": 27,
+          "cycle": true,
+          "coverage": 27,
+          "reach": 429
+        },
+        "GREEN": {
+          "enclosure": 22,
+          "cycle": true,
+          "coverage": 22,
+          "reach": 394
+        },
+        "ORANGE": {
+          "enclosure": 56,
+          "cycle": true,
+          "coverage": 35,
+          "reach": 428
+        },
+        "CYAN": {
+          "enclosure": 19,
+          "cycle": true,
+          "coverage": 19,
+          "reach": 391
+        }
+      },
+      "areas": {
+        "BLACK": 71,
+        "WHITE": 49,
+        "PURPLE": 43,
+        "GREEN": 35,
+        "ORANGE": 84,
+        "CYAN": 39
+      },
+      "playerCanonicalMs": {
+        "BLACK": 714.5275000000001,
+        "WHITE": 57.278299999998126,
+        "PURPLE": 465.46489999999903,
+        "GREEN": 165.55379999999786,
+        "ORANGE": 303.9315000000024,
+        "CYAN": 451.5721999999987
+      },
+      "complete": true,
+      "canonicalMs": 2158.812900000001,
+      "workerWallMs": 2300.3941000000013
+    },
+    {
+      "ordinal": 10,
+      "players": 6,
+      "gridSize": 15,
+      "actions": 96,
+      "workerWallCapMs": 5000,
+      "cheapMs": 18.125800000001618,
+      "estimates": {
+        "BLACK": {
+          "enclosure": 111,
+          "cycle": true,
+          "coverage": 81,
+          "reach": 203
+        },
+        "WHITE": {
+          "enclosure": 57,
+          "cycle": true,
+          "coverage": 50,
+          "reach": 103
+        },
+        "PURPLE": {
+          "enclosure": 77,
+          "cycle": true,
+          "coverage": 64,
+          "reach": 157
+        },
+        "GREEN": {
+          "enclosure": 57,
+          "cycle": true,
+          "coverage": 50,
+          "reach": 199
+        },
+        "ORANGE": {
+          "enclosure": 60,
+          "cycle": true,
+          "coverage": 50,
+          "reach": 110
+        },
+        "CYAN": {
+          "enclosure": 78,
+          "cycle": true,
+          "coverage": 60,
+          "reach": 187
+        }
+      },
+      "areas": {
+        "BLACK": 135,
+        "WHITE": 57,
+        "PURPLE": 100,
+        "GREEN": 69,
+        "ORANGE": 78,
+        "CYAN": 101
+      },
+      "playerCanonicalMs": {
+        "BLACK": 379.32120000000214,
+        "WHITE": 77.08220000000074,
+        "PURPLE": 337.65819999999803,
+        "GREEN": 611.0793000000012,
+        "ORANGE": 263.90120000000024,
+        "CYAN": 447.3214000000007
+      },
+      "complete": true,
+      "canonicalMs": 2116.8176999999996,
+      "workerWallMs": 2277.2353000000003
+    },
+    {
+      "ordinal": 11,
+      "players": 6,
+      "gridSize": 15,
+      "actions": 128,
+      "workerWallCapMs": 5000,
+      "cheapMs": 15.600900000001275,
+      "estimates": {
+        "BLACK": {
+          "enclosure": 114,
+          "cycle": true,
+          "coverage": 86,
+          "reach": 143
+        },
+        "WHITE": {
+          "enclosure": 72,
+          "cycle": true,
+          "coverage": 69,
+          "reach": 109
+        },
+        "PURPLE": {
+          "enclosure": 101,
+          "cycle": true,
+          "coverage": 78,
+          "reach": 131
+        },
+        "GREEN": {
+          "enclosure": 62,
+          "cycle": true,
+          "coverage": 55,
+          "reach": 124
+        },
+        "ORANGE": {
+          "enclosure": 66,
+          "cycle": true,
+          "coverage": 57,
+          "reach": 119
+        },
+        "CYAN": {
+          "enclosure": 104,
+          "cycle": true,
+          "coverage": 77,
+          "reach": 157
+        }
+      },
+      "areas": {
+        "BLACK": 125,
+        "WHITE": 73,
+        "PURPLE": 109,
+        "GREEN": 76,
+        "ORANGE": 80,
+        "CYAN": 108
+      },
+      "playerCanonicalMs": {
+        "BLACK": 731.9507999999987,
+        "WHITE": 257.4699000000037,
+        "PURPLE": 216.2960000000021,
+        "GREEN": 1110.640099999997,
+        "ORANGE": 691.4529000000039,
+        "CYAN": 462.4507999999987
+      },
+      "complete": true,
+      "canonicalMs": 3470.7508000000016,
+      "workerWallMs": 3619.0398000000023
+    }
+  ],
+  "completeStates": 10,
+  "totalStates": 12,
+  "metrics": {
+    "enclosure": {
+      "matchedPlayerAreas": 46,
+      "mae": 10.956521739130435,
+      "exactMatch": 0.21739130434782608,
+      "maximumAbsoluteError": 35
+    },
+    "coverage": {
+      "matchedPlayerAreas": 46,
+      "mae": 24.130434782608695,
+      "exactMatch": 0.043478260869565216,
+      "maximumAbsoluteError": 84
+    },
+    "reach": {
+      "matchedPlayerAreas": 46,
+      "mae": 98.56521739130434,
+      "exactMatch": 0,
+      "maximumAbsoluteError": 402
+    }
+  },
+  "command": "C:\\Program Files\\nodejs\\node.exe C:\\coding\\py\\line game\\web\\tools\\probe-multiplayer-large-area.mjs local_artifacts/multiplayer-20261022/latency/fixtures.json local_artifacts/multiplayer-20261022/large-area-diagnostic-v1.json",
+  "limitations": [
+    "Twelve fixed size-15 snapshots at 32/96/128 actions; no strength estimate.",
+    "Each canonical evaluation is limited to 4.5 seconds cooperatively and five seconds by worker termination.",
+    "Errors use only completed player area calculations. Incomplete canonical samples are reported, never treated as zero.",
+    "The cheap enclosure is a heuristic, not a proven lower/upper bound or exact canonical area."
+  ]
+}

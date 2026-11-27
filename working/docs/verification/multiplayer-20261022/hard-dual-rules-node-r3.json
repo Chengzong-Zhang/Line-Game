@@ -1,0 +1,292 @@
+{
+  "schema": "lifeline-hard-dual-rules-node-summary-v1",
+  "status": "PASS_DUAL_RULES_NODE_CONTRACTS",
+  "buildReceipt": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-application-build-v5-rules\\build-receipt.json",
+    "sha256": "3451b307b51041a33e8c47c57b406c5a659ee637b1a3b00ca8fd146ea44ca2d8",
+    "integrity": "453c819da895cd68d03a01054721a490587d756b62e7cee9c335110036e0375f"
+  },
+  "bundleSha256": "cc9f5b7c7f412c27dcac56ee968219394eed5a85392007b5c749aba020093b38",
+  "bundleContract": {
+    "verifierSha256": "ab1422b07198bb26b2391f8781a83247b1f192989e91c3bdaec3cee92ce9c0df",
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-hard-rules-bundle-v1.mjs",
+      "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-application-build-v5-rules",
+      "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r3\\bundle-contract.json"
+    ],
+    "nonzeroRequests": 18,
+    "contexts": 40,
+    "checks": [
+      "both-rules-early-warmup-and-compute-dispatched-once",
+      "40-dual-rule-native-contexts-and-original-policy-lineages",
+      "retryable-resources-fresh-ai-and-unchanged-hard-budget",
+      "18-nonzero-topN-requests-same-worker-mixed-difficulties-and-rule-echo",
+      "native-legality-and-source-state-preservation",
+      "ultimate-denial-generic-route-and-rule-specific-worker-identity"
+    ],
+    "status": "PASS_DUAL_RULES_BUNDLE_CONTRACT"
+  },
+  "scoringContract": {
+    "sourceHashes": {
+      "GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+      "AIEngine.js": "fb77385d1676d1e32da704aa1cd81858986d1f34e2d1c74d08d42b32109b7359",
+      "AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+      "MultiplayerSearch.js": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+      "MultiplayerNativeGeometry.js": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+      "MultiplayerHardRollout.js": "3cdeeb39220041125038fcfe7c279740d14f84e1b563dd42416d3df121692c31",
+      "MultiplayerHardValue.js": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+      "ThreePlayerSearchAI.js": "fbef96e73a25ef7378fbc0f5e73cb1eb9f4773813bf366eec8e3caa8a974ec34",
+      "ThreePlayerAI.js": "200c456a8e94198ce09dfa165af0f747960852ab7861a6e70ef8e01d77503a39"
+    },
+    "verifierSha256": "8444cbd921753cdaa7829eb2648d9a44bb3123707339c0e7aeea30474c2a1f17",
+    "status": "PASS_DUAL_RULES_SCORING_CONTRACT",
+    "cases": [
+      {
+        "rulesVersion": "territory-v2",
+        "playerCount": 3,
+        "gridSize": 5,
+        "openingMove": [
+          1,
+          0
+        ],
+        "genuinePassesBeforeSearch": 2,
+        "areas": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 0
+        },
+        "passUtility": 0.3333333333333333,
+        "passMargin": 0,
+        "evaluatedRoots": 3,
+        "terminalLeaves": 1
+      },
+      {
+        "rulesVersion": "territory-v2",
+        "playerCount": 4,
+        "gridSize": 5,
+        "openingMove": [
+          5,
+          0
+        ],
+        "genuinePassesBeforeSearch": 3,
+        "areas": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 0,
+          "GREEN": 0
+        },
+        "passUtility": 0.25,
+        "passMargin": 0,
+        "evaluatedRoots": 18,
+        "terminalLeaves": 1
+      },
+      {
+        "rulesVersion": "territory-v2",
+        "playerCount": 5,
+        "gridSize": 5,
+        "openingMove": [
+          5,
+          0
+        ],
+        "genuinePassesBeforeSearch": 4,
+        "areas": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 0,
+          "GREEN": 0,
+          "ORANGE": 0
+        },
+        "passUtility": 0.2,
+        "passMargin": 0,
+        "evaluatedRoots": 18,
+        "terminalLeaves": 1
+      },
+      {
+        "rulesVersion": "territory-v2",
+        "playerCount": 6,
+        "gridSize": 5,
+        "openingMove": [
+          5,
+          0
+        ],
+        "genuinePassesBeforeSearch": 5,
+        "areas": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 0,
+          "GREEN": 0,
+          "ORANGE": 0,
+          "CYAN": 0
+        },
+        "passUtility": 0.16666666666666666,
+        "passMargin": 0,
+        "evaluatedRoots": 14,
+        "terminalLeaves": 1
+      },
+      {
+        "rulesVersion": "territory-v3",
+        "playerCount": 3,
+        "gridSize": 5,
+        "openingMove": [
+          1,
+          0
+        ],
+        "genuinePassesBeforeSearch": 2,
+        "areas": {
+          "BLACK": 2,
+          "WHITE": 1,
+          "PURPLE": 1
+        },
+        "passUtility": 1,
+        "passMargin": 0.06666666666666667,
+        "evaluatedRoots": 3,
+        "terminalLeaves": 1
+      },
+      {
+        "rulesVersion": "territory-v3",
+        "playerCount": 4,
+        "gridSize": 5,
+        "openingMove": [
+          5,
+          0
+        ],
+        "genuinePassesBeforeSearch": 3,
+        "areas": {
+          "BLACK": 2,
+          "WHITE": 1,
+          "PURPLE": 1,
+          "GREEN": 1
+        },
+        "passUtility": 1,
+        "passMargin": 0.01639344262295082,
+        "evaluatedRoots": 18,
+        "terminalLeaves": 1
+      },
+      {
+        "rulesVersion": "territory-v3",
+        "playerCount": 5,
+        "gridSize": 5,
+        "openingMove": [
+          5,
+          0
+        ],
+        "genuinePassesBeforeSearch": 4,
+        "areas": {
+          "BLACK": 2,
+          "WHITE": 1,
+          "PURPLE": 1,
+          "GREEN": 1,
+          "ORANGE": 1
+        },
+        "passUtility": 1,
+        "passMargin": 0.01639344262295082,
+        "evaluatedRoots": 18,
+        "terminalLeaves": 1
+      },
+      {
+        "rulesVersion": "territory-v3",
+        "playerCount": 6,
+        "gridSize": 5,
+        "openingMove": [
+          5,
+          0
+        ],
+        "genuinePassesBeforeSearch": 5,
+        "areas": {
+          "BLACK": 2,
+          "WHITE": 1,
+          "PURPLE": 1,
+          "GREEN": 1,
+          "ORANGE": 1,
+          "CYAN": 1
+        },
+        "passUtility": 1,
+        "passMargin": 0.01639344262295082,
+        "evaluatedRoots": 14,
+        "terminalLeaves": 1
+      }
+    ],
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-hard-rules-scoring-v1.mjs",
+      "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r3\\scoring-contract.json"
+    ]
+  },
+  "execution": {
+    "deadlineSeconds": 60,
+    "sourceAfter": {
+      "web/web前端/MultiplayerHardRollout.js": "3cdeeb39220041125038fcfe7c279740d14f84e1b563dd42416d3df121692c31",
+      "web/web前端/OnlineApp.js": "783e1c93918b607a9a489d6cf8e6b133eef0e8c17e7780f86a09b99cbd150080",
+      "web/web前端/MultiplayerRuntime.js": "2553f623db9937e56daab95c18be1d24e3784c5a775c5543d41fe0c0a4eb9b40",
+      "web/web前端/tests/verify-multiplayer-hard-rules-scoring-v1.mjs": "8444cbd921753cdaa7829eb2648d9a44bb3123707339c0e7aeea30474c2a1f17",
+      "web/web前端/MultiplayerHardAIWorker.bundle.mjs": "cc9f5b7c7f412c27dcac56ee968219394eed5a85392007b5c749aba020093b38",
+      "web/web前端/LocalAIWorkerFactory.js": "c0ffe1ad58d6471757bf214d13e3cf46d81b80baffb3aceae5dbc9f18c454661",
+      "web/web前端/MultiplayerHardResources.js": "474c61781743a91b78a3edde8f03d7cd23d8dff635fbabd27197a0b4bf2502f5",
+      "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+      "web/web前端/MultiplayerHardRuntime.js": "252452374945f9dcbb963a8201b83b163dbb8f8218542704aa20541c93f03c43",
+      "web/web前端/tests/verify-multiplayer-hard-rules-bundle-v1.mjs": "ab1422b07198bb26b2391f8781a83247b1f192989e91c3bdaec3cee92ce9c0df",
+      "web/web前端/AIEngine.js": "fb77385d1676d1e32da704aa1cd81858986d1f34e2d1c74d08d42b32109b7359"
+    },
+    "processes": [
+      {
+        "name": "bundle",
+        "args": [
+          "web/web前端/tests/verify-multiplayer-hard-rules-bundle-v1.mjs",
+          "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-application-build-v5-rules",
+          "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r3\\bundle-contract.json"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 4840.5888,
+        "stdout": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r3\\bundle.stdout.txt",
+        "stderr": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r3\\bundle.stderr.txt"
+      },
+      {
+        "name": "scoring",
+        "args": [
+          "web/web前端/tests/verify-multiplayer-hard-rules-scoring-v1.mjs",
+          "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r3\\scoring-contract.json"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 475.1107,
+        "stdout": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r3\\scoring.stdout.txt",
+        "stderr": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r3\\scoring.stderr.txt"
+      }
+    ],
+    "sourceBefore": {
+      "web/web前端/MultiplayerHardRollout.js": "3cdeeb39220041125038fcfe7c279740d14f84e1b563dd42416d3df121692c31",
+      "web/web前端/OnlineApp.js": "783e1c93918b607a9a489d6cf8e6b133eef0e8c17e7780f86a09b99cbd150080",
+      "web/web前端/MultiplayerRuntime.js": "2553f623db9937e56daab95c18be1d24e3784c5a775c5543d41fe0c0a4eb9b40",
+      "web/web前端/tests/verify-multiplayer-hard-rules-scoring-v1.mjs": "8444cbd921753cdaa7829eb2648d9a44bb3123707339c0e7aeea30474c2a1f17",
+      "web/web前端/MultiplayerHardAIWorker.bundle.mjs": "cc9f5b7c7f412c27dcac56ee968219394eed5a85392007b5c749aba020093b38",
+      "web/web前端/LocalAIWorkerFactory.js": "c0ffe1ad58d6471757bf214d13e3cf46d81b80baffb3aceae5dbc9f18c454661",
+      "web/web前端/MultiplayerHardResources.js": "474c61781743a91b78a3edde8f03d7cd23d8dff635fbabd27197a0b4bf2502f5",
+      "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+      "web/web前端/MultiplayerHardRuntime.js": "252452374945f9dcbb963a8201b83b163dbb8f8218542704aa20541c93f03c43",
+      "web/web前端/tests/verify-multiplayer-hard-rules-bundle-v1.mjs": "ab1422b07198bb26b2391f8781a83247b1f192989e91c3bdaec3cee92ce9c0df",
+      "web/web前端/AIEngine.js": "fb77385d1676d1e32da704aa1cd81858986d1f34e2d1c74d08d42b32109b7359"
+    }
+  },
+  "evidence": [
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r3\\execution.json",
+      "sha256": "d587fc1fec4f5f44199862ba26619cdd78dbff8ed03d96891ac6ac71cd907c96"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r3\\bundle-contract.json",
+      "sha256": "5137bcb4b95b159b061d33fdab557946c50dcc2e8ac6b22b3a2905ec81b61d19"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r3\\scoring-contract.json",
+      "sha256": "899a4fd764269c1e31281b9dbcd81db1fbd53180f52ec9c907b38ec472d9f516"
+    }
+  ],
+  "limits": [
+    "Controlled Node Worker, native action legality and eight small terminal scoring contracts; browser execution is separate.",
+    "Existing V2 trained models reused under V3 rules without a V3 training or playing-strength claim.",
+    "Execution process duration is not a one-second decision bound.",
+    "r1 source drift and r2 temporary V2-only routing failures preserved; same test source used for r2 and r3."
+  ]
+}

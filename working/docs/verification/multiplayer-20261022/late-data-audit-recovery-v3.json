@@ -1,0 +1,25 @@
+{
+  "status": "PASS_LATE_CANONICAL_AUDIT_RECOVERY",
+  "checks": [
+    "durable-episode-checkpoint",
+    "resume-skips-completed-episode",
+    "same-result-as-uninterrupted-replay",
+    "completed-audit-idempotent",
+    "incomplete-write-quarantined"
+  ],
+  "completedBeforeCrash": 1,
+  "trajectories": 2,
+  "actions": 16,
+  "samples": 4,
+  "auditorSha256": "4924a53da913f4ce0bd2af2a0768394c3b6bc4420bae9c3d98ab391426dfc120",
+  "sourceRun": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-recovery-JildFT\\clean",
+  "localFixtureRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-audit-recovery-gAxESs",
+  "canonicalReceipt": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-audit-recovery-gAxESs\\resumed.json",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-late-audit-recovery.mjs",
+    "local_artifacts/multiplayer-20261023/late-recovery-JildFT/clean",
+    "docs/verification/multiplayer-20261022/late-data-audit-recovery-v3.json"
+  ],
+  "boundary": "Canonical rules, legal sets, input/RNG/prefix parity and exclusions; no behavior argmax or CandidateFeatures16 independent recomputation."
+}

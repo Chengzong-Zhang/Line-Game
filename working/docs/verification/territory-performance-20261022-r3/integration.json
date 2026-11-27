@@ -1,0 +1,98 @@
+{
+  "status": "PASS_LOCAL_EXACT_OPTIMIZATION_WITH_DOCUMENTED_LIMITATIONS",
+  "recordedAtUtc": "2026-10-22T16:23:43.182Z",
+  "baseline": "local_artifacts/territory-performance-20261022-r3/baseline/web/GameEngine.js",
+  "finalEngineSha256": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+  "productionFilesChangedThisRound": [
+    "web/web前端/GameEngine.js"
+  ],
+  "sourceHashes": {
+    "web/web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "web/web前端/GameController.js": "3ad551e95cd030abc379941b90f2ee7fe4471d76cf26c58abb16dc396d23d298",
+    "web/web前端/Renderer.js": "c318d960b5562840c16da0bdcadbd854a5f8b80860c93e2f2e89ca313f176048",
+    "web/web前端/TerritoryWorker.js": "aa41002ca435f0e8e6bf0467f1562402ccd9bc10f967d551f2d66b1c2f81f2ff",
+    "web/web前端/TerritoryWorkerPool.js": "cd845530d2e44715089dff43c94b01895a7f699ed91e4f15ce16ff1dafc81be2",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3"
+  },
+  "testHashes": {
+    "web/web前端/tests/engine-perf-r3.mjs": "1ff6416c04991bdc50260677acbf80baadafa6da3f3f7443bf9fc9e911a001e6",
+    "web/web前端/tests/verify-territory-shared-r3.mjs": "1110c368268b1694d959f74d113913614ce3bef6e40ff746e5d06ec7d82d4e46",
+    "web/web前端/tests/verify-territory-flood-r3.mjs": "341f66aa0ecf841190ac3fe0d0d87c69308a06680f6a9086268d52915b2e82d1",
+    "web/web前端/tests/verify-territory-flood-scalar-r3.mjs": "d3c59e3f7bfcfb72fb0fa5f8b95cc21a413e161e7ac65251190292835d04325d",
+    "web/web前端/tests/verify-territory-dependency-r3.mjs": "c0a5a40ae94953b9f1ccb71edde10cdc57f95a05b27c0898416b335d56a8e4d5",
+    "web/web前端/tests/verify-territory-native-guards-r3.mjs": "fa784e17cb61fd96dae88c98a64cf766ce4c3f58f53922e493174ab09f000081",
+    "web/web前端/tests/verify-territory-integration-r3.mjs": "41b4c6061bcabc6a7f5abbeb28ac726867b156a45985eb9d4ead3f8dfe7ae6c5",
+    "web/web前端/tests/performance-r3-browser.mjs": "0ed34a560fed67628c90c6c4e0c2e2c5a3957c6079bfdd64d4f8fca6886eb0dd",
+    "web/web前端/tests/performance-r3-fixture-worker.mjs": "098cf4ccaf3e4b381a91644a1927f576e6aec9c500cdb9becef987942dac27d4",
+    "web/web前端/tests/prepare-performance-r3-browser.mjs": "48d0aafbe744583b0fb78dd81aafe894358f494fe1ef9c993809438b2906df26"
+  },
+  "evidence": {
+    "baseline.json": "f166f9268d5645a92270a2d2d53e44223992975d406d4b65db5f796cd77d7bc3",
+    "integrated-final/equivalence.json": "562769e2efe4025d9907a9d3d68665e4e584067b1db4b1230699f46b60efd05c",
+    "integrated-final/benchmark.json": "05051dd9bca44e889d57b8eebdbe740b315a8b2ed173c629e36227a05d6b2a69",
+    "integrated-final/complex.json": "8c2ec64e7de70685124098b2d3ad9a472153300a6f1e5dd08430aebb0d1c2902",
+    "integrated-final/consecutive.json": "7784e30fb4ef13f309b8dd0e9314d3f128f1feb07c3e76033a21c0e125b0bf3a",
+    "integrated-final/dependency.json": "0c3b89e30da3eee360066dcedea37498758519674d4035968ddb74cd3e772163",
+    "integrated-final/regression.json": "99eb4aab452afd7ff93f618d48d6da3732ee1c59c529f6fceabb750e010ecc23",
+    "integrated-shared-final/edgecases.json": "d165d17e10de293fcfd37c63089f8a829afdbe38606da55a26b1a7bfae2009db",
+    "integrated-shared-final/area-bound.json": "47d6d912ded68b422e2a767ba054576f0105b2c6374dd65b7d3f7a073fe3f107",
+    "integrated-shared-final/side-inheritance.json": "ae1fc98b3d704df1cffc9651a20a551825821ae6583888ce36b984a0f13d5547",
+    "integrated-scalar-fixed/verification.json": "83b28cb1f23bf0516e19f8e4fc88be8d00f7ee81df30164890ff2169a092da20",
+    "integrated-scalar-fixed/boolean-suite/verification.json": "3129f5a92ae02a3ffed2a6faab3ca41aca4f4d0858e0b96db2e1182264ad39f9",
+    "integrated-guards-fixed/verification.json": "8cdc1b0709e3169fa511e74356b7cce1dfd07cd65d26c510114dd149609f3bcb",
+    "browser-pipeline.json": "c76c7dd3d95d51d2619f32067c82b305ae8b4f9b70a0b2f7e1e50a5f74925faa",
+    "README.md": "75792e26cf6a156658989dfcfa83607aa036740ad014d20de649b2a1fcb5891c"
+  },
+  "changesPatchSha256": "d30b1aa87ff886bb3a6285c30977a77d48896794dc4fefa24c2a2b7c6502ea87",
+  "browser": {
+    "cases": 4,
+    "dispatchedCanvasEvents": 64,
+    "exactPendingAndFinalSnapshots": true,
+    "stalePaints": 0,
+    "displayTimingEligible": false,
+    "timingUse": "Correctness only: frame scheduling delayed and concurrent correctness jobs; Node measurements were isolated from these jobs.",
+    "screenshot": "local_artifacts/territory-performance-20261022-r3/browser-pipeline.png"
+  },
+  "mini": {
+    "root": "C:/Users/zcz/.codex/worktrees/wechat-minigame/line game",
+    "coreSha256": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "evidence": {
+      "docs/verification/territory-performance-20261022-r3/minigame/final-integration-v2.json": {
+        "sha256": "baa46228343c823f9ab57bdedcca9d2dd517c1ea28081e37928b806bf8d40518",
+        "status": "PASS_R3_CORE_INTEGRATION_CURRENT_REFERENCE",
+        "currentBuild": {
+          "manifestSha256": "6210a619b98bc02ab12e5e22b2129776a68cb5949ea1522f29dfa0486e6bc03c",
+          "laterChanges": [
+            {
+              "source": "wechat/minigame/src/help-ui.js",
+              "testedSha256": "76442eacb21e2ab7506496895f73585b6e528052daf0b4db66e3203901075911",
+              "currentSha256": "332ffeae8eadd2351e6178ec51f89dbed3b5209b944e812897679ad000b2c782"
+            }
+          ],
+          "workerStillMatchesTestedBuild": true,
+          "coreStillMatchesTestedBuild": true,
+          "scope": "62/62 covers the frozen build. The later help UI and its rebuilt main bundle are outside this task's acceptance claim."
+        }
+      },
+      "docs/verification/territory-performance-20261022-r3/minigame/current-suite-b97-baseline.json": {
+        "sha256": "1508b3ffc8dea904b0e663b9a5bab504157476f6b20763ce019e223626d641be",
+        "status": "PASS_CURRENT_SUITE_ON_ISOLATED_B97"
+      },
+      "docs/verification/territory-performance-20261022-r3/minigame/browser/final-acceptance.json": {
+        "sha256": "550bb0745fe285bccb362a0ae62eddb479123aa57da47727738ad26a2a205d0f",
+        "status": "PASS_BROWSER_WORKER_FROZEN_R3_WITH_EXTERNAL_UI_CHANGE_RECORDED"
+      },
+      "docs/verification/territory-performance-20261022-r3/minigame/browser/browser-report-001.json": {
+        "sha256": "8294f36548b645aeb523898b802093b4ae20ac9d87ff6427460f91f268377afb",
+        "status": "PASS_BROWSER_WORKER_EXACT_OUTPUTS_NOT_WECHAT_DEVICE"
+      }
+    }
+  },
+  "limitations": [
+    "Worst-case fixture remains about 3.9 seconds; not instant for every board.",
+    "Node timing is not screen or WeChat device latency.",
+    "Chrome Worker checks do not establish wx.createWorker or phone touch/Canvas behavior.",
+    "No server deployment, Mini upload, commit or push in this round."
+  ]
+}

@@ -1,0 +1,626 @@
+{
+  "date": "2026-10-29",
+  "node": "v22.22.3",
+  "scope": "Local Web Node verification; browser and network evidence recorded separately",
+  "tests": [
+    {
+      "check": "verify-ai-control-flow",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-board-definition-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-board-editor-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-board-paths-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-board-shapes",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-board-topology-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-custom-board-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-guide-content",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "output": "verify-guide-content: PASS (four articles, three main chapters each, distinct paper/report, readable equations, 11 verified source excerpts)",
+      "assetVersion": "20261029-topology-round2d",
+      "previousAttempts": [
+        {
+          "check": "verify-guide-content",
+          "status": "PASS",
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "check": "verify-local-ai-session",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "output": "verify-local-ai-session: PASS (explicit start, AI PASS application, red first, independent models/depths/seeds, saved roles/pause, swap cancellation, replay restoration, reset, complete-game upload and distinct AI labels)",
+      "assetVersion": "20261029-topology-round2d",
+      "previousAttempts": [
+        {
+          "check": "verify-local-ai-session",
+          "status": "PASS",
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "check": "verify-local-player-setup",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-local-undo",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "output": "verify-local-undo: PASS (30 rule/shape/player restore cases; repeated own-move undo, canonical topology undo, quotas, old saves, actual app handlers, failed restore)",
+      "assetVersion": "20261029-topology-round2d",
+      "previousAttempts": [
+        {
+          "check": "verify-local-undo",
+          "status": "PASS",
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "check": "verify-online-recovery",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "output": "{\n  \"atomicRecovery\": {\n    \"replayedActions\": 8,\n    \"territoryUpdates\": 1,\n    \"candidateSnapshots\": 1,\n    \"renderCommits\": 1,\n    \"failedReplayPreservedEngine\": true\n  },\n  \"responseOwnership\": {\n    \"registeredResponseEvents\": 2,\n    \"requestResponseApplications\": 2\n  }\n}",
+      "assetVersion": "20261029-topology-round2d",
+      "previousAttempts": [
+        {
+          "check": "verify-online-recovery",
+          "status": "PASS",
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "check": "verify-random-board-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-replay-codec",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "output": "verify-replay-codec: PASS (rule replay rejects rehashed actors, effects and terminal summaries)",
+      "assetVersion": "20261029-topology-round2d",
+      "previousAttempts": [
+        {
+          "check": "verify-replay-codec",
+          "status": "PASS",
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "check": "verify-starting-point-session",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "output": "verify-starting-point-session: PASS (2–6 × both shapes, preview/start/restart/refresh/default, durable roots, geometry changes, stale AI rejection)",
+      "assetVersion": "20261029-topology-round2d",
+      "previousAttempts": [
+        {
+          "check": "verify-starting-point-session",
+          "status": "PASS",
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "check": "verify-starting-points",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "output": "{\"status\":\"PASS\",\"openings\":30,\"cutCases\":10,\"workerCases\":5,\"coverage\":[\"2–6 players\",\"sizes 5/9/15\",\"unique in-board roots\",\"both sides of cuts\",\"save/refresh\",\"batch replay\",\"tamper rejection\",\"default reset\",\"AI and territory Workers\",\"training isolation\"]}",
+      "assetVersion": "20261029-topology-round2d",
+      "previousAttempts": [
+        {
+          "check": "verify-starting-points",
+          "status": "PASS",
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "check": "verify-surface-territory-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-territory-display-round2",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-territory-v2",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-territory-v3",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-territory-v3-renderer",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-ai-search-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-ai-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-app-ai-result-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-app-lifecycle-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "output": "{\"status\":\"PASS\",\"coverage\":[\"direct isolated topology-session restore preserves white opening and full rule state\",\"corrupt topology state leaves the live controller engine intact\",\"custom-board players use the explicit topology-generic route\",\"canonical string worker moves and hints retain vertex identity\"],\"scope\":\"Node integration only; not a Vue/Chrome or two-client WebSocket acceptance test.\"}",
+      "assetVersion": "20261029-topology-round2d",
+      "previousAttempts": [
+        {
+          "check": "verify-topology-app-lifecycle-v1",
+          "status": "PASS",
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "check": "verify-topology-app-persistence-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "output": "{\"status\":\"PASS\",\"coverage\":[\"persisted topology local session exits tutorial through direct full-state restore\",\"startPlayer, board hash, canonical state, history, action IDs and local undo controls round-trip\",\"starting tutorial from a live topology game preserves the same state\",\"tampered direct restore keeps the tutorial board and raw save without legacy fallback\",\"saved topology draft preference reloads as a pending custom board\"],\"scope\":\"Node/mock-Vue integration only; it does not replace browser Canvas, real localStorage, or two-client WebSocket acceptance.\"}",
+      "assetVersion": "20261029-topology-round2d",
+      "previousAttempts": [
+        {
+          "check": "verify-topology-app-persistence-v1",
+          "status": "PASS",
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "check": "verify-topology-assets-round2",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "output": "PASS product asset identity 20261029-topology-round2d, 59 module identities",
+      "assetVersion": "20261029-topology-round2d",
+      "previousAttempts": [
+        {
+          "check": "verify-topology-assets-round2",
+          "status": "PASS",
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "check": "verify-topology-atlas-visual-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-board-switch-round2",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "output": "PASS topology/triangle/hexagon switch and atomic invalid configuration",
+      "assetVersion": "20261029-topology-round2d",
+      "previousAttempts": [
+        {
+          "check": "verify-topology-board-switch-round2",
+          "status": "PASS",
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "check": "verify-topology-controller-render-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "output": "{\"status\":\"PASS\",\"coverage\":[\"legacy triangle layout remains coordinate-based\",\"concave topology bypasses legacy layout\",\"canonical topology hit and off-board rejection\",\"controller retains canonical vertex IDs\",\"CSS-scaled canvas pointer retains canonical topology IDs\",\"Mobius seam path is chart-segmented without a long chord\"]}",
+      "assetVersion": "20261029-topology-round2d",
+      "previousAttempts": [
+        {
+          "check": "verify-topology-controller-render-v1",
+          "status": "PASS",
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "check": "verify-topology-entry-contract-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-graphic-editor-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-guide-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "output": "verify-topology-guide-v1: PASS (bilingual seams, boundaries, scoring, persistence, and AI boundaries)",
+      "assetVersion": "20261029-topology-round2d",
+      "previousAttempts": [
+        {
+          "check": "verify-topology-guide-v1",
+          "status": "PASS",
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "check": "verify-topology-online-app-entry-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-online-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-persistence-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-round2-app",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "output": "verify-topology-round2-app: PASS (actual setup handlers, size identity, multi-root and defaults)\nverify-topology-round2-editor-path: PASS (pointer closing two contours and deleting the inner contour)\nverify-topology-round2-seam-path: PASS (seam guards and undo)",
+      "assetVersion": "20261029-topology-round2d",
+      "previousAttempts": [
+        {
+          "check": "verify-topology-round2-app",
+          "status": "PASS",
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "check": "verify-topology-round2-complex",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-round2-roots",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-round2-start-count",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "output": "verify-topology-round2-start-count: PASS (remount, asymmetric starts, definition changes, no implicit randomization)",
+      "assetVersion": "20261029-topology-round2d"
+    },
+    {
+      "check": "verify-topology-round2-ui",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "output": "verify-topology-round2-ui: PASS (size, multi-root and seam copies, seat isolation, setup/settlement wiring)\nverify-topology-round2-size-and-projection: PASS (all sizes, presets and random, tetra copies and preset defaults)\nverify-topology-round2-ladder-scope: PASS (practice label, guide entry and no remote ranking claim)",
+      "assetVersion": "20261029-topology-round2d",
+      "previousAttempts": [
+        {
+          "check": "verify-topology-round2-ui",
+          "status": "PASS",
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "check": "verify-topology-rule-parity-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-state-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-surface-visual-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-tetrahedron-3d",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-tutorial-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "output": "verify-topology-tutorial-v1: PASS (five bilingual setup lessons, seam/copy/boundary/Mobius coverage)",
+      "assetVersion": "20261029-topology-round2d",
+      "previousAttempts": [
+        {
+          "check": "verify-topology-tutorial-v1",
+          "status": "PASS",
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "check": "verify-topology-worker-isolation-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-tutorial",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "sourceHashes": {
+    "TopologyGameEngine.js": "645a10becef533a4549bfc296045c22ce61fbc7eb1dc7ad1ad3da6b028482242",
+    "BoardPaths.js": "21a061a4d03c72509a9e82074a13b853e2d0db794c08eaf8e0d2f02cd37721f2",
+    "Renderer.js": "21e1648547475b76d55f9a9c64fab6544abdd600c841015ba00bad2e153aacb8",
+    "BoardView.js": "b286394252a2d1de0da5a690d421d96cae305f0f7a8e66cb84d34ddb4d11504b",
+    "TopologySurface3D.js": "0d3a7aca4024d40eed6ca77866f137ac5663dad103a8ab578b2063156b5ad64d",
+    "TopologyGraphicEditor.js": "6fe57dc28ce8f42dc395bcf099740064b33e03eb4a1f956978533079e9b58169",
+    "RandomBoard.js": "492a5eac72fbe79c069199f560a7d301876334b0309b79e4de6907b2d3c1e74b",
+    "TopologySearchAI.js": "7670a31e41e84208f43ba7c43dfdf52794ec9d941489c8ba340581898f7f2bf4",
+    "AIWorker.js": "748d1dbd6021f5db511035c2ee089a1f7db9957c4b076e533928fba4b3c695b2",
+    "OnlineApp.js": "4e38052379fbf0df3d4d4c3a25244ae42a852c45be2278646b6564a1f4b3a85f",
+    "GameController.js": "d38f34f64404afea8e3d9d95f6d26c524b2b8b54ec2084b80fbd944b01e03a84",
+    "main.js": "2f0738e995d9e13e72dc010053217c393cf9f995884bc0d9c3c3c20ea5f05995",
+    "index.html": "f473b59c4a07b994939573cab1728f9016a09c907885c6c49238b24fcf064ae2",
+    "styles.css": "427db3f86b51accca482ceec1cf521f8990a7cfd91c6f2122c90cb6c0d8c3ca8",
+    "BoardDefinition.js": "a4f5b818ca6c396ed08d05956ba77f8e5490c29793c55d23906da22baa08c560",
+    "BoardCompiler.js": "f991eb27ec0b0e2bb85144cdd521559b457d3456a34d0257db45bada28f5d740",
+    "BoardTopology.js": "0654e329846c746c607eb74e978b9d84f96ad409d1cb5735b2251f437ac1f6b2",
+    "BoardPresets.js": "8638b4b549d67d69ed0a06d48939407c6dcd0abb4c5a0abfcef5415256d87e17",
+    "BoardEditor.js": "55e6fa40490b670a6a872aa826b8d922d8c8ccb8458ba4d96d016d91a0bfaf18",
+    "TopologyStateCodec.js": "46d37d838335741430d719fe273b1c90fd1d51ae701b55a3c8065d3f3e569aa9",
+    "TopologyStartingPoints.js": "0d4d68a7f126f64a93eff27ff49d73ebc07b608e64cdf193a05f3a39fb6ade8e",
+    "TopologyStartingPointSetup.js": "3fc805899bb445cee6c90add48a360414211b1d11cf0436c96afdc7a01092cdb",
+    "TerritoryDisplay.js": "752b44e9d51b8d205682aa933cf4259ee223553c2362c7b158fad7dc28c87e75",
+    "OnlineAppState.js": "e6c08afbc4b1685a81bfb28572741b6b58aa01acec812549ba4b80a1da015c21",
+    "OnlineAppI18n.js": "78c0cd36b93dea0fcb6cc9255f050c7367aea8d430c2d3e4930c49299a7719c4",
+    "GuideContent.js": "b5718660d01418d1f3579af62860312fedae7c7ee93ff632da3379c22c20f1ff",
+    "LocalGameSession.js": "95bb64e627fe3cfcef9ce29e69d4ac73e2d4e28454c5874e3be6102e4e380db6",
+    "AIStateProtocol.js": "c2df25a6f5233f7900f2cfd6ff1f8dfd7b56a5fcc3865c905802d9ebfcfdecc8"
+  },
+  "previousSourceHashes": {
+    "TopologyGameEngine.js": "35f68786b2539de73c3495e07e6b9e4ebd12705c1c1ea1861a85c2ce29c28655",
+    "BoardPaths.js": "0288cdad2250b501221b55944925e2df4d3a910f42d89dab68f6441595811e8a",
+    "Renderer.js": "577ae40aa6558a2b267cdb3c74d231bc45fd3d946b3a84d6bbf2588bb7e11cb3",
+    "BoardView.js": "7a23099c9ae32bee804699944633232b040a12c2dd24755e72bdbabceef9814b",
+    "TopologySurface3D.js": "29163e797ef6c133758bd45da7c4f4d4652fc3c7a2cf4cca853b75946518f350",
+    "TopologyGraphicEditor.js": "8cf80f5e4f93eba5de349df03b16cc31b5c954cc6aafd7d57689279bf9f4983b",
+    "RandomBoard.js": "492a5eac72fbe79c069199f560a7d301876334b0309b79e4de6907b2d3c1e74b",
+    "TopologySearchAI.js": "c6604346eec657481ceb9f6d0fbc941c085eb24c734960c919ccfd15bc15bc53",
+    "AIWorker.js": "c45ced69d6e579c3dd959d7a6f3616106e99907f9d5e01bdb354ac828f4b2e53",
+    "OnlineApp.js": "4a7c3001f0e6e07ddc6158c389bfa1e4aecc762ed0e5e5a9ebfb33cb5162e725",
+    "GameController.js": "7bd0f10d4c25a900983d5cea1882db7115ba49cc9e8ce00e18c899a0db556045",
+    "main.js": "419fecc7c5e199bd94a8af3c943b194d2e4659e76693fb94344b79b5daa383e0",
+    "index.html": "0f5bd3b0a7802d0d2ee9149111903ba3cb753506a1f2a417446b05c8ff3d39e9",
+    "styles.css": "427db3f86b51accca482ceec1cf521f8990a7cfd91c6f2122c90cb6c0d8c3ca8",
+    "BoardDefinition.js": "a4f5b818ca6c396ed08d05956ba77f8e5490c29793c55d23906da22baa08c560",
+    "BoardCompiler.js": "1a379a47b70a7e29365f99e42dcce6ba8372acca6bc7f9eae307ad1b91328e4e",
+    "BoardTopology.js": "212785d537887bc2fd6aa38e72aa607c491ec81312626a761cbf801782673530",
+    "BoardPresets.js": "05fca9a6c20edef30899d77dbef370702a5f22f90fb5d850c6b6170be1778c2e",
+    "BoardEditor.js": "55e6fa40490b670a6a872aa826b8d922d8c8ccb8458ba4d96d016d91a0bfaf18",
+    "TopologyStateCodec.js": "a4a5d8f104f4e15fbd2fe897526abe273d7e5f4c9ac414c9b6e5b4b14072749a",
+    "TopologyStartingPoints.js": "cb4aad73a3bce46cb121c63f2909086fac70671fcc8f7f0bbb34f9f63e4c1c29",
+    "TopologyStartingPointSetup.js": "85f2801bb13be130809ded386e6fe9cf47510bb6a1df2607cda95e1d0afddff3",
+    "TerritoryDisplay.js": "ed7dcfece2c85ddeb5e23fc92ad8ff85eb15780cd5fb084506af855bcc751ee9",
+    "OnlineAppState.js": "a5a584e9b0889b8f4f9efd3450d6197a626793cceeb0d6c03a8636c397b9e32c",
+    "OnlineAppI18n.js": "9e09245b329ca0c4db9a79e92a11f04a3492f6eac733d06ccdec3e10f9080235",
+    "GuideContent.js": "c2571d4c3827dfb40fd395b18eb1e3a6a53fdf3bc20315ebc9313598d79cbdba"
+  },
+  "pythonChecks": [
+    {
+      "command": "C:/Users/zcz/anaconda3/python.exe -m pytest -q \"core algorithm/test_board_topology.py\" \"core algorithm/test_topology_cross_language_contract.py\" \"core algorithm/test_topology_round2_cross_language.py\" web/tests/test_topology_settings.py",
+      "passed": 31,
+      "exitCode": 0,
+      "scope": "compiler, cross-language and settings"
+    },
+    {
+      "command": "C:/Users/zcz/anaconda3/python.exe -m pytest -q web/tests/test_topology_server_integration.py web/tests/test_topology_websocket_protocol.py",
+      "passed": 9,
+      "exitCode": 0,
+      "scope": "in-process room manager and ASGI WebSocket tests; not two real browsers"
+    }
+  ],
+  "protocolSourceHashes": {
+    "core algorithm/board_topology.py": "589c2600fdea1c2533f347f04620de1a2f484b8638d3700eb2a34739058f05e1",
+    "web/web后端/board_validation.py": "61e1a10401b44a941f482183771f6baf7814febdce01be86098f503acf7b13e4"
+  },
+  "assetVersion": "20261029-topology-round2d",
+  "verificationHistory": {
+    "fullSweep": "checks-round2c.json",
+    "finalAffectedChecks": [
+      "verify-topology-board-switch-round2",
+      "verify-topology-round2-start-count",
+      "verify-topology-assets-round2",
+      "verify-topology-app-persistence-v1",
+      "verify-topology-app-lifecycle-v1",
+      "verify-online-recovery",
+      "verify-topology-controller-render-v1",
+      "verify-starting-point-session",
+      "verify-starting-points",
+      "verify-local-ai-session",
+      "verify-topology-round2-app",
+      "verify-topology-round2-ui",
+      "verify-guide-content",
+      "verify-topology-guide-v1",
+      "verify-topology-tutorial-v1",
+      "verify-local-undo",
+      "verify-replay-codec"
+    ],
+    "reason": "Final partial-configuration/atomic replacement repair, starting-count display, guide clarification and cache version propagation; unaffected earlier checks retained."
+  },
+  "summary": {
+    "nodeChecks": 48,
+    "nodePassed": 48,
+    "pythonTests": 40
+  }
+}

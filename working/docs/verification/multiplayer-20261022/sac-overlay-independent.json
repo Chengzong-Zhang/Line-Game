@@ -1,0 +1,31 @@
+{
+  "status": "PASS_SAC_OVERLAY_INDEPENDENT_CURRENT_SOURCE",
+  "baseIdentity": "9d614cd10d47e96ac4d99277cd288db1fc52b7fb4097cb91ff679f68ffb0b5ad",
+  "datasetIdentity": "27304de89f94f3c751d7b56eb0616735ecd0db62ac7dbf3bb94fa1cad1ea0f23",
+  "baseManifestSha256": "0df70ae3d09bb9378116600ce82a162719040370ac7b82214d8bca31cd72992b",
+  "overlayManifestSha256": "7533edaff6941ac25b41bec832787ac1bdc6ba4b8bae72fab8c23eb316e2768a",
+  "protocolSha256": "267fe85d4dd82b72480d08100feb3209dafcc368db25e78e9ddc73cda562e5f7",
+  "sourceHashes": {
+    "web/web前端/GameEngine.js": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "web/web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/ModelFreeAI.js": "f17771f1af1b94ad637b61407e81af485f0c53b0137551a1eaf8a57d0eca01be",
+    "web/tools/train-multiplayer-teacher-overlay.py": "590256ae8e53519e2d6673487e4d82e1bef7d8a930ce8d40914833eef54daa4a",
+    "web/web前端/tests/verify-multiplayer-sac-overlay-independent.mjs": "1af1b5608829717da3a464bb19d284e42e3eeac84a5717b2ed454694108db864"
+  },
+  "teacherId": "sac-all-sizes-e2000",
+  "teacherAssetSha256": "63a1b80b456427a2545a31ff9af209fdde1f9cf8d41ae6984f36c09c116932bd",
+  "alpha": 0.35,
+  "unchangedMultiplayerEpisodes": 88,
+  "twoPlayerEpisodes": 22,
+  "labels": 592,
+  "currentWebTeacherProbabilityChecks": 592,
+  "maxProbabilityError": 2.3548153937902327e-7,
+  "maxMixtureError": 4.440892098500626e-16,
+  "allStatesMasksActionsBasicTargetsAndSplitsPreserved": true,
+  "historicalProtocolSourceDifferences": [
+    "web/web前端/GameEngine.js"
+  ],
+  "verificationCommand": "node web/web前端/tests/verify-multiplayer-sac-overlay-independent.mjs <base-root> <overlay-root> <new-report-path>",
+  "boundaries": "Recomputes all 592 two-player teacher distributions with current Web runtime, conditional on legal placements. PASS remains excluded. Does not rerun trajectory generation, training, recovery, strength or promote any model."
+}

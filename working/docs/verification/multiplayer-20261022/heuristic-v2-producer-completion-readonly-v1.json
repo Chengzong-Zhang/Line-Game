@@ -1,0 +1,77 @@
+{
+  "schema": "lifeline-heuristic-v2-readonly-completion-handoff-v1",
+  "status": "PASS_READONLY_PRODUCER_COMPLETION_INTEGRITY",
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "checkedAt": "2026-10-23T00:13:17.441Z",
+  "runRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2",
+  "protocolIdentity": "4eba7ddddb5d018bef02e90490c77210ee2ae396cc61f9ad71f32ef06c96e81d",
+  "protocolRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\protocol.json",
+    "sha256": "fc0630182c4e3091943e4ff2f28e776e07f7ae3d50cac707142fbfc5b1747fa7"
+  },
+  "proofRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\verification.json",
+    "sha256": "da861f01b0b8cc291275463639a5abc93a52b19a11b433eee23fd3981c2c61bb"
+  },
+  "manifestRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\union-manifest.json",
+    "sha256": "3d6398c81d84f79dfee77d0eb2864365a585a597a3bfc34d6a2769575781443d"
+  },
+  "sourceHashesChecked": 5726,
+  "artifactRefsChecked": 3962,
+  "uniqueInputsChecked": 5727,
+  "selectionCount": 109,
+  "eligibleLabels": 108,
+  "reusedCells": 1659,
+  "reusedLabels": 93,
+  "newCompletedCells": 213,
+  "newExhaustedCells": 0,
+  "newLabels": 16,
+  "supervisorAttempts": 19,
+  "abnormalExits": 0,
+  "noProgressExits": 0,
+  "originalDeadlineEpochMs": 1792720752404,
+  "finishedEpochMs": 1792714177211,
+  "elapsedWithinOriginalBudgetMs": 624807,
+  "operationalRefs": [
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\progress.json",
+      "sha256": "61d0b2b74dca591582032ee73981763434dccd7733391b5a3493362bfbc8b6d4"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\supervisor-state.json",
+      "sha256": "3d93c547bf52949044c2a420e3c3cba97bd8cb7747b62e0f0364048d8db654b6"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\absolute-budget.json",
+      "sha256": "307b40c06279d0154ae584a4feadf03cddbba9a3b3fe27c6f2d64df727c90d68"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\original-deadline-guard.json",
+      "sha256": "1be9ec383742143271822fd1a6a1dc448e6e101d941ee673320aa150e7ad2a2c"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\proposal-budget-watch.json",
+      "sha256": "f83f6928c202f1ea23c1e1045a47e78ee3f4d93931cc56036cb559dd8b3cda95"
+    }
+  ],
+  "heldoutBodiesRead": 0,
+  "producerInvoked": false,
+  "progressWritten": false,
+  "targetReconstructionPerformed": false,
+  "sourceRef": {
+    "path": "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-heuristic-v2-completion-receipt.mjs",
+    "sha256": "cdfd1f6b0f1a09c18e9d29c4a1696292247c03a855676a90a5429a261c24db12"
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-heuristic-v2-completion-receipt.mjs",
+    "local_artifacts/multiplayer-20261023/heuristic-distillation-unqualified-v2",
+    "docs/verification/multiplayer-20261022/heuristic-v2-producer-completion-readonly-v1.json"
+  ],
+  "elapsedMs": 2544,
+  "boundary": "Read-only completion integrity handoff only. Independent assembly/target audit, fitting, numerical parity, playing strength and promotion remain separate."
+}

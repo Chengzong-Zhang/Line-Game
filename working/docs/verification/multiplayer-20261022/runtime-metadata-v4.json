@@ -1,0 +1,544 @@
+{
+  "status": "PASS_MULTIPLAYER_METADATA_ONLY_NATIVE_GEOMETRY",
+  "oldManifestSha256": "3a8ec6cd3be8852bfe1d69cc43fbe02736d1c472bbc51d6bfa37b31cb94cd714",
+  "manifestSha256": "d7560db53483ab9ee2a7c423509142924545f1679ec35201b369e3b91fe161a0",
+  "assetSha256": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a",
+  "assetBytes": 252684,
+  "simpleSpecUnchanged300": true,
+  "allUltimateNonRuntimeMetadataUnchanged": true,
+  "selectedLineageUpdates": 475,
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\final-output-v3\\manifest.json": "3a8ec6cd3be8852bfe1d69cc43fbe02736d1c472bbc51d6bfa37b31cb94cd714",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\final-output-v4-metadata\\manifest.json": "d7560db53483ab9ee2a7c423509142924545f1679ec35201b369e3b91fe161a0",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\final-output-v4-metadata\\multiplayer-ultimate-v1.f32": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\final-output-v3\\multiplayer-ultimate-v1.f32": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a",
+    "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "C:\\coding\\py\\line game\\web\\web前端\\ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "C:\\coding\\py\\line game\\web\\web前端\\AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-runtime-metadata.mjs": "11a99dda91c726a50a738d5c4ef5639e4fc114f2c1de6702e342d6ed5bd1b9a4",
+    "C:\\coding\\py\\line game\\web\\tools\\assemble-multiplayer-stages-v2.py": "02a583118bcdd582d23a6eb75198a536a520bbf1b3f8e6a32d2beb10067d9e7f"
+  },
+  "fieldChanges": [
+    {
+      "field": "ultimate.action_contract.n",
+      "after": "engine.gridSize"
+    },
+    {
+      "field": "ultimate.action_contract.point_count",
+      "before": "n*(n+1)/2",
+      "after": "engine.validPositions.length"
+    },
+    {
+      "field": "ultimate.action_contract.point_count_by_board_shape",
+      "after": {
+        "hexagon": "1+3*n*(n-1)",
+        "triangle": "n*(n+1)/2"
+      }
+    },
+    {
+      "field": "ultimate.action_contract.policy_output",
+      "after": "Legal placement probabilities only; PASS is not included in this distribution"
+    },
+    {
+      "field": "ultimate.browser_inference.board_shape_by_player_count",
+      "after": {
+        "3": "triangle",
+        "4": "hexagon",
+        "5": "hexagon",
+        "6": "hexagon"
+      }
+    },
+    {
+      "field": "ultimate.browser_inference.evidence",
+      "before": "interface trials only; no independent playing-strength evaluation",
+      "after": "Declared multiplayer runtime interface; numerical compatibility is verified separately, not a strength or device-latency claim"
+    },
+    {
+      "field": "ultimate.browser_inference.player_count",
+      "before": 2
+    },
+    {
+      "field": "ultimate.browser_inference.player_counts",
+      "after": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "field": "ultimate.input_contract.coordinate_scale_by_board_shape",
+      "after": {
+        "hexagon": "2*(n-1)",
+        "triangle": "n-1"
+      }
+    },
+    {
+      "field": "ultimate.input_contract.features",
+      "before": [
+        "empty",
+        "own_node",
+        "own_line",
+        "opponent_node",
+        "opponent_line",
+        "x/(n-1)",
+        "y/(n-1)",
+        "boundary",
+        "own_start",
+        "opponent_start",
+        "clamped_skips/2"
+      ],
+      "after": [
+        "empty",
+        "own_node",
+        "own_line",
+        "opponent_node",
+        "opponent_line",
+        "x/coordinate_scale",
+        "y/coordinate_scale",
+        "boundary",
+        "own_start",
+        "opponent_start",
+        "clamped_skips/2"
+      ]
+    },
+    {
+      "field": "ultimate.input_contract.n",
+      "after": "engine.gridSize"
+    },
+    {
+      "field": "ultimate.input_contract.opponent_encoding",
+      "after": "All seats other than the current player; opponent node, line and start features are unions"
+    },
+    {
+      "field": "ultimate.input_contract.padding",
+      "before": "CNN square zero mask after input/each residual block",
+      "after": "None in runtime; variable number of valid board points"
+    },
+    {
+      "field": "ultimate.input_contract.relations",
+      "before": [
+        "physical",
+        "current-player logical",
+        "opponent logical"
+      ],
+      "after": [
+        "physical",
+        "current-player logical",
+        "union of all opponents logical edges"
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "players": 3,
+      "size": 5,
+      "boardShape": "triangle",
+      "pointCount": 15,
+      "passIndex": 15,
+      "coordinateScale": 4,
+      "legalPlacements": 4
+    },
+    {
+      "players": 3,
+      "size": 6,
+      "boardShape": "triangle",
+      "pointCount": 21,
+      "passIndex": 21,
+      "coordinateScale": 5,
+      "legalPlacements": 6
+    },
+    {
+      "players": 3,
+      "size": 7,
+      "boardShape": "triangle",
+      "pointCount": 28,
+      "passIndex": 28,
+      "coordinateScale": 6,
+      "legalPlacements": 8
+    },
+    {
+      "players": 3,
+      "size": 8,
+      "boardShape": "triangle",
+      "pointCount": 36,
+      "passIndex": 36,
+      "coordinateScale": 7,
+      "legalPlacements": 10
+    },
+    {
+      "players": 3,
+      "size": 9,
+      "boardShape": "triangle",
+      "pointCount": 45,
+      "passIndex": 45,
+      "coordinateScale": 8,
+      "legalPlacements": 12
+    },
+    {
+      "players": 3,
+      "size": 10,
+      "boardShape": "triangle",
+      "pointCount": 55,
+      "passIndex": 55,
+      "coordinateScale": 9,
+      "legalPlacements": 14
+    },
+    {
+      "players": 3,
+      "size": 11,
+      "boardShape": "triangle",
+      "pointCount": 66,
+      "passIndex": 66,
+      "coordinateScale": 10,
+      "legalPlacements": 16
+    },
+    {
+      "players": 3,
+      "size": 12,
+      "boardShape": "triangle",
+      "pointCount": 78,
+      "passIndex": 78,
+      "coordinateScale": 11,
+      "legalPlacements": 18
+    },
+    {
+      "players": 3,
+      "size": 13,
+      "boardShape": "triangle",
+      "pointCount": 91,
+      "passIndex": 91,
+      "coordinateScale": 12,
+      "legalPlacements": 20
+    },
+    {
+      "players": 3,
+      "size": 14,
+      "boardShape": "triangle",
+      "pointCount": 105,
+      "passIndex": 105,
+      "coordinateScale": 13,
+      "legalPlacements": 22
+    },
+    {
+      "players": 3,
+      "size": 15,
+      "boardShape": "triangle",
+      "pointCount": 120,
+      "passIndex": 120,
+      "coordinateScale": 14,
+      "legalPlacements": 24
+    },
+    {
+      "players": 4,
+      "size": 5,
+      "boardShape": "hexagon",
+      "pointCount": 61,
+      "passIndex": 61,
+      "coordinateScale": 8,
+      "legalPlacements": 12
+    },
+    {
+      "players": 4,
+      "size": 6,
+      "boardShape": "hexagon",
+      "pointCount": 91,
+      "passIndex": 91,
+      "coordinateScale": 10,
+      "legalPlacements": 16
+    },
+    {
+      "players": 4,
+      "size": 7,
+      "boardShape": "hexagon",
+      "pointCount": 127,
+      "passIndex": 127,
+      "coordinateScale": 12,
+      "legalPlacements": 20
+    },
+    {
+      "players": 4,
+      "size": 8,
+      "boardShape": "hexagon",
+      "pointCount": 169,
+      "passIndex": 169,
+      "coordinateScale": 14,
+      "legalPlacements": 24
+    },
+    {
+      "players": 4,
+      "size": 9,
+      "boardShape": "hexagon",
+      "pointCount": 217,
+      "passIndex": 217,
+      "coordinateScale": 16,
+      "legalPlacements": 28
+    },
+    {
+      "players": 4,
+      "size": 10,
+      "boardShape": "hexagon",
+      "pointCount": 271,
+      "passIndex": 271,
+      "coordinateScale": 18,
+      "legalPlacements": 32
+    },
+    {
+      "players": 4,
+      "size": 11,
+      "boardShape": "hexagon",
+      "pointCount": 331,
+      "passIndex": 331,
+      "coordinateScale": 20,
+      "legalPlacements": 36
+    },
+    {
+      "players": 4,
+      "size": 12,
+      "boardShape": "hexagon",
+      "pointCount": 397,
+      "passIndex": 397,
+      "coordinateScale": 22,
+      "legalPlacements": 40
+    },
+    {
+      "players": 4,
+      "size": 13,
+      "boardShape": "hexagon",
+      "pointCount": 469,
+      "passIndex": 469,
+      "coordinateScale": 24,
+      "legalPlacements": 44
+    },
+    {
+      "players": 4,
+      "size": 14,
+      "boardShape": "hexagon",
+      "pointCount": 547,
+      "passIndex": 547,
+      "coordinateScale": 26,
+      "legalPlacements": 48
+    },
+    {
+      "players": 4,
+      "size": 15,
+      "boardShape": "hexagon",
+      "pointCount": 631,
+      "passIndex": 631,
+      "coordinateScale": 28,
+      "legalPlacements": 52
+    },
+    {
+      "players": 5,
+      "size": 5,
+      "boardShape": "hexagon",
+      "pointCount": 61,
+      "passIndex": 61,
+      "coordinateScale": 8,
+      "legalPlacements": 12
+    },
+    {
+      "players": 5,
+      "size": 6,
+      "boardShape": "hexagon",
+      "pointCount": 91,
+      "passIndex": 91,
+      "coordinateScale": 10,
+      "legalPlacements": 16
+    },
+    {
+      "players": 5,
+      "size": 7,
+      "boardShape": "hexagon",
+      "pointCount": 127,
+      "passIndex": 127,
+      "coordinateScale": 12,
+      "legalPlacements": 20
+    },
+    {
+      "players": 5,
+      "size": 8,
+      "boardShape": "hexagon",
+      "pointCount": 169,
+      "passIndex": 169,
+      "coordinateScale": 14,
+      "legalPlacements": 24
+    },
+    {
+      "players": 5,
+      "size": 9,
+      "boardShape": "hexagon",
+      "pointCount": 217,
+      "passIndex": 217,
+      "coordinateScale": 16,
+      "legalPlacements": 28
+    },
+    {
+      "players": 5,
+      "size": 10,
+      "boardShape": "hexagon",
+      "pointCount": 271,
+      "passIndex": 271,
+      "coordinateScale": 18,
+      "legalPlacements": 32
+    },
+    {
+      "players": 5,
+      "size": 11,
+      "boardShape": "hexagon",
+      "pointCount": 331,
+      "passIndex": 331,
+      "coordinateScale": 20,
+      "legalPlacements": 36
+    },
+    {
+      "players": 5,
+      "size": 12,
+      "boardShape": "hexagon",
+      "pointCount": 397,
+      "passIndex": 397,
+      "coordinateScale": 22,
+      "legalPlacements": 40
+    },
+    {
+      "players": 5,
+      "size": 13,
+      "boardShape": "hexagon",
+      "pointCount": 469,
+      "passIndex": 469,
+      "coordinateScale": 24,
+      "legalPlacements": 44
+    },
+    {
+      "players": 5,
+      "size": 14,
+      "boardShape": "hexagon",
+      "pointCount": 547,
+      "passIndex": 547,
+      "coordinateScale": 26,
+      "legalPlacements": 48
+    },
+    {
+      "players": 5,
+      "size": 15,
+      "boardShape": "hexagon",
+      "pointCount": 631,
+      "passIndex": 631,
+      "coordinateScale": 28,
+      "legalPlacements": 52
+    },
+    {
+      "players": 6,
+      "size": 5,
+      "boardShape": "hexagon",
+      "pointCount": 61,
+      "passIndex": 61,
+      "coordinateScale": 8,
+      "legalPlacements": 10
+    },
+    {
+      "players": 6,
+      "size": 6,
+      "boardShape": "hexagon",
+      "pointCount": 91,
+      "passIndex": 91,
+      "coordinateScale": 10,
+      "legalPlacements": 14
+    },
+    {
+      "players": 6,
+      "size": 7,
+      "boardShape": "hexagon",
+      "pointCount": 127,
+      "passIndex": 127,
+      "coordinateScale": 12,
+      "legalPlacements": 18
+    },
+    {
+      "players": 6,
+      "size": 8,
+      "boardShape": "hexagon",
+      "pointCount": 169,
+      "passIndex": 169,
+      "coordinateScale": 14,
+      "legalPlacements": 22
+    },
+    {
+      "players": 6,
+      "size": 9,
+      "boardShape": "hexagon",
+      "pointCount": 217,
+      "passIndex": 217,
+      "coordinateScale": 16,
+      "legalPlacements": 26
+    },
+    {
+      "players": 6,
+      "size": 10,
+      "boardShape": "hexagon",
+      "pointCount": 271,
+      "passIndex": 271,
+      "coordinateScale": 18,
+      "legalPlacements": 30
+    },
+    {
+      "players": 6,
+      "size": 11,
+      "boardShape": "hexagon",
+      "pointCount": 331,
+      "passIndex": 331,
+      "coordinateScale": 20,
+      "legalPlacements": 34
+    },
+    {
+      "players": 6,
+      "size": 12,
+      "boardShape": "hexagon",
+      "pointCount": 397,
+      "passIndex": 397,
+      "coordinateScale": 22,
+      "legalPlacements": 38
+    },
+    {
+      "players": 6,
+      "size": 13,
+      "boardShape": "hexagon",
+      "pointCount": 469,
+      "passIndex": 469,
+      "coordinateScale": 24,
+      "legalPlacements": 42
+    },
+    {
+      "players": 6,
+      "size": 14,
+      "boardShape": "hexagon",
+      "pointCount": 547,
+      "passIndex": 547,
+      "coordinateScale": 26,
+      "legalPlacements": 46
+    },
+    {
+      "players": 6,
+      "size": 15,
+      "boardShape": "hexagon",
+      "pointCount": 631,
+      "passIndex": 631,
+      "coordinateScale": 28,
+      "legalPlacements": 50
+    }
+  ],
+  "actualModelInferenceOnAll44NativeCells": true,
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-runtime-metadata.mjs",
+    "local_artifacts/multiplayer-20261022/final-output-v3",
+    "local_artifacts/multiplayer-20261022/final-output-v4-metadata",
+    "docs/verification/multiplayer-20261022/runtime-metadata-v4.json"
+  ],
+  "boundaries": [
+    "Metadata correction only; old v3 manifest and all training reports remain unchanged.",
+    "Native dimensions/features/placement mask verified; this is not a strength or latency evaluation.",
+    "Application asset manifest is not copied by this verifier."
+  ]
+}

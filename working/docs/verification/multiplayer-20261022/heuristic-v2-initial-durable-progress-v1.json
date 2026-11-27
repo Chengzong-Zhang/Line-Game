@@ -1,0 +1,654 @@
+{
+  "schema": "lifeline-heuristic-v2-initial-durable-progress-v1",
+  "status": "RUNNING_WITH_NEW_DURABLE_CELLS_NOT_COMPLETE",
+  "recordedAt": "2026-10-23T00:00:30.442Z",
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "runRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2",
+  "identity": "4eba7ddddb5d018bef02e90490c77210ee2ae396cc61f9ad71f32ef06c96e81d",
+  "protocolRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\protocol.json",
+    "sha256": "fc0630182c4e3091943e4ff2f28e776e07f7ae3d50cac707142fbfc5b1747fa7"
+  },
+  "absoluteBudgetRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\absolute-budget.json",
+    "sha256": "307b40c06279d0154ae584a4feadf03cddbba9a3b3fe27c6f2d64df727c90d68"
+  },
+  "createdEpochMs": 1792713552404,
+  "originalDeadlineEpochMs": 1792720752404,
+  "deadlineBeijing": "2026/10/23 09:59:12",
+  "originalTotalSeconds": 7200,
+  "progress": {
+    "schema": "lifeline-heuristic-distillation-unqualified-progress-v2",
+    "teacherQualified": false,
+    "strengthVerified": false,
+    "productionPromoted": false,
+    "candidateOnly": true,
+    "identity": "4eba7ddddb5d018bef02e90490c77210ee2ae396cc61f9ad71f32ef06c96e81d",
+    "status": "RUNNING",
+    "progress_units": 635,
+    "reusedCells": 1659,
+    "reusedLabels": 93,
+    "newCompletedCells": 31,
+    "newExhaustedCells": 0,
+    "newLabels": 5,
+    "plannedUnionStates": 109
+  },
+  "snapshotRefs": {
+    "progress.json": {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-first-progress-r1\\progress.json",
+      "sha256": "32dbde0eb77b365ce6230683aaf900d09c5209dad2502dbcd0e798d556cef372"
+    },
+    "supervisor-state.json": {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-first-progress-r1\\supervisor-state.json",
+      "sha256": "41a28d43e8ad11564a4b6bc958b7cc8fa2fc87ad50317b6e299c95ce208fec2e"
+    },
+    "original-deadline-guard.json": {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-first-progress-r1\\original-deadline-guard.json",
+      "sha256": "ebb39864bc2aebff05a619ac8b5d9fc7581ea9dc474039049dd1b7398237d98d"
+    },
+    "proposal-budget-watch.json": {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-first-progress-r1\\proposal-budget-watch.json",
+      "sha256": "b6625be0e2db0c32e7e8a7d03a237f731421515a6fd31a9435b194851675f82c"
+    }
+  },
+  "supervisor": {
+    "status": "RUNNING",
+    "pid": 97424,
+    "attempts": 3,
+    "workerPid": 32552,
+    "abnormalExits": 0,
+    "noProgressExits": 0
+  },
+  "cells": [
+    {
+      "sampleId": "late-p4-s15-r4-validation-ply128",
+      "status": "COMPLETE",
+      "computationCellIdentity": "3986d53b76b01976c8caf1e7b3748f8fe442e2e8e6a85f1465a9e270dd555cf2",
+      "executionCellIdentity": "9de41941e431dfb48a134e9a9d31c01cb5f76c5ae424d43fa3363aaa2a631814",
+      "elapsedWallMs": 2459,
+      "actions": 25,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p4-s15-r4-validation-ply128\\candidate-1-h24-simple.json",
+        "sha256": "c50e219d6e97b269632f7db9805c0d9f82637efa39b189c9d8c41b58bb837bad"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p4-s15-r4-validation-ply128\\candidate-1-h24-simple.budget.json",
+        "sha256": "8bf9adea523f5a496ddd5aa78f27e7969012cd00c4ed32a1e034f112c6d35a0b"
+      },
+      "oldFailedExecutionRetained": true
+    },
+    {
+      "sampleId": "late-p4-s15-r4-validation-ply160",
+      "status": "COMPLETE",
+      "computationCellIdentity": "8315bcfa3b0f15339baa5e4b2e218d512caf8dd6837ea353d26f212bfa53904c",
+      "executionCellIdentity": "cfe8013bad128e8ea514a8316746dec2b20488de2ed3ccfc2f665cba63f16bb3",
+      "elapsedWallMs": 4096,
+      "actions": 25,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p4-s15-r4-validation-ply160\\candidate-3-h24-medium.json",
+        "sha256": "69b8c8ebf799d99ac3660cd206c8b5648df641ec518d244597bbe4b605575590"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p4-s15-r4-validation-ply160\\candidate-3-h24-medium.budget.json",
+        "sha256": "9dc4cbb000362c05a753234b23cc9ee9ad8e384757bdcb6379b66b23cc4d6fe1"
+      },
+      "oldFailedExecutionRetained": true
+    },
+    {
+      "sampleId": "late-p4-s15-r4-validation-ply192",
+      "status": "COMPLETE",
+      "computationCellIdentity": "64daeb9db72f9de121557456cc8b52419858ba106550dd21393aeb56bd04a769",
+      "executionCellIdentity": "558b1de24846f4de79ba2a1003c6e6a7cc4db98e407daa8701dbaf5c230c6d11",
+      "elapsedWallMs": 3664,
+      "actions": 25,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p4-s15-r4-validation-ply192\\candidate-0-h24-simple.json",
+        "sha256": "10076b815f845c51f0340da229f49c5e6b7c458e82887a87fe4a2c763d90a48b"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p4-s15-r4-validation-ply192\\candidate-0-h24-simple.budget.json",
+        "sha256": "20ff6abf6224ce909c75368af66a4237e01531a7951f7aecea82290e0a10dee9"
+      },
+      "oldFailedExecutionRetained": true
+    },
+    {
+      "sampleId": "late-p4-s15-r4-validation-ply96",
+      "status": "COMPLETE",
+      "computationCellIdentity": "781941c514de39fd3934da77568e18df12b05c350f4aa650bb1cb31e276f6ab1",
+      "executionCellIdentity": "cc6764b96a7337424d230403aa28f5caf54ce0fc03bbeb06c2ab8da3f945e974",
+      "elapsedWallMs": 1762,
+      "actions": 13,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p4-s15-r4-validation-ply96\\candidate-1-h12-medium.json",
+        "sha256": "2db4dc778658fb18111faae8dbcc9df57fa75668548e0cc1a6c53857e231effe"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p4-s15-r4-validation-ply96\\candidate-1-h12-medium.budget.json",
+        "sha256": "11938cd24f3762ecb1267b8624a264fd25bab70f462f8bfda784bff6e5d6853e"
+      },
+      "oldFailedExecutionRetained": true
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "status": "COMPLETE",
+      "computationCellIdentity": "7913a500ab0f1c0e56c625898d73dbe07083094e9344bd83ea512861e5093cd2",
+      "executionCellIdentity": "9852d0c6574fac555bbe073d06cea99008aa1521844d5642f8e1b688b2c8bb49",
+      "elapsedWallMs": 1435,
+      "actions": 25,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-0-h24-simple.json",
+        "sha256": "99d2fee2a6a768211ed411b81d1626875ec3cce376db965b520a1be098364637"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-0-h24-simple.budget.json",
+        "sha256": "dd57fb2f80579deae6217762c27179a746f207b56d6323c1f570d318f1995c20"
+      },
+      "oldFailedExecutionRetained": true
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "status": "COMPLETE",
+      "computationCellIdentity": "168bb7b9db8089eaf62a952db5873a1bbfe534fac05f929673231f4db8f87b9b",
+      "executionCellIdentity": "eb6360443a96bdce28d2726d9f80384da8619f9f16ee21e3467a64c4304cb65f",
+      "elapsedWallMs": 742,
+      "actions": 13,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-1-h12-medium.json",
+        "sha256": "80ffe0c40631a30d2f4d5e85e414ac521011a3331df751c5d12ba7fe2ce0ef35"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-1-h12-medium.budget.json",
+        "sha256": "c5b125ccd39fb670d7e67aa0775b05a8d7c63e1fb9b73aeb898239ead8f153e5"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "status": "COMPLETE",
+      "computationCellIdentity": "e170d17e46579a09e506dd8eb067fdf8259efb054843dae262bc8bb43eba96f8",
+      "executionCellIdentity": "c72f0ffd9b3be299350c1049266e727c186a4cad4a62188625d197dc8f0579c4",
+      "elapsedWallMs": 698,
+      "actions": 13,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-1-h12-simple.json",
+        "sha256": "f1caa93d6f218bf19d3ef74fb8af067e11024165df4d8982ede11a684494ac6e"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-1-h12-simple.budget.json",
+        "sha256": "1e817286dbd4ca41295d269954704b879921791417d659dca6fbf218d9cef5c0"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "status": "COMPLETE",
+      "computationCellIdentity": "637295f5f62808a970e5d31ac64699dd28ee0392d3232da7a95d5b5a85231d09",
+      "executionCellIdentity": "4ec5cb23b315f7667c528085fa6ad704d992cbb1e778104262c45f42ddacf2b3",
+      "elapsedWallMs": 3058,
+      "actions": 25,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-1-h24-medium.json",
+        "sha256": "e675375e50ab52c6c3fbba83ef82549b6eeda31d0084ac41de2f09e740444361"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-1-h24-medium.budget.json",
+        "sha256": "d21c8ffe6b1cadd8592afe40b50c043489668fe95afc6bcc581ff6176825819d"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "status": "COMPLETE",
+      "computationCellIdentity": "86ec7c1b35fe67f8b12046011aada027e05ebb27a21ad423988a40fa008665ff",
+      "executionCellIdentity": "1d9a1cab2108e02371886b1392326a91b2b82d233dbb61cd812806553b043748",
+      "elapsedWallMs": 1363,
+      "actions": 25,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-1-h24-simple.json",
+        "sha256": "0046176897740d42403dd1b537b7105dfd6850f7419c5a0db674a6b9e755b7ad"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-1-h24-simple.budget.json",
+        "sha256": "6e3e9d11636c4515d6ba74d518bba1ab4e73b3480d3c1f2c5152521033182984"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "status": "COMPLETE",
+      "computationCellIdentity": "e773a2baa0cdf05bfb34c20b264d86bbdea9b1059b7ad124dfdbd1f3ce6ce837",
+      "executionCellIdentity": "b9bf3feed915efedbcc466a6a2e2c306e30d8cf364a9ac0aef9f06747fa68b0b",
+      "elapsedWallMs": 679,
+      "actions": 13,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-2-h12-medium.json",
+        "sha256": "b293effd05aadf0702924a0813e5e59014df82b63a7035ea03218845e5b2a57f"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-2-h12-medium.budget.json",
+        "sha256": "6585b06e12f33e1e1619b0f927caa8c38e7da0fe46ae5f6aacd1fc19542a9b40"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "status": "COMPLETE",
+      "computationCellIdentity": "8605932bc7fed64f7e48cd2a1d00d05702a3e3e346c03bca98b28bdc0dfa48a7",
+      "executionCellIdentity": "6dfd98e5b041d91a63e19b41b3f704a98992a1f3fb97bb0673d611b5712cf54b",
+      "elapsedWallMs": 689,
+      "actions": 13,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-2-h12-simple.json",
+        "sha256": "aee70392caab2f4913b70ee74106270b97c1e92f345d7582b4dad2f53b16435c"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-2-h12-simple.budget.json",
+        "sha256": "d159282b0e8b91ee0c01b47fb7c727859f4f894acb13e87ee8ac49e045d75b47"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "status": "COMPLETE",
+      "computationCellIdentity": "1075bd4bdc0ee615d2d58f946378dfa91be300318a9a3a8389b86f2f3bb08371",
+      "executionCellIdentity": "9c9b0f6bdb656e55a5fd15c3e69ae4f97a6b67caf4dc5f2f9936f855336a06ee",
+      "elapsedWallMs": 2999,
+      "actions": 25,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-2-h24-medium.json",
+        "sha256": "34f118a141be3b6c1b1eb4c069a985d271f0c9d2e88dcdaee66b0f96063f62b9"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-2-h24-medium.budget.json",
+        "sha256": "676677841eaddeba40b0195c70fb059c41bf7c36dc24650e976ad91dc68cf390"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "status": "COMPLETE",
+      "computationCellIdentity": "e5d82139ade8e4acbe2d821c308be0314b77a094fdd660934fe75f5fcc6cec71",
+      "executionCellIdentity": "88240c6bbbcacb9808dce697a5e8d0d769f01b5baa2cb7923ebfdc0eab781851",
+      "elapsedWallMs": 2049,
+      "actions": 25,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-2-h24-simple.json",
+        "sha256": "07f939f3dadfdfc79fa01e0e1f90182c36b9889a81304417b3fbb4f24ec07395"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-2-h24-simple.budget.json",
+        "sha256": "dc3cc73377a85300b98dee49a8765314d08de185146e89c94960b71bd24517b1"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "status": "COMPLETE",
+      "computationCellIdentity": "32c4d0f974e6f60af379952fd4a61f87836de15ef776630f49d90cfe6c150961",
+      "executionCellIdentity": "291806578aa2b93b5c66f4d2f5d296478824a3be54138da7d13bd5b441c26cc3",
+      "elapsedWallMs": 1333,
+      "actions": 13,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-3-h12-medium.json",
+        "sha256": "59a2d9a2ee8300d363b156be04a1e6f6dc81d4a5c95f1f1a497889bc94686e38"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-3-h12-medium.budget.json",
+        "sha256": "fc95c8a7963dd1a1721ca5787cb2d93a87748b076462e2f2c178def9fdcf3679"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "status": "COMPLETE",
+      "computationCellIdentity": "31e705e42b3d20bdff70ac06363a648590bd2f4ef884fadc3bbb680015020bfa",
+      "executionCellIdentity": "8127726f26b37dd6b757c766e0fa191e7322820a2d9234b40c2cb08c60cdc84a",
+      "elapsedWallMs": 741,
+      "actions": 13,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-3-h12-simple.json",
+        "sha256": "8be1759841e07026300a2359281650747b05a08d85a24e2ea0197237e0a7361f"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-3-h12-simple.budget.json",
+        "sha256": "4079aba4652d99408179a0e71a00efa2f99fbaae68752414f1674102123c131b"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "status": "COMPLETE",
+      "computationCellIdentity": "9f1c00dd3b1c20dab1b5cb4c6ccbed03fbd5cda35b69417a49b4c20d41aed874",
+      "executionCellIdentity": "f209f49a9b4a56a13af59351d00277b631df7907c762724e4406f7703365f98e",
+      "elapsedWallMs": 1407,
+      "actions": 25,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-3-h24-medium.json",
+        "sha256": "032da70561c597266fa7dcba6451f82ac009567fdeb02618172b093b133c16ad"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-3-h24-medium.budget.json",
+        "sha256": "64c09ed1144a2415d4d8c0facd2c90218975dd2fdbf87f973d05ceff2821ec51"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "status": "COMPLETE",
+      "computationCellIdentity": "9c053e5ed876f12f5b05d1d46d13d2a6c238352d2d6254b50fba396f244e0edf",
+      "executionCellIdentity": "5b73e1855ce9302759dd870e94fae4b0fc8039e3860221d0521e1fb226aa33a3",
+      "elapsedWallMs": 2881,
+      "actions": 25,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-3-h24-simple.json",
+        "sha256": "4ca9965ce51b32837fd9a40ff4c683e73a7b7671e22d102a9ce043a0aa7d0b23"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-3-h24-simple.budget.json",
+        "sha256": "642d1719740c466a0056c7133d22b0d48702e303b20adfabfa1de3ff116e1c29"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "status": "COMPLETE",
+      "computationCellIdentity": "360cabfecf1b1b2a135999a34118eaa734673affee1e40ec776152c0e6550a37",
+      "executionCellIdentity": "3a0d55d6ceb5d563de538dfbdea7f4fd714fd68f46d57cde93f66e04ad86f8e4",
+      "elapsedWallMs": 717,
+      "actions": 13,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-4-h12-medium.json",
+        "sha256": "09b38c7105f2c7870109e84802a24c9eed5ed0a83ebe71ba494b602c213e3bde"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-4-h12-medium.budget.json",
+        "sha256": "da0e3425b4873cd8d39e15837e68f364bcbaf256d5139acfdfa902fb1c6e58ae"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "status": "COMPLETE",
+      "computationCellIdentity": "feba7f217e1c15b885a5dea7b8565fd83bfaf2479be49e4906977d332490dd9a",
+      "executionCellIdentity": "88c534ef1d02c9ce66aa7c237b1f7fd1635ec28f2de959d49afeff970643ddc9",
+      "elapsedWallMs": 736,
+      "actions": 13,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-4-h12-simple.json",
+        "sha256": "82a556b77048a0abfeab53327992218261fc6be6131bfef80fbca64f275eca44"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-4-h12-simple.budget.json",
+        "sha256": "4195a38e9acaf6c20ae6bec194852f3f06cb281c6e418beb811811f0eaea6764"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "status": "COMPLETE",
+      "computationCellIdentity": "8d9621a32ee73794dcb5ea725964b12d63d05a7b3d22c96db94d7d74b306ab77",
+      "executionCellIdentity": "e4a5567f34f5879618d4ca89181935433a27139f0e8edc3b4bdfe7650b36764e",
+      "elapsedWallMs": 1304,
+      "actions": 25,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-4-h24-medium.json",
+        "sha256": "2948ad62a2f32a0f2bb19ebf80c9acfda8592dc51a92542f69f68db1fee76554"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-4-h24-medium.budget.json",
+        "sha256": "b5f8bfab25d20f6e63c68211b37e8f4b184bd9b18ebe23c8f585606fb647ae21"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "status": "COMPLETE",
+      "computationCellIdentity": "3ccc833732bebdd03899035197be45e40e4aaf19a0cf8d05eed57e8c93d62e2d",
+      "executionCellIdentity": "c2308a77141fe5183c24f3477adaaeb1729c62d4650f5975749816e2000f2188",
+      "elapsedWallMs": 2951,
+      "actions": 25,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-4-h24-simple.json",
+        "sha256": "8c78f5b674887b90385fc26317d52d3155299e8e62c3c3406cc573efb82fc449"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\candidate-4-h24-simple.budget.json",
+        "sha256": "4c2e1bfe2b88c590e7c84c9c87aa48f2f82ac86d48bbc71e3eb83c5ef9746319"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply64",
+      "status": "COMPLETE",
+      "computationCellIdentity": "71770973205f30d4f16ef084f920ab2bb6dca9ddd1dc49bc6a5f6396198863e0",
+      "executionCellIdentity": "306f94fd2d89db076a87bdc1c49fbcd5d163eb82cf073a640d62ef8702e02f13",
+      "elapsedWallMs": 695,
+      "actions": 13,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply64\\candidate-0-h12-medium.json",
+        "sha256": "d4cab9dcaf0d4cef4e3e4b973fa73e97c117162442f60351792255b58f3ea46b"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply64\\candidate-0-h12-medium.budget.json",
+        "sha256": "b85331c3ac19527333f960cf87829ce4b60244e11cb4d9743d3127d075e89cd4"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply64",
+      "status": "COMPLETE",
+      "computationCellIdentity": "0c615cf3bb0ebdd84564db31577a20cad3b263e5bac5b3f9382fa6f3a18d0e4b",
+      "executionCellIdentity": "dd775b375f2f7a77ce3e9da97a411b672f79371b3b5c24c2515e4fd2b22206c5",
+      "elapsedWallMs": 2329,
+      "actions": 13,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply64\\candidate-0-h12-simple.json",
+        "sha256": "8a10517a0088fef64958b7181c9464bea40d9e88a694dd02d989c1bb4f3cac39"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply64\\candidate-0-h12-simple.budget.json",
+        "sha256": "d347938baa6b43f06cfb52fe7367ef72625a0de83478d8321c5d09294dd803f5"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply64",
+      "status": "COMPLETE",
+      "computationCellIdentity": "57d68826f5391da113c4c19f9f944ef16b4432a4ce37499ce017a8a5ce313875",
+      "executionCellIdentity": "5d73154cc67ff0a0b6a5e4721b06476270bf6b4950d4fb8852a76674cd2627ed",
+      "elapsedWallMs": 1390,
+      "actions": 25,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply64\\candidate-0-h24-medium.json",
+        "sha256": "5b4f5532dd627e1e791d41adf487ce3af1c426502d54a8a57ae97d89fabbb4ea"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply64\\candidate-0-h24-medium.budget.json",
+        "sha256": "5052624495af6c3f76e0d41d4b8fd579183e074a40f799e1fb35938d3f9003fd"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply64",
+      "status": "COMPLETE",
+      "computationCellIdentity": "8d60cf94aa021762b980f583e70e415d82a707c6dcc61848ada90a4035ad6487",
+      "executionCellIdentity": "6e62eabf232538622cf6dd0a84364b8da75d34d820002be76c627f8d945c2e52",
+      "elapsedWallMs": 1347,
+      "actions": 25,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply64\\candidate-0-h24-simple.json",
+        "sha256": "835fcc2cefcf37996f3a9f2f495a395ee5798de7539f02daf11ab683d1c86bad"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply64\\candidate-0-h24-simple.budget.json",
+        "sha256": "951365047a6bf5fe36215bd06757eb007531a0b18f28304082101011e4eb0798"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply64",
+      "status": "COMPLETE",
+      "computationCellIdentity": "1e8a76d76447d0e94fbf7903a05f2ff7e6d0c5ef243fd2801700d2aca410a5d4",
+      "executionCellIdentity": "04c2dc539dc993339fa2cdfa28f79aeb291daf54564f34781d5c478fd4ca811a",
+      "elapsedWallMs": 842,
+      "actions": 13,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply64\\candidate-1-h12-medium.json",
+        "sha256": "d86ed616b012bc4a3dc8d8c65f2594c420087c573eb41fbf9bae71e6ced30278"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply64\\candidate-1-h12-medium.budget.json",
+        "sha256": "5254fa43a096bb55c7ff152c6aa02d5095db700209e2f6747bb36e4d676019dd"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply64",
+      "status": "COMPLETE",
+      "computationCellIdentity": "f4b12337d828e297056b02aba0c41cd6bbc4e18bb70a7a61c60c5624758d0032",
+      "executionCellIdentity": "2547e67c1ff426a4a0f4cd11128f2b2eff07900ead4be53d21d126ae571945f6",
+      "elapsedWallMs": 695,
+      "actions": 13,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply64\\candidate-1-h12-simple.json",
+        "sha256": "17c6e7cc3e6f2f71764003e9a1773737275ee73d46c07c75eb34843aeb32d985"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply64\\candidate-1-h12-simple.budget.json",
+        "sha256": "179b5536a529f6c2a015b96499d789d1a68f3f41fa60726c68f1c2b3da9d4f0a"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply64",
+      "status": "COMPLETE",
+      "computationCellIdentity": "6a78aa50e960c83bcf81723fd0dba0dde843f52764101b56798dfeded9f8af95",
+      "executionCellIdentity": "b75b75a5099602a563c1d06e2ebb8a217359ecec35c3972acf6fe11650d2c9ec",
+      "elapsedWallMs": 1298,
+      "actions": 25,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply64\\candidate-1-h24-medium.json",
+        "sha256": "6bc695ad68e66b6b605ec1a02b09f0398c086b4442fb1030cefb065128eb3279"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply64\\candidate-1-h24-medium.budget.json",
+        "sha256": "15c58e9f9466de95b39132236e1d9f16b1fc489b6c42e5411fed90b53c3a2aaf"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply64",
+      "status": "COMPLETE",
+      "computationCellIdentity": "b88e5bbe922c106031e220e7ab84b838a45fe76eddc92faa2e95fe0353109e3d",
+      "executionCellIdentity": "96d2651df47f77522714d41d19202da680cb934be0e97fde317e3adfcf788999",
+      "elapsedWallMs": 1374,
+      "actions": 25,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply64\\candidate-1-h24-simple.json",
+        "sha256": "a5f57922bf4061305f64c94e2572bd23be1f8afc35c9b4f8d6eca34a0f790989"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply64\\candidate-1-h24-simple.budget.json",
+        "sha256": "5fce16272fb0b20369dc0b5bf4f642bd40ade3add260a33465aef5f3eef24ca7"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply64",
+      "status": "COMPLETE",
+      "computationCellIdentity": "6772e942abe687d3945c6acc52ef8ea4fd48419715bdb6eba7a74175659bd3e2",
+      "executionCellIdentity": "810cee0fda25dbcfb0e805163f208ab53213eb96b9a13a8e3c5f706348929f52",
+      "elapsedWallMs": 2188,
+      "actions": 13,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply64\\candidate-2-h12-medium.json",
+        "sha256": "05fc28ffe73d6bf027cec0ed4bd3d06d294e7c33825cf92938566e55c5df639b"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply64\\candidate-2-h12-medium.budget.json",
+        "sha256": "97831c30f95344bef15f101dff4fc1bdc8175f436fb62a2f25e055afc4394d11"
+      },
+      "oldFailedExecutionRetained": false
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply64",
+      "status": "COMPLETE",
+      "computationCellIdentity": "7249f426a60aec19919fa4abeb46bc54bde4e9e8ee2f80d8a4c75b2e919babcb",
+      "executionCellIdentity": "efba40820167f1f4a5beb1668f1a5148d26549a8054c2c42e8ba4c64ad8b2241",
+      "elapsedWallMs": 687,
+      "actions": 13,
+      "cellRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply64\\candidate-2-h12-simple.json",
+        "sha256": "5d30f3f48bc42e3bfee2182640f80a9b102ba7dec7e4d799589d2a950c5d6641"
+      },
+      "budgetRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply64\\candidate-2-h12-simple.budget.json",
+        "sha256": "0bfe4687c8d1fab8a3e682aa7f4bde7cafae188490afbebb5d84ae6ccff38ffd"
+      },
+      "oldFailedExecutionRetained": false
+    }
+  ],
+  "labels": [
+    {
+      "sampleId": "late-p4-s15-r4-validation-ply128",
+      "complete": true,
+      "eligible": true,
+      "labelRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p4-s15-r4-validation-ply128\\label.json",
+        "sha256": "cf5e80f58e50d1132e4e43a02898b06b507296e7101a6759dda7860c6e5ca4eb"
+      }
+    },
+    {
+      "sampleId": "late-p4-s15-r4-validation-ply160",
+      "complete": true,
+      "eligible": true,
+      "labelRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p4-s15-r4-validation-ply160\\label.json",
+        "sha256": "9627f5f4e4f00eba9d509ac2bd0dda6f1faf1e5fd43f98d1391e2cd2f96a6aa3"
+      }
+    },
+    {
+      "sampleId": "late-p4-s15-r4-validation-ply192",
+      "complete": true,
+      "eligible": true,
+      "labelRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p4-s15-r4-validation-ply192\\label.json",
+        "sha256": "2bfe5a0cda391960f09e523d08a9742b766ff809bd97907ef13f063bed9f2c05"
+      }
+    },
+    {
+      "sampleId": "late-p4-s15-r4-validation-ply96",
+      "complete": true,
+      "eligible": true,
+      "labelRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p4-s15-r4-validation-ply96\\label.json",
+        "sha256": "e93204defc6cb8bfbd304b4c077fc17aa432cc942099cd3a871cc600332032f0"
+      }
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "complete": true,
+      "eligible": true,
+      "labelRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\units\\late-p5-s15-r4-validation-ply32\\label.json",
+        "sha256": "bfc53c7baecefef37c8919b42774ba67bcabc567c31959d4f8c0964ba33ba1d1"
+      }
+    }
+  ],
+  "prepareReceiptRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-prepare-real-r1.invocation.json",
+    "sha256": "1326e0e0597f9163ae70e366be081e56d72d0bedd5cbc3c09796ee6b340945e1"
+  },
+  "launchReceiptRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-launch-real-r1.invocation.json",
+    "sha256": "48c0165c846eda513aae106f2b8a7a71468a70f6515f79070f5c786b45b77bdf"
+  },
+  "launchStdoutRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-launch-real-r1.stdout.log",
+    "sha256": "3886ae88e870c6b2662371762da967e85d3f71c601d5cd506971379c13e2199d"
+  },
+  "boundary": "A momentary durable-progress observation, not completed data generation, assembly, fitting, playing strength or production promotion. Counts may advance after this immutable snapshot."
+}

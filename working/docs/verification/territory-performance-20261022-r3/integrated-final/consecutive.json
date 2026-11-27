@@ -1,0 +1,1135 @@
+{
+  "status": "PASS_EXACT_CONSECUTIVE_MOVE_COMPARISON",
+  "hashes": {
+    "baseline": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "current": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238"
+  },
+  "fixtureReportSha256": "49bf398d5fb3eded8949088342481826f8fb4372ca615eb92cab39a19ad7207a",
+  "verifierSha256": "6b4170d447a135b534c403f1362abc1a6df4bd0b17c0870fb61aca5e24eddfd2",
+  "node": "v22.22.3",
+  "samples": 7,
+  "warmups": 2,
+  "scope": "Node exact territory computation immediately after each actual legal move; initial identical query warms the preceding position but is not timed. Fresh engine per four-move sequence; two persistent variant Workers; sequential alternating runs. No repeat-position timings, browser or device claim.",
+  "cases": [
+    {
+      "fixture": "triangle-15-two",
+      "points": [
+        [
+          3,
+          0
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          12,
+          0
+        ]
+      ],
+      "resultSha256": "ffac3f64adc517dc48cc032afc1eb1dcfe5a2b380d485bb610ce27590ec5670b",
+      "times": {
+        "baseline": [
+          [
+            37.58310000000006,
+            37.75200000000018,
+            24.294000000000096,
+            29.70990000000006
+          ],
+          [
+            46.593399999999974,
+            32.83199999999988,
+            26.935899999999947,
+            26.21479999999997
+          ],
+          [
+            36.36270000000013,
+            33.831500000000005,
+            25.441800000000057,
+            29.54230000000007
+          ],
+          [
+            37.48579999999993,
+            36.660899999999856,
+            28.04240000000027,
+            26.745300000000043
+          ],
+          [
+            37.14350000000013,
+            36.502300000000105,
+            30.280100000000402,
+            29.533600000000206
+          ],
+          [
+            45.791099999999915,
+            43.17210000000023,
+            29.49499999999989,
+            29.86620000000039
+          ],
+          [
+            44.16969999999992,
+            41.81320000000005,
+            30.64740000000029,
+            33.452600000000075
+          ]
+        ],
+        "candidate": [
+          [
+            16.792400000000043,
+            24.75709999999981,
+            16.727499999999964,
+            16.92769999999996
+          ],
+          [
+            17.3266000000001,
+            23.471199999999953,
+            18.231399999999894,
+            15.413300000000163
+          ],
+          [
+            14.884700000000066,
+            23.270200000000386,
+            18.664600000000064,
+            14.06190000000015
+          ],
+          [
+            15.575199999999768,
+            25.09990000000016,
+            17.427200000000084,
+            12.745400000000245
+          ],
+          [
+            45.61869999999999,
+            45.524799999999686,
+            28.638100000000122,
+            14.330399999999827
+          ],
+          [
+            18.66399999999976,
+            32.1891999999998,
+            20.86889999999994,
+            17.021999999999935
+          ],
+          [
+            21.220900000000256,
+            30.340499999999793,
+            21.457700000000386,
+            19.69900000000007
+          ]
+        ]
+      },
+      "totalMedianMs": {
+        "baseline": 132.57609999999977,
+        "candidate": 75.20469999999978
+      },
+      "stepMedianMs": [
+        {
+          "point": [
+            3,
+            0
+          ],
+          "baseline": 37.58310000000006,
+          "candidate": 17.3266000000001
+        },
+        {
+          "point": [
+            13,
+            1
+          ],
+          "baseline": 36.660899999999856,
+          "candidate": 25.09990000000016
+        },
+        {
+          "point": [
+            2,
+            5
+          ],
+          "baseline": 28.04240000000027,
+          "candidate": 18.664600000000064
+        },
+        {
+          "point": [
+            12,
+            0
+          ],
+          "baseline": 29.54230000000007,
+          "candidate": 15.413300000000163
+        }
+      ],
+      "stats": [
+        {
+          "before": {
+            "rawHits": 0,
+            "rawMisses": 2,
+            "bfsExactHits": 0,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 47,
+            "geometryChanges": 0,
+            "rawEntries": 2,
+            "rawKeyCharacters": 378,
+            "rawCoordinateUnits": 126,
+            "bfsEntries": 12,
+            "bfsObstacleGroups": 2,
+            "bfsKeyCharacters": 125,
+            "bfsNumericUnits": 6273
+          },
+          "after": {
+            "rawHits": 0,
+            "rawMisses": 4,
+            "bfsExactHits": 5,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 88,
+            "geometryChanges": 0,
+            "rawEntries": 4,
+            "rawKeyCharacters": 765,
+            "rawCoordinateUnits": 252,
+            "bfsEntries": 18,
+            "bfsObstacleGroups": 3,
+            "bfsKeyCharacters": 199,
+            "bfsNumericUnits": 9399
+          }
+        },
+        {
+          "before": {
+            "rawHits": 0,
+            "rawMisses": 4,
+            "bfsExactHits": 5,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 88,
+            "geometryChanges": 0,
+            "rawEntries": 4,
+            "rawKeyCharacters": 765,
+            "rawCoordinateUnits": 252,
+            "bfsEntries": 18,
+            "bfsObstacleGroups": 3,
+            "bfsKeyCharacters": 199,
+            "bfsNumericUnits": 9399
+          },
+          "after": {
+            "rawHits": 0,
+            "rawMisses": 6,
+            "bfsExactHits": 11,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 132,
+            "geometryChanges": 0,
+            "rawEntries": 6,
+            "rawKeyCharacters": 1161,
+            "rawCoordinateUnits": 378,
+            "bfsEntries": 24,
+            "bfsObstacleGroups": 4,
+            "bfsKeyCharacters": 256,
+            "bfsNumericUnits": 12528
+          }
+        },
+        {
+          "before": {
+            "rawHits": 0,
+            "rawMisses": 6,
+            "bfsExactHits": 11,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 132,
+            "geometryChanges": 0,
+            "rawEntries": 6,
+            "rawKeyCharacters": 1161,
+            "rawCoordinateUnits": 378,
+            "bfsEntries": 24,
+            "bfsObstacleGroups": 4,
+            "bfsKeyCharacters": 256,
+            "bfsNumericUnits": 12528
+          },
+          "after": {
+            "rawHits": 0,
+            "rawMisses": 8,
+            "bfsExactHits": 11,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 180,
+            "geometryChanges": 0,
+            "rawEntries": 8,
+            "rawKeyCharacters": 1557,
+            "rawCoordinateUnits": 488,
+            "bfsEntries": 36,
+            "bfsObstacleGroups": 6,
+            "bfsKeyCharacters": 387,
+            "bfsNumericUnits": 18807
+          }
+        },
+        {
+          "before": {
+            "rawHits": 0,
+            "rawMisses": 8,
+            "bfsExactHits": 11,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 180,
+            "geometryChanges": 0,
+            "rawEntries": 8,
+            "rawKeyCharacters": 1557,
+            "rawCoordinateUnits": 488,
+            "bfsEntries": 36,
+            "bfsObstacleGroups": 6,
+            "bfsKeyCharacters": 387,
+            "bfsNumericUnits": 18807
+          },
+          "after": {
+            "rawHits": 1,
+            "rawMisses": 9,
+            "bfsExactHits": 17,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 199,
+            "geometryChanges": 0,
+            "rawEntries": 9,
+            "rawKeyCharacters": 1759,
+            "rawCoordinateUnits": 544,
+            "bfsEntries": 36,
+            "bfsObstacleGroups": 6,
+            "bfsKeyCharacters": 387,
+            "bfsNumericUnits": 18807
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "triangle-15-three",
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "resultSha256": "3e64ced750b08adae2d7803b5fc9e00825a0d0e94c21571be6997cf466afbf30",
+      "times": {
+        "baseline": [
+          [
+            14.834599999999682,
+            21.129300000000057,
+            18.398499999999785,
+            17.257700000000114
+          ],
+          [
+            15.508299999999508,
+            15.151100000000042,
+            13.864300000000185,
+            12.738399999999274
+          ],
+          [
+            14.574999999999818,
+            18.46889999999985,
+            13.55199999999968,
+            14.406600000000253
+          ],
+          [
+            18.94789999999921,
+            16.78099999999995,
+            19.982899999999972,
+            14.174200000000383
+          ],
+          [
+            15.291700000000674,
+            13.274200000000747,
+            13.75460000000021,
+            13.005599999999504
+          ],
+          [
+            15.465499999999338,
+            14.040500000000065,
+            14.53899999999976,
+            16.873599999999897
+          ],
+          [
+            18.02430000000004,
+            16.622599999999693,
+            11.78690000000006,
+            13.159700000000157
+          ]
+        ],
+        "candidate": [
+          [
+            8.275900000000547,
+            3.3578999999999724,
+            12.694700000000012,
+            12.731699999999364
+          ],
+          [
+            8.523799999999937,
+            4.237800000000789,
+            12.425799999999981,
+            11.228399999999965
+          ],
+          [
+            8.403000000000247,
+            3.1692999999995664,
+            11.113800000000083,
+            10.21180000000004
+          ],
+          [
+            6.849999999999454,
+            3.0614000000005035,
+            10.594100000000253,
+            9.996900000000096
+          ],
+          [
+            9.524500000000444,
+            5.697700000000623,
+            16.12960000000021,
+            13.138899999999921
+          ],
+          [
+            9.193399999999201,
+            5.083800000000338,
+            11.002800000000207,
+            10.268500000000131
+          ],
+          [
+            6.830300000000534,
+            4.241100000000188,
+            10.174599999999373,
+            12.47689999999966
+          ]
+        ]
+      },
+      "totalMedianMs": {
+        "baseline": 60.91859999999906,
+        "candidate": 35.548499999999876
+      },
+      "stepMedianMs": [
+        {
+          "point": [
+            0,
+            1
+          ],
+          "baseline": 15.465499999999338,
+          "candidate": 8.403000000000247
+        },
+        {
+          "point": [
+            2,
+            10
+          ],
+          "baseline": 16.622599999999693,
+          "candidate": 4.237800000000789
+        },
+        {
+          "point": [
+            11,
+            1
+          ],
+          "baseline": 13.864300000000185,
+          "candidate": 11.113800000000083
+        },
+        {
+          "point": [
+            2,
+            1
+          ],
+          "baseline": 14.174200000000383,
+          "candidate": 11.228399999999965
+        }
+      ],
+      "stats": [
+        {
+          "before": {
+            "rawHits": 0,
+            "rawMisses": 6,
+            "bfsExactHits": 0,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 78,
+            "geometryChanges": 0,
+            "rawEntries": 6,
+            "rawKeyCharacters": 1088,
+            "rawCoordinateUnits": 192,
+            "bfsEntries": 36,
+            "bfsObstacleGroups": 6,
+            "bfsKeyCharacters": 536,
+            "bfsNumericUnits": 18473
+          },
+          "after": {
+            "rawHits": 4,
+            "rawMisses": 8,
+            "bfsExactHits": 12,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 98,
+            "geometryChanges": 0,
+            "rawEntries": 8,
+            "rawKeyCharacters": 1450,
+            "rawCoordinateUnits": 260,
+            "bfsEntries": 36,
+            "bfsObstacleGroups": 6,
+            "bfsKeyCharacters": 536,
+            "bfsNumericUnits": 18473
+          }
+        },
+        {
+          "before": {
+            "rawHits": 4,
+            "rawMisses": 8,
+            "bfsExactHits": 12,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 98,
+            "geometryChanges": 0,
+            "rawEntries": 8,
+            "rawKeyCharacters": 1450,
+            "rawCoordinateUnits": 260,
+            "bfsEntries": 36,
+            "bfsObstacleGroups": 6,
+            "bfsKeyCharacters": 536,
+            "bfsNumericUnits": 18473
+          },
+          "after": {
+            "rawHits": 8,
+            "rawMisses": 10,
+            "bfsExactHits": 24,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 110,
+            "geometryChanges": 0,
+            "rawEntries": 10,
+            "rawKeyCharacters": 1814,
+            "rawCoordinateUnits": 328,
+            "bfsEntries": 36,
+            "bfsObstacleGroups": 6,
+            "bfsKeyCharacters": 536,
+            "bfsNumericUnits": 18473
+          }
+        },
+        {
+          "before": {
+            "rawHits": 8,
+            "rawMisses": 10,
+            "bfsExactHits": 24,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 110,
+            "geometryChanges": 0,
+            "rawEntries": 10,
+            "rawKeyCharacters": 1814,
+            "rawCoordinateUnits": 328,
+            "bfsEntries": 36,
+            "bfsObstacleGroups": 6,
+            "bfsKeyCharacters": 536,
+            "bfsNumericUnits": 18473
+          },
+          "after": {
+            "rawHits": 8,
+            "rawMisses": 16,
+            "bfsExactHits": 34,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 178,
+            "geometryChanges": 0,
+            "rawEntries": 16,
+            "rawKeyCharacters": 2958,
+            "rawCoordinateUnits": 520,
+            "bfsEntries": 60,
+            "bfsObstacleGroups": 10,
+            "bfsKeyCharacters": 919,
+            "bfsNumericUnits": 30732
+          }
+        },
+        {
+          "before": {
+            "rawHits": 8,
+            "rawMisses": 16,
+            "bfsExactHits": 34,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 178,
+            "geometryChanges": 0,
+            "rawEntries": 16,
+            "rawKeyCharacters": 2958,
+            "rawCoordinateUnits": 520,
+            "bfsEntries": 60,
+            "bfsObstacleGroups": 10,
+            "bfsKeyCharacters": 919,
+            "bfsNumericUnits": 30732
+          },
+          "after": {
+            "rawHits": 8,
+            "rawMisses": 22,
+            "bfsExactHits": 46,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 245,
+            "geometryChanges": 0,
+            "rawEntries": 22,
+            "rawKeyCharacters": 4158,
+            "rawCoordinateUnits": 712,
+            "bfsEntries": 72,
+            "bfsObstacleGroups": 12,
+            "bfsKeyCharacters": 1145,
+            "bfsNumericUnits": 36723
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "hexagon-9-six",
+      "points": [
+        [
+          13,
+          0
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          6,
+          13
+        ]
+      ],
+      "resultSha256": "13a356aa85fe638d2fa9cb5207b2fbd48c9c9c6cefb73ac238629a52731e9cb2",
+      "times": {
+        "baseline": [
+          [
+            65.77759999999944,
+            79.40459999999985,
+            80.96910000000025,
+            85.65999999999985
+          ],
+          [
+            93.04089999999997,
+            91.57010000000082,
+            105.1166000000012,
+            106.28800000000047
+          ],
+          [
+            85.91120000000046,
+            80.78789999999935,
+            91.17120000000068,
+            101.22919999999976
+          ],
+          [
+            75.78340000000026,
+            80.85629999999946,
+            105.32589999999982,
+            100.9359999999997
+          ],
+          [
+            77.26270000000113,
+            84.63769999999931,
+            96.4455999999991,
+            103.91159999999945
+          ],
+          [
+            69.83030000000144,
+            82.02160000000003,
+            92.65610000000015,
+            92.4426999999996
+          ],
+          [
+            67.02729999999974,
+            90.45719999999892,
+            102.60169999999925,
+            85.08499999999913
+          ]
+        ],
+        "candidate": [
+          [
+            48.88060000000041,
+            57.201600000000326,
+            52.8208999999988,
+            55.87249999999949
+          ],
+          [
+            45.44130000000041,
+            48.55689999999959,
+            55.39270000000033,
+            53.91670000000158
+          ],
+          [
+            50.719199999999546,
+            62.23450000000048,
+            63.81919999999991,
+            55.88140000000021
+          ],
+          [
+            45.693600000000515,
+            50.718299999998635,
+            60.1218000000008,
+            64.28470000000016
+          ],
+          [
+            50.601300000000265,
+            51.97189999999864,
+            57.52779999999984,
+            54.512000000000626
+          ],
+          [
+            45.39880000000085,
+            53.47890000000007,
+            57.190200000000914,
+            56.69590000000062
+          ],
+          [
+            45.69200000000092,
+            56.63720000000103,
+            61.44160000000011,
+            55.0015999999996
+          ]
+        ]
+      },
+      "totalMedianMs": {
+        "baseline": 359.09950000000026,
+        "candidate": 214.77559999999903
+      },
+      "stepMedianMs": [
+        {
+          "point": [
+            13,
+            0
+          ],
+          "baseline": 75.78340000000026,
+          "candidate": 45.693600000000515
+        },
+        {
+          "point": [
+            10,
+            3
+          ],
+          "baseline": 82.02160000000003,
+          "candidate": 53.47890000000007
+        },
+        {
+          "point": [
+            11,
+            12
+          ],
+          "baseline": 96.4455999999991,
+          "candidate": 57.52779999999984
+        },
+        {
+          "point": [
+            6,
+            13
+          ],
+          "baseline": 100.9359999999997,
+          "candidate": 55.87249999999949
+        }
+      ],
+      "stats": [
+        {
+          "before": {
+            "rawHits": 0,
+            "rawMisses": 12,
+            "bfsExactHits": 0,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 227,
+            "geometryChanges": 0,
+            "rawEntries": 12,
+            "rawKeyCharacters": 9660,
+            "rawCoordinateUnits": 500,
+            "bfsEntries": 72,
+            "bfsObstacleGroups": 12,
+            "bfsKeyCharacters": 5980,
+            "bfsNumericUnits": 54604
+          },
+          "after": {
+            "rawHits": 0,
+            "rawMisses": 24,
+            "bfsExactHits": 0,
+            "bfsDependencyHits": 6,
+            "bfsMisses": 442,
+            "geometryChanges": 0,
+            "rawEntries": 24,
+            "rawKeyCharacters": 19204,
+            "rawCoordinateUnits": 984,
+            "bfsEntries": 72,
+            "bfsObstacleGroups": 12,
+            "bfsKeyCharacters": 5941,
+            "bfsNumericUnits": 54552
+          }
+        },
+        {
+          "before": {
+            "rawHits": 0,
+            "rawMisses": 24,
+            "bfsExactHits": 0,
+            "bfsDependencyHits": 6,
+            "bfsMisses": 442,
+            "geometryChanges": 0,
+            "rawEntries": 24,
+            "rawKeyCharacters": 19204,
+            "rawCoordinateUnits": 984,
+            "bfsEntries": 72,
+            "bfsObstacleGroups": 12,
+            "bfsKeyCharacters": 5941,
+            "bfsNumericUnits": 54552
+          },
+          "after": {
+            "rawHits": 0,
+            "rawMisses": 36,
+            "bfsExactHits": 0,
+            "bfsDependencyHits": 6,
+            "bfsMisses": 671,
+            "geometryChanges": 0,
+            "rawEntries": 36,
+            "rawKeyCharacters": 28692,
+            "rawCoordinateUnits": 1476,
+            "bfsEntries": 72,
+            "bfsObstacleGroups": 12,
+            "bfsKeyCharacters": 5872,
+            "bfsNumericUnits": 54940
+          }
+        },
+        {
+          "before": {
+            "rawHits": 0,
+            "rawMisses": 36,
+            "bfsExactHits": 0,
+            "bfsDependencyHits": 6,
+            "bfsMisses": 671,
+            "geometryChanges": 0,
+            "rawEntries": 36,
+            "rawKeyCharacters": 28692,
+            "rawCoordinateUnits": 1476,
+            "bfsEntries": 72,
+            "bfsObstacleGroups": 12,
+            "bfsKeyCharacters": 5872,
+            "bfsNumericUnits": 54940
+          },
+          "after": {
+            "rawHits": 0,
+            "rawMisses": 48,
+            "bfsExactHits": 0,
+            "bfsDependencyHits": 12,
+            "bfsMisses": 902,
+            "geometryChanges": 0,
+            "rawEntries": 48,
+            "rawKeyCharacters": 38120,
+            "rawCoordinateUnits": 1984,
+            "bfsEntries": 72,
+            "bfsObstacleGroups": 12,
+            "bfsKeyCharacters": 5835,
+            "bfsNumericUnits": 54949
+          }
+        },
+        {
+          "before": {
+            "rawHits": 0,
+            "rawMisses": 48,
+            "bfsExactHits": 0,
+            "bfsDependencyHits": 12,
+            "bfsMisses": 902,
+            "geometryChanges": 0,
+            "rawEntries": 48,
+            "rawKeyCharacters": 38120,
+            "rawCoordinateUnits": 1984,
+            "bfsEntries": 72,
+            "bfsObstacleGroups": 12,
+            "bfsKeyCharacters": 5835,
+            "bfsNumericUnits": 54949
+          },
+          "after": {
+            "rawHits": 0,
+            "rawMisses": 60,
+            "bfsExactHits": 12,
+            "bfsDependencyHits": 12,
+            "bfsMisses": 1127,
+            "geometryChanges": 0,
+            "rawEntries": 60,
+            "rawKeyCharacters": 47668,
+            "rawCoordinateUnits": 2492,
+            "bfsEntries": 72,
+            "bfsObstacleGroups": 12,
+            "bfsKeyCharacters": 5908,
+            "bfsNumericUnits": 54818
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "hexagon-15-six",
+      "points": [
+        [
+          15,
+          4
+        ],
+        [
+          28,
+          5
+        ],
+        [
+          23,
+          16
+        ],
+        [
+          12,
+          25
+        ]
+      ],
+      "resultSha256": "a0a8446902b58423c00edb2802598f8d455640f43d8a4a7c79c49b7ad926d2e9",
+      "times": {
+        "baseline": [
+          [
+            122.47899999999936,
+            141.0109999999986,
+            149.84040000000095,
+            149.51789999999892
+          ],
+          [
+            144.64939999999842,
+            158.85169999999925,
+            155.7315000000017,
+            160.93959999999788
+          ],
+          [
+            123.29320000000007,
+            135.55169999999998,
+            139.62940000000162,
+            132.6277000000009
+          ],
+          [
+            122.53529999999955,
+            134.9399999999987,
+            137.23899999999776,
+            150.79859999999826
+          ],
+          [
+            134.15639999999985,
+            143.47350000000006,
+            147.64860000000044,
+            148.64310000000114
+          ],
+          [
+            143.73359999999957,
+            157.6165000000001,
+            151.48599999999715,
+            157.28090000000157
+          ],
+          [
+            142.2479999999996,
+            183.95930000000226,
+            162.48129999999946,
+            154.9544999999962
+          ]
+        ],
+        "candidate": [
+          [
+            29.167300000000978,
+            101.66969999999856,
+            98.29190000000017,
+            107.79469999999856
+          ],
+          [
+            38.853900000001886,
+            119.01529999999912,
+            135.261599999998,
+            134.1293000000005
+          ],
+          [
+            34.17209999999977,
+            101.01580000000104,
+            105.82170000000042,
+            107.7536
+          ],
+          [
+            37.77410000000236,
+            103.16250000000218,
+            84.72149999999965,
+            92.94980000000214
+          ],
+          [
+            28.09189999999944,
+            91.43760000000111,
+            95.60829999999987,
+            103.08539999999994
+          ],
+          [
+            35.90179999999964,
+            103.6326999999983,
+            101.84070000000065,
+            103.20280000000275
+          ],
+          [
+            38.13590000000113,
+            110.00800000000163,
+            105.73559999999998,
+            105.40740000000369
+          ]
+        ]
+      },
+      "totalMedianMs": {
+        "baseline": 573.9216000000015,
+        "candidate": 344.57800000000134
+      },
+      "stepMedianMs": [
+        {
+          "point": [
+            15,
+            4
+          ],
+          "baseline": 134.15639999999985,
+          "candidate": 35.90179999999964
+        },
+        {
+          "point": [
+            28,
+            5
+          ],
+          "baseline": 143.47350000000006,
+          "candidate": 103.16250000000218
+        },
+        {
+          "point": [
+            23,
+            16
+          ],
+          "baseline": 149.84040000000095,
+          "candidate": 101.84070000000065
+        },
+        {
+          "point": [
+            12,
+            25
+          ],
+          "baseline": 150.79859999999826,
+          "candidate": 105.40740000000369
+        }
+      ],
+      "stats": [
+        {
+          "before": {
+            "rawHits": 0,
+            "rawMisses": 12,
+            "bfsExactHits": 0,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 207,
+            "geometryChanges": 0,
+            "rawEntries": 12,
+            "rawKeyCharacters": 11040,
+            "rawCoordinateUnits": 476,
+            "bfsEntries": 72,
+            "bfsObstacleGroups": 12,
+            "bfsKeyCharacters": 6559,
+            "bfsNumericUnits": 200474
+          },
+          "after": {
+            "rawHits": 10,
+            "rawMisses": 14,
+            "bfsExactHits": 12,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 229,
+            "geometryChanges": 0,
+            "rawEntries": 14,
+            "rawKeyCharacters": 12875,
+            "rawCoordinateUnits": 556,
+            "bfsEntries": 72,
+            "bfsObstacleGroups": 12,
+            "bfsKeyCharacters": 6559,
+            "bfsNumericUnits": 200474
+          }
+        },
+        {
+          "before": {
+            "rawHits": 10,
+            "rawMisses": 14,
+            "bfsExactHits": 12,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 229,
+            "geometryChanges": 0,
+            "rawEntries": 14,
+            "rawKeyCharacters": 12875,
+            "rawCoordinateUnits": 556,
+            "bfsEntries": 72,
+            "bfsObstacleGroups": 12,
+            "bfsKeyCharacters": 6559,
+            "bfsNumericUnits": 200474
+          },
+          "after": {
+            "rawHits": 10,
+            "rawMisses": 26,
+            "bfsExactHits": 12,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 439,
+            "geometryChanges": 0,
+            "rawEntries": 26,
+            "rawKeyCharacters": 23975,
+            "rawCoordinateUnits": 1040,
+            "bfsEntries": 72,
+            "bfsObstacleGroups": 12,
+            "bfsKeyCharacters": 6597,
+            "bfsNumericUnits": 200351
+          }
+        },
+        {
+          "before": {
+            "rawHits": 10,
+            "rawMisses": 26,
+            "bfsExactHits": 12,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 439,
+            "geometryChanges": 0,
+            "rawEntries": 26,
+            "rawKeyCharacters": 23975,
+            "rawCoordinateUnits": 1040,
+            "bfsEntries": 72,
+            "bfsObstacleGroups": 12,
+            "bfsKeyCharacters": 6597,
+            "bfsNumericUnits": 200351
+          },
+          "after": {
+            "rawHits": 10,
+            "rawMisses": 38,
+            "bfsExactHits": 24,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 637,
+            "geometryChanges": 0,
+            "rawEntries": 38,
+            "rawKeyCharacters": 35203,
+            "rawCoordinateUnits": 1524,
+            "bfsEntries": 72,
+            "bfsObstacleGroups": 12,
+            "bfsKeyCharacters": 6674,
+            "bfsNumericUnits": 200160
+          }
+        },
+        {
+          "before": {
+            "rawHits": 10,
+            "rawMisses": 38,
+            "bfsExactHits": 24,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 637,
+            "geometryChanges": 0,
+            "rawEntries": 38,
+            "rawKeyCharacters": 35203,
+            "rawCoordinateUnits": 1524,
+            "bfsEntries": 72,
+            "bfsObstacleGroups": 12,
+            "bfsKeyCharacters": 6674,
+            "bfsNumericUnits": 200160
+          },
+          "after": {
+            "rawHits": 10,
+            "rawMisses": 50,
+            "bfsExactHits": 36,
+            "bfsDependencyHits": 0,
+            "bfsMisses": 835,
+            "geometryChanges": 0,
+            "rawEntries": 50,
+            "rawKeyCharacters": 46623,
+            "rawCoordinateUnits": 2008,
+            "bfsEntries": 72,
+            "bfsObstacleGroups": 12,
+            "bfsKeyCharacters": 6790,
+            "bfsNumericUnits": 199803
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "scope": "real GameController, Canvas and module Workers",
+  "stream": {
+    "moves": 32,
+    "fromTurn": 48,
+    "toTurn": 80,
+    "paintCount": 79,
+    "stalePaints": 0,
+    "turnsWithVisibleTerritory": 22,
+    "workersCreated": 3,
+    "finalSettleMs": 142,
+    "exactFinal": true
+  },
+  "resetDuringCalculation": true,
+  "rewindExact": true,
+  "replayExact": true
+}

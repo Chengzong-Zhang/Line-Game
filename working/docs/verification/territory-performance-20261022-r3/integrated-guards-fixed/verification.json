@@ -1,0 +1,636 @@
+{
+  "status": "PASS",
+  "scope": "Frozen-oracle call order, stateful exceptions and warm-cache native-guard compatibility; no timing claim",
+  "hashes": {
+    "baseline": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "candidate": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "verifier": "fa784e17cb61fd96dae88c98a64cf766ce4c3f58f53922e493174ab09f000081"
+  },
+  "transparent": [
+    {
+      "name": "_pointToIndex",
+      "target": "instance",
+      "baseline": {
+        "result": {
+          "polygon": [
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "area": 3,
+          "displayArea": 1
+        },
+        "count": 272,
+        "traceSha256": "2d241ea36c2a4b52a5b8cbe5d1f5bfb0528e404fe670dfa2db3ea307a5a2672c"
+      },
+      "candidate": {
+        "result": {
+          "polygon": [
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "area": 3,
+          "displayArea": 1
+        },
+        "count": 272,
+        "traceSha256": "2d241ea36c2a4b52a5b8cbe5d1f5bfb0528e404fe670dfa2db3ea307a5a2672c"
+      }
+    },
+    {
+      "name": "_pointToIndex",
+      "target": "prototype",
+      "baseline": {
+        "result": {
+          "polygon": [
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "area": 3,
+          "displayArea": 1
+        },
+        "count": 272,
+        "traceSha256": "2d241ea36c2a4b52a5b8cbe5d1f5bfb0528e404fe670dfa2db3ea307a5a2672c"
+      },
+      "candidate": {
+        "result": {
+          "polygon": [
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "area": 3,
+          "displayArea": 1
+        },
+        "count": 272,
+        "traceSha256": "2d241ea36c2a4b52a5b8cbe5d1f5bfb0528e404fe670dfa2db3ea307a5a2672c"
+      }
+    },
+    {
+      "name": "_getWallSetKey",
+      "target": "instance",
+      "baseline": {
+        "result": {
+          "polygon": [
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "area": 3,
+          "displayArea": 1
+        },
+        "count": 9,
+        "traceSha256": "6fe90458c895cc98e4a397d12b13391ab02e796127b0c068d61607d06caa3315"
+      },
+      "candidate": {
+        "result": {
+          "polygon": [
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "area": 3,
+          "displayArea": 1
+        },
+        "count": 9,
+        "traceSha256": "6fe90458c895cc98e4a397d12b13391ab02e796127b0c068d61607d06caa3315"
+      }
+    },
+    {
+      "name": "_getWallSetKey",
+      "target": "prototype",
+      "baseline": {
+        "result": {
+          "polygon": [
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "area": 3,
+          "displayArea": 1
+        },
+        "count": 9,
+        "traceSha256": "6fe90458c895cc98e4a397d12b13391ab02e796127b0c068d61607d06caa3315"
+      },
+      "candidate": {
+        "result": {
+          "polygon": [
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "area": 3,
+          "displayArea": 1
+        },
+        "count": 9,
+        "traceSha256": "6fe90458c895cc98e4a397d12b13391ab02e796127b0c068d61607d06caa3315"
+      }
+    },
+    {
+      "name": "_hasBoundaryCycle",
+      "target": "instance",
+      "baseline": {
+        "result": {
+          "polygon": [
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "area": 3,
+          "displayArea": 1
+        },
+        "count": 11,
+        "traceSha256": "a9e8cfd1bf49c4a6f792a5e517ffaf257a526cd001285c6a8841d3c30e9bee71"
+      },
+      "candidate": {
+        "result": {
+          "polygon": [
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "area": 3,
+          "displayArea": 1
+        },
+        "count": 11,
+        "traceSha256": "a9e8cfd1bf49c4a6f792a5e517ffaf257a526cd001285c6a8841d3c30e9bee71"
+      }
+    },
+    {
+      "name": "_hasBoundaryCycle",
+      "target": "prototype",
+      "baseline": {
+        "result": {
+          "polygon": [
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "area": 3,
+          "displayArea": 1
+        },
+        "count": 11,
+        "traceSha256": "a9e8cfd1bf49c4a6f792a5e517ffaf257a526cd001285c6a8841d3c30e9bee71"
+      },
+      "candidate": {
+        "result": {
+          "polygon": [
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "area": 3,
+          "displayArea": 1
+        },
+        "count": 11,
+        "traceSha256": "a9e8cfd1bf49c4a6f792a5e517ffaf257a526cd001285c6a8841d3c30e9bee71"
+      }
+    },
+    {
+      "name": "_getOuterContourFromPoints",
+      "target": "instance",
+      "baseline": {
+        "result": {
+          "polygon": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "area": 3,
+          "displayArea": 1
+        },
+        "count": 1,
+        "traceSha256": "5f0ca4f3dab83b588b93d37fa5057c3cddcd265552c359b73d01b40c7c4f9672"
+      },
+      "candidate": {
+        "result": {
+          "polygon": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "area": 3,
+          "displayArea": 1
+        },
+        "count": 1,
+        "traceSha256": "5f0ca4f3dab83b588b93d37fa5057c3cddcd265552c359b73d01b40c7c4f9672"
+      }
+    },
+    {
+      "name": "_getOuterContourFromPoints",
+      "target": "prototype",
+      "baseline": {
+        "result": {
+          "polygon": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "area": 3,
+          "displayArea": 1
+        },
+        "count": 1,
+        "traceSha256": "5f0ca4f3dab83b588b93d37fa5057c3cddcd265552c359b73d01b40c7c4f9672"
+      },
+      "candidate": {
+        "result": {
+          "polygon": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "area": 3,
+          "displayArea": 1
+        },
+        "count": 1,
+        "traceSha256": "5f0ca4f3dab83b588b93d37fa5057c3cddcd265552c359b73d01b40c7c4f9672"
+      }
+    }
+  ],
+  "stateful": [
+    {
+      "name": "_pointToIndex",
+      "target": "instance",
+      "throwAt": 271,
+      "baseline": {
+        "error": "STATEFUL__pointToIndex_271",
+        "type": "Error",
+        "count": 271,
+        "traceSha256": "8853648530ee688ccfcd68719693039021040717062e024b7749971cde6e5daa"
+      },
+      "candidate": {
+        "error": "STATEFUL__pointToIndex_271",
+        "type": "Error",
+        "count": 271,
+        "traceSha256": "8853648530ee688ccfcd68719693039021040717062e024b7749971cde6e5daa"
+      }
+    },
+    {
+      "name": "_pointToIndex",
+      "target": "prototype",
+      "throwAt": 271,
+      "baseline": {
+        "error": "STATEFUL__pointToIndex_271",
+        "type": "Error",
+        "count": 271,
+        "traceSha256": "8853648530ee688ccfcd68719693039021040717062e024b7749971cde6e5daa"
+      },
+      "candidate": {
+        "error": "STATEFUL__pointToIndex_271",
+        "type": "Error",
+        "count": 271,
+        "traceSha256": "8853648530ee688ccfcd68719693039021040717062e024b7749971cde6e5daa"
+      }
+    },
+    {
+      "name": "_getWallSetKey",
+      "target": "instance",
+      "throwAt": 8,
+      "baseline": {
+        "error": "STATEFUL__getWallSetKey_8",
+        "type": "Error",
+        "count": 8,
+        "traceSha256": "13c537fdc78cccf92475e2c1114e1601fc824b56efee9ebbffce2d78cc282d34"
+      },
+      "candidate": {
+        "error": "STATEFUL__getWallSetKey_8",
+        "type": "Error",
+        "count": 8,
+        "traceSha256": "13c537fdc78cccf92475e2c1114e1601fc824b56efee9ebbffce2d78cc282d34"
+      }
+    },
+    {
+      "name": "_getWallSetKey",
+      "target": "prototype",
+      "throwAt": 8,
+      "baseline": {
+        "error": "STATEFUL__getWallSetKey_8",
+        "type": "Error",
+        "count": 8,
+        "traceSha256": "13c537fdc78cccf92475e2c1114e1601fc824b56efee9ebbffce2d78cc282d34"
+      },
+      "candidate": {
+        "error": "STATEFUL__getWallSetKey_8",
+        "type": "Error",
+        "count": 8,
+        "traceSha256": "13c537fdc78cccf92475e2c1114e1601fc824b56efee9ebbffce2d78cc282d34"
+      }
+    },
+    {
+      "name": "_hasBoundaryCycle",
+      "target": "instance",
+      "throwAt": 10,
+      "baseline": {
+        "error": "STATEFUL__hasBoundaryCycle_10",
+        "type": "Error",
+        "count": 10,
+        "traceSha256": "762ce0cc88251a9aae3e5169ff4730284f67cbaac3a83123d35e1c9f906a7127"
+      },
+      "candidate": {
+        "error": "STATEFUL__hasBoundaryCycle_10",
+        "type": "Error",
+        "count": 10,
+        "traceSha256": "762ce0cc88251a9aae3e5169ff4730284f67cbaac3a83123d35e1c9f906a7127"
+      }
+    },
+    {
+      "name": "_hasBoundaryCycle",
+      "target": "prototype",
+      "throwAt": 10,
+      "baseline": {
+        "error": "STATEFUL__hasBoundaryCycle_10",
+        "type": "Error",
+        "count": 10,
+        "traceSha256": "762ce0cc88251a9aae3e5169ff4730284f67cbaac3a83123d35e1c9f906a7127"
+      },
+      "candidate": {
+        "error": "STATEFUL__hasBoundaryCycle_10",
+        "type": "Error",
+        "count": 10,
+        "traceSha256": "762ce0cc88251a9aae3e5169ff4730284f67cbaac3a83123d35e1c9f906a7127"
+      }
+    },
+    {
+      "name": "_getOuterContourFromPoints",
+      "target": "instance",
+      "throwAt": 1,
+      "baseline": {
+        "error": "STATEFUL__getOuterContourFromPoints_1",
+        "type": "Error",
+        "count": 1,
+        "traceSha256": "5f0ca4f3dab83b588b93d37fa5057c3cddcd265552c359b73d01b40c7c4f9672"
+      },
+      "candidate": {
+        "error": "STATEFUL__getOuterContourFromPoints_1",
+        "type": "Error",
+        "count": 1,
+        "traceSha256": "5f0ca4f3dab83b588b93d37fa5057c3cddcd265552c359b73d01b40c7c4f9672"
+      }
+    },
+    {
+      "name": "_getOuterContourFromPoints",
+      "target": "prototype",
+      "throwAt": 1,
+      "baseline": {
+        "error": "STATEFUL__getOuterContourFromPoints_1",
+        "type": "Error",
+        "count": 1,
+        "traceSha256": "5f0ca4f3dab83b588b93d37fa5057c3cddcd265552c359b73d01b40c7c4f9672"
+      },
+      "candidate": {
+        "error": "STATEFUL__getOuterContourFromPoints_1",
+        "type": "Error",
+        "count": 1,
+        "traceSha256": "5f0ca4f3dab83b588b93d37fa5057c3cddcd265552c359b73d01b40c7c4f9672"
+      }
+    }
+  ],
+  "warmOverrideChecks": [
+    {
+      "name": "_coversFriendlyNodes",
+      "target": "instance",
+      "calls": 0,
+      "cacheHitsUnchanged": true
+    },
+    {
+      "name": "_coversFriendlyNodes",
+      "target": "prototype",
+      "calls": 0,
+      "cacheHitsUnchanged": true
+    },
+    {
+      "name": "_getValidatedTerritoryArea",
+      "target": "instance",
+      "calls": 0,
+      "cacheHitsUnchanged": true
+    },
+    {
+      "name": "_getValidatedTerritoryArea",
+      "target": "prototype",
+      "calls": 0,
+      "cacheHitsUnchanged": true
+    },
+    {
+      "name": "_getCoveredPoints",
+      "target": "instance",
+      "calls": 11,
+      "cacheHitsUnchanged": true
+    },
+    {
+      "name": "_getCoveredPoints",
+      "target": "prototype",
+      "calls": 11,
+      "cacheHitsUnchanged": true
+    }
+  ],
+  "failures": []
+}

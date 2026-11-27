@@ -1,0 +1,61 @@
+{
+  "status": "PASS_LOCAL_MINIGAME_CORE_R2_DIFFERENTIAL",
+  "date": "2026-10-22",
+  "scope": "Mini Game exact core integration only; no build, frame timing or device claim",
+  "merge": {
+    "mode": "three-way-with-three-reviewed-overlaps",
+    "baseSha256": "1545a4678e488057d70b5b3f038a42c9393b17b125afb2e45f769acd45d85b5c",
+    "previousMiniSha256": "36a29ec9aea590cf790fae6f8e36d486ff90574e5e1a4bbaa54a543661fde06b",
+    "incomingWebSha256": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "candidateSha256": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "preWriteSourceAndCandidateGuardsPassed": true,
+    "insertions": 75,
+    "deletions": 4,
+    "conflictsResolved": [
+      "Move exact perimeter expressions outside the envelope block for the suspended generator's incumbent check",
+      "Use predecessor-DAG subtree generator while retaining native fallback",
+      "Add subtree generator to captured native-method guard"
+    ],
+    "retained": [
+      "Mini-specific exact top-level envelope and perimeter bounds",
+      "Existing multiplayer attack reconnection correction"
+    ],
+    "productFiles": [
+      "web/web前端/GameEngine.js"
+    ]
+  },
+  "runtime": {
+    "node": "v22.22.3",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "differential": {
+    "command": "node --unhandled-rejections=strict 'docs/verification/parallel-performance-20261022-r2/minigame-core/verify.mjs' --verify --minigame-root 'C:/Users/zcz/.codex/worktrees/wechat-minigame/line game'",
+    "exitCode": 0,
+    "evidence": "equivalence.json",
+    "wrapperSha256": "50be26233db118e40097980408c9d6e75e2e68e0db2064e88fd818daa4759a9d",
+    "counts": {
+      "geometries": 22,
+      "pointIndices": 19624,
+      "walls": 1408,
+      "positions": 316,
+      "territories": 1250,
+      "games": 20,
+      "attacks": 101,
+      "captures": 94,
+      "terminal": 20
+    }
+  },
+  "webEdgeCases": {
+    "sourceSha256": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "evidence": "../engine/edgecases.json",
+    "note": "Merged Mini source bytes equal the Web candidate covered by the boundary tests; Mini differential separately uses its own 36a29 baseline"
+  },
+  "build": "NOT_RUN_BY_ENGINE_AGENT",
+  "previousRoundBuildEvidence": "../../parallel-performance-20261022/minigame-core/receipt.json",
+  "previousRoundBuildAppliesToCurrentSource": false,
+  "committed": false,
+  "pushed": false,
+  "uploaded": false,
+  "deployed": false
+}

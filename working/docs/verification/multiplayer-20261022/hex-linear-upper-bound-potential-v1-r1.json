@@ -1,0 +1,190 @@
+{
+  "schema": "lifeline-hex-linear-upper-bound-potential-v1",
+  "status": "PASS_FIXED_POOL_SAFE_BOUND_POTENTIAL",
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\diagnose-hex-linear-upper-bound-v1.mjs": "313a68a61f5be58d58d30fe3cb384508a6f54925bba79ddd921d6f44a7efc503",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerSearch.js": "e6b9b85a74436ecb04978c88c6a7081f9677e50d0d39187c1054963dc1331891",
+    "C:\\coding\\py\\line game\\web\\web前端\\AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerNativeGeometry.js": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+    "C:\\coding\\py\\line game\\web\\web前端\\AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2"
+  },
+  "fixtureRef": {
+    "path": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+    "sha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e"
+  },
+  "policyRef": {
+    "path": "web/web前端/assets/research-ai/hex-player-policy-v1.json",
+    "sha256": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b"
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\diagnose-hex-linear-upper-bound-v1.mjs",
+    "--output",
+    "docs/verification/multiplayer-20261022/hex-linear-upper-bound-potential-v1-r1.json",
+    "--raw-dir",
+    "local_artifacts/multiplayer-20261023/hex-linear-upper-bound-potential-v1-r1"
+  ],
+  "maximumWallMs": 30000,
+  "rows": [
+    {
+      "players": 4,
+      "gridSize": 15,
+      "turnCount": 128,
+      "fixtureStateSha256": "aebf592e4bcbdaeca211cb71b7707bd36809c20be41a86b5e2e1a2773d76c5d1",
+      "potentialCandidates": 29,
+      "legalCandidates": 29,
+      "best": {
+        "point": [
+          8,
+          13
+        ],
+        "score": 3.8816254636660372
+      },
+      "attack": {
+        "legalCandidates": 13,
+        "ideallyPrunableStrict": 0,
+        "boundTiesExcluded": 0,
+        "minimumBoundMinusBest": 1.6201677695740861,
+        "minimumSlackAgainstOwnNativeScore": 3.3396975012913934
+      },
+      "nonAttack": {
+        "legalCandidates": 16,
+        "ideallyPrunableStrict": 16,
+        "boundTiesExcluded": 0,
+        "minimumBoundMinusBest": -4.918722050768189,
+        "minimumSlackAgainstOwnNativeScore": 0.7071311128656874
+      },
+      "diagnostics": {
+        "potentialCandidates": 29,
+        "legalCandidates": 29,
+        "hashProbes": 29,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 29,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "everyBoundAtLeastNativeScore": true,
+      "nativeEnumerationMs": 109.81100000000004,
+      "boundDiagnosticMs": 4.691200000000038,
+      "elapsedMs": 182.77909999999997,
+      "nativeTruthRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hex-linear-upper-bound-potential-v1-r1\\p4-s15-t128-native-truth.json",
+        "sha256": "df330fd09d6e104b3d7ea7bf765def5f8f86ff02258df85ba3499d1ab088d4d9"
+      }
+    },
+    {
+      "players": 5,
+      "gridSize": 15,
+      "turnCount": 128,
+      "fixtureStateSha256": "a9ad3e13633764b1ccf58efd6be8c7c3bc91e5c3e3ae7429f0a4e993801d12a9",
+      "potentialCandidates": 109,
+      "legalCandidates": 109,
+      "best": {
+        "point": [
+          12,
+          15
+        ],
+        "score": 5.9886528541937185
+      },
+      "attack": {
+        "legalCandidates": 18,
+        "ideallyPrunableStrict": 1,
+        "boundTiesExcluded": 0,
+        "minimumBoundMinusBest": -0.11582968245129344,
+        "minimumSlackAgainstOwnNativeScore": 2.1480692362420513
+      },
+      "nonAttack": {
+        "legalCandidates": 91,
+        "ideallyPrunableStrict": 91,
+        "boundTiesExcluded": 0,
+        "minimumBoundMinusBest": -5.667290121807401,
+        "minimumSlackAgainstOwnNativeScore": 0.7531590772970573
+      },
+      "diagnostics": {
+        "potentialCandidates": 109,
+        "legalCandidates": 109,
+        "hashProbes": 109,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 109,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "everyBoundAtLeastNativeScore": true,
+      "nativeEnumerationMs": 168.18960000000004,
+      "boundDiagnosticMs": 8.767399999999952,
+      "elapsedMs": 196.48339999999996,
+      "nativeTruthRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hex-linear-upper-bound-potential-v1-r1\\p5-s15-t128-native-truth.json",
+        "sha256": "c85cf47f2f404025fdbe42eeef917b0aa6b1f9f4bd64d060669fbecf7c6a4cff"
+      }
+    },
+    {
+      "players": 6,
+      "gridSize": 15,
+      "turnCount": 128,
+      "fixtureStateSha256": "a489abdce55569c871ac5701e9a965d5f0134866eac1d08e015f1a9bf494bd4d",
+      "potentialCandidates": 91,
+      "legalCandidates": 91,
+      "best": {
+        "point": [
+          14,
+          15
+        ],
+        "score": 5.95944055905402
+      },
+      "attack": {
+        "legalCandidates": 17,
+        "ideallyPrunableStrict": 1,
+        "boundTiesExcluded": 0,
+        "minimumBoundMinusBest": -0.3485599058274582,
+        "minimumSlackAgainstOwnNativeScore": 2.301294613901705
+      },
+      "nonAttack": {
+        "legalCandidates": 74,
+        "ideallyPrunableStrict": 74,
+        "boundTiesExcluded": 0,
+        "minimumBoundMinusBest": -6.487234736781932,
+        "minimumSlackAgainstOwnNativeScore": 0.48626737833916084
+      },
+      "diagnostics": {
+        "potentialCandidates": 91,
+        "legalCandidates": 91,
+        "hashProbes": 91,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 91,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "everyBoundAtLeastNativeScore": true,
+      "nativeEnumerationMs": 102.90150000000006,
+      "boundDiagnosticMs": 8.743799999999965,
+      "elapsedMs": 127.91050000000007,
+      "nativeTruthRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hex-linear-upper-bound-potential-v1-r1\\p6-s15-t128-native-truth.json",
+        "sha256": "b7b4322cc014fb7bd2fe0842495cb91135af3c3133e6cbefe135d5290dada6a9"
+      }
+    }
+  ],
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "limits": [
+    "Oracle best is already known: prunable counts are an optimistic potential ceiling, not speed evidence.",
+    "Three frozen deployed-scope hex late positions only; ties never count toward benefit.",
+    "No root removal, search variant, runtime edit, new training or gameplay evaluation.",
+    "Only the cheapest joint bound; no graph-cut or optimistic-reach simulation was added."
+  ],
+  "workerTerminated": true,
+  "sourcesUnchanged": true,
+  "elapsedMs": 698.9739,
+  "summary": {
+    "rows": 3,
+    "legalCandidates": 229,
+    "attack": 48,
+    "attackIdeallyPrunableStrict": 2,
+    "nonAttack": 181,
+    "nonAttackIdeallyPrunableStrict": 181
+  }
+}

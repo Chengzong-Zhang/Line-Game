@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { GameEngine, TerritoryRulesVersion } from "../GameEngine.js";
-import { MinimaxAI, evaluateMinimax, saveState } from "../AIEngine.js";
+import {
+  MinimaxAI,
+  boundedRootCutChainRisk,
+  evaluateMinimax,
+  saveState,
+} from "../AIEngine.js";
 
 const fixtures = JSON.parse(await fs.readFile(
   new URL("./fixtures/minimax-defense.json", import.meta.url), "utf8",
@@ -225,6 +230,91 @@ for (const rulesVersion of [TerritoryRulesVersion.V2, TerritoryRulesVersion.V3])
     "depth-1 no-double-penalty witness must contain real counter-cut exposure");
   assert.deepEqual(capture(depthOneEngine), depthOneBaseline, `${rulesVersion}: depth-1 root checks changed state`);
 
+  const chainEngine = copyEngine(engine);
+  assert.equal(chainEngine.playMove(fixture.legacyMove).success, true,
+    `${rulesVersion}: continuous-cut root witness must be legal`);
+  const chainBaseline = capture(chainEngine);
+  const chainRisk = boundedRootCutChainRisk(chainEngine, fixture.player);
+  assert.ok(chainRisk, `${rulesVersion}: continuous-cut witness must stay within its bounds`);
+  assert.equal(chainRisk.nodes, 1, `${rulesVersion}: one node must remain lost after the best response`);
+  assert.equal(chainRisk.coverage, 0, `${rulesVersion}: no extra line coverage must remain lost`);
+  assert.equal(chainRisk.firstCuts, 1, `${rulesVersion}: witness must have one damaging first cut`);
+  assert.deepEqual(capture(chainEngine), chainBaseline,
+    `${rulesVersion}: direct continuous-cut analysis changed state`);
+
+  const originalChainPlayMove = chainEngine.playMove;
+  let reachedChainMutation = false;
+  chainEngine.playMove = function throwAfterChainMutation(...args) {
+    const result = originalChainPlayMove.apply(this, args);
+    if (!reachedChainMutation && result.success) {
+      reachedChainMutation = true;
+      throw new Error("intentional continuous-cut transition failure");
+    }
+    return result;
+  };
+  try {
+    assert.throws(() => boundedRootCutChainRisk(chainEngine, fixture.player),
+      /intentional continuous-cut transition failure/);
+    assert.ok(reachedChainMutation, `${rulesVersion}: direct chain failure did not follow a real move`);
+  } finally {
+    chainEngine.playMove = originalChainPlayMove;
+  }
+  assert.deepEqual(capture(chainEngine), chainBaseline,
+    `${rulesVersion}: direct continuous-cut exception leaked state`);
+
+  const originalChainGetLegalMoves = chainEngine.getLegalMoves;
+  let inflatedResponses = false;
+  chainEngine.getLegalMoves = function forceResponseLimit(...args) {
+    const moves = originalChainGetLegalMoves.apply(this, args);
+    if (!inflatedResponses && this.currentPlayer === fixture.player
+      && this.turnCount > chainBaseline.ruleState.turnCount) {
+      assert.ok(moves.length > 0, "response-limit witness needs a real legal response");
+      inflatedResponses = true;
+      return Array.from({ length: 24 }, (_, index) => moves[index % moves.length]);
+    }
+    return moves;
+  };
+  let limitedRisk;
+  try {
+    limitedRisk = boundedRootCutChainRisk(chainEngine, fixture.player);
+  } finally {
+    chainEngine.getLegalMoves = originalChainGetLegalMoves;
+  }
+  assert.ok(inflatedResponses, `${rulesVersion}: response limit was not exercised`);
+  assert.equal(limitedRisk, null, `${rulesVersion}: over-limit analysis must fail closed`);
+  assert.deepEqual(capture(chainEngine), chainBaseline,
+    `${rulesVersion}: response-limit fallback leaked state`);
+
+  const chainCuts = canonicalDamagingCuts(chainEngine, fixture.player);
+  assert.equal(chainCuts.length, 1,
+    `${rulesVersion}: Superko chain witness must expose exactly one damaging first cut`);
+  const blockedChain = copyEngine(chainEngine);
+  blockedChain.historyHashes.add(chainCuts[0].hash);
+  const blockedChainBaseline = capture(blockedChain);
+  const blockedChainRisk = boundedRootCutChainRisk(blockedChain, fixture.player);
+  assert.ok(blockedChainRisk, `${rulesVersion}: Superko-filtered chain must stay within bounds`);
+  assert.equal(blockedChainRisk.firstCuts, 0,
+    `${rulesVersion}: the history-blocked first cut must not enter the chain`);
+  assert.equal(blockedChainRisk.nodes, 0);
+  assert.equal(blockedChainRisk.coverage, 0);
+  assert.deepEqual(capture(blockedChain), blockedChainBaseline,
+    `${rulesVersion}: Superko-filtered chain analysis changed state`);
+
+  const threePlayer = new GameEngine({
+    gridSize: 5,
+    playerCount: 3,
+    rulesVersion,
+    deferTerritoryUpdates: true,
+  });
+  const originalThreePlayerGetNodes = threePlayer._getPlayerNodes;
+  threePlayer._getPlayerNodes = () => assert.fail("three-player guard must precede material access");
+  try {
+    assert.equal(boundedRootCutChainRisk(threePlayer, threePlayer.currentPlayer), null,
+      `${rulesVersion}: two-player continuation must reject three surviving players`);
+  } finally {
+    threePlayer._getPlayerNodes = originalThreePlayerGetNodes;
+  }
+
   // Inject failure specifically after a root move has really been applied,
   // outside playMove's own legality and auto-skip probes. This exercises the
   // new root-risk path separately from both move ordering and leaf evaluation.
@@ -305,6 +395,11 @@ for (const rulesVersion of [TerritoryRulesVersion.V2, TerritoryRulesVersion.V3])
     materialProbeFailureRestored: true,
     leafFailureRestored: true,
     depthOneHasNoExtraRootRisk: true,
+    directChainRestored: true,
+    directChainFailureRestored: true,
+    responseLimitFailsClosed: true,
+    chainSuperkoFiltered: true,
+    twoSurvivorGuarded: true,
     canonicalRootProbeFailureRestored: true,
     materialRootProbeFailureRestored: true,
     autoSkipRootRiskSkipped: true,

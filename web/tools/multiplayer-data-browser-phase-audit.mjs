@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { json,sha,atomic } from './multiplayer-data-lib.mjs';
+const root=resolve('.'),summary=await json(resolve(root,'docs/verification/multiplayer-20261022/browser-runtime-v2.json'));
+const bytes=await readFile(summary.rawReceipt);assert.equal(sha(bytes),summary.rawReceiptSha256);
+const raw=JSON.parse(bytes);assert.equal(raw.rows.length,112);assert.equal(raw.errors.length,0);
+const medium=new Map(raw.rows.filter(row=>row.tier==='medium').map(row=>[row.case,row]));
+const tiers=['hard','ultimate'].map(tier=>{const rows=raw.rows.filter(row=>row.tier===tier);assert.equal(rows.length,28);return{tier,requests:rows.length,atLeastOneCompletePhase:rows.filter(row=>row.stats.completedPhases.length>0).length,noCompletePhase:rows.filter(row=>row.stats.completedPhases.length===0).length,usedFallback:rows.filter(row=>row.stats.usedFallback).length,actionMatchesMedium:rows.filter(row=>JSON.stringify(row.move)===JSON.stringify(medium.get(row.case).move)).length,fallbackBudgetExceeded:rows.filter(row=>row.stats.fallbackBudgetExceeded).map(row=>({case:row.case,elapsedMs:row.elapsedMs,inferenceMs:row.stats.inferenceMs,fallbackMs:row.stats.fallbackMs})),size15:{requests:rows.filter(row=>row.gridSize===15).length,atLeastOneCompletePhase:rows.filter(row=>row.gridSize===15&&row.stats.completedPhases.length>0).length},terminalThreats:rows.filter(row=>row.case.startsWith('terminal-threat')).map(row=>({case:row.case,completedPhases:row.stats.completedPhases.length,terminalLeaves:row.stats.terminalLeaves}))};});
+assert.deepEqual(tiers.map(t=>t.atLeastOneCompletePhase),[3,4]);assert.deepEqual(tiers.map(t=>t.actionMatchesMedium),[27,26]);
+const report={status:'PASS-BROWSER-V2-SEARCH-COVERAGE-COUNT',rawReceipt:summary.rawReceipt,rawReceiptSha256:sha(bytes),tiers,command:'node web/tools/multiplayer-data-browser-phase-audit.mjs',boundary:'Counts existing browser evidence only. Fast replies often used the medium fallback; latency success does not establish completed deep search, improved moves or unchanged playing strength on large boards.'};
+await atomic(resolve(root,'docs/verification/multiplayer-20261022/browser-v2-search-coverage.json'),report);console.log(JSON.stringify(report));

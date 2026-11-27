@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { parseGuideMarkdown, getGuideMarkdown, getGuideMarkdownAsset, ensureGuideRuleImages } from "../GuideContent.js";
 import { guideChapters, implementationSections } from "../GuideImplementation.js";
+import { getGuideChapterLinks } from "../GuideArticleFormat.js";
 
 const sourceUrl = "https://github.com/Chengzong-Zhang/Line-Game/blob/main/README.md";
 const source = parseGuideMarkdown(`[源码](${sourceUrl})`);
@@ -34,7 +35,12 @@ for (const language of ["zh", "en"]) {
         'illustrations must not interrupt the contents');
       assert.equal(illustrated.filter(block => block.type === 'image').length, 5);
     }
-    assert.equal(headings.length, 3, 'exactly three main chapters');
+    assert.equal(headings.length, 4, 'four main chapters including topology');
+    const navigation = getGuideChapterLinks(blocks);
+    assert.deepEqual(navigation.map(block => block.text), headings,
+      'the reader navigation must expose all four actual chapters, not just the article title');
+    assert.ok(navigation.every(link => blocks.some(block => block.id === link.id)),
+      'every chapter navigation target exists in the rendered article');
     assert.deepEqual(headings, guideChapters(kind).map(chapter => chapter.title[language]));
     assert.deepEqual(blocks.filter(block => block.type === 'heading3').map(block => block.text),
       implementationSections(kind, language).filter(section => section.level === 3).map(section => section.title));
@@ -104,5 +110,13 @@ for (const chapter of guideChapters('whyCode')) for (const section of chapter.se
 assert.ok(excerpts >= 8);
 for (const language of ['zh', 'en']) {
   assert.notEqual(getGuideMarkdown('rulesMath', language), getGuideMarkdown('whyCode', language));
+  assert.equal(getGuideMarkdown('topologyGuide', language), getGuideMarkdown('rulesMath', language),
+    'legacy topology entry shares the single mathematical article');
+  const blocks = parseGuideMarkdown(getGuideMarkdown('rulesMath', language));
+  assert.equal(blocks.filter(block => block.id === 'rulesMath-topology').length, 1,
+    'legacy topology navigation resolves to one bilingual stable anchor');
+  const text = getGuideMarkdown('rulesMath', language);
+  assert.ok(text.includes('TopologyAlgebra'));
+  assert.ok(text.includes('RootStability'));
 }
-console.log(`verify-guide-content: PASS (four articles, three main chapters each, distinct paper/report, readable equations, ${excerpts} verified source excerpts)`);
+console.log(`verify-guide-content: PASS (four articles, four main chapters each, topology alias/anchor, distinct paper/report, readable equations, ${excerpts} verified source excerpts)`);

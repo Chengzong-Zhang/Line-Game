@@ -1,0 +1,366 @@
+{
+  "schema": "lifeline-dense46-continuation-correctness-v1",
+  "status": "PASS_DENSE46_COMPLETE_CONTINUATION_EXACT",
+  "caseId": "p4",
+  "mode": "hard",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-dense46-continuation-v1.mjs",
+    "p4",
+    "hard",
+    "docs/verification/multiplayer-20261022/dense46-p4-hard-correctness-v1.json"
+  ],
+  "node": "v22.22.3",
+  "sourceHashes": {
+    "web/tools/experiments/MultiplayerDense46Search.generated.mjs": "2bb48c0238eb5bc55aff524fc2d15d0122f8d331f08c4c301b650f184e182a93",
+    "web/tools/experiments/MultiplayerDenseMetrics.mjs": "ac26ea5d5284726045febacf8041727baf39f1435854839d3c9a0976e9937c6d",
+    "web/web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "web/web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "web/tools/experiments/MultiplayerDense46Rollout.generated.mjs": "a812435175937d82677c712ec842119e3c6db5be5150f5719e53652cfdc39562",
+    "web/tools/experiments/MultiplayerDense46Runtime.generated.mjs": "2da59a5a05afac07c34806bf75dcf0ca0e45c60984840837d0c1dd680fc480a2",
+    "web/web前端/MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "web/web前端/ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "web/web前端/ThreePlayerRuntime.js": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+    "web/web前端/ThreePlayerModels.js": "a8550793e8be9e58831f79f22af718c933ea99e1f7420b18053fe4d3a66ac3ca",
+    "web/web前端/ThreePlayerAI.js": "edfa92c657fa28a617f18586191a09686336af15843a8423a07b863743e0381b",
+    "web/web前端/ThreePlayerSearchAI.js": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+    "web/web前端/ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+    "web/web前端/HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "web/tools/experiments/MultiplayerDense46OracleTrace.generated.mjs": "e248e9fa0553c5e713d545d5021d4868c2bc4dd5d806a394e698ad3b8d9eefd3",
+    "web/web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "web/tools/experiments/MultiplayerDense46CandidateTrace.generated.mjs": "56bdd654a7af1ecf8823179cc184ab6db883a3d67f392d34078f488afce91c47",
+    "web/web前端/MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "web/web前端/MultiplayerRollout.js": "645356436f1900c69837e867e702ee63c5ff04a8494d3069faa9508b4202d805",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/assets/research-ai/three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "web/web前端/assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "web/tools/experiments/prepare-dense46-continuation-v1.mjs": "51b5bdcb0cdf36d06f5f9a0d85b787c70954600ffbb0548df235d76fff4bb240",
+    "web/tools/experiments/verify-dense46-continuation-v1.mjs": "ef7bc49defb793d4095c3540e06ee9a6319032a8327e21aa263a2a3b06faca68",
+    "web/tools/experiments/benchmark-dense46-continuation-v1.mjs": "8b8d0f41afb2aff671e9ed54217b5019e29a382068d01d88b4f5e79396c71a7a",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e"
+  },
+  "manifestSha256": "03b9e36e87a38f9ae31d0973f5d98eb513f09fcbbda3967802a2836c442b09d7",
+  "settings": {
+    "nodeBudget": 4096,
+    "rolloutPlies": [
+      12,
+      24
+    ],
+    "topN": 5,
+    "responsePolicy": "actual-medium-linear",
+    "timeBudget": "Infinity",
+    "correctnessWorkerStopMs": 55000,
+    "timingWorkerStopMs": 55000,
+    "timingWarmupPairs": 1,
+    "timingMeasuredPairs": 3
+  },
+  "scope": "Fixed-work trace correctness at size15. No latency/browser/strength claim. Completed leaves required.",
+  "startedAt": "2026-10-22T18:49:26.393Z",
+  "progress": [
+    {
+      "type": "roots",
+      "count": 29,
+      "rankingHash": "35978253de4e066af22845996861ce95d63b88543b6cfb0b805e78b8cb21000f",
+      "exact": true
+    },
+    {
+      "type": "variant",
+      "variant": "original",
+      "moves": [
+        {
+          "point": [
+            8,
+            13
+          ],
+          "score": 3.8816254636660372,
+          "visits": 1,
+          "prior": 0.15642967071563585
+        },
+        {
+          "point": [
+            6,
+            14
+          ],
+          "score": 3.8728035399991603,
+          "visits": 1,
+          "prior": 0.1550557294147109
+        },
+        {
+          "point": [
+            9,
+            12
+          ],
+          "score": 3.6831369786640864,
+          "visits": 1,
+          "prior": 0.12826751392865865
+        },
+        {
+          "point": [
+            4,
+            14
+          ],
+          "score": 3.638343382045888,
+          "visits": 1,
+          "prior": 0.12264873281763423
+        },
+        {
+          "point": [
+            1,
+            16
+          ],
+          "score": 3.594971528286517,
+          "visits": 1,
+          "prior": 0.11744293842440462
+        }
+      ],
+      "work": {
+        "algorithm": "selfish-policy-rollout-canonical-area",
+        "policyCandidates": 4061,
+        "simulatedActions": 35,
+        "terminalLeaves": 0,
+        "evaluatedLeaves": 2,
+        "canonicalScoreCalls": 2,
+        "canonicalCacheHits": 0,
+        "completedPhases": [],
+        "legalRoots": 30,
+        "candidateCap": null,
+        "partialPhaseDiscarded": true,
+        "timedOut": true,
+        "usedFallback": true,
+        "fallbackBudgetExceeded": false,
+        "terminalScoringInterrupted": false,
+        "canonicalScoringInterrupted": false,
+        "reusedLinearRootRanking": true,
+        "publicationMode": "complete-phase",
+        "fallbackKind": "base-policy",
+        "decisionSource": "fallback",
+        "selectedEvaluation": "fallback-only",
+        "anytimePhases": [],
+        "completedRootComparisons": 0,
+        "acceptedPartialImprovements": 0,
+        "partialRootDiscarded": false,
+        "partialPhasePublished": false
+      },
+      "traceHash": "4e4021be4d3a9fff76bb965fbdb05a2bfe06bbd9bddf803fcfe616faa27fd714",
+      "traceEvents": 42,
+      "completedResponses": 2,
+      "actions": 35,
+      "areas": 2,
+      "timingScope": "Trace correctness only; no speed claim"
+    },
+    {
+      "type": "variant",
+      "variant": "candidate",
+      "moves": [
+        {
+          "point": [
+            8,
+            13
+          ],
+          "score": 3.8816254636660372,
+          "visits": 1,
+          "prior": 0.15642967071563585
+        },
+        {
+          "point": [
+            6,
+            14
+          ],
+          "score": 3.8728035399991603,
+          "visits": 1,
+          "prior": 0.1550557294147109
+        },
+        {
+          "point": [
+            9,
+            12
+          ],
+          "score": 3.6831369786640864,
+          "visits": 1,
+          "prior": 0.12826751392865865
+        },
+        {
+          "point": [
+            4,
+            14
+          ],
+          "score": 3.638343382045888,
+          "visits": 1,
+          "prior": 0.12264873281763423
+        },
+        {
+          "point": [
+            1,
+            16
+          ],
+          "score": 3.594971528286517,
+          "visits": 1,
+          "prior": 0.11744293842440462
+        }
+      ],
+      "work": {
+        "algorithm": "selfish-policy-rollout-canonical-area",
+        "policyCandidates": 4061,
+        "simulatedActions": 35,
+        "terminalLeaves": 0,
+        "evaluatedLeaves": 2,
+        "canonicalScoreCalls": 2,
+        "canonicalCacheHits": 0,
+        "completedPhases": [],
+        "legalRoots": 30,
+        "candidateCap": null,
+        "partialPhaseDiscarded": true,
+        "timedOut": true,
+        "usedFallback": true,
+        "fallbackBudgetExceeded": false,
+        "terminalScoringInterrupted": false,
+        "canonicalScoringInterrupted": false,
+        "reusedLinearRootRanking": true,
+        "publicationMode": "complete-phase",
+        "fallbackKind": "base-policy",
+        "decisionSource": "fallback",
+        "selectedEvaluation": "fallback-only",
+        "anytimePhases": [],
+        "completedRootComparisons": 0,
+        "acceptedPartialImprovements": 0,
+        "partialRootDiscarded": false,
+        "partialPhasePublished": false
+      },
+      "traceHash": "4e4021be4d3a9fff76bb965fbdb05a2bfe06bbd9bddf803fcfe616faa27fd714",
+      "traceEvents": 42,
+      "completedResponses": 2,
+      "actions": 35,
+      "areas": 2,
+      "timingScope": "Trace correctness only; no speed claim"
+    },
+    {
+      "type": "complete",
+      "caseId": "p4",
+      "mode": "hard",
+      "moves": [
+        {
+          "point": [
+            8,
+            13
+          ],
+          "score": 3.8816254636660372,
+          "visits": 1,
+          "prior": 0.15642967071563585
+        },
+        {
+          "point": [
+            6,
+            14
+          ],
+          "score": 3.8728035399991603,
+          "visits": 1,
+          "prior": 0.1550557294147109
+        },
+        {
+          "point": [
+            9,
+            12
+          ],
+          "score": 3.6831369786640864,
+          "visits": 1,
+          "prior": 0.12826751392865865
+        },
+        {
+          "point": [
+            4,
+            14
+          ],
+          "score": 3.638343382045888,
+          "visits": 1,
+          "prior": 0.12264873281763423
+        },
+        {
+          "point": [
+            1,
+            16
+          ],
+          "score": 3.594971528286517,
+          "visits": 1,
+          "prior": 0.11744293842440462
+        }
+      ],
+      "work": {
+        "algorithm": "selfish-policy-rollout-canonical-area",
+        "policyCandidates": 4061,
+        "simulatedActions": 35,
+        "terminalLeaves": 0,
+        "evaluatedLeaves": 2,
+        "canonicalScoreCalls": 2,
+        "canonicalCacheHits": 0,
+        "completedPhases": [],
+        "legalRoots": 30,
+        "candidateCap": null,
+        "partialPhaseDiscarded": true,
+        "timedOut": true,
+        "usedFallback": true,
+        "fallbackBudgetExceeded": false,
+        "terminalScoringInterrupted": false,
+        "canonicalScoringInterrupted": false,
+        "reusedLinearRootRanking": true,
+        "publicationMode": "complete-phase",
+        "fallbackKind": "base-policy",
+        "decisionSource": "fallback",
+        "selectedEvaluation": "fallback-only",
+        "anytimePhases": [],
+        "completedRootComparisons": 0,
+        "acceptedPartialImprovements": 0,
+        "partialRootDiscarded": false,
+        "partialPhasePublished": false
+      },
+      "traceHash": "4e4021be4d3a9fff76bb965fbdb05a2bfe06bbd9bddf803fcfe616faa27fd714",
+      "traceEvents": 42,
+      "completedResponses": 2,
+      "actions": 35,
+      "areas": 2,
+      "exact": true,
+      "contract": {
+        "fullRootRanking": true,
+        "continuationActionsAndState": true,
+        "canonicalAreasAndScores": true,
+        "nonTimingWorkStats": true,
+        "topN5": true,
+        "sourceUnchanged": true
+      }
+    }
+  ],
+  "checkpointElapsedMs": 23753.129,
+  "workerExitCode": 0,
+  "workerTerminated": true,
+  "expired": false,
+  "finishedAt": "2026-10-22T18:49:50.174Z",
+  "elapsedMs": 23781.060800000003,
+  "endSourceHashes": {
+    "web/tools/experiments/MultiplayerDense46Search.generated.mjs": "2bb48c0238eb5bc55aff524fc2d15d0122f8d331f08c4c301b650f184e182a93",
+    "web/tools/experiments/MultiplayerDenseMetrics.mjs": "ac26ea5d5284726045febacf8041727baf39f1435854839d3c9a0976e9937c6d",
+    "web/web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "web/web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "web/tools/experiments/MultiplayerDense46Rollout.generated.mjs": "a812435175937d82677c712ec842119e3c6db5be5150f5719e53652cfdc39562",
+    "web/tools/experiments/MultiplayerDense46Runtime.generated.mjs": "2da59a5a05afac07c34806bf75dcf0ca0e45c60984840837d0c1dd680fc480a2",
+    "web/web前端/MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "web/web前端/ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "web/web前端/ThreePlayerRuntime.js": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+    "web/web前端/ThreePlayerModels.js": "a8550793e8be9e58831f79f22af718c933ea99e1f7420b18053fe4d3a66ac3ca",
+    "web/web前端/ThreePlayerAI.js": "edfa92c657fa28a617f18586191a09686336af15843a8423a07b863743e0381b",
+    "web/web前端/ThreePlayerSearchAI.js": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+    "web/web前端/ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+    "web/web前端/HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "web/tools/experiments/MultiplayerDense46OracleTrace.generated.mjs": "e248e9fa0553c5e713d545d5021d4868c2bc4dd5d806a394e698ad3b8d9eefd3",
+    "web/web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "web/tools/experiments/MultiplayerDense46CandidateTrace.generated.mjs": "56bdd654a7af1ecf8823179cc184ab6db883a3d67f392d34078f488afce91c47",
+    "web/web前端/MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "web/web前端/MultiplayerRollout.js": "645356436f1900c69837e867e702ee63c5ff04a8494d3069faa9508b4202d805",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/assets/research-ai/three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "web/web前端/assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "web/tools/experiments/prepare-dense46-continuation-v1.mjs": "51b5bdcb0cdf36d06f5f9a0d85b787c70954600ffbb0548df235d76fff4bb240",
+    "web/tools/experiments/verify-dense46-continuation-v1.mjs": "ef7bc49defb793d4095c3540e06ee9a6319032a8327e21aa263a2a3b06faca68",
+    "web/tools/experiments/benchmark-dense46-continuation-v1.mjs": "8b8d0f41afb2aff671e9ed54217b5019e29a382068d01d88b4f5e79396c71a7a",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e"
+  },
+  "sourceHashesUnchanged": true
+}

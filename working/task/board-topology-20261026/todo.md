@@ -1,10 +1,39 @@
 # 自定义、随机与拓扑棋盘任务清单
 
-关联：[计划](plan.md) · [调研](../../docs/plans/board-topology-20261026/research.md)。日期：2026-10-26。全部任务尚未执行；本文件是实施时的检查单。
+关联：[计划](plan.md) · [调研](../../docs/plans/board-topology-20261026/research.md)。日期：2026-10-26。本文件起初是实施检查单；2026-10-27 的现场状态见下文，未完成的环境验收不因代码通过而勾除。
 
 v2 优先规则：使用 [多智能体执行手册](parallel-execution.md) 的并行派工依赖；本清单中的“依赖”默认指**集成／验收依赖**，不禁止子模块依据冻结接口及 fixtures 提前开发。用户已确认任意边界单位小边带方向配对、分量计分与简单附着，不重新逐阶段求确认。R01–R04 全部休眠，本轮不执行。
 
 每项以一个可独立审查的切片为单位，优先控制在 1–5 个实现／测试文件。若实际超过一次专注会话，实施前继续拆分，不把“适配所有平台”作为一个提交。新模块和 `verify-*-v1.mjs` 文件名均为拟定名称，并非现有成果。
+
+## 2026-10-27 实施状态说明
+
+P0 已完成。P1–P4 已达到 Web 核心和 Node 集成验证，并补有有限的真实 Chrome 证据；P5 完成了可执行代码、Node/Python 契约层和基础双浏览器 Torus 路径。所有尚缺的完整局、复盘、联机投票/长断线和微信设备证据仍按对应任务保留，不因代码通过而勾除。P6/P7 继续休眠。详见 [执行状态](EXECUTION-STATUS.md) 与 [最终验证记录](FINAL-VERIFICATION.md)。
+
+### 当前任务账本（源码状态 + 最终证据）
+
+这里的 `integrated` 表示源码和相应 Node/Python 契约已通过，不等于浏览器或设备验收；原任务条目保留 `[ ]` 是为了保留其完整验收条件。
+
+| 任务 | 当前状态 | 已有证据与保留缺口 |
+| --- | --- | --- |
+| T01–T02 | verified | 规则、格式、资源界限、固定样例和错误契约已冻结。 |
+| T03–T10 | integrated | 旧板适配、凹盘、路径、领地、编辑器、起点、状态/回放均有入口和契约回归；T11 的真实完整自定义局仍待。 |
+| T11 | browser-partial | 自定义凹边界已在 Chrome 录入、撤销、闭合、编译、开局；盘外拒绝通过。合法候选浏览器点击与完整终局/复盘/导出/恢复/悔棋尚未作为闭环确认。 |
+| T12–T13 | integrated | `random-board-v1` 的确定性、约束、失败预算、起点和 frozen seeds 通过。 |
+| T14 | browser-partial | 固定 seed 已在 Chrome 生成、开局、实际落子并导出棋谱；随机设置、完整定义和状态编码已接入。导入/复盘闭环仍待，文件选择器中断不计作导入失败。 |
+| T15–T21 | integrated | 任意方向单位边配对、商点/流形拒绝、有限射线、多路径、跨缝绘制和完整状态恢复通过。 |
+| T22 | browser-partial | Cylinder/Möbius 均有开局、合法规范点和盘外拒绝；完整终局、导出/恢复仍待。 |
+| T23–T25 | integrated | Torus/Klein 无真实边界、定向性、离散闭曲面计分与切口独立性均有回归。 |
+| T26 | browser-partial | Klein 两次 PASS 终局、悔棋和刷新恢复已实测；不可推断四种曲面均有完整局/复盘。 |
+| T27 | integrated | AI 请求的 boardHash/revision/player/合法步防护和 `topology-generic` 路由通过。 |
+| T28 | verified boundary | Hint 使用 canonical ID 并拒绝过期结果；拓扑局故意取消旧矩阵领土 Worker、同步精确计分，不声称有独立 topology TerritoryWorker。 |
+| T29 | integrated | 通用 AI 的合法行动、PASS、取消/恢复与固定形状模型拒绝通过；未做强度结论。 |
+| T30–T31 | integrated | 服务端 canonical 定义/哈希校验、capability 协商、vertexId 与重连前置检查通过。 |
+| T32 | browser-partial | 双浏览器 Torus 已验建房、加入、canonical 落子、刷新重连；悔棋投票、完整终局/复盘、长断线未验。 |
+| T33–T34 | limited parity | Python 对定义/哈希/领地/`seamPathWitness`/恢复的 30 项组合测试通过；未独立镜像攻击、切断或三点限制。 |
+| T35 | device-pending | 微信独立工作树未同步拓扑输入；未构建、开发者工具或真机验收。 |
+| T36 | verified | 双语教学与规则/操作文案检查通过。 |
+| T37 | automated-verified | 指南同步检查和内容检查通过；因 T32/T35 的环境缺口，P5 不能称为全平台完成。 |
 
 目录缩写只用于本清单：`FE = web/web前端/`，`TEST = web/web前端/tests/`，`BE = web/web后端/`，`PY = core algorithm/`。相对路径从仓库根目录执行。
 
@@ -12,19 +41,19 @@ v2 优先规则：使用 [多智能体执行手册](parallel-execution.md) 的�
 
 | 编号 | 完整命令 | 状态 |
 |---|---|---|
-| V0 | `node web/web前端/tests/verify-board-shapes.mjs` | 现有回归，本次未运行 |
-| V1 | `node web/web前端/tests/verify-board-definition-v1.mjs` | 待创建 |
-| V2 | `node web/web前端/tests/verify-custom-board-v1.mjs` | 待创建 |
-| V3 | `node web/web前端/tests/verify-board-editor-v1.mjs` | 待创建 |
-| V4 | `node web/web前端/tests/verify-random-board-v1.mjs` | 待创建 |
-| V5 | `node web/web前端/tests/verify-board-topology-v1.mjs` | 待创建 |
-| V6 | `node web/web前端/tests/verify-board-paths-v1.mjs` | 待创建 |
-| V7 | `node web/web前端/tests/verify-surface-territory-v1.mjs` | 待创建 |
-| V8 | `node web/web前端/tests/verify-topology-state-v1.mjs` | 待创建 |
-| V9 | `node web/web前端/tests/verify-topology-ai-v1.mjs` | 待创建 |
-| V10 | `node web/web前端/tests/verify-topology-online-v1.mjs` | 待创建 |
-| V11 | `python -m pytest web/tests/test_topology_settings.py -q` | 待创建，实施时核对解释器与项目依赖 |
-| V12 | `python -m pytest "core algorithm/test_board_topology.py" -q` | 待创建，实施时核对解释器与项目依赖 |
+| V0 | `node web/web前端/tests/verify-board-shapes.mjs` | 2026-10-27 通过 |
+| V1 | `node web/web前端/tests/verify-board-definition-v1.mjs` | 2026-10-27 通过 |
+| V2 | `node web/web前端/tests/verify-custom-board-v1.mjs` | 2026-10-27 通过 |
+| V3 | `node web/web前端/tests/verify-board-editor-v1.mjs` | 2026-10-27 通过 |
+| V4 | `node web/web前端/tests/verify-random-board-v1.mjs` | 2026-10-27 通过 |
+| V5 | `node web/web前端/tests/verify-board-topology-v1.mjs` | 2026-10-27 通过 |
+| V6 | `node web/web前端/tests/verify-board-paths-v1.mjs` | 2026-10-27 通过 |
+| V7 | `node web/web前端/tests/verify-surface-territory-v1.mjs` | 2026-10-27 通过 |
+| V8 | `node web/web前端/tests/verify-topology-state-v1.mjs` | 2026-10-27 通过 |
+| V9 | `node web/web前端/tests/verify-topology-ai-v1.mjs` | 2026-10-27 通过 |
+| V10 | `node web/web前端/tests/verify-topology-online-v1.mjs` | 2026-10-27 通过（Node/mock 协议层） |
+| V11 | `C:\Users\zcz\anaconda3\python.exe -m pytest web/tests/test_topology_settings.py -q` | 2026-10-27 通过（12 passed，同步层） |
+| V12 | `C:\Users\zcz\anaconda3\python.exe -m pytest "core algorithm/test_board_topology.py" -q` | 2026-10-27 通过；跨语言合同另有 29 项组合证据 |
 
 不得创建只有导入成功或镜像实现的空验收脚本；每个新脚本使用手算样例或独立参考模型验证行为。后续命令新增 flags 或拆分文件时同步本表。
 
@@ -32,15 +61,15 @@ v2 优先规则：使用 [多智能体执行手册](parallel-execution.md) 的�
 
 ### T01 — 固定新棋盘的玩法样例
 
-- [ ] 定义凹板、圆柱、莫比乌斯、环面单绕圈／双绕圈、同端点双路径等最小样例，写出手工期望。
-- [ ] 确定真实边界、盘外中断、射线停止、自动多连接、认输后的计分候选；记录尚未接受的备选方案。
+- [x] 定义凹板、圆柱、莫比乌斯、环面单绕圈／双绕圈、同端点双路径等最小样例，写出手工期望。
+- [x] 确定真实边界、盘外中断、射线停止、自动多连接、认输后的计分候选；记录尚未接受的备选方案。
 - 验证：逐样例人工复核；不得把示意图当运行结果。
 - 依赖：无。涉及：新增 `working/docs/product/topology/RULES-DRAFT.md`、`EXAMPLES.md`、本计划（3 文件）。
 
 ### T02 — 固定表示契约与资源边界
 
-- [ ] 写清点／边／面出现、商类、方向运输、样本权重、路径 ID、boardHash 与版本协商。
-- [ ] 区分产品曲面模式与有限二维 CW 实验室格式；记录规模／解析／生成预算和目标设备。
+- [x] 写清点／边／面出现、商类、方向运输、样本权重、路径 ID、boardHash 与版本协商。
+- [x] 区分产品曲面模式与有限二维 CW 实验室格式；记录规模／解析／生成预算和目标设备。
 - 验证：例子可以无歧义地表达；同端点多路径和非定向粘合没有被数据格式丢掉。
 - 依赖：T01。涉及：新增 `working/docs/product/topology/BOARD-FORMAT.md`、`ACCEPTANCE.md`（2 文件）。
 

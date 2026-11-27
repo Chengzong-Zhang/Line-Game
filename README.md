@@ -1,26 +1,29 @@
 # LIFELINE（生命线）
 
-一款在三角网格上进行的圈地策略游戏：落子会自动连线，切断一条关键连接，就可能让整片失去基点连接的结构消失。胜负按最终领土结算。
+LIFELINE 是一款在网格上落子、连线和争夺领土的策略游戏。保护与起点相连的结构，也可以切断对手的关键连接，改变整片棋局。
 
-**[在线试玩](https://lifelinegame.cn/) · [游戏规则](web/web前端/guide/rule/essential%20rule.md) · [代码与工程设计](web/web前端/guide/interesting/why-code.zh.md) · [文档导航](working/docs/README.md)**
+**[在线试玩](https://lifelinegame.cn/) · [游戏规则](web/web前端/guide/rule/essential%20rule.md) · [Web 开发说明](web/README.md) · [文档导航](working/docs/README.md)**
 
-## 现在可以玩什么
+## 体验游戏
 
-- 本地 2–6 人对局与账号房间联机：2/3 人使用三角棋盘，4/5/6 人使用正六边形棋盘；Web 边长支持 5–15 个格点。六边形功能的本地验证范围见[说明](working/docs/product/LIFELINE_HEX_BOARD_20261020.md)。
-- 双人局分别为蓝方、红方选择棋手和先手，支持人人、人机及 AI 对战。
-- 三人局支持配置 1 或 2 个 AI 席位；4–6 人六边形局支持真人轮流对战。
-- 9 种 AI 策略：Minimax、Padded-CNN + PUCT、Grid-GNN + PUCT、Topology-GNN + PUCT、DQN、PPO、SAC、GAIL、GAN。
-- Minimax 提供简单、中等、困难三档；神经模型提供版本和种子选择。
-- 读秒、限次提示、局面保存与刷新恢复、分步教学。
-- 棋谱导出、隔离校验后导入、逐步复盘、局面检查器及 AI 对比。
-- 可自愿贡献匿名的完整本地棋谱，供筛选与训练。
-- 中英文界面、Canvas 棋盘与响应式布局。
+Web 工程包含本地与房间对局、人机对战、教学、保存恢复、棋谱导入导出和复盘，以及中英文界面。棋盘、人数、AI 和联机能力取决于实际使用的版本；各平台的工作副本和发布包可能不同步。
 
-神经模型的训练范围和版本状态见[模型兼容说明](working/docs/product/LIFELINE_AI_COMPATIBILITY.md)与资产清单。迁移模型属于 `PILOT_ONLY` / `COMPATIBILITY_TRIAL`；搜索估值不能当成真实胜率，种子顺序也不表示棋力排名。
+当前主工作副本的常规棋盘与拓扑引擎均接受 2–6 人；支持三角形、六边形等棋盘，包含拓扑棋盘预设、棋盘编辑与随机生成入口。拓扑棋盘使用独立规则；可用 AI 和复盘能力随棋盘及模式变化。多人 AI 提供简单、中等、困难、终极选项，通用棋盘使用简单和困难选项，终极模型的棋力仍在评估。
 
-## 本地启动 Web
+| 来源 | 当前可确认的范围 |
+| --- | --- |
+| 本仓库工作副本 | 常规和拓扑引擎分别为 2–6 人；具体功能以当前源码及测试为准。 |
+| 较新的微信工作副本（2026-10-30） | 常规引擎为 2–15 人，7–15 人需要随机或自定义起点；拓扑引擎为 2–6 人。这不表示本仓库或所有安装包已整合这些能力。 |
+| 网页与微信渠道 | 有各自的部署或上传记录；真实设备、跨端及渠道接受状态须按候选版本核对，不能从源码或上传记录推断。 |
+| 移动端和桌面端 | 工程分布在独立工作副本；安装包的同步与验收需逐项确认。 |
 
-需要 Python 3.10+ 和现代浏览器。页面使用 Vue、MathJax CDN，首次加载需要联网。
+本地限次悔棋可在棋盘设置中开启，额度为每局 1–10 次，默认关闭。它撤回自己最近一手及后续回应，不能连续回退到更早的手数；不返还提示次数，回退后重新读秒，已用次数随存档恢复。设置修改在开始新局后生效。
+
+神经模型需另行下载权重；模型适用范围及试用状态见 [AI 兼容说明](working/docs/product/LIFELINE_AI_COMPATIBILITY.md)。模型估值不是实际胜率，权重种子顺序也不代表棋力排名。
+
+## 本地运行 Web
+
+需要 Python 3.10+ 和现代浏览器。页面使用 Vue 和 MathJax CDN，首次加载需要联网。
 
 ```powershell
 git clone https://github.com/Chengzong-Zhang/Line-Game.git
@@ -29,88 +32,40 @@ python -m pip install -r "web/web后端/requirements.txt"
 python -m uvicorn server:app --app-dir "web/web后端" --host 127.0.0.1 --port 8000
 ```
 
-打开 <http://127.0.0.1:8000/>。Windows 也可使用会自动选择端口的启动脚本：
+打开 <http://127.0.0.1:8000/>。Windows 也可运行 `powershell -ExecutionPolicy Bypass -File "web/start/start_online_server.ps1"`，脚本会选择可用端口。先选择人类或 Minimax 对局；神经模型的权重下载位置和命令见 [Web 说明](web/README.md)。
 
-```powershell
-powershell -ExecutionPolicy Bypass -File "web/start/start_online_server.ps1"
-```
+## 规则与实现
 
-在对局设置中分别选择蓝红双方的棋手，再从主界面开始对局。未下载权重时，先选择人类或 Minimax；Minimax 无需额外权重。
+当前工作副本的 Web 常规新局默认使用 `territory-v3`，拓扑棋盘使用自己的规则版本；旧存档与棋谱保留所存版本。v3 中，节点和线点属于己方领土；没有敌方元素的封闭空腔也计入正式离散分数 `area`。连接与断联以显式逻辑边和起点为准。`renderPoints` 枚举计分点，`polygon` / `displayArea` 不替代正式比分。规则介绍见[游戏规则](web/web前端/guide/rule/essential%20rule.md)和[代码与工程设计](web/web前端/guide/interesting/why-code.zh.md)。
 
-### 神经模型权重
+Superko 历史影响合法行动，因此保存、恢复、搜索与复盘需要完整规则状态。Web 前端负责规则与渲染，后端处理账号及房间同步；Python/Pygame 和冻结研究环境有各自版本，不应默认与 Web 逐状态等价。
 
-权重通过 [GitHub Release](https://github.com/Chengzong-Zhang/Line-Game/releases/tag/web-ai-transfer-v1-20261013) 分发，克隆源码不会自动下载 `.f32` 文件。
+## 项目入口
 
-- 文件名包含 `transfer-v1-seed` 的 9 个权重放入 `web/web前端/assets/research-ai/transfer-v1/`。
-- 其余 8 个权重放入 `web/web前端/assets/research-ai/`。
-- 资产清单随源码提供；[Web 说明](web/README.md)给出了批量下载命令。
+| 目录 | 内容 |
+| --- | --- |
+| [web/](web/) | 浏览器前端、后端、启动脚本和测试 |
+| [wechat/](wechat/) | 微信小游戏入口及平台说明 |
+| [mobile/](mobile/) · [platform/](platform/) | 移动端、桌面端及渠道工程入口 |
+| [core algorithm/](core%20algorithm/) | Python/Pygame 和基础算法 |
+| [research/](research/README.md) | 冻结研究材料与实验入口 |
+| [working/docs/](working/docs/README.md) · [working/task/](working/task/) | 产品规范、验证记录与任务 |
+| [working/](working/README.md) | 本地工作资料和目录兼容说明 |
 
-## 目录与职责
+平台 `project/` 在此 Windows 工作区是指向独立工作副本的链接，并非合并后的源码；新克隆不会自动包含这些本机链接。不要递归删除链接或其目标。新克隆可用 `powershell -ExecutionPolicy Bypass -File working/tools/setup-layout.ps1` 建立兼容入口；加 `-Check` 检查，其中 `UNAVAILABLE` 表示对应可选平台目标不存在。详情见 [工作资料](working/README.md)。
 
-```text
-Line-Game/
-├── web/                    网页前端、后端、启动与回归测试
-├── wechat/                 微信小游戏入口
-│   └── project/            连接到现有微信独立工作副本
-├── mobile/
-│   ├── ios/                iOS 工程入口
-│   ├── android/            Android 工程入口
-│   └── harmonyos/          HarmonyOS 工程入口
-├── platform/
-│   ├── steam/              Steam / Electron 工程入口
-│   ├── taptap/             TapTap 渠道工程入口
-│   └── itch/               itch.io 发布工程入口
-├── core algorithm/         Python/Pygame 与算法
-│   └── research/           冻结研究资料入口，保留实体路径
-├── working/
-│   ├── docs/               规范、发布记录与紧凑验证证据
-│   ├── task/               计划与待办
-│   ├── local_artifacts/    本机产物及 Git 工作副本入口
-│   ├── .pytest_cache/      自动生成、可清理的测试缓存
-│   ├── output/             最终 PDF 等保留成品
-│   ├── tmp/                临时制作脚本和 QA 资料
-│   ├── softcopyright/      软著准备材料
-│   └── tools/              目录兼容入口设置工具
-├── README.md               项目入口
-└── AGENTS.md               开发与研究约定
-```
-
-生成的压缩包、录屏、数据库、缓存、原始轨迹与检查点保留在本机；自动化回归测试保留在源码中。
-
-平台目录中的 `project/` 连接到本机已有独立工作副本，编辑会作用于对应分支；本次目录整理不代表代码合并或平台发布。冻结研究目录及包含 Git 工作副本的本地产物保留实体位置，通过分类入口访问。旧路径兼容入口在资源管理器中隐藏，详细规则见 [working/README.md](working/README.md)。
-
-新克隆在运行使用旧路径的开发脚本前，先执行 `powershell -ExecutionPolicy Bypass -File working/tools/setup-layout.ps1`；已有本机入口可加 `-Check` 验证。
-
-## 规则与工程设计
-
-Web 页面和新房间采用 `territory-v2`：物理格点记录占用，显式逻辑边决定连通性；攻击后按基点连通性清除失联结构，领土按有效闭环与离散覆盖格点结算。
-
-Superko 的历史集合会影响合法动作，因此保存、恢复、搜索与复盘都需要完整规则状态。AI、提示和领土计算使用 Worker，并校验请求与局面归属，防止迟到结果影响新对局。
-
-前端负责棋盘规则与渲染，后端负责账号、房间同步和棋谱收件。Python/Pygame 是 legacy v1 lineage；研究环境按各自冻结协议运行，三者不自动视为逐状态等价。
-
-详细解释见[妙处 · Code](web/web前端/guide/interesting/why-code.zh.md)、[Web 架构](working/docs/web/architecture.md)和[研究入口](research/README.md)。
-
-## Python/Pygame 示例
-
-```powershell
-python -m pip install pygame
-$env:PYTHONPATH = (Resolve-Path "core algorithm").Path
-python "core algorithm/AI/main_ai.py"
-```
-
-原始双人入口是 `core algorithm/triangular_game.py`；操作与无头检查见[桌面示例说明](core%20algorithm/AI/README.md)。
+这些目录和历史发布记录只说明代码或当时的工作，不能单独证明当前安装包、线上服务或商店已经同步和发布。按目标版本查阅 [发布记录](working/docs/releases/)与[验证证据](working/docs/verification/)。
 
 ## 开发与验证
 
-前端回归需要 Node.js，可按改动选择：
+按改动选择对应测试，例如从仓库根目录运行：
 
 ```powershell
-node --unhandled-rejections=strict "web/web前端/tests/verify-territory-v2.mjs"
-node --unhandled-rejections=strict "web/web前端/tests/verify-local-player-setup.mjs"
+node --unhandled-rejections=strict "web/web前端/tests/verify-territory-v3.mjs"
 node --unhandled-rejections=strict "web/web前端/tests/verify-replay-codec.mjs"
-node --unhandled-rejections=strict "web/web前端/tests/verify-online-recovery.mjs"
 python -m unittest discover -s web/tests -v
 ```
 
-研究环境的依赖、协议与验证入口见 [research/iclr2027](research/iclr2027/README.md)。长任务须具备检查点、自动恢复、独立监督和停止入口；冻结实验与正式结果按 [AGENTS.md](AGENTS.md) 管理。
+Python/Pygame 示例和依赖见[桌面示例说明](core%20algorithm/AI/README.md)；研究环境和协议见[研究入口](research/iclr2027/README.md)。开发、冻结实验、长任务恢复和产物管理约定见 [AGENTS.md](AGENTS.md)。自动化检查不能代替浏览器、真机或跨端联机验收。
+
+本轮完整整合交付见 [交付说明](working/task/alignment-20261031/DELIVERY.md) 与 [GitHub草稿PR #1](https://github.com/Chengzong-Zhang/Line-Game/pull/1)。正式新源码位于独立整合工作树，原目录已有未提交内容保留，具体路径见交付说明。

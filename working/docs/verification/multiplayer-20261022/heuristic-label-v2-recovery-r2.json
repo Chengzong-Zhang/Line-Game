@@ -1,0 +1,64 @@
+{
+  "schema": "lifeline-heuristic-distillation-unqualified-recovery-verification-v2",
+  "status": "PASS_UNQUALIFIED_HEURISTIC_LABEL_ENTRY_RECOVERY_V2",
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "fixture": true,
+  "checks": [
+    "inherited-complete-original-bytes",
+    "old-failures-remain-failed",
+    "mixed-cell-origin-union",
+    "full-cell-before-segment-admission",
+    "cell-allowed-past-segment-midpoint",
+    "action-checkpoint-hard-exit-recovery",
+    "same-v2-cell-absolute-deadline",
+    "immutable-result-recovery",
+    "completed-rerun-preserves-bytes",
+    "checkpoint-corruption-rejected",
+    "result-corruption-rejected",
+    "input-corruption-rejected",
+    "failure-origin-complete-rejected",
+    "duplicate-worker-rejected",
+    "pause-stop-preserves-progress",
+    "heldout-alias-rejected",
+    "detached-supervisor-recovery",
+    "launcher-actual-pid-ack",
+    "launcher-original-global-budget",
+    "lost-launch-ack-fails-closed"
+  ],
+  "elapsedMs": 43290,
+  "maximumWallMs": 240000,
+  "fixtureRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD",
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs": "182b96977e5ad62f409d10ced5ea76cfbdb452b8a9fe04fc26b86494fe58424c",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-lib-v2.mjs": "d81996a02ec79d458831b7b447c3be4af5871bd8a1968a740fe00abcf6e1b73e",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-launch-v2.mjs": "a995faf60f747a166347b42c97504f95c81c81e7c59baf60859d81cdce2a9533",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-lib-v1.mjs": "f3ba8450d1c6dffa359ab2ae7ba0bceb56e9295af75777bdb065d8205aaf20c8",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-v3.mjs": "2f7309cb9161fd2c3b0d93398444d7b7630d0c993eae41e1e9559393100f3bbd",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-value-v2.mjs": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-lib.mjs": "339954d3f69b908430ead016b6b6785b71e57526137241ff24e98ea6aa81098c",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-late-data-lib.mjs": "67c164a471bb5ec796a4ffbb1e1b2367146c0186222b29352c73d00bc7cb310c",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-launch-v1.mjs": "4af167c5741df86553765088130489de761d23d80e8b86749708787c92095287",
+    "C:\\coding\\py\\line game\\web\\tools\\supervise-three-player-job.mjs": "c0101c8c7e3276a3dca180ccf35073a6608f9afc6438092b9a40176307fe4389",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-deadline-guard.mjs": "1728594daddfcccce27dfcf84fece3d00ccd6e849b37b06241a402f17d326219",
+    "C:\\coding\\py\\line game\\web\\tools\\watch-multiplayer-teacher-proposal-v2.mjs": "69763c6f6d44f9513344b3bc9f5f696bc7eb10cdc135de7ab678abd976803b17",
+    "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-heuristic-distillation-unqualified-recovery-v2.mjs": "9fa12080d52f9ab22c644b2981283c1837431e060d4d21e06164aadb3340f4fd"
+  },
+  "sourceHashesUnchanged": true,
+  "inheritedRefsPreserved": true,
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-heuristic-distillation-unqualified-recovery-v2.mjs",
+    "docs/verification/multiplayer-20261022/heuristic-label-v2-recovery-r2.json"
+  ],
+  "unionManifestRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\clean\\union-manifest.json",
+    "sha256": "3f5ab076665b43a8d6dcab240896d03f2dd05f25d858984bc0bd1f3b6b5609cc"
+  },
+  "limits": [
+    "Synthetic size5 fixture only; constructed old exhausted execution is explicitly synthetic.",
+    "No real v2 label generation, actual large inheritance restoration cost, fitting, strength or promotion claim."
+  ]
+}

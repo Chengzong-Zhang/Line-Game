@@ -1,5 +1,5 @@
-import { getBoardPositions, PLAYER_ORDER, resolveInitialPositions } from "./GameEngine.js?v=20261021-boardshapes1";
-import { randomInitialPositions, STARTING_POINT_MODES } from "./StartingPoints.js?v=20261021-boardshapes1";
+import { getBoardPositions, PLAYER_ORDER, resolveInitialPositions } from "./GameEngine.js?v=20261029-topology-round5";
+import { randomInitialPositions, STARTING_POINT_MODES } from "./StartingPoints.js?v=20261029-topology-round5";
 
 const COLORS = ["#2473bd", "#cc4852", "#9654b5", "#368655", "#d87825", "#168d9c"];
 
@@ -111,10 +111,8 @@ export default {
           :class="{ 'is-active': mode === item }" :aria-pressed="mode === item" :disabled="locked"
           :data-start-mode="item" @click="chooseMode(item)">{{ copy[item] }}</button>
       </div>
-      <p class="help-copy">{{ copy.note }}</p>
       <template v-if="preview">
         <button v-if="mode === 'random'" type="button" class="action-button action-button-secondary start-point-shuffle" :disabled="locked" @click="chooseMode('random')">{{ copy.shuffle }}</button>
-        <p v-if="mode === 'custom'" class="help-copy">{{ copy.pick }}</p>
         <div class="starting-point-seats" role="group" :aria-label="copy.title">
           <button v-for="side in sides" :key="side.player" type="button" class="starting-point-seat"
             :class="{ 'is-active': mode === 'custom' && activeSide.player === side.player }"
@@ -127,7 +125,7 @@ export default {
         </div>
         <div class="starting-point-preview-scroll">
           <svg class="starting-point-preview" :style="{ minWidth: preview.minWidth + 'px' }"
-            :viewBox="'0 0 640 ' + preview.height" role="group" :aria-label="copy.preview">
+            :viewBox="'0 0 640 ' + preview.height" role="group" :aria-label="mode === 'custom' ? copy.preview + ' · ' + copy.pick : copy.preview">
             <line v-for="line in preview.lines" :key="line.key" :x1="line.from.x" :y1="line.from.y" :x2="line.to.x" :y2="line.to.y" class="starting-point-grid-line" />
             <g v-for="point in preview.points" :key="point.key" :transform="'translate(' + point.x + ',' + point.y + ')'"
               :role="mode === 'custom' ? 'button' : 'img'" :tabindex="mode === 'custom' && !locked ? 0 : -1"
@@ -147,7 +145,6 @@ export default {
           <button type="button" class="action-button action-button-secondary" :disabled="locked" @click="applyCoordinates">{{ copy.apply }}</button>
         </div>
         <p v-if="error" class="starting-point-error" role="alert">{{ error }}</p>
-        <p class="help-copy" role="status">{{ online ? (language === 'zh' ? '房主修改后将同步给房间内所有玩家；开局和重连使用这组起点。' : 'The host shares these starts with everyone in the room. Matches and reconnections use the same points.') : (mode === 'random' ? copy.randomReady : copy.ready) }}</p>
       </template>
       <button v-if="!online" type="button" class="action-button action-button-primary starting-point-start" :disabled="locked" @click="$emit('start')">{{ texts.localStart }}</button>
     </section>

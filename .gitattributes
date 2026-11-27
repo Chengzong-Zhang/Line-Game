@@ -74,3 +74,17 @@ working/docs/verification/multiplayer-20261022/hard-early-comparison-v1-greedy-c
 
 # Preserve the exact independently reviewed finite-suite manifest bytes.
 working/docs/verification/multiplayer-20261022/hard-early-comparison-v1-suite-manifest.json -text
+
+# Hash-bound platform inputs and task receipts retain their reviewed bytes.
+working/platform-hosts/** -text whitespace=cr-at-eol
+working/docs/maintenance/alignment-20261031/*.patch -text whitespace=cr-at-eol
+working/docs/maintenance/alignment-20261031/*.json -text whitespace=cr-at-eol
+web/web前端/guide/interesting/why-theory.20260826.*.md -text whitespace=cr-at-eol
+working/tools/*20261031* -text whitespace=cr-at-eol
+working/tools/guide_alignment_overlay.py -text whitespace=cr-at-eol
+working/tools/platform_host_snapshot.py -text whitespace=cr-at-eol
+working/tools/verify-aligned-itch.mjs -text whitespace=cr-at-eol
+working/tools/desktop-alignment/** -text whitespace=cr-at-eol
+working/skills/lifeline-dev/** -text whitespace=cr-at-eol
+working/ios/alignment-20261031/** -text whitespace=cr-at-eol
+working/tools/sync-lifeline-skill.py -text whitespace=cr-at-eol

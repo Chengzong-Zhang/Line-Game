@@ -1,0 +1,99 @@
+{
+  "date": "2026-10-29",
+  "finalAssetVersion": "20261029-topology-round4c",
+  "browser": "Codex in-app browser",
+  "primaryPreview": "http://localhost:18929/",
+  "visualPreview": "http://localhost:18929/tests/topology-round4-visual.html",
+  "isolation": "Interactive moves and settings used http://127.0.0.1:18930/; primary saved game was only reloaded and restored. Owned QA server was stopped after verification.",
+  "checks": [
+    {
+      "name": "notch-and-hole-clipping",
+      "status": "PASS",
+      "method": "Canvas screenshot and rendered status",
+      "observed": "Valid lower blue fill remains, outside notch and missing faces stay empty; final sphere/hole repeated on round4c.",
+      "evidence": [
+        "notch.png",
+        "hole-final.png"
+      ]
+    },
+    {
+      "name": "sphere-seam-territory",
+      "status": "PASS",
+      "method": "Visual fixture; independent numeric truth in Node tests",
+      "observed": "Both seam copies show lines; one intended blue region, 16 target faces and 48 excluded faces are independently asserted; pause rotation toggles.",
+      "evidence": [
+        "sphere.png"
+      ],
+      "scope": "Approximate screenshot reconstruction, not original action history."
+    },
+    {
+      "name": "cylinder-v2-v3",
+      "status": "PASS",
+      "method": "Two versions of actual engine action fixture",
+      "observed": "Old (1,5) to (3,2) folded seam path accepted and shown; new v3 rejects it and creates no extra loop.",
+      "evidence": [
+        "cylinder-old.png",
+        "cylinder-new.png"
+      ]
+    },
+    {
+      "name": "triangle-first-player-and-hex-protection",
+      "status": "PASS",
+      "method": "Actual Renderer with versioned GameEngine fixtures",
+      "observed": "Blue-first and red-first triangles each omit only actual first-player protection; hex keeps protection.",
+      "evidence": [
+        "triangle-first-blue.png",
+        "triangle-first-red.png"
+      ]
+    },
+    {
+      "name": "draw-glue-add-hole",
+      "status": "PASS",
+      "method": "Real application pointer/button interaction",
+      "observed": "Draw adjacent-dot outer loop from [1,1] to [7,7], glue two unit edges with direction selections, then add interior ring [3,3]..[5,5]; closes successfully and keeps two label 1 occurrences.",
+      "evidence": [
+        "editor-after-glue-hole.png"
+      ],
+      "scope": "Settings draft; did not mutate primary game."
+    },
+    {
+      "name": "v3-cylinder-ai-complete-review-restore",
+      "status": "PASS",
+      "method": "Real application AI versus AI at size 5",
+      "observed": "10 steps; Blue 9 versus Red 6. Review 10 -> 0 -> 10, exit, and final round4c reload preserve result and board.",
+      "evidence": [
+        "cylinder-ai-result.png"
+      ],
+      "scope": "Functionality smoke, not playing-strength evaluation."
+    },
+    {
+      "name": "language-toggle",
+      "status": "PASS",
+      "method": "Real final round4c app English -> Chinese -> English",
+      "observed": "Topology presets, editor, start setup and AI explanation change consistently; old transient resume text cleared; score remains 9:6.",
+      "evidence": [
+        "english-settings.png"
+      ]
+    },
+    {
+      "name": "ai-and-online-ladder",
+      "status": "PASS_WITH_SERVICE_LIMIT",
+      "method": "Both actual Lobby Deck buttons clicked",
+      "observed": "Both entries visible and switchable; missing same-origin service reported as unavailable. No user credentials entered, no ranking data fabricated.",
+      "evidence": [
+        "ladder-unavailable.png"
+      ]
+    },
+    {
+      "name": "primary-preview-preservation",
+      "status": "PASS",
+      "method": "Final round4c browser reload",
+      "observed": "Chinese original game restored on localhost:18929, Red turn and original controls visible. No move or reset performed."
+    }
+  ],
+  "notes": [
+    "Initial loads of a newly versioned local module graph twice remained at the loading screen; a reload completed successfully, with no reported JavaScript error. Final primary and visual tabs were inspected after loading, not inferred from HTTP status.",
+    "Captured screenshots are local artifacts, not release evidence. No phone, WeChat, real authenticated rankings, or two-client remote service acceptance."
+  ],
+  "screenshotDirectory": "working/local_artifacts/topology-round4-20261029"
+}

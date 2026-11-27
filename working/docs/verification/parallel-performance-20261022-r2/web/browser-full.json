@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "scope": "local browser Canvas; no game rules or Worker performance claim",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+  "frames": 584,
+  "layerPixelComparisons": 2508,
+  "cases": [
+    {
+      "name": "triangle-15-two",
+      "samples": 48,
+      "previewPaintIncludesRasterReadback": true,
+      "readFrequently": false,
+      "previewPaintP50Ms": {
+        "baseline": 2.9,
+        "optimized": 2.9
+      },
+      "commandSubmitP50Ms": {
+        "baseline": 0.3,
+        "optimized": 0.3
+      },
+      "unchangedRefreshP50Ms": {
+        "baseline": 0.02,
+        "optimized": 0.02
+      }
+    },
+    {
+      "name": "triangle-15-three",
+      "samples": 48,
+      "previewPaintIncludesRasterReadback": true,
+      "readFrequently": false,
+      "previewPaintP50Ms": {
+        "baseline": 1.9,
+        "optimized": 2
+      },
+      "commandSubmitP50Ms": {
+        "baseline": 0.2,
+        "optimized": 0.2
+      },
+      "unchangedRefreshP50Ms": {
+        "baseline": 0.02,
+        "optimized": 0.02
+      }
+    },
+    {
+      "name": "hexagon-9-four",
+      "samples": 48,
+      "previewPaintIncludesRasterReadback": true,
+      "readFrequently": false,
+      "previewPaintP50Ms": {
+        "baseline": 2.6,
+        "optimized": 2.5
+      },
+      "commandSubmitP50Ms": {
+        "baseline": 0.3,
+        "optimized": 0.2
+      },
+      "unchangedRefreshP50Ms": {
+        "baseline": 0.03,
+        "optimized": 0.03
+      }
+    },
+    {
+      "name": "hexagon-9-five",
+      "samples": 48,
+      "previewPaintIncludesRasterReadback": true,
+      "readFrequently": false,
+      "previewPaintP50Ms": {
+        "baseline": 2.3,
+        "optimized": 2.3
+      },
+      "commandSubmitP50Ms": {
+        "baseline": 0.2,
+        "optimized": 0.2
+      },
+      "unchangedRefreshP50Ms": {
+        "baseline": 0.03,
+        "optimized": 0.03
+      }
+    },
+    {
+      "name": "hexagon-9-six",
+      "samples": 48,
+      "previewPaintIncludesRasterReadback": true,
+      "readFrequently": false,
+      "previewPaintP50Ms": {
+        "baseline": 2.7,
+        "optimized": 2.7
+      },
+      "commandSubmitP50Ms": {
+        "baseline": 0.3,
+        "optimized": 0.2
+      },
+      "unchangedRefreshP50Ms": {
+        "baseline": 0.02,
+        "optimized": 0.02
+      }
+    },
+    {
+      "name": "hexagon-15-six",
+      "samples": 48,
+      "previewPaintIncludesRasterReadback": true,
+      "readFrequently": false,
+      "previewPaintP50Ms": {
+        "baseline": 2.9,
+        "optimized": 2.5
+      },
+      "commandSubmitP50Ms": {
+        "baseline": 0.5,
+        "optimized": 0.3
+      },
+      "unchangedRefreshP50Ms": {
+        "baseline": 0.05,
+        "optimized": 0.06
+      }
+    }
+  ],
+  "gameSwitches": 12
+}

@@ -100,6 +100,46 @@ for (const mismatch of [{ rulesVersion: "territory-v1" }, { currentPlayer: "WHIT
   p.cancel();
 }
 
+// V3 partial previews and final results must carry the exact formal point set.
+// The pool rejects missing, duplicate, wrong-length and off-board render data,
+// while retaining the legacy polygon-only contract exercised above for v2.
+{
+  const e = new GameEngine({ gridSize: 5, playerCount: 2, rulesVersion: "territory-v3", deferTerritoryUpdates: true });
+  const run = (mutate) => {
+    const ws = [];
+    let failed = 0;
+    const p = new TerritoryWorkerPool(() => { const w = new FakeWorker(); ws.push(w); return w; }, { size: 1, timeoutMs: 0 });
+    p.start({ engine: e, message: { serializedState: serializeEngineState(e) }, onError: () => failed++ });
+    const player = ws[0].messages[0].players[0];
+    const territory = structuredClone(e.cachedTerritories[player]);
+    mutate(territory);
+    ws[0].reply({ territories: { [player]: territory } });
+    assert.equal(failed, 1);
+    assert.equal(p.activeRequestId, null);
+    p.cancel();
+  };
+  run(territory => { delete territory.renderPoints; });
+  run(territory => { territory.renderPoints.push([...territory.renderPoints[0]]); territory.area += 1; });
+  run(territory => { territory.renderPoints = []; });
+  run(territory => { territory.renderPoints[0] = [999, 999]; });
+  run(territory => { territory.renderPoints[0][0] += 0.5; });
+
+  const ws = [];
+  let completed;
+  const p = new TerritoryWorkerPool(() => { const w = new FakeWorker(); ws.push(w); return w; }, { size: 1, timeoutMs: 0 });
+  p.start({ engine: e, message: { serializedState: serializeEngineState(e) }, onResult: result => { completed = result; } });
+  while (p.activeRequestId !== null) {
+    const message = ws[0].messages.at(-1);
+    const player = message.players[0];
+    ws[0].reply({ territories: { [player]: structuredClone(e.cachedTerritories[player]) } });
+  }
+  assert.ok(completed);
+  for (const player of e.activePlayers) {
+    assert.equal(completed.territories[player].renderPoints.length, completed.territories[player].area);
+  }
+  p.cancel();
+}
+
 // A duplicate old reply after slot reuse cannot kill the newer job.
 {
   const e = game(), ws = [];
@@ -122,7 +162,7 @@ let reply, parityCases = 0;
 globalThis.self = { postMessage: message => { reply = message; } };
 try {
   await import(`../TerritoryWorker.js?pool-parity=${Date.now()}`);
-  for (const rulesVersion of ["territory-v1", "territory-v2"]) {
+  for (const rulesVersion of ["territory-v1", "territory-v2", "territory-v3"]) {
     for (const [playerCount, boardShape] of [[2, "triangle"], [3, "triangle"], [6, "triangle"], [6, "hexagon"]]) {
       const e = new GameEngine({ gridSize: 5, playerCount, boardShape, rulesVersion, deferTerritoryUpdates: true });
       for (let step = 0; step < 12 && !e.gameOver; step++) {
@@ -137,6 +177,12 @@ try {
           assert.equal(reply.type, "RESULT", reply.message);
           assert.deepEqual(Object.keys(reply.territories), [player]);
           assert.deepEqual(reply.territories[player], e.cachedTerritories[player], "warm worker subset must equal full exact scorer");
+          if (rulesVersion === "territory-v3") {
+            assert.equal(reply.territories[player].renderPoints.length, reply.territories[player].area);
+            const liveBeforeMutation = structuredClone(e.cachedTerritories[player]);
+            reply.territories[player].renderPoints[0][0] += 100;
+            assert.deepEqual(e.cachedTerritories[player], liveBeforeMutation, "worker render points are detached from the source engine");
+          }
         }
       }
     }
@@ -144,4 +190,4 @@ try {
 } finally {
   if (previousSelf === undefined) delete globalThis.self; else globalThis.self = previousSelf;
 }
-console.log(JSON.stringify({ status: "PASS", exactSubsetReplies: parityCases, rules: ["v1", "v2"], shapes: ["triangle", "hexagon"] }));
+console.log(JSON.stringify({ status: "PASS", exactSubsetReplies: parityCases, rules: ["v1", "v2", "v3"], shapes: ["triangle", "hexagon"] }));

@@ -1,0 +1,111 @@
+{
+  "schema": "lifeline-metrics-loop-derived-v2",
+  "algorithm": "exact-local-metrics-loop-v2",
+  "rulesVersions": [
+    "territory-v2",
+    "territory-v3"
+  ],
+  "inputFixture": {
+    "path": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+    "sha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e"
+  },
+  "files": [
+    {
+      "kind": "search",
+      "original": {
+        "path": "../../web前端/MultiplayerSearch.js",
+        "sha256": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f"
+      },
+      "generated": {
+        "path": "./MultiplayerMetricsLoopSearchV2.generated.mjs",
+        "sha256": "407e13bb59730b2cfa8491c1c86ef76aec09539b026aea99deb5f46be39393ac"
+      }
+    },
+    {
+      "kind": "rollout",
+      "original": {
+        "path": "../../web前端/MultiplayerHardRollout.js",
+        "sha256": "3cdeeb39220041125038fcfe7c279740d14f84e1b563dd42416d3df121692c31"
+      },
+      "generated": {
+        "path": "./MultiplayerMetricsLoopHardRolloutV2.generated.mjs",
+        "sha256": "9951ffeee872a6b7a8d10d32c75aa0061cee3025fde37b650955b48f477daf9e"
+      }
+    },
+    {
+      "kind": "fallback",
+      "original": {
+        "path": "../../web前端/MultiplayerHardFallback.js",
+        "sha256": "0df510a7455f94c64d1d77db61b0acc31e14fefea661e83b2eb1c3e47e46a753"
+      },
+      "generated": {
+        "path": "./MultiplayerMetricsLoopHardFallbackV2.generated.mjs",
+        "sha256": "ba518eabbd9cc8095fe4ba4c7c74b0cd85955a5605a95e31dd0edeb43131ac6f"
+      }
+    },
+    {
+      "kind": "runtime",
+      "original": {
+        "path": "../../web前端/MultiplayerHardRuntime.js",
+        "sha256": "252452374945f9dcbb963a8201b83b163dbb8f8218542704aa20541c93f03c43"
+      },
+      "generated": {
+        "path": "./MultiplayerMetricsLoopHardRuntimeV2.generated.mjs",
+        "sha256": "b00355ac316698842adc580222a78c347c46edff5a5e35416bf179bca6bb0f2b"
+      }
+    }
+  ],
+  "helper": {
+    "path": "./MultiplayerMetricsLoopV2.mjs",
+    "sha256": "f9c224ec1501697ced8ad3b10f91878cc304a615b2893bcf0dd4b61fb29612ff"
+  },
+  "preservedHelper": {
+    "path": "./MultiplayerMetricsLoopV1.mjs",
+    "sha256": "d176d2de086ea758f2902552b02745dff66c6cb7a3b87f89c2742f1e26c54c3c",
+    "change": "export name only"
+  },
+  "generator": {
+    "path": "./generate-metrics-loop-v2.mjs",
+    "sha256": "8a6e49929322728bf21f339a219f53b6a79420dab36498ffbfd97c3f052f81da"
+  },
+  "featureSourceSha256": "fb9e7e4dd51b25f0a6803351fd4bf69a0a77e39ab223324f8718b65884969af1",
+  "closureHashes": {
+    "docs/verification/multiplayer-20261022/metrics-loop-v2-verification-protocol.md": "8e068fee0ebde89ef3053cf1f72e995785f1f6ffd45fc2b24d469a0301184e37",
+    "web/tools/experiments/benchmark-metrics-loop-v2.mjs": "e7e6a45e6d57a11248a7ee726e7b7d5f28f094d01e86845d09f60f39221466fc",
+    "web/tools/experiments/generate-metrics-loop-v2.mjs": "8a6e49929322728bf21f339a219f53b6a79420dab36498ffbfd97c3f052f81da",
+    "web/tools/experiments/metrics-loop-v2-verification-common.mjs": "9257be3e7c8490a1ca53fe2e086b050d03c4a4359dbadfda03e387d73cbbe2dc",
+    "web/tools/experiments/MultiplayerMetricsLoopHardFallbackV2.generated.mjs": "ba518eabbd9cc8095fe4ba4c7c74b0cd85955a5605a95e31dd0edeb43131ac6f",
+    "web/tools/experiments/MultiplayerMetricsLoopHardRolloutV2.generated.mjs": "9951ffeee872a6b7a8d10d32c75aa0061cee3025fde37b650955b48f477daf9e",
+    "web/tools/experiments/MultiplayerMetricsLoopHardRuntimeV2.generated.mjs": "b00355ac316698842adc580222a78c347c46edff5a5e35416bf179bca6bb0f2b",
+    "web/tools/experiments/MultiplayerMetricsLoopSearchV2.generated.mjs": "407e13bb59730b2cfa8491c1c86ef76aec09539b026aea99deb5f46be39393ac",
+    "web/tools/experiments/MultiplayerMetricsLoopV1.mjs": "d176d2de086ea758f2902552b02745dff66c6cb7a3b87f89c2742f1e26c54c3c",
+    "web/tools/experiments/MultiplayerMetricsLoopV2.mjs": "f9c224ec1501697ced8ad3b10f91878cc304a615b2893bcf0dd4b61fb29612ff",
+    "web/tools/experiments/prepare-metrics-loop-v2-fixtures.mjs": "ce69150d05465917b459a9f0f72ba43c332460162e566fb2f9a1f394d51a3fd7",
+    "web/tools/experiments/verify-metrics-loop-v2.mjs": "abacd8cbc222121439f7eca84fc02348f857c12675025eff5d66f8237e2c7110",
+    "web/web前端/AIEngine.js": "fb77385d1676d1e32da704aa1cd81858986d1f34e2d1c74d08d42b32109b7359",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "web/web前端/assets/research-ai/three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "web/web前端/assets/research-ai/three-player-search-v4-round12.json": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+    "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "web/web前端/MultiplayerHardFallback.js": "0df510a7455f94c64d1d77db61b0acc31e14fefea661e83b2eb1c3e47e46a753",
+    "web/web前端/MultiplayerHardRollout.js": "3cdeeb39220041125038fcfe7c279740d14f84e1b563dd42416d3df121692c31",
+    "web/web前端/MultiplayerHardRuntime.js": "252452374945f9dcbb963a8201b83b163dbb8f8218542704aa20541c93f03c43",
+    "web/web前端/MultiplayerHardValue.js": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "web/web前端/MultiplayerNativeGeometry.js": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+    "web/web前端/MultiplayerSearch.js": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+    "web/web前端/ThreePlayerAI.js": "200c456a8e94198ce09dfa165af0f747960852ab7861a6e70ef8e01d77503a39",
+    "web/web前端/ThreePlayerSearchAI.js": "fbef96e73a25ef7378fbc0f5e73cb1eb9f4773813bf366eec8e3caa8a974ec34"
+  },
+  "changes": [
+    "Independent V2 derivation from the final dual-rule source snapshot; V1 artifacts and failed starts remain unchanged",
+    "Search replaces only multiplayerMetrics body and relocates imports; 16-feature function bytes unchanged",
+    "Hard Rollout, Fallback and Runtime change imports only; all scoring, rule guards, metadata and search behavior are retained",
+    "Single-call local references, fused owner scan and plain loops; engine state accessor and exact Map keys retained",
+    "Fresh owner/seen/queue per call; no cross-state cache, scratch pool, learned ordering or pruning"
+  ],
+  "correctnessVerified": false,
+  "performanceVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true
+}

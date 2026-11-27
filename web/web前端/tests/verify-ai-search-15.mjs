@@ -110,8 +110,8 @@ assert.equal(
 );
 assert.equal(
   legalMoveScans,
-  21,
-  "depth-2 20-candidate search must scan legal moves once at root and once per non-leaf branch",
+  22,
+  "depth-2 search must scan once at root and once for each placement or PASS branch",
 );
 assert.equal(engine._isReplayingBatch, false, "AI search leaked the replay flag");
 assert.deepEqual(saveState(engine), beforeRuleState, "AI search changed the rule state");

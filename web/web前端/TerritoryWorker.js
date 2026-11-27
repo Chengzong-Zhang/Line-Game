@@ -1,5 +1,5 @@
-import { GameEngine } from "./GameEngine.js?v=20261021-frame-latency2";
-import { deserializeEngineEdges } from "./AIStateProtocol.js?v=20261021-boardshapes1";
+import { GameEngine } from "./GameEngine.js?v=20261029-topology-round5";
+import { deserializeEngineEdges } from "./AIStateProtocol.js?v=20261029-topology-round5";
 
 function cloneTerritories(engine, players = engine.activePlayers) {
   return Object.fromEntries(
@@ -9,6 +9,8 @@ function cloneTerritories(engine, players = engine.activePlayers) {
         polygon: territory.polygon ? territory.polygon.map((point) => [...point]) : null,
         area: territory.area,
         displayArea: territory.displayArea,
+        ...(Array.isArray(territory.renderPoints)
+          ? { renderPoints: territory.renderPoints.map((point) => [...point]) } : {}),
       }];
     }),
   );
@@ -53,6 +55,7 @@ self.onmessage = (event) => {
       startPlayer: serializedState.startPlayer,
       initialPositions: serializedState.initialPositions,
       rulesVersion: serializedState.rulesVersion,
+      protectionRule: serializedState.protectionRule,
     };
     const config = JSON.stringify(options);
     if (!reusableEngine || config !== reusableConfig) {
@@ -74,6 +77,7 @@ self.onmessage = (event) => {
       requestId,
       positionRevision: serializedState.positionRevision ?? 0,
       rulesVersion: serializedState.rulesVersion,
+      protectionRule: serializedState.protectionRule,
       currentPlayer: serializedState.currentPlayer,
       territoryStateRevision,
       gameOver,
@@ -86,6 +90,7 @@ self.onmessage = (event) => {
       requestId,
       positionRevision: serializedState?.positionRevision ?? 0,
       rulesVersion: serializedState?.rulesVersion,
+      protectionRule: serializedState?.protectionRule,
       currentPlayer: serializedState?.currentPlayer,
       territoryStateRevision,
       gameOver,

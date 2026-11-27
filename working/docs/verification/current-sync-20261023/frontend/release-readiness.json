@@ -1,0 +1,368 @@
+{
+  "status": "PASS_LOCAL_COMPLETE_FRONTEND_CANDIDATE",
+  "verified_epoch": 1792688933.155582,
+  "release_id": "web-current-sync-20261023",
+  "asset_version": "20261023-current1",
+  "archive_sha256": "1b2cc40a0111aeb36b8fd56711e0070fd248c2af2ce7d57b1f5032ce1db34de4",
+  "archive_bytes": 644526,
+  "overlay_file_count": 62,
+  "runtime_file_count": 108,
+  "functional_files": [
+    "AIWorker.js",
+    "GameController.js",
+    "GameEngine.js",
+    "GuideArticleFormat.js",
+    "GuideContent.js",
+    "GuideImplementation.js",
+    "GuideImplementationNotes.js",
+    "GuideMathChapters.js",
+    "GuideTechnicalChapters.js",
+    "HexFastSearchAI.js",
+    "HexPlayerRuntime.js",
+    "HexSearchAI.js",
+    "HexSearchOptions.js",
+    "LocalAIModes.js",
+    "LocalGameSession.js",
+    "LocalPlayerSetup.js",
+    "MultiplayerModel.js",
+    "MultiplayerRollout.js",
+    "MultiplayerRuntime.js",
+    "MultiplayerSearch.js",
+    "OnlineApp.js",
+    "OnlineAppI18n.js",
+    "Renderer.js",
+    "ReplayCodec.js",
+    "TerritoryWorkerPool.js",
+    "ThreePlayerRuntime.js",
+    "ThreePlayerSearchAI.js",
+    "ThreePlayerSearchOptions.js",
+    "TrainingContribution.js",
+    "assets/research-ai/hex-player-search-v5.json",
+    "assets/research-ai/multiplayer-v1/manifest.json",
+    "assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32",
+    "assets/research-ai/three-player-search-v4-round12.json",
+    "guide/interesting/why-code.en.md",
+    "guide/interesting/why-code.zh.md",
+    "guide/rule/math rule.en.md",
+    "guide/rule/math rule.md"
+  ],
+  "production_features_preserved": true,
+  "manifest_sha256": "95a63d0ae90a819319a2561f6f94e2dae42cd313a313d037127075fe39ea102f",
+  "predecessor_release_id": "web-multiplayer-reconnection-20261022-r3",
+  "predecessor_manifest_sha256": "9e64707b994309a808b1adcd16804a12fe795e0c3ee885fcb58233392c1478f4",
+  "checks_passed": 23,
+  "checks": [
+    {
+      "name": "verify-multiplayer-reconnection.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-multiplayer-reconnection.mjs"
+      ],
+      "test_sha256": "99a784f5df3d623b2f7ea95cb0c67723ec8040fced82d9869bcc2fc77931ef69",
+      "exit_code": 0,
+      "seconds": 1.554,
+      "output_sha256": "de7a5b3d79ad40b80de16590c91ec1e75a2dc1176a925fbb0a323bdb425b017b",
+      "output_tail": "{\"status\":\"PASS\",\"scenarios\":87,\"coverage\":[\"legal A/B/C/D cut-reconnect-cut sequence\",\"3-6 players / all seats\",\"triangle / hexagon\",\"territory-v1 / territory-v2\",\"D6 rotations / reflections\",\"repeated third-party reconnections\",\"persistent blockers / real captures\",\"legality-probe preservation\",\"Superko rollback\",\"replay effects\"]}\n"
+    },
+    {
+      "name": "verify-hexagon-engine.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-hexagon-engine.mjs"
+      ],
+      "test_sha256": "0923b9908b53d1217cf4cc3bc9271cdf2727b1d480e5a94fe5734bd1e4c9f92b",
+      "exit_code": 0,
+      "seconds": 3.716,
+      "output_sha256": "0cb2d0df0041bc8dbb496bade10ac672ed8090533c50f5850a03c4fa2d0fcd9e",
+      "output_tail": "{\"status\":\"PASS\",\"playerCounts\":[2,3,4,5,6],\"sideLengths\":[5,9,15],\"coverage\":[\"vertices\",\"regular hex geometry\",\"six-side flood\",\"D6 territory symmetry\",\"turns\",\"skips\",\"resignation\",\"all-color cuts\",\"AI state preservation\",\"Superko\"]}\n"
+    },
+    {
+      "name": "verify-territory-v2.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-territory-v2.mjs"
+      ],
+      "test_sha256": "397998250c98a548e18e11d1ec9835860689022c52358c74027b3c73b47894cb",
+      "exit_code": 0,
+      "seconds": 3.091,
+      "output_sha256": "4cda5b8bfb7cfd2a753d1f320ecab76d40a7e3584bb51d215d71ec777c471792",
+      "output_tail": "{\n  \"legacyContract\": {\n    \"degenerateLineArea\": 3,\n    \"mirrorAreas\": [\n      {\n        \"BLACK\": 10,\n        \"WHITE\": 10\n      },\n      {\n        \"BLACK\": 11,\n        \"WHITE\": 10\n      }\n    ]\n  },\n  \"territoryV2\": {\n    \"degenerateLineArea\": 0,\n    \"mirrorAreas\": [\n      {\n        \"BLACK\": 10,\n        \"WHITE\": 11\n      },\n      {\n        \"BLACK\": 11,\n        \"WHITE\": 10\n      }\n    ],\n    \"d3PermutationsVerified\": 6,\n    \"hotPathFixturesVerified\": 4\n  },\n  \"pageContract\": {\n    \"discreteScorePreferred\": true,\n    \"engineReplacementFingerprintVerified\": true,\n    \"isolatedHintLayerVerified\": true,\n    \"controllerSingleSnapshotVerified\": true,\n    \"workerRoundTripVerified\": true,\n    \"staleStateFieldsRoundTripped\": true\n  }\n}\n"
+    },
+    {
+      "name": "verify-starting-points.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-starting-points.mjs"
+      ],
+      "test_sha256": "47b9c4580735560e90e25e77ef1eb173c3833e24980eba5957dc051a966da56f",
+      "exit_code": 0,
+      "seconds": 4.377,
+      "output_sha256": "3b7c06ff23917e2da89fb6412f17ca789e61cb9fcce7c23c50f0271e8d5c97ce",
+      "output_tail": "{\"status\":\"PASS\",\"openings\":30,\"cutCases\":10,\"workerCases\":5,\"coverage\":[\"2–6 players\",\"sizes 5/9/15\",\"unique in-board roots\",\"both sides of cuts\",\"save/refresh\",\"batch replay\",\"tamper rejection\",\"default reset\",\"AI and territory Workers\",\"training isolation\"]}\n"
+    },
+    {
+      "name": "verify-replay-codec.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-replay-codec.mjs"
+      ],
+      "test_sha256": "1c17e6037ddb1555d7403722410c11276515deaa5ff57ed7be27f29837e62b2d",
+      "exit_code": 0,
+      "seconds": 0.905,
+      "output_sha256": "062fc5ac9ac051881c3201818d3b8698c6abba8af79279cb1041af31a325b99a",
+      "output_tail": "verify-replay-codec: PASS (rule replay rejects rehashed actors, effects and terminal summaries)\n"
+    },
+    {
+      "name": "verify-ai-control-flow.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-ai-control-flow.mjs"
+      ],
+      "test_sha256": "b3d709c679608634b049f78104ba106bed765fa136149bfdc4e26a7173afd3d1",
+      "exit_code": 0,
+      "seconds": 0.898,
+      "output_sha256": "3f47b865f78518fcb8d0bcb839dc56cf689f66d847cefd8e35af19de91af8567",
+      "output_tail": "{\n  \"witness\": \"CONTROL-SKIP\",\n  \"maxContinuation\": {\n    \"rootPlayer\": \"WHITE\",\n    \"rootMoves\": [\n      [\n        2,\n        0\n      ],\n      [\n        3,\n        0\n      ],\n      [\n        3,\n        1\n      ],\n      [\n        0,\n        2\n      ]\n    ],\n    \"scores\": [\n      [\n        \"0,2\",\n        376\n      ],\n      [\n        \"2,0\",\n        376\n      ],\n      [\n        \"3,0\",\n        303\n      ],\n      [\n        \"3,1\",\n        376\n      ]\n    ]\n  },\n  \"minContinuation\": {\n    \"rootPlayer\": \"WHITE\",\n    \"rootMoves\": [\n      [\n        2,\n        2\n      ],\n      [\n        1,\n        3\n      ],\n      [\n        0,\n        4\n      ]\n    ],\n    \"scores\": [\n      [\n        \"0,4\",\n        -289\n      ],\n      [\n        \"1,3\",\n        -289\n      ],\n      [\n        \"2,2\",\n        -4\n      ]\n    ]\n  },\n  \"engineStatePreserved\": true\n}\n"
+    },
+    {
+      "name": "verify-ai-search-15.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-ai-search-15.mjs"
+      ],
+      "test_sha256": "eded0341ee2f5f7e44a509fca7bea302e8889a64e1a38a51fe864036a14dc934",
+      "exit_code": 0,
+      "seconds": 2.987,
+      "output_sha256": "ac55b3236ae30a8ee6d185a3d55581bd94deb23cedabd891c9dcad3dad17025b",
+      "output_tail": "{\n  \"fixture\": \"two-player-15-midgame\",\n  \"gridSize\": 15,\n  \"depth\": 2,\n  \"topN\": 5,\n  \"elapsedMs\": 2508.142,\n  \"legalMoveScans\": 21,\n  \"speculativeSnapshotCalls\": 0,\n  \"moves\": [\n    {\n      \"point\": [\n        2,\n        5\n      ],\n      \"score\": 164\n    },\n    {\n      \"point\": [\n        4,\n        3\n      ],\n      \"score\": 156\n    },\n    {\n      \"point\": [\n        3,\n        2\n      ],\n      \"score\": -1502\n    },\n    {\n      \"point\": [\n        3,\n        1\n      ],\n      \"score\": -1605\n    },\n    {\n      \"point\": [\n        4,\n        1\n      ],\n      \"score\": -1605\n    }\n  ],\n  \"ruleStatePreserved\": true,\n  \"replayStatePreserved\": true,\n  \"replayFlagRestoredAfterFailure\": true\n}\n"
+    },
+    {
+      "name": "verify-local-game-session.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-local-game-session.mjs"
+      ],
+      "test_sha256": "56a9f44b47daee2a824094065d1dffd10e6940a112123033574adb5a25c8f14b",
+      "exit_code": 0,
+      "seconds": 0.26,
+      "output_sha256": "3081de26191bd0e137208828518afe7e573f655f23631e96b2827e6f6fb963b5",
+      "output_tail": "verify-local-game-session: PASS\n"
+    },
+    {
+      "name": "verify-online-recovery.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-online-recovery.mjs"
+      ],
+      "test_sha256": "2a711410f16a18b04d629c836bd62e556ebcf675a6cf29caeb597abddcbba6db",
+      "exit_code": 0,
+      "seconds": 0.906,
+      "output_sha256": "51515e0d92462ccf4977b20b3fbbe8ae210f4693555f4619c7dec1245d7870bf",
+      "output_tail": "{\n  \"atomicRecovery\": {\n    \"replayedActions\": 8,\n    \"territoryUpdates\": 1,\n    \"candidateSnapshots\": 1,\n    \"renderCommits\": 1,\n    \"failedReplayPreservedEngine\": true\n  },\n  \"responseOwnership\": {\n    \"registeredResponseEvents\": 2,\n    \"requestResponseApplications\": 2\n  }\n}\n"
+    },
+    {
+      "name": "verify-local-undo.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-local-undo.mjs"
+      ],
+      "test_sha256": "45d5f0d6cd3e635212ffeb500c77ebce4c65039c251792a13c8fc4c46d602000",
+      "exit_code": 0,
+      "seconds": 3.203,
+      "output_sha256": "c5e1815dfecc22a35fb30b4269a2265589900381a7368f36b2c2cae2237a6fae",
+      "output_tail": "verify-local-undo: PASS (20 rule/shape/player restore cases; turn windows, quotas, save, actual app handlers, failed restore)\n"
+    },
+    {
+      "name": "verify-hint-worker.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-hint-worker.mjs"
+      ],
+      "test_sha256": "b15328a4c564afaba2f9fb86fd39aed4b762280603ec9800da9ad9bac96b6ff8",
+      "exit_code": 0,
+      "seconds": 0.18,
+      "output_sha256": "aae24568d296923fb0f954d2676be84a8e9a183fced7a7f8af22ce0b502a0026",
+      "output_tail": "{\n  \"oneShotWorkerLifecycle\": true,\n  \"requestGuardFields\": [\n    \"requestId\",\n    \"engineIdentity\",\n    \"positionRevision\",\n    \"rulesVersion\",\n    \"currentPlayer\"\n  ],\n  \"terminalPaths\": [\n    \"result\",\n    \"empty\",\n    \"error\",\n    \"worker-error\",\n    \"post-message-error\",\n    \"invalid-protocol\",\n    \"stale\",\n    \"cancelled\"\n  ],\n  \"duplicateTerminalIgnored\": true,\n  \"lateResultIsolation\": true\n}\n"
+    },
+    {
+      "name": "verify-territory-worker.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-territory-worker.mjs"
+      ],
+      "test_sha256": "12f7995c7e49e3ebd33e24b5bcd24e01fcf9f407b0ef637747c322031d0e2390",
+      "exit_code": 0,
+      "seconds": 3.548,
+      "output_sha256": "3a3b70dfdae50401c17322215dab9f55a47f0cdfef604b2fda97e392d54ea495",
+      "output_tail": "{\n  \"oneShotTerritoryWorker\": true,\n  \"requestGuardFields\": [\n    \"requestId\",\n    \"engineIdentity\",\n    \"positionRevision\",\n    \"rulesVersion\",\n    \"currentPlayer\",\n    \"territoryStateRevision\",\n    \"gameOver\",\n    \"workerEchoes\"\n  ],\n  \"terminalPaths\": [\n    \"result\",\n    \"stale\",\n    \"cancelled\",\n    \"worker-error\",\n    \"worker-message-error\",\n    \"post-message-error\",\n    \"protocol-error\",\n    \"duplicate-terminal-ignored\"\n  ],\n  \"parityFixtures\": [\n    \"two-player-15-midgame\",\n    \"three-player-15-midgame\"\n  ],\n  \"controllerIntegration\": [\n    \"15x15-default-deferred\",\n    \"accepted-result-exact-snapshot\",\n    \"stale-result-no-render\"\n  ],\n  \"terminalSnapshotRegression\": [\n    \"skip\",\n    \"resign\"\n  ],\n  \"executionBoundary\": \"actual Worker module under a Node self shim; no browser Worker-thread or canvas timing coverage\"\n}\n"
+    },
+    {
+      "name": "verify-territory-pool.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-territory-pool.mjs"
+      ],
+      "test_sha256": "4f2668a1750348cbe4a95fafdcd4fa07a841e232f2b79c338d544f0f7bbf24e4",
+      "exit_code": 0,
+      "seconds": 1.084,
+      "output_sha256": "a0c1731dc3f6869717f1af367d8c6d916512623f700f69eebfdca4a15ff654a9",
+      "output_tail": "{\"status\":\"PASS\",\"duplicateSyncs\":30,\"queuedRevisions\":40,\"currentOnlyProgress\":true,\"warmReuse\":true,\"reset\":true,\"errorRecovery\":true,\"timeout\":true,\"staleFields\":true,\"duplicateLateReply\":true}\n{\"status\":\"PASS\",\"exactSubsetReplies\":34,\"rules\":[\"v1\",\"v2\"],\"shapes\":[\"triangle\",\"hexagon\"]}\n"
+    },
+    {
+      "name": "verify-controller-refresh-r2.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-controller-refresh-r2.mjs"
+      ],
+      "test_sha256": "4b12fbecc6fc9e9ddda5ca6ede9ad150c2f5ba8cf89edfbf7e0798ecdcc74a60",
+      "exit_code": 0,
+      "seconds": 0.874,
+      "output_sha256": "1623e13b78644282f05a48475419395cccedd0ba946a6614a7d3e738686d63bc",
+      "output_tail": "{\"status\":\"PASS\",\"duplicateSyncs\":100,\"serializationBefore\":101,\"serializationAfter\":1,\"previews\":5,\"settled\":1,\"identityChanges\":5,\"reset\":true,\"stalePaints\":0}\n"
+    },
+    {
+      "name": "verify-web-render-r2.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-web-render-r2.mjs"
+      ],
+      "test_sha256": "46864547a2eabc0c3aa4c0ce32f489b8fac5cecbbddd0c3d28c5358e708aa638",
+      "exit_code": 0,
+      "seconds": 7.61,
+      "output_sha256": "f272be86e31475ef9efce70acf93f316f8c5231c1a2fb951c0aa3bbafb8828fc",
+      "output_tail": "{\"status\":\"PASS\",\"scope\":\"Resolved fill/stroke paths, paint state, order and final currentPath; browser pixels verified separately\",\"comparisons\":820,\"maxObservedBoardPaths\":12}\n"
+    },
+    {
+      "name": "verify-guide-content.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-guide-content.mjs"
+      ],
+      "test_sha256": "8f7310a4836648a119cd461d2f2c8c44cdb7995ac6d2f8564d903e9927c618ba",
+      "exit_code": 0,
+      "seconds": 0.213,
+      "output_sha256": "071e4593afe7248c8b8dc4195dc0fb8cd4f2fb7bb123ff65f10ba762b637656a",
+      "output_tail": "verify-guide-content: PASS (four articles, three main chapters each, distinct paper/report, readable equations, 11 verified source excerpts)\n"
+    },
+    {
+      "name": "verify-local-ai-session.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-local-ai-session.mjs"
+      ],
+      "test_sha256": "68855325ff1a591dbb11b15e259f5b5abdc8a797e12a40e974f22a3f225c2517",
+      "exit_code": 0,
+      "seconds": 1.226,
+      "output_sha256": "2783a9753c8fcc11da7c727191d4cb754098650350c680402ab842e59c67d638",
+      "output_tail": "verify-local-ai-session: PASS (explicit start, red first, independent models/depths/seeds, saved roles/pause, swap cancellation, replay restoration, reset, complete-game upload and distinct AI labels)\n"
+    },
+    {
+      "name": "verify-hex-ai-session.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-hex-ai-session.mjs"
+      ],
+      "test_sha256": "382a208879fae4476aa88b2e328865b139930cc9b4d8a3e2e711d8eb9841703d",
+      "exit_code": 0,
+      "seconds": 1.316,
+      "output_sha256": "80ad1803f1199352e7193eee0db616c783ba1baac92e7ece7ea5099668b43fb5",
+      "output_tail": "verify-hex-ai-session: PASS (4/5/6, every AI/starting seat, multiple/all AI, pause/refresh, stale/reset/settings, model identity failures/retry, failures/retry/timeouts, Worker constructor recovery, terminal stop, no training upload, reduced-count bot clamp)\n"
+    },
+    {
+      "name": "verify-hex-player-setup.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-hex-player-setup.mjs"
+      ],
+      "test_sha256": "b4625d455d156684e962ed26c6c75df3defa9a18515376c361976157031a3d96",
+      "exit_code": 0,
+      "seconds": 0.449,
+      "output_sha256": "63f5781e2929228d06678048294b942f98175175330bdb4d686c317a76c82b51",
+      "output_tail": "verify-hex-player-setup: PASS (4–6 seats, any human/AI seat, mixed/all AI, correct profiles, bot limits, vertices, bilingual names, scores/winners; two/three-player preserved)\n"
+    },
+    {
+      "name": "verify-multiplayer-ui-session.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-multiplayer-ui-session.mjs"
+      ],
+      "test_sha256": "0a59351bfa62896009e3b9a8b75cd11d3e558921d92ed54b6060fbeb84b917f5",
+      "exit_code": 0,
+      "seconds": 2.238,
+      "output_sha256": "f891f75355795b98346cb5769c5d2aaf6e3d94544be6ed44d567f9b878b7dc0c",
+      "output_tail": "{\"status\":\"PASS_MULTIPLAYER_UI_SESSION\",\"sessions\":16,\"replays\":4,\"scope\":\"controlled Worker orchestration; real rule engine; no browser performance claim\",\"checks\":[\"four distinct profiles across 3–6 seats\",\"mixed difficulties\",\"zero artificial delay\",\"save/restore\",\"optional hash-bound replay actors\",\"foreign/empty replies fail closed\",\"15-second loading and READY-triggered 2-second thinking watchdog\",\"stale/wrong/duplicate READY never extends deadlines\",\"RESULT before READY ignored\",\"loading timeout/cancel/save/retry\",\"generic board easy/hard\",\"bilingual options and ultimate release gate\",\"new actor contribution isolation\"]}\n"
+    },
+    {
+      "name": "verify-multiplayer-search.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-multiplayer-search.mjs"
+      ],
+      "test_sha256": "c313aefc25b1bfa41bb1675381c6732096eccb58ff37f19607b199f1f0ec6cff",
+      "exit_code": 0,
+      "seconds": 23.238,
+      "output_sha256": "07108fb6cab6587c05b05c195fab67dc0363e3f5ea059e470cc174b601b4ad76",
+      "output_tail": "alIterationDiscarded\": true,\n      \"terminalScoringInterrupted\": false\n    },\n    {\n      \"playerCount\": 5,\n      \"gridSize\": 15,\n      \"legal\": 95,\n      \"oldMs\": 350.4305999999997,\n      \"newMs\": 227.09590000000026,\n      \"nodes\": 101,\n      \"cutoffs\": 12,\n      \"completedDepth\": 1,\n      \"elapsedMs\": 651.4388999999992,\n      \"timedOut\": true,\n      \"candidateCap\": null,\n      \"algorithm\": \"paranoid-alpha-beta\",\n      \"partialIterationDiscarded\": true,\n      \"terminalScoringInterrupted\": false\n    },\n    {\n      \"playerCount\": 6,\n      \"gridSize\": 5,\n      \"legal\": 12,\n      \"oldMs\": 8.02219999999943,\n      \"newMs\": 3.0674999999991996,\n      \"nodes\": 714,\n      \"cutoffs\": 68,\n      \"completedDepth\": 4,\n      \"elapsedMs\": 517.2415999999994,\n      \"timedOut\": false,\n      \"candidateCap\": null,\n      \"algorithm\": \"paranoid-alpha-beta\",\n      \"partialIterationDiscarded\": false,\n      \"terminalScoringInterrupted\": false\n    },\n    {\n      \"playerCount\": 6,\n      \"gridSize\": 9,\n      \"legal\": 55,\n      \"oldMs\": 70.03329999999914,\n      \"newMs\": 70.15949999999975,\n      \"nodes\": 224,\n      \"cutoffs\": 32,\n      \"completedDepth\": 1,\n      \"elapsedMs\": 690.1805000000004,\n      \"timedOut\": true,\n      \"candidateCap\": null,\n      \"algorithm\": \"paranoid-alpha-beta\",\n      \"partialIterationDiscarded\": true,\n      \"terminalScoringInterrupted\": false\n    },\n    {\n      \"playerCount\": 6,\n      \"gridSize\": 15,\n      \"legal\": 81,\n      \"oldMs\": 307.59519999999975,\n      \"newMs\": 291.4304000000011,\n      \"nodes\": 73,\n      \"cutoffs\": 24,\n      \"completedDepth\": 1,\n      \"elapsedMs\": 651.0250000000015,\n      \"timedOut\": true,\n      \"candidateCap\": null,\n      \"algorithm\": \"paranoid-alpha-beta\",\n      \"partialIterationDiscarded\": true,\n      \"terminalScoringInterrupted\": false\n    }\n  ]\n}\n"
+    },
+    {
+      "name": "verify-multiplayer-worker-ready.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-multiplayer-worker-ready.mjs"
+      ],
+      "test_sha256": "a55dab833cc38a41c3914d2fab1622828eda087dd094bb93655ebfde243e2101",
+      "exit_code": 0,
+      "seconds": 8.823,
+      "output_sha256": "4b2de814b219b22825ab291e1fe1e332bc747e92ea634a43ad1c4e326cca51d8",
+      "output_tail": "{\"name\":\"easy-delayed-manifest\",\"players\":3,\"loads\":1,\"readyCount\":1,\"replyType\":\"RESULT\",\"readyElapsedMs\":2383.6849,\"decisionElapsedMs\":14.081899999999678,\"totalElapsedMs\":2397.7668,\"deliberateLoadDelayMs\":2300,\"inputUnchanged\":true}\n{\"name\":\"ultimate-delayed-weights\",\"players\":4,\"loads\":3,\"readyCount\":1,\"replyType\":\"RESULT\",\"readyElapsedMs\":2389.8978,\"decisionElapsedMs\":655.3266000000003,\"totalElapsedMs\":3045.2244000000005,\"deliberateLoadDelayMs\":2300,\"inputUnchanged\":true}\n{\"name\":\"medium-ready\",\"players\":3,\"loads\":1,\"readyCount\":1,\"replyType\":\"RESULT\",\"readyElapsedMs\":117.6261000000004,\"decisionElapsedMs\":110.90570000000025,\"totalElapsedMs\":228.53180000000066,\"deliberateLoadDelayMs\":0,\"inputUnchanged\":true}\n{\"name\":\"hard-ready\",\"players\":6,\"loads\":1,\"readyCount\":1,\"replyType\":\"RESULT\",\"readyElapsedMs\":90.67900000000009,\"decisionElapsedMs\":669.1441000000004,\"totalElapsedMs\":759.8231000000005,\"deliberateLoadDelayMs\":0,\"inputUnchanged\":true}\n{\"name\":\"load-error-no-ready\",\"players\":3,\"loads\":1,\"readyCount\":0,\"replyType\":\"ERROR\",\"readyElapsedMs\":null,\"decisionElapsedMs\":null,\"totalElapsedMs\":127.46919999999955,\"deliberateLoadDelayMs\":0,\"inputUnchanged\":true}\n{\"name\":\"legacy-minimax-no-ready\",\"players\":2,\"loads\":0,\"readyCount\":0,\"replyType\":\"RESULT\",\"readyElapsedMs\":null,\"decisionElapsedMs\":null,\"totalElapsedMs\":32.57580000000053,\"deliberateLoadDelayMs\":0,\"inputUnchanged\":true}\n{\"status\":\"PASS_MULTIPLAYER_WORKER_LOADING_READY\",\"cases\":6}\n"
+    },
+    {
+      "name": "verify-hex-v5-runtime-loader.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend\\candidate\\tests\\verify-hex-v5-runtime-loader.mjs"
+      ],
+      "test_sha256": "4c4b3cea582204df1922db54ed0b5b16fe001d10308e74a374dbad6f2ff00f16",
+      "exit_code": 0,
+      "seconds": 0.54,
+      "output_sha256": "a3bf6854be02672ffba2f0102a6b938000ae723c3f2342b8b5cb1af63d9492d0",
+      "output_tail": "{\"status\":\"PASS_HEX_V5_EXPLICIT_LOADER_DRAFT\",\"candidateSha256\":\"e19d45b26e5fb7e2783e392993622bede692838043a9cb4d5af91d170f8448b5\",\"checks\":[\"http-and-hash-retry\",\"cache-clone-isolation\",\"exact-5-7-and-4-5-6-context\",\"v5-class-schema-and-inherited-parent\",\"nonhex-and-unspecified-shape-v1-v5-rejection\",\"unsupported-unknown-and-v4-explicit-request-rejection\",\"explicit-v1-preserved\",\"default-v1-unchanged\"],\"limitations\":\"Controlled-fetch loader coverage only; actual Worker, native browser and promotion need separate evidence.\"}\n"
+    }
+  ],
+  "syntax_checks_passed": 51,
+  "versioned_module_references": 110,
+  "source_and_runtime_drift": [],
+  "input_reports": [
+    "candidate-checks.json",
+    "candidate-checks-guide-support.json"
+  ],
+  "retry_reason": "New guide verifier assumed repository-relative source paths. Test-only staging now uses the frozen Web source and hash-recorded research references. No runtime or ZIP changes.",
+  "archive_and_dependency_graph": "PASS",
+  "secret_and_size_scan": "PASS",
+  "browser": "root-agent-separate-evidence",
+  "physical_mobile": "NOT_RUN",
+  "deployment": "NOT_RUN_BY_THIS_SUBTASK"
+}
