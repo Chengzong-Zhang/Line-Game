@@ -1,0 +1,757 @@
+{
+  "status": "FAIL_MULTIPLAYER_V5_REGRESSIONS",
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "C:\\coding\\py\\line game\\web\\web前端\\AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerRollout.js": "7803eb76e9cb7ed35468af2ba0d9f18859ab07582091902045e5476a5372abbd",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "C:\\coding\\py\\line game\\web\\tools\\run-multiplayer-v5-regressions.mjs": "1e1e8b9d9210fb5611263855fb224d39c9dfab177dd6add1f1dfeaedf3f0b193"
+  },
+  "rows": [
+    {
+      "name": "search-legal-features-exhaustive-minimax",
+      "args": [
+        "web/web前端/tests/verify-multiplayer-search.mjs"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 14724.682799999999,
+      "stdoutSha256": "1fd7b9a8a7f0a1453c115efdcd4c651818cba31d1d798328a45c2039525057de",
+      "stderr": "",
+      "result": {
+        "status": "PASS",
+        "checks": [
+          "all legal actions retained",
+          "reach equivalence",
+          "v1 features unchanged",
+          "caller state unchanged",
+          "alpha-beta equals exhaustive minimax"
+        ],
+        "rows": [
+          {
+            "playerCount": 3,
+            "gridSize": 9,
+            "legal": 6,
+            "oldMs": 17.386800000000022,
+            "newMs": 4.131699999999995,
+            "nodes": 162,
+            "cutoffs": 38,
+            "completedDepth": 4,
+            "elapsedMs": 147.3399,
+            "timedOut": false,
+            "candidateCap": null,
+            "algorithm": "paranoid-alpha-beta",
+            "partialIterationDiscarded": false,
+            "terminalScoringInterrupted": false
+          },
+          {
+            "playerCount": 3,
+            "gridSize": 15,
+            "legal": 54,
+            "oldMs": 123.94809999999995,
+            "newMs": 12.465000000000032,
+            "nodes": 1307,
+            "cutoffs": 53,
+            "completedDepth": 2,
+            "elapsedMs": 650.3716999999999,
+            "timedOut": true,
+            "candidateCap": null,
+            "algorithm": "paranoid-alpha-beta",
+            "partialIterationDiscarded": true,
+            "terminalScoringInterrupted": false
+          },
+          {
+            "playerCount": 4,
+            "gridSize": 5,
+            "legal": 3,
+            "oldMs": 4.904099999999971,
+            "newMs": 0.9568000000001575,
+            "nodes": 1506,
+            "cutoffs": 9,
+            "completedDepth": 3,
+            "elapsedMs": 650.5312000000001,
+            "timedOut": true,
+            "candidateCap": null,
+            "algorithm": "paranoid-alpha-beta",
+            "partialIterationDiscarded": true,
+            "terminalScoringInterrupted": false
+          },
+          {
+            "playerCount": 4,
+            "gridSize": 9,
+            "legal": 34,
+            "oldMs": 35.5628999999999,
+            "newMs": 6.497600000000148,
+            "nodes": 1237,
+            "cutoffs": 33,
+            "completedDepth": 2,
+            "elapsedMs": 650.6443999999997,
+            "timedOut": true,
+            "candidateCap": null,
+            "algorithm": "paranoid-alpha-beta",
+            "partialIterationDiscarded": true,
+            "terminalScoringInterrupted": false
+          },
+          {
+            "playerCount": 4,
+            "gridSize": 15,
+            "legal": 95,
+            "oldMs": 157.04610000000002,
+            "newMs": 46.29250000000047,
+            "nodes": 275,
+            "cutoffs": 35,
+            "completedDepth": 1,
+            "elapsedMs": 651.1135000000004,
+            "timedOut": true,
+            "candidateCap": null,
+            "algorithm": "paranoid-alpha-beta",
+            "partialIterationDiscarded": true,
+            "terminalScoringInterrupted": false
+          },
+          {
+            "playerCount": 5,
+            "gridSize": 5,
+            "legal": 10,
+            "oldMs": 4.182800000000498,
+            "newMs": 1.594600000000355,
+            "nodes": 1569,
+            "cutoffs": 60,
+            "completedDepth": 4,
+            "elapsedMs": 574.3388999999997,
+            "timedOut": false,
+            "candidateCap": null,
+            "algorithm": "paranoid-alpha-beta",
+            "partialIterationDiscarded": false,
+            "terminalScoringInterrupted": false
+          },
+          {
+            "playerCount": 5,
+            "gridSize": 9,
+            "legal": 21,
+            "oldMs": 16.42699999999968,
+            "newMs": 6.909099999999853,
+            "nodes": 636,
+            "cutoffs": 19,
+            "completedDepth": 2,
+            "elapsedMs": 650.6102999999994,
+            "timedOut": true,
+            "candidateCap": null,
+            "algorithm": "paranoid-alpha-beta",
+            "partialIterationDiscarded": true,
+            "terminalScoringInterrupted": false
+          },
+          {
+            "playerCount": 5,
+            "gridSize": 15,
+            "legal": 95,
+            "oldMs": 160.66890000000058,
+            "newMs": 50.76000000000022,
+            "nodes": 199,
+            "cutoffs": 51,
+            "completedDepth": 1,
+            "elapsedMs": 651.259,
+            "timedOut": true,
+            "candidateCap": null,
+            "algorithm": "paranoid-alpha-beta",
+            "partialIterationDiscarded": true,
+            "terminalScoringInterrupted": false
+          },
+          {
+            "playerCount": 6,
+            "gridSize": 5,
+            "legal": 12,
+            "oldMs": 4.8158000000003085,
+            "newMs": 2.353000000000975,
+            "nodes": 714,
+            "cutoffs": 68,
+            "completedDepth": 4,
+            "elapsedMs": 384.1967000000004,
+            "timedOut": false,
+            "candidateCap": null,
+            "algorithm": "paranoid-alpha-beta",
+            "partialIterationDiscarded": false,
+            "terminalScoringInterrupted": false
+          },
+          {
+            "playerCount": 6,
+            "gridSize": 9,
+            "legal": 55,
+            "oldMs": 39.47849999999926,
+            "newMs": 14.665800000000672,
+            "nodes": 550,
+            "cutoffs": 53,
+            "completedDepth": 2,
+            "elapsedMs": 650.0965000000015,
+            "timedOut": true,
+            "candidateCap": null,
+            "algorithm": "paranoid-alpha-beta",
+            "partialIterationDiscarded": true,
+            "terminalScoringInterrupted": false
+          },
+          {
+            "playerCount": 6,
+            "gridSize": 15,
+            "legal": 81,
+            "oldMs": 139.17409999999836,
+            "newMs": 51.971700000000055,
+            "nodes": 175,
+            "cutoffs": 75,
+            "completedDepth": 1,
+            "elapsedMs": 651.8102999999992,
+            "timedOut": true,
+            "candidateCap": null,
+            "algorithm": "paranoid-alpha-beta",
+            "partialIterationDiscarded": true,
+            "terminalScoringInterrupted": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "independent-default-rollout",
+      "args": [
+        "web/web前端/tests/verify-multiplayer-rollout-independent.mjs",
+        "docs/verification/multiplayer-20261022/probe-v5-rollout-independent-v1.json"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 10671.6127,
+      "stdoutSha256": "6afa9baab1327d5f32fab75eaa0934d90bed5f25beadaa7306d8b2ec9253f604",
+      "stderr": "",
+      "result": {
+        "status": "PASS_MULTIPLAYER_ROLLOUT_INDEPENDENT",
+        "sourceHashes": {
+          "../GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+          "../AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+          "../MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+          "../MultiplayerRollout.js": "7803eb76e9cb7ed35468af2ba0d9f18859ab07582091902045e5476a5372abbd",
+          "./verify-multiplayer-rollout-independent.mjs": "7a124044cf50b8f348e45773fc051f38b079c2c4dc36fae0c06f3568f5b7eb08"
+        },
+        "exhaustive": [
+          {
+            "players": 3,
+            "size": 5,
+            "prefixPlies": 0,
+            "legalRoots": 5,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 3,
+            "size": 5,
+            "prefixPlies": 5,
+            "legalRoots": 2,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 3,
+            "size": 7,
+            "prefixPlies": 0,
+            "legalRoots": 9,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 3,
+            "size": 7,
+            "prefixPlies": 5,
+            "legalRoots": 9,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 3,
+            "size": 7,
+            "prefixPlies": 10,
+            "legalRoots": 6,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 4,
+            "size": 5,
+            "prefixPlies": 0,
+            "legalRoots": 13,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 4,
+            "size": 5,
+            "prefixPlies": 5,
+            "legalRoots": 22,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 4,
+            "size": 5,
+            "prefixPlies": 10,
+            "legalRoots": 5,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 4,
+            "size": 7,
+            "prefixPlies": 0,
+            "legalRoots": 21,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 4,
+            "size": 7,
+            "prefixPlies": 5,
+            "legalRoots": 36,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 4,
+            "size": 7,
+            "prefixPlies": 10,
+            "legalRoots": 34,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 5,
+            "size": 5,
+            "prefixPlies": 0,
+            "legalRoots": 13,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 5,
+            "size": 5,
+            "prefixPlies": 5,
+            "legalRoots": 21,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 5,
+            "size": 5,
+            "prefixPlies": 10,
+            "legalRoots": 15,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 5,
+            "size": 7,
+            "prefixPlies": 0,
+            "legalRoots": 21,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 5,
+            "size": 7,
+            "prefixPlies": 5,
+            "legalRoots": 25,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 5,
+            "size": 7,
+            "prefixPlies": 10,
+            "legalRoots": 35,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 6,
+            "size": 5,
+            "prefixPlies": 0,
+            "legalRoots": 11,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 6,
+            "size": 5,
+            "prefixPlies": 5,
+            "legalRoots": 10,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 6,
+            "size": 5,
+            "prefixPlies": 10,
+            "legalRoots": 7,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 6,
+            "size": 7,
+            "prefixPlies": 0,
+            "legalRoots": 19,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 6,
+            "size": 7,
+            "prefixPlies": 5,
+            "legalRoots": 13,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          },
+          {
+            "players": 6,
+            "size": 7,
+            "prefixPlies": 10,
+            "legalRoots": 13,
+            "terminalLeaves": 0,
+            "callerUnchanged": true
+          }
+        ],
+        "selfish": [
+          {
+            "players": 3,
+            "legalRoots": 2,
+            "continuationActions": 11,
+            "actorRelativeReferenceMatched": true
+          },
+          {
+            "players": 4,
+            "legalRoots": 15,
+            "continuationActions": 90,
+            "actorRelativeReferenceMatched": true
+          },
+          {
+            "players": 5,
+            "legalRoots": 13,
+            "continuationActions": 78,
+            "actorRelativeReferenceMatched": true
+          },
+          {
+            "players": 6,
+            "legalRoots": 11,
+            "continuationActions": 66,
+            "actorRelativeReferenceMatched": true
+          }
+        ],
+        "terminalShares": [
+          {
+            "players": 3,
+            "share": 0.3333333333333333,
+            "exactCanonicalTie": true
+          },
+          {
+            "players": 4,
+            "share": 0.25,
+            "exactCanonicalTie": true
+          },
+          {
+            "players": 5,
+            "share": 0.2,
+            "exactCanonicalTie": true
+          },
+          {
+            "players": 6,
+            "share": 0.16666666666666666,
+            "exactCanonicalTie": true
+          }
+        ],
+        "deadlines": {
+          "lowBudgetPreservesSuppliedFallback": true,
+          "noSuppliedFallbackStillLegal": true,
+          "partialSecondPhaseReturnsCompleteFirstPhase": true,
+          "canonicalIndexRestoredAfterDeadline": true,
+          "canonicalIndexRestoredAfterException": true,
+          "nativeScorerMethodsPreserved": true,
+          "sourceStateUnchanged": true,
+          "subsequentEvaluationUnchanged": true,
+          "terminalDeadlineRestoresIndexAndReturnsSuppliedFallback": true
+        },
+        "canonicalCache": {
+          "sameStatesReuseScores": true,
+          "scoreCalls": 5,
+          "cacheHits": 5
+        },
+        "command": "node web/web前端/tests/verify-multiplayer-rollout-independent.mjs <new-report-path>",
+        "limitations": [
+          "Canonical zero-ply values and deterministic actor-relative rollout references, not strength evidence.",
+          "Injected deadlines verify cleanup and completed-phase fallback, not universal wall-clock bounds.",
+          "The independent reference shares the documented 16-feature definition; it enumerates canonical legal moves and fresh engines independently."
+        ]
+      }
+    },
+    {
+      "name": "default-anytime-schedulers-and-runtime-fallback",
+      "args": [
+        "web/web前端/tests/verify-multiplayer-v4-integration.mjs",
+        "local_artifacts/multiplayer-20261022/runtime-pilot-v3/frozen/MultiplayerRollout.js",
+        "docs/verification/multiplayer-20261022/probe-v5-schedulers-v1.json"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 26265.577500000003,
+      "stdoutSha256": "720582fc733ad4df1c413f47c6fc42526c16816504d20fac0fb0ae351657eeab",
+      "stderr": "",
+      "result": {
+        "status": "PASS_MULTIPLAYER_V4_INTEGRATION",
+        "schedulerComparisons": 48,
+        "fallbackChecks": [
+          {
+            "players": 3,
+            "noLegalPlacement": false,
+            "uniformPriorInjection": false,
+            "selected": [
+              0,
+              2
+            ],
+            "legalPlacements": 4,
+            "maximumPriorTies": 1,
+            "fallbackKind": "gnn-placement-argmax",
+            "trainedPlacementArgmax": true,
+            "untrainedPassValueHeadsNotUsed": true
+          },
+          {
+            "players": 3,
+            "noLegalPlacement": true,
+            "uniformPriorInjection": false,
+            "selected": null,
+            "legalPlacements": 0,
+            "maximumPriorTies": 0,
+            "fallbackKind": "no-legal-placement-pass",
+            "trainedPlacementArgmax": true,
+            "untrainedPassValueHeadsNotUsed": true
+          },
+          {
+            "players": 3,
+            "noLegalPlacement": false,
+            "uniformPriorInjection": true,
+            "selected": [
+              1,
+              0
+            ],
+            "legalPlacements": 4,
+            "maximumPriorTies": 4,
+            "fallbackKind": "gnn-placement-argmax",
+            "trainedPlacementArgmax": true,
+            "untrainedPassValueHeadsNotUsed": true
+          },
+          {
+            "players": 4,
+            "noLegalPlacement": false,
+            "uniformPriorInjection": false,
+            "selected": [
+              4,
+              3
+            ],
+            "legalPlacements": 12,
+            "maximumPriorTies": 1,
+            "fallbackKind": "gnn-placement-argmax",
+            "trainedPlacementArgmax": true,
+            "untrainedPassValueHeadsNotUsed": true
+          },
+          {
+            "players": 4,
+            "noLegalPlacement": true,
+            "uniformPriorInjection": false,
+            "selected": null,
+            "legalPlacements": 0,
+            "maximumPriorTies": 0,
+            "fallbackKind": "no-legal-placement-pass",
+            "trainedPlacementArgmax": true,
+            "untrainedPassValueHeadsNotUsed": true
+          },
+          {
+            "players": 4,
+            "noLegalPlacement": false,
+            "uniformPriorInjection": true,
+            "selected": [
+              5,
+              0
+            ],
+            "legalPlacements": 12,
+            "maximumPriorTies": 12,
+            "fallbackKind": "gnn-placement-argmax",
+            "trainedPlacementArgmax": true,
+            "untrainedPassValueHeadsNotUsed": true
+          },
+          {
+            "players": 5,
+            "noLegalPlacement": false,
+            "uniformPriorInjection": false,
+            "selected": [
+              4,
+              3
+            ],
+            "legalPlacements": 12,
+            "maximumPriorTies": 1,
+            "fallbackKind": "gnn-placement-argmax",
+            "trainedPlacementArgmax": true,
+            "untrainedPassValueHeadsNotUsed": true
+          },
+          {
+            "players": 5,
+            "noLegalPlacement": true,
+            "uniformPriorInjection": false,
+            "selected": null,
+            "legalPlacements": 0,
+            "maximumPriorTies": 0,
+            "fallbackKind": "no-legal-placement-pass",
+            "trainedPlacementArgmax": true,
+            "untrainedPassValueHeadsNotUsed": true
+          },
+          {
+            "players": 5,
+            "noLegalPlacement": false,
+            "uniformPriorInjection": true,
+            "selected": [
+              5,
+              0
+            ],
+            "legalPlacements": 12,
+            "maximumPriorTies": 12,
+            "fallbackKind": "gnn-placement-argmax",
+            "trainedPlacementArgmax": true,
+            "untrainedPassValueHeadsNotUsed": true
+          },
+          {
+            "players": 6,
+            "noLegalPlacement": false,
+            "uniformPriorInjection": false,
+            "selected": [
+              4,
+              3
+            ],
+            "legalPlacements": 10,
+            "maximumPriorTies": 1,
+            "fallbackKind": "gnn-placement-argmax",
+            "trainedPlacementArgmax": true,
+            "untrainedPassValueHeadsNotUsed": true
+          },
+          {
+            "players": 6,
+            "noLegalPlacement": true,
+            "uniformPriorInjection": false,
+            "selected": null,
+            "legalPlacements": 0,
+            "maximumPriorTies": 0,
+            "fallbackKind": "no-legal-placement-pass",
+            "trainedPlacementArgmax": true,
+            "untrainedPassValueHeadsNotUsed": true
+          },
+          {
+            "players": 6,
+            "noLegalPlacement": false,
+            "uniformPriorInjection": true,
+            "selected": [
+              5,
+              0
+            ],
+            "legalPlacements": 10,
+            "maximumPriorTies": 10,
+            "fallbackKind": "gnn-placement-argmax",
+            "trainedPlacementArgmax": true,
+            "untrainedPassValueHeadsNotUsed": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "phase-incumbent",
+      "args": [
+        "web/web前端/tests/verify-multiplayer-phase-incumbent.mjs"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 573.2293999999965,
+      "stdoutSha256": "4cc4928d7ac151ac3d8e4bbd09d285164002640860faa405a0f67986efc7728d",
+      "stderr": "",
+      "result": {
+        "status": "PASS_MULTIPLAYER_PHASE_INCUMBENT",
+        "firstImprovement": 0.09118350651672108,
+        "secondImprovementOverOriginalFallback": 0.08569796850743377,
+        "minimumImprovement": 0.08844073751207743,
+        "retained": [
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "name": "deadline-isolation",
+      "args": [
+        "web/web前端/tests/verify-multiplayer-deadline-isolation.mjs",
+        "docs/verification/multiplayer-20261022/probe-v5-deadline-isolation-v1.json"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 728.121699999996,
+      "stdoutSha256": "fad7c6abf19f16cf9a7b1daf9390f25b656be9b99bc5485db95287c4f0be2b02",
+      "stderr": "",
+      "result": {
+        "status": "PASS_MULTIPLAYER_DEADLINE_INDEX_ISOLATION",
+        "sourceHashes": {
+          "../GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+          "../MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+          "./verify-multiplayer-deadline-isolation.mjs": "cc3855887de084a5e5941d5e1a9b6cd204c264b0a8c2b735efa80c1509186cc7"
+        },
+        "rows": [
+          {
+            "initialSkips": 2,
+            "terminalChecks": 1,
+            "completedDepth": 0,
+            "bounds": [
+              "heuristic"
+            ],
+            "callerUnchanged": true,
+            "indexGetRestored": true,
+            "nativeMethodsPreserved": true
+          },
+          {
+            "initialSkips": 1,
+            "terminalChecks": 1,
+            "completedDepth": 1,
+            "bounds": [
+              "exact"
+            ],
+            "callerUnchanged": true,
+            "indexGetRestored": true,
+            "nativeMethodsPreserved": true
+          }
+        ],
+        "nonTimeoutExceptionRestoresIndexAndCaller": true,
+        "command": "node web/web前端/tests/verify-multiplayer-deadline-isolation.mjs <new-report-path>",
+        "boundaries": "Deterministic injected expiry checks the real per-64-lookup poll, private index cleanup, preserved native method identities, heuristic root fallback, completed-depth rollback, clean later evaluation and arbitrary exception cleanup. Real scorer coverage and wall-clock latency are separate regression evidence."
+      }
+    },
+    {
+      "name": "anytime-isolation",
+      "args": [
+        "web/web前端/tests/verify-multiplayer-anytime-isolation.mjs",
+        "--live",
+        "docs/verification/multiplayer-20261022/probe-v5-anytime-isolation-v1.json"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 4251.5481,
+      "stdoutSha256": "d94cefe100db385f2fd946dfd77e16521a860f299400a0ec060ff76483adce3a",
+      "stderr": "",
+      "result": {
+        "status": "PASS_INDEPENDENT_ANYTIME_CALLER_CACHE_AND_EXCEPTION_ISOLATION",
+        "mode": "live-opt-in",
+        "cases": 12
+      }
+    },
+    {
+      "name": "canonical-complex-terminal-deadline",
+      "args": [
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\probe-v5-regression\\terminal-deadline-rebound.mjs"
+      ],
+      "exitCode": 1,
+      "elapsedMs": 1820.6095999999961,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "node:internal/deps/undici/undici:14976\r\n      Error.captureStackTrace(err);\r\n            ^\r\n\r\nTypeError: fetch failed\r\n    at node:internal/deps/undici/undici:14976:13\r\n    at async file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/HexPlayerAI.js:147:22\r\n    at async createMediumRuntime (file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/MultiplayerRuntime.js:70:15)\r\n    at async loadMultiplayerRuntime (file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/MultiplayerRuntime.js:86:20)\r\n    at async file:///C:/coding/py/line%20game/local_artifacts/multiplayer-20261022/probe-v5-regression/terminal-deadline-rebound.mjs:50:14 {\r\n  [cause]: Error: not implemented... yet...\r\n      at makeNetworkError (node:internal/deps/undici/undici:9495:35)\r\n      at schemeFetch (node:internal/deps/undici/undici:10891:34)\r\n      at node:internal/deps/undici/undici:10740:26\r\n      at mainFetch (node:internal/deps/undici/undici:10759:11)\r\n      at fetching (node:internal/deps/undici/undici:10707:7)\r\n      at fetch (node:internal/deps/undici/undici:10576:20)\r\n      at fetch (node:internal/deps/undici/undici:14974:10)\r\n      at fetch (node:internal/bootstrap/web/exposed-window-or-worker:75:12)\r\n      at file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/HexPlayerAI.js:147:28\r\n      at loadHexPlayerModel (file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/HexPlayerAI.js:150:5)\r\n}\r\n\r\nNode.js v22.22.3\r\n",
+      "stdout": ""
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "lifeline-login-recovery-execution-v1",
+  "status": "PASS_LOGIN_RECOVERY_FIXTURES",
+  "command": "node --unhandled-rejections=strict web/web前端/tests/verify-supervised-login-recovery.mjs",
+  "exitCode": 0,
+  "cases": 16,
+  "elapsedMs": 42877,
+  "remainingFixtureNodeProcesses": 0,
+  "checkedUtc": "2026-10-21T05:21:13.8321356Z",
+  "receiptSha256": "c5b1e8e5cf4bfc722f9891bfae4afdfcb28452fe55432e8113d837765f3bbfe1",
+  "loginItemInstalled": false,
+  "formalJobStarted": false,
+  "originalSupervisorModified": false
+}

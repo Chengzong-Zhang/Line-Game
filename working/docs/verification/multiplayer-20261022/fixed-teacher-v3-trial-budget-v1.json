@@ -1,0 +1,54 @@
+{
+  "schema": "lifeline-fixed-teacher-v3-trial-budget-decision-v1",
+  "status": "FROZEN_COST_BASED_TRIAL_BUDGET_NOT_RUN",
+  "sourceTrialSummarySha256": "65c64745d6547e83cde6db5e5d83698d1f58d79ddd9f2737b958f3c6932e40b1",
+  "sourceCostSummarySha256": "262dd44471525155b079e46ff7784e0124f9ace45ee220c4ef691dfb6d5a9eac",
+  "trialConfigSha256": "762f2f6eb89d00afed3725d38030064824dc48bfc7b50273b36e6d2b3d0977de",
+  "selectionSha256": "5a8f642e8cf5c9f07279346a413e3655d9427fc54720796738190c6dd73c22fe",
+  "exclusionsSha256": "1ddfe006398fd81416c4b5546b20fe5d939495ad0d51407a7ad800e5851b4c22",
+  "selectionCount": 16,
+  "qualificationCount": 8,
+  "costInputsPermanentExclusions": 4,
+  "teacherCore": {
+    "path": "web/tools/multiplayer-fixed-teacher-v3.mjs",
+    "sha256": "2f7309cb9161fd2c3b0d93398444d7b7630d0c993eae41e1e9559393100f3bbd"
+  },
+  "proposalStrategy": {
+    "schema": "lifeline-fixed-teacher-proposal-strategy-v3",
+    "firstChoices": 4,
+    "secondPlacementPerOrigin": 1,
+    "additionalPlacementRank": 2,
+    "maxCandidates": 8,
+    "minimaxSearch": "one-configured-budget-completed-ranking",
+    "passPolicy": "original-first-choice-only",
+    "insufficientLegalPlacements": "ineligible-no-substitution"
+  },
+  "proposalStrategyIdentity": "95a1a07041cabd45601b0d2b36544edb9fb0064754047a5d82790a08a32a8747",
+  "projection": {
+    "oldTrialCells": 160,
+    "oldTrialWallMs": 447926,
+    "maximumExpandedCells": 512,
+    "linearSecondsAtMaximumExpandedCells": 1433.3632
+  },
+  "decision": {
+    "horizons": [
+      12,
+      24
+    ],
+    "responses": [
+      "medium",
+      "simple"
+    ],
+    "minimaxNodes": 1200,
+    "cellAbsoluteWallMs": 30000,
+    "jobAbsoluteWallSeconds": 1800,
+    "workerSegmentSeconds": 60,
+    "maximumCells": 512
+  },
+  "rationale": "Parent approved the same original absolute 1800-second budget from v2 observed costs. Candidate coverage expands without changing search budget, leaf evaluator, fixed states, response policies or horizons.",
+  "limits": [
+    "Linear cost projection is planning only, not a completion guarantee.",
+    "No replacements or budget extension after failed/PASS/incomplete labels.",
+    "Full labels and fitting remain gated on fixed natural-terminal teacher qualification."
+  ]
+}

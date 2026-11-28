@@ -1,0 +1,113 @@
+{
+  "schema": "lifeline-finite-hash-diagnostic-outer-v1",
+  "runId": "multiplayer-hash-v3-v1-r1",
+  "startedUtc": "2026-10-23T14:20:45.9616646Z",
+  "executionCutoffMs": 23000,
+  "maximumMs": 25000,
+  "pid": 79540,
+  "creationFileTimeUtc": "134372388462281920",
+  "heldProcessHandle": true,
+  "timedOut": false,
+  "killRequestedMs": null,
+  "reaped": true,
+  "exitObservedMs": 2424.3493,
+  "exitCode": 0,
+  "sourcesBefore": [
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\experiments\\profile-multiplayer-hash-v3-v1.mjs",
+      "sha256": "ec3af041e4e849b287f8a4a5dafc46545a149ccd24709132ce5f86fd05305ea7"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\experiments\\run-multiplayer-hash-v3-v1.ps1",
+      "sha256": "5921a8a8c5673f244be76249c7f250f1ad2adede6dbb806fdf15451b9e137b2e"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\multiplayer-hash-v3-v1-scope.md",
+      "sha256": "06e247d7b4d772be918aa01106f63fe8d7c83dc3746889868d667f695cdd12c1"
+    },
+    {
+      "path": "C:\\Program Files\\nodejs\\node.exe",
+      "sha256": "780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js",
+      "sha256": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\AIEngine.js",
+      "sha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\AIStateProtocol.js",
+      "sha256": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerSearch.js",
+      "sha256": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerNativeGeometry.js",
+      "sha256": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerHardRollout.js",
+      "sha256": "436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\OnlineApp.js",
+      "sha256": "e457f236e9d5cbb6ae57a7eafd07b8b644211f915f0b22c09056626d1ee4db76"
+    }
+  ],
+  "sourcesAfter": [
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\experiments\\profile-multiplayer-hash-v3-v1.mjs",
+      "sha256": "ec3af041e4e849b287f8a4a5dafc46545a149ccd24709132ce5f86fd05305ea7"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\experiments\\run-multiplayer-hash-v3-v1.ps1",
+      "sha256": "5921a8a8c5673f244be76249c7f250f1ad2adede6dbb806fdf15451b9e137b2e"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\multiplayer-hash-v3-v1-scope.md",
+      "sha256": "06e247d7b4d772be918aa01106f63fe8d7c83dc3746889868d667f695cdd12c1"
+    },
+    {
+      "path": "C:\\Program Files\\nodejs\\node.exe",
+      "sha256": "780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js",
+      "sha256": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\AIEngine.js",
+      "sha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\AIStateProtocol.js",
+      "sha256": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerSearch.js",
+      "sha256": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerNativeGeometry.js",
+      "sha256": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerHardRollout.js",
+      "sha256": "436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\OnlineApp.js",
+      "sha256": "e457f236e9d5cbb6ae57a7eafd07b8b644211f915f0b22c09056626d1ee4db76"
+    }
+  ],
+  "sourcesUnchanged": true,
+  "closedMs": 2676.5703,
+  "error": null,
+  "longJobAdmission": false,
+  "summaryPath": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\multiplayer-hash-v3-v1-r1.json",
+  "rawPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\multiplayer-hash-v3-v1-r1\\cases.ndjson"
+}

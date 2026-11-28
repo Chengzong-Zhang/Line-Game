@@ -1,0 +1,33 @@
+{
+  "status": "VERIFIED_RESUMED_PROGRESS_WITH_UNCHANGED_ORIGINAL_BUDGET",
+  "recordedEpochMs": 1792692307008,
+  "pauseDurationMs": 46674,
+  "priorPausedActions": 2628,
+  "priorPausedEpisodes": 11,
+  "budgetSha256": "fcc7abb46a92095debf96044853f581b439f63b37b0cf9c8fc9de5e786a1d30d",
+  "originalDeadlineEpochMs": 1792695079648,
+  "supervisorState": {
+    "schema": "lifeline-supervisor-state-v1",
+    "identity": "8b8c6d6a367f1786ba4573f4bf3b33bdf5ccb9ae99ec711518a41141697288eb",
+    "status": "RUNNING",
+    "attempts": 3,
+    "abnormal_exits": 0,
+    "no_progress_exits": 0,
+    "progress_units": 2630,
+    "worker_identity": "6c095740ba5918a4148e0641d7a440bdf8e715ac4c5b7a6fc60be98c79eee9d5",
+    "active_attempt": 3,
+    "deadline_epoch_ms": 1792695905186,
+    "supervisor_pid": 93652,
+    "supervisor_lease_port": 22017,
+    "attempt_start_units": 2628,
+    "worker_pid": 27716,
+    "updated_epoch_ms": 1792692306942
+  },
+  "launch": {
+    "attempt": 3,
+    "host_pid": 44184,
+    "worker_pid": 27716,
+    "started_epoch_ms": 1792692305452,
+    "identity": "8b8c6d6a367f1786ba4573f4bf3b33bdf5ccb9ae99ec711518a41141697288eb"
+  }
+}

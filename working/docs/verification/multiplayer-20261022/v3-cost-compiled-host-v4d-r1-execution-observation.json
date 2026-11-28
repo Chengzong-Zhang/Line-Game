@@ -1,0 +1,49 @@
+{
+  "schema": "lifeline-v3-cost-compiled-host-execution-observation-v4d-r1",
+  "observationKind": "root-transcription-of-exec-tool-results-not-independent-logger",
+  "prepare": {
+    "started": {
+      "current_time": "2026-10-23 12:43:30 UTC"
+    },
+    "command": "& 'C:/Users/zcz/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe' -NoLogo -NoProfile -NonInteractive -File 'C:/coding/py/line game/web/tools/experiments/prepare-v3-cost-compiled-host-v4d.ps1' -RunRoot 'C:/coding/py/line game/local_artifacts/multiplayer-20261023/v3-cost-compiled-host-v4d-r1' -Out 'C:/coding/py/line game/docs/verification/multiplayer-20261022/v3-cost-compiled-host-v4d-r1-manifest.json' -NodePath 'C:/Program Files/nodejs/node.exe' -PwshPath 'C:/Users/zcz/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe' -DotnetPath 'C:/Program Files/dotnet/dotnet.exe'",
+    "result": {
+      "chunk_id": "6fddd0",
+      "wall_time_seconds": 7.1898009,
+      "exit_code": 0,
+      "original_token_count": 133,
+      "output": "{\"sourceCopies\":9,\"compilerInputCount\":174,\"sha256\":\"a965b3852c07c394fedbd3216a4126f1a3f0ceb791aa55ce555924fdaa74d227\",\"sourceCount\":401,\"retainedSourceCount\":183,\"compilationExecuted\":false,\"run\":\"C:\\\\coding\\\\py\\\\line game\\\\local_artifacts\\\\multiplayer-20261023\\\\v3-cost-compiled-host-v4d-r1\",\"manifest\":\"C:\\\\coding\\\\py\\\\line game\\\\docs\\\\verification\\\\multiplayer-20261022\\\\v3-cost-compiled-host-v4d-r1-manifest.json\",\"executionStarted\":false,\"activeImplementationReferences\":168,\"bootstrapFiles\":186,\"targetRuntimeFiles\":184}\r\n"
+    }
+  },
+  "gate": {
+    "started": {
+      "current_time": "2026-10-23 12:44:20 UTC"
+    },
+    "command": "& 'C:/Users/zcz/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe' -NoLogo -NoProfile -NonInteractive -File 'C:/coding/py/line game/web/tools/experiments/run-v3-cost-compiled-host-gate-v4d.ps1' -RunRoot 'C:/coding/py/line game/local_artifacts/multiplayer-20261023/v3-cost-compiled-host-v4d-r1' -Out 'C:/coding/py/line game/docs/verification/multiplayer-20261022/v3-cost-compiled-host-v4d-r1-outer.json' -Manifest 'C:/coding/py/line game/docs/verification/multiplayer-20261022/v3-cost-compiled-host-v4d-r1-manifest.json' -ExpectedManifestSha256 'a965b3852c07c394fedbd3216a4126f1a3f0ceb791aa55ce555924fdaa74d227'",
+    "result": {
+      "chunk_id": "2445f9",
+      "wall_time_seconds": 10.0026375,
+      "session_id": 77326,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "gateCompletion": {
+    "chunk_id": "c60b2d",
+    "wall_time_seconds": 0.0000143,
+    "exit_code": 1,
+    "original_token_count": 56,
+    "output": "{\"elapsedAfterReportCloseMs\":16275.413,\"status\":\"FAIL_V4D_COMPILED_HOST_OUTER\",\"path\":\"C:\\\\coding\\\\py\\\\line game\\\\docs\\\\verification\\\\multiplayer-20261022\\\\v3-cost-compiled-host-v4d-r1-outer.json\",\"event\":\"OUTER_CLOSED\"}\r\n"
+  },
+  "decision": {
+    "status": "FAIL_CLOSED_NO_RETRY",
+    "realCostExecuted": 0,
+    "calibrationContinuationsExecuted": 0,
+    "trainingUpdates": 0,
+    "productChanges": 0
+  },
+  "limitations": [
+    "Tool wall times are not case QPC timestamps or independent process-exit witnesses.",
+    "No retry, source rewrite or alternate compiler invocation followed this failure.",
+    "Successful build and entry into Main do not establish mechanism acceptance."
+  ]
+}

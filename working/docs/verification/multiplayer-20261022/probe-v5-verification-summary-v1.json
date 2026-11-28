@@ -1,0 +1,88 @@
+{
+  "status": "PASS_V5_EQUIVALENCE_AND_SEVEN_RELATED_REGRESSION_GROUPS",
+  "sourceHashes": {
+    "GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "MultiplayerRollout.js": "7803eb76e9cb7ed35468af2ba0d9f18859ab07582091902045e5476a5372abbd",
+    "MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f"
+  },
+  "receipts": {
+    "probe-v5-frozen-equivalence-v1.json": {
+      "sha256": "cb073fa8533b180efe28937e44ed8a920d8c366350f80c2e54dd7278e32f0414",
+      "status": "PASS_INTEGRATED_V5_PROBE_VS_FROZEN_V4"
+    },
+    "probe-v5-regressions-v1.json": {
+      "sha256": "ec9bcb3bd818004db64d363b13a9d57c5992734f4d567e49fade2725dc6cdb67",
+      "status": "FAIL_MULTIPLAYER_V5_REGRESSIONS"
+    },
+    "probe-v5-terminal-deadline-v1.json": {
+      "sha256": "d06efc0914489d8fcd30e1f824f214805603d3c67d42360916fae1f885591099",
+      "status": "FAIL_STALE_TERMINAL_TEST_ROUTING"
+    },
+    "probe-v5-terminal-deadline-v2.json": {
+      "sha256": "ad384b601c2d51392b9aadae21a5a6d870c6de12f55ecefc2bfc9b22a31fc135",
+      "status": "PASS-COMPLEX-TERMINAL-DEADLINE-AND-EXACT-SCORING"
+    }
+  },
+  "frozenEquivalence": {
+    "positions": 23,
+    "featureScalars": 4464,
+    "attackCandidates": 15,
+    "superkoStates": 7,
+    "rolloutComparisons": 14
+  },
+  "groups": [
+    {
+      "name": "search-legal-features-exhaustive-minimax",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "name": "independent-default-rollout",
+      "status": "PASS_MULTIPLAYER_ROLLOUT_INDEPENDENT",
+      "exitCode": 0
+    },
+    {
+      "name": "default-anytime-schedulers-and-runtime-fallback",
+      "status": "PASS_MULTIPLAYER_V4_INTEGRATION",
+      "exitCode": 0
+    },
+    {
+      "name": "phase-incumbent",
+      "status": "PASS_MULTIPLAYER_PHASE_INCUMBENT",
+      "exitCode": 0
+    },
+    {
+      "name": "deadline-isolation",
+      "status": "PASS_MULTIPLAYER_DEADLINE_INDEX_ISOLATION",
+      "exitCode": 0
+    },
+    {
+      "name": "anytime-isolation",
+      "status": "PASS_INDEPENDENT_ANYTIME_CALLER_CACHE_AND_EXCEPTION_ISOLATION",
+      "exitCode": 0
+    },
+    {
+      "name": "canonical-complex-minimax-terminal-deadline",
+      "status": "PASS-COMPLEX-TERMINAL-DEADLINE-AND-EXACT-SCORING",
+      "elapsedMs": 651.4111,
+      "testedRoute": "direct-minimax-original-terminal-contract"
+    }
+  ],
+  "preservedFailures": [
+    {
+      "receipt": "probe-v5-regressions-v1.json",
+      "reason": "Old terminal test needed Node file asset loader; six preceding checks passed."
+    },
+    {
+      "receipt": "probe-v5-terminal-deadline-v1.json",
+      "reason": "Old test routed to current rollout but expected minimax-only metadata. Fixed adapter calls minimax directly and keeps every original assertion."
+    }
+  ],
+  "limits": [
+    "No strength promotion or browser latency claim.",
+    "Current repaired aggregate runner is not rerun: reuse six already-passed checks and the new terminal receipt."
+  ]
+}

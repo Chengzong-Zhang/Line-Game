@@ -1,0 +1,28 @@
+{
+  "scope": "Exact engine computation only",
+  "hashes": {
+    "baseline": "1545a4678e488057d70b5b3f038a42c9393b17b125afb2e45f769acd45d85b5c",
+    "current": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0"
+  },
+  "cases": [
+    {
+      "spec": {
+        "gridSize": 15,
+        "playerCount": 6,
+        "plies": 72,
+        "name": "hexagon-15-6-72"
+      },
+      "limitMs": 20000,
+      "variants": {
+        "current": {
+          "status": "PASS",
+          "stage": "complete",
+          "turn": 72,
+          "territoryMs": 9722.1567,
+          "actionsSha256": "894c3c40e5fc98f61fcfc497ddbe7f948a3fc3e9753d9a72b988adb07d0911a2",
+          "resultSha256": "066e0dc1689f92fca71231c9f19af174fda3496d3d3ca69a118e911f3fadd5ab"
+        }
+      }
+    }
+  ]
+}

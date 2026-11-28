@@ -1,0 +1,16 @@
+{
+  "schema": "lifeline-hex-v5-campaign-sources-v1",
+  "createdAt": "2026-10-21T05:42:07.1921156Z",
+  "gitHead": "1f3d53a8568dc925a2556eae3fd1450b338fb990",
+  "scope": "Same frozen base rules/v1 policy as v4; default initial positions only",
+  "moduleAlias": {
+    "HexSearchAI.js": "web/web前端/HexFastSearchAI.js"
+  },
+  "candidateSha256": "e19d45b26e5fb7e2783e392993622bede692838043a9cb4d5af91d170f8448b5",
+  "sources": {
+    "GameEngine.js": "a3f90baa9a3ab3a3e5462d974834fa5cfceeb0cabddb6a242eaa205cc1f2cbfc",
+    "AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "HexSearchAI.js": "04860f6957f226a67c114bac3482c27b3bb6cda332f9fc26c45d6e76193698f8"
+  }
+}

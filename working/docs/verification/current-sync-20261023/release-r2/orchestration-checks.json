@@ -1,0 +1,70 @@
+{
+  "status": "PASS_LOCAL_ORCHESTRATION_RECOVERY",
+  "checks": [
+    {
+      "scenario": "success",
+      "status": "PASS",
+      "observedReleaseStatus": "ACTIVATED_ALL_COMPONENTS_VERIFIED"
+    },
+    {
+      "scenario": "collector-preflight",
+      "status": "PASS",
+      "observedReleaseStatus": "PREFLIGHT_FAILED_LIVE_UNCHANGED"
+    },
+    {
+      "scenario": "activate-before",
+      "status": "PASS",
+      "observedReleaseStatus": "PREFLIGHT_FAILED_LIVE_UNCHANGED"
+    },
+    {
+      "scenario": "activate-response",
+      "status": "PASS",
+      "observedReleaseStatus": "ROLLED_BACK_AFTER_FAILURE"
+    },
+    {
+      "scenario": "activate-after-exchange",
+      "status": "PASS",
+      "observedReleaseStatus": "ROLLED_BACK_AFTER_FAILURE"
+    },
+    {
+      "scenario": "activate-after-rename",
+      "status": "PASS",
+      "observedReleaseStatus": "ROLLED_BACK_AFTER_FAILURE"
+    },
+    {
+      "scenario": "engine-lost-response",
+      "status": "PASS",
+      "observedReleaseStatus": "PREFLIGHT_FAILED_LIVE_UNCHANGED"
+    },
+    {
+      "scenario": "lock-lost-response",
+      "status": "PASS",
+      "observedReleaseStatus": "RELEASE_LOCK_NEEDS_ATTENTION"
+    },
+    {
+      "scenario": "after-guard",
+      "status": "PASS",
+      "observedReleaseStatus": "ROLLED_BACK_AFTER_FAILURE"
+    },
+    {
+      "scenario": "after-health",
+      "status": "PASS",
+      "observedReleaseStatus": "ROLLED_BACK_AFTER_FAILURE"
+    },
+    {
+      "scenario": "collector-launch",
+      "status": "PASS",
+      "observedReleaseStatus": "PRODUCT_ACTIVE_COLLECTOR_NEEDS_ATTENTION"
+    },
+    {
+      "scenario": "already-active",
+      "status": "PASS",
+      "observedReleaseStatus": "ACTIVATED_ALL_COMPONENTS_VERIFIED"
+    }
+  ],
+  "sourceHashes": {
+    "remote-release.py": "3c51c7f4d0b0d81a467276a1c945a2acd486d586dc4423f6684049aa93920445",
+    "verify-orchestration.py": "93b4fef59436108daffb43b374eca0ce3a0e24abaf779f250016cd622dd2588d"
+  },
+  "scope": "Temporary filesystem and simulated Linux/service operations; no production access"
+}

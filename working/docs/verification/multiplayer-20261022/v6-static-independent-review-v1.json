@@ -1,0 +1,52 @@
+{
+  "status": "PASS_MULTIPLAYER_V6_STATIC_INDEPENDENT_SCOPE",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-multiplayer-v6-static-independent.mjs",
+    "docs/verification/multiplayer-20261022/v6-static-independent-review-v1.json"
+  ],
+  "files": {
+    "MultiplayerRollout.js": "645356436f1900c69837e867e702ee63c5ff04a8494d3069faa9508b4202d805",
+    "AIWorker.js": "bb1aec87a82e025f2c23a5ca8f5708fc76337972788ec3868fca0a42cee9ab29"
+  },
+  "unchangedV5Files": {
+    "GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "ThreePlayerRuntime.js": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+    "ThreePlayerModels.js": "a8550793e8be9e58831f79f22af718c933ea99e1f7420b18053fe4d3a66ac3ca",
+    "ThreePlayerAI.js": "edfa92c657fa28a617f18586191a09686336af15843a8423a07b863743e0381b",
+    "ThreePlayerSearchAI.js": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+    "ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+    "HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "assets\\research-ai\\hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "assets\\research-ai\\hex-player-policy-v1.training-receipt.json": "60dc0d22edcbbc41aad88cbe12eda54e6847f2805b1b504a74c95ae34d671adf",
+    "assets\\research-ai\\hex-player-search-v5.json": "e19d45b26e5fb7e2783e392993622bede692838043a9cb4d5af91d170f8448b5",
+    "assets\\research-ai\\manifest.json": "e8908ce0d22b54fb31d3bdac5c97eb88b3aa6e3068a7599a7c8be517f3b42250",
+    "assets\\research-ai\\model-free-manifest.json": "0762301fad905a62d1381777f2dd58bfe883d3320faeba94faa09fd19880e83d",
+    "assets\\research-ai\\three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "assets\\research-ai\\three-player-policy-v1.training-receipt.json": "97fd8f7de56606b1b78c68c6cb892533f6e34aa71ed15a49220f52e73c570463",
+    "assets\\research-ai\\three-player-policy-v2.json": "00fc241c500dfd01ff85b5e2a4f1907cc5a9d8307d68bb78be64b0aad129f56e",
+    "assets\\research-ai\\three-player-policy-v2.training-receipt.json": "b7a88c0d48efcf259f858e77b12a65ee1e40efa958c5278b96cec5cfd7ae5c78",
+    "assets\\research-ai\\three-player-policy-v3.json": "1335fdaaedc227a8176696b720b2e93827fef4baed79790630c59fbe5a3e08b9",
+    "assets\\research-ai\\three-player-policy-v3.training-receipt.json": "cb0e92fa03abff7b70ee9ab8492fc5ae819e8bd717079d599a25d503f0351b86",
+    "assets\\research-ai\\three-player-search-v4-round12.json": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+    "assets\\research-ai\\multiplayer-v1\\manifest.json": "d7560db53483ab9ee2a7c423509142924545f1679ec35201b369e3b91fe161a0",
+    "assets\\research-ai\\multiplayer-v1\\multiplayer-ultimate-v1.f32": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a"
+  },
+  "checks": [
+    "Actual Rollout is reviewed deadline candidate plus exactly one node/hash-order preparation and two argument extensions",
+    "Rollout prefix and suffix outside fallback validation match frozen v5",
+    "Actual Worker matches VM-verified candidate after path/blank-line normalization",
+    "27 indexed v5 source/asset files outside Rollout are unchanged"
+  ],
+  "limits": [
+    "Static source-scope audit only; not actual Worker/browser, strength or latency evidence",
+    "Deadline scheduling defers unused native faults and can change invalid-input error ordering",
+    "Lazy imports intentionally turn strategy import failures into request-scoped ERROR"
+  ]
+}

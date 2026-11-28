@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LIFELINE 多人预热实局检查</title>
+    <link rel="stylesheet" href="../styles.css?v=20261021-undo1" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <aside style="position:fixed;bottom:4px;right:4px;z-index:99999;max-width:380px;background:#fff;padding:8px;border:1px solid #999;font:12px sans-serif;color:#222">
+      <details id="warmup-diagnostics">
+        <summary>预热实局检查 <span id="warmup-count">等待开始</span></summary>
+        <p>使用正式游戏入口，只记录 AI Worker 消息。耗时为请求发出到结果接收，不含落子动画；新 Worker 不代表清空网络缓存。</p>
+        <button id="warmup-save" disabled>核验并保存本次实局记录</button>
+        <pre id="warmup-report" style="max-height:160px;overflow:auto;white-space:pre-wrap"></pre>
+      </details>
+    </aside>
+    <script type="module" src="./multiplayer-warmup-game.mjs"></script>
+  </body>
+</html>

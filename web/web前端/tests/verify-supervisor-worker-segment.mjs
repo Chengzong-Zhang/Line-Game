@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { readFile, mkdir, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { createHash } from "node:crypto";
+
+const root=resolve("."), base=resolve(root,`local_artifacts/multiplayer-20261022/segment-recovery-${Date.now()}`);
+const supervisor=resolve(root,"web/tools/supervise-three-player-job.mjs"), worker=resolve(root,"web/web前端/tests/fixtures/supervised-job-worker.mjs");
+const sha=bytes=>createHash("sha256").update(bytes).digest("hex"), json=async path=>JSON.parse(await readFile(path,"utf8"));
+const execute=args=>new Promise(resolveResult=>{let stderr="";const child=spawn(process.execPath,args,{cwd:root,windowsHide:true});child.stderr.on("data",d=>stderr+=d);child.on("exit",code=>resolveResult({code,stderr}));});
+await mkdir(base,{recursive:true});
+const config=resolve(base,"config.json");await writeFile(config,JSON.stringify({units:12,delay_ms:100}));
+const clean=resolve(base,"clean"), recovered=resolve(base,"recovered");
+assert.equal((await execute([worker,"--run-root",clean,"--config",config])).code,0);
+const job={schema:"lifeline-supervised-job-v1",command:[process.execPath,worker,"--run-root",recovered,"--config",config],cwd:root,run_root:recovered,identity_files:[worker,config],max_wall_seconds:30,worker_wall_seconds:0.55,poll_ms:40,max_restarts:10,max_no_progress_exits:3};
+const jobPath=resolve(base,"job.json");await writeFile(jobPath,JSON.stringify(job));
+const result=await execute([supervisor,"--job",jobPath]);assert.equal(result.code,0,result.stderr);
+assert.deepEqual(await json(resolve(clean,"checkpoint.json")),await json(resolve(recovered,"checkpoint.json")));
+const state=await json(resolve(recovered,"supervisor-state.json"));assert.equal(state.status,"COMPLETE");assert(state.attempts>1);
+const exits=[];for(let attempt=1;attempt<=state.attempts;attempt++)exits.push(await json(resolve(recovered,`worker-${attempt}.exit.json`)));
+assert(exits.some(exit=>exit.cancelled==="WORKER_TIMEOUT"&&exit.exit_code===null&&exit.signal==="SIGKILL"));
+assert.equal(exits.at(-1).exit_code,0);
+const report={status:"PASS-SIGNAL-KILLED-WORKER-SEGMENT-RECOVERY",command:"node web/web前端/tests/verify-supervisor-worker-segment.mjs",supervisor_sha256:sha(await readFile(supervisor)),worker_sha256:sha(await readFile(worker)),runRoot:base,attempts:state.attempts,completedUnits:12,checkpointByteContentEqual:true,exits:exits.map(({attempt,exit_code,signal,cancelled})=>({attempt,exit_code,signal,cancelled})),fixtureOnly:true};
+await writeFile(resolve(root,"docs/verification/multiplayer-20261022/supervisor-worker-segment.json"),JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report));

@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "scope": "Mini Game exact core differential against its own pre-merge baseline; not device frame latency",
+  "hashes": {
+    "baseline": "9d88e2716134355b1388a98f9a36679e3f68f370c6cb00e4501d4cf8cdf3758e",
+    "current": "36a29ec9aea590cf790fae6f8e36d486ff90574e5e1a4bbaa54a543661fde06b"
+  },
+  "cases": [
+    {
+      "name": "triangle-15-two",
+      "turn": 20,
+      "points": 120
+    },
+    {
+      "name": "triangle-15-three",
+      "turn": 15,
+      "points": 120
+    },
+    {
+      "name": "hexagon-9-six",
+      "turn": 72,
+      "points": 217
+    },
+    {
+      "name": "hexagon-15-six",
+      "turn": 72,
+      "points": 631
+    }
+  ],
+  "differential": {
+    "geometries": 22,
+    "pointIndices": 19624,
+    "walls": 1408,
+    "positions": 316,
+    "territories": 1250,
+    "games": 20,
+    "attacks": 101,
+    "captures": 94,
+    "terminal": 20
+  },
+  "harness": {
+    "originalSha256": "2e0c61c4013193bd8b5d21724e7c6563d9324924c36b3ec3f00b74683c48923f",
+    "wrapperSha256": "00b2a0f4cd8e764eda6f609d22dbef714a6dc66ab35e1b49e58290b63039670a",
+    "adaptedSha256": "2a94a827252a5ff41188b77937a980952e43ceb5e083ae02dc193baaef99b02f",
+    "replacements": [
+      "engine import",
+      "fixture import URL",
+      "mini baseline URL",
+      "current source URL",
+      "isolated evidence directory"
+    ]
+  }
+}

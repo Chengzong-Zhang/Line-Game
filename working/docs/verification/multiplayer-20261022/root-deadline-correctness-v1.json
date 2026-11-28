@@ -1,0 +1,273 @@
+{
+  "status": "PASS_ROOT_DEADLINE_SCHEDULING",
+  "sourceHashes": {
+    "../../web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../../web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "../../web前端/MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "./MultiplayerRootDeadlineRollout.generated.mjs": "6d4fc60a6a22d78c4ec4918869c5d8a1e853f239fcd18bc6088951faae0ce1ae",
+    "./verify-root-deadline-v1.mjs": "d879502b4992b5423c340ca37af790bab3841cf52375e1f68738608e58e41bd5"
+  },
+  "oracleSha256": "7803eb76e9cb7ed35468af2ba0d9f18859ab07582091902045e5476a5372abbd",
+  "rows": [
+    {
+      "playerCount": 3,
+      "anytime": false,
+      "topN": 1,
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 4,
+      "newExpiredNativeChecks": 1
+    },
+    {
+      "playerCount": 3,
+      "anytime": false,
+      "topN": 5,
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 4,
+      "newExpiredNativeChecks": 4
+    },
+    {
+      "playerCount": 3,
+      "anytime": false,
+      "topN": "all",
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 4,
+      "newExpiredNativeChecks": 4
+    },
+    {
+      "playerCount": 3,
+      "anytime": true,
+      "topN": 1,
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 4,
+      "newExpiredNativeChecks": 1
+    },
+    {
+      "playerCount": 3,
+      "anytime": true,
+      "topN": 5,
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 4,
+      "newExpiredNativeChecks": 4
+    },
+    {
+      "playerCount": 3,
+      "anytime": true,
+      "topN": "all",
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 4,
+      "newExpiredNativeChecks": 4
+    },
+    {
+      "playerCount": 4,
+      "anytime": false,
+      "topN": 1,
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 12,
+      "newExpiredNativeChecks": 1
+    },
+    {
+      "playerCount": 4,
+      "anytime": false,
+      "topN": 5,
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 12,
+      "newExpiredNativeChecks": 5
+    },
+    {
+      "playerCount": 4,
+      "anytime": false,
+      "topN": "all",
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 12,
+      "newExpiredNativeChecks": 12
+    },
+    {
+      "playerCount": 4,
+      "anytime": true,
+      "topN": 1,
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 12,
+      "newExpiredNativeChecks": 1
+    },
+    {
+      "playerCount": 4,
+      "anytime": true,
+      "topN": 5,
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 12,
+      "newExpiredNativeChecks": 5
+    },
+    {
+      "playerCount": 4,
+      "anytime": true,
+      "topN": "all",
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 12,
+      "newExpiredNativeChecks": 12
+    },
+    {
+      "playerCount": 5,
+      "anytime": false,
+      "topN": 1,
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 12,
+      "newExpiredNativeChecks": 1
+    },
+    {
+      "playerCount": 5,
+      "anytime": false,
+      "topN": 5,
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 12,
+      "newExpiredNativeChecks": 5
+    },
+    {
+      "playerCount": 5,
+      "anytime": false,
+      "topN": "all",
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 12,
+      "newExpiredNativeChecks": 12
+    },
+    {
+      "playerCount": 5,
+      "anytime": true,
+      "topN": 1,
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 12,
+      "newExpiredNativeChecks": 1
+    },
+    {
+      "playerCount": 5,
+      "anytime": true,
+      "topN": 5,
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 12,
+      "newExpiredNativeChecks": 5
+    },
+    {
+      "playerCount": 5,
+      "anytime": true,
+      "topN": "all",
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 12,
+      "newExpiredNativeChecks": 12
+    },
+    {
+      "playerCount": 6,
+      "anytime": false,
+      "topN": 1,
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 10,
+      "newExpiredNativeChecks": 1
+    },
+    {
+      "playerCount": 6,
+      "anytime": false,
+      "topN": 5,
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 10,
+      "newExpiredNativeChecks": 5
+    },
+    {
+      "playerCount": 6,
+      "anytime": false,
+      "topN": "all",
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 10,
+      "newExpiredNativeChecks": 10
+    },
+    {
+      "playerCount": 6,
+      "anytime": true,
+      "topN": 1,
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 10,
+      "newExpiredNativeChecks": 1
+    },
+    {
+      "playerCount": 6,
+      "anytime": true,
+      "topN": 5,
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 10,
+      "newExpiredNativeChecks": 5
+    },
+    {
+      "playerCount": 6,
+      "anytime": true,
+      "topN": "all",
+      "exactUnboundedOutput": true,
+      "expiredOutputUnchanged": true,
+      "oldExpiredNativeChecks": 10,
+      "newExpiredNativeChecks": 10
+    }
+  ],
+  "faults": [
+    {
+      "playerCount": 3,
+      "invalidReturnedRejected": true,
+      "invalidUnusedRejectedWhenBudgetRemains": true,
+      "expiredUnreturnedNativeFaultDeferred": true,
+      "fullCheapContractChecked": true,
+      "allReturnableValidated": true
+    },
+    {
+      "playerCount": 4,
+      "invalidReturnedRejected": true,
+      "invalidUnusedRejectedWhenBudgetRemains": true,
+      "expiredUnreturnedNativeFaultDeferred": true,
+      "fullCheapContractChecked": true,
+      "allReturnableValidated": true
+    },
+    {
+      "playerCount": 5,
+      "invalidReturnedRejected": true,
+      "invalidUnusedRejectedWhenBudgetRemains": true,
+      "expiredUnreturnedNativeFaultDeferred": true,
+      "fullCheapContractChecked": true,
+      "allReturnableValidated": true
+    },
+    {
+      "playerCount": 6,
+      "invalidReturnedRejected": true,
+      "invalidUnusedRejectedWhenBudgetRemains": true,
+      "expiredUnreturnedNativeFaultDeferred": true,
+      "fullCheapContractChecked": true,
+      "allReturnableValidated": true
+    }
+  ],
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-root-deadline-v1.mjs",
+    "docs/verification/multiplayer-20261022/root-deadline-correctness-v1.json"
+  ],
+  "limits": [
+    "Scheduling change, not globally identical error timing: native invalidity of unreturned roots is deferred after expiry.",
+    "Every returned fallback is fully natively validated even if this overruns the budget; synchronous fallback generation remains nonpreemptible.",
+    "No candidate cap, shallower horizon, altered score, or extra budget. Deterministic clock tests are not wall-clock latency evidence."
+  ]
+}

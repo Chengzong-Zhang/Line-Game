@@ -1,0 +1,37 @@
+{
+  "schema": "lifeline-hard-anchor-order-derived-v1",
+  "files": [
+    {
+      "kind": "rollout",
+      "original": {
+        "path": "../../web前端/MultiplayerHardRollout.js",
+        "sha256": "f7208dcd794f684b80c8ffb2d8d6a5a1e06fda5a3a1a4ebf090b19dd8b9db5c7"
+      },
+      "generated": {
+        "path": "./MultiplayerHardAnchorOrderRolloutV1.mjs",
+        "sha256": "bae224aea3faf667ebf37d6bd892d697fffe0a2b18d81f530b6c746a47781340"
+      }
+    },
+    {
+      "kind": "runtime",
+      "original": {
+        "path": "../../web前端/MultiplayerHardRuntime.js",
+        "sha256": "a8fdbd6038a5a0c9782b3d91f792f302796d13ccf24353a2b4eff2803a5d4322"
+      },
+      "generated": {
+        "path": "./MultiplayerHardAnchorOrderSearchV1.generated.mjs",
+        "sha256": "ffc28ed27782d203695eee9b1f88b3eb714ba47bb92fc004a07234ba9dce04e9"
+      }
+    }
+  ],
+  "changes": [
+    "Relocated imports",
+    "Optional rootOrderResolver only after full root collection; no published prior/tie changes",
+    "Original Hard runtime forwards optional resolver",
+    "Optional absoluteDeadline includes outer candidate validation; omitted retains original Hard deadline"
+  ],
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true
+}

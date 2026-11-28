@@ -1,0 +1,590 @@
+{
+  "schema": "lifeline-heuristic-v2-prelaunch-review-v1",
+  "status": "READY_FOR_ROOT_REVIEW_NOT_PREPARED_NOT_STARTED",
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "recordedAt": "2026-10-22T23:50:37.588Z",
+  "recoveryRef": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\heuristic-label-v2-recovery-r5.json",
+    "sha256": "7419a709b3b36aa977b8bb8444ddaac731130f833de5df6eef610eb691580b96"
+  },
+  "actualRestorationRef": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\heuristic-v2-actual-restoration-cost-r2.json",
+    "sha256": "8aa3e5c00b410e51582f5db9ea5435c3a16d7ef77faf780311b5152ef0c4762b"
+  },
+  "parentProtocolRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\protocol.json",
+    "sha256": "605b2b5903b34792c338ef4de65029abce1a3eed0dd87ea6f680c17c32d4d3d9",
+    "identity": "d3a4b8333118b852a6b37c57c95e99c2449c2c279eb0b85b31a86b82c5326b55"
+  },
+  "inheritanceLedgerRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-actual-restoration-yGRvGF\\inheritance-ledger.json",
+    "sha256": "a173a0726c9b9b837752bb90014cbb09334f4185c111b26c3a4549d6f34d2d24"
+  },
+  "oldFailureLedgerRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-actual-restoration-yGRvGF\\old-failure-ledger.json",
+    "sha256": "08fdfab05048322ad88cf0d6e43366b91f8483b37f6e2046badb65757e8dd9d4"
+  },
+  "selectionCount": 109,
+  "inheritedCompleteCells": 1659,
+  "inheritedLabels": 93,
+  "pendingLabels": 16,
+  "missingKnownCells": 21,
+  "missingKnownComputations": [
+    {
+      "sampleId": "late-p4-s15-r4-validation-ply96",
+      "playerCount": 4,
+      "horizon": 12,
+      "response": "medium",
+      "computationCellIdentity": "781941c514de39fd3934da77568e18df12b05c350f4aa650bb1cb31e276f6ab1"
+    },
+    {
+      "sampleId": "late-p4-s15-r4-validation-ply128",
+      "playerCount": 4,
+      "horizon": 24,
+      "response": "simple",
+      "computationCellIdentity": "3986d53b76b01976c8caf1e7b3748f8fe442e2e8e6a85f1465a9e270dd555cf2"
+    },
+    {
+      "sampleId": "late-p4-s15-r4-validation-ply160",
+      "playerCount": 4,
+      "horizon": 24,
+      "response": "medium",
+      "computationCellIdentity": "8315bcfa3b0f15339baa5e4b2e218d512caf8dd6837ea353d26f212bfa53904c"
+    },
+    {
+      "sampleId": "late-p4-s15-r4-validation-ply192",
+      "playerCount": 4,
+      "horizon": 24,
+      "response": "simple",
+      "computationCellIdentity": "64daeb9db72f9de121557456cc8b52419858ba106550dd21393aeb56bd04a769"
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "playerCount": 5,
+      "horizon": 24,
+      "response": "simple",
+      "computationCellIdentity": "7913a500ab0f1c0e56c625898d73dbe07083094e9344bd83ea512861e5093cd2"
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "playerCount": 5,
+      "horizon": 12,
+      "response": "medium",
+      "computationCellIdentity": "168bb7b9db8089eaf62a952db5873a1bbfe534fac05f929673231f4db8f87b9b"
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "playerCount": 5,
+      "horizon": 12,
+      "response": "simple",
+      "computationCellIdentity": "e170d17e46579a09e506dd8eb067fdf8259efb054843dae262bc8bb43eba96f8"
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "playerCount": 5,
+      "horizon": 24,
+      "response": "medium",
+      "computationCellIdentity": "637295f5f62808a970e5d31ac64699dd28ee0392d3232da7a95d5b5a85231d09"
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "playerCount": 5,
+      "horizon": 24,
+      "response": "simple",
+      "computationCellIdentity": "86ec7c1b35fe67f8b12046011aada027e05ebb27a21ad423988a40fa008665ff"
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "playerCount": 5,
+      "horizon": 12,
+      "response": "medium",
+      "computationCellIdentity": "e773a2baa0cdf05bfb34c20b264d86bbdea9b1059b7ad124dfdbd1f3ce6ce837"
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "playerCount": 5,
+      "horizon": 12,
+      "response": "simple",
+      "computationCellIdentity": "8605932bc7fed64f7e48cd2a1d00d05702a3e3e346c03bca98b28bdc0dfa48a7"
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "playerCount": 5,
+      "horizon": 24,
+      "response": "medium",
+      "computationCellIdentity": "1075bd4bdc0ee615d2d58f946378dfa91be300318a9a3a8389b86f2f3bb08371"
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "playerCount": 5,
+      "horizon": 24,
+      "response": "simple",
+      "computationCellIdentity": "e5d82139ade8e4acbe2d821c308be0314b77a094fdd660934fe75f5fcc6cec71"
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "playerCount": 5,
+      "horizon": 12,
+      "response": "medium",
+      "computationCellIdentity": "32c4d0f974e6f60af379952fd4a61f87836de15ef776630f49d90cfe6c150961"
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "playerCount": 5,
+      "horizon": 12,
+      "response": "simple",
+      "computationCellIdentity": "31e705e42b3d20bdff70ac06363a648590bd2f4ef884fadc3bbb680015020bfa"
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "playerCount": 5,
+      "horizon": 24,
+      "response": "medium",
+      "computationCellIdentity": "9f1c00dd3b1c20dab1b5cb4c6ccbed03fbd5cda35b69417a49b4c20d41aed874"
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "playerCount": 5,
+      "horizon": 24,
+      "response": "simple",
+      "computationCellIdentity": "9c053e5ed876f12f5b05d1d46d13d2a6c238352d2d6254b50fba396f244e0edf"
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "playerCount": 5,
+      "horizon": 12,
+      "response": "medium",
+      "computationCellIdentity": "360cabfecf1b1b2a135999a34118eaa734673affee1e40ec776152c0e6550a37"
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "playerCount": 5,
+      "horizon": 12,
+      "response": "simple",
+      "computationCellIdentity": "feba7f217e1c15b885a5dea7b8565fd83bfaf2479be49e4906977d332490dd9a"
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "playerCount": 5,
+      "horizon": 24,
+      "response": "medium",
+      "computationCellIdentity": "8d9621a32ee73794dcb5ea725964b12d63d05a7b3d22c96db94d7d74b306ab77"
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply32",
+      "playerCount": 5,
+      "horizon": 24,
+      "response": "simple",
+      "computationCellIdentity": "3ccc833732bebdd03899035197be45e40e4aaf19a0cf8d05eed57e8c93d62e2d"
+    }
+  ],
+  "pendingProposals": 11,
+  "pendingProposalStates": [
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply64",
+      "playerCount": 5
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply96",
+      "playerCount": 5
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply128",
+      "playerCount": 5
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply160",
+      "playerCount": 5
+    },
+    {
+      "sampleId": "late-p5-s15-r4-validation-ply192",
+      "playerCount": 5
+    },
+    {
+      "sampleId": "late-p6-s15-r4-validation-ply32",
+      "playerCount": 6
+    },
+    {
+      "sampleId": "late-p6-s15-r4-validation-ply64",
+      "playerCount": 6
+    },
+    {
+      "sampleId": "late-p6-s15-r4-validation-ply96",
+      "playerCount": 6
+    },
+    {
+      "sampleId": "late-p6-s15-r4-validation-ply128",
+      "playerCount": 6
+    },
+    {
+      "sampleId": "late-p6-s15-r4-validation-ply160",
+      "playerCount": 6
+    },
+    {
+      "sampleId": "late-p6-s15-r4-validation-ply192",
+      "playerCount": 6
+    }
+  ],
+  "maxCandidates": 8,
+  "maximumAdditionalCells": 373,
+  "oldCellsRehashed": 1363,
+  "observedCompletedV1CostByStratum": {
+    "p3-h12-medium": {
+      "wallMs": {
+        "count": 87,
+        "mean": 1250.057471264368,
+        "p50": 389,
+        "p90": 2004,
+        "p95": 2483,
+        "maximum": 24781
+      },
+      "activeMs": {
+        "count": 87,
+        "mean": 661.8235643678163,
+        "p50": 376.0018999999993,
+        "p90": 1741.9099000000024,
+        "p95": 2090.7636,
+        "maximum": 2999.6490999999987
+      }
+    },
+    "p3-h12-simple": {
+      "wallMs": {
+        "count": 87,
+        "mean": 1352.4252873563219,
+        "p50": 386,
+        "p90": 2114,
+        "p95": 2566,
+        "maximum": 25619
+      },
+      "activeMs": {
+        "count": 87,
+        "mean": 679.7673517241382,
+        "p50": 368.4315999999999,
+        "p90": 1923.743300000002,
+        "p95": 2200.6659999999993,
+        "maximum": 3960.3896999999997
+      }
+    },
+    "p3-h24-medium": {
+      "wallMs": {
+        "count": 87,
+        "mean": 2011.2988505747126,
+        "p50": 742,
+        "p90": 3884,
+        "p95": 6887,
+        "maximum": 24952
+      },
+      "activeMs": {
+        "count": 87,
+        "mean": 1165.5349103448277,
+        "p50": 725.3432999999968,
+        "p90": 2683.4928,
+        "p95": 2995.8395999999993,
+        "maximum": 6741.097600000001
+      }
+    },
+    "p3-h24-simple": {
+      "wallMs": {
+        "count": 87,
+        "mean": 1957.057471264368,
+        "p50": 720,
+        "p90": 2743,
+        "p95": 4290,
+        "maximum": 24231
+      },
+      "activeMs": {
+        "count": 87,
+        "mean": 1127.4228735632187,
+        "p50": 708.7330000000002,
+        "p90": 2387.4706000000006,
+        "p95": 2896.621799999997,
+        "maximum": 5268.999699999999
+      }
+    },
+    "p4-h12-medium": {
+      "wallMs": {
+        "count": 107,
+        "mean": 2519.2897196261683,
+        "p50": 1072,
+        "p90": 2507,
+        "p95": 12467,
+        "maximum": 28558
+      },
+      "activeMs": {
+        "count": 107,
+        "mean": 1122.5557971962617,
+        "p50": 1042.8445000000029,
+        "p90": 1857.6414000000004,
+        "p95": 2325.8002000000015,
+        "maximum": 2852.8032999999996
+      }
+    },
+    "p4-h12-simple": {
+      "wallMs": {
+        "count": 108,
+        "mean": 2275.296296296296,
+        "p50": 1081,
+        "p90": 2476,
+        "p95": 11126,
+        "maximum": 28371
+      },
+      "activeMs": {
+        "count": 108,
+        "mean": 1244.6009361111112,
+        "p50": 1033.2624000000014,
+        "p90": 2252.9966000000004,
+        "p95": 2465.3878000000004,
+        "maximum": 3683.0727000000024
+      }
+    },
+    "p4-h24-medium": {
+      "wallMs": {
+        "count": 107,
+        "mean": 5480.719626168225,
+        "p50": 2589,
+        "p90": 14065,
+        "p95": 27234,
+        "maximum": 29301
+      },
+      "activeMs": {
+        "count": 107,
+        "mean": 2425.9858130841126,
+        "p50": 2273.2337000000007,
+        "p90": 3478.74,
+        "p95": 3645.4071000000004,
+        "maximum": 4152.647199999999
+      }
+    },
+    "p4-h24-simple": {
+      "wallMs": {
+        "count": 106,
+        "mean": 5058.056603773585,
+        "p50": 2696,
+        "p90": 13570,
+        "p95": 26970,
+        "maximum": 29674
+      },
+      "activeMs": {
+        "count": 106,
+        "mean": 2461.990167924529,
+        "p50": 2317.6580999999987,
+        "p90": 3542.0905999999995,
+        "p95": 3726.2059999999983,
+        "maximum": 5071.835100000001
+      }
+    },
+    "p5-h12-medium": {
+      "wallMs": {
+        "count": 82,
+        "mean": 2193.9634146341464,
+        "p50": 988,
+        "p90": 2276,
+        "p95": 14598,
+        "maximum": 20613
+      },
+      "activeMs": {
+        "count": 82,
+        "mean": 1113.0593256097563,
+        "p50": 958.4884999999995,
+        "p90": 1975.8534,
+        "p95": 2221.2852000000003,
+        "maximum": 2319.255800000001
+      }
+    },
+    "p5-h12-simple": {
+      "wallMs": {
+        "count": 82,
+        "mean": 1471.4268292682927,
+        "p50": 878,
+        "p90": 2351,
+        "p95": 2483,
+        "maximum": 16285
+      },
+      "activeMs": {
+        "count": 82,
+        "mean": 1087.5267963414638,
+        "p50": 855.1101999999992,
+        "p90": 2205.0411999999997,
+        "p95": 2356.691999999999,
+        "maximum": 3245.6447000000007
+      }
+    },
+    "p5-h24-medium": {
+      "wallMs": {
+        "count": 82,
+        "mean": 4539.3536585365855,
+        "p50": 2204,
+        "p90": 16447,
+        "p95": 20214,
+        "maximum": 26046
+      },
+      "activeMs": {
+        "count": 82,
+        "mean": 2255.2158524390243,
+        "p50": 1968.6199000000015,
+        "p90": 3420.076799999999,
+        "p95": 3578.173999999999,
+        "maximum": 4511.3017999999975
+      }
+    },
+    "p5-h24-simple": {
+      "wallMs": {
+        "count": 81,
+        "mean": 4975.777777777777,
+        "p50": 2448,
+        "p90": 16716,
+        "p95": 20192,
+        "maximum": 25354
+      },
+      "activeMs": {
+        "count": 81,
+        "mean": 2274.0773259259245,
+        "p50": 2102.7691000000013,
+        "p90": 3267.9696999999996,
+        "p95": 3476.835500000001,
+        "maximum": 4991.262599999998
+      }
+    },
+    "p6-h12-medium": {
+      "wallMs": {
+        "count": 65,
+        "mean": 3681.646153846154,
+        "p50": 923,
+        "p90": 20841,
+        "p95": 21718,
+        "maximum": 25173
+      },
+      "activeMs": {
+        "count": 65,
+        "mean": 1082.05328,
+        "p50": 862.7158999999992,
+        "p90": 1921.1376000000018,
+        "p95": 2051.3984999999993,
+        "maximum": 2451.1393000000025
+      }
+    },
+    "p6-h12-simple": {
+      "wallMs": {
+        "count": 65,
+        "mean": 1641.5076923076922,
+        "p50": 806,
+        "p90": 1976,
+        "p95": 2203,
+        "maximum": 22312
+      },
+      "activeMs": {
+        "count": 65,
+        "mean": 963.6220061538459,
+        "p50": 795.2252999999982,
+        "p90": 1845.465400000001,
+        "p95": 2045.8689000000013,
+        "maximum": 2192.9811999999984
+      }
+    },
+    "p6-h24-medium": {
+      "wallMs": {
+        "count": 65,
+        "mean": 4926.246153846154,
+        "p50": 1870,
+        "p90": 22561,
+        "p95": 25275,
+        "maximum": 25813
+      },
+      "activeMs": {
+        "count": 65,
+        "mean": 1972.149793846154,
+        "p50": 1716.1394,
+        "p90": 3115.7621999999974,
+        "p95": 3304.3366000000024,
+        "maximum": 3630.0476000000017
+      }
+    },
+    "p6-h24-simple": {
+      "wallMs": {
+        "count": 65,
+        "mean": 5465.338461538461,
+        "p50": 1988,
+        "p90": 21807,
+        "p95": 22079,
+        "maximum": 25471
+      },
+      "activeMs": {
+        "count": 65,
+        "mean": 2076.5286015384618,
+        "p50": 1809.503099999998,
+        "p90": 3008.8250000000007,
+        "p95": 3391.783199999998,
+        "maximum": 3531.1072999999997
+      }
+    }
+  },
+  "costModel": {
+    "method": "For each missing known cell or maximum candidate slot, charge max(5s,2*observed same-player/horizon/response active p95), capped at unchanged 30s. Charge the full measured typed launch 11.248s for every segment although automatic restarts omit typed-launch layers; reserve 30s per new proposal.",
+    "histogram": {
+      "p4-h12-medium": {
+        "maximumCells": 1,
+        "planningCellMs": 5000
+      },
+      "p4-h24-simple": {
+        "maximumCells": 2,
+        "planningCellMs": 7452.411999999997
+      },
+      "p4-h24-medium": {
+        "maximumCells": 1,
+        "planningCellMs": 7290.814200000001
+      },
+      "p5-h24-simple": {
+        "maximumCells": 45,
+        "planningCellMs": 6953.671000000002
+      },
+      "p5-h12-medium": {
+        "maximumCells": 44,
+        "planningCellMs": 5000
+      },
+      "p5-h12-simple": {
+        "maximumCells": 44,
+        "planningCellMs": 5000
+      },
+      "p5-h24-medium": {
+        "maximumCells": 44,
+        "planningCellMs": 7156.347999999998
+      },
+      "p6-h12-medium": {
+        "maximumCells": 48,
+        "planningCellMs": 5000
+      },
+      "p6-h12-simple": {
+        "maximumCells": 48,
+        "planningCellMs": 5000
+      },
+      "p6-h24-medium": {
+        "maximumCells": 48,
+        "planningCellMs": 6608.673200000005
+      },
+      "p6-h24-simple": {
+        "maximumCells": 48,
+        "planningCellMs": 6783.566399999996
+      }
+    },
+    "conservativeWorkPerSegmentMs": 14752,
+    "cellWorkMs": 2217817.645999998,
+    "cellSegments": 151,
+    "proposalSegments": 11,
+    "projectedMs": 4369993.645999998,
+    "projectedWith25PercentReserveMs": 5462492.057499997,
+    "proposedTotalBudgetSeconds": 7200,
+    "maximumRawCellBudgetSeconds": 11190,
+    "limitations": [
+      "This is a planning estimate using completed old cells; old failed cells are preserved and excluded from percentiles, not assumed fast.",
+      "Unknown candidate counts use their fixed maximum of eight. Per-cell and global deadlines are hard stop limits, not a guarantee of completion.",
+      "The all-cells-at-30s envelope alone exceeds 7200s. Source/protocol changes, repeated no-progress exits, or a new exhausted fixed coverage bucket still fail closed."
+    ]
+  },
+  "pauseStop": "Create PAUSE or STOP in the eventual new run root; resume uses the original new deadline.",
+  "heldoutBodiesRead": 0,
+  "trainingStarted": false,
+  "realV2LabelJobStarted": false
+}

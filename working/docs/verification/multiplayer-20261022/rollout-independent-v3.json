@@ -1,0 +1,266 @@
+{
+  "status": "PASS_MULTIPLAYER_ROLLOUT_INDEPENDENT",
+  "sourceHashes": {
+    "../GameEngine.js": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "../AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "../MultiplayerRollout.js": "e367789674e78af40d39e8ebf7d70d19e2d2456cf80642a2981071d03389ed55",
+    "./verify-multiplayer-rollout-independent.mjs": "7a124044cf50b8f348e45773fc051f38b079c2c4dc36fae0c06f3568f5b7eb08"
+  },
+  "exhaustive": [
+    {
+      "players": 3,
+      "size": 5,
+      "prefixPlies": 0,
+      "legalRoots": 5,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 3,
+      "size": 5,
+      "prefixPlies": 5,
+      "legalRoots": 2,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 3,
+      "size": 7,
+      "prefixPlies": 0,
+      "legalRoots": 9,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 3,
+      "size": 7,
+      "prefixPlies": 5,
+      "legalRoots": 9,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 3,
+      "size": 7,
+      "prefixPlies": 10,
+      "legalRoots": 6,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 4,
+      "size": 5,
+      "prefixPlies": 0,
+      "legalRoots": 13,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 4,
+      "size": 5,
+      "prefixPlies": 5,
+      "legalRoots": 22,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 4,
+      "size": 5,
+      "prefixPlies": 10,
+      "legalRoots": 5,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 4,
+      "size": 7,
+      "prefixPlies": 0,
+      "legalRoots": 21,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 4,
+      "size": 7,
+      "prefixPlies": 5,
+      "legalRoots": 36,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 4,
+      "size": 7,
+      "prefixPlies": 10,
+      "legalRoots": 34,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 5,
+      "size": 5,
+      "prefixPlies": 0,
+      "legalRoots": 13,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 5,
+      "size": 5,
+      "prefixPlies": 5,
+      "legalRoots": 21,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 5,
+      "size": 5,
+      "prefixPlies": 10,
+      "legalRoots": 15,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 5,
+      "size": 7,
+      "prefixPlies": 0,
+      "legalRoots": 21,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 5,
+      "size": 7,
+      "prefixPlies": 5,
+      "legalRoots": 25,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 5,
+      "size": 7,
+      "prefixPlies": 10,
+      "legalRoots": 35,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 6,
+      "size": 5,
+      "prefixPlies": 0,
+      "legalRoots": 11,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 6,
+      "size": 5,
+      "prefixPlies": 5,
+      "legalRoots": 10,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 6,
+      "size": 5,
+      "prefixPlies": 10,
+      "legalRoots": 7,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 6,
+      "size": 7,
+      "prefixPlies": 0,
+      "legalRoots": 19,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 6,
+      "size": 7,
+      "prefixPlies": 5,
+      "legalRoots": 13,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    },
+    {
+      "players": 6,
+      "size": 7,
+      "prefixPlies": 10,
+      "legalRoots": 13,
+      "terminalLeaves": 0,
+      "callerUnchanged": true
+    }
+  ],
+  "selfish": [
+    {
+      "players": 3,
+      "legalRoots": 2,
+      "continuationActions": 11,
+      "actorRelativeReferenceMatched": true
+    },
+    {
+      "players": 4,
+      "legalRoots": 15,
+      "continuationActions": 90,
+      "actorRelativeReferenceMatched": true
+    },
+    {
+      "players": 5,
+      "legalRoots": 13,
+      "continuationActions": 78,
+      "actorRelativeReferenceMatched": true
+    },
+    {
+      "players": 6,
+      "legalRoots": 11,
+      "continuationActions": 66,
+      "actorRelativeReferenceMatched": true
+    }
+  ],
+  "terminalShares": [
+    {
+      "players": 3,
+      "share": 0.3333333333333333,
+      "exactCanonicalTie": true
+    },
+    {
+      "players": 4,
+      "share": 0.25,
+      "exactCanonicalTie": true
+    },
+    {
+      "players": 5,
+      "share": 0.2,
+      "exactCanonicalTie": true
+    },
+    {
+      "players": 6,
+      "share": 0.16666666666666666,
+      "exactCanonicalTie": true
+    }
+  ],
+  "deadlines": {
+    "lowBudgetPreservesSuppliedFallback": true,
+    "noSuppliedFallbackStillLegal": true,
+    "partialSecondPhaseReturnsCompleteFirstPhase": true,
+    "canonicalIndexRestoredAfterDeadline": true,
+    "canonicalIndexRestoredAfterException": true,
+    "nativeScorerMethodsPreserved": true,
+    "sourceStateUnchanged": true,
+    "subsequentEvaluationUnchanged": true,
+    "terminalDeadlineRestoresIndexAndReturnsSuppliedFallback": true
+  },
+  "canonicalCache": {
+    "sameStatesReuseScores": true,
+    "scoreCalls": 5,
+    "cacheHits": 5
+  },
+  "command": "node web/web前端/tests/verify-multiplayer-rollout-independent.mjs <new-report-path>",
+  "limitations": [
+    "Canonical zero-ply values and deterministic actor-relative rollout references, not strength evidence.",
+    "Injected deadlines verify cleanup and completed-phase fallback, not universal wall-clock bounds.",
+    "The independent reference shares the documented 16-feature definition; it enumerates canonical legal moves and fresh engines independently."
+  ]
+}

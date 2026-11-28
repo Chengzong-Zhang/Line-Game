@@ -1,0 +1,98 @@
+{
+  "schema": "lifeline-hard-early-comparison-screen-static-review-v1",
+  "reviewer": "multiplayer_training",
+  "reviewDateLocal": "2026-10-24",
+  "status": "NO_REMAINING_MUST_FIX_FOUND_WITHIN_DECLARED_STATIC_SCOPE",
+  "executionAdmitted": false,
+  "candidateAdopted": false,
+  "runId": null,
+  "method": "Independent source inspection of the new baseline observer and fixed-screen record analyzer against the frozen candidate and current Runtime, Rollout and Fallback source text. Final changes and exact byte identities were reread. No helper import, preparation call, transformation, generated module, analyzer invocation, fixture, game or timed request was executed.",
+  "bindings": [
+    {"path":"web/tools/experiments/hard-early-comparison-v1-baseline-observer.mjs","bytes":4230,"sha256":"42cf3a7bd67d2586559ef8693395045f84133a9c67449f9991520ac9e6dcf43a"},
+    {"path":"web/tools/experiments/hard-early-comparison-v1-screen-analysis.mjs","bytes":15565,"sha256":"3f9ad0af217f453a803b3fb58da03ece8f1ea09b0e5aa89c51b37a7136cdd632"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-screen-preparation.md","bytes":5764,"sha256":"c879c10a4efa4e35561faf190801b826f73709884dd9fc8b80941fae733a526c"},
+    {"path":"web/web前端/MultiplayerHardRuntime.js","bytes":4538,"sha256":"252452374945f9dcbb963a8201b83b163dbb8f8218542704aa20541c93f03c43"},
+    {"path":"web/web前端/MultiplayerHardRollout.js","bytes":21532,"sha256":"436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a"},
+    {"path":"web/web前端/MultiplayerHardFallback.js","bytes":9256,"sha256":"0df510a7455f94c64d1d77db61b0acc31e14fefea661e83b2eb1c3e47e46a753"},
+    {"path":"web/tools/experiments/hard-early-comparison-v1-candidate.mjs","bytes":17489,"sha256":"fdc0f1cef15ea72d75cb0452b51bce16e0515706d46ba5bc85d41a708caf6e33"}
+  ],
+  "findingsResolvedBeforeThisReceipt": [
+    {
+      "id":"SOURCE_DIGESTS_MUST_EXIST",
+      "finding":"Equality alone could accept two absent before/after source digests or two absent pair input-state digests.",
+      "resolution":"The final analyzer first requires sourceBeforeSha256, sourceAfterSha256 and input.stateSha256 to each be a lowercase 64-hex string, then checks source equality and within-pair input equality.",
+      "remainingBoundary":"Digest shape/equality is not a manifest identity check; the future bound runner must verify exact source and fixture bytes."
+    },
+    {
+      "id":"OBSERVATION_OVERHEAD_DISCLOSURE",
+      "finding":"There are two instrumentation assignment sites, each repeatedly reached after completed anchors or challengers, rather than only two assignments per request. Observation can change completed work under a deadline.",
+      "resolution":"Observer metadata, record-analysis output and preparation prose now explicitly include repeated assignment overhead and final object construction in reference request time, acknowledge deadline work can change, and reject an uninstrumented-product speed interpretation."
+    },
+    {
+      "id":"ACTUAL_PACKET_CONSISTENCY",
+      "finding":"A record should not accept duplicated ranked points or a baseline phase-completion flag inconsistent with the referenced actual phase.",
+      "resolution":"Final packet checks require unique ranked points, and baseline packet.phaseCompleted must equal the matched phase.completed."
+    },
+    {
+      "id":"V4_FALLBACK_IS_NOT_LINEAR_FULL_RANKING",
+      "finding":"The newly added unconditional fallback-only equality to fullRanking.slice(0,5) was invalid for V4. HardDeadlineFallbackV2 retains the linear fullRanking but may return a different completed V4 comparison result before Runtime exits without a Rollout publication.",
+      "resolution":"The analyzer now expressly requires fallbackSearch.algorithm === interruptible-original-linear. The preparation note restricts this helper to the fixed size15 linear-fallback screen and excludes small-board V4. Complete fallback-only output equality is valid within that declared branch; complete linear ranking parity remains independently checked between paired requests.",
+      "scope":"This record analyzer is not the verifier for the independent 14 rule, 46 publication or 18 numeric units, and must not be generalized to V4 without a separate actual-fallback record contract."
+    }
+  ],
+  "observerInspection": {
+    "result":"NO_REMAINING_MUST_FIX_FOUND_WITHIN_DECLARED_SOURCE_SCOPE",
+    "declaredMode":{"publishCompletedComparisons":true,"horizons":[12,24],"responsePolicyCount":1},
+    "observations":[
+      "The helper checks exact Rollout input SHA256 before unique text replacements and has no top-level transformation or game import.",
+      "The phase pointer is written at the actual anchor and challenger published-assignment sites. A later entered phase or interrupted root cannot become the observed publication merely because it is the latest working phase.",
+      "The final observation refers to the actual published array and phase; it does not infer publication from the latest anchor, selected point changes or usedFallback.",
+      "Original anchor replacement, scoring, root order, continuation and publication conditions remain textually unchanged in the declared anytime branch. Deadline-dependent returned work is not claimed identical after instrumentation.",
+      "Runtime can return during fallback before constructing Rollout. The analyzer handles that distinct path with no observer marker, null legalRoots, no phases, zero comparisons and fallback-only/timedOut evidence."
+    ],
+    "observationFairness":{
+      "referenceInstrumented":true,
+      "overheadIncludedInReferenceRequestTime":true,
+      "deadlineWorkAmountMayChange":true,
+      "uninstrumentedProductSpeedClaimSupported":false,
+      "futureProtocolMustDiscloseAndBindInstrumentation":true
+    }
+  },
+  "recordAnalyzerInspection": {
+    "result":"NO_REMAINING_MUST_FIX_FOUND_WITHIN_DECLARED_FIXED_SCREEN_SCOPE",
+    "scope":{"players":[3,4,5,6],"turns":[96,128],"orders":["AB","BA"],"states":8,"pairs":16,"requests":32,"topN":5,"responsePolicyCount":1,"fallbackAlgorithm":"interruptible-original-linear"},
+    "observations":[
+      "The exact 32-request schedule, request and pair indices, players, turn, cell identity, side, order, order position and round are asserted. No score/action-dependent record filtering is present.",
+      "Candidate phases are limited to ordered horizons 0/12/24; baseline phases to 12/24. A deeper phase requires completion of the preceding full sweep. Comparisons are evaluatedRoots minus one and C0/C12/C24 remain distinct.",
+      "Published and working stages, final comparison packets, reference anchor-only, candidate proof-only, single-root and fallback-only states are represented separately. Returned moves must match the one actual packet when a packet exists.",
+      "Candidate firstComparisonMs and stage are validated against whether any comparison completed. Baseline first-comparison time is unobserved/null and is not reconstructed.",
+      "Complete linear fallback rankings are checked against baseline candidate counts; fallback-only returns are checked against their top five entries; paired full rankings are compared only when both baselines completed.",
+      "The returned status is REQUEST_RECORD_ANALYSIS_ONLY and strengthVerified, productAdmitted and standaloneExecutionAdmission remain false even when finite work gates hold."
+    ],
+    "finiteGates":{
+      "candidatePublication":"For each of p4, p5 and p6, at least two of four candidate requests must end with a packet containing a completed comparison.",
+      "zeroComparisons":"Total candidate zero-comparison requests must strictly decrease, with no increase for any player count.",
+      "deepCounts":"C12 and C24 are each protected separately, both overall and for every player count.",
+      "latency":"Every baseline and candidate request must be at most 1000 ms. Candidate median must be at most 1.05 * max(650, baseline median), overall and for every player count.",
+      "disclosure":"All pairs, cells and both order groups are reported. Count ratios are null when the reference count is zero."
+    }
+  },
+  "syntaxEvidence": {
+    "source":"Parent-reported node --check exit 0 for both new helpers, including the final analyzer correction.",
+    "independentlyRepeated":false,
+    "boundary":"Parsing helper source does not validate replacement anchors, generated-module syntax, record assertions or runtime behavior."
+  },
+  "remainingExecutionRequirements":[
+    "The future protocol and manifest must bind the exact baseline instrumentation, candidate transformation, source/config bytes, eight input states and runtime dependency closure. Digest equality in rows cannot provide this binding alone.",
+    "The runner must independently establish native move legality and complete caller source value/reference/descriptor preservation; the analyzer checks supplied receipts rather than executing these checks.",
+    "All independent correctness, numeric and tactical units must be executed with no skipped units under an admitted finite suite. Actual all-root and unrestricted later-response tactical adoption criteria remain outside this review.",
+    "Durable incremental persistence, child exit status, held process identity/reaping, no STOP/error/outer timeout, and the 45/48/49.5/50-second closure including report write require a separate reviewed execution wrapper.",
+    "Neither helper has been imported or invoked during this review; no generated modules, cases, timing data or gain claims exist from this review."
+  ],
+  "reviewExecutionCounts": {
+    "candidateTransformCalls":0,"observerPrepareCalls":0,"analyzerCalls":0,
+    "generatedGameModules":0,"gameImports":0,"ruleCases":0,"publicationCases":0,"numericCases":0,
+    "tacticalPaths":0,"timedRequests":0,"training":0,"browserRuns":0,"productWrites":0
+  },
+  "claimBoundary":"Independent static preparation review only. No new AI benefit, strength, latency, training, browser, product-adoption, deployment or standalone execution admission is established."
+}

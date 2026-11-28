@@ -1,0 +1,154 @@
+{
+  "status": "PASS_WEB_MINIGAME_COMPILED_WORKER_RECONNECTION_PARITY",
+  "positions": 8,
+  "engineSha256": "cd2409dd18d29c81cc6cb092d9b1b65d5cdb1561eddef4e3018abfe79ed4d6bb",
+  "workerSha256": "3c6f4707aa5d7e23bfa45824e21670e4fc7365ffb352fa71efc569c20a33a2c1",
+  "serverProbes": [
+    {
+      "payload": {
+        "settings": {
+          "gridSize": 5,
+          "playerCount": 4,
+          "boardShape": "hexagon",
+          "startPlayer": "BLACK",
+          "rulesVersion": "territory-v2",
+          "initialPositions": {
+            "BLACK": [
+              2,
+              4
+            ],
+            "WHITE": [
+              4,
+              0
+            ],
+            "PURPLE": [
+              8,
+              2
+            ],
+            "GREEN": [
+              6,
+              6
+            ]
+          }
+        },
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              6,
+              4
+            ]
+          },
+          {
+            "type": "skip"
+          },
+          {
+            "type": "skip"
+          },
+          {
+            "type": "skip"
+          },
+          {
+            "type": "move",
+            "point": [
+              2,
+              8
+            ]
+          },
+          {
+            "type": "move",
+            "point": [
+              4,
+              4
+            ]
+          }
+        ],
+        "action": {
+          "type": "move",
+          "point": [
+            4,
+            2
+          ]
+        }
+      },
+      "expectedStateHash": "sha256:b8f7a76b8463097ba091b52bfca9678b8bb2853bbded34152e2d80c8ec0d9644"
+    },
+    {
+      "payload": {
+        "settings": {
+          "gridSize": 5,
+          "playerCount": 4,
+          "boardShape": "hexagon",
+          "startPlayer": "BLACK",
+          "rulesVersion": "territory-v2",
+          "initialPositions": {
+            "BLACK": [
+              2,
+              4
+            ],
+            "WHITE": [
+              4,
+              0
+            ],
+            "PURPLE": [
+              8,
+              2
+            ],
+            "GREEN": [
+              6,
+              6
+            ]
+          }
+        },
+        "actions": [
+          {
+            "type": "move",
+            "point": [
+              6,
+              4
+            ]
+          },
+          {
+            "type": "skip"
+          },
+          {
+            "type": "skip"
+          },
+          {
+            "type": "skip"
+          },
+          {
+            "type": "move",
+            "point": [
+              2,
+              8
+            ]
+          },
+          {
+            "type": "move",
+            "point": [
+              4,
+              4
+            ]
+          },
+          {
+            "type": "move",
+            "point": [
+              4,
+              2
+            ]
+          }
+        ],
+        "action": {
+          "type": "move",
+          "point": [
+            4,
+            6
+          ]
+        }
+      },
+      "expectedStateHash": "sha256:58fabf2b756e92e1161823b4ceabdb669ad7f9dc079039b123308199937b8b6e"
+    }
+  ],
+  "boundary": "Node execution of frozen candidates; no physical-device claim"
+}

@@ -1,0 +1,134 @@
+{
+  "status": "PASS",
+  "scope": "Exact engine computation only; not browser or device frame latency",
+  "hashes": {
+    "baseline": "cd2409dd18d29c81cc6cb092d9b1b65d5cdb1561eddef4e3018abfe79ed4d6bb",
+    "current": "cd2409dd18d29c81cc6cb092d9b1b65d5cdb1561eddef4e3018abfe79ed4d6bb"
+  },
+  "cases": [
+    {
+      "name": "triangle-15-two",
+      "turn": 20,
+      "points": 120,
+      "methods": {
+        "_computeRawTerritory": {
+          "calls": 2,
+          "ms": 431.889
+        },
+        "_bfsFromSource": {
+          "calls": 110,
+          "ms": 3.953600000000023
+        },
+        "_getCoveredPoints": {
+          "calls": 12427,
+          "ms": 128.129199999996
+        },
+        "_getWallSetKey": {
+          "calls": 35967,
+          "ms": 42.121799999999666
+        },
+        "_hasBoundaryCycle": {
+          "calls": 13116,
+          "ms": 61.23479999999961
+        },
+        "_getCanonicalTerritoryTransforms": {
+          "calls": 2,
+          "ms": 0.10450000000000159
+        }
+      }
+    },
+    {
+      "name": "triangle-15-three",
+      "turn": 15,
+      "points": 120,
+      "methods": {
+        "_computeRawTerritory": {
+          "calls": 6,
+          "ms": 81.66729999999984
+        },
+        "_bfsFromSource": {
+          "calls": 112,
+          "ms": 3.4073000000005322
+        },
+        "_getCoveredPoints": {
+          "calls": 2633,
+          "ms": 24.17690000001221
+        },
+        "_getWallSetKey": {
+          "calls": 4501,
+          "ms": 5.227099999995744
+        },
+        "_hasBoundaryCycle": {
+          "calls": 2938,
+          "ms": 8.25689999999554
+        },
+        "_getCanonicalTerritoryTransforms": {
+          "calls": 3,
+          "ms": 0.024499999999989086
+        }
+      }
+    },
+    {
+      "name": "hexagon-9-six",
+      "turn": 72,
+      "points": 217,
+      "methods": {
+        "_computeRawTerritory": {
+          "calls": 12,
+          "ms": 810.9459000000011
+        },
+        "_bfsFromSource": {
+          "calls": 394,
+          "ms": 11.352200000000266
+        },
+        "_getCoveredPoints": {
+          "calls": 16990,
+          "ms": 226.34539999995195
+        },
+        "_getWallSetKey": {
+          "calls": 27764,
+          "ms": 159.43009999998367
+        },
+        "_hasBoundaryCycle": {
+          "calls": 17416,
+          "ms": 222.42179999998143
+        },
+        "_getCanonicalTerritoryTransforms": {
+          "calls": 6,
+          "ms": 1.1753999999996267
+        }
+      }
+    },
+    {
+      "name": "hexagon-15-six",
+      "turn": 72,
+      "points": 631,
+      "methods": {
+        "_computeRawTerritory": {
+          "calls": 12,
+          "ms": 824.0222999999996
+        },
+        "_bfsFromSource": {
+          "calls": 266,
+          "ms": 37.395000000004075
+        },
+        "_getCoveredPoints": {
+          "calls": 12311,
+          "ms": 361.63810000000285
+        },
+        "_getWallSetKey": {
+          "calls": 18760,
+          "ms": 134.24150000002373
+        },
+        "_hasBoundaryCycle": {
+          "calls": 12418,
+          "ms": 164.38319999997384
+        },
+        "_getCanonicalTerritoryTransforms": {
+          "calls": 6,
+          "ms": 0.6152000000010958
+        }
+      }
+    }
+  ]
+}

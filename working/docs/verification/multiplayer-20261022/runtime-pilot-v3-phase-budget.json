@@ -1,0 +1,5623 @@
+{
+  "status": "PASS_RECORDED_PHASE_BUDGET_DIAGNOSIS",
+  "evidenceTier": "DIAGNOSTIC_ONLY",
+  "manifestSha256": "da06c748c90dae09328a964688aeea0031578d40dddfce97f70b0c7054d93506",
+  "identity": "3cc8e44e0a831ede104e15f44fe8e7d923b36a545f7f1462e05007f702c36c20",
+  "byPlayerCount": [
+    {
+      "playerCount": 3,
+      "challengerPoints": 0.5,
+      "tiers": {
+        "ultimate": {
+          "decisions": 5,
+          "completedPhases": {
+            "12": 5,
+            "24": 5,
+            "36": 5
+          },
+          "phaseRates": {
+            "12": 1,
+            "24": 1,
+            "36": 1
+          },
+          "noCompletedPhase": 0,
+          "fallback": 5,
+          "timedOut": 0,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 5,
+            "min": 5.743699999991804,
+            "p50": 36.48170000000391,
+            "p95": 56.84619999997085,
+            "max": 72.4890000000014,
+            "mean": 36.18763999999501
+          },
+          "inferenceMs": {
+            "count": 5,
+            "min": 2.1766000000061467,
+            "p50": 2.555999999982305,
+            "p95": 2.585900000005495,
+            "max": 2.9712000000290573,
+            "mean": 2.5378000000026075
+          },
+          "inferenceBudgetFraction": {
+            "count": 5,
+            "min": 0.003348615384624841,
+            "p50": 0.003932307692280469,
+            "p95": 0.003978307692316146,
+            "max": 0.004571076923121626,
+            "mean": 0.0039043076923117037
+          },
+          "fallbackMs": {
+            "count": 5,
+            "min": 0.3283999999985099,
+            "p50": 16.005799999984447,
+            "p95": 23.241700000013225,
+            "max": 23.418899999989662,
+            "mean": 12.678579999995417
+          },
+          "rootPreparationMs": {
+            "count": 5,
+            "min": 0.6795999999740161,
+            "p50": 16.513299999991432,
+            "p95": 23.675300000002608,
+            "max": 24.28200000000652,
+            "mean": 13.22147999999579
+          },
+          "rootCandidates": {
+            "count": 5,
+            "min": 2,
+            "p50": 4,
+            "p95": 4,
+            "max": 5,
+            "mean": 3.4
+          },
+          "terminalLeaves": 51
+        },
+        "hard": {
+          "decisions": 11,
+          "completedPhases": {
+            "12": 11,
+            "24": 11,
+            "36": 0
+          },
+          "phaseRates": {
+            "12": 1,
+            "24": 1,
+            "36": 0
+          },
+          "noCompletedPhase": 0,
+          "fallback": 11,
+          "timedOut": 0,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 11,
+            "min": 2.413700000033714,
+            "p50": 24.35860000003595,
+            "p95": 47.898400000005495,
+            "max": 53.598500000021886,
+            "mean": 25.934645454552744
+          },
+          "inferenceMs": {
+            "count": 0
+          },
+          "inferenceBudgetFraction": {
+            "count": 0
+          },
+          "fallbackMs": {
+            "count": 11,
+            "min": 0.4100000000325963,
+            "p50": 14.847799999988638,
+            "p95": 25.215499999991152,
+            "max": 29.12650000001304,
+            "mean": 13.027509090903385
+          },
+          "rootPreparationMs": {
+            "count": 11,
+            "min": 0.7921000000205822,
+            "p50": 15.29590000002645,
+            "p95": 25.92319999996107,
+            "max": 29.632600000011735,
+            "mean": 13.538409090913113
+          },
+          "rootCandidates": {
+            "count": 11,
+            "min": 2,
+            "p50": 4,
+            "p95": 4,
+            "max": 5,
+            "mean": 3.3636363636363638
+          },
+          "terminalLeaves": 74
+        }
+      }
+    },
+    {
+      "playerCount": 4,
+      "challengerPoints": 0.5,
+      "tiers": {
+        "ultimate": {
+          "decisions": 32,
+          "completedPhases": {
+            "12": 30,
+            "24": 16,
+            "36": 13
+          },
+          "phaseRates": {
+            "12": 0.9375,
+            "24": 0.5,
+            "36": 0.40625
+          },
+          "noCompletedPhase": 2,
+          "fallback": 9,
+          "timedOut": 19,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 32,
+            "min": 53.31689999997616,
+            "p50": 650.1676999999909,
+            "p95": 650.5743999999831,
+            "max": 652.3912999999593,
+            "mean": 520.2470624999987
+          },
+          "inferenceMs": {
+            "count": 32,
+            "min": 6.906200000026729,
+            "p50": 9.088400000007823,
+            "p95": 14.804999999993015,
+            "max": 20.94079999998212,
+            "mean": 10.033615624995946
+          },
+          "inferenceBudgetFraction": {
+            "count": 32,
+            "min": 0.010624923076964199,
+            "p50": 0.013982153846165881,
+            "p95": 0.02277692307691233,
+            "max": 0.03221661538458787,
+            "mean": 0.015436331730762995
+          },
+          "fallbackMs": {
+            "count": 32,
+            "min": 0.8542000000015832,
+            "p50": 2.249500000034459,
+            "p95": 4.3291999999783,
+            "max": 7.023300000000745,
+            "mean": 2.542584374999933
+          },
+          "rootPreparationMs": {
+            "count": 32,
+            "min": 1.5965999999898486,
+            "p50": 4.087600000028033,
+            "p95": 7.143400000000838,
+            "max": 13.34529999998631,
+            "mean": 4.4922562500014465
+          },
+          "rootCandidates": {
+            "count": 32,
+            "min": 2,
+            "p50": 6,
+            "p95": 18,
+            "max": 22,
+            "mean": 8.375
+          },
+          "terminalLeaves": 70
+        },
+        "hard": {
+          "decisions": 94,
+          "completedPhases": {
+            "12": 91,
+            "24": 53,
+            "36": 0
+          },
+          "phaseRates": {
+            "12": 0.9680851063829787,
+            "24": 0.5638297872340425,
+            "36": 0
+          },
+          "noCompletedPhase": 3,
+          "fallback": 34,
+          "timedOut": 41,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 94,
+            "min": 30.355299999995623,
+            "p50": 498.9596999999485,
+            "p95": 650.8658999999752,
+            "max": 652.1891999999643,
+            "mean": 455.21427872339996
+          },
+          "inferenceMs": {
+            "count": 0
+          },
+          "inferenceBudgetFraction": {
+            "count": 0
+          },
+          "fallbackMs": {
+            "count": 94,
+            "min": 0.7362999999895692,
+            "p50": 2.316999999980908,
+            "p95": 4.052300000039395,
+            "max": 5.93670000002021,
+            "mean": 2.4604414893615187
+          },
+          "rootPreparationMs": {
+            "count": 94,
+            "min": 1.5812000000150874,
+            "p50": 4.162300000025425,
+            "p95": 7.03259999997681,
+            "max": 9.755000000004657,
+            "mean": 4.332978723404131
+          },
+          "rootCandidates": {
+            "count": 94,
+            "min": 2,
+            "p50": 5,
+            "p95": 16,
+            "max": 22,
+            "mean": 7.712765957446808
+          },
+          "terminalLeaves": 172
+        }
+      }
+    },
+    {
+      "playerCount": 5,
+      "challengerPoints": 0.5,
+      "tiers": {
+        "ultimate": {
+          "decisions": 23,
+          "completedPhases": {
+            "12": 23,
+            "24": 13,
+            "36": 10
+          },
+          "phaseRates": {
+            "12": 1,
+            "24": 0.5652173913043478,
+            "36": 0.43478260869565216
+          },
+          "noCompletedPhase": 0,
+          "fallback": 8,
+          "timedOut": 13,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 23,
+            "min": 84.66219999996247,
+            "p50": 650.1549000000232,
+            "p95": 650.9760000000242,
+            "max": 651.5601000000024,
+            "mean": 495.34186956522046
+          },
+          "inferenceMs": {
+            "count": 23,
+            "min": 6.605100000044331,
+            "p50": 9.098400000017136,
+            "p95": 9.899100000038743,
+            "max": 11.713300000003073,
+            "mean": 8.925552173914975
+          },
+          "inferenceBudgetFraction": {
+            "count": 23,
+            "min": 0.01016169230776051,
+            "p50": 0.013997538461564825,
+            "p95": 0.01522938461544422,
+            "max": 0.018020461538466266,
+            "mean": 0.01373161872909996
+          },
+          "fallbackMs": {
+            "count": 23,
+            "min": 0.5135000000009313,
+            "p50": 2.5450999999884516,
+            "p95": 3.6858999999822117,
+            "max": 3.8302000000257976,
+            "mean": 2.3341130434823953
+          },
+          "rootPreparationMs": {
+            "count": 23,
+            "min": 0.8870999999926426,
+            "p50": 4.224999999976717,
+            "p95": 5.775499999988824,
+            "max": 7.2489000000059605,
+            "mean": 4.06929565217022
+          },
+          "rootCandidates": {
+            "count": 23,
+            "min": 2,
+            "p50": 8,
+            "p95": 16,
+            "max": 17,
+            "mean": 8.478260869565217
+          },
+          "terminalLeaves": 104
+        },
+        "hard": {
+          "decisions": 87,
+          "completedPhases": {
+            "12": 87,
+            "24": 57,
+            "36": 0
+          },
+          "phaseRates": {
+            "12": 1,
+            "24": 0.6551724137931034,
+            "36": 0
+          },
+          "noCompletedPhase": 0,
+          "fallback": 35,
+          "timedOut": 30,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 87,
+            "min": 19.78129999997327,
+            "p50": 375.2925999999861,
+            "p95": 650.2306000000099,
+            "max": 661.2681999999913,
+            "mean": 390.78880344827905
+          },
+          "inferenceMs": {
+            "count": 0
+          },
+          "inferenceBudgetFraction": {
+            "count": 0
+          },
+          "fallbackMs": {
+            "count": 87,
+            "min": 0.5770000000484288,
+            "p50": 2.110500000009779,
+            "p95": 3.6547999999602325,
+            "max": 7.658799999975599,
+            "mean": 2.1295517241366837
+          },
+          "rootPreparationMs": {
+            "count": 87,
+            "min": 1.0459000000264496,
+            "p50": 3.8559999999706633,
+            "p95": 6.1652999999932945,
+            "max": 9.86099999997532,
+            "mean": 3.763606896549704
+          },
+          "rootCandidates": {
+            "count": 87,
+            "min": 2,
+            "p50": 5,
+            "p95": 16,
+            "max": 17,
+            "mean": 6.804597701149425
+          },
+          "terminalLeaves": 195
+        }
+      }
+    },
+    {
+      "playerCount": 6,
+      "challengerPoints": 0,
+      "tiers": {
+        "ultimate": {
+          "decisions": 19,
+          "completedPhases": {
+            "12": 19,
+            "24": 11,
+            "36": 7
+          },
+          "phaseRates": {
+            "12": 1,
+            "24": 0.5789473684210527,
+            "36": 0.3684210526315789
+          },
+          "noCompletedPhase": 0,
+          "fallback": 6,
+          "timedOut": 12,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 19,
+            "min": 72.89750000002095,
+            "p50": 650.1631000000052,
+            "p95": 650.8318999999901,
+            "max": 651.3323000000091,
+            "mean": 518.7832157894736
+          },
+          "inferenceMs": {
+            "count": 19,
+            "min": 6.276799999992363,
+            "p50": 8.584700000006706,
+            "p95": 18.626900000032037,
+            "max": 20.734299999952782,
+            "mean": 9.977215789472929
+          },
+          "inferenceBudgetFraction": {
+            "count": 19,
+            "min": 0.009656615384603636,
+            "p50": 0.013207230769241086,
+            "p95": 0.02865676923081852,
+            "max": 0.03189892307685043,
+            "mean": 0.015349562753035279
+          },
+          "fallbackMs": {
+            "count": 19,
+            "min": 0.9783999999635853,
+            "p50": 1.5305999999982305,
+            "p95": 3.300699999963399,
+            "max": 5.161400000040885,
+            "mean": 1.9361105263141278
+          },
+          "rootPreparationMs": {
+            "count": 19,
+            "min": 1.6052999999956228,
+            "p50": 2.8293999999877997,
+            "p95": 5.605999999970663,
+            "max": 6.6713000000454485,
+            "mean": 3.2066473684267534
+          },
+          "rootCandidates": {
+            "count": 19,
+            "min": 2,
+            "p50": 7,
+            "p95": 13,
+            "max": 14,
+            "mean": 6.842105263157895
+          },
+          "terminalLeaves": 53
+        },
+        "hard": {
+          "decisions": 98,
+          "completedPhases": {
+            "12": 97,
+            "24": 69,
+            "36": 0
+          },
+          "phaseRates": {
+            "12": 0.9897959183673469,
+            "24": 0.7040816326530612,
+            "36": 0
+          },
+          "noCompletedPhase": 1,
+          "fallback": 37,
+          "timedOut": 29,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 98,
+            "min": 31.97029999998631,
+            "p50": 366.89039999997476,
+            "p95": 650.5088000000105,
+            "max": 651.4320999999763,
+            "mean": 401.1100459183698
+          },
+          "inferenceMs": {
+            "count": 0
+          },
+          "inferenceBudgetFraction": {
+            "count": 0
+          },
+          "fallbackMs": {
+            "count": 98,
+            "min": 0.8017000000108965,
+            "p50": 2.2014000000199303,
+            "p95": 12.946200000005774,
+            "max": 46.39350000000559,
+            "mean": 3.6488244897966293
+          },
+          "rootPreparationMs": {
+            "count": 98,
+            "min": 1.478000000002794,
+            "p50": 3.8193000000319444,
+            "p95": 15.055300000007264,
+            "max": 70.86050000000978,
+            "mean": 5.6899224489823945
+          },
+          "rootCandidates": {
+            "count": 98,
+            "min": 2,
+            "p50": 4,
+            "p95": 13,
+            "max": 20,
+            "mean": 5.938775510204081
+          },
+          "terminalLeaves": 198
+        }
+      }
+    }
+  ],
+  "overall": {
+    "ultimate": {
+      "decisions": 79,
+      "completedPhases": {
+        "12": 77,
+        "24": 45,
+        "36": 35
+      },
+      "phaseRates": {
+        "12": 0.9746835443037974,
+        "24": 0.569620253164557,
+        "36": 0.4430379746835443
+      },
+      "noCompletedPhase": 2,
+      "fallback": 28,
+      "timedOut": 44,
+      "changed36From24": 0,
+      "elapsedMs": {
+        "count": 79,
+        "min": 5.743699999991804,
+        "p50": 650.1549000000232,
+        "p95": 650.9760000000242,
+        "max": 652.3912999999593,
+        "mean": 482.0074468354431
+      },
+      "inferenceMs": {
+        "count": 79,
+        "min": 2.1766000000061467,
+        "p50": 8.772200000006706,
+        "p95": 14.804999999993015,
+        "max": 20.94079999998212,
+        "mean": 9.223031645568524
+      },
+      "inferenceBudgetFraction": {
+        "count": 79,
+        "min": 0.003348615384624841,
+        "p50": 0.013495692307702624,
+        "p95": 0.02277692307691233,
+        "max": 0.03221661538458787,
+        "mean": 0.014189279454720805
+      },
+      "fallbackMs": {
+        "count": 79,
+        "min": 0.3283999999985099,
+        "p50": 2.226599999994505,
+        "p95": 5.161400000040885,
+        "max": 23.418899999989662,
+        "mean": 2.9775481012663096
+      },
+      "rootPreparationMs": {
+        "count": 79,
+        "min": 0.6795999999740161,
+        "p50": 3.6379000000306405,
+        "p95": 7.269900000013877,
+        "max": 24.28200000000652,
+        "mean": 4.6124012658234
+      },
+      "rootCandidates": {
+        "count": 79,
+        "min": 2,
+        "p50": 6,
+        "p95": 17,
+        "max": 22,
+        "mean": 7.7215189873417724
+      },
+      "terminalLeaves": 278
+    },
+    "hard": {
+      "decisions": 290,
+      "completedPhases": {
+        "12": 286,
+        "24": 190,
+        "36": 0
+      },
+      "phaseRates": {
+        "12": 0.9862068965517241,
+        "24": 0.6551724137931034,
+        "36": 0
+      },
+      "noCompletedPhase": 4,
+      "fallback": 117,
+      "timedOut": 100,
+      "changed36From24": 0,
+      "elapsedMs": {
+        "count": 290,
+        "min": 2.413700000033714,
+        "p50": 388.07970000000205,
+        "p95": 650.5853999999817,
+        "max": 661.2681999999913,
+        "mean": 401.32011620689724
+      },
+      "inferenceMs": {
+        "count": 0
+      },
+      "inferenceBudgetFraction": {
+        "count": 0
+      },
+      "fallbackMs": {
+        "count": 290,
+        "min": 0.4100000000325963,
+        "p50": 2.2014000000199303,
+        "p95": 6.637300000002142,
+        "max": 46.39350000000559,
+        "mean": 3.1635858620685555
+      },
+      "rootPreparationMs": {
+        "count": 290,
+        "min": 0.7921000000205822,
+        "p50": 3.9175999999861233,
+        "p95": 10.20339999999851,
+        "max": 70.86050000000978,
+        "mean": 4.9698920689659705
+      },
+      "rootCandidates": {
+        "count": 290,
+        "min": 2,
+        "p50": 5,
+        "p95": 16,
+        "max": 22,
+        "mean": 6.675862068965517
+      },
+      "terminalLeaves": 639
+    }
+  },
+  "games": [
+    {
+      "id": "ultimate-vs-hard-p3-seat0",
+      "sha256": "39f2d4106fc32c7fb050ce7d1888472ea89333db929a03a7eddc6e0232e72bb5",
+      "playerCount": 3,
+      "seat": 0,
+      "challengerShare": 0.5,
+      "outcome": {
+        "scores": {
+          "BLACK": 5,
+          "WHITE": 5,
+          "PURPLE": 4
+        },
+        "leaders": [
+          "BLACK",
+          "WHITE"
+        ],
+        "shares": {
+          "BLACK": 0.5,
+          "WHITE": 0.5,
+          "PURPLE": 0
+        }
+      },
+      "tiers": {
+        "ultimate": {
+          "decisions": 3,
+          "completedPhases": {
+            "12": 3,
+            "24": 3,
+            "36": 3
+          },
+          "phaseRates": {
+            "12": 1,
+            "24": 1,
+            "36": 1
+          },
+          "noCompletedPhase": 0,
+          "fallback": 3,
+          "timedOut": 0,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 3,
+            "min": 5.743699999991804,
+            "p50": 36.48170000000391,
+            "p95": 36.48170000000391,
+            "max": 72.4890000000014,
+            "mean": 38.23813333333237
+          },
+          "inferenceMs": {
+            "count": 3,
+            "min": 2.399299999990035,
+            "p50": 2.555999999982305,
+            "p95": 2.555999999982305,
+            "max": 2.585900000005495,
+            "mean": 2.513733333325945
+          },
+          "inferenceBudgetFraction": {
+            "count": 3,
+            "min": 0.003691230769215438,
+            "p50": 0.003932307692280469,
+            "p95": 0.003932307692280469,
+            "max": 0.003978307692316146,
+            "mean": 0.003867282051270684
+          },
+          "fallbackMs": {
+            "count": 3,
+            "min": 0.39809999999124557,
+            "p50": 16.005799999984447,
+            "p95": 16.005799999984447,
+            "max": 23.418899999989662,
+            "mean": 13.274266666655118
+          },
+          "rootPreparationMs": {
+            "count": 3,
+            "min": 0.9572000000043772,
+            "p50": 16.513299999991432,
+            "p95": 16.513299999991432,
+            "max": 24.28200000000652,
+            "mean": 13.917500000000777
+          },
+          "rootCandidates": {
+            "count": 3,
+            "min": 2,
+            "p50": 4,
+            "p95": 4,
+            "max": 5,
+            "mean": 3.6666666666666665
+          },
+          "terminalLeaves": 33
+        },
+        "hard": {
+          "decisions": 5,
+          "completedPhases": {
+            "12": 5,
+            "24": 5,
+            "36": 0
+          },
+          "phaseRates": {
+            "12": 1,
+            "24": 1,
+            "36": 0
+          },
+          "noCompletedPhase": 0,
+          "fallback": 5,
+          "timedOut": 0,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 5,
+            "min": 3.6182999999728054,
+            "p50": 24.35860000003595,
+            "p95": 41.54500000004191,
+            "max": 44.48499999998603,
+            "mean": 24.18084000000963
+          },
+          "inferenceMs": {
+            "count": 0
+          },
+          "inferenceBudgetFraction": {
+            "count": 0
+          },
+          "fallbackMs": {
+            "count": 5,
+            "min": 0.4128999999957159,
+            "p50": 15.07829999999376,
+            "p95": 20.0166999999783,
+            "max": 25.215499999991152,
+            "mean": 12.246339999989141
+          },
+          "rootPreparationMs": {
+            "count": 5,
+            "min": 0.8241000000271015,
+            "p50": 15.551800000015646,
+            "p95": 20.661800000001676,
+            "max": 25.92319999996107,
+            "mean": 12.774540000001434
+          },
+          "rootCandidates": {
+            "count": 5,
+            "min": 2,
+            "p50": 4,
+            "p95": 4,
+            "max": 4,
+            "mean": 3.2
+          },
+          "terminalLeaves": 32
+        }
+      },
+      "ultimateDecisions": [
+        {
+          "ordinal": 0,
+          "player": "BLACK",
+          "point": [
+            0,
+            2
+          ],
+          "elapsedMs": 72.4890000000014,
+          "inferenceMs": 2.585900000005495,
+          "fallbackMs": 23.418899999989662,
+          "rootPreparationMs": 24.28200000000652,
+          "legalRoots": 5,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 5,
+              "selectedPoint": [
+                0,
+                2
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                0,
+                2
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.5
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 5,
+              "selectedPoint": [
+                0,
+                2
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                0,
+                2
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.5
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 5,
+              "selectedPoint": [
+                0,
+                2
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                0,
+                2
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.5
+            }
+          ]
+        },
+        {
+          "ordinal": 3,
+          "player": "BLACK",
+          "point": [
+            1,
+            1
+          ],
+          "elapsedMs": 36.48170000000391,
+          "inferenceMs": 2.555999999982305,
+          "fallbackMs": 16.005799999984447,
+          "rootPreparationMs": 16.513299999991432,
+          "legalRoots": 4,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": [
+                1,
+                1
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                1,
+                1
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.5
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": [
+                1,
+                1
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                1,
+                1
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.5
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": [
+                1,
+                1
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                1,
+                1
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.5
+            }
+          ]
+        },
+        {
+          "ordinal": 7,
+          "player": "BLACK",
+          "point": [
+            1,
+            2
+          ],
+          "elapsedMs": 5.743699999991804,
+          "inferenceMs": 2.399299999990035,
+          "fallbackMs": 0.39809999999124557,
+          "rootPreparationMs": 0.9572000000043772,
+          "legalRoots": 2,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                1,
+                2
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                1,
+                2
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.5
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                1,
+                2
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                1,
+                2
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.5
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                1,
+                2
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                1,
+                2
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ultimate-vs-hard-p3-seat2",
+      "sha256": "06d390e71b8ae98f997329645cc9a335d026d6963702d0485da551793eabe222",
+      "playerCount": 3,
+      "seat": 2,
+      "challengerShare": 0,
+      "outcome": {
+        "scores": {
+          "BLACK": 5,
+          "WHITE": 5,
+          "PURPLE": 4
+        },
+        "leaders": [
+          "BLACK",
+          "WHITE"
+        ],
+        "shares": {
+          "BLACK": 0.5,
+          "WHITE": 0.5,
+          "PURPLE": 0
+        }
+      },
+      "tiers": {
+        "ultimate": {
+          "decisions": 2,
+          "completedPhases": {
+            "12": 2,
+            "24": 2,
+            "36": 2
+          },
+          "phaseRates": {
+            "12": 1,
+            "24": 1,
+            "36": 1
+          },
+          "noCompletedPhase": 0,
+          "fallback": 2,
+          "timedOut": 0,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 2,
+            "min": 9.377600000007078,
+            "p50": 9.377600000007078,
+            "p95": 9.377600000007078,
+            "max": 56.84619999997085,
+            "mean": 33.111899999988964
+          },
+          "inferenceMs": {
+            "count": 2,
+            "min": 2.1766000000061467,
+            "p50": 2.1766000000061467,
+            "p95": 2.1766000000061467,
+            "max": 2.9712000000290573,
+            "mean": 2.573900000017602
+          },
+          "inferenceBudgetFraction": {
+            "count": 2,
+            "min": 0.003348615384624841,
+            "p50": 0.003348615384624841,
+            "p95": 0.003348615384624841,
+            "max": 0.004571076923121626,
+            "mean": 0.003959846153873234
+          },
+          "fallbackMs": {
+            "count": 2,
+            "min": 0.3283999999985099,
+            "p50": 0.3283999999985099,
+            "p95": 0.3283999999985099,
+            "max": 23.241700000013225,
+            "mean": 11.785050000005867
+          },
+          "rootPreparationMs": {
+            "count": 2,
+            "min": 0.6795999999740161,
+            "p50": 0.6795999999740161,
+            "p95": 0.6795999999740161,
+            "max": 23.675300000002608,
+            "mean": 12.177449999988312
+          },
+          "rootCandidates": {
+            "count": 2,
+            "min": 2,
+            "p50": 2,
+            "p95": 2,
+            "max": 4,
+            "mean": 3
+          },
+          "terminalLeaves": 18
+        },
+        "hard": {
+          "decisions": 6,
+          "completedPhases": {
+            "12": 6,
+            "24": 6,
+            "36": 0
+          },
+          "phaseRates": {
+            "12": 1,
+            "24": 1,
+            "36": 0
+          },
+          "noCompletedPhase": 0,
+          "fallback": 6,
+          "timedOut": 0,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 6,
+            "min": 2.413700000033714,
+            "p50": 22.305599999963306,
+            "p95": 47.898400000005495,
+            "max": 53.598500000021886,
+            "mean": 27.39615000000534
+          },
+          "inferenceMs": {
+            "count": 0
+          },
+          "inferenceBudgetFraction": {
+            "count": 0
+          },
+          "fallbackMs": {
+            "count": 6,
+            "min": 0.4100000000325963,
+            "p50": 12.152200000011362,
+            "p95": 25.0791999999783,
+            "max": 29.12650000001304,
+            "mean": 13.67848333333192
+          },
+          "rootPreparationMs": {
+            "count": 6,
+            "min": 0.7921000000205822,
+            "p50": 12.76589999999851,
+            "p95": 25.480299999995623,
+            "max": 29.632600000011735,
+            "mean": 14.174966666672844
+          },
+          "rootCandidates": {
+            "count": 6,
+            "min": 2,
+            "p50": 4,
+            "p95": 4,
+            "max": 5,
+            "mean": 3.5
+          },
+          "terminalLeaves": 42
+        }
+      },
+      "ultimateDecisions": [
+        {
+          "ordinal": 2,
+          "player": "PURPLE",
+          "point": [
+            2,
+            0
+          ],
+          "elapsedMs": 56.84619999997085,
+          "inferenceMs": 2.1766000000061467,
+          "fallbackMs": 23.241700000013225,
+          "rootPreparationMs": 23.675300000002608,
+          "legalRoots": 4,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": [
+                2,
+                0
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                0
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": [
+                2,
+                0
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                0
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": [
+                2,
+                0
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                0
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 5,
+          "player": "PURPLE",
+          "point": [
+            3,
+            1
+          ],
+          "elapsedMs": 9.377600000007078,
+          "inferenceMs": 2.9712000000290573,
+          "fallbackMs": 0.3283999999985099,
+          "rootPreparationMs": 0.6795999999740161,
+          "legalRoots": 2,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                3,
+                1
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                3,
+                1
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                3,
+                1
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                3,
+                1
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                3,
+                1
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                3,
+                1
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ultimate-vs-hard-p4-seat0",
+      "sha256": "a3e668923899558f2767d762f53c2a182ac8d1ecc6d9342b4fca8812c70ec79f",
+      "playerCount": 4,
+      "seat": 0,
+      "challengerShare": 0,
+      "outcome": {
+        "scores": {
+          "BLACK": 7,
+          "WHITE": 16,
+          "PURPLE": 21,
+          "GREEN": 8
+        },
+        "leaders": [
+          "PURPLE"
+        ],
+        "shares": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 1,
+          "GREEN": 0
+        }
+      },
+      "tiers": {
+        "ultimate": {
+          "decisions": 13,
+          "completedPhases": {
+            "12": 12,
+            "24": 4,
+            "36": 4
+          },
+          "phaseRates": {
+            "12": 0.9230769230769231,
+            "24": 0.3076923076923077,
+            "36": 0.3076923076923077
+          },
+          "noCompletedPhase": 1,
+          "fallback": 3,
+          "timedOut": 9,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 13,
+            "min": 116.5454000000027,
+            "p50": 650.1676999999909,
+            "p95": 650.5741000000271,
+            "max": 650.7810999999638,
+            "mean": 554.1363230769236
+          },
+          "inferenceMs": {
+            "count": 13,
+            "min": 6.906200000026729,
+            "p50": 10.037899999995716,
+            "p95": 11.401299999968614,
+            "max": 14.034999999974389,
+            "mean": 9.79857692306933
+          },
+          "inferenceBudgetFraction": {
+            "count": 13,
+            "min": 0.010624923076964199,
+            "p50": 0.015442923076916486,
+            "p95": 0.01754046153841325,
+            "max": 0.02159230769226829,
+            "mean": 0.015074733727798969
+          },
+          "fallbackMs": {
+            "count": 13,
+            "min": 0.8542000000015832,
+            "p50": 3.217499999969732,
+            "p95": 4.0842999999877065,
+            "max": 4.628199999977369,
+            "mean": 2.875453846153015
+          },
+          "rootPreparationMs": {
+            "count": 13,
+            "min": 1.5965999999898486,
+            "p50": 5.081300000019837,
+            "p95": 7.143400000000838,
+            "max": 7.269900000013877,
+            "mean": 4.903600000001741
+          },
+          "rootCandidates": {
+            "count": 13,
+            "min": 2,
+            "p50": 9,
+            "p95": 16,
+            "max": 22,
+            "mean": 9.76923076923077
+          },
+          "terminalLeaves": 23
+        },
+        "hard": {
+          "decisions": 42,
+          "completedPhases": {
+            "12": 39,
+            "24": 22,
+            "36": 0
+          },
+          "phaseRates": {
+            "12": 0.9285714285714286,
+            "24": 0.5238095238095238,
+            "36": 0
+          },
+          "noCompletedPhase": 3,
+          "fallback": 20,
+          "timedOut": 20,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 42,
+            "min": 30.355299999995623,
+            "p50": 532.7434999999823,
+            "p95": 650.8658999999752,
+            "max": 651.7438999999431,
+            "mean": 448.681188095239
+          },
+          "inferenceMs": {
+            "count": 0
+          },
+          "inferenceBudgetFraction": {
+            "count": 0
+          },
+          "fallbackMs": {
+            "count": 42,
+            "min": 0.8932999999960884,
+            "p50": 2.1784999999799766,
+            "p95": 4.052300000039395,
+            "max": 5.147899999981746,
+            "mean": 2.4399357142933047
+          },
+          "rootPreparationMs": {
+            "count": 42,
+            "min": 1.6710999999777414,
+            "p50": 4.040999999968335,
+            "p95": 6.793400000024121,
+            "max": 9.265700000047218,
+            "mean": 4.320916666668684
+          },
+          "rootCandidates": {
+            "count": 42,
+            "min": 2,
+            "p50": 5,
+            "p95": 16,
+            "max": 18,
+            "mean": 7.857142857142857
+          },
+          "terminalLeaves": 91
+        }
+      },
+      "ultimateDecisions": [
+        {
+          "ordinal": 0,
+          "player": "BLACK",
+          "point": [
+            4,
+            3
+          ],
+          "elapsedMs": 650.2639000000199,
+          "inferenceMs": 6.906200000026729,
+          "fallbackMs": 3.2704000000376254,
+          "rootPreparationMs": 4.5442000000039116,
+          "legalRoots": 13,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 13,
+              "selectedPoint": [
+                4,
+                3
+              ],
+              "score": 0.5599354448359837,
+              "incumbentPoint": [
+                4,
+                6
+              ],
+              "incumbentScore": 0.10436552706272391,
+              "fallbackScore": 0.10436552706272391
+            }
+          ]
+        },
+        {
+          "ordinal": 4,
+          "player": "BLACK",
+          "point": [
+            4,
+            2
+          ],
+          "elapsedMs": 650.1434000000008,
+          "inferenceMs": 11.098899999982677,
+          "fallbackMs": 3.271599999978207,
+          "rootPreparationMs": 5.931199999991804,
+          "legalRoots": 22,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 22,
+              "selectedPoint": [
+                4,
+                2
+              ],
+              "score": 0.5977764605163474,
+              "incumbentPoint": [
+                8,
+                3
+              ],
+              "incumbentScore": 0.1936564849900273,
+              "fallbackScore": 0.1936564849900273
+            }
+          ]
+        },
+        {
+          "ordinal": 8,
+          "player": "BLACK",
+          "point": [
+            1,
+            3
+          ],
+          "elapsedMs": 650.1898999999976,
+          "inferenceMs": 8.979099999996834,
+          "fallbackMs": 3.217499999969732,
+          "rootPreparationMs": 5.596399999980349,
+          "legalRoots": 16,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 16,
+              "selectedPoint": [
+                1,
+                3
+              ],
+              "score": 0.7462001527151711,
+              "incumbentPoint": [
+                4,
+                6
+              ],
+              "incumbentScore": 0.09351151375146266,
+              "fallbackScore": 0.09351151375146266
+            }
+          ]
+        },
+        {
+          "ordinal": 12,
+          "player": "BLACK",
+          "point": [
+            1,
+            6
+          ],
+          "elapsedMs": 650.7810999999638,
+          "inferenceMs": 10.402600000030361,
+          "fallbackMs": 4.628199999977369,
+          "rootPreparationMs": 7.143400000000838,
+          "legalRoots": 13,
+          "usedFallback": true,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 13,
+              "selectedPoint": [
+                1,
+                6
+              ],
+              "score": 0.7755749651165526,
+              "incumbentPoint": [
+                1,
+                6
+              ],
+              "incumbentScore": 0.7755749651165526,
+              "fallbackScore": 0.7755749651165526
+            }
+          ]
+        },
+        {
+          "ordinal": 16,
+          "player": "BLACK",
+          "point": [
+            2,
+            6
+          ],
+          "elapsedMs": 650.1676999999909,
+          "inferenceMs": 10.11209999996936,
+          "fallbackMs": 2.76500000001397,
+          "rootPreparationMs": 5.081300000019837,
+          "legalRoots": 16,
+          "usedFallback": true,
+          "timedOut": true,
+          "completedPhases": []
+        },
+        {
+          "ordinal": 20,
+          "player": "BLACK",
+          "point": [
+            5,
+            0
+          ],
+          "elapsedMs": 650.1603000000468,
+          "inferenceMs": 10.82829999999376,
+          "fallbackMs": 3.589800000016112,
+          "rootPreparationMs": 5.750700000033248,
+          "legalRoots": 11,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 11,
+              "selectedPoint": [
+                5,
+                0
+              ],
+              "score": 0.6538916360391676,
+              "incumbentPoint": [
+                4,
+                4
+              ],
+              "incumbentScore": 0.2369211775853744,
+              "fallbackScore": 0.2369211775853744
+            }
+          ]
+        },
+        {
+          "ordinal": 24,
+          "player": "BLACK",
+          "point": [
+            0,
+            6
+          ],
+          "elapsedMs": 650.4873999999836,
+          "inferenceMs": 14.034999999974389,
+          "fallbackMs": 4.0842999999877065,
+          "rootPreparationMs": 7.269900000013877,
+          "legalRoots": 9,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 9,
+              "selectedPoint": [
+                0,
+                6
+              ],
+              "score": 0.6947806113944759,
+              "incumbentPoint": [
+                4,
+                4
+              ],
+              "incumbentScore": 0.18681623442734613,
+              "fallbackScore": 0.18681623442734613
+            }
+          ]
+        },
+        {
+          "ordinal": 28,
+          "player": "BLACK",
+          "point": [
+            5,
+            3
+          ],
+          "elapsedMs": 650.2313999999897,
+          "inferenceMs": 11.401299999968614,
+          "fallbackMs": 3.6876000000047497,
+          "rootPreparationMs": 6.741700000013225,
+          "legalRoots": 8,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 8,
+              "selectedPoint": [
+                5,
+                3
+              ],
+              "score": 0.6900568800090715,
+              "incumbentPoint": [
+                4,
+                4
+              ],
+              "incumbentScore": 0.37098739895208815,
+              "fallbackScore": 0.37098739895208815
+            }
+          ]
+        },
+        {
+          "ordinal": 32,
+          "player": "BLACK",
+          "point": [
+            1,
+            4
+          ],
+          "elapsedMs": 650.5741000000271,
+          "inferenceMs": 10.037899999995716,
+          "fallbackMs": 2.967000000004191,
+          "rootPreparationMs": 4.931999999971595,
+          "legalRoots": 8,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 8,
+              "selectedPoint": [
+                1,
+                4
+              ],
+              "score": 0.395502694157884,
+              "incumbentPoint": [
+                5,
+                5
+              ],
+              "incumbentScore": 0.2848024604089839,
+              "fallbackScore": 0.2848024604089839
+            }
+          ]
+        },
+        {
+          "ordinal": 36,
+          "player": "BLACK",
+          "point": [
+            4,
+            5
+          ],
+          "elapsedMs": 476.3489999999874,
+          "inferenceMs": 9.551500000001397,
+          "fallbackMs": 2.1576000000350177,
+          "rootPreparationMs": 3.3461999999708496,
+          "legalRoots": 3,
+          "usedFallback": false,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                4,
+                5
+              ],
+              "score": 0.43874474053638823,
+              "incumbentPoint": [
+                5,
+                5
+              ],
+              "incumbentScore": 0.33455922805599836,
+              "fallbackScore": 0.33455922805599836
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                4,
+                5
+              ],
+              "score": 0.05212166329576307,
+              "incumbentPoint": [
+                4,
+                5
+              ],
+              "incumbentScore": 0.05212166329576307,
+              "fallbackScore": 0.036597270136258526
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                4,
+                5
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                4,
+                5
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 39,
+          "player": "BLACK",
+          "point": null,
+          "elapsedMs": 405.7223000000231,
+          "inferenceMs": 8.004099999961909,
+          "fallbackMs": 1.6986000000033528,
+          "rootPreparationMs": 3.03080000000773,
+          "legalRoots": 3,
+          "usedFallback": false,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": null,
+              "score": 0.17706566319597222,
+              "incumbentPoint": [
+                5,
+                6
+              ],
+              "incumbentScore": 0.093367984241984,
+              "fallbackScore": 0.093367984241984
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": null,
+              "score": 1,
+              "incumbentPoint": null,
+              "incumbentScore": 1,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": null,
+              "score": 1,
+              "incumbentPoint": null,
+              "incumbentScore": 1,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 43,
+          "player": "BLACK",
+          "point": null,
+          "elapsedMs": 352.15629999997327,
+          "inferenceMs": 8.986800000013318,
+          "fallbackMs": 1.1890999999595806,
+          "rootPreparationMs": 2.7824000000255182,
+          "legalRoots": 3,
+          "usedFallback": false,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": null,
+              "score": 0.2575330391181294,
+              "incumbentPoint": [
+                5,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": null,
+              "score": 0,
+              "incumbentPoint": null,
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": null,
+              "score": 0,
+              "incumbentPoint": null,
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 47,
+          "player": "BLACK",
+          "point": [
+            5,
+            4
+          ],
+          "elapsedMs": 116.5454000000027,
+          "inferenceMs": 7.037699999986216,
+          "fallbackMs": 0.8542000000015832,
+          "rootPreparationMs": 1.5965999999898486,
+          "legalRoots": 2,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                5,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                5,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                5,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                5,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                5,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                5,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ultimate-vs-hard-p4-seat3",
+      "sha256": "d55bee61974ca8b0ec5d817de948c6475ceea2bd7b81019f33783c88bcf88ebf",
+      "playerCount": 4,
+      "seat": 3,
+      "challengerShare": 0.5,
+      "outcome": {
+        "scores": {
+          "BLACK": 9,
+          "WHITE": 20,
+          "PURPLE": 8,
+          "GREEN": 20
+        },
+        "leaders": [
+          "WHITE",
+          "GREEN"
+        ],
+        "shares": {
+          "BLACK": 0,
+          "WHITE": 0.5,
+          "PURPLE": 0,
+          "GREEN": 0.5
+        }
+      },
+      "tiers": {
+        "ultimate": {
+          "decisions": 19,
+          "completedPhases": {
+            "12": 18,
+            "24": 12,
+            "36": 9
+          },
+          "phaseRates": {
+            "12": 0.9473684210526315,
+            "24": 0.631578947368421,
+            "36": 0.47368421052631576
+          },
+          "noCompletedPhase": 1,
+          "fallback": 6,
+          "timedOut": 10,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 19,
+            "min": 53.31689999997616,
+            "p50": 650.169899999979,
+            "p95": 650.5743999999831,
+            "max": 652.3912999999593,
+            "mean": 497.059673684208
+          },
+          "inferenceMs": {
+            "count": 19,
+            "min": 7.210900000005495,
+            "p50": 8.711799999990035,
+            "p95": 15.618699999991804,
+            "max": 20.94079999998212,
+            "mean": 10.194431578945736
+          },
+          "inferenceBudgetFraction": {
+            "count": 19,
+            "min": 0.011093692307700761,
+            "p50": 0.0134027692307539,
+            "p95": 0.02402876923075662,
+            "max": 0.03221661538458787,
+            "mean": 0.015683740890685745
+          },
+          "fallbackMs": {
+            "count": 19,
+            "min": 0.8940000000293367,
+            "p50": 1.7234000000171363,
+            "p95": 4.3291999999783,
+            "max": 7.023300000000745,
+            "mean": 2.314831578947824
+          },
+          "rootPreparationMs": {
+            "count": 19,
+            "min": 1.7547999999951571,
+            "p50": 3.2078999999794178,
+            "p95": 6.555700000026263,
+            "max": 13.34529999998631,
+            "mean": 4.210810526317035
+          },
+          "rootCandidates": {
+            "count": 19,
+            "min": 2,
+            "p50": 5,
+            "p95": 18,
+            "max": 19,
+            "mean": 7.421052631578948
+          },
+          "terminalLeaves": 47
+        },
+        "hard": {
+          "decisions": 52,
+          "completedPhases": {
+            "12": 52,
+            "24": 31,
+            "36": 0
+          },
+          "phaseRates": {
+            "12": 1,
+            "24": 0.5961538461538461,
+            "36": 0
+          },
+          "noCompletedPhase": 0,
+          "fallback": 14,
+          "timedOut": 21,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 52,
+            "min": 80.64749999996275,
+            "p50": 470.90709999995306,
+            "p95": 650.5853999999817,
+            "max": 652.1891999999643,
+            "mean": 460.4910057692222
+          },
+          "inferenceMs": {
+            "count": 0
+          },
+          "inferenceBudgetFraction": {
+            "count": 0
+          },
+          "fallbackMs": {
+            "count": 52,
+            "min": 0.7362999999895692,
+            "p50": 2.316999999980908,
+            "p95": 3.5939999999827705,
+            "max": 5.93670000002021,
+            "mean": 2.477003846147384
+          },
+          "rootPreparationMs": {
+            "count": 52,
+            "min": 1.5812000000150874,
+            "p50": 4.320500000030734,
+            "p95": 6.152000000001863,
+            "max": 9.755000000004657,
+            "mean": 4.3427211538443
+          },
+          "rootCandidates": {
+            "count": 52,
+            "min": 2,
+            "p50": 5,
+            "p95": 16,
+            "max": 22,
+            "mean": 7.596153846153846
+          },
+          "terminalLeaves": 81
+        }
+      },
+      "ultimateDecisions": [
+        {
+          "ordinal": 3,
+          "player": "GREEN",
+          "point": [
+            0,
+            7
+          ],
+          "elapsedMs": 650.5743999999831,
+          "inferenceMs": 7.907900000049267,
+          "fallbackMs": 1.4035000000149012,
+          "rootPreparationMs": 2.28269999998156,
+          "legalRoots": 13,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 13,
+              "selectedPoint": [
+                0,
+                7
+              ],
+              "score": 0.4265641594337104,
+              "incumbentPoint": [
+                6,
+                2
+              ],
+              "incumbentScore": 0.05060866277420356,
+              "fallbackScore": 0.05060866277420356
+            }
+          ]
+        },
+        {
+          "ordinal": 7,
+          "player": "GREEN",
+          "point": [
+            3,
+            4
+          ],
+          "elapsedMs": 650.3623999999836,
+          "inferenceMs": 9.088400000007823,
+          "fallbackMs": 2.7937999999849126,
+          "rootPreparationMs": 4.815500000026077,
+          "legalRoots": 12,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 12,
+              "selectedPoint": [
+                3,
+                4
+              ],
+              "score": 0.42848421830496203,
+              "incumbentPoint": [
+                5,
+                3
+              ],
+              "incumbentScore": 0.3022288165692054,
+              "fallbackScore": 0.3022288165692054
+            }
+          ]
+        },
+        {
+          "ordinal": 11,
+          "player": "GREEN",
+          "point": [
+            0,
+            5
+          ],
+          "elapsedMs": 650.3957999999984,
+          "inferenceMs": 8.118599999987055,
+          "fallbackMs": 4.3291999999783,
+          "rootPreparationMs": 6.033400000014808,
+          "legalRoots": 18,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 18,
+              "selectedPoint": [
+                0,
+                5
+              ],
+              "score": 0.3337315964617904,
+              "incumbentPoint": [
+                3,
+                3
+              ],
+              "incumbentScore": 0.029679942015766993,
+              "fallbackScore": 0.029679942015766993
+            }
+          ]
+        },
+        {
+          "ordinal": 15,
+          "player": "GREEN",
+          "point": [
+            2,
+            8
+          ],
+          "elapsedMs": 650.3733000000357,
+          "inferenceMs": 7.776200000022072,
+          "fallbackMs": 3.6121999999741092,
+          "rootPreparationMs": 6.555700000026263,
+          "legalRoots": 19,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 19,
+              "selectedPoint": [
+                2,
+                8
+              ],
+              "score": 0.39513116893779315,
+              "incumbentPoint": [
+                5,
+                5
+              ],
+              "incumbentScore": 0.06843662456834734,
+              "fallbackScore": 0.06843662456834734
+            }
+          ]
+        },
+        {
+          "ordinal": 19,
+          "player": "GREEN",
+          "point": [
+            5,
+            5
+          ],
+          "elapsedMs": 650.2099000000162,
+          "inferenceMs": 15.618699999991804,
+          "fallbackMs": 7.023300000000745,
+          "rootPreparationMs": 13.34529999998631,
+          "legalRoots": 18,
+          "usedFallback": true,
+          "timedOut": true,
+          "completedPhases": []
+        },
+        {
+          "ordinal": 23,
+          "player": "GREEN",
+          "point": [
+            3,
+            7
+          ],
+          "elapsedMs": 650.1717000000062,
+          "inferenceMs": 7.872099999978673,
+          "fallbackMs": 2.8529999999445863,
+          "rootPreparationMs": 5.920099999988452,
+          "legalRoots": 11,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 11,
+              "selectedPoint": [
+                3,
+                7
+              ],
+              "score": 0.36765410780502905,
+              "incumbentPoint": [
+                3,
+                3
+              ],
+              "incumbentScore": 0.03946474549957455,
+              "fallbackScore": 0.03946474549957455
+            }
+          ]
+        },
+        {
+          "ordinal": 27,
+          "player": "GREEN",
+          "point": [
+            3,
+            5
+          ],
+          "elapsedMs": 650.5461999999825,
+          "inferenceMs": 8.383100000035483,
+          "fallbackMs": 1.604700000025332,
+          "rootPreparationMs": 3.065100000007078,
+          "legalRoots": 5,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 5,
+              "selectedPoint": [
+                1,
+                4
+              ],
+              "score": 0.31100852318148936,
+              "incumbentPoint": [
+                1,
+                4
+              ],
+              "incumbentScore": 0.31100852318148936,
+              "fallbackScore": 0.31100852318148936
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 5,
+              "selectedPoint": [
+                3,
+                5
+              ],
+              "score": 0.33087736776780463,
+              "incumbentPoint": [
+                1,
+                4
+              ],
+              "incumbentScore": 0.08761538393838687,
+              "fallbackScore": 0.08761538393838687
+            }
+          ]
+        },
+        {
+          "ordinal": 31,
+          "player": "GREEN",
+          "point": [
+            4,
+            5
+          ],
+          "elapsedMs": 405.9167000000016,
+          "inferenceMs": 7.971900000004098,
+          "fallbackMs": 0.9584999999497086,
+          "rootPreparationMs": 1.7547999999951571,
+          "legalRoots": 3,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                4,
+                5
+              ],
+              "score": 0.33656477956017805,
+              "incumbentPoint": [
+                4,
+                5
+              ],
+              "incumbentScore": 0.33656477956017805,
+              "fallbackScore": 0.33656477956017805
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                4,
+                5
+              ],
+              "score": 0.2828078907771056,
+              "incumbentPoint": [
+                4,
+                5
+              ],
+              "incumbentScore": 0.2828078907771056,
+              "fallbackScore": 0.2828078907771056
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                4,
+                5
+              ],
+              "score": 0.21831690018423744,
+              "incumbentPoint": [
+                4,
+                5
+              ],
+              "incumbentScore": 0.21831690018423744,
+              "fallbackScore": 0.21831690018423744
+            }
+          ]
+        },
+        {
+          "ordinal": 35,
+          "player": "GREEN",
+          "point": null,
+          "elapsedMs": 455.7415000000037,
+          "inferenceMs": 8.229500000015832,
+          "fallbackMs": 1.537899999995716,
+          "rootPreparationMs": 2.9451000000117347,
+          "legalRoots": 3,
+          "usedFallback": false,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                5,
+                5
+              ],
+              "score": 0.0473422439503425,
+              "incumbentPoint": [
+                5,
+                4
+              ],
+              "incumbentScore": 0.01115196278251116,
+              "fallbackScore": 0.01115196278251116
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": null,
+              "score": 0.22798107617991212,
+              "incumbentPoint": [
+                5,
+                5
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": null,
+              "score": 0.16990684427919484,
+              "incumbentPoint": null,
+              "incumbentScore": 0.16990684427919484,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 39,
+          "player": "GREEN",
+          "point": null,
+          "elapsedMs": 296.96389999997336,
+          "inferenceMs": 8.040500000002794,
+          "fallbackMs": 1.4455999999772757,
+          "rootPreparationMs": 2.319099999964237,
+          "legalRoots": 2,
+          "usedFallback": false,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": null,
+              "score": 0.10845238020020131,
+              "incumbentPoint": [
+                1,
+                6
+              ],
+              "incumbentScore": 0.05340462325961155,
+              "fallbackScore": 0.05340462325961155
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": null,
+              "score": 0.14202253952368335,
+              "incumbentPoint": null,
+              "incumbentScore": 0.14202253952368335,
+              "fallbackScore": 0.16072137996041821
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": null,
+              "score": 0,
+              "incumbentPoint": null,
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 43,
+          "player": "GREEN",
+          "point": [
+            1,
+            6
+          ],
+          "elapsedMs": 349.2460999999894,
+          "inferenceMs": 8.711799999990035,
+          "fallbackMs": 0.8940000000293367,
+          "rootPreparationMs": 1.8342999999877065,
+          "legalRoots": 2,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                1,
+                6
+              ],
+              "score": 0.13853641321268953,
+              "incumbentPoint": [
+                1,
+                6
+              ],
+              "incumbentScore": 0.13853641321268953,
+              "fallbackScore": 0.13853641321268953
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                1,
+                6
+              ],
+              "score": 0.08379344742943355,
+              "incumbentPoint": [
+                1,
+                6
+              ],
+              "incumbentScore": 0.08379344742943355,
+              "fallbackScore": 0.08379344742943355
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                1,
+                6
+              ],
+              "score": 0.024381419332365983,
+              "incumbentPoint": [
+                1,
+                6
+              ],
+              "incumbentScore": 0.024381419332365983,
+              "fallbackScore": 0.024381419332365983
+            }
+          ]
+        },
+        {
+          "ordinal": 47,
+          "player": "GREEN",
+          "point": [
+            0,
+            4
+          ],
+          "elapsedMs": 650.1978000000236,
+          "inferenceMs": 9.585999999952037,
+          "fallbackMs": 2.249500000034459,
+          "rootPreparationMs": 3.929500000027474,
+          "legalRoots": 6,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 6,
+              "selectedPoint": [
+                3,
+                5
+              ],
+              "score": 0.226604086356499,
+              "incumbentPoint": [
+                3,
+                5
+              ],
+              "incumbentScore": 0.226604086356499,
+              "fallbackScore": 0.226604086356499
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 6,
+              "selectedPoint": [
+                0,
+                4
+              ],
+              "score": 0.3947923148331356,
+              "incumbentPoint": [
+                3,
+                5
+              ],
+              "incumbentScore": 0.09977506615625642,
+              "fallbackScore": 0.09977506615625642
+            }
+          ]
+        },
+        {
+          "ordinal": 51,
+          "player": "GREEN",
+          "point": [
+            1,
+            4
+          ],
+          "elapsedMs": 531.1855000000214,
+          "inferenceMs": 7.210900000005495,
+          "fallbackMs": 1.6141000000061467,
+          "rootPreparationMs": 3.2078999999794178,
+          "legalRoots": 3,
+          "usedFallback": false,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                3,
+                5
+              ],
+              "score": 0.08913158115730799,
+              "incumbentPoint": [
+                3,
+                5
+              ],
+              "incumbentScore": 0.08913158115730799,
+              "fallbackScore": 0.08913158115730799
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                1,
+                4
+              ],
+              "score": 0.14497242641835525,
+              "incumbentPoint": [
+                3,
+                5
+              ],
+              "incumbentScore": 0.11982904630123019,
+              "fallbackScore": 0.11982904630123019
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                1,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                1,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 55,
+          "player": "GREEN",
+          "point": [
+            0,
+            4
+          ],
+          "elapsedMs": 650.169899999979,
+          "inferenceMs": 9.476399999985006,
+          "fallbackMs": 2.7577000000164844,
+          "rootPreparationMs": 4.852800000051502,
+          "legalRoots": 9,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 9,
+              "selectedPoint": [
+                0,
+                4
+              ],
+              "score": 0.28418204652451623,
+              "incumbentPoint": [
+                4,
+                4
+              ],
+              "incumbentScore": 0.046408845214520544,
+              "fallbackScore": 0.046408845214520544
+            }
+          ]
+        },
+        {
+          "ordinal": 59,
+          "player": "GREEN",
+          "point": [
+            3,
+            4
+          ],
+          "elapsedMs": 652.3912999999593,
+          "inferenceMs": 9.717899999988731,
+          "fallbackMs": 2.914199999999255,
+          "rootPreparationMs": 6.026500000036322,
+          "legalRoots": 5,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 5,
+              "selectedPoint": [
+                2,
+                5
+              ],
+              "score": 0.3425606369682088,
+              "incumbentPoint": [
+                4,
+                4
+              ],
+              "incumbentScore": 0.051615437569005,
+              "fallbackScore": 0.051615437569005
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 5,
+              "selectedPoint": [
+                3,
+                4
+              ],
+              "score": 0.032220398807153446,
+              "incumbentPoint": [
+                2,
+                5
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 63,
+          "player": "GREEN",
+          "point": [
+            2,
+            5
+          ],
+          "elapsedMs": 588.7889999999898,
+          "inferenceMs": 13.299300000013318,
+          "fallbackMs": 2.1233000000356697,
+          "rootPreparationMs": 4.087600000028033,
+          "legalRoots": 4,
+          "usedFallback": false,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": [
+                2,
+                5
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                3,
+                3
+              ],
+              "incumbentScore": 0.058698666257481456,
+              "fallbackScore": 0.058698666257481456
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": [
+                2,
+                5
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                2,
+                5
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.06512350658774058
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": [
+                2,
+                5
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                2,
+                5
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 65,
+          "player": "GREEN",
+          "point": [
+            3,
+            3
+          ],
+          "elapsedMs": 153.7221000000136,
+          "inferenceMs": 10.93919999996433,
+          "fallbackMs": 1.7234000000171363,
+          "rootPreparationMs": 3.116799999959767,
+          "legalRoots": 3,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                3,
+                3
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                3,
+                3
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.5
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                3,
+                3
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                3,
+                3
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.5
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                3,
+                3
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                3,
+                3
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.5
+            }
+          ]
+        },
+        {
+          "ordinal": 67,
+          "player": "GREEN",
+          "point": [
+            3,
+            2
+          ],
+          "elapsedMs": 103.85940000001574,
+          "inferenceMs": 20.94079999998212,
+          "fallbackMs": 1.1921999999904074,
+          "rootPreparationMs": 2.1117999999551103,
+          "legalRoots": 3,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                3,
+                2
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                3,
+                2
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.5
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                3,
+                2
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                3,
+                2
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.5
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                3,
+                2
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                3,
+                2
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.5
+            }
+          ]
+        },
+        {
+          "ordinal": 70,
+          "player": "GREEN",
+          "point": [
+            2,
+            2
+          ],
+          "elapsedMs": 53.31689999997616,
+          "inferenceMs": 14.804999999993015,
+          "fallbackMs": 0.9517000000341795,
+          "rootPreparationMs": 1.8013999999966472,
+          "legalRoots": 2,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                2,
+                2
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                2,
+                2
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.5
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                2,
+                2
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                2,
+                2
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.5
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                2,
+                2
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                2,
+                2
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ultimate-vs-hard-p5-seat0",
+      "sha256": "495f5862dc2b6f5b298f04988d0dbaeedbdc2e9f73bf27a6bfe881234fc8e569",
+      "playerCount": 5,
+      "seat": 0,
+      "challengerShare": 0.5,
+      "outcome": {
+        "scores": {
+          "BLACK": 13,
+          "WHITE": 12,
+          "PURPLE": 6,
+          "GREEN": 13,
+          "ORANGE": 12
+        },
+        "leaders": [
+          "BLACK",
+          "GREEN"
+        ],
+        "shares": {
+          "BLACK": 0.5,
+          "WHITE": 0,
+          "PURPLE": 0,
+          "GREEN": 0.5,
+          "ORANGE": 0
+        }
+      },
+      "tiers": {
+        "ultimate": {
+          "decisions": 12,
+          "completedPhases": {
+            "12": 12,
+            "24": 7,
+            "36": 6
+          },
+          "phaseRates": {
+            "12": 1,
+            "24": 0.5833333333333334,
+            "36": 0.5
+          },
+          "noCompletedPhase": 0,
+          "fallback": 3,
+          "timedOut": 6,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 12,
+            "min": 134.9890000000014,
+            "p50": 573.1616999999969,
+            "p95": 650.741800000018,
+            "max": 651.5126000000164,
+            "mean": 480.06359166667
+          },
+          "inferenceMs": {
+            "count": 12,
+            "min": 6.605100000044331,
+            "p50": 8.911499999987427,
+            "p95": 9.528699999966193,
+            "max": 9.734600000025239,
+            "mean": 8.675225000003897
+          },
+          "inferenceBudgetFraction": {
+            "count": 12,
+            "min": 0.01016169230776051,
+            "p50": 0.013709999999980658,
+            "p95": 0.014659538461486451,
+            "max": 0.014976307692346522,
+            "mean": 0.013346500000005998
+          },
+          "fallbackMs": {
+            "count": 12,
+            "min": 0.5135000000009313,
+            "p50": 2.2493000000249594,
+            "p95": 2.9552999999723397,
+            "max": 3.026499999978114,
+            "mean": 2.093416666655685
+          },
+          "rootPreparationMs": {
+            "count": 12,
+            "min": 0.8870999999926426,
+            "p50": 4.02900000003865,
+            "p95": 5.335699999995995,
+            "max": 5.775499999988824,
+            "mean": 3.757933333326946
+          },
+          "rootCandidates": {
+            "count": 12,
+            "min": 2,
+            "p50": 4,
+            "p95": 16,
+            "max": 17,
+            "mean": 7.916666666666667
+          },
+          "terminalLeaves": 43
+        },
+        "hard": {
+          "decisions": 45,
+          "completedPhases": {
+            "12": 45,
+            "24": 30,
+            "36": 0
+          },
+          "phaseRates": {
+            "12": 1,
+            "24": 0.6666666666666666,
+            "36": 0
+          },
+          "noCompletedPhase": 0,
+          "fallback": 17,
+          "timedOut": 15,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 45,
+            "min": 19.78129999997327,
+            "p50": 387.8869999999879,
+            "p95": 650.1957999999868,
+            "max": 650.5386999999755,
+            "mean": 393.4935777777806
+          },
+          "inferenceMs": {
+            "count": 0
+          },
+          "inferenceBudgetFraction": {
+            "count": 0
+          },
+          "fallbackMs": {
+            "count": 45,
+            "min": 0.5879999999888241,
+            "p50": 2.102900000056252,
+            "p95": 3.1475000000209548,
+            "max": 7.658799999975599,
+            "mean": 2.1708800000022164
+          },
+          "rootPreparationMs": {
+            "count": 45,
+            "min": 1.0658999999868684,
+            "p50": 3.8580000000074506,
+            "p95": 5.274899999960326,
+            "max": 9.86099999997532,
+            "mean": 3.807219999997566
+          },
+          "rootCandidates": {
+            "count": 45,
+            "min": 2,
+            "p50": 5,
+            "p95": 14,
+            "max": 17,
+            "mean": 6.644444444444445
+          },
+          "terminalLeaves": 101
+        }
+      },
+      "ultimateDecisions": [
+        {
+          "ordinal": 0,
+          "player": "BLACK",
+          "point": [
+            5,
+            0
+          ],
+          "elapsedMs": 651.5126000000164,
+          "inferenceMs": 8.261600000027101,
+          "fallbackMs": 2.760199999960605,
+          "rootPreparationMs": 4.869399999966845,
+          "legalRoots": 13,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 13,
+              "selectedPoint": [
+                5,
+                0
+              ],
+              "score": 0.33721000326188527,
+              "incumbentPoint": [
+                4,
+                6
+              ],
+              "incumbentScore": 0.20608438381601601,
+              "fallbackScore": 0.20608438381601601
+            }
+          ]
+        },
+        {
+          "ordinal": 5,
+          "player": "BLACK",
+          "point": [
+            5,
+            3
+          ],
+          "elapsedMs": 650.1549000000232,
+          "inferenceMs": 8.911499999987427,
+          "fallbackMs": 2.596399999980349,
+          "rootPreparationMs": 4.750800000037998,
+          "legalRoots": 17,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 17,
+              "selectedPoint": [
+                5,
+                3
+              ],
+              "score": 0.3669348543432756,
+              "incumbentPoint": [
+                0,
+                5
+              ],
+              "incumbentScore": 0.0690357287448523,
+              "fallbackScore": 0.0690357287448523
+            }
+          ]
+        },
+        {
+          "ordinal": 10,
+          "player": "BLACK",
+          "point": [
+            4,
+            2
+          ],
+          "elapsedMs": 650.1811000000453,
+          "inferenceMs": 9.370500000019092,
+          "fallbackMs": 2.5450999999884516,
+          "rootPreparationMs": 4.98519999999553,
+          "legalRoots": 16,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 16,
+              "selectedPoint": [
+                4,
+                2
+              ],
+              "score": 0.3898566857767647,
+              "incumbentPoint": [
+                6,
+                3
+              ],
+              "incumbentScore": 0.08338247417941498,
+              "fallbackScore": 0.08338247417941498
+            }
+          ]
+        },
+        {
+          "ordinal": 15,
+          "player": "BLACK",
+          "point": [
+            2,
+            2
+          ],
+          "elapsedMs": 650.1986000000034,
+          "inferenceMs": 9.205200000025798,
+          "fallbackMs": 2.848600000026636,
+          "rootPreparationMs": 5.775499999988824,
+          "legalRoots": 16,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 16,
+              "selectedPoint": [
+                2,
+                2
+              ],
+              "score": 0.31858586161570224,
+              "incumbentPoint": [
+                5,
+                6
+              ],
+              "incumbentScore": 0.061005563005521866,
+              "fallbackScore": 0.061005563005521866
+            }
+          ]
+        },
+        {
+          "ordinal": 20,
+          "player": "BLACK",
+          "point": [
+            1,
+            3
+          ],
+          "elapsedMs": 650.4967999999644,
+          "inferenceMs": 9.397200000006706,
+          "fallbackMs": 2.9552999999723397,
+          "rootPreparationMs": 5.027499999967404,
+          "legalRoots": 10,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 10,
+              "selectedPoint": [
+                1,
+                3
+              ],
+              "score": 0.4321759792184359,
+              "incumbentPoint": [
+                5,
+                6
+              ],
+              "incumbentScore": 0.16609671761622832,
+              "fallbackScore": 0.16609671761622832
+            }
+          ]
+        },
+        {
+          "ordinal": 25,
+          "player": "BLACK",
+          "point": [
+            3,
+            3
+          ],
+          "elapsedMs": 650.741800000018,
+          "inferenceMs": 9.528699999966193,
+          "fallbackMs": 2.005300000018906,
+          "rootPreparationMs": 3.194900000002235,
+          "legalRoots": 4,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": [
+                3,
+                3
+              ],
+              "score": 0.21689100463633113,
+              "incumbentPoint": [
+                1,
+                4
+              ],
+              "incumbentScore": 0.1443137911243065,
+              "fallbackScore": 0.1443137911243065
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": [
+                3,
+                3
+              ],
+              "score": 0.4823510645612379,
+              "incumbentPoint": [
+                3,
+                3
+              ],
+              "incumbentScore": 0.4823510645612379,
+              "fallbackScore": 0.25372646263170145
+            }
+          ]
+        },
+        {
+          "ordinal": 29,
+          "player": "BLACK",
+          "point": [
+            1,
+            4
+          ],
+          "elapsedMs": 317.0607000000309,
+          "inferenceMs": 9.734600000025239,
+          "fallbackMs": 1.2384999999776483,
+          "rootPreparationMs": 2.0838999999687076,
+          "legalRoots": 2,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                1,
+                4
+              ],
+              "score": 0.08912620742623674,
+              "incumbentPoint": [
+                1,
+                4
+              ],
+              "incumbentScore": 0.08912620742623674,
+              "fallbackScore": 0.08912620742623674
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                1,
+                4
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                1,
+                4
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.5
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                1,
+                4
+              ],
+              "score": 0.5,
+              "incumbentPoint": [
+                1,
+                4
+              ],
+              "incumbentScore": 0.5,
+              "fallbackScore": 0.5
+            }
+          ]
+        },
+        {
+          "ordinal": 34,
+          "player": "BLACK",
+          "point": [
+            1,
+            6
+          ],
+          "elapsedMs": 349.91459999996005,
+          "inferenceMs": 7.877500000002328,
+          "fallbackMs": 2.2493000000249594,
+          "rootPreparationMs": 4.02900000003865,
+          "legalRoots": 4,
+          "usedFallback": false,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": [
+                1,
+                6
+              ],
+              "score": 0.47720976592506237,
+              "incumbentPoint": [
+                4,
+                4
+              ],
+              "incumbentScore": 0.24424968049690637,
+              "fallbackScore": 0.24424968049690637
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": [
+                1,
+                6
+              ],
+              "score": 1,
+              "incumbentPoint": [
+                1,
+                6
+              ],
+              "incumbentScore": 1,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": [
+                1,
+                6
+              ],
+              "score": 1,
+              "incumbentPoint": [
+                1,
+                6
+              ],
+              "incumbentScore": 1,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 37,
+          "player": "BLACK",
+          "point": [
+            5,
+            3
+          ],
+          "elapsedMs": 573.1616999999969,
+          "inferenceMs": 9.494599999976344,
+          "fallbackMs": 3.026499999978114,
+          "rootPreparationMs": 5.335699999995995,
+          "legalRoots": 6,
+          "usedFallback": false,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 6,
+              "selectedPoint": [
+                5,
+                3
+              ],
+              "score": 0.34048828591111374,
+              "incumbentPoint": [
+                4,
+                5
+              ],
+              "incumbentScore": 0.21867325611057817,
+              "fallbackScore": 0.21867325611057817
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 6,
+              "selectedPoint": [
+                5,
+                3
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                5,
+                3
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 6,
+              "selectedPoint": [
+                5,
+                3
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                5,
+                3
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 41,
+          "player": "BLACK",
+          "point": [
+            0,
+            5
+          ],
+          "elapsedMs": 327.91580000001704,
+          "inferenceMs": 7.122099999978673,
+          "fallbackMs": 0.9524999999557622,
+          "rootPreparationMs": 1.7930000000051223,
+          "legalRoots": 3,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                0,
+                5
+              ],
+              "score": 0.2158950589058912,
+              "incumbentPoint": [
+                0,
+                5
+              ],
+              "incumbentScore": 0.2158950589058912,
+              "fallbackScore": 0.2158950589058912
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                0,
+                5
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                0,
+                5
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                0,
+                5
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                0,
+                5
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 45,
+          "player": "BLACK",
+          "point": null,
+          "elapsedMs": 154.4354999999632,
+          "inferenceMs": 6.605100000044331,
+          "fallbackMs": 0.5135000000009313,
+          "rootPreparationMs": 0.8870999999926426,
+          "legalRoots": 2,
+          "usedFallback": false,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": null,
+              "score": 0.13541979194805365,
+              "incumbentPoint": [
+                2,
+                5
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": null,
+              "score": 0,
+              "incumbentPoint": null,
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": null,
+              "score": 0,
+              "incumbentPoint": null,
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 48,
+          "player": "BLACK",
+          "point": [
+            2,
+            4
+          ],
+          "elapsedMs": 134.9890000000014,
+          "inferenceMs": 8.59409999998752,
+          "fallbackMs": 1.4297999999835156,
+          "rootPreparationMs": 2.363199999963399,
+          "legalRoots": 2,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                2,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                2,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                2,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ultimate-vs-hard-p5-seat4",
+      "sha256": "b0ede770866e7688a0fe8c5f8a34d5b5fe162c96ed866c95d95fabfe479dcc9f",
+      "playerCount": 5,
+      "seat": 4,
+      "challengerShare": 0,
+      "outcome": {
+        "scores": {
+          "BLACK": 21,
+          "WHITE": 12,
+          "PURPLE": 6,
+          "GREEN": 8,
+          "ORANGE": 9
+        },
+        "leaders": [
+          "BLACK"
+        ],
+        "shares": {
+          "BLACK": 1,
+          "WHITE": 0,
+          "PURPLE": 0,
+          "GREEN": 0,
+          "ORANGE": 0
+        }
+      },
+      "tiers": {
+        "ultimate": {
+          "decisions": 11,
+          "completedPhases": {
+            "12": 11,
+            "24": 6,
+            "36": 4
+          },
+          "phaseRates": {
+            "12": 1,
+            "24": 0.5454545454545454,
+            "36": 0.36363636363636365
+          },
+          "noCompletedPhase": 0,
+          "fallback": 5,
+          "timedOut": 7,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 11,
+            "min": 84.66219999996247,
+            "p50": 650.1672000000253,
+            "p95": 650.9760000000242,
+            "max": 651.5601000000024,
+            "mean": 512.0090818181845
+          },
+          "inferenceMs": {
+            "count": 11,
+            "min": 6.996699999959674,
+            "p50": 9.098400000017136,
+            "p95": 11.480099999986123,
+            "max": 11.713300000003073,
+            "mean": 9.198636363636153
+          },
+          "inferenceBudgetFraction": {
+            "count": 11,
+            "min": 0.010764153846091806,
+            "p50": 0.013997538461564825,
+            "p95": 0.017661692307670958,
+            "max": 0.018020461538466266,
+            "mean": 0.014151748251747925
+          },
+          "fallbackMs": {
+            "count": 11,
+            "min": 1.0129000000306405,
+            "p50": 2.591000000014901,
+            "p95": 3.737600000051316,
+            "max": 3.8302000000257976,
+            "mean": 2.5966909091115338
+          },
+          "rootPreparationMs": {
+            "count": 11,
+            "min": 2.0489999999990687,
+            "p50": 4.224999999976717,
+            "p95": 5.799400000018068,
+            "max": 7.2489000000059605,
+            "mean": 4.408963636362883
+          },
+          "rootCandidates": {
+            "count": 11,
+            "min": 2,
+            "p50": 11,
+            "p95": 14,
+            "max": 16,
+            "mean": 9.090909090909092
+          },
+          "terminalLeaves": 61
+        },
+        "hard": {
+          "decisions": 42,
+          "completedPhases": {
+            "12": 42,
+            "24": 27,
+            "36": 0
+          },
+          "phaseRates": {
+            "12": 1,
+            "24": 0.6428571428571429,
+            "36": 0
+          },
+          "noCompletedPhase": 0,
+          "fallback": 18,
+          "timedOut": 15,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 42,
+            "min": 28.052599999995437,
+            "p50": 372.3552000000491,
+            "p95": 650.2306000000099,
+            "max": 661.2681999999913,
+            "mean": 387.8908309523845
+          },
+          "inferenceMs": {
+            "count": 0
+          },
+          "inferenceBudgetFraction": {
+            "count": 0
+          },
+          "fallbackMs": {
+            "count": 42,
+            "min": 0.5770000000484288,
+            "p50": 2.110500000009779,
+            "p95": 3.212100000004284,
+            "max": 4.035800000012387,
+            "mean": 2.0852714285664704
+          },
+          "rootPreparationMs": {
+            "count": 42,
+            "min": 1.0459000000264496,
+            "p50": 3.4682000000029802,
+            "p95": 5.9614000000292435,
+            "max": 7.383100000035483,
+            "mean": 3.716878571426995
+          },
+          "rootCandidates": {
+            "count": 42,
+            "min": 2,
+            "p50": 5,
+            "p95": 16,
+            "max": 17,
+            "mean": 6.976190476190476
+          },
+          "terminalLeaves": 94
+        }
+      },
+      "ultimateDecisions": [
+        {
+          "ordinal": 4,
+          "player": "ORANGE",
+          "point": [
+            0,
+            4
+          ],
+          "elapsedMs": 650.9760000000242,
+          "inferenceMs": 7.856399999989662,
+          "fallbackMs": 2.2510999999940395,
+          "rootPreparationMs": 3.4315999999525957,
+          "legalRoots": 13,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 13,
+              "selectedPoint": [
+                0,
+                4
+              ],
+              "score": 0.12171482355314343,
+              "incumbentPoint": [
+                6,
+                2
+              ],
+              "incumbentScore": 0.08392563172283445,
+              "fallbackScore": 0.08392563172283445
+            }
+          ]
+        },
+        {
+          "ordinal": 9,
+          "player": "ORANGE",
+          "point": [
+            2,
+            8
+          ],
+          "elapsedMs": 650.203199999989,
+          "inferenceMs": 9.430999999982305,
+          "fallbackMs": 3.1317000000271946,
+          "rootPreparationMs": 5.675200000056066,
+          "legalRoots": 14,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 14,
+              "selectedPoint": [
+                2,
+                8
+              ],
+              "score": 0.474118353474628,
+              "incumbentPoint": [
+                3,
+                4
+              ],
+              "incumbentScore": 0.08115722805061573,
+              "fallbackScore": 0.08115722805061573
+            }
+          ]
+        },
+        {
+          "ordinal": 14,
+          "player": "ORANGE",
+          "point": [
+            2,
+            6
+          ],
+          "elapsedMs": 650.146699999983,
+          "inferenceMs": 6.996699999959674,
+          "fallbackMs": 3.737600000051316,
+          "rootPreparationMs": 5.609399999957532,
+          "legalRoots": 16,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 16,
+              "selectedPoint": [
+                2,
+                6
+              ],
+              "score": 0.663682248655883,
+              "incumbentPoint": [
+                2,
+                2
+              ],
+              "incumbentScore": 0.16943876998554566,
+              "fallbackScore": 0.16943876998554566
+            }
+          ]
+        },
+        {
+          "ordinal": 19,
+          "player": "ORANGE",
+          "point": [
+            2,
+            4
+          ],
+          "elapsedMs": 650.1672000000253,
+          "inferenceMs": 9.098400000017136,
+          "fallbackMs": 2.591000000014901,
+          "rootPreparationMs": 4.224999999976717,
+          "legalRoots": 13,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 13,
+              "selectedPoint": [
+                2,
+                4
+              ],
+              "score": 0.5084808952448917,
+              "incumbentPoint": [
+                2,
+                3
+              ],
+              "incumbentScore": 0.12428141396013176,
+              "fallbackScore": 0.12428141396013176
+            }
+          ]
+        },
+        {
+          "ordinal": 24,
+          "player": "ORANGE",
+          "point": [
+            3,
+            6
+          ],
+          "elapsedMs": 651.5601000000024,
+          "inferenceMs": 8.772200000006706,
+          "fallbackMs": 3.6858999999822117,
+          "rootPreparationMs": 5.799400000018068,
+          "legalRoots": 11,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 11,
+              "selectedPoint": [
+                3,
+                6
+              ],
+              "score": 0.5719930494254574,
+              "incumbentPoint": [
+                3,
+                4
+              ],
+              "incumbentScore": 0.0889261811113853,
+              "fallbackScore": 0.0889261811113853
+            }
+          ]
+        },
+        {
+          "ordinal": 29,
+          "player": "ORANGE",
+          "point": [
+            4,
+            5
+          ],
+          "elapsedMs": 650.568099999975,
+          "inferenceMs": 9.899100000038743,
+          "fallbackMs": 3.8302000000257976,
+          "rootPreparationMs": 5.37320000003092,
+          "legalRoots": 8,
+          "usedFallback": true,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 8,
+              "selectedPoint": [
+                1,
+                3
+              ],
+              "score": 0.5519843511286476,
+              "incumbentPoint": [
+                4,
+                5
+              ],
+              "incumbentScore": 0.11689481015442986,
+              "fallbackScore": 0.11689481015442986
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 8,
+              "selectedPoint": [
+                4,
+                5
+              ],
+              "score": 0.6349476246445683,
+              "incumbentPoint": [
+                1,
+                3
+              ],
+              "incumbentScore": 0.3175423330010808,
+              "fallbackScore": 0.6349476246445683
+            }
+          ]
+        },
+        {
+          "ordinal": 34,
+          "player": "ORANGE",
+          "point": [
+            3,
+            3
+          ],
+          "elapsedMs": 650.9493000000366,
+          "inferenceMs": 8.40610000002198,
+          "fallbackMs": 3.0912000000244007,
+          "rootPreparationMs": 7.2489000000059605,
+          "legalRoots": 11,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 11,
+              "selectedPoint": [
+                0,
+                6
+              ],
+              "score": 0.534366132903592,
+              "incumbentPoint": [
+                7,
+                2
+              ],
+              "incumbentScore": 0.18779497006482507,
+              "fallbackScore": 0.18779497006482507
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 11,
+              "selectedPoint": [
+                3,
+                3
+              ],
+              "score": 1,
+              "incumbentPoint": [
+                0,
+                6
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 1
+            }
+          ]
+        },
+        {
+          "ordinal": 39,
+          "player": "ORANGE",
+          "point": [
+            3,
+            2
+          ],
+          "elapsedMs": 600.830100000021,
+          "inferenceMs": 9.644199999980628,
+          "fallbackMs": 2.179200000013225,
+          "rootPreparationMs": 3.777699999976903,
+          "legalRoots": 6,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 6,
+              "selectedPoint": [
+                3,
+                2
+              ],
+              "score": 0.19748064382076044,
+              "incumbentPoint": [
+                3,
+                2
+              ],
+              "incumbentScore": 0.19748064382076044,
+              "fallbackScore": 0.19748064382076044
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 6,
+              "selectedPoint": [
+                3,
+                2
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                3,
+                2
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 6,
+              "selectedPoint": [
+                3,
+                2
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                3,
+                2
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 42,
+          "player": "ORANGE",
+          "point": [
+            0,
+            6
+          ],
+          "elapsedMs": 267.0454000000027,
+          "inferenceMs": 11.713300000003073,
+          "fallbackMs": 1.0129000000306405,
+          "rootPreparationMs": 2.0489999999990687,
+          "legalRoots": 3,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                0,
+                6
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                0,
+                6
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                0,
+                6
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                0,
+                6
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                0,
+                6
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                0,
+                6
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 45,
+          "player": "ORANGE",
+          "point": [
+            3,
+            4
+          ],
+          "elapsedMs": 124.99160000000848,
+          "inferenceMs": 7.8875000000116415,
+          "fallbackMs": 1.3636000000406057,
+          "rootPreparationMs": 2.267600000021048,
+          "legalRoots": 2,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                3,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                3,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                3,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                3,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                3,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                3,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 49,
+          "player": "ORANGE",
+          "point": [
+            7,
+            2
+          ],
+          "elapsedMs": 84.66219999996247,
+          "inferenceMs": 11.480099999986123,
+          "fallbackMs": 1.689200000022538,
+          "rootPreparationMs": 3.0415999999968335,
+          "legalRoots": 3,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                7,
+                2
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                7,
+                2
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                7,
+                2
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                7,
+                2
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 3,
+              "selectedPoint": [
+                7,
+                2
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                7,
+                2
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ultimate-vs-hard-p6-seat0",
+      "sha256": "c3e10f8bf3546e15f53d7f0c09fad688aa83fd95aeee4766586fd9270b1a0563",
+      "playerCount": 6,
+      "seat": 0,
+      "challengerShare": 0,
+      "outcome": {
+        "scores": {
+          "BLACK": 6,
+          "WHITE": 12,
+          "PURPLE": 13,
+          "GREEN": 5,
+          "ORANGE": 7,
+          "CYAN": 11
+        },
+        "leaders": [
+          "PURPLE"
+        ],
+        "shares": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 1,
+          "GREEN": 0,
+          "ORANGE": 0,
+          "CYAN": 0
+        }
+      },
+      "tiers": {
+        "ultimate": {
+          "decisions": 9,
+          "completedPhases": {
+            "12": 9,
+            "24": 5,
+            "36": 2
+          },
+          "phaseRates": {
+            "12": 1,
+            "24": 0.5555555555555556,
+            "36": 0.2222222222222222
+          },
+          "noCompletedPhase": 0,
+          "fallback": 2,
+          "timedOut": 7,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 9,
+            "min": 237.50720000005094,
+            "p50": 650.1837999999989,
+            "p95": 650.3188000000082,
+            "max": 650.8318999999901,
+            "mean": 575.1185888888948
+          },
+          "inferenceMs": {
+            "count": 9,
+            "min": 6.276799999992363,
+            "p50": 8.460199999972247,
+            "p95": 14.54270000004908,
+            "max": 18.626900000032037,
+            "mean": 9.994777777775502
+          },
+          "inferenceBudgetFraction": {
+            "count": 9,
+            "min": 0.009656615384603636,
+            "p50": 0.01301569230764961,
+            "p95": 0.022373384615460123,
+            "max": 0.02865676923081852,
+            "mean": 0.015376581196577692
+          },
+          "fallbackMs": {
+            "count": 9,
+            "min": 0.9783999999635853,
+            "p50": 1.82560000004014,
+            "p95": 2.59330000000773,
+            "max": 3.300699999963399,
+            "mean": 1.978277777774363
+          },
+          "rootPreparationMs": {
+            "count": 9,
+            "min": 1.6052999999956228,
+            "p50": 3.129000000015367,
+            "p95": 4.145299999974668,
+            "max": 5.605999999970663,
+            "mean": 3.3828777777833037
+          },
+          "rootCandidates": {
+            "count": 9,
+            "min": 2,
+            "p50": 8,
+            "p95": 11,
+            "max": 13,
+            "mean": 7.555555555555555
+          },
+          "terminalLeaves": 16
+        },
+        "hard": {
+          "decisions": 49,
+          "completedPhases": {
+            "12": 49,
+            "24": 35,
+            "36": 0
+          },
+          "phaseRates": {
+            "12": 1,
+            "24": 0.7142857142857143,
+            "36": 0
+          },
+          "noCompletedPhase": 0,
+          "fallback": 16,
+          "timedOut": 14,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 49,
+            "min": 36.44140000001062,
+            "p50": 482.83660000003874,
+            "p95": 650.6791000000085,
+            "max": 651.4320999999763,
+            "mean": 416.6958918367377
+          },
+          "inferenceMs": {
+            "count": 0
+          },
+          "inferenceBudgetFraction": {
+            "count": 0
+          },
+          "fallbackMs": {
+            "count": 49,
+            "min": 0.8017000000108965,
+            "p50": 2.3957999999984168,
+            "p95": 17.34570000000531,
+            "max": 46.39350000000559,
+            "mean": 4.834773469390822
+          },
+          "rootPreparationMs": {
+            "count": 49,
+            "min": 1.478000000002794,
+            "p50": 4.31429999996908,
+            "p95": 18.753499999991618,
+            "max": 70.86050000000978,
+            "mean": 7.156651020411174
+          },
+          "rootCandidates": {
+            "count": 49,
+            "min": 2,
+            "p50": 4,
+            "p95": 12,
+            "max": 16,
+            "mean": 5.857142857142857
+          },
+          "terminalLeaves": 95
+        }
+      },
+      "ultimateDecisions": [
+        {
+          "ordinal": 0,
+          "player": "BLACK",
+          "point": [
+            5,
+            0
+          ],
+          "elapsedMs": 650.1837999999989,
+          "inferenceMs": 6.276799999992363,
+          "fallbackMs": 1.531299999973271,
+          "rootPreparationMs": 3.129000000015367,
+          "legalRoots": 11,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 11,
+              "selectedPoint": [
+                6,
+                0
+              ],
+              "score": 0.41663804012252287,
+              "incumbentPoint": [
+                4,
+                6
+              ],
+              "incumbentScore": 0.1811995656989002,
+              "fallbackScore": 0.1811995656989002
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 11,
+              "selectedPoint": [
+                5,
+                0
+              ],
+              "score": 0.3761167816959953,
+              "incumbentPoint": [
+                6,
+                0
+              ],
+              "incumbentScore": 0.16067769715055055,
+              "fallbackScore": 0.07269349110457907
+            }
+          ]
+        },
+        {
+          "ordinal": 6,
+          "player": "BLACK",
+          "point": [
+            4,
+            2
+          ],
+          "elapsedMs": 650.2942000000039,
+          "inferenceMs": 7.255299999960698,
+          "fallbackMs": 1.82560000004014,
+          "rootPreparationMs": 3.0640000000130385,
+          "legalRoots": 10,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 10,
+              "selectedPoint": [
+                4,
+                2
+              ],
+              "score": 0.42721051953592176,
+              "incumbentPoint": [
+                5,
+                6
+              ],
+              "incumbentScore": 0.3306349073940385,
+              "fallbackScore": 0.3306349073940385
+            }
+          ]
+        },
+        {
+          "ordinal": 12,
+          "player": "BLACK",
+          "point": [
+            6,
+            2
+          ],
+          "elapsedMs": 650.1328000000212,
+          "inferenceMs": 8.460199999972247,
+          "fallbackMs": 2.414500000013504,
+          "rootPreparationMs": 3.618400000035763,
+          "legalRoots": 13,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 13,
+              "selectedPoint": [
+                6,
+                2
+              ],
+              "score": 0.4381389047740931,
+              "incumbentPoint": [
+                5,
+                6
+              ],
+              "incumbentScore": 0.23644868515799092,
+              "fallbackScore": 0.23644868515799092
+            }
+          ]
+        },
+        {
+          "ordinal": 18,
+          "player": "BLACK",
+          "point": [
+            3,
+            3
+          ],
+          "elapsedMs": 650.225299999991,
+          "inferenceMs": 8.584700000006706,
+          "fallbackMs": 2.226599999994505,
+          "rootPreparationMs": 3.6379000000306405,
+          "legalRoots": 8,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 8,
+              "selectedPoint": [
+                3,
+                3
+              ],
+              "score": 0.40782997525279757,
+              "incumbentPoint": [
+                6,
+                3
+              ],
+              "incumbentScore": 0.20478523789792696,
+              "fallbackScore": 0.20478523789792696
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 8,
+              "selectedPoint": [
+                3,
+                3
+              ],
+              "score": 0.28979890006742975,
+              "incumbentPoint": [
+                3,
+                3
+              ],
+              "incumbentScore": 0.28979890006742975,
+              "fallbackScore": 0.13624503932208107
+            }
+          ]
+        },
+        {
+          "ordinal": 24,
+          "player": "BLACK",
+          "point": [
+            4,
+            4
+          ],
+          "elapsedMs": 650.1362999999546,
+          "inferenceMs": 7.8030000000144355,
+          "fallbackMs": 2.59330000000773,
+          "rootPreparationMs": 4.145299999974668,
+          "legalRoots": 10,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 10,
+              "selectedPoint": [
+                4,
+                4
+              ],
+              "score": 0.2792298171711168,
+              "incumbentPoint": [
+                3,
+                6
+              ],
+              "incumbentScore": 0.18677064058391674,
+              "fallbackScore": 0.18677064058391674
+            }
+          ]
+        },
+        {
+          "ordinal": 30,
+          "player": "BLACK",
+          "point": [
+            5,
+            3
+          ],
+          "elapsedMs": 650.8318999999901,
+          "inferenceMs": 7.1732999999658205,
+          "fallbackMs": 1.43660000001546,
+          "rootPreparationMs": 2.9391000000177883,
+          "legalRoots": 7,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 7,
+              "selectedPoint": [
+                3,
+                6
+              ],
+              "score": 0.1900988700181368,
+              "incumbentPoint": [
+                3,
+                6
+              ],
+              "incumbentScore": 0.1900988700181368,
+              "fallbackScore": 0.1900988700181368
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 7,
+              "selectedPoint": [
+                5,
+                3
+              ],
+              "score": 0.25647522218244295,
+              "incumbentPoint": [
+                3,
+                6
+              ],
+              "incumbentScore": 0.2165950750194535,
+              "fallbackScore": 0.2165950750194535
+            }
+          ]
+        },
+        {
+          "ordinal": 36,
+          "player": "BLACK",
+          "point": [
+            2,
+            4
+          ],
+          "elapsedMs": 650.3188000000082,
+          "inferenceMs": 18.626900000032037,
+          "fallbackMs": 3.300699999963399,
+          "rootPreparationMs": 5.605999999970663,
+          "legalRoots": 5,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 5,
+              "selectedPoint": [
+                2,
+                4
+              ],
+              "score": 0.16416499215054448,
+              "incumbentPoint": [
+                4,
+                5
+              ],
+              "incumbentScore": 0.09907237798892221,
+              "fallbackScore": 0.09907237798892221
+            }
+          ]
+        },
+        {
+          "ordinal": 42,
+          "player": "BLACK",
+          "point": [
+            5,
+            3
+          ],
+          "elapsedMs": 386.43700000003446,
+          "inferenceMs": 14.54270000004908,
+          "fallbackMs": 0.9783999999635853,
+          "rootPreparationMs": 1.6052999999956228,
+          "legalRoots": 2,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                5,
+                3
+              ],
+              "score": 0.0820769010217327,
+              "incumbentPoint": [
+                5,
+                3
+              ],
+              "incumbentScore": 0.0820769010217327,
+              "fallbackScore": 0.0820769010217327
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                5,
+                3
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                5,
+                3
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                5,
+                3
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                5,
+                3
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 47,
+          "player": "BLACK",
+          "point": [
+            5,
+            4
+          ],
+          "elapsedMs": 237.50720000005094,
+          "inferenceMs": 11.230099999986123,
+          "fallbackMs": 1.4974999999976717,
+          "rootPreparationMs": 2.7008999999961816,
+          "legalRoots": 2,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                5,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                5,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                5,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                5,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                5,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                5,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ultimate-vs-hard-p6-seat5",
+      "sha256": "754a99884ee988cf9af4a6750bfde72b9e1eb1d0eda78cbfc599b8efe8dc83e6",
+      "playerCount": 6,
+      "seat": 5,
+      "challengerShare": 0,
+      "outcome": {
+        "scores": {
+          "BLACK": 9,
+          "WHITE": 10,
+          "PURPLE": 9,
+          "GREEN": 8,
+          "ORANGE": 11,
+          "CYAN": 9
+        },
+        "leaders": [
+          "ORANGE"
+        ],
+        "shares": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 0,
+          "GREEN": 0,
+          "ORANGE": 1,
+          "CYAN": 0
+        }
+      },
+      "tiers": {
+        "ultimate": {
+          "decisions": 10,
+          "completedPhases": {
+            "12": 10,
+            "24": 6,
+            "36": 5
+          },
+          "phaseRates": {
+            "12": 1,
+            "24": 0.6,
+            "36": 0.5
+          },
+          "noCompletedPhase": 0,
+          "fallback": 4,
+          "timedOut": 5,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 10,
+            "min": 72.89750000002095,
+            "p50": 599.8350999999675,
+            "p95": 650.6528999999864,
+            "max": 651.3323000000091,
+            "mean": 468.0813799999945
+          },
+          "inferenceMs": {
+            "count": 10,
+            "min": 7.926500000001397,
+            "p50": 8.585599999991246,
+            "p95": 9.867800000007264,
+            "max": 20.734299999952782,
+            "mean": 9.961410000000615
+          },
+          "inferenceBudgetFraction": {
+            "count": 10,
+            "min": 0.012194615384617535,
+            "p50": 0.013208615384601916,
+            "p95": 0.015181230769241945,
+            "max": 0.03189892307685043,
+            "mean": 0.015325246153847099
+          },
+          "fallbackMs": {
+            "count": 10,
+            "min": 1.0168999999877997,
+            "p50": 1.499599999981001,
+            "p95": 2.6229999999632128,
+            "max": 5.161400000040885,
+            "mean": 1.8981599999999161
+          },
+          "rootPreparationMs": {
+            "count": 10,
+            "min": 1.7972000000299886,
+            "p50": 2.4958999999798834,
+            "p95": 4.647300000011455,
+            "max": 6.6713000000454485,
+            "mean": 3.048040000005858
+          },
+          "rootCandidates": {
+            "count": 10,
+            "min": 2,
+            "p50": 5,
+            "p95": 10,
+            "max": 14,
+            "mean": 6.2
+          },
+          "terminalLeaves": 37
+        },
+        "hard": {
+          "decisions": 49,
+          "completedPhases": {
+            "12": 48,
+            "24": 34,
+            "36": 0
+          },
+          "phaseRates": {
+            "12": 0.9795918367346939,
+            "24": 0.6938775510204082,
+            "36": 0
+          },
+          "noCompletedPhase": 1,
+          "fallback": 21,
+          "timedOut": 15,
+          "changed36From24": 0,
+          "elapsedMs": {
+            "count": 49,
+            "min": 31.97029999998631,
+            "p50": 359.8798999999999,
+            "p95": 650.2995000000228,
+            "max": 650.4234999999753,
+            "mean": 385.52420000000194
+          },
+          "inferenceMs": {
+            "count": 0
+          },
+          "inferenceBudgetFraction": {
+            "count": 0
+          },
+          "fallbackMs": {
+            "count": 49,
+            "min": 0.9384999999892898,
+            "p50": 2.0745999999926426,
+            "p95": 3.9173000000300817,
+            "max": 13.708500000007916,
+            "mean": 2.462875510202436
+          },
+          "rootPreparationMs": {
+            "count": 49,
+            "min": 1.6667000000015832,
+            "p50": 3.6872999999905005,
+            "p95": 7.511900000041351,
+            "max": 15.055300000007264,
+            "mean": 4.223193877553615
+          },
+          "rootCandidates": {
+            "count": 49,
+            "min": 2,
+            "p50": 4,
+            "p95": 12,
+            "max": 20,
+            "mean": 6.020408163265306
+          },
+          "terminalLeaves": 103
+        }
+      },
+      "ultimateDecisions": [
+        {
+          "ordinal": 5,
+          "player": "CYAN",
+          "point": [
+            0,
+            5
+          ],
+          "elapsedMs": 650.3164000000106,
+          "inferenceMs": 20.734299999952782,
+          "fallbackMs": 5.161400000040885,
+          "rootPreparationMs": 6.6713000000454485,
+          "legalRoots": 8,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 8,
+              "selectedPoint": [
+                0,
+                5
+              ],
+              "score": 0.220691406848112,
+              "incumbentPoint": [
+                4,
+                4
+              ],
+              "incumbentScore": 0.0773119529258346,
+              "fallbackScore": 0.0773119529258346
+            }
+          ]
+        },
+        {
+          "ordinal": 11,
+          "player": "CYAN",
+          "point": [
+            3,
+            2
+          ],
+          "elapsedMs": 651.3323000000091,
+          "inferenceMs": 9.867800000007264,
+          "fallbackMs": 2.6229999999632128,
+          "rootPreparationMs": 4.647300000011455,
+          "legalRoots": 14,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 14,
+              "selectedPoint": [
+                3,
+                2
+              ],
+              "score": 0.5254732131369018,
+              "incumbentPoint": [
+                6,
+                5
+              ],
+              "incumbentScore": 0.3179851211054284,
+              "fallbackScore": 0.3179851211054284
+            }
+          ]
+        },
+        {
+          "ordinal": 17,
+          "player": "CYAN",
+          "point": [
+            2,
+            5
+          ],
+          "elapsedMs": 650.6441999999806,
+          "inferenceMs": 7.926500000001397,
+          "fallbackMs": 1.6757000000216067,
+          "rootPreparationMs": 2.8293999999877997,
+          "legalRoots": 10,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 10,
+              "selectedPoint": [
+                2,
+                5
+              ],
+              "score": 0.29393831379719565,
+              "incumbentPoint": [
+                4,
+                4
+              ],
+              "incumbentScore": 0.08745727092225654,
+              "fallbackScore": 0.08745727092225654
+            }
+          ]
+        },
+        {
+          "ordinal": 23,
+          "player": "CYAN",
+          "point": [
+            3,
+            5
+          ],
+          "elapsedMs": 650.1631000000052,
+          "inferenceMs": 8.193700000003446,
+          "fallbackMs": 1.4738999999826774,
+          "rootPreparationMs": 2.4958999999798834,
+          "legalRoots": 8,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 8,
+              "selectedPoint": [
+                3,
+                5
+              ],
+              "score": 0.29559834114562505,
+              "incumbentPoint": [
+                4,
+                2
+              ],
+              "incumbentScore": 0.19477607618460535,
+              "fallbackScore": 0.19477607618460535
+            }
+          ]
+        },
+        {
+          "ordinal": 29,
+          "player": "CYAN",
+          "point": [
+            2,
+            2
+          ],
+          "elapsedMs": 650.6528999999864,
+          "inferenceMs": 9.523000000044703,
+          "fallbackMs": 1.275000000023283,
+          "rootPreparationMs": 2.0297000000136904,
+          "legalRoots": 7,
+          "usedFallback": false,
+          "timedOut": true,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 7,
+              "selectedPoint": [
+                2,
+                2
+              ],
+              "score": 0.2363579049339469,
+              "incumbentPoint": [
+                2,
+                5
+              ],
+              "incumbentScore": 0.17805378301968888,
+              "fallbackScore": 0.17805378301968888
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 7,
+              "selectedPoint": [
+                2,
+                2
+              ],
+              "score": 0.14585827239485488,
+              "incumbentPoint": [
+                2,
+                2
+              ],
+              "incumbentScore": 0.14585827239485488,
+              "fallbackScore": 0.09110034673455829
+            }
+          ]
+        },
+        {
+          "ordinal": 35,
+          "player": "CYAN",
+          "point": null,
+          "elapsedMs": 492.054599999974,
+          "inferenceMs": 8.715100000030361,
+          "fallbackMs": 1.2085000000079162,
+          "rootPreparationMs": 2.160299999988638,
+          "legalRoots": 4,
+          "usedFallback": false,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": null,
+              "score": 0.11136898038338604,
+              "incumbentPoint": [
+                2,
+                5
+              ],
+              "incumbentScore": 0.08512458307849452,
+              "fallbackScore": 0.08512458307849452
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": null,
+              "score": 0,
+              "incumbentPoint": null,
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 4,
+              "selectedPoint": null,
+              "score": 0,
+              "incumbentPoint": null,
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 41,
+          "player": "CYAN",
+          "point": [
+            4,
+            4
+          ],
+          "elapsedMs": 599.8350999999675,
+          "inferenceMs": 9.674100000003818,
+          "fallbackMs": 1.5305999999982305,
+          "rootPreparationMs": 2.45609999995213,
+          "legalRoots": 5,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 5,
+              "selectedPoint": [
+                4,
+                4
+              ],
+              "score": 0.1504033344393477,
+              "incumbentPoint": [
+                4,
+                4
+              ],
+              "incumbentScore": 0.1504033344393477,
+              "fallbackScore": 0.1504033344393477
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 5,
+              "selectedPoint": [
+                4,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                4,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 5,
+              "selectedPoint": [
+                4,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                4,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 47,
+          "player": "CYAN",
+          "point": [
+            2,
+            4
+          ],
+          "elapsedMs": 166.0405000000028,
+          "inferenceMs": 8.038499999966007,
+          "fallbackMs": 1.499599999981001,
+          "rootPreparationMs": 2.6055000000051223,
+          "legalRoots": 2,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                2,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                2,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                2,
+                4
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                4
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 53,
+          "player": "CYAN",
+          "point": [
+            2,
+            5
+          ],
+          "elapsedMs": 96.87719999998808,
+          "inferenceMs": 8.585599999991246,
+          "fallbackMs": 1.0168999999877997,
+          "rootPreparationMs": 1.7972000000299886,
+          "legalRoots": 2,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                2,
+                5
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                5
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                2,
+                5
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                5
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                2,
+                5
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                2,
+                5
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        },
+        {
+          "ordinal": 56,
+          "player": "CYAN",
+          "point": [
+            1,
+            6
+          ],
+          "elapsedMs": 72.89750000002095,
+          "inferenceMs": 8.355500000005122,
+          "fallbackMs": 1.5169999999925494,
+          "rootPreparationMs": 2.787700000044424,
+          "legalRoots": 2,
+          "usedFallback": true,
+          "timedOut": false,
+          "completedPhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                1,
+                6
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                1,
+                6
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 24,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                1,
+                6
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                1,
+                6
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            },
+            {
+              "rolloutPlies": 36,
+              "responsePolicies": 1,
+              "roots": 2,
+              "selectedPoint": [
+                1,
+                6
+              ],
+              "score": 0,
+              "incumbentPoint": [
+                1,
+                6
+              ],
+              "incumbentScore": 0,
+              "fallbackScore": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "command": [
+    "node",
+    "web/tools/diagnose-multiplayer-v3-phase-budget.mjs",
+    "local_artifacts/multiplayer-20261022/runtime-pilot-v3",
+    "docs/verification/multiplayer-20261022/runtime-pilot-v3-phase-budget.json"
+  ],
+  "boundaries": [
+    "Recorded actions only, with no counterfactual causal conclusion.",
+    "Ultimate and hard act at different seats and states; their phase-rate differences are descriptive, not matched-state effects.",
+    "Root preparation includes fallback, so these timing components must not be added together.",
+    "Ultimate subtracts inference from its 650 ms search allowance; elapsed overhead is measured separately.",
+    "GNN priors only order roots and break tied rollout scores; rollout continuations and leaf utility are shared with Hard.",
+    "All response rollouts model the existing medium linear policy, not the actual hard search opponent."
+  ]
+}

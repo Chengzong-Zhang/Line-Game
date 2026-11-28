@@ -1,0 +1,359 @@
+{
+  "schema": "lifeline-fixed-teacher-cost-summary-v1",
+  "status": "COMPLETE_COST_CALIBRATION_WITH_INCOMPLETE_CELLS",
+  "createdAt": "2026-10-22T18:36:20.414Z",
+  "root": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1",
+  "datasetAcceptance": {
+    "canonicalAudit": {
+      "path": "docs/verification/multiplayer-20261022/late-data-v1-canonical.json",
+      "sha256": "a69ebab08bc55f1556087f4f8c7bc495f18989312fd6c29112aebf93c48a81e4",
+      "status": "PASS_LATE_DATA_CANONICAL_REPLAY_AND_DISJOINT_INPUTS",
+      "verifierSha256": "4924a53da913f4ce0bd2af2a0768394c3b6bc4420bae9c3d98ab391426dfc120"
+    },
+    "dataset": {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-data-v1\\manifest.json",
+      "sha256": "408301889d59183c8ffcf2e74aa74e82f16e64dda5ba3d2da777836a751c2298",
+      "identity": "6c095740ba5918a4148e0641d7a440bdf8e715ac4c5b7a6fc60be98c79eee9d5"
+    },
+    "costExclusions": {
+      "path": "docs/verification/multiplayer-20261022/teacher-cost-exclusions-v1.json",
+      "sha256": "1ddfe006398fd81416c4b5546b20fe5d939495ad0d51407a7ad800e5851b4c22"
+    },
+    "runtimeIndexSha256": "2594770e7d2b1feb5f090bf5a5a0953677c41900f4256a653cca9baf1be95510",
+    "scope": "Cost calibration only; all four train sample IDs and observations remain permanently excluded from fitting; no label or strength claim."
+  },
+  "rows": [
+    {
+      "sampleId": "late-p3-s15-r0-train-ply96",
+      "players": 3,
+      "ply": 96,
+      "split": "train",
+      "proposalMs": 834.3601000000001,
+      "minimaxMs": 744.4009000000001,
+      "minimaxNodes": 1200,
+      "proposedCandidates": 2,
+      "evaluatedCandidates": 1,
+      "point": [
+        3,
+        4
+      ],
+      "cells": [
+        {
+          "horizon": 12,
+          "response": "medium",
+          "status": "COMPLETE",
+          "elapsedMs": 811.8378,
+          "committedActions": 13,
+          "lastCommittedActionElapsedMs": 697.8137000000002,
+          "allContinuationActionsCommitted": true,
+          "timeoutAfterCompleteActionPrefix": false,
+          "terminal": false,
+          "score": 0.07055489658019445
+        },
+        {
+          "horizon": 12,
+          "response": "simple",
+          "status": "COMPLETE",
+          "elapsedMs": 2367.5968999999996,
+          "committedActions": 13,
+          "lastCommittedActionElapsedMs": 2306.4103999999998,
+          "allContinuationActionsCommitted": true,
+          "timeoutAfterCompleteActionPrefix": false,
+          "terminal": false,
+          "score": 0.06265256649460758
+        },
+        {
+          "horizon": 24,
+          "response": "medium",
+          "status": "COMPLETE",
+          "elapsedMs": 1081.9390000000003,
+          "committedActions": 25,
+          "lastCommittedActionElapsedMs": 1019.0817999999999,
+          "allContinuationActionsCommitted": true,
+          "timeoutAfterCompleteActionPrefix": false,
+          "terminal": false,
+          "score": 0.10084429518593782
+        },
+        {
+          "horizon": 24,
+          "response": "simple",
+          "status": "COMPLETE",
+          "elapsedMs": 940.6983,
+          "committedActions": 25,
+          "lastCommittedActionElapsedMs": 869.9294,
+          "allContinuationActionsCommitted": true,
+          "timeoutAfterCompleteActionPrefix": false,
+          "terminal": false,
+          "score": 0.022047760677909325
+        }
+      ]
+    },
+    {
+      "sampleId": "late-p4-s15-r0-train-ply96",
+      "players": 4,
+      "ply": 96,
+      "split": "train",
+      "proposalMs": 2764.1566000000003,
+      "minimaxMs": 2482.465799999999,
+      "minimaxNodes": 1200,
+      "proposedCandidates": 2,
+      "evaluatedCandidates": 1,
+      "point": [
+        8,
+        19
+      ],
+      "cells": [
+        {
+          "horizon": 12,
+          "response": "medium",
+          "status": "BUDGET_EXHAUSTED",
+          "elapsedMs": 30000.7776,
+          "committedActions": 13,
+          "lastCommittedActionElapsedMs": 1679.5799000000006,
+          "allContinuationActionsCommitted": true,
+          "timeoutAfterCompleteActionPrefix": true,
+          "terminal": false,
+          "score": null
+        },
+        {
+          "horizon": 12,
+          "response": "simple",
+          "status": "BUDGET_EXHAUSTED",
+          "elapsedMs": 30001.2263,
+          "committedActions": 13,
+          "lastCommittedActionElapsedMs": 1865.1000999999999,
+          "allContinuationActionsCommitted": true,
+          "timeoutAfterCompleteActionPrefix": true,
+          "terminal": false,
+          "score": null
+        },
+        {
+          "horizon": 24,
+          "response": "medium",
+          "status": "BUDGET_EXHAUSTED",
+          "elapsedMs": 30001.3791,
+          "committedActions": 25,
+          "lastCommittedActionElapsedMs": 2078.91,
+          "allContinuationActionsCommitted": true,
+          "timeoutAfterCompleteActionPrefix": true,
+          "terminal": false,
+          "score": null
+        },
+        {
+          "horizon": 24,
+          "response": "simple",
+          "status": "BUDGET_EXHAUSTED",
+          "elapsedMs": 30000.9501,
+          "committedActions": 25,
+          "lastCommittedActionElapsedMs": 3314.2847,
+          "allContinuationActionsCommitted": true,
+          "timeoutAfterCompleteActionPrefix": true,
+          "terminal": false,
+          "score": null
+        }
+      ]
+    },
+    {
+      "sampleId": "late-p5-s15-r0-train-ply96",
+      "players": 5,
+      "ply": 96,
+      "split": "train",
+      "proposalMs": 2064.3374,
+      "minimaxMs": 1756.8534000000002,
+      "minimaxNodes": 1200,
+      "proposedCandidates": 2,
+      "evaluatedCandidates": 1,
+      "point": [
+        26,
+        16
+      ],
+      "cells": [
+        {
+          "horizon": 12,
+          "response": "medium",
+          "status": "COMPLETE",
+          "elapsedMs": 2192.4935,
+          "committedActions": 13,
+          "lastCommittedActionElapsedMs": 1612.1383,
+          "allContinuationActionsCommitted": true,
+          "timeoutAfterCompleteActionPrefix": false,
+          "terminal": false,
+          "score": 0.19512213747371523
+        },
+        {
+          "horizon": 12,
+          "response": "simple",
+          "status": "COMPLETE",
+          "elapsedMs": 1049.5554000000002,
+          "committedActions": 13,
+          "lastCommittedActionElapsedMs": 859.6018000000004,
+          "allContinuationActionsCommitted": true,
+          "timeoutAfterCompleteActionPrefix": false,
+          "terminal": false,
+          "score": 0.17162870891232548
+        },
+        {
+          "horizon": 24,
+          "response": "medium",
+          "status": "COMPLETE",
+          "elapsedMs": 3891.9749,
+          "committedActions": 25,
+          "lastCommittedActionElapsedMs": 3426.7498000000005,
+          "allContinuationActionsCommitted": true,
+          "timeoutAfterCompleteActionPrefix": false,
+          "terminal": false,
+          "score": 0.12541574486136883
+        },
+        {
+          "horizon": 24,
+          "response": "simple",
+          "status": "COMPLETE",
+          "elapsedMs": 2259.0267000000003,
+          "committedActions": 25,
+          "lastCommittedActionElapsedMs": 1958.1208000000006,
+          "allContinuationActionsCommitted": true,
+          "timeoutAfterCompleteActionPrefix": false,
+          "terminal": false,
+          "score": 0.16397867060882088
+        }
+      ]
+    },
+    {
+      "sampleId": "late-p6-s15-r0-train-ply96",
+      "players": 6,
+      "ply": 96,
+      "split": "train",
+      "proposalMs": 2348.7279,
+      "minimaxMs": 2122.5972,
+      "minimaxNodes": 1200,
+      "proposedCandidates": 2,
+      "evaluatedCandidates": 1,
+      "point": [
+        14,
+        14
+      ],
+      "cells": [
+        {
+          "horizon": 12,
+          "response": "medium",
+          "status": "BUDGET_EXHAUSTED",
+          "elapsedMs": 30001.303699999997,
+          "committedActions": 13,
+          "lastCommittedActionElapsedMs": 986.8529999999992,
+          "allContinuationActionsCommitted": true,
+          "timeoutAfterCompleteActionPrefix": true,
+          "terminal": false,
+          "score": null
+        },
+        {
+          "horizon": 12,
+          "response": "simple",
+          "status": "COMPLETE",
+          "elapsedMs": 3160.8625,
+          "committedActions": 13,
+          "lastCommittedActionElapsedMs": 2144.1617,
+          "allContinuationActionsCommitted": true,
+          "timeoutAfterCompleteActionPrefix": false,
+          "terminal": false,
+          "score": 0.24308501339412228
+        },
+        {
+          "horizon": 24,
+          "response": "medium",
+          "status": "COMPLETE",
+          "elapsedMs": 2327.1014999999998,
+          "committedActions": 25,
+          "lastCommittedActionElapsedMs": 1781.4014000000006,
+          "allContinuationActionsCommitted": true,
+          "timeoutAfterCompleteActionPrefix": false,
+          "terminal": false,
+          "score": 0.2385780525585291
+        },
+        {
+          "horizon": 24,
+          "response": "simple",
+          "status": "COMPLETE",
+          "elapsedMs": 3712.0831000000007,
+          "committedActions": 25,
+          "lastCommittedActionElapsedMs": 3180.2802999999994,
+          "allContinuationActionsCommitted": true,
+          "timeoutAfterCompleteActionPrefix": false,
+          "terminal": false,
+          "score": 0.3677480963653263
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "proposals": 4,
+    "cells": 16,
+    "complete": 11,
+    "budgetExhausted": 5,
+    "completeComparisons": 0,
+    "eligibleLabels": 0,
+    "supervisorAttempts": 6,
+    "abnormalExits": 0,
+    "wallElapsedMs": 190048
+  },
+  "phaseEvidence": {
+    "budgetExhaustedAfterAllContinuationActions": 5,
+    "maxLastActionElapsedMs": 3314.2847,
+    "interpretation": "All five exhausted cells committed the full root plus requested continuation. The following native territory-area scoring stage did not finish within the cumulative 30-second cell limit."
+  },
+  "independentVerificationCommand": "node web/tools/multiplayer-fixed-teacher-job-v1.mjs verify --root local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1",
+  "reproductionCommand": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\summarize-multiplayer-fixed-teacher-cost-v1.mjs",
+    "local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1",
+    "docs/verification/multiplayer-20261022/fixed-teacher-cost-v1-summary.json"
+  ],
+  "fileHashes": {
+    "protocol.json": "b284e86a826d1521d3e066a0e007608eaac6e804d558974f2c11a21eee4cbbf4",
+    "verification.json": "c269e68f228fd301b5105df8bd30a4b61079d02653632fd3ac90209b7b85f10a",
+    "supervisor-state.json": "41ee5280652f0febe5656e7a2fe998a9e819784dc79c04273c9f353f933e5a47",
+    "absolute-budget.json": "22f414a3dd57f37019b323ebf0fab0c8e599ae294ab0cbfa29902d3354345568",
+    "proposal-budget-watch.json": "7730f9a14407f0c692ef10f3c4d165000aecc876207daffcf7db51d5ac0625ec",
+    "units/late-p3-s15-r0-train-ply96/proposal.json": "b5bd8f5d69554d03ff92d0af3c8f9e36fedc1d46bfe44a1492bdba71301dd2eb",
+    "units/late-p3-s15-r0-train-ply96/candidate-0-h12-medium.json": "01de687525c8df0186f82adea32d5d35dac5c55039e9c4cc0d937c123a2940c8",
+    "units/late-p3-s15-r0-train-ply96/candidate-0-h12-medium.checkpoint.json": "6585a411279046ae875afaa373488a7a9f69a6e4c90b51f0497796d8e01415e5",
+    "units/late-p3-s15-r0-train-ply96/candidate-0-h12-simple.json": "49b06d6747a4b9c047143938a9c20b913fb7096ffb4ba24fb87cac1e94dc221c",
+    "units/late-p3-s15-r0-train-ply96/candidate-0-h12-simple.checkpoint.json": "92e34324acdf760de4e60507e6a9f78b16960418d31b0dc112e98566787a0e2d",
+    "units/late-p3-s15-r0-train-ply96/candidate-0-h24-medium.json": "e4d8725ae2e1c7bc39f8ba711fd2395b77571f1268032b779d0f14b9e8508464",
+    "units/late-p3-s15-r0-train-ply96/candidate-0-h24-medium.checkpoint.json": "dc8c107afa20057fb9551b45758cd17a1a2c9841cef42a9b159365e743e9eeea",
+    "units/late-p3-s15-r0-train-ply96/candidate-0-h24-simple.json": "1e2eb27c0de1c8d659b396cd01e9a3d03f58180e982025df73aaaafdfad5970f",
+    "units/late-p3-s15-r0-train-ply96/candidate-0-h24-simple.checkpoint.json": "82777db3b9119d5ede56afed48bd0ea0877c025f1e066d3c0d97ecc8275706ea",
+    "units/late-p4-s15-r0-train-ply96/proposal.json": "c47c09a8ad70281f635cfbb01898d9e89819af662a056f9af02d0f896d511abb",
+    "units/late-p4-s15-r0-train-ply96/candidate-0-h12-medium.json": "8c342f5e1f24aa119bef5693df0744708baed20286554b4006d40d614b460f50",
+    "units/late-p4-s15-r0-train-ply96/candidate-0-h12-medium.checkpoint.json": "a6c92d609a9dbbae10e27dc3e65ea29f3384d4b0960309340cfdf430e5176bc4",
+    "units/late-p4-s15-r0-train-ply96/candidate-0-h12-simple.json": "72e652c2353d2e54feabc012ca12c3344525c81a578c1b342574d25a73a54129",
+    "units/late-p4-s15-r0-train-ply96/candidate-0-h12-simple.checkpoint.json": "feceb6fb99f46f03a664fe3babe0967beb94cdb4bbe3e9a7c6a0e225a000fa54",
+    "units/late-p4-s15-r0-train-ply96/candidate-0-h24-medium.json": "4611e3ab9c022411453cb49517c21fc55afd7118c4dc5a30d09be3beac927427",
+    "units/late-p4-s15-r0-train-ply96/candidate-0-h24-medium.checkpoint.json": "50f2555b995b509758c9b2a31070b3a4f1f6bcaf7879195654957baf8ca1a10a",
+    "units/late-p4-s15-r0-train-ply96/candidate-0-h24-simple.json": "ec5234f2a649b8ac7bb9680a702d8faea80823f37a42b3a194776c7db3bfd0f7",
+    "units/late-p4-s15-r0-train-ply96/candidate-0-h24-simple.checkpoint.json": "2d00ad2580903256835d0783f016ac24d45c72fa4bb391e116f3d6feb4ad1f07",
+    "units/late-p5-s15-r0-train-ply96/proposal.json": "6dd2ae26ff36aa0e8f1a340bf41f643ca081897dc3fa87ceee068eb6b117937f",
+    "units/late-p5-s15-r0-train-ply96/candidate-0-h12-medium.json": "672b4a7adaa11caebc7a12db4f3fb242d9e3d34b5cf4a52a0c27048d61c545cd",
+    "units/late-p5-s15-r0-train-ply96/candidate-0-h12-medium.checkpoint.json": "f67cf45f4d386b7abfd6fca852a5955558c6c81f4de23dc19fdac2bcddb6e4d9",
+    "units/late-p5-s15-r0-train-ply96/candidate-0-h12-simple.json": "f1b39142cbfcb7964de60121ae60d238de2b5cb22919c4c43914b8fa27440845",
+    "units/late-p5-s15-r0-train-ply96/candidate-0-h12-simple.checkpoint.json": "bb727d066ba55f2d950bdf4b8cc1d3621d588132309d8a41f9b3e1cf5fb2c097",
+    "units/late-p5-s15-r0-train-ply96/candidate-0-h24-medium.json": "f88c236514db3a661d526ff0b9a41fb58c6c1f9885c8d4f061a475a4fe62cb66",
+    "units/late-p5-s15-r0-train-ply96/candidate-0-h24-medium.checkpoint.json": "247a4b04244c045b6adbcade2f79d314f8629784ef047cd28c7dafdc7a04eb51",
+    "units/late-p5-s15-r0-train-ply96/candidate-0-h24-simple.json": "25f6f633df546f9802bfa4b1d6878f8dfdbad40086245fa96004115d69273fcb",
+    "units/late-p5-s15-r0-train-ply96/candidate-0-h24-simple.checkpoint.json": "e34e77946f3b88a2e5638326cd3dceef64c20e4d08a0a7257f9c4bd8961feeb8",
+    "units/late-p6-s15-r0-train-ply96/proposal.json": "0d7d291077722a41eec794fe908aa9c6f777d3e3ac088e457305bd4884c667bc",
+    "units/late-p6-s15-r0-train-ply96/candidate-0-h12-medium.json": "99ba9106b89cd65f3448335669d2681f8778b4dca164f1afdbf14905c74e1398",
+    "units/late-p6-s15-r0-train-ply96/candidate-0-h12-medium.checkpoint.json": "5f90d3b9ed03c42a43594dfa33bf11664661a4c2945a26b7ce2366b09c050bde",
+    "units/late-p6-s15-r0-train-ply96/candidate-0-h12-simple.json": "3f37d6a11ff85fc3ebadce8979fdef0e37ee715be1d740dc64387bcdc27354e5",
+    "units/late-p6-s15-r0-train-ply96/candidate-0-h12-simple.checkpoint.json": "92f570f1a004632039f94ee38f09ad7faa03583f46bf395c0c137a45d6f5ef57",
+    "units/late-p6-s15-r0-train-ply96/candidate-0-h24-medium.json": "5b78f87a59718c86e1eaa26e1c225b2ef8b7ddc681e0c9ca08103e6b37e94241",
+    "units/late-p6-s15-r0-train-ply96/candidate-0-h24-medium.checkpoint.json": "2b143882dbb34d1700de68092f1184eb55c4cd55c5384e698a14d61fbca318e6",
+    "units/late-p6-s15-r0-train-ply96/candidate-0-h24-simple.json": "2e5f297d6e3f8b6e63e6e4df74112d640b4f237936993719bb7d2da1a8bfc445",
+    "units/late-p6-s15-r0-train-ply96/candidate-0-h24-simple.checkpoint.json": "571e68609ef551349a2f36f2bef59076f6a816fdb4c788dd14bd8b806305cdac"
+  },
+  "boundaries": [
+    "Four train-only cost states, permanently excluded by sample ID and observation hash from fitting.",
+    "Single GNN root only; these are not full candidate-set labels or teacher-quality evidence.",
+    "Five normal cell timeouts are permanent incomplete results, never medium fallback targets.",
+    "CPU cost samples do not establish browser inference latency or playing strength. No new model training was launched."
+  ]
+}

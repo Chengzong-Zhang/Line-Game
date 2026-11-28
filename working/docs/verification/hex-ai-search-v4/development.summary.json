@@ -1,0 +1,105 @@
+{
+  "identity": "6cd441e65bc6f06d00024eaeb3f14f8e9f192dc4b326f3e19601e72de6b5e0b1",
+  "stage": "DEVELOPMENT",
+  "plannedGames": 18,
+  "completedGames": 18,
+  "terminalGames": 18,
+  "truncatedGames": 0,
+  "complete": true,
+  "clusters": 6,
+  "clusterResults": [
+    {
+      "cluster": "n5-c4-black-p0",
+      "size": 5,
+      "count": 4,
+      "meanDelta": 0.16666666666666666,
+      "games": 2
+    },
+    {
+      "cluster": "n5-c5-black-p0",
+      "size": 5,
+      "count": 5,
+      "meanDelta": -0.0625,
+      "games": 2
+    },
+    {
+      "cluster": "n5-c6-black-p0",
+      "size": 5,
+      "count": 6,
+      "meanDelta": 0.1,
+      "games": 2
+    },
+    {
+      "cluster": "n7-c4-black-p0",
+      "size": 7,
+      "count": 4,
+      "meanDelta": -0.16666666666666666,
+      "games": 2
+    },
+    {
+      "cluster": "n7-c5-black-p0",
+      "size": 7,
+      "count": 5,
+      "meanDelta": 0,
+      "games": 2
+    },
+    {
+      "cluster": "n7-c6-black-p0",
+      "size": 7,
+      "count": 6,
+      "meanDelta": 0.5,
+      "games": 2
+    }
+  ],
+  "meanDelta": 0.08958333333333333,
+  "clusterBootstrap95": [
+    0.08958333333333333,
+    0.08958333333333333
+  ],
+  "bySize": {
+    "5": {
+      "games": 6,
+      "meanDelta": 0.06805555555555555
+    },
+    "7": {
+      "games": 6,
+      "meanDelta": 0.11111111111111112
+    }
+  },
+  "byCount": {
+    "4": {
+      "games": 4,
+      "meanDelta": 0
+    },
+    "5": {
+      "games": 4,
+      "meanDelta": -0.03125
+    },
+    "6": {
+      "games": 4,
+      "meanDelta": 0.3
+    }
+  },
+  "byLineup": {
+    "single": {
+      "games": 6,
+      "meanDelta": 0.16666666666666666
+    },
+    "multi": {
+      "games": 6,
+      "meanDelta": 0.012500000000000002
+    }
+  },
+  "checks": {
+    "allTerminal": true,
+    "minimumMean": true,
+    "positiveLower95": true,
+    "eachSize": true,
+    "eachCount": true,
+    "eachLineup": true
+  },
+  "promotionPass": false,
+  "statisticalUnit": "Paired random-prefix cluster; control/single/multi share prefix; bootstrap within size x count, six cells weighted equally",
+  "evidenceTier": "Application evaluation, bounded to frozen candidate/opponent/seeds/sizes",
+  "integrity": "3da638afcd576575c4c15f376b75bc0c806ad7f1eec131a76befcdc30c15e632"
+}

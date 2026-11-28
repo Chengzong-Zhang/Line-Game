@@ -1,0 +1,31 @@
+{
+  "release_id": "web-frame-latency-20261021",
+  "status": "ACTIVATED_HASHES_HEALTH_VERIFIED",
+  "started": 1792594017.5729992,
+  "backend_changed": false,
+  "database_changed": false,
+  "service_restart_requested": false,
+  "swapped": true,
+  "health_before": {
+    "game": "PASS",
+    "collector": "PASS",
+    "wechat": "PASS"
+  },
+  "runtime_files_verified": 88,
+  "overlay_files_verified": 29,
+  "predecessor_tree_sha256": "feacac44d6a3b5f1d640695b4ac370388b8b6d58fd23b7d7c73220349f3bf69a",
+  "health_after": {
+    "game": "PASS",
+    "collector": "PASS",
+    "wechat": "PASS"
+  },
+  "services": {
+    "lifeline-game.service": "MainPID=936369\nNRestarts=0\nActiveState=active",
+    "lifeline-training-contributions.service": "MainPID=936372\nNRestarts=0\nActiveState=active",
+    "lifeline-wechat.service": "MainPID=973795\nNRestarts=0\nActiveState=active"
+  },
+  "service_processes_unchanged": true,
+  "active_tree_sha256": "bb28e7f86a79e4e3167e15d16fc4eb57ad43e95b5c0bd35888627a191173a0dd",
+  "rollback_frontend": "/home/ubuntu/line-game/.deploy-artifacts/web-frame-latency-20261021.rollback-web前端",
+  "finished": 1792594019.621688
+}

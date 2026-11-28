@@ -1,0 +1,139 @@
+{
+  "status": "PASS_LOCAL_BROWSER_AND_NODE",
+  "localDate": "2026-10-21",
+  "timezone": "Asia/Shanghai",
+  "recordedAt": "2026-10-21T13:53:00.788Z",
+  "node": "v22.22.3",
+  "branch": "codex/ai-improvement-recovery-20261021",
+  "baseCommit": "19221448d92798d88877b3b9a9c955c2da2a22bd",
+  "testsObservedThisSession": [
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-territory-pool.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-territory-worker.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-territory-v2.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-hex-render-worker.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-board-input.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-local-game-session.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-replay-codec.mjs'",
+      "exitCode": 0
+    }
+  ],
+  "gitDiffCheckExitCode": 0,
+  "unchangedGameEngineDiffExitCode": 0,
+  "finalPolicy": "persistent per-player pool, at most 3 slots, latest queue only, current-only partial display, atomic score commit, cached Path2D",
+  "rejectedExperiment": "dirty rectangle clipping failed exact pixel comparison; test-only module is not imported by product",
+  "scope": {
+    "localBrowser": true,
+    "deployed": false,
+    "committed": false,
+    "pushed": false,
+    "nativeMobileTested": false,
+    "onlineMultiplayerTested": false
+  },
+  "evidence": {
+    "method-comparison.json": {
+      "status": "PASS",
+      "sha256": "9c75d1b34d204a10ec27311cccb26c1fc5a2e1131f29c29de7ed12065b6b223b"
+    },
+    "final-configuration.json": {
+      "status": "PASS",
+      "sha256": "af80f09fb7e31c1b04bef1a3751013210d24ea3867d9210252ae4311954a86ff"
+    },
+    "continuous-play.json": {
+      "status": "PASS",
+      "sha256": "07a403d9a10f31c15e7b8b4138678fcd559a13d99fe4a52c6ca9e37e8da09da6"
+    },
+    "continuous-play-resize.json": {
+      "status": "PASS",
+      "sha256": "62cc49c9c03205c8642477b244b334e89999d308f53be216dc66fcf56b26ff30"
+    }
+  },
+  "sourceHashes": {
+    "web/web前端/GameEngine.js": {
+      "bytes": 72463,
+      "sha256": "513e0cbc99ec6d25614a4487b1ac1b5860a50b13af2472b7f5c79bcd2240c639"
+    },
+    "web/web前端/GameController.js": {
+      "bytes": 37613,
+      "sha256": "2f91501c5531c457069d3f2e27028870fe6aee0bb06feda8bd6fe5532ea76c73"
+    },
+    "web/web前端/Renderer.js": {
+      "bytes": 37787,
+      "sha256": "4c75fcd31eef9c4190f1b23687f1db6c2c8bef1217dac83c4afdd10a9b6714f4"
+    },
+    "web/web前端/TerritoryWorker.js": {
+      "bytes": 3680,
+      "sha256": "040333194e09721aeac73585ec61044e48b95f3efc898bf92f0080c37df060b8"
+    },
+    "web/web前端/TerritoryWorkerPool.js": {
+      "bytes": 6908,
+      "sha256": "109452dfb937627b94d36196478c1b66d5f78d636d07990c0a245339ef4d35fd"
+    },
+    "web/web前端/AIStateProtocol.js": {
+      "bytes": 2692,
+      "sha256": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2"
+    },
+    "web/web前端/OnlineApp.js": {
+      "bytes": 250800,
+      "sha256": "ca1243b08f83c53787bb3527584cf31ada6df8a970e546def806b78caefade2e"
+    },
+    "web/web前端/main.js": {
+      "bytes": 4323,
+      "sha256": "53637a8a1285d6138a423ed51fcec45a9067e4feeb64e5769445601eff02d7c2"
+    },
+    "web/web前端/index.html": {
+      "bytes": 1016,
+      "sha256": "d26d6ed8b4b08e4b1ad9f4f1780ffe783fe0e503d71ebf5158165c80e403fced"
+    },
+    "web/web前端/tests/verify-territory-pool.mjs": {
+      "bytes": 8419,
+      "sha256": "648e9733aea7f813c1858b5ff500375a0593b94f1be50711dfd4603cbe732c87"
+    },
+    "web/web前端/tests/verify-territory-v2.mjs": {
+      "bytes": 29247,
+      "sha256": "f9b5fc0aaf2b5d1a8a86f4d44cd837852bb4f71da08590425a397b1af7daaf49"
+    },
+    "web/web前端/tests/territory-render-fixtures.mjs": {
+      "bytes": 1964,
+      "sha256": "be237c7ee592b518a22d27a68d24a8d7cd3283aecad919de27d6ee9f1314fc36"
+    },
+    "web/web前端/tests/territory-render-browser.mjs": {
+      "bytes": 11893,
+      "sha256": "3ed9ca51a65cb0bd994445d61a908afb0737468f265af57a703f13aa067acea4"
+    },
+    "web/web前端/tests/territory-dirty-experiment.mjs": {
+      "bytes": 2298,
+      "sha256": "921d52e3c4ea89d8d284fa370d20f3255a132f50ac1740740863f9cea2513ba6"
+    },
+    "web/web前端/tests/territory-live-browser.mjs": {
+      "bytes": 5942,
+      "sha256": "0ac3fa578e901e366fb3e55440ff9f0206e422d4ce1cc7b72cdcdb8b05a381dc"
+    },
+    "web/web前端/tests/territory-live-browser.html": {
+      "bytes": 804,
+      "sha256": "5c7da0798ca2abf7154d7592c58b22f4497dbb865c8f0e25e6a2f1c57dda0ab1"
+    },
+    "web/web前端/tests/territory-render-browser.html": {
+      "bytes": 1415,
+      "sha256": "37785aec4099e386642468cf0fcd7e0868dd4dc8339ded1e2c9cde2928fecd24"
+    }
+  }
+}

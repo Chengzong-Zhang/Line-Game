@@ -1,0 +1,368 @@
+{
+  "schema": "lifeline-unqualified-heuristic-fit-numerics-summary-v2",
+  "status": "PASS_FIT_AND_NUMERICS_CANDIDATE_ONLY",
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "runRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-training-scope300-v2-r1",
+  "candidatePackage": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-numerics-scope300-v2-r1",
+  "trainingIdentity": "d17dbeae3ef0d59aa4348052761572efc9590e8d811c78b791dbb9f7be91cf6e",
+  "datasetIdentity": "445388db7ba21aed357f1aff6ceaf046af10decef4aef0bf006f16ad8c87cff9",
+  "executedUpdates": 400,
+  "selectedUpdates": 325,
+  "selectionRule": "Minimum saved lateConditionalMacroCE, tie by earlier step; no gameplay-based reselection.",
+  "completedCandidates": 16,
+  "samplingCountsExecuted400": {
+    "early/3/replay": 30,
+    "early/4/replay": 30,
+    "early/5/replay": 30,
+    "early/6/replay": 30,
+    "late/3/early": 12,
+    "late/3/late": 48,
+    "late/4/early": 12,
+    "late/4/late": 48,
+    "late/5/early": 12,
+    "late/5/late": 48,
+    "late/6/early": 12,
+    "late/6/late": 48,
+    "sac/2/replay": 40
+  },
+  "sampleChain": "e0d529cfb96b13952c1a76e8e2453dae695be0da8fb6d6b3b0bf8c545c5e8e06",
+  "parentValidation": {
+    "lateConditionalMacroCE": 2.19943143427372,
+    "earlyFullMacroCE": 1.8417473272146063
+  },
+  "selectedValidation": {
+    "lateConditionalMacroCE": 1.6275536455214024,
+    "earlyFullMacroCE": 2.2854820303830574
+  },
+  "candidateValidation": [
+    {
+      "step": 25,
+      "lateConditionalMacroCE": 1.653532948344946,
+      "earlyFullMacroCE": 2.3138350577721183
+    },
+    {
+      "step": 50,
+      "lateConditionalMacroCE": 1.6527623683214188,
+      "earlyFullMacroCE": 2.3069577167186646
+    },
+    {
+      "step": 75,
+      "lateConditionalMacroCE": 1.7283322848379612,
+      "earlyFullMacroCE": 2.144411646691801
+    },
+    {
+      "step": 100,
+      "lateConditionalMacroCE": 1.6872903630137444,
+      "earlyFullMacroCE": 2.1754437667973154
+    },
+    {
+      "step": 125,
+      "lateConditionalMacroCE": 1.6768930964171886,
+      "earlyFullMacroCE": 2.1911367402539272
+    },
+    {
+      "step": 150,
+      "lateConditionalMacroCE": 1.7255191393196583,
+      "earlyFullMacroCE": 2.131990739907428
+    },
+    {
+      "step": 175,
+      "lateConditionalMacroCE": 1.6639580018818378,
+      "earlyFullMacroCE": 2.244022828946471
+    },
+    {
+      "step": 200,
+      "lateConditionalMacroCE": 1.6277691684663296,
+      "earlyFullMacroCE": 2.3161423173352613
+    },
+    {
+      "step": 225,
+      "lateConditionalMacroCE": 1.6340271197259426,
+      "earlyFullMacroCE": 2.2923168584991322
+    },
+    {
+      "step": 250,
+      "lateConditionalMacroCE": 1.68169130012393,
+      "earlyFullMacroCE": 2.2050891389861422
+    },
+    {
+      "step": 275,
+      "lateConditionalMacroCE": 1.710852850228548,
+      "earlyFullMacroCE": 2.18260485267151
+    },
+    {
+      "step": 300,
+      "lateConditionalMacroCE": 1.6648322567343712,
+      "earlyFullMacroCE": 2.2154055601128655
+    },
+    {
+      "step": 325,
+      "lateConditionalMacroCE": 1.6275536455214024,
+      "earlyFullMacroCE": 2.2854820303830574
+    },
+    {
+      "step": 350,
+      "lateConditionalMacroCE": 1.6380347423255444,
+      "earlyFullMacroCE": 2.269166693718029
+    },
+    {
+      "step": 375,
+      "lateConditionalMacroCE": 1.637063354253769,
+      "earlyFullMacroCE": 2.244564141327044
+    },
+    {
+      "step": 400,
+      "lateConditionalMacroCE": 1.6338451132178307,
+      "earlyFullMacroCE": 2.2707386045732476
+    }
+  ],
+  "retentionBoundary": "Late conditional validation improves, but old-data early full-legal validation degrades; this is not an overall strength improvement.",
+  "originalAbsoluteBudget": {
+    "schema": "lifeline-absolute-budget-v1",
+    "createdEpochMs": 1792720783709,
+    "originalDeadlineEpochMs": 1792727983709,
+    "budgetMinutes": 120,
+    "jobSha256": "28a6ecdbc7be79c1bfc1042028e1bfb0bf22ef2cdfc48b157889ef0452b5047e",
+    "protocolSha256": "45a64398b8c0db983a627b87121ff8f46d7108c4e4ec5e2fbfe9ed4982a3aa3f",
+    "guardSha256": "1728594daddfcccce27dfcf84fece3d00ccd6e849b37b06241a402f17d326219",
+    "noResumeBudgetExtension": true,
+    "integrity": "1629da2272a35059e9bceb86384f491c9e24f17f260320e938a4b626d5a8b0fa"
+  },
+  "trainingElapsedSecondsToSupervisorComplete": 1357.026,
+  "attempts": [
+    {
+      "attempt": 1,
+      "startEpochMs": 1792720791375,
+      "finishEpochMs": 1792721087950,
+      "elapsedSeconds": 296.575,
+      "initialCommittedUpdates": 0,
+      "finalCommittedUpdates": 100,
+      "exitCode": 75,
+      "signal": null,
+      "cancellation": null
+    },
+    {
+      "attempt": 2,
+      "startEpochMs": 1792721091512,
+      "finishEpochMs": 1792721392209,
+      "elapsedSeconds": 300.697,
+      "initialCommittedUpdates": 100,
+      "finalCommittedUpdates": 200,
+      "exitCode": 75,
+      "signal": null,
+      "cancellation": "WORKER_TIMEOUT"
+    },
+    {
+      "attempt": 3,
+      "startEpochMs": 1792721396906,
+      "finishEpochMs": 1792721703896,
+      "elapsedSeconds": 306.99,
+      "initialCommittedUpdates": 200,
+      "finalCommittedUpdates": 296,
+      "exitCode": null,
+      "signal": "SIGKILL",
+      "cancellation": "WORKER_TIMEOUT"
+    },
+    {
+      "attempt": 4,
+      "startEpochMs": 1792721707384,
+      "finishEpochMs": 1792722012311,
+      "elapsedSeconds": 304.927,
+      "initialCommittedUpdates": 296,
+      "finalCommittedUpdates": 400,
+      "exitCode": null,
+      "signal": "SIGKILL",
+      "cancellation": "WORKER_TIMEOUT"
+    },
+    {
+      "attempt": 5,
+      "startEpochMs": 1792722015964,
+      "finishEpochMs": 1792722140728,
+      "elapsedSeconds": 124.764,
+      "initialCommittedUpdates": 400,
+      "finalCommittedUpdates": 400,
+      "exitCode": 0,
+      "signal": null,
+      "cancellation": null
+    }
+  ],
+  "abnormalExits": 2,
+  "noProgressExits": 0,
+  "guardStatus": "COMPLETE_BEFORE_ORIGINAL_DEADLINE",
+  "processExitInventory": "After final fit and numerics, Windows CIM showed no Node/Python process whose command line matched either run root.",
+  "numerics": {
+    "selectedStep": 325,
+    "assetSha256": "03ce98c82fdd79d1fe9521d0231ed3c77c6e0dd9841d4a9d7e8e025fbf7906f0",
+    "outputManifestSha256": "c4a93e37b813a170a3d33250e61ec570b293e57fdb6c6c7c3d32705c092e7926",
+    "probes": 96,
+    "cells": [
+      "3/10",
+      "3/11",
+      "3/12",
+      "3/13",
+      "3/14",
+      "3/15",
+      "3/5",
+      "3/6",
+      "3/7",
+      "3/8",
+      "3/9",
+      "4/10",
+      "4/11",
+      "4/12",
+      "4/13",
+      "4/14",
+      "4/15",
+      "4/5",
+      "4/6",
+      "4/7",
+      "4/8",
+      "4/9",
+      "5/10",
+      "5/11",
+      "5/12",
+      "5/13",
+      "5/14",
+      "5/15",
+      "5/5",
+      "5/6",
+      "5/7",
+      "5/8",
+      "5/9",
+      "6/10",
+      "6/11",
+      "6/12",
+      "6/13",
+      "6/14",
+      "6/15",
+      "6/5",
+      "6/6",
+      "6/7",
+      "6/8",
+      "6/9"
+    ],
+    "float32RoundTripBitIdentical": true,
+    "frozenHeadParametersBitIdentical": true,
+    "cpuCudaMaxErrors": {
+      "logits": 1.2367963790893555e-06,
+      "probabilities": 1.7881393432617188e-07,
+      "value": 8.940696716308594e-08
+    },
+    "nodeMaxErrors": {
+      "maxFeatureError": 2.750983607580082e-08,
+      "maxLinearFeatureError": 0,
+      "maxLogitError": 1.1324882507324219e-06,
+      "maxProbabilityError": 1.5065009789649864e-07,
+      "maxValueError": 1.3821070102282285e-07
+    },
+    "internalElapsedSeconds": 145.2029999999795,
+    "externalElapsedSeconds": 150.93800000002375,
+    "outerTimedOut": false,
+    "outerExitCode": 0,
+    "outerChildReaped": true,
+    "boundInputRehash": {
+      "chunkBytes": 1048576,
+      "crossPassCache": false,
+      "filesPerInputPass": 5992,
+      "fullContentReads": true,
+      "independentInputPasses": 2,
+      "threads": 8
+    }
+  },
+  "configRef": {
+    "path": "web/tools/configs/multiplayer-heuristic-training-v2-scope300.json",
+    "sha256": "5573359073b6da62012ee4404c410cf063d90ccf6e2825f7297520eb19dad09d"
+  },
+  "evidenceRefs": {
+    "protocol.json": {
+      "path": "local_artifacts/multiplayer-20261023/heuristic-training-scope300-v2-r1/protocol.json",
+      "sha256": "45a64398b8c0db983a627b87121ff8f46d7108c4e4ec5e2fbfe9ed4982a3aa3f"
+    },
+    "identity.json": {
+      "path": "local_artifacts/multiplayer-20261023/heuristic-training-scope300-v2-r1/identity.json",
+      "sha256": "f224340e9a79c8e3d68d3ba130f9cc49df2b381dcbb9878cfd4d780acdd8c85d"
+    },
+    "checkpoint.json": {
+      "path": "local_artifacts/multiplayer-20261023/heuristic-training-scope300-v2-r1/checkpoint.json",
+      "sha256": "b4fb6c5c57164bc23d8c1f4ca2082f12c6e5ebfcd0dfd75d0f050cc91a566eb1"
+    },
+    "training-receipt.json": {
+      "path": "local_artifacts/multiplayer-20261023/heuristic-training-scope300-v2-r1/training-receipt.json",
+      "sha256": "edaf3c2ea08508227f0545c743623b6fc6a752d18d71aaf9052735c5d26871de"
+    },
+    "supervised-job.json": {
+      "path": "local_artifacts/multiplayer-20261023/heuristic-training-scope300-v2-r1/supervised-job.json",
+      "sha256": "28a6ecdbc7be79c1bfc1042028e1bfb0bf22ef2cdfc48b157889ef0452b5047e"
+    },
+    "supervisor-state.json": {
+      "path": "local_artifacts/multiplayer-20261023/heuristic-training-scope300-v2-r1/supervisor-state.json",
+      "sha256": "beefc8b4b152ae013af65e20742498a363d2d10ed590af87c7a7a1dbd602d204"
+    },
+    "supervisor-events.jsonl": {
+      "path": "local_artifacts/multiplayer-20261023/heuristic-training-scope300-v2-r1/supervisor-events.jsonl",
+      "sha256": "0d11afda1b35f1c7cbce4b33e7ade69160e61e84071c1cc235e8be218142fd74"
+    },
+    "original-deadline-guard.json": {
+      "path": "local_artifacts/multiplayer-20261023/heuristic-training-scope300-v2-r1/original-deadline-guard.json",
+      "sha256": "eab63806989f7fbd9506d3539a38ba95504e5fd20d617243c1171c223c83da09"
+    },
+    "absolute-budget.json": {
+      "path": "local_artifacts/multiplayer-20261023/heuristic-training-scope300-v2-r1/absolute-budget.json",
+      "sha256": "1eb3a372c9bfb59d4cf22605b4a393c357a1aacb6f3e9f9412e5be91641899dc"
+    }
+  },
+  "numericalRef": {
+    "path": "docs/verification/multiplayer-20261022/heuristic-numerics-scope300-v2-r1.json",
+    "sha256": "ad7489762543eb2229295196d9f46d04e9c9adf99d9d5b2edfdd44d0ca5aa485"
+  },
+  "numericalOuterRef": {
+    "path": "docs/verification/multiplayer-20261022/heuristic-numerics-scope300-v2-r1-outer.json",
+    "sha256": "68bc3ee76a2135c357b17f4a73ad7578f1cf1458afebc7697aff20b63f7eaa0a"
+  },
+  "helperRef": {
+    "path": "docs/verification/multiplayer-20261022/heuristic-numerics-rehash-v2-r1.json",
+    "sha256": "58363d932a8964c62d7b10b70f01fa76cdd71d4d78dea35dfa157d95cf551254"
+  },
+  "sourceHashes": {
+    "research/iclr2027/lifeline_rl/alphazero/network.py": "02d92f165ff445aa9e92266933d5ed83fe04c19d3201fcde6803705762c41f09",
+    "web/tools/multiplayer_conditional_dataset_v2.py": "2a84b00b62a71aaea5e0d9366eeb66d76d2fa36508265211f81f0faab3bea615",
+    "web/tools/multiplayer_heuristic_dataset_v2.py": "ab31ee639b1dd871f2dd912a7bfbc39f233c7d360d0f0cf7b86a49746d176a07",
+    "web/tools/multiplayer_heuristic_entry_v2.py": "d870418533a86636050166a1bcfc22fcc4e02c9e312e9b8d3d47b61bd6df2f81",
+    "web/tools/multiplayer_policy_training_core_v1.py": "c249e29b36692fd7608731933b5013d9d8ede4c44a4af1da8f4ea59f87f26805",
+    "web/tools/neural_posttraining_core.py": "a6cbe99ac715ffc042b0e9e8772b4d5ea53e8530549a0632185d8cba60129dca",
+    "web/tools/train-multiplayer-conditional-v2.py": "dbba44ed068c28d596d2d0c93f2cb29c8b3da63b160c2392f92a1d7b381b8a0d",
+    "web/tools/train-multiplayer-heuristic-v2.py": "afe2a8c89ae61f7650d37cde519253da6a0c27dc353ec9be3faaa49ef094e1af",
+    "web/tools/train-multiplayer-refine.py": "54ea736869b3d84020b1c8618471093f0d24be7196b8f6067b86d017a052989b"
+  },
+  "verificationCommand": [
+    "C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-heuristic-numerics-v2.py",
+    "--run-root",
+    "local_artifacts/multiplayer-20261023/heuristic-training-scope300-v2-r1",
+    "--data-root",
+    "local_artifacts/multiplayer-20261023/heuristic-real-assembly-v2-r1/assembled",
+    "--assembly-audit",
+    "local_artifacts/multiplayer-20261023/heuristic-real-assembly-v2-r1/assembly-audit.json",
+    "--cost-exclusions",
+    "docs/verification/multiplayer-20261022/teacher-cost-exclusions-v1.json",
+    "--parent-output",
+    "local_artifacts/multiplayer-20261022/training-rollout-v1/output",
+    "--parent-verification",
+    "local_artifacts/multiplayer-20261022/training-rollout-v1/numerical-verification.json",
+    "--output-dir",
+    "local_artifacts/multiplayer-20261023/heuristic-numerics-scope300-v2-r1",
+    "--device",
+    "cuda",
+    "--wall-seconds",
+    "300"
+  ],
+  "limits": [
+    "Unqualified heuristic conditional preference targets; not calibrated win probabilities.",
+    "Only fitting and numerical/export parity accepted. Strength, browser latency and production promotion remain separate.",
+    "The 400-update final state is retained; selected candidate is the predeclared validation winner at 325 updates.",
+    "Two hard kills at worker-segment boundaries were recovered from durable states without extending the original budget."
+  ]
+}

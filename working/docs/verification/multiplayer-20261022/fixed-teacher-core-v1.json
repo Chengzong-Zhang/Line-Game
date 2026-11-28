@@ -1,0 +1,490 @@
+{
+  "status": "PASS_FIXED_CANDIDATE_TEACHER_CORE",
+  "sourceHashes": {
+    "../GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "../AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "../MultiplayerRollout.js": "7803eb76e9cb7ed35468af2ba0d9f18859ab07582091902045e5476a5372abbd",
+    "../../tools/multiplayer-fixed-teacher-v1.mjs": "4929af479a076d24a31c92553f48f00770f5ae8f5656c54ce094ebb69d132c77",
+    "./verify-multiplayer-fixed-teacher.mjs": "db22a6c7def0c74ca2c5e8afae13aa32f189f9d96fe1b6872f88d3f4d47c4cf3"
+  },
+  "rows": [
+    {
+      "playerCount": 3,
+      "point": [
+        1,
+        0
+      ],
+      "response": "medium",
+      "horizon": 0,
+      "score": 0.37784557902261556
+    },
+    {
+      "playerCount": 3,
+      "point": [
+        2,
+        0
+      ],
+      "response": "medium",
+      "horizon": 0,
+      "score": 0.4245168398500544
+    },
+    {
+      "playerCount": 3,
+      "point": null,
+      "response": "medium",
+      "horizon": 0,
+      "score": 0.3333333333333333
+    },
+    {
+      "playerCount": 3,
+      "point": [
+        1,
+        0
+      ],
+      "response": "medium",
+      "horizon": 2,
+      "score": 0.2916070814100071
+    },
+    {
+      "playerCount": 3,
+      "point": [
+        2,
+        0
+      ],
+      "response": "medium",
+      "horizon": 2,
+      "score": 0.3333333333333333
+    },
+    {
+      "playerCount": 3,
+      "point": null,
+      "response": "medium",
+      "horizon": 2,
+      "score": 0.25312090283518685
+    },
+    {
+      "playerCount": 3,
+      "point": [
+        1,
+        0
+      ],
+      "response": "simple",
+      "horizon": 0,
+      "score": 0.37784557902261556
+    },
+    {
+      "playerCount": 3,
+      "point": [
+        2,
+        0
+      ],
+      "response": "simple",
+      "horizon": 0,
+      "score": 0.4245168398500544
+    },
+    {
+      "playerCount": 3,
+      "point": null,
+      "response": "simple",
+      "horizon": 0,
+      "score": 0.3333333333333333
+    },
+    {
+      "playerCount": 3,
+      "point": [
+        1,
+        0
+      ],
+      "response": "simple",
+      "horizon": 2,
+      "score": 0.2916070814100071
+    },
+    {
+      "playerCount": 3,
+      "point": [
+        2,
+        0
+      ],
+      "response": "simple",
+      "horizon": 2,
+      "score": 0.3541964592949965
+    },
+    {
+      "playerCount": 3,
+      "point": null,
+      "response": "simple",
+      "horizon": 2,
+      "score": 0.25312090283518685
+    },
+    {
+      "playerCount": 4,
+      "point": [
+        5,
+        0
+      ],
+      "response": "medium",
+      "horizon": 0,
+      "score": 0.2590718768080876
+    },
+    {
+      "playerCount": 4,
+      "point": [
+        6,
+        0
+      ],
+      "response": "medium",
+      "horizon": 0,
+      "score": 0.26835516089064887
+    },
+    {
+      "playerCount": 4,
+      "point": null,
+      "response": "medium",
+      "horizon": 0,
+      "score": 0.25
+    },
+    {
+      "playerCount": 4,
+      "point": [
+        5,
+        0
+      ],
+      "response": "medium",
+      "horizon": 2,
+      "score": 0.24625311364938252
+    },
+    {
+      "playerCount": 4,
+      "point": [
+        6,
+        0
+      ],
+      "response": "medium",
+      "horizon": 2,
+      "score": 0.25523529610430756
+    },
+    {
+      "playerCount": 4,
+      "point": null,
+      "response": "medium",
+      "horizon": 2,
+      "score": 0.23748623433106622
+    },
+    {
+      "playerCount": 4,
+      "point": [
+        5,
+        0
+      ],
+      "response": "simple",
+      "horizon": 0,
+      "score": 0.2590718768080876
+    },
+    {
+      "playerCount": 4,
+      "point": [
+        6,
+        0
+      ],
+      "response": "simple",
+      "horizon": 0,
+      "score": 0.26835516089064887
+    },
+    {
+      "playerCount": 4,
+      "point": null,
+      "response": "simple",
+      "horizon": 0,
+      "score": 0.25
+    },
+    {
+      "playerCount": 4,
+      "point": [
+        5,
+        0
+      ],
+      "response": "simple",
+      "horizon": 2,
+      "score": 0.2340629251332434
+    },
+    {
+      "playerCount": 4,
+      "point": [
+        6,
+        0
+      ],
+      "response": "simple",
+      "horizon": 2,
+      "score": 0.24552633139727809
+    },
+    {
+      "playerCount": 4,
+      "point": null,
+      "response": "simple",
+      "horizon": 2,
+      "score": 0.22560013627819617
+    },
+    {
+      "playerCount": 5,
+      "point": [
+        5,
+        0
+      ],
+      "response": "medium",
+      "horizon": 0,
+      "score": 0.2077601078742755
+    },
+    {
+      "playerCount": 5,
+      "point": [
+        6,
+        0
+      ],
+      "response": "medium",
+      "horizon": 0,
+      "score": 0.2157401139129026
+    },
+    {
+      "playerCount": 5,
+      "point": null,
+      "response": "medium",
+      "horizon": 0,
+      "score": 0.2
+    },
+    {
+      "playerCount": 5,
+      "point": [
+        5,
+        0
+      ],
+      "response": "medium",
+      "horizon": 2,
+      "score": 0.19943467260607894
+    },
+    {
+      "playerCount": 5,
+      "point": [
+        6,
+        0
+      ],
+      "response": "medium",
+      "horizon": 2,
+      "score": 0.20717852605078146
+    },
+    {
+      "playerCount": 5,
+      "point": null,
+      "response": "medium",
+      "horizon": 2,
+      "score": 0.1919102029118259
+    },
+    {
+      "playerCount": 5,
+      "point": [
+        5,
+        0
+      ],
+      "response": "simple",
+      "horizon": 0,
+      "score": 0.2077601078742755
+    },
+    {
+      "playerCount": 5,
+      "point": [
+        6,
+        0
+      ],
+      "response": "simple",
+      "horizon": 0,
+      "score": 0.2157401139129026
+    },
+    {
+      "playerCount": 5,
+      "point": null,
+      "response": "simple",
+      "horizon": 0,
+      "score": 0.2
+    },
+    {
+      "playerCount": 5,
+      "point": [
+        5,
+        0
+      ],
+      "response": "simple",
+      "horizon": 2,
+      "score": 0.1998172364417473
+    },
+    {
+      "playerCount": 5,
+      "point": [
+        6,
+        0
+      ],
+      "response": "simple",
+      "horizon": 2,
+      "score": 0.20960343457023978
+    },
+    {
+      "playerCount": 5,
+      "point": null,
+      "response": "simple",
+      "horizon": 2,
+      "score": 0.19228179973280896
+    },
+    {
+      "playerCount": 6,
+      "point": [
+        5,
+        0
+      ],
+      "response": "medium",
+      "horizon": 0,
+      "score": 0.17341377940253158
+    },
+    {
+      "playerCount": 6,
+      "point": [
+        6,
+        0
+      ],
+      "response": "medium",
+      "horizon": 0,
+      "score": 0.18037491194012034
+    },
+    {
+      "playerCount": 6,
+      "point": null,
+      "response": "medium",
+      "horizon": 0,
+      "score": 0.16666666666666666
+    },
+    {
+      "playerCount": 6,
+      "point": [
+        5,
+        0
+      ],
+      "response": "medium",
+      "horizon": 2,
+      "score": 0.16757480660444926
+    },
+    {
+      "playerCount": 6,
+      "point": [
+        6,
+        0
+      ],
+      "response": "medium",
+      "horizon": 2,
+      "score": 0.17435099148128308
+    },
+    {
+      "playerCount": 6,
+      "point": null,
+      "response": "medium",
+      "horizon": 2,
+      "score": 0.1610106218094207
+    },
+    {
+      "playerCount": 6,
+      "point": [
+        5,
+        0
+      ],
+      "response": "simple",
+      "horizon": 0,
+      "score": 0.17341377940253158
+    },
+    {
+      "playerCount": 6,
+      "point": [
+        6,
+        0
+      ],
+      "response": "simple",
+      "horizon": 0,
+      "score": 0.18037491194012034
+    },
+    {
+      "playerCount": 6,
+      "point": null,
+      "response": "simple",
+      "horizon": 0,
+      "score": 0.16666666666666666
+    },
+    {
+      "playerCount": 6,
+      "point": [
+        5,
+        0
+      ],
+      "response": "simple",
+      "horizon": 2,
+      "score": 0.16784482103344367
+    },
+    {
+      "playerCount": 6,
+      "point": [
+        6,
+        0
+      ],
+      "response": "simple",
+      "horizon": 2,
+      "score": 0.17606514628027745
+    },
+    {
+      "playerCount": 6,
+      "point": null,
+      "response": "simple",
+      "horizon": 2,
+      "score": 0.16127210846957438
+    }
+  ],
+  "resumeRows": [
+    {
+      "playerCount": 3,
+      "interruptedAfterActions": 2,
+      "sameFinalStateAndScore": true,
+      "corruptedStateRejected": true,
+      "accumulatedBudgetRespected": true,
+      "sourceUnchanged": true
+    },
+    {
+      "playerCount": 4,
+      "interruptedAfterActions": 2,
+      "sameFinalStateAndScore": true,
+      "corruptedStateRejected": true,
+      "accumulatedBudgetRespected": true,
+      "sourceUnchanged": true
+    },
+    {
+      "playerCount": 5,
+      "interruptedAfterActions": 2,
+      "sameFinalStateAndScore": true,
+      "corruptedStateRejected": true,
+      "accumulatedBudgetRespected": true,
+      "sourceUnchanged": true
+    },
+    {
+      "playerCount": 6,
+      "interruptedAfterActions": 2,
+      "sameFinalStateAndScore": true,
+      "corruptedStateRejected": true,
+      "accumulatedBudgetRespected": true,
+      "sourceUnchanged": true
+    }
+  ],
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-fixed-teacher.mjs",
+    "docs/verification/multiplayer-20261022/fixed-teacher-core-v1.json"
+  ],
+  "limits": [
+    "Small deterministic real-engine equivalence, not late-state cost or quality evidence.",
+    "GNN proposal uses a fixture uniform distribution, not production model quality.",
+    "Long-job supervisor/lease/recovery not covered by this core test."
+  ]
+}

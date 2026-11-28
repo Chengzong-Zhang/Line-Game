@@ -1,0 +1,200 @@
+{
+  "status": "COMPLETE_BOUNDED_NATIVE_SCALAR_CLASSIFICATION",
+  "instrumentedSourceSha256": "cb31aafdbc8e89788e94e87d54ab7a37bbdbd714908d9447955a3b979a6ec37a",
+  "captureMs": 91.49680000000004,
+  "analysisMs": 25.397099999999966,
+  "nativeScoringComplete": false,
+  "rawCallsReached": 1,
+  "captured": 256,
+  "analyzed": 256,
+  "outcomes": {
+    "valid": 242,
+    "friendly-flooded": 14
+  },
+  "byRaw": [
+    {
+      "raw": 0,
+      "friendlySetSha256": "7b22fe75183caaeeb12ebcad5727e25af969478791b368fed0263a9f96dbf086",
+      "friendlyCount": 8,
+      "enemyCount": 33,
+      "captures": 256,
+      "valid": 242,
+      "improving": 24,
+      "missingFriendFrequency": {
+        "14,8": 8,
+        "14,13": 13,
+        "14,14": 14
+      },
+      "coveredEnemyFrequency": {},
+      "incumbentChanges": [
+        {
+          "perimeter": 55,
+          "area": 65,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 179,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 178,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 177,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 176,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 175,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 174,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 173,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 172,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 171,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 170,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 169,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 168,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 167,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 166,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 165,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 164,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 163,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 162,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 161,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 160,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 159,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 158,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 157,
+          "contourPerimeter": 55
+        },
+        {
+          "perimeter": 50,
+          "area": 156,
+          "contourPerimeter": 55
+        }
+      ]
+    }
+  ],
+  "perimeterPairs": [
+    {
+      "candidatePerimeter": 55,
+      "incumbentPerimeter": 55,
+      "captures": 15,
+      "valid": 1,
+      "improving": 0
+    },
+    {
+      "candidatePerimeter": 50,
+      "incumbentPerimeter": 55,
+      "captures": 1,
+      "valid": 1,
+      "improving": 1
+    },
+    {
+      "candidatePerimeter": 50,
+      "incumbentPerimeter": 50,
+      "captures": 240,
+      "valid": 240,
+      "improving": 23
+    }
+  ],
+  "rawCapture": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\native-scalar-captures-v1.json",
+    "sha256": "c59d4460c00ef4a2792ed0d63144b7c56bc829051d08353219d14e34790e32ea"
+  },
+  "elapsedMs": 290.78970000000004,
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p4-s15-r0-train-ply96\\candidate-0-h12-medium.checkpoint.json": "a6c92d609a9dbbae10e27dc3e65ea29f3384d4b0960309340cfdf430e5176bc4",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\frozen\\GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "file:///C:/coding/py/line%20game/web/tools/multiplayer-data-lib.mjs": "339954d3f69b908430ead016b6b6785b71e57526137241ff24e98ea6aa81098c",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/diagnose-native-scalar-failures-v1.mjs": "80ed8878b59f38a35c92a3fa46f2a8680d90d0bee21981b73bca6cb5b54e8b53"
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\diagnose-native-scalar-failures-v1.mjs",
+    "local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1",
+    "docs/verification/multiplayer-20261022/native-scalar-failures-v1.json",
+    "local_artifacts/multiplayer-20261023/native-scalar-captures-v1.json"
+  ],
+  "scope": "First up to 256 actual scalar candidates from one cost-excluded native leaf. Source insertion preserves native guards. Independent original full flood classification; no teacher label, terminal result or performance claim."
+}

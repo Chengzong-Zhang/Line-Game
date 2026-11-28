@@ -1,0 +1,19 @@
+{
+  "schema": "lifeline-supervisor-state-v1",
+  "identity": "2aca0f8821766ede1dcd69fa34490479e38e86de7ee45a5d092a1017332a4eba",
+  "status": "FATAL",
+  "attempts": 2,
+  "abnormal_exits": 0,
+  "no_progress_exits": 0,
+  "progress_units": 103,
+  "worker_identity": "dc6cd81386d07362828b101db001c7c686b5f7de35a408173e12c937aa4947bc",
+  "active_attempt": null,
+  "deadline_epoch_ms": 1792557405455,
+  "supervisor_pid": 38628,
+  "supervisor_lease_port": 20154,
+  "attempt_start_units": 94,
+  "worker_pid": null,
+  "error": "ENOENT: no such file or directory, open 'C:\\coding\\py\\line game\\docs\\verification\\three-player-ai-v4\\selected-candidate.json'",
+  "updated_epoch_ms": 1792556025194,
+  "integrity": "aec1c8b17702279f9b9f7bab5e64ea96bebbcb25086d11b76133f6f80109511e"
+}

@@ -1,0 +1,33 @@
+{
+  "status": "EXACT_IDENTITY_RECOVERED_READY_TO_RESUME",
+  "oldRun": "C:\\coding\\py\\line game\\local_artifacts\\neural-terminal-headonly-r3-20261021\\dev",
+  "newRun": "C:\\coding\\py\\line game\\local_artifacts\\neural-terminal-headonly-r3-20261021\\dev-checkout-recovery",
+  "originalSupervisorIdentity": "846db8d47401904ef507a387248b260a1cc4bd916fcd2b49715ac076e6c9124d",
+  "scientificIdentity": "b4d4ce4f13f856feab746c481ce2c44b02bee64939be2418e1511e638f876586",
+  "completedGamesPreserved": 28,
+  "progressUnits": 484,
+  "checkpointSha256": "5e5de00592a040d181c55d6879dceb7c692930b12321a5aa7b2ed6292e4ef2cd",
+  "restorations": [
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\manifest.json",
+      "hash": "e8908ce0d22b54fb31d3bdac5c97eb88b3aa6e3068a7599a7c8be517f3b42250",
+      "current": "a6148b97ffe2175d1f42fbff3f273f29899e4f7587840ff7734a2d04f0af2dfa",
+      "backup": "C:\\coding\\py\\line game\\local_artifacts\\neural-terminal-headonly-r3-20261021\\checkout-lf-70c620ba31dc.bytes"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\transfer-v1\\manifest.json",
+      "hash": "847fd30c08a145e202fafe58bcfc5a70ddaf5bf422c74d9efbb2ec35b46ef1c4",
+      "current": "8c46031730fa746e2b1b5f091d5e140384619070fb36013bb650b8d026291e22",
+      "backup": "C:\\coding\\py\\line game\\local_artifacts\\neural-terminal-headonly-r3-20261021\\checkout-lf-2608cacb772b.bytes"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\model-free-manifest.json",
+      "hash": "0762301fad905a62d1381777f2dd58bfe883d3320faeba94faa09fd19880e83d",
+      "current": "4a2dc25e4d2c1a70823c5f6280355c5af5a0e751ebba96845530cb84d316be6c",
+      "backup": "C:\\coding\\py\\line game\\local_artifacts\\neural-terminal-headonly-r3-20261021\\checkout-lf-fe91905b315b.bytes"
+    }
+  ],
+  "deadlineEpochMs": 1792557625232,
+  "createdUtc": "2026-10-21T04:20:51.634Z",
+  "cause": "Concurrent checkout temporarily removed frozen files and normalized three parent manifest newline encodings. Original mixed/CRLF bytes restored exactly; no semantic, model or numerical protocol change."
+}

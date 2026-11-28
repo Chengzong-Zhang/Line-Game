@@ -1,0 +1,1574 @@
+{
+  "status": "COMPLETE_EXPERIMENTAL_ANYTIME_LARGE_BOARD_DIAGNOSTIC",
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "C:\\coding\\py\\line game\\web\\web前端\\AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "C:\\coding\\py\\line game\\web\\web前端\\AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerRuntime.js": "6e8c5ed0ca8bf182ffef50af6a9e901c61d78b0669dfe41d1d2420d405e1bff3",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerRollout.js": "95afdcabfe421e1ca372d2e4dfa35546b9d2e1583692d09c5fb9d0adf721b329",
+    "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\multiplayer-v1\\manifest.json": "3a8ec6cd3be8852bfe1d69cc43fbe02736d1c472bbc51d6bfa37b31cb94cd714",
+    "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\multiplayer-v1\\multiplayer-ultimate-v1.f32": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a",
+    "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\MultiplayerAnytimeRollout.mjs": "8528c840430fb34c4a2f92c3fec97bd86b5860cc26442ffa11ddcd25cfb5593f",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\benchmark-anytime-multiplayer.mjs": "8b5588381c5ef83914653f57bdc6e64ab59a8c8e6c18012d1004d6b9fde9446d"
+  },
+  "fixtureSha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+  "cases": [
+    {
+      "players": 3,
+      "gridSize": 15,
+      "turn": 96,
+      "nodes": 120,
+      "observations": [
+        {
+          "variant": "fullSweep",
+          "repeat": 0,
+          "elapsedMs": 650.7057,
+          "inferenceMs": 24.498100000000022,
+          "move": [
+            7,
+            5
+          ],
+          "legalRoots": 5,
+          "rootPreparationMs": 19.547500000000127,
+          "fallbackMs": 12.365099999999984,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 3,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 0,
+          "elapsedMs": 650.2283000000002,
+          "inferenceMs": 29.06880000000001,
+          "move": [
+            3,
+            8
+          ],
+          "legalRoots": 5,
+          "rootPreparationMs": 15.523099999999886,
+          "fallbackMs": 6.647399999999834,
+          "usedFallback": false,
+          "completedPhases": [],
+          "evaluatedLeaves": 3,
+          "completedRootComparisons": 2,
+          "acceptedPartialImprovements": 1,
+          "partialPhasePublished": true,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 5,
+              "evaluatedRoots": 3,
+              "completed": false,
+              "entryIncumbentPoint": [
+                7,
+                5
+              ],
+              "entryIncumbentScore": 0.9512010520924326,
+              "selectedPoint": [
+                3,
+                8
+              ],
+              "selectedScore": 0.989109547603672,
+              "acceptedImprovements": 1
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": true
+        },
+        {
+          "variant": "anytime",
+          "repeat": 1,
+          "elapsedMs": 650.6655999999998,
+          "inferenceMs": 27.454099999999926,
+          "move": [
+            3,
+            8
+          ],
+          "legalRoots": 5,
+          "rootPreparationMs": 13.572300000000268,
+          "fallbackMs": 6.387499999999818,
+          "usedFallback": false,
+          "completedPhases": [],
+          "evaluatedLeaves": 3,
+          "completedRootComparisons": 2,
+          "acceptedPartialImprovements": 1,
+          "partialPhasePublished": true,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 5,
+              "evaluatedRoots": 3,
+              "completed": false,
+              "entryIncumbentPoint": [
+                7,
+                5
+              ],
+              "entryIncumbentScore": 0.9512010520924326,
+              "selectedPoint": [
+                3,
+                8
+              ],
+              "selectedScore": 0.989109547603672,
+              "acceptedImprovements": 1
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "fullSweep",
+          "repeat": 1,
+          "elapsedMs": 650.8304000000003,
+          "inferenceMs": 27.21270000000004,
+          "move": [
+            7,
+            5
+          ],
+          "legalRoots": 5,
+          "rootPreparationMs": 12.764500000000226,
+          "fallbackMs": 7.131399999999758,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 3,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "fullSweep",
+          "repeat": 2,
+          "elapsedMs": 650.3816999999999,
+          "inferenceMs": 19.283799999999246,
+          "move": [
+            7,
+            5
+          ],
+          "legalRoots": 5,
+          "rootPreparationMs": 12.878300000000309,
+          "fallbackMs": 8.149599999999737,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 3,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": true
+        },
+        {
+          "variant": "anytime",
+          "repeat": 2,
+          "elapsedMs": 650.9640000000009,
+          "inferenceMs": 23.132300000000214,
+          "move": [
+            3,
+            8
+          ],
+          "legalRoots": 5,
+          "rootPreparationMs": 16.91489999999976,
+          "fallbackMs": 6.414499999999862,
+          "usedFallback": false,
+          "completedPhases": [],
+          "evaluatedLeaves": 3,
+          "completedRootComparisons": 2,
+          "acceptedPartialImprovements": 1,
+          "partialPhasePublished": true,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 5,
+              "evaluatedRoots": 3,
+              "completed": false,
+              "entryIncumbentPoint": [
+                7,
+                5
+              ],
+              "entryIncumbentScore": 0.9512010520924326,
+              "selectedPoint": [
+                3,
+                8
+              ],
+              "selectedScore": 0.989109547603672,
+              "acceptedImprovements": 1
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        }
+      ]
+    },
+    {
+      "players": 3,
+      "gridSize": 15,
+      "turn": 128,
+      "nodes": 120,
+      "observations": [
+        {
+          "variant": "fullSweep",
+          "repeat": 0,
+          "elapsedMs": 650.8442000000005,
+          "inferenceMs": 26.950300000000425,
+          "move": [
+            7,
+            7
+          ],
+          "legalRoots": 12,
+          "rootPreparationMs": 26.28060000000005,
+          "fallbackMs": 13.207000000000335,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 3,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 0,
+          "elapsedMs": 650.4312,
+          "inferenceMs": 23.57250000000022,
+          "move": [
+            7,
+            7
+          ],
+          "legalRoots": 12,
+          "rootPreparationMs": 27.906300000000556,
+          "fallbackMs": 15.515300000000025,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 3,
+          "completedRootComparisons": 2,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 12,
+              "evaluatedRoots": 3,
+              "completed": false,
+              "entryIncumbentPoint": [
+                7,
+                7
+              ],
+              "entryIncumbentScore": 0.0002601153035730423,
+              "selectedPoint": [
+                7,
+                7
+              ],
+              "selectedScore": 0.0002601153035730423,
+              "acceptedImprovements": 0
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 1,
+          "elapsedMs": 650.5483999999997,
+          "inferenceMs": 21.317000000000007,
+          "move": [
+            7,
+            7
+          ],
+          "legalRoots": 12,
+          "rootPreparationMs": 33.348299999999654,
+          "fallbackMs": 18.35609999999997,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 3,
+          "completedRootComparisons": 2,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 12,
+              "evaluatedRoots": 3,
+              "completed": false,
+              "entryIncumbentPoint": [
+                7,
+                7
+              ],
+              "entryIncumbentScore": 0.0002601153035730423,
+              "selectedPoint": [
+                7,
+                7
+              ],
+              "selectedScore": 0.0002601153035730423,
+              "acceptedImprovements": 0
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "fullSweep",
+          "repeat": 1,
+          "elapsedMs": 650.2875999999997,
+          "inferenceMs": 26.47229999999945,
+          "move": [
+            7,
+            7
+          ],
+          "legalRoots": 12,
+          "rootPreparationMs": 26.44670000000042,
+          "fallbackMs": 12.259899999999107,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 3,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "fullSweep",
+          "repeat": 2,
+          "elapsedMs": 650.6960999999992,
+          "inferenceMs": 22.061499999999796,
+          "move": [
+            7,
+            7
+          ],
+          "legalRoots": 12,
+          "rootPreparationMs": 23.355900000000474,
+          "fallbackMs": 11.501400000001013,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 3,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 2,
+          "elapsedMs": 651.8168999999998,
+          "inferenceMs": 25.317699999999604,
+          "move": [
+            7,
+            7
+          ],
+          "legalRoots": 12,
+          "rootPreparationMs": 33.60080000000016,
+          "fallbackMs": 17.250099999999293,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 3,
+          "completedRootComparisons": 2,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 12,
+              "evaluatedRoots": 3,
+              "completed": false,
+              "entryIncumbentPoint": [
+                7,
+                7
+              ],
+              "entryIncumbentScore": 0.0002601153035730423,
+              "selectedPoint": [
+                7,
+                7
+              ],
+              "selectedScore": 0.0002601153035730423,
+              "acceptedImprovements": 0
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        }
+      ]
+    },
+    {
+      "players": 4,
+      "gridSize": 15,
+      "turn": 96,
+      "nodes": 631,
+      "observations": [
+        {
+          "variant": "fullSweep",
+          "repeat": 0,
+          "elapsedMs": 650.9557000000004,
+          "inferenceMs": 99.95180000000073,
+          "move": [
+            6,
+            14
+          ],
+          "legalRoots": 63,
+          "rootPreparationMs": 129.44890000000123,
+          "fallbackMs": 77.8752000000004,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 0,
+          "elapsedMs": 650.4493999999995,
+          "inferenceMs": 94.33529999999882,
+          "move": [
+            6,
+            14
+          ],
+          "legalRoots": 63,
+          "rootPreparationMs": 150.86599999999999,
+          "fallbackMs": 91.78650000000016,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 63,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                6,
+                14
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                6,
+                14
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 1,
+          "elapsedMs": 650.6021000000001,
+          "inferenceMs": 86.14600000000064,
+          "move": [
+            6,
+            14
+          ],
+          "legalRoots": 63,
+          "rootPreparationMs": 153.33679999999913,
+          "fallbackMs": 87.64979999999923,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 63,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                6,
+                14
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                6,
+                14
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "fullSweep",
+          "repeat": 1,
+          "elapsedMs": 650.7376000000004,
+          "inferenceMs": 101.78319999999985,
+          "move": [
+            6,
+            14
+          ],
+          "legalRoots": 63,
+          "rootPreparationMs": 134.01809999999932,
+          "fallbackMs": 74.60460000000057,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "fullSweep",
+          "repeat": 2,
+          "elapsedMs": 650.8967999999986,
+          "inferenceMs": 90.26419999999962,
+          "move": [
+            6,
+            14
+          ],
+          "legalRoots": 63,
+          "rootPreparationMs": 130.09360000000015,
+          "fallbackMs": 73.83710000000065,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 2,
+          "elapsedMs": 651.2651999999998,
+          "inferenceMs": 99.69850000000042,
+          "move": [
+            6,
+            14
+          ],
+          "legalRoots": 63,
+          "rootPreparationMs": 146.068299999999,
+          "fallbackMs": 90.46700000000055,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 63,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                6,
+                14
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                6,
+                14
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        }
+      ]
+    },
+    {
+      "players": 4,
+      "gridSize": 15,
+      "turn": 128,
+      "nodes": 631,
+      "observations": [
+        {
+          "variant": "fullSweep",
+          "repeat": 0,
+          "elapsedMs": 651.2295000000013,
+          "inferenceMs": 134.33610000000044,
+          "move": [
+            8,
+            13
+          ],
+          "legalRoots": 30,
+          "rootPreparationMs": 176.96659999999974,
+          "fallbackMs": 98.63040000000183,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 0,
+          "elapsedMs": 650.8152000000009,
+          "inferenceMs": 121.85589999999866,
+          "move": [
+            8,
+            13
+          ],
+          "legalRoots": 30,
+          "rootPreparationMs": 158.27579999999944,
+          "fallbackMs": 89.1186000000016,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 30,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                8,
+                13
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                8,
+                13
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 1,
+          "elapsedMs": 650.4444000000003,
+          "inferenceMs": 116.65400000000227,
+          "move": [
+            8,
+            13
+          ],
+          "legalRoots": 30,
+          "rootPreparationMs": 167.46150000000125,
+          "fallbackMs": 92.29690000000119,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 30,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                8,
+                13
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                8,
+                13
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "fullSweep",
+          "repeat": 1,
+          "elapsedMs": 650.2395999999972,
+          "inferenceMs": 123.80019999999786,
+          "move": [
+            8,
+            13
+          ],
+          "legalRoots": 30,
+          "rootPreparationMs": 161.43089999999938,
+          "fallbackMs": 88.22559999999794,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "fullSweep",
+          "repeat": 2,
+          "elapsedMs": 650.9294999999984,
+          "inferenceMs": 171.34469999999783,
+          "move": [
+            8,
+            13
+          ],
+          "legalRoots": 30,
+          "rootPreparationMs": 158.21180000000095,
+          "fallbackMs": 85.83699999999953,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 2,
+          "elapsedMs": 651.7652000000016,
+          "inferenceMs": 126.29590000000098,
+          "move": [
+            8,
+            13
+          ],
+          "legalRoots": 30,
+          "rootPreparationMs": 158.56559999999808,
+          "fallbackMs": 85.2505999999994,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 30,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                8,
+                13
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                8,
+                13
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        }
+      ]
+    },
+    {
+      "players": 5,
+      "gridSize": 15,
+      "turn": 96,
+      "nodes": 631,
+      "observations": [
+        {
+          "variant": "fullSweep",
+          "repeat": 0,
+          "elapsedMs": 650.2273999999998,
+          "inferenceMs": 181.0671000000002,
+          "move": [
+            0,
+            19
+          ],
+          "legalRoots": 169,
+          "rootPreparationMs": 433.5067999999992,
+          "fallbackMs": 247.06559999999808,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 0,
+          "elapsedMs": 684.7443000000021,
+          "inferenceMs": 200.59210000000166,
+          "move": [
+            0,
+            19
+          ],
+          "legalRoots": 0,
+          "rootPreparationMs": null,
+          "fallbackMs": 283.61039999999775,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 1,
+          "elapsedMs": 820.0781999999999,
+          "inferenceMs": 198.10889999999927,
+          "move": [
+            0,
+            19
+          ],
+          "legalRoots": 0,
+          "rootPreparationMs": null,
+          "fallbackMs": 354.31630000000223,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "fullSweep",
+          "repeat": 1,
+          "elapsedMs": 651.5665000000008,
+          "inferenceMs": 195.17510000000038,
+          "move": [
+            0,
+            19
+          ],
+          "legalRoots": 169,
+          "rootPreparationMs": 429.4272999999994,
+          "fallbackMs": 246.73719999999958,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "fullSweep",
+          "repeat": 2,
+          "elapsedMs": 650.5802000000003,
+          "inferenceMs": 164.1125000000029,
+          "move": [
+            0,
+            19
+          ],
+          "legalRoots": 169,
+          "rootPreparationMs": 443.08660000000236,
+          "fallbackMs": 247.67859999999928,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 2,
+          "elapsedMs": 650.1792999999998,
+          "inferenceMs": 174.7725999999966,
+          "move": [
+            0,
+            19
+          ],
+          "legalRoots": 169,
+          "rootPreparationMs": 441.73709999999846,
+          "fallbackMs": 263.9989999999998,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 169,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                0,
+                19
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                0,
+                19
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        }
+      ]
+    },
+    {
+      "players": 5,
+      "gridSize": 15,
+      "turn": 128,
+      "nodes": 631,
+      "observations": [
+        {
+          "variant": "fullSweep",
+          "repeat": 0,
+          "elapsedMs": 650.6689000000006,
+          "inferenceMs": 133.3811999999998,
+          "move": [
+            12,
+            15
+          ],
+          "legalRoots": 110,
+          "rootPreparationMs": 276.6131000000023,
+          "fallbackMs": 166.16179999999804,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 0,
+          "elapsedMs": 651.0154999999977,
+          "inferenceMs": 165.44089999999778,
+          "move": [
+            12,
+            15
+          ],
+          "legalRoots": 110,
+          "rootPreparationMs": 298.622199999998,
+          "fallbackMs": 163.14360000000306,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 110,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                12,
+                15
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                12,
+                15
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 1,
+          "elapsedMs": 651.5911999999989,
+          "inferenceMs": 162.06650000000081,
+          "move": [
+            12,
+            15
+          ],
+          "legalRoots": 110,
+          "rootPreparationMs": 317.15840000000026,
+          "fallbackMs": 190.91920000000027,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 110,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                12,
+                15
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                12,
+                15
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "fullSweep",
+          "repeat": 1,
+          "elapsedMs": 652.696100000001,
+          "inferenceMs": 151.81400000000212,
+          "move": [
+            12,
+            15
+          ],
+          "legalRoots": 110,
+          "rootPreparationMs": 302.88270000000193,
+          "fallbackMs": 179.18089999999938,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "fullSweep",
+          "repeat": 2,
+          "elapsedMs": 650.5490000000027,
+          "inferenceMs": 154.51470000000336,
+          "move": [
+            12,
+            15
+          ],
+          "legalRoots": 110,
+          "rootPreparationMs": 314.03340000000026,
+          "fallbackMs": 179.77939999999944,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 2,
+          "elapsedMs": 650.8214999999982,
+          "inferenceMs": 160.5805999999975,
+          "move": [
+            12,
+            15
+          ],
+          "legalRoots": 110,
+          "rootPreparationMs": 310.9267,
+          "fallbackMs": 176.63550000000032,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 110,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                12,
+                15
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                12,
+                15
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        }
+      ]
+    },
+    {
+      "players": 6,
+      "gridSize": 15,
+      "turn": 96,
+      "nodes": 631,
+      "observations": [
+        {
+          "variant": "fullSweep",
+          "repeat": 0,
+          "elapsedMs": 652.040399999998,
+          "inferenceMs": 180.17119999999704,
+          "move": [
+            14,
+            15
+          ],
+          "legalRoots": 179,
+          "rootPreparationMs": 460.73479999999836,
+          "fallbackMs": 249.6374999999971,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 0,
+          "elapsedMs": 713.4342000000033,
+          "inferenceMs": 202.66100000000006,
+          "move": [
+            14,
+            15
+          ],
+          "legalRoots": 0,
+          "rootPreparationMs": null,
+          "fallbackMs": 310.51250000000437,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 1,
+          "elapsedMs": 650.7459999999992,
+          "inferenceMs": 158.17320000000473,
+          "move": [
+            14,
+            15
+          ],
+          "legalRoots": 179,
+          "rootPreparationMs": 431.42549999999756,
+          "fallbackMs": 254.41670000000158,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 179,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                14,
+                15
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                14,
+                15
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "fullSweep",
+          "repeat": 1,
+          "elapsedMs": 650.6535999999978,
+          "inferenceMs": 176.45829999999842,
+          "move": [
+            14,
+            15
+          ],
+          "legalRoots": 179,
+          "rootPreparationMs": 462.9621999999945,
+          "fallbackMs": 255.23219999999856,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "fullSweep",
+          "repeat": 2,
+          "elapsedMs": 653.5503000000026,
+          "inferenceMs": 149.28689999999915,
+          "move": [
+            14,
+            15
+          ],
+          "legalRoots": 179,
+          "rootPreparationMs": 417.35020000000077,
+          "fallbackMs": 235.58340000000317,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 2,
+          "elapsedMs": 651.8548999999985,
+          "inferenceMs": 167.2780999999959,
+          "move": [
+            14,
+            15
+          ],
+          "legalRoots": 179,
+          "rootPreparationMs": 427.0158999999985,
+          "fallbackMs": 265.0162000000055,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 179,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                14,
+                15
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                14,
+                15
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        }
+      ]
+    },
+    {
+      "players": 6,
+      "gridSize": 15,
+      "turn": 128,
+      "nodes": 631,
+      "observations": [
+        {
+          "variant": "fullSweep",
+          "repeat": 0,
+          "elapsedMs": 655.8438999999998,
+          "inferenceMs": 134.47060000000056,
+          "move": [
+            14,
+            15
+          ],
+          "legalRoots": 92,
+          "rootPreparationMs": 292.7713999999978,
+          "fallbackMs": 167.3796000000002,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 0,
+          "elapsedMs": 652.6928000000044,
+          "inferenceMs": 158.6195000000007,
+          "move": [
+            14,
+            15
+          ],
+          "legalRoots": 92,
+          "rootPreparationMs": 309.75419999999576,
+          "fallbackMs": 184.4748000000036,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 92,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                14,
+                15
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                14,
+                15
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 1,
+          "elapsedMs": 652.8888999999981,
+          "inferenceMs": 127.94019999999728,
+          "move": [
+            14,
+            15
+          ],
+          "legalRoots": 92,
+          "rootPreparationMs": 283.1566000000021,
+          "fallbackMs": 160.3379999999961,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 92,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                14,
+                15
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                14,
+                15
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "fullSweep",
+          "repeat": 1,
+          "elapsedMs": 651.0668000000005,
+          "inferenceMs": 163.4091000000044,
+          "move": [
+            14,
+            15
+          ],
+          "legalRoots": 92,
+          "rootPreparationMs": 271.8582000000024,
+          "fallbackMs": 159.83669999999984,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "fullSweep",
+          "repeat": 2,
+          "elapsedMs": 650.1431000000011,
+          "inferenceMs": 140.12860000000364,
+          "move": [
+            14,
+            15
+          ],
+          "legalRoots": 92,
+          "rootPreparationMs": 245.72529999999824,
+          "fallbackMs": 144.54529999999795,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": null,
+          "acceptedPartialImprovements": null,
+          "partialPhasePublished": null,
+          "anytimePhases": null,
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        },
+        {
+          "variant": "anytime",
+          "repeat": 2,
+          "elapsedMs": 650.7011000000057,
+          "inferenceMs": 138.65209999999934,
+          "move": [
+            14,
+            15
+          ],
+          "legalRoots": 92,
+          "rootPreparationMs": 229.72649999999703,
+          "fallbackMs": 131.6877999999997,
+          "usedFallback": true,
+          "completedPhases": [],
+          "evaluatedLeaves": 0,
+          "completedRootComparisons": 0,
+          "acceptedPartialImprovements": 0,
+          "partialPhasePublished": false,
+          "anytimePhases": [
+            {
+              "rolloutPlies": 12,
+              "responsePolicies": 1,
+              "roots": 92,
+              "evaluatedRoots": 0,
+              "completed": false,
+              "entryIncumbentPoint": [
+                14,
+                15
+              ],
+              "entryIncumbentScore": null,
+              "selectedPoint": [
+                14,
+                15
+              ],
+              "selectedScore": null,
+              "acceptedImprovements": 0
+            }
+          ],
+          "terminalLeaves": 0,
+          "canonicalScoringInterrupted": false
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "fullSweep": {
+      "requests": 24,
+      "medianMs": 650.8304000000003,
+      "maxMs": 655.8438999999998,
+      "changedFromFallback": 0,
+      "completedAnyPhase": 0,
+      "completedAnyComparison": 0,
+      "partialImprovementsPublished": 0,
+      "overOneSecond": 0
+    },
+    "anytime": {
+      "requests": 24,
+      "medianMs": 650.9640000000009,
+      "maxMs": 820.0781999999999,
+      "changedFromFallback": 3,
+      "completedAnyPhase": 0,
+      "completedAnyComparison": 6,
+      "partialImprovementsPublished": 3,
+      "overOneSecond": 0
+    }
+  },
+  "methodology": "8 fixed size15 states at turn96/128; one warm pair then three alternating pairs; actual GNN inference included in 650ms total target",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\benchmark-anytime-multiplayer.mjs",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+    "docs/verification/multiplayer-20261022/anytime-experiment-large-v1.json"
+  ],
+  "boundaries": [
+    "Bounded local Node diagnostic, not browser latency or playing strength.",
+    "Concurrent machine load is uncontrolled; retain raw elapsed measurements and do not infer universal deadline guarantees.",
+    "Every accepted change has a complete same-objective comparison; remaining roots stay eligible if time permits."
+  ]
+}

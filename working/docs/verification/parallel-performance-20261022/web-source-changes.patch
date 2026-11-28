@@ -1,0 +1,282 @@
+diff --git a/local_artifacts/parallel-performance-20261022/baseline/web/GameEngine.js b/web/web前端/GameEngine.js
+index 549cd80..36cb417 100644
+--- a/local_artifacts/parallel-performance-20261022/baseline/web/GameEngine.js
++++ b/web/web前端/GameEngine.js
+@@ -340,6 +340,11 @@ export class GameEngine {
+   _initGrid() {
+     // 第一遍：建立索引映射
+     this._keyToIdx = new Map();
++    // Each board row is contiguous. Keep the integer offset so scoring does
++    // not repeatedly allocate coordinate strings for hexagon vertices.
++    this._rowIndexOffsets = [];
++    this._rowIndexGridSize = this.gridSize;
++    this._rowIndexBoardShape = this.boardShape;
+     for (const point of getBoardPositions(this.gridSize, this.playerCount, this.boardShape)) {
+       const key = pointKey(point);
+       const idx = this.validPositions.length;
+@@ -347,6 +352,7 @@ export class GameEngine {
+       this.positionKeys.add(key);
+       this.grid.set(key, PointState.EMPTY);
+       this._keyToIdx.set(key, idx);
++      this._rowIndexOffsets[point[1]] ??= idx - point[0];
+     }
+ 
+     const n = this.validPositions.length;
+@@ -382,13 +388,18 @@ export class GameEngine {
+   }
+ 
+   _pointToIndex(point) {
++    const x = point?.[0];
++    const y = point?.[1];
+     if (this.boardShape === "hexagon") {
+-      return isBoardPoint(point, this.gridSize, this.playerCount, this.boardShape)
+-        ? this._keyToIdx.get(pointKey(point)) ?? -1
++      const radius = this.gridSize - 1;
++      return Number.isInteger(x) && Number.isInteger(y)
++        && x >= 0 && y >= 0 && x <= 2 * radius && y <= 2 * radius
++        && x + y >= radius && x + y <= 3 * radius
++        ? (this._rowIndexGridSize === this.gridSize && this._rowIndexBoardShape === this.boardShape
++          ? this._rowIndexOffsets[y] + x
++          : this._keyToIdx.get(pointKey(point)) ?? -1)
+         : -1;
+     }
+-    const x = point?.[0];
+-    const y = point?.[1];
+     if (
+       !Number.isInteger(x)
+       || !Number.isInteger(y)
+@@ -1205,11 +1216,14 @@ export class GameEngine {
+     const wall = this._bfsWall;
+     const water = this._bfsWater;
+     const queue = this._bfsQueue;
++    const indexedGeometry = this._rowIndexGridSize === this.gridSize
++      && this._rowIndexBoardShape === this.boardShape;
+ 
+     // 标记墙体（polygon 各顶点）
+     for (const p of polygon) {
+-      const idx = this._keyToIdx.get(pointKey(p));
+-      if (idx !== undefined) wall[idx] = epoch;
++      const directIdx = indexedGeometry ? this._pointToIndex(p) : -1;
++      const idx = directIdx >= 0 ? directIdx : this._keyToIdx.get(pointKey(p));
++      if (idx >= 0) wall[idx] = epoch;
+     }
+ 
+     // 从预计算的边界点注水
+@@ -1233,11 +1247,8 @@ export class GameEngine {
+     }
+ 
+     // 统计领土点数（water[i]===epoch 表示被淹没，不计入领土）
+-    let count = 0;
+-    const n = this.validPositions.length;
+-    for (let i = 0; i < n; i += 1) {
+-      if (water[i] !== epoch) count += 1;
+-    }
++    // Each flooded vertex enters the queue exactly once.
++    const count = this.validPositions.length - qlen;
+ 
+     // 拍摄 water 快照，供 .has() 查询（typed array 拷贝比字符串 Set 快得多）
+     const waterSnap = new Int32Array(water);
+@@ -1349,6 +1360,10 @@ export class GameEngine {
+     }
+ 
+     let curArea = 0;
++    // Enemy obstacles and board geometry are constant throughout this one
++    // tightening pass, even as the contour changes. Do not retain this cache
++    // across positions, players or canonical transformations.
++    const bfsBySource = new Map();
+ 
+     // 阶段二：动态贪心修剪（皮筋收紧）
+     while (true) {
+@@ -1393,8 +1408,7 @@ export class GameEngine {
+       // BFS 预计算：相同轮廓顶点可能在回折/自交 walk 中重复出现，按唯一
+       // srcIdx 复用结果，避免对同一源点重复遍历全图。
+       const bfsCache = new Array(polyLen);
+-      const bfsBySource = new Map();
+-      for (let i = 0; i < polyLen; i += 1) {
++      for (let i = 0; i < polyLen - 2; i += 1) {
+         const srcIdx = this._keyToIdx.get(pointKey(currentPoly[i]));
+         if (srcIdx !== undefined) {
+           if (!bfsBySource.has(srcIdx)) {
+diff --git a/local_artifacts/parallel-performance-20261022/baseline/web/Renderer.js b/web/web前端/Renderer.js
+index 688d676..f1bf1ae 100644
+--- a/local_artifacts/parallel-performance-20261022/baseline/web/Renderer.js
++++ b/web/web前端/Renderer.js
+@@ -43,6 +43,8 @@ const PLAYER_THEME_KEYS = Object.freeze({
+   GREEN: "green", ORANGE: "orange", CYAN: "cyan",
+ });
+ 
++const NODE_PLAYERS = new Map(PLAYER_ORDER.map((player) => [PointState[`${player}_NODE`], player]));
++
+ function keyToPoint(key) {
+   const [x, y] = String(key).split(",").map(Number);
+   return [x, y];
+@@ -114,6 +116,9 @@ export class Renderer {
+     this._lastRenderFingerprint = "";
+     this.cacheTerritoryPaths = options.cacheTerritoryPaths !== false;
+     this._territoryPaths = new Map();
++    // One entry per geometry/data kind, never per turn or snapshot. Compare
++    // actual inputs: imported/replayed snapshots may share a revision number.
++    this._renderCaches = new Map();
+     this.hintPoint = null;
+     this._hintPulsePhase = 0;
+     this._lastHintTimestamp = 0;
+@@ -196,12 +201,15 @@ export class Renderer {
+       this._hintCtx = null;
+     }
+     this._staticLayerKey = "";
++    this._renderCaches?.clear();
++    this._territoryPaths?.clear();
+   }
+ 
+   invalidate() {
+     this._lastRenderFingerprint = "";
+     this._staticLayerKey = "";
+     this._territoryPaths?.clear();
++    this._renderCaches?.clear();
+   }
+ 
+   _scheduleResize() {
+@@ -291,7 +299,13 @@ export class Renderer {
+   }
+ 
+   _getValidPoints(gridSize, playerCount = 2, boardShape = null) {
+-    return getBoardPositions(gridSize, playerCount, boardShape);
++    const key = JSON.stringify([gridSize, playerCount, boardShape]);
++    this._renderCaches ??= new Map();
++    const cached = this._renderCaches.get("points");
++    if (cached?.key === key) return cached.value;
++    const value = getBoardPositions(gridSize, playerCount, boardShape);
++    this._renderCaches.set("points", { key, value });
++    return value;
+   }
+ 
+   _computeLayout(snapshot) {
+@@ -303,6 +317,10 @@ export class Renderer {
+     const gridSize = snapshot?.gridSize ?? 9;
+     const playerCount = snapshot?.playerCount ?? 2;
+     const boardShape = snapshot?.boardShape;
++    const layoutKey = JSON.stringify([cssWidth, cssHeight, topInset, gridSize, playerCount, boardShape, this.paddingRatio]);
++    this._renderCaches ??= new Map();
++    const cachedLayout = this._renderCaches.get("layout");
++    if (cachedLayout?.key === layoutKey) return cachedLayout.value;
+     const validPoints = this._getValidPoints(gridSize, playerCount, boardShape);
+     const normalizedPoints = validPoints.map(([gx, gy]) => [gx + gy * 0.5, gy * SQRT3_OVER_2]);
+ 
+@@ -330,7 +348,7 @@ export class Renderer {
+     const offsetX = (cssWidth - logicalWidth * scale) * 0.5 - minNX * scale;
+     const offsetY = topInset + (boardHeight - logicalHeight * scale) * 0.5 - minNY * scale;
+ 
+-    return {
++    const layout = {
+       cssWidth,
+       cssHeight,
+       topInset,
+@@ -349,6 +367,8 @@ export class Renderer {
+       legalMoveRadius: Math.max(4, scale * 0.08),
+       normalizedBounds: { minNX, maxNX, minNY, maxNY },
+     };
++    this._renderCaches.set("layout", { key: layoutKey, value: layout });
++    return layout;
+   }
+ 
+   _gridToPixel(gx, gy, layout = this.layout) {
+@@ -515,17 +535,26 @@ export class Renderer {
+     const playerCount = snapshot.playerCount ?? 2;
+     const board = snapshot.boardMatrix;
+     const boardShape = snapshot?.boardShape;
++    const key = JSON.stringify([gridSize, playerCount, boardShape, board]);
++    this._renderCaches ??= new Map();
++    const cached = this._renderCaches.get("board");
++    if (cached?.key === key) {
++      // Snapshot producers may clone matrices or mutate an older snapshot.
++      // Keep the current matrix, while reusing only the derived node lists.
++      cached.value.board = board;
++      return cached.value;
++    }
+     const validPoints = this._getValidPoints(gridSize, playerCount, boardShape);
+     const nodes = Object.fromEntries(PLAYER_ORDER.map((player) => [player, []]));
+ 
+     for (const point of validPoints) {
+       const [x, y] = point;
+       const state = board[y][x];
+-      const player = PLAYER_ORDER.find((candidate) => state === this._getNodeState(candidate));
++      const player = NODE_PLAYERS.get(state);
+       if (player) nodes[player].push(point);
+     }
+ 
+-    return {
++    const value = {
+       gridSize,
+       playerCount,
+       boardShape,
+@@ -533,6 +562,8 @@ export class Renderer {
+       board,
+       nodes,
+     };
++    this._renderCaches.set("board", { key, value });
++    return value;
+   }
+ 
+   _collectRenderableSegments(player, boardData) {
+@@ -580,10 +611,17 @@ export class Renderer {
+       return null;
+     }
+ 
+-    return edgeKeys.map((edgeKey) => {
++    const key = JSON.stringify(edgeKeys);
++    const cacheName = `segments:${player}`;
++    this._renderCaches ??= new Map();
++    const cached = this._renderCaches.get(cacheName);
++    if (cached?.key === key) return cached.value;
++    const value = edgeKeys.map((edgeKey) => {
+       const [startKey, endKey] = String(edgeKey).split("|");
+       return [keyToPoint(startKey), keyToPoint(endKey)];
+     });
++    this._renderCaches.set(cacheName, { key, value });
++    return value;
+   }
+ 
+   _getStaticLayerKey(snapshot, layout) {
+@@ -594,7 +632,10 @@ export class Renderer {
+       layout.cssWidth,
+       layout.cssHeight,
+       Math.round(layout.scale * 1000),
++      layout.offsetX,
++      layout.offsetY,
+       Math.round((this._lastMeasuredDpr || 1) * 10),
++      JSON.stringify(this.theme),
+     ].join(":");
+   }
+ 
+@@ -1008,6 +1049,10 @@ export class Renderer {
+       lp ? `${lp[0]},${lp[1]}` : "-",
+       JSON.stringify(snapshot.inspectionOverlay ?? null),
+       JSON.stringify(snapshot.initialPositions ?? null),
++      // A same-revision snapshot can still carry a new preview, imported
++      // board or legal-move list. These are display inputs, not rule state.
++      JSON.stringify([snapshot.boardMatrix, snapshot.edges, snapshot.legalMoves,
++        snapshot.territoryPending ? snapshot.renderTerritories : snapshot.territories]),
+     ].join(":");
+   }
+ 
+@@ -1042,16 +1087,16 @@ export class Renderer {
+     }
+     this.layout = this._computeLayout(snapshot);
+ 
+-    const boardData = this._collectBoardData(snapshot);
+-    this._ensureStaticLayer(snapshot, boardData, this.layout);
+-
+     // 鑴忔鏌ワ細闈欐€佸眰 key 鍙樺寲锛坮esize/gridSize 鏀瑰彉锛変篃闇€瑕侀噸缁樺姩鎬佸眰
+-    const fingerprint = `${this._getBoardFingerprint(snapshot)}:${this._staticLayerKey}`;
++    const fingerprint = `${this._getBoardFingerprint(snapshot)}:${this._getStaticLayerKey(snapshot, this.layout)}`;
+     if (!options.force && fingerprint === this._lastRenderFingerprint) {
+       return;
+     }
+     this._lastRenderFingerprint = fingerprint;
+ 
++    const boardData = this._collectBoardData(snapshot);
++    this._ensureStaticLayer(snapshot, boardData, this.layout);
++
+     // 鍙竻闄ゅ姩鎬佸眰锛堥《灞傦級锛岄潤鎬佸眰锛堝簳灞?DOM canvas锛夋寔涔呬繚瀛橈紝鏃犻渶姣忓抚 blit
+     if (this._staticCtx) {
+       this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);

@@ -1,0 +1,51 @@
+{
+  "status": "ACTIVATED_HASHES_HEALTH_AND_RUNTIME_VERIFIED",
+  "release_id": "web-board-shapes-20261021",
+  "started": 1792570767.6201637,
+  "swapped": true,
+  "backend_changed": false,
+  "database_changed": false,
+  "service_restart_requested": false,
+  "health": {
+    "game": "PASS",
+    "collector": "PASS",
+    "wechat": "PASS"
+  },
+  "runtime": {
+    "online_bots": [
+      {
+        "players": 3,
+        "success": true,
+        "fallback": false
+      },
+      {
+        "players": 4,
+        "success": true,
+        "fallback": false
+      },
+      {
+        "players": 5,
+        "success": true,
+        "fallback": false
+      },
+      {
+        "players": 6,
+        "success": true,
+        "fallback": false
+      }
+    ],
+    "contribution_sources": {
+      "GameEngine.js": "513e0cbc99ec6d25614a4487b1ac1b5860a50b13af2472b7f5c79bcd2240c639",
+      "ReplayCodec.js": "87d60bcf091545cd8ae7c05be5437b660021ed521f65edf1e264e61fe566e4a6",
+      "ResearchAI.js": "58c6afd32290c546aad15e465bbb6f3e4e169ae01f22511914e65fc25f61aef5"
+    }
+  },
+  "services": {
+    "lifeline-game.service": "MainPID=936369\nNRestarts=0\nActiveState=active",
+    "lifeline-training-contributions.service": "MainPID=936372\nNRestarts=0\nActiveState=active",
+    "lifeline-wechat.service": "MainPID=973795\nNRestarts=0\nActiveState=active"
+  },
+  "service_processes_unchanged": true,
+  "rollback_frontend": "/home/ubuntu/line-game/.deploy-artifacts/web-board-shapes-20261021.rollback-web前端",
+  "finished": 1792570768.6263866
+}

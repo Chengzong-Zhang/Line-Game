@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIFELINE：困难 AI 独立浏览器验证</title>
+<style>
+body{font:16px system-ui;max-width:1050px;margin:30px auto;padding:0 16px;background:#f5f2ea;color:#24364b}
+button{font:inherit;padding:12px 18px;margin:6px 12px 6px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:18px;border-radius:10px}p{line-height:1.6}
+</style>
+<h1>困难 AI：独立浏览器验证</h1>
+<p>使用真实 AI Worker 与已冻结的困难 AI 候选。常驻模式覆盖 28 个局面，分两批；冷启动模式覆盖 12 个大盘局面，每个请求新建 Worker。每次请求最多返回 5 个候选，逐项验证合法性、唯一性和模型身份。</p>
+<p>记录从发出请求到收到完整结果的时间，包含本次 Worker 创建与资源加载。测试通过不代表任何设备、任何局面均小于一秒，也不代表候选已经加入游戏。</p>
+<button id="resident">运行常驻模式</button><button id="cold">运行冷启动模式</button>
+<p id="status" role="status">等待运行。合法性和响应时间分别记录。</p>
+<pre id="report">每批完成后保存本地记录；失败和未完成结果也会保留。</pre>
+<script type="module" src="/hard-v2-browser.mjs"></script>
+</html>

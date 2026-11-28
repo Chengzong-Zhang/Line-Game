@@ -1,0 +1,146 @@
+{
+  "schema": "lifeline-v3-cost-compiled-host-outer-v4b",
+  "mechanismRevision": "isymbol-display-v4b",
+  "status": "FAIL_V4B_COMPILED_HOST_OUTER",
+  "fixture": true,
+  "run": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4b-r1",
+  "startedEpochMs": 1792754893925,
+  "originalDeadlineEpochMs": 1792754953925,
+  "originTimestamp": "3626760950502",
+  "timestampFrequency": 10000000,
+  "maximumTotalMs": 60000,
+  "forcedStopAtMs": 55000,
+  "manifestSha256": "696ff637de5caffab152c385f134b3ddbe39fce62063ae254903cecaf7928173",
+  "realCostAdmitted": false,
+  "calibrationComplete": false,
+  "teacherQualified": false,
+  "compilerContract": "one-direct-roslyn-emit-inside-original-suite-envelope",
+  "coldContract": "fresh-dotnet-process-no-entry-warmup",
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "processDispatched": true,
+  "checkerPid": 98556,
+  "checkerCreationFileTime": "134372284963063008",
+  "checkerExitObservedAtMs": 11134.043,
+  "checkerExitCode": 1,
+  "sourcesUnchanged": true,
+  "gateReceiptSha256": "271397511688e4129868b03d894f4eafad21c8a9a0aeb7ed4f3d0bf06cd57b50",
+  "checkerStatus": "FAIL_MECHANISM",
+  "buildCloseEventCount": 1,
+  "buildReceiptSha256": "32da01e969eafb332cdeb421c642dc916cd9388b17814d075ee272e23ada60ba",
+  "buildSucceeded": false,
+  "buildInProcess": true,
+  "emitInvoked": true,
+  "actualEmitCount": 1,
+  "actualEmitInvocations": 1,
+  "builderExitIndependentlyObserved": true,
+  "assemblySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "error": "Mechanism checker did not pass and close exactly once",
+  "checkerExited": true,
+  "forcedStop": false,
+  "externalEvents": [
+    {
+      "timestampFrequency": 10000000,
+      "receivedEpochMs": 1792754900422,
+      "receivedTimestamp": "3626825953885",
+      "receivedAtOuterMs": 6495.9883,
+      "payload": {
+        "event": "BUILD_PHASE",
+        "phase": "BUILD_PREPARATION_STARTED",
+        "originTimestamp": "3626792815420",
+        "timestamp": "3626825020081",
+        "timestampFrequency": 10000000,
+        "elapsedMs": 3220.7114,
+        "manifestSha256": "696ff637de5caffab152c385f134b3ddbe39fce62063ae254903cecaf7928173",
+        "runToken": "0b1833f46bc3bc6a3b7e1e8ffe30d7324b724df1a3c912ab6d33b39acf788f4c",
+        "detail": {
+          "suiteRunRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4b-r1"
+        }
+      }
+    },
+    {
+      "timestampFrequency": 10000000,
+      "receivedEpochMs": 1792754903950,
+      "receivedTimestamp": "3626861231812",
+      "receivedAtOuterMs": 10024.8023,
+      "payload": {
+        "event": "BUILD_PHASE",
+        "phase": "BEFORE_UNIQUE_ROSLYN_EMIT",
+        "originTimestamp": "3626792815420",
+        "timestamp": "3626861037302",
+        "timestampFrequency": 10000000,
+        "elapsedMs": 6822.3057,
+        "manifestSha256": "696ff637de5caffab152c385f134b3ddbe39fce62063ae254903cecaf7928173",
+        "runToken": "0b1833f46bc3bc6a3b7e1e8ffe30d7324b724df1a3c912ab6d33b39acf788f4c",
+        "detail": {
+          "assemblyPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4b-r1\\build\\guardian-v4.dll",
+          "entryPoint": "Lifeline.V3CompiledHostV4.Program.Main",
+          "sourceCount": 2,
+          "referenceCount": 168
+        }
+      }
+    },
+    {
+      "timestampFrequency": 10000000,
+      "receivedEpochMs": 1792754904618,
+      "receivedTimestamp": "3626867917230",
+      "receivedAtOuterMs": 10693.35,
+      "payload": {
+        "event": "BUILD_PHASE",
+        "phase": "AFTER_UNIQUE_ROSLYN_EMIT",
+        "originTimestamp": "3626792815420",
+        "timestamp": "3626867594590",
+        "timestampFrequency": 10000000,
+        "elapsedMs": 7478.0276,
+        "manifestSha256": "696ff637de5caffab152c385f134b3ddbe39fce62063ae254903cecaf7928173",
+        "runToken": "0b1833f46bc3bc6a3b7e1e8ffe30d7324b724df1a3c912ab6d33b39acf788f4c",
+        "detail": {
+          "actualEmitInvocations": 1,
+          "emitCompleted": true,
+          "emitSucceeded": false
+        }
+      }
+    },
+    {
+      "timestampFrequency": 10000000,
+      "receivedEpochMs": 1792754904710,
+      "receivedTimestamp": "3626868837825",
+      "receivedAtOuterMs": 10785.4186,
+      "payload": {
+        "actualEmitCount": 1,
+        "buildSucceeded": false,
+        "runtimeConfigPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4b-r1\\build\\guardian-v4.runtimeconfig.json",
+        "assemblySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "elapsedAfterCloseMs": 7597.675,
+        "originTimestamp": "3626792815420",
+        "sha256": "32da01e969eafb332cdeb421c642dc916cd9388b17814d075ee272e23ada60ba",
+        "actualEmitInvocations": 1,
+        "buildFinishedTimestamp": "3626867860737",
+        "runToken": "0b1833f46bc3bc6a3b7e1e8ffe30d7324b724df1a3c912ab6d33b39acf788f4c",
+        "event": "BUILD_CLOSED",
+        "runtimeConfigSha256": null,
+        "manifestSha256": "696ff637de5caffab152c385f134b3ddbe39fce62063ae254903cecaf7928173",
+        "assemblyPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4b-r1\\build\\guardian-v4.dll",
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4b-r1\\build\\build-receipt.json",
+        "buildStartedTimestamp": "3626825373383"
+      }
+    },
+    {
+      "timestampFrequency": 10000000,
+      "receivedEpochMs": 1792754904772,
+      "receivedTimestamp": "3626869458699",
+      "receivedAtOuterMs": 10847.5076,
+      "payload": {
+        "originEpochMs": 1792754897109,
+        "absoluteDeadlineEpochMs": 1792754953925,
+        "originTimestamp": "3626792815420",
+        "sha256": "271397511688e4129868b03d894f4eafad21c8a9a0aeb7ed4f3d0bf06cd57b50",
+        "event": "SUITE_CLOSED",
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4b-r1\\gate-result.json",
+        "status": "FAIL_MECHANISM",
+        "elapsedAfterCloseMs": 7655.6768
+      }
+    }
+  ],
+  "elapsedBeforeReportWriteMs": 12629.4378
+}

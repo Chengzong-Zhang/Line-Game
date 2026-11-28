@@ -1,0 +1,594 @@
+{
+  "status": "COMPLETED_BOUNDED_SCRATCH_GNN_PAIRED_BENCHMARK",
+  "createdAt": "2026-10-22T18:04:33.425Z",
+  "oracle": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-runtime-v5\\frozen",
+  "indexSha256": "2594770e7d2b1feb5f090bf5a5a0953677c41900f4256a653cca9baf1be95510",
+  "inputPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\latency\\fixtures.json",
+  "inputSha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\benchmark-multiplayer-scratch-gnn.mjs": "3828551fd1c5d683fe9477ff4ff8282f65aee29dc23ea4efebee80344c0e91cb",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\MultiplayerScratchGnn.mjs": "0143c97c68badda89146cdaec51951397193da8041c6d0dc3edc64176a5c6d0d",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "C:\\coding\\py\\line game\\web\\web前端\\ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039"
+  },
+  "assetSha256": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a",
+  "repetitions": 5,
+  "warmupsPerImplementationPerPosition": 1,
+  "rows": [
+    {
+      "id": "p3-s15-t96",
+      "players": 3,
+      "turn": 96,
+      "points": 120,
+      "pairs": [
+        {
+          "index": 0,
+          "order": [
+            "reference",
+            "scratch"
+          ],
+          "reference": {
+            "evaluateMs": 30.128600000000006,
+            "encodeMs": 6.0283000000000015,
+            "forwardMs": 18.3211
+          },
+          "scratch": {
+            "evaluateMs": 24.00840000000005,
+            "encodeMs": 6.039800000000014,
+            "forwardMs": 30.961000000000013
+          }
+        },
+        {
+          "index": 1,
+          "order": [
+            "scratch",
+            "reference"
+          ],
+          "scratch": {
+            "evaluateMs": 15.78290000000004,
+            "encodeMs": 6.2929000000000315,
+            "forwardMs": 8.198699999999974
+          },
+          "reference": {
+            "evaluateMs": 23.817799999999977,
+            "encodeMs": 7.0412000000000035,
+            "forwardMs": 10.416300000000035
+          }
+        },
+        {
+          "index": 2,
+          "order": [
+            "reference",
+            "scratch"
+          ],
+          "reference": {
+            "evaluateMs": 14.58359999999999,
+            "encodeMs": 5.248199999999997,
+            "forwardMs": 9.51139999999998
+          },
+          "scratch": {
+            "evaluateMs": 14.167500000000018,
+            "encodeMs": 5.74109999999996,
+            "forwardMs": 11.279199999999946
+          }
+        },
+        {
+          "index": 3,
+          "order": [
+            "scratch",
+            "reference"
+          ],
+          "scratch": {
+            "evaluateMs": 14.030499999999961,
+            "encodeMs": 7.129699999999957,
+            "forwardMs": 8.87379999999996
+          },
+          "reference": {
+            "evaluateMs": 17.13169999999991,
+            "encodeMs": 7.50649999999996,
+            "forwardMs": 13.735400000000027
+          }
+        },
+        {
+          "index": 4,
+          "order": [
+            "reference",
+            "scratch"
+          ],
+          "reference": {
+            "evaluateMs": 17.98210000000006,
+            "encodeMs": 5.298999999999978,
+            "forwardMs": 9.226300000000037
+          },
+          "scratch": {
+            "evaluateMs": 12.321299999999951,
+            "encodeMs": 4.920100000000048,
+            "forwardMs": 9.451599999999985
+          }
+        }
+      ],
+      "summary": {
+        "evaluateMs": {
+          "reference": {
+            "count": 5,
+            "min": 14.58359999999999,
+            "median": 17.98210000000006,
+            "max": 30.128600000000006
+          },
+          "scratch": {
+            "count": 5,
+            "min": 12.321299999999951,
+            "median": 14.167500000000018,
+            "max": 24.00840000000005
+          },
+          "medianSpeedup": 1.2692500441150547
+        },
+        "encodeMs": {
+          "reference": {
+            "count": 5,
+            "min": 5.248199999999997,
+            "median": 6.0283000000000015,
+            "max": 7.50649999999996
+          },
+          "scratch": {
+            "count": 5,
+            "min": 4.920100000000048,
+            "median": 6.039800000000014,
+            "max": 7.129699999999957
+          },
+          "medianSpeedup": 0.9980959634424961
+        },
+        "forwardMs": {
+          "reference": {
+            "count": 5,
+            "min": 9.226300000000037,
+            "median": 10.416300000000035,
+            "max": 18.3211
+          },
+          "scratch": {
+            "count": 5,
+            "min": 8.198699999999974,
+            "median": 9.451599999999985,
+            "max": 30.961000000000013
+          },
+          "medianSpeedup": 1.1020673748360121
+        }
+      }
+    },
+    {
+      "id": "p4-s15-t96",
+      "players": 4,
+      "turn": 96,
+      "points": 631,
+      "pairs": [
+        {
+          "index": 0,
+          "order": [
+            "reference",
+            "scratch"
+          ],
+          "reference": {
+            "evaluateMs": 86.21749999999997,
+            "encodeMs": 24.987300000000005,
+            "forwardMs": 45.49940000000015
+          },
+          "scratch": {
+            "evaluateMs": 72.71530000000007,
+            "encodeMs": 25.381399999999985,
+            "forwardMs": 49.67579999999998
+          }
+        },
+        {
+          "index": 1,
+          "order": [
+            "scratch",
+            "reference"
+          ],
+          "scratch": {
+            "evaluateMs": 67.55970000000002,
+            "encodeMs": 23.489500000000135,
+            "forwardMs": 41.73929999999996
+          },
+          "reference": {
+            "evaluateMs": 70.08430000000021,
+            "encodeMs": 29.80250000000001,
+            "forwardMs": 43.75260000000003
+          }
+        },
+        {
+          "index": 2,
+          "order": [
+            "reference",
+            "scratch"
+          ],
+          "reference": {
+            "evaluateMs": 75.48160000000007,
+            "encodeMs": 23.276100000000042,
+            "forwardMs": 49.20900000000006
+          },
+          "scratch": {
+            "evaluateMs": 65.41219999999998,
+            "encodeMs": 25.645099999999957,
+            "forwardMs": 46.98869999999988
+          }
+        },
+        {
+          "index": 3,
+          "order": [
+            "scratch",
+            "reference"
+          ],
+          "scratch": {
+            "evaluateMs": 76.45620000000008,
+            "encodeMs": 22.208200000000033,
+            "forwardMs": 42.58219999999983
+          },
+          "reference": {
+            "evaluateMs": 72.82120000000009,
+            "encodeMs": 22.414700000000266,
+            "forwardMs": 43.67210000000023
+          }
+        },
+        {
+          "index": 4,
+          "order": [
+            "reference",
+            "scratch"
+          ],
+          "reference": {
+            "evaluateMs": 89.99589999999989,
+            "encodeMs": 29.42579999999998,
+            "forwardMs": 45.74530000000004
+          },
+          "scratch": {
+            "evaluateMs": 63.234699999999975,
+            "encodeMs": 24.76929999999993,
+            "forwardMs": 44.3766999999998
+          }
+        }
+      ],
+      "summary": {
+        "evaluateMs": {
+          "reference": {
+            "count": 5,
+            "min": 70.08430000000021,
+            "median": 75.48160000000007,
+            "max": 89.99589999999989
+          },
+          "scratch": {
+            "count": 5,
+            "min": 63.234699999999975,
+            "median": 67.55970000000002,
+            "max": 76.45620000000008
+          },
+          "medianSpeedup": 1.1172577734951465
+        },
+        "encodeMs": {
+          "reference": {
+            "count": 5,
+            "min": 22.414700000000266,
+            "median": 24.987300000000005,
+            "max": 29.80250000000001
+          },
+          "scratch": {
+            "count": 5,
+            "min": 22.208200000000033,
+            "median": 24.76929999999993,
+            "max": 25.645099999999957
+          },
+          "medianSpeedup": 1.0088012176363512
+        },
+        "forwardMs": {
+          "reference": {
+            "count": 5,
+            "min": 43.67210000000023,
+            "median": 45.49940000000015,
+            "max": 49.20900000000006
+          },
+          "scratch": {
+            "count": 5,
+            "min": 41.73929999999996,
+            "median": 44.3766999999998,
+            "max": 49.67579999999998
+          },
+          "medianSpeedup": 1.025299312477051
+        }
+      }
+    },
+    {
+      "id": "p5-s15-t96",
+      "players": 5,
+      "turn": 96,
+      "points": 631,
+      "pairs": [
+        {
+          "index": 0,
+          "order": [
+            "reference",
+            "scratch"
+          ],
+          "reference": {
+            "evaluateMs": 207.57450000000017,
+            "encodeMs": 145.5373999999997,
+            "forwardMs": 85.34950000000026
+          },
+          "scratch": {
+            "evaluateMs": 201.08770000000004,
+            "encodeMs": 110.96510000000035,
+            "forwardMs": 58.72420000000011
+          }
+        },
+        {
+          "index": 1,
+          "order": [
+            "scratch",
+            "reference"
+          ],
+          "scratch": {
+            "evaluateMs": 180.16049999999996,
+            "encodeMs": 122.73820000000023,
+            "forwardMs": 47.87350000000015
+          },
+          "reference": {
+            "evaluateMs": 167.58390000000009,
+            "encodeMs": 117.27570000000014,
+            "forwardMs": 65.86210000000028
+          }
+        },
+        {
+          "index": 2,
+          "order": [
+            "reference",
+            "scratch"
+          ],
+          "reference": {
+            "evaluateMs": 166.28029999999944,
+            "encodeMs": 107.54690000000028,
+            "forwardMs": 57.891099999999824
+          },
+          "scratch": {
+            "evaluateMs": 164.55379999999968,
+            "encodeMs": 116.47400000000016,
+            "forwardMs": 49.02019999999993
+          }
+        },
+        {
+          "index": 3,
+          "order": [
+            "scratch",
+            "reference"
+          ],
+          "scratch": {
+            "evaluateMs": 215.0046000000002,
+            "encodeMs": 99.36650000000009,
+            "forwardMs": 57.753999999999905
+          },
+          "reference": {
+            "evaluateMs": 206.73199999999997,
+            "encodeMs": 110.27419999999984,
+            "forwardMs": 56.11629999999968
+          }
+        },
+        {
+          "index": 4,
+          "order": [
+            "reference",
+            "scratch"
+          ],
+          "reference": {
+            "evaluateMs": 165.71900000000005,
+            "encodeMs": 105.88870000000043,
+            "forwardMs": 58.30839999999989
+          },
+          "scratch": {
+            "evaluateMs": 185.2572,
+            "encodeMs": 114.08920000000035,
+            "forwardMs": 49.207000000000335
+          }
+        }
+      ],
+      "summary": {
+        "evaluateMs": {
+          "reference": {
+            "count": 5,
+            "min": 165.71900000000005,
+            "median": 167.58390000000009,
+            "max": 207.57450000000017
+          },
+          "scratch": {
+            "count": 5,
+            "min": 164.55379999999968,
+            "median": 185.2572,
+            "max": 215.0046000000002
+          },
+          "medianSpeedup": 0.9046012786547571
+        },
+        "encodeMs": {
+          "reference": {
+            "count": 5,
+            "min": 105.88870000000043,
+            "median": 110.27419999999984,
+            "max": 145.5373999999997
+          },
+          "scratch": {
+            "count": 5,
+            "min": 99.36650000000009,
+            "median": 114.08920000000035,
+            "max": 122.73820000000023
+          },
+          "medianSpeedup": 0.9665612520729351
+        },
+        "forwardMs": {
+          "reference": {
+            "count": 5,
+            "min": 56.11629999999968,
+            "median": 58.30839999999989,
+            "max": 85.34950000000026
+          },
+          "scratch": {
+            "count": 5,
+            "min": 47.87350000000015,
+            "median": 49.207000000000335,
+            "max": 58.72420000000011
+          },
+          "medianSpeedup": 1.1849614892190032
+        }
+      }
+    },
+    {
+      "id": "p6-s15-t96",
+      "players": 6,
+      "turn": 96,
+      "points": 631,
+      "pairs": [
+        {
+          "index": 0,
+          "order": [
+            "reference",
+            "scratch"
+          ],
+          "reference": {
+            "evaluateMs": 191.27160000000003,
+            "encodeMs": 124.23140000000058,
+            "forwardMs": 68.2518
+          },
+          "scratch": {
+            "evaluateMs": 204.86059999999998,
+            "encodeMs": 163.3663000000006,
+            "forwardMs": 64.32290000000012
+          }
+        },
+        {
+          "index": 1,
+          "order": [
+            "scratch",
+            "reference"
+          ],
+          "scratch": {
+            "evaluateMs": 182.36430000000018,
+            "encodeMs": 121.55310000000009,
+            "forwardMs": 54.247699999999895
+          },
+          "reference": {
+            "evaluateMs": 162.48620000000028,
+            "encodeMs": 103.88969999999972,
+            "forwardMs": 60.07589999999982
+          }
+        },
+        {
+          "index": 2,
+          "order": [
+            "reference",
+            "scratch"
+          ],
+          "reference": {
+            "evaluateMs": 156.11579999999958,
+            "encodeMs": 101.0627000000004,
+            "forwardMs": 57.28980000000047
+          },
+          "scratch": {
+            "evaluateMs": 151.2998000000007,
+            "encodeMs": 103.05270000000019,
+            "forwardMs": 49.72350000000006
+          }
+        },
+        {
+          "index": 3,
+          "order": [
+            "scratch",
+            "reference"
+          ],
+          "scratch": {
+            "evaluateMs": 162.11659999999938,
+            "encodeMs": 104.70759999999973,
+            "forwardMs": 47.858799999999974
+          },
+          "reference": {
+            "evaluateMs": 165.46849999999904,
+            "encodeMs": 103.91030000000137,
+            "forwardMs": 56.05999999999949
+          }
+        },
+        {
+          "index": 4,
+          "order": [
+            "reference",
+            "scratch"
+          ],
+          "reference": {
+            "evaluateMs": 153.69170000000122,
+            "encodeMs": 95.54470000000038,
+            "forwardMs": 65.0114999999987
+          },
+          "scratch": {
+            "evaluateMs": 149.40120000000024,
+            "encodeMs": 105.92489999999998,
+            "forwardMs": 52.911700000000565
+          }
+        }
+      ],
+      "summary": {
+        "evaluateMs": {
+          "reference": {
+            "count": 5,
+            "min": 153.69170000000122,
+            "median": 162.48620000000028,
+            "max": 191.27160000000003
+          },
+          "scratch": {
+            "count": 5,
+            "min": 149.40120000000024,
+            "median": 162.11659999999938,
+            "max": 204.86059999999998
+          },
+          "medianSpeedup": 1.002279840559208
+        },
+        "encodeMs": {
+          "reference": {
+            "count": 5,
+            "min": 95.54470000000038,
+            "median": 103.88969999999972,
+            "max": 124.23140000000058
+          },
+          "scratch": {
+            "count": 5,
+            "min": 103.05270000000019,
+            "median": 105.92489999999998,
+            "max": 163.3663000000006
+          },
+          "medianSpeedup": 0.9807863873366861
+        },
+        "forwardMs": {
+          "reference": {
+            "count": 5,
+            "min": 56.05999999999949,
+            "median": 60.07589999999982,
+            "max": 68.2518
+          },
+          "scratch": {
+            "count": 5,
+            "min": 47.858799999999974,
+            "median": 52.911700000000565,
+            "max": 64.32290000000012
+          },
+          "medianSpeedup": 1.1353991650239772
+        }
+      }
+    }
+  ],
+  "boundaries": [
+    "Four fixed existing size15 positions; no trajectory generation or 110-state correctness rerun.",
+    "Alternate complete evaluate, shared encode/legal, then forward with all heads. Preserve every completed pair and report min/median/max.",
+    "Node only: excludes browser scheduling, asset loading, Worker exchange and search. Not a universal one-second bound.",
+    "External process supervision kills this worker at 40 seconds; incomplete raw pairs remain partial evidence."
+  ],
+  "supervision": {
+    "maxMs": 40000,
+    "elapsedMs": 10521.8403,
+    "hardStopped": false,
+    "code": 0,
+    "signal": null,
+    "stdout": "Four positions and twenty pairs complete.\n",
+    "stderr": ""
+  }
+}

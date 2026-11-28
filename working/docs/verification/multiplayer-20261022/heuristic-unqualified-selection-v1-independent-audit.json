@@ -1,0 +1,63 @@
+{
+  "schema": "lifeline-heuristic-real-selection-independent-audit-v1",
+  "status": "PASS_REAL_FIXED_SELECTION_AND_INHERITED_PROVENANCE_ONLY",
+  "configRef": {
+    "path": "C:\\coding\\py\\line game\\web\\tools\\configs\\multiplayer-heuristic-distillation-unqualified-v1.json",
+    "sha256": "c6020bc7fa9e76b824abe0f3a9f7762019d0a426d0dec3278ec2f9c743513ab1"
+  },
+  "selectionRef": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\heuristic-unqualified-selection-v1.json",
+    "sha256": "60fb3eca3fcd395bfb54a13bfe26aef29fde045915943b8691f634c8da63649d"
+  },
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "sourceDatasetIdentity": "6c095740ba5918a4148e0641d7a440bdf8e715ac4c5b7a6fc60be98c79eee9d5",
+  "developmentEpisodesRead": 20,
+  "selected": 109,
+  "splitCounts": {
+    "train": 85,
+    "validation": 24
+  },
+  "permanentCostExclusions": 4,
+  "inheritedStates": 16,
+  "newStates": 93,
+  "inheritedCells": 296,
+  "inheritedArtifactsMatchedToOriginalProof": 624,
+  "inputFilesVerified": 653,
+  "heldoutBodiesRead": 0,
+  "originalFailureProvenance": [
+    {
+      "sha256": "cbb6d971d325ad89283293f6b850e5a35429eebd8540794130fa6963544f10e0",
+      "schema": "lifeline-teacher-qualification-verification-v3",
+      "status": "COMPLETE_48_QUALIFICATION_CONTINUATIONS_AND_NATIVE_REPLAY",
+      "qualificationPassed": false
+    },
+    {
+      "sha256": "a1f4cf5bb4ad2e802052d9b28457dadf68d170ee648ad31e0659fe18c1f98f15",
+      "schema": "lifeline-teacher-qualification-append-stop-receipt-v1",
+      "status": "STOPPED_PARTIAL_RUN_FIXED_NATURAL_TERMINAL_GATE_FALSE",
+      "qualificationPassed": null
+    },
+    {
+      "sha256": "07cb006b007ee6815d62f471abde4007ef6d20a9e350b8d40eebdb50e8585f81",
+      "schema": "lifeline-qualification-append-partial-native-audit-v1",
+      "status": "PASS_NATIVE_AUDIT_OF_14_COMPLETED_RESULTS_ONLY",
+      "qualificationPassed": false
+    }
+  ],
+  "unchangedTeacherSettings": true,
+  "prepareOrLaunchPerformed": false,
+  "auditorSha256": "9fb6cca2bd4d37bc06cecf2840a1c2c0d718efa628edcead283497205cbebb6c",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\audit-heuristic-label-selection-v1.mjs",
+    "web/tools/configs/multiplayer-heuristic-distillation-unqualified-v1.json",
+    "docs/verification/multiplayer-20261022/heuristic-unqualified-selection-v1-independent-audit.json"
+  ],
+  "limits": [
+    "Read-only file/hash/Float32 observation/selection/provenance audit. No strategy, new label, training or native continuation executed.",
+    "This verifies the frozen real selection and cost exclusions only. Completion, independent real assembly, candidate fitting, strength and browser gates remain separate."
+  ]
+}

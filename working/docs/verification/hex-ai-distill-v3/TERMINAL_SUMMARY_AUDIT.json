@@ -1,0 +1,12 @@
+{
+  "status": "PASS_TERMINAL_AND_SUMMARY_ONLY",
+  "sourceIdentity": "bcef2fcdc60a2a9785c089036d867ccf67db1211f343f1619301eedaff0ccd92",
+  "identity": "b0f61d1efde878518e3e51ce3d66ed69f967e8b3cdf89e72f152cf6cae8065b8",
+  "games": 90,
+  "actions": 29087,
+  "scope": "Every action legal under full history, forced passes, true terminal discrete area, paired bootstrap summary; policy choices NOT checked",
+  "fullPolicyVerification": false,
+  "summarySha256": "38d12166ab507c7606c22fde4ccb23f5288e624a8872200d078022cd9b537356",
+  "completedEpochMs": 1792557265958,
+  "command": "node web/tools/audit-hex-v3-terminal-results.mjs"
+}

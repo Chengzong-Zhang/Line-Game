@@ -1,0 +1,160 @@
+{
+  "status": "COMPLETE_INSTRUMENTED_V5_CANDIDATE_PROFILE",
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "C:\\coding\\py\\line game\\web\\web前端\\AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerRollout.js": "7803eb76e9cb7ed35468af2ba0d9f18859ab07582091902045e5476a5372abbd",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914"
+  },
+  "fixtureSha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+  "rows": [
+    {
+      "players": 3,
+      "size": 15,
+      "turn": 128,
+      "candidates": 11,
+      "features": 176,
+      "totalMs": 41.17829999999999,
+      "measurements": {
+        "_evaluateMove": 32.443600000000046,
+        "_addNode": 27.30890000000001,
+        "_computeStateHash": 1.0696999999999832,
+        "_getPlayerNodes": 0.6519999999999442,
+        "_getStateHashOrder": 0.08859999999999957
+      },
+      "counts": {
+        "_evaluateMove": 11,
+        "_addNode": 11,
+        "_computeStateHash": 11,
+        "_getPlayerNodes": 13,
+        "_getStateHashOrder": 1
+      },
+      "metricsMs": 2.357900000000029,
+      "featureMs": 0.6842000000000041,
+      "diagnostics": {
+        "potentialCandidates": 11,
+        "legalCandidates": 11,
+        "hashProbes": 11,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 11,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "approximateProbeRemainderMs": 1.0229000000000212
+    },
+    {
+      "players": 4,
+      "size": 15,
+      "turn": 128,
+      "candidates": 29,
+      "features": 464,
+      "totalMs": 171.334,
+      "measurements": {
+        "_evaluateMove": 140.39269999999993,
+        "_addNode": 107.4322,
+        "_computeStateHash": 14.495100000000065,
+        "_getPlayerNodes": 6.1589999999999065,
+        "_getStateHashOrder": 0.36660000000000537
+      },
+      "counts": {
+        "_evaluateMove": 29,
+        "_addNode": 29,
+        "_computeStateHash": 29,
+        "_getPlayerNodes": 40,
+        "_getStateHashOrder": 1
+      },
+      "metricsMs": 15.472699999999918,
+      "featureMs": 0.6274999999999409,
+      "diagnostics": {
+        "potentialCandidates": 29,
+        "legalCandidates": 29,
+        "hashProbes": 29,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 29,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "approximateProbeRemainderMs": 2.3652000000000157
+    },
+    {
+      "players": 5,
+      "size": 15,
+      "turn": 96,
+      "candidates": 168,
+      "features": 2688,
+      "totalMs": 176.0578,
+      "measurements": {
+        "_evaluateMove": 174.14080000000052,
+        "_addNode": 96.58020000000033,
+        "_computeStateHash": 20.866099999999506,
+        "_getPlayerNodes": 11.866400000000226,
+        "_getStateHashOrder": 0.23279999999999745
+      },
+      "counts": {
+        "_evaluateMove": 168,
+        "_addNode": 168,
+        "_computeStateHash": 168,
+        "_getPlayerNodes": 121,
+        "_getStateHashOrder": 1
+      },
+      "metricsMs": 44.0034999999998,
+      "featureMs": 3.009999999999877,
+      "diagnostics": {
+        "potentialCandidates": 168,
+        "legalCandidates": 168,
+        "hashProbes": 168,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 168,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "approximateProbeRemainderMs": 9.681000000001006
+    },
+    {
+      "players": 6,
+      "size": 15,
+      "turn": 96,
+      "candidates": 178,
+      "features": 2848,
+      "totalMs": 203.37119999999993,
+      "measurements": {
+        "_evaluateMove": 200.6522000000001,
+        "_addNode": 116.18939999999918,
+        "_computeStateHash": 21.49700000000064,
+        "_getPlayerNodes": 17.887000000000057,
+        "_getStateHashOrder": 0.30709999999999127
+      },
+      "counts": {
+        "_evaluateMove": 178,
+        "_addNode": 178,
+        "_computeStateHash": 178,
+        "_getPlayerNodes": 126,
+        "_getStateHashOrder": 1
+      },
+      "metricsMs": 48.796100000000024,
+      "featureMs": 3.2570999999993546,
+      "diagnostics": {
+        "potentialCandidates": 178,
+        "legalCandidates": 178,
+        "hashProbes": 178,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 178,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "approximateProbeRemainderMs": 10.912600000000907
+    }
+  ],
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\profile-next-speed-candidates.mjs",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+    "docs/verification/multiplayer-20261022/next-speed-profile-v1.json"
+  ],
+  "boundaries": [
+    "Nested inclusive timing; _addNode includes attack/crawl, _computeStateHash excludes feature sampling.",
+    "Probe remainder is approximate because the single pre-move metric also appears in metricsMs.",
+    "Instrumentation changes timing. Use only to select the next controlled experiment, not to claim speedup."
+  ]
+}

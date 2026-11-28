@@ -1,0 +1,97 @@
+{
+  "schema": "lifeline-hard-probe-nodes-independent-receipt-audit-v1",
+  "status": "PASS_FILE_HASH_COVERAGE_AND_ARITHMETIC_AUDIT",
+  "auditedAt": "2026-10-22T21:48:33.877Z",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\audit-hard-probe-nodes-receipts-v1.mjs",
+    "docs/verification/multiplayer-20261022/hard-probe-nodes-independent-audit-v1.json"
+  ],
+  "auditorSha256": "4b63874b9e8a5125b01d59dc1c91bf944e6ec03008e3b5aaf488fa6dde1847c5",
+  "inputs": {
+    "web/tools/experiments/hard-probe-nodes-v1.manifest.json": "cfa0754ed26bd5abb37612a15dda519d7a4270e2d3eedbc66d43becf468e3620",
+    "web/tools/experiments/verify-hard-probe-nodes-v1.mjs": "188a3a8fb04678378ba03350f5a58e25c25d2e124c8811a7402c4320155aeabb",
+    "web/tools/experiments/benchmark-hard-probe-nodes-v1.mjs": "11ced77ddbad294b8babe3abe36d9de2b5da7542f3f6f025523712fe7a390d55",
+    "web/tools/experiments/hard-line-geometry-v1.manifest.json": "65d0ba74b53673e893b502d39e6c7c00e3707a8dd7622c54bec0ed2482778f6b",
+    "docs/verification/multiplayer-20261022/hard-probe-nodes-correctness-v1.json": "8e17d35b00efd86a95b582a40ce6b03ee48911f013163d77cca419f844c5e2d4",
+    "docs/verification/multiplayer-20261022/hard-probe-nodes-large-latency-v1.json": "7ac7af7295ca6946d33cb7503fded51a0477564308d6d9c9b17f9edb270de278",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e"
+  },
+  "currentManifestSourcesChecked": 48,
+  "correctnessCases": 21,
+  "decisions": 24,
+  "summary": {
+    "baseline-hard": {
+      "requested": 12,
+      "complete": 12,
+      "belowSecond": 12,
+      "candidateCount": 57,
+      "maxMs": 655.5328000000009,
+      "fallbackOnly": 9,
+      "completedComparisons": 9
+    },
+    "candidate-hard": {
+      "requested": 12,
+      "complete": 12,
+      "belowSecond": 12,
+      "candidateCount": 58,
+      "maxMs": 657.2126000000007,
+      "fallbackOnly": 9,
+      "completedComparisons": 10
+    }
+  },
+  "byPlayerCount": {
+    "baseline-hard": {
+      "3": {
+        "decisions": 3,
+        "completedComparisons": 9,
+        "fallbackOnly": 0
+      },
+      "4": {
+        "decisions": 3,
+        "completedComparisons": 0,
+        "fallbackOnly": 3
+      },
+      "5": {
+        "decisions": 3,
+        "completedComparisons": 0,
+        "fallbackOnly": 3
+      },
+      "6": {
+        "decisions": 3,
+        "completedComparisons": 0,
+        "fallbackOnly": 3
+      }
+    },
+    "candidate-hard": {
+      "3": {
+        "decisions": 3,
+        "completedComparisons": 10,
+        "fallbackOnly": 0
+      },
+      "4": {
+        "decisions": 3,
+        "completedComparisons": 0,
+        "fallbackOnly": 3
+      },
+      "5": {
+        "decisions": 3,
+        "completedComparisons": 0,
+        "fallbackOnly": 3
+      },
+      "6": {
+        "decisions": 3,
+        "completedComparisons": 0,
+        "fallbackOnly": 3
+      }
+    }
+  },
+  "boundaries": [
+    "File-only independent review of existing evidence; no AI/engine execution, native replay or timing rerun by this auditor.",
+    "The baseline in these latency receipts is the frozen line-geometry candidate, not the old canonical Hard or the V2 strength-arena candidate.",
+    "All nine size15 positions for 4-6 players remained fallback-only with zero root comparisons in both variants; the main large-board search limitation is unresolved.",
+    "The one additional comparison occurred in a 3-player state. Single alternating diagnostic pairs and mixed elapsed-time changes do not establish statistical or causal speedup.",
+    "The recorded geometry/node-list/exception restoration/feature replay/fixed-work cases do not establish correctness or unchanged strength for every possible state.",
+    "These receipts do not establish strength preservation, model qualification, production integration, browser responsiveness or a universal one-second guarantee."
+  ]
+}

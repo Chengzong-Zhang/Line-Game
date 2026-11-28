@@ -1,0 +1,59 @@
+{
+  "schema": "lifeline-multiplayer-live-replay-v2",
+  "status": "PASS_FROZEN_LIVE_RULES_AND_TERMINAL_LABELS_V2",
+  "auditIdentity": "5f1fc201db32c9a827a460a935a42fe4d60350c08b2ca7ecaa2b5fb0f1fbdddd",
+  "dataRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-v2",
+  "datasetIdentity": "9d614cd10d47e96ac4d99277cd288db1fc52b7fb4097cb91ff679f68ffb0b5ad",
+  "manifestSha256": "0df70ae3d09bb9378116600ce82a162719040370ac7b82214d8bca31cd72992b",
+  "sourceHashes": {
+    "web/web前端/GameEngine.js": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "local_artifacts/multiplayer-20261022/data-v2/frozen/GameEngine.js": "1545a4678e488057d70b5b3f038a42c9393b17b125afb2e45f769acd45d85b5c",
+    "web/web前端/tests/verify-multiplayer-dataset-live-rules-v2.mjs": "a6887bcf34d5151e5fbe017cd06fca35139dfbd510b65a69a8903a37d4d5806e",
+    "web/tools/multiplayer-data-lib.mjs": "339954d3f69b908430ead016b6b6785b71e57526137241ff24e98ea6aa81098c"
+  },
+  "episodes": 110,
+  "actions": 3323,
+  "samples": 3323,
+  "terminal": 17,
+  "truncated": 93,
+  "canonicalScoringChecks": 17,
+  "unscoredTruncatedStates": 93,
+  "scoringScope": "actual-terminal-labels-only",
+  "oneHotTargets": 3323,
+  "teacherCompletedDepth": {
+    "1": 77,
+    "2": 3246
+  },
+  "behaviorCounts": {
+    "uniform-exploration": 466,
+    "legacy-lightweight-v1": 1445,
+    "minimax": 1412
+  },
+  "migration": {
+    "completedEpisodesReusedByteForByte": 62,
+    "completedActionsReused": 1787,
+    "inProgressActionsReusedByteForByte": 10
+  },
+  "splitUnit": "whole trajectory",
+  "sharedExactStatesAcrossTrajectorySplits": 177,
+  "episodeReceiptSetSha256": "ecf5b571b5ce3d3c2a3c87d3f490fea4df2a181e16abc7a3317c4ef16524b4a0",
+  "comparedFields": [
+    "gridSize",
+    "playerCount",
+    "boardShape",
+    "rulesVersion",
+    "initialPositions",
+    "startPlayer",
+    "grid",
+    "edges",
+    "historyHashes",
+    "currentPlayer",
+    "gameOver",
+    "consecutiveSkips",
+    "resignedPlayers",
+    "turnCount",
+    "positionRevision"
+  ],
+  "verificationCommand": "node web/web前端/tests/verify-multiplayer-dataset-live-rules-v2.mjs <dataset-root> <new-report-path> <audit-run-root>",
+  "boundaries": "All stored actions and actual terminal labels are checked. Truncated state area/displayArea/polygons are not compared. Scorer source bytes differ, so this is not a global scorer-equivalence proof. No teacher regeneration, training, strength, or unseen-position generalization claim."
+}

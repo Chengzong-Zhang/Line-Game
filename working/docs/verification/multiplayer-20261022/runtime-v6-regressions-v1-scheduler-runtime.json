@@ -1,0 +1,620 @@
+{
+  "status": "PASS_MULTIPLAYER_V4_INTEGRATION",
+  "sourceHashes": {
+    "GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "MultiplayerRollout.js": "645356436f1900c69837e867e702ee63c5ff04a8494d3069faa9508b4202d805",
+    "MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "assets/research-ai/multiplayer-v1/manifest.json": "d7560db53483ab9ee2a7c423509142924545f1679ec35201b369e3b91fe161a0",
+    "assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a"
+  },
+  "frozenRolloutSha256": "95afdcabfe421e1ca372d2e4dfa35546b9d2e1583692d09c5fb9d0adf721b329",
+  "experimentSha256": "8528c840430fb34c4a2f92c3fec97bd86b5860cc26442ffa11ddcd25cfb5593f",
+  "verifierSha256": "c0e34294dcc02ada66f2cce82a425b129c23edf78a842747c55d7bc79a3f563f",
+  "comparisons": [
+    {
+      "players": 3,
+      "prefix": 0,
+      "fallback": "supplied",
+      "nodeBudget": 1,
+      "roots": 0,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 3,
+      "prefix": 0,
+      "fallback": "supplied",
+      "nodeBudget": 30,
+      "roots": 5,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 3,
+      "prefix": 0,
+      "fallback": "supplied",
+      "nodeBudget": "unlimited",
+      "roots": 5,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 3,
+      "prefix": 0,
+      "fallback": "linear-policy",
+      "nodeBudget": 1,
+      "roots": 5,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 3,
+      "prefix": 0,
+      "fallback": "linear-policy",
+      "nodeBudget": 30,
+      "roots": 5,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 3,
+      "prefix": 0,
+      "fallback": "linear-policy",
+      "nodeBudget": "unlimited",
+      "roots": 5,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 3,
+      "prefix": 6,
+      "fallback": "supplied",
+      "nodeBudget": 1,
+      "roots": 0,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 3,
+      "prefix": 6,
+      "fallback": "supplied",
+      "nodeBudget": 30,
+      "roots": 4,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 3,
+      "prefix": 6,
+      "fallback": "supplied",
+      "nodeBudget": "unlimited",
+      "roots": 4,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 3,
+      "prefix": 6,
+      "fallback": "linear-policy",
+      "nodeBudget": 1,
+      "roots": 4,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 3,
+      "prefix": 6,
+      "fallback": "linear-policy",
+      "nodeBudget": 30,
+      "roots": 4,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 3,
+      "prefix": 6,
+      "fallback": "linear-policy",
+      "nodeBudget": "unlimited",
+      "roots": 4,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 4,
+      "prefix": 0,
+      "fallback": "supplied",
+      "nodeBudget": 1,
+      "roots": 0,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 4,
+      "prefix": 0,
+      "fallback": "supplied",
+      "nodeBudget": 30,
+      "roots": 13,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 4,
+      "prefix": 0,
+      "fallback": "supplied",
+      "nodeBudget": "unlimited",
+      "roots": 13,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 4,
+      "prefix": 0,
+      "fallback": "linear-policy",
+      "nodeBudget": 1,
+      "roots": 13,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 4,
+      "prefix": 0,
+      "fallback": "linear-policy",
+      "nodeBudget": 30,
+      "roots": 13,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 4,
+      "prefix": 0,
+      "fallback": "linear-policy",
+      "nodeBudget": "unlimited",
+      "roots": 13,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 4,
+      "prefix": 6,
+      "fallback": "supplied",
+      "nodeBudget": 1,
+      "roots": 0,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 4,
+      "prefix": 6,
+      "fallback": "supplied",
+      "nodeBudget": 30,
+      "roots": 9,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 4,
+      "prefix": 6,
+      "fallback": "supplied",
+      "nodeBudget": "unlimited",
+      "roots": 9,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 4,
+      "prefix": 6,
+      "fallback": "linear-policy",
+      "nodeBudget": 1,
+      "roots": 9,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 4,
+      "prefix": 6,
+      "fallback": "linear-policy",
+      "nodeBudget": 30,
+      "roots": 9,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 4,
+      "prefix": 6,
+      "fallback": "linear-policy",
+      "nodeBudget": "unlimited",
+      "roots": 9,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 5,
+      "prefix": 0,
+      "fallback": "supplied",
+      "nodeBudget": 1,
+      "roots": 0,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 5,
+      "prefix": 0,
+      "fallback": "supplied",
+      "nodeBudget": 30,
+      "roots": 13,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 5,
+      "prefix": 0,
+      "fallback": "supplied",
+      "nodeBudget": "unlimited",
+      "roots": 13,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 5,
+      "prefix": 0,
+      "fallback": "linear-policy",
+      "nodeBudget": 1,
+      "roots": 13,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 5,
+      "prefix": 0,
+      "fallback": "linear-policy",
+      "nodeBudget": 30,
+      "roots": 13,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 5,
+      "prefix": 0,
+      "fallback": "linear-policy",
+      "nodeBudget": "unlimited",
+      "roots": 13,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 5,
+      "prefix": 6,
+      "fallback": "supplied",
+      "nodeBudget": 1,
+      "roots": 0,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 5,
+      "prefix": 6,
+      "fallback": "supplied",
+      "nodeBudget": 30,
+      "roots": 9,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 5,
+      "prefix": 6,
+      "fallback": "supplied",
+      "nodeBudget": "unlimited",
+      "roots": 9,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 5,
+      "prefix": 6,
+      "fallback": "linear-policy",
+      "nodeBudget": 1,
+      "roots": 9,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 5,
+      "prefix": 6,
+      "fallback": "linear-policy",
+      "nodeBudget": 30,
+      "roots": 9,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 5,
+      "prefix": 6,
+      "fallback": "linear-policy",
+      "nodeBudget": "unlimited",
+      "roots": 9,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 6,
+      "prefix": 0,
+      "fallback": "supplied",
+      "nodeBudget": 1,
+      "roots": 0,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 6,
+      "prefix": 0,
+      "fallback": "supplied",
+      "nodeBudget": 30,
+      "roots": 11,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 6,
+      "prefix": 0,
+      "fallback": "supplied",
+      "nodeBudget": "unlimited",
+      "roots": 11,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 6,
+      "prefix": 0,
+      "fallback": "linear-policy",
+      "nodeBudget": 1,
+      "roots": 11,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 6,
+      "prefix": 0,
+      "fallback": "linear-policy",
+      "nodeBudget": 30,
+      "roots": 11,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 6,
+      "prefix": 0,
+      "fallback": "linear-policy",
+      "nodeBudget": "unlimited",
+      "roots": 11,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 6,
+      "prefix": 6,
+      "fallback": "supplied",
+      "nodeBudget": 1,
+      "roots": 0,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 6,
+      "prefix": 6,
+      "fallback": "supplied",
+      "nodeBudget": 30,
+      "roots": 15,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 6,
+      "prefix": 6,
+      "fallback": "supplied",
+      "nodeBudget": "unlimited",
+      "roots": 15,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 6,
+      "prefix": 6,
+      "fallback": "linear-policy",
+      "nodeBudget": 1,
+      "roots": 15,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 6,
+      "prefix": 6,
+      "fallback": "linear-policy",
+      "nodeBudget": 30,
+      "roots": 15,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    },
+    {
+      "players": 6,
+      "prefix": 6,
+      "fallback": "linear-policy",
+      "nodeBudget": "unlimited",
+      "roots": 15,
+      "defaultMatchesFrozen": true,
+      "anytimeMatchesExperiment": true
+    }
+  ],
+  "fallbackChecks": [
+    {
+      "players": 3,
+      "noLegalPlacement": false,
+      "uniformPriorInjection": false,
+      "selected": [
+        0,
+        2
+      ],
+      "legalPlacements": 4,
+      "maximumPriorTies": 1,
+      "fallbackKind": "gnn-placement-argmax",
+      "trainedPlacementArgmax": true,
+      "untrainedPassValueHeadsNotUsed": true
+    },
+    {
+      "players": 3,
+      "noLegalPlacement": true,
+      "uniformPriorInjection": false,
+      "selected": null,
+      "legalPlacements": 0,
+      "maximumPriorTies": 0,
+      "fallbackKind": "no-legal-placement-pass",
+      "trainedPlacementArgmax": true,
+      "untrainedPassValueHeadsNotUsed": true
+    },
+    {
+      "players": 3,
+      "noLegalPlacement": false,
+      "uniformPriorInjection": true,
+      "selected": [
+        1,
+        0
+      ],
+      "legalPlacements": 4,
+      "maximumPriorTies": 4,
+      "fallbackKind": "gnn-placement-argmax",
+      "trainedPlacementArgmax": true,
+      "untrainedPassValueHeadsNotUsed": true
+    },
+    {
+      "players": 4,
+      "noLegalPlacement": false,
+      "uniformPriorInjection": false,
+      "selected": [
+        4,
+        3
+      ],
+      "legalPlacements": 12,
+      "maximumPriorTies": 1,
+      "fallbackKind": "gnn-placement-argmax",
+      "trainedPlacementArgmax": true,
+      "untrainedPassValueHeadsNotUsed": true
+    },
+    {
+      "players": 4,
+      "noLegalPlacement": true,
+      "uniformPriorInjection": false,
+      "selected": null,
+      "legalPlacements": 0,
+      "maximumPriorTies": 0,
+      "fallbackKind": "no-legal-placement-pass",
+      "trainedPlacementArgmax": true,
+      "untrainedPassValueHeadsNotUsed": true
+    },
+    {
+      "players": 4,
+      "noLegalPlacement": false,
+      "uniformPriorInjection": true,
+      "selected": [
+        5,
+        0
+      ],
+      "legalPlacements": 12,
+      "maximumPriorTies": 12,
+      "fallbackKind": "gnn-placement-argmax",
+      "trainedPlacementArgmax": true,
+      "untrainedPassValueHeadsNotUsed": true
+    },
+    {
+      "players": 5,
+      "noLegalPlacement": false,
+      "uniformPriorInjection": false,
+      "selected": [
+        4,
+        3
+      ],
+      "legalPlacements": 12,
+      "maximumPriorTies": 1,
+      "fallbackKind": "gnn-placement-argmax",
+      "trainedPlacementArgmax": true,
+      "untrainedPassValueHeadsNotUsed": true
+    },
+    {
+      "players": 5,
+      "noLegalPlacement": true,
+      "uniformPriorInjection": false,
+      "selected": null,
+      "legalPlacements": 0,
+      "maximumPriorTies": 0,
+      "fallbackKind": "no-legal-placement-pass",
+      "trainedPlacementArgmax": true,
+      "untrainedPassValueHeadsNotUsed": true
+    },
+    {
+      "players": 5,
+      "noLegalPlacement": false,
+      "uniformPriorInjection": true,
+      "selected": [
+        5,
+        0
+      ],
+      "legalPlacements": 12,
+      "maximumPriorTies": 12,
+      "fallbackKind": "gnn-placement-argmax",
+      "trainedPlacementArgmax": true,
+      "untrainedPassValueHeadsNotUsed": true
+    },
+    {
+      "players": 6,
+      "noLegalPlacement": false,
+      "uniformPriorInjection": false,
+      "selected": [
+        4,
+        3
+      ],
+      "legalPlacements": 10,
+      "maximumPriorTies": 1,
+      "fallbackKind": "gnn-placement-argmax",
+      "trainedPlacementArgmax": true,
+      "untrainedPassValueHeadsNotUsed": true
+    },
+    {
+      "players": 6,
+      "noLegalPlacement": true,
+      "uniformPriorInjection": false,
+      "selected": null,
+      "legalPlacements": 0,
+      "maximumPriorTies": 0,
+      "fallbackKind": "no-legal-placement-pass",
+      "trainedPlacementArgmax": true,
+      "untrainedPassValueHeadsNotUsed": true
+    },
+    {
+      "players": 6,
+      "noLegalPlacement": false,
+      "uniformPriorInjection": true,
+      "selected": [
+        5,
+        0
+      ],
+      "legalPlacements": 10,
+      "maximumPriorTies": 10,
+      "fallbackKind": "gnn-placement-argmax",
+      "trainedPlacementArgmax": true,
+      "untrainedPassValueHeadsNotUsed": true
+    }
+  ],
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-v4-integration.mjs",
+    "local_artifacts/multiplayer-20261022/runtime-pilot-v3/frozen/MultiplayerRollout.js",
+    "docs/verification/multiplayer-20261022/runtime-v6-regressions-v1-scheduler-runtime.json"
+  ],
+  "boundaries": [
+    "Deterministic integration and timeout routing; no playing-strength or latency claim.",
+    "Default scheduler is compared to exact frozen source rebound to the same current Engine.",
+    "No-legal-placement mask cases are synthetic edge cases, not natural game trajectories.",
+    "Tie-order routing is checked with uniform-exponential softmax injection; ordinary cases retain the real trained priors."
+  ]
+}

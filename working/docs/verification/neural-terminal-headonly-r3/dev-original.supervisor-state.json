@@ -1,0 +1,19 @@
+{
+  "schema": "lifeline-supervisor-state-v1",
+  "identity": "846db8d47401904ef507a387248b260a1cc4bd916fcd2b49715ac076e6c9124d",
+  "status": "FATAL",
+  "attempts": 1,
+  "abnormal_exits": 0,
+  "no_progress_exits": 0,
+  "progress_units": 484,
+  "worker_identity": "b4d4ce4f13f856feab746c481ce2c44b02bee64939be2418e1511e638f876586",
+  "active_attempt": null,
+  "deadline_epoch_ms": 1792557636785,
+  "supervisor_pid": 2520,
+  "supervisor_lease_port": 28582,
+  "attempt_start_units": 0,
+  "worker_pid": null,
+  "error": "ENOENT: no such file or directory, open 'C:\\coding\\py\\line game\\docs\\verification\\ai-improvement-round2-20261021\\NEURAL_HEADONLY_R3_PROTOCOL.md'",
+  "updated_epoch_ms": 1792556025253,
+  "integrity": "f797ad255104898f663485c4d47e9b9b095a90a78622109c8fb15a92d74f2d58"
+}

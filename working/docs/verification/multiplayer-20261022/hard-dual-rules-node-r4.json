@@ -1,0 +1,288 @@
+{
+  "schema": "lifeline-hard-dual-rules-node-summary-v1",
+  "status": "PASS_DUAL_RULES_NODE_CONTRACTS",
+  "buildReceipt": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-application-build-v6-defense\\build-receipt.json",
+    "sha256": "064fc13d5067c46d83f79636a9ac5ed0a4b612594db735d997f947140860e050",
+    "integrity": "ffa61de7c2dffecc86e8101ddb6a92d5d4d76f57e8a123f27e97186e67c436aa"
+  },
+  "bundleSha256": "bf008c72281a9689c3e30b89920338e13686c558103d78e106cb25d46d71b315",
+  "sourceAIEngineSha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+  "cacheTag": "20261023-hardbundle5-defense",
+  "bundleContract": {
+    "verifierSha256": "ab1422b07198bb26b2391f8781a83247b1f192989e91c3bdaec3cee92ce9c0df",
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-hard-rules-bundle-v1.mjs",
+      "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-application-build-v6-defense",
+      "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r4\\bundle-contract.json"
+    ],
+    "nonzeroRequests": 18,
+    "contexts": 40,
+    "checks": [
+      "both-rules-early-warmup-and-compute-dispatched-once",
+      "40-dual-rule-native-contexts-and-original-policy-lineages",
+      "retryable-resources-fresh-ai-and-unchanged-hard-budget",
+      "18-nonzero-topN-requests-same-worker-mixed-difficulties-and-rule-echo",
+      "native-legality-and-source-state-preservation",
+      "ultimate-denial-generic-route-and-rule-specific-worker-identity"
+    ],
+    "status": "PASS_DUAL_RULES_BUNDLE_CONTRACT"
+  },
+  "scoringContract": {
+    "sourceHashes": {
+      "GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+      "AIEngine.js": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+      "AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+      "MultiplayerSearch.js": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+      "MultiplayerNativeGeometry.js": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+      "MultiplayerHardRollout.js": "3cdeeb39220041125038fcfe7c279740d14f84e1b563dd42416d3df121692c31",
+      "MultiplayerHardValue.js": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+      "ThreePlayerSearchAI.js": "fbef96e73a25ef7378fbc0f5e73cb1eb9f4773813bf366eec8e3caa8a974ec34",
+      "ThreePlayerAI.js": "200c456a8e94198ce09dfa165af0f747960852ab7861a6e70ef8e01d77503a39"
+    },
+    "verifierSha256": "8444cbd921753cdaa7829eb2648d9a44bb3123707339c0e7aeea30474c2a1f17",
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-hard-rules-scoring-v1.mjs",
+      "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r4\\scoring-contract.json"
+    ],
+    "status": "PASS_DUAL_RULES_SCORING_CONTRACT",
+    "cases": [
+      {
+        "rulesVersion": "territory-v2",
+        "playerCount": 3,
+        "gridSize": 5,
+        "openingMove": [
+          1,
+          0
+        ],
+        "genuinePassesBeforeSearch": 2,
+        "areas": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 0
+        },
+        "passUtility": 0.3333333333333333,
+        "passMargin": 0,
+        "evaluatedRoots": 3,
+        "terminalLeaves": 1
+      },
+      {
+        "rulesVersion": "territory-v2",
+        "playerCount": 4,
+        "gridSize": 5,
+        "openingMove": [
+          5,
+          0
+        ],
+        "genuinePassesBeforeSearch": 3,
+        "areas": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 0,
+          "GREEN": 0
+        },
+        "passUtility": 0.25,
+        "passMargin": 0,
+        "evaluatedRoots": 18,
+        "terminalLeaves": 1
+      },
+      {
+        "rulesVersion": "territory-v2",
+        "playerCount": 5,
+        "gridSize": 5,
+        "openingMove": [
+          5,
+          0
+        ],
+        "genuinePassesBeforeSearch": 4,
+        "areas": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 0,
+          "GREEN": 0,
+          "ORANGE": 0
+        },
+        "passUtility": 0.2,
+        "passMargin": 0,
+        "evaluatedRoots": 18,
+        "terminalLeaves": 1
+      },
+      {
+        "rulesVersion": "territory-v2",
+        "playerCount": 6,
+        "gridSize": 5,
+        "openingMove": [
+          5,
+          0
+        ],
+        "genuinePassesBeforeSearch": 5,
+        "areas": {
+          "BLACK": 0,
+          "WHITE": 0,
+          "PURPLE": 0,
+          "GREEN": 0,
+          "ORANGE": 0,
+          "CYAN": 0
+        },
+        "passUtility": 0.16666666666666666,
+        "passMargin": 0,
+        "evaluatedRoots": 14,
+        "terminalLeaves": 1
+      },
+      {
+        "rulesVersion": "territory-v3",
+        "playerCount": 3,
+        "gridSize": 5,
+        "openingMove": [
+          1,
+          0
+        ],
+        "genuinePassesBeforeSearch": 2,
+        "areas": {
+          "BLACK": 2,
+          "WHITE": 1,
+          "PURPLE": 1
+        },
+        "passUtility": 1,
+        "passMargin": 0.06666666666666667,
+        "evaluatedRoots": 3,
+        "terminalLeaves": 1
+      },
+      {
+        "rulesVersion": "territory-v3",
+        "playerCount": 4,
+        "gridSize": 5,
+        "openingMove": [
+          5,
+          0
+        ],
+        "genuinePassesBeforeSearch": 3,
+        "areas": {
+          "BLACK": 2,
+          "WHITE": 1,
+          "PURPLE": 1,
+          "GREEN": 1
+        },
+        "passUtility": 1,
+        "passMargin": 0.01639344262295082,
+        "evaluatedRoots": 18,
+        "terminalLeaves": 1
+      },
+      {
+        "rulesVersion": "territory-v3",
+        "playerCount": 5,
+        "gridSize": 5,
+        "openingMove": [
+          5,
+          0
+        ],
+        "genuinePassesBeforeSearch": 4,
+        "areas": {
+          "BLACK": 2,
+          "WHITE": 1,
+          "PURPLE": 1,
+          "GREEN": 1,
+          "ORANGE": 1
+        },
+        "passUtility": 1,
+        "passMargin": 0.01639344262295082,
+        "evaluatedRoots": 18,
+        "terminalLeaves": 1
+      },
+      {
+        "rulesVersion": "territory-v3",
+        "playerCount": 6,
+        "gridSize": 5,
+        "openingMove": [
+          5,
+          0
+        ],
+        "genuinePassesBeforeSearch": 5,
+        "areas": {
+          "BLACK": 2,
+          "WHITE": 1,
+          "PURPLE": 1,
+          "GREEN": 1,
+          "ORANGE": 1,
+          "CYAN": 1
+        },
+        "passUtility": 1,
+        "passMargin": 0.01639344262295082,
+        "evaluatedRoots": 14,
+        "terminalLeaves": 1
+      }
+    ]
+  },
+  "execution": {
+    "startedUtc": "2026-10-23T05:26:08.8080904Z",
+    "endedUtc": "2026-10-23T05:26:15.2776242Z",
+    "deadlineSeconds": 60,
+    "sourceCount": 42,
+    "sourceDrift": [],
+    "processes": [
+      {
+        "name": "bundle",
+        "args": [
+          "web/web前端/tests/verify-multiplayer-hard-rules-bundle-v1.mjs",
+          "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-application-build-v6-defense",
+          "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r4\\bundle-contract.json"
+        ],
+        "processId": 46960,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 5893.5835,
+        "stdout": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r4\\bundle.stdout.txt",
+        "stderr": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r4\\bundle.stderr.txt",
+        "remainingOwnedProcesses": 0
+      },
+      {
+        "name": "scoring",
+        "args": [
+          "web/web前端/tests/verify-multiplayer-hard-rules-scoring-v1.mjs",
+          "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r4\\scoring-contract.json"
+        ],
+        "processId": 89392,
+        "exitCode": 0,
+        "timedOut": false,
+        "elapsedMs": 420.3301,
+        "stdout": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r4\\scoring.stdout.txt",
+        "stderr": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r4\\scoring.stderr.txt",
+        "remainingOwnedProcesses": 0
+      }
+    ],
+    "failure": null
+  },
+  "localReceipts": [
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r4\\bundle-contract.json",
+      "sha256": "2b56231c66311bd512cd001f484a344c088942372ef51b388ffd0bc66964889b"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r4\\scoring-contract.json",
+      "sha256": "c9df3937efb0f17ccfd02a94f5a9edc24f6e4cd041f8403fbddacda15d67f266"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r4\\execution.json",
+      "sha256": "e79281b4b849fb139b75ca68ded7c6b4548ef8660c0a14cf38bf2175f94d1afa"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-application-build-v6-defense\\execution.json",
+      "sha256": "7aa9f753d8b31b2cc51006b2ef4dc51c72d051d5292ae950f5de5109b810bda3"
+    }
+  ],
+  "limits": [
+    "Current-source bundle compatibility, native action legality and small terminal scoring contracts only.",
+    "Two-player Minimax defense source alignment does not establish a multiplayer Hard strength change.",
+    "No browser, playing-strength, broad latency or universal subsecond claim from Node contracts.",
+    "Old build-v5 and r3 receipts remain unchanged historical evidence; V2-trained assets keep their training provenance; Ultimate remains unqualified."
+  ],
+  "summaryFormattingCorrection": {
+    "field": "execution.sourceCount",
+    "reason": "PowerShell member enumeration initially emitted an array of per-member counts; corrected to the cardinality of the unchanged execution.after keys.",
+    "priorDraftPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-rules-compat-r4\\node-summary-draft-before-count-fix.json",
+    "priorDraftSha256": "188272fd0c98066c5f96fd06e6feafdcac84b717fa4e446150299d7ed41e6ac5",
+    "testsRerun": false
+  }
+}

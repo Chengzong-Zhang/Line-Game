@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIFELINE 点击响应对比</title>
+<style>
+body{font:16px system-ui;background:#f6f1e8;color:#28334a;margin:24px}button{padding:12px 22px;font:inherit;border:0;border-radius:10px;background:#315ae9;color:white;cursor:pointer}#board{position:relative;width:min(960px,95vw);height:580px;background:#fffaf0;border-radius:16px;margin-top:20px}pre{white-space:pre-wrap;font:12px monospace;background:white;padding:20px;border-radius:12px}table{border-collapse:collapse;background:white;margin:16px 0}td,th{padding:10px;border:1px solid #ddd}p{line-height:1.6}
+</style>
+<h1>点击到显示：本地实测</h1>
+<p>使用相同棋局、原版规则参考、真实控制器与 Canvas／Worker；不会读写本地棋局存档。</p>
+<button id="run">运行点击响应与一致性检查</button> <span id="status">等待运行</span>
+<div id="board"><canvas id="canvas"></canvas></div>
+<table><thead><tr><th>局面</th><th>版本</th><th>点击处理</th><th>棋盘显示</th><th>领土完整显示</th></tr></thead><tbody id="rows"></tbody></table>
+<pre id="report">尚未运行</pre><script type="module" src="./frame-latency-browser.mjs?v=20261021-frame-latency2"></script></html>

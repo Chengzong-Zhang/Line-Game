@@ -1,0 +1,263 @@
+{
+  "schema": "lifeline-v3-calibration-recovery-independent-audit-v1",
+  "status": "PASS_EVIDENCE_AUDIT_REAL_CORE_PASS_SYNTHETIC_R1_R2_FAILED",
+  "auditedAtUtc": "2026-10-23T07:00:16.640Z",
+  "method": "Independent Node fs/crypto/assert reads and SHA256/JSON checks only; no repository imports, policy decisions, gameplay, native replay or recovery rerun.",
+  "realCore": {
+    "status": "PASS_REAL_CORE_PERSISTED_EVIDENCE",
+    "receiptHashes": {
+      "prepare": "f9a376bccdaaccbb2a1e90bb4492953e63afc7bbc05c18272207baf04dce44b0",
+      "outer": "77d63519212739d4a36030c83a8cd9d93357ec94e1f8117d8007d117d558dcd7",
+      "core": "682bbaae5abf32da2aafc2187e5c660055aadfc0b919ab29c795e2612c777c9e"
+    },
+    "protocolSha256": "1dbaae9dd4fe90b809d821c6b5b5c41b93cd28bd22934e8554d752fefac3c35a",
+    "sourceEntriesVerifiedBeforeCheckerRevision": 69,
+    "runtimeSourceEntries": 27,
+    "implementationEntries": 14,
+    "frozenEntries": 28,
+    "artifactRefsVerified": 12,
+    "sealedCheckpointsVerified": 8,
+    "playerCounts": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "policyDecisionsRecorded": 12,
+    "distinctSavedRootActions": 8,
+    "completeStateAndTerritoryAndSnapshotLegalCacheFieldsVerified": true,
+    "retainedPrefixesAndActionHashChainsVerified": true,
+    "coreElapsedMs": 762.4907,
+    "outerElapsedBeforeReportWriteMs": 4778.0051,
+    "exitCode": 0,
+    "reaped": true,
+    "recordedResidualProcesses": 0,
+    "boundary": "The hashed checker executed fresh-core resume, deterministic next-choice equality and independent native replay/cache equality. This audit checked its persisted evidence, without repeating game work. Real core receipt covers two-action root prefixes only."
+  },
+  "syntheticR1": {
+    "status": "FAIL_SYNTHETIC_V3_PROBE_SUPERVISION",
+    "receiptSha256": "77e02a4b8f6a3eaaf82853d6a9902ef92101fad22006fee7b3a3b8d1a48c0a4b",
+    "elapsedMs": 16986,
+    "completedNamedChecks": 2,
+    "completedCases": 0,
+    "targetSteps": 80,
+    "contiguousSealedStepsVerified": 60,
+    "attemptExitCodes": [
+      86,
+      75,
+      75
+    ],
+    "pauseResumeProgress": 9,
+    "absoluteBudgetMs": 20000,
+    "guardStopAfterBudgetStartMs": 10008,
+    "supervisorStopAfterBudgetStartMs": 10134,
+    "observationExists": false,
+    "recordedResidualProcesses": 0,
+    "archivedOriginalImplementationsVerified": 14,
+    "laterCasesExecuted": false,
+    "boundary": "The first case was stopped under the original deadline before its 80-step target; partial recovery facts do not pass the suite."
+  },
+  "syntheticR2": {
+    "status": "FAIL_SYNTHETIC_V3_PROBE_SUPERVISION",
+    "receiptSha256": "97bdeec95942b3f516bc2ba9eb334ec30b679d9a505816b68018cde3bafd8528",
+    "elapsedMs": 32591,
+    "completedNamedChecks": [
+      "duplicate-launch-rejected-without-stopping-active-worker",
+      "worker-lease-rejects-direct-duplicate",
+      "durable-orphan-record-recovered-once",
+      "pause-resume-preserves-original-budget-bytes",
+      "completed-prefix-preserved-on-resume",
+      "completed-launch-reuses-verified-observation",
+      "resealed-checkpoint-corruption-fatal",
+      "journal-gap-fatal",
+      "frozen-source-drift-fatal-without-rehash",
+      "expired-budget-executes-no-step",
+      "explicit-stop-executes-no-step",
+      "synchronous-worker-reaped-before-original-deadline",
+      "stop-is-not-resumable",
+      "unfinished-work-has-no-outcome"
+    ],
+    "completedCases": [
+      {
+        "name": "crash-pause-resume",
+        "attempts": 3,
+        "abnormalExits": 1,
+        "pausedProgress": 6,
+        "finalProgress": 24
+      },
+      {
+        "name": "synchronous-block",
+        "savedSteps": 1,
+        "exitCode": null,
+        "signal": "SIGKILL",
+        "stopMarkerAtEpochMs": 1792738558899,
+        "stoppedAtEpochMs": 1792738562183,
+        "originalDeadlineEpochMs": 1792738568899
+      },
+      {
+        "name": "outer-complete",
+        "status": "COMPLETE_SYNTHETIC_OUTER",
+        "totalWallMs": 2252.7723,
+        "forcedReap": false,
+        "residualCount": 0
+      }
+    ],
+    "sourceImplementationsVerified": 14,
+    "runtimeSourcesVerified": 27,
+    "frozenCopiesVerified": 196,
+    "deliberateNegativeFixtureFrozenMismatches": 1,
+    "journalRecordsVerified": 31,
+    "journalManifestSha256": "2b738dd2db7616a6f9308b9fcf4feca194147648984aedea7d02014302edf881",
+    "fixtureStates": [
+      {
+        "name": "crash-pause",
+        "protocolSha256": "68c3c071ca914d1ed1e7d122affd593617af44eda233a566e4730b905bba1e68",
+        "checkpointSha256": "2ea93c5e8bd6aea1cb55f3e01cc73709c1090610c1a858dbb1d944fbb8e2f56d",
+        "savedSteps": 24,
+        "observationExists": true,
+        "supervisorStatus": "COMPLETE",
+        "budgetMs": 20000
+      },
+      {
+        "name": "corrupt",
+        "protocolSha256": "c352e6970ae3901a818987dac621fd4c603a56d912eaf6aee1359fe581e4d3bb",
+        "checkpointSha256": "6b0cb4f3516865c36b39a7034b41d6b4bf9d1f3132da597d9eddfb6fd35923e0",
+        "savedSteps": 2,
+        "observationExists": true,
+        "supervisorStatus": null,
+        "budgetMs": 20000
+      },
+      {
+        "name": "expired",
+        "protocolSha256": "20452a215d04f19f0b7d53348c13816f998add38335870319d5debf0cf5f60a5",
+        "checkpointSha256": "5eaad18b6ce460b12dec53f9690526cbc27f275255f53b6205428b6003500329",
+        "savedSteps": 0,
+        "observationExists": false,
+        "supervisorStatus": null,
+        "budgetMs": 20000
+      },
+      {
+        "name": "stopped",
+        "protocolSha256": "ff395296618caf17b2250731491d0e681178330720d561d15b04115c0193d294",
+        "checkpointSha256": "d9e49cdfd7a78e2ccce597abde0801203687a7b0c2e0226e8aa6150c0368144e",
+        "savedSteps": 0,
+        "observationExists": false,
+        "supervisorStatus": null,
+        "budgetMs": 20000
+      },
+      {
+        "name": "synchronous-block",
+        "protocolSha256": "7fc727f791aaf9f4e318a0d5ed188dad08bbce364b3ec00fb15a2e0602ea5ae1",
+        "checkpointSha256": "fe7ae71a416c0c1dce3efde3da975edad5c3f662b02f33d6a60a6a9fe8550766",
+        "savedSteps": 1,
+        "observationExists": false,
+        "supervisorStatus": "STOPPED",
+        "budgetMs": 12000
+      },
+      {
+        "name": "outer-complete",
+        "protocolSha256": "321c334966d83d0e104ef96847b5d148e567c752ebe6eca4f4585ba8b5004a14",
+        "checkpointSha256": "2a9fc4ae9587522794b465109fedd77d41b20fc591e140fdd32d33ebd73410a7",
+        "savedSteps": 3,
+        "observationExists": true,
+        "supervisorStatus": "COMPLETE",
+        "budgetMs": 20000
+      },
+      {
+        "name": "outer-forced",
+        "protocolSha256": "78535f168b84de9e5b2db70085925b03dc8ba03ab8331f997e07b3bb4ca485ff",
+        "checkpointSha256": "c020ded792c72723cd7055ef79dad44774edaf694f6b1ed8e2079d80ec9bde08",
+        "savedSteps": 1,
+        "observationExists": false,
+        "supervisorStatus": "RUNNING",
+        "budgetMs": 20000
+      }
+    ],
+    "crashPauseResume": {
+      "targetSteps": 24,
+      "exitCodes": [
+        86,
+        75,
+        0
+      ],
+      "pausedAndResumedProgress": 6
+    },
+    "normalOuter": {
+      "status": "COMPLETE_SYNTHETIC_OUTER",
+      "totalWallMs": 2252.7723,
+      "originalLimitMs": 6000,
+      "sourceUnchanged": true,
+      "residualCount": 0
+    },
+    "forcedOuter": {
+      "status": "FAIL_V3_COST_OUTER_TOTAL_BOUNDARY",
+      "totalWallMs": 10883.6256,
+      "originalLimitMs": 6000,
+      "error": "Total envelope leaves no time for source verification",
+      "forcedReap": true,
+      "durablePrefixSteps": 1,
+      "lastSupervisorReceiptStatus": "RUNNING",
+      "lastSupervisorReceiptAfterOuterStartMsApproximately": 9625,
+      "workerExitReceiptExists": false,
+      "postSourceVerificationCompleted": false,
+      "residualCount": 0,
+      "bottleneck": "Not localized. There are no per-phase timings; do not attribute elapsed time to CIM or another particular call."
+    },
+    "duplicateOuterAdmission": {
+      "activeRejectedBeforeDispatch": true,
+      "completedRunRejectedBeforeDispatch": true,
+      "stopSentByEitherDuplicate": false
+    },
+    "recordedOwnedPids": 21,
+    "recordedResidualCount": 0
+  },
+  "evidenceRefs": [
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-synthetic-recovery-v1-r1.json",
+      "sha256": "77e02a4b8f6a3eaaf82853d6a9902ef92101fad22006fee7b3a3b8d1a48c0a4b",
+      "bytes": 6607
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-synthetic-recovery-v1-r2.json",
+      "sha256": "97bdeec95942b3f516bc2ba9eb334ec30b679d9a505816b68018cde3bafd8528",
+      "bytes": 7556
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-recovery-aJaDQu\\outer-complete.json",
+      "sha256": "b50348a030e38367acf5a378948246f143f05ed9ceb65fcbbfd0e8e75f1bec35",
+      "bytes": 1176
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-recovery-aJaDQu\\outer-forced.json",
+      "sha256": "a87451e6c66c893f4391b1eaea97f76f49a91e0bbc1e2bb573466252be98b59b",
+      "bytes": 1628
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-recovery-aJaDQu\\outer-active-duplicate.json",
+      "sha256": "ab2675ab82f78f9de171ecceae34c3e16b9abcac5f455364649bcddfe8bdd928",
+      "bytes": 1031
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-recovery-aJaDQu\\outer-existing-duplicate.json",
+      "sha256": "2d3f5a94408fcdd644f8d5bde666586addac1793728c1308ca6b563614db1b2a",
+      "bytes": 1008
+    }
+  ],
+  "sourceHistory": {
+    "r1CheckerSha256": "fd6edced1a71d799fdb22334d66c6c2a59b681d15666c08c282ddad4919359dd",
+    "r2CheckerSha256": "8935788d0bfaca9e3f2b245fea5e4fb02288e482627d83be493ca3996de5e74c",
+    "change": "Only four 80-to-24 fixture count/default/assertion replacements; worker, budgets, real config and outer unchanged. Original implementation bytes preserved in the real-core container implementation-sources."
+  },
+  "admission": {
+    "realCostProbeAdmitted": false,
+    "syntheticSupervisionGatePassed": false,
+    "processKillRecoveryForRealGameVerified": false,
+    "proposalRecoveryVerified": false,
+    "continuationRecoveryVerified": false,
+    "calibrationComplete": false,
+    "teacherQualified": false,
+    "strengthVerified": false,
+    "productionPromoted": false,
+    "zeroResidualBoundary": "Cleanup snapshot evidence for these executions; no new live all-process inspection by this audit."
+  }
+}

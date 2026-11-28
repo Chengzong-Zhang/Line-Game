@@ -1,0 +1,1883 @@
+--- a/AIEngine.js
++++ b/AIEngine.js
+@@ -1,4 +1,4 @@
+-import { GameEngine, Player, PointState } from "./GameEngine.js?v=20261020-three1";
++import { GameEngine, Player, PointState } from "./GameEngine.js?v=20261021-boardshapes-release1";
+ 
+ function pointKey(point) {
+   return `${point[0]},${point[1]}`;
+--- a/AIStateProtocol.js
++++ b/AIStateProtocol.js
+@@ -5,7 +5,9 @@
+   return {
+     gridSize: engine.gridSize,
+     playerCount: engine.playerCount,
++    boardShape: engine.boardShape,
+     startPlayer: engine.startPlayer,
++    ...(engine.hasCustomInitialPositions ? { initialPositions: structuredClone(engine.initialPositions) } : {}),
+     rulesVersion: engine.rulesVersion,
+     positionRevision: engine.positionRevision,
+     activePlayers: [...engine.activePlayers],
+--- a/AIWorker.js
++++ b/AIWorker.js
+@@ -1,10 +1,10 @@
+-import { GameEngine } from "./GameEngine.js?v=20261020-three1";
+-import { deserializeEngineEdges } from "./AIStateProtocol.js?v=20261020-three1";
+-import { GreedyAI, MCTSAI, MinimaxAI, restoreState } from "./AIEngine.js?v=20261020-three1";
+-import { loadResearchModel, NeuralPUCTAI } from "./ResearchAI.js?v=20261020-three1";
+-import { loadModelFreeModel, ModelFreeAI } from "./ModelFreeAI.js?v=20261020-three1";
+-import { loadThreePlayerModel, ThreePlayerAI } from "./ThreePlayerModels.js?v=20261021-three2";
+-import { loadHexPlayerModel, HexPlayerAI } from "./HexPlayerAI.js?v=20261021-hexai1";
++import { GameEngine } from "./GameEngine.js?v=20261021-boardshapes-release1";
++import { deserializeEngineEdges } from "./AIStateProtocol.js?v=20261021-boardshapes-release1";
++import { GreedyAI, MCTSAI, MinimaxAI, restoreState } from "./AIEngine.js?v=20261021-boardshapes-release1";
++import { loadResearchModel, NeuralPUCTAI } from "./ResearchAI.js?v=20261021-boardshapes-release1";
++import { loadModelFreeModel, ModelFreeAI } from "./ModelFreeAI.js?v=20261021-boardshapes-release1";
++import { loadThreePlayerModel, ThreePlayerAI } from "./ThreePlayerModels.js?v=20261021-boardshapes-release1";
++import { loadHexPlayerModel, HexPlayerAI } from "./HexPlayerAI.js?v=20261021-boardshapes-release1";
+ 
+ self.onmessage = async (event) => {
+   if (event.data?.type !== "COMPUTE") {
+@@ -23,7 +23,9 @@
+     const engine = new GameEngine({
+       gridSize: serializedState.gridSize,
+       playerCount: serializedState.playerCount,
++      boardShape: serializedState.boardShape,
+       startPlayer: serializedState.startPlayer,
++      initialPositions: serializedState.initialPositions,
+       rulesVersion: serializedState.rulesVersion,
+     });
+ 
+@@ -42,6 +44,11 @@
+ 
+     // 搜索期间跳过昂贵的领土计算（评估函数用 fastTerritoryBFS 代替）
+     engine._updateTerritories = () => {};
++
++    const nativeShape = engine.playerCount >= 4 ? "hexagon" : "triangle";
++    if (engine.boardShape !== nativeShape && !["greedy", "minimax", "mcts"].includes(strategy)) {
++      throw new Error("当前模型不支持所选棋盘形状，请选择通用 AI。");
++    }
+ 
+     let ai = null;
+     let modelInfo = null;
+--- a/CrossPlatformNetwork.js
++++ b/CrossPlatformNetwork.js
+@@ -1,5 +1,5 @@
+-import NetworkManager, { ClientEvent, ServerEvent } from "./NetworkManager.js?v=20261021-wx-join-r3";
+-import { SharedRoomClient, sharedApiOrigin } from "./SharedRoomClient.js?v=20261021-wx-emote-r4";
++import NetworkManager, { ClientEvent, ServerEvent } from "./NetworkManager.js?v=20261021-boardshapes-release1";
++import { SharedRoomClient, sharedApiOrigin } from "./SharedRoomClient.js?v=20261021-boardshapes-release1";
+ 
+ // Preserve existing four-digit Web rooms; eight-character rooms share the
+ // authoritative Mini Game service. Callers still use the Web UI/controller API.
+--- a/GameController.js
++++ b/GameController.js
+@@ -1,11 +1,11 @@
+-import GameEngine, { Player, TerritoryRulesVersion, PLAYER_ORDER, getBoardPositions } from "./GameEngine.js?v=20261020-three1";
+-import Renderer from "./Renderer.js?v=20261020-three1";
+-import { ServerEvent } from "./NetworkManager.js?v=20261020-three1";
+-import { serializeEngineState } from "./AIStateProtocol.js?v=20261020-three1";
++import GameEngine, { Player, TerritoryRulesVersion, PLAYER_ORDER, getBoardPositions, resolveBoardShape } from "./GameEngine.js?v=20261021-boardshapes-release1";
++import Renderer from "./Renderer.js?v=20261021-boardshapes-release1";
++import { ServerEvent } from "./NetworkManager.js?v=20261021-boardshapes-release1";
++import { serializeEngineState } from "./AIStateProtocol.js?v=20261021-boardshapes-release1";
+ import {
+   OneShotTerritoryWorker,
+   applyTerritoryWorkerResult,
+-} from "./TerritoryWorkerSession.js?v=20261020-three1";
++} from "./TerritoryWorkerSession.js?v=20261021-boardshapes-release1";
+ 
+ // GameController 鏄墠绔殑鈥滆兌姘村眰鈥濓細
+ // 瀹冩妸 Model(GameEngine)銆乂iew(Renderer) 鍜岃仈鏈哄眰(NetworkManager) 涓茶捣鏉ワ紝
+@@ -57,7 +57,7 @@
+       ? options.createTerritoryWorker
+       : (typeof globalThis.Worker === "function"
+         ? () => new globalThis.Worker(
+-            new URL("./TerritoryWorker.js?v=20261020-three1", import.meta.url),
++            new URL("./TerritoryWorker.js?v=20261021-boardshapes-release1", import.meta.url),
+             { type: "module" },
+           )
+         : null);
+@@ -101,7 +101,7 @@
+   _updateLargeBoardClass() {
+     const gridSize = this.options.engine?.gridSize ?? 9;
+     if (typeof document !== "undefined" && document.body) {
+-      if (gridSize >= 15 || (this.options.engine?.playerCount >= 4 && gridSize >= 9)) {
++      if (gridSize >= 15 || (resolveBoardShape(this.options.engine?.playerCount, this.options.engine?.boardShape) === "hexagon" && gridSize >= 9)) {
+         document.body.classList.add("large-board");
+       } else {
+         document.body.classList.remove("large-board");
+@@ -115,7 +115,7 @@
+       ...(engineOptions ?? {}),
+     };
+     const deferTerritoryUpdates = normalizedOptions.deferTerritoryUpdates
+-      ?? (normalizedOptions.gridSize >= ASYNC_TERRITORY_MIN_GRID_SIZE || normalizedOptions.playerCount >= 4);
++      ?? (normalizedOptions.gridSize >= ASYNC_TERRITORY_MIN_GRID_SIZE || resolveBoardShape(normalizedOptions.playerCount, normalizedOptions.boardShape) === "hexagon");
+     return new GameEngine({
+       ...normalizedOptions,
+       deferTerritoryUpdates,
+@@ -299,9 +299,13 @@
+   }
+ 
+   setGameConfig(engineOptions = {}, reset = true) {
++    const previousOptions = { ...this.options.engine };
++    delete previousOptions.initialPositions;
++    delete previousOptions.startingPointMode;
++    if (engineOptions.playerCount != null && !Object.hasOwn(engineOptions, "boardShape")) delete previousOptions.boardShape;
+     this.options.engine = {
+       ...DEFAULT_ENGINE_OPTIONS,
+-      ...this.options.engine,
++      ...previousOptions,
+       ...(engineOptions ?? {}),
+     };
+ 
+@@ -505,7 +509,7 @@
+   _findNearestGridPoint(pixelX, pixelY) {
+     const validPoints = this._validGridPoints?.length
+       ? this._validGridPoints
+-      : this._deriveValidPoints(this.engine.gridSize ?? this.options.engine.gridSize, this.engine.playerCount);
++      : this._deriveValidPoints(this.engine.gridSize ?? this.options.engine.gridSize, this.engine.playerCount, this.engine.boardShape);
+ 
+     let nearestPoint = null;
+     let nearestDistance = Number.POSITIVE_INFINITY;
+@@ -527,8 +531,8 @@
+     return clonePoint(nearestPoint);
+   }
+ 
+-  _deriveValidPoints(gridSize, playerCount = 2) {
+-    return getBoardPositions(gridSize, playerCount);
++  _deriveValidPoints(gridSize, playerCount = 2, boardShape = null) {
++    return getBoardPositions(gridSize, playerCount, boardShape);
+   }
+ 
+   _getInteractionLockReason(snapshot = this.engine.getSnapshot()) {
+@@ -855,9 +859,15 @@
+     // 联机重连后，在临时引擎上批量回放；只有完整成功才替换当前棋盘。
+     const actions = Array.isArray(matchState?.actions) ? matchState.actions : [];
+     const incomingSettings = matchState?.settings;
++    const previousOptions = { ...(this.options.engine ?? {}) };
++    if (incomingSettings && typeof incomingSettings === "object") {
++      delete previousOptions.initialPositions;
++      delete previousOptions.startingPointMode;
++      delete previousOptions.boardShape;
++    }
+     const nextEngineOptions = {
+       ...DEFAULT_ENGINE_OPTIONS,
+-      ...(this.options.engine ?? {}),
++      ...previousOptions,
+       ...(incomingSettings && typeof incomingSettings === "object" ? incomingSettings : {}),
+     };
+ 
+--- a/GameEngine.js
++++ b/GameEngine.js
+@@ -92,38 +92,45 @@
+ 
+ /** Vertices follow the renderer's clockwise order, beginning at upper left.
+  *  gridSize is the number of lattice points along each board side. */
+-export function getBoardVertices(gridSize, playerCount = 2) {
++export function resolveBoardShape(playerCount = 2, boardShape = null) {
++  const shape = boardShape ?? (playerCount >= 4 ? "hexagon" : "triangle");
++  if (!["triangle", "hexagon"].includes(shape)) throw new Error("Unknown board shape.");
++  return shape;
++}
++
++export function getBoardVertices(gridSize, playerCount = 2, boardShape = null) {
+   const r = gridSize - 1;
+-  return playerCount >= 4
++  return resolveBoardShape(playerCount, boardShape) === "hexagon"
+     ? [[r, 0], [2 * r, 0], [2 * r, r], [r, 2 * r], [0, 2 * r], [0, r]]
+     : [[0, 0], [r, 0], [0, r]];
+ }
+ 
+-export function isBoardPoint(point, gridSize, playerCount = 2) {
++export function isBoardPoint(point, gridSize, playerCount = 2, boardShape = null) {
+   const x = point?.[0];
+   const y = point?.[1];
+   if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0) return false;
+   const r = gridSize - 1;
+-  return playerCount >= 4
++  return resolveBoardShape(playerCount, boardShape) === "hexagon"
+     ? x <= 2 * r && y <= 2 * r && x + y >= r && x + y <= 3 * r
+     : x + y <= r;
+ }
+ 
+-export function getBoardPositions(gridSize, playerCount = 2) {
+-  const extent = playerCount >= 4 ? 2 * gridSize - 1 : gridSize;
++export function getBoardPositions(gridSize, playerCount = 2, boardShape = null) {
++  const extent = resolveBoardShape(playerCount, boardShape) === "hexagon" ? 2 * gridSize - 1 : gridSize;
+   const positions = [];
+   for (let y = 0; y < extent; y += 1) {
+     for (let x = 0; x < extent; x += 1) {
+-      if (isBoardPoint([x, y], gridSize, playerCount)) positions.push([x, y]);
++      if (isBoardPoint([x, y], gridSize, playerCount, boardShape)) positions.push([x, y]);
+     }
+   }
+   return positions;
+ }
+ 
+-function buildInitialPositions(gridSize, playerCount) {
+-  if (playerCount >= 4) {
+-    const vertices = getBoardVertices(gridSize, playerCount);
+-    const occupiedVertices = playerCount === 4 ? [0, 1, 3, 4] : [0, 1, 2, 3, 4, 5];
++function buildInitialPositions(gridSize, playerCount, boardShape = null) {
++  if (resolveBoardShape(playerCount, boardShape) === "hexagon") {
++    const vertices = getBoardVertices(gridSize, playerCount, "hexagon");
++    const occupiedVertices = playerCount === 2 ? [0, 3] : playerCount === 3 ? [0, 2, 4]
++      : playerCount === 4 ? [0, 1, 3, 4] : [0, 1, 2, 3, 4, 5];
+     return Object.freeze(Object.fromEntries(PLAYER_ORDER.slice(0, playerCount).map(
+       (player, index) => [player, Object.freeze(vertices[occupiedVertices[index]])],
+     )));
+@@ -136,11 +143,38 @@
+     });
+   }
+ 
+-  return Object.freeze({
+-    [Player.BLACK]: Object.freeze([0, 0]),
+-    [Player.WHITE]: Object.freeze([0, gridSize - 1]),
+-    [Player.PURPLE]: Object.freeze([gridSize - 1, 0]),
+-  });
++  const r = gridSize - 1;
++  const mid = Math.floor(r / 2);
++  // Extra seats follow the outer sides BLACK→WHITE→PURPLE→BLACK.
++  // Even side lengths have two central nodes: use the first along each side.
++  const seats = [[0, 0], [0, r], [r, 0], [0, mid], [mid, r - mid], [r - mid, 0]];
++  return Object.freeze(Object.fromEntries(PLAYER_ORDER.slice(0, playerCount).map(
++    (player, index) => [player, Object.freeze(seats[index])],
++  )));
++}
++
++// Starting nodes are part of the match configuration, not editable board state.
++// Validate and copy them so a settings draft cannot move a live game's roots.
++export function resolveInitialPositions(gridSize, playerCount, positions = null, boardShape = null) {
++  if (positions == null) return buildInitialPositions(gridSize, playerCount, boardShape);
++  const players = PLAYER_ORDER.slice(0, playerCount);
++  if (typeof positions !== "object" || Array.isArray(positions)
++    || Object.keys(positions).length !== players.length) {
++    throw new Error("Each player must have exactly one starting point.");
++  }
++  const occupied = new Set();
++  const result = {};
++  for (const player of players) {
++    const point = positions[player];
++    if (!Array.isArray(point) || point.length !== 2 || !isBoardPoint(point, gridSize, playerCount, boardShape)) {
++      throw new Error(`Invalid starting point for ${player}.`);
++    }
++    const key = pointKey(point);
++    if (occupied.has(key)) throw new Error("Starting points must not overlap.");
++    occupied.add(key);
++    result[player] = Object.freeze(clonePoint(point));
++  }
++  return Object.freeze(result);
+ }
+ 
+ function clonePoint(point) {
+@@ -258,11 +292,12 @@
+     if (!Number.isInteger(this.playerCount) || this.playerCount < 2 || this.playerCount > 6) {
+       throw new Error("playerCount must be an integer between 2 and 6.");
+     }
+-    this.boardShape = this.playerCount >= 4 ? "hexagon" : "triangle";
+-    this.boardVertices = getBoardVertices(this.gridSize, this.playerCount);
++    this.boardShape = resolveBoardShape(this.playerCount, options.boardShape);
++    this.boardVertices = getBoardVertices(this.gridSize, this.playerCount, this.boardShape);
+     // activePlayers is the single source of truth for turn order and rules.
+     this.activePlayers = PLAYER_ORDER.slice(0, this.playerCount);
+-    this.initialPositions = buildInitialPositions(this.gridSize, this.playerCount);
++    this.hasCustomInitialPositions = options.initialPositions != null;
++    this.initialPositions = resolveInitialPositions(this.gridSize, this.playerCount, options.initialPositions, this.boardShape);
+     this.startPlayer = this.activePlayers.includes(options.startPlayer) ? options.startPlayer : this.activePlayers[0];
+ 
+     this.validPositions = [];
+@@ -305,7 +340,7 @@
+   _initGrid() {
+     // 第一遍：建立索引映射
+     this._keyToIdx = new Map();
+-    for (const point of getBoardPositions(this.gridSize, this.playerCount)) {
++    for (const point of getBoardPositions(this.gridSize, this.playerCount, this.boardShape)) {
+       const key = pointKey(point);
+       const idx = this.validPositions.length;
+       this.validPositions.push(point);
+@@ -348,7 +383,7 @@
+ 
+   _pointToIndex(point) {
+     if (this.boardShape === "hexagon") {
+-      return isBoardPoint(point, this.gridSize, this.playerCount)
++      return isBoardPoint(point, this.gridSize, this.playerCount, this.boardShape)
+         ? this._keyToIdx.get(pointKey(point)) ?? -1
+         : -1;
+     }
+@@ -481,6 +516,7 @@
+       playerCount: this.playerCount,
+       boardShape: this.boardShape,
+       boardVertices: this.boardVertices.map(clonePoint),
++      initialPositions: Object.fromEntries(this.activePlayers.map((player) => [player, this._getInitialPosition(player)])),
+       rulesVersion: this.rulesVersion,
+       positionRevision: this.positionRevision,
+       players: [...this.activePlayers],
+@@ -1485,8 +1521,10 @@
+ 
+   _getCanonicalTerritoryTransforms(player) {
+     if (this.boardShape === "hexagon") {
++      // Preserve the established seat-based scoring orientation when the
++      // connectivity root is moved away from its original vertex.
+       const vertexIndex = this.boardVertices.findIndex(
+-        (point) => pointEquals(point, this.initialPositions[player]),
++        (point) => pointEquals(point, buildInitialPositions(this.gridSize, this.playerCount, this.boardShape)[player]),
+       );
+       return [
+         { rotation: -vertexIndex, reflected: false },
+@@ -1499,6 +1537,11 @@
+         : [BARYCENTRIC_TRANSFORMS.SWAP_XZ];
+     }
+ 
++    // Map each edge seat to the same reference edge and compare its two
++    // orientations, just as corner seats use their two base orientations.
++    if (player === Player.GREEN) return [BARYCENTRIC_TRANSFORMS.IDENTITY, BARYCENTRIC_TRANSFORMS.SWAP_YZ];
++    if (player === Player.ORANGE) return [BARYCENTRIC_TRANSFORMS.CYCLE_XZY, BARYCENTRIC_TRANSFORMS.SWAP_XZ];
++    if (player === Player.CYAN) return [BARYCENTRIC_TRANSFORMS.CYCLE_XYZ, BARYCENTRIC_TRANSFORMS.SWAP_XY];
+     if (player === Player.BLACK) {
+       return [BARYCENTRIC_TRANSFORMS.IDENTITY, BARYCENTRIC_TRANSFORMS.SWAP_XY];
+     }
+@@ -1879,7 +1922,9 @@
+     const transaction = new GameEngine({
+       gridSize: this.gridSize,
+       playerCount: this.playerCount,
++      boardShape: this.boardShape,
+       startPlayer: this.startPlayer,
++      initialPositions: this.hasCustomInitialPositions ? this.initialPositions : undefined,
+       rulesVersion: this.rulesVersion,
+     });
+     transaction._restoreReplayState(this._captureReplayState());
+--- a/HexPlayerAI.js
++++ b/HexPlayerAI.js
+@@ -1,4 +1,4 @@
+-import { restoreState, saveState } from "./AIEngine.js?v=20261020-three1";
++import { restoreState, saveState } from "./AIEngine.js?v=20261021-boardshapes-release1";
+ 
+ export const HEX_PLAYER_MODEL_ID = "hex-player-policy-v1";
+ export const HEX_PLAYER_FEATURES = Object.freeze([
+--- a/HintWorkerSession.js
++++ b/HintWorkerSession.js
+@@ -1,7 +1,7 @@
+ import {
+   captureWorkerRequest,
+   isWorkerResultForRequest,
+-} from "./AIStateProtocol.js?v=20261020-three1";
++} from "./AIStateProtocol.js?v=20261021-boardshapes-release1";
+ 
+ function noop() {}
+ 
+--- a/LocalAIModes.js
++++ b/LocalAIModes.js
+@@ -1,4 +1,4 @@
+-import { DEFAULT_RESEARCH_VERSION, RESEARCH_FAMILIES, TRANSFER_SEEDS, researchProfile } from "./ResearchAIOptions.js?v=20261020-three1";
++import { DEFAULT_RESEARCH_VERSION, RESEARCH_FAMILIES, TRANSFER_SEEDS, researchProfile } from "./ResearchAIOptions.js?v=20261021-boardshapes-release1";
+ 
+ export const LOCAL_PLAYER_CHOICES = Object.freeze([
+   "human", "minimax", ...RESEARCH_FAMILIES, "dqn", "ppo", "sac", "gail", "gan",
+@@ -6,16 +6,26 @@
+ export const LOCAL_PLAYER_COLORS = Object.freeze(["BLACK", "WHITE", "PURPLE", "GREEN", "ORANGE", "CYAN"]);
+ export const HEX_PLAYER_CHOICES = Object.freeze(["human", "hex-player"]);
+ export const THREE_PLAYER_CHOICES = Object.freeze(["human", "three-player"]);
+-export const ALL_LOCAL_PLAYER_CHOICES = Object.freeze([...LOCAL_PLAYER_CHOICES, "three-player", "hex-player"]);
++export const GENERIC_PLAYER_CHOICES = Object.freeze(["human", "greedy"]);
++export const ALL_LOCAL_PLAYER_CHOICES = Object.freeze([...LOCAL_PLAYER_CHOICES, "three-player", "hex-player", "greedy"]);
++export function usesGenericBoardAI(playerCount, boardShape) {
++  return Boolean(boardShape && boardShape !== (playerCount >= 4 ? "hexagon" : "triangle"));
++}
+ export const LOCAL_MATCH_PREFERENCES_KEY = "lifeline-local-match-preferences-v1";
+ 
+-export function normalizeLocalPlayers(players = {}, playerCount) {
++export function normalizeLocalPlayers(players = {}, playerCount, boardShape) {
+   return Object.fromEntries(LOCAL_PLAYER_COLORS.map((color) => {
+     const value = players?.[color];
+     let choice = ALL_LOCAL_PLAYER_CHOICES.includes(value?.choice) ? value.choice : "human";
+-    if (playerCount === 3 && choice !== "human") choice = "three-player";
+-    if (playerCount === 2 && ["three-player", "hex-player"].includes(choice)) choice = "minimax";
+-    if (playerCount >= 4 && playerCount <= 6 && !HEX_PLAYER_CHOICES.includes(choice)) choice = "human";
++    if (usesGenericBoardAI(playerCount, boardShape)) {
++      if (choice !== "human") choice = "greedy";
++    } else {
++      if (playerCount === 2 && choice === "greedy") choice = "minimax";
++      if (playerCount >= 4 && choice === "greedy") choice = "hex-player";
++      if (playerCount === 3 && choice !== "human") choice = "three-player";
++      if (playerCount === 2 && ["three-player", "hex-player"].includes(choice)) choice = "minimax";
++      if (playerCount >= 4 && playerCount <= 6 && !HEX_PLAYER_CHOICES.includes(choice)) choice = "human";
++    }
+     return [color, {
+       choice,
+       depth: [2, 3, 4].includes(Number(value?.depth)) ? Number(value.depth) : 3,
+@@ -24,9 +34,10 @@
+   }));
+ }
+ 
+-export function localPlayerProfile(player, playerCount) {
+-  const config = normalizeLocalPlayers({ BLACK: player }, playerCount).BLACK;
++export function localPlayerProfile(player, playerCount, gridSize, boardShape) {
++  const config = normalizeLocalPlayers({ BLACK: player }, playerCount, boardShape).BLACK;
+   if (config.choice === "human") return null;
++  if (config.choice === "greedy") return { strategy: "greedy" };
+   if (config.choice === "three-player") return { strategy: "three-player", modelId: "three-player-policy-v1" };
+   if (config.choice === "hex-player") return { strategy: "hex-player", modelId: "hex-player-policy-v1" };
+   if (config.choice === "minimax") return { strategy: "minimax", depth: config.depth };
+@@ -34,8 +45,8 @@
+   return { strategy: "model-free", modelId: `${config.choice}-all-sizes${["dqn", "ppo", "sac"].includes(config.choice) ? "-e2000" : ""}` };
+ }
+ 
+-export function localMatchMode(players, playerCount = 2) {
+-  const normalized = normalizeLocalPlayers(players, playerCount);
++export function localMatchMode(players, playerCount = 2, boardShape) {
++  const normalized = normalizeLocalPlayers(players, playerCount, boardShape);
+   if (playerCount >= 3) {
+     const count = LOCAL_PLAYER_COLORS.slice(0, playerCount).filter((color) => normalized[color].choice !== "human").length;
+     return count === playerCount ? "ai_duel" : count ? "mixed" : "none";
+@@ -45,9 +56,9 @@
+   return blueAI && redAI ? "ai_duel" : blueAI ? "ai_black" : redAI ? "ai_white" : "none";
+ }
+ 
+-export function localMatchActors(players, playerCount = 2) {
++export function localMatchActors(players, playerCount = 2, gridSize, boardShape) {
+   return Object.fromEntries(LOCAL_PLAYER_COLORS.slice(0, playerCount).map((color) => {
+-    const profile = localPlayerProfile(players?.[color], playerCount);
++    const profile = localPlayerProfile(players?.[color], playerCount, gridSize, boardShape);
+     const actor = { kind: profile ? "ai" : "human" };
+     for (const key of ["strategy", "modelId", "seed", "simulations", "cPuct", "depth"]) {
+       if (profile?.[key] !== undefined) actor[key] = profile[key];
+@@ -56,9 +67,9 @@
+   }));
+ }
+ 
+-export function localAIPlayer(players, playerCount, currentPlayer) {
++export function localAIPlayer(players, playerCount, currentPlayer, gridSize, boardShape) {
+   if (!LOCAL_PLAYER_COLORS.slice(0, playerCount).includes(currentPlayer)) return null;
+-  return localPlayerProfile(players?.[currentPlayer], playerCount) ? currentPlayer : null;
++  return localPlayerProfile(players?.[currentPlayer], playerCount, gridSize, boardShape) ? currentPlayer : null;
+ }
+ 
+ export function loadLocalMatchPreferences(storage = globalThis.localStorage) {
+--- a/LocalGameSession.js
++++ b/LocalGameSession.js
+@@ -1,4 +1,6 @@
+-import { ALL_LOCAL_PLAYER_CHOICES, normalizeLocalPlayers } from "./LocalAIModes.js?v=20261021-hexai1";
++import { ALL_LOCAL_PLAYER_CHOICES, normalizeLocalPlayers, usesGenericBoardAI } from "./LocalAIModes.js?v=20261021-boardshapes-release1";
++import { startingPointSettings } from "./StartingPoints.js?v=20261021-boardshapes-release1";
++import { resolveBoardShape } from "./GameEngine.js?v=20261021-boardshapes-release1";
+ 
+ const LOCAL_GAME_SESSION_FORMAT = "lifeline-local-session";
+ const PLAYER_COLORS = Object.freeze(["BLACK", "WHITE", "PURPLE", "GREEN", "ORANGE", "CYAN"]);
+@@ -7,6 +9,7 @@
+ 
+ const GAME_SETTING_KEYS = Object.freeze([
+   "playerCount",
++  "boardShape",
+   "gridSize",
+   "startPlayer",
+   "rulesVersion",
+@@ -43,6 +46,10 @@
+     return null;
+   }
+   if (!PLAYER_COLORS.slice(0, normalized.playerCount).includes(normalized.startPlayer)) return null;
++  try {
++    normalized.boardShape = resolveBoardShape(normalized.playerCount, settings.boardShape);
++    Object.assign(normalized, startingPointSettings({ ...settings, ...normalized }));
++  } catch (_) { return null; }
+ 
+   return normalized;
+ }
+@@ -97,7 +104,7 @@
+     || ["BLACK", "WHITE"].some((color) => !ALL_LOCAL_PLAYER_CHOICES.includes(match.players?.[color]?.choice))
+     || PLAYER_COLORS.slice(2).some((color) => match.players?.[color] && !ALL_LOCAL_PLAYER_CHOICES.includes(match.players[color].choice))
+     || (settings.playerCount >= 4 && PLAYER_COLORS.slice(0, settings.playerCount).some((color) => !ALL_LOCAL_PLAYER_CHOICES.includes(match.players?.[color]?.choice))))) return null;
+-  if (match && settings.playerCount >= 4
++  if (match && !usesGenericBoardAI(settings.playerCount, settings.boardShape) && settings.playerCount >= 4
+     && PLAYER_COLORS.slice(0, settings.playerCount).some((color) => !["human", "hex-player"].includes(match.players[color].choice))) return null;
+   if (match && settings.playerCount >= 4 && settings.rulesVersion !== "territory-v2"
+     && PLAYER_COLORS.slice(0, settings.playerCount).some((color) => match.players[color].choice === "hex-player")) return null;
+@@ -108,7 +115,7 @@
+     savedAt: Number.isFinite(Number(value.savedAt)) ? Number(value.savedAt) : 0,
+     settings,
+     actions,
+-    ...(match ? { match: { players: normalizeLocalPlayers(match.players, settings.playerCount), started: match.started, paused: match.paused } } : {}),
++    ...(match ? { match: { players: normalizeLocalPlayers(match.players, settings.playerCount, settings.boardShape), started: match.started, paused: match.paused } } : {}),
+   };
+ }
+ 
+@@ -129,7 +136,7 @@
+     savedAt: Date.now(),
+     settings: normalizedSettings,
+     actions: normalizedActions,
+-    ...(match ? { match: { players: normalizeLocalPlayers(match.players, normalizedSettings.playerCount), started: Boolean(match.started), paused: Boolean(match.paused) } } : {}),
++    ...(match ? { match: { players: normalizeLocalPlayers(match.players, normalizedSettings.playerCount, normalizedSettings.boardShape), started: Boolean(match.started), paused: Boolean(match.paused) } } : {}),
+   };
+ }
+ 
+@@ -150,7 +157,8 @@
+     return false;
+   }
+ 
+-  return GAME_SETTING_KEYS.every((key) => normalizedSession.settings[key] === normalizedSettings[key]);
++  return GAME_SETTING_KEYS.every((key) => normalizedSession.settings[key] === normalizedSettings[key])
++    && JSON.stringify(startingPointSettings(normalizedSession.settings)) === JSON.stringify(startingPointSettings(normalizedSettings));
+ }
+ 
+ export function loadLocalGameSession(storage = globalThis.localStorage) {
+--- a/LocalPlayerSetup.js
++++ b/LocalPlayerSetup.js
+@@ -1,5 +1,5 @@
+-import { LOCAL_PLAYER_CHOICES, THREE_PLAYER_CHOICES, HEX_PLAYER_CHOICES, normalizeLocalPlayers } from "./LocalAIModes.js?v=20261021-hexai1";
+-import { RESEARCH_FAMILIES, TRANSFER_SEEDS } from "./ResearchAIOptions.js?v=20261020-three1";
++import { LOCAL_PLAYER_CHOICES, THREE_PLAYER_CHOICES, HEX_PLAYER_CHOICES, GENERIC_PLAYER_CHOICES, usesGenericBoardAI, normalizeLocalPlayers } from "./LocalAIModes.js?v=20261021-boardshapes-release1";
++import { RESEARCH_FAMILIES, TRANSFER_SEEDS } from "./ResearchAIOptions.js?v=20261021-boardshapes-release1";
+ 
+ export default {
+   name: "LocalPlayerSetup",
+@@ -8,18 +8,21 @@
+     texts: { type: Object, required: true },
+     players: { type: Object, required: true },
+     playerCount: { type: Number, required: true },
++    boardShape: { type: String, required: true },
+     startPlayer: { type: String, required: true },
++    initialPositions: { type: Object, default: null },
+     locked: { type: Boolean, default: false },
+     pending: { type: Boolean, default: true },
+     started: { type: Boolean, default: false },
+   },
+   setup(props) {
+     return {
+-      choices: globalThis.Vue.computed(() => props.playerCount >= 4 ? HEX_PLAYER_CHOICES : props.playerCount === 3 ? THREE_PLAYER_CHOICES : LOCAL_PLAYER_CHOICES),
++      genericAI: globalThis.Vue.computed(() => usesGenericBoardAI(props.playerCount, props.boardShape)),
++      choices: globalThis.Vue.computed(() => usesGenericBoardAI(props.playerCount, props.boardShape) ? GENERIC_PLAYER_CHOICES : props.playerCount >= 4 ? HEX_PLAYER_CHOICES : props.playerCount === 3 ? THREE_PLAYER_CHOICES : LOCAL_PLAYER_CHOICES),
+       families: RESEARCH_FAMILIES,
+       versions: TRANSFER_SEEDS.map(String),
+       sides: globalThis.Vue.computed(() => {
+-        const players = normalizeLocalPlayers(props.players, props.playerCount);
++        const players = normalizeLocalPlayers(props.players, props.playerCount, props.boardShape);
+         return [
+           { color: "BLACK", accent: "blue", name: props.texts.localBluePlayer, ...players.BLACK },
+           { color: "WHITE", accent: "red", name: props.texts.localRedPlayer, ...players.WHITE },
+@@ -28,11 +31,12 @@
+           { color: "ORANGE", accent: "orange", name: props.texts.localOrangePlayer, ...players.ORANGE },
+           { color: "CYAN", accent: "cyan", name: props.texts.localCyanPlayer, ...players.CYAN },
+         ].slice(0, props.playerCount).map((side, index) => ({
+-          ...side, vertex: props.playerCount === 4 ? [1, 2, 4, 5][index] : index + 1,
++          ...side, vertex: props.playerCount === 2 ? [1, 4][index] : props.playerCount === 3 ? [1, 3, 5][index] : props.playerCount === 4 ? [1, 2, 4, 5][index] : index + 1,
++          midpoint: index - 2,
+         }));
+       }),
+       choiceLabel: (choice) => ({
+-        human: props.texts.localHuman, minimax: "Minimax",
++        human: props.texts.localHuman, minimax: "Minimax", greedy: props.texts.localGenericAI,
+         "three-player": props.texts.localThreeAI,
+         "hex-player": props.texts.localHexAI,
+         "padded-cnn": "Padded-CNN + PUCT", "grid-gnn": "Grid-GNN + PUCT", "topology-gnn": "Topology-GNN + PUCT",
+@@ -48,7 +52,9 @@
+             <h3 :id="'local-player-heading-' + side.color">{{ side.name }}</h3>
+             <span v-if="startPlayer === side.color || playerCount === 2" class="local-turn-badge">{{ startPlayer === side.color ? texts.localFirst : texts.localSecond }}</span>
+           </div>
+-          <p v-if="playerCount >= 4" class="help-copy local-seat-label">{{ texts.hexVertex(side.vertex) }}</p>
++          <p v-if="initialPositions?.[side.color]" class="help-copy local-seat-label">{{ texts.startingPointLabel }} ({{ initialPositions[side.color][0] + 1 }}, {{ initialPositions[side.color][1] + 1 }})</p>
++          <p v-else-if="boardShape === 'hexagon'" class="help-copy local-seat-label">{{ texts.hexVertex(side.vertex) }}</p>
++          <p v-else-if="side.midpoint > 0" class="help-copy local-seat-label">{{ texts.triangleMidpoint(side.midpoint) }}</p>
+           <label class="field-label" :for="'local-player-' + side.color">{{ texts.localController }}</label>
+           <select :id="'local-player-' + side.color" class="input-field local-player-select" :value="side.choice" :disabled="locked" @change="$emit('update-player', { color: side.color, patch: { choice: $event.target.value } })">
+             <option v-for="choice in choices" :key="choice" :value="choice">{{ choiceLabel(choice) }}</option>
+@@ -73,8 +79,9 @@
+           </template>
+         </section>
+       </div>
+-      <p v-if="playerCount === 3" class="help-copy">{{ texts.localThreeHuman }}</p>
+-      <p v-if="playerCount >= 4" class="help-copy">{{ texts.localHexHuman }}</p>
++      <p v-if="genericAI" class="help-copy">{{ texts.localGenericNote }}</p>
++      <p v-else-if="playerCount === 3" class="help-copy">{{ texts.localThreeHuman }}</p>
++      <p v-else-if="playerCount >= 4" class="help-copy">{{ texts.localHexHuman }}</p>
+       <div class="local-match-toolbar">
+         <div class="local-starter-field">
+           <label for="local-start-player" class="field-label">{{ texts.starterLabel }}</label>
+--- a/OnlineApp.js
++++ b/OnlineApp.js
+@@ -1,18 +1,18 @@
+-import GameController from "./GameController.js?v=20261021-wx-password-r2";
+-import { Player } from "./GameEngine.js?v=20261020-three1";
+-import { captureWorkerRequest, isWorkerResultForRequest, serializeEngineState } from "./AIStateProtocol.js?v=20261020-three1";
+-import { RESEARCH_FAMILIES, TRANSFER_SEEDS, researchProfile } from "./ResearchAIOptions.js?v=20261020-three1";
++import GameController from "./GameController.js?v=20261021-boardshapes-release1";
++import { Player } from "./GameEngine.js?v=20261021-boardshapes-release1";
++import { captureWorkerRequest, isWorkerResultForRequest, serializeEngineState } from "./AIStateProtocol.js?v=20261021-boardshapes-release1";
++import { RESEARCH_FAMILIES, TRANSFER_SEEDS, researchProfile } from "./ResearchAIOptions.js?v=20261021-boardshapes-release1";
+ import {
+   OneShotHintWorker,
+   applyHintWorkerResult,
+-} from "./HintWorkerSession.js?v=20261020-three1";
+-import { ClientEvent, ServerEvent, resolveWebSocketUrl } from "./NetworkManager.js?v=20261021-wx-join-r3";
+-import NetworkManager from "./CrossPlatformNetwork.js?v=20261021-wx-emote-r4";
++} from "./HintWorkerSession.js?v=20261021-boardshapes-release1";
++import { ClientEvent, ServerEvent, resolveWebSocketUrl } from "./NetworkManager.js?v=20261021-boardshapes-release1";
++import NetworkManager from "./CrossPlatformNetwork.js?v=20261021-boardshapes-release1";
+ import {
+   applyRoomSnapshotWithPostCommit,
+   coordinateControllerRoomSnapshot,
+   registerRoomSnapshotResponseListeners,
+-} from "./OnlineRoomSync.js?v=20261020-three1";
++} from "./OnlineRoomSync.js?v=20261021-boardshapes-release1";
+ import {
+   createEmptyAuth as createAppEmptyAuth,
+   GRID_SIZE_OPTIONS as APP_GRID_SIZE_OPTIONS,
+@@ -30,7 +30,7 @@
+   normalizeGameSettings as normalizeAppGameSettings,
+   persistAuth as persistAppAuth,
+   persistSession as persistAppSession,
+-} from "./OnlineAppState.js?v=20261021-hexai1";
++} from "./OnlineAppState.js?v=20261021-boardshapes-release1";
+ import {
+   formatArea as formatAppArea,
+   formatConnectionState as formatAppConnectionState,
+@@ -44,8 +44,8 @@
+   UI_STYLE_STORAGE_KEY,
+   UI_STYLE_ACADEMIC,
+   localizeErrorMessage as localizeAppErrorMessage,
+-} from "./OnlineAppI18n.js?v=20261021-wx-join-r3";
+-import { ensureGuideRuleImages, getGuideMarkdown, getGuideMarkdownAsset, parseGuideMarkdown } from "./GuideContent.js?v=20261020-three1";
++} from "./OnlineAppI18n.js?v=20261021-boardshapes-release1";
++import { ensureGuideRuleImages, getGuideMarkdown, getGuideMarkdownAsset, parseGuideMarkdown } from "./GuideContent.js?v=20261021-boardshapes-release1";
+ import {
+   TUTORIAL_LEVELS,
+   getTutorialEngineSettings,
+@@ -53,22 +53,25 @@
+   getTutorialLevel,
+   isTutorialTarget,
+   isTutorialRestrictionAttempt,
+-} from "./TutorialRunner.js?v=20261020-three1";
++} from "./TutorialRunner.js?v=20261021-boardshapes-release1";
+ import {
+   appendLocalGameAction,
+   clearLocalGameSession,
+   createLocalGameSession,
+   loadLocalGameSession,
+   persistLocalGameSession,
+-} from "./LocalGameSession.js?v=20261021-hexai1";
++} from "./LocalGameSession.js?v=20261021-boardshapes-release1";
+ import {
+   createReplayDocument,
+   downloadReplayDocument,
+   parseAndValidateReplay,
+-} from "./ReplayCodec.js?v=20261020-three1";
+-import { TrainingContribution, ContributionPanel } from "./TrainingContribution.js?v=20261020-three1";
+-import { localAIPlayer, localMatchActors, localMatchMode, localPlayerProfile, normalizeLocalPlayers, loadLocalMatchPreferences, persistLocalMatchPreferences } from "./LocalAIModes.js?v=20261021-hexai1";
+-import LocalPlayerSetup from "./LocalPlayerSetup.js?v=20261021-hexai1";
++} from "./ReplayCodec.js?v=20261021-boardshapes-release1";
++import { TrainingContribution, ContributionPanel } from "./TrainingContribution.js?v=20261021-boardshapes-release1";
++import { localAIPlayer, localMatchActors, localMatchMode, localPlayerProfile, normalizeLocalPlayers, loadLocalMatchPreferences, persistLocalMatchPreferences } from "./LocalAIModes.js?v=20261021-boardshapes-release1";
++import LocalPlayerSetup from "./LocalPlayerSetup.js?v=20261021-boardshapes-release1";
++import StartingPointSetup from "./StartingPointSetup.js?v=20261021-boardshapes-release1";
++import { randomInitialPositions, startingPointSettings } from "./StartingPoints.js?v=20261021-boardshapes-release1";
++import { resolveInitialPositions, resolveBoardShape } from "./GameEngine.js?v=20261021-boardshapes-release1";
+ 
+ const {
+   computed,
+@@ -621,9 +624,10 @@
+ 
+ const SetupPanel = {
+   name: "SetupPanel",
+-  components: { ContributionPanel, LocalPlayerSetup },
++  components: { ContributionPanel, LocalPlayerSetup, StartingPointSetup },
+   emits: [
+     "update:player-count",
++    "update:board-shape",
+     "update:grid-size",
+     "update:language",
+     "update:ui-style",
+@@ -637,6 +641,7 @@
+     "start-local-match",
+     "toggle-contributions",
+     "retry-contributions",
++    "update-starting-points",
+   ],
+   props: {
+     language: {
+@@ -651,6 +656,7 @@
+       type: Number,
+       required: true,
+     },
++    boardShape: { type: String, required: true },
+     gridSize: {
+       type: Number,
+       required: true,
+@@ -675,6 +681,7 @@
+     startPlayer: { type: String, required: true },
+     localPending: { type: Boolean, default: true },
+     localStarted: { type: Boolean, default: false },
++    startingPoints: { type: Object, default: () => ({}) },
+     contributionState: { type: Object, required: true },
+     aiAvailable: {
+       type: Boolean,
+@@ -776,18 +783,29 @@
+               </button>
+             </div>
+           </div>
+-          <p class="help-copy settings-grid-item-wide board-geometry-summary">{{ texts.boardGeometry(playerCount) }}</p>
++          <div v-if="aiAvailable" class="settings-grid-item-wide">
++            <label id="board-shape-label" class="field-label">{{ texts.boardShapeLabel }}</label>
++            <div id="board-shape" class="language-switcher language-switcher-inline" role="radiogroup" aria-labelledby="board-shape-label">
++              <button v-for="shape in ['triangle', 'hexagon']" :key="shape" type="button" class="language-button"
++                :class="{ 'is-active': boardShape === shape }" role="radio" :aria-checked="boardShape === shape"
++                :data-board-shape="shape" :disabled="busy || settingsLocked" @click="$emit('update:board-shape', shape)">
++                {{ shape === 'triangle' ? texts.triangleBoard : texts.hexagonBoard }}
++              </button>
++            </div>
++          </div>
++          <p class="help-copy settings-grid-item-wide board-geometry-summary">{{ texts.boardGeometry(playerCount, boardShape) }}</p>
+           <div class="settings-grid-item-wide" v-if="aiAvailable">
+-            <LocalPlayerSetup :texts="texts" :players="localPlayers" :player-count="playerCount"
++            <LocalPlayerSetup :texts="texts" :players="localPlayers" :player-count="playerCount" :board-shape="boardShape"
++              :initial-positions="startingPoints.initialPositions"
+               :start-player="startPlayer" :pending="localPending" :started="localStarted" :locked="busy || settingsLocked"
+               @update-player="$emit('update-local-player', $event)" @update:start-player="$emit('update:start-player', $event)"
+               @swap="$emit('swap-local-players')" @start="$emit('start-local-match')">
+               <template #contribution>
+-                <ContributionPanel v-if="playerCount <= 3" :language="language" :state="contributionState" @toggle="$emit('toggle-contributions', $event)" @retry="$emit('retry-contributions')" />
++                <ContributionPanel v-if="playerCount <= 3 && boardShape === 'triangle' && !startingPoints.initialPositions" :language="language" :state="contributionState" @toggle="$emit('toggle-contributions', $event)" @retry="$emit('retry-contributions')" />
+               </template>
+             </LocalPlayerSetup>
+           </div>
+-          <div v-else-if="playerCount <= 3" class="settings-grid-item-wide">
++          <div v-else-if="playerCount <= 3 && boardShape === 'triangle'" class="settings-grid-item-wide">
+             <ContributionPanel :language="language" :state="contributionState" @toggle="$emit('toggle-contributions', $event)" @retry="$emit('retry-contributions')" />
+           </div>
+           <div class="settings-grid-item-wide">
+@@ -813,6 +831,9 @@
+               </button>
+             </div>
+           </div>
++          <StartingPointSetup v-if="aiAvailable" class="settings-grid-item-wide" :texts="texts" :language="language"
++            :player-count="playerCount" :board-shape="boardShape" :grid-size="gridSize" :selection="startingPoints" :locked="busy || settingsLocked"
++            @update="$emit('update-starting-points', $event)" @start="$emit('start-local-match')" />
+           <div class="settings-grid-item-wide settings-timing-row">
+             <div class="settings-timing-controls">
+           <div>
+@@ -841,7 +862,7 @@
+               @change="$emit('update:turn-time-limit-seconds', Number($event.target.value))"
+             />
+           </div>
+-          <div v-if="playerCount <= 3">
++          <div v-if="playerCount <= 3 && boardShape === 'triangle'">
+             <label class="field-label" for="hint-enabled">{{ texts.hintSwitchLabel }}</label>
+             <label class="toggle-field" for="hint-enabled">
+               <input
+@@ -854,7 +875,7 @@
+               <span>{{ hintEnabled ? texts.toggleOn : texts.toggleOff }}</span>
+             </label>
+           </div>
+-          <div v-if="playerCount <= 3">
++          <div v-if="playerCount <= 3 && boardShape === 'triangle'">
+             <label class="field-label" for="hint-max-count">{{ texts.hintMaxCountLabel }}</label>
+             <input
+               id="hint-max-count"
+@@ -1023,6 +1044,7 @@
+   ],
+   props: {
+     playerCount: { type: Number, default: 2 },
++    boardShape: { type: String, default: "triangle" },
+     botCount: { type: Number, default: 0 },
+     roomId: {
+       type: String,
+@@ -1852,7 +1874,7 @@
+         <div class="replay-ai-head">
+           <div>
+             <p class="replay-inspector-label">{{ copy.aiTitle }}</p>
+-            <p class="replay-panel-description">{{ gameState.playerCount >= 4 ? (language === "zh" ? "正六边形棋盘支持逐步复盘与规则检查；暂不提供 AI 对比。" : "Hexagonal boards support step-by-step replay and rule inspection. AI comparison is not available yet.") : copy.aiDescription }}</p>
++            <p class="replay-panel-description">{{ gameState.playerCount >= 4 ? (language === "zh" ? "多人棋盘支持逐步复盘与规则检查；暂不提供 AI 对比。" : "Multiplayer boards support step-by-step replay and rule inspection. AI comparison is not available yet.") : copy.aiDescription }}</p>
+           </div>
+           <button type="button" class="action-button action-button-secondary" :disabled="aiComparisonBusy || gameState.playerCount >= 4 || !gameState.legalMoves?.length" @click="$emit('compare-ai')">
+             {{ aiComparisonBusy ? copy.aiRunning : copy.aiRun }}
+@@ -2797,6 +2819,7 @@
+     },
+     inputLocked: { type: Boolean, default: false },
+     playerCount: { type: Number, default: 2 },
++    boardShape: { type: String, default: "triangle" },
+   },
+   emits: ["state-change", "controller-ready"],
+   setup(props, { emit }) {
+@@ -2842,7 +2865,7 @@
+             ref="canvasRef"
+             class="game-canvas"
+             :class="{ 'game-canvas-ai-thinking': aiThinking || inputLocked }"
+-            :aria-label="playerCount >= 4 ? texts.hexBoardAriaLabel : texts.boardAriaLabel"
++            :aria-label="boardShape === 'hexagon' ? texts.hexBoardAriaLabel : texts.boardAriaLabel"
+             :aria-disabled="inputLocked ? 'true' : 'false'"
+             :aria-busy="aiThinking ? 'true' : 'false'"
+           ></canvas>
+@@ -2990,20 +3013,23 @@
+     const authError = ref("");
+     const authFeedbackTone = ref("error");
+     const selectedPlayerCount = ref(initialSettings.playerCount);
++    const selectedBoardShape = ref(initialSettings.boardShape);
+     const selectedGridSize = ref(initialSettings.gridSize);
+     const selectedStartPlayer = ref(initialSettings.startPlayer);
++    const selectedStartingPoints = ref(startingPointSettings(initialSettings));
++    let startingPointPreviewFresh = false;
+     const selectedRulesVersion = ref(initialSettings.rulesVersion ?? APP_DEFAULT_RULES_VERSION);
+     const selectedTurnTimerEnabled = ref(initialSettings.turnTimerEnabled);
+     const selectedTurnTimeLimitSeconds = ref(initialSettings.turnTimeLimitSeconds);
+-    const selectedLocalPlayers = ref(normalizeLocalPlayers(storedLocalGame?.match?.players ?? storedMatchPreferences?.players, initialSettings.playerCount));
+-    const activeLocalPlayers = ref(normalizeLocalPlayers(storedLocalGame?.match?.players, normalGameSettings.playerCount));
++    const selectedLocalPlayers = ref(normalizeLocalPlayers(storedLocalGame?.match?.players ?? storedMatchPreferences?.players, initialSettings.playerCount, initialSettings.boardShape));
++    const activeLocalPlayers = ref(normalizeLocalPlayers(storedLocalGame?.match?.players, normalGameSettings.playerCount, normalGameSettings.boardShape));
+     const selectedRoomBotCount = ref(0);
+     const activeLocalSettings = ref(normalGameSettings);
+     const localMatchStarted = ref(storedLocalGame?.match?.started ?? Boolean(storedLocalGame?.actions.length));
+     const localSetupPending = computed(() => !localMatchStarted.value
+       || JSON.stringify(selectedLocalPlayers.value) !== JSON.stringify(activeLocalPlayers.value)
+       || JSON.stringify(normalizeAppGameSettings(draftGameSettings())) !== JSON.stringify(activeLocalSettings.value));
+-    const selectedAiMode = computed(() => localMatchMode(activeLocalPlayers.value, activeLocalSettings.value.playerCount));
++    const selectedAiMode = computed(() => localMatchMode(activeLocalPlayers.value, activeLocalSettings.value.playerCount, activeLocalSettings.value.boardShape));
+     const aiDuelPaused = ref(storedLocalGame?.match?.paused ?? false);
+     const aiThinking = ref(false);
+     const session = ref(networkManager.getSession());
+@@ -3116,19 +3142,19 @@
+     let activeAiRequestId = null;
+     let activeAiRequest = null;
+     const hintWorkerSession = new OneShotHintWorker(
+-      () => new Worker(new URL("./AIWorker.js?v=20261021-hexai1", import.meta.url), { type: "module" }),
++      () => new Worker(new URL("./AIWorker.js?v=20261021-boardshapes-release1", import.meta.url), { type: "module" }),
+     );
+     const aiComparisonWorkerSession = new OneShotHintWorker(
+-      () => new Worker(new URL("./AIWorker.js?v=20261021-hexai1", import.meta.url), { type: "module" }),
++      () => new Worker(new URL("./AIWorker.js?v=20261021-boardshapes-release1", import.meta.url), { type: "module" }),
+     );
+     const chatEmojiTimeoutIds = new Set();
+ 
+     const cancelHintRequest = () => hintWorkerSession.cancel();
+     const cancelAiComparison = () => aiComparisonWorkerSession.cancel();
+ 
+-    const getAiPlayer = (state = gameState.value) => localAIPlayer(activeLocalPlayers.value, activeLocalSettings.value.playerCount, state?.currentPlayer);
+-
+-    const selectedAiProfile = (player = gameState.value.currentPlayer) => localPlayerProfile(activeLocalPlayers.value[player], activeLocalSettings.value.playerCount);
++    const getAiPlayer = (state = gameState.value) => localAIPlayer(activeLocalPlayers.value, activeLocalSettings.value.playerCount, state?.currentPlayer, activeLocalSettings.value.gridSize, activeLocalSettings.value.boardShape);
++
++    const selectedAiProfile = (player = gameState.value.currentPlayer) => localPlayerProfile(activeLocalPlayers.value[player], activeLocalSettings.value.playerCount, activeLocalSettings.value.gridSize, activeLocalSettings.value.boardShape);
+ 
+     const terminateAiWorker = () => {
+       if (aiTimeoutId !== null) {
+@@ -3165,7 +3191,7 @@
+ 
+     const ensureAiWorker = () => {
+       if (!aiWorker && canRunLocalAI()) {
+-        aiWorker = new Worker(new URL("./AIWorker.js?v=20261021-hexai1", import.meta.url), { type: "module" });
++        aiWorker = new Worker(new URL("./AIWorker.js?v=20261021-boardshapes-release1", import.meta.url), { type: "module" });
+         const worker = aiWorker;
+         aiWorker.onmessage = (event) => {
+           if (event.data?.type !== "RESULT" && event.data?.type !== "ERROR") {
+@@ -3194,7 +3220,7 @@
+               if (event.data.type === "ERROR" && sourceStillCurrent && profileStillCurrent && canRunLocalAI()) {
+                 console.error(`AI worker failed: ${event.data.message}`);
+                 const side = gameState.value.currentPlayer;
+-                const fallback = activeLocalSettings.value.playerCount === 2 && activeLocalPlayers.value[side].choice !== "minimax";
++                const fallback = activeLocalSettings.value.playerCount === 2 && activeLocalSettings.value.boardShape === "triangle" && activeLocalPlayers.value[side].choice !== "minimax";
+                 terminateAiWorker();
+                 if (fallback) {
+                   activeLocalPlayers.value = normalizeLocalPlayers({ ...activeLocalPlayers.value, [side]: { ...activeLocalPlayers.value[side], choice: "minimax" } });
+@@ -3209,6 +3235,12 @@
+               return;
+             }
+ 
++            const appliedProfile = selectedAiProfile();
++            if (["three-player", "hex-player"].includes(appliedProfile?.strategy)
++                && event.data.modelInfo?.id !== appliedProfile.modelId) {
++              const label = appliedProfile.strategy === "hex-player" ? "六边形" : "三人";
++              throw new Error(`${label} AI 返回的模型身份与当前选择不一致。`);
++            }
+             if (event.data.moves?.length) {
+               const move = event.data.moves[0];
+               if (move.type === "pass" && move.point === null) controller.value.skipTurn();
+@@ -3366,8 +3398,9 @@
+       authFeedbackTone.value = "error";
+     });
+ 
+-    watch([selectedPlayerCount, selectedGridSize, selectedStartPlayer, selectedRulesVersion, selectedTurnTimerEnabled, selectedTurnTimeLimitSeconds, selectedHintEnabled, selectedHintMaxCount], ([
++    watch([selectedPlayerCount, selectedBoardShape, selectedGridSize, selectedStartPlayer, selectedRulesVersion, selectedTurnTimerEnabled, selectedTurnTimeLimitSeconds, selectedHintEnabled, selectedHintMaxCount], ([
+       playerCount,
++      boardShape,
+       gridSize,
+       startPlayer,
+       rulesVersion,
+@@ -3377,6 +3410,7 @@
+       hintMaxCount,
+     ], [
+       previousPlayerCount,
++      previousBoardShape,
+       previousGridSize,
+       previousStartPlayer,
+       previousRulesVersion,
+@@ -3389,8 +3423,23 @@
+         return;
+       }
+ 
++      if (roomStatus.value === "solo") {
++        try {
++          if (boardShape !== previousBoardShape && previousBoardShape) throw new Error("Board changed");
++          startingPointSettings({ ...selectedStartingPoints.value, playerCount, gridSize, boardShape });
++        }
++        catch (_) {
++          const mode = selectedStartingPoints.value.startingPointMode ?? "default";
++          selectedStartingPoints.value = mode === "default" ? {} : {
++            startingPointMode: mode,
++            initialPositions: mode === "random" ? randomInitialPositions(gridSize, playerCount, Math.random, boardShape) : resolveInitialPositions(gridSize, playerCount, null, boardShape),
++          };
++        }
++      }
++
+       const normalized = normalizeAppGameSettings({
+         playerCount,
++        boardShape: roomStatus.value === "solo" ? boardShape : resolveBoardShape(playerCount),
+         gridSize,
+         startPlayer,
+         rulesVersion,
+@@ -3398,11 +3447,13 @@
+         turnTimeLimitSeconds,
+         hintEnabled,
+         hintMaxCount,
++        ...(roomStatus.value === "solo" ? selectedStartingPoints.value : {}),
+       });
+       selectedPlayerCount.value = normalized.playerCount;
++      selectedBoardShape.value = normalized.boardShape;
+       selectedRoomBotCount.value = normalizeAppGameSettings({ ...normalized, botCount: selectedRoomBotCount.value }).botCount;
+-      if (normalized.playerCount !== previousPlayerCount && roomStatus.value === "solo") {
+-        selectedLocalPlayers.value = normalizeLocalPlayers(selectedLocalPlayers.value, normalized.playerCount);
++      if ((normalized.playerCount !== previousPlayerCount || normalized.boardShape !== previousBoardShape) && roomStatus.value === "solo") {
++        selectedLocalPlayers.value = normalizeLocalPlayers(selectedLocalPlayers.value, normalized.playerCount, normalized.boardShape);
+       }
+       selectedGridSize.value = normalized.gridSize;
+       selectedStartPlayer.value = normalized.startPlayer;
+@@ -3414,6 +3465,7 @@
+       syncSession();
+ 
+       const gameAffectingChanged = normalized.playerCount !== previousPlayerCount
++        || normalized.boardShape !== previousBoardShape
+         || normalized.gridSize !== previousGridSize
+         || normalized.startPlayer !== previousStartPlayer
+         || normalized.rulesVersion !== previousRulesVersion
+@@ -3449,6 +3501,13 @@
+     });
+ 
+     watch(selectedLocalPlayers, () => {
++      cancelHintRequest();
++      terminateAiWorker();
++      persistLocalMatchPreferences(selectedLocalPlayers.value, draftGameSettings());
++      if (!localSetupPending.value) scheduleAiMove(gameState.value);
++    }, { deep: true });
++    watch(selectedStartingPoints, () => {
++      if (syncingRemoteSettings || tutorialActive.value || roomStatus.value !== "solo") return;
+       cancelHintRequest();
+       terminateAiWorker();
+       persistLocalMatchPreferences(selectedLocalPlayers.value, draftGameSettings());
+@@ -3463,13 +3522,21 @@
+       if (settingsLocked.value || roomStatus.value !== "solo" || !APP_ALL_PLAYERS.slice(0, selectedPlayerCount.value).includes(color)) return;
+       terminateAiWorker();
+       selectedLocalPlayers.value = normalizeLocalPlayers({ ...selectedLocalPlayers.value,
+-        [color]: { ...selectedLocalPlayers.value[color], ...patch } }, selectedPlayerCount.value);
++        [color]: { ...selectedLocalPlayers.value[color], ...patch } }, selectedPlayerCount.value, selectedBoardShape.value);
+       persistLocalMatchPreferences(selectedLocalPlayers.value, draftGameSettings());
+     };
+     const swapLocalPlayers = () => {
+       if (settingsLocked.value || roomStatus.value !== "solo") return;
+       terminateAiWorker();
+-      selectedLocalPlayers.value = normalizeLocalPlayers({ ...selectedLocalPlayers.value, BLACK: selectedLocalPlayers.value.WHITE, WHITE: selectedLocalPlayers.value.BLACK }, selectedPlayerCount.value);
++      selectedLocalPlayers.value = normalizeLocalPlayers({ ...selectedLocalPlayers.value, BLACK: selectedLocalPlayers.value.WHITE, WHITE: selectedLocalPlayers.value.BLACK }, selectedPlayerCount.value, selectedBoardShape.value);
++      persistLocalMatchPreferences(selectedLocalPlayers.value, draftGameSettings());
++    };
++    const updateStartingPoints = (selection) => {
++      if (settingsLocked.value || roomStatus.value !== "solo" || tutorialActive.value || replayMode.value) return;
++      selectedStartingPoints.value = startingPointSettings({ ...selection, gridSize: selectedGridSize.value, playerCount: selectedPlayerCount.value, boardShape: selectedBoardShape.value });
++      startingPointPreviewFresh = true;
++      cancelHintRequest();
++      terminateAiWorker();
+       persistLocalMatchPreferences(selectedLocalPlayers.value, draftGameSettings());
+     };
+     const toggleAiDuel = () => {
+@@ -3515,6 +3582,7 @@
+         ...networkManager.getSession(),
+         settings: {
+           playerCount: selectedPlayerCount.value,
++          boardShape: selectedBoardShape.value,
+           gridSize: selectedGridSize.value,
+           startPlayer: selectedStartPlayer.value,
+           rulesVersion: selectedRulesVersion.value,
+@@ -3596,6 +3664,7 @@
+     function draftGameSettings() {
+       return {
+       playerCount: selectedPlayerCount.value,
++      boardShape: selectedBoardShape.value,
+       gridSize: selectedGridSize.value,
+       startPlayer: selectedStartPlayer.value,
+       rulesVersion: selectedRulesVersion.value,
+@@ -3603,6 +3672,7 @@
+       turnTimeLimitSeconds: selectedTurnTimeLimitSeconds.value,
+       hintEnabled: selectedHintEnabled.value,
+       hintMaxCount: selectedHintMaxCount.value,
++      ...(roomStatus.value === "solo" ? selectedStartingPoints.value : {}),
+       };
+     }
+     const currentGameSettings = () => roomStatus.value === "solo" && !tutorialActive.value
+@@ -3620,12 +3690,18 @@
+       setActionFeedback("", "neutral");
+       localGameRestoring.value = true;
+       try {
++        // A new random match gets a fresh opening. A pending preview is used
++        // exactly as displayed, and saved matches never reroll on restoration.
++        if (!localSetupPending.value && !startingPointPreviewFresh && selectedStartingPoints.value.startingPointMode === "random") {
++          selectedStartingPoints.value = { startingPointMode: "random", initialPositions: randomInitialPositions(selectedGridSize.value, selectedPlayerCount.value, Math.random, selectedBoardShape.value) };
++        }
+         activeLocalSettings.value = normalizeAppGameSettings(draftGameSettings());
+-        activeLocalPlayers.value = normalizeLocalPlayers(selectedLocalPlayers.value, activeLocalSettings.value.playerCount);
++        activeLocalPlayers.value = normalizeLocalPlayers(selectedLocalPlayers.value, activeLocalSettings.value.playerCount, activeLocalSettings.value.boardShape);
+         localMatchStarted.value = true;
+         aiDuelPaused.value = false;
+         clearSavedLocalGame();
+         gameState.value = controller.value.setGameConfig(activeLocalSettings.value, true);
++        startingPointPreviewFresh = false;
+         localGamePositionRevision.value = gameState.value.positionRevision;
+         overlayResult.value = null;
+         resultModalDismissed.value = false;
+@@ -3702,7 +3778,7 @@
+         localGameActions.value = nextSession.actions;
+         localGamePositionRevision.value = nextState.positionRevision;
+         if (contribution.enabled) {
+-          const actors = localMatchActors(activeLocalPlayers.value, activeLocalSettings.value.playerCount);
++          const actors = localMatchActors(activeLocalPlayers.value, activeLocalSettings.value.playerCount, activeLocalSettings.value.gridSize, activeLocalSettings.value.boardShape);
+           const signature = JSON.stringify(actors);
+           if (!contributionContext) {
+             contributionContext = { source: "local", actors, mixedProfiles: nextSession.actions.length > 1, hintsEnabled: selectedHintEnabled.value || contributionAssisted };
+@@ -3982,8 +4058,8 @@
+           { id: "minimax-3", strategy: "minimax", depth: 3 },
+           { id: "minimax-4", strategy: "minimax", depth: 4 },
+         ];
+-        const neuralUnsupported = sourceEngine.playerCount !== 2 || sourceEngine.gridSize < 5 || sourceEngine.gridSize > 15
+-          ? "研究神经模型仅支持双人 5–15 边长棋盘。"
++        const neuralUnsupported = sourceEngine.playerCount !== 2 || sourceEngine.boardShape !== "triangle" || sourceEngine.gridSize < 5 || sourceEngine.gridSize > 15
++          ? "研究神经模型仅支持双人 5–15 边长三角形棋盘。"
+           : "";
+         configurations.push(...[
+           ...RESEARCH_FAMILIES.flatMap((family) => ["legacy", ...TRANSFER_SEEDS.map(String)].map((version) => {
+@@ -4173,8 +4249,8 @@
+         }
+         applySettingsToController(restore.settings, false, false);
+         activeLocalSettings.value = normalizeAppGameSettings(restore.settings);
+-        activeLocalPlayers.value = normalizeLocalPlayers(restore.match?.players, restore.settings.playerCount);
+-        selectedLocalPlayers.value = normalizeLocalPlayers(restore.match?.players ?? selectedLocalPlayers.value, restore.settings.playerCount);
++        activeLocalPlayers.value = normalizeLocalPlayers(restore.match?.players, restore.settings.playerCount, restore.settings.boardShape);
++        selectedLocalPlayers.value = normalizeLocalPlayers(restore.match?.players ?? selectedLocalPlayers.value, restore.settings.playerCount, restore.settings.boardShape);
+         localMatchStarted.value = restore.match?.started ?? Boolean(restore.actions.length);
+         aiDuelPaused.value = restore.match?.paused ?? false;
+         gameState.value = restored.state;
+@@ -4221,7 +4297,7 @@
+     ));
+     const turnTimerEnabled = computed(() => effectiveGameSettings.value.turnTimerEnabled);
+     const turnTimeLimitSeconds = computed(() => effectiveGameSettings.value.turnTimeLimitSeconds);
+-    const hintEnabled = computed(() => effectiveGameSettings.value.playerCount <= 3 && effectiveGameSettings.value.hintEnabled);
++    const hintEnabled = computed(() => effectiveGameSettings.value.playerCount <= 3 && effectiveGameSettings.value.boardShape === "triangle" && effectiveGameSettings.value.hintEnabled);
+     const hintMaxCount = computed(() => effectiveGameSettings.value.hintMaxCount);
+ 
+     const applySettingsToController = (settings, reset = true, commitToController = true) => {
+@@ -4230,8 +4306,11 @@
+       syncingRemoteSettings = true;
+       try {
+         selectedPlayerCount.value = normalized.playerCount;
++        selectedBoardShape.value = normalized.boardShape;
+         selectedGridSize.value = normalized.gridSize;
+         selectedStartPlayer.value = normalized.startPlayer;
++        selectedStartingPoints.value = startingPointSettings(normalized);
++        startingPointPreviewFresh = false;
+         selectedRulesVersion.value = normalized.rulesVersion;
+         selectedTurnTimerEnabled.value = normalized.turnTimerEnabled;
+         selectedTurnTimeLimitSeconds.value = normalized.turnTimeLimitSeconds;
+@@ -5058,7 +5137,7 @@
+       try {
+         networkManager.selectLegacy();
+         await ensureConnected();
+-        await networkManager.createRoom(normalizeAppGameSettings({ ...draftGameSettings(), botCount: selectedRoomBotCount.value }));
++        await networkManager.createRoom(normalizeAppGameSettings({ ...draftGameSettings(), boardShape: resolveBoardShape(selectedPlayerCount.value), startingPointMode: "default", initialPositions: undefined, botCount: selectedRoomBotCount.value }));
+       } catch (error) {
+         handleNetworkError(error);
+       } finally {
+@@ -5282,20 +5361,17 @@
+     };
+ 
+     const getChatEmojiAnchor = (color) => {
+-      if (effectiveGameSettings.value.playerCount >= 4) {
+-        const index = APP_ALL_PLAYERS.indexOf(color);
+-        const vertex = effectiveGameSettings.value.playerCount === 4 ? [0, 1, 3, 4][index] : index;
+-        return [{ x: 32, y: 14 }, { x: 68, y: 14 }, { x: 87, y: 50 }, { x: 68, y: 86 }, { x: 32, y: 86 }, { x: 13, y: 50 }][vertex] ?? { x: 50, y: 50 };
+-      }
+-      if (color === Player.WHITE) {
+-        return effectiveGameSettings.value.playerCount === 3
+-          ? { x: 20, y: 78 }
+-          : { x: 78, y: 18 };
+-      }
+-      if (color === Player.PURPLE) {
+-        return { x: 78, y: 18 };
+-      }
+-      return { x: 20, y: 18 };
++      const settings = effectiveGameSettings.value;
++      const roots = settings.initialPositions ?? resolveInitialPositions(settings.gridSize, settings.playerCount, null, settings.boardShape);
++      const point = roots[color];
++      if (!point) return { x: 50, y: 50 };
++      const r = settings.gridSize - 1;
++      const hex = settings.boardShape === "hexagon";
++      const nx = point[0] + point[1] / 2;
++      return {
++        x: 14 + 72 * (nx - (hex ? r / 2 : 0)) / (hex ? 2 * r : r),
++        y: 14 + 72 * point[1] / (hex ? 2 * r : r),
++      };
+     };
+ 
+     const getChatEmojiColorClass = (color) => getPlayerAccentClass(color).replace("player-accent-", "") || "blue";
+@@ -6015,10 +6091,13 @@
+       serverUrl,
+       roomIdInput,
+       selectedPlayerCount,
++      selectedBoardShape,
+       selectedRoomBotCount,
+       retryRoomBots: () => networkManager.retryBots().catch(handleNetworkError),
+       selectedGridSize,
+       selectedStartPlayer,
++      selectedStartingPoints,
++      updateStartingPoints,
+       selectedTurnTimerEnabled,
+       selectedTurnTimeLimitSeconds,
+       selectedHintEnabled,
+@@ -6132,6 +6211,7 @@
+ 
+           <BoardCanvas
+             :player-count="gameState.playerCount"
++            :board-shape="gameState.boardShape"
+             :language="language"
+             :ui-style="uiStyle"
+             :hint-text="boardHint"
+@@ -6261,6 +6341,7 @@
+             :language="language"
+             :ui-style="uiStyle"
+             :player-count="selectedPlayerCount"
++            :board-shape="selectedBoardShape"
+             :grid-size="selectedGridSize"
+             :turn-timer-enabled="selectedTurnTimerEnabled"
+             :turn-time-limit-seconds="selectedTurnTimeLimitSeconds"
+@@ -6270,6 +6351,7 @@
+             :start-player="selectedStartPlayer"
+             :local-pending="localSetupPending"
+             :local-started="localMatchStarted"
++            :starting-points="selectedStartingPoints"
+             :contribution-state="contributionState"
+             :ai-available="roomStatus === 'solo' && !tutorialActive"
+             :settings-locked="settingsLocked"
+@@ -6277,6 +6359,7 @@
+             @update:language="language = $event"
+             @update:ui-style="uiStyle = $event"
+             @update:player-count="selectedPlayerCount = $event"
++            @update:board-shape="selectedBoardShape = $event"
+             @update:grid-size="selectedGridSize = $event"
+             @update:turn-timer-enabled="selectedTurnTimerEnabled = $event"
+             @update:turn-time-limit-seconds="selectedTurnTimeLimitSeconds = $event"
+@@ -6286,6 +6369,7 @@
+             @update:start-player="selectedStartPlayer = $event"
+             @swap-local-players="swapLocalPlayers"
+             @start-local-match="startLocalMatch"
++            @update-starting-points="updateStartingPoints"
+             @toggle-contributions="toggleContributions"
+             @retry-contributions="retryContributions"
+           />
+@@ -6364,6 +6448,7 @@
+ 
+           <RoomPanel
+             :player-count="selectedPlayerCount"
++            :board-shape="selectedBoardShape"
+             :bot-count="selectedRoomBotCount"
+             :language="language"
+             :ui-style="uiStyle"
+--- a/OnlineAppI18n.js
++++ b/OnlineAppI18n.js
+@@ -1,5 +1,5 @@
+-import { Player } from "./GameEngine.js?v=20261020-three1";
+-import { ALL_PLAYERS } from "./OnlineAppState.js?v=20261021-hexai1";
++import { Player } from "./GameEngine.js?v=20261021-boardshapes-release1";
++import { ALL_PLAYERS } from "./OnlineAppState.js?v=20261021-boardshapes-release1";
+ 
+ // 文案、比分格式化和错误提示都集中放在这里，避免 UI 文件里散落大量字符串。
+ 
+@@ -247,8 +247,18 @@
+   hexBoardTitle: "Regular Hexagonal Board",
+   hexBoardAriaLabel: "LIFELINE regular hexagonal board",
+   hexVertex: (vertex) => `Vertex ${vertex}`,
+-  localHexHuman: "Choose a human or Hexagon AI for each corner, including matches with multiple AIs or all AI players. AI hints and training contributions are not available for this board.",
+-  boardGeometry: (count) => count >= 4 ? `Regular hexagon · ${count} players · corners ${count === 4 ? "1, 2, 4, 5" : count === 5 ? "1–5" : "1–6"}. Corners run clockwise from the upper left; side length counts nodes.` : "Triangular board · the existing two- and three-player rules.",
++  startingPointLabel: "Start",
++  localHexHuman: "Choose a human or Hexagon AI for each player, including matches with multiple AIs or all AI players. AI hints and training contributions are not available for this board.",
++  boardShapeLabel: "Board shape",
++  triangleBoard: "Triangle",
++  hexagonBoard: "Hexagon",
++  triangleMidpoint: (edge) => `Outer edge ${edge} · midpoint`,
++  localGenericAI: "General AI",
++  localGenericNote: "This shape and player count support human players or General AI. General AI chooses from legal moves using the current board.",
++  boardGeometry: (count, shape = count >= 4 ? "hexagon" : "triangle") => shape === "hexagon"
++    ? `Regular hexagon · ${count} players · default vertices ${count === 2 ? "1, 4" : count === 3 ? "1, 3, 5" : count === 4 ? "1, 2, 4, 5" : count === 5 ? "1–5" : "1–6"}. Numbered clockwise from the upper left.`
++    : count <= 3 ? "Triangle · default starts at the original corners."
++      : "Triangle · first 3 players at the corners; players 4–6 at the midpoints of outer edges 1→2, 2→3, 3→1. With an even side length, use the first of the two central nodes along each edge.",
+   localHuman: "Human",
+   localHumanDescription: "A person plays this side on the board.",
+   localController: "Player",
+@@ -275,6 +285,7 @@
+   aiModelGridGnn: "Grid-GNN + PUCT",
+   aiModelTopologyGnn: "Topology-GNN + PUCT",
+   aiModelDescriptions: Object.freeze({
++    greedy: "Evaluates legal moves on the current board and chooses one with a higher score.",
+     "three-player": "A lightweight trained policy that considers both opponents.",
+     "hex-player": "A policy for four- to six-player hexagonal boards that considers all opponents. Playing strength has not been independently evaluated.",
+     minimax: "Searches ahead to choose a move.",
+@@ -519,8 +530,18 @@
+   hexBoardTitle: "正六边形棋盘",
+   hexBoardAriaLabel: "生命线正六边形棋盘",
+   hexVertex: (vertex) => `顶点 ${vertex}`,
+-  localHexHuman: "每个角都可选择人类或六边形 AI，支持一人对战多个 AI，也支持全 AI 对战；暂不提供 AI 提示与训练数据贡献。",
+-  boardGeometry: (count) => count >= 4 ? `正六边形 · ${count} 人 · 占据${count === 4 ? " 1、2、4、5" : count === 5 ? " 1—5" : " 1—6"} 号顶点。自左上角起顺时针编号，边长表示每边格点数。` : "三角棋盘 · 沿用原有的两人、三人规则。",
++  startingPointLabel: "起点",
++  localHexHuman: "每位玩家都可选择人类或六边形 AI，支持一人对战多个 AI，也支持全 AI 对战；暂不提供 AI 提示与训练数据贡献。",
++  boardShapeLabel: "棋盘形状",
++  triangleBoard: "三角形",
++  hexagonBoard: "六边形",
++  triangleMidpoint: (edge) => `外边 ${edge} · 中点`,
++  localGenericAI: "通用 AI",
++  localGenericNote: "当前人数与形状组合支持人类或通用 AI。通用 AI 会按当前棋盘的合法落点评分并选择行动。",
++  boardGeometry: (count, shape = count >= 4 ? "hexagon" : "triangle") => shape === "hexagon"
++    ? `正六边形 · ${count} 人 · 默认占据 ${count === 2 ? "1、4" : count === 3 ? "1、3、5" : count === 4 ? "1、2、4、5" : count === 5 ? "1—5" : "1—6"} 号顶点，自左上角起顺时针编号。`
++    : count <= 3 ? "三角形 · 默认起点沿用原来的顶点位置。"
++      : "三角形 · 前 3 人占据顶点，第 4–6 人依次占据外边 1→2、2→3、3→1 的中点。偶数边长取沿该方向遇到的第一个中央格点。",
+   localHuman: "人类",
+   localHumanDescription: "由玩家在棋盘上操作这一方。",
+   localController: "选择玩家",
+@@ -547,6 +568,7 @@
+   aiModelGridGnn: "Grid-GNN + PUCT",
+   aiModelTopologyGnn: "Topology-GNN + PUCT",
+   aiModelDescriptions: Object.freeze({
++    greedy: "比较当前棋盘的合法落子，选择评分较高的一步。",
+     "three-player": "经过训练的轻量策略，会同时考虑另外两方的局面。",
+     "hex-player": "用于四至六人正六边形棋盘，同时考虑各对手的局面；棋力尚未独立评估。",
+     minimax: "推演双方后续落子，择优行动。",
+--- a/OnlineAppState.js
++++ b/OnlineAppState.js
+@@ -1,4 +1,5 @@
+-import { Player, TerritoryRulesVersion } from "./GameEngine.js?v=20261020-three1";
++import { Player, TerritoryRulesVersion, resolveBoardShape } from "./GameEngine.js?v=20261021-boardshapes-release1";
++import { startingPointSettings } from "./StartingPoints.js?v=20261021-boardshapes-release1";
+ 
+ // 杩欎釜鏂囦欢涓撻棬瀛樻斁鈥滃彲澶嶇敤鐨勫墠绔姸鎬佸伐鍏封€濓紝
+ // 閬垮厤 OnlineApp.js 鍐嶆鑶ㄨ儉鎴愪竴涓秴澶у伐鍏风鏂囦欢銆?
+@@ -34,10 +35,16 @@
+   const normalizedHintMaxCount = Number.isFinite(hintMaxCount)
+     ? Math.max(HINT_MAX_COUNT_MIN, Math.min(HINT_MAX_COUNT_MAX, Math.round(hintMaxCount)))
+     : DEFAULT_HINT_MAX_COUNT;
++  const nextGridSize = GRID_SIZE_OPTIONS.includes(gridSize) ? gridSize : 9;
++  const boardShape = resolveBoardShape(nextPlayerCount, ["triangle", "hexagon"].includes(settings?.boardShape) ? settings.boardShape : null);
++  let starts = {};
++  try {
++    starts = startingPointSettings({ ...settings, gridSize: nextGridSize, playerCount: nextPlayerCount, boardShape });
++  } catch (_) { /* Invalid preferences fall back to the original opening. Saves validate strictly. */ }
+ 
+   return {
+     playerCount: nextPlayerCount,
+-    boardShape: nextPlayerCount >= 4 ? "hexagon" : "triangle",
++    boardShape,
+     botCount: nextPlayerCount >= 3 ? Math.max(0, Math.min(nextPlayerCount - 1, Math.trunc(Number(settings?.botCount) || 0))) : 0,
+     gridSize: GRID_SIZE_OPTIONS.includes(gridSize) ? gridSize : 9,
+     startPlayer,
+@@ -46,6 +53,7 @@
+     turnTimeLimitSeconds: normalizedTurnTimeLimitSeconds,
+     hintEnabled: Boolean(settings?.hintEnabled),
+     hintMaxCount: normalizedHintMaxCount,
++    ...starts,
+   };
+ }
+ 
+--- a/Renderer.js
++++ b/Renderer.js
+@@ -1,4 +1,4 @@
+-import { Player, PointState, PLAYER_ORDER, getBoardVertices, getBoardPositions, isBoardPoint } from "./GameEngine.js?v=20261020-three1";
++import { Player, PointState, PLAYER_ORDER, getBoardVertices, getBoardPositions, isBoardPoint } from "./GameEngine.js?v=20261021-boardshapes-release1";
+ 
+ const SQRT3_OVER_2 = Math.sqrt(3) / 2;
+ 
+@@ -287,8 +287,8 @@
+     return { cssWidth, cssHeight, dpr };
+   }
+ 
+-  _getValidPoints(gridSize, playerCount = 2) {
+-    return getBoardPositions(gridSize, playerCount);
++  _getValidPoints(gridSize, playerCount = 2, boardShape = null) {
++    return getBoardPositions(gridSize, playerCount, boardShape);
+   }
+ 
+   _computeLayout(snapshot) {
+@@ -299,7 +299,8 @@
+     const boardHeight = Math.max(1, cssHeight - topInset);
+     const gridSize = snapshot?.gridSize ?? 9;
+     const playerCount = snapshot?.playerCount ?? 2;
+-    const validPoints = this._getValidPoints(gridSize, playerCount);
++    const boardShape = snapshot?.boardShape;
++    const validPoints = this._getValidPoints(gridSize, playerCount, boardShape);
+     const normalizedPoints = validPoints.map(([gx, gy]) => [gx + gy * 0.5, gy * SQRT3_OVER_2]);
+ 
+     let minNX = Number.POSITIVE_INFINITY;
+@@ -332,6 +333,7 @@
+       topInset,
+       gridSize,
+       playerCount,
++      boardShape,
+       scale,
+       offsetX,
+       offsetY,
+@@ -441,15 +443,15 @@
+     });
+   }
+ 
+-  _isValidGridPoint(point, gridSize, playerCount = 2) {
+-    return isBoardPoint(point, gridSize, playerCount);
++  _isValidGridPoint(point, gridSize, playerCount = 2, boardShape = null) {
++    return isBoardPoint(point, gridSize, playerCount, boardShape);
+   }
+ 
+   _canConnect(a, b) {
+     return a[0] === b[0] || a[1] === b[1] || a[0] + a[1] === b[0] + b[1];
+   }
+ 
+-  _getLinePoints(start, end, gridSize, playerCount = 2) {
++  _getLinePoints(start, end, gridSize, playerCount = 2, boardShape = null) {
+     if (!this._canConnect(start, end)) {
+       return [];
+     }
+@@ -461,7 +463,7 @@
+     if (x1 === x2) {
+       for (let y = Math.min(y1, y2); y <= Math.max(y1, y2); y += 1) {
+         const point = [x1, y];
+-        if (this._isValidGridPoint(point, gridSize, playerCount)) {
++        if (this._isValidGridPoint(point, gridSize, playerCount, boardShape)) {
+           points.push(point);
+         }
+       }
+@@ -471,7 +473,7 @@
+     if (y1 === y2) {
+       for (let x = Math.min(x1, x2); x <= Math.max(x1, x2); x += 1) {
+         const point = [x, y1];
+-        if (this._isValidGridPoint(point, gridSize, playerCount)) {
++        if (this._isValidGridPoint(point, gridSize, playerCount, boardShape)) {
+           points.push(point);
+         }
+       }
+@@ -482,7 +484,7 @@
+     const right = x1 < x2 ? [x2, y2] : [x1, y1];
+     for (let i = 0; i <= right[0] - left[0]; i += 1) {
+       const point = [left[0] + i, left[1] - i];
+-      if (this._isValidGridPoint(point, gridSize, playerCount)) {
++      if (this._isValidGridPoint(point, gridSize, playerCount, boardShape)) {
+         points.push(point);
+       }
+     }
+@@ -509,7 +511,8 @@
+     const gridSize = snapshot.gridSize;
+     const playerCount = snapshot.playerCount ?? 2;
+     const board = snapshot.boardMatrix;
+-    const validPoints = this._getValidPoints(gridSize, playerCount);
++    const boardShape = snapshot?.boardShape;
++    const validPoints = this._getValidPoints(gridSize, playerCount, boardShape);
+     const nodes = Object.fromEntries(PLAYER_ORDER.map((player) => [player, []]));
+ 
+     for (const point of validPoints) {
+@@ -522,6 +525,7 @@
+     return {
+       gridSize,
+       playerCount,
++      boardShape,
+       validPoints,
+       board,
+       nodes,
+@@ -543,7 +547,7 @@
+           continue;
+         }
+ 
+-        const linePoints = this._getLinePoints(start, end, boardData.gridSize, boardData.playerCount);
++        const linePoints = this._getLinePoints(start, end, boardData.gridSize, boardData.playerCount, boardData.boardShape);
+         // O(1) 浜岀淮鏁扮粍绱㈠紩锛屾棤瀛楃涓叉嫾鎺?Map 鏌ユ壘
+         const fullyOwned = linePoints.every((point) => ownedStates.has(board[point[1]][point[0]]));
+         if (!fullyOwned) {
+@@ -583,6 +587,7 @@
+     return [
+       snapshot?.gridSize ?? 9,
+       snapshot?.playerCount ?? 2,
++      snapshot?.boardShape ?? "legacy",
+       layout.cssWidth,
+       layout.cssHeight,
+       Math.round(layout.scale * 1000),
+@@ -618,7 +623,7 @@
+     ctx.fillStyle = this.theme.background;
+     ctx.fillRect(0, 0, layout.cssWidth, layout.cssHeight);
+ 
+-    const corners = getBoardVertices(layout.gridSize, layout.playerCount)
++    const corners = getBoardVertices(layout.gridSize, layout.playerCount, layout.boardShape)
+       .map(([x, y]) => this._gridToPixel(x, y, layout));
+     const centerX = corners.reduce((sum, [x]) => sum + x, 0) / corners.length;
+     const centerY = corners.reduce((sum, [, y]) => sum + y, 0) / corners.length;
+@@ -665,7 +670,7 @@
+     ctx.beginPath();
+     for (const point of boardData.validPoints) {
+       for (const neighbor of [[point[0] + 1, point[1]], [point[0], point[1] + 1], [point[0] + 1, point[1] - 1]]) {
+-        if (!this._isValidGridPoint(neighbor, boardData.gridSize, boardData.playerCount)) {
++        if (!this._isValidGridPoint(neighbor, boardData.gridSize, boardData.playerCount, boardData.boardShape)) {
+           continue;
+         }
+         const [x1, y1] = this._gridToPixel(point[0], point[1], layout);
+@@ -752,6 +757,20 @@
+     }
+   }
+ 
++  _drawStartingPoints(snapshot, layout) {
++    const ctx = this.ctx;
++    ctx.save();
++    ctx.lineWidth = Math.max(1.5, layout.lineWidth * 0.35);
++    for (const [player, point] of Object.entries(snapshot.initialPositions ?? {})) {
++      const [x, y] = this._gridToPixel(point[0], point[1], layout);
++      ctx.strokeStyle = this._getPlayerStyle(player, "Node");
++      ctx.beginPath();
++      ctx.arc(x, y, layout.pointRadius + 4, 0, Math.PI * 2);
++      ctx.stroke();
++    }
++    ctx.restore();
++  }
++
+   _drawNodes(boardData, layout) {
+     const ctx = this.ctx;
+     const groups = PLAYER_ORDER.map((player) => ({
+@@ -960,6 +979,7 @@
+       snapshot.renderEpoch ?? 0,
+       snapshot.positionRevision ?? snapshot.turnCount ?? 0,
+       snapshot.playerCount ?? 2,
++      snapshot.boardShape ?? "legacy",
+       snapshot.rulesVersion ?? "territory-v1",
+       snapshot.gameOver ? 1 : 0,
+       snapshot.territoryPending ? 1 : 0,
+@@ -968,6 +988,7 @@
+       snapshot.lastAction?.player ?? "none",
+       lp ? `${lp[0]},${lp[1]}` : "-",
+       JSON.stringify(snapshot.inspectionOverlay ?? null),
++      JSON.stringify(snapshot.initialPositions ?? null),
+     ].join(":");
+   }
+ 
+@@ -1025,6 +1046,7 @@
+     this._drawTerritories(snapshot, this.layout);
+     this._drawLegalMoves(snapshot, this.layout);
+     this._drawNodes(boardData, this.layout);
++    this._drawStartingPoints(snapshot, this.layout);
+     this._drawLastAction(snapshot, this.layout);
+     this._drawInspectionOverlay(snapshot, this.layout);
+     if (this._hintCtx) {
+--- a/ReplayCodec.js
++++ b/ReplayCodec.js
+@@ -1,5 +1,6 @@
+-import GameEngine from "./GameEngine.js?v=20261020-three1";
+-import { Player } from "./GameEngine.js?v=20261020-three1";
++import GameEngine from "./GameEngine.js?v=20261021-boardshapes-release1";
++import { Player, resolveBoardShape } from "./GameEngine.js?v=20261021-boardshapes-release1";
++import { startingPointSettings } from "./StartingPoints.js?v=20261021-boardshapes-release1";
+ 
+ export const REPLAY_FORMAT = "lifeline-replay";
+ export const REPLAY_SCHEMA_VERSION = 1;
+@@ -85,7 +86,9 @@
+     stateVersion: 1,
+     gridSize: engine.gridSize,
+     playerCount: engine.playerCount,
++    ...(engine.boardShape !== resolveBoardShape(engine.playerCount) ? { boardShape: engine.boardShape } : {}),
+     startPlayer: engine.startPlayer,
++    ...(engine.hasCustomInitialPositions ? { initialPositions: cloneJson(engine.initialPositions) } : {}),
+     rulesVersion: engine.rulesVersion,
+     gridEntries,
+     edges,
+@@ -109,6 +112,8 @@
+     : PLAYERS.slice(0, playerCount);
+   return {
+     playerCount,
++    ...(resolveBoardShape(playerCount, settings.boardShape) !== resolveBoardShape(playerCount)
++      ? { boardShape: settings.boardShape } : {}),
+     gridSize: Number(settings.gridSize ?? 9),
+     players,
+     startPlayer: settings.startPlayer ?? players[0],
+@@ -118,6 +123,7 @@
+     turnTimeLimitSeconds: Number(settings.turnTimeLimitSeconds ?? 60),
+     hintEnabled: Boolean(settings.hintEnabled),
+     hintMaxCount: Number(settings.hintMaxCount ?? 0),
++    ...startingPointSettings({ ...settings, playerCount, gridSize: Number(settings.gridSize ?? 9) }),
+   };
+ }
+ 
+@@ -125,7 +131,9 @@
+   return {
+     gridSize: settings.gridSize,
+     playerCount: settings.playerCount,
++    boardShape: settings.boardShape,
+     startPlayer: settings.startPlayer,
++    initialPositions: settings.initialPositions,
+     rulesVersion: settings.rulesVersion,
+     deferTerritoryUpdates: false,
+   };
+@@ -286,7 +294,9 @@
+   if (document.format !== REPLAY_FORMAT || document.schemaVersion !== REPLAY_SCHEMA_VERSION) return fail("棋谱版本不受支持。");
+   if (document.engineFamily !== REPLAY_ENGINE_FAMILY || !SUPPORTED_RULES.has(document.rulesVersion)) return fail("棋谱规则版本或引擎版本不兼容。");
+   if (!isPlainObject(document.config) || !Array.isArray(document.actions) || !isPlainObject(document.initialState)) return fail("棋谱缺少必要字段。");
+-  const config = normalizeSettings(document.config);
++  let config;
++  try { config = normalizeSettings(document.config); }
++  catch (_) { return fail("棋谱起点配置无效。"); }
+   if (config.rulesVersion !== document.rulesVersion || !isValidSettings(config)) return fail("棋谱配置无效。");
+   const engine = new GameEngine(engineOptionsFromSettings(config));
+   const initialHash = await hashRuleState(engine);
+--- a/ResearchAI.js
++++ b/ResearchAI.js
+@@ -1,5 +1,5 @@
+-import { saveState, restoreState } from "./AIEngine.js?v=20261020-three1";
+-import { GameEngine } from "./GameEngine.js?v=20261020-three1";
++import { saveState, restoreState } from "./AIEngine.js?v=20261021-boardshapes-release1";
++import { GameEngine } from "./GameEngine.js?v=20261021-boardshapes-release1";
+ 
+ const FEATURE_COUNT = 11;
+ const EPSILON = 1e-5;
+--- a/SharedRoomClient.js
++++ b/SharedRoomClient.js
+@@ -1,5 +1,5 @@
+-import GameEngine from "./GameEngine.js?v=20261020-three1";
+-import { canonicalize, serializeRuleState } from "./ReplayCodec.js?v=20261020-three1";
++import GameEngine from "./GameEngine.js?v=20261021-boardshapes-release1";
++import { canonicalize, serializeRuleState } from "./ReplayCodec.js?v=20261021-boardshapes-release1";
+ 
+ const CODE = /^[A-Z2-9]{8}$/;
+ const PENDING = "lifeline-shared-command-v1";
+--- /dev/null
++++ b/StartingPointSetup.js
+@@ -0,0 +1,154 @@
++import { getBoardPositions, PLAYER_ORDER, resolveInitialPositions } from "./GameEngine.js?v=20261021-boardshapes-release1";
++import { randomInitialPositions, STARTING_POINT_MODES } from "./StartingPoints.js?v=20261021-boardshapes-release1";
++
++const COLORS = ["#2473bd", "#cc4852", "#9654b5", "#368655", "#d87825", "#168d9c"];
++
++export default {
++  name: "StartingPointSetup",
++  props: {
++    playerCount: { type: Number, required: true },
++    boardShape: { type: String, required: true },
++    gridSize: { type: Number, required: true },
++    selection: { type: Object, required: true },
++    language: { type: String, default: "zh" },
++    texts: { type: Object, required: true },
++    locked: { type: Boolean, default: false },
++  },
++  emits: ["update", "start"],
++  setup(props, { emit }) {
++    const { ref, computed, watch } = globalThis.Vue;
++    const activePlayer = ref("BLACK");
++    const error = ref("");
++    const column = ref(1);
++    const row = ref(1);
++    const mode = computed(() => props.selection.startingPointMode ?? "default");
++    const copy = computed(() => props.language === "zh" ? {
++      title: "选择起点", default: "默认起点", random: "随机起点", custom: "自定义起点",
++      shuffle: "再随机一组", note: "每位玩家各有一个起点。与自己起点失去连线连接的棋子会被删除，其余规则不变。圆环标记起点。",
++      pick: "先选玩家，再点下方棋盘设置起点。每个位置只能属于一位玩家。",
++      preview: "起点预览", occupied: "这个位置已有其他玩家的起点，请选另一个位置。",
++      invalid: "坐标不在棋盘上，请重新选择。", column: "列（从 1 开始）", row: "行（从 1 开始）",
++      apply: "设置坐标", position: "位置", ready: "开局将使用上方起点；修改在点击“开始对局”后生效。",
++      randomReady: "选定后开局使用上方起点。直接重开已开始的随机对局，会重新抽取起点。",
++    } : {
++      title: "Starting points", default: "Default", random: "Random", custom: "Custom",
++      shuffle: "Shuffle again", note: "Each player has one starting point. Pieces disconnected from their own start are removed. All other rules stay the same. Rings mark the starts.",
++      pick: "Select a player, then tap the preview to place their start. Each point can belong to only one player.",
++      preview: "Starting point preview", occupied: "Another player already starts here. Choose a different point.",
++      invalid: "This coordinate is outside the board.", column: "Column (from 1)", row: "Row (from 1)",
++      apply: "Set coordinates", position: "Position", ready: "These starts will be used when you press Start match.",
++      randomReady: "Start uses your selected preview. Restarting an existing random match draws new starting points.",
++    });
++    const positions = computed(() => {
++      try { return resolveInitialPositions(props.gridSize, props.playerCount, props.selection.initialPositions, props.boardShape); }
++      catch (_) { return resolveInitialPositions(props.gridSize, props.playerCount, null, props.boardShape); }
++    });
++    const sides = computed(() => PLAYER_ORDER.slice(0, props.playerCount).map((player, index) => ({
++      player, color: COLORS[index], number: index + 1, point: positions.value[player],
++      name: props.texts[["localBluePlayer", "localRedPlayer", "localPurplePlayer", "localGreenPlayer", "localOrangePlayer", "localCyanPlayer"][index]],
++    })));
++    const activeSide = computed(() => sides.value.find((side) => side.player === activePlayer.value) ?? sides.value[0]);
++    const preview = computed(() => {
++      const points = getBoardPositions(props.gridSize, props.playerCount, props.boardShape);
++      const xs = points.map(([x, y]) => x + y / 2);
++      const ys = points.map(([, y]) => y * Math.sqrt(3) / 2);
++      const minX = Math.min(...xs), minY = Math.min(...ys);
++      const scale = 580 / Math.max(1, Math.max(...xs) - minX);
++      const mapped = points.map((point, index) => ({ point, key: point.join(","),
++        x: 30 + (xs[index] - minX) * scale, y: 30 + (ys[index] - minY) * scale,
++        side: sides.value.find((side) => side.point.join(",") === point.join(",")),
++      }));
++      const byKey = new Map(mapped.map((point) => [point.key, point]));
++      const lines = mapped.flatMap((from) => [[1, 0], [0, 1], [-1, 1]].flatMap(([dx, dy]) => {
++        const to = byKey.get(`${from.point[0] + dx},${from.point[1] + dy}`);
++        return to ? [{ from, to, key: `${from.key}|${to.key}` }] : [];
++      }));
++      return { points: mapped, lines, height: 60 + (Math.max(...ys) - minY) * scale,
++        radius: Math.max(3, Math.min(9, scale * 0.22)), hitRadius: scale * 0.47,
++        minWidth: Math.max(280, (Math.max(...xs) - minX) * 22 + 40) };
++    });
++    const syncCoordinates = () => {
++      column.value = activeSide.value.point[0] + 1;
++      row.value = activeSide.value.point[1] + 1;
++    };
++    watch(() => [props.playerCount, props.gridSize, props.boardShape, props.selection, activePlayer.value], () => {
++      if (!PLAYER_ORDER.slice(0, props.playerCount).includes(activePlayer.value)) activePlayer.value = "BLACK";
++      error.value = "";
++      syncCoordinates();
++    }, { immediate: true });
++    const chooseMode = (value) => {
++      if (props.locked) return;
++      error.value = "";
++      emit("update", value === "default" ? {} : {
++        startingPointMode: value,
++        initialPositions: value === "random" ? randomInitialPositions(props.gridSize, props.playerCount, Math.random, props.boardShape) : positions.value,
++      });
++    };
++    const choosePoint = (point) => {
++      if (props.locked || mode.value !== "custom") return;
++      const player = activeSide.value.player;
++      if (sides.value.some((side) => side.player !== player && side.point.join(",") === point.join(","))) {
++        error.value = copy.value.occupied;
++        return;
++      }
++      try {
++        const next = resolveInitialPositions(props.gridSize, props.playerCount, { ...positions.value, [player]: point }, props.boardShape);
++        error.value = "";
++        emit("update", { startingPointMode: "custom", initialPositions: next });
++      } catch (_) { error.value = copy.value.invalid; }
++    };
++    return { mode, modes: STARTING_POINT_MODES, copy, sides, activePlayer, activeSide, preview,
++      column, row, error, chooseMode, choosePoint,
++      applyCoordinates: () => choosePoint([Number(column.value) - 1, Number(row.value) - 1]),
++    };
++  },
++  template: `
++    <section class="starting-point-setup" aria-labelledby="starting-point-title">
++      <h3 id="starting-point-title" class="field-label">{{ copy.title }}</h3>
++      <div class="starting-point-modes" role="group" :aria-label="copy.title">
++        <button v-for="item in modes" :key="item" type="button" class="board-choice-option"
++          :class="{ 'is-active': mode === item }" :aria-pressed="mode === item" :disabled="locked"
++          :data-start-mode="item" @click="chooseMode(item)">{{ copy[item] }}</button>
++      </div>
++      <p class="help-copy">{{ copy.note }}</p>
++      <template v-if="preview">
++        <button v-if="mode === 'random'" type="button" class="action-button action-button-secondary start-point-shuffle" :disabled="locked" @click="chooseMode('random')">{{ copy.shuffle }}</button>
++        <p v-if="mode === 'custom'" class="help-copy">{{ copy.pick }}</p>
++        <div class="starting-point-seats" role="group" :aria-label="copy.title">
++          <button v-for="side in sides" :key="side.player" type="button" class="starting-point-seat"
++            :class="{ 'is-active': mode === 'custom' && activeSide.player === side.player }"
++            :style="{ '--start-color': side.color }" :data-start-player="side.player"
++            :aria-pressed="mode === 'custom' && activeSide.player === side.player" :disabled="locked || mode !== 'custom'"
++            @click="activePlayer = side.player">
++            <span class="starting-point-number">{{ side.number }}</span><span>{{ side.name }}</span>
++            <span class="starting-point-coordinate">({{ side.point[0] + 1 }}, {{ side.point[1] + 1 }})</span>
++          </button>
++        </div>
++        <div class="starting-point-preview-scroll">
++          <svg class="starting-point-preview" :style="{ minWidth: preview.minWidth + 'px' }"
++            :viewBox="'0 0 640 ' + preview.height" role="group" :aria-label="copy.preview">
++            <line v-for="line in preview.lines" :key="line.key" :x1="line.from.x" :y1="line.from.y" :x2="line.to.x" :y2="line.to.y" class="starting-point-grid-line" />
++            <g v-for="point in preview.points" :key="point.key" :transform="'translate(' + point.x + ',' + point.y + ')'"
++              :role="mode === 'custom' ? 'button' : 'img'" :tabindex="mode === 'custom' && !locked ? 0 : -1"
++              :aria-label="copy.position + ' ' + (point.point[0] + 1) + ', ' + (point.point[1] + 1) + (point.side ? ' · ' + point.side.name : '')"
++              :data-start-point="point.key" :class="{ 'is-editable': mode === 'custom' && !locked }"
++              @click="choosePoint(point.point)" @keydown.enter.prevent="choosePoint(point.point)" @keydown.space.prevent="choosePoint(point.point)">
++              <circle :r="preview.hitRadius" fill="transparent" />
++              <circle :r="point.side ? preview.radius + 4 : preview.radius * 0.45" :fill="point.side ? point.side.color : '#b0a391'" />
++              <circle v-if="point.side" :r="preview.radius + 8" fill="none" :stroke="point.side.color" stroke-width="2" />
++              <text v-if="point.side" text-anchor="middle" dy=".35em" fill="white" :font-size="Math.max(8, preview.radius * 1.5)" font-weight="700">{{ point.side.number }}</text>
++            </g>
++          </svg>
++        </div>
++        <div v-if="mode === 'custom'" class="starting-point-coordinate-form">
++          <label for="starting-column">{{ copy.column }}<input id="starting-column" class="input-field" type="number" min="1" :max="boardShape === 'hexagon' ? 2 * gridSize - 1 : gridSize" v-model="column" :disabled="locked" /></label>
++          <label for="starting-row">{{ copy.row }}<input id="starting-row" class="input-field" type="number" min="1" :max="boardShape === 'hexagon' ? 2 * gridSize - 1 : gridSize" v-model="row" :disabled="locked" /></label>
++          <button type="button" class="action-button action-button-secondary" :disabled="locked" @click="applyCoordinates">{{ copy.apply }}</button>
++        </div>
++        <p v-if="error" class="starting-point-error" role="alert">{{ error }}</p>
++        <p class="help-copy" role="status">{{ mode === 'random' ? copy.randomReady : copy.ready }}</p>
++      </template>
++      <button type="button" class="action-button action-button-primary starting-point-start" :disabled="locked" @click="$emit('start')">{{ texts.localStart }}</button>
++    </section>
++  `,
++};
+--- /dev/null
++++ b/StartingPoints.js
+@@ -0,0 +1,28 @@
++import { getBoardPositions, PLAYER_ORDER, resolveInitialPositions } from "./GameEngine.js?v=20261021-boardshapes-release1";
++
++export const STARTING_POINT_MODES = Object.freeze(["default", "random", "custom"]);
++
++export function startingPointSettings(settings) {
++  const mode = settings.startingPointMode ?? (settings.initialPositions ? "custom" : "default");
++  if (!STARTING_POINT_MODES.includes(mode)) throw new Error("Unknown starting point mode.");
++  if (mode === "default" && settings.initialPositions == null) return {};
++  if (settings.initialPositions == null) throw new Error("Starting points have not been selected.");
++  return {
++    startingPointMode: mode === "default" ? "custom" : mode,
++    initialPositions: resolveInitialPositions(settings.gridSize, settings.playerCount, settings.initialPositions, settings.boardShape),
++  };
++}
++
++// Sample lattice positions without replacement. The resolved points are saved;
++// replay/refresh never calls the random generator again.
++export function randomInitialPositions(gridSize, playerCount, random = Math.random, boardShape = null) {
++  const points = getBoardPositions(gridSize, playerCount, boardShape);
++  const positions = {};
++  for (const player of PLAYER_ORDER.slice(0, playerCount)) {
++    const sample = random();
++    if (!(sample >= 0 && sample < 1)) throw new Error("Invalid random sample.");
++    const index = Math.floor(sample * points.length);
++    positions[player] = points.splice(index, 1)[0];
++  }
++  return resolveInitialPositions(gridSize, playerCount, positions, boardShape);
++}
+--- a/TerritoryWorker.js
++++ b/TerritoryWorker.js
+@@ -1,5 +1,5 @@
+-import { GameEngine } from "./GameEngine.js?v=20261020-three1";
+-import { deserializeEngineEdges } from "./AIStateProtocol.js?v=20261020-three1";
++import { GameEngine } from "./GameEngine.js?v=20261021-boardshapes-release1";
++import { deserializeEngineEdges } from "./AIStateProtocol.js?v=20261021-boardshapes-release1";
+ 
+ function cloneTerritories(engine) {
+   return Object.fromEntries(
+@@ -44,7 +44,9 @@
+     const engine = new GameEngine({
+       gridSize: serializedState.gridSize,
+       playerCount: serializedState.playerCount,
++      boardShape: serializedState.boardShape,
+       startPlayer: serializedState.startPlayer,
++      initialPositions: serializedState.initialPositions,
+       rulesVersion: serializedState.rulesVersion,
+     });
+     restoreSerializedState(engine, serializedState);
+--- a/TerritoryWorkerSession.js
++++ b/TerritoryWorkerSession.js
+@@ -1,7 +1,7 @@
+ import {
+   captureWorkerRequest,
+   isWorkerResultForRequest,
+-} from "./AIStateProtocol.js?v=20261020-three1";
++} from "./AIStateProtocol.js?v=20261021-boardshapes-release1";
+ 
+ function noop() {}
+ 
+--- a/ThreePlayerAI.js
++++ b/ThreePlayerAI.js
+@@ -1,4 +1,4 @@
+-import { fastTerritoryBFS, restoreState, saveState } from "./AIEngine.js?v=20261020-three1";
++import { fastTerritoryBFS, restoreState, saveState } from "./AIEngine.js?v=20261021-boardshapes-release1";
+ 
+ export const THREE_PLAYER_MODEL_ID = "three-player-policy-v1";
+ export const THREE_PLAYER_FEATURES = Object.freeze([
+--- a/ThreePlayerModels.js
++++ b/ThreePlayerModels.js
+@@ -3,7 +3,7 @@
+ import {
+   THREE_PLAYER_FEATURES, ThreePlayerAI, createThreePlayerModel as createV1Model,
+   loadThreePlayerModel as loadV1Model,
+-} from "./ThreePlayerAI.js?v=20261020-three1";
++} from "./ThreePlayerAI.js?v=20261021-boardshapes-release1";
+ 
+ export { ThreePlayerAI };
+ // v2 failed the 2026-10-21 promotion gate; see docs/verification/three-player-ai-v2/ARENA_RESULTS.md.
+--- a/ThreePlayerSearchAI.js
++++ b/ThreePlayerSearchAI.js
+@@ -1,6 +1,6 @@
+ // Local v4 candidate. No runtime registration: promotion is a separate gate.
+-import { fastTerritoryBFS, restoreState, saveState } from "./AIEngine.js";
+-import { ThreePlayerAI, THREE_PLAYER_FEATURES } from "./ThreePlayerAI.js";
++import { fastTerritoryBFS, restoreState, saveState } from "./AIEngine.js?v=20261021-boardshapes-release1";
++import { ThreePlayerAI, THREE_PLAYER_FEATURES } from "./ThreePlayerAI.js?v=20261021-boardshapes-release1";
+ 
+ const pointOrder = (a, b) => a.point[1] - b.point[1] || a.point[0] - b.point[0];
+ const linear = (spec) => ({ score: (values) => values.reduce((sum, value, i) => sum + value * spec.weights[i], 0) / spec.temperature });
+--- a/TrainingContribution.js
++++ b/TrainingContribution.js
+@@ -1,4 +1,4 @@
+-import { createReplayDocument } from "./ReplayCodec.js?v=20261020-three1";
++import { createReplayDocument } from "./ReplayCodec.js?v=20261021-boardshapes-release1";
+ 
+ export const CONTRIBUTION_POLICY = "anonymous-replay-training-v1";
+ export const CONTRIBUTION_STORAGE = "lifeline-training-contribution-v1";
+@@ -38,7 +38,7 @@
+     if (!this.enabled) return false;
+     // The current reviewed-data pipeline encodes triangular boards only.
+     // Hexagonal games remain exportable replays without entering that inbox.
+-    if (Number(settings?.playerCount) >= 4) return false;
++    if (Number(settings?.playerCount) >= 4 || settings?.boardShape === "hexagon" || settings?.initialPositions) return false;
+     const generation = this.generation;
+     const replay = await createReplayDocument(settings, structuredClone(actions));
+     if (!this.enabled || generation !== this.generation || !replay.terminal) return false;
+--- a/index.html
++++ b/index.html
+@@ -4,7 +4,7 @@
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <title>生命线 | LIFELINE</title>
+-    <link rel="stylesheet" href="./styles.css?v=20261021-hexai1" />
++    <link rel="stylesheet" href="./styles.css?v=20261021-boardshapes-release1" />
+     <script>
+       window.MathJax = {
+         tex: {
+@@ -23,6 +23,6 @@
+   <body>
+     <div id="app"></div>
+     <noscript>需要启用 JavaScript 才能运行这个游戏。JavaScript must be enabled to run this game.</noscript>
+-    <script type="module" src="./main.js?v=20261021-wx-emote-r4"></script>
++    <script type="module" src="./main.js?v=20261021-boardshapes-release1"></script>
+   </body>
+ </html>
+--- a/main.js
++++ b/main.js
+@@ -3,7 +3,7 @@
+   "https://unpkg.com/vue@3/dist/vue.global.prod.js",
+   "https://fastly.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js",
+ ];
+-const APP_ASSET_VERSION = "20261021-wx-emote-r4";
++const APP_ASSET_VERSION = "20261021-boardshapes-release1";
+ 
+ // main.js 只做两件事：
+ // 1. 确保浏览器拿到 Vue 运行时
+--- a/styles.css
++++ b/styles.css
+@@ -4248,6 +4248,27 @@
+ .player-count-choices { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+ .player-count-choices .language-button { min-width: 0; padding-inline: 8px; }
+ .board-geometry-summary { margin: 0; }
++.starting-point-setup { min-width: 0; padding: 16px; border: 1px solid var(--border, #dfd5c5); border-radius: 16px; }
++.starting-point-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
++.starting-point-modes button { min-height: 44px; padding: 9px 6px; }
++.starting-point-seats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-block: 12px; }
++.starting-point-seat { display: flex; align-items: center; gap: 6px; min-height: 44px; border: 1px solid #d8d0c5; border-radius: 10px; background: transparent; color: inherit; padding: 8px; font: inherit; cursor: pointer; }
++.starting-point-seat.is-active { border-color: var(--start-color); box-shadow: inset 0 0 0 1px var(--start-color); }
++.starting-point-seat:disabled { opacity: 1; cursor: default; }
++.starting-point-number { display: inline-grid; place-items: center; flex: 0 0 22px; height: 22px; border-radius: 50%; background: var(--start-color); color: white; font-size: 12px; }
++.starting-point-coordinate { margin-left: auto; white-space: nowrap; font-size: 12px; }
++.starting-point-preview-scroll { width: 100%; overflow-x: auto; border-radius: 12px; background: rgba(209, 187, 150, .08); }
++.starting-point-preview { display: block; width: 100%; max-width: 640px; margin-inline: auto; }
++.starting-point-grid-line { stroke: #c4b9a8; stroke-width: 1; }
++.starting-point-preview .is-editable { cursor: pointer; }
++.starting-point-preview .is-editable:hover > circle:first-child, .starting-point-preview .is-editable:focus > circle:first-child { fill: rgba(36, 115, 189, .2); }
++.starting-point-preview text { pointer-events: none; }
++.starting-point-coordinate-form { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; margin-top: 12px; }
++.starting-point-coordinate-form label { flex: 1 1 110px; font-size: 12px; }
++.starting-point-coordinate-form input { display: block; width: 100%; margin-top: 6px; }
++.starting-point-coordinate-form button { min-height: 44px; }
++.starting-point-error { color: #b43b43; font-size: 14px; }
++.starting-point-start { width: 100%; margin-top: 12px; min-height: 44px; }
+ @media (max-width: 640px) {
+   .local-player-grid.has-hex-players { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+   .local-player-grid.has-hex-players .local-player-card { padding: 12px; }

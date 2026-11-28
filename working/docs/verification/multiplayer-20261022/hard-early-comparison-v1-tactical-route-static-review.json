@@ -1,0 +1,67 @@
+{
+  "schema":"lifeline-hard-early-comparison-tactical-route-static-review-v1",
+  "reviewer":"multiplayer_ui",
+  "status":"PASS_STATIC_ROUTE_CORRECTION_AND_CONDITIONAL_V2_ARGMAX_REVIEW",
+  "executionAdmitted":false,
+  "tacticalAdoptionStatus":"UNADMITTED",
+  "bindings":[
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-policy-route-correction.json","bytes":12328,"sha256":"5ce117c5e2dbb1d16296dc9b9788ce6c04bc2c690660b905b119010a22b1b7aa"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-policy-route-correction.md","bytes":4719,"sha256":"48dc4ff33466cfecb93651226fba512c740bbc52d5e2e980795a43f7e2a10c03"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-preparation.md","bytes":4537,"sha256":"a2a666252ee4c1a6d98c39f2d7d5a4c78c9289ab42744cd86521848dc18f255b"}
+  ],
+  "referencedBindingCheck":{"path":"/bindings in the route-correction JSON","entries":16,"exactByteLengthAndSha256Matches":16,"mismatches":[]},
+  "method":"Independent read of the route/resource/runtime/fallback/rollout source chain and policy JSON values, plus metadata verification. No loader, constructor, game import, transformation or AI request was executed.",
+  "mustFixFindings":[],
+  "routeFindings":[
+    "The source-default size9 route explicitly selects three-player-search-v4-round12 through [5,7,9]. HardResources takes ThreePlayerSearchAI.spec, not the V1 model spec.",
+    "Runtime supplies that same spec as both main basePolicy and the sole responsePolicy. Main Rollout reads the top-level weights/temperature only. JSON comparison confirms V4 top-level weights, feature order and temperature equal V2, while V4 weights differ from V1.",
+    "V1 occurs as one of the two opponent branches inside the separate V4 fallback. It is not the sole main-rollout response vector. Source-default size15 three-player routing remains V1.",
+    "Fallback fullRanking is null before completed linear enumeration; afterward it records the complete linear ranking. Completed V4 comparisons can reorder the actually returned fallback. The main phase anchor follows that returned move, not an assumed fullRanking first item.",
+    "The shared deadline can expire during fallback and return before h0 exists. Static route resolution is not evidence that assets were loaded or a real request ran.",
+    "The unchanged V4/V2 territory-v2 labels and modelInfo qualification strings are correctly treated as read metadata, not a new-rule strength acceptance."
+  ],
+  "priorReviewCorrection":{
+    "affectedReview":"hard-early-comparison-v1-tactical-domain-static-review.json",
+    "error":"That review verified the V1 feature/weight argument but did not follow the board-size route through HardResources and the V4/V2 assets. It cannot certify the current-source default size9 main-response identity.",
+    "preserved":"Its hand-derived legal domain, geometry/frontiers/features and explicitly V1-scoped weighted dominance argument remain separate static statements.",
+    "replacement":"Use this bound additive route correction for current-source default size9 identity. Matching predicted actions under V1 and V2 does not erase the original error. Frozen earlier bytes remain unchanged."
+  },
+  "independentV2ArgmaxProof":{
+    "method":"New manual conservative mixed-sign score-difference bound. It does not reuse V1 coordinatewise dominance and does not recompute fourteen decimal dot products.",
+    "domain":"The previously independently reviewed fourteen exact WHITE feature rows after the same G root. Compare cut c=(2,0) with any one of the thirteen nonattack alternatives r.",
+    "differenceBounds":{
+      "ownNodesAndOwnNodeGain":0,
+      "ownCoverageAndCoverageGain":"Both differences are nonnegative; both V2 weights are positive, so these contributions may be dropped for a lower bound.",
+      "ownReach":17,
+      "nodeLead":5,
+      "coverageLeadAtLeast":15,
+      "reachLeadAtLeast":31,
+      "capturedNodes":5,
+      "capturedCoverage":15,
+      "attack":1,
+      "ownLine":0,
+      "distanceAtMost":"7/8",
+      "alternativeCentralityAtMost":"6/8",
+      "ownFrontierAtMost":10,
+      "frontierLeadAtLeast":9
+    },
+    "bound":"score(c)-score(r) > 2.37*15/45 + 3.49*31/45 + .92 + 1.61*9/45 - 2.45*17/45 - .21*5/45 - .036*5/45 - .443*15/45 - .381*7/8 - .395*6/8 - .713*10/45",
+    "exactRationalRightHandSide":{"numerator":917135,"denominator":360000},
+    "conclusion":"The right side exceeds 2.54, hence c has strictly greater V2 score than every alternative. This uses outward conservative coefficient bounds read from the bound V2/V4 file and the exact feature-domain bounds above.",
+    "conditionalUniqueArgmax":[2,0],
+    "conditions":"The hand-specified state/domain/features must agree with native execution, and full response enumeration must finish before deadline. Neither condition was executed here.",
+    "decimalScoresSecondPlaceAndExactGapIndependentlyRecomputed":false
+  },
+  "preparationNoteReview":{
+    "result":"NO_SCOPE_EXPANSION_FOUND",
+    "scope":"Read the summary's route correction, complete-h0 conditional statement and explicit unresolved remote-threat section. This is a wording/scope check, not another independent review of the new interval certificate or a process/server audit.",
+    "observations":[
+      "A complete h0 prefix conclusion is kept distinct from fallback timeout, partial h0 publication and later h12/h24 packets.",
+      "The text correctly withdraws the claim that the D/G pair demonstrates a full-root greedy failure: the two complete-h0 candidates lie in the bounded defensive set.",
+      "The rejected size5 remote-threat construction is not promoted to a fixture. Initial-protection legality, natural continuation and full tactical adoption remain open.",
+      "No new training, timing, browser, product or executed strength result is claimed."
+    ]
+  },
+  "reviewExecutionCounts":{"gameImports":0,"runtimeLoads":0,"constructors":0,"transformCalls":0,"gameActions":0,"enumerationScripts":0,"aiRequests":0,"decimalDotProductReruns":0,"scalarCodeRuns":0,"timedRequests":0},
+  "claimBoundary":"Source-default routing and conditional mathematical choice only. Full BLACK selection, observed V4 anchor, real later policies, independent remote threat, native validation and tactical adoption remain unproved."
+}

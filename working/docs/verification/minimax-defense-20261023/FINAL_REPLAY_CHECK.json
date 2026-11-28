@@ -1,0 +1,585 @@
+{
+  "schema": "lifeline-final-replay-receipt-static-check-v1",
+  "status": "PASS_STATIC_SEMANTICS_AND_13_RECEIPT_CONSISTENCY",
+  "checkedAtBeijing": "2026-10-23T13:15:14.422006+08:00",
+  "scope": "READ_ONLY_STATIC_REVIEW_AND_HASH_RECOMPUTATION_NO_SEARCH_OR_TACTICAL_RERUN",
+  "reviewerBoundary": "The checking agent also authored the comparison tool. This is an independent receipt/hash consistency pass, not independent authorship review or a second execution.",
+  "auditProcessExitCode": 0,
+  "completedReceipts": 13,
+  "newReceipts": 8,
+  "oldReceipts": 5,
+  "distinctRecordedGames": 1,
+  "distinctPositions": 7,
+  "distinctPositionDepthCombinations": 8,
+  "newSearchesExecuted": 0,
+  "tacticalReplaysExecuted": 0,
+  "serverAccesses": 0,
+  "sourceHashes": {
+    "finalAIEngine": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+    "baselineAIEngine": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "comparisonTool": "4439a5d29ca86183159a8ff9041c1435981fbb1e7ff1dffa5cf8f52e5a44534d",
+    "gameEngine": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "replayCodec": "b294ddb3b4826ebdee044490ae9e9c1e8ce1d7e8411e8072df0c93c070f2aa00",
+    "startingPoints": "7b09547988a75cbccda06fbd554af8aaa18957f9b3029d772106894e4921894d"
+  },
+  "inputExportSha256": "73a57d00a8b4bbee164635bb7fb089e7821cda9f91189acff9354cca7d93f966",
+  "auditScriptSha256": "aa9d778119af980dfd729432c3359aa9b6f21ac6f959e43a64171d78c6ff5fdc",
+  "staticReview": {
+    "findings": [],
+    "metricsUseIsolatedCanonicalPlayMove": true,
+    "metricsDoNotCallAIThreatEvaluator": true,
+    "allLegalImmediateCutRepliesEnumeratedBeforeComplete": true,
+    "capturesMeasuredFromBeforeVsAfterSelectedMove": true,
+    "lossesMeasuredFromAfterSelectedMoveVsAfterEachReply": true,
+    "nodeDifferenceIncludesOnlyImmediateCutRepliesAndPostMoveBaseline": true,
+    "searchAndMetricsShareBoundedWorkerDeadline": true,
+    "sourceStateComparedBeforeSearchAfterSearchAndAfterMetrics": true,
+    "atomicReceiptRequestIdentityReuseAndExclusiveLockPreserved": true
+  },
+  "workerTerminationInterpretation": "All 13 receipts contain COMPLETED results sent before parent cleanup. runBounded.finish then calls worker.terminate, producing code 1. This is intentional cleanup, not a recorded worker search failure; no separate per-command shell exit code exists in these receipts.",
+  "additionalPositionPairs": [
+    {
+      "anonymousCaseNumber": 2,
+      "beforeSeq": 12,
+      "depth": 2,
+      "allCanonicalMetricsEqual": true,
+      "maxNodeLoss": 0,
+      "maxCoverageLoss": 4
+    },
+    {
+      "anonymousCaseNumber": 2,
+      "beforeSeq": 26,
+      "depth": 2,
+      "allCanonicalMetricsEqual": true,
+      "maxNodeLoss": 0,
+      "maxCoverageLoss": 3
+    },
+    {
+      "anonymousCaseNumber": 2,
+      "beforeSeq": 28,
+      "depth": 2,
+      "allCanonicalMetricsEqual": true,
+      "maxNodeLoss": 0,
+      "maxCoverageLoss": 3
+    },
+    {
+      "anonymousCaseNumber": 2,
+      "beforeSeq": 30,
+      "depth": 2,
+      "allCanonicalMetricsEqual": true,
+      "maxNodeLoss": 0,
+      "maxCoverageLoss": 1
+    },
+    {
+      "anonymousCaseNumber": 2,
+      "beforeSeq": 34,
+      "depth": 2,
+      "allCanonicalMetricsEqual": true,
+      "maxNodeLoss": 3,
+      "maxCoverageLoss": 5
+    }
+  ],
+  "receipts": [
+    {
+      "receiptFile": "case2-before12-d2-new-c5fe666304265b6f.json",
+      "receiptSha256": "4d14441a843c205211009cbac6755d0086813b68dddadd6bd27da87b75bea990",
+      "requestKey": "c5fe666304265b6f61b77220be94c1341c9fe18023e9660eda4b2f9097bf34f6",
+      "request": {
+        "anonymousCaseNumber": 2,
+        "beforeSeq": 12,
+        "depth": 2,
+        "topN": 5,
+        "timeoutMs": 15000
+      },
+      "model": "new",
+      "aiSourceSha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+      "status": "COMPLETED",
+      "originalStatePreservedReported": true,
+      "tacticalMetrics": {
+        "scope": "NEXT_LEGAL_CUT_ONLY_NOT_FULL_CONTINUATION_VALUE",
+        "method": "independent-canonical-playMove",
+        "complete": true,
+        "player": "WHITE",
+        "capturedNodes": 0,
+        "maxNodeLoss": 0,
+        "maxCoverageLoss": 4,
+        "worstNodeDifference": 1,
+        "legalReplies": 30,
+        "legalCutReplies": 1,
+        "opponentCanReply": true
+      },
+      "timesMs": {
+        "searchElapsed": 1017.0906000000002,
+        "tacticalElapsed": 8.478300000000218,
+        "workerElapsed": 1143.7687,
+        "totalWall": 1226.6368
+      },
+      "workerTerminationCode": 1,
+      "inputSourceRequestHashesVerified": true,
+      "positionMetadataMatchesStoredReplay": true
+    },
+    {
+      "receiptFile": "case2-before12-d2-old-ad061d6bcd39ff5c.json",
+      "receiptSha256": "27065e0226238877126d9a8f7994e2311b17c21abf43848bbc80a590e2914d83",
+      "requestKey": "ad061d6bcd39ff5ccae885ee31e074cfa0934d789219559f81b3fcc018c6f31b",
+      "request": {
+        "anonymousCaseNumber": 2,
+        "beforeSeq": 12,
+        "depth": 2,
+        "topN": 5,
+        "timeoutMs": 15000
+      },
+      "model": "old",
+      "aiSourceSha256": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+      "status": "COMPLETED",
+      "originalStatePreservedReported": true,
+      "tacticalMetrics": {
+        "scope": "NEXT_LEGAL_CUT_ONLY_NOT_FULL_CONTINUATION_VALUE",
+        "method": "independent-canonical-playMove",
+        "complete": true,
+        "player": "WHITE",
+        "capturedNodes": 0,
+        "maxNodeLoss": 0,
+        "maxCoverageLoss": 4,
+        "worstNodeDifference": 1,
+        "legalReplies": 30,
+        "legalCutReplies": 1,
+        "opponentCanReply": true
+      },
+      "timesMs": {
+        "searchElapsed": 809.1582,
+        "tacticalElapsed": 11.287199999999984,
+        "workerElapsed": 954.3786,
+        "totalWall": 1044.5224
+      },
+      "workerTerminationCode": 1,
+      "inputSourceRequestHashesVerified": true,
+      "positionMetadataMatchesStoredReplay": true
+    },
+    {
+      "receiptFile": "case2-before14-d2-new-6a71f71f6000e845.json",
+      "receiptSha256": "96c1dfb3c4c22218490122fcff253cd3c49550c5c118e9ae0103c0348ca0a0a0",
+      "requestKey": "6a71f71f6000e845642d60b0c7b37e81daa35d5a2a1d069153663d808ad3bc06",
+      "request": {
+        "anonymousCaseNumber": 2,
+        "beforeSeq": 14,
+        "depth": 2,
+        "topN": 5,
+        "timeoutMs": 15000
+      },
+      "model": "new",
+      "aiSourceSha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+      "status": "COMPLETED",
+      "originalStatePreservedReported": true,
+      "tacticalMetrics": {
+        "scope": "NEXT_LEGAL_CUT_ONLY_NOT_FULL_CONTINUATION_VALUE",
+        "method": "independent-canonical-playMove",
+        "complete": true,
+        "player": "WHITE",
+        "capturedNodes": 0,
+        "maxNodeLoss": 0,
+        "maxCoverageLoss": 4,
+        "worstNodeDifference": 1,
+        "legalReplies": 33,
+        "legalCutReplies": 2,
+        "opponentCanReply": true
+      },
+      "timesMs": {
+        "searchElapsed": 1319.8422,
+        "tacticalElapsed": 11.92450000000008,
+        "workerElapsed": 1465.6095,
+        "totalWall": 1552.1348
+      },
+      "workerTerminationCode": 1,
+      "inputSourceRequestHashesVerified": true,
+      "positionMetadataMatchesStoredReplay": true
+    },
+    {
+      "receiptFile": "case2-before14-d3-new-1a591d6185ab1dc0.json",
+      "receiptSha256": "8fcf9b3bb3b117925071fda69736a70bd1c5ac8887b5e04015d62f8630d90194",
+      "requestKey": "1a591d6185ab1dc0baaa0419d21f7793b88a5717006e0a1ce9b0152ef77bd2e4",
+      "request": {
+        "anonymousCaseNumber": 2,
+        "beforeSeq": 14,
+        "depth": 3,
+        "topN": 5,
+        "timeoutMs": 15000
+      },
+      "model": "new",
+      "aiSourceSha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+      "status": "COMPLETED",
+      "originalStatePreservedReported": true,
+      "tacticalMetrics": {
+        "scope": "NEXT_LEGAL_CUT_ONLY_NOT_FULL_CONTINUATION_VALUE",
+        "method": "independent-canonical-playMove",
+        "complete": true,
+        "player": "WHITE",
+        "capturedNodes": 0,
+        "maxNodeLoss": 0,
+        "maxCoverageLoss": 4,
+        "worstNodeDifference": 1,
+        "legalReplies": 33,
+        "legalCutReplies": 2,
+        "opponentCanReply": true
+      },
+      "timesMs": {
+        "searchElapsed": 4696.2678000000005,
+        "tacticalElapsed": 18.38090000000011,
+        "workerElapsed": 4862.2616,
+        "totalWall": 4961.5603
+      },
+      "workerTerminationCode": 1,
+      "inputSourceRequestHashesVerified": true,
+      "positionMetadataMatchesStoredReplay": true
+    },
+    {
+      "receiptFile": "case2-before20-d2-new-97933f341620999b.json",
+      "receiptSha256": "6d0d3d40aa7e1073d8afb106f82d95ed307d7fc7cb7b73952028975630fe5fe6",
+      "requestKey": "97933f341620999ba287b272f77bcf4870cfa44363213b1422c82479b1ee7958",
+      "request": {
+        "anonymousCaseNumber": 2,
+        "beforeSeq": 20,
+        "depth": 2,
+        "topN": 5,
+        "timeoutMs": 15000
+      },
+      "model": "new",
+      "aiSourceSha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+      "status": "COMPLETED",
+      "originalStatePreservedReported": true,
+      "tacticalMetrics": {
+        "scope": "NEXT_LEGAL_CUT_ONLY_NOT_FULL_CONTINUATION_VALUE",
+        "method": "independent-canonical-playMove",
+        "complete": true,
+        "player": "WHITE",
+        "capturedNodes": 0,
+        "maxNodeLoss": 0,
+        "maxCoverageLoss": 1,
+        "worstNodeDifference": 1,
+        "legalReplies": 34,
+        "legalCutReplies": 1,
+        "opponentCanReply": true
+      },
+      "timesMs": {
+        "searchElapsed": 1347.2307,
+        "tacticalElapsed": 9.982400000000098,
+        "workerElapsed": 1498.0069,
+        "totalWall": 1592.7717
+      },
+      "workerTerminationCode": 1,
+      "inputSourceRequestHashesVerified": true,
+      "positionMetadataMatchesStoredReplay": true
+    },
+    {
+      "receiptFile": "case2-before26-d2-new-cbb4dfbfe0c2b286.json",
+      "receiptSha256": "36e3a8e802ef8c62fd4348fc089c4f487ecd7a59e739e8471c87d1ed0b8d9581",
+      "requestKey": "cbb4dfbfe0c2b2860cd27dfa42c3353579a02515ed428b4cae82fee0fe6529b6",
+      "request": {
+        "anonymousCaseNumber": 2,
+        "beforeSeq": 26,
+        "depth": 2,
+        "topN": 5,
+        "timeoutMs": 15000
+      },
+      "model": "new",
+      "aiSourceSha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+      "status": "COMPLETED",
+      "originalStatePreservedReported": true,
+      "tacticalMetrics": {
+        "scope": "NEXT_LEGAL_CUT_ONLY_NOT_FULL_CONTINUATION_VALUE",
+        "method": "independent-canonical-playMove",
+        "complete": true,
+        "player": "WHITE",
+        "capturedNodes": 0,
+        "maxNodeLoss": 0,
+        "maxCoverageLoss": 3,
+        "worstNodeDifference": 0,
+        "legalReplies": 27,
+        "legalCutReplies": 5,
+        "opponentCanReply": true
+      },
+      "timesMs": {
+        "searchElapsed": 2373.5724,
+        "tacticalElapsed": 25.252700000000004,
+        "workerElapsed": 2539.5682,
+        "totalWall": 2633.7099000000007
+      },
+      "workerTerminationCode": 1,
+      "inputSourceRequestHashesVerified": true,
+      "positionMetadataMatchesStoredReplay": true
+    },
+    {
+      "receiptFile": "case2-before26-d2-old-75052db61914e82b.json",
+      "receiptSha256": "7193089f6902c4f32dddeaf689a3224d1c7abbc9be49d99ebe99f69ed42d0a1e",
+      "requestKey": "75052db61914e82b72c3fb0e23e232e0a4beb08a8b6c81ee1660ff223d857522",
+      "request": {
+        "anonymousCaseNumber": 2,
+        "beforeSeq": 26,
+        "depth": 2,
+        "topN": 5,
+        "timeoutMs": 15000
+      },
+      "model": "old",
+      "aiSourceSha256": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+      "status": "COMPLETED",
+      "originalStatePreservedReported": true,
+      "tacticalMetrics": {
+        "scope": "NEXT_LEGAL_CUT_ONLY_NOT_FULL_CONTINUATION_VALUE",
+        "method": "independent-canonical-playMove",
+        "complete": true,
+        "player": "WHITE",
+        "capturedNodes": 0,
+        "maxNodeLoss": 0,
+        "maxCoverageLoss": 3,
+        "worstNodeDifference": 0,
+        "legalReplies": 27,
+        "legalCutReplies": 5,
+        "opponentCanReply": true
+      },
+      "timesMs": {
+        "searchElapsed": 1164.6544,
+        "tacticalElapsed": 35.49610000000007,
+        "workerElapsed": 1339.4162,
+        "totalWall": 1433.924
+      },
+      "workerTerminationCode": 1,
+      "inputSourceRequestHashesVerified": true,
+      "positionMetadataMatchesStoredReplay": true
+    },
+    {
+      "receiptFile": "case2-before28-d2-new-59c2b102d2775153.json",
+      "receiptSha256": "ae00287193811fdb8fc276cca2126f9cb8ab781cda10dcf483de4639a8104e5a",
+      "requestKey": "59c2b102d27751535edbca9b2742d2d4177288f85947eac4d6f3f878299a7fc2",
+      "request": {
+        "anonymousCaseNumber": 2,
+        "beforeSeq": 28,
+        "depth": 2,
+        "topN": 5,
+        "timeoutMs": 15000
+      },
+      "model": "new",
+      "aiSourceSha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+      "status": "COMPLETED",
+      "originalStatePreservedReported": true,
+      "tacticalMetrics": {
+        "scope": "NEXT_LEGAL_CUT_ONLY_NOT_FULL_CONTINUATION_VALUE",
+        "method": "independent-canonical-playMove",
+        "complete": true,
+        "player": "WHITE",
+        "capturedNodes": 0,
+        "maxNodeLoss": 0,
+        "maxCoverageLoss": 3,
+        "worstNodeDifference": -1,
+        "legalReplies": 27,
+        "legalCutReplies": 5,
+        "opponentCanReply": true
+      },
+      "timesMs": {
+        "searchElapsed": 2321.4518000000003,
+        "tacticalElapsed": 24.552200000000084,
+        "workerElapsed": 2503.8628,
+        "totalWall": 2596.9157
+      },
+      "workerTerminationCode": 1,
+      "inputSourceRequestHashesVerified": true,
+      "positionMetadataMatchesStoredReplay": true
+    },
+    {
+      "receiptFile": "case2-before28-d2-old-5d342b4d31b82e38.json",
+      "receiptSha256": "6b2b8f84d66f74b5f910af4881d089258895f3c49c93452ec9b923b7792cbc87",
+      "requestKey": "5d342b4d31b82e3819ba1feae6cc5fcd8087a5e35497c40e020bb7ba78b2e47b",
+      "request": {
+        "anonymousCaseNumber": 2,
+        "beforeSeq": 28,
+        "depth": 2,
+        "topN": 5,
+        "timeoutMs": 15000
+      },
+      "model": "old",
+      "aiSourceSha256": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+      "status": "COMPLETED",
+      "originalStatePreservedReported": true,
+      "tacticalMetrics": {
+        "scope": "NEXT_LEGAL_CUT_ONLY_NOT_FULL_CONTINUATION_VALUE",
+        "method": "independent-canonical-playMove",
+        "complete": true,
+        "player": "WHITE",
+        "capturedNodes": 0,
+        "maxNodeLoss": 0,
+        "maxCoverageLoss": 3,
+        "worstNodeDifference": -1,
+        "legalReplies": 27,
+        "legalCutReplies": 5,
+        "opponentCanReply": true
+      },
+      "timesMs": {
+        "searchElapsed": 943.8388,
+        "tacticalElapsed": 34.16450000000009,
+        "workerElapsed": 1127.8095,
+        "totalWall": 1219.403
+      },
+      "workerTerminationCode": 1,
+      "inputSourceRequestHashesVerified": true,
+      "positionMetadataMatchesStoredReplay": true
+    },
+    {
+      "receiptFile": "case2-before30-d2-new-e00445e16abd7377.json",
+      "receiptSha256": "fb1487a061c7a954518b5ef4305a33a4529241cd294019a75673fc0baa613d56",
+      "requestKey": "e00445e16abd7377396327dff089ff9dd9deabebed9f5cf4c8dcb152c94bbe7c",
+      "request": {
+        "anonymousCaseNumber": 2,
+        "beforeSeq": 30,
+        "depth": 2,
+        "topN": 5,
+        "timeoutMs": 15000
+      },
+      "model": "new",
+      "aiSourceSha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+      "status": "COMPLETED",
+      "originalStatePreservedReported": true,
+      "tacticalMetrics": {
+        "scope": "NEXT_LEGAL_CUT_ONLY_NOT_FULL_CONTINUATION_VALUE",
+        "method": "independent-canonical-playMove",
+        "complete": true,
+        "player": "WHITE",
+        "capturedNodes": 0,
+        "maxNodeLoss": 0,
+        "maxCoverageLoss": 1,
+        "worstNodeDifference": -3,
+        "legalReplies": 32,
+        "legalCutReplies": 1,
+        "opponentCanReply": true
+      },
+      "timesMs": {
+        "searchElapsed": 826.9467999999999,
+        "tacticalElapsed": 13.69970000000012,
+        "workerElapsed": 993.3632,
+        "totalWall": 1076.3581
+      },
+      "workerTerminationCode": 1,
+      "inputSourceRequestHashesVerified": true,
+      "positionMetadataMatchesStoredReplay": true
+    },
+    {
+      "receiptFile": "case2-before30-d2-old-e86719b05f2858e9.json",
+      "receiptSha256": "a5762b5396abf13d48cc937ba97ae90d0ee350e975c3db23e42d358264280a10",
+      "requestKey": "e86719b05f2858e94c2c02d09910657cf6a47f491986f4f68a9c27fc688385e0",
+      "request": {
+        "anonymousCaseNumber": 2,
+        "beforeSeq": 30,
+        "depth": 2,
+        "topN": 5,
+        "timeoutMs": 15000
+      },
+      "model": "old",
+      "aiSourceSha256": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+      "status": "COMPLETED",
+      "originalStatePreservedReported": true,
+      "tacticalMetrics": {
+        "scope": "NEXT_LEGAL_CUT_ONLY_NOT_FULL_CONTINUATION_VALUE",
+        "method": "independent-canonical-playMove",
+        "complete": true,
+        "player": "WHITE",
+        "capturedNodes": 0,
+        "maxNodeLoss": 0,
+        "maxCoverageLoss": 1,
+        "worstNodeDifference": -3,
+        "legalReplies": 32,
+        "legalCutReplies": 1,
+        "opponentCanReply": true
+      },
+      "timesMs": {
+        "searchElapsed": 461.6918,
+        "tacticalElapsed": 16.706999999999994,
+        "workerElapsed": 636.0148999999999,
+        "totalWall": 729.6220999999999
+      },
+      "workerTerminationCode": 1,
+      "inputSourceRequestHashesVerified": true,
+      "positionMetadataMatchesStoredReplay": true
+    },
+    {
+      "receiptFile": "case2-before34-d2-new-467302d6c9c8e763.json",
+      "receiptSha256": "8b61fe9a078fc08a578cd966aff4f3654225677f1b589dbf220d95d8a00d8a72",
+      "requestKey": "467302d6c9c8e7635ed54e4b2721b2bed7dfcb89618397413bf5927b6437d104",
+      "request": {
+        "anonymousCaseNumber": 2,
+        "beforeSeq": 34,
+        "depth": 2,
+        "topN": 5,
+        "timeoutMs": 15000
+      },
+      "model": "new",
+      "aiSourceSha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+      "status": "COMPLETED",
+      "originalStatePreservedReported": true,
+      "tacticalMetrics": {
+        "scope": "NEXT_LEGAL_CUT_ONLY_NOT_FULL_CONTINUATION_VALUE",
+        "method": "independent-canonical-playMove",
+        "complete": true,
+        "player": "WHITE",
+        "capturedNodes": 0,
+        "maxNodeLoss": 3,
+        "maxCoverageLoss": 5,
+        "worstNodeDifference": -7,
+        "legalReplies": 28,
+        "legalCutReplies": 3,
+        "opponentCanReply": true
+      },
+      "timesMs": {
+        "searchElapsed": 809.7039,
+        "tacticalElapsed": 29.080799999999954,
+        "workerElapsed": 987.0589999999999,
+        "totalWall": 1071.4066
+      },
+      "workerTerminationCode": 1,
+      "inputSourceRequestHashesVerified": true,
+      "positionMetadataMatchesStoredReplay": true
+    },
+    {
+      "receiptFile": "case2-before34-d2-old-408fd81c32bd58c7.json",
+      "receiptSha256": "b5b3f2f10d5373f5d65f8847cbd9e0e884a6cd63ed34017e7de45f00d0d574b3",
+      "requestKey": "408fd81c32bd58c7d4e09baa41cc940a67632e30743a1e7e22db1f655ea91623",
+      "request": {
+        "anonymousCaseNumber": 2,
+        "beforeSeq": 34,
+        "depth": 2,
+        "topN": 5,
+        "timeoutMs": 15000
+      },
+      "model": "old",
+      "aiSourceSha256": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+      "status": "COMPLETED",
+      "originalStatePreservedReported": true,
+      "tacticalMetrics": {
+        "scope": "NEXT_LEGAL_CUT_ONLY_NOT_FULL_CONTINUATION_VALUE",
+        "method": "independent-canonical-playMove",
+        "complete": true,
+        "player": "WHITE",
+        "capturedNodes": 0,
+        "maxNodeLoss": 3,
+        "maxCoverageLoss": 5,
+        "worstNodeDifference": -7,
+        "legalReplies": 28,
+        "legalCutReplies": 3,
+        "opponentCanReply": true
+      },
+      "timesMs": {
+        "searchElapsed": 329.80289999999997,
+        "tacticalElapsed": 23.06140000000005,
+        "workerElapsed": 528.3516,
+        "totalWall": 626.7488000000001
+      },
+      "workerTerminationCode": 1,
+      "inputSourceRequestHashesVerified": true,
+      "positionMetadataMatchesStoredReplay": true
+    }
+  ],
+  "limitations": [
+    "Moves and canonical tactical numbers were not recomputed during this audit; their completeness and state preservation are verified against saved receipts and inspected tool semantics.",
+    "Seven positions and eight position/depth combinations come from one recorded game, not independent games or a win-rate benchmark.",
+    "Only the selected first move and its next legal cutting replies are evaluated; this is not full continuation value.",
+    "Historical server AIEngine provenance is absent, so the local baseline is not a proven historical server binary.",
+    "No final depth-4 result is part of these 13 receipts; prior timeouts remain separate evidence."
+  ]
+}

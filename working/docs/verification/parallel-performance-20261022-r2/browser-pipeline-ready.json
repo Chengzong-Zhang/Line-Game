@@ -1,0 +1,291 @@
+{
+  "status": "PASS",
+  "scope": "Real click events, default Canvas backend, module Workers, complete frozen baseline versus current pipeline; diagnostic small sample",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+  "hardwareConcurrency": 16,
+  "visibilityAtStart": "visible",
+  "timingScope": "exactReadyMs measures the state callback before animation-frame drawing; it is not screen latency. Display timings require a foreground scheduling window.",
+  "cases": [
+    {
+      "name": "hexagon-15-six",
+      "fromTurn": 72,
+      "rounds": [
+        {
+          "round": 1,
+          "variant": "baseline",
+          "samples": [
+            {
+              "revision": 73,
+              "drawMs": 4.5,
+              "inputMainMs": 87.4,
+              "boardDrawMs": 89.5,
+              "nextFrameMs": 90.3,
+              "firstTerritoryMs": 268.2,
+              "exactReadyMs": 430.2,
+              "fullTerritoryMs": 1285.1
+            },
+            {
+              "revision": 74,
+              "drawMs": 1.4,
+              "inputMainMs": 83.2,
+              "exactReadyMs": 398.3,
+              "boardDrawMs": 1032.3,
+              "firstTerritoryMs": 1032.3,
+              "fullTerritoryMs": 1032.3,
+              "nextFrameMs": 1032.9
+            },
+            {
+              "revision": 75,
+              "drawMs": 1.7,
+              "inputMainMs": 65.9,
+              "exactReadyMs": 309.6,
+              "boardDrawMs": 1009.7,
+              "firstTerritoryMs": 1009.7,
+              "fullTerritoryMs": 1009.7,
+              "nextFrameMs": 1010.4
+            },
+            {
+              "revision": 76,
+              "drawMs": 1.3,
+              "inputMainMs": 65.6,
+              "exactReadyMs": 353.6,
+              "boardDrawMs": 1001,
+              "firstTerritoryMs": 1001,
+              "fullTerritoryMs": 1001,
+              "nextFrameMs": 1001.7
+            }
+          ],
+          "workersCreated": 3,
+          "stalePaints": 0,
+          "exactSnapshots": true,
+          "coldFirst": {
+            "revision": 73,
+            "drawMs": 4.5,
+            "inputMainMs": 87.4,
+            "boardDrawMs": 89.5,
+            "nextFrameMs": 90.3,
+            "firstTerritoryMs": 268.2,
+            "exactReadyMs": 430.2,
+            "fullTerritoryMs": 1285.1
+          },
+          "warmMedian": {
+            "inputMainMs": 65.9,
+            "exactReadyMs": 353.6,
+            "nextFrameMs": 1010.4,
+            "boardDrawMs": 1009.7,
+            "firstTerritoryMs": 1009.7,
+            "fullTerritoryMs": 1009.7,
+            "drawMs": 1.4
+          }
+        },
+        {
+          "round": 1,
+          "variant": "optimized",
+          "samples": [
+            {
+              "revision": 73,
+              "drawMs": 2.6,
+              "inputMainMs": 97.3,
+              "exactReadyMs": 236.8,
+              "boardDrawMs": 907.9,
+              "firstTerritoryMs": 907.9,
+              "fullTerritoryMs": 907.9,
+              "nextFrameMs": 909.5
+            },
+            {
+              "revision": 74,
+              "drawMs": 1.1,
+              "inputMainMs": 67.1,
+              "exactReadyMs": 139.9,
+              "boardDrawMs": 1034.6,
+              "firstTerritoryMs": 1034.6,
+              "fullTerritoryMs": 1034.6,
+              "nextFrameMs": 1035.1
+            },
+            {
+              "revision": 75,
+              "drawMs": 2,
+              "inputMainMs": 78.2,
+              "exactReadyMs": 155.2,
+              "boardDrawMs": 1001.3,
+              "firstTerritoryMs": 1001.3,
+              "fullTerritoryMs": 1001.3,
+              "nextFrameMs": 1001.8
+            },
+            {
+              "revision": 76,
+              "drawMs": 2.1,
+              "inputMainMs": 71.6,
+              "exactReadyMs": 165.2,
+              "boardDrawMs": 1009.7,
+              "firstTerritoryMs": 1009.7,
+              "fullTerritoryMs": 1009.7,
+              "nextFrameMs": 1010.6
+            }
+          ],
+          "workersCreated": 3,
+          "stalePaints": 0,
+          "exactSnapshots": true,
+          "coldFirst": {
+            "revision": 73,
+            "drawMs": 2.6,
+            "inputMainMs": 97.3,
+            "exactReadyMs": 236.8,
+            "boardDrawMs": 907.9,
+            "firstTerritoryMs": 907.9,
+            "fullTerritoryMs": 907.9,
+            "nextFrameMs": 909.5
+          },
+          "warmMedian": {
+            "inputMainMs": 71.6,
+            "exactReadyMs": 155.2,
+            "nextFrameMs": 1010.6,
+            "boardDrawMs": 1009.7,
+            "firstTerritoryMs": 1009.7,
+            "fullTerritoryMs": 1009.7,
+            "drawMs": 2
+          }
+        },
+        {
+          "round": 2,
+          "variant": "optimized",
+          "samples": [
+            {
+              "revision": 73,
+              "drawMs": 1.6,
+              "inputMainMs": 74.1,
+              "exactReadyMs": 230.8,
+              "boardDrawMs": 940.7,
+              "firstTerritoryMs": 940.7,
+              "fullTerritoryMs": 940.7,
+              "nextFrameMs": 941.5
+            },
+            {
+              "revision": 74,
+              "drawMs": 2.2,
+              "inputMainMs": 74.6,
+              "exactReadyMs": 170,
+              "boardDrawMs": 1042.7,
+              "firstTerritoryMs": 1042.7,
+              "fullTerritoryMs": 1042.7,
+              "nextFrameMs": 1043.6
+            },
+            {
+              "revision": 75,
+              "drawMs": 2.1,
+              "inputMainMs": 89.5,
+              "exactReadyMs": 174.6,
+              "boardDrawMs": 1000.7,
+              "firstTerritoryMs": 1000.7,
+              "fullTerritoryMs": 1000.7,
+              "nextFrameMs": 1001.5
+            },
+            {
+              "revision": 76,
+              "drawMs": 2.6,
+              "inputMainMs": 78.6,
+              "exactReadyMs": 163.2,
+              "boardDrawMs": 1002.5,
+              "firstTerritoryMs": 1002.5,
+              "fullTerritoryMs": 1002.5,
+              "nextFrameMs": 1003.1
+            }
+          ],
+          "workersCreated": 3,
+          "stalePaints": 0,
+          "exactSnapshots": true,
+          "coldFirst": {
+            "revision": 73,
+            "drawMs": 1.6,
+            "inputMainMs": 74.1,
+            "exactReadyMs": 230.8,
+            "boardDrawMs": 940.7,
+            "firstTerritoryMs": 940.7,
+            "fullTerritoryMs": 940.7,
+            "nextFrameMs": 941.5
+          },
+          "warmMedian": {
+            "inputMainMs": 78.6,
+            "exactReadyMs": 170,
+            "nextFrameMs": 1003.1,
+            "boardDrawMs": 1002.5,
+            "firstTerritoryMs": 1002.5,
+            "fullTerritoryMs": 1002.5,
+            "drawMs": 2.2
+          }
+        },
+        {
+          "round": 2,
+          "variant": "baseline",
+          "samples": [
+            {
+              "revision": 73,
+              "drawMs": 1.6,
+              "inputMainMs": 67.5,
+              "exactReadyMs": 438.3,
+              "boardDrawMs": 926.2,
+              "firstTerritoryMs": 926.2,
+              "fullTerritoryMs": 926.2,
+              "nextFrameMs": 932.4
+            },
+            {
+              "revision": 74,
+              "drawMs": 1.2,
+              "inputMainMs": 77.7,
+              "exactReadyMs": 413.4,
+              "boardDrawMs": 1041.5,
+              "firstTerritoryMs": 1041.5,
+              "fullTerritoryMs": 1041.5,
+              "nextFrameMs": 1042.1
+            },
+            {
+              "revision": 75,
+              "drawMs": 1,
+              "inputMainMs": 93.1,
+              "exactReadyMs": 390,
+              "boardDrawMs": 1000.6,
+              "firstTerritoryMs": 1000.6,
+              "fullTerritoryMs": 1000.6,
+              "nextFrameMs": 1001.2
+            },
+            {
+              "revision": 76,
+              "drawMs": 1,
+              "inputMainMs": 109.7,
+              "exactReadyMs": 429.3,
+              "boardDrawMs": 999.5,
+              "firstTerritoryMs": 999.5,
+              "fullTerritoryMs": 999.5,
+              "nextFrameMs": 1000.4
+            }
+          ],
+          "workersCreated": 3,
+          "stalePaints": 0,
+          "exactSnapshots": true,
+          "coldFirst": {
+            "revision": 73,
+            "drawMs": 1.6,
+            "inputMainMs": 67.5,
+            "exactReadyMs": 438.3,
+            "boardDrawMs": 926.2,
+            "firstTerritoryMs": 926.2,
+            "fullTerritoryMs": 926.2,
+            "nextFrameMs": 932.4
+          },
+          "warmMedian": {
+            "inputMainMs": 93.1,
+            "exactReadyMs": 413.4,
+            "nextFrameMs": 1001.2,
+            "boardDrawMs": 1000.6,
+            "firstTerritoryMs": 1000.6,
+            "fullTerritoryMs": 1000.6,
+            "drawMs": 1
+          }
+        }
+      ]
+    }
+  ],
+  "visibilityAtEnd": "visible",
+  "displayTimingEligible": false,
+  "displayTimingQualification": "Frame scheduling is delayed in this environment. Use correctness and exact-result readiness only; do not interpret display timing as product performance."
+}

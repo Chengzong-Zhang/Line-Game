@@ -1,0 +1,33 @@
+{
+  "schema":"lifeline-hard-early-comparison-tactical-h0-static-review-v1",
+  "reviewer":"multiplayer_ui",
+  "status":"PASS_STATIC_GEOMETRY_AND_EXACT_FORMULA_REVIEW_NOT_EXECUTED",
+  "executionAdmitted":false,
+  "tacticalAdoptionStatus":"UNADMITTED",
+  "bindings":[
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-h0-draft.json","bytes":15915,"sha256":"da3dbd5a260882819bb7ae9f3f9253acc1cdb4201770422f0f02394bb663de40"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-h0-draft.md","bytes":4268,"sha256":"9104762771a9590167a0c74073109f8be26a2f529c23c19ee3e85aba5513ac84"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-root-domain-draft.json","bytes":11957,"sha256":"ce04771e3a18f84f99051ad067f2c90c1ad58863a6dbb09e839931e5e72b68c7"},
+    {"path":"web/web前端/GameEngine.js","bytes":107430,"sha256":"3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca"},
+    {"path":"web/web前端/MultiplayerSearch.js","bytes":20093,"sha256":"de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f"},
+    {"path":"web/web前端/MultiplayerHardValue.js","bytes":1976,"sha256":"53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb"}
+  ],
+  "method":"Independent manual coordinate and six-neighbor reasoning, source inspection and file metadata checks. The root-domain source was authored by this reviewer; the new h0 table and its complete occupied additions/components were independently derived and supplied by multiplayer_data. No game or enumeration code was executed.",
+  "mustFixFindings":[],
+  "checkedClaims":[
+    "All 25 rows match the existing complete root domain. Each MOVE adds exactly one BLACK node, while PASS leaves five. The three own-line promotions add no occupied point.",
+    "Every row's newly occupied points are the exact union of its visible connections to the original five BLACK nodes, excluding existing occupation. Existing visible BLACK-node pairs already have connections; nonattacking roots remove no enemy blocker, so subsequent crawl cannot unlock an additional old-to-old edge.",
+    "Original empty L23 touches BLACK/WHITE and R6 touches BLACK/PURPLE. All ordinary deletion shapes retain their declared connectivity and contact masks; the explicit right-region paths are valid neighbor paths.",
+    "Root (0,2) leaves L components of 3 BLACK-only and 15 BLACK/WHITE points. Root (0,4) leaves two separate BLACK-only triples and 7 BLACK/WHITE points. Root (0,6) leaves 9 BLACK-only points and the 5-point upper BLACK/WHITE chain. Listed sizes, coordinates and contact witnesses agree.",
+    "Every remaining empty component touches BLACK. BLACK reach is always 45-3-1=41; WHITE reach is 3 plus the BW component sizes; PURPLE reach is 1 plus the BP component sizes. This proves all displayed nodes/coverage/reach tuples, not native territory areas.",
+    "WHITE (1,6) remains empty and legal after every root, so no h0 root is terminal. The table correctly applies the fixed nonterminal evaluator rather than native terminal scoring.",
+    "Exact integer strength numerators follow S=15*nodes+8*coverage+20*reach. The denominator scale is 43*45*0.12=1161/5 for softmax and 43*45=1935 for margin. The ten listed integer numerator classes and margin numerators agree with the tuples."
+  ],
+  "scopeLimits":[
+    "Approximate decimal exponentials were read, not independently recomputed or interval-certified. The earlier D/G Taylor calculation was not rerun.",
+    "This receipt does not establish a complete-layer sticky winner, actual fallback anchor, root order, request coverage or selected packet; a separate argument is needed.",
+    "The fixed h0 evaluator is independent of route policy weights. The earlier V1 WHITE-policy reasoning applies only conditionally to V1; the current-source size9 default route correction must be bound separately and is not evidence of browser/model loading.",
+    "All later actual-policy and unrestricted outcomes remain unknown. No independent remote-player-threat case or full tactical admission is supplied."
+  ],
+  "reviewExecutionCounts":{"gameImports":0,"transformCalls":0,"enumerationScripts":0,"boardTraversalScripts":0,"nativeMetrics":0,"nativeScoring":0,"searches":0,"timedRequests":0,"scalarCodeRuns":0,"oldTaylorReruns":0}
+}

@@ -1,0 +1,196 @@
+{
+  "status": "PASS_BROWSER_MULTIPLAYER_112_REQUESTS",
+  "timestamp": "2026-10-22T14:56:28.419Z",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+  "sourceHashes": {
+    "GameEngine.js": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "AIWorker.js": "3bd4723944d66f27651733dabad4514afbcfd6a57e901b7dae2b877011678e7e",
+    "MultiplayerRuntime.js": "7b648c633ff1394e8c4ec6096eed23baa85e8231a0b72fa60cc79c9c5ba035b7",
+    "MultiplayerModel.js": "e045e67ae0c3789ca88e602727672b7807d92a92718770dfcf107fcd95321747",
+    "MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "ThreePlayerRuntime.js": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+    "ThreePlayerModels.js": "a8550793e8be9e58831f79f22af718c933ea99e1f7420b18053fe4d3a66ac3ca",
+    "ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+    "ThreePlayerSearchAI.js": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+    "ThreePlayerAI.js": "edfa92c657fa28a617f18586191a09686336af15843a8423a07b863743e0381b",
+    "HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "assets/research-ai/three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "assets/research-ai/three-player-search-v4-round12.json": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+    "assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "tests/multiplayer-browser.mjs": "9e87caf9caea3230972f08910e2ac8bbe665d24fbfe9e2f656674e4cfcc8f6e2",
+    "assets/research-ai/multiplayer-v1/manifest.json": "82b2ad48fb8e0f0074225558e87cbf5d97041a83679bebe103dc9d7f9092e7c5",
+    "assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32": "5bddac4bc411a01d263bb7deda410946c99bf24faa635578ec0db6bbcfc49508"
+  },
+  "rawReceipt": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\browser\\report-1792680988425.json",
+  "rawReceiptSha256": "be4e3fcaa2285efce9de31ec010fbfccf8edf172efa0b75c6dc4542edded57e5",
+  "measured": {
+    "requests": 112,
+    "minMs": 2.5,
+    "p50Ms": 229.19999998807907,
+    "p95Ms": 655.4000000357628,
+    "maxMs": 669.6999999880791,
+    "terminalScoringInterruptions": 4
+  },
+  "byDifficulty": {
+    "easy": {
+      "requests": 28,
+      "minMs": 3.399999976158142,
+      "p50Ms": 52.5,
+      "p95Ms": 199.20000004768372,
+      "maxMs": 234.30000001192093,
+      "terminalScoringInterruptions": 0
+    },
+    "medium": {
+      "requests": 28,
+      "minMs": 2.5,
+      "p50Ms": 45.30000001192093,
+      "p95Ms": 185.5999999642372,
+      "maxMs": 235.5,
+      "terminalScoringInterruptions": 0
+    },
+    "hard": {
+      "requests": 28,
+      "minMs": 28.799999952316284,
+      "p50Ms": 652.6999999880791,
+      "p95Ms": 656.8000000119209,
+      "maxMs": 658.3000000119209,
+      "terminalScoringInterruptions": 2
+    },
+    "ultimate": {
+      "requests": 28,
+      "minMs": 80.90000003576279,
+      "p50Ms": 652.6999999880791,
+      "p95Ms": 655.1999999880791,
+      "maxMs": 669.6999999880791,
+      "terminalScoringInterruptions": 2
+    }
+  },
+  "terminalThreats": [
+    {
+      "case": "terminal-threat-3-15",
+      "tier": "easy",
+      "elapsedMs": 10.5,
+      "completedDepth": null,
+      "terminalScoringInterrupted": false
+    },
+    {
+      "case": "terminal-threat-3-15",
+      "tier": "medium",
+      "elapsedMs": 15,
+      "completedDepth": null,
+      "terminalScoringInterrupted": false
+    },
+    {
+      "case": "terminal-threat-3-15",
+      "tier": "hard",
+      "elapsedMs": 652.3000000119209,
+      "completedDepth": 3,
+      "terminalScoringInterrupted": false
+    },
+    {
+      "case": "terminal-threat-3-15",
+      "tier": "ultimate",
+      "elapsedMs": 652.5,
+      "completedDepth": 3,
+      "terminalScoringInterrupted": false
+    },
+    {
+      "case": "terminal-threat-4-15",
+      "tier": "easy",
+      "elapsedMs": 92.69999998807907,
+      "completedDepth": null,
+      "terminalScoringInterrupted": false
+    },
+    {
+      "case": "terminal-threat-4-15",
+      "tier": "medium",
+      "elapsedMs": 94.69999998807907,
+      "completedDepth": null,
+      "terminalScoringInterrupted": false
+    },
+    {
+      "case": "terminal-threat-4-15",
+      "tier": "hard",
+      "elapsedMs": 657,
+      "completedDepth": 0,
+      "terminalScoringInterrupted": true
+    },
+    {
+      "case": "terminal-threat-4-15",
+      "tier": "ultimate",
+      "elapsedMs": 654.8999999761581,
+      "completedDepth": 0,
+      "terminalScoringInterrupted": true
+    },
+    {
+      "case": "terminal-threat-5-15",
+      "tier": "easy",
+      "elapsedMs": 234.30000001192093,
+      "completedDepth": null,
+      "terminalScoringInterrupted": false
+    },
+    {
+      "case": "terminal-threat-5-15",
+      "tier": "medium",
+      "elapsedMs": 235.5,
+      "completedDepth": null,
+      "terminalScoringInterrupted": false
+    },
+    {
+      "case": "terminal-threat-5-15",
+      "tier": "hard",
+      "elapsedMs": 658.3000000119209,
+      "completedDepth": 0,
+      "terminalScoringInterrupted": false
+    },
+    {
+      "case": "terminal-threat-5-15",
+      "tier": "ultimate",
+      "elapsedMs": 655.3999999761581,
+      "completedDepth": 0,
+      "terminalScoringInterrupted": false
+    },
+    {
+      "case": "terminal-threat-6-15",
+      "tier": "easy",
+      "elapsedMs": 104.59999996423721,
+      "completedDepth": null,
+      "terminalScoringInterrupted": false
+    },
+    {
+      "case": "terminal-threat-6-15",
+      "tier": "medium",
+      "elapsedMs": 103.20000004768372,
+      "completedDepth": null,
+      "terminalScoringInterrupted": false
+    },
+    {
+      "case": "terminal-threat-6-15",
+      "tier": "hard",
+      "elapsedMs": 653.3999999761581,
+      "completedDepth": 0,
+      "terminalScoringInterrupted": true
+    },
+    {
+      "case": "terminal-threat-6-15",
+      "tier": "ultimate",
+      "elapsedMs": 653.6999999880791,
+      "completedDepth": 0,
+      "terminalScoringInterrupted": true
+    }
+  ],
+  "checks": [
+    "real module Worker",
+    "selected model identity",
+    "request revision and player identity",
+    "canonical placement legality or explicit PASS",
+    "input state unchanged",
+    "start/end source and weight hashes stable",
+    "all replies below 1000 ms"
+  ],
+  "command": "node web/tools/summarize-multiplayer-browser.mjs \"C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\browser\\report-1792680988425.json\" \"docs/verification/multiplayer-20261022/browser-runtime-final.json\"",
+  "boundaries": "Desktop Chrome, 28 fixed states per tier: 3–6 players, initial sizes 5/9/15, 15-row mid/late positions, and four authentic pass-to-terminal threats. Not a universal hardware/state guarantee or a playing-strength result."
+}

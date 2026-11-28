@@ -1,0 +1,198 @@
+{
+  "createdAtUtc": "2026-10-22T15:25:22.126Z",
+  "scope": "Round 3 starts from completed round 2 dirty working tree; separate frozen evidence",
+  "branch": "codex/ai-improvement-recovery-20261021",
+  "head": "19221448d92798d88877b3b9a9c955c2da2a22bd",
+  "engineSha256": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+  "miniEngineSha256": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+  "files": [
+    {
+      "path": "web/web前端/AIEngine.js",
+      "sha256": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3"
+    },
+    {
+      "path": "web/web前端/AIStateProtocol.js",
+      "sha256": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2"
+    },
+    {
+      "path": "web/web前端/AIWorker.js",
+      "sha256": "3bd4723944d66f27651733dabad4514afbcfd6a57e901b7dae2b877011678e7e"
+    },
+    {
+      "path": "web/web前端/app.js",
+      "sha256": "b13bf07df4d8f8bd5377aa0b3b235a3fa679a83077926b22408442c1c0951ee2"
+    },
+    {
+      "path": "web/web前端/GameController.js",
+      "sha256": "3ad551e95cd030abc379941b90f2ee7fe4471d76cf26c58abb16dc396d23d298"
+    },
+    {
+      "path": "web/web前端/GameEngine.js",
+      "sha256": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0"
+    },
+    {
+      "path": "web/web前端/GuideContent.js",
+      "sha256": "155e750b16669d0df05adc1a5e00d5a830c8da978a7a3b5f53336cd09c05cb30"
+    },
+    {
+      "path": "web/web前端/HexFastSearchAI.js",
+      "sha256": "04860f6957f226a67c114bac3482c27b3bb6cda332f9fc26c45d6e76193698f8"
+    },
+    {
+      "path": "web/web前端/HexPlayerAI.js",
+      "sha256": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673"
+    },
+    {
+      "path": "web/web前端/HexPlayerRuntime.js",
+      "sha256": "c065ecf001c9b8aad75fb3de018c13bfeb4e1b0c1b84621291f08daa074b9270"
+    },
+    {
+      "path": "web/web前端/HexSearchAI.js",
+      "sha256": "48153c27c225247e6668b095b68d4978f389536a0ec266df9a9825efece34e78"
+    },
+    {
+      "path": "web/web前端/HexSearchOptions.js",
+      "sha256": "d82c0402a70156f38ce9504301bb01919c400a594aecaec831a1bb7cfb771f2d"
+    },
+    {
+      "path": "web/web前端/HintWorkerSession.js",
+      "sha256": "42d380e7e748006bb401b82088b649d43c32af611174292b22e81eec34c30515"
+    },
+    {
+      "path": "web/web前端/index.html",
+      "sha256": "d0b8c616eec9c5cdadfc7135b745b7c55a0f657900e78b1497959adab5cfa1f8"
+    },
+    {
+      "path": "web/web前端/LocalAIModes.js",
+      "sha256": "52ecf53c4aa958eb5e9188faedb35728947fb18a8f2431d81869ff2edd0c2bd8"
+    },
+    {
+      "path": "web/web前端/LocalGameSession.js",
+      "sha256": "3854b45666de983b62223acf38bdf704931751ea1b3cbcd400c67bddf123ae9b"
+    },
+    {
+      "path": "web/web前端/LocalPlayerSetup.js",
+      "sha256": "4d59e4fb0e646c359689a85ac528288eba747dcde8c505990c9564dfc5e252a6"
+    },
+    {
+      "path": "web/web前端/LocalUndo.js",
+      "sha256": "8844fce34d440128e0e57982b0903cfe85ddacce62fd4a353aae3f39be7528c7"
+    },
+    {
+      "path": "web/web前端/main.js",
+      "sha256": "e3531af7894ef1e1698d604b9d96a2e894f865a626fd2299ed9f62dbcd9e254d"
+    },
+    {
+      "path": "web/web前端/ModelFreeAI.js",
+      "sha256": "f17771f1af1b94ad637b61407e81af485f0c53b0137551a1eaf8a57d0eca01be"
+    },
+    {
+      "path": "web/web前端/MultiplayerModel.js",
+      "sha256": "e045e67ae0c3789ca88e602727672b7807d92a92718770dfcf107fcd95321747"
+    },
+    {
+      "path": "web/web前端/MultiplayerRollout.js",
+      "sha256": "92888e4ecb747b2e9a7324959a1b518677d2a1d9e1e5b1e6d462ce14340bf504"
+    },
+    {
+      "path": "web/web前端/MultiplayerRuntime.js",
+      "sha256": "be593410d382d5370107803bfb8d6884be47a049a4921c4d8c0adaab90a41f89"
+    },
+    {
+      "path": "web/web前端/MultiplayerSearch.js",
+      "sha256": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda"
+    },
+    {
+      "path": "web/web前端/NetworkManager.js",
+      "sha256": "41e83397247d144b00822318d879701b5c609984d5742f25cb8498df3dec198b"
+    },
+    {
+      "path": "web/web前端/OnlineApp.js",
+      "sha256": "66771072f8103ae068bcfa0807f921b048dd0f8e1b6c2ded3d0a38b6a5f8638e"
+    },
+    {
+      "path": "web/web前端/OnlineAppI18n.js",
+      "sha256": "5c48e85e33e8e98e689b61553b12fc34b4228b530ccd25042ec3638a5f85d6ef"
+    },
+    {
+      "path": "web/web前端/OnlineAppState.js",
+      "sha256": "05b00b786c6bad8719048b47b6554d72b25cbb65e868f779b34a84fb18940ab7"
+    },
+    {
+      "path": "web/web前端/OnlineRoomSync.js",
+      "sha256": "9164783f2626e9be9cecb115cae3828e7d0a2652849cf256342a0af6d169ae8c"
+    },
+    {
+      "path": "web/web前端/Renderer.js",
+      "sha256": "c318d960b5562840c16da0bdcadbd854a5f8b80860c93e2f2e89ca313f176048"
+    },
+    {
+      "path": "web/web前端/ReplayCodec.js",
+      "sha256": "14608dfac0b57d43488524e48ef81c4f61071ebef290a3fbb995f97ce7f094df"
+    },
+    {
+      "path": "web/web前端/ResearchAI.js",
+      "sha256": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039"
+    },
+    {
+      "path": "web/web前端/ResearchAIOptions.js",
+      "sha256": "0cc5e27993622422a9a5b77bf95750992d26e1fe1a7a26782d53606f3709fa1e"
+    },
+    {
+      "path": "web/web前端/smoke-test.html",
+      "sha256": "fd921bca332493f62a0f9ebaf680f04fd555b0a14173b142d3d8d67eb9398c95"
+    },
+    {
+      "path": "web/web前端/StartingPoints.js",
+      "sha256": "7b09547988a75cbccda06fbd554af8aaa18957f9b3029d772106894e4921894d"
+    },
+    {
+      "path": "web/web前端/StartingPointSetup.js",
+      "sha256": "36f8fa51286e2dd865862d7751f2d338d1b0cccc4a2aac9d10adfca428e2b1a6"
+    },
+    {
+      "path": "web/web前端/styles.css",
+      "sha256": "7a678bdb55eee3d98c489dc93a41a1c1e76feb572f6a0079f20f2d94467542ef"
+    },
+    {
+      "path": "web/web前端/TerritoryWorker.js",
+      "sha256": "aa41002ca435f0e8e6bf0467f1562402ccd9bc10f967d551f2d66b1c2f81f2ff"
+    },
+    {
+      "path": "web/web前端/TerritoryWorkerPool.js",
+      "sha256": "cd845530d2e44715089dff43c94b01895a7f699ed91e4f15ce16ff1dafc81be2"
+    },
+    {
+      "path": "web/web前端/TerritoryWorkerSession.js",
+      "sha256": "b1df4de597ee0f4d99ea08a961a0d70f6d1a34028c4aeeaf15493c73376f4cf8"
+    },
+    {
+      "path": "web/web前端/ThreePlayerAI.js",
+      "sha256": "edfa92c657fa28a617f18586191a09686336af15843a8423a07b863743e0381b"
+    },
+    {
+      "path": "web/web前端/ThreePlayerModels.js",
+      "sha256": "a8550793e8be9e58831f79f22af718c933ea99e1f7420b18053fe4d3a66ac3ca"
+    },
+    {
+      "path": "web/web前端/ThreePlayerRuntime.js",
+      "sha256": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f"
+    },
+    {
+      "path": "web/web前端/ThreePlayerSearchAI.js",
+      "sha256": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2"
+    },
+    {
+      "path": "web/web前端/ThreePlayerSearchOptions.js",
+      "sha256": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87"
+    },
+    {
+      "path": "web/web前端/TrainingContribution.js",
+      "sha256": "dfe81a35cc3db3610712ef6c9faf8940477f3adc30727f33f6c3ec3f2b4c7c74"
+    },
+    {
+      "path": "web/web前端/TutorialRunner.js",
+      "sha256": "5b310903b3a4e9848016f6338a5bda4a119ff4b34e4d2e06a86056ef246b10a4"
+    }
+  ]
+}

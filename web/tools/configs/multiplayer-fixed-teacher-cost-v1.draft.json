@@ -1,0 +1,38 @@
+{
+  "schema": "lifeline-fixed-teacher-job-v1",
+  "mode": "cost-calibration",
+  "dataRoot": "local_artifacts/multiplayer-20261023/late-data-v1",
+  "runtimeSourceRun": "local_artifacts/multiplayer-20261023/teacher-runtime-v5",
+  "selections": [
+    {
+      "path": "episodes/late-p3-s15-r0-train.json",
+      "sampleId": "late-p3-s15-r0-train-ply96"
+    },
+    {
+      "path": "episodes/late-p4-s15-r0-train.json",
+      "sampleId": "late-p4-s15-r0-train-ply96"
+    },
+    {
+      "path": "episodes/late-p5-s15-r0-train.json",
+      "sampleId": "late-p5-s15-r0-train-ply96"
+    },
+    {
+      "path": "episodes/late-p6-s15-r0-train.json",
+      "sampleId": "late-p6-s15-r0-train-ply96"
+    }
+  ],
+  "horizons": [
+    12,
+    24
+  ],
+  "responses": [
+    "medium",
+    "simple"
+  ],
+  "cellTimeMs": 30000,
+  "minimaxNodes": 1200,
+  "temperature": 0.12,
+  "maxWallSeconds": 1200,
+  "workerWallSeconds": 60,
+  "singleRoot": true
+}

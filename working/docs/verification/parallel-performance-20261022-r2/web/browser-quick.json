@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "scope": "local browser Canvas; no game rules or Worker performance claim",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+  "frames": 26,
+  "layerPixelComparisons": 114,
+  "cases": [
+    {
+      "name": "hexagon-15-six",
+      "samples": 48,
+      "previewPaintIncludesRasterReadback": true,
+      "readFrequently": false,
+      "previewPaintP50Ms": {
+        "baseline": 2.9,
+        "optimized": 2.6
+      },
+      "commandSubmitP50Ms": {
+        "baseline": 0.6,
+        "optimized": 0.4
+      },
+      "unchangedRefreshP50Ms": {
+        "baseline": 0.08,
+        "optimized": 0.08
+      }
+    }
+  ],
+  "gameSwitches": 2
+}

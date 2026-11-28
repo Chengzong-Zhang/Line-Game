@@ -1,0 +1,24 @@
+{
+  "status": "PASS_LATE_LAUNCH_PAUSE_AND_ORIGINAL_BUDGET",
+  "checks": [
+    "detached-supervisor-and-guard",
+    "duplicate-does-not-stop-active-worker",
+    "safe-PAUSE",
+    "same-absolute-budget-after-resume",
+    "guard-completion-before-original-deadline",
+    "byte-identical-episodes-after-resume"
+  ],
+  "pausedAtActions": 11,
+  "actions": 80,
+  "episodes": 2,
+  "budgetSha256": "d0556b7a1f3612818f73600e93747282f5dc295e5c2f706d3db5c02e4d9afe6d",
+  "originalDeadlineEpochMs": 1792690432278,
+  "launcherSha256": "747d90082b41703d3de698217cd9bc37b45497e7cede93c6752ad590c9c03b26",
+  "guardSha256": "1728594daddfcccce27dfcf84fece3d00ccd6e849b37b06241a402f17d326219",
+  "localFixtureRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-launch-check-ykYB51",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-late-launch.mjs"
+  ],
+  "boundary": "Small real-model reliability fixture; not large-board throughput or training evidence."
+}

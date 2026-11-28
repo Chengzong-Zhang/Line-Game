@@ -1,0 +1,15 @@
+{
+  "status": "PREPARED_NOT_UPLOADED",
+  "release_id": "web-frame-latency-20261021",
+  "artifact_hashes": {
+    "frontend-overlay.zip": "6a1bba28828dc3e1760b91ad33a2e3be521bebc60bc7edcb446199274ba1d70f",
+    "release-manifest.json": "734333b650be137d99ce4f5f61248b842962ae78d056bdaff72a1fbbbe56337a",
+    "bundle-receipt.json": "12432187de846d784007909fba94ea81b8a1e06d2cc5f7b7afaec5dfbb91c484",
+    "atomic_frontend_release.py": "49525fe31720e5abcaaa26a4aea2b957cc58ca177dec8c72a8f65cea0fec0fe4",
+    "remote-release.py": "f32dcefc8874c61a8ed3339f53bb817559452e0f0126e25d756e0e3ce73878b3"
+  },
+  "bootstrap_sha256": "7f4985145d5c196af66f06a657c258310b3f7969823b0c345bffc3ed639da739",
+  "runner_sha256": "072b5dacc6f818d7fc5db4aada6b304c3012d5c8f89953f908a9b30ef1e97f40",
+  "credentials_read_or_stored": false,
+  "interactive_authentication_required": true
+}

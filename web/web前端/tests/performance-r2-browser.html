@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIFELINE 第二轮实际点击与领土显示</title>
+<style>body{font:16px system-ui;background:#f6f1e8;color:#28334a;margin:24px}button{padding:12px 20px;background:#315ae9;color:white;border:0;border-radius:8px;font:inherit}#board{position:relative;width:min(960px,95vw);height:min(580px,65vh);margin:16px 0}pre{white-space:pre-wrap;background:white;padding:16px;border-radius:12px}</style>
+<h1>第二轮：实际点击到完整领土显示</h1>
+<p>比较本轮开始前与当前的完整 Controller、Renderer、引擎和真实 Worker。相同棋局、相同落点；不读写存档。</p>
+<button id="run">运行两端完整链路检查</button><p id="status">等待运行</p>
+<div id="board"><canvas id="canvas"></canvas></div><pre id="report">尚未运行</pre>
+<script type="module" src="./performance-r2-browser.mjs"></script></html>

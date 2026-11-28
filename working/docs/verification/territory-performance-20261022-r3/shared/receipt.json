@@ -1,0 +1,12 @@
+{
+  "status": "PASS-NATIVE-RESULTS-KNOWN-OVERRIDE-FAILURE",
+  "scope": "Frozen shared candidate only; integrated repairs and formal timings owned by parent",
+  "baselineSha256": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+  "candidateSha256": "40e012770ea36741099b4a4db02b6ebea4419a5df3ef05639872a74e73f2164e",
+  "verifierSha256": "1110c368268b1694d959f74d113913614ce3bef6e40ff746e5d06ec7d82d4e46",
+  "candidateStatus": "frozen; do not deploy standalone",
+  "fullDifferential": "PASS 316 positions and 1250 ordered territories",
+  "areaSpecialist": "PASS 800 cases; 26064 excluded sides independently checked; 7428 improving ordered pairs",
+  "legacyOverride": "FAIL frozen candidate: _getCoveredPoints calls 9 vs 11; parent integrating native-only cross-round wall cache",
+  "timingStatus": "DIAGNOSTIC-ONLY; parent will conduct formal integrated timing"
+}

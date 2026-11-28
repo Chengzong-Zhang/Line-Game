@@ -1,0 +1,20 @@
+{
+  "status": "SOURCE_BOUND",
+  "date": "2026-10-22",
+  "reports": [
+    "browser-quick.json",
+    "browser-full.json"
+  ],
+  "note": "Both browser runs used these renderer, harness, scenario and prepared baseline/fixture files; only report readout was performed by the parent agent.",
+  "sha256": {
+    "web/web前端/Renderer.js": "098137d623c5d3e9140f46ada435e7aa5fe083bbfb38b5c463e0d00fba1912a4",
+    "web/web前端/tests/web-render-cache-browser.mjs": "8faad7ed571b7dea73a14010657d627889b1984822719cfc92fd5a49baafa071",
+    "web/web前端/tests/web-render-cache-browser.html": "d1c07e5e013606b41c768a4bf78879033fadbdcba9906d7b39204c265794b817",
+    "web/web前端/tests/web-render-cache-scenarios.mjs": "89502e60e2d9db55c4b5b1c29447c42a8b304bb650dea6097805b84fc53cd24d",
+    "web/web前端/tests/.test-tmp/web-render-cache/Renderer.mjs": "143dbaa472ae88a3998a0df3050c7c8201628a0b5c49bb18e2b854a08ef07c28",
+    "web/web前端/tests/.test-tmp/web-render-cache/GameEngine.mjs": "cd2409dd18d29c81cc6cb092d9b1b65d5cdb1561eddef4e3018abfe79ed4d6bb",
+    "web/web前端/tests/.test-tmp/web-render-cache/snapshots.json": "6774a0099ae988d0491b93adaa380bd297358a84d722b8c6660a0d01bbb8cedc",
+    "docs/verification/parallel-performance-20261022/web/browser-quick.json": "eba1830f6998132808fa5923170652b8e03fadadea16551ab9eb01b65cf59dd0",
+    "docs/verification/parallel-performance-20261022/web/browser-full.json": "093894003bb49dc69b06d2528c5bda4944b1ec3626c0ad744990bf4871c6c759"
+  }
+}

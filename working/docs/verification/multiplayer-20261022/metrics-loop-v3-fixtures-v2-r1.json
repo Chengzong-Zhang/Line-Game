@@ -1,0 +1,107 @@
+{
+  "schema": "lifeline-metrics-loop-v3-native-fixtures-v2",
+  "status": "PASS_NATIVE_V3_FIXTURES",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\prepare-metrics-loop-v2-fixtures.mjs",
+    "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1"
+  ],
+  "maximumWallMs": 55000,
+  "rows": [
+    {
+      "name": "p3-native-v3-complete-prefix-replay",
+      "pass": true,
+      "players": 3,
+      "actionsReplayed": 128,
+      "snapshots": 3,
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-v3-fixtures-v2-r1\\p3-native-v3-complete-prefix-replay.json",
+        "sha256": "52ebd089b408ffd27c45353bbe9665c2d63d3a67dcb6beef293b54165c806bf4"
+      }
+    },
+    {
+      "name": "p4-native-v3-complete-prefix-replay",
+      "pass": true,
+      "players": 4,
+      "actionsReplayed": 128,
+      "snapshots": 3,
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-v3-fixtures-v2-r1\\p4-native-v3-complete-prefix-replay.json",
+        "sha256": "8d5a69592cf261dbf1de04fde7b5c4bf32cad9019d3edd5fd4f104b6b0de86dc"
+      }
+    },
+    {
+      "name": "p5-native-v3-complete-prefix-replay",
+      "pass": true,
+      "players": 5,
+      "actionsReplayed": 128,
+      "snapshots": 3,
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-v3-fixtures-v2-r1\\p5-native-v3-complete-prefix-replay.json",
+        "sha256": "4af0ce25e542611345a10cb2b4bcd2e978608c763c818af25fae0cbd08bce210"
+      }
+    },
+    {
+      "name": "p6-native-v3-complete-prefix-replay",
+      "pass": true,
+      "players": 6,
+      "actionsReplayed": 128,
+      "snapshots": 3,
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-v3-fixtures-v2-r1\\p6-native-v3-complete-prefix-replay.json",
+        "sha256": "9b459bd7c0cecbbdd5089cd9e40c2a5264e2ce61fbd49bb6dad94cd207cf5b7f"
+      }
+    }
+  ],
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "inputFixtureSha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+  "inputFixturePath": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+  "limits": [
+    "Native legal replay of existing actions under V3; no training or strength evaluation.",
+    "Batch mode suppresses display snapshots/scoring only; native legality, Superko, auto-skips and terminal fields remain active."
+  ],
+  "sourceHashes": {
+    "web/tools/experiments/metrics-loop-v2.manifest.json": "61d64985d7309fb19eb46a2c055e3d885f403b5fbf53e517096fc6f634254a43",
+    "docs/verification/multiplayer-20261022/metrics-loop-v2-verification-protocol.md": "8e068fee0ebde89ef3053cf1f72e995785f1f6ffd45fc2b24d469a0301184e37",
+    "web/tools/experiments/benchmark-metrics-loop-v2.mjs": "e7e6a45e6d57a11248a7ee726e7b7d5f28f094d01e86845d09f60f39221466fc",
+    "web/tools/experiments/generate-metrics-loop-v2.mjs": "8a6e49929322728bf21f339a219f53b6a79420dab36498ffbfd97c3f052f81da",
+    "web/tools/experiments/metrics-loop-v2-verification-common.mjs": "9257be3e7c8490a1ca53fe2e086b050d03c4a4359dbadfda03e387d73cbbe2dc",
+    "web/tools/experiments/MultiplayerMetricsLoopHardFallbackV2.generated.mjs": "ba518eabbd9cc8095fe4ba4c7c74b0cd85955a5605a95e31dd0edeb43131ac6f",
+    "web/tools/experiments/MultiplayerMetricsLoopHardRolloutV2.generated.mjs": "9951ffeee872a6b7a8d10d32c75aa0061cee3025fde37b650955b48f477daf9e",
+    "web/tools/experiments/MultiplayerMetricsLoopHardRuntimeV2.generated.mjs": "b00355ac316698842adc580222a78c347c46edff5a5e35416bf179bca6bb0f2b",
+    "web/tools/experiments/MultiplayerMetricsLoopSearchV2.generated.mjs": "407e13bb59730b2cfa8491c1c86ef76aec09539b026aea99deb5f46be39393ac",
+    "web/tools/experiments/MultiplayerMetricsLoopV1.mjs": "d176d2de086ea758f2902552b02745dff66c6cb7a3b87f89c2742f1e26c54c3c",
+    "web/tools/experiments/MultiplayerMetricsLoopV2.mjs": "f9c224ec1501697ced8ad3b10f91878cc304a615b2893bcf0dd4b61fb29612ff",
+    "web/tools/experiments/prepare-metrics-loop-v2-fixtures.mjs": "ce69150d05465917b459a9f0f72ba43c332460162e566fb2f9a1f394d51a3fd7",
+    "web/tools/experiments/verify-metrics-loop-v2.mjs": "abacd8cbc222121439f7eca84fc02348f857c12675025eff5d66f8237e2c7110",
+    "web/web前端/AIEngine.js": "fb77385d1676d1e32da704aa1cd81858986d1f34e2d1c74d08d42b32109b7359",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "web/web前端/assets/research-ai/three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "web/web前端/assets/research-ai/three-player-search-v4-round12.json": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+    "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "web/web前端/MultiplayerHardFallback.js": "0df510a7455f94c64d1d77db61b0acc31e14fefea661e83b2eb1c3e47e46a753",
+    "web/web前端/MultiplayerHardRollout.js": "3cdeeb39220041125038fcfe7c279740d14f84e1b563dd42416d3df121692c31",
+    "web/web前端/MultiplayerHardRuntime.js": "252452374945f9dcbb963a8201b83b163dbb8f8218542704aa20541c93f03c43",
+    "web/web前端/MultiplayerHardValue.js": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "web/web前端/MultiplayerNativeGeometry.js": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+    "web/web前端/MultiplayerSearch.js": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+    "web/web前端/ThreePlayerAI.js": "200c456a8e94198ce09dfa165af0f747960852ab7861a6e70ef8e01d77503a39",
+    "web/web前端/ThreePlayerSearchAI.js": "fbef96e73a25ef7378fbc0f5e73cb1eb9f4773813bf366eec8e3caa8a974ec34",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e"
+  },
+  "manifestSha256": "61d64985d7309fb19eb46a2c055e3d885f403b5fbf53e517096fc6f634254a43",
+  "workerSummary": {
+    "actionsReplayed": 512,
+    "snapshots": 12,
+    "playerCounts": 4
+  },
+  "workerTerminationExitCode": 0,
+  "workerTerminated": true,
+  "sourcesUnchanged": true,
+  "elapsedMs": 2570.757
+}

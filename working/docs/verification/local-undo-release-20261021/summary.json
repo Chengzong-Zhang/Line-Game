@@ -1,0 +1,13 @@
+{
+  "release_id": "web-local-undo-20261021",
+  "status": "PASS_CURRENT_DEPLOYMENT_HASHES_AND_HEALTH",
+  "public_url": "https://lifelinegame.cn/",
+  "verified_at": "2026-10-21T14:01:35.756316+00:00",
+  "public_overlay_files_verified": 28,
+  "server_runtime_files_verified": 87,
+  "public_manifest_sha256": "b0853e76e64383379adbfd948a8832230c6072a5daa841ad438c81e4b48bfbda",
+  "production_browser_interaction": "NOT_RUN_BROWSER_TRANSPORT_CLOSED",
+  "local_browser_interaction": "PASS_PRIOR_TURN_LOCAL_AND_FROZEN_CANDIDATE_NODE_CHECKS",
+  "rollback_command": "python3 /home/ubuntu/line-game/.deploy-artifacts/web-local-undo-20261021/atomic_frontend_release.py rollback --release-id web-local-undo-20261021",
+  "credentials_stored": false
+}

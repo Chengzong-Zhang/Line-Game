@@ -1,0 +1,218 @@
+{
+  "status": "PASS_MULTIPLAYER_ENGINE_UPGRADE_EQUIVALENCE_AND_NATIVE_DEADLINE",
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\runtime-pilot-v3\\frozen\\GameEngine.js": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\runtime-pilot-v3\\frozen\\MultiplayerRollout.js": "95afdcabfe421e1ca372d2e4dfa35546b9d2e1583692d09c5fb9d0adf721b329",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\runtime-pilot-v3\\frozen\\AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\runtime-pilot-v3\\frozen\\MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerRollout.js": "95afdcabfe421e1ca372d2e4dfa35546b9d2e1583692d09c5fb9d0adf721b329",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "C:\\coding\\py\\line game\\web\\web前端\\AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-engine-upgrade.mjs": "2c8e872c9fdff9db051884057044893be2024c318a2b3e935828144df7379a49"
+  },
+  "canonicalAndRootParity": [
+    {
+      "players": 3,
+      "prefix": 0,
+      "terminal": false,
+      "areas": {
+        "BLACK": 0,
+        "WHITE": 0,
+        "PURPLE": 0
+      },
+      "roots": 5,
+      "phases": 2
+    },
+    {
+      "players": 3,
+      "prefix": 6,
+      "terminal": false,
+      "areas": {
+        "BLACK": 0,
+        "WHITE": 0,
+        "PURPLE": 4
+      },
+      "roots": 4,
+      "phases": 2
+    },
+    {
+      "players": 3,
+      "prefix": 12,
+      "terminal": true,
+      "areas": {
+        "BLACK": 4,
+        "WHITE": 0,
+        "PURPLE": 4
+      },
+      "roots": 0,
+      "phases": 0
+    },
+    {
+      "players": 4,
+      "prefix": 0,
+      "terminal": false,
+      "areas": {
+        "BLACK": 0,
+        "WHITE": 0,
+        "PURPLE": 0,
+        "GREEN": 0
+      },
+      "roots": 13,
+      "phases": 2
+    },
+    {
+      "players": 4,
+      "prefix": 6,
+      "terminal": false,
+      "areas": {
+        "BLACK": 6,
+        "WHITE": 13,
+        "PURPLE": 0,
+        "GREEN": 0
+      },
+      "roots": 9,
+      "phases": 2
+    },
+    {
+      "players": 4,
+      "prefix": 12,
+      "terminal": false,
+      "areas": {
+        "BLACK": 7,
+        "WHITE": 23,
+        "PURPLE": 6,
+        "GREEN": 9
+      },
+      "roots": 12,
+      "phases": 2
+    },
+    {
+      "players": 5,
+      "prefix": 0,
+      "terminal": false,
+      "areas": {
+        "BLACK": 0,
+        "WHITE": 0,
+        "PURPLE": 0,
+        "GREEN": 0,
+        "ORANGE": 0
+      },
+      "roots": 13,
+      "phases": 2
+    },
+    {
+      "players": 5,
+      "prefix": 6,
+      "terminal": false,
+      "areas": {
+        "BLACK": 4,
+        "WHITE": 0,
+        "PURPLE": 0,
+        "GREEN": 0,
+        "ORANGE": 0
+      },
+      "roots": 9,
+      "phases": 2
+    },
+    {
+      "players": 5,
+      "prefix": 12,
+      "terminal": false,
+      "areas": {
+        "BLACK": 6,
+        "WHITE": 10,
+        "PURPLE": 5,
+        "GREEN": 4,
+        "ORANGE": 0
+      },
+      "roots": 12,
+      "phases": 2
+    },
+    {
+      "players": 6,
+      "prefix": 0,
+      "terminal": false,
+      "areas": {
+        "BLACK": 0,
+        "WHITE": 0,
+        "PURPLE": 0,
+        "GREEN": 0,
+        "ORANGE": 0,
+        "CYAN": 0
+      },
+      "roots": 11,
+      "phases": 2
+    },
+    {
+      "players": 6,
+      "prefix": 6,
+      "terminal": false,
+      "areas": {
+        "BLACK": 0,
+        "WHITE": 0,
+        "PURPLE": 0,
+        "GREEN": 0,
+        "ORANGE": 0,
+        "CYAN": 0
+      },
+      "roots": 15,
+      "phases": 2
+    },
+    {
+      "players": 6,
+      "prefix": 12,
+      "terminal": false,
+      "areas": {
+        "BLACK": 0,
+        "WHITE": 0,
+        "PURPLE": 7,
+        "GREEN": 0,
+        "ORANGE": 0,
+        "CYAN": 0
+      },
+      "roots": 11,
+      "phases": 2
+    }
+  ],
+  "totalComparedRoots": 114,
+  "complexTerminal": {
+    "fixtureSha256": "c26842259ca920fa3c707bbd10358650f56d60f9d16267311d0c79e987c85316",
+    "replayedActions": 128,
+    "genuinePasses": 3,
+    "interruptionWallMs": 180.3948,
+    "lookupCount": 64,
+    "scoreCalls": 1,
+    "interruptedInsideNativeScorer": true,
+    "terminalScoringInterrupted": true,
+    "suppliedFallbackRetained": true,
+    "callerUnchanged": true,
+    "privateMapGetRestored": true,
+    "memoAfterInterruption": {
+      "rawHits": 0,
+      "rawMisses": 1,
+      "bfsExactHits": 0,
+      "bfsDependencyHits": 0,
+      "bfsMisses": 0,
+      "geometryChanges": 0,
+      "rawEntries": 0,
+      "rawKeyCharacters": 0,
+      "rawCoordinateUnits": 0,
+      "bfsEntries": 0,
+      "bfsObstacleGroups": 0,
+      "bfsKeyCharacters": 0,
+      "bfsNumericUnits": 0
+    }
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-engine-upgrade.mjs",
+    "local_artifacts/multiplayer-20261022/runtime-pilot-v3/frozen",
+    "docs/verification/multiplayer-20261022/engine469-vs-frozen-v3-v1.json"
+  ],
+  "boundaries": [
+    "Twelve fixed small-board cases and one actual large terminal scorer; not a universal equivalence proof or latency bound.",
+    "Timeout starts on the first real scoring lookup and interrupts on lookup64; no artificial lookup loop replaces native scoring.",
+    "The old and new Engine versions use byte-identical Rollout/Search/AIEngine sources without a search time limit for parity."
+  ]
+}

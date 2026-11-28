@@ -1,0 +1,26 @@
+{
+  "status": "PASS_CORRECTNESS_TIMING_PENDING",
+  "date": "2026-10-22",
+  "source": "local_artifacts/territory-performance-20261022-r3/candidates/flood/GameEngine.js",
+  "productionModified": false,
+  "baselineSha256": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+  "candidateSha256": "b143c4539d3691e6dc529de01518567e58833d577215d2c961ce86c84e4aa155",
+  "checks": [
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-territory-flood-r3.mjs'",
+      "exitCode": 0,
+      "evidence": "verification.json"
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/engine-perf-r3.mjs' --candidate 'local_artifacts/territory-performance-20261022-r3/candidates/flood/GameEngine.js' --label flood --verify",
+      "exitCode": 0,
+      "evidence": "equivalence.json"
+    }
+  ],
+  "sha256": {
+    "web/web前端/tests/verify-territory-flood-r3.mjs": "341f66aa0ecf841190ac3fe0d0d87c69308a06680f6a9086268d52915b2e82d1",
+    "web/web前端/tests/engine-perf-r3.mjs": "0e1635d6abdf38c2f90001b61b5f3caf64db73852f33170e9adab28cee8261fc",
+    "docs/verification/territory-performance-20261022-r3/flood/verification.json": "432322e6cb4c73a6cf65e31f2315ead9b5f32d0135f40b7c66639871eec3332a",
+    "docs/verification/territory-performance-20261022-r3/flood/equivalence.json": "6274148b05a9092248df861525e4bf285ccf1fb54b37c7483b18faa6e3727e8e"
+  }
+}

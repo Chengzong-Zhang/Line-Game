@@ -1,0 +1,44 @@
+{
+  "status": "FAIL_LATE_CALIBRATION_V1_STARTUP_ZERO_ACTIONS",
+  "root": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-calibration-v1",
+  "state": {
+    "schema": "lifeline-supervisor-state-v1",
+    "identity": "3f0d43fb4bfc9d8cf629d9443a9a831ae907abdf13919bec370cddf258a0a45a",
+    "status": "STOPPED",
+    "attempts": 10,
+    "abnormal_exits": 0,
+    "no_progress_exits": 0,
+    "progress_units": 0,
+    "worker_identity": null,
+    "active_attempt": null,
+    "deadline_epoch_ms": 1792691115557,
+    "supervisor_pid": 75500,
+    "supervisor_lease_port": 35797,
+    "attempt_start_units": 0,
+    "worker_pid": null,
+    "updated_epoch_ms": 1792690527816
+  },
+  "files": {
+    "supervisor-state.json": "883fa63117140b2be1f5ab4b75b1abf84498b8899da9c6e5e8e145e8cf3239ed",
+    "absolute-budget.json": "d043778c6b5a29562eea5bf18fa4b49af439b76dd9eae40574a88fc702d582e8",
+    "supervised-job.json": "9358893c7bf08ec7e42fd37a391c45346fad5ac6fdf42d18bf12a45abe106a1c",
+    "STOP": "8867c5afaf8e20510d37ba2feefe05a290d33cce74176682f33632c0982477de"
+  },
+  "diagnosis": {
+    "workerPort": 43736,
+    "launcherPort": 49920,
+    "guardPort": 50289,
+    "supervisorPort": 35797,
+    "workerHostPort": 52749,
+    "observedListeningOwner": {
+      "pid": 6148,
+      "name": "ollama app.exe"
+    },
+    "noUnrelatedProcessStopped": true
+  },
+  "workerSpawned": false,
+  "actions": 0,
+  "checkpoints": 0,
+  "budgetPreserved": true,
+  "boundary": "No throughput, data generation or training result. v2 uses a distinct reviewed directory and budget after infrastructure repair."
+}

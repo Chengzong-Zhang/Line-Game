@@ -1,0 +1,11 @@
+{
+  "release_id": "web-board-shapes-20261021",
+  "archive_sha256": "9dd0af4ee3be1acf89f3472f508fe5d49b3c2998895941a8af72a6a60e88d5fa",
+  "archive_bytes": 185278,
+  "overlay_file_count": 29,
+  "predecessor_tree_sha256": "bc4d5affd71510e191e573d2f8680a346950024d2c87d0e6c3b725190a9dc272",
+  "candidate_tree_sha256": "32cb87394508d0827ba1145044a8388115d9372237c66373b0599c9c6dee1d63",
+  "credential_scan": "PASS",
+  "large_file_scan": "PASS",
+  "all_models_unchanged": true
+}

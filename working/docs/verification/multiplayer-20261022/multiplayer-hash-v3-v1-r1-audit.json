@@ -1,0 +1,212 @@
+{
+  "schema": "lifeline-multiplayer-hash-v3-record-audit-v1",
+  "status": "PASS_RECORD_AUDIT_8_OF_8",
+  "verification": {
+    "method": "Record-only Node.js audit; no game/search/runtime modules imported; no replay, enumeration, training or benchmark executed.",
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\multiplayer-hash-v3-v1-r1\\audit-readonly.mjs"
+    ],
+    "scriptSha256": "7b4907821e2787da47061bcf92db47596cdb54844944a49701c8426c1d8fa63b"
+  },
+  "evidence": {
+    "summary": {
+      "path": "docs/verification/multiplayer-20261022/multiplayer-hash-v3-v1-r1.json",
+      "bytes": 30216,
+      "sha256": "c2ef08d58a20b4674e617774b54142afdce5fccb993b5d91dec00e1bcdbee13e"
+    },
+    "outer": {
+      "path": "docs/verification/multiplayer-20261022/multiplayer-hash-v3-v1-r1-outer.json",
+      "bytes": 4877,
+      "sha256": "3127626bb1fc8dc4ee0e859099f06cdc0738cb735c9d87ca374ec8c45bd80a1c"
+    },
+    "journal": {
+      "path": "local_artifacts/multiplayer-20261023/multiplayer-hash-v3-v1-r1/cases.ndjson",
+      "bytes": 452536,
+      "sha256": "2319cf4df4cff9cae9999001f0ac083372ece6e38ca24c77b2a35fd89ffee4de"
+    }
+  },
+  "checks": {
+    "fixedCaseOrderAndUniqueJournalRows": true,
+    "summaryExactlyReconstructedFromJournal": true,
+    "candidatesOrderAndAllFinite16FeaturesExactAcrossVariants": true,
+    "attackClassificationRecomputedFromFrozenGrid": true,
+    "probeAndPerPlayerRoleCountsRecomputed": true,
+    "nonAttackOtherEdgeEntriesMatchFrozenEdgeSizes": true,
+    "evaluateInclusiveTimesSummedFromProbeRows": true,
+    "historicalFixtureProvenanceRehashedSeparately": true,
+    "currentSourcesAndEvidenceMatchBeforeAfterAndAuditRead": true,
+    "restorationAssertionsRecordedInSuccessfulHarness": true
+  },
+  "aggregate": {
+    "candidates": 652,
+    "featureScalarsPerVariant": 10432,
+    "attackProbes": 119,
+    "nonAttackProbes": 533,
+    "nativeHashCalls": 652,
+    "nativeHashMs": 93.63199999999671,
+    "nonAttackNativeHashMs": 72.38919999999703,
+    "evaluateInclusiveMs": 574.4349000000018,
+    "unmodifiedEnumerationMs": 638.6570999999999,
+    "instrumentedEnumerationMs": 589.0806000000002,
+    "nonAttackOtherEdgeReads": 2277,
+    "nonAttackOtherEdgeEntries": 77261,
+    "nativeHashShareOfInstrumentedEnumerationPct": 15.894599143138763,
+    "nonAttackHashShareOfInstrumentedEnumerationPct": 12.288505172296798
+  },
+  "rows": [
+    {
+      "id": "p3-s15-t96",
+      "candidates": 4,
+      "candidatesAndFeaturesSha256": "43ce8e8c1510ec1584374dd4b081fed74b68316769e90c02bbc0ca1aa9561f58",
+      "attackProbes": 4,
+      "nonAttackProbes": 0,
+      "nativeHashMs": 0.5557000000000016,
+      "nonAttackNativeHashMs": 0,
+      "instrumentedEnumerationMs": 9.861099999999993,
+      "unmodifiedEnumerationMs": 18.464600000000004,
+      "nativeHashShareOfInstrumentedEnumerationPct": 5.63527395523828,
+      "nonAttackOtherEdgeReads": 0,
+      "nonAttackOtherEdgeEntries": 0
+    },
+    {
+      "id": "p3-s15-t128",
+      "candidates": 11,
+      "candidatesAndFeaturesSha256": "b70101421602cb76670171461afadd56dc8a69f5b56019b3f85ef80dc02a7b14",
+      "attackProbes": 6,
+      "nonAttackProbes": 5,
+      "nativeHashMs": 0.9352999999999838,
+      "nonAttackNativeHashMs": 0.2512999999999863,
+      "instrumentedEnumerationMs": 22.29589999999999,
+      "unmodifiedEnumerationMs": 13.86360000000002,
+      "nativeHashShareOfInstrumentedEnumerationPct": 4.194941670890093,
+      "nonAttackOtherEdgeReads": 10,
+      "nonAttackOtherEdgeEntries": 560
+    },
+    {
+      "id": "p4-s15-t96",
+      "candidates": 62,
+      "candidatesAndFeaturesSha256": "5521b8508612a083f314fdcce9ee9ab5f31462dae4280a822c68024b18855fd2",
+      "attackProbes": 6,
+      "nonAttackProbes": 56,
+      "nativeHashMs": 10.074000000000183,
+      "nonAttackNativeHashMs": 8.883800000000065,
+      "instrumentedEnumerationMs": 59.329200000000014,
+      "unmodifiedEnumerationMs": 90.7533,
+      "nativeHashShareOfInstrumentedEnumerationPct": 16.979834550272347,
+      "nonAttackOtherEdgeReads": 168,
+      "nonAttackOtherEdgeEntries": 8232
+    },
+    {
+      "id": "p4-s15-t128",
+      "candidates": 29,
+      "candidatesAndFeaturesSha256": "55f23bc2021b1f81edc3b27e21fc4eabbf0af2ba037aa489e0c8ddb59765d653",
+      "attackProbes": 13,
+      "nonAttackProbes": 16,
+      "nativeHashMs": 4.981300000000317,
+      "nonAttackNativeHashMs": 2.6126000000002136,
+      "instrumentedEnumerationMs": 55.54570000000001,
+      "unmodifiedEnumerationMs": 65.98849999999999,
+      "nativeHashShareOfInstrumentedEnumerationPct": 8.96793091094417,
+      "nonAttackOtherEdgeReads": 48,
+      "nonAttackOtherEdgeEntries": 3712
+    },
+    {
+      "id": "p5-s15-t96",
+      "candidates": 168,
+      "candidatesAndFeaturesSha256": "a9b76884d4757dff710d7af7db7e8cdb9cc1f5ce4c1a71b66323b758b7ac6096",
+      "attackProbes": 30,
+      "nonAttackProbes": 138,
+      "nativeHashMs": 21.24389999999937,
+      "nonAttackNativeHashMs": 16.014799999999468,
+      "instrumentedEnumerationMs": 125.74130000000002,
+      "unmodifiedEnumerationMs": 137.64300000000003,
+      "nativeHashShareOfInstrumentedEnumerationPct": 16.894926328898592,
+      "nonAttackOtherEdgeReads": 552,
+      "nonAttackOtherEdgeEntries": 16698
+    },
+    {
+      "id": "p5-s15-t128",
+      "candidates": 109,
+      "candidatesAndFeaturesSha256": "655dbdbc149ac4cc6fba43b081c354b9fce27bf8c5eef797f40e2c2a4a36cae2",
+      "attackProbes": 18,
+      "nonAttackProbes": 91,
+      "nativeHashMs": 15.149599999998486,
+      "nonAttackNativeHashMs": 11.845999999998185,
+      "instrumentedEnumerationMs": 93.10300000000007,
+      "unmodifiedEnumerationMs": 98.1517,
+      "nativeHashShareOfInstrumentedEnumerationPct": 16.271870938636216,
+      "nonAttackOtherEdgeReads": 364,
+      "nonAttackOtherEdgeEntries": 14469
+    },
+    {
+      "id": "p6-s15-t96",
+      "candidates": 178,
+      "candidatesAndFeaturesSha256": "bb2f5187c8c8dc59cab174e1eaf3e84c923ac194b146876aa9a9e2ce4f4f03cb",
+      "attackProbes": 25,
+      "nonAttackProbes": 153,
+      "nativeHashMs": 20.914899999998397,
+      "nonAttackNativeHashMs": 17.232999999998583,
+      "instrumentedEnumerationMs": 127.49919999999997,
+      "unmodifiedEnumerationMs": 122.05229999999983,
+      "nativeHashShareOfInstrumentedEnumerationPct": 16.40394606397405,
+      "nonAttackOtherEdgeReads": 765,
+      "nonAttackOtherEdgeEntries": 20196
+    },
+    {
+      "id": "p6-s15-t128",
+      "candidates": 91,
+      "candidatesAndFeaturesSha256": "d13d9cc9adc62ee59a0a0486675ec6a696645bf279270d742fde3fddd8749233",
+      "attackProbes": 17,
+      "nonAttackProbes": 74,
+      "nativeHashMs": 19.77729999999997,
+      "nonAttackNativeHashMs": 15.547700000000532,
+      "instrumentedEnumerationMs": 95.7052000000001,
+      "unmodifiedEnumerationMs": 91.74009999999998,
+      "nativeHashShareOfInstrumentedEnumerationPct": 20.664812361292746,
+      "nonAttackOtherEdgeReads": 370,
+      "nonAttackOtherEdgeEntries": 13394
+    }
+  ],
+  "currentHashes": {
+    "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "web/web前端/AIEngine.js": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/MultiplayerSearch.js": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+    "web/web前端/MultiplayerNativeGeometry.js": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+    "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json": "759cae5fd80ec0fba3224b5924aa586d77c4c44c4fc7fe98942733b7d8703d53",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p3-native-v3-complete-prefix-replay.json": "52ebd089b408ffd27c45353bbe9665c2d63d3a67dcb6beef293b54165c806bf4",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p4-native-v3-complete-prefix-replay.json": "8d5a69592cf261dbf1de04fde7b5c4bf32cad9019d3edd5fd4f104b6b0de86dc",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p5-native-v3-complete-prefix-replay.json": "4af0ce25e542611345a10cb2b4bcd2e978608c763c818af25fae0cbd08bce210",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p6-native-v3-complete-prefix-replay.json": "9b459bd7c0cecbbdd5089cd9e40c2a5264e2ce61fbd49bb6dad94cd207cf5b7f",
+    "web/tools/experiments/profile-multiplayer-hash-v3-v1.mjs": "ec3af041e4e849b287f8a4a5dafc46545a149ccd24709132ce5f86fd05305ea7",
+    "web/tools/experiments/run-multiplayer-hash-v3-v1.ps1": "5921a8a8c5673f244be76249c7f250f1ad2adede6dbb806fdf15451b9e137b2e",
+    "docs/verification/multiplayer-20261022/multiplayer-hash-v3-v1-scope.md": "06e247d7b4d772be918aa01106f63fe8d7c83dc3746889868d667f695cdd12c1",
+    "C:\\Program Files\\nodejs\\node.exe": "780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b",
+    "web/web前端/MultiplayerHardRollout.js": "436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a",
+    "web/web前端/OnlineApp.js": "e457f236e9d5cbb6ae57a7eafd07b8b644211f915f0b22c09056626d1ee4db76"
+  },
+  "outer": {
+    "pid": 79540,
+    "creationFileTimeUtc": "134372388462281920",
+    "heldProcessHandle": true,
+    "exitCode": 0,
+    "reaped": true,
+    "timedOut": false,
+    "exitObservedMs": 2424.3493,
+    "closedMs": 2676.5703,
+    "executionCutoffMs": 23000,
+    "maximumMs": 25000,
+    "longJobAdmission": false
+  },
+  "limits": [
+    "Plain then instrumented is one ordered observation per state, not a randomized or repeated speed comparison; no optimization was tested.",
+    "Native hash timings exclude the outer feature reader but include _getEdges counter overhead. They cover board serialization, all edge lists and other hash fields, not opponent-edge work alone.",
+    "Opponent-edge removable time/fraction and optimization speedup were not measured; read or entry counts cannot establish either.",
+    "Native hash per-call timings and post-probe edge snapshots are absent from the journal: nativeHashMs and attacking edge-size totals are cross-checked as recorded aggregates, not independently re-timed/replayed.",
+    "Restoration is backed by the successful harness assertions and the static review; this audit does not rerun engine state restoration.",
+    "The 25-second outer value is a final acceptance boundary, not preemptive protection against blocked synchronous parent I/O. This run exited and was reaped within it.",
+    "Eight frozen size15 V3 states at turns96/128, with no rejected candidates in this run; no complete-game, browser, strength, universal-subsecond or long-job admission claim."
+  ]
+}

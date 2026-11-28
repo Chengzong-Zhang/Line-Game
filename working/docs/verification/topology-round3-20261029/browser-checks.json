@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-29",
+  "assetVersion": "20261029-topology-round3c",
+  "browser": "Codex in-app browser, controlled through cua_repl",
+  "productPreview": "http://localhost:18929/",
+  "isolatedQaOrigin": "http://127.0.0.1:18930/",
+  "visualFixturePage": "http://127.0.0.1:18929/tests/topology-round3-visual.html",
+  "preservedUserMatch": "The existing localhost match was not reset or played. Final reload returned to its red turn.",
+  "checks": [
+    {"name": "notch-screenshot-equivalent", "status": "PASS", "evidence": "notch.png", "details": "Screenshot-shaped synthetic display fixture: blue lower area and the off-board bottom notch are filled. Red upper region remains visible. This is not the original action history."},
+    {"name": "tetrahedron-screenshot-equivalent", "status": "PASS", "evidence": "tetrahedron.png", "details": "Legacy crossing display fixture renders continuous red interior instead of isolated small triangles. Existing v1 paths are preserved; new v2 crossings are covered by independent legal-action tests."},
+    {"name": "cone-surface-controls", "status": "PASS", "evidence": "cone.png", "details": "Real cone geometry, triangle grid and colored patch rendered. Pause rotation and zoom controls operated successfully."},
+    {"name": "sphere-surface", "status": "PASS", "evidence": "sphere-ai-terminal.png", "details": "Sphere geometry appeared in actual game settlement. The initial all-blue synthetic image was not used as proof of a legal game."},
+    {"name": "ordinary-board-markers", "status": "PASS", "evidence": ["triangle-markers.png", "hexagon-markers.png"], "details": "Real Renderer with two legal ordinary-board actions: player-colored protection rings, green legal diamonds and independent latest move highlights visible."},
+    {"name": "settings-order", "status": "PASS", "evidence": "settings.png", "details": "Observed DOM: grid-size parent next sibling is settings-grid-item-wide topology-setup-slot. Actual screenshot shows topology controls immediately below size."},
+    {"name": "even-size-disclosure", "status": "PASS", "details": "Selected sphere size 6; UI explicitly showed selected size 6, actual subdivision point count 5."},
+    {"name": "opening-guard", "status": "PASS", "evidence": "opening-guard.png", "details": "Sphere size 5 with four human players rejected before game creation, named the blocked players and suggested increasing size, reducing players or adjusting starts."},
+    {"name": "sphere-ai-match", "status": "PASS", "evidence": "sphere-ai-terminal.png", "details": "Size 5, two topology-generic AIs in actual product UI reached draw 4:4 and a rotatable sphere settlement."},
+    {"name": "cone-ai-match", "status": "PASS", "evidence": "cone-ai-terminal.png", "details": "Two topology-generic AIs reached red win 7:20, 26 recorded actions; rotatable cone settlement visibly displayed red territory. Candidate board hash 4caf512a5567850d5285bf0a62c71dddd92d2f1d5ec94d0898a7990097e6ef8f."},
+    {"name": "refresh-and-replay", "status": "PASS", "details": "Final version reload directly restored cone terminal score 7:20 without first-time tutorial. Replay opened at 26/26, moved to 0/26, and exit restored the same terminal score and cone surface."},
+    {"name": "random-size-15", "status": "PASS", "details": "Clicking generate at size 15 produced a valid map immediately, no seed input. Visible JSON showed random-board-v2/simple-rays-v2, max lattice coordinate 14 and 161 vertices. This changed only the next-game draft."},
+    {"name": "preview-availability", "status": "PASS", "details": "Final original localhost preview reloaded and rendered the saved match. The visual comparison tab also remained open. Direct loopback HTTP check with proxy bypass returned 200; original listener 127.0.0.1:18929 PID 73140 retained. Isolated QA port 18930 was stopped after validation."}
+  ],
+  "screenshotDirectory": "working/local_artifacts/topology-round3-20261029",
+  "notClaimed": ["Original screenshot action-history replay", "Mobile-device acceptance", "Remote deployment", "WeChat acceptance", "Remote two-client authoritative topology match", "AI playing-strength evaluation"]
+}

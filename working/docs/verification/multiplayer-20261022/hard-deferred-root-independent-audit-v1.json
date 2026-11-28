@@ -1,0 +1,98 @@
+{
+  "schema": "lifeline-hard-deferred-root-independent-receipt-audit-v1",
+  "status": "PASS_FILE_HASH_COVERAGE_AND_ARITHMETIC_AUDIT",
+  "auditedAt": "2026-10-22T21:03:08.776Z",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\audit-hard-deferred-root-receipts-v1.mjs",
+    "docs/verification/multiplayer-20261022/hard-deferred-root-independent-audit-v1.json"
+  ],
+  "auditorSha256": "68cc2f51e329db96a2ffece24e58ee6d6212fe18c5fef669ee2db21f7720306c",
+  "inputs": {
+    "web/tools/experiments/hard-deferred-root-v1.manifest.json": "8f1200906fd127a86500572413585824e4fdb6f2f2d72bf76f8c4b0d665f3da7",
+    "web/tools/experiments/verify-hard-deferred-root-v1.mjs": "7d4ac5b6785ad66c93005eb42ef61616ba37d35136bcbd6f40c9b27c125e1bc1",
+    "web/tools/experiments/benchmark-hard-deferred-root-v1.mjs": "06a9e3d88811443e9e2db559d082bb8de2410f34b3089dcfcd7b80ac8b83a34c",
+    "web/tools/experiments/hard-heuristic-anytime-v2.manifest.json": "8d89b9074be7a79b706a345eedfeda2d174337061e9424ebe8ff526ba41668bc",
+    "docs/verification/multiplayer-20261022/hard-deferred-root-correctness-v1.json": "5158856a3d96d2b0cc663962498db8cb288e5f4d8f54c0181e765598aaac7795",
+    "docs/verification/multiplayer-20261022/hard-deferred-root-large-latency-v1.json": "9db7419a24a0d9830353eb1cd6b0e7ef777a4cae8aa998d60e4ec6ede2e11365",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e"
+  },
+  "currentManifestSourcesChecked": 34,
+  "correctnessCases": 12,
+  "decisions": 24,
+  "summary": {
+    "baseline-hard": {
+      "requested": 12,
+      "complete": 12,
+      "belowSecond": 12,
+      "candidateCount": 56,
+      "maxMs": 653.4434000000001,
+      "fallbackOnly": 9,
+      "completedComparisons": 8
+    },
+    "candidate-hard": {
+      "requested": 12,
+      "complete": 12,
+      "belowSecond": 12,
+      "candidateCount": 58,
+      "maxMs": 654.8931999999986,
+      "fallbackOnly": 9,
+      "completedComparisons": 10
+    }
+  },
+  "byPlayerCount": {
+    "baseline-hard": {
+      "3": {
+        "decisions": 3,
+        "completedComparisons": 8,
+        "fallbackOnly": 0
+      },
+      "4": {
+        "decisions": 3,
+        "completedComparisons": 0,
+        "fallbackOnly": 3
+      },
+      "5": {
+        "decisions": 3,
+        "completedComparisons": 0,
+        "fallbackOnly": 3
+      },
+      "6": {
+        "decisions": 3,
+        "completedComparisons": 0,
+        "fallbackOnly": 3
+      }
+    },
+    "candidate-hard": {
+      "3": {
+        "decisions": 3,
+        "completedComparisons": 10,
+        "fallbackOnly": 0
+      },
+      "4": {
+        "decisions": 3,
+        "completedComparisons": 0,
+        "fallbackOnly": 3
+      },
+      "5": {
+        "decisions": 3,
+        "completedComparisons": 0,
+        "fallbackOnly": 3
+      },
+      "6": {
+        "decisions": 3,
+        "completedComparisons": 0,
+        "fallbackOnly": 3
+      }
+    }
+  },
+  "boundaries": [
+    "File-only independent review of existing evidence; no AI/engine execution, native replay or timing rerun by this auditor.",
+    "The baseline in these latency receipts is frozen Hard V2, not the old canonical Hard.",
+    "All 9 size15 positions for 4-6 players remained fallback-only with zero root comparisons in both variants.",
+    "All size15 cases use complete linear fallback (including 3 players); the deferred-root flag is eligible. The size5 3-player adapter test uses v4 and must not be extrapolated to size15.",
+    "The 2 additional comparisons occurred only in 3-player states; this single timing run is insufficient for a statistical or causal optimization gain claim.",
+    "Same-work equality is covered only by the four recorded size5 cases, not a theorem for arbitrary states.",
+    "These receipts do not establish strength preservation, model qualification, production integration, browser responsiveness or a universal one-second guarantee."
+  ]
+}

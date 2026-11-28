@@ -1,0 +1,49 @@
+{
+  "status": "PASS_SUPERVISED_CANONICAL_AUDIT_CRASH_RECOVERY",
+  "run": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-audit-launch-recovery-v1",
+  "supervisor": {
+    "schema": "lifeline-supervisor-state-v1",
+    "identity": "ea5b7f5321d5c6784d352b630ab31991caee4478e7b3894eed571c87fc8b2e5a",
+    "status": "COMPLETE",
+    "attempts": 2,
+    "abnormal_exits": 1,
+    "no_progress_exits": 0,
+    "progress_units": 2,
+    "worker_identity": "ebc2bf1fdd87a9f81e48db6bae12cc45907d7d1b73821f834fc7a870bbada6b0",
+    "active_attempt": null,
+    "deadline_epoch_ms": 1792691946143,
+    "supervisor_pid": 62500,
+    "supervisor_lease_port": 22578,
+    "attempt_start_units": 1,
+    "worker_pid": null,
+    "updated_epoch_ms": 1792691347913
+  },
+  "guard": {
+    "schema": "lifeline-original-deadline-guard-v1",
+    "status": "COMPLETE_BEFORE_ORIGINAL_DEADLINE",
+    "run": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-audit-launch-recovery-v1",
+    "originalDeadlineEpochMs": 1792691945953,
+    "stopMarkerAtEpochMs": 1792691935953,
+    "supervisorIdentity": "ea5b7f5321d5c6784d352b630ab31991caee4478e7b3894eed571c87fc8b2e5a",
+    "workerIdentity": "ebc2bf1fdd87a9f81e48db6bae12cc45907d7d1b73821f834fc7a870bbada6b0",
+    "startedEpochMs": 1792691347002,
+    "pid": 97100,
+    "guardSha256": "1728594daddfcccce27dfcf84fece3d00ccd6e849b37b06241a402f17d326219",
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-deadline-guard.mjs",
+      "--run-root",
+      "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-audit-launch-recovery-v1",
+      "--deadline-ms",
+      "1792691945953"
+    ],
+    "supervisorStatus": "COMPLETE",
+    "finishedEpochMs": 1792691348045,
+    "progressUnits": 2,
+    "completedWithinOriginalDeadline": true
+  },
+  "launcherSha256": "3079dcfa606c60ade5cbb6e3738f4f77943ecb26c3ebe52954d55054435a1fac",
+  "auditorSha256": "bfe2f0f7aadb91d3faa776cca3cac5383b3aa600348f7c10c26d6d4a3efc0a1c",
+  "reportSha256": "193a342559acf5042c87ad1dec91828ba310dc7258eb0bb7b9bcdb9548511328",
+  "command": "node web/tools/multiplayer-late-audit-launch.mjs local_artifacts/multiplayer-20261023/late-recovery-JildFT/clean local_artifacts/multiplayer-20261023/late-audit-launch-recovery-v1/report.json local_artifacts/multiplayer-20261023/late-audit-launch-recovery-v1 --recovery-probe"
+}

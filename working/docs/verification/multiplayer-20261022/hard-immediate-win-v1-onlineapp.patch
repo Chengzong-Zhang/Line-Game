@@ -1,0 +1,5 @@
+--- a/web/web前端/OnlineApp.js
++++ b/web/web前端/OnlineApp.js
+@@ -2 +2 @@
+-import { createLocalAIWorker } from "./LocalAIWorkerFactory.js?v=20261023-hardbundle5-defense";
++import { createLocalAIWorker } from "./LocalAIWorkerFactory.js?v=20261023-hardbundle6-terminal-win";

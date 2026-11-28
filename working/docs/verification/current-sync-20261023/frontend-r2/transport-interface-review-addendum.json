@@ -1,0 +1,75 @@
+{
+  "status": "PASS_READ_ONLY_TRANSPORT_R2_INTERFACE_AUDIT_ADDENDUM",
+  "observedAtUtc": "2026-10-22T17:41:48.082093+00:00",
+  "release_id": "web-current-sync-20261023-r2",
+  "scope": "Read-only review of added release identity, collector descriptor, helper and current collector source guards, plus binding to generated transport artifacts.",
+  "reviewed_sources": {
+    "docs/verification/current-sync-20261023/release-r2/prepare-transport.py": "b79d042cf6c3c6b980e850e15c372d835d9bdf22fed2a8d2aaad6ff276900b7f",
+    "docs/verification/current-sync-20261023/release-r2/transport-preparation.json": "da9b6f71e97f9c0ea8680b717d70b424bed96715287c7369e11b85e5f58e6e3d",
+    "docs/verification/current-sync-20261023/release-r2/remote-release.py": "3c51c7f4d0b0d81a467276a1c945a2acd486d586dc4423f6684049aa93920445",
+    "docs/verification/current-sync-20261023/release-r2/backend/collector-package.json": "0ccc1eb6107f15fbfc3a735e42375a47f67fb6f6fe87c7789f3a73f6b49e388c",
+    "docs/verification/current-sync-20261023/frontend-r2/transport-interface-review.json": "d5f52c53245d06f75652a73b8813b370987581627537392de8a64e53fce6457b"
+  },
+  "previous_review_preserved": true,
+  "remote_release_unchanged_from_previous_review": true,
+  "checks": {
+    "four_metadata_release_ids_equal_expected": true,
+    "archive_receipt_readiness_transport_hashes_equal": true,
+    "manifest_readiness_transport_hashes_equal": true,
+    "collector_descriptor_status_expected": true,
+    "collector_local_and_remote_r2_paths_match": true,
+    "four_collector_transfer_hashes_equal_descriptor_and_current_bytes": true,
+    "eight_helper_hashes_equal_descriptor_transport_and_current_bytes": true,
+    "eight_mapped_collector_source_hashes_equal_descriptor": true,
+    "bootstrap_and_runner_hashes_equal_transport_receipt": true,
+    "bootstrap_literal_hash_maps_equal_transport_receipt": true,
+    "all_embedded_artifact_bytes_match_literal_hash_maps": true
+  },
+  "frontend_bindings": {
+    "archive_sha256": "e127bcc58c594dd4a7f14cbf4957bb78884ac7b2ed8460482a71cb3fc84453f6",
+    "manifest_sha256": "9361a392f17ef1cfe7ad901949d3c28c89d91d054df0892db718bb37d4a72e7f",
+    "bundle_receipt_sha256": "063edf7ac6e1df9496dd1bee0d923bc3ccd4e4ba15ac7c5ac3aac8e456373ad3"
+  },
+  "transport_bindings": {
+    "bootstrap_sha256": "c4dc464cc5f82d5d97ff16cc0c4e58a9db8fe9c79b4aaf904b996881ce186710",
+    "runner_sha256": "52a37e38bd4e4de2fd4012d53e4a19220f6d8f2382280dd4a4ba4a8dcd39abe3"
+  },
+  "collector_transfer_hashes": {
+    "bundle.zlib": "527b323473846df01628ae512afde4854f892de3109c2ff559381c252ee25e2a",
+    "activate.py": "8ae977d5debf4890163b67d06b3375a44e5c72480b9a70db5e73c480debcd5e3",
+    "unpack.py": "e4590e81d205fc84ade6f092fae5d471c88bcadc0d48bab34b7ea032ed4ed076",
+    "launch.py": "0ca1a4f8a9c607c0dd24a8b5f5b7f606fe3ad48e4252f14678ff5f0ba32ba1eb"
+  },
+  "collector_helper_hashes": {
+    "preflight-wechat-engine.py": "45a3faee5c63c04d04c2d630d2cb19573c085cdd1779a7626512d5cca1a6e02b",
+    "guard-wechat-engine.py": "9b59a2ea323a966b9382bb602619bb28933dce716beddea493be879aaae0f260",
+    "compare-service-engine.mjs": "20121f726d3e64d79dcbf0368fd26b49b684629ace372863ea6982b55eee4a31",
+    "profile-source-baseline.json": "484e3d2d65d4fefde6220ff5283f5de3937c3b590ddba288f5f18eb1fcd7e76d",
+    "server-regression.json": "c91d9513b399a2908adbab38a1d5bafdeb77d92efa2dccedddde2ac0dad60f06",
+    "profile-release-lock.py": "a013114bc31585ce542b7f4a6eaa3dd1bfafe88649f0745a23814ec092383c00",
+    "replace-wechat-engine.py": "1057f754439792bbea091468156e3f11884b24d978c8a4cda72a0b9ae0940c46",
+    "bind-collector-site.py": "06f1469d8d510d90768e7be5e58a06c841ad01d2366e17b64d59e099fed5a18d"
+  },
+  "collector_current_source_hashes": {
+    "web/backend/training_contributions.py": "5760fee90efd5972952b92404093312064de27a81419441372613a736937f15d",
+    "web/backend/contribution_asgi.py": "dd27fa684f01c5a755481766696b532ec4f3abb991bd75d5e3a00a303b8a2d04",
+    "web/tools/validate_contribution.mjs": "1d5de94949161e2f0f713fc224f8fd555954ce667b8a4645f8400385bc2dc166",
+    "web/tools/training_contribution_schema.mjs": "cf1b98f83c3265145f58fd505ac97bae5f7ad2144962864c052f848b1154983c",
+    "web/web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "web/web前端/ReplayCodec.js": "76b5bdef75adb1b91a7e61c9e085c651f78cf5e825bbd429de99535a2124e923",
+    "web/web前端/StartingPoints.js": "7b09547988a75cbccda06fbd554af8aaa18957f9b3029d772106894e4921894d",
+    "web/web前端/ResearchAI.js": "5a6a184947c6ef2d0be1d964e5d554f9841081d9df427eae04bb1f3821fe7166"
+  },
+  "generated_package_metadata_exception": {
+    "path": "web/package.json",
+    "descriptor_sha256": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae",
+    "reason": "Generated minimal package metadata, intentionally outside direct current-source mapping; this addendum does not extend the prior package audit."
+  },
+  "method": "Read and hash existing files; parse generated bootstrap assignments with ast.literal_eval and decode embedded bytes in memory. No generator or generated program was executed.",
+  "findings": [],
+  "limits": [
+    "No new test suite, packaging, SSH, deployment, or network operation executed in this audit.",
+    "Collector descriptor test results are referenced as existing evidence, not rerun or upgraded to current server/device acceptance.",
+    "Transport preparation remains PREPARED_NOT_UPLOADED in its bound receipt; live deployment is owned by the root task."
+  ]
+}

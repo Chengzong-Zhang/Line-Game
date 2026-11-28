@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_NOT_RUN",
+  "schema": "lifeline-resource-only-multiplayer-warmup-v1",
+  "sourceHashes": {
+    "../../web前端/AIWorker.js": "67de533cd4f2ba790ae21993cdad69a97d5b730e51719f4fe76c076e7b0882a6",
+    "../../web前端/OnlineApp.js": "4b7559ca8aa9ff03bcd9c44652e90bf5c65ffe9d883b6cb4f7a41d9061b7d2aa",
+    "../../web前端/LocalAIModes.js": "52ecf53c4aa958eb5e9188faedb35728947fb18a8f2431d81869ff2edd0c2bd8",
+    "../../web前端/MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "./MultiplayerAIWarmup.candidate.mjs": "c33d6425f4272c3e7cd294076305797497852e994dfee56d2473f69e34a62978",
+    "./prepare-multiplayer-warmup-v1.mjs": "eaacb57c8d6a61646a1196255000c086601766bbf206239ea4182c0f5a242777",
+    "./verify-multiplayer-warmup-v1.mjs": "b38f269d47facc14a68578543223d78902c290d0e2049988e8efe5803f62689c",
+    "./AIWorkerWarmupOracle.generated.mjs": "c87a88edffa5ae457f141f1f9d21300b050e2ff6f6dfbf42b826c6d9c6be2c60",
+    "./AIWorkerWarmup.generated.mjs": "590003b9a55307feb637f693cd60318ebe08668d839c08912ce48243d215e805",
+    "./AIWorkerWarmup.production.js": "d27211d121c3e17fdfaa94bf6a52ab1c94a323c0077748a4414f942fc69d961a",
+    "./OnlineAppWarmup.production.js": "e31fceeb27aefa674313c28271e5b60a9369f58a2121ec9058a362884f2c7fb3",
+    "./MultiplayerAIWarmup.production.js": "af0919c63fdd466077c95c4424888ace0820d87203053b14c689fa0216bd1078"
+  },
+  "scope": "Only active local 3–6 player multiplayer profiles on a human turn. No board/history message, no search, no READY/RESULT/ERROR during prewarm. COMPUTE branch byte-exact.",
+  "failures": "WARMUP_FAILED or native onerror may drop only an idle matching Worker; keep scheduled AI timer and request flags. A live formal request follows its original result/error handling."
+}

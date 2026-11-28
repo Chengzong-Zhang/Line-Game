@@ -1,0 +1,202 @@
+{
+  "identity": "00909e0fca08343a58f225a4c0d8175dee42204a891d451e7f3504256ff84183",
+  "evidenceTier": "application-evaluation; bounded to frozen models, seeds and sizes",
+  "stage": "FINAL",
+  "plannedGames": 126,
+  "completedGames": 126,
+  "terminalGames": 126,
+  "truncatedGames": 0,
+  "clusters": 18,
+  "clusterResults": [
+    {
+      "cluster": "n5-black-p0",
+      "size": 5,
+      "meanDelta": 0.125,
+      "games": 6
+    },
+    {
+      "cluster": "n5-black-p1",
+      "size": 5,
+      "meanDelta": 0.25,
+      "games": 6
+    },
+    {
+      "cluster": "n5-purple-p0",
+      "size": 5,
+      "meanDelta": 0.125,
+      "games": 6
+    },
+    {
+      "cluster": "n5-purple-p1",
+      "size": 5,
+      "meanDelta": 0,
+      "games": 6
+    },
+    {
+      "cluster": "n5-white-p0",
+      "size": 5,
+      "meanDelta": 0,
+      "games": 6
+    },
+    {
+      "cluster": "n5-white-p1",
+      "size": 5,
+      "meanDelta": 0,
+      "games": 6
+    },
+    {
+      "cluster": "n7-black-p0",
+      "size": 7,
+      "meanDelta": 0.4166666666666667,
+      "games": 6
+    },
+    {
+      "cluster": "n7-black-p1",
+      "size": 7,
+      "meanDelta": 0.25,
+      "games": 6
+    },
+    {
+      "cluster": "n7-purple-p0",
+      "size": 7,
+      "meanDelta": 0.041666666666666664,
+      "games": 6
+    },
+    {
+      "cluster": "n7-purple-p1",
+      "size": 7,
+      "meanDelta": 0.25,
+      "games": 6
+    },
+    {
+      "cluster": "n7-white-p0",
+      "size": 7,
+      "meanDelta": 0.4166666666666667,
+      "games": 6
+    },
+    {
+      "cluster": "n7-white-p1",
+      "size": 7,
+      "meanDelta": 0.4166666666666667,
+      "games": 6
+    },
+    {
+      "cluster": "n9-black-p0",
+      "size": 9,
+      "meanDelta": 0.20833333333333334,
+      "games": 6
+    },
+    {
+      "cluster": "n9-black-p1",
+      "size": 9,
+      "meanDelta": 0.08333333333333333,
+      "games": 6
+    },
+    {
+      "cluster": "n9-purple-p0",
+      "size": 9,
+      "meanDelta": 0.3333333333333333,
+      "games": 6
+    },
+    {
+      "cluster": "n9-purple-p1",
+      "size": 9,
+      "meanDelta": 0,
+      "games": 6
+    },
+    {
+      "cluster": "n9-white-p0",
+      "size": 9,
+      "meanDelta": 0.16666666666666666,
+      "games": 6
+    },
+    {
+      "cluster": "n9-white-p1",
+      "size": 9,
+      "meanDelta": 0.25,
+      "games": 6
+    }
+  ],
+  "meanDelta": 0.18518518518518523,
+  "clusterBootstrap95": [
+    0.13194444444444445,
+    0.2361111111111111
+  ],
+  "bySize": {
+    "5": {
+      "games": 36,
+      "meanDelta": 0.08333333333333333,
+      "sharedWin": 0.4166666666666667,
+      "pairwiseDelta": 0.052083333333333336
+    },
+    "7": {
+      "games": 36,
+      "meanDelta": 0.2986111111111111,
+      "sharedWin": 0.6319444444444444,
+      "pairwiseDelta": 0.2638888888888889
+    },
+    "9": {
+      "games": 36,
+      "meanDelta": 0.1736111111111111,
+      "sharedWin": 0.5069444444444444,
+      "pairwiseDelta": 0.1423611111111111
+    }
+  },
+  "byLineup": {
+    "double": {
+      "games": 54,
+      "meanDelta": 0.09259259259259259,
+      "sharedWin": 0.42592592592592593,
+      "pairwiseDelta": 0.09722222222222222
+    },
+    "single": {
+      "games": 54,
+      "meanDelta": 0.2777777777777778,
+      "sharedWin": 0.6111111111111112,
+      "pairwiseDelta": 0.20833333333333334
+    }
+  },
+  "byFocalSeat": {
+    "BLACK": {
+      "games": 36,
+      "meanDelta": 0.19444444444444445,
+      "sharedWin": 0.5555555555555556,
+      "pairwiseDelta": 0.14930555555555555
+    },
+    "PURPLE": {
+      "games": 36,
+      "meanDelta": 0.25,
+      "sharedWin": 0.5555555555555556,
+      "pairwiseDelta": 0.20833333333333334
+    },
+    "WHITE": {
+      "games": 36,
+      "meanDelta": 0.1111111111111111,
+      "sharedWin": 0.4444444444444444,
+      "pairwiseDelta": 0.10069444444444445
+    }
+  },
+  "byStartPlayer": {
+    "BLACK": {
+      "games": 36,
+      "meanDelta": 0.2222222222222222,
+      "sharedWin": 0.5555555555555556,
+      "pairwiseDelta": 0.1736111111111111
+    },
+    "PURPLE": {
+      "games": 36,
+      "meanDelta": 0.125,
+      "sharedWin": 0.4583333333333333,
+      "pairwiseDelta": 0.1111111111111111
+    },
+    "WHITE": {
+      "games": 36,
+      "meanDelta": 0.20833333333333334,
+      "sharedWin": 0.5416666666666666,
+      "pairwiseDelta": 0.1736111111111111
+    }
+  },
+  "promotionPass": true,
+  "complete": true,
+  "integrity": "80f0b07fe7280bbb99537902bd5505495ef37271227bedae73a1140cd780b8fb"
+}

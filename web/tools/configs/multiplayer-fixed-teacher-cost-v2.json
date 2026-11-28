@@ -1,0 +1,81 @@
+{
+  "schema": "lifeline-fixed-teacher-job-v2",
+  "mode": "cost-calibration",
+  "dataRoot": "local_artifacts/multiplayer-20261023/late-data-v1",
+  "runtimeSourceRun": "local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1",
+  "selections": [
+    {
+      "path": "episodes/late-p3-s15-r0-train.json",
+      "sampleId": "late-p3-s15-r0-train-ply96"
+    },
+    {
+      "path": "episodes/late-p4-s15-r0-train.json",
+      "sampleId": "late-p4-s15-r0-train-ply96"
+    },
+    {
+      "path": "episodes/late-p5-s15-r0-train.json",
+      "sampleId": "late-p5-s15-r0-train-ply96"
+    },
+    {
+      "path": "episodes/late-p6-s15-r0-train.json",
+      "sampleId": "late-p6-s15-r0-train-ply96"
+    }
+  ],
+  "horizons": [
+    12,
+    24
+  ],
+  "responses": [
+    "medium",
+    "simple"
+  ],
+  "cellTimeMs": 30000,
+  "minimaxNodes": 1200,
+  "temperature": 0.12,
+  "maxWallSeconds": 1200,
+  "workerWallSeconds": 60,
+  "singleRoot": true,
+  "acceptance": {
+    "canonicalAudit": {
+      "path": "docs/verification/multiplayer-20261022/late-data-v1-canonical.json",
+      "sha256": "a69ebab08bc55f1556087f4f8c7bc495f18989312fd6c29112aebf93c48a81e4",
+      "status": "PASS_LATE_DATA_CANONICAL_REPLAY_AND_DISJOINT_INPUTS",
+      "verifierSha256": "4924a53da913f4ce0bd2af2a0768394c3b6bc4420bae9c3d98ab391426dfc120"
+    },
+    "dataset": {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-data-v1\\manifest.json",
+      "sha256": "408301889d59183c8ffcf2e74aa74e82f16e64dda5ba3d2da777836a751c2298",
+      "identity": "6c095740ba5918a4148e0641d7a440bdf8e715ac4c5b7a6fc60be98c79eee9d5"
+    },
+    "costExclusions": {
+      "path": "docs/verification/multiplayer-20261022/teacher-cost-exclusions-v1.json",
+      "sha256": "1ddfe006398fd81416c4b5546b20fe5d939495ad0d51407a7ad800e5851b4c22"
+    },
+    "runtimeIndexSha256": "2594770e7d2b1feb5f090bf5a5a0953677c41900f4256a653cca9baf1be95510",
+    "scope": "Four permanently excluded train-only cost states; same GNN root and h12/h24 x medium/simple cells as v1. V2 explicitly changes nonterminal evaluation only. Every cell has a first-attempt absolute wall deadline including I/O, pause and exit. No labels or teacher-quality claim. Trial horizon/budget are not chosen until this cost measurement completes.",
+    "runtimeSourceProtocolSha256": "b284e86a826d1521d3e066a0e007608eaac6e804d558974f2c11a21eee4cbbf4",
+    "leafContractIdentity": "a692a33cef18892f711f6c3e0df6a48c2f36a3eb73ad10ef3376c407557b9e82",
+    "coreUnit": {
+      "path": "docs/verification/multiplayer-20261022/fixed-teacher-v2-core-unit.json",
+      "sha256": "dcea261bfde9f9871efdf7bc8582b88c22ab98558f99577fabef8666effbc414"
+    },
+    "jobRecovery": {
+      "path": "docs/verification/multiplayer-20261022/fixed-teacher-v2-recovery-v2.json",
+      "sha256": "e9268373b1c84b91ec10ce27ce3b1887bce325b64cc57ab2160d0fab05081e18"
+    },
+    "qualificationRecovery": {
+      "path": "docs/verification/multiplayer-20261022/teacher-qualification-v2-recovery-v1.json",
+      "sha256": "74fef64f05cef218094535e54c4a983f199b57e59116ac76db04271b09edfc69"
+    }
+  },
+  "leafSettings": {
+    "nodeWeight": 0.3488372093023256,
+    "coverageWeight": 0.18604651162790697,
+    "reachWeight": 0.46511627906976744,
+    "valueTemperature": 0.12
+  },
+  "selectionPath": "docs/verification/multiplayer-20261022/teacher-qualification-selection-v1.json",
+  "expectedSelectionSha256": "5a8f642e8cf5c9f07279346a413e3655d9427fc54720796738190c6dd73c22fe",
+  "exclusionsPath": "docs/verification/multiplayer-20261022/teacher-cost-exclusions-v1.json",
+  "expectedExclusionsSha256": "1ddfe006398fd81416c4b5546b20fe5d939495ad0d51407a7ad800e5851b4c22"
+}

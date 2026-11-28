@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "scope": "Node CPU preparation: layout + board grouping + edge parsing + exact display keys; no raster timing",
+  "node": "v22.22.3",
+  "results": [
+    {
+      "name": "triangle-15-two",
+      "samples": 200,
+      "preparationP50Ms": {
+        "baseline": 0.2044,
+        "optimized": 0.0376
+      },
+      "speedup": 5.4362
+    },
+    {
+      "name": "triangle-15-three",
+      "samples": 200,
+      "preparationP50Ms": {
+        "baseline": 0.1574,
+        "optimized": 0.0359
+      },
+      "speedup": 4.3844
+    },
+    {
+      "name": "hexagon-9-four",
+      "samples": 200,
+      "preparationP50Ms": {
+        "baseline": 0.3921,
+        "optimized": 0.061
+      },
+      "speedup": 6.4279
+    },
+    {
+      "name": "hexagon-9-five",
+      "samples": 200,
+      "preparationP50Ms": {
+        "baseline": 0.3485,
+        "optimized": 0.0615
+      },
+      "speedup": 5.6667
+    },
+    {
+      "name": "hexagon-9-six",
+      "samples": 200,
+      "preparationP50Ms": {
+        "baseline": 0.3776,
+        "optimized": 0.0628
+      },
+      "speedup": 6.0127
+    },
+    {
+      "name": "hexagon-15-six",
+      "samples": 200,
+      "preparationP50Ms": {
+        "baseline": 0.9524,
+        "optimized": 0.1338
+      },
+      "speedup": 7.1181
+    }
+  ]
+}

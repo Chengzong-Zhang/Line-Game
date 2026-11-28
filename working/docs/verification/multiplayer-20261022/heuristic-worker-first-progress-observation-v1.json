@@ -1,0 +1,36 @@
+{
+  "schema": "lifeline-worker-first-progress-observation-v1",
+  "status": "OBSERVED_TWO_NEXT_SEGMENTS",
+  "startedEpochMs": 1792710173468,
+  "finishedEpochMs": 1792710246501,
+  "initialAttempt": 145,
+  "rows": [
+    {
+      "attempt": 146,
+      "workerPid": 65008,
+      "startedEpochMs": 1792710190499,
+      "firstIncrementObservedEpochMs": 1792710214230,
+      "delayUpperBoundMs": 23731,
+      "pollIntervalMs": 100,
+      "attemptStartUnits": 26640,
+      "observedUnits": 26641,
+      "progressStatus": "RUNNING"
+    },
+    {
+      "attempt": 147,
+      "workerPid": 41700,
+      "startedEpochMs": 1792710223638,
+      "firstIncrementObservedEpochMs": 1792710246387,
+      "delayUpperBoundMs": 22749,
+      "pollIntervalMs": 100,
+      "attemptStartUnits": 26673,
+      "observedUnits": 26674,
+      "progressStatus": "RUNNING"
+    }
+  ],
+  "limits": [
+    "First increment is observed after durable checkpoint/result and progress writes, within 100ms poll plus file-I/O jitter.",
+    "This is an upper bound on time to first new durable progress, not a decomposition of startup/reconstruction/native computation.",
+    "The worker source, protocol, deadlines and task state were not modified."
+  ]
+}

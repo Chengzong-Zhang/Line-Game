@@ -1,0 +1,19 @@
+--- installed-service/GameEngine.js
++++ candidate-service/GameEngine.js
+@@ -1704,6 +1704,16 @@
+ 
+     this._handleBlockingAttack(point, this.currentPlayer, originalState);
+     this._connectAllCrawl(this.currentPlayer);
++    if (isAttackingMove) {
++      // Removing a blocking line/node can unlock any player's connections.
++      // The attack's saved edges omit connections cut on earlier turns, so
++      // rescan every other player's surviving nodes before the next move's
++      // connectivity cleanup. Keep the acting player's existing priority.
++      // Crawling only adds edges; one pass cannot unlock further connections.
++      for (const player of this.activePlayers) {
++        if (player !== this.currentPlayer) this._connectAllCrawl(player);
++      }
++    }
+     return true;
+   }
+ 

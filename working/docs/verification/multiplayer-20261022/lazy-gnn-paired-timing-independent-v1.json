@@ -1,0 +1,118 @@
+{
+  "schema": "lifeline-lazy-gnn-paired-timing-independent-v1",
+  "status": "PASS_READONLY_PAIRED_TIMING_IDENTITIES_COVERAGE_ARITHMETIC",
+  "inputRef": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\lazy-gnn-paired-timing-v1.json",
+    "sha256": "4a47c052c05aa66562f49678594bbd23948170f3e1f40ff745fc0a66f815d7f7"
+  },
+  "sourceCount": 9,
+  "inputCount": 3,
+  "positions": 12,
+  "measuredPairs": 84,
+  "fasterPairs": 84,
+  "ratioOfMediansRange": [
+    1.4348899296026671,
+    3.1721219462037884
+  ],
+  "summaries": [
+    {
+      "id": "p3-s15-turn32",
+      "originalMedianMs": 24.86360000000002,
+      "lazyMedianMs": 12.54729999999995,
+      "ratioOfMedians": 1.9815896647087516,
+      "fasterPairs": 7
+    },
+    {
+      "id": "p3-s15-turn96",
+      "originalMedianMs": 19.241300000000024,
+      "lazyMedianMs": 13.409600000000069,
+      "ratioOfMedians": 1.4348899296026671,
+      "fasterPairs": 7
+    },
+    {
+      "id": "p3-s15-turn128",
+      "originalMedianMs": 23.520299999999907,
+      "lazyMedianMs": 12.445999999999913,
+      "ratioOfMedians": 1.8897878836574058,
+      "fasterPairs": 7
+    },
+    {
+      "id": "p4-s15-turn32",
+      "originalMedianMs": 93.1206000000002,
+      "lazyMedianMs": 54.88349999999991,
+      "ratioOfMedians": 1.696695728224336,
+      "fasterPairs": 7
+    },
+    {
+      "id": "p4-s15-turn96",
+      "originalMedianMs": 89.59720000000016,
+      "lazyMedianMs": 54.767199999999775,
+      "ratioOfMedians": 1.6359645919455537,
+      "fasterPairs": 7
+    },
+    {
+      "id": "p4-s15-turn128",
+      "originalMedianMs": 105.16169999999966,
+      "lazyMedianMs": 57.16479999999956,
+      "ratioOfMedians": 1.8396233346395066,
+      "fasterPairs": 7
+    },
+    {
+      "id": "p5-s15-turn32",
+      "originalMedianMs": 91.60680000000048,
+      "lazyMedianMs": 53.68040000000019,
+      "ratioOfMedians": 1.706522306093102,
+      "fasterPairs": 7
+    },
+    {
+      "id": "p5-s15-turn96",
+      "originalMedianMs": 168.1341999999995,
+      "lazyMedianMs": 53.0036999999993,
+      "ratioOfMedians": 3.1721219462037884,
+      "fasterPairs": 7
+    },
+    {
+      "id": "p5-s15-turn128",
+      "originalMedianMs": 137.75320000000102,
+      "lazyMedianMs": 60.531199999999444,
+      "ratioOfMedians": 2.2757387925566035,
+      "fasterPairs": 7
+    },
+    {
+      "id": "p6-s15-turn32",
+      "originalMedianMs": 92.71229999999923,
+      "lazyMedianMs": 58.712499999999636,
+      "ratioOfMedians": 1.5790896316797922,
+      "fasterPairs": 7
+    },
+    {
+      "id": "p6-s15-turn96",
+      "originalMedianMs": 159.7468000000008,
+      "lazyMedianMs": 63.01260000000002,
+      "ratioOfMedians": 2.5351564607713497,
+      "fasterPairs": 7
+    },
+    {
+      "id": "p6-s15-turn128",
+      "originalMedianMs": 152.28499999999985,
+      "lazyMedianMs": 68.39530000000013,
+      "ratioOfMedians": 2.226541882263833,
+      "fasterPairs": 7
+    }
+  ],
+  "repeatedInference": false,
+  "repeatedTiming": false,
+  "modelOrRuntimeChanged": false,
+  "auditorSha256": "7041d3eda17306b4f9a23004459233b9a51edc186ca5ac6d337c12427e40dca9",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\audit-lazy-gnn-paired-timing-v1.mjs",
+    "docs/verification/multiplayer-20261022/lazy-gnn-paired-timing-v1.json",
+    "docs/verification/multiplayer-20261022/lazy-gnn-paired-timing-independent-v1.json"
+  ],
+  "limits": [
+    "Independent read-only artifact/protocol/arithmetic audit; per-pair floating-point equality is asserted by the pinned producer and supported by the separate 118-case correctness proof, not rerun here.",
+    "Ratios are original median divided by lazy median, not the median of seven individual ratios.",
+    "This fixed-state CPU inference timing excludes rollout and browser/Worker startup. It is not a full AI or universal speed/strength result."
+  ]
+}

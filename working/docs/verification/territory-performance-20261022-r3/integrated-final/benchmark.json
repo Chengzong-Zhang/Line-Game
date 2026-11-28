@@ -1,0 +1,359 @@
+{
+  "status": "PASS",
+  "scope": "Exact Node computation; cold fresh engines separate from optional identical-repeat query. No browser/device display claim.",
+  "hashes": {
+    "baseline": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "current": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238"
+  },
+  "samples": 9,
+  "warmups": 2,
+  "environment": {
+    "node": "v22.22.3",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 9 8945HS w/ Radeon 780M Graphics"
+  },
+  "runtimeWarmup": "One long-lived Node Worker per variant; sequential alternating samples; every sample constructs a new Engine and restores the same state, retaining no previous per-engine dependency cache.",
+  "cases": [
+    {
+      "name": "triangle-15-two",
+      "exact": true,
+      "resultSha256": "4359d8c9770ab0794845abadced3737c772e62f57cdbe8d42ec88dacd354a6ea",
+      "times": {
+        "baseline": [
+          {
+            "coldMs": 72.28259999999995,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 70.91899999999998,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 59.200199999999995,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 41.56389999999999,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 38.0874,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 43.859300000000076,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 52.213199999999915,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 41.95790000000011,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 40.4538,
+            "repeatMs": null
+          }
+        ],
+        "current": [
+          {
+            "coldMs": 38.30150000000003,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 38.702499999999986,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 31.903800000000047,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 32.4058,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 19.104799999999955,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 22.404800000000023,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 17.698300000000017,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 17.995400000000018,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 15.236300000000028,
+            "repeatMs": null
+          }
+        ]
+      },
+      "baselineMedianMs": 43.859300000000076,
+      "currentMedianMs": 22.404800000000023
+    },
+    {
+      "name": "triangle-15-three",
+      "exact": true,
+      "resultSha256": "6ab1e9170d36949200e4e961a2bc411d6ff6457cdf947c40f3aef1ef70774086",
+      "times": {
+        "baseline": [
+          {
+            "coldMs": 14.527199999999993,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 16.20550000000003,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 13.223899999999958,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 13.646799999999985,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 13.097499999999854,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 12.106199999999944,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 12.758000000000038,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 13.4692,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 11.553499999999985,
+            "repeatMs": null
+          }
+        ],
+        "current": [
+          {
+            "coldMs": 12.155500000000075,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 10.832400000000007,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 11.822400000000016,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 9.913900000000012,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 9.89799999999991,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 11.017699999999877,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 8.567999999999984,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 16.32619999999997,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 8.154400000000123,
+            "repeatMs": null
+          }
+        ]
+      },
+      "baselineMedianMs": 13.223899999999958,
+      "currentMedianMs": 10.832400000000007
+    },
+    {
+      "name": "hexagon-9-six",
+      "exact": true,
+      "resultSha256": "4ac723d70d79e25d6c9874275567a3bd93d6576eab17cd933bf21cb3f7169be9",
+      "times": {
+        "baseline": [
+          {
+            "coldMs": 116.43640000000005,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 99.37910000000011,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 113.66040000000021,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 102.20360000000028,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 103.63749999999982,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 97.23610000000008,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 84.27189999999973,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 102.95570000000043,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 97.16299999999956,
+            "repeatMs": null
+          }
+        ],
+        "current": [
+          {
+            "coldMs": 84.6266999999998,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 75.46129999999994,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 58.48520000000008,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 53.20759999999973,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 60.641000000000076,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 54.87279999999964,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 55.91080000000011,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 56.83550000000014,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 60.9403999999995,
+            "repeatMs": null
+          }
+        ]
+      },
+      "baselineMedianMs": 102.20360000000028,
+      "currentMedianMs": 58.48520000000008
+    },
+    {
+      "name": "hexagon-15-six",
+      "exact": true,
+      "resultSha256": "2122bb152f7b801b97636e495ec6cebd9b09c15da9edf7bce1f17596a2fcd2ac",
+      "times": {
+        "baseline": [
+          {
+            "coldMs": 143.33839999999964,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 159.98849999999948,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 178.73580000000038,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 154.26339999999982,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 147.71650000000045,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 149.45269999999982,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 144.33439999999973,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 127.71570000000065,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 143.03160000000025,
+            "repeatMs": null
+          }
+        ],
+        "current": [
+          {
+            "coldMs": 107.31850000000031,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 129.83389999999963,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 127.69029999999839,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 133.59690000000046,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 120.48300000000017,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 111.86110000000008,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 102.44980000000032,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 99.21219999999994,
+            "repeatMs": null
+          },
+          {
+            "coldMs": 117.7556999999997,
+            "repeatMs": null
+          }
+        ]
+      },
+      "baselineMedianMs": 147.71650000000045,
+      "currentMedianMs": 117.7556999999997
+    }
+  ]
+}

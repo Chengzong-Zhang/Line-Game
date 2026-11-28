@@ -1,0 +1,17 @@
+{
+  "schema": "lifeline-static-trajectory-read-attempt-v1",
+  "status": "STOPPED_AT_DECLARED_20_SECOND_READ_BOUND",
+  "attempt": "heuristic-uh-static-r1",
+  "inputRun": "local_artifacts/multiplayer-20261023/heuristic-strength-v2-real-r1",
+  "scope": "Attempted serial reading of the existing 32-game action files only",
+  "maximumReadSeconds": 20,
+  "error": "AssertionError: 20-second static read bound",
+  "completeSummaryProduced": false,
+  "partialSummaryPersisted": false,
+  "completedReadCount": null,
+  "modelInferenceCalls": 0,
+  "nativeReplayCalls": 0,
+  "inputEvidenceModified": false,
+  "processExited": true,
+  "interpretation": "No diagnostic conclusion follows from this interrupted read. The subsequent eight-game read is a separately authorized window."
+}

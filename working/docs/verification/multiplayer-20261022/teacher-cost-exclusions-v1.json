@@ -1,0 +1,70 @@
+{
+  "schema": "lifeline-teacher-cost-fit-exclusions-v1",
+  "createdAt": "2026-10-22T18:00:56.598Z",
+  "dataRoot": "local_artifacts/multiplayer-20261023/late-data-v1",
+  "selections": [
+    {
+      "sampleId": "late-p3-s15-r0-train-ply96",
+      "trajectoryId": "late-p3-s15-r0-train",
+      "playerCount": 3,
+      "gridSize": 15,
+      "ply": 96,
+      "split": "train",
+      "path": "episodes/late-p3-s15-r0-train.json",
+      "episodeSha256": "eccab7765ae523d2956b345d52749117d10bddf3e8bd46ad56fa47722d2b3e7d",
+      "sampleSha256": "a9e461aa8a78b37bae13c6cfd31db82d265e5ea22f2f8d3d6098756be789d983",
+      "stateHash": "4a46b8df8027185ebf00456ba7290389204cac533601aa8bf6f8fbb1098205ee",
+      "stateLegalHash": "1572f8f3ba7c0760124e73e89fba2f478c6f6e69ea56f9077bb655d65edbd0c9",
+      "modelObservationHash": "d5a04150c2640217912fbe6f9b1d10a9ecfdfadcd63c86dfad4931a7ea2ba583",
+      "modelInputLegalHash": "ecad2f93bdfabf0f96784a12f953a5a884aa0d9fa1e01d91dd2ecd53141fb64f"
+    },
+    {
+      "sampleId": "late-p4-s15-r0-train-ply96",
+      "trajectoryId": "late-p4-s15-r0-train",
+      "playerCount": 4,
+      "gridSize": 15,
+      "ply": 96,
+      "split": "train",
+      "path": "episodes/late-p4-s15-r0-train.json",
+      "episodeSha256": "7378d211f78e6db6895d60abc907087ba4e227acc5b0581b03167c8465c50124",
+      "sampleSha256": "c24c1208d833f98f9c684e1c5cd0538bfe632c6289dd1e97bfb12f1f774706ed",
+      "stateHash": "96e7c9df6ea9ec7c8257b8baf1c2c3fd4e13a22bd8fb5b847d413b53a82861a3",
+      "stateLegalHash": "c87291bd15e56bb378314f994ecfc71b3fe9e8a4d258fcc83be9f6b8938bd68c",
+      "modelObservationHash": "8a5724cdfdda6549c694419bcde495c61ad57a32e95e4887e3a9bf120c7512fe",
+      "modelInputLegalHash": "a13a92cec40f9912ac250bd0e6c9dbdbdbffc557428ef4aa21e7f46b6540f422"
+    },
+    {
+      "sampleId": "late-p5-s15-r0-train-ply96",
+      "trajectoryId": "late-p5-s15-r0-train",
+      "playerCount": 5,
+      "gridSize": 15,
+      "ply": 96,
+      "split": "train",
+      "path": "episodes/late-p5-s15-r0-train.json",
+      "episodeSha256": "f50aaea42151cb067eb368c6045bd7386399b04ceeb4aabbd21772429aba32bd",
+      "sampleSha256": "6ec473ca9f7f9c04916811a51c2c4a8da381d03e4c366c9049de69e7d8378a1d",
+      "stateHash": "78f59c479b9de37cd5ec15aee1a7ed1f407ce5114c8062f8c515726dfe03b94f",
+      "stateLegalHash": "8ba5c3a4d97df9d6a43024cc59cf691b16c46b361a63841371e401358c3fd56a",
+      "modelObservationHash": "1c82e65f04c0c57c302bfb31bffbd98c657814bd4cf9224a99d54701c00a674f",
+      "modelInputLegalHash": "cc1bb79fbee8c11c8613e253f7f808f1150d308538ff35cdf3f0f18363754381"
+    },
+    {
+      "sampleId": "late-p6-s15-r0-train-ply96",
+      "trajectoryId": "late-p6-s15-r0-train",
+      "playerCount": 6,
+      "gridSize": 15,
+      "ply": 96,
+      "split": "train",
+      "path": "episodes/late-p6-s15-r0-train.json",
+      "episodeSha256": "0bc37bebe42c636219d0c828c073483c5332778db0c56c88acf2ef4fb64d8a49",
+      "sampleSha256": "749dae4669d9e88cf48e258fd51476171a618b48aef9ae535f5310a5788b8d40",
+      "stateHash": "5f13d5a33b60979c99d8d5371dd4998d6d983051ddfe5472f1fa978b6ff166d9",
+      "stateLegalHash": "5c262fee596751552ea444ea8858fb31b67540b7c94f5258d3934cb9886a7648",
+      "modelObservationHash": "eb53831e1acb71150f5fc3515f5ce993ac031e75dac7f444087eaca36fd01423",
+      "modelInputLegalHash": "0d457623d9f3462e0e5797df7435be5603bd9cc8cc72c1a7aa92cb76653b1d82"
+    }
+  ],
+  "exclusionScope": "Permanently exclude these sample IDs and matching modelObservationHash from all future fitting. These train-only states are cost calibration inputs, not validation or heldout evaluation.",
+  "verification": "Episode seals verified. Full canonical batch audit remains pending; this file makes no data-audit PASS claim.",
+  "integrity": "85f8190c8854425c13f13cebbdebeb38bf64957b9268297fc516a59f0c1d4fa1"
+}

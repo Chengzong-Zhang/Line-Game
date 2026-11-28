@@ -1,0 +1,79 @@
+{
+  "schema": "lifeline-live-native-edge-geometry-screen-manifest-v1",
+  "id": "live-native-edge-geometry-v1",
+  "status": "PREPARED_NOT_RUN",
+  "sourceAndInputHashes": {
+    "web/tools/experiments/screen-live-native-edge-geometry-v1.mjs": "c927bf908cda1ff72aecaba7fe1be7304762310c511f97d00b25720265b84d0b",
+    "docs/verification/multiplayer-20261022/live-native-edge-geometry-v1-screen-protocol.md": "292bec94d2be82c743153fbb259a38dac32eae65386feb39e8ec79d7bd6ba046",
+    "web/tools/experiments/LiveNativeEdgeGeometryV1.mjs": "84365a670e19c543334eb0a69624b17fb97e91b31f148afd89be353da194d210",
+    "docs/verification/multiplayer-20261022/hard-live-native-edge-geometry-v1-design.md": "31fa2506329734feadd29b1fbf3fef7ddbc0683b6996430a444016d6a719fcd4",
+    "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/GameController.js": "914a0898c7f5b590407e09d395f25b1999c36fd6a2c5edbaab879ac6742a22e5",
+    "web/web前端/Renderer.js": "c318d960b5562840c16da0bdcadbd854a5f8b80860c93e2f2e89ca313f176048",
+    "web/web前端/NetworkManager.js": "41e83397247d144b00822318d879701b5c609984d5742f25cb8498df3dec198b",
+    "web/web前端/TerritoryWorkerSession.js": "b1df4de597ee0f4d99ea08a961a0d70f6d1a34028c4aeeaf15493c73376f4cf8",
+    "web/web前端/TerritoryWorkerPool.js": "cd845530d2e44715089dff43c94b01895a7f699ed91e4f15ce16ff1dafc81be2",
+    "web/web前端/LocalUndo.js": "8844fce34d440128e0e57982b0903cfe85ddacce62fd4a353aae3f39be7528c7",
+    "web/web前端/OnlineApp.js": "340f7733f59506bfc2d253109e66c444239ca4a4f6a4c0d866cc0bfa7b7da9fb",
+    "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json": "759cae5fd80ec0fba3224b5924aa586d77c4c44c4fc7fe98942733b7d8703d53",
+    "docs/verification/multiplayer-20261022/policy-enumeration-current-v1-r1.json": "f5732173ca01e23c7696b61544ff5f285aef0dc0d87e6c1c3cc4c8ac563ed71c"
+  },
+  "fixtureReceipt": "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json",
+  "actionReceipt": "docs/verification/multiplayer-20261022/policy-enumeration-current-v1-r1.json",
+  "gate": {
+    "pairs": 24,
+    "repeatsPerPlayerMode": 3,
+    "overallMedianRatioAtLeast": 1.05,
+    "overallMedianSavedMsAtLeast": 5,
+    "eachPlayerModeMedianRatioAtLeast": 1,
+    "eachPlayerModeMedianSavedMsAtLeast": 0
+  },
+  "limits": {
+    "syntaxOuterMs": 3000,
+    "correctnessInternalMs": 20000,
+    "correctnessOuterMs": 25000,
+    "benefitInternalMs": 25000,
+    "benefitOuterMs": 30000,
+    "maximumAggregateProcessBudgetMs": 58000
+  },
+  "expectedCorrectnessGroupedCases": 27,
+  "expectedPreparedRoots": 4,
+  "players": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "gridSize": 15,
+  "turnCount": 128,
+  "fixedEnumerationFirstActions": {
+    "3": [
+      6,
+      5
+    ],
+    "4": [
+      16,
+      0
+    ],
+    "5": [
+      25,
+      14
+    ],
+    "6": [
+      22,
+      8
+    ]
+  },
+  "cacheConditions": [
+    "cold",
+    "warm"
+  ],
+  "coldDefinition": "Fresh engine; candidate installation and first geometry-cache use counted in submission total. Not OS/JIT/browser cold.",
+  "warmDefinition": "Fresh engine; install then identical per-player root helper traversal on both sides before timing; no snapshot legal cache.",
+  "controllerEngineModule": "web/web前端/GameEngine.js?v=20261021-frame-latency2",
+  "controllerRenderer": "Actual Controller methods with Node method mocks; not browser rendering",
+  "productChanged": false,
+  "strengthClaim": false,
+  "performanceAcceptance": false
+}

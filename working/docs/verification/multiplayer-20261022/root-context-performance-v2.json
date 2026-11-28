@@ -1,0 +1,908 @@
+{
+  "schema": {
+    "name": "lifeline-root-context-root-only-benchmark",
+    "version": 2
+  },
+  "status": "PASS_ROOT_CONTEXT_ROOT_ONLY_FIXED_WORK",
+  "startedAt": "2026-10-22T18:08:58.960Z",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\benchmark-root-context-v2.mjs",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+    "docs/verification/multiplayer-20261022/root-context-performance-v2.json"
+  ],
+  "node": "v22.22.3",
+  "platform": "win32",
+  "sourceHashes": {
+    "../../web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../../web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../../web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "../../web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "../../web前端/MultiplayerRollout.js": "7803eb76e9cb7ed35468af2ba0d9f18859ab07582091902045e5476a5372abbd",
+    "../../web前端/MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "../../web前端/MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "../../web前端/ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "../../web前端/ThreePlayerRuntime.js": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+    "../../web前端/ThreePlayerModels.js": "a8550793e8be9e58831f79f22af718c933ea99e1f7420b18053fe4d3a66ac3ca",
+    "../../web前端/ThreePlayerAI.js": "edfa92c657fa28a617f18586191a09686336af15843a8423a07b863743e0381b",
+    "../../web前端/ThreePlayerSearchAI.js": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+    "../../web前端/ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+    "../../web前端/HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "../../web前端/assets/research-ai/three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "../../web前端/assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "./MultiplayerRootContextRollout.generated.mjs": "cf103b30628d15022b7189be8c25e00b7005ddfaa78f75521835f1d683856cc4",
+    "./benchmark-root-context-v2.mjs": "f2c990a40d791f82193c2d32adb7304f8e36a58d07aab1a31fdbd97d23b3332b",
+    "fixture": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e"
+  },
+  "workerStopAtMs": 14000,
+  "requestedWindowMs": 15000,
+  "scope": "Four size15 root preparations at fixed nodeBudget=1; actual Medium linear policies; warm pair and three alternating measured pairs each",
+  "concurrency": "Must be run in a coordinator-confirmed exclusive window; this script cannot independently establish exclusivity",
+  "progress": [
+    {
+      "type": "pair",
+      "name": "complex-3-128",
+      "repeat": -1,
+      "warmup": true,
+      "exactOutputAndWork": true,
+      "samples": [
+        {
+          "variant": "original",
+          "elapsedMs": 71.74280000000002,
+          "rootPreparationMs": 63.155700000000024,
+          "fallbackMs": 38.541000000000025,
+          "move": [
+            7,
+            7
+          ]
+        },
+        {
+          "variant": "context",
+          "elapsedMs": 53.5145,
+          "rootPreparationMs": 46.68719999999996,
+          "fallbackMs": 26.168499999999995,
+          "move": [
+            7,
+            7
+          ]
+        }
+      ],
+      "work": {
+        "policyCandidates": 0,
+        "simulatedActions": 1,
+        "evaluatedLeaves": 0,
+        "terminalLeaves": 0,
+        "canonicalScoreCalls": 0,
+        "canonicalCacheHits": 0,
+        "completedPhases": [],
+        "anytimePhases": [],
+        "completedRootComparisons": 0,
+        "partialPhasePublished": false,
+        "usedFallback": true,
+        "timedOut": true,
+        "legalRoots": 12,
+        "selectedEvaluation": "fallback-only",
+        "reusedLinearRootRanking": true
+      }
+    },
+    {
+      "type": "pair",
+      "name": "complex-3-128",
+      "repeat": 0,
+      "warmup": false,
+      "exactOutputAndWork": true,
+      "samples": [
+        {
+          "variant": "original",
+          "elapsedMs": 40.298599999999965,
+          "rootPreparationMs": 34.35929999999996,
+          "fallbackMs": 19.408800000000042,
+          "move": [
+            7,
+            7
+          ]
+        },
+        {
+          "variant": "context",
+          "elapsedMs": 46.278099999999995,
+          "rootPreparationMs": 40.43830000000003,
+          "fallbackMs": 21.248899999999992,
+          "move": [
+            7,
+            7
+          ]
+        }
+      ],
+      "work": {
+        "policyCandidates": 0,
+        "simulatedActions": 1,
+        "evaluatedLeaves": 0,
+        "terminalLeaves": 0,
+        "canonicalScoreCalls": 0,
+        "canonicalCacheHits": 0,
+        "completedPhases": [],
+        "anytimePhases": [],
+        "completedRootComparisons": 0,
+        "partialPhasePublished": false,
+        "usedFallback": true,
+        "timedOut": true,
+        "legalRoots": 12,
+        "selectedEvaluation": "fallback-only",
+        "reusedLinearRootRanking": true
+      }
+    },
+    {
+      "type": "pair",
+      "name": "complex-3-128",
+      "repeat": 1,
+      "warmup": false,
+      "exactOutputAndWork": true,
+      "samples": [
+        {
+          "variant": "original",
+          "elapsedMs": 24.60710000000006,
+          "rootPreparationMs": 22.062400000000025,
+          "fallbackMs": 11.584299999999985,
+          "move": [
+            7,
+            7
+          ]
+        },
+        {
+          "variant": "context",
+          "elapsedMs": 29.537800000000004,
+          "rootPreparationMs": 26.121699999999976,
+          "fallbackMs": 14.949700000000007,
+          "move": [
+            7,
+            7
+          ]
+        }
+      ],
+      "work": {
+        "policyCandidates": 0,
+        "simulatedActions": 1,
+        "evaluatedLeaves": 0,
+        "terminalLeaves": 0,
+        "canonicalScoreCalls": 0,
+        "canonicalCacheHits": 0,
+        "completedPhases": [],
+        "anytimePhases": [],
+        "completedRootComparisons": 0,
+        "partialPhasePublished": false,
+        "usedFallback": true,
+        "timedOut": true,
+        "legalRoots": 12,
+        "selectedEvaluation": "fallback-only",
+        "reusedLinearRootRanking": true
+      }
+    },
+    {
+      "type": "pair",
+      "name": "complex-3-128",
+      "repeat": 2,
+      "warmup": false,
+      "exactOutputAndWork": true,
+      "samples": [
+        {
+          "variant": "original",
+          "elapsedMs": 28.130500000000097,
+          "rootPreparationMs": 25.601599999999962,
+          "fallbackMs": 11.93629999999996,
+          "move": [
+            7,
+            7
+          ]
+        },
+        {
+          "variant": "context",
+          "elapsedMs": 24.544899999999984,
+          "rootPreparationMs": 21.85369999999989,
+          "fallbackMs": 11.400000000000091,
+          "move": [
+            7,
+            7
+          ]
+        }
+      ],
+      "work": {
+        "policyCandidates": 0,
+        "simulatedActions": 1,
+        "evaluatedLeaves": 0,
+        "terminalLeaves": 0,
+        "canonicalScoreCalls": 0,
+        "canonicalCacheHits": 0,
+        "completedPhases": [],
+        "anytimePhases": [],
+        "completedRootComparisons": 0,
+        "partialPhasePublished": false,
+        "usedFallback": true,
+        "timedOut": true,
+        "legalRoots": 12,
+        "selectedEvaluation": "fallback-only",
+        "reusedLinearRootRanking": true
+      }
+    },
+    {
+      "type": "case",
+      "name": "complex-3-128",
+      "players": 3,
+      "size": 15,
+      "turn": 128,
+      "consecutiveSkips": 0,
+      "measuredPairs": 3,
+      "original": {
+        "rootPreparationMedianMs": 25.601599999999962,
+        "totalDecisionMedianMs": 28.130500000000097,
+        "fallbackMedianMs": 11.93629999999996,
+        "rootPreparationMaxMs": 34.35929999999996
+      },
+      "context": {
+        "rootPreparationMedianMs": 26.121699999999976,
+        "totalDecisionMedianMs": 29.537800000000004,
+        "fallbackMedianMs": 14.949700000000007,
+        "rootPreparationMaxMs": 40.43830000000003
+      },
+      "speedup": 0.9800893509993601,
+      "exactOutputAndWork": true
+    },
+    {
+      "type": "pair",
+      "name": "complex-4-128",
+      "repeat": -1,
+      "warmup": true,
+      "exactOutputAndWork": true,
+      "samples": [
+        {
+          "variant": "original",
+          "elapsedMs": 166.90960000000007,
+          "rootPreparationMs": 161.0313,
+          "fallbackMs": 100.78279999999995,
+          "move": [
+            8,
+            13
+          ]
+        },
+        {
+          "variant": "context",
+          "elapsedMs": 125.34379999999999,
+          "rootPreparationMs": 120.33050000000003,
+          "fallbackMs": 66.62099999999998,
+          "move": [
+            8,
+            13
+          ]
+        }
+      ],
+      "work": {
+        "policyCandidates": 0,
+        "simulatedActions": 1,
+        "evaluatedLeaves": 0,
+        "terminalLeaves": 0,
+        "canonicalScoreCalls": 0,
+        "canonicalCacheHits": 0,
+        "completedPhases": [],
+        "anytimePhases": [],
+        "completedRootComparisons": 0,
+        "partialPhasePublished": false,
+        "usedFallback": true,
+        "timedOut": true,
+        "legalRoots": 30,
+        "selectedEvaluation": "fallback-only",
+        "reusedLinearRootRanking": true
+      }
+    },
+    {
+      "type": "pair",
+      "name": "complex-4-128",
+      "repeat": 0,
+      "warmup": false,
+      "exactOutputAndWork": true,
+      "samples": [
+        {
+          "variant": "original",
+          "elapsedMs": 134.2437,
+          "rootPreparationMs": 127.97580000000005,
+          "fallbackMs": 66.08670000000006,
+          "move": [
+            8,
+            13
+          ]
+        },
+        {
+          "variant": "context",
+          "elapsedMs": 134.85400000000004,
+          "rootPreparationMs": 129.36639999999989,
+          "fallbackMs": 68.09249999999997,
+          "move": [
+            8,
+            13
+          ]
+        }
+      ],
+      "work": {
+        "policyCandidates": 0,
+        "simulatedActions": 1,
+        "evaluatedLeaves": 0,
+        "terminalLeaves": 0,
+        "canonicalScoreCalls": 0,
+        "canonicalCacheHits": 0,
+        "completedPhases": [],
+        "anytimePhases": [],
+        "completedRootComparisons": 0,
+        "partialPhasePublished": false,
+        "usedFallback": true,
+        "timedOut": true,
+        "legalRoots": 30,
+        "selectedEvaluation": "fallback-only",
+        "reusedLinearRootRanking": true
+      }
+    },
+    {
+      "type": "pair",
+      "name": "complex-4-128",
+      "repeat": 1,
+      "warmup": false,
+      "exactOutputAndWork": true,
+      "samples": [
+        {
+          "variant": "original",
+          "elapsedMs": 140.13170000000014,
+          "rootPreparationMs": 134.76829999999995,
+          "fallbackMs": 62.66370000000006,
+          "move": [
+            8,
+            13
+          ]
+        },
+        {
+          "variant": "context",
+          "elapsedMs": 127.7627,
+          "rootPreparationMs": 122.45309999999995,
+          "fallbackMs": 69.24020000000019,
+          "move": [
+            8,
+            13
+          ]
+        }
+      ],
+      "work": {
+        "policyCandidates": 0,
+        "simulatedActions": 1,
+        "evaluatedLeaves": 0,
+        "terminalLeaves": 0,
+        "canonicalScoreCalls": 0,
+        "canonicalCacheHits": 0,
+        "completedPhases": [],
+        "anytimePhases": [],
+        "completedRootComparisons": 0,
+        "partialPhasePublished": false,
+        "usedFallback": true,
+        "timedOut": true,
+        "legalRoots": 30,
+        "selectedEvaluation": "fallback-only",
+        "reusedLinearRootRanking": true
+      }
+    },
+    {
+      "type": "pair",
+      "name": "complex-4-128",
+      "repeat": 2,
+      "warmup": false,
+      "exactOutputAndWork": true,
+      "samples": [
+        {
+          "variant": "original",
+          "elapsedMs": 129.74119999999994,
+          "rootPreparationMs": 125.5431000000001,
+          "fallbackMs": 67.56619999999998,
+          "move": [
+            8,
+            13
+          ]
+        },
+        {
+          "variant": "context",
+          "elapsedMs": 111.54759999999987,
+          "rootPreparationMs": 108.01130000000012,
+          "fallbackMs": 59.27320000000009,
+          "move": [
+            8,
+            13
+          ]
+        }
+      ],
+      "work": {
+        "policyCandidates": 0,
+        "simulatedActions": 1,
+        "evaluatedLeaves": 0,
+        "terminalLeaves": 0,
+        "canonicalScoreCalls": 0,
+        "canonicalCacheHits": 0,
+        "completedPhases": [],
+        "anytimePhases": [],
+        "completedRootComparisons": 0,
+        "partialPhasePublished": false,
+        "usedFallback": true,
+        "timedOut": true,
+        "legalRoots": 30,
+        "selectedEvaluation": "fallback-only",
+        "reusedLinearRootRanking": true
+      }
+    },
+    {
+      "type": "case",
+      "name": "complex-4-128",
+      "players": 4,
+      "size": 15,
+      "turn": 128,
+      "consecutiveSkips": 0,
+      "measuredPairs": 3,
+      "original": {
+        "rootPreparationMedianMs": 127.97580000000005,
+        "totalDecisionMedianMs": 134.2437,
+        "fallbackMedianMs": 66.08670000000006,
+        "rootPreparationMaxMs": 134.76829999999995
+      },
+      "context": {
+        "rootPreparationMedianMs": 122.45309999999995,
+        "totalDecisionMedianMs": 127.7627,
+        "fallbackMedianMs": 68.09249999999997,
+        "rootPreparationMaxMs": 129.36639999999989
+      },
+      "speedup": 1.0451005323670868,
+      "exactOutputAndWork": true
+    },
+    {
+      "type": "pair",
+      "name": "terminal-threat-5-15",
+      "repeat": -1,
+      "warmup": true,
+      "exactOutputAndWork": true,
+      "samples": [
+        {
+          "variant": "original",
+          "elapsedMs": 373.75559999999996,
+          "rootPreparationMs": 366.04459999999995,
+          "fallbackMs": 185.55500000000006,
+          "move": [
+            7,
+            21
+          ]
+        },
+        {
+          "variant": "context",
+          "elapsedMs": 314.34310000000005,
+          "rootPreparationMs": 306.0589,
+          "fallbackMs": 168.85940000000028,
+          "move": [
+            7,
+            21
+          ]
+        }
+      ],
+      "work": {
+        "policyCandidates": 0,
+        "simulatedActions": 1,
+        "evaluatedLeaves": 0,
+        "terminalLeaves": 0,
+        "canonicalScoreCalls": 0,
+        "canonicalCacheHits": 0,
+        "completedPhases": [],
+        "anytimePhases": [],
+        "completedRootComparisons": 0,
+        "partialPhasePublished": false,
+        "usedFallback": true,
+        "timedOut": true,
+        "legalRoots": 168,
+        "selectedEvaluation": "fallback-only",
+        "reusedLinearRootRanking": true
+      }
+    },
+    {
+      "type": "pair",
+      "name": "terminal-threat-5-15",
+      "repeat": 0,
+      "warmup": false,
+      "exactOutputAndWork": true,
+      "samples": [
+        {
+          "variant": "original",
+          "elapsedMs": 420.2278000000001,
+          "rootPreparationMs": 412.6405,
+          "fallbackMs": 193.6636999999996,
+          "move": [
+            7,
+            21
+          ]
+        },
+        {
+          "variant": "context",
+          "elapsedMs": 356.5191,
+          "rootPreparationMs": 347.1895999999997,
+          "fallbackMs": 182.99569999999994,
+          "move": [
+            7,
+            21
+          ]
+        }
+      ],
+      "work": {
+        "policyCandidates": 0,
+        "simulatedActions": 1,
+        "evaluatedLeaves": 0,
+        "terminalLeaves": 0,
+        "canonicalScoreCalls": 0,
+        "canonicalCacheHits": 0,
+        "completedPhases": [],
+        "anytimePhases": [],
+        "completedRootComparisons": 0,
+        "partialPhasePublished": false,
+        "usedFallback": true,
+        "timedOut": true,
+        "legalRoots": 168,
+        "selectedEvaluation": "fallback-only",
+        "reusedLinearRootRanking": true
+      }
+    },
+    {
+      "type": "pair",
+      "name": "terminal-threat-5-15",
+      "repeat": 1,
+      "warmup": false,
+      "exactOutputAndWork": true,
+      "samples": [
+        {
+          "variant": "original",
+          "elapsedMs": 416.3227999999999,
+          "rootPreparationMs": 410.16510000000017,
+          "fallbackMs": 195.83170000000018,
+          "move": [
+            7,
+            21
+          ]
+        },
+        {
+          "variant": "context",
+          "elapsedMs": 346.31809999999996,
+          "rootPreparationMs": 338.77779999999984,
+          "fallbackMs": 190.48019999999997,
+          "move": [
+            7,
+            21
+          ]
+        }
+      ],
+      "work": {
+        "policyCandidates": 0,
+        "simulatedActions": 1,
+        "evaluatedLeaves": 0,
+        "terminalLeaves": 0,
+        "canonicalScoreCalls": 0,
+        "canonicalCacheHits": 0,
+        "completedPhases": [],
+        "anytimePhases": [],
+        "completedRootComparisons": 0,
+        "partialPhasePublished": false,
+        "usedFallback": true,
+        "timedOut": true,
+        "legalRoots": 168,
+        "selectedEvaluation": "fallback-only",
+        "reusedLinearRootRanking": true
+      }
+    },
+    {
+      "type": "pair",
+      "name": "terminal-threat-5-15",
+      "repeat": 2,
+      "warmup": false,
+      "exactOutputAndWork": true,
+      "samples": [
+        {
+          "variant": "original",
+          "elapsedMs": 428.3038000000006,
+          "rootPreparationMs": 419.78570000000036,
+          "fallbackMs": 190.30279999999993,
+          "move": [
+            7,
+            21
+          ]
+        },
+        {
+          "variant": "context",
+          "elapsedMs": 369.5837999999994,
+          "rootPreparationMs": 359.9512000000004,
+          "fallbackMs": 203.08190000000013,
+          "move": [
+            7,
+            21
+          ]
+        }
+      ],
+      "work": {
+        "policyCandidates": 0,
+        "simulatedActions": 1,
+        "evaluatedLeaves": 0,
+        "terminalLeaves": 0,
+        "canonicalScoreCalls": 0,
+        "canonicalCacheHits": 0,
+        "completedPhases": [],
+        "anytimePhases": [],
+        "completedRootComparisons": 0,
+        "partialPhasePublished": false,
+        "usedFallback": true,
+        "timedOut": true,
+        "legalRoots": 168,
+        "selectedEvaluation": "fallback-only",
+        "reusedLinearRootRanking": true
+      }
+    },
+    {
+      "type": "case",
+      "name": "terminal-threat-5-15",
+      "players": 5,
+      "size": 15,
+      "turn": 128,
+      "consecutiveSkips": 4,
+      "measuredPairs": 3,
+      "original": {
+        "rootPreparationMedianMs": 412.6405,
+        "totalDecisionMedianMs": 420.2278000000001,
+        "fallbackMedianMs": 193.6636999999996,
+        "rootPreparationMaxMs": 419.78570000000036
+      },
+      "context": {
+        "rootPreparationMedianMs": 347.1895999999997,
+        "totalDecisionMedianMs": 356.5191,
+        "fallbackMedianMs": 190.48019999999997,
+        "rootPreparationMaxMs": 359.9512000000004
+      },
+      "speedup": 1.1885163034837458,
+      "exactOutputAndWork": true
+    },
+    {
+      "type": "pair",
+      "name": "complex-6-96",
+      "repeat": -1,
+      "warmup": true,
+      "exactOutputAndWork": true,
+      "samples": [
+        {
+          "variant": "original",
+          "elapsedMs": 373.5657000000001,
+          "rootPreparationMs": 369.1792999999998,
+          "fallbackMs": 176.7588999999998,
+          "move": [
+            14,
+            15
+          ]
+        },
+        {
+          "variant": "context",
+          "elapsedMs": 296.52170000000024,
+          "rootPreparationMs": 289.97389999999996,
+          "fallbackMs": 166.65959999999995,
+          "move": [
+            14,
+            15
+          ]
+        }
+      ],
+      "work": {
+        "policyCandidates": 0,
+        "simulatedActions": 1,
+        "evaluatedLeaves": 0,
+        "terminalLeaves": 0,
+        "canonicalScoreCalls": 0,
+        "canonicalCacheHits": 0,
+        "completedPhases": [],
+        "anytimePhases": [],
+        "completedRootComparisons": 0,
+        "partialPhasePublished": false,
+        "usedFallback": true,
+        "timedOut": true,
+        "legalRoots": 179,
+        "selectedEvaluation": "fallback-only",
+        "reusedLinearRootRanking": true
+      }
+    },
+    {
+      "type": "pair",
+      "name": "complex-6-96",
+      "repeat": 0,
+      "warmup": false,
+      "exactOutputAndWork": true,
+      "samples": [
+        {
+          "variant": "original",
+          "elapsedMs": 380.5773999999992,
+          "rootPreparationMs": 376.39829999999984,
+          "fallbackMs": 182.94959999999992,
+          "move": [
+            14,
+            15
+          ]
+        },
+        {
+          "variant": "context",
+          "elapsedMs": 269.3094000000001,
+          "rootPreparationMs": 265.41600000000017,
+          "fallbackMs": 165.10539999999946,
+          "move": [
+            14,
+            15
+          ]
+        }
+      ],
+      "work": {
+        "policyCandidates": 0,
+        "simulatedActions": 1,
+        "evaluatedLeaves": 0,
+        "terminalLeaves": 0,
+        "canonicalScoreCalls": 0,
+        "canonicalCacheHits": 0,
+        "completedPhases": [],
+        "anytimePhases": [],
+        "completedRootComparisons": 0,
+        "partialPhasePublished": false,
+        "usedFallback": true,
+        "timedOut": true,
+        "legalRoots": 179,
+        "selectedEvaluation": "fallback-only",
+        "reusedLinearRootRanking": true
+      }
+    },
+    {
+      "type": "pair",
+      "name": "complex-6-96",
+      "repeat": 1,
+      "warmup": false,
+      "exactOutputAndWork": true,
+      "samples": [
+        {
+          "variant": "original",
+          "elapsedMs": 333.90570000000025,
+          "rootPreparationMs": 328.9832999999999,
+          "fallbackMs": 149.47410000000036,
+          "move": [
+            14,
+            15
+          ]
+        },
+        {
+          "variant": "context",
+          "elapsedMs": 258.40090000000055,
+          "rootPreparationMs": 253.02919999999995,
+          "fallbackMs": 147.01789999999983,
+          "move": [
+            14,
+            15
+          ]
+        }
+      ],
+      "work": {
+        "policyCandidates": 0,
+        "simulatedActions": 1,
+        "evaluatedLeaves": 0,
+        "terminalLeaves": 0,
+        "canonicalScoreCalls": 0,
+        "canonicalCacheHits": 0,
+        "completedPhases": [],
+        "anytimePhases": [],
+        "completedRootComparisons": 0,
+        "partialPhasePublished": false,
+        "usedFallback": true,
+        "timedOut": true,
+        "legalRoots": 179,
+        "selectedEvaluation": "fallback-only",
+        "reusedLinearRootRanking": true
+      }
+    },
+    {
+      "type": "pair",
+      "name": "complex-6-96",
+      "repeat": 2,
+      "warmup": false,
+      "exactOutputAndWork": true,
+      "samples": [
+        {
+          "variant": "original",
+          "elapsedMs": 345.5144999999993,
+          "rootPreparationMs": 340.8652000000002,
+          "fallbackMs": 151.52369999999974,
+          "move": [
+            14,
+            15
+          ]
+        },
+        {
+          "variant": "context",
+          "elapsedMs": 273.4862999999996,
+          "rootPreparationMs": 269.6151,
+          "fallbackMs": 162.8825999999999,
+          "move": [
+            14,
+            15
+          ]
+        }
+      ],
+      "work": {
+        "policyCandidates": 0,
+        "simulatedActions": 1,
+        "evaluatedLeaves": 0,
+        "terminalLeaves": 0,
+        "canonicalScoreCalls": 0,
+        "canonicalCacheHits": 0,
+        "completedPhases": [],
+        "anytimePhases": [],
+        "completedRootComparisons": 0,
+        "partialPhasePublished": false,
+        "usedFallback": true,
+        "timedOut": true,
+        "legalRoots": 179,
+        "selectedEvaluation": "fallback-only",
+        "reusedLinearRootRanking": true
+      }
+    },
+    {
+      "type": "case",
+      "name": "complex-6-96",
+      "players": 6,
+      "size": 15,
+      "turn": 96,
+      "consecutiveSkips": 0,
+      "measuredPairs": 3,
+      "original": {
+        "rootPreparationMedianMs": 340.8652000000002,
+        "totalDecisionMedianMs": 345.5144999999993,
+        "fallbackMedianMs": 151.52369999999974,
+        "rootPreparationMaxMs": 376.39829999999984
+      },
+      "context": {
+        "rootPreparationMedianMs": 265.41600000000017,
+        "totalDecisionMedianMs": 269.3094000000001,
+        "fallbackMedianMs": 162.8825999999999,
+        "rootPreparationMaxMs": 269.6151
+      },
+      "speedup": 1.2842677155860986,
+      "exactOutputAndWork": true
+    }
+  ],
+  "complete": {
+    "type": "complete",
+    "cases": 4,
+    "limits": [
+      "No complete-Hard, browser, cold-worker, strength or universal one-second claim",
+      "No candidate/depth/budget/scoring changes",
+      "Atomic checkpoints contain completed, exact-validated pairs only"
+    ]
+  },
+  "failure": null,
+  "checkpointElapsedMs": 7199.565500000001,
+  "measurementWorkerExitCode": 0,
+  "expired": false,
+  "endSourceHashes": {
+    "../../web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../../web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../../web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "../../web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "../../web前端/MultiplayerRollout.js": "7803eb76e9cb7ed35468af2ba0d9f18859ab07582091902045e5476a5372abbd",
+    "../../web前端/MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "../../web前端/MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "../../web前端/ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "../../web前端/ThreePlayerRuntime.js": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+    "../../web前端/ThreePlayerModels.js": "a8550793e8be9e58831f79f22af718c933ea99e1f7420b18053fe4d3a66ac3ca",
+    "../../web前端/ThreePlayerAI.js": "edfa92c657fa28a617f18586191a09686336af15843a8423a07b863743e0381b",
+    "../../web前端/ThreePlayerSearchAI.js": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+    "../../web前端/ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+    "../../web前端/HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "../../web前端/assets/research-ai/three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "../../web前端/assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "./MultiplayerRootContextRollout.generated.mjs": "cf103b30628d15022b7189be8c25e00b7005ddfaa78f75521835f1d683856cc4",
+    "./benchmark-root-context-v2.mjs": "f2c990a40d791f82193c2d32adb7304f8e36a58d07aab1a31fdbd97d23b3332b",
+    "fixture": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e"
+  },
+  "sourceHashesUnchanged": true,
+  "finishedAt": "2026-10-22T18:09:06.171Z",
+  "windowElapsedMs": 7226.513800000001
+}

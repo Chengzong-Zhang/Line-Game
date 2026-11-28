@@ -1,0 +1,49 @@
+{
+  "schema": "lifeline-territory-v3-scoring-audit-v1",
+  "date": "2026-10-24",
+  "scope": "source-level scoring audit; no device, signing, store, or release verification",
+  "webSource": {
+    "path": "web/web前端/GameEngine.js",
+    "sha256": "3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca",
+    "formula": "owned friendly nodes and line points plus enemy-free points cut off from the board boundary by those owned points"
+  },
+  "mobileSource": {
+    "path": "C:/Users/zcz/.codex/worktrees/lifeline-mobile/line game/web/web前端/GameEngine.js",
+    "sha256": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "formula": "selected-contour coverage plus friendly owned points outside the selected contour"
+  },
+  "differentialFixture": {
+    "board": "triangle gridSize=7, two players, territory-v3",
+    "center": [3, 2],
+    "friendlyRing": [[4, 2], [2, 2], [3, 3], [3, 1], [4, 1], [2, 3]],
+    "ringHasSelectedContour": false,
+    "emptyPocketScore": { "webBlack": 8, "mobileBlack": 7 },
+    "enemyOccupiedPocketScore": { "webBlack": 7, "mobileBlack": 7 },
+    "note": "BLACK's initial base contributes one owned point in addition to the six ring points."
+  },
+  "documentation": {
+    "essentialRule": "web/web前端/guide/rule/essential rule.md",
+    "mathRule": "web/web前端/guide/rule/math rule.md",
+    "guideContent": "web/web前端/GuideContent.js",
+    "finding": "The three sources describe owned points plus each boundary-disconnected enemy-free pocket; multiple pockets and donut holes count separately; displayArea is diagnostic."
+  },
+  "verification": {
+    "command": "node web/web前端/tests/verify-territory-v3.mjs",
+    "result": "PASS",
+    "additionalCommands": [
+      "node web/web前端/tests/verify-territory-v2.mjs",
+      "node web/web前端/tests/verify-replay-codec.mjs",
+      "node web/web前端/tests/verify-territory-worker.mjs",
+      "node web/web前端/tests/verify-local-ai-worker-factory.mjs"
+    ],
+    "additionalResults": "all PASS"
+  },
+  "workerBundle": {
+    "path": "web/web前端/MultiplayerHardAIWorker.bundle.mjs",
+    "sha256": "b9a05c8d0e1a4dd85a5e72141f20ec2d71e3f2e84beee074052d3928243da8c1",
+    "manifestGameEngineSha256": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "finding": "The bundle retains the mobile/old selected-contour score formula. LocalAIWorkerFactory routes native multiplayer-hard-v1 profiles to this bundle for territory-v2 and territory-v3.",
+    "status": "STALE_FOR_TERRITORY_V3"
+  },
+  "migrationReadiness": "NOT_READY_UNTIL_HARD_WORKER_BUNDLE_AND_MANIFEST_ARE_REBUILT_AND_PARITY_TESTED"
+}

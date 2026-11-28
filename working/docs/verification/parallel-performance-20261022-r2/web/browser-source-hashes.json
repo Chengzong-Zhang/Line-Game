@@ -1,0 +1,25 @@
+{
+  "status": "SOURCE_BOUND",
+  "date": "2026-10-22",
+  "reports": [
+    "browser-quick.json",
+    "browser-full.json"
+  ],
+  "note": "Both reports use the unchanged Renderer and harness listed here. Current GameEngine is recorded for the full run; frozen snapshots and prepared baseline isolate rendering comparisons. The parent task operated Chrome and saved browser reports. Quick timing was excluded because other agents were running CPU tasks.",
+  "sha256": {
+    "web/web前端/Renderer.js": "c318d960b5562840c16da0bdcadbd854a5f8b80860c93e2f2e89ca313f176048",
+    "web/web前端/GameEngine.js": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "web/web前端/tests/web-render-r2-browser.mjs": "cc7892cb13c69031ada285fa114e7509f66748ac2d30d6a520d8b31ffce5de02",
+    "web/web前端/tests/web-render-r2-browser.html": "8c157d4ee8c24130837e6e791c5cc7952d79542d05c034049931dff927f975ec",
+    "web/web前端/tests/web-render-r2-scenarios.mjs": "c9ab5ea547f6ce03d7e9af67a269a1de21c62b707949d352ede7413b6cf29bc2",
+    "web/web前端/tests/prepare-web-render-r2-baseline.mjs": "f472565febb90c5395bf95d90f6cc788cbaa9cf764b93782e7161f3f4dd25365",
+    "web/web前端/tests/verify-web-render-r2.mjs": "aa9bf41ae969f1d8c38145bcecf27ac33f3c000d912c3272cf59b800d892c6fb",
+    "web/web前端/tests/.test-tmp/web-render-r2/Renderer.mjs": "ba57aeed02f0591716ba1c36d0cb404791270a902509369441b8b756bcdf368b",
+    "web/web前端/tests/.test-tmp/web-render-r2/GameEngine.mjs": "1545a4678e488057d70b5b3f038a42c9393b17b125afb2e45f769acd45d85b5c",
+    "web/web前端/tests/.test-tmp/web-render-r2/snapshots.json": "6774a0099ae988d0491b93adaa380bd297358a84d722b8c6660a0d01bbb8cedc",
+    "docs/verification/parallel-performance-20261022-r2/web/browser-quick.json": "74e8e7739f5797c4c1c6f01e863edec570e53990ba57ce33d97003564986f5aa",
+    "docs/verification/parallel-performance-20261022-r2/web/browser-full.json": "ba2bfd642fb8cf8eb2988a4bb9e513973af6f16b46e523ebaa54bdd2a3c0465d",
+    "docs/verification/parallel-performance-20261022-r2/web/command-check.json": "8cbb5f38eeba4dc6f312e425f7a745cca81119e829dc19b831fe0a2bef4e1da4",
+    "local_artifacts/parallel-performance-20261022-r2/web-browser-full.png": "85d5f918ecc056aa1b53d313c753acdb4039f8125c1c48a6adedb10fe8c3f018"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "status": "PASS_MINIMUM_WALL_NATIVE_PATH_ORACLE",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-minimum-wall-territory-v1.mjs",
+    "local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+    "docs/verification/multiplayer-20261022/minimum-wall-path-oracle-v1.json"
+  ],
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\frozen\\GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/MinimumWallTerritory.mjs": "4ee84370d818063ab6dcb556fa92eeec83a8d5a6216190e753ef1ca76bd20355",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/RowTerritoryFlood.mjs": "f232694b8d5c4c5bcbead5ac5ba87709a37188f965a9fc4b6e3c30669cf1b192",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/verify-minimum-wall-territory-v1.mjs": "bbfbc9e7b509e86ee05b89df3fe854ee300a43f1ff8769f1b7503113062602fd"
+  },
+  "candidateSourceSha256": "8c43e1c8e12e2b080b4a99e4fe4d425ebbb75afe01ba6a9d33083298ea3be524",
+  "elapsedMs": 714.6647,
+  "cases": 1800,
+  "retainedPairs": 24710,
+  "excludedPairs": 80119,
+  "rawCases": 20,
+  "statistics": {
+    "queries": 2168,
+    "enemyExcludedSides": 576,
+    "excludedSubtrees": 320,
+    "areaExcludedSides": 80
+  },
+  "scenarios": [
+    {
+      "name": "triangle",
+      "completePaths": 70,
+      "cases": 360
+    },
+    {
+      "name": "triangle-obstacle",
+      "completePaths": 18,
+      "cases": 360
+    },
+    {
+      "name": "hexagon",
+      "completePaths": 70,
+      "cases": 360
+    },
+    {
+      "name": "few-paths",
+      "completePaths": 2,
+      "cases": 360
+    },
+    {
+      "name": "source-target",
+      "completePaths": 1,
+      "cases": 360
+    }
+  ],
+  "scope": "Complete shortest paths and native full flood oracle; exact ordered improving candidates and raw contour output. No production integration, label, latency or strength claim."
+}

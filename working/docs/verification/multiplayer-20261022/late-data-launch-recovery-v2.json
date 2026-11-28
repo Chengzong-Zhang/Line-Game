@@ -1,0 +1,30 @@
+{
+  "status": "PASS_LATE_LAUNCH_PAUSE_AND_ORIGINAL_BUDGET",
+  "checks": [
+    "detached-supervisor-and-guard",
+    "duplicate-does-not-stop-active-worker",
+    "safe-PAUSE",
+    "same-absolute-budget-after-resume",
+    "guard-completion-before-original-deadline",
+    "byte-identical-episodes-after-resume",
+    "occupied-host-port-rejected-before-budget",
+    "worker-stops-at-original-deadline-without-guard",
+    "expired-worker-restart-refused"
+  ],
+  "pausedAtActions": 16,
+  "actions": 80,
+  "episodes": 2,
+  "budgetSha256": "484b24ce007465b0ae21829633b7c53f9cc459f949b150f2cc9be28f99bda4a5",
+  "originalDeadlineEpochMs": 1792691121971,
+  "launcherSha256": "cd11c32f038a317d76ad92f5b40bbbc51dddb093711fd4ee7dec820a81ac7990",
+  "workerSha256": "4a00686cc069d53d092eda180cd972cc0c9d1080797a3b51dab6f3a6b252ded1",
+  "guardSha256": "1728594daddfcccce27dfcf84fece3d00ccd6e849b37b06241a402f17d326219",
+  "independentlyStoppedWorkerActions": 5,
+  "localFixtureRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-launch-check-awCLJI",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-late-launch.mjs",
+    "docs/verification/multiplayer-20261022/late-data-launch-recovery-v2.json"
+  ],
+  "boundary": "Small real-model reliability fixture; not large-board throughput or training evidence."
+}

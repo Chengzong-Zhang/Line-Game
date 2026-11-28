@@ -1,0 +1,44 @@
+{
+  "status": "PASS_FIXED_DEV_STAGE_SELECTION",
+  "devIdentity": "b4d4ce4f13f856feab746c481ce2c44b02bee64939be2418e1511e638f876586",
+  "sourceManifestSha256": "ec4d30147863869c50c2ca9a0f2a935e314f3179305229f964f3f5e894232836",
+  "devSummarySha256": "699dea5e14c8151c69afeaaf88b67ccd5f343d11f4a2fe5ce8d32794736517e6",
+  "devVerificationSha256": "f538cb9f38b96c6813de243491e1e73dfb4f696f18fc6b0da4405a03a9f9dfe9",
+  "selected": [
+    {
+      "id": "padded-cnn-transfer-v1-seed2026092203-terminal-head-r3-s040",
+      "parent_model_id": "padded-cnn-transfer-v1-seed2026092203",
+      "plannedGames": 12,
+      "terminalGames": 12,
+      "truncatedGames": 0,
+      "wins": 8,
+      "draws": 1,
+      "losses": 3,
+      "meanScore": 0.7083333333333334,
+      "perSize": {
+        "5": 0.5,
+        "7": 0.75,
+        "9": 0.875
+      }
+    },
+    {
+      "id": "grid-gnn-transfer-v1-seed2026092202-terminal-head-r3-s040",
+      "parent_model_id": "grid-gnn-transfer-v1-seed2026092202",
+      "plannedGames": 12,
+      "terminalGames": 12,
+      "truncatedGames": 0,
+      "wins": 8,
+      "draws": 0,
+      "losses": 4,
+      "meanScore": 0.6666666666666666,
+      "perSize": {
+        "5": 0.5,
+        "7": 0.75,
+        "9": 0.75
+      }
+    }
+  ],
+  "selectedManifestSha256": "0be6ba7810012556138043c02fac07920b69f71a338a0cfbd24ec0e1a6b41a18",
+  "selectorSha256": "1a0d518345c62d69f4cd03c26370687c8f686ca4c81180e5b255ef59eec3cb4a",
+  "rule": "Maximum complete DEV mean score within each of two fixed parent routes; earliest update on ties; no FINAL data."
+}

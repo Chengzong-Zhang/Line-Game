@@ -1,0 +1,26 @@
+{
+  "command": [
+    "node",
+    "web/tools/verify-multiplayer-heuristic-launch-v1.mjs",
+    "--root",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-launch-v1-cuda-r1",
+    "--output",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\heuristic-launch-v1-cuda-r1.json",
+    "--python",
+    "C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe",
+    "--entry-verification",
+    "docs/verification/multiplayer-20261022/heuristic-entry-v1-cuda-r2.json",
+    "--data-root",
+    "local_artifacts/multiplayer-20261023/heuristic-assembly-fixture-v1-r2/positive/assembled",
+    "--assembly-audit",
+    "local_artifacts/multiplayer-20261023/heuristic-assembly-fixture-v1-r2/positive/audit.json",
+    "--cost-exclusions",
+    "local_artifacts/multiplayer-20261023/conditional-assembly-fixture-v3-r3/cost-exclusions.json"
+  ],
+  "exitCode": 1,
+  "elapsedSeconds": 18.547,
+  "outerMaximumWallSeconds": 210,
+  "timedOut": false,
+  "stdout": "",
+  "stderr": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: AssertionError [ERR_ASSERTION]: AssertionError [ERR_ASSERTION]: Supervisor did not establish teacher identity\n    at file:///C:/coding/py/line%20game/web/tools/multiplayer-fixed-teacher-launch-v1.mjs:76:5\n\n\n1 !== 0\n\n    at file:///C:/coding/py/line%20game/web/tools/multiplayer-heuristic-training-launch-v1.mjs:83:12\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n\n\n78 !== 0\n\n    at file:///C:/coding/py/line%20game/web/tools/verify-multiplayer-heuristic-launch-v1.mjs:66:40 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 78,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.22.3\n"
+}

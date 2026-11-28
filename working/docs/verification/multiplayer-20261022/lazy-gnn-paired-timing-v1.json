@@ -1,0 +1,1860 @@
+{
+  "schema": "lifeline-lazy-gnn-paired-timing-v1",
+  "maximumWallMs": 60000,
+  "sourceHashes": {
+    "./MultiplayerLazyGnnArgmaxV1.mjs": "da39cd8292f964ce8c1f2a491e424e7b606fa6c80e1ca0e7a4498e7a819379c6",
+    "./verify-multiplayer-lazy-gnn-argmax-v1.mjs": "634de1a58d4c47ae521418da469db087e1f04c7010828b88d15b333b6017cefe",
+    "../../web前端/MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "../../web前端/ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "../../web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../../web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "../../web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../../web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "./benchmark-multiplayer-lazy-gnn-argmax-v1.mjs": "1f3c323c2b19b847600097d191a3891106b64cdd21134f521d6f70ebf5aad4a5"
+  },
+  "correctnessRef": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\lazy-gnn-argmax-all-v1.json",
+    "sha256": "adf0f3b858318ba8866cce595748c84bd3c9c21e40caebc2596ccf3dadc01b7a"
+  },
+  "pinnedInputs": {
+    "probesPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\training-rollout-v1\\parity-probes.json",
+    "fixturesPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\latency\\fixtures.json",
+    "assetPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\training-rollout-v1\\candidates\\step-000075\\multiplayer-ultimate-v1.f32",
+    "hashes": {
+      "probes": "8d9d1f965fbd89659e04909c0644eb8533b269e64af4a809cc1159e90ea675f4",
+      "fixtures": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+      "asset": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a"
+    }
+  },
+  "modelAssetSha256": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\benchmark-multiplayer-lazy-gnn-argmax-v1.mjs",
+    "--verification",
+    "docs/verification/multiplayer-20261022/lazy-gnn-argmax-all-v1.json",
+    "--output",
+    "docs/verification/multiplayer-20261022/lazy-gnn-paired-timing-v1.json",
+    "--max-ms",
+    "60000"
+  ],
+  "node": "v22.22.3",
+  "cpu": "AMD Ryzen 9 8945HS w/ Radeon 780M Graphics",
+  "warmupPairsPerPosition": 1,
+  "measuredPairsPerPosition": 7,
+  "timingIncludes": [
+    "One isolated snapshot",
+    "Same full GNN forward",
+    "Original full legal-mask softmax and argmax, or lazy native legality checks and exact tie fallback"
+  ],
+  "timingExcludes": [
+    "Artifact loading",
+    "Untimed probe-count diagnostic",
+    "Warm-up pair",
+    "Post-timing equivalence checks",
+    "Rollout search",
+    "Browser/Worker startup"
+  ],
+  "limits": [
+    "Experimental CPU timing on the same 12 fixed states and GNN asset; no production or strength claim.",
+    "Seven paired repetitions alternate order. Fixed-state probe counts are diagnostic; baseline timing has no probe wrapper.",
+    "No universal one-second guarantee, candidate pruning, changed training, or fabricated prior.",
+    "Requires a separately arranged exclusive timing window; this script cannot establish system-wide exclusivity."
+  ],
+  "status": "PASS_LAZY_GNN_PAIRED_TIMING",
+  "sourceHashesUnchanged": true,
+  "inputHashesUnchanged": true,
+  "correctnessProofUnchanged": true,
+  "rows": [
+    {
+      "id": "p3-s15-turn32",
+      "players": 3,
+      "size": 15,
+      "turn": 32,
+      "stateSha256": "061a7a3c350481c365784666aa7e31b3489cdc04b28b226d490e7fafceafc271",
+      "legalPlacements": 21,
+      "boardPositions": 120,
+      "warmupPairs": 1,
+      "measuredPairs": 7,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 28.175599999999974,
+          "lazyMs": 18.736999999999966,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 21,
+          "lazyRankedNativeProbes": 6,
+          "lazyTotalNativeProbes": 6,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            3,
+            6
+          ]
+        },
+        {
+          "pair": 1,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 34.83379999999994,
+          "lazyMs": 16.453900000000033,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 21,
+          "lazyRankedNativeProbes": 6,
+          "lazyTotalNativeProbes": 6,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            3,
+            6
+          ]
+        },
+        {
+          "pair": 2,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 27.337400000000002,
+          "lazyMs": 15.972599999999943,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 21,
+          "lazyRankedNativeProbes": 6,
+          "lazyTotalNativeProbes": 6,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            3,
+            6
+          ]
+        },
+        {
+          "pair": 3,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 23.244800000000055,
+          "lazyMs": 12.54729999999995,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 21,
+          "lazyRankedNativeProbes": 6,
+          "lazyTotalNativeProbes": 6,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            3,
+            6
+          ]
+        },
+        {
+          "pair": 4,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 17.663400000000024,
+          "lazyMs": 12.01769999999999,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 21,
+          "lazyRankedNativeProbes": 6,
+          "lazyTotalNativeProbes": 6,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            3,
+            6
+          ]
+        },
+        {
+          "pair": 5,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 24.86360000000002,
+          "lazyMs": 12.408199999999965,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 21,
+          "lazyRankedNativeProbes": 6,
+          "lazyTotalNativeProbes": 6,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            3,
+            6
+          ]
+        },
+        {
+          "pair": 6,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 24.04309999999998,
+          "lazyMs": 12.351499999999987,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 21,
+          "lazyRankedNativeProbes": 6,
+          "lazyTotalNativeProbes": 6,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            3,
+            6
+          ]
+        }
+      ],
+      "originalMedianMs": 24.86360000000002,
+      "lazyMedianMs": 12.54729999999995,
+      "medianRatioOriginalOverLazy": 1.9815896647087516
+    },
+    {
+      "id": "p3-s15-turn96",
+      "players": 3,
+      "size": 15,
+      "turn": 96,
+      "stateSha256": "f7b32bb5dd4c2fccaac37fe414094f6d095b6e0e30849beac06f9514833c8a80",
+      "legalPlacements": 4,
+      "boardPositions": 120,
+      "warmupPairs": 1,
+      "measuredPairs": 7,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 17.071800000000053,
+          "lazyMs": 13.409600000000069,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 4,
+          "lazyRankedNativeProbes": 11,
+          "lazyTotalNativeProbes": 11,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            3,
+            8
+          ]
+        },
+        {
+          "pair": 1,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 23.39779999999996,
+          "lazyMs": 14.041899999999941,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 4,
+          "lazyRankedNativeProbes": 11,
+          "lazyTotalNativeProbes": 11,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            3,
+            8
+          ]
+        },
+        {
+          "pair": 2,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 19.241300000000024,
+          "lazyMs": 12.0548,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 4,
+          "lazyRankedNativeProbes": 11,
+          "lazyTotalNativeProbes": 11,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            3,
+            8
+          ]
+        },
+        {
+          "pair": 3,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 16.140800000000013,
+          "lazyMs": 13.2192,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 4,
+          "lazyRankedNativeProbes": 11,
+          "lazyTotalNativeProbes": 11,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            3,
+            8
+          ]
+        },
+        {
+          "pair": 4,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 20.061399999999935,
+          "lazyMs": 15.960399999999936,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 4,
+          "lazyRankedNativeProbes": 11,
+          "lazyTotalNativeProbes": 11,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            3,
+            8
+          ]
+        },
+        {
+          "pair": 5,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 15.943300000000022,
+          "lazyMs": 13.553499999999985,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 4,
+          "lazyRankedNativeProbes": 11,
+          "lazyTotalNativeProbes": 11,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            3,
+            8
+          ]
+        },
+        {
+          "pair": 6,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 19.383800000000065,
+          "lazyMs": 11.299100000000067,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 4,
+          "lazyRankedNativeProbes": 11,
+          "lazyTotalNativeProbes": 11,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            3,
+            8
+          ]
+        }
+      ],
+      "originalMedianMs": 19.241300000000024,
+      "lazyMedianMs": 13.409600000000069,
+      "medianRatioOriginalOverLazy": 1.4348899296026671
+    },
+    {
+      "id": "p3-s15-turn128",
+      "players": 3,
+      "size": 15,
+      "turn": 128,
+      "stateSha256": "53081dc234c358234d85d3f94b112fa9cb89fdd657ad75415d688a757809c3df",
+      "legalPlacements": 11,
+      "boardPositions": 120,
+      "warmupPairs": 1,
+      "measuredPairs": 7,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 28.299800000000005,
+          "lazyMs": 17.67750000000001,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 11,
+          "lazyRankedNativeProbes": 10,
+          "lazyTotalNativeProbes": 10,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            7,
+            7
+          ]
+        },
+        {
+          "pair": 1,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 24.275499999999965,
+          "lazyMs": 12.445999999999913,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 11,
+          "lazyRankedNativeProbes": 10,
+          "lazyTotalNativeProbes": 10,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            7,
+            7
+          ]
+        },
+        {
+          "pair": 2,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 25.55919999999992,
+          "lazyMs": 16.467499999999973,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 11,
+          "lazyRankedNativeProbes": 10,
+          "lazyTotalNativeProbes": 10,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            7,
+            7
+          ]
+        },
+        {
+          "pair": 3,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 23.520299999999907,
+          "lazyMs": 11.317699999999832,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 11,
+          "lazyRankedNativeProbes": 10,
+          "lazyTotalNativeProbes": 10,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            7,
+            7
+          ]
+        },
+        {
+          "pair": 4,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 20.651299999999992,
+          "lazyMs": 10.814200000000028,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 11,
+          "lazyRankedNativeProbes": 10,
+          "lazyTotalNativeProbes": 10,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            7,
+            7
+          ]
+        },
+        {
+          "pair": 5,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 18.985300000000052,
+          "lazyMs": 13.453199999999924,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 11,
+          "lazyRankedNativeProbes": 10,
+          "lazyTotalNativeProbes": 10,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            7,
+            7
+          ]
+        },
+        {
+          "pair": 6,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 20.626200000000154,
+          "lazyMs": 11.44010000000003,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 11,
+          "lazyRankedNativeProbes": 10,
+          "lazyTotalNativeProbes": 10,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            7,
+            7
+          ]
+        }
+      ],
+      "originalMedianMs": 23.520299999999907,
+      "lazyMedianMs": 12.445999999999913,
+      "medianRatioOriginalOverLazy": 1.8897878836574058
+    },
+    {
+      "id": "p4-s15-turn32",
+      "players": 4,
+      "size": 15,
+      "turn": 32,
+      "stateSha256": "f3486131165beee11f8a133dbaf95df9190646cb7fc7289500f40fdc79334f6c",
+      "legalPlacements": 169,
+      "boardPositions": 631,
+      "warmupPairs": 1,
+      "measuredPairs": 7,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 88.07640000000015,
+          "lazyMs": 52.55049999999983,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 169,
+          "lazyRankedNativeProbes": 4,
+          "lazyTotalNativeProbes": 4,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            14,
+            19
+          ]
+        },
+        {
+          "pair": 1,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 93.1206000000002,
+          "lazyMs": 60.037799999999834,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 169,
+          "lazyRankedNativeProbes": 4,
+          "lazyTotalNativeProbes": 4,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            14,
+            19
+          ]
+        },
+        {
+          "pair": 2,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 91.54060000000004,
+          "lazyMs": 83.16059999999993,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 169,
+          "lazyRankedNativeProbes": 4,
+          "lazyTotalNativeProbes": 4,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            14,
+            19
+          ]
+        },
+        {
+          "pair": 3,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 97.1836000000003,
+          "lazyMs": 56.53670000000011,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 169,
+          "lazyRankedNativeProbes": 4,
+          "lazyTotalNativeProbes": 4,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            14,
+            19
+          ]
+        },
+        {
+          "pair": 4,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 86.22730000000001,
+          "lazyMs": 46.17800000000034,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 169,
+          "lazyRankedNativeProbes": 4,
+          "lazyTotalNativeProbes": 4,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            14,
+            19
+          ]
+        },
+        {
+          "pair": 5,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 118.25600000000031,
+          "lazyMs": 53.798399999999674,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 169,
+          "lazyRankedNativeProbes": 4,
+          "lazyTotalNativeProbes": 4,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            14,
+            19
+          ]
+        },
+        {
+          "pair": 6,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 102.18299999999999,
+          "lazyMs": 54.88349999999991,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 169,
+          "lazyRankedNativeProbes": 4,
+          "lazyTotalNativeProbes": 4,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            14,
+            19
+          ]
+        }
+      ],
+      "originalMedianMs": 93.1206000000002,
+      "lazyMedianMs": 54.88349999999991,
+      "medianRatioOriginalOverLazy": 1.696695728224336
+    },
+    {
+      "id": "p4-s15-turn96",
+      "players": 4,
+      "size": 15,
+      "turn": 96,
+      "stateSha256": "86515e017b0e058005d671fae8745ed99b39aaf50d23718c6da3b4636da6599e",
+      "legalPlacements": 62,
+      "boardPositions": 631,
+      "warmupPairs": 1,
+      "measuredPairs": 7,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 76.57999999999993,
+          "lazyMs": 54.767199999999775,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 62,
+          "lazyRankedNativeProbes": 6,
+          "lazyTotalNativeProbes": 6,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            14,
+            8
+          ]
+        },
+        {
+          "pair": 1,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 95.23799999999983,
+          "lazyMs": 51.68189999999959,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 62,
+          "lazyRankedNativeProbes": 6,
+          "lazyTotalNativeProbes": 6,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            14,
+            8
+          ]
+        },
+        {
+          "pair": 2,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 92.26929999999993,
+          "lazyMs": 53.5890000000004,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 62,
+          "lazyRankedNativeProbes": 6,
+          "lazyTotalNativeProbes": 6,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            14,
+            8
+          ]
+        },
+        {
+          "pair": 3,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 85.13749999999982,
+          "lazyMs": 50.209699999999884,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 62,
+          "lazyRankedNativeProbes": 6,
+          "lazyTotalNativeProbes": 6,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            14,
+            8
+          ]
+        },
+        {
+          "pair": 4,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 82.97769999999991,
+          "lazyMs": 62.990499999999884,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 62,
+          "lazyRankedNativeProbes": 6,
+          "lazyTotalNativeProbes": 6,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            14,
+            8
+          ]
+        },
+        {
+          "pair": 5,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 100.39250000000038,
+          "lazyMs": 60.54860000000008,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 62,
+          "lazyRankedNativeProbes": 6,
+          "lazyTotalNativeProbes": 6,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            14,
+            8
+          ]
+        },
+        {
+          "pair": 6,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 89.59720000000016,
+          "lazyMs": 61.708700000000135,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 62,
+          "lazyRankedNativeProbes": 6,
+          "lazyTotalNativeProbes": 6,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            14,
+            8
+          ]
+        }
+      ],
+      "originalMedianMs": 89.59720000000016,
+      "lazyMedianMs": 54.767199999999775,
+      "medianRatioOriginalOverLazy": 1.6359645919455537
+    },
+    {
+      "id": "p4-s15-turn128",
+      "players": 4,
+      "size": 15,
+      "turn": 128,
+      "stateSha256": "aebf592e4bcbdaeca211cb71b7707bd36809c20be41a86b5e2e1a2773d76c5d1",
+      "legalPlacements": 29,
+      "boardPositions": 631,
+      "warmupPairs": 1,
+      "measuredPairs": 7,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 104.66229999999996,
+          "lazyMs": 55.875200000000405,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 29,
+          "lazyRankedNativeProbes": 54,
+          "lazyTotalNativeProbes": 54,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            4,
+            14
+          ]
+        },
+        {
+          "pair": 1,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 97.15819999999985,
+          "lazyMs": 52.74439999999959,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 29,
+          "lazyRankedNativeProbes": 54,
+          "lazyTotalNativeProbes": 54,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            4,
+            14
+          ]
+        },
+        {
+          "pair": 2,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 98.55069999999978,
+          "lazyMs": 61.485499999999774,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 29,
+          "lazyRankedNativeProbes": 54,
+          "lazyTotalNativeProbes": 54,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            4,
+            14
+          ]
+        },
+        {
+          "pair": 3,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 106.48769999999968,
+          "lazyMs": 59.90930000000026,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 29,
+          "lazyRankedNativeProbes": 54,
+          "lazyTotalNativeProbes": 54,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            4,
+            14
+          ]
+        },
+        {
+          "pair": 4,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 107.34849999999915,
+          "lazyMs": 57.16479999999956,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 29,
+          "lazyRankedNativeProbes": 54,
+          "lazyTotalNativeProbes": 54,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            4,
+            14
+          ]
+        },
+        {
+          "pair": 5,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 123.33730000000014,
+          "lazyMs": 65.32920000000013,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 29,
+          "lazyRankedNativeProbes": 54,
+          "lazyTotalNativeProbes": 54,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            4,
+            14
+          ]
+        },
+        {
+          "pair": 6,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 105.16169999999966,
+          "lazyMs": 54.13199999999961,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 29,
+          "lazyRankedNativeProbes": 54,
+          "lazyTotalNativeProbes": 54,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            4,
+            14
+          ]
+        }
+      ],
+      "originalMedianMs": 105.16169999999966,
+      "lazyMedianMs": 57.16479999999956,
+      "medianRatioOriginalOverLazy": 1.8396233346395066
+    },
+    {
+      "id": "p5-s15-turn32",
+      "players": 5,
+      "size": 15,
+      "turn": 32,
+      "stateSha256": "d03ec06fe71c6fbe3fb42b3368ad4e3736b8c9527c4ef966a7d4ee2f01ab579f",
+      "legalPlacements": 117,
+      "boardPositions": 631,
+      "warmupPairs": 1,
+      "measuredPairs": 7,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 87.18080000000009,
+          "lazyMs": 52.37219999999979,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 117,
+          "lazyRankedNativeProbes": 12,
+          "lazyTotalNativeProbes": 12,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            19,
+            19
+          ]
+        },
+        {
+          "pair": 1,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 83.79330000000027,
+          "lazyMs": 44.78449999999975,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 117,
+          "lazyRankedNativeProbes": 12,
+          "lazyTotalNativeProbes": 12,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            19,
+            19
+          ]
+        },
+        {
+          "pair": 2,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 82.29280000000017,
+          "lazyMs": 55.086599999999635,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 117,
+          "lazyRankedNativeProbes": 12,
+          "lazyTotalNativeProbes": 12,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            19,
+            19
+          ]
+        },
+        {
+          "pair": 3,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 107.4328000000005,
+          "lazyMs": 57.22659999999996,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 117,
+          "lazyRankedNativeProbes": 12,
+          "lazyTotalNativeProbes": 12,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            19,
+            19
+          ]
+        },
+        {
+          "pair": 4,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 107.39580000000024,
+          "lazyMs": 48.27810000000045,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 117,
+          "lazyRankedNativeProbes": 12,
+          "lazyTotalNativeProbes": 12,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            19,
+            19
+          ]
+        },
+        {
+          "pair": 5,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 99.28520000000026,
+          "lazyMs": 53.68040000000019,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 117,
+          "lazyRankedNativeProbes": 12,
+          "lazyTotalNativeProbes": 12,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            19,
+            19
+          ]
+        },
+        {
+          "pair": 6,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 91.60680000000048,
+          "lazyMs": 58.04560000000038,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 117,
+          "lazyRankedNativeProbes": 12,
+          "lazyTotalNativeProbes": 12,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            19,
+            19
+          ]
+        }
+      ],
+      "originalMedianMs": 91.60680000000048,
+      "lazyMedianMs": 53.68040000000019,
+      "medianRatioOriginalOverLazy": 1.706522306093102
+    },
+    {
+      "id": "p5-s15-turn96",
+      "players": 5,
+      "size": 15,
+      "turn": 96,
+      "stateSha256": "a5e8b636cbaa2b4badade83e4aa1fedfb60407151a3a0b4484c149ed22cdd4d6",
+      "legalPlacements": 168,
+      "boardPositions": 631,
+      "warmupPairs": 1,
+      "measuredPairs": 7,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 150.98500000000058,
+          "lazyMs": 61.60609999999997,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 168,
+          "lazyRankedNativeProbes": 5,
+          "lazyTotalNativeProbes": 5,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            13,
+            13
+          ]
+        },
+        {
+          "pair": 1,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 168.1341999999995,
+          "lazyMs": 51.999799999999595,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 168,
+          "lazyRankedNativeProbes": 5,
+          "lazyTotalNativeProbes": 5,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            13,
+            13
+          ]
+        },
+        {
+          "pair": 2,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 168.61239999999998,
+          "lazyMs": 52.522399999999834,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 168,
+          "lazyRankedNativeProbes": 5,
+          "lazyTotalNativeProbes": 5,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            13,
+            13
+          ]
+        },
+        {
+          "pair": 3,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 184.98080000000027,
+          "lazyMs": 53.0036999999993,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 168,
+          "lazyRankedNativeProbes": 5,
+          "lazyTotalNativeProbes": 5,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            13,
+            13
+          ]
+        },
+        {
+          "pair": 4,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 165.4360000000006,
+          "lazyMs": 55.58609999999953,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 168,
+          "lazyRankedNativeProbes": 5,
+          "lazyTotalNativeProbes": 5,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            13,
+            13
+          ]
+        },
+        {
+          "pair": 5,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 164.66160000000036,
+          "lazyMs": 55.75930000000153,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 168,
+          "lazyRankedNativeProbes": 5,
+          "lazyTotalNativeProbes": 5,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            13,
+            13
+          ]
+        },
+        {
+          "pair": 6,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 168.40639999999985,
+          "lazyMs": 51.752300000000105,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 168,
+          "lazyRankedNativeProbes": 5,
+          "lazyTotalNativeProbes": 5,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            13,
+            13
+          ]
+        }
+      ],
+      "originalMedianMs": 168.1341999999995,
+      "lazyMedianMs": 53.0036999999993,
+      "medianRatioOriginalOverLazy": 3.1721219462037884
+    },
+    {
+      "id": "p5-s15-turn128",
+      "players": 5,
+      "size": 15,
+      "turn": 128,
+      "stateSha256": "a9ad3e13633764b1ccf58efd6be8c7c3bc91e5c3e3ae7429f0a4e993801d12a9",
+      "legalPlacements": 109,
+      "boardPositions": 631,
+      "warmupPairs": 1,
+      "measuredPairs": 7,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 136.92259999999987,
+          "lazyMs": 57.290899999999965,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 109,
+          "lazyRankedNativeProbes": 9,
+          "lazyTotalNativeProbes": 9,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            12,
+            15
+          ]
+        },
+        {
+          "pair": 1,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 137.6223000000009,
+          "lazyMs": 62.54179999999906,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 109,
+          "lazyRankedNativeProbes": 9,
+          "lazyTotalNativeProbes": 9,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            12,
+            15
+          ]
+        },
+        {
+          "pair": 2,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 137.75320000000102,
+          "lazyMs": 53.788800000000265,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 109,
+          "lazyRankedNativeProbes": 9,
+          "lazyTotalNativeProbes": 9,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            12,
+            15
+          ]
+        },
+        {
+          "pair": 3,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 157.64389999999912,
+          "lazyMs": 68.7598999999991,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 109,
+          "lazyRankedNativeProbes": 9,
+          "lazyTotalNativeProbes": 9,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            12,
+            15
+          ]
+        },
+        {
+          "pair": 4,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 132.3806000000004,
+          "lazyMs": 62.12089999999989,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 109,
+          "lazyRankedNativeProbes": 9,
+          "lazyTotalNativeProbes": 9,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            12,
+            15
+          ]
+        },
+        {
+          "pair": 5,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 147.30989999999838,
+          "lazyMs": 55.75810000000092,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 109,
+          "lazyRankedNativeProbes": 9,
+          "lazyTotalNativeProbes": 9,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            12,
+            15
+          ]
+        },
+        {
+          "pair": 6,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 148.4991000000009,
+          "lazyMs": 60.531199999999444,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 109,
+          "lazyRankedNativeProbes": 9,
+          "lazyTotalNativeProbes": 9,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            12,
+            15
+          ]
+        }
+      ],
+      "originalMedianMs": 137.75320000000102,
+      "lazyMedianMs": 60.531199999999444,
+      "medianRatioOriginalOverLazy": 2.2757387925566035
+    },
+    {
+      "id": "p6-s15-turn32",
+      "players": 6,
+      "size": 15,
+      "turn": 32,
+      "stateSha256": "65d80c62c27855672e7f1c3a98614409ee67df35f85b25b87d8bd208317aa5db",
+      "legalPlacements": 148,
+      "boardPositions": 631,
+      "warmupPairs": 1,
+      "measuredPairs": 7,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 89.90590000000157,
+          "lazyMs": 46.34589999999844,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 148,
+          "lazyRankedNativeProbes": 1,
+          "lazyTotalNativeProbes": 1,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            11,
+            11
+          ]
+        },
+        {
+          "pair": 1,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 98.85659999999916,
+          "lazyMs": 51.927999999999884,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 148,
+          "lazyRankedNativeProbes": 1,
+          "lazyTotalNativeProbes": 1,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            11,
+            11
+          ]
+        },
+        {
+          "pair": 2,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 92.71229999999923,
+          "lazyMs": 58.712499999999636,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 148,
+          "lazyRankedNativeProbes": 1,
+          "lazyTotalNativeProbes": 1,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            11,
+            11
+          ]
+        },
+        {
+          "pair": 3,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 94.3096000000005,
+          "lazyMs": 61.32409999999982,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 148,
+          "lazyRankedNativeProbes": 1,
+          "lazyTotalNativeProbes": 1,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            11,
+            11
+          ]
+        },
+        {
+          "pair": 4,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 91.89270000000033,
+          "lazyMs": 60.8796999999995,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 148,
+          "lazyRankedNativeProbes": 1,
+          "lazyTotalNativeProbes": 1,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            11,
+            11
+          ]
+        },
+        {
+          "pair": 5,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 92.27690000000075,
+          "lazyMs": 52.3054000000011,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 148,
+          "lazyRankedNativeProbes": 1,
+          "lazyTotalNativeProbes": 1,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            11,
+            11
+          ]
+        },
+        {
+          "pair": 6,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 114.48840000000018,
+          "lazyMs": 84.90129999999954,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 148,
+          "lazyRankedNativeProbes": 1,
+          "lazyTotalNativeProbes": 1,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            11,
+            11
+          ]
+        }
+      ],
+      "originalMedianMs": 92.71229999999923,
+      "lazyMedianMs": 58.712499999999636,
+      "medianRatioOriginalOverLazy": 1.5790896316797922
+    },
+    {
+      "id": "p6-s15-turn96",
+      "players": 6,
+      "size": 15,
+      "turn": 96,
+      "stateSha256": "9b6347500c36825ccebab277bf06b7e2f9ac0d937ffd32e869e2a1068bc7af56",
+      "legalPlacements": 178,
+      "boardPositions": 631,
+      "warmupPairs": 1,
+      "measuredPairs": 7,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 159.7468000000008,
+          "lazyMs": 56.45210000000043,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 178,
+          "lazyRankedNativeProbes": 8,
+          "lazyTotalNativeProbes": 8,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            19,
+            11
+          ]
+        },
+        {
+          "pair": 1,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 165.61080000000038,
+          "lazyMs": 63.01260000000002,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 178,
+          "lazyRankedNativeProbes": 8,
+          "lazyTotalNativeProbes": 8,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            19,
+            11
+          ]
+        },
+        {
+          "pair": 2,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 151.7451000000001,
+          "lazyMs": 51.94549999999981,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 178,
+          "lazyRankedNativeProbes": 8,
+          "lazyTotalNativeProbes": 8,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            19,
+            11
+          ]
+        },
+        {
+          "pair": 3,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 173.98709999999846,
+          "lazyMs": 52.52379999999903,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 178,
+          "lazyRankedNativeProbes": 8,
+          "lazyTotalNativeProbes": 8,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            19,
+            11
+          ]
+        },
+        {
+          "pair": 4,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 155.27230000000054,
+          "lazyMs": 63.018199999998615,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 178,
+          "lazyRankedNativeProbes": 8,
+          "lazyTotalNativeProbes": 8,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            19,
+            11
+          ]
+        },
+        {
+          "pair": 5,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 150.6872999999996,
+          "lazyMs": 72.29550000000017,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 178,
+          "lazyRankedNativeProbes": 8,
+          "lazyTotalNativeProbes": 8,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            19,
+            11
+          ]
+        },
+        {
+          "pair": 6,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 179.04609999999957,
+          "lazyMs": 67.70629999999983,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 178,
+          "lazyRankedNativeProbes": 8,
+          "lazyTotalNativeProbes": 8,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            19,
+            11
+          ]
+        }
+      ],
+      "originalMedianMs": 159.7468000000008,
+      "lazyMedianMs": 63.01260000000002,
+      "medianRatioOriginalOverLazy": 2.5351564607713497
+    },
+    {
+      "id": "p6-s15-turn128",
+      "players": 6,
+      "size": 15,
+      "turn": 128,
+      "stateSha256": "a489abdce55569c871ac5701e9a965d5f0134866eac1d08e015f1a9bf494bd4d",
+      "legalPlacements": 91,
+      "boardPositions": 631,
+      "warmupPairs": 1,
+      "measuredPairs": 7,
+      "pairs": [
+        {
+          "pair": 0,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 150.79030000000057,
+          "lazyMs": 68.17630000000099,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 91,
+          "lazyRankedNativeProbes": 4,
+          "lazyTotalNativeProbes": 4,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            13,
+            19
+          ]
+        },
+        {
+          "pair": 1,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 156.6777000000002,
+          "lazyMs": 68.60339999999997,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 91,
+          "lazyRankedNativeProbes": 4,
+          "lazyTotalNativeProbes": 4,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            13,
+            19
+          ]
+        },
+        {
+          "pair": 2,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 154.66620000000148,
+          "lazyMs": 72.38420000000042,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 91,
+          "lazyRankedNativeProbes": 4,
+          "lazyTotalNativeProbes": 4,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            13,
+            19
+          ]
+        },
+        {
+          "pair": 3,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 148.45920000000115,
+          "lazyMs": 69.08140000000094,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 91,
+          "lazyRankedNativeProbes": 4,
+          "lazyTotalNativeProbes": 4,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            13,
+            19
+          ]
+        },
+        {
+          "pair": 4,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 152.28499999999985,
+          "lazyMs": 65.20010000000002,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 91,
+          "lazyRankedNativeProbes": 4,
+          "lazyTotalNativeProbes": 4,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            13,
+            19
+          ]
+        },
+        {
+          "pair": 5,
+          "order": [
+            "original",
+            "lazy"
+          ],
+          "originalMs": 158.10089999999946,
+          "lazyMs": 68.39530000000013,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 91,
+          "lazyRankedNativeProbes": 4,
+          "lazyTotalNativeProbes": 4,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            13,
+            19
+          ]
+        },
+        {
+          "pair": 6,
+          "order": [
+            "lazy",
+            "original"
+          ],
+          "originalMs": 123.49980000000141,
+          "lazyMs": 67.4445999999989,
+          "sameArgmaxAndLogitBits": true,
+          "originalNativeProbes": 91,
+          "lazyRankedNativeProbes": 4,
+          "lazyTotalNativeProbes": 4,
+          "ambiguousLogitFallback": false,
+          "originalFullEvaluations": 0,
+          "selectedPoint": [
+            13,
+            19
+          ]
+        }
+      ],
+      "originalMedianMs": 152.28499999999985,
+      "lazyMedianMs": 68.39530000000013,
+      "medianRatioOriginalOverLazy": 2.226541882263833
+    }
+  ],
+  "completedPositions": 12,
+  "expectedPositions": 12,
+  "elapsedMs": 15551.994999999999
+}

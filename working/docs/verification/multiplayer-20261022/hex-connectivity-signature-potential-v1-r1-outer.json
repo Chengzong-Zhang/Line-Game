@@ -1,0 +1,14 @@
+{
+  "schema": "lifeline-connectivity-signature-outer-v1",
+  "scriptSha256": "d6f85c7a48595142a4bbaee007402df4dd5f980352ba17893b5637df77eecd6b",
+  "maximumWallMs": 30000,
+  "processId": 4608,
+  "timedOut": false,
+  "exitCode": 0,
+  "elapsedMs": 1279.6903,
+  "reaped": true,
+  "output": "docs/verification/multiplayer-20261022/hex-connectivity-signature-potential-v1-r1.json",
+  "rawDir": "local_artifacts/multiplayer-20261023/hex-connectivity-signature-potential-v1-r1",
+  "stdout": "local_artifacts/multiplayer-20261023/hex-connectivity-signature-potential-v1-r1.stdout.log",
+  "stderr": "local_artifacts/multiplayer-20261023/hex-connectivity-signature-potential-v1-r1.stderr.log"
+}

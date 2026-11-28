@@ -1,0 +1,137 @@
+{
+  "schema": "lifeline-three-player-v4-main-ui-verification-v1",
+  "status": "PASS_CURRENT_LOCAL_BROWSER",
+  "createdAt": "2026-10-21T04:36:01.628Z",
+  "url": "http://127.0.0.1:8014/",
+  "browser": "Codex in-app Chromium browser",
+  "interaction": "Native visible controls and Canvas clicks through CUA; no injected application state",
+  "scope": {
+    "playerCount": 3,
+    "gridSize": 5,
+    "rulesVersion": "territory-v2",
+    "configuredModel": "three-player-search-v4-round12"
+  },
+  "modelIdentityEvidence": "Current source routing and strict Worker response identity guard, plus separately verified native Worker. Model ID is not displayed by the main UI.",
+  "singleAI": {
+    "actors": {
+      "BLACK": "human",
+      "WHITE": "three-player",
+      "PURPLE": "human"
+    },
+    "startPlayer": "WHITE",
+    "observedAutoFirstMove": [
+      0,
+      2
+    ],
+    "humanInteraction": "Six human passes through the visible Skip button",
+    "naturalTerminal": true,
+    "winner": "WHITE",
+    "scores": {
+      "BLACK": 0,
+      "WHITE": 9,
+      "PURPLE": 0
+    },
+    "replayEvents": 9,
+    "replayVerified": "Opened terminal replay, sought start, stepped to the first AI move"
+  },
+  "doubleAI": {
+    "actors": {
+      "BLACK": "human",
+      "WHITE": "three-player",
+      "PURPLE": "three-player"
+    },
+    "startPlayer": "WHITE",
+    "consecutiveAIMovesBeforeHuman": true,
+    "humanCanvasMoves": [
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "naturalTerminal": true,
+    "winner": "DRAW",
+    "scores": {
+      "BLACK": 4,
+      "WHITE": 4,
+      "PURPLE": 4
+    },
+    "replayEvents": 6,
+    "replayVerified": "Opened replay, sought start, stepped through every event to terminal",
+    "replayActions": [
+      [
+        "WHITE",
+        [
+          0,
+          2
+        ]
+      ],
+      [
+        "PURPLE",
+        [
+          2,
+          2
+        ]
+      ],
+      [
+        "BLACK",
+        [
+          2,
+          0
+        ]
+      ],
+      [
+        "WHITE",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "PURPLE",
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        "BLACK",
+        [
+          1,
+          1
+        ]
+      ]
+    ]
+  },
+  "consoleWarningsOrErrors": [],
+  "observedStartButton": "An initial click during panel dismissal did not start; clicking after the panel was closed started normally. No code change was required.",
+  "contributionScope": "Local UI reports collection disabled and retains queued records on this test origin. Separate backend fixture test covers acceptance; no production upload was tested.",
+  "limitations": [
+    "Main UI end-to-end games only on size 5; sizes 7 and 9 covered separately by Worker tests and strength evaluation",
+    "No mobile device or production deployment verification"
+  ],
+  "sourceHashes": {
+    "web/web前端/OnlineApp.js": "f86bb5329b4f55c5eba82127222d1ac0782e280ca7e586cf0c4cefec44341c61",
+    "web/web前端/LocalAIModes.js": "989d19b38c5af8e78ebb5a6f609f829ba015fd5490fdbd3d134cd3435175e67d",
+    "web/web前端/AIWorker.js": "f41f74a30d6daa988bc7958fd7b2986433df9ede107f33528d2e29a889923bda",
+    "web/web前端/ThreePlayerRuntime.js": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+    "web/web前端/ThreePlayerSearchAI.js": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+    "web/web前端/main.js": "cf85b52d65b09c042d2c93271033dffd2579ae198dbfbc857deb6c8655202299",
+    "web/web前端/index.html": "6a90c5e0394f5b7691501b7833b0b0aef6345c3058732e684d9bffcfd0e52e66"
+  },
+  "evidenceHashes": {
+    "local_artifacts/three-player-v4-main-ui/console.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "local_artifacts/three-player-v4-main-ui/dual-ai-first-rotation.png": "83c7f513fcf7ac5ebad53aec59868c3ed8e80f45db610fe8e11f5e154476574d",
+    "local_artifacts/three-player-v4-main-ui/dual-ai-replay.ax.txt": "0060f5a779cab9f6f193cfb3e3a50050c7f8f93d754626b5fd549b9804c59be7",
+    "local_artifacts/three-player-v4-main-ui/dual-ai-replay.png": "b637a990a5ae4e834ddcb819e4d4b6ca4a7a3e07b0d8d737b8f918b1f6574f09",
+    "local_artifacts/three-player-v4-main-ui/dual-ai-settings.ax.txt": "0e5032b8c6c7c78e3360a8f045c1b1357abd43de9cd2b5a5b3aa89363915f45a",
+    "local_artifacts/three-player-v4-main-ui/dual-ai-terminal.ax.txt": "4611229ecdf5ec0e91ebeadba6b0bf2eb21d2f1e7068e7f13f0e33f4992fe78c",
+    "local_artifacts/three-player-v4-main-ui/dual-ai-terminal.png": "d339035e37a701f4de7cf913ba4235a6e5eca231d22a18568d54f62af40ce45a",
+    "local_artifacts/three-player-v4-main-ui/single-ai-replay.ax.txt": "b9cbefb212bf785e384bcfe64809c5b15204f537411a21dc3f48d76c2049e961",
+    "local_artifacts/three-player-v4-main-ui/single-ai-terminal.ax.txt": "4611229ecdf5ec0e91ebeadba6b0bf2eb21d2f1e7068e7f13f0e33f4992fe78c",
+    "local_artifacts/three-player-v4-main-ui/single-ai-terminal.png": "2da15083816790406d926410e5c890584dead65bc62131b99f4a7888ceb28675"
+  }
+}

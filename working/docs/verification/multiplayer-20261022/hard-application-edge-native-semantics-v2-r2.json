@@ -1,0 +1,844 @@
+{
+  "schema": "lifeline-native-geometry-application-bridge-v1",
+  "status": "PASS_ACCEPTED_DERIVATION_AND_30_CONTEXT_NATIVE_TRANSITIONS",
+  "acceptedGeometrySha256": "ee1d98a1046ee1a5165a0db03db79bda91d4f810a58843fcd8403e51d0ceaccf",
+  "acceptedSearchSha256": "b6fcc70b462a56ce48b60284abedf36dabf400a88fa27115e5c702f25e2483d3",
+  "sources": {
+    "GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "MultiplayerSearch.js": "e6b9b85a74436ecb04978c88c6a7081f9677e50d0d39187c1054963dc1331891",
+    "MultiplayerNativeGeometry.js": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+    "LocalAIWorkerFactory.js": "54058fb74c718df906f0187714a572584ff9c64b578b6f159ff71e0e5f952638"
+  },
+  "cases": [
+    {
+      "playerCount": 2,
+      "boardShape": "triangle",
+      "gridSize": 5,
+      "actions": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "finalStateSha256": "eaeae59252637eff7da96b95c0c1d95892bfb352c4e1e3724e25ede63f60f291"
+    },
+    {
+      "playerCount": 2,
+      "boardShape": "triangle",
+      "gridSize": 9,
+      "actions": [
+        [
+          0,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "finalStateSha256": "736ebb3064558f0d704c28602ce11dc9384582db3c07df862d86393bc611c541"
+    },
+    {
+      "playerCount": 2,
+      "boardShape": "triangle",
+      "gridSize": 15,
+      "actions": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "finalStateSha256": "4f420338a867d275d84436b463e34fddc8721c5675c7e9a20900e356560fe4f7"
+    },
+    {
+      "playerCount": 2,
+      "boardShape": "hexagon",
+      "gridSize": 5,
+      "actions": [
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "finalStateSha256": "fc99df539873a95cecfb59d0cec9151f9bdc090a60b4634eeb8a9f66bc0b0696"
+    },
+    {
+      "playerCount": 2,
+      "boardShape": "hexagon",
+      "gridSize": 9,
+      "actions": [
+        [
+          8,
+          2
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "finalStateSha256": "0e4338b525fb23fc67a0b3adee629f6b6b81ab77e4a6f78df5cb10a1dee2684c"
+    },
+    {
+      "playerCount": 2,
+      "boardShape": "hexagon",
+      "gridSize": 15,
+      "actions": [
+        [
+          14,
+          2
+        ],
+        [
+          22,
+          20
+        ],
+        [
+          28,
+          2
+        ],
+        [
+          14,
+          19
+        ],
+        [
+          25,
+          5
+        ]
+      ],
+      "finalStateSha256": "bc6a05c7770fd6102919a3bd23ddf8747d120672e7e8b619432d9041a3522e77"
+    },
+    {
+      "playerCount": 3,
+      "boardShape": "triangle",
+      "gridSize": 5,
+      "actions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "finalStateSha256": "9a0e021e78a0787adc1d95413017297ddc4e29578aaa82151b16d23914005fa7"
+    },
+    {
+      "playerCount": 3,
+      "boardShape": "triangle",
+      "gridSize": 9,
+      "actions": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          2
+        ]
+      ],
+      "finalStateSha256": "b8a19e12861f6c4edc31e76a25d709adf0f1cd83efa43e8d6401ca8ab10117c1"
+    },
+    {
+      "playerCount": 3,
+      "boardShape": "triangle",
+      "gridSize": 15,
+      "actions": [
+        [
+          0,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "finalStateSha256": "6a8f49a4f07d9bc4390cd105f7d88c3346c58ba19544eb8255be720dca478f3d"
+    },
+    {
+      "playerCount": 3,
+      "boardShape": "hexagon",
+      "gridSize": 5,
+      "actions": [
+        [
+          1,
+          3
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "finalStateSha256": "bba98befe449b82a7432de92084769f64432550d9839e1083db61c1bfb0d9ed5"
+    },
+    {
+      "playerCount": 3,
+      "boardShape": "hexagon",
+      "gridSize": 9,
+      "actions": [
+        [
+          5,
+          3
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          3,
+          16
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          14,
+          10
+        ]
+      ],
+      "finalStateSha256": "8b79570fbf782c29ced34d66fd8208bc28d9df0ecaba9262006a0e20c1794051"
+    },
+    {
+      "playerCount": 3,
+      "boardShape": "hexagon",
+      "gridSize": 15,
+      "actions": [
+        [
+          11,
+          3
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          5,
+          28
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          10,
+          14
+        ]
+      ],
+      "finalStateSha256": "1061a1ca17f418930c9af1b2857088f49eb6e4e9e8d8b78cbc8ae5ac374f32ac"
+    },
+    {
+      "playerCount": 4,
+      "boardShape": "triangle",
+      "gridSize": 5,
+      "actions": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "finalStateSha256": "075050ce83ea29c4a898a76eb5e5081faa894fe17d56af32065c329b85eeca59"
+    },
+    {
+      "playerCount": 4,
+      "boardShape": "triangle",
+      "gridSize": 9,
+      "actions": [
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "finalStateSha256": "c12d4d5783afaaef59bb4d9393ddb172b19b5de15bd5362bcd2024bb85927258"
+    },
+    {
+      "playerCount": 4,
+      "boardShape": "triangle",
+      "gridSize": 15,
+      "actions": [
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "finalStateSha256": "b93251d0b1ff1810ba910252c7e36af3b131e9fb6da4f25506374df635a67c1c"
+    },
+    {
+      "playerCount": 4,
+      "boardShape": "hexagon",
+      "gridSize": 5,
+      "actions": [
+        [
+          4,
+          4
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "finalStateSha256": "420a16b17d8b9a84657c18d264c98bd6f7c1502ee6ae2422d538d9537c4d7a1d"
+    },
+    {
+      "playerCount": 4,
+      "boardShape": "hexagon",
+      "gridSize": 9,
+      "actions": [
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          12,
+          0
+        ]
+      ],
+      "finalStateSha256": "b525cb6dcae5e4e9f481adc00392d4f23e8a5b723fff4b7c6a27e4cb7d429494"
+    },
+    {
+      "playerCount": 4,
+      "boardShape": "hexagon",
+      "gridSize": 15,
+      "actions": [
+        [
+          14,
+          4
+        ],
+        [
+          20,
+          8
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          8,
+          28
+        ],
+        [
+          5,
+          9
+        ]
+      ],
+      "finalStateSha256": "9eecbd1cca19a818663c670f14b9ade7be96fe20fb15fbd9ac66f7d73d585c7c"
+    },
+    {
+      "playerCount": 5,
+      "boardShape": "triangle",
+      "gridSize": 5,
+      "actions": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "finalStateSha256": "cdd6751ea4cd62f90ee637c683e145450cfaef2ec12f3826e103ea86102d0d8e"
+    },
+    {
+      "playerCount": 5,
+      "boardShape": "triangle",
+      "gridSize": 9,
+      "actions": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "finalStateSha256": "2f8a318ecdc4df7a5f8fcc0d8b1db7765623fd3ba733621dd8918fdb0f780e92"
+    },
+    {
+      "playerCount": 5,
+      "boardShape": "triangle",
+      "gridSize": 15,
+      "actions": [
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          7,
+          4
+        ]
+      ],
+      "finalStateSha256": "ab3127464abbb6fd7972c71ea78cee06f9d6d35da13231ca52b4473a57430ecd"
+    },
+    {
+      "playerCount": 5,
+      "boardShape": "hexagon",
+      "gridSize": 5,
+      "actions": [
+        [
+          4,
+          5
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "finalStateSha256": "83aa97de563160106e5365170bca04e2635eeac1a47d33978b38342b012e7971"
+    },
+    {
+      "playerCount": 5,
+      "boardShape": "hexagon",
+      "gridSize": 9,
+      "actions": [
+        [
+          3,
+          5
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          3,
+          16
+        ],
+        [
+          1,
+          15
+        ]
+      ],
+      "finalStateSha256": "926a77c6de296d2ac898c676cb3ff8d770cc0189a449dcc0e588c54821a4efe8"
+    },
+    {
+      "playerCount": 5,
+      "boardShape": "hexagon",
+      "gridSize": 15,
+      "actions": [
+        [
+          9,
+          5
+        ],
+        [
+          28,
+          8
+        ],
+        [
+          26,
+          16
+        ],
+        [
+          6,
+          28
+        ],
+        [
+          23,
+          5
+        ]
+      ],
+      "finalStateSha256": "be94c7d0179203d8fb191c72b4b4f66c6e37b457ef83ee0f58dd0297a70b9c88"
+    },
+    {
+      "playerCount": 6,
+      "boardShape": "triangle",
+      "gridSize": 5,
+      "actions": [
+        null
+      ],
+      "finalStateSha256": "e17069bfc2df76c363ebe1a99d7802c3dac00fd99169419321cb2af905f6cc56"
+    },
+    {
+      "playerCount": 6,
+      "boardShape": "triangle",
+      "gridSize": 9,
+      "actions": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "finalStateSha256": "918f25514e19dc1efe7cfc3b4ce789cb545bf37bdff7677600eb7d2be79b2fe4"
+    },
+    {
+      "playerCount": 6,
+      "boardShape": "triangle",
+      "gridSize": 15,
+      "actions": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          8,
+          6
+        ]
+      ],
+      "finalStateSha256": "5d03b75094365ccfaf3973b080f967341244fd547821816113053cb9eab8e740"
+    },
+    {
+      "playerCount": 6,
+      "boardShape": "hexagon",
+      "gridSize": 5,
+      "actions": [
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "finalStateSha256": "d6edf3f68c6d2164cc62a44ea75e803532cfb6c6f1b69d36bb2d42a4775eb071"
+    },
+    {
+      "playerCount": 6,
+      "boardShape": "hexagon",
+      "gridSize": 9,
+      "actions": [
+        [
+          8,
+          5
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          4,
+          16
+        ],
+        [
+          0,
+          13
+        ]
+      ],
+      "finalStateSha256": "8f1a1b091e4849109fab234dbaa018357d9d6b6fb20501dac66f049929d6e992"
+    },
+    {
+      "playerCount": 6,
+      "boardShape": "hexagon",
+      "gridSize": 15,
+      "actions": [
+        [
+          14,
+          5
+        ],
+        [
+          19,
+          9
+        ],
+        [
+          25,
+          14
+        ],
+        [
+          10,
+          28
+        ],
+        [
+          0,
+          18
+        ]
+      ],
+      "finalStateSha256": "674ca5758b45c7d072e2cf2160122c6aff8c9e1473e6d0b495a7979323db0e21"
+    }
+  ],
+  "elapsedMs": 1358.1882,
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-native-geometry-application.mjs",
+    "docs/verification/multiplayer-20261022/hard-application-edge-native-semantics-v2-r2.json"
+  ],
+  "verifierSha256": "56f61621edc06e3e352f0ca925d7e18bde9c6ae9700634bdc48822b76bfbcf07",
+  "limits": [
+    "Short deterministic rule-transition check, not a formal strength experiment or universal performance bound.",
+    "The accepted isolated edge-geometry verification provides additional complex-state coverage; this check bridges exact bytes to the live application and generic contexts."
+  ]
+}

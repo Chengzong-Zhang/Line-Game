@@ -1,0 +1,32 @@
+{
+  "status": "PASS_LOCAL_COMMANDS_AND_BROWSER_CANVAS",
+  "date": "2026-10-22",
+  "scope": "Web renderer CPU preparation, exact display-input cache invalidation and cache lifetime",
+  "productionSourcesChanged": ["web/web前端/Renderer.js"],
+  "rendererSha256": "098137d623c5d3e9140f46ada435e7aa5fe083bbfb38b5c463e0d00fba1912a4",
+  "baselineRendererSha256": "4c75fcd31eef9c4190f1b23687f1db6c2c8bef1217dac83c4afdd10a9b6714f4",
+  "baselineFixtureEngineSha256": "cd2409dd18d29c81cc6cb092d9b1b65d5cdb1561eddef4e3018abfe79ed4d6bb",
+  "node": "v22.22.3",
+  "checks": [
+    {"command": "node --unhandled-rejections=strict web/web前端/tests/verify-web-render-cache.mjs", "exitCode": 0, "evidence": "command-check.json"},
+    {"command": "node --unhandled-rejections=strict web/web前端/tests/verify-board-input.mjs", "exitCode": 0},
+    {"command": "node --unhandled-rejections=strict web/web前端/tests/verify-hex-render-worker.mjs", "exitCode": 0},
+    {"command": "node --unhandled-rejections=strict web/web前端/tests/benchmark-web-render-cache.mjs", "exitCode": 0, "evidence": "preparation-benchmark.json"}
+  ],
+  "browser": {
+    "status": "PASS",
+    "harness": "http://127.0.0.1:8765/tests/web-render-cache-browser.html",
+    "environment": "Chrome 155, Windows, main Canvas willReadFrequently true",
+    "evidence": ["browser-quick.json", "browser-full.json", "browser-source-hashes.json"],
+    "fullRunFrames": 368,
+    "fullRunLayerPixelComparisons": 1860,
+    "fullRunGameSwitches": 12,
+    "pixelDifferences": 0,
+    "timingScope": "same-backend diagnostic draw/readback and unchanged refresh; not production GPU frame or input latency",
+    "fullRunSlowerDrawCase": {"name": "hexagon-9-six", "baselineP50Ms": 7.7, "optimizedP50Ms": 8.2}
+  },
+  "rulesChanged": false,
+  "canvasDrawingCommandsChanged": false,
+  "workerProtocolChanged": false,
+  "deployed": false
+}

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIFELINE 困难 AI 本地实局验收</title><link rel="stylesheet" href="../styles.css">
+<div id="app"></div>
+<aside style="position:fixed;bottom:4px;right:4px;z-index:99999;max-width:400px;background:white;padding:8px;border:1px solid #888;font:12px sans-serif;color:#222">
+<details><summary>实局验收记录 <span id="hard-game-count">等待开始</span></summary>
+<p>使用游戏原有按钮。记录实际 AI 请求、取消和落子；请暂停 AI 后保存。新 Worker 不代表清空网络缓存。</p>
+<label>本次操作说明 <input id="hard-game-scenario" value="native-hard-game" maxlength="160"></label>
+<button id="hard-game-save" disabled>核验并保存实局记录</button>
+<pre id="hard-game-report" style="max-height:180px;overflow:auto;white-space:pre-wrap"></pre>
+</details></aside><script type="module" src="./multiplayer-hard-application-game.mjs"></script></html>

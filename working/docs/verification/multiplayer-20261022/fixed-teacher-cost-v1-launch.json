@@ -1,0 +1,17 @@
+{
+  "schema": "lifeline-fixed-teacher-cost-launch-v1",
+  "status": "RUNNING_COST_ONLY",
+  "createdAt": "2026-10-22T18:30:58.586Z",
+  "root": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1",
+  "supervisorPid": 33716,
+  "workerPid": 76860,
+  "watcherPid": 15184,
+  "watcherSha256": "a1cdc33548ca8410bc3822ddc2882154dc643b04fd8933542189bc0354bf3376",
+  "watcherStopCondition": "Only this exact root/job/protocol/supervisor/worker identity; WORKER_TIMEOUT exit plus created sample unit with absent proposal.json => durable outcome + STOP. STOP is never removed by watcher.",
+  "originalDeadlineEpochMs": 1792695035417,
+  "deadlineLocal": "2026/10/23 02:50:35",
+  "absoluteBudgetSha256": "22f414a3dd57f37019b323ebf0fab0c8e599ae294ab0cbfa29902d3354345568",
+  "readinessSha256": "26d27c23e6301e866b9b231c4217058d9b7c7d766b5233c9728c20dba2426f73",
+  "protocolSha256": "b284e86a826d1521d3e066a0e007608eaac6e804d558974f2c11a21eee4cbbf4",
+  "jobSha256": "6e915d56812350c60f1bca46ac4977d9727134f11861136e32c5a67a22dc6c05"
+}

@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "scope": "Exact scalar validation differential; no formal performance claim",
+  "hashes": {
+    "baseline": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "candidate": "a2975c055546509d6848b9d5de47bd5cba3ae4fee1f7785a9c73dd10307d2887",
+    "reusedSuite": "341f66aa0ecf841190ac3fe0d0d87c69308a06680f6a9086268d52915b2e82d1",
+    "verifier": "d3c59e3f7bfcfb72fb0fa5f8b95cc21a413e161e7ac65251190292835d04325d"
+  },
+  "scalarComparisons": 1372,
+  "snapshotsRetained": 28,
+  "exceptionalInputs": 3,
+  "scalarEpochRollover": true,
+  "overrides": [
+    {
+      "name": "_getCoveredPoints",
+      "target": "instance",
+      "calls": 12
+    },
+    {
+      "name": "_getCoveredPoints",
+      "target": "prototype",
+      "calls": 12
+    },
+    {
+      "name": "_pointToIndex",
+      "target": "instance",
+      "calls": 278
+    },
+    {
+      "name": "_pointToIndex",
+      "target": "prototype",
+      "calls": 278
+    }
+  ],
+  "reusedBooleanSuite": "boolean-suite/verification.json"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "PASS_MULTIPLAYER_RUNTIME_BOUND_NUMERICS",
+  "sourceHashes": {
+    "web/web前端/GameEngine.js": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "web/web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/MultiplayerModel.js": "e045e67ae0c3789ca88e602727672b7807d92a92718770dfcf107fcd95321747",
+    "web/web前端/MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "web/web前端/tests/verify-multiplayer-model-parity.mjs": "d7ebec4123bc22bc8d511128ec4f5516578425af941e4a96f3c9d325b7e31f10",
+    "web/tools/verify-multiplayer-training.py": "f69e0b2469375f787f307d8e46a2d4d92e06f68b4a2e133ccceebf1a5a3c581e",
+    "web/tools/train-multiplayer-refine.py": "54ea736869b3d84020b1c8618471093f0d24be7196b8f6067b86d017a052989b"
+  },
+  "sourcesUnchangedDuringVerification": true,
+  "numericalReportSha256": "f378ff8293373b8627869aa59d6196f9910852df8a67aae75255078d9ef7fd94",
+  "javascriptParitySha256": "7a057c906b22f17ed884a4c15192e27bf8ebd28c19211b7540faa7e22cc5b2b4",
+  "exitCode": 0,
+  "command": "C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe -B \"C:\\coding\\py\\line game\\web\\tools\\train-multiplayer-refine.py\" --verify --parent-output \"C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\training\\output\" --parent-verification \"C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\training\\numerical-verification.json\" --run-root \"C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\training-sac-v2\" --data-root \"C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-sac-overlay-v1\" --output-dir \"C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\training-sac-v2\\output\""
+}

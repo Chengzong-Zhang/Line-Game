@@ -1,0 +1,96 @@
+{
+  "status": "PASS_ROW_V2_DETERMINISTIC_SCALAR_PARITY",
+  "comparisons": 3000,
+  "nullResults": 2572,
+  "numericResults": 428,
+  "configurations": [
+    {
+      "players": 2,
+      "size": 5,
+      "comparisons": 200
+    },
+    {
+      "players": 2,
+      "size": 9,
+      "comparisons": 200
+    },
+    {
+      "players": 2,
+      "size": 15,
+      "comparisons": 200
+    },
+    {
+      "players": 3,
+      "size": 5,
+      "comparisons": 200
+    },
+    {
+      "players": 3,
+      "size": 9,
+      "comparisons": 200
+    },
+    {
+      "players": 3,
+      "size": 15,
+      "comparisons": 200
+    },
+    {
+      "players": 4,
+      "size": 5,
+      "comparisons": 200
+    },
+    {
+      "players": 4,
+      "size": 9,
+      "comparisons": 200
+    },
+    {
+      "players": 4,
+      "size": 15,
+      "comparisons": 200
+    },
+    {
+      "players": 5,
+      "size": 5,
+      "comparisons": 200
+    },
+    {
+      "players": 5,
+      "size": 9,
+      "comparisons": 200
+    },
+    {
+      "players": 5,
+      "size": 15,
+      "comparisons": 200
+    },
+    {
+      "players": 6,
+      "size": 5,
+      "comparisons": 200
+    },
+    {
+      "players": 6,
+      "size": 9,
+      "comparisons": 200
+    },
+    {
+      "players": 6,
+      "size": 15,
+      "comparisons": 200
+    }
+  ],
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\frozen\\GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/RowTerritoryFloodV2.mjs": "ba8b16eab5aa99047dada951b75ab697fb9abdfecd43e20b4d7d023115b8b868",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/verify-row-territory-scalar-v2.mjs": "61601f52a302bbdbfc03364c9d84754ba0f46e6fdd64eff7b043d548f18cfb5e"
+  },
+  "elapsedMs": 244.0771,
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-row-territory-scalar-v2.mjs",
+    "local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+    "docs/verification/multiplayer-20261022/row-territory-scalar-v2.json"
+  ],
+  "boundary": "Seeded synthetic wall/friend/enemy sets only. No complete late leaf, latency, label, training or production acceptance."
+}

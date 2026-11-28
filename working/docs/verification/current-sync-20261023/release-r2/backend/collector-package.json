@@ -1,0 +1,320 @@
+{
+  "status": "PASS_LOCAL_COLLECTOR_R2_PREPARED_NOT_ACTIVATED",
+  "observedAtUtc": "2026-10-22T17:31:17.757426+00:00",
+  "localPackageDirectory": "C:\\Users\\zcz\\.codex\\worktrees\\wechat-minigame\\line game\\local_artifacts\\collector-v2-current-sync-20261023-r2",
+  "remoteRoot": "/home/ubuntu/line-game/.deploy-artifacts/collector-v2-current-sync-20261023-r2",
+  "supervisorUnit": "lifeline-collector-v2-current-sync-20261023-r2",
+  "artifactHashes": {
+    "activate.py": "8ae977d5debf4890163b67d06b3375a44e5c72480b9a70db5e73c480debcd5e3",
+    "bundle.zlib": "527b323473846df01628ae512afde4854f892de3109c2ff559381c252ee25e2a",
+    "launch.py": "0ca1a4f8a9c607c0dd24a8b5f5b7f606fe3ad48e4252f14678ff5f0ba32ba1eb",
+    "manifest.json": "3749bfa3c585c61986cdfd3e713b295aec8e013d1b4afb078af9cdc43fe241d3",
+    "site.last-observed.json": "a837e70161e7d507c2a4b38775476f027cce17e2ecc583d4221fb794ae018a77",
+    "synthetic-fixtures.json": "edfb2f3b8a3d11649983018fee243438a0eb388030a5ac18a6bf2a4b440d40f0",
+    "unpack.py": "e4590e81d205fc84ade6f092fae5d471c88bcadc0d48bab34b7ea032ed4ed076"
+  },
+  "manifestSha256": "3749bfa3c585c61986cdfd3e713b295aec8e013d1b4afb078af9cdc43fe241d3",
+  "fixturesSha256": "edfb2f3b8a3d11649983018fee243438a0eb388030a5ac18a6bf2a4b440d40f0",
+  "files": {
+    "web/backend/training_contributions.py": "5760fee90efd5972952b92404093312064de27a81419441372613a736937f15d",
+    "web/backend/contribution_asgi.py": "dd27fa684f01c5a755481766696b532ec4f3abb991bd75d5e3a00a303b8a2d04",
+    "web/tools/validate_contribution.mjs": "1d5de94949161e2f0f713fc224f8fd555954ce667b8a4645f8400385bc2dc166",
+    "web/tools/training_contribution_schema.mjs": "cf1b98f83c3265145f58fd505ac97bae5f7ad2144962864c052f848b1154983c",
+    "web/web\u524d\u7aef/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "web/web\u524d\u7aef/ReplayCodec.js": "76b5bdef75adb1b91a7e61c9e085c651f78cf5e825bbd429de99535a2124e923",
+    "web/web\u524d\u7aef/StartingPoints.js": "7b09547988a75cbccda06fbd554af8aaa18957f9b3029d772106894e4921894d",
+    "web/web\u524d\u7aef/ResearchAI.js": "5a6a184947c6ef2d0be1d964e5d554f9841081d9df427eae04bb1f3821fe7166",
+    "web/package.json": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae"
+  },
+  "sourceDelta": [
+    "web/tools/training_contribution_schema.mjs"
+  ],
+  "oldSchemaSha256": "2f598568656c54bd20f979ca1514045b2e2b8ab3cf2df0b1faf2887249e716ae",
+  "newSchemaSha256": "cf1b98f83c3265145f58fd505ac97bae5f7ad2144962864c052f848b1154983c",
+  "fixtureCounts": {
+    "total": 32,
+    "v1": 1,
+    "v2": 31
+  },
+  "sharedSchemaAndReplayChecks": {
+    "status": "PASS_SCHEMA_AND_AUTHORITATIVE_REPLAY_DELTA",
+    "legacyProfileMatrices": 110,
+    "legacyContexts": 460,
+    "permittedTierContexts": 220,
+    "rejectedTierContexts": 220,
+    "preservedLegacyReplayFixtures": [
+      {
+        "payloadSha256": "39c62614f58910aafe154edf955e06a865c134965fff203d7272dd8c45fd6b85",
+        "canonicalOutputSha256": "f04b1c4c158d68fbc49061a462d9a011a4d0449c054b103ed0defd873dd9494d",
+        "gameId": "efb1338e9524cdce1901cd833b557632fcf3b8d1dacdce2bc809c9ecccbc20c1"
+      },
+      {
+        "payloadSha256": "e2a6331cbb486fa843310a5ab6b8ecd8c69ac5d3ca8d01d195f094fb73a2444e",
+        "canonicalOutputSha256": "3c0e573bc612a65c9d1caaa2eb23d63579fbdcc648e726a0f715e7720e6d450b",
+        "gameId": "a1b6f19beadd3259c18d1104fb581a774bfdd775919fe0b59a371c13f4e9da1b"
+      },
+      {
+        "payloadSha256": "77c2650f3d1245b51c255b3402be8eface84ade5b09d10599e048b839d80a988",
+        "canonicalOutputSha256": "ea68db637b85090c627fea1cbddf6dbe574b8c3673a19781bdc21b69639d1f5c",
+        "gameId": "a9a7ddc8c601ac95fdef223ef5a6d68cdfb2f691ab48e40762d5fb854dff4537"
+      },
+      {
+        "payloadSha256": "299800df1cfef5e7d779bdd196a03b410c596d1b12a57555487251a0968b0832",
+        "canonicalOutputSha256": "75848f3d442cdf22ed779a21320d0de0e1befba8bae67052256ea142f5d8b84c",
+        "gameId": "ea979be0496d836191db383fdbb2b2b54e08786e5d72f1579ab1a67fcbe1d46e"
+      },
+      {
+        "payloadSha256": "cd2153bbe21629f479da649ba5d3e5a2440740f464e9d648574a6418cc296b4d",
+        "canonicalOutputSha256": "fc540c54693f0015c03d8dc2ad9e0ae8e16a6f1e2935ed3d13e60d73420becaa",
+        "gameId": "9612c1d528fc7c1dcb9316a2a103195bc2afe728890c75a20b5eaaae179b6ef8"
+      },
+      {
+        "payloadSha256": "488e3a41bab0f6421c2f2b2991c02f1466ac447ab2ba5b7e79be3b9c62361671",
+        "canonicalOutputSha256": "3740154a7cbc26f898e4074ce56804aefcf9c05b60385a717ae04823e2fac9db",
+        "gameId": "22942089968f43578bfe49b53f61f47c648db0063b50beaa135e4d80a523e70e"
+      }
+    ],
+    "acceptedTierReplayFixtures": [
+      {
+        "playerCount": 3,
+        "boardShape": "triangle",
+        "gridSize": 5,
+        "profile": "multiplayer-easy-v1",
+        "gameId": "df402ef26f95e76c528f07afd8ad99a26c9f9508dddc2e42d26f06e4cccc8644"
+      },
+      {
+        "playerCount": 3,
+        "boardShape": "triangle",
+        "gridSize": 5,
+        "profile": "multiplayer-medium-v1",
+        "gameId": "712eae6bbf357644e423e618066aa675434bf6f28a94b489c4547cf6bd4312fd"
+      },
+      {
+        "playerCount": 3,
+        "boardShape": "triangle",
+        "gridSize": 5,
+        "profile": "multiplayer-hard-v1",
+        "gameId": "90cbf687c68f560eea95b6da8510da3f37aa35a46a3e7d5520c4b1c2deb2ed03"
+      },
+      {
+        "playerCount": 3,
+        "boardShape": "hexagon",
+        "gridSize": 5,
+        "profile": "multiplayer-easy-v1",
+        "gameId": "d446d214e894bb384d493fe36f28946fd9d7f3c0150daf703560998eab0a224e"
+      },
+      {
+        "playerCount": 3,
+        "boardShape": "hexagon",
+        "gridSize": 5,
+        "profile": "multiplayer-hard-v1",
+        "gameId": "f141e83c50227691231147df3d2aec6202908c4e68d593bb6b7aff8fe6fe37eb"
+      },
+      {
+        "playerCount": 4,
+        "boardShape": "triangle",
+        "gridSize": 5,
+        "profile": "multiplayer-easy-v1",
+        "gameId": "7b4ce4332037a6fcaea415fd31c878a6bef1572eee565d3dbec5bb7ab9ed6ac2"
+      },
+      {
+        "playerCount": 4,
+        "boardShape": "triangle",
+        "gridSize": 5,
+        "profile": "multiplayer-hard-v1",
+        "gameId": "a4af5f30dd4daa9d082000b9c5043e7f84297b5ac808bdb9fbeb6b0d9cc9a9b0"
+      },
+      {
+        "playerCount": 4,
+        "boardShape": "hexagon",
+        "gridSize": 5,
+        "profile": "multiplayer-easy-v1",
+        "gameId": "c1ae96dc3ddaea8ca4285c1ded6777f6df25fcafc65e589e928733e4cca08a44"
+      },
+      {
+        "playerCount": 4,
+        "boardShape": "hexagon",
+        "gridSize": 5,
+        "profile": "multiplayer-medium-v1",
+        "gameId": "089c87be8c00ceabdbf571e1b8e2c7fdc514eb13be9aa8d0b96e3e9313de0af8"
+      },
+      {
+        "playerCount": 4,
+        "boardShape": "hexagon",
+        "gridSize": 5,
+        "profile": "multiplayer-hard-v1",
+        "gameId": "36d6673ba73d1d798ce602a611fd2e699e512734e5586078b26988b78abaa1b3"
+      },
+      {
+        "playerCount": 5,
+        "boardShape": "triangle",
+        "gridSize": 5,
+        "profile": "multiplayer-easy-v1",
+        "gameId": "abf7226a8a6e21f4f856144dfde7b6365e7248551d09619d7427c600702dfcd2"
+      },
+      {
+        "playerCount": 5,
+        "boardShape": "triangle",
+        "gridSize": 5,
+        "profile": "multiplayer-hard-v1",
+        "gameId": "adb0189474e863ec4896e687f341a3811b244bb5a9b9b497d222c7eecb2f1fa0"
+      },
+      {
+        "playerCount": 5,
+        "boardShape": "hexagon",
+        "gridSize": 5,
+        "profile": "multiplayer-easy-v1",
+        "gameId": "41a61bc9f9725b922ef2562f8cd6755483ef95df9441311ffdf5cf532e6cbba4"
+      },
+      {
+        "playerCount": 5,
+        "boardShape": "hexagon",
+        "gridSize": 5,
+        "profile": "multiplayer-medium-v1",
+        "gameId": "fa56b90e72ed79d2b2514cb03496ab56126e28cf0e3ad1f4407cf69ca4cd3ae7"
+      },
+      {
+        "playerCount": 5,
+        "boardShape": "hexagon",
+        "gridSize": 5,
+        "profile": "multiplayer-hard-v1",
+        "gameId": "06fe55a1fd071d4625b63b7ffe5b5736433452747ca6dd1a1a797085dd46e254"
+      },
+      {
+        "playerCount": 6,
+        "boardShape": "triangle",
+        "gridSize": 5,
+        "profile": "multiplayer-easy-v1",
+        "gameId": "4fc1c039e467cecc901af1e2be9912c50f56831780db96c58bd0712edcaa9ab8"
+      },
+      {
+        "playerCount": 6,
+        "boardShape": "triangle",
+        "gridSize": 5,
+        "profile": "multiplayer-hard-v1",
+        "gameId": "3d4078ef39894ea40714bddfeb6bcfaef7ae2abe476483b67adc83eb83ee5e87"
+      },
+      {
+        "playerCount": 6,
+        "boardShape": "hexagon",
+        "gridSize": 5,
+        "profile": "multiplayer-easy-v1",
+        "gameId": "4546df9fd31abfaa6fcf8b6cf779697eb2e1d510b0a9a586dd1eba71dc7b5206"
+      },
+      {
+        "playerCount": 6,
+        "boardShape": "hexagon",
+        "gridSize": 5,
+        "profile": "multiplayer-medium-v1",
+        "gameId": "1b51973c4856befcc08fbaf9db49a131d8b35108e2042d01eea56fe03a2d61d8"
+      },
+      {
+        "playerCount": 6,
+        "boardShape": "hexagon",
+        "gridSize": 5,
+        "profile": "multiplayer-hard-v1",
+        "gameId": "16757c07e0a1f1fd92d2a346c78b3de37c2bb7b4ba07e040285ac2bfa71f3cef"
+      },
+      {
+        "playerCount": 3,
+        "boardShape": "triangle",
+        "gridSize": 15,
+        "profile": "multiplayer-easy-v1",
+        "gameId": "6c23846f6284e9a80d94b2df9d650b657169ea2a8ddd5acafdc7a99d511f947c"
+      },
+      {
+        "playerCount": 3,
+        "boardShape": "triangle",
+        "gridSize": 15,
+        "profile": "multiplayer-medium-v1",
+        "gameId": "7919b27e6a850023b48cdee0b6b0a063acf6a7a3c883d931dc61ae1f1cc2f38f"
+      },
+      {
+        "playerCount": 3,
+        "boardShape": "triangle",
+        "gridSize": 15,
+        "profile": "multiplayer-hard-v1",
+        "gameId": "6484eda25013a12ceb62bc169f1ca6ee750002825139453eb5d5ea799f1ea3b4"
+      },
+      {
+        "playerCount": 6,
+        "boardShape": "hexagon",
+        "gridSize": 15,
+        "profile": "multiplayer-easy-v1",
+        "gameId": "e50dfc0d073d2198ad294610fd996e2ff6f1df1d1c1bcecf83911cea77342062"
+      },
+      {
+        "playerCount": 6,
+        "boardShape": "hexagon",
+        "gridSize": 15,
+        "profile": "multiplayer-medium-v1",
+        "gameId": "bfe6a8d6f393ec36ec354b942f853d46a151d421770fffbdcc690805110f002e"
+      },
+      {
+        "playerCount": 6,
+        "boardShape": "hexagon",
+        "gridSize": 15,
+        "profile": "multiplayer-hard-v1",
+        "gameId": "981ac1dc31c80c737b5abf5d60f2e6480b280cd975fd5cbe5099389e3aa099d9"
+      }
+    ],
+    "oldPackageRejectedNewTierReplays": 26,
+    "negativeReplayChecks": 56,
+    "fixtureCounts": {
+      "total": 32,
+      "v1": 1,
+      "v2": 31
+    },
+    "productionRequests": 0
+  },
+  "isolatedStoreChecks": {
+    "status": "PASS_ISOLATED_OLD_REJECTION_NEW_ACCEPTANCE_RESTART_DEDUP",
+    "oldAcceptedLegacy": 6,
+    "oldRejectedNewTiers": 26,
+    "newAccepted": 32,
+    "newRestartDuplicates": 32,
+    "inboxRows": [
+      1,
+      31
+    ],
+    "conflictingActorMetadataRejected": true,
+    "privateMetadataRejected": true,
+    "defaultExportOnlyV1": true
+  },
+  "packageGates": {
+    "status": "PASS_LOCAL_EXTRACTION_AND_MOCKED_LAUNCH_GATES",
+    "missingBindingRejected": true,
+    "expiredBindingRejected": true,
+    "modifiedManifestRejected": true,
+    "exactNineFileExtraction": true,
+    "realSystemdCalls": 0
+  },
+  "migrationAndImportTestsPassed": 3,
+  "binderLocalPreflight": {
+    "status": "PASS_ACTUAL_RUNTIME_SYNTHETIC_RESTART_DEDUP",
+    "fixtures": 32,
+    "inboxRows": [
+      1,
+      31
+    ]
+  },
+  "helperHashes": {
+    "preflight-wechat-engine.py": "45a3faee5c63c04d04c2d630d2cb19573c085cdd1779a7626512d5cca1a6e02b",
+    "guard-wechat-engine.py": "9b59a2ea323a966b9382bb602619bb28933dce716beddea493be879aaae0f260",
+    "compare-service-engine.mjs": "20121f726d3e64d79dcbf0368fd26b49b684629ace372863ea6982b55eee4a31",
+    "profile-source-baseline.json": "484e3d2d65d4fefde6220ff5283f5de3937c3b590ddba288f5f18eb1fcd7e76d",
+    "server-regression.json": "c91d9513b399a2908adbab38a1d5bafdeb77d92efa2dccedddde2ac0dad60f06",
+    "profile-release-lock.py": "a013114bc31585ce542b7f4a6eaa3dd1bfafe88649f0745a23814ec092383c00",
+    "replace-wechat-engine.py": "1057f754439792bbea091468156e3f11884b24d978c8a4cda72a0b9ae0940c46",
+    "bind-collector-site.py": "06f1469d8d510d90768e7be5e58a06c841ad01d2366e17b64d59e099fed5a18d"
+  },
+  "sourceUnchangedDuringPreparation": true,
+  "oldPackageUnchanged": true,
+  "activationLogicUnchanged": true,
+  "historicalSiteNotCurrentBinding": true,
+  "remoteStaged": false,
+  "remoteActivated": false,
+  "realLinuxPreflight": "NOT_RUN",
+  "productionWrites": 0,
+  "trainingRuns": 0
+}

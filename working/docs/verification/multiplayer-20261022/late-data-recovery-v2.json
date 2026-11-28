@@ -1,0 +1,32 @@
+{
+  "status": "PASS_LATE_DATA_RECOVERY",
+  "checks": [
+    "after-step:byte-identical-resume",
+    "after-checkpoint:byte-identical-resume",
+    "after-episode:byte-identical-resume",
+    "duplicate-worker-exclusion",
+    "PAUSE",
+    "STOP",
+    "checkpoint-corruption-refused",
+    "real-supervisor-crash-recovery-byte-parity",
+    "config-drift-refused"
+  ],
+  "episodes": 2,
+  "actions": 16,
+  "samples": 4,
+  "supervisorAttempts": 2,
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-late-data-run.mjs": "4a00686cc069d53d092eda180cd972cc0c9d1080797a3b51dab6f3a6b252ded1",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-late-data-prepare.mjs": "57a689a1f75229d9fbb71eb084bad1ab77b1d61080fb28429c3e67eae2527224",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-late-data-lib.mjs": "67c164a471bb5ec796a4ffbb1e1b2367146c0186222b29352c73d00bc7cb310c",
+    "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-late-data-recovery.mjs": "c2e74bf9dd66772e1b59697a929abdc0a07b898441a8d13f191929cfad1bfb3f",
+    "C:\\coding\\py\\line game\\web\\tools\\supervise-three-player-job.mjs": "c0101c8c7e3276a3dca180ccf35073a6608f9afc6438092b9a40176307fe4389"
+  },
+  "localFixtureRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-recovery-JildFT",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-late-data-recovery.mjs",
+    "docs/verification/multiplayer-20261022/late-data-recovery-v2.json"
+  ],
+  "boundaries": "Real frozen model behavior on small recovery fixtures; not late-board data coverage or playing strength."
+}

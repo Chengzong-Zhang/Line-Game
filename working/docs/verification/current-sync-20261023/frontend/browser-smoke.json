@@ -1,0 +1,20 @@
+{
+  "status": "PASS_CANDIDATE_BROWSER_SMOKE",
+  "verifiedLocalDate": "2026-10-23",
+  "url": "http://127.0.0.1:8801/",
+  "manifestSha256": "95a63d0ae90a819319a2561f6f94e2dae42cd313a313d037127075fe39ea102f",
+  "checks": [
+    "Six-player hexagon start and pass advanced the actor",
+    "Reload restored the existing local game after tutorial dismissal",
+    "Guide cabin Code tab displays new mathematics, algorithm and AI chapters with pseudocode",
+    "No captured browser error logs"
+  ],
+  "screenshot": "candidate-browser.jpg",
+  "screenshotSha256": "b5b74787c70db61f2ace9ddb23ab3dacd443f7d12703b1ee075affe9737377f0",
+  "limits": [
+    "Local desktop browser only",
+    "Not a dense-territory performance measurement",
+    "Not WeChat real-device acceptance",
+    "Not public production verification"
+  ]
+}

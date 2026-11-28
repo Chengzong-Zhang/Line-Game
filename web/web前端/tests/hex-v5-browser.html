@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hex v5 · 本地浏览器功能验收</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #203b31; background: #f5f5ef; }
+    * { box-sizing: border-box; }
+    body { max-width: 1100px; margin: 36px auto; padding: 0 22px 60px; }
+    h1 { margin-bottom: 8px; font-size: clamp(24px, 4vw, 36px); }
+    p { line-height: 1.65; }
+    .eyebrow { font-size: 12px; letter-spacing: .12em; font-weight: 700; color: #60786b; }
+    .muted { color: #60716a; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; }
+    button { border: 1px solid #245842; border-radius: 8px; padding: 12px 18px; font: inherit; cursor: pointer; }
+    #run { color: white; background: #245842; }
+    #restart { color: #245842; background: white; }
+    button:disabled { opacity: .45; cursor: default; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
+    .metric { background: white; border: 1px solid #dde4db; border-radius: 12px; padding: 18px; }
+    .metric span { display: block; font-size: 13px; color: #60716a; margin-bottom: 7px; }
+    .metric strong { font-size: 24px; }
+    .table-wrap { overflow-x: auto; border: 1px solid #dde4db; border-radius: 12px; background: white; }
+    table { width: 100%; border-collapse: collapse; white-space: nowrap; font-size: 14px; }
+    th, td { padding: 13px 15px; text-align: left; border-bottom: 1px solid #e8ece5; }
+    th { background: #eaf0e8; }
+    tr:last-child td { border-bottom: 0; }
+    [data-status="PASS"] { color: #17663d; }
+    [data-status="FAIL"] { color: #a32e24; }
+    [data-status="RUNNING"] { color: #836117; }
+    #detail { min-height: 26px; }
+    pre { max-height: 620px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: #182d24; color: #dce8df; padding: 20px; border-radius: 12px; line-height: 1.5; font-size: 12px; }
+    @media (max-width: 600px) { .metrics { grid-template-columns: 1fr; } body { margin-top: 24px; } }
+  </style>
+</head>
+<body>
+  <div class="eyebrow">LIFELINE · LOCAL ACCEPTANCE</div>
+  <h1>Hex v5 浏览器功能验收</h1>
+  <p>真实模块 Worker，5 / 7 阶 × 四至六人，每格分别加入一名或两名候选 AI，其余席位模拟合法人工落子。每名 AI 至少行动三次，另测取消重开后拒绝旧响应。</p>
+  <p class="muted">仅验证功能、模型身份与响应时间；不进行完整长对局，不代表棋力提升、推广通过或线上部署。正常游戏默认模型保持 v1。</p>
+  <div class="actions">
+    <button id="run" type="button">开始真实 Worker 验收</button>
+    <button id="restart" type="button" disabled>取消当前验收并重开</button>
+  </div>
+  <div class="metrics">
+    <div class="metric"><span>当前状态</span><strong id="status" data-status="READY">等待开始</strong></div>
+    <div class="metric"><span>通过案例</span><strong id="passed-count">0 / 13</strong></div>
+    <div class="metric"><span>最大 Worker 响应时间</span><strong id="max-latency">—</strong></div>
+  </div>
+  <p id="detail" role="status" aria-live="polite">请在本地 HTTP 页面中点击开始。</p>
+  <div class="table-wrap">
+    <table aria-label="逐例验证结果">
+      <thead><tr><th>场景</th><th>候选 AI 席位</th><th>状态</th><th>AI / 人工行动</th><th>最长响应</th></tr></thead>
+      <tbody id="case-table-body"></tbody>
+    </table>
+  </div>
+  <h2>可复制的验收记录</h2>
+  <pre id="report-json" data-status="READY">{"status":"READY"}</pre>
+  <script type="module" src="./hex-v5-browser.mjs"></script>
+</body>
+</html>

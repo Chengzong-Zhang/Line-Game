@@ -1,0 +1,161 @@
+{
+  "schema": "lifeline-hard-early-comparison-suite-final-static-review-v1",
+  "status": "STATIC_ADMISSION_APPROVED_ONE_FINITE_RUN_NOT_EXECUTED",
+  "reviewedOn": "2026-10-24",
+  "reviewer": "multiplayer_ui independent final source and metadata review",
+  "runId": "hard-early-comparison-v1-r1",
+  "executionPerformed": false,
+  "mustFixFindings": [],
+  "admission": {
+    "staticPermit": true,
+    "manifestExecutionAdmitted": true,
+    "scope": "Exactly one complete finite suite through the bound PowerShell parent, with the exact manifest below and all unchanged source identities.",
+    "retryPolicy": "NOT_RETRY",
+    "outputRoot": "local_artifacts/multiplayer-20261024/hard-early-comparison-v1-r1",
+    "remainingDispatchPrerequisites": [
+      "Root preserves and freezes these exact source, protocol, manifest and review bytes before dispatch.",
+      "Root obtains the fresh exclusive computation-window handoff and confirms the independent no-conflict preflight immediately before this run.",
+      "The output directory remains unused, and all bound source identities still match at dispatch."
+    ],
+    "directChildInvocationPermitted": false,
+    "warmupPilotRetryResumeOrSecondRunPermitted": false,
+    "sourceOrGateChangePermittedUnderThisIdentity": false,
+    "productTrainingOrLongTaskAdmission": false
+  },
+  "bindings": [
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-suite-manifest.json",
+      "bytes": 32971,
+      "sha256": "b2f73c6118e15ea6987c23a5fb69fb1c90b8af03b32fc8297b3527eda936f41e"
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-suite-protocol.md",
+      "bytes": 20120,
+      "sha256": "ffa1e25520ba954f9ede9ef0204e470832dfecb432f7875a99290c9e4185b427"
+    },
+    {
+      "path": "web/tools/experiments/hard-early-comparison-v1-suite.mjs",
+      "bytes": 41564,
+      "sha256": "c238f4efc31c8a9afb5dea1b780cb4f2efc782b452dc9652463700756040f9b6"
+    },
+    {
+      "path": "web/tools/experiments/run-hard-early-comparison-v1.ps1",
+      "bytes": 12637,
+      "sha256": "8f96c2efe8e0bea3eb530223a89e509ac4920f18662dd3498c0fb5b25bc219fd"
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-suite-preparation-static-review.json",
+      "bytes": 12775,
+      "sha256": "cfbe726dec6c9318984a789561737fa6ff596d3de165f78e0a80769c39cb7ac9"
+    }
+  ],
+  "historicalPreparationReviewRetained": {
+    "reviewOriginalBytesUnchanged": true,
+    "preparationManifestBytes": 32949,
+    "preparationManifestSha256": "177d4f91306ede4309fd7ee0dd2bf90d53e5903c5911ea89955d8519c60768e2",
+    "preparationProtocolBytes": 20039,
+    "preparationProtocolSha256": "bb903eda8195bb3abc53442b70218ac6f78b06d7bbd8a258f81dd470c03c562d",
+    "preparationExecutionAdmitted": false,
+    "preparationReviewNeverRetroactivelyGrantsAdmission": true,
+    "detailedSourceIntegrationReview": "See the preserved preparation review for the complete helper, closure, evidence and process-boundary review. Its unchanged source conclusions are retained; its false-manifest and old-protocol identities are historical only."
+  },
+  "independentFinalDeltaCheck": {
+    "method": "Read final UTF-8 text and exact bytes; reverse only each named literal substitution once in memory; hash the reconstructed former bytes. No helper, source transformer or game code was invoked.",
+    "manifestLiteralChanges": [
+      {
+        "field": "executionAdmitted",
+        "from": false,
+        "to": true
+      },
+      {
+        "field": "status",
+        "from": "SOURCE_PREPARATION_NOT_ADMITTED_NOT_RUN",
+        "to": "EXECUTION_ADMITTED_SUBJECT_TO_FINAL_FREEZE_AND_HANDOFF_NOT_RUN"
+      },
+      {
+        "field": "sources[protocolPath].bytes",
+        "from": 20039,
+        "to": 20120
+      },
+      {
+        "field": "sources[protocolPath].sha256",
+        "from": "bb903eda8195bb3abc53442b70218ac6f78b06d7bbd8a258f81dd470c03c562d",
+        "to": "ffa1e25520ba954f9ede9ef0204e470832dfecb432f7875a99290c9e4185b427"
+      }
+    ],
+    "protocolLiteralChanges": [
+      "Opening status paragraph now grants only the one finite suite after the true manifest is independently reviewed and frozen and the computation-window handoff completes; it continues to forbid warmup, pilot, old experiments and training.",
+      "The parent CLI introduction now states that the one allowed invocation is conditional on final review, freeze and computation-window handoff."
+    ],
+    "reconstructedPreparationManifestSha256": "177d4f91306ede4309fd7ee0dd2bf90d53e5903c5911ea89955d8519c60768e2",
+    "reconstructedPreparationProtocolSha256": "bb903eda8195bb3abc53442b70218ac6f78b06d7bbd8a258f81dd470c03c562d",
+    "allOtherManifestBytesUnchanged": true,
+    "allOtherProtocolBytesUnchanged": true,
+    "runnerAndOuterBytesUnchanged": true,
+    "mathematicalFixturesOrExpectedOutcomesChanged": false,
+    "requiredUnitsScheduleBudgetsOrBenefitGatesChanged": false
+  },
+  "finalSourceMetadataCheck": {
+    "declaredSourceCount": 100,
+    "actualSourceCount": 100,
+    "uniqueSourcePaths": 100,
+    "sourceFilesMatchingBytesAndSha256": 100,
+    "priorInventoryIdentitiesRetained": 96,
+    "onlyProtocolSourceIdentityChangedSincePreparation": true,
+    "manifestAndReviewsNotIncludedInOwnSourceClosure": true,
+    "outputDirectoryAbsentAtReview": true,
+    "finalProtocolReadInFull": true,
+    "finalManifestCompleteBytesIndependentlyBound": true
+  },
+  "unchangedRequiredExecutionContract": {
+    "phaseOrder": ["rules", "publication", "numeric", "forcedCut", "greedyCustom", "screen"],
+    "expectedUnits": {
+      "rules": 14,
+      "publication": 46,
+      "numeric": 18,
+      "forcedCut": 5,
+      "greedyCustom": 7,
+      "screenRequests": 32,
+      "screenPairs": 16
+    },
+    "totalCorrectnessUnits": 90,
+    "necessaryCorrectnessAndRequestRecords": 122,
+    "nativeModulesPerSide": 11,
+    "totalGeneratedModules": 25,
+    "baselineHorizons": [12, 24],
+    "candidateHorizons": [0, 12, 24],
+    "referenceInstrumented": true,
+    "referenceObservation": "actual-reference-assignment-v1",
+    "observerOverheadIncluded": true,
+    "requestMs": 650,
+    "innerMs": 45000,
+    "outerExecutionMs": 48000,
+    "outerReapMs": 49500,
+    "outerMaximumMs": 50000,
+    "currentV3PhysicalSnapshotRestoreAndCacheInvalidationRequired": true,
+    "rawPublicationPacketsAndStrictNonfiniteEvidenceRequired": true,
+    "allUnitCountsFixedScheduleSourceIsolationAndOriginalGatesRequired": true,
+    "nativeChildExitCodeAndRetainedProcessHandleClosureRequired": true,
+    "summaryPassAloneInsufficient": true
+  },
+  "reviewExecutionBoundary": {
+    "gameImportsConstructorsActionsOrGeometryCalls": 0,
+    "helperOrCandidateTransformInvocations": 0,
+    "generatedModuleImports": 0,
+    "aiRequests": 0,
+    "timingSamples": 0,
+    "trainingJobs": 0,
+    "syntaxChecksPerformedByThisReviewer": 0,
+    "processDispatchOrTerminationPerformedByThisReviewer": false,
+    "memoryUsed": false
+  },
+  "claimsNotEstablished": [
+    "No native unit, synthetic unit, tactical request or screen request has executed under this review.",
+    "Generated module identities are specified by bound derivation and future checks; their actual generated bytes and execution remain unverified.",
+    "No finite benefit result, general win-rate increase, strength preservation or universal one-second response guarantee has been established.",
+    "Reference timing includes the bound observer overhead and cannot be presented as uninstrumented-product speed evidence.",
+    "The custom size8 oracle does not establish default-start reachability, teacher calibration or long-training readiness.",
+    "Actual report writing, process cleanup and45/48/49.5/50limits require the preserved receipts from the one future run.",
+    "This permit does not authorize product adoption, deployment, browser or device acceptance, extra process supervision, old-experiment reruns, teacher work or training."
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "status": "PASS_ROW_FLOOD_SCALAR_DIAGNOSTIC",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-row-territory-flood-v1.mjs",
+    "local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1",
+    "local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/units/late-p4-s15-r0-train-ply96/candidate-0-h12-medium.checkpoint.json",
+    "docs/verification/multiplayer-20261022/row-flood-scalar-v1.json"
+  ],
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\frozen\\GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\units\\late-p4-s15-r0-train-ply96\\candidate-0-h12-medium.checkpoint.json": "a6c92d609a9dbbae10e27dc3e65ea29f3384d4b0960309340cfdf430e5176bc4",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\RowTerritoryFlood.mjs": "f232694b8d5c4c5bcbead5ac5ba87709a37188f965a9fc4b6e3c30669cf1b192",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/verify-row-territory-flood-v1.mjs": "277ef8e0d16739c09ec4d52e5143fc009e79b2b174c0083b695619f51b3b81f8"
+  },
+  "result": {
+    "comparisons": 3256,
+    "configurations": [
+      {
+        "players": 2,
+        "size": 5,
+        "comparisons": 200,
+        "modifiedTopologyRejected": true
+      },
+      {
+        "players": 2,
+        "size": 9,
+        "comparisons": 200,
+        "modifiedTopologyRejected": true
+      },
+      {
+        "players": 2,
+        "size": 15,
+        "comparisons": 200,
+        "modifiedTopologyRejected": true
+      },
+      {
+        "players": 3,
+        "size": 5,
+        "comparisons": 200,
+        "modifiedTopologyRejected": true
+      },
+      {
+        "players": 3,
+        "size": 9,
+        "comparisons": 200,
+        "modifiedTopologyRejected": true
+      },
+      {
+        "players": 3,
+        "size": 15,
+        "comparisons": 200,
+        "modifiedTopologyRejected": true
+      },
+      {
+        "players": 4,
+        "size": 5,
+        "comparisons": 200,
+        "modifiedTopologyRejected": true
+      },
+      {
+        "players": 4,
+        "size": 9,
+        "comparisons": 200,
+        "modifiedTopologyRejected": true
+      },
+      {
+        "players": 4,
+        "size": 15,
+        "comparisons": 200,
+        "modifiedTopologyRejected": true
+      },
+      {
+        "players": 5,
+        "size": 5,
+        "comparisons": 200,
+        "modifiedTopologyRejected": true
+      },
+      {
+        "players": 5,
+        "size": 9,
+        "comparisons": 200,
+        "modifiedTopologyRejected": true
+      },
+      {
+        "players": 5,
+        "size": 15,
+        "comparisons": 200,
+        "modifiedTopologyRejected": true
+      },
+      {
+        "players": 6,
+        "size": 5,
+        "comparisons": 200,
+        "modifiedTopologyRejected": true
+      },
+      {
+        "players": 6,
+        "size": 9,
+        "comparisons": 200,
+        "modifiedTopologyRejected": true
+      },
+      {
+        "players": 6,
+        "size": 15,
+        "comparisons": 200,
+        "modifiedTopologyRejected": true
+      }
+    ],
+    "nativeCapturedCalls": 28079,
+    "capturedCases": 256,
+    "captureComplete": false,
+    "timing": [
+      {
+        "repeat": 0,
+        "variant": "native",
+        "elapsedMs": 30.637100000000146
+      },
+      {
+        "repeat": 0,
+        "variant": "row",
+        "elapsedMs": 4.04950000000008
+      },
+      {
+        "repeat": 1,
+        "variant": "row",
+        "elapsedMs": 4.123600000000124
+      },
+      {
+        "repeat": 1,
+        "variant": "native",
+        "elapsedMs": 10.379200000000083
+      },
+      {
+        "repeat": 2,
+        "variant": "native",
+        "elapsedMs": 7.55639999999994
+      },
+      {
+        "repeat": 2,
+        "variant": "row",
+        "elapsedMs": 3.9964000000002216
+      },
+      {
+        "repeat": 3,
+        "variant": "row",
+        "elapsedMs": 4.531600000000026
+      },
+      {
+        "repeat": 3,
+        "variant": "native",
+        "elapsedMs": 7.020099999999957
+      },
+      {
+        "repeat": 4,
+        "variant": "native",
+        "elapsedMs": 6.809499999999844
+      },
+      {
+        "repeat": 4,
+        "variant": "row",
+        "elapsedMs": 3.655999999999949
+      }
+    ]
+  },
+  "scope": "Exact scalar flood output on deterministic synthetic walls and sampled native cost-leaf candidates. Not full canonical scoring, browser latency or strength."
+}

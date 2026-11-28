@@ -1,0 +1,37 @@
+{
+  "status": "PASS_FROZEN_CANDIDATE",
+  "release_id": "web-local-undo-20261021",
+  "candidate": "local_artifacts/local-undo-release-20261021/candidate",
+  "checks": [
+    {
+      "command": "node --check OnlineApp.js",
+      "exit_code": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict tests/verify-local-undo.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict tests/verify-local-game-session.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict tests/verify-local-player-setup.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict tests/verify-hint-worker.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict tests/verify-replay-codec.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict tests/verify-starting-points.mjs",
+      "exit_code": 0
+    }
+  ],
+  "secret_scan": "PASS: no private key blocks or OpenAI project secret patterns in runtime overlay",
+  "maximum_overlay_file_bytes": 260681
+}

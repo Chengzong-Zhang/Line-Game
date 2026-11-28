@@ -1,0 +1,6 @@
+{
+  "deployment_command_exit_code": 0,
+  "ssh_session_exit_code": 0,
+  "credentials_stored": false,
+  "authentication": "user-authorized local interactive SSH session"
+}

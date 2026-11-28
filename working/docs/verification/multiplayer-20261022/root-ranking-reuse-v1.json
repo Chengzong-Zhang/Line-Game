@@ -1,0 +1,405 @@
+{
+  "status": "PASS_MULTIPLAYER_COMPLETE_ROOT_RANKING_REUSE",
+  "createdAt": "2026-10-22T15:57:23.367Z",
+  "sourceHashes": {
+    "MultiplayerRuntime.js": "6e8c5ed0ca8bf182ffef50af6a9e901c61d78b0669dfe41d1d2420d405e1bff3",
+    "MultiplayerRollout.js": "95afdcabfe421e1ca372d2e4dfa35546b9d2e1583692d09c5fb9d0adf721b329",
+    "MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "GameEngine.js": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3"
+  },
+  "fixtureSha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+  "bitIdenticalPhaseScoresRanksAndIncumbents": true,
+  "parity": [
+    {
+      "players": 3,
+      "prefix": 0,
+      "roots": 7,
+      "phases": 2,
+      "omittedPolicyCandidates": 6
+    },
+    {
+      "players": 3,
+      "prefix": 4,
+      "roots": 9,
+      "phases": 2,
+      "omittedPolicyCandidates": 8
+    },
+    {
+      "players": 3,
+      "prefix": 8,
+      "roots": 4,
+      "phases": 2,
+      "omittedPolicyCandidates": 3
+    },
+    {
+      "players": 4,
+      "prefix": 0,
+      "roots": 13,
+      "phases": 2,
+      "omittedPolicyCandidates": 12
+    },
+    {
+      "players": 4,
+      "prefix": 4,
+      "roots": 10,
+      "phases": 2,
+      "omittedPolicyCandidates": 9
+    },
+    {
+      "players": 4,
+      "prefix": 8,
+      "roots": 14,
+      "phases": 2,
+      "omittedPolicyCandidates": 13
+    },
+    {
+      "players": 5,
+      "prefix": 0,
+      "roots": 13,
+      "phases": 2,
+      "omittedPolicyCandidates": 12
+    },
+    {
+      "players": 5,
+      "prefix": 4,
+      "roots": 10,
+      "phases": 2,
+      "omittedPolicyCandidates": 9
+    },
+    {
+      "players": 5,
+      "prefix": 8,
+      "roots": 12,
+      "phases": 2,
+      "omittedPolicyCandidates": 11
+    },
+    {
+      "players": 6,
+      "prefix": 0,
+      "roots": 11,
+      "phases": 2,
+      "omittedPolicyCandidates": 10
+    },
+    {
+      "players": 6,
+      "prefix": 4,
+      "roots": 8,
+      "phases": 2,
+      "omittedPolicyCandidates": 7
+    },
+    {
+      "players": 6,
+      "prefix": 8,
+      "roots": 11,
+      "phases": 2,
+      "omittedPolicyCandidates": 10
+    }
+  ],
+  "v4ShortlistsNotReused": [
+    {
+      "gridSize": 5,
+      "model": "three-player-search-v4-round12",
+      "roots": 5,
+      "reused": false
+    },
+    {
+      "gridSize": 7,
+      "model": "three-player-search-v4-round12",
+      "roots": 9,
+      "reused": false
+    },
+    {
+      "gridSize": 9,
+      "model": "three-player-search-v4-round12",
+      "roots": 13,
+      "reused": false
+    }
+  ],
+  "mismatchedSpecNotReused": true,
+  "timedFallbackTopNUnchanged": true,
+  "callerStatePreserved": true,
+  "allLargeLegalPlacementsPresent": true,
+  "timing": {
+    "repeats": 5,
+    "metric": "rootPreparationMs including fallback, validation, root enumeration and ordering; excludes rollout phases",
+    "order": "same input, both paths warm, alternating pairs",
+    "beforeSumOfCaseMediansMs": 2415.6126000000095,
+    "afterSumOfCaseMediansMs": 1991.6422000000075,
+    "improvementPercent": 17.551258012149805,
+    "cases": [
+      {
+        "players": 3,
+        "size": 15,
+        "turn": 32,
+        "legalPlacements": 21,
+        "beforePreparationMs": [
+          25.350900000000365,
+          36.07749999999942,
+          50.91200000000026,
+          28.499300000001313,
+          31.17950000000019
+        ],
+        "afterPreparationMs": [
+          25.695200000000114,
+          27.200799999999617,
+          26.53360000000066,
+          25.732099999999264,
+          20.163899999999558
+        ],
+        "beforeTotalMs": [
+          1000.1584000000003,
+          1000.4087,
+          1000.4653000000017,
+          1000.1556,
+          1000.1957000000002
+        ],
+        "afterTotalMs": [
+          1000.1019999999999,
+          1000.1929,
+          1000.1370999999999,
+          1000.3853999999992,
+          1000.1467000000011
+        ],
+        "beforeMedianMs": 31.17950000000019,
+        "afterMedianMs": 25.732099999999264,
+        "speedup": 1.2116966745815958
+      },
+      {
+        "players": 4,
+        "size": 15,
+        "turn": 32,
+        "legalPlacements": 169,
+        "beforePreparationMs": [
+          426.3542000000016,
+          421.2536,
+          435.73359999999957,
+          562.4186999999984,
+          554.4298000000017
+        ],
+        "afterPreparationMs": [
+          334.5068999999967,
+          368.443299999999,
+          375.1108999999997,
+          440.90550000000076,
+          578.047300000002
+        ],
+        "beforeTotalMs": [
+          1001.9523000000008,
+          1001.0816000000013,
+          1000.844000000001,
+          1001.1692000000003,
+          1003.5328000000009
+        ],
+        "afterTotalMs": [
+          1000.597099999999,
+          1000.7095999999983,
+          1000.4239999999991,
+          1001.1611999999986,
+          1000.2773000000016
+        ],
+        "beforeMedianMs": 435.73359999999957,
+        "afterMedianMs": 375.1108999999997,
+        "speedup": 1.161612739059302
+      },
+      {
+        "players": 4,
+        "size": 15,
+        "turn": 96,
+        "legalPlacements": 62,
+        "beforePreparationMs": [
+          214.92649999999776,
+          193.1746000000021,
+          188.7485000000015,
+          210.92030000000523,
+          256.6258999999991
+        ],
+        "afterPreparationMs": [
+          158.57710000000225,
+          165.94479999999749,
+          158.68500000000495,
+          173.49780000000464,
+          164.29669999999896
+        ],
+        "beforeTotalMs": [
+          1000.8924000000006,
+          1000.1652999999969,
+          1000.3473999999987,
+          1000.8243000000002,
+          1000.447500000002
+        ],
+        "afterTotalMs": [
+          1000.2606000000014,
+          1000.2050999999992,
+          1000.437300000005,
+          1000.3574000000008,
+          1000.7834999999977
+        ],
+        "beforeMedianMs": 210.92030000000523,
+        "afterMedianMs": 164.29669999999896,
+        "speedup": 1.2837768500524147
+      },
+      {
+        "players": 5,
+        "size": 15,
+        "turn": 32,
+        "legalPlacements": 117,
+        "beforePreparationMs": [
+          292.1527999999962,
+          324.53250000000116,
+          309.9025000000038,
+          293.3870999999999,
+          307.6157999999996
+        ],
+        "afterPreparationMs": [
+          239.83110000000306,
+          257.1564999999973,
+          236.4204000000027,
+          263.7418000000034,
+          222.2399000000005
+        ],
+        "beforeTotalMs": [
+          1000.8408999999956,
+          1000.7425000000003,
+          1001.036500000002,
+          1002.440800000004,
+          1000.3954000000012
+        ],
+        "afterTotalMs": [
+          1001.6656999999977,
+          1000.9225000000006,
+          1000.1139000000039,
+          1002.4824000000008,
+          1001.6528000000035
+        ],
+        "beforeMedianMs": 307.6157999999996,
+        "afterMedianMs": 239.83110000000306,
+        "speedup": 1.2826351544899541
+      },
+      {
+        "players": 5,
+        "size": 15,
+        "turn": 96,
+        "legalPlacements": 168,
+        "beforePreparationMs": [
+          538.4565000000002,
+          501.2560000000012,
+          495.4024999999965,
+          544.4199000000008,
+          506.7658999999985
+        ],
+        "afterPreparationMs": [
+          407.844299999997,
+          467.03080000000045,
+          466.4991000000009,
+          434.4686999999976,
+          406.9856
+        ],
+        "beforeTotalMs": [
+          1000.4535000000033,
+          1001.372000000003,
+          1001.377999999997,
+          1000.597099999999,
+          1000.7894000000015
+        ],
+        "afterTotalMs": [
+          1000.2376000000004,
+          1000.5093999999954,
+          1000.2079999999987,
+          1000.1684999999998,
+          1000.2384999999995
+        ],
+        "beforeMedianMs": 506.7658999999985,
+        "afterMedianMs": 434.4686999999976,
+        "speedup": 1.1664037018086717
+      },
+      {
+        "players": 6,
+        "size": 15,
+        "turn": 32,
+        "legalPlacements": 148,
+        "beforePreparationMs": [
+          377.0497999999934,
+          329.8101000000024,
+          325.2176999999938,
+          335.4003999999986,
+          369.95509999999194
+        ],
+        "afterPreparationMs": [
+          287.07990000001155,
+          259.58409999999276,
+          276.1229999999923,
+          249.67600000000675,
+          268.428700000004
+        ],
+        "beforeTotalMs": [
+          1001.1349000000046,
+          1001.3510999999999,
+          1003.598399999988,
+          1002.3770000000077,
+          1003.1808999999921
+        ],
+        "afterTotalMs": [
+          1003.3032999999996,
+          1001.6374999999971,
+          1001.3632999999973,
+          1003.0123000000021,
+          1003.7795000000042
+        ],
+        "beforeMedianMs": 335.4003999999986,
+        "afterMedianMs": 268.428700000004,
+        "speedup": 1.249495303594562
+      },
+      {
+        "players": 6,
+        "size": 15,
+        "turn": 96,
+        "legalPlacements": 178,
+        "beforePreparationMs": [
+          586.1339000000007,
+          552.2531000000017,
+          587.9971000000078,
+          633.7330999999976,
+          596.2679999999964
+        ],
+        "afterPreparationMs": [
+          513.3131999999896,
+          480.8990999999951,
+          496.60729999998875,
+          483.7740000000049,
+          449.53190000000177
+        ],
+        "beforeTotalMs": [
+          1000.7056999999913,
+          1000.1061000000045,
+          1000.7167000000045,
+          1000.2167999999947,
+          1000.2214999999997
+        ],
+        "afterTotalMs": [
+          1000.190499999997,
+          1000.6373999999923,
+          1000.7264999999898,
+          1000.2633999999962,
+          1000.5878000000084
+        ],
+        "beforeMedianMs": 587.9971000000078,
+        "afterMedianMs": 483.7740000000049,
+        "speedup": 1.2154375803577742
+      }
+    ]
+  },
+  "verifierSha256": "dc42d7d1dc6f2e0b6f9666d6c8dd0249e014dd59bcaadf5e2078e53f18da0c7a",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-root-ranking-reuse.mjs",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+    "docs/verification/multiplayer-20261022/root-ranking-reuse-v1.json"
+  ],
+  "limitations": [
+    "Complete phases are equivalent without a time limit; a time budget may now complete more work.",
+    "This measures reused root work, not playing strength or a universal response deadline.",
+    "Frozen teacher and evaluation runtimes are unchanged."
+  ]
+}

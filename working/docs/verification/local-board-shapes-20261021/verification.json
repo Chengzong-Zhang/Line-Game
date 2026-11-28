@@ -1,0 +1,209 @@
+{
+  "date": "2026-10-21",
+  "scope": "local Web only; no deployment or strength evaluation",
+  "status": "PASS",
+  "sourceStableDuringChecks": true,
+  "changedDuringChecks": [],
+  "sourceSha256": {
+    "web/web前端/GameEngine.js": "513e0cbc99ec6d25614a4487b1ac1b5860a50b13af2472b7f5c79bcd2240c639",
+    "web/web前端/GameController.js": "e0b2ac542f06ea0d59a3f6a39feb6c33a8a3726ad5a0d7fbaea08b2c4ef9cdc9",
+    "web/web前端/Renderer.js": "48f6e7fb8889835067804c100435fe3b17d22b5d448341cac4743bd0bd772f19",
+    "web/web前端/StartingPoints.js": "7b09547988a75cbccda06fbd554af8aaa18957f9b3029d772106894e4921894d",
+    "web/web前端/StartingPointSetup.js": "36f8fa51286e2dd865862d7751f2d338d1b0cccc4a2aac9d10adfca428e2b1a6",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/AIWorker.js": "0ef9227bc0deab0042c779db143d4812c4e802a6d3dd2d7160acdd6798f437a8",
+    "web/web前端/TerritoryWorker.js": "ed238ad4d5299640d8e69abe8bd2695a21a3e10cb22819b9fe926307f79cc9ca",
+    "web/web前端/ReplayCodec.js": "758255b0e2b8d5b53de4159d686cddd0e7d74d50f545f099be7c201e2a9de809",
+    "web/web前端/LocalGameSession.js": "f3feb897abcc9a92a3625c03ac9138838400eb5c96ccdd133175ce7da8cc1900",
+    "web/web前端/LocalAIModes.js": "25ea469b575133a7150d3595052d41440536221843994735d4cb2c90328b85b4",
+    "web/web前端/LocalPlayerSetup.js": "c09b9fe8e7742b099dcfe5dd0f2f8d77387f1e69649278ee6f09ad2effc11ae4",
+    "web/web前端/OnlineApp.js": "7b042fb805423cc96cfe8ac383640227700b7e821c0565f3da05deabfb6da223",
+    "web/web前端/OnlineAppState.js": "5cff9142225a9db584c818b797114803404bf81fe1096bf9e683a014ead4f6be",
+    "web/web前端/OnlineAppI18n.js": "4fd83348bd8e505be656d57f04f8aacb9d968bd1a32835c78fd43b45ba1d6a04",
+    "web/web前端/TrainingContribution.js": "cad438d7db2a8bf7ff81ae316c156ad664f53170de6a9156bbd0415d7b72365e",
+    "web/web前端/main.js": "b9725a0ee729ceeb560e14c74222980f16b91ccc12bf62d8fb776cbb877de699",
+    "web/web前端/index.html": "3f5700eb48c573d311eba779d99cbee3abc2cd197ab6e1a679ce111975f8491b",
+    "web/web前端/tests/verify-board-shapes.mjs": "5c0033f9ea84b09cb2cae81531c81a3d8d501b2ce9ce79cf34e84f4ffef00966",
+    "web/web前端/tests/verify-starting-point-session.mjs": "e59aaf59fc60c9e3fd7dc3ce6605ea5d4074129f9d5993c20e3b0b81404d5597",
+    "web/web前端/tests/verify-starting-points.mjs": "13fee7900663338a089e434f10611a1a0bf8e9ec18d0c565caef028b97d3acf1",
+    "web/web前端/tests/verify-territory-v2.mjs": "c849658c3efff845b57e73d64660581b81233cd1414f9f23d684e4a13e8651cc",
+    "web/web前端/tests/verify-hexagon-engine.mjs": "3197e6a5d2cfe432eeef85857dbce2436d07106f9434d50a4290ad42efcabdfd",
+    "web/web前端/tests/verify-hex-render-worker.mjs": "e46010f76caa10241ee1969df20793bf9f09b30694f704a1d86a31b6c6f0f94b",
+    "web/web前端/tests/verify-board-input.mjs": "c5b95b3cc71614412f682ef32e68e285d80f5be40d8490895a68bde7d9c52a00",
+    "web/web前端/tests/verify-local-game-session.mjs": "84ef4f28063bfc450db6d8278458f4905bef686d56b56f8c7dc3b4973bc577e6",
+    "web/web前端/tests/verify-local-player-setup.mjs": "34128567906f0421c5a143435d5b7393838dc9608fd55031cb68b5c170684b4e",
+    "web/web前端/tests/verify-hex-player-setup.mjs": "ee05e1457be35789857243c7e3e16171d9e19941413f753227dc9f97f22c0a9c",
+    "web/web前端/tests/verify-hex-ai-session.mjs": "4cc4deb7c210e902486dae60264c4d9ae7e25b90b617cafa8be732b5d04320a5",
+    "web/web前端/tests/verify-hex-replay-session.mjs": "8e1293268277eddd10db2267599a82d3ffb8be99180f23e3ded764c36caf547f",
+    "web/web前端/tests/verify-replay-codec.mjs": "3b67af2e7ff4a1b906b588ad87bdd4a39273f0c54172eab627bfabd29e67b2de",
+    "web/web前端/tests/verify-online-recovery.mjs": "a9fafc0a9c3d87cf73572b438beb406d67f11606b65b253966c66e824ad99010",
+    "web/web前端/tests/verify-tutorial.mjs": "e455624c2b455d43cfac45ec03d2773c64acc6761442f683d1281920edc1c305"
+  },
+  "checks": [
+    {
+      "name": "verify-board-shapes.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "web\\web前端\\tests\\verify-board-shapes.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 11.31,
+      "output": "{\"status\":\"PASS\",\"openings\":110,\"savedStarts\":80,\"cuts\":20,\"workers\":10,\"edgeSymmetries\":6,\"coverage\":[\"2–6 × both shapes × sizes 5–15\",\"exact vertices and edge midpoints\",\"render geometry\",\"root protection\",\"random/custom saves\",\"cut cleanup\",\"batch replay and tamper rejection\",\"AI and territory Workers\",\"edge-seat scoring symmetry\",\"legacy shapes\"]}"
+    },
+    {
+      "name": "verify-starting-point-session.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "web\\web前端\\tests\\verify-starting-point-session.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.79,
+      "output": "verify-starting-point-session: PASS (2–6 × both shapes, preview/start/restart/refresh/default, durable roots, geometry changes, stale AI rejection)"
+    },
+    {
+      "name": "verify-starting-points.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "web\\web前端\\tests\\verify-starting-points.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 6.84,
+      "output": "{\"status\":\"PASS\",\"openings\":30,\"cutCases\":10,\"workerCases\":5,\"coverage\":[\"2–6 players\",\"sizes 5/9/15\",\"unique in-board roots\",\"both sides of cuts\",\"save/refresh\",\"batch replay\",\"tamper rejection\",\"default reset\",\"AI and territory Workers\",\"training isolation\"]}"
+    },
+    {
+      "name": "verify-territory-v2.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "web\\web前端\\tests\\verify-territory-v2.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 5.46,
+      "output": "{\n  \"legacyContract\": {\n    \"degenerateLineArea\": 3,\n    \"mirrorAreas\": [\n      {\n        \"BLACK\": 10,\n        \"WHITE\": 10\n      },\n      {\n        \"BLACK\": 11,\n        \"WHITE\": 10\n      }\n    ]\n  },\n  \"territoryV2\": {\n    \"degenerateLineArea\": 0,\n    \"mirrorAreas\": [\n      {\n        \"BLACK\": 10,\n        \"WHITE\": 11\n      },\n      {\n        \"BLACK\": 11,\n        \"WHITE\": 10\n      }\n    ],\n    \"d3PermutationsVerified\": 6,\n    \"hotPathFixturesVerified\": 4\n  },\n  \"pageContract\": {\n    \"discreteScorePreferred\": true,\n    \"engineReplacementFingerprintVerified\": true,\n    \"isolatedHintLayerVerified\": true,\n    \"controllerSingleSnapshotVerified\": true,\n    \"workerRoundTripVerified\": true,\n    \"staleStateFieldsRoundTripped\": true\n  }\n}"
+    },
+    {
+      "name": "verify-hexagon-engine.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "web\\web前端\\tests\\verify-hexagon-engine.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 2.86,
+      "output": "{\"status\":\"PASS\",\"playerCounts\":[2,3,4,5,6],\"sideLengths\":[5,9,15],\"coverage\":[\"vertices\",\"regular hex geometry\",\"six-side flood\",\"D6 territory symmetry\",\"turns\",\"skips\",\"resignation\",\"all-color cuts\",\"AI state preservation\",\"Superko\"]}"
+    },
+    {
+      "name": "verify-hex-render-worker.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "web\\web前端\\tests\\verify-hex-render-worker.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 1.16,
+      "output": "{\"status\":\"PASS\",\"layoutCases\":27,\"sixPlayerWorker\":true,\"scoreAndInput\":true}"
+    },
+    {
+      "name": "verify-board-input.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "web\\web前端\\tests\\verify-board-input.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.15,
+      "output": "verify-board-input: PASS (resize, corner bounds, nearest-point input, scaled coordinates)"
+    },
+    {
+      "name": "verify-local-game-session.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "web\\web前端\\tests\\verify-local-game-session.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.12,
+      "output": "verify-local-game-session: PASS"
+    },
+    {
+      "name": "verify-local-player-setup.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "web\\web前端\\tests\\verify-local-player-setup.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.12,
+      "output": "verify-local-player-setup: PASS (10 choices, independent profiles, actor labels, save/append/load, legacy saves)"
+    },
+    {
+      "name": "verify-hex-player-setup.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "web\\web前端\\tests\\verify-hex-player-setup.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.19,
+      "output": "verify-hex-player-setup: PASS (4–6 seats, any human/AI seat, mixed/all AI, correct profiles, bot limits, vertices, bilingual names, scores/winners; two/three-player preserved)"
+    },
+    {
+      "name": "verify-hex-ai-session.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "web\\web前端\\tests\\verify-hex-ai-session.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.86,
+      "output": "verify-hex-ai-session: PASS (4/5/6, every AI/starting seat, multiple/all AI, pause/refresh, stale/reset/settings, model identity failures/retry, failures/retry/timeouts, Worker constructor recovery, terminal stop, no training upload, reduced-count bot clamp)"
+    },
+    {
+      "name": "verify-hex-replay-session.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "web\\web前端\\tests\\verify-hex-replay-session.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.81,
+      "output": "verify-hex-replay-session: PASS (4/5/6 seats, outer coordinates, every first seat, resign, terminal replay, local restore, training isolation)"
+    },
+    {
+      "name": "verify-replay-codec.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "web\\web前端\\tests\\verify-replay-codec.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.27,
+      "output": "verify-replay-codec: PASS (rule replay rejects rehashed actors, effects and terminal summaries)"
+    },
+    {
+      "name": "verify-online-recovery.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "web\\web前端\\tests\\verify-online-recovery.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.48,
+      "output": "{\n  \"atomicRecovery\": {\n    \"replayedActions\": 8,\n    \"territoryUpdates\": 1,\n    \"candidateSnapshots\": 1,\n    \"renderCommits\": 1,\n    \"failedReplayPreservedEngine\": true\n  },\n  \"responseOwnership\": {\n    \"registeredResponseEvents\": 2,\n    \"requestResponseApplications\": 2\n  }\n}"
+    },
+    {
+      "name": "verify-tutorial.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "web\\web前端\\tests\\verify-tutorial.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.21,
+      "output": "verify-tutorial: PASS (5 real lessons, full cut cleanup, direct-cut three-point exception, Red no-move settlement, target highlights, red/blue copy)"
+    }
+  ]
+}

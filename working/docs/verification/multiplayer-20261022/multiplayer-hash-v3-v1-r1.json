@@ -1,0 +1,924 @@
+{
+  "schema": "lifeline-multiplayer-hash-v3-diagnostic-v1",
+  "status": "PASS_BOUNDED_DIAGNOSTIC",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\profile-multiplayer-hash-v3-v1.mjs",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\multiplayer-hash-v3-v1-r1.json",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\multiplayer-hash-v3-v1-r1\\cases.ndjson"
+  ],
+  "maximumMs": 20000,
+  "expectedCases": 8,
+  "completedCases": 8,
+  "enumerationCallsPerCase": 2,
+  "sourceClosure": {
+    "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "web/web前端/AIEngine.js": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/MultiplayerSearch.js": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+    "web/web前端/MultiplayerNativeGeometry.js": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe"
+  },
+  "evidenceHashes": {
+    "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json": "759cae5fd80ec0fba3224b5924aa586d77c4c44c4fc7fe98942733b7d8703d53",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p3-native-v3-complete-prefix-replay.json": "52ebd089b408ffd27c45353bbe9665c2d63d3a67dcb6beef293b54165c806bf4",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p4-native-v3-complete-prefix-replay.json": "8d5a69592cf261dbf1de04fde7b5c4bf32cad9019d3edd5fd4f104b6b0de86dc",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p5-native-v3-complete-prefix-replay.json": "4af0ce25e542611345a10cb2b4bcd2e978608c763c818af25fae0cbd08bce210",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p6-native-v3-complete-prefix-replay.json": "9b459bd7c0cecbbdd5089cd9e40c2a5264e2ce61fbd49bb6dad94cd207cf5b7f"
+  },
+  "sourceHashesBefore": {
+    "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "web/web前端/AIEngine.js": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/MultiplayerSearch.js": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+    "web/web前端/MultiplayerNativeGeometry.js": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+    "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json": "759cae5fd80ec0fba3224b5924aa586d77c4c44c4fc7fe98942733b7d8703d53",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p3-native-v3-complete-prefix-replay.json": "52ebd089b408ffd27c45353bbe9665c2d63d3a67dcb6beef293b54165c806bf4",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p4-native-v3-complete-prefix-replay.json": "8d5a69592cf261dbf1de04fde7b5c4bf32cad9019d3edd5fd4f104b6b0de86dc",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p5-native-v3-complete-prefix-replay.json": "4af0ce25e542611345a10cb2b4bcd2e978608c763c818af25fae0cbd08bce210",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p6-native-v3-complete-prefix-replay.json": "9b459bd7c0cecbbdd5089cd9e40c2a5264e2ce61fbd49bb6dad94cd207cf5b7f",
+    "harness": "ec3af041e4e849b287f8a4a5dafc46545a149ccd24709132ce5f86fd05305ea7"
+  },
+  "sourceHashesAfter": {
+    "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "web/web前端/AIEngine.js": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/MultiplayerSearch.js": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+    "web/web前端/MultiplayerNativeGeometry.js": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+    "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json": "759cae5fd80ec0fba3224b5924aa586d77c4c44c4fc7fe98942733b7d8703d53",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p3-native-v3-complete-prefix-replay.json": "52ebd089b408ffd27c45353bbe9665c2d63d3a67dcb6beef293b54165c806bf4",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p4-native-v3-complete-prefix-replay.json": "8d5a69592cf261dbf1de04fde7b5c4bf32cad9019d3edd5fd4f104b6b0de86dc",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p5-native-v3-complete-prefix-replay.json": "4af0ce25e542611345a10cb2b4bcd2e978608c763c818af25fae0cbd08bce210",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p6-native-v3-complete-prefix-replay.json": "9b459bd7c0cecbbdd5089cd9e40c2a5264e2ce61fbd49bb6dad94cd207cf5b7f",
+    "harness": "ec3af041e4e849b287f8a4a5dafc46545a149ccd24709132ce5f86fd05305ea7"
+  },
+  "sourceAndEvidenceHashesUnchanged": true,
+  "rows": [
+    {
+      "id": "p3-s15-t96",
+      "players": 3,
+      "turn": 96,
+      "stateSha256": "19fba0bfe8c66489498e562cfa07513e35285a261cf9d956b1e8656bde734cf6",
+      "actionsSha256": "87c53c292b444d9e366af5d1a6c2aaae57f523b46deddcae254dc366e7e5ee21",
+      "candidateCount": 4,
+      "diagnostics": {
+        "potentialCandidates": 4,
+        "legalCandidates": 4,
+        "hashProbes": 4,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 4,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "totals": {
+        "attack": {
+          "probes": 4,
+          "legal": 4,
+          "evaluateInclusiveMs": 8.949099999999987,
+          "hashCalls": 4,
+          "nativeHashMs": 0.5557000000000016,
+          "edgeReads": {
+            "actor": {
+              "calls": 4,
+              "sizeTotal": 213
+            },
+            "other": {
+              "calls": 8,
+              "sizeTotal": 264
+            }
+          },
+          "byPlayer": {
+            "BLACK": {
+              "role": "actor",
+              "calls": 4,
+              "sizeTotal": 213
+            },
+            "WHITE": {
+              "role": "other",
+              "calls": 4,
+              "sizeTotal": 83
+            },
+            "PURPLE": {
+              "role": "other",
+              "calls": 4,
+              "sizeTotal": 181
+            }
+          }
+        },
+        "nonAttack": {
+          "probes": 0,
+          "legal": 0,
+          "evaluateInclusiveMs": 0,
+          "hashCalls": 0,
+          "nativeHashMs": 0,
+          "edgeReads": {
+            "actor": {
+              "calls": 0,
+              "sizeTotal": 0
+            },
+            "other": {
+              "calls": 0,
+              "sizeTotal": 0
+            }
+          },
+          "byPlayer": {}
+        }
+      },
+      "unmodifiedEnumerationMs": 18.464600000000004,
+      "instrumentedEnumerationMs": 9.861099999999993,
+      "potentialRepeatedNonAttackOtherEdgeReads": 0,
+      "potentialRepeatedNonAttackOtherEdgeEntries": 0,
+      "exactCandidatesAndFeatures": true,
+      "sourceAndPrivateStateRestored": true
+    },
+    {
+      "id": "p3-s15-t128",
+      "players": 3,
+      "turn": 128,
+      "stateSha256": "769bf2b657fd1b360c58ff2a6fcb754be7f447aa38da590339a996dc969f3df9",
+      "actionsSha256": "630b5713d7ce1b2b8b4106efd2276216bc63b5440915cc12156d217bbed36860",
+      "candidateCount": 11,
+      "diagnostics": {
+        "potentialCandidates": 11,
+        "legalCandidates": 11,
+        "hashProbes": 11,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 11,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "totals": {
+        "attack": {
+          "probes": 6,
+          "legal": 6,
+          "evaluateInclusiveMs": 20.587300000000056,
+          "hashCalls": 6,
+          "nativeHashMs": 0.6839999999999975,
+          "edgeReads": {
+            "actor": {
+              "calls": 6,
+              "sizeTotal": 91
+            },
+            "other": {
+              "calls": 12,
+              "sizeTotal": 660
+            }
+          },
+          "byPlayer": {
+            "BLACK": {
+              "role": "other",
+              "calls": 6,
+              "sizeTotal": 478
+            },
+            "WHITE": {
+              "role": "actor",
+              "calls": 6,
+              "sizeTotal": 91
+            },
+            "PURPLE": {
+              "role": "other",
+              "calls": 6,
+              "sizeTotal": 182
+            }
+          }
+        },
+        "nonAttack": {
+          "probes": 5,
+          "legal": 5,
+          "evaluateInclusiveMs": 1.1792999999999836,
+          "hashCalls": 5,
+          "nativeHashMs": 0.2512999999999863,
+          "edgeReads": {
+            "actor": {
+              "calls": 5,
+              "sizeTotal": 83
+            },
+            "other": {
+              "calls": 10,
+              "sizeTotal": 560
+            }
+          },
+          "byPlayer": {
+            "BLACK": {
+              "role": "other",
+              "calls": 5,
+              "sizeTotal": 405
+            },
+            "WHITE": {
+              "role": "actor",
+              "calls": 5,
+              "sizeTotal": 83
+            },
+            "PURPLE": {
+              "role": "other",
+              "calls": 5,
+              "sizeTotal": 155
+            }
+          }
+        }
+      },
+      "unmodifiedEnumerationMs": 13.86360000000002,
+      "instrumentedEnumerationMs": 22.29589999999999,
+      "potentialRepeatedNonAttackOtherEdgeReads": 10,
+      "potentialRepeatedNonAttackOtherEdgeEntries": 560,
+      "exactCandidatesAndFeatures": true,
+      "sourceAndPrivateStateRestored": true
+    },
+    {
+      "id": "p4-s15-t96",
+      "players": 4,
+      "turn": 96,
+      "stateSha256": "9431a782d940266d3a8033f3198a2fd987960fd76e1111a12ee616178a3e82d8",
+      "actionsSha256": "dc12a24efb010154a0d4bb07cacc1d0b916b193d270f8eb0a0f09290c5fe10dc",
+      "candidateCount": 62,
+      "diagnostics": {
+        "potentialCandidates": 62,
+        "legalCandidates": 62,
+        "hashProbes": 62,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 62,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "totals": {
+        "attack": {
+          "probes": 6,
+          "legal": 6,
+          "evaluateInclusiveMs": 21.22539999999998,
+          "hashCalls": 6,
+          "nativeHashMs": 1.190200000000118,
+          "edgeReads": {
+            "actor": {
+              "calls": 6,
+              "sizeTotal": 82
+            },
+            "other": {
+              "calls": 18,
+              "sizeTotal": 875
+            }
+          },
+          "byPlayer": {
+            "BLACK": {
+              "role": "actor",
+              "calls": 6,
+              "sizeTotal": 82
+            },
+            "WHITE": {
+              "role": "other",
+              "calls": 6,
+              "sizeTotal": 326
+            },
+            "PURPLE": {
+              "role": "other",
+              "calls": 6,
+              "sizeTotal": 251
+            },
+            "GREEN": {
+              "role": "other",
+              "calls": 6,
+              "sizeTotal": 298
+            }
+          }
+        },
+        "nonAttack": {
+          "probes": 56,
+          "legal": 56,
+          "evaluateInclusiveMs": 36.16230000000007,
+          "hashCalls": 56,
+          "nativeHashMs": 8.883800000000065,
+          "edgeReads": {
+            "actor": {
+              "calls": 56,
+              "sizeTotal": 799
+            },
+            "other": {
+              "calls": 168,
+              "sizeTotal": 8232
+            }
+          },
+          "byPlayer": {
+            "BLACK": {
+              "role": "actor",
+              "calls": 56,
+              "sizeTotal": 799
+            },
+            "WHITE": {
+              "role": "other",
+              "calls": 56,
+              "sizeTotal": 3080
+            },
+            "PURPLE": {
+              "role": "other",
+              "calls": 56,
+              "sizeTotal": 2352
+            },
+            "GREEN": {
+              "role": "other",
+              "calls": 56,
+              "sizeTotal": 2800
+            }
+          }
+        }
+      },
+      "unmodifiedEnumerationMs": 90.7533,
+      "instrumentedEnumerationMs": 59.329200000000014,
+      "potentialRepeatedNonAttackOtherEdgeReads": 168,
+      "potentialRepeatedNonAttackOtherEdgeEntries": 8232,
+      "exactCandidatesAndFeatures": true,
+      "sourceAndPrivateStateRestored": true
+    },
+    {
+      "id": "p4-s15-t128",
+      "players": 4,
+      "turn": 128,
+      "stateSha256": "831f61d0dd6e260dd40dd1c6d3e8cde1488783a63c306b2440e94dbed850fcba",
+      "actionsSha256": "134fb255553ae746442d6659f8ae46d3372d23fb201998adb550a45fc887164d",
+      "candidateCount": 29,
+      "diagnostics": {
+        "potentialCandidates": 29,
+        "legalCandidates": 29,
+        "hashProbes": 29,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 29,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "totals": {
+        "attack": {
+          "probes": 13,
+          "legal": 13,
+          "evaluateInclusiveMs": 43.60649999999987,
+          "hashCalls": 13,
+          "nativeHashMs": 2.3687000000001035,
+          "edgeReads": {
+            "actor": {
+              "calls": 13,
+              "sizeTotal": 608
+            },
+            "other": {
+              "calls": 39,
+              "sizeTotal": 2983
+            }
+          },
+          "byPlayer": {
+            "BLACK": {
+              "role": "actor",
+              "calls": 13,
+              "sizeTotal": 608
+            },
+            "WHITE": {
+              "role": "other",
+              "calls": 13,
+              "sizeTotal": 938
+            },
+            "PURPLE": {
+              "role": "other",
+              "calls": 13,
+              "sizeTotal": 814
+            },
+            "GREEN": {
+              "role": "other",
+              "calls": 13,
+              "sizeTotal": 1231
+            }
+          }
+        },
+        "nonAttack": {
+          "probes": 16,
+          "legal": 16,
+          "evaluateInclusiveMs": 10.43169999999975,
+          "hashCalls": 16,
+          "nativeHashMs": 2.6126000000002136,
+          "edgeReads": {
+            "actor": {
+              "calls": 16,
+              "sizeTotal": 755
+            },
+            "other": {
+              "calls": 48,
+              "sizeTotal": 3712
+            }
+          },
+          "byPlayer": {
+            "BLACK": {
+              "role": "actor",
+              "calls": 16,
+              "sizeTotal": 755
+            },
+            "WHITE": {
+              "role": "other",
+              "calls": 16,
+              "sizeTotal": 1184
+            },
+            "PURPLE": {
+              "role": "other",
+              "calls": 16,
+              "sizeTotal": 1008
+            },
+            "GREEN": {
+              "role": "other",
+              "calls": 16,
+              "sizeTotal": 1520
+            }
+          }
+        }
+      },
+      "unmodifiedEnumerationMs": 65.98849999999999,
+      "instrumentedEnumerationMs": 55.54570000000001,
+      "potentialRepeatedNonAttackOtherEdgeReads": 48,
+      "potentialRepeatedNonAttackOtherEdgeEntries": 3712,
+      "exactCandidatesAndFeatures": true,
+      "sourceAndPrivateStateRestored": true
+    },
+    {
+      "id": "p5-s15-t96",
+      "players": 5,
+      "turn": 96,
+      "stateSha256": "e3467f03aa10a352fb1458b1eefec7c1ee06a16dbd7e84cd38c2c111678d1fe4",
+      "actionsSha256": "e0b279bf73159117354a25603098232e51b15b963cacb4fe35a2c726ee418c37",
+      "candidateCount": 168,
+      "diagnostics": {
+        "potentialCandidates": 168,
+        "legalCandidates": 168,
+        "hashProbes": 168,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 168,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "totals": {
+        "attack": {
+          "probes": 30,
+          "legal": 30,
+          "evaluateInclusiveMs": 53.27829999999983,
+          "hashCalls": 30,
+          "nativeHashMs": 5.229099999999903,
+          "edgeReads": {
+            "actor": {
+              "calls": 30,
+              "sizeTotal": 929
+            },
+            "other": {
+              "calls": 120,
+              "sizeTotal": 3580
+            }
+          },
+          "byPlayer": {
+            "BLACK": {
+              "role": "other",
+              "calls": 30,
+              "sizeTotal": 1236
+            },
+            "WHITE": {
+              "role": "actor",
+              "calls": 30,
+              "sizeTotal": 929
+            },
+            "PURPLE": {
+              "role": "other",
+              "calls": 30,
+              "sizeTotal": 906
+            },
+            "GREEN": {
+              "role": "other",
+              "calls": 30,
+              "sizeTotal": 1381
+            },
+            "ORANGE": {
+              "role": "other",
+              "calls": 30,
+              "sizeTotal": 57
+            }
+          }
+        },
+        "nonAttack": {
+          "probes": 138,
+          "legal": 138,
+          "evaluateInclusiveMs": 69.73880000000077,
+          "hashCalls": 138,
+          "nativeHashMs": 16.014799999999468,
+          "edgeReads": {
+            "actor": {
+              "calls": 138,
+              "sizeTotal": 4365
+            },
+            "other": {
+              "calls": 552,
+              "sizeTotal": 16698
+            }
+          },
+          "byPlayer": {
+            "BLACK": {
+              "role": "other",
+              "calls": 138,
+              "sizeTotal": 5796
+            },
+            "WHITE": {
+              "role": "actor",
+              "calls": 138,
+              "sizeTotal": 4365
+            },
+            "PURPLE": {
+              "role": "other",
+              "calls": 138,
+              "sizeTotal": 4278
+            },
+            "GREEN": {
+              "role": "other",
+              "calls": 138,
+              "sizeTotal": 6348
+            },
+            "ORANGE": {
+              "role": "other",
+              "calls": 138,
+              "sizeTotal": 276
+            }
+          }
+        }
+      },
+      "unmodifiedEnumerationMs": 137.64300000000003,
+      "instrumentedEnumerationMs": 125.74130000000002,
+      "potentialRepeatedNonAttackOtherEdgeReads": 552,
+      "potentialRepeatedNonAttackOtherEdgeEntries": 16698,
+      "exactCandidatesAndFeatures": true,
+      "sourceAndPrivateStateRestored": true
+    },
+    {
+      "id": "p5-s15-t128",
+      "players": 5,
+      "turn": 128,
+      "stateSha256": "39fd8bbc8e648b7122eb0129f56f074e245ef3e0da1d92c9fd2047a0d1b9885c",
+      "actionsSha256": "0fcf68913b458d25b4d7e7b5c9e90fa3786cfd0ecce77090c4411837c57ba074",
+      "candidateCount": 109,
+      "diagnostics": {
+        "potentialCandidates": 109,
+        "legalCandidates": 109,
+        "hashProbes": 109,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 109,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "totals": {
+        "attack": {
+          "probes": 18,
+          "legal": 18,
+          "evaluateInclusiveMs": 42.10600000000022,
+          "hashCalls": 18,
+          "nativeHashMs": 3.3036000000003014,
+          "edgeReads": {
+            "actor": {
+              "calls": 18,
+              "sizeTotal": 1094
+            },
+            "other": {
+              "calls": 72,
+              "sizeTotal": 2791
+            }
+          },
+          "byPlayer": {
+            "BLACK": {
+              "role": "other",
+              "calls": 18,
+              "sizeTotal": 1062
+            },
+            "WHITE": {
+              "role": "other",
+              "calls": 18,
+              "sizeTotal": 695
+            },
+            "PURPLE": {
+              "role": "other",
+              "calls": 18,
+              "sizeTotal": 839
+            },
+            "GREEN": {
+              "role": "actor",
+              "calls": 18,
+              "sizeTotal": 1094
+            },
+            "ORANGE": {
+              "role": "other",
+              "calls": 18,
+              "sizeTotal": 195
+            }
+          }
+        },
+        "nonAttack": {
+          "probes": 91,
+          "legal": 91,
+          "evaluateInclusiveMs": 48.87990000000002,
+          "hashCalls": 91,
+          "nativeHashMs": 11.845999999998185,
+          "edgeReads": {
+            "actor": {
+              "calls": 91,
+              "sizeTotal": 5615
+            },
+            "other": {
+              "calls": 364,
+              "sizeTotal": 14469
+            }
+          },
+          "byPlayer": {
+            "BLACK": {
+              "role": "other",
+              "calls": 91,
+              "sizeTotal": 5369
+            },
+            "WHITE": {
+              "role": "other",
+              "calls": 91,
+              "sizeTotal": 3549
+            },
+            "PURPLE": {
+              "role": "other",
+              "calls": 91,
+              "sizeTotal": 4459
+            },
+            "GREEN": {
+              "role": "actor",
+              "calls": 91,
+              "sizeTotal": 5615
+            },
+            "ORANGE": {
+              "role": "other",
+              "calls": 91,
+              "sizeTotal": 1092
+            }
+          }
+        }
+      },
+      "unmodifiedEnumerationMs": 98.1517,
+      "instrumentedEnumerationMs": 93.10300000000007,
+      "potentialRepeatedNonAttackOtherEdgeReads": 364,
+      "potentialRepeatedNonAttackOtherEdgeEntries": 14469,
+      "exactCandidatesAndFeatures": true,
+      "sourceAndPrivateStateRestored": true
+    },
+    {
+      "id": "p6-s15-t96",
+      "players": 6,
+      "turn": 96,
+      "stateSha256": "7a6d454d74e581f963149d1d38284aa7aa938a41541b061d2fd9d5e09f26087e",
+      "actionsSha256": "f7b46a3d5452d3824f42cedddce227c507c1859dbeebd16b82b971478756b42a",
+      "candidateCount": 178,
+      "diagnostics": {
+        "potentialCandidates": 178,
+        "legalCandidates": 178,
+        "hashProbes": 178,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 178,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "totals": {
+        "attack": {
+          "probes": 25,
+          "legal": 25,
+          "evaluateInclusiveMs": 47.17190000000073,
+          "hashCalls": 25,
+          "nativeHashMs": 3.681899999999814,
+          "edgeReads": {
+            "actor": {
+              "calls": 25,
+              "sizeTotal": 671
+            },
+            "other": {
+              "calls": 125,
+              "sizeTotal": 3249
+            }
+          },
+          "byPlayer": {
+            "BLACK": {
+              "role": "actor",
+              "calls": 25,
+              "sizeTotal": 671
+            },
+            "WHITE": {
+              "role": "other",
+              "calls": 25,
+              "sizeTotal": 761
+            },
+            "PURPLE": {
+              "role": "other",
+              "calls": 25,
+              "sizeTotal": 699
+            },
+            "GREEN": {
+              "role": "other",
+              "calls": 25,
+              "sizeTotal": 514
+            },
+            "ORANGE": {
+              "role": "other",
+              "calls": 25,
+              "sizeTotal": 575
+            },
+            "CYAN": {
+              "role": "other",
+              "calls": 25,
+              "sizeTotal": 700
+            }
+          }
+        },
+        "nonAttack": {
+          "probes": 153,
+          "legal": 153,
+          "evaluateInclusiveMs": 77.5685999999996,
+          "hashCalls": 153,
+          "nativeHashMs": 17.232999999998583,
+          "edgeReads": {
+            "actor": {
+              "calls": 153,
+              "sizeTotal": 4235
+            },
+            "other": {
+              "calls": 765,
+              "sizeTotal": 20196
+            }
+          },
+          "byPlayer": {
+            "BLACK": {
+              "role": "actor",
+              "calls": 153,
+              "sizeTotal": 4235
+            },
+            "WHITE": {
+              "role": "other",
+              "calls": 153,
+              "sizeTotal": 4743
+            },
+            "PURPLE": {
+              "role": "other",
+              "calls": 153,
+              "sizeTotal": 4284
+            },
+            "GREEN": {
+              "role": "other",
+              "calls": 153,
+              "sizeTotal": 3213
+            },
+            "ORANGE": {
+              "role": "other",
+              "calls": 153,
+              "sizeTotal": 3519
+            },
+            "CYAN": {
+              "role": "other",
+              "calls": 153,
+              "sizeTotal": 4437
+            }
+          }
+        }
+      },
+      "unmodifiedEnumerationMs": 122.05229999999983,
+      "instrumentedEnumerationMs": 127.49919999999997,
+      "potentialRepeatedNonAttackOtherEdgeReads": 765,
+      "potentialRepeatedNonAttackOtherEdgeEntries": 20196,
+      "exactCandidatesAndFeatures": true,
+      "sourceAndPrivateStateRestored": true
+    },
+    {
+      "id": "p6-s15-t128",
+      "players": 6,
+      "turn": 128,
+      "stateSha256": "59e331cc9088d8943c47bd49350d887fd72af298993e982271446d789c2e3bd7",
+      "actionsSha256": "d9343ca0041b757d757760ffd9a7b9e95846a995e51ed913a5802ddacc0307b6",
+      "candidateCount": 91,
+      "diagnostics": {
+        "potentialCandidates": 91,
+        "legalCandidates": 91,
+        "hashProbes": 91,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 91,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "totals": {
+        "attack": {
+          "probes": 17,
+          "legal": 17,
+          "evaluateInclusiveMs": 41.54590000000053,
+          "hashCalls": 17,
+          "nativeHashMs": 4.2295999999994365,
+          "edgeReads": {
+            "actor": {
+              "calls": 17,
+              "sizeTotal": 877
+            },
+            "other": {
+              "calls": 85,
+              "sizeTotal": 2947
+            }
+          },
+          "byPlayer": {
+            "BLACK": {
+              "role": "other",
+              "calls": 17,
+              "sizeTotal": 629
+            },
+            "WHITE": {
+              "role": "other",
+              "calls": 17,
+              "sizeTotal": 806
+            },
+            "PURPLE": {
+              "role": "actor",
+              "calls": 17,
+              "sizeTotal": 877
+            },
+            "GREEN": {
+              "role": "other",
+              "calls": 17,
+              "sizeTotal": 390
+            },
+            "ORANGE": {
+              "role": "other",
+              "calls": 17,
+              "sizeTotal": 544
+            },
+            "CYAN": {
+              "role": "other",
+              "calls": 17,
+              "sizeTotal": 578
+            }
+          }
+        },
+        "nonAttack": {
+          "probes": 74,
+          "legal": 74,
+          "evaluateInclusiveMs": 52.003900000000385,
+          "hashCalls": 74,
+          "nativeHashMs": 15.547700000000532,
+          "edgeReads": {
+            "actor": {
+              "calls": 74,
+              "sizeTotal": 3820
+            },
+            "other": {
+              "calls": 370,
+              "sizeTotal": 13394
+            }
+          },
+          "byPlayer": {
+            "BLACK": {
+              "role": "other",
+              "calls": 74,
+              "sizeTotal": 2738
+            },
+            "WHITE": {
+              "role": "other",
+              "calls": 74,
+              "sizeTotal": 3552
+            },
+            "PURPLE": {
+              "role": "actor",
+              "calls": 74,
+              "sizeTotal": 3820
+            },
+            "GREEN": {
+              "role": "other",
+              "calls": 74,
+              "sizeTotal": 2220
+            },
+            "ORANGE": {
+              "role": "other",
+              "calls": 74,
+              "sizeTotal": 2368
+            },
+            "CYAN": {
+              "role": "other",
+              "calls": 74,
+              "sizeTotal": 2516
+            }
+          }
+        }
+      },
+      "unmodifiedEnumerationMs": 91.74009999999998,
+      "instrumentedEnumerationMs": 95.7052000000001,
+      "potentialRepeatedNonAttackOtherEdgeReads": 370,
+      "potentialRepeatedNonAttackOtherEdgeEntries": 13394,
+      "exactCandidatesAndFeatures": true,
+      "sourceAndPrivateStateRestored": true
+    }
+  ],
+  "failure": null,
+  "rawOutput": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\multiplayer-hash-v3-v1-r1\\cases.ndjson",
+  "elapsedMs": 1998.5828,
+  "productionAdmitted": false,
+  "strengthVerified": false,
+  "limits": [
+    "Eight frozen native-V3 size15 states; 16 enumerations, no new trajectories, AI games or training.",
+    "Native hash timing ends before visitPolicyCandidates runs its featureReader; it includes _getEdges counting overhead.",
+    "_evaluateMove timing includes nested hash, feature work and instrumentation; inclusive times must not be summed.",
+    "Attack classification uses the original target line state; actor/other edge reads are measured only inside the native hash.",
+    "Potential repeated other-edge reads are diagnostic counts, not proven removable work or measured speedup.",
+    "One original and one instrumented enumeration per state; instrumentation overhead is not independently controlled latency evidence.",
+    "Internal 20-second checks are between synchronous operations; root must enforce one external 25-second limit without retry.",
+    "Saved fixtures omit territory caches; restore marks them stale. Complete serialized rules/history/state are preserved.",
+    "The old fixture receipt/source hashes remain historical; this run separately fixes and verifies the current five-file source closure."
+  ]
+}

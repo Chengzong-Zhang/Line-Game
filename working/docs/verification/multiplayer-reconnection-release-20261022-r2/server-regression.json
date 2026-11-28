@@ -1,0 +1,202 @@
+{
+  "settings": {
+    "gridSize": 9,
+    "playerCount": 3,
+    "startPlayer": "BLACK",
+    "rulesVersion": "territory-v2"
+  },
+  "actions": [
+    {
+      "type": "move",
+      "point": [
+        6,
+        0
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        5,
+        3
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        7,
+        0
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        2,
+        0
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        1,
+        7
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        5,
+        2
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        3,
+        0
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        0,
+        5
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        5,
+        0
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        2,
+        6
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        0,
+        2
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        2,
+        2
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        3,
+        2
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        1,
+        2
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        2,
+        5
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        3,
+        4
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        1,
+        4
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        6,
+        2
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        1,
+        6
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        2,
+        5
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        4,
+        4
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        2,
+        3
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        2,
+        2
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        4,
+        1
+      ]
+    },
+    {
+      "type": "move",
+      "point": [
+        4,
+        3
+      ]
+    }
+  ],
+  "action": {
+    "type": "move",
+    "point": [
+      3,
+      1
+    ]
+  },
+  "episode": 0,
+  "turn": 25,
+  "restoredEdges": {
+    "BLACK": [],
+    "WHITE": [],
+    "PURPLE": [
+      "4,1|4,4"
+    ]
+  },
+  "oldSuccess": true
+}

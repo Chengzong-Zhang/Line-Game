@@ -1,0 +1,83 @@
+{
+  "status": "PASS_MULTIPLAYER_V6_REGRESSIONS",
+  "sourceHashes": {
+    "GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "AIWorker.js": "bb1aec87a82e025f2c23a5ca8f5708fc76337972788ec3868fca0a42cee9ab29",
+    "AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "MultiplayerRollout.js": "645356436f1900c69837e867e702ee63c5ff04a8494d3069faa9508b4202d805",
+    "MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "assets/research-ai/multiplayer-v1/manifest.json": "d7560db53483ab9ee2a7c423509142924545f1679ec35201b369e3b91fe161a0",
+    "assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a"
+  },
+  "unchanged": true,
+  "rows": [
+    {
+      "name": "frozen-v5-scheduling",
+      "args": [
+        "web/tools/experiments/verify-root-deadline-integrated-v6.mjs",
+        "docs/verification/multiplayer-20261022/runtime-v6-regressions-v1-scheduling.json"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 2675.8789,
+      "stdout": "{\"status\":\"PASS_INTEGRATED_V6_ROOT_SCHEDULING_VS_FROZEN_V5\",\"rows\":24,\"faults\":4}\n",
+      "stderr": ""
+    },
+    {
+      "name": "independent-rollout",
+      "args": [
+        "web/web前端/tests/verify-multiplayer-rollout-independent.mjs",
+        "docs/verification/multiplayer-20261022/runtime-v6-regressions-v1-rollout.json"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 22049.4296,
+      "stdout": "{\n  \"status\": \"PASS_MULTIPLAYER_ROLLOUT_INDEPENDENT\",\n  \"sourceHashes\": {\n    \"../GameEngine.js\": \"469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238\",\n    \"../AIEngine.js\": \"6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3\",\n    \"../MultiplayerSearch.js\": \"90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5\",\n    \"../MultiplayerRollout.js\": \"645356436f1900c69837e867e702ee63c5ff04a8494d3069faa9508b4202d805\",\n    \"./verify-multiplayer-rollout-independent.mjs\": \"7a124044cf50b8f348e45773fc051f38b079c2c4dc36fae0c06f3568f5b7eb08\"\n  },\n  \"exhaustive\": [\n    {\n      \"players\": 3,\n      \"size\": 5,\n      \"prefixPlies\": 0,\n      \"legalRoots\": 5,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 3,\n      \"size\": 5,\n      \"prefixPlies\": 5,\n      \"legalRoots\": 2,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 3,\n      \"size\": 7,\n      \"prefixPlies\": 0,\n      \"legalRoots\": 9,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 3,\n      \"size\": 7,\n      \"prefixPlies\": 5,\n      \"legalRoots\": 9,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 3,\n      \"size\": 7,\n      \"prefixPlies\": 10,\n      \"legalRoots\": 6,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 4,\n      \"size\": 5,\n      \"prefixPlies\": 0,\n      \"legalRoots\": 13,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 4,\n      \"size\": 5,\n      \"prefixPlies\": 5,\n      \"legalRoots\": 22,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 4,\n      \"size\": 5,\n      \"prefixPlies\": 10,\n      \"legalRoots\": 5,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 4,\n      \"size\": 7,\n      \"prefixPlies\": 0,\n      \"legalRoots\": 21,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 4,\n      \"size\": 7,\n      \"prefixPlies\": 5,\n      \"legalRoots\": 36,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 4,\n      \"size\": 7,\n      \"prefixPlies\": 10,\n      \"legalRoots\": 34,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 5,\n      \"size\": 5,\n      \"prefixPlies\": 0,\n      \"legalRoots\": 13,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 5,\n      \"size\": 5,\n      \"prefixPlies\": 5,\n      \"legalRoots\": 21,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 5,\n      \"size\": 5,\n      \"prefixPlies\": 10,\n      \"legalRoots\": 15,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 5,\n      \"size\": 7,\n      \"prefixPlies\": 0,\n      \"legalRoots\": 21,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 5,\n      \"size\": 7,\n      \"prefixPlies\": 5,\n      \"legalRoots\": 25,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 5,\n      \"size\": 7,\n      \"prefixPlies\": 10,\n      \"legalRoots\": 35,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 6,\n      \"size\": 5,\n      \"prefixPlies\": 0,\n      \"legalRoots\": 11,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 6,\n      \"size\": 5,\n      \"prefixPlies\": 5,\n      \"legalRoots\": 10,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 6,\n      \"size\": 5,\n      \"prefixPlies\": 10,\n      \"legalRoots\": 7,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 6,\n      \"size\": 7,\n      \"prefixPlies\": 0,\n      \"legalRoots\": 19,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 6,\n      \"size\": 7,\n      \"prefixPlies\": 5,\n      \"legalRoots\": 13,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    },\n    {\n      \"players\": 6,\n      \"size\": 7,\n      \"prefixPlies\": 10,\n      \"legalRoots\": 13,\n      \"terminalLeaves\": 0,\n      \"callerUnchanged\": true\n    }\n  ],\n  \"selfish\": [\n    {\n      \"players\": 3,\n      \"legalRoots\": 2,\n      \"continuationActions\": 11,\n      \"actorRelativeReferenceMatched\": true\n    },\n    {\n      \"players\": 4,\n      \"legalRoots\": 15,\n      \"continuationActions\": 90,\n      \"actorRelativeReferenceMatched\": true\n    },\n    {\n      \"players\": 5,\n      \"legalRoots\": 13,\n      \"continuationActions\": 78,\n      \"actorRelativeReferenceMatched\": true\n    },\n    {\n      \"players\": 6,\n      \"legalRoots\": 11,\n      \"continuationActions\": 66,\n      \"actorRelativeReferenceMatched\": true\n    }\n  ],\n  \"terminalShares\": [\n    {\n      \"players\": 3,\n      \"share\": 0.3333333333333333,\n      \"exactCanonicalTie\": true\n    },\n    {\n      \"players\": 4,\n      \"share\": 0.25,\n      \"exactCanonicalTie\": true\n    },\n    {\n      \"players\": 5,\n      \"share\": 0.2,\n      \"exactCanonicalTie\": true\n    },\n    {\n      \"players\": 6,\n      \"share\": 0.16666666666666666,\n      \"exactCanonicalTie\": true\n    }\n  ],\n  \"deadlines\": {\n    \"lowBudgetPreservesSuppliedFallback\": true,\n    \"noSuppliedFallbackStillLegal\": true,\n    \"partialSecondPhaseReturnsCompleteFirstPhase\": true,\n    \"canonicalIndexRestoredAfterDeadline\": true,\n    \"canonicalIndexRestoredAfterException\": true,\n    \"nativeScorerMethodsPreserved\": true,\n    \"sourceStateUnchanged\": true,\n    \"subsequentEvaluationUnchanged\": true,\n    \"terminalDeadlineRestoresIndexAndReturnsSuppliedFallback\": true\n  },\n  \"canonicalCache\": {\n    \"sameStatesReuseScores\": true,\n    \"scoreCalls\": 5,\n    \"cacheHits\": 5\n  },\n  \"command\": \"node web/web前端/tests/verify-multiplayer-rollout-independent.mjs <new-report-path>\",\n  \"limitations\": [\n    \"Canonical zero-ply values and deterministic actor-relative rollout references, not strength evidence.\",\n    \"Injected deadlines verify cleanup and completed-phase fallback, not universal wall-clock bounds.\",\n    \"The independent reference shares the documented 16-feature definition; it enumerates canonical legal moves and fresh engines independently.\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "scheduler-phase-and-runtime",
+      "args": [
+        "web/web前端/tests/verify-multiplayer-v4-integration.mjs",
+        "local_artifacts/multiplayer-20261022/runtime-pilot-v3/frozen/MultiplayerRollout.js",
+        "docs/verification/multiplayer-20261022/runtime-v6-regressions-v1-scheduler-runtime.json"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 26664.078499999996,
+      "stdout": "{\"status\":\"PASS_MULTIPLAYER_V4_INTEGRATION\",\"schedulerComparisons\":48,\"fallbackChecks\":[{\"players\":3,\"noLegalPlacement\":false,\"uniformPriorInjection\":false,\"selected\":[0,2],\"legalPlacements\":4,\"maximumPriorTies\":1,\"fallbackKind\":\"gnn-placement-argmax\",\"trainedPlacementArgmax\":true,\"untrainedPassValueHeadsNotUsed\":true},{\"players\":3,\"noLegalPlacement\":true,\"uniformPriorInjection\":false,\"selected\":null,\"legalPlacements\":0,\"maximumPriorTies\":0,\"fallbackKind\":\"no-legal-placement-pass\",\"trainedPlacementArgmax\":true,\"untrainedPassValueHeadsNotUsed\":true},{\"players\":3,\"noLegalPlacement\":false,\"uniformPriorInjection\":true,\"selected\":[1,0],\"legalPlacements\":4,\"maximumPriorTies\":4,\"fallbackKind\":\"gnn-placement-argmax\",\"trainedPlacementArgmax\":true,\"untrainedPassValueHeadsNotUsed\":true},{\"players\":4,\"noLegalPlacement\":false,\"uniformPriorInjection\":false,\"selected\":[4,3],\"legalPlacements\":12,\"maximumPriorTies\":1,\"fallbackKind\":\"gnn-placement-argmax\",\"trainedPlacementArgmax\":true,\"untrainedPassValueHeadsNotUsed\":true},{\"players\":4,\"noLegalPlacement\":true,\"uniformPriorInjection\":false,\"selected\":null,\"legalPlacements\":0,\"maximumPriorTies\":0,\"fallbackKind\":\"no-legal-placement-pass\",\"trainedPlacementArgmax\":true,\"untrainedPassValueHeadsNotUsed\":true},{\"players\":4,\"noLegalPlacement\":false,\"uniformPriorInjection\":true,\"selected\":[5,0],\"legalPlacements\":12,\"maximumPriorTies\":12,\"fallbackKind\":\"gnn-placement-argmax\",\"trainedPlacementArgmax\":true,\"untrainedPassValueHeadsNotUsed\":true},{\"players\":5,\"noLegalPlacement\":false,\"uniformPriorInjection\":false,\"selected\":[4,3],\"legalPlacements\":12,\"maximumPriorTies\":1,\"fallbackKind\":\"gnn-placement-argmax\",\"trainedPlacementArgmax\":true,\"untrainedPassValueHeadsNotUsed\":true},{\"players\":5,\"noLegalPlacement\":true,\"uniformPriorInjection\":false,\"selected\":null,\"legalPlacements\":0,\"maximumPriorTies\":0,\"fallbackKind\":\"no-legal-placement-pass\",\"trainedPlacementArgmax\":true,\"untrainedPassValueHeadsNotUsed\":true},{\"players\":5,\"noLegalPlacement\":false,\"uniformPriorInjection\":true,\"selected\":[5,0],\"legalPlacements\":12,\"maximumPriorTies\":12,\"fallbackKind\":\"gnn-placement-argmax\",\"trainedPlacementArgmax\":true,\"untrainedPassValueHeadsNotUsed\":true},{\"players\":6,\"noLegalPlacement\":false,\"uniformPriorInjection\":false,\"selected\":[4,3],\"legalPlacements\":10,\"maximumPriorTies\":1,\"fallbackKind\":\"gnn-placement-argmax\",\"trainedPlacementArgmax\":true,\"untrainedPassValueHeadsNotUsed\":true},{\"players\":6,\"noLegalPlacement\":true,\"uniformPriorInjection\":false,\"selected\":null,\"legalPlacements\":0,\"maximumPriorTies\":0,\"fallbackKind\":\"no-legal-placement-pass\",\"trainedPlacementArgmax\":true,\"untrainedPassValueHeadsNotUsed\":true},{\"players\":6,\"noLegalPlacement\":false,\"uniformPriorInjection\":true,\"selected\":[5,0],\"legalPlacements\":10,\"maximumPriorTies\":10,\"fallbackKind\":\"gnn-placement-argmax\",\"trainedPlacementArgmax\":true,\"untrainedPassValueHeadsNotUsed\":true}]}\n",
+      "stderr": ""
+    },
+    {
+      "name": "deadline-isolation",
+      "args": [
+        "web/web前端/tests/verify-multiplayer-deadline-isolation.mjs",
+        "docs/verification/multiplayer-20261022/runtime-v6-regressions-v1-isolation.json"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 498.5610000000015,
+      "stdout": "{\n  \"status\": \"PASS_MULTIPLAYER_DEADLINE_INDEX_ISOLATION\",\n  \"sourceHashes\": {\n    \"../GameEngine.js\": \"469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238\",\n    \"../MultiplayerSearch.js\": \"90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5\",\n    \"./verify-multiplayer-deadline-isolation.mjs\": \"cc3855887de084a5e5941d5e1a9b6cd204c264b0a8c2b735efa80c1509186cc7\"\n  },\n  \"rows\": [\n    {\n      \"initialSkips\": 2,\n      \"terminalChecks\": 1,\n      \"completedDepth\": 0,\n      \"bounds\": [\n        \"heuristic\"\n      ],\n      \"callerUnchanged\": true,\n      \"indexGetRestored\": true,\n      \"nativeMethodsPreserved\": true\n    },\n    {\n      \"initialSkips\": 1,\n      \"terminalChecks\": 1,\n      \"completedDepth\": 1,\n      \"bounds\": [\n        \"exact\"\n      ],\n      \"callerUnchanged\": true,\n      \"indexGetRestored\": true,\n      \"nativeMethodsPreserved\": true\n    }\n  ],\n  \"nonTimeoutExceptionRestoresIndexAndCaller\": true,\n  \"command\": \"node web/web前端/tests/verify-multiplayer-deadline-isolation.mjs <new-report-path>\",\n  \"boundaries\": \"Deterministic injected expiry checks the real per-64-lookup poll, private index cleanup, preserved native method identities, heuristic root fallback, completed-depth rollback, clean later evaluation and arbitrary exception cleanup. Real scorer coverage and wall-clock latency are separate regression evidence.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "native-worker-ready",
+      "args": [
+        "web/web前端/tests/verify-multiplayer-worker-ready.mjs",
+        "docs/verification/multiplayer-20261022/runtime-v6-regressions-v1-worker.json"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 8678.770599999996,
+      "stdout": "{\"name\":\"easy-delayed-manifest\",\"players\":3,\"loads\":1,\"readyCount\":1,\"replyType\":\"RESULT\",\"readyElapsedMs\":2471.2271,\"decisionElapsedMs\":10.729899999999816,\"totalElapsedMs\":2481.957,\"deliberateLoadDelayMs\":2300,\"inputUnchanged\":true}\n{\"name\":\"ultimate-delayed-weights\",\"players\":4,\"loads\":3,\"readyCount\":1,\"replyType\":\"RESULT\",\"readyElapsedMs\":2474.3860999999997,\"decisionElapsedMs\":659.3581999999997,\"totalElapsedMs\":3133.7442999999994,\"deliberateLoadDelayMs\":2300,\"inputUnchanged\":true}\n{\"name\":\"medium-ready\",\"players\":3,\"loads\":1,\"readyCount\":1,\"replyType\":\"RESULT\",\"readyElapsedMs\":184.3687,\"decisionElapsedMs\":112.60599999999977,\"totalElapsedMs\":296.97469999999976,\"deliberateLoadDelayMs\":0,\"inputUnchanged\":true}\n{\"name\":\"hard-ready\",\"players\":6,\"loads\":1,\"readyCount\":1,\"replyType\":\"RESULT\",\"readyElapsedMs\":202.3775000000005,\"decisionElapsedMs\":631.0709999999999,\"totalElapsedMs\":833.4485000000004,\"deliberateLoadDelayMs\":0,\"inputUnchanged\":true}\n{\"name\":\"load-error-no-ready\",\"players\":3,\"loads\":1,\"readyCount\":0,\"replyType\":\"ERROR\",\"readyElapsedMs\":null,\"decisionElapsedMs\":null,\"totalElapsedMs\":167.07190000000082,\"deliberateLoadDelayMs\":0,\"inputUnchanged\":true}\n{\"name\":\"legacy-minimax-no-ready\",\"players\":2,\"loads\":0,\"readyCount\":0,\"replyType\":\"RESULT\",\"readyElapsedMs\":null,\"decisionElapsedMs\":null,\"totalElapsedMs\":31.413300000000163,\"deliberateLoadDelayMs\":0,\"inputUnchanged\":true}\n{\"status\":\"PASS_MULTIPLAYER_WORKER_LOADING_READY\",\"cases\":6}\n",
+      "stderr": ""
+    }
+  ],
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\run-multiplayer-v6-regressions.mjs",
+    "docs/verification/multiplayer-20261022/runtime-v6-regressions-v1.json"
+  ],
+  "limits": [
+    "Current Rollout + lazy Worker only; no new model/Engine/Search change.",
+    "No browser latency or playing-strength claim."
+  ]
+}

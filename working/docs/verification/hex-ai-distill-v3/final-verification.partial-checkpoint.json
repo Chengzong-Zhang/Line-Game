@@ -1,0 +1,475 @@
+{
+  "identity": "cb2fea545eb0bf38694b6708ececd034ff8709dc56747a0d9540ca3163e7de33",
+  "checked": [
+    {
+      "id": "final-n5-p4-BLACK-control",
+      "gameIntegrity": "a88ca0f9bfcdbc880544d7fc03db3d8d8faa8e0acb17c9145d5d9b953c757922",
+      "actions": 187,
+      "policyDecisions": 183,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p4-BLACK-s1-single",
+      "gameIntegrity": "263d65283ff302da98ea99c3bb9a027d4d0ecf97afaf8f2b0627b8a85d9d1c26",
+      "actions": 141,
+      "policyDecisions": 137,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p4-BLACK-s1-multi",
+      "gameIntegrity": "49b205d20fd85b7eb9bca5269a9b273d2f3461153b9978acab468bdaa8723002",
+      "actions": 167,
+      "policyDecisions": 163,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p4-WHITE-control",
+      "gameIntegrity": "c15eae293b5aed9d2b4b92e8a43f59d16ccb16009451eeab95b875d5d7ca1d06",
+      "actions": 115,
+      "policyDecisions": 111,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p4-WHITE-s1-single",
+      "gameIntegrity": "4de119ccb47e04b4cf9c1100f0285dec639ee7a5f0a9ccec1972a0afc1f1619c",
+      "actions": 143,
+      "policyDecisions": 139,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p4-WHITE-s1-multi",
+      "gameIntegrity": "f4a385ea48d5ddc47e1fd90f6ea27030e61ec64d7673cda1855dbdb4b811af17",
+      "actions": 125,
+      "policyDecisions": 121,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p4-PURPLE-control",
+      "gameIntegrity": "568a5550d7b9f5e4a7d5c85c7f21368e5f3b636d3204aba6d61ab4a203bc57d8",
+      "actions": 92,
+      "policyDecisions": 88,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p4-PURPLE-s1-single",
+      "gameIntegrity": "0cbda8f1d8efa06acc5d43da1be4c5f2c4c8015634a2f115c478b0a9fb96d58d",
+      "actions": 90,
+      "policyDecisions": 86,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p4-PURPLE-s1-multi",
+      "gameIntegrity": "616c6bcc7ff76b1e40c6a88eef2090d02cda4b9637a6b1f119755d00841d0289",
+      "actions": 113,
+      "policyDecisions": 109,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p4-GREEN-control",
+      "gameIntegrity": "4f92b09256d9db66e2fb9c65341f7ad4c851f32ee59b5c35d9715cca7c5c31d7",
+      "actions": 148,
+      "policyDecisions": 144,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p4-GREEN-s1-single",
+      "gameIntegrity": "9fcf5bb8feb7c0cd3fa575671cbac08f50d0bf32b75fe3b1c72fd93381e2cf36",
+      "actions": 86,
+      "policyDecisions": 82,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p4-GREEN-s1-multi",
+      "gameIntegrity": "0720058988f59dc5f0e8f1e156cd5b249b5e48913df0b951b1ad93e0741cacee",
+      "actions": 77,
+      "policyDecisions": 73,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p5-BLACK-control",
+      "gameIntegrity": "53398dbfe25d978b8baa753a4cbd0672de03fcbfaa0ecfb2ac8cd4b31ec04912",
+      "actions": 132,
+      "policyDecisions": 128,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p5-BLACK-s1-single",
+      "gameIntegrity": "26ba9e3744adfd7909e4a08e7636c3675a8e19f55b56c0d9d550855935806c92",
+      "actions": 134,
+      "policyDecisions": 130,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p5-BLACK-s1-multi",
+      "gameIntegrity": "bfb20bdd80bed0f99eb3a62519b609faa8c6b16797d8549ebcc7d5e6b5b0e847",
+      "actions": 108,
+      "policyDecisions": 104,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p5-WHITE-control",
+      "gameIntegrity": "a576df1ae428f7e1e6f6746c5bedfdf8d7d2a75e4eac5b0c00c43b7a3d8ef966",
+      "actions": 108,
+      "policyDecisions": 104,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p5-WHITE-s1-single",
+      "gameIntegrity": "7005030cac412b5932cf8e84e9f1871c7e79c6498b0495ade703c503b3eec5de",
+      "actions": 101,
+      "policyDecisions": 97,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p5-WHITE-s1-multi",
+      "gameIntegrity": "6d14ccc82f687fe68483e1a05a55ba7675bd9af80b5806a97e5756e78e2b8ff6",
+      "actions": 111,
+      "policyDecisions": 107,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p5-PURPLE-control",
+      "gameIntegrity": "bea650f5260c55fac02a2ba8316c2e3ca67b233d20777a828600fc381685d4ae",
+      "actions": 118,
+      "policyDecisions": 114,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p5-PURPLE-s1-single",
+      "gameIntegrity": "29a29e12c054d3078c147dcd748d520a9f9ebe3dc86be178e33e9702c22bd3e9",
+      "actions": 127,
+      "policyDecisions": 123,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p5-PURPLE-s1-multi",
+      "gameIntegrity": "9d0363de366b18453bd4aefc7c2d717435e35d8451a29bb7355e8410bd25fbb5",
+      "actions": 109,
+      "policyDecisions": 105,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p5-GREEN-control",
+      "gameIntegrity": "8c4c899107faf3970d9a6e996e7bc11405e457dfdd82e79cf591e9543d7890a3",
+      "actions": 143,
+      "policyDecisions": 139,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p5-GREEN-s1-single",
+      "gameIntegrity": "2ad196bf166c607948b24bcd6dabdcdb7f5b2358fb9e4e196c67bd472753b5d8",
+      "actions": 123,
+      "policyDecisions": 119,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p5-GREEN-s1-multi",
+      "gameIntegrity": "df6f074499c68ed053d12fac638c1d11a20900469f75c019483a5984485dfe0e",
+      "actions": 93,
+      "policyDecisions": 89,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p5-ORANGE-control",
+      "gameIntegrity": "5d445acc758a61acbfffe19945076d600bf6f23c4ff3c01bf7d31da586ad1ab8",
+      "actions": 106,
+      "policyDecisions": 102,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p5-ORANGE-s1-single",
+      "gameIntegrity": "df472e4ffa3932dde74c93f26e9b3eb3f8214c906876aa66a31e7f760fd9f356",
+      "actions": 102,
+      "policyDecisions": 98,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p5-ORANGE-s1-multi",
+      "gameIntegrity": "11da9df16896d451740b96afaeef76e54a1357bf44fe824cc554331862ab50df",
+      "actions": 134,
+      "policyDecisions": 130,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p6-BLACK-control",
+      "gameIntegrity": "13fc594401ba170dbbf593ba47ac163f30cbba76c1355b53fa409a6e05998a53",
+      "actions": 99,
+      "policyDecisions": 95,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p6-BLACK-s1-single",
+      "gameIntegrity": "046efd82803ca1138a9d6f1506891ab0483bebb700431ea6f4a030c4a63a324f",
+      "actions": 100,
+      "policyDecisions": 96,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p6-BLACK-s1-multi",
+      "gameIntegrity": "55f560467b30f18e9464264ade26ea647624d18b82e1e2e2419266e0d003a1e2",
+      "actions": 93,
+      "policyDecisions": 89,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p6-WHITE-control",
+      "gameIntegrity": "5a31e7edf617525816a384f4486e0be0f37b078077b1d6396f506ae1f57c4ab4",
+      "actions": 94,
+      "policyDecisions": 90,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p6-WHITE-s1-single",
+      "gameIntegrity": "84012b83dee44005fd5a21cae035cf7b191d560d89aac6a2176af8631194cc05",
+      "actions": 76,
+      "policyDecisions": 72,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p6-WHITE-s1-multi",
+      "gameIntegrity": "d71684a86597d6d22b980148a5b1686525ddb436843ba1f6f82f07c1ffd28dca",
+      "actions": 79,
+      "policyDecisions": 75,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p6-PURPLE-control",
+      "gameIntegrity": "0c854e0d3c844d03785613635aa2017027f60dacb11acb57a174fe8432aadd1d",
+      "actions": 86,
+      "policyDecisions": 82,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p6-PURPLE-s1-single",
+      "gameIntegrity": "f7185112ea91392526c22803dbcb06041ea583d6bdf81b9b2a97e4370d92f14a",
+      "actions": 86,
+      "policyDecisions": 82,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p6-PURPLE-s1-multi",
+      "gameIntegrity": "a5ee828b232ce614ec2892e32ab839140491209a54700c72d0ba73bf69388a13",
+      "actions": 83,
+      "policyDecisions": 79,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p6-GREEN-control",
+      "gameIntegrity": "ba94932e09c9fe90c4c45ba88edf69b9302fe817f6ef50b58822d7f96f6265a6",
+      "actions": 119,
+      "policyDecisions": 115,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p6-GREEN-s1-single",
+      "gameIntegrity": "1e96702b76f8c5f054ee9ed097a2c008bc36acb8788253162687acf22976dcf8",
+      "actions": 94,
+      "policyDecisions": 90,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p6-GREEN-s1-multi",
+      "gameIntegrity": "3bd3c8e06b76dd0bedada3d849f5e17d19aca1b60f126c610ca9bf5891e229a7",
+      "actions": 104,
+      "policyDecisions": 100,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p6-ORANGE-control",
+      "gameIntegrity": "86ec55750922daca606eb4292452f4baed5bdd01481938f4d0cb50de2a618f42",
+      "actions": 74,
+      "policyDecisions": 70,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p6-ORANGE-s1-single",
+      "gameIntegrity": "68f7748839329138b42c7c5f352012ff561263746ed5e10df2bcab7e81a8cf10",
+      "actions": 101,
+      "policyDecisions": 97,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p6-ORANGE-s1-multi",
+      "gameIntegrity": "ddec98c0dccd45cdc1d7bb77162497521213166b665b23fff607abb036609090",
+      "actions": 67,
+      "policyDecisions": 63,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p6-CYAN-control",
+      "gameIntegrity": "d20e0fab7cedaa163e41cc18ac9f4f159e976991df483775a1e3662d66107cd0",
+      "actions": 101,
+      "policyDecisions": 97,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p6-CYAN-s1-single",
+      "gameIntegrity": "ec2c3a2be9a4fae090a79e718916b5db1656278cf2a7655d15de2c6a2a94b3f7",
+      "actions": 88,
+      "policyDecisions": 84,
+      "terminal": true
+    },
+    {
+      "id": "final-n5-p6-CYAN-s1-multi",
+      "gameIntegrity": "90b61a81f9f3a07a1c951ad0a6f84257b37f05181ffd00522ffd6b42b76df064",
+      "actions": 72,
+      "policyDecisions": 68,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p4-BLACK-control",
+      "gameIntegrity": "0d1f4ddf7d64ac6010937b8b383f06ed3a1eaab8e3b48af2becee3e171745247",
+      "actions": 461,
+      "policyDecisions": 457,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p4-BLACK-s1-single",
+      "gameIntegrity": "2b96b3643c53ca798c5e099ba031a37dc870d405036efcee21f09aa5cb135eaf",
+      "actions": 540,
+      "policyDecisions": 536,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p4-BLACK-s1-multi",
+      "gameIntegrity": "9f1778decece6c45a400d7cd23940b38fd397fc2f9f63d6f274b875593391292",
+      "actions": 827,
+      "policyDecisions": 823,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p4-WHITE-control",
+      "gameIntegrity": "94fbfa19a79ea0dea9d1cc4ac3fc81c99cf572c5e9ae1f8ed573606286dbc517",
+      "actions": 475,
+      "policyDecisions": 471,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p4-WHITE-s1-single",
+      "gameIntegrity": "b639092e41d6fd694318e5ffdb51466af69cd5211f56517088d0a77ac258762c",
+      "actions": 463,
+      "policyDecisions": 459,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p4-WHITE-s1-multi",
+      "gameIntegrity": "f6259445e628b716a31e63990dc859f5da0c89096fbf2deac0fa815b96a80fb6",
+      "actions": 429,
+      "policyDecisions": 425,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p4-PURPLE-control",
+      "gameIntegrity": "209243f7854848f07d1213bca77488f91e30b899569a19196474f63edc30b54c",
+      "actions": 531,
+      "policyDecisions": 527,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p4-PURPLE-s1-single",
+      "gameIntegrity": "a49836ae90b85872c221797194ce35d33b2dbeaf4952372f45619892d1637e6c",
+      "actions": 742,
+      "policyDecisions": 738,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p4-PURPLE-s1-multi",
+      "gameIntegrity": "fb8cbaa1944f628c98589eb345389fa70ebd9d32a207366e964c8998dadf4f3b",
+      "actions": 718,
+      "policyDecisions": 714,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p4-GREEN-control",
+      "gameIntegrity": "7beab757a3efd9425fcdc07d4b6f23df2dbc4b14bb9cbd511da427f542c1efc7",
+      "actions": 340,
+      "policyDecisions": 336,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p4-GREEN-s1-single",
+      "gameIntegrity": "e7e28b8002bc9d5032a46e8957c53764d278690593b63fe3dd32b5ea62412d29",
+      "actions": 567,
+      "policyDecisions": 563,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p4-GREEN-s1-multi",
+      "gameIntegrity": "f496e5b1e835be98b5169d43c994a5fbfacc002edc8efbb96c3bbd80bdf85a9f",
+      "actions": 825,
+      "policyDecisions": 821,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p5-BLACK-control",
+      "gameIntegrity": "8312b2692ee258338e2e99cd1c7b489707cc96dc6ef76e370c1e104fedde37bd",
+      "actions": 413,
+      "policyDecisions": 409,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p5-BLACK-s1-single",
+      "gameIntegrity": "e4c068298924b093444ad7e33496b02dfda1afcc33d1e4a9f8acf4177b195c00",
+      "actions": 846,
+      "policyDecisions": 842,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p5-BLACK-s1-multi",
+      "gameIntegrity": "8591b2d61a3bfde1e94734fc43664ed0ab10d23094b2c83ae60c0530799c3f21",
+      "actions": 415,
+      "policyDecisions": 411,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p5-WHITE-control",
+      "gameIntegrity": "170d38b94f2d8ea5732514c44a0c8fc0babced604deb4729482bde22d7464afe",
+      "actions": 273,
+      "policyDecisions": 269,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p5-WHITE-s1-single",
+      "gameIntegrity": "74e44ecb4632e1df33355ccc07ac0d92d1695257fd9e008c1c0adb4321ea1631",
+      "actions": 594,
+      "policyDecisions": 590,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p5-WHITE-s1-multi",
+      "gameIntegrity": "c7cea67f63fe6f4988f380707728b25a349bfaacc53a1f4b3bcc0d86ffe32ccd",
+      "actions": 433,
+      "policyDecisions": 429,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p5-PURPLE-control",
+      "gameIntegrity": "30b3a302fdc23677c51f7a2a5988d9c870575fa50a357d596a619cacc3b9fd14",
+      "actions": 402,
+      "policyDecisions": 398,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p5-PURPLE-s1-single",
+      "gameIntegrity": "04df937ed9df9ef4cec56fcc61ebef0c8e338ae3fade18f303bae4d384471e63",
+      "actions": 442,
+      "policyDecisions": 438,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p5-PURPLE-s1-multi",
+      "gameIntegrity": "b9e531cb7b9333ed04371795692387d1225fcf3de09859b156b05d177e9ebd5b",
+      "actions": 558,
+      "policyDecisions": 554,
+      "terminal": true
+    },
+    {
+      "id": "final-n7-p5-GREEN-control",
+      "gameIntegrity": "c1dea0e2dde75c13cb0dc12d50f95bea60af6da55777d9eb3a23dbfd0a89a556",
+      "actions": 593,
+      "policyDecisions": 589,
+      "terminal": true
+    }
+  ],
+  "integrity": "98fb7f6d566f8f69e9a9b7380851e93fd939cf3aef94250c059a5a4305ed3ad7"
+}

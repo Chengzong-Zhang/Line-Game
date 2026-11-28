@@ -1,0 +1,11 @@
+{
+  "status": "PASS_PUBLIC_ENTRY_MANIFEST_AND_WECHAT",
+  "release_id": "web-multiplayer-reconnection-20261022-r3",
+  "asset_version": "20261022-reconnection1",
+  "manifest_sha256": "9e64707b994309a808b1adcd16804a12fe795e0c3ee885fcb58233392c1478f4",
+  "entry_sha256": "50dfa0a60e6b96cfd1dd8aaa26677358f3823cd3507cc7546446e75c866c655e",
+  "wechat_enabled": true,
+  "verified_epoch": 1792679149.892539,
+  "browser_interaction": "NOT_RUN",
+  "physical_mobile": "NOT_RUN"
+}

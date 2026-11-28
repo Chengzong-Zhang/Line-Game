@@ -1,0 +1,911 @@
+{
+  "schema": "lifeline-opponent-edge-json-v1-screen",
+  "identity": "opponent-edge-json-v1-r1",
+  "status": "PASS_FINITE_SCREEN",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\screen-opponent-edge-json-v1.mjs",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\opponent-edge-json-v1-r1.json",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\opponent-edge-json-v1-r1\\cases.ndjson"
+  ],
+  "maximumMs": 20000,
+  "expectedPairs": 24,
+  "completedPairs": 24,
+  "expectedCorrectnessUnits": 29,
+  "correctnessPassed": true,
+  "correctnessUnits": [
+    {
+      "name": "native-p3-s15-t96",
+      "kind": "native-fixture",
+      "stateSha256": "19fba0bfe8c66489498e562cfa07513e35285a261cf9d956b1e8656bde734cf6",
+      "actionsSha256": "87c53c292b444d9e366af5d1a6c2aaae57f523b46deddcae254dc366e7e5ee21",
+      "candidateCount": 4,
+      "hashCount": 4,
+      "hits": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "native-p3-s15-t128",
+      "kind": "native-fixture",
+      "stateSha256": "769bf2b657fd1b360c58ff2a6fcb754be7f447aa38da590339a996dc969f3df9",
+      "actionsSha256": "630b5713d7ce1b2b8b4106efd2276216bc63b5440915cc12156d217bbed36860",
+      "candidateCount": 11,
+      "hashCount": 11,
+      "hits": 4,
+      "status": "PASS"
+    },
+    {
+      "name": "native-p4-s15-t96",
+      "kind": "native-fixture",
+      "stateSha256": "9431a782d940266d3a8033f3198a2fd987960fd76e1111a12ee616178a3e82d8",
+      "actionsSha256": "dc12a24efb010154a0d4bb07cacc1d0b916b193d270f8eb0a0f09290c5fe10dc",
+      "candidateCount": 62,
+      "hashCount": 62,
+      "hits": 55,
+      "status": "PASS"
+    },
+    {
+      "name": "native-p4-s15-t128",
+      "kind": "native-fixture",
+      "stateSha256": "831f61d0dd6e260dd40dd1c6d3e8cde1488783a63c306b2440e94dbed850fcba",
+      "actionsSha256": "134fb255553ae746442d6659f8ae46d3372d23fb201998adb550a45fc887164d",
+      "candidateCount": 29,
+      "hashCount": 29,
+      "hits": 15,
+      "status": "PASS"
+    },
+    {
+      "name": "native-p5-s15-t96",
+      "kind": "native-fixture",
+      "stateSha256": "e3467f03aa10a352fb1458b1eefec7c1ee06a16dbd7e84cd38c2c111678d1fe4",
+      "actionsSha256": "e0b279bf73159117354a25603098232e51b15b963cacb4fe35a2c726ee418c37",
+      "candidateCount": 168,
+      "hashCount": 168,
+      "hits": 137,
+      "status": "PASS"
+    },
+    {
+      "name": "native-p5-s15-t128",
+      "kind": "native-fixture",
+      "stateSha256": "39fd8bbc8e648b7122eb0129f56f074e245ef3e0da1d92c9fd2047a0d1b9885c",
+      "actionsSha256": "0fcf68913b458d25b4d7e7b5c9e90fa3786cfd0ecce77090c4411837c57ba074",
+      "candidateCount": 109,
+      "hashCount": 109,
+      "hits": 90,
+      "status": "PASS"
+    },
+    {
+      "name": "native-p6-s15-t96",
+      "kind": "native-fixture",
+      "stateSha256": "7a6d454d74e581f963149d1d38284aa7aa938a41541b061d2fd9d5e09f26087e",
+      "actionsSha256": "f7b46a3d5452d3824f42cedddce227c507c1859dbeebd16b82b971478756b42a",
+      "candidateCount": 178,
+      "hashCount": 178,
+      "hits": 152,
+      "status": "PASS"
+    },
+    {
+      "name": "native-p6-s15-t128",
+      "kind": "native-fixture",
+      "stateSha256": "59e331cc9088d8943c47bd49350d887fd72af298993e982271446d789c2e3bd7",
+      "actionsSha256": "d9343ca0041b757d757760ffd9a7b9e95846a995e51ed913a5802ddacc0307b6",
+      "candidateCount": 91,
+      "hashCount": 91,
+      "hits": 73,
+      "status": "PASS"
+    },
+    {
+      "name": "native-hash-format-variants",
+      "kind": "synthetic-hash-format",
+      "variantCount": 16,
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic-same-size-visit",
+      "kind": "synthetic-contract",
+      "contract": "same-size-visit",
+      "hashesCompared": 12,
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic-different-size-before",
+      "kind": "synthetic-contract",
+      "contract": "different-size-before",
+      "hashesCompared": 12,
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic-order-change",
+      "kind": "synthetic-contract",
+      "contract": "order-change",
+      "hashesCompared": 12,
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic-set-replacement",
+      "kind": "synthetic-contract",
+      "contract": "set-replacement",
+      "hashesCompared": 12,
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic-custom-evaluate",
+      "kind": "synthetic-contract",
+      "contract": "custom-evaluate",
+      "hashesCompared": 12,
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic-custom-hash",
+      "kind": "synthetic-contract",
+      "contract": "custom-hash",
+      "hashesCompared": 12,
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic-custom-get-edges",
+      "kind": "synthetic-contract",
+      "contract": "custom-get-edges",
+      "hashesCompared": 12,
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic-nested-feature-hash",
+      "kind": "synthetic-contract",
+      "contract": "nested-feature-hash",
+      "hashesCompared": 24,
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic-before-candidate-hash",
+      "kind": "synthetic-contract",
+      "contract": "before-candidate-hash",
+      "hashesCompared": 13,
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic-wrong-receiver",
+      "kind": "synthetic-contract",
+      "contract": "wrong-receiver",
+      "hashesCompared": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic-wrong-order",
+      "kind": "synthetic-contract",
+      "contract": "wrong-order",
+      "hashesCompared": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic-double-hash",
+      "kind": "synthetic-contract",
+      "contract": "double-hash",
+      "hashesCompared": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic-feature-throws",
+      "kind": "synthetic-contract",
+      "contract": "feature-throws",
+      "hashesCompared": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic-visit-throws",
+      "kind": "synthetic-contract",
+      "contract": "visit-throws",
+      "hashesCompared": 1,
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic-own-native-descriptor",
+      "kind": "synthetic-contract",
+      "contract": "own-native-descriptor",
+      "hashesCompared": 12,
+      "status": "PASS"
+    },
+    {
+      "name": "custom-set-iterator",
+      "kind": "synthetic-custom-set",
+      "contract": "iterator",
+      "status": "PASS"
+    },
+    {
+      "name": "custom-set-has",
+      "kind": "synthetic-custom-set",
+      "contract": "has",
+      "status": "PASS"
+    },
+    {
+      "name": "custom-set-size",
+      "kind": "synthetic-custom-set",
+      "contract": "size",
+      "status": "PASS"
+    },
+    {
+      "name": "custom-set-nonstring",
+      "kind": "synthetic-custom-set",
+      "contract": "nonstring",
+      "status": "PASS"
+    },
+    {
+      "name": "native-superko-rejection",
+      "kind": "synthetic-history-native-probe",
+      "rejectedPoint": [
+        5,
+        0
+      ],
+      "fullHistoryEntries": 2,
+      "status": "PASS"
+    }
+  ],
+  "coverage": {
+    "guards": [
+      "attack",
+      "reuse",
+      "original",
+      "nested",
+      "no-pending",
+      "wrong-receiver",
+      "wrong-order"
+    ],
+    "cacheEvents": [
+      "cache-built",
+      "cache-hit",
+      "disabled-content-mismatch",
+      "disabled-player-order",
+      "disabled-custom-hash",
+      "disabled-custom-get-edges",
+      "disabled-custom-set",
+      "disabled-nonstring-edge"
+    ]
+  },
+  "gate": {
+    "overallMedianRatioAtLeast": 1.05,
+    "eachPlayerPooledMedianAtLeast": 1,
+    "gatePassed": true
+  },
+  "overall": {
+    "count": 24,
+    "medianRatio": 1.080322962422874,
+    "medianSavedMs": 2.0788999999997486,
+    "medianBaselineMs": 76.08849999999984,
+    "medianCandidateMs": 72.50250000000005,
+    "orders": [
+      "baseline/candidate",
+      "candidate/baseline",
+      "baseline/candidate",
+      "candidate/baseline",
+      "baseline/candidate",
+      "candidate/baseline",
+      "baseline/candidate",
+      "candidate/baseline",
+      "baseline/candidate",
+      "candidate/baseline",
+      "baseline/candidate",
+      "candidate/baseline",
+      "baseline/candidate",
+      "candidate/baseline",
+      "baseline/candidate",
+      "candidate/baseline",
+      "baseline/candidate",
+      "candidate/baseline",
+      "baseline/candidate",
+      "candidate/baseline",
+      "baseline/candidate",
+      "candidate/baseline",
+      "baseline/candidate",
+      "candidate/baseline"
+    ]
+  },
+  "byPlayer": {
+    "3": {
+      "count": 6,
+      "medianRatio": 1.1555705637377445,
+      "medianSavedMs": 1.1323500000000877,
+      "medianBaselineMs": 9.605350000000044,
+      "medianCandidateMs": 8.48109999999997,
+      "orders": [
+        "baseline/candidate",
+        "candidate/baseline",
+        "baseline/candidate",
+        "candidate/baseline",
+        "baseline/candidate",
+        "candidate/baseline"
+      ]
+    },
+    "4": {
+      "count": 6,
+      "medianRatio": 1.0013423385333857,
+      "medianSavedMs": 0.057150000000092405,
+      "medianBaselineMs": 47.69970000000012,
+      "medianCandidateMs": 51.2469500000002,
+      "orders": [
+        "baseline/candidate",
+        "candidate/baseline",
+        "baseline/candidate",
+        "candidate/baseline",
+        "baseline/candidate",
+        "candidate/baseline"
+      ]
+    },
+    "5": {
+      "count": 6,
+      "medianRatio": 1.0423649172072522,
+      "medianSavedMs": 3.2878500000001623,
+      "medianBaselineMs": 132.65004999999974,
+      "medianCandidateMs": 120.56494999999995,
+      "orders": [
+        "baseline/candidate",
+        "candidate/baseline",
+        "baseline/candidate",
+        "candidate/baseline",
+        "baseline/candidate",
+        "candidate/baseline"
+      ]
+    },
+    "6": {
+      "count": 6,
+      "medianRatio": 1.080322962422874,
+      "medianSavedMs": 7.3186500000001615,
+      "medianBaselineMs": 120.49245000000019,
+      "medianCandidateMs": 107.72194999999965,
+      "orders": [
+        "baseline/candidate",
+        "candidate/baseline",
+        "baseline/candidate",
+        "candidate/baseline",
+        "baseline/candidate",
+        "candidate/baseline"
+      ]
+    }
+  },
+  "cells": {
+    "p3-s15-t96": {
+      "count": 3,
+      "medianRatio": 0.9803843574911206,
+      "medianSavedMs": -0.17259999999987485,
+      "medianBaselineMs": 5.730000000000018,
+      "medianCandidateMs": 8.132900000000063,
+      "orders": [
+        "baseline/candidate",
+        "candidate/baseline",
+        "baseline/candidate"
+      ]
+    },
+    "p3-s15-t128": {
+      "count": 3,
+      "medianRatio": 1.231470599757062,
+      "medianSavedMs": 2.363499999999476,
+      "medianBaselineMs": 10.893500000000131,
+      "medianCandidateMs": 9.09920000000011,
+      "orders": [
+        "candidate/baseline",
+        "baseline/candidate",
+        "candidate/baseline"
+      ]
+    },
+    "p4-s15-t96": {
+      "count": 3,
+      "medianRatio": 1.0051410844844286,
+      "medianSavedMs": 0.23500000000012733,
+      "medianBaselineMs": 45.94520000000011,
+      "medianCandidateMs": 45.710199999999986,
+      "orders": [
+        "baseline/candidate",
+        "candidate/baseline",
+        "baseline/candidate"
+      ]
+    },
+    "p4-s15-t128": {
+      "count": 3,
+      "medianRatio": 0.9975435925823427,
+      "medianSavedMs": -0.12069999999994252,
+      "medianBaselineMs": 53.84559999999965,
+      "medianCandidateMs": 53.35710000000017,
+      "orders": [
+        "candidate/baseline",
+        "baseline/candidate",
+        "candidate/baseline"
+      ]
+    },
+    "p5-s15-t96": {
+      "count": 3,
+      "medianRatio": 0.9826324282887238,
+      "medianSavedMs": -2.3494000000000597,
+      "medianBaselineMs": 132.92569999999978,
+      "medianCandidateMs": 147.3087999999998,
+      "orders": [
+        "baseline/candidate",
+        "candidate/baseline",
+        "baseline/candidate"
+      ]
+    },
+    "p5-s15-t128": {
+      "count": 3,
+      "medianRatio": 1.1020974061257807,
+      "medianSavedMs": 8.925100000000384,
+      "medianBaselineMs": 96.34259999999995,
+      "medianCandidateMs": 104.0039999999999,
+      "orders": [
+        "candidate/baseline",
+        "baseline/candidate",
+        "candidate/baseline"
+      ]
+    },
+    "p6-s15-t96": {
+      "count": 3,
+      "medianRatio": 1.039048561703551,
+      "medianSavedMs": 6.292499999999563,
+      "medianBaselineMs": 155.29390000000058,
+      "medianCandidateMs": 144.08639999999923,
+      "orders": [
+        "baseline/candidate",
+        "candidate/baseline",
+        "baseline/candidate"
+      ]
+    },
+    "p6-s15-t128": {
+      "count": 3,
+      "medianRatio": 1.0817481963801494,
+      "medianSavedMs": 7.440900000000511,
+      "medianBaselineMs": 101.75160000000051,
+      "medianCandidateMs": 88.03129999999965,
+      "orders": [
+        "candidate/baseline",
+        "baseline/candidate",
+        "candidate/baseline"
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "pairIndex": 0,
+      "id": "p3-s15-t96",
+      "players": 3,
+      "turn": 96,
+      "repeat": 0,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baselineMs": 5.730000000000018,
+      "candidateMs": 8.132900000000063,
+      "ratio": 0.704545733994021,
+      "savedMs": -2.402900000000045,
+      "candidateCount": 4
+    },
+    {
+      "pairIndex": 1,
+      "id": "p3-s15-t96",
+      "players": 3,
+      "turn": 96,
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baselineMs": 8.62649999999985,
+      "candidateMs": 8.799099999999726,
+      "ratio": 0.9803843574911206,
+      "savedMs": -0.17259999999987485,
+      "candidateCount": 4
+    },
+    {
+      "pairIndex": 2,
+      "id": "p3-s15-t96",
+      "players": 3,
+      "turn": 96,
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baselineMs": 4.5986000000002605,
+      "candidateMs": 4.128200000000106,
+      "ratio": 1.1139479676372612,
+      "savedMs": 0.47040000000015425,
+      "candidateCount": 4
+    },
+    {
+      "pairIndex": 3,
+      "id": "p3-s15-t128",
+      "players": 3,
+      "turn": 128,
+      "repeat": 0,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baselineMs": 10.893500000000131,
+      "candidateMs": 9.09920000000011,
+      "ratio": 1.1971931598382275,
+      "savedMs": 1.794300000000021,
+      "candidateCount": 11
+    },
+    {
+      "pairIndex": 4,
+      "id": "p3-s15-t128",
+      "players": 3,
+      "turn": 128,
+      "repeat": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baselineMs": 10.584200000000237,
+      "candidateMs": 8.163100000000213,
+      "ratio": 1.2965907559628034,
+      "savedMs": 2.421100000000024,
+      "candidateCount": 11
+    },
+    {
+      "pairIndex": 5,
+      "id": "p3-s15-t128",
+      "players": 3,
+      "turn": 128,
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baselineMs": 12.574299999999766,
+      "candidateMs": 10.21080000000029,
+      "ratio": 1.231470599757062,
+      "savedMs": 2.363499999999476,
+      "candidateCount": 11
+    },
+    {
+      "pairIndex": 6,
+      "id": "p4-s15-t96",
+      "players": 4,
+      "turn": 96,
+      "repeat": 0,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baselineMs": 35.30229999999983,
+      "candidateMs": 31.08259999999973,
+      "ratio": 1.13575762645339,
+      "savedMs": 4.219700000000103,
+      "candidateCount": 62
+    },
+    {
+      "pairIndex": 7,
+      "id": "p4-s15-t96",
+      "players": 4,
+      "turn": 96,
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baselineMs": 46.38329999999996,
+      "candidateMs": 57.63979999999992,
+      "ratio": 0.8047095930242649,
+      "savedMs": -11.25649999999996,
+      "candidateCount": 62
+    },
+    {
+      "pairIndex": 8,
+      "id": "p4-s15-t96",
+      "players": 4,
+      "turn": 96,
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baselineMs": 45.94520000000011,
+      "candidateMs": 45.710199999999986,
+      "ratio": 1.0051410844844286,
+      "savedMs": 0.23500000000012733,
+      "candidateCount": 62
+    },
+    {
+      "pairIndex": 9,
+      "id": "p4-s15-t128",
+      "players": 4,
+      "turn": 128,
+      "repeat": 0,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baselineMs": 58.885299999999916,
+      "candidateMs": 53.35710000000017,
+      "ratio": 1.1036075798722143,
+      "savedMs": 5.528199999999742,
+      "candidateCount": 29
+    },
+    {
+      "pairIndex": 10,
+      "id": "p4-s15-t128",
+      "players": 4,
+      "turn": 128,
+      "repeat": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baselineMs": 49.01610000000028,
+      "candidateMs": 49.13680000000022,
+      "ratio": 0.9975435925823427,
+      "savedMs": -0.12069999999994252,
+      "candidateCount": 29
+    },
+    {
+      "pairIndex": 11,
+      "id": "p4-s15-t128",
+      "players": 4,
+      "turn": 128,
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baselineMs": 53.84559999999965,
+      "candidateMs": 54.99350000000004,
+      "ratio": 0.9791266240555632,
+      "savedMs": -1.1479000000003907,
+      "candidateCount": 29
+    },
+    {
+      "pairIndex": 12,
+      "id": "p5-s15-t96",
+      "players": 5,
+      "turn": 96,
+      "repeat": 0,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baselineMs": 172.94199999999955,
+      "candidateMs": 152.20060000000012,
+      "ratio": 1.1362767295266867,
+      "savedMs": 20.74139999999943,
+      "candidateCount": 168
+    },
+    {
+      "pairIndex": 13,
+      "id": "p5-s15-t96",
+      "players": 5,
+      "turn": 96,
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baselineMs": 132.3743999999997,
+      "candidateMs": 147.3087999999998,
+      "ratio": 0.8986184124777331,
+      "savedMs": -14.934400000000096,
+      "candidateCount": 168
+    },
+    {
+      "pairIndex": 14,
+      "id": "p5-s15-t96",
+      "players": 5,
+      "turn": 96,
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baselineMs": 132.92569999999978,
+      "candidateMs": 135.27509999999984,
+      "ratio": 0.9826324282887238,
+      "savedMs": -2.3494000000000597,
+      "candidateCount": 168
+    },
+    {
+      "pairIndex": 15,
+      "id": "p5-s15-t128",
+      "players": 5,
+      "turn": 128,
+      "repeat": 0,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baselineMs": 93.29169999999976,
+      "candidateMs": 105.85480000000007,
+      "ratio": 0.8813176162063477,
+      "savedMs": -12.563100000000304,
+      "candidateCount": 109
+    },
+    {
+      "pairIndex": 16,
+      "id": "p5-s15-t128",
+      "players": 5,
+      "turn": 128,
+      "repeat": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baselineMs": 133.72580000000016,
+      "candidateMs": 104.0039999999999,
+      "ratio": 1.2857755470943453,
+      "savedMs": 29.721800000000258,
+      "candidateCount": 109
+    },
+    {
+      "pairIndex": 17,
+      "id": "p5-s15-t128",
+      "players": 5,
+      "turn": 128,
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baselineMs": 96.34259999999995,
+      "candidateMs": 87.41749999999956,
+      "ratio": 1.1020974061257807,
+      "savedMs": 8.925100000000384,
+      "candidateCount": 109
+    },
+    {
+      "pairIndex": 18,
+      "id": "p6-s15-t96",
+      "players": 6,
+      "turn": 96,
+      "repeat": 0,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baselineMs": 138.8756999999996,
+      "candidateMs": 144.08639999999923,
+      "ratio": 0.963836281564397,
+      "savedMs": -5.210699999999633,
+      "candidateCount": 178
+    },
+    {
+      "pairIndex": 19,
+      "id": "p6-s15-t96",
+      "players": 6,
+      "turn": 96,
+      "repeat": 1,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baselineMs": 167.4379999999992,
+      "candidateMs": 161.14549999999963,
+      "ratio": 1.039048561703551,
+      "savedMs": 6.292499999999563,
+      "candidateCount": 178
+    },
+    {
+      "pairIndex": 20,
+      "id": "p6-s15-t96",
+      "players": 6,
+      "turn": 96,
+      "repeat": 2,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baselineMs": 155.29390000000058,
+      "candidateMs": 121.1331999999993,
+      "ratio": 1.282009391314697,
+      "savedMs": 34.16070000000127,
+      "candidateCount": 178
+    },
+    {
+      "pairIndex": 21,
+      "id": "p6-s15-t128",
+      "players": 6,
+      "turn": 128,
+      "repeat": 0,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baselineMs": 95.22769999999946,
+      "candidateMs": 88.03129999999965,
+      "ratio": 1.0817481963801494,
+      "savedMs": 7.196399999999812,
+      "candidateCount": 91
+    },
+    {
+      "pairIndex": 22,
+      "id": "p6-s15-t128",
+      "players": 6,
+      "turn": 128,
+      "repeat": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baselineMs": 101.75160000000051,
+      "candidateMs": 94.3107,
+      "ratio": 1.0788977284655985,
+      "savedMs": 7.440900000000511,
+      "candidateCount": 91
+    },
+    {
+      "pairIndex": 23,
+      "id": "p6-s15-t128",
+      "players": 6,
+      "turn": 128,
+      "repeat": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baselineMs": 102.10920000000078,
+      "candidateMs": 87.36520000000019,
+      "ratio": 1.1687628483652595,
+      "savedMs": 14.744000000000597,
+      "candidateCount": 91
+    }
+  ],
+  "rawOutput": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\opponent-edge-json-v1-r1\\cases.ndjson",
+  "sourceHashesBefore": {
+    "docs/verification/multiplayer-20261022/opponent-edge-json-v1-protocol.md": "ed0e1c095de83e207cbc6bc808186a95564fa122daf226fd40826f7c5cebe920",
+    "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json": "759cae5fd80ec0fba3224b5924aa586d77c4c44c4fc7fe98942733b7d8703d53",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+    "docs/verification/multiplayer-20261022/multiplayer-hash-v3-v1-r1.json": "c2ef08d58a20b4674e617774b54142afdce5fccb993b5d91dec00e1bcdbee13e",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p3-native-v3-complete-prefix-replay.json": "52ebd089b408ffd27c45353bbe9665c2d63d3a67dcb6beef293b54165c806bf4",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p4-native-v3-complete-prefix-replay.json": "8d5a69592cf261dbf1de04fde7b5c4bf32cad9019d3edd5fd4f104b6b0de86dc",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p5-native-v3-complete-prefix-replay.json": "4af0ce25e542611345a10cb2b4bcd2e978608c763c818af25fae0cbd08bce210",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p6-native-v3-complete-prefix-replay.json": "9b459bd7c0cecbbdd5089cd9e40c2a5264e2ce61fbd49bb6dad94cd207cf5b7f",
+    "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "web/web前端/AIEngine.js": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+    "web/web前端/MultiplayerSearch.js": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+    "web/web前端/MultiplayerNativeGeometry.js": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/tools/experiments/opponent-edge-json-v1-patch.mjs": "6255458e9405d75497fae0e02057c92eb9514805f16a45d8f834d2de4aa93e2d",
+    "web/tools/experiments/screen-opponent-edge-json-v1.mjs": "30fe6166073e95b6ee14debae5c9ae7fe11d399182419fac797f16e9f53b0045"
+  },
+  "sourceHashesAfter": {
+    "docs/verification/multiplayer-20261022/opponent-edge-json-v1-protocol.md": "ed0e1c095de83e207cbc6bc808186a95564fa122daf226fd40826f7c5cebe920",
+    "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json": "759cae5fd80ec0fba3224b5924aa586d77c4c44c4fc7fe98942733b7d8703d53",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+    "docs/verification/multiplayer-20261022/multiplayer-hash-v3-v1-r1.json": "c2ef08d58a20b4674e617774b54142afdce5fccb993b5d91dec00e1bcdbee13e",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p3-native-v3-complete-prefix-replay.json": "52ebd089b408ffd27c45353bbe9665c2d63d3a67dcb6beef293b54165c806bf4",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p4-native-v3-complete-prefix-replay.json": "8d5a69592cf261dbf1de04fde7b5c4bf32cad9019d3edd5fd4f104b6b0de86dc",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p5-native-v3-complete-prefix-replay.json": "4af0ce25e542611345a10cb2b4bcd2e978608c763c818af25fae0cbd08bce210",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p6-native-v3-complete-prefix-replay.json": "9b459bd7c0cecbbdd5089cd9e40c2a5264e2ce61fbd49bb6dad94cd207cf5b7f",
+    "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "web/web前端/AIEngine.js": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+    "web/web前端/MultiplayerSearch.js": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+    "web/web前端/MultiplayerNativeGeometry.js": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/tools/experiments/opponent-edge-json-v1-patch.mjs": "6255458e9405d75497fae0e02057c92eb9514805f16a45d8f834d2de4aa93e2d",
+    "web/tools/experiments/screen-opponent-edge-json-v1.mjs": "30fe6166073e95b6ee14debae5c9ae7fe11d399182419fac797f16e9f53b0045"
+  },
+  "generatedHashes": {
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\opponent-edge-json-v1-r1\\modules\\baseline\\GameEngine.mjs": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\opponent-edge-json-v1-r1\\modules\\baseline\\AIEngine.mjs": "a2453be85518104212454f73a8c569ce009bee5ba22125a37c26d800e9b5b776",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\opponent-edge-json-v1-r1\\modules\\baseline\\MultiplayerSearch.mjs": "2ea20dc4caf2527053eb3cb59698ca3ccbe0f89530cdaa36b9ab5bdbe91a663b",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\opponent-edge-json-v1-r1\\modules\\baseline\\MultiplayerNativeGeometry.mjs": "921bc36de2801ca75498a5e90c9abda4645b8282ceb281db854dbdd7659c779d",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\opponent-edge-json-v1-r1\\modules\\baseline\\AIStateProtocol.mjs": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\opponent-edge-json-v1-r1\\modules\\candidate\\GameEngine.mjs": "61c41da3f8a87b917ffb6146cb20b8ae84e001fd013695ac101cd00082042fe1",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\opponent-edge-json-v1-r1\\modules\\candidate\\AIEngine.mjs": "a2453be85518104212454f73a8c569ce009bee5ba22125a37c26d800e9b5b776",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\opponent-edge-json-v1-r1\\modules\\candidate\\MultiplayerSearch.mjs": "7d8e8450e96e0f2218e010bb7de7b9e6da60f83c7293129f4abbe7d4595bc0d7",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\opponent-edge-json-v1-r1\\modules\\candidate\\MultiplayerNativeGeometry.mjs": "921bc36de2801ca75498a5e90c9abda4645b8282ceb281db854dbdd7659c779d",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\opponent-edge-json-v1-r1\\modules\\candidate\\AIStateProtocol.mjs": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2"
+  },
+  "failure": null,
+  "sourceAndEvidenceHashesUnchanged": true,
+  "elapsedMs": 7416.5086,
+  "productionAdmitted": false,
+  "fullHardVerified": false,
+  "strengthVerified": false,
+  "limits": [
+    "Eight existing native V3 states plus fixed size5 synthetic contracts; no new trajectories or strength evidence.",
+    "Correctness compares full hash strings in memory; raw rows retain separate full candidates/features and per-hash SHA256 for each side.",
+    "Synthetic evaluation and callback changes test hash/cache contracts; mutated logical states are compared with the baseline outcome.",
+    "Three globally alternating AB/BA pairs per state; no external warmup, retry, extra pair or favorable subset.",
+    "Engine construction/assertions are outside timing; complete default enumeration includes metrics/cache setup/all probes/features/collection.",
+    "No correctness trace or hash wrapper runs in timing. These paired data are a finite screen, not application latency qualification.",
+    "Internal cooperative boundary 20 seconds; parent owns 23-second execution cutoff and 25-second total acceptance/cleanup.",
+    "A pass permits separate full-Hard validation only. Product, search budgets and frozen prior evidence remain unchanged."
+  ]
+}

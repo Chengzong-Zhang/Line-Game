@@ -1,0 +1,42 @@
+{
+  "status": "PASS_MULTIPLAYER_INDEPENDENT_AUDIT",
+  "command": "node web/web前端/tests/verify-multiplayer-independent-audit.mjs",
+  "sourceHashes": {
+    "../MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "../MultiplayerModel.js": "e045e67ae0c3789ca88e602727672b7807d92a92718770dfcf107fcd95321747",
+    "../MultiplayerRuntime.js": "7b648c633ff1394e8c4ec6096eed23baa85e8231a0b72fa60cc79c9c5ba035b7",
+    "./verify-multiplayer-independent-audit.mjs": "2c7dcc9b7670032d6048dbbbf110de7fcf0d0bbabb12a43682afb4f2e0a8f29c"
+  },
+  "positions": 122,
+  "attacks": 27,
+  "histories": 11,
+  "resignations": 9,
+  "exhaustiveCases": 22,
+  "timeoutCases": 66,
+  "optimalPasses": 1,
+  "upperBounds": 122,
+  "opponentChecks": 40,
+  "exceptionIsolation": true,
+  "mediumRows": [
+    {
+      "gridSize": 5,
+      "oldMs": 10.039400000000114,
+      "newMs": 2.287699999999859,
+      "moves": 1
+    },
+    {
+      "gridSize": 7,
+      "oldMs": 327.85279999999966,
+      "newMs": 123.93579999999974,
+      "moves": 3
+    },
+    {
+      "gridSize": 9,
+      "oldMs": 820.2015999999999,
+      "newMs": 198.38940000000002,
+      "moves": 3
+    }
+  ],
+  "actionContract": "all legal placements plus voluntary PASS at every canonical search node",
+  "limitation": "small deterministic engineering fixtures; no general speed or playing-strength guarantee"
+}

@@ -1,0 +1,35 @@
+{
+  "status": "PASS_MULTIPLAYER_DEADLINE_INDEX_ISOLATION",
+  "sourceHashes": {
+    "../GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "./verify-multiplayer-deadline-isolation.mjs": "cc3855887de084a5e5941d5e1a9b6cd204c264b0a8c2b735efa80c1509186cc7"
+  },
+  "rows": [
+    {
+      "initialSkips": 2,
+      "terminalChecks": 1,
+      "completedDepth": 0,
+      "bounds": [
+        "heuristic"
+      ],
+      "callerUnchanged": true,
+      "indexGetRestored": true,
+      "nativeMethodsPreserved": true
+    },
+    {
+      "initialSkips": 1,
+      "terminalChecks": 1,
+      "completedDepth": 1,
+      "bounds": [
+        "exact"
+      ],
+      "callerUnchanged": true,
+      "indexGetRestored": true,
+      "nativeMethodsPreserved": true
+    }
+  ],
+  "nonTimeoutExceptionRestoresIndexAndCaller": true,
+  "command": "node web/web前端/tests/verify-multiplayer-deadline-isolation.mjs <new-report-path>",
+  "boundaries": "Deterministic injected expiry checks the real per-64-lookup poll, private index cleanup, preserved native method identities, heuristic root fallback, completed-depth rollback, clean later evaluation and arbitrary exception cleanup. Real scorer coverage and wall-clock latency are separate regression evidence."
+}

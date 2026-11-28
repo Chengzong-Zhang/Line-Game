@@ -1,0 +1,2110 @@
+{
+  "schema": "lifeline-current-policy-enumeration-attribution-v1",
+  "status": "PASS_CURRENT_POLICY_ATTRIBUTION",
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\web\\web前端\\AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "C:\\coding\\py\\line game\\web\\web前端\\AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerSearch.js": "e6b9b85a74436ecb04978c88c6a7081f9677e50d0d39187c1054963dc1331891",
+    "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerNativeGeometry.js": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\diagnose-policy-enumeration-current-v1.mjs": "c2186a4e121803ec41d5a11848fa4120120e6e5d6bbe085328f47485b72e2dd5"
+  },
+  "fixtureRef": {
+    "path": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+    "sha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e"
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\diagnose-policy-enumeration-current-v1.mjs",
+    "--output",
+    "docs/verification/multiplayer-20261022/policy-enumeration-current-v1-r1.json",
+    "--raw-dir",
+    "local_artifacts/multiplayer-20261023/policy-enumeration-current-v1-r1"
+  ],
+  "node": "v22.22.3",
+  "maximumWallMs": 30000,
+  "implementation": "current-accepted-EdgeGeometry-policy-enumeration",
+  "rows": [
+    {
+      "players": 3,
+      "gridSize": 15,
+      "turnCount": 128,
+      "boardShape": "triangle",
+      "fixtureStateSha256": "53081dc234c358234d85d3f94b112fa9cb89fdd657ad75415d688a757809c3df",
+      "legalCandidates": 11,
+      "referenceEnumerationMs": 35.094899999999996,
+      "instrumentedWallMs": 32.81189999999998,
+      "totals": {
+        "metrics.before": {
+          "calls": 1,
+          "inclusiveMs": 0.22829999999999018,
+          "exclusiveMs": 0.22829999999999018,
+          "maximumInclusiveMs": 0.22829999999999018
+        },
+        "native.nodes": {
+          "calls": 13,
+          "inclusiveMs": 0.8232000000000141,
+          "exclusiveMs": 0.8232000000000141,
+          "maximumInclusiveMs": 0.3251000000000204
+        },
+        "native.hashOrder": {
+          "calls": 1,
+          "inclusiveMs": 0.16059999999998809,
+          "exclusiveMs": 0.16059999999998809,
+          "maximumInclusiveMs": 0.16059999999998809
+        },
+        "native.protection": {
+          "calls": 11,
+          "inclusiveMs": 0.1404999999999177,
+          "exclusiveMs": 0.1404999999999177,
+          "maximumInclusiveMs": 0.017699999999990723
+        },
+        "native.canConnectWithBlocking": {
+          "calls": 542,
+          "inclusiveMs": 3.7425000000009447,
+          "exclusiveMs": 3.7425000000009447,
+          "maximumInclusiveMs": 0.10400000000004184
+        },
+        "edgeGeometry.cleanup": {
+          "calls": 24,
+          "inclusiveMs": 1.783999999999935,
+          "exclusiveMs": 1.783999999999935,
+          "maximumInclusiveMs": 0.6009999999999991
+        },
+        "edgeGeometry.connectivity": {
+          "calls": 6,
+          "inclusiveMs": 2.058299999999889,
+          "exclusiveMs": 0.9542999999999324,
+          "maximumInclusiveMs": 0.8034999999999854
+        },
+        "native.restoreEdges": {
+          "calls": 16,
+          "inclusiveMs": 8.908800000000042,
+          "exclusiveMs": 5.7141999999995505,
+          "maximumInclusiveMs": 2.56959999999998
+        },
+        "native.attack": {
+          "calls": 11,
+          "inclusiveMs": 12.36409999999998,
+          "exclusiveMs": 0.7170000000000698,
+          "maximumInclusiveMs": 2.924599999999998
+        },
+        "native.crawlRays": {
+          "calls": 396,
+          "inclusiveMs": 2.944999999999453,
+          "exclusiveMs": 2.944999999999453,
+          "maximumInclusiveMs": 0.30400000000000205
+        },
+        "native.crawl": {
+          "calls": 23,
+          "inclusiveMs": 10.386100000000027,
+          "exclusiveMs": 6.686000000000547,
+          "maximumInclusiveMs": 1.9989999999999952
+        },
+        "native.addNode": {
+          "calls": 11,
+          "inclusiveMs": 25.560300000000012,
+          "exclusiveMs": 1.939299999999605,
+          "maximumInclusiveMs": 5.738299999999981
+        },
+        "native.hash": {
+          "calls": 11,
+          "inclusiveMs": 1.922100000000114,
+          "exclusiveMs": 1.922100000000114,
+          "maximumInclusiveMs": 0.3380999999999972
+        },
+        "metrics.after": {
+          "calls": 11,
+          "inclusiveMs": 1.9996000000001288,
+          "exclusiveMs": 1.9996000000001288,
+          "maximumInclusiveMs": 0.34360000000000923
+        },
+        "features.vector": {
+          "calls": 11,
+          "inclusiveMs": 0.2721999999999696,
+          "exclusiveMs": 0.2721999999999696,
+          "maximumInclusiveMs": 0.07869999999999777
+        },
+        "featureReader": {
+          "calls": 11,
+          "inclusiveMs": 2.493300000000062,
+          "exclusiveMs": 0.2214999999999634,
+          "maximumInclusiveMs": 0.5130000000000052
+        },
+        "native.probe": {
+          "calls": 11,
+          "inclusiveMs": 31.0556,
+          "exclusiveMs": 1.0798999999998102,
+          "maximumInclusiveMs": 6.831999999999994
+        },
+        "native.threePointLimit": {
+          "calls": 5,
+          "inclusiveMs": 0.18240000000002965,
+          "exclusiveMs": 0.18240000000002965,
+          "maximumInclusiveMs": 0.05180000000001428
+        },
+        "enumeration": {
+          "calls": 1,
+          "inclusiveMs": 32.6883,
+          "exclusiveMs": 1.1757000000000346,
+          "maximumInclusiveMs": 32.6883
+        }
+      },
+      "callPaths": {
+        "enumeration>metrics.before": {
+          "calls": 1,
+          "inclusiveMs": 0.22829999999999018,
+          "exclusiveMs": 0.22829999999999018,
+          "maximumInclusiveMs": 0.22829999999999018
+        },
+        "enumeration>native.nodes": {
+          "calls": 1,
+          "inclusiveMs": 0.06809999999998695,
+          "exclusiveMs": 0.06809999999998695,
+          "maximumInclusiveMs": 0.06809999999998695
+        },
+        "enumeration>native.hashOrder": {
+          "calls": 1,
+          "inclusiveMs": 0.16059999999998809,
+          "exclusiveMs": 0.16059999999998809,
+          "maximumInclusiveMs": 0.16059999999998809
+        },
+        "enumeration>native.probe>native.addNode>native.protection": {
+          "calls": 11,
+          "inclusiveMs": 0.1404999999999177,
+          "exclusiveMs": 0.1404999999999177,
+          "maximumInclusiveMs": 0.017699999999990723
+        },
+        "enumeration>native.probe>native.addNode>native.canConnectWithBlocking": {
+          "calls": 110,
+          "inclusiveMs": 0.5479000000004532,
+          "exclusiveMs": 0.5479000000004532,
+          "maximumInclusiveMs": 0.04409999999998604
+        },
+        "enumeration>native.probe>native.addNode>native.attack>edgeGeometry.connectivity>edgeGeometry.cleanup": {
+          "calls": 6,
+          "inclusiveMs": 1.1039999999999566,
+          "exclusiveMs": 1.1039999999999566,
+          "maximumInclusiveMs": 0.6009999999999991
+        },
+        "enumeration>native.probe>native.addNode>native.attack>edgeGeometry.connectivity": {
+          "calls": 6,
+          "inclusiveMs": 2.058299999999889,
+          "exclusiveMs": 0.9542999999999324,
+          "maximumInclusiveMs": 0.8034999999999854
+        },
+        "enumeration>native.probe>native.addNode>native.attack>edgeGeometry.cleanup": {
+          "calls": 18,
+          "inclusiveMs": 0.6799999999999784,
+          "exclusiveMs": 0.6799999999999784,
+          "maximumInclusiveMs": 0.1507999999999754
+        },
+        "enumeration>native.probe>native.addNode>native.attack>native.restoreEdges>native.canConnectWithBlocking": {
+          "calls": 432,
+          "inclusiveMs": 3.1946000000004915,
+          "exclusiveMs": 3.1946000000004915,
+          "maximumInclusiveMs": 0.10400000000004184
+        },
+        "enumeration>native.probe>native.addNode>native.attack>native.restoreEdges": {
+          "calls": 16,
+          "inclusiveMs": 8.908800000000042,
+          "exclusiveMs": 5.7141999999995505,
+          "maximumInclusiveMs": 2.56959999999998
+        },
+        "enumeration>native.probe>native.addNode>native.attack": {
+          "calls": 11,
+          "inclusiveMs": 12.36409999999998,
+          "exclusiveMs": 0.7170000000000698,
+          "maximumInclusiveMs": 2.924599999999998
+        },
+        "enumeration>native.probe>native.addNode>native.crawl>native.crawlRays": {
+          "calls": 396,
+          "inclusiveMs": 2.944999999999453,
+          "exclusiveMs": 2.944999999999453,
+          "maximumInclusiveMs": 0.30400000000000205
+        },
+        "enumeration>native.probe>native.addNode>native.crawl": {
+          "calls": 23,
+          "inclusiveMs": 10.386100000000027,
+          "exclusiveMs": 6.686000000000547,
+          "maximumInclusiveMs": 1.9989999999999952
+        },
+        "enumeration>native.probe>native.addNode>native.crawl>native.nodes": {
+          "calls": 12,
+          "inclusiveMs": 0.7551000000000272,
+          "exclusiveMs": 0.7551000000000272,
+          "maximumInclusiveMs": 0.3251000000000204
+        },
+        "enumeration>native.probe>native.addNode": {
+          "calls": 11,
+          "inclusiveMs": 25.560300000000012,
+          "exclusiveMs": 1.939299999999605,
+          "maximumInclusiveMs": 5.738299999999981
+        },
+        "enumeration>native.probe>native.hash": {
+          "calls": 11,
+          "inclusiveMs": 1.922100000000114,
+          "exclusiveMs": 1.922100000000114,
+          "maximumInclusiveMs": 0.3380999999999972
+        },
+        "enumeration>native.probe>featureReader>metrics.after": {
+          "calls": 11,
+          "inclusiveMs": 1.9996000000001288,
+          "exclusiveMs": 1.9996000000001288,
+          "maximumInclusiveMs": 0.34360000000000923
+        },
+        "enumeration>native.probe>featureReader>features.vector": {
+          "calls": 11,
+          "inclusiveMs": 0.2721999999999696,
+          "exclusiveMs": 0.2721999999999696,
+          "maximumInclusiveMs": 0.07869999999999777
+        },
+        "enumeration>native.probe>featureReader": {
+          "calls": 11,
+          "inclusiveMs": 2.493300000000062,
+          "exclusiveMs": 0.2214999999999634,
+          "maximumInclusiveMs": 0.5130000000000052
+        },
+        "enumeration>native.probe": {
+          "calls": 11,
+          "inclusiveMs": 31.0556,
+          "exclusiveMs": 1.0798999999998102,
+          "maximumInclusiveMs": 6.831999999999994
+        },
+        "enumeration>native.probe>native.addNode>native.threePointLimit": {
+          "calls": 5,
+          "inclusiveMs": 0.18240000000002965,
+          "exclusiveMs": 0.18240000000002965,
+          "maximumInclusiveMs": 0.05180000000001428
+        },
+        "enumeration": {
+          "calls": 1,
+          "inclusiveMs": 32.6883,
+          "exclusiveMs": 1.1757000000000346,
+          "maximumInclusiveMs": 32.6883
+        }
+      },
+      "enumerationInclusiveMs": 32.6883,
+      "exclusiveSumMs": 32.6883,
+      "exclusiveAccountingResidualMs": 0,
+      "largestExclusive": [
+        {
+          "name": "native.crawl",
+          "calls": 23,
+          "inclusiveMs": 10.386100000000027,
+          "exclusiveMs": 6.686000000000547,
+          "maximumInclusiveMs": 1.9989999999999952,
+          "share": 0.2045380151308128
+        },
+        {
+          "name": "native.restoreEdges",
+          "calls": 16,
+          "inclusiveMs": 8.908800000000042,
+          "exclusiveMs": 5.7141999999995505,
+          "maximumInclusiveMs": 2.56959999999998,
+          "share": 0.17480872361057476
+        },
+        {
+          "name": "native.canConnectWithBlocking",
+          "calls": 542,
+          "inclusiveMs": 3.7425000000009447,
+          "exclusiveMs": 3.7425000000009447,
+          "maximumInclusiveMs": 0.10400000000004184,
+          "share": 0.11449050577732538
+        },
+        {
+          "name": "native.crawlRays",
+          "calls": 396,
+          "inclusiveMs": 2.944999999999453,
+          "exclusiveMs": 2.944999999999453,
+          "maximumInclusiveMs": 0.30400000000000205,
+          "share": 0.0900933973317503
+        },
+        {
+          "name": "metrics.after",
+          "calls": 11,
+          "inclusiveMs": 1.9996000000001288,
+          "exclusiveMs": 1.9996000000001288,
+          "maximumInclusiveMs": 0.34360000000000923,
+          "share": 0.061171734229070615
+        },
+        {
+          "name": "native.addNode",
+          "calls": 11,
+          "inclusiveMs": 25.560300000000012,
+          "exclusiveMs": 1.939299999999605,
+          "maximumInclusiveMs": 5.738299999999981,
+          "share": 0.05932703750270296
+        },
+        {
+          "name": "native.hash",
+          "calls": 11,
+          "inclusiveMs": 1.922100000000114,
+          "exclusiveMs": 1.922100000000114,
+          "maximumInclusiveMs": 0.3380999999999972,
+          "share": 0.058800855351918396
+        },
+        {
+          "name": "edgeGeometry.cleanup",
+          "calls": 24,
+          "inclusiveMs": 1.783999999999935,
+          "exclusiveMs": 1.783999999999935,
+          "maximumInclusiveMs": 0.6009999999999991,
+          "share": 0.05457610215275603
+        },
+        {
+          "name": "enumeration",
+          "calls": 1,
+          "inclusiveMs": 32.6883,
+          "exclusiveMs": 1.1757000000000346,
+          "maximumInclusiveMs": 32.6883,
+          "share": 0.03596699736603111
+        },
+        {
+          "name": "native.probe",
+          "calls": 11,
+          "inclusiveMs": 31.0556,
+          "exclusiveMs": 1.0798999999998102,
+          "maximumInclusiveMs": 6.831999999999994,
+          "share": 0.03303628515400955
+        },
+        {
+          "name": "edgeGeometry.connectivity",
+          "calls": 6,
+          "inclusiveMs": 2.058299999999889,
+          "exclusiveMs": 0.9542999999999324,
+          "maximumInclusiveMs": 0.8034999999999854,
+          "share": 0.029193931773751847
+        },
+        {
+          "name": "native.nodes",
+          "calls": 13,
+          "inclusiveMs": 0.8232000000000141,
+          "exclusiveMs": 0.8232000000000141,
+          "maximumInclusiveMs": 0.3251000000000204,
+          "share": 0.02518332247317891
+        },
+        {
+          "name": "native.attack",
+          "calls": 11,
+          "inclusiveMs": 12.36409999999998,
+          "exclusiveMs": 0.7170000000000698,
+          "maximumInclusiveMs": 2.924599999999998,
+          "share": 0.021934453611844908
+        },
+        {
+          "name": "features.vector",
+          "calls": 11,
+          "inclusiveMs": 0.2721999999999696,
+          "exclusiveMs": 0.2721999999999696,
+          "maximumInclusiveMs": 0.07869999999999777,
+          "share": 0.008327138456266297
+        },
+        {
+          "name": "metrics.before",
+          "calls": 1,
+          "inclusiveMs": 0.22829999999999018,
+          "exclusiveMs": 0.22829999999999018,
+          "maximumInclusiveMs": 0.22829999999999018,
+          "share": 0.006984150292306122
+        },
+        {
+          "name": "featureReader",
+          "calls": 11,
+          "inclusiveMs": 2.493300000000062,
+          "exclusiveMs": 0.2214999999999634,
+          "maximumInclusiveMs": 0.5130000000000052,
+          "share": 0.006776124790826179
+        },
+        {
+          "name": "native.threePointLimit",
+          "calls": 5,
+          "inclusiveMs": 0.18240000000002965,
+          "exclusiveMs": 0.18240000000002965,
+          "maximumInclusiveMs": 0.05180000000001428,
+          "share": 0.005579978157323252
+        },
+        {
+          "name": "native.hashOrder",
+          "calls": 1,
+          "inclusiveMs": 0.16059999999998809,
+          "exclusiveMs": 0.16059999999998809,
+          "maximumInclusiveMs": 0.16059999999998809,
+          "share": 0.004913072873168323
+        },
+        {
+          "name": "native.protection",
+          "calls": 11,
+          "inclusiveMs": 0.1404999999999177,
+          "exclusiveMs": 0.1404999999999177,
+          "maximumInclusiveMs": 0.017699999999990723,
+          "share": 0.0042981739643822925
+        }
+      ],
+      "baselineDiagnostics": {
+        "potentialCandidates": 11,
+        "legalCandidates": 11,
+        "hashProbes": 11,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 11,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "observedDiagnostics": {
+        "potentialCandidates": 11,
+        "legalCandidates": 11,
+        "hashProbes": 11,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 11,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "allCandidatesAnd16FeaturesUnchanged": true,
+      "completeRuleStatesUnchanged": true,
+      "originalMethodsRestored": true,
+      "geometryGuardMethodsUntouched": true,
+      "elapsedMs": 87.07169999999999,
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\policy-enumeration-current-v1-r1\\p3-s15-t128-candidates.json",
+        "sha256": "588ad84a263ea80f473fe7551e2a9040c6334603759bb0a91eb4199a88465e75"
+      }
+    },
+    {
+      "players": 4,
+      "gridSize": 15,
+      "turnCount": 128,
+      "boardShape": "hexagon",
+      "fixtureStateSha256": "aebf592e4bcbdaeca211cb71b7707bd36809c20be41a86b5e2e1a2773d76c5d1",
+      "legalCandidates": 29,
+      "referenceEnumerationMs": 108.14519999999999,
+      "instrumentedWallMs": 88.09909999999996,
+      "totals": {
+        "metrics.before": {
+          "calls": 1,
+          "inclusiveMs": 0.23959999999999582,
+          "exclusiveMs": 0.23959999999999582,
+          "maximumInclusiveMs": 0.23959999999999582
+        },
+        "native.nodes": {
+          "calls": 40,
+          "inclusiveMs": 4.4092999999999165,
+          "exclusiveMs": 4.4092999999999165,
+          "maximumInclusiveMs": 0.32220000000000937
+        },
+        "native.hashOrder": {
+          "calls": 1,
+          "inclusiveMs": 0.33899999999999864,
+          "exclusiveMs": 0.33899999999999864,
+          "maximumInclusiveMs": 0.33899999999999864
+        },
+        "native.protection": {
+          "calls": 29,
+          "inclusiveMs": 0.3486000000002605,
+          "exclusiveMs": 0.3486000000002605,
+          "maximumInclusiveMs": 0.07850000000001955
+        },
+        "native.threePointLimit": {
+          "calls": 16,
+          "inclusiveMs": 0.19460000000003674,
+          "exclusiveMs": 0.19460000000003674,
+          "maximumInclusiveMs": 0.023300000000006094
+        },
+        "native.canConnectWithBlocking": {
+          "calls": 1476,
+          "inclusiveMs": 12.997199999999793,
+          "exclusiveMs": 12.997199999999793,
+          "maximumInclusiveMs": 1.9436000000000035
+        },
+        "native.attack": {
+          "calls": 29,
+          "inclusiveMs": 40.966000000000065,
+          "exclusiveMs": 3.2566000000001623,
+          "maximumInclusiveMs": 5.735199999999963
+        },
+        "native.crawlRays": {
+          "calls": 1736,
+          "inclusiveMs": 7.786300000001461,
+          "exclusiveMs": 7.786300000001461,
+          "maximumInclusiveMs": 0.39910000000003265
+        },
+        "native.crawl": {
+          "calls": 68,
+          "inclusiveMs": 24.260299999999972,
+          "exclusiveMs": 12.150899999998558,
+          "maximumInclusiveMs": 2.210700000000031
+        },
+        "native.addNode": {
+          "calls": 29,
+          "inclusiveMs": 69.53660000000002,
+          "exclusiveMs": 2.366100000000074,
+          "maximumInclusiveMs": 11.206799999999987
+        },
+        "native.hash": {
+          "calls": 29,
+          "inclusiveMs": 6.262099999999748,
+          "exclusiveMs": 6.262099999999748,
+          "maximumInclusiveMs": 0.4486999999999739
+        },
+        "metrics.after": {
+          "calls": 29,
+          "inclusiveMs": 7.679899999999918,
+          "exclusiveMs": 7.679899999999918,
+          "maximumInclusiveMs": 0.5688000000000102
+        },
+        "features.vector": {
+          "calls": 29,
+          "inclusiveMs": 0.5004999999999882,
+          "exclusiveMs": 0.5004999999999882,
+          "maximumInclusiveMs": 0.06839999999999691
+        },
+        "featureReader": {
+          "calls": 29,
+          "inclusiveMs": 8.414400000000114,
+          "exclusiveMs": 0.23400000000020782,
+          "maximumInclusiveMs": 0.6607000000000198
+        },
+        "native.probe": {
+          "calls": 29,
+          "inclusiveMs": 86.7165,
+          "exclusiveMs": 2.503400000000113,
+          "maximumInclusiveMs": 12.005600000000015
+        },
+        "edgeGeometry.cleanup": {
+          "calls": 65,
+          "inclusiveMs": 6.093299999999999,
+          "exclusiveMs": 6.093299999999999,
+          "maximumInclusiveMs": 1.3655999999999722
+        },
+        "edgeGeometry.connectivity": {
+          "calls": 13,
+          "inclusiveMs": 8.25470000000007,
+          "exclusiveMs": 5.976600000000019,
+          "maximumInclusiveMs": 3.8512000000000057
+        },
+        "native.restoreEdges": {
+          "calls": 44,
+          "inclusiveMs": 25.639499999999884,
+          "exclusiveMs": 14.043299999999704,
+          "maximumInclusiveMs": 3.625699999999995
+        },
+        "enumeration": {
+          "calls": 1,
+          "inclusiveMs": 88.06850000000003,
+          "exclusiveMs": 0.6872000000000753,
+          "maximumInclusiveMs": 88.06850000000003
+        }
+      },
+      "callPaths": {
+        "enumeration>metrics.before": {
+          "calls": 1,
+          "inclusiveMs": 0.23959999999999582,
+          "exclusiveMs": 0.23959999999999582,
+          "maximumInclusiveMs": 0.23959999999999582
+        },
+        "enumeration>native.nodes": {
+          "calls": 1,
+          "inclusiveMs": 0.08619999999996253,
+          "exclusiveMs": 0.08619999999996253,
+          "maximumInclusiveMs": 0.08619999999996253
+        },
+        "enumeration>native.hashOrder": {
+          "calls": 1,
+          "inclusiveMs": 0.33899999999999864,
+          "exclusiveMs": 0.33899999999999864,
+          "maximumInclusiveMs": 0.33899999999999864
+        },
+        "enumeration>native.probe>native.addNode>native.protection": {
+          "calls": 29,
+          "inclusiveMs": 0.3486000000002605,
+          "exclusiveMs": 0.3486000000002605,
+          "maximumInclusiveMs": 0.07850000000001955
+        },
+        "enumeration>native.probe>native.addNode>native.threePointLimit": {
+          "calls": 16,
+          "inclusiveMs": 0.19460000000003674,
+          "exclusiveMs": 0.19460000000003674,
+          "maximumInclusiveMs": 0.023300000000006094
+        },
+        "enumeration>native.probe>native.addNode>native.canConnectWithBlocking": {
+          "calls": 493,
+          "inclusiveMs": 1.4009999999996126,
+          "exclusiveMs": 1.4009999999996126,
+          "maximumInclusiveMs": 0.12210000000004584
+        },
+        "enumeration>native.probe>native.addNode>native.attack": {
+          "calls": 29,
+          "inclusiveMs": 40.966000000000065,
+          "exclusiveMs": 3.2566000000001623,
+          "maximumInclusiveMs": 5.735199999999963
+        },
+        "enumeration>native.probe>native.addNode>native.crawl>native.crawlRays": {
+          "calls": 1736,
+          "inclusiveMs": 7.786300000001461,
+          "exclusiveMs": 7.786300000001461,
+          "maximumInclusiveMs": 0.39910000000003265
+        },
+        "enumeration>native.probe>native.addNode>native.crawl": {
+          "calls": 68,
+          "inclusiveMs": 24.260299999999972,
+          "exclusiveMs": 12.150899999998558,
+          "maximumInclusiveMs": 2.210700000000031
+        },
+        "enumeration>native.probe>native.addNode": {
+          "calls": 29,
+          "inclusiveMs": 69.53660000000002,
+          "exclusiveMs": 2.366100000000074,
+          "maximumInclusiveMs": 11.206799999999987
+        },
+        "enumeration>native.probe>native.hash": {
+          "calls": 29,
+          "inclusiveMs": 6.262099999999748,
+          "exclusiveMs": 6.262099999999748,
+          "maximumInclusiveMs": 0.4486999999999739
+        },
+        "enumeration>native.probe>featureReader>metrics.after": {
+          "calls": 29,
+          "inclusiveMs": 7.679899999999918,
+          "exclusiveMs": 7.679899999999918,
+          "maximumInclusiveMs": 0.5688000000000102
+        },
+        "enumeration>native.probe>featureReader>features.vector": {
+          "calls": 29,
+          "inclusiveMs": 0.5004999999999882,
+          "exclusiveMs": 0.5004999999999882,
+          "maximumInclusiveMs": 0.06839999999999691
+        },
+        "enumeration>native.probe>featureReader": {
+          "calls": 29,
+          "inclusiveMs": 8.414400000000114,
+          "exclusiveMs": 0.23400000000020782,
+          "maximumInclusiveMs": 0.6607000000000198
+        },
+        "enumeration>native.probe": {
+          "calls": 29,
+          "inclusiveMs": 86.7165,
+          "exclusiveMs": 2.503400000000113,
+          "maximumInclusiveMs": 12.005600000000015
+        },
+        "enumeration>native.probe>native.addNode>native.attack>edgeGeometry.connectivity>edgeGeometry.cleanup": {
+          "calls": 13,
+          "inclusiveMs": 2.2781000000000518,
+          "exclusiveMs": 2.2781000000000518,
+          "maximumInclusiveMs": 1.3655999999999722
+        },
+        "enumeration>native.probe>native.addNode>native.attack>edgeGeometry.connectivity": {
+          "calls": 13,
+          "inclusiveMs": 8.25470000000007,
+          "exclusiveMs": 5.976600000000019,
+          "maximumInclusiveMs": 3.8512000000000057
+        },
+        "enumeration>native.probe>native.addNode>native.attack>edgeGeometry.cleanup": {
+          "calls": 52,
+          "inclusiveMs": 3.8151999999999475,
+          "exclusiveMs": 3.8151999999999475,
+          "maximumInclusiveMs": 0.6046999999999798
+        },
+        "enumeration>native.probe>native.addNode>native.attack>native.restoreEdges": {
+          "calls": 44,
+          "inclusiveMs": 25.639499999999884,
+          "exclusiveMs": 14.043299999999704,
+          "maximumInclusiveMs": 3.625699999999995
+        },
+        "enumeration>native.probe>native.addNode>native.attack>native.restoreEdges>native.canConnectWithBlocking": {
+          "calls": 983,
+          "inclusiveMs": 11.59620000000018,
+          "exclusiveMs": 11.59620000000018,
+          "maximumInclusiveMs": 1.9436000000000035
+        },
+        "enumeration>native.probe>native.addNode>native.crawl>native.nodes": {
+          "calls": 39,
+          "inclusiveMs": 4.323099999999954,
+          "exclusiveMs": 4.323099999999954,
+          "maximumInclusiveMs": 0.32220000000000937
+        },
+        "enumeration": {
+          "calls": 1,
+          "inclusiveMs": 88.06850000000003,
+          "exclusiveMs": 0.6872000000000753,
+          "maximumInclusiveMs": 88.06850000000003
+        }
+      },
+      "enumerationInclusiveMs": 88.06850000000003,
+      "exclusiveSumMs": 88.06850000000003,
+      "exclusiveAccountingResidualMs": 0,
+      "largestExclusive": [
+        {
+          "name": "native.restoreEdges",
+          "calls": 44,
+          "inclusiveMs": 25.639499999999884,
+          "exclusiveMs": 14.043299999999704,
+          "maximumInclusiveMs": 3.625699999999995,
+          "share": 0.15945883034228697
+        },
+        {
+          "name": "native.canConnectWithBlocking",
+          "calls": 1476,
+          "inclusiveMs": 12.997199999999793,
+          "exclusiveMs": 12.997199999999793,
+          "maximumInclusiveMs": 1.9436000000000035,
+          "share": 0.14758057648307613
+        },
+        {
+          "name": "native.crawl",
+          "calls": 68,
+          "inclusiveMs": 24.260299999999972,
+          "exclusiveMs": 12.150899999998558,
+          "maximumInclusiveMs": 2.210700000000031,
+          "share": 0.1379710112014915
+        },
+        {
+          "name": "native.crawlRays",
+          "calls": 1736,
+          "inclusiveMs": 7.786300000001461,
+          "exclusiveMs": 7.786300000001461,
+          "maximumInclusiveMs": 0.39910000000003265,
+          "share": 0.08841186122167924
+        },
+        {
+          "name": "metrics.after",
+          "calls": 29,
+          "inclusiveMs": 7.679899999999918,
+          "exclusiveMs": 7.679899999999918,
+          "maximumInclusiveMs": 0.5688000000000102,
+          "share": 0.08720371074788279
+        },
+        {
+          "name": "native.hash",
+          "calls": 29,
+          "inclusiveMs": 6.262099999999748,
+          "exclusiveMs": 6.262099999999748,
+          "maximumInclusiveMs": 0.4486999999999739,
+          "share": 0.07110487858882286
+        },
+        {
+          "name": "edgeGeometry.cleanup",
+          "calls": 65,
+          "inclusiveMs": 6.093299999999999,
+          "exclusiveMs": 6.093299999999999,
+          "maximumInclusiveMs": 1.3655999999999722,
+          "share": 0.0691881887394471
+        },
+        {
+          "name": "edgeGeometry.connectivity",
+          "calls": 13,
+          "inclusiveMs": 8.25470000000007,
+          "exclusiveMs": 5.976600000000019,
+          "maximumInclusiveMs": 3.8512000000000057,
+          "share": 0.06786308384950371
+        },
+        {
+          "name": "native.nodes",
+          "calls": 40,
+          "inclusiveMs": 4.4092999999999165,
+          "exclusiveMs": 4.4092999999999165,
+          "maximumInclusiveMs": 0.32220000000000937,
+          "share": 0.05006670943640365
+        },
+        {
+          "name": "native.attack",
+          "calls": 29,
+          "inclusiveMs": 40.966000000000065,
+          "exclusiveMs": 3.2566000000001623,
+          "maximumInclusiveMs": 5.735199999999963,
+          "share": 0.03697803414387847
+        },
+        {
+          "name": "native.probe",
+          "calls": 29,
+          "inclusiveMs": 86.7165,
+          "exclusiveMs": 2.503400000000113,
+          "maximumInclusiveMs": 12.005600000000015,
+          "share": 0.028425600526863885
+        },
+        {
+          "name": "native.addNode",
+          "calls": 29,
+          "inclusiveMs": 69.53660000000002,
+          "exclusiveMs": 2.366100000000074,
+          "maximumInclusiveMs": 11.206799999999987,
+          "share": 0.02686658680459044
+        },
+        {
+          "name": "enumeration",
+          "calls": 1,
+          "inclusiveMs": 88.06850000000003,
+          "exclusiveMs": 0.6872000000000753,
+          "maximumInclusiveMs": 88.06850000000003,
+          "share": 0.007803016969745994
+        },
+        {
+          "name": "features.vector",
+          "calls": 29,
+          "inclusiveMs": 0.5004999999999882,
+          "exclusiveMs": 0.5004999999999882,
+          "maximumInclusiveMs": 0.06839999999999691,
+          "share": 0.005683076241788926
+        },
+        {
+          "name": "native.protection",
+          "calls": 29,
+          "inclusiveMs": 0.3486000000002605,
+          "exclusiveMs": 0.3486000000002605,
+          "maximumInclusiveMs": 0.07850000000001955,
+          "share": 0.0039582824733049886
+        },
+        {
+          "name": "native.hashOrder",
+          "calls": 1,
+          "inclusiveMs": 0.33899999999999864,
+          "exclusiveMs": 0.33899999999999864,
+          "maximumInclusiveMs": 0.33899999999999864,
+          "share": 0.00384927641551745
+        },
+        {
+          "name": "metrics.before",
+          "calls": 1,
+          "inclusiveMs": 0.23959999999999582,
+          "exclusiveMs": 0.23959999999999582,
+          "maximumInclusiveMs": 0.23959999999999582,
+          "share": 0.0027206095255397304
+        },
+        {
+          "name": "featureReader",
+          "calls": 29,
+          "inclusiveMs": 8.414400000000114,
+          "exclusiveMs": 0.23400000000020782,
+          "maximumInclusiveMs": 0.6607000000000198,
+          "share": 0.002657022658501141
+        },
+        {
+          "name": "native.threePointLimit",
+          "calls": 16,
+          "inclusiveMs": 0.19460000000003674,
+          "exclusiveMs": 0.19460000000003674,
+          "maximumInclusiveMs": 0.023300000000006094,
+          "share": 0.0022096436296750446
+        }
+      ],
+      "baselineDiagnostics": {
+        "potentialCandidates": 29,
+        "legalCandidates": 29,
+        "hashProbes": 29,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 29,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "observedDiagnostics": {
+        "potentialCandidates": 29,
+        "legalCandidates": 29,
+        "hashProbes": 29,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 29,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "allCandidatesAnd16FeaturesUnchanged": true,
+      "completeRuleStatesUnchanged": true,
+      "originalMethodsRestored": true,
+      "geometryGuardMethodsUntouched": true,
+      "elapsedMs": 231.72939999999994,
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\policy-enumeration-current-v1-r1\\p4-s15-t128-candidates.json",
+        "sha256": "c0c7b4d48e3be92a01cc9d5140423ec4fba20b44f552033c2c031e3698485b4d"
+      }
+    },
+    {
+      "players": 5,
+      "gridSize": 15,
+      "turnCount": 128,
+      "boardShape": "hexagon",
+      "fixtureStateSha256": "a9ad3e13633764b1ccf58efd6be8c7c3bc91e5c3e3ae7429f0a4e993801d12a9",
+      "legalCandidates": 109,
+      "referenceEnumerationMs": 142.4529,
+      "instrumentedWallMs": 160.71230000000003,
+      "totals": {
+        "metrics.before": {
+          "calls": 1,
+          "inclusiveMs": 0.3264000000000351,
+          "exclusiveMs": 0.3264000000000351,
+          "maximumInclusiveMs": 0.3264000000000351
+        },
+        "native.nodes": {
+          "calls": 73,
+          "inclusiveMs": 8.637100000000032,
+          "exclusiveMs": 8.637100000000032,
+          "maximumInclusiveMs": 0.3120999999999867
+        },
+        "native.hashOrder": {
+          "calls": 1,
+          "inclusiveMs": 0.377399999999966,
+          "exclusiveMs": 0.377399999999966,
+          "maximumInclusiveMs": 0.377399999999966
+        },
+        "native.protection": {
+          "calls": 109,
+          "inclusiveMs": 0.8367000000002918,
+          "exclusiveMs": 0.8367000000002918,
+          "maximumInclusiveMs": 0.048900000000003274
+        },
+        "native.canConnectWithBlocking": {
+          "calls": 3439,
+          "inclusiveMs": 6.1247999999977765,
+          "exclusiveMs": 6.1247999999977765,
+          "maximumInclusiveMs": 0.11770000000001346
+        },
+        "edgeGeometry.cleanup": {
+          "calls": 108,
+          "inclusiveMs": 5.246600000000512,
+          "exclusiveMs": 5.246600000000512,
+          "maximumInclusiveMs": 0.40459999999995944
+        },
+        "edgeGeometry.connectivity": {
+          "calls": 18,
+          "inclusiveMs": 2.8859999999999673,
+          "exclusiveMs": 1.6125999999999294,
+          "maximumInclusiveMs": 0.5812000000000808
+        },
+        "native.restoreEdges": {
+          "calls": 90,
+          "inclusiveMs": 8.496200000000272,
+          "exclusiveMs": 5.694800000001237,
+          "maximumInclusiveMs": 1.098600000000033
+        },
+        "native.attack": {
+          "calls": 109,
+          "inclusiveMs": 18.95970000000102,
+          "exclusiveMs": 3.6043000000003076,
+          "maximumInclusiveMs": 3.050700000000006
+        },
+        "native.crawlRays": {
+          "calls": 4386,
+          "inclusiveMs": 13.248300000001336,
+          "exclusiveMs": 13.248300000001336,
+          "maximumInclusiveMs": 1.4388999999999896
+        },
+        "native.crawl": {
+          "calls": 181,
+          "inclusiveMs": 49.448800000000006,
+          "exclusiveMs": 27.693799999998646,
+          "maximumInclusiveMs": 3.0995000000000346
+        },
+        "native.addNode": {
+          "calls": 109,
+          "inclusiveMs": 83.7842999999998,
+          "exclusiveMs": 10.100799999999595,
+          "maximumInclusiveMs": 10.910399999999981
+        },
+        "native.hash": {
+          "calls": 109,
+          "inclusiveMs": 25.28099999999904,
+          "exclusiveMs": 25.28099999999904,
+          "maximumInclusiveMs": 1.1073000000000093
+        },
+        "metrics.after": {
+          "calls": 109,
+          "inclusiveMs": 36.60430000000008,
+          "exclusiveMs": 36.60430000000008,
+          "maximumInclusiveMs": 2.8204000000000633
+        },
+        "features.vector": {
+          "calls": 109,
+          "inclusiveMs": 2.4140999999998485,
+          "exclusiveMs": 2.4140999999998485,
+          "maximumInclusiveMs": 0.13209999999992306
+        },
+        "featureReader": {
+          "calls": 109,
+          "inclusiveMs": 40.40040000000022,
+          "exclusiveMs": 1.3820000000002892,
+          "maximumInclusiveMs": 2.89020000000005
+        },
+        "native.probe": {
+          "calls": 109,
+          "inclusiveMs": 158.11829999999952,
+          "exclusiveMs": 8.652600000000461,
+          "maximumInclusiveMs": 11.769799999999918
+        },
+        "native.threePointLimit": {
+          "calls": 91,
+          "inclusiveMs": 1.1149000000001479,
+          "exclusiveMs": 1.1149000000001479,
+          "maximumInclusiveMs": 0.023099999999999454
+        },
+        "enumeration": {
+          "calls": 1,
+          "inclusiveMs": 160.6961,
+          "exclusiveMs": 1.7436000000004697,
+          "maximumInclusiveMs": 160.6961
+        }
+      },
+      "callPaths": {
+        "enumeration>metrics.before": {
+          "calls": 1,
+          "inclusiveMs": 0.3264000000000351,
+          "exclusiveMs": 0.3264000000000351,
+          "maximumInclusiveMs": 0.3264000000000351
+        },
+        "enumeration>native.nodes": {
+          "calls": 1,
+          "inclusiveMs": 0.13040000000000873,
+          "exclusiveMs": 0.13040000000000873,
+          "maximumInclusiveMs": 0.13040000000000873
+        },
+        "enumeration>native.hashOrder": {
+          "calls": 1,
+          "inclusiveMs": 0.377399999999966,
+          "exclusiveMs": 0.377399999999966,
+          "maximumInclusiveMs": 0.377399999999966
+        },
+        "enumeration>native.probe>native.addNode>native.protection": {
+          "calls": 109,
+          "inclusiveMs": 0.8367000000002918,
+          "exclusiveMs": 0.8367000000002918,
+          "maximumInclusiveMs": 0.048900000000003274
+        },
+        "enumeration>native.probe>native.addNode>native.canConnectWithBlocking": {
+          "calls": 2834,
+          "inclusiveMs": 3.323399999998742,
+          "exclusiveMs": 3.323399999998742,
+          "maximumInclusiveMs": 0.11770000000001346
+        },
+        "enumeration>native.probe>native.addNode>native.attack>edgeGeometry.connectivity>edgeGeometry.cleanup": {
+          "calls": 18,
+          "inclusiveMs": 1.2734000000000378,
+          "exclusiveMs": 1.2734000000000378,
+          "maximumInclusiveMs": 0.391399999999976
+        },
+        "enumeration>native.probe>native.addNode>native.attack>edgeGeometry.connectivity": {
+          "calls": 18,
+          "inclusiveMs": 2.8859999999999673,
+          "exclusiveMs": 1.6125999999999294,
+          "maximumInclusiveMs": 0.5812000000000808
+        },
+        "enumeration>native.probe>native.addNode>native.attack>edgeGeometry.cleanup": {
+          "calls": 90,
+          "inclusiveMs": 3.9732000000004746,
+          "exclusiveMs": 3.9732000000004746,
+          "maximumInclusiveMs": 0.40459999999995944
+        },
+        "enumeration>native.probe>native.addNode>native.attack>native.restoreEdges": {
+          "calls": 90,
+          "inclusiveMs": 8.496200000000272,
+          "exclusiveMs": 5.694800000001237,
+          "maximumInclusiveMs": 1.098600000000033
+        },
+        "enumeration>native.probe>native.addNode>native.attack>native.restoreEdges>native.canConnectWithBlocking": {
+          "calls": 605,
+          "inclusiveMs": 2.8013999999990347,
+          "exclusiveMs": 2.8013999999990347,
+          "maximumInclusiveMs": 0.06290000000001328
+        },
+        "enumeration>native.probe>native.addNode>native.attack": {
+          "calls": 109,
+          "inclusiveMs": 18.95970000000102,
+          "exclusiveMs": 3.6043000000003076,
+          "maximumInclusiveMs": 3.050700000000006
+        },
+        "enumeration>native.probe>native.addNode>native.crawl>native.crawlRays": {
+          "calls": 4386,
+          "inclusiveMs": 13.248300000001336,
+          "exclusiveMs": 13.248300000001336,
+          "maximumInclusiveMs": 1.4388999999999896
+        },
+        "enumeration>native.probe>native.addNode>native.crawl": {
+          "calls": 181,
+          "inclusiveMs": 49.448800000000006,
+          "exclusiveMs": 27.693799999998646,
+          "maximumInclusiveMs": 3.0995000000000346
+        },
+        "enumeration>native.probe>native.addNode>native.crawl>native.nodes": {
+          "calls": 72,
+          "inclusiveMs": 8.506700000000023,
+          "exclusiveMs": 8.506700000000023,
+          "maximumInclusiveMs": 0.3120999999999867
+        },
+        "enumeration>native.probe>native.addNode": {
+          "calls": 109,
+          "inclusiveMs": 83.7842999999998,
+          "exclusiveMs": 10.100799999999595,
+          "maximumInclusiveMs": 10.910399999999981
+        },
+        "enumeration>native.probe>native.hash": {
+          "calls": 109,
+          "inclusiveMs": 25.28099999999904,
+          "exclusiveMs": 25.28099999999904,
+          "maximumInclusiveMs": 1.1073000000000093
+        },
+        "enumeration>native.probe>featureReader>metrics.after": {
+          "calls": 109,
+          "inclusiveMs": 36.60430000000008,
+          "exclusiveMs": 36.60430000000008,
+          "maximumInclusiveMs": 2.8204000000000633
+        },
+        "enumeration>native.probe>featureReader>features.vector": {
+          "calls": 109,
+          "inclusiveMs": 2.4140999999998485,
+          "exclusiveMs": 2.4140999999998485,
+          "maximumInclusiveMs": 0.13209999999992306
+        },
+        "enumeration>native.probe>featureReader": {
+          "calls": 109,
+          "inclusiveMs": 40.40040000000022,
+          "exclusiveMs": 1.3820000000002892,
+          "maximumInclusiveMs": 2.89020000000005
+        },
+        "enumeration>native.probe": {
+          "calls": 109,
+          "inclusiveMs": 158.11829999999952,
+          "exclusiveMs": 8.652600000000461,
+          "maximumInclusiveMs": 11.769799999999918
+        },
+        "enumeration>native.probe>native.addNode>native.threePointLimit": {
+          "calls": 91,
+          "inclusiveMs": 1.1149000000001479,
+          "exclusiveMs": 1.1149000000001479,
+          "maximumInclusiveMs": 0.023099999999999454
+        },
+        "enumeration": {
+          "calls": 1,
+          "inclusiveMs": 160.6961,
+          "exclusiveMs": 1.7436000000004697,
+          "maximumInclusiveMs": 160.6961
+        }
+      },
+      "enumerationInclusiveMs": 160.6961,
+      "exclusiveSumMs": 160.6961,
+      "exclusiveAccountingResidualMs": 0,
+      "largestExclusive": [
+        {
+          "name": "metrics.after",
+          "calls": 109,
+          "inclusiveMs": 36.60430000000008,
+          "exclusiveMs": 36.60430000000008,
+          "maximumInclusiveMs": 2.8204000000000633,
+          "share": 0.22778586412489213
+        },
+        {
+          "name": "native.crawl",
+          "calls": 181,
+          "inclusiveMs": 49.448800000000006,
+          "exclusiveMs": 27.693799999998646,
+          "maximumInclusiveMs": 3.0995000000000346,
+          "share": 0.1723364786077487
+        },
+        {
+          "name": "native.hash",
+          "calls": 109,
+          "inclusiveMs": 25.28099999999904,
+          "exclusiveMs": 25.28099999999904,
+          "maximumInclusiveMs": 1.1073000000000093,
+          "share": 0.15732180183588176
+        },
+        {
+          "name": "native.crawlRays",
+          "calls": 4386,
+          "inclusiveMs": 13.248300000001336,
+          "exclusiveMs": 13.248300000001336,
+          "maximumInclusiveMs": 1.4388999999999896,
+          "share": 0.08244319557227174
+        },
+        {
+          "name": "native.addNode",
+          "calls": 109,
+          "inclusiveMs": 83.7842999999998,
+          "exclusiveMs": 10.100799999999595,
+          "maximumInclusiveMs": 10.910399999999981,
+          "share": 0.06285653478833397
+        },
+        {
+          "name": "native.probe",
+          "calls": 109,
+          "inclusiveMs": 158.11829999999952,
+          "exclusiveMs": 8.652600000000461,
+          "maximumInclusiveMs": 11.769799999999918,
+          "share": 0.053844492803499656
+        },
+        {
+          "name": "native.nodes",
+          "calls": 73,
+          "inclusiveMs": 8.637100000000032,
+          "exclusiveMs": 8.637100000000032,
+          "maximumInclusiveMs": 0.3120999999999867,
+          "share": 0.05374803744459282
+        },
+        {
+          "name": "native.canConnectWithBlocking",
+          "calls": 3439,
+          "inclusiveMs": 6.1247999999977765,
+          "exclusiveMs": 6.1247999999977765,
+          "maximumInclusiveMs": 0.11770000000001346,
+          "share": 0.03811417949780845
+        },
+        {
+          "name": "native.restoreEdges",
+          "calls": 90,
+          "inclusiveMs": 8.496200000000272,
+          "exclusiveMs": 5.694800000001237,
+          "maximumInclusiveMs": 1.098600000000033,
+          "share": 0.03543832115403695
+        },
+        {
+          "name": "edgeGeometry.cleanup",
+          "calls": 108,
+          "inclusiveMs": 5.246600000000512,
+          "exclusiveMs": 5.246600000000512,
+          "maximumInclusiveMs": 0.40459999999995944,
+          "share": 0.032649205550106766
+        },
+        {
+          "name": "native.attack",
+          "calls": 109,
+          "inclusiveMs": 18.95970000000102,
+          "exclusiveMs": 3.6043000000003076,
+          "maximumInclusiveMs": 3.050700000000006,
+          "share": 0.022429293554730372
+        },
+        {
+          "name": "features.vector",
+          "calls": 109,
+          "inclusiveMs": 2.4140999999998485,
+          "exclusiveMs": 2.4140999999998485,
+          "maximumInclusiveMs": 0.13209999999992306,
+          "share": 0.01502276657616363
+        },
+        {
+          "name": "enumeration",
+          "calls": 1,
+          "inclusiveMs": 160.6961,
+          "exclusiveMs": 1.7436000000004697,
+          "maximumInclusiveMs": 160.6961,
+          "share": 0.010850294437764635
+        },
+        {
+          "name": "edgeGeometry.connectivity",
+          "calls": 18,
+          "inclusiveMs": 2.8859999999999673,
+          "exclusiveMs": 1.6125999999999294,
+          "maximumInclusiveMs": 0.5812000000000808,
+          "share": 0.010035091081861534
+        },
+        {
+          "name": "featureReader",
+          "calls": 109,
+          "inclusiveMs": 40.40040000000022,
+          "exclusiveMs": 1.3820000000002892,
+          "maximumInclusiveMs": 2.89020000000005,
+          "share": 0.008600084258424998
+        },
+        {
+          "name": "native.threePointLimit",
+          "calls": 91,
+          "inclusiveMs": 1.1149000000001479,
+          "exclusiveMs": 1.1149000000001479,
+          "maximumInclusiveMs": 0.023099999999999454,
+          "share": 0.006937940622081979
+        },
+        {
+          "name": "native.protection",
+          "calls": 109,
+          "inclusiveMs": 0.8367000000002918,
+          "exclusiveMs": 0.8367000000002918,
+          "maximumInclusiveMs": 0.048900000000003274,
+          "share": 0.00520672250291259
+        },
+        {
+          "name": "native.hashOrder",
+          "calls": 1,
+          "inclusiveMs": 0.377399999999966,
+          "exclusiveMs": 0.377399999999966,
+          "maximumInclusiveMs": 0.377399999999966,
+          "share": 0.0023485324161567453
+        },
+        {
+          "name": "metrics.before",
+          "calls": 1,
+          "inclusiveMs": 0.3264000000000351,
+          "exclusiveMs": 0.3264000000000351,
+          "maximumInclusiveMs": 0.3264000000000351,
+          "share": 0.00203116317073056
+        }
+      ],
+      "baselineDiagnostics": {
+        "potentialCandidates": 109,
+        "legalCandidates": 109,
+        "hashProbes": 109,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 109,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "observedDiagnostics": {
+        "potentialCandidates": 109,
+        "legalCandidates": 109,
+        "hashProbes": 109,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 109,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "allCandidatesAnd16FeaturesUnchanged": true,
+      "completeRuleStatesUnchanged": true,
+      "originalMethodsRestored": true,
+      "geometryGuardMethodsUntouched": true,
+      "elapsedMs": 329.26429999999993,
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\policy-enumeration-current-v1-r1\\p5-s15-t128-candidates.json",
+        "sha256": "32fb11becd20a2024d2220b587a9c26e3579cfb14a248b149268c3f9a389a2cc"
+      }
+    },
+    {
+      "players": 6,
+      "gridSize": 15,
+      "turnCount": 128,
+      "boardShape": "hexagon",
+      "fixtureStateSha256": "a489abdce55569c871ac5701e9a965d5f0134866eac1d08e015f1a9bf494bd4d",
+      "legalCandidates": 91,
+      "referenceEnumerationMs": 94.85410000000002,
+      "instrumentedWallMs": 97.81950000000006,
+      "totals": {
+        "metrics.before": {
+          "calls": 1,
+          "inclusiveMs": 0.23040000000003147,
+          "exclusiveMs": 0.23040000000003147,
+          "maximumInclusiveMs": 0.23040000000003147
+        },
+        "native.nodes": {
+          "calls": 86,
+          "inclusiveMs": 7.840399999999363,
+          "exclusiveMs": 7.840399999999363,
+          "maximumInclusiveMs": 0.14819999999986067
+        },
+        "native.hashOrder": {
+          "calls": 1,
+          "inclusiveMs": 0.18989999999996598,
+          "exclusiveMs": 0.18989999999996598,
+          "maximumInclusiveMs": 0.18989999999996598
+        },
+        "native.protection": {
+          "calls": 91,
+          "inclusiveMs": 0.5703999999997222,
+          "exclusiveMs": 0.5703999999997222,
+          "maximumInclusiveMs": 0.01630000000000109
+        },
+        "native.canConnectWithBlocking": {
+          "calls": 2390,
+          "inclusiveMs": 3.8217000000031476,
+          "exclusiveMs": 3.8217000000031476,
+          "maximumInclusiveMs": 0.06860000000006039
+        },
+        "edgeGeometry.cleanup": {
+          "calls": 119,
+          "inclusiveMs": 3.2218000000002576,
+          "exclusiveMs": 3.2218000000002576,
+          "maximumInclusiveMs": 0.3221999999999525
+        },
+        "edgeGeometry.connectivity": {
+          "calls": 17,
+          "inclusiveMs": 1.5877000000002681,
+          "exclusiveMs": 0.9740000000005011,
+          "maximumInclusiveMs": 0.39980000000002747
+        },
+        "native.restoreEdges": {
+          "calls": 98,
+          "inclusiveMs": 5.354899999998906,
+          "exclusiveMs": 3.4219999999986612,
+          "maximumInclusiveMs": 0.7241999999999962
+        },
+        "native.attack": {
+          "calls": 91,
+          "inclusiveMs": 13.717799999999897,
+          "exclusiveMs": 4.167100000000232,
+          "maximumInclusiveMs": 1.852800000000002
+        },
+        "native.crawlRays": {
+          "calls": 3632,
+          "inclusiveMs": 6.2272999999979675,
+          "exclusiveMs": 6.2272999999979675,
+          "maximumInclusiveMs": 0.19839999999999236
+        },
+        "native.crawl": {
+          "calls": 176,
+          "inclusiveMs": 29.717900000001237,
+          "exclusiveMs": 15.727100000003816,
+          "maximumInclusiveMs": 0.7500999999999749
+        },
+        "native.addNode": {
+          "calls": 91,
+          "inclusiveMs": 51.766899999999055,
+          "exclusiveMs": 5.031199999995806,
+          "maximumInclusiveMs": 5.06919999999991
+        },
+        "native.hash": {
+          "calls": 91,
+          "inclusiveMs": 16.11359999999968,
+          "exclusiveMs": 16.11359999999968,
+          "maximumInclusiveMs": 0.3630999999999176
+        },
+        "metrics.after": {
+          "calls": 91,
+          "inclusiveMs": 19.210500000000252,
+          "exclusiveMs": 19.210500000000252,
+          "maximumInclusiveMs": 0.35540000000003147
+        },
+        "features.vector": {
+          "calls": 91,
+          "inclusiveMs": 1.4716999999999416,
+          "exclusiveMs": 1.4716999999999416,
+          "maximumInclusiveMs": 0.07230000000004111
+        },
+        "featureReader": {
+          "calls": 91,
+          "inclusiveMs": 21.500699999999938,
+          "exclusiveMs": 0.8184999999997444,
+          "maximumInclusiveMs": 0.3949999999999818
+        },
+        "native.probe": {
+          "calls": 91,
+          "inclusiveMs": 96.29379999999878,
+          "exclusiveMs": 6.912600000000111,
+          "maximumInclusiveMs": 5.69909999999993
+        },
+        "native.threePointLimit": {
+          "calls": 74,
+          "inclusiveMs": 0.84079999999949,
+          "exclusiveMs": 0.84079999999949,
+          "maximumInclusiveMs": 0.11130000000002838
+        },
+        "enumeration": {
+          "calls": 1,
+          "inclusiveMs": 97.81010000000003,
+          "exclusiveMs": 1.0191000000013446,
+          "maximumInclusiveMs": 97.81010000000003
+        }
+      },
+      "callPaths": {
+        "enumeration>metrics.before": {
+          "calls": 1,
+          "inclusiveMs": 0.23040000000003147,
+          "exclusiveMs": 0.23040000000003147,
+          "maximumInclusiveMs": 0.23040000000003147
+        },
+        "enumeration>native.nodes": {
+          "calls": 1,
+          "inclusiveMs": 0.0768999999999096,
+          "exclusiveMs": 0.0768999999999096,
+          "maximumInclusiveMs": 0.0768999999999096
+        },
+        "enumeration>native.hashOrder": {
+          "calls": 1,
+          "inclusiveMs": 0.18989999999996598,
+          "exclusiveMs": 0.18989999999996598,
+          "maximumInclusiveMs": 0.18989999999996598
+        },
+        "enumeration>native.probe>native.addNode>native.protection": {
+          "calls": 91,
+          "inclusiveMs": 0.5703999999997222,
+          "exclusiveMs": 0.5703999999997222,
+          "maximumInclusiveMs": 0.01630000000000109
+        },
+        "enumeration>native.probe>native.addNode>native.canConnectWithBlocking": {
+          "calls": 1911,
+          "inclusiveMs": 1.8888000000029024,
+          "exclusiveMs": 1.8888000000029024,
+          "maximumInclusiveMs": 0.06860000000006039
+        },
+        "enumeration>native.probe>native.addNode>native.attack>edgeGeometry.connectivity>edgeGeometry.cleanup": {
+          "calls": 17,
+          "inclusiveMs": 0.613699999999767,
+          "exclusiveMs": 0.613699999999767,
+          "maximumInclusiveMs": 0.3221999999999525
+        },
+        "enumeration>native.probe>native.addNode>native.attack>edgeGeometry.connectivity": {
+          "calls": 17,
+          "inclusiveMs": 1.5877000000002681,
+          "exclusiveMs": 0.9740000000005011,
+          "maximumInclusiveMs": 0.39980000000002747
+        },
+        "enumeration>native.probe>native.addNode>native.attack>edgeGeometry.cleanup": {
+          "calls": 102,
+          "inclusiveMs": 2.6081000000004906,
+          "exclusiveMs": 2.6081000000004906,
+          "maximumInclusiveMs": 0.27760000000000673
+        },
+        "enumeration>native.probe>native.addNode>native.attack>native.restoreEdges": {
+          "calls": 98,
+          "inclusiveMs": 5.354899999998906,
+          "exclusiveMs": 3.4219999999986612,
+          "maximumInclusiveMs": 0.7241999999999962
+        },
+        "enumeration>native.probe>native.addNode>native.attack>native.restoreEdges>native.canConnectWithBlocking": {
+          "calls": 479,
+          "inclusiveMs": 1.9329000000002452,
+          "exclusiveMs": 1.9329000000002452,
+          "maximumInclusiveMs": 0.017500000000040927
+        },
+        "enumeration>native.probe>native.addNode>native.attack": {
+          "calls": 91,
+          "inclusiveMs": 13.717799999999897,
+          "exclusiveMs": 4.167100000000232,
+          "maximumInclusiveMs": 1.852800000000002
+        },
+        "enumeration>native.probe>native.addNode>native.crawl>native.crawlRays": {
+          "calls": 3632,
+          "inclusiveMs": 6.2272999999979675,
+          "exclusiveMs": 6.2272999999979675,
+          "maximumInclusiveMs": 0.19839999999999236
+        },
+        "enumeration>native.probe>native.addNode>native.crawl": {
+          "calls": 176,
+          "inclusiveMs": 29.717900000001237,
+          "exclusiveMs": 15.727100000003816,
+          "maximumInclusiveMs": 0.7500999999999749
+        },
+        "enumeration>native.probe>native.addNode>native.crawl>native.nodes": {
+          "calls": 85,
+          "inclusiveMs": 7.763499999999453,
+          "exclusiveMs": 7.763499999999453,
+          "maximumInclusiveMs": 0.14819999999986067
+        },
+        "enumeration>native.probe>native.addNode": {
+          "calls": 91,
+          "inclusiveMs": 51.766899999999055,
+          "exclusiveMs": 5.031199999995806,
+          "maximumInclusiveMs": 5.06919999999991
+        },
+        "enumeration>native.probe>native.hash": {
+          "calls": 91,
+          "inclusiveMs": 16.11359999999968,
+          "exclusiveMs": 16.11359999999968,
+          "maximumInclusiveMs": 0.3630999999999176
+        },
+        "enumeration>native.probe>featureReader>metrics.after": {
+          "calls": 91,
+          "inclusiveMs": 19.210500000000252,
+          "exclusiveMs": 19.210500000000252,
+          "maximumInclusiveMs": 0.35540000000003147
+        },
+        "enumeration>native.probe>featureReader>features.vector": {
+          "calls": 91,
+          "inclusiveMs": 1.4716999999999416,
+          "exclusiveMs": 1.4716999999999416,
+          "maximumInclusiveMs": 0.07230000000004111
+        },
+        "enumeration>native.probe>featureReader": {
+          "calls": 91,
+          "inclusiveMs": 21.500699999999938,
+          "exclusiveMs": 0.8184999999997444,
+          "maximumInclusiveMs": 0.3949999999999818
+        },
+        "enumeration>native.probe": {
+          "calls": 91,
+          "inclusiveMs": 96.29379999999878,
+          "exclusiveMs": 6.912600000000111,
+          "maximumInclusiveMs": 5.69909999999993
+        },
+        "enumeration>native.probe>native.addNode>native.threePointLimit": {
+          "calls": 74,
+          "inclusiveMs": 0.84079999999949,
+          "exclusiveMs": 0.84079999999949,
+          "maximumInclusiveMs": 0.11130000000002838
+        },
+        "enumeration": {
+          "calls": 1,
+          "inclusiveMs": 97.81010000000003,
+          "exclusiveMs": 1.0191000000013446,
+          "maximumInclusiveMs": 97.81010000000003
+        }
+      },
+      "enumerationInclusiveMs": 97.81010000000003,
+      "exclusiveSumMs": 97.81010000000003,
+      "exclusiveAccountingResidualMs": 0,
+      "largestExclusive": [
+        {
+          "name": "metrics.after",
+          "calls": 91,
+          "inclusiveMs": 19.210500000000252,
+          "exclusiveMs": 19.210500000000252,
+          "maximumInclusiveMs": 0.35540000000003147,
+          "share": 0.196406097120852
+        },
+        {
+          "name": "native.hash",
+          "calls": 91,
+          "inclusiveMs": 16.11359999999968,
+          "exclusiveMs": 16.11359999999968,
+          "maximumInclusiveMs": 0.3630999999999176,
+          "share": 0.16474372278527138
+        },
+        {
+          "name": "native.crawl",
+          "calls": 176,
+          "inclusiveMs": 29.717900000001237,
+          "exclusiveMs": 15.727100000003816,
+          "maximumInclusiveMs": 0.7500999999999749,
+          "share": 0.1607921881278499
+        },
+        {
+          "name": "native.nodes",
+          "calls": 86,
+          "inclusiveMs": 7.840399999999363,
+          "exclusiveMs": 7.840399999999363,
+          "maximumInclusiveMs": 0.14819999999986067,
+          "share": 0.08015941094017244
+        },
+        {
+          "name": "native.probe",
+          "calls": 91,
+          "inclusiveMs": 96.29379999999878,
+          "exclusiveMs": 6.912600000000111,
+          "maximumInclusiveMs": 5.69909999999993,
+          "share": 0.07067368298366027
+        },
+        {
+          "name": "native.crawlRays",
+          "calls": 3632,
+          "inclusiveMs": 6.2272999999979675,
+          "exclusiveMs": 6.2272999999979675,
+          "maximumInclusiveMs": 0.19839999999999236,
+          "share": 0.06366724908775234
+        },
+        {
+          "name": "native.addNode",
+          "calls": 91,
+          "inclusiveMs": 51.766899999999055,
+          "exclusiveMs": 5.031199999995806,
+          "maximumInclusiveMs": 5.06919999999991,
+          "share": 0.05143845063031123
+        },
+        {
+          "name": "native.attack",
+          "calls": 91,
+          "inclusiveMs": 13.717799999999897,
+          "exclusiveMs": 4.167100000000232,
+          "maximumInclusiveMs": 1.852800000000002,
+          "share": 0.04260398466007325
+        },
+        {
+          "name": "native.canConnectWithBlocking",
+          "calls": 2390,
+          "inclusiveMs": 3.8217000000031476,
+          "exclusiveMs": 3.8217000000031476,
+          "maximumInclusiveMs": 0.06860000000006039,
+          "share": 0.039072652006317814
+        },
+        {
+          "name": "native.restoreEdges",
+          "calls": 98,
+          "inclusiveMs": 5.354899999998906,
+          "exclusiveMs": 3.4219999999986612,
+          "maximumInclusiveMs": 0.7241999999999962,
+          "share": 0.0349861619607654
+        },
+        {
+          "name": "edgeGeometry.cleanup",
+          "calls": 119,
+          "inclusiveMs": 3.2218000000002576,
+          "exclusiveMs": 3.2218000000002576,
+          "maximumInclusiveMs": 0.3221999999999525,
+          "share": 0.03293933857546671
+        },
+        {
+          "name": "features.vector",
+          "calls": 91,
+          "inclusiveMs": 1.4716999999999416,
+          "exclusiveMs": 1.4716999999999416,
+          "maximumInclusiveMs": 0.07230000000004111,
+          "share": 0.015046503377462462
+        },
+        {
+          "name": "enumeration",
+          "calls": 1,
+          "inclusiveMs": 97.81010000000003,
+          "exclusiveMs": 1.0191000000013446,
+          "maximumInclusiveMs": 97.81010000000003,
+          "share": 0.010419169390495912
+        },
+        {
+          "name": "edgeGeometry.connectivity",
+          "calls": 17,
+          "inclusiveMs": 1.5877000000002681,
+          "exclusiveMs": 0.9740000000005011,
+          "maximumInclusiveMs": 0.39980000000002747,
+          "share": 0.009958071814674566
+        },
+        {
+          "name": "native.threePointLimit",
+          "calls": 74,
+          "inclusiveMs": 0.84079999999949,
+          "exclusiveMs": 0.84079999999949,
+          "maximumInclusiveMs": 0.11130000000002838,
+          "share": 0.008596249262596497
+        },
+        {
+          "name": "featureReader",
+          "calls": 91,
+          "inclusiveMs": 21.500699999999938,
+          "exclusiveMs": 0.8184999999997444,
+          "maximumInclusiveMs": 0.3949999999999818,
+          "share": 0.008368256447951123
+        },
+        {
+          "name": "native.protection",
+          "calls": 91,
+          "inclusiveMs": 0.5703999999997222,
+          "exclusiveMs": 0.5703999999997222,
+          "maximumInclusiveMs": 0.01630000000000109,
+          "share": 0.005831708586329244
+        },
+        {
+          "name": "metrics.before",
+          "calls": 1,
+          "inclusiveMs": 0.23040000000003147,
+          "exclusiveMs": 0.23040000000003147,
+          "maximumInclusiveMs": 0.23040000000003147,
+          "share": 0.0023555849549282883
+        },
+        {
+          "name": "native.hashOrder",
+          "calls": 1,
+          "inclusiveMs": 0.18989999999996598,
+          "exclusiveMs": 0.18989999999996598,
+          "maximumInclusiveMs": 0.18989999999996598,
+          "share": 0.0019415172870691872
+        }
+      ],
+      "baselineDiagnostics": {
+        "potentialCandidates": 91,
+        "legalCandidates": 91,
+        "hashProbes": 91,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 91,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "observedDiagnostics": {
+        "potentialCandidates": 91,
+        "legalCandidates": 91,
+        "hashProbes": 91,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 91,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "allCandidatesAnd16FeaturesUnchanged": true,
+      "completeRuleStatesUnchanged": true,
+      "originalMethodsRestored": true,
+      "geometryGuardMethodsUntouched": true,
+      "elapsedMs": 225.8895,
+      "rawRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\policy-enumeration-current-v1-r1\\p6-s15-t128-candidates.json",
+        "sha256": "17653cb489b8711b79e15707dd4f8f70f5aba7a7413ab84cd0ec44376edfb7cf"
+      }
+    }
+  ],
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "limits": [
+    "One reference then one instrumented enumeration per fixed state; no benchmark or throughput comparison.",
+    "Inclusive times overlap. Only exclusive times form a partition of the measured enumeration.",
+    "Exclusive times subtract immediately nested measured intervals, but retain uninstrumented work and wrapper/bookkeeping overhead.",
+    "native.probe inclusive contains the featureReader callback triggered by the native hash interception; native.hash excludes that callback.",
+    "metrics.before is measured once; metrics.after is the exact default per-legal-candidate multiplayerMetrics call.",
+    "Geometry-guard native methods are unchanged; accepted cleanup/connectivity implementations are called in full.",
+    "Only four existing size15 turn128 states, with three-player triangle reported separately; no strength or universal-latency claim."
+  ],
+  "workerTerminationExitCode": 0,
+  "workerTerminated": true,
+  "sourcesUnchanged": true,
+  "elapsedMs": 1032.4107,
+  "summary": {
+    "hex": {
+      "players": [
+        4,
+        5,
+        6
+      ],
+      "enumerationInclusiveMs": 346.57470000000006,
+      "legalCandidates": 229,
+      "largestExclusive": [
+        {
+          "name": "metrics.after",
+          "calls": 229,
+          "inclusiveMs": 63.49470000000025,
+          "exclusiveMs": 63.49470000000025,
+          "share": 0.1832063910031524
+        },
+        {
+          "name": "native.crawl",
+          "calls": 425,
+          "inclusiveMs": 103.42700000000121,
+          "exclusiveMs": 55.57180000000102,
+          "share": 0.16034580712325802
+        },
+        {
+          "name": "native.hash",
+          "calls": 229,
+          "inclusiveMs": 47.656699999998466,
+          "exclusiveMs": 47.656699999998466,
+          "share": 0.13750772921392837
+        },
+        {
+          "name": "native.crawlRays",
+          "calls": 9754,
+          "inclusiveMs": 27.261900000000765,
+          "exclusiveMs": 27.261900000000765,
+          "share": 0.07866096399997102
+        },
+        {
+          "name": "native.restoreEdges",
+          "calls": 232,
+          "inclusiveMs": 39.49059999999906,
+          "exclusiveMs": 23.160099999999602,
+          "share": 0.06682570885872395
+        },
+        {
+          "name": "native.canConnectWithBlocking",
+          "calls": 7305,
+          "inclusiveMs": 22.943700000000717,
+          "exclusiveMs": 22.943700000000717,
+          "share": 0.06620131244433224
+        },
+        {
+          "name": "native.nodes",
+          "calls": 199,
+          "inclusiveMs": 20.88679999999931,
+          "exclusiveMs": 20.88679999999931,
+          "share": 0.06026637258864916
+        },
+        {
+          "name": "native.probe",
+          "calls": 229,
+          "inclusiveMs": 341.1285999999983,
+          "exclusiveMs": 18.068600000000686,
+          "share": 0.05213479229730469
+        },
+        {
+          "name": "native.addNode",
+          "calls": 229,
+          "inclusiveMs": 205.08779999999888,
+          "exclusiveMs": 17.498099999995475,
+          "share": 0.05048868252643794
+        },
+        {
+          "name": "edgeGeometry.cleanup",
+          "calls": 292,
+          "inclusiveMs": 14.56170000000077,
+          "exclusiveMs": 14.56170000000077,
+          "share": 0.042016050219478705
+        },
+        {
+          "name": "native.attack",
+          "calls": 229,
+          "inclusiveMs": 73.64350000000098,
+          "exclusiveMs": 11.028000000000702,
+          "share": 0.031819979935063636
+        },
+        {
+          "name": "edgeGeometry.connectivity",
+          "calls": 48,
+          "inclusiveMs": 12.728400000000306,
+          "exclusiveMs": 8.56320000000045,
+          "share": 0.024708093233581238
+        },
+        {
+          "name": "features.vector",
+          "calls": 229,
+          "inclusiveMs": 4.386299999999778,
+          "exclusiveMs": 4.386299999999778,
+          "share": 0.012656145991036788
+        },
+        {
+          "name": "enumeration",
+          "calls": 3,
+          "inclusiveMs": 346.57470000000006,
+          "exclusiveMs": 3.4499000000018896,
+          "share": 0.009954275369788646
+        },
+        {
+          "name": "featureReader",
+          "calls": 229,
+          "inclusiveMs": 70.31550000000027,
+          "exclusiveMs": 2.4345000000002415,
+          "share": 0.007024459661943705
+        },
+        {
+          "name": "native.threePointLimit",
+          "calls": 181,
+          "inclusiveMs": 2.1502999999996746,
+          "exclusiveMs": 2.1502999999996746,
+          "share": 0.006204434426401218
+        },
+        {
+          "name": "native.protection",
+          "calls": 229,
+          "inclusiveMs": 1.7557000000002745,
+          "exclusiveMs": 1.7557000000002745,
+          "share": 0.005065863145810338
+        },
+        {
+          "name": "native.hashOrder",
+          "calls": 3,
+          "inclusiveMs": 0.9062999999999306,
+          "exclusiveMs": 0.9062999999999306,
+          "share": 0.002615020657883944
+        },
+        {
+          "name": "metrics.before",
+          "calls": 3,
+          "inclusiveMs": 0.7964000000000624,
+          "exclusiveMs": 0.7964000000000624,
+          "share": 0.002297917303253995
+        }
+      ]
+    },
+    "triangle": {
+      "players": [
+        3
+      ],
+      "enumerationInclusiveMs": 32.6883,
+      "legalCandidates": 11,
+      "largestExclusive": [
+        {
+          "name": "native.crawl",
+          "calls": 23,
+          "inclusiveMs": 10.386100000000027,
+          "exclusiveMs": 6.686000000000547,
+          "share": 0.2045380151308128
+        },
+        {
+          "name": "native.restoreEdges",
+          "calls": 16,
+          "inclusiveMs": 8.908800000000042,
+          "exclusiveMs": 5.7141999999995505,
+          "share": 0.17480872361057476
+        },
+        {
+          "name": "native.canConnectWithBlocking",
+          "calls": 542,
+          "inclusiveMs": 3.7425000000009447,
+          "exclusiveMs": 3.7425000000009447,
+          "share": 0.11449050577732538
+        },
+        {
+          "name": "native.crawlRays",
+          "calls": 396,
+          "inclusiveMs": 2.944999999999453,
+          "exclusiveMs": 2.944999999999453,
+          "share": 0.0900933973317503
+        },
+        {
+          "name": "metrics.after",
+          "calls": 11,
+          "inclusiveMs": 1.9996000000001288,
+          "exclusiveMs": 1.9996000000001288,
+          "share": 0.061171734229070615
+        },
+        {
+          "name": "native.addNode",
+          "calls": 11,
+          "inclusiveMs": 25.560300000000012,
+          "exclusiveMs": 1.939299999999605,
+          "share": 0.05932703750270296
+        },
+        {
+          "name": "native.hash",
+          "calls": 11,
+          "inclusiveMs": 1.922100000000114,
+          "exclusiveMs": 1.922100000000114,
+          "share": 0.058800855351918396
+        },
+        {
+          "name": "edgeGeometry.cleanup",
+          "calls": 24,
+          "inclusiveMs": 1.783999999999935,
+          "exclusiveMs": 1.783999999999935,
+          "share": 0.05457610215275603
+        },
+        {
+          "name": "enumeration",
+          "calls": 1,
+          "inclusiveMs": 32.6883,
+          "exclusiveMs": 1.1757000000000346,
+          "share": 0.03596699736603111
+        },
+        {
+          "name": "native.probe",
+          "calls": 11,
+          "inclusiveMs": 31.0556,
+          "exclusiveMs": 1.0798999999998102,
+          "share": 0.03303628515400955
+        },
+        {
+          "name": "edgeGeometry.connectivity",
+          "calls": 6,
+          "inclusiveMs": 2.058299999999889,
+          "exclusiveMs": 0.9542999999999324,
+          "share": 0.029193931773751847
+        },
+        {
+          "name": "native.nodes",
+          "calls": 13,
+          "inclusiveMs": 0.8232000000000141,
+          "exclusiveMs": 0.8232000000000141,
+          "share": 0.02518332247317891
+        },
+        {
+          "name": "native.attack",
+          "calls": 11,
+          "inclusiveMs": 12.36409999999998,
+          "exclusiveMs": 0.7170000000000698,
+          "share": 0.021934453611844908
+        },
+        {
+          "name": "features.vector",
+          "calls": 11,
+          "inclusiveMs": 0.2721999999999696,
+          "exclusiveMs": 0.2721999999999696,
+          "share": 0.008327138456266297
+        },
+        {
+          "name": "metrics.before",
+          "calls": 1,
+          "inclusiveMs": 0.22829999999999018,
+          "exclusiveMs": 0.22829999999999018,
+          "share": 0.006984150292306122
+        },
+        {
+          "name": "featureReader",
+          "calls": 11,
+          "inclusiveMs": 2.493300000000062,
+          "exclusiveMs": 0.2214999999999634,
+          "share": 0.006776124790826179
+        },
+        {
+          "name": "native.threePointLimit",
+          "calls": 5,
+          "inclusiveMs": 0.18240000000002965,
+          "exclusiveMs": 0.18240000000002965,
+          "share": 0.005579978157323252
+        },
+        {
+          "name": "native.hashOrder",
+          "calls": 1,
+          "inclusiveMs": 0.16059999999998809,
+          "exclusiveMs": 0.16059999999998809,
+          "share": 0.004913072873168323
+        },
+        {
+          "name": "native.protection",
+          "calls": 11,
+          "inclusiveMs": 0.1404999999999177,
+          "exclusiveMs": 0.1404999999999177,
+          "share": 0.0042981739643822925
+        }
+      ]
+    }
+  }
+}

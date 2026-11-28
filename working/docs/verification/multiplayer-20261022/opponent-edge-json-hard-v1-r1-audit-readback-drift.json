@@ -1,0 +1,76 @@
+{
+  "schema": "lifeline-opponent-edge-json-hard-audit-readback-drift-v1",
+  "runId": "opponent-edge-json-hard-v1-r1",
+  "status": "LATER_CURRENT_SOURCE_DRIFT_RECORDED",
+  "observedAtUtc": "2026-10-23T16:19:56.4611287Z",
+  "method": "Read existing metadata and hashes only. This supplement does not replace the frozen manifest, original audit, experiment result or expected hashes.",
+  "preservedArtifacts": [
+    {
+      "path": "web/tools/experiments/audit-opponent-edge-json-hard-v1-r1.mjs",
+      "sha256": "6e06c0a3efbed090c6e90a9c9a981dd3ec0aaecad84fb4eb3b1054fb2d30ad9b",
+      "bytes": 33074,
+      "fileCreationTimeUtcObserved": "2026-10-23T16:12:55.7233737Z",
+      "fileLastWriteTimeUtcObserved": "2026-10-23T16:14:01.4165507Z"
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/opponent-edge-json-hard-v1-r1-audit.json",
+      "sha256": "1a9ca2f5b30f436da6020399e52f46aff7525706509ee020e97b898bdfaf8e76",
+      "bytes": 31840,
+      "fileCreationTimeUtcObserved": "2026-10-23T16:14:02.7563005Z",
+      "fileLastWriteTimeUtcObserved": "2026-10-23T16:14:02.7563005Z"
+    }
+  ],
+  "firstAuditInvocation": {
+    "toolChunkId": "ab50c2",
+    "command": "C:/Program Files/nodejs/node.exe web/tools/experiments/audit-opponent-edge-json-hard-v1-r1.mjs",
+    "enclosingShellExitCode": 0,
+    "reportedStatus": "PASS_RECORD_AUDIT",
+    "reportedScreenStatus": "NO_GAIN_GATE_CLOSED",
+    "reportedGatePassed": false,
+    "finalReadScope": "The bound audit script rehashed all files it had read immediately before creating the immutable audit JSON. All 30 manifest sources and 22 reconstructed modules matched during this invocation.",
+    "runtimeRequestsExecuted": 0
+  },
+  "subsequentCheckInvocation": {
+    "toolChunkId": "db04f0",
+    "command": "C:/Program Files/nodejs/node.exe web/tools/experiments/audit-opponent-edge-json-hard-v1-r1.mjs --check",
+    "status": "FAILED_AT_CURRENT_SOURCE_HASH_BINDING",
+    "observedError": "AssertionError [ERR_ASSERTION]: web/web前端/GameEngine.js SHA256",
+    "stage": "Binding the current 30 manifest sources, before generated-source reconstruction or output comparison",
+    "expectedSha256": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "actualSha256": "3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca",
+    "nodeSubprocessExitCodeSeparatelyCaptured": false,
+    "enclosingShellExitCode": 0,
+    "shellExitInterpretation": "The same PowerShell command continued with successful file-hash metadata reads. Its exit 0 is not evidence that the Node --check passed; the Node assertion failure is present in the tool output.",
+    "auditOutputOverwritten": false,
+    "runtimeRequestsExecuted": 0
+  },
+  "laterReadback": {
+    "toolChunkId": "af1051",
+    "manifestSourceCount": 30,
+    "unchangedManifestSources": 29,
+    "changedManifestSources": [
+      {
+        "path": "web/web前端/GameEngine.js",
+        "frozenSha256": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+        "observedSha256": "3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca",
+        "frozenBytes": 106125,
+        "observedBytes": 107430,
+        "fileLastWriteTimeUtcObserved": "2026-10-23T16:14:05.3519936Z"
+      }
+    ],
+    "unchangedGeneratedModules": 22,
+    "unchangedAuditBoundEvidenceFiles": 10,
+    "originalAuditAndAuditScriptHashesUnchanged": true
+  },
+  "interpretation": [
+    "The completed experiment's before/after source bindings and first successful audit describe the frozen run. The later workspace source drift is a separate observation and time scope.",
+    "The first audit JSON was created before the observed later GameEngine modification time. These are filesystem timestamps, not a new independent process logger or proof of who changed the file.",
+    "The current --check is correctly closed by source drift. It was not changed to accept the new source, and no latest-current-source audit pass is claimed.",
+    "The 32-request, 16-pair experiment remains NO_GAIN_GATE_CLOSED: baseline and candidate each completed 18 comparisons with 12 zero-comparison requests. No altered gate, additional request or product integration follows.",
+    "The preserved frozen generated modules and original evidence remain unchanged at this readback. Nothing in this supplement qualifies the later GameEngine version or attributes the change to a particular author."
+  ],
+  "expectedHashesModified": false,
+  "originalAuditModified": false,
+  "gameOrBenchmarkRerun": false,
+  "productFilesModifiedByThisAudit": false
+}

@@ -1,0 +1,1515 @@
+{
+  "status": "PASS_ISOLATED_SCRATCH_GNN_BIT_EQUIVALENCE",
+  "mode": "correctness",
+  "sourceHashes": {
+    "../MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "../ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "../GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "../AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "../../tools/experiments/MultiplayerScratchGnn.mjs": "0143c97c68badda89146cdaec51951397193da8041c6d0dc3edc64176a5c6d0d",
+    "./verify-multiplayer-scratch-gnn.mjs": "7e0c40014076f959f56e4e65897a19e15a90cc831db069e0a458334aa0b2e49f"
+  },
+  "inputHashes": {
+    "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json": "8d9d1f965fbd89659e04909c0644eb8533b269e64af4a809cc1159e90ea675f4",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+    "local_artifacts/multiplayer-20261022/medium-v4-stress/fixtures.json": "5db476bf7fc2271ec38ad6aa39ee9cb093a93fa91a77db98cde7c4f2c362e6b2"
+  },
+  "assetSha256": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a",
+  "manifestSha256": "d7560db53483ab9ee2a7c423509142924545f1679ec35201b369e3b91fe161a0",
+  "correctness": {
+    "positions": 110,
+    "hiddenValues": 1885248,
+    "logitValues": 29457,
+    "rows": [
+      {
+        "id": "p3-s5-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 5,
+        "turn": 0,
+        "points": 15,
+        "legal": 4,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s5-r1/24",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 5,
+        "turn": 8,
+        "points": 15,
+        "legal": 1,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s6-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 6,
+        "turn": 0,
+        "points": 21,
+        "legal": 6,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s6-r1/32",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 6,
+        "turn": 16,
+        "points": 21,
+        "legal": 1,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s7-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 7,
+        "turn": 0,
+        "points": 28,
+        "legal": 8,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s7-r1/45",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 7,
+        "turn": 29,
+        "points": 28,
+        "legal": 2,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s8-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 8,
+        "turn": 0,
+        "points": 36,
+        "legal": 10,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s8-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 8,
+        "turn": 31,
+        "points": 36,
+        "legal": 5,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s9-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 9,
+        "turn": 0,
+        "points": 45,
+        "legal": 12,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s9-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 9,
+        "turn": 31,
+        "points": 45,
+        "legal": 8,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s10-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 10,
+        "turn": 0,
+        "points": 55,
+        "legal": 14,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s10-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 10,
+        "turn": 31,
+        "points": 55,
+        "legal": 3,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s11-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 11,
+        "turn": 0,
+        "points": 66,
+        "legal": 16,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s11-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 11,
+        "turn": 31,
+        "points": 66,
+        "legal": 13,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s12-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 12,
+        "turn": 0,
+        "points": 78,
+        "legal": 18,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s12-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 12,
+        "turn": 31,
+        "points": 78,
+        "legal": 39,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s13-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 13,
+        "turn": 0,
+        "points": 91,
+        "legal": 20,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s13-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 13,
+        "turn": 31,
+        "points": 91,
+        "legal": 46,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s14-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 14,
+        "turn": 0,
+        "points": 105,
+        "legal": 22,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s14-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 14,
+        "turn": 31,
+        "points": 105,
+        "legal": 43,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s15-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 15,
+        "turn": 0,
+        "points": 120,
+        "legal": 24,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s15-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 3,
+        "size": 15,
+        "turn": 31,
+        "points": 120,
+        "legal": 36,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s5-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 5,
+        "turn": 0,
+        "points": 61,
+        "legal": 12,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s5-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 5,
+        "turn": 31,
+        "points": 61,
+        "legal": 5,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s6-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 6,
+        "turn": 0,
+        "points": 91,
+        "legal": 16,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s6-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 6,
+        "turn": 31,
+        "points": 91,
+        "legal": 7,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s7-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 7,
+        "turn": 0,
+        "points": 127,
+        "legal": 20,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s7-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 7,
+        "turn": 31,
+        "points": 127,
+        "legal": 39,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s8-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 8,
+        "turn": 0,
+        "points": 169,
+        "legal": 24,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s8-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 8,
+        "turn": 31,
+        "points": 169,
+        "legal": 50,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s9-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 9,
+        "turn": 0,
+        "points": 217,
+        "legal": 28,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s9-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 9,
+        "turn": 31,
+        "points": 217,
+        "legal": 58,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s10-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 10,
+        "turn": 0,
+        "points": 271,
+        "legal": 32,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s10-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 10,
+        "turn": 31,
+        "points": 271,
+        "legal": 33,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s11-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 11,
+        "turn": 0,
+        "points": 331,
+        "legal": 36,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s11-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 11,
+        "turn": 31,
+        "points": 331,
+        "legal": 86,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s12-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 12,
+        "turn": 0,
+        "points": 397,
+        "legal": 40,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s12-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 12,
+        "turn": 31,
+        "points": 397,
+        "legal": 89,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s13-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 13,
+        "turn": 0,
+        "points": 469,
+        "legal": 44,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s13-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 13,
+        "turn": 31,
+        "points": 469,
+        "legal": 101,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s14-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 14,
+        "turn": 0,
+        "points": 547,
+        "legal": 48,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s14-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 14,
+        "turn": 31,
+        "points": 547,
+        "legal": 129,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s15-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 15,
+        "turn": 0,
+        "points": 631,
+        "legal": 52,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s15-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 4,
+        "size": 15,
+        "turn": 31,
+        "points": 631,
+        "legal": 96,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s5-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 5,
+        "turn": 0,
+        "points": 61,
+        "legal": 12,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s5-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 5,
+        "turn": 31,
+        "points": 61,
+        "legal": 7,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s6-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 6,
+        "turn": 0,
+        "points": 91,
+        "legal": 16,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s6-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 6,
+        "turn": 31,
+        "points": 91,
+        "legal": 9,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s7-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 7,
+        "turn": 0,
+        "points": 127,
+        "legal": 20,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s7-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 7,
+        "turn": 31,
+        "points": 127,
+        "legal": 29,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s8-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 8,
+        "turn": 0,
+        "points": 169,
+        "legal": 24,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s8-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 8,
+        "turn": 31,
+        "points": 169,
+        "legal": 42,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s9-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 9,
+        "turn": 0,
+        "points": 217,
+        "legal": 28,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s9-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 9,
+        "turn": 31,
+        "points": 217,
+        "legal": 64,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s10-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 10,
+        "turn": 0,
+        "points": 271,
+        "legal": 32,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s10-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 10,
+        "turn": 31,
+        "points": 271,
+        "legal": 24,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s11-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 11,
+        "turn": 0,
+        "points": 331,
+        "legal": 36,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s11-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 11,
+        "turn": 31,
+        "points": 331,
+        "legal": 54,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s12-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 12,
+        "turn": 0,
+        "points": 397,
+        "legal": 40,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s12-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 12,
+        "turn": 31,
+        "points": 397,
+        "legal": 74,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s13-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 13,
+        "turn": 0,
+        "points": 469,
+        "legal": 44,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s13-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 13,
+        "turn": 31,
+        "points": 469,
+        "legal": 39,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s14-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 14,
+        "turn": 0,
+        "points": 547,
+        "legal": 48,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s14-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 14,
+        "turn": 31,
+        "points": 547,
+        "legal": 39,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s15-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 15,
+        "turn": 0,
+        "points": 631,
+        "legal": 52,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s15-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 5,
+        "size": 15,
+        "turn": 31,
+        "points": 631,
+        "legal": 64,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s5-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 5,
+        "turn": 0,
+        "points": 61,
+        "legal": 10,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s5-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 5,
+        "turn": 31,
+        "points": 61,
+        "legal": 18,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s6-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 6,
+        "turn": 0,
+        "points": 91,
+        "legal": 14,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s6-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 6,
+        "turn": 31,
+        "points": 91,
+        "legal": 19,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s7-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 7,
+        "turn": 0,
+        "points": 127,
+        "legal": 18,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s7-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 7,
+        "turn": 31,
+        "points": 127,
+        "legal": 8,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s8-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 8,
+        "turn": 0,
+        "points": 169,
+        "legal": 22,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s8-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 8,
+        "turn": 31,
+        "points": 169,
+        "legal": 28,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s9-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 9,
+        "turn": 0,
+        "points": 217,
+        "legal": 26,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s9-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 9,
+        "turn": 31,
+        "points": 217,
+        "legal": 2,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s10-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 10,
+        "turn": 0,
+        "points": 271,
+        "legal": 30,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s10-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 10,
+        "turn": 31,
+        "points": 271,
+        "legal": 14,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s11-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 11,
+        "turn": 0,
+        "points": 331,
+        "legal": 34,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s11-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 11,
+        "turn": 31,
+        "points": 331,
+        "legal": 30,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s12-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 12,
+        "turn": 0,
+        "points": 397,
+        "legal": 38,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s12-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 12,
+        "turn": 31,
+        "points": 397,
+        "legal": 42,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s13-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 13,
+        "turn": 0,
+        "points": 469,
+        "legal": 42,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s13-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 13,
+        "turn": 31,
+        "points": 469,
+        "legal": 11,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s14-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 14,
+        "turn": 0,
+        "points": 547,
+        "legal": 46,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s14-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 14,
+        "turn": 31,
+        "points": 547,
+        "legal": 47,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s15-r1/0",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 15,
+        "turn": 0,
+        "points": 631,
+        "legal": 50,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s15-r1/47",
+        "source": "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json",
+        "players": 6,
+        "size": 15,
+        "turn": 31,
+        "points": 631,
+        "legal": 37,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/0",
+        "source": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+        "players": 3,
+        "size": 15,
+        "turn": 32,
+        "points": 120,
+        "legal": 21,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/1",
+        "source": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+        "players": 3,
+        "size": 15,
+        "turn": 96,
+        "points": 120,
+        "legal": 4,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/2",
+        "source": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+        "players": 3,
+        "size": 15,
+        "turn": 128,
+        "points": 120,
+        "legal": 11,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/3",
+        "source": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+        "players": 4,
+        "size": 15,
+        "turn": 32,
+        "points": 631,
+        "legal": 169,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/4",
+        "source": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+        "players": 4,
+        "size": 15,
+        "turn": 96,
+        "points": 631,
+        "legal": 62,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/5",
+        "source": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+        "players": 4,
+        "size": 15,
+        "turn": 128,
+        "points": 631,
+        "legal": 29,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/6",
+        "source": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+        "players": 5,
+        "size": 15,
+        "turn": 32,
+        "points": 631,
+        "legal": 117,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/7",
+        "source": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+        "players": 5,
+        "size": 15,
+        "turn": 96,
+        "points": 631,
+        "legal": 168,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/8",
+        "source": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+        "players": 5,
+        "size": 15,
+        "turn": 128,
+        "points": 631,
+        "legal": 109,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/9",
+        "source": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+        "players": 6,
+        "size": 15,
+        "turn": 32,
+        "points": 631,
+        "legal": 148,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/10",
+        "source": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+        "players": 6,
+        "size": 15,
+        "turn": 96,
+        "points": 631,
+        "legal": 178,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/11",
+        "source": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+        "players": 6,
+        "size": 15,
+        "turn": 128,
+        "points": 631,
+        "legal": 91,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s7-middle",
+        "source": "local_artifacts/multiplayer-20261022/medium-v4-stress/fixtures.json",
+        "players": 3,
+        "size": 7,
+        "turn": 12,
+        "points": 28,
+        "legal": 5,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s7-late",
+        "source": "local_artifacts/multiplayer-20261022/medium-v4-stress/fixtures.json",
+        "players": 3,
+        "size": 7,
+        "turn": 23,
+        "points": 28,
+        "legal": 2,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s7-last-nonterminal",
+        "source": "local_artifacts/multiplayer-20261022/medium-v4-stress/fixtures.json",
+        "players": 3,
+        "size": 7,
+        "turn": 34,
+        "points": 28,
+        "legal": 1,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s9-middle",
+        "source": "local_artifacts/multiplayer-20261022/medium-v4-stress/fixtures.json",
+        "players": 3,
+        "size": 9,
+        "turn": 17,
+        "points": 45,
+        "legal": 9,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s9-late",
+        "source": "local_artifacts/multiplayer-20261022/medium-v4-stress/fixtures.json",
+        "players": 3,
+        "size": 9,
+        "turn": 34,
+        "points": 45,
+        "legal": 4,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s9-last-nonterminal",
+        "source": "local_artifacts/multiplayer-20261022/medium-v4-stress/fixtures.json",
+        "players": 3,
+        "size": 9,
+        "turn": 51,
+        "points": 45,
+        "legal": 1,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p3-s15-empty",
+        "source": "native-initial",
+        "players": 3,
+        "size": 15,
+        "turn": 0,
+        "points": 120,
+        "legal": 24,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p4-s15-empty",
+        "source": "native-initial",
+        "players": 4,
+        "size": 15,
+        "turn": 0,
+        "points": 631,
+        "legal": 52,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p5-s15-empty",
+        "source": "native-initial",
+        "players": 5,
+        "size": 15,
+        "turn": 0,
+        "points": 631,
+        "legal": 52,
+        "allOutputsBitIdentical": true
+      },
+      {
+        "id": "p6-s15-empty",
+        "source": "native-initial",
+        "players": 6,
+        "size": 15,
+        "turn": 0,
+        "points": 631,
+        "legal": 50,
+        "allOutputsBitIdentical": true
+      }
+    ],
+    "arithmetic": [
+      {
+        "inputBits": [
+          1123418112,
+          0,
+          2147483648,
+          0,
+          2147483648,
+          1139015680
+        ],
+        "outputBits": [
+          0,
+          0
+        ]
+      },
+      {
+        "inputBits": [
+          1123418112,
+          1065353216,
+          3212836864,
+          228737632,
+          2376221280,
+          1139015680
+        ],
+        "outputBits": [
+          1073741824,
+          237126240
+        ]
+      },
+      {
+        "inputBits": [
+          1123418112,
+          2139095040,
+          4286578688,
+          2143289344,
+          0,
+          1139015680
+        ],
+        "outputBits": [
+          2143289344,
+          2143289344
+        ]
+      }
+    ],
+    "exceptional": [
+      {
+        "mode": "signed-zero-input",
+        "equivalent": true
+      },
+      {
+        "mode": "nan-input",
+        "equivalent": true
+      },
+      {
+        "mode": "infinite-input",
+        "equivalent": true
+      }
+    ],
+    "priorsAndHeadsBitIdentical": true,
+    "inputRuleStateUnchanged": true
+  },
+  "diagnosticProfile": [
+    {
+      "id": "p3-s15-r1/0",
+      "players": 3,
+      "turn": 0,
+      "points": 120,
+      "legal": 24,
+      "encodeMs": 1.751299999999901,
+      "unionViewMs": 0.04680000000007567,
+      "relationsMs": 0.08520000000135042,
+      "forwardMs": 19.27059999999983,
+      "headsMs": 1.5793000000012398,
+      "backboneIncludingRelationsMs": 17.69129999999859
+    },
+    {
+      "id": "p3-s15-r1/47",
+      "players": 3,
+      "turn": 31,
+      "points": 120,
+      "legal": 36,
+      "encodeMs": 4.015799999997398,
+      "unionViewMs": 0.04530000000158907,
+      "relationsMs": 0.17339999999967404,
+      "forwardMs": 11.719300000000658,
+      "headsMs": 1.3984000000018568,
+      "backboneIncludingRelationsMs": 10.320899999998801
+    },
+    {
+      "id": "p4-s15-r1/0",
+      "players": 4,
+      "turn": 0,
+      "points": 631,
+      "legal": 52,
+      "encodeMs": 4.942399999999907,
+      "unionViewMs": 0.0371000000013737,
+      "relationsMs": 0.3797000000013213,
+      "forwardMs": 54.42219999999725,
+      "headsMs": 5.29320000000007,
+      "backboneIncludingRelationsMs": 49.12899999999718
+    },
+    {
+      "id": "p4-s15-r1/47",
+      "players": 4,
+      "turn": 31,
+      "points": 631,
+      "legal": 96,
+      "encodeMs": 23.572400000000926,
+      "unionViewMs": 0.07080000000132713,
+      "relationsMs": 0.6378000000004249,
+      "forwardMs": 54.58480000000054,
+      "headsMs": 6.67239999999947,
+      "backboneIncludingRelationsMs": 47.91240000000107
+    },
+    {
+      "id": "p5-s15-r1/0",
+      "players": 5,
+      "turn": 0,
+      "points": 631,
+      "legal": 52,
+      "encodeMs": 6.274600000000646,
+      "unionViewMs": 0.042399999998451676,
+      "relationsMs": 0.59769999999844,
+      "forwardMs": 52.90629999999874,
+      "headsMs": 7.353300000002491,
+      "backboneIncludingRelationsMs": 45.552999999996246
+    },
+    {
+      "id": "p5-s15-r1/47",
+      "players": 5,
+      "turn": 31,
+      "points": 631,
+      "legal": 64,
+      "encodeMs": 12.396700000001147,
+      "unionViewMs": 0.05889999999999418,
+      "relationsMs": 0.6624999999985448,
+      "forwardMs": 54.205799999999726,
+      "headsMs": 6.3554000000003725,
+      "backboneIncludingRelationsMs": 47.850399999999354
+    },
+    {
+      "id": "p6-s15-r1/0",
+      "players": 6,
+      "turn": 0,
+      "points": 631,
+      "legal": 50,
+      "encodeMs": 5.531100000000151,
+      "unionViewMs": 0.03259999999863794,
+      "relationsMs": 0.4971999999979744,
+      "forwardMs": 53.737600000000384,
+      "headsMs": 5.613399999998364,
+      "backboneIncludingRelationsMs": 48.12420000000202
+    },
+    {
+      "id": "p6-s15-r1/47",
+      "players": 6,
+      "turn": 31,
+      "points": 631,
+      "legal": 37,
+      "encodeMs": 3.8621000000021013,
+      "unionViewMs": 0.037599999999656575,
+      "relationsMs": 2.4936999999990803,
+      "forwardMs": 46.65790000000197,
+      "headsMs": 5.666099999998551,
+      "backboneIncludingRelationsMs": 40.99180000000342
+    },
+    {
+      "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/0",
+      "players": 3,
+      "turn": 32,
+      "points": 120,
+      "legal": 21,
+      "encodeMs": 8.248500000001513,
+      "unionViewMs": 0.05619999999908032,
+      "relationsMs": 0.11939999999958673,
+      "forwardMs": 12.003399999997782,
+      "headsMs": 1.7452999999986787,
+      "backboneIncludingRelationsMs": 10.258099999999104
+    },
+    {
+      "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/1",
+      "players": 3,
+      "turn": 96,
+      "points": 120,
+      "legal": 4,
+      "encodeMs": 5.370899999998073,
+      "unionViewMs": 0.06950000000142609,
+      "relationsMs": 0.24880000000121072,
+      "forwardMs": 12.455399999998917,
+      "headsMs": 1.3631999999997788,
+      "backboneIncludingRelationsMs": 11.092199999999139
+    },
+    {
+      "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/2",
+      "players": 3,
+      "turn": 128,
+      "points": 120,
+      "legal": 11,
+      "encodeMs": 11.858000000000175,
+      "unionViewMs": 0.060599999997066334,
+      "relationsMs": 0.32639999999810243,
+      "forwardMs": 11.23779999999897,
+      "headsMs": 1.3029999999998836,
+      "backboneIncludingRelationsMs": 9.934799999999086
+    },
+    {
+      "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/3",
+      "players": 4,
+      "turn": 32,
+      "points": 631,
+      "legal": 169,
+      "encodeMs": 41.206200000000536,
+      "unionViewMs": 0.05700000000069849,
+      "relationsMs": 1.6532999999981257,
+      "forwardMs": 57.63220000000001,
+      "headsMs": 8.633999999998196,
+      "backboneIncludingRelationsMs": 48.998200000001816
+    },
+    {
+      "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/4",
+      "players": 4,
+      "turn": 96,
+      "points": 631,
+      "legal": 62,
+      "encodeMs": 32.19430000000284,
+      "unionViewMs": 0.07419999999910942,
+      "relationsMs": 1.819999999999709,
+      "forwardMs": 59.31869999999981,
+      "headsMs": 7.516899999998714,
+      "backboneIncludingRelationsMs": 51.801800000001094
+    },
+    {
+      "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/5",
+      "players": 4,
+      "turn": 128,
+      "points": 631,
+      "legal": 29,
+      "encodeMs": 73.61509999999907,
+      "unionViewMs": 0.09549999999944703,
+      "relationsMs": 1.8281999999999243,
+      "forwardMs": 55.67099999999846,
+      "headsMs": 6.694700000000012,
+      "backboneIncludingRelationsMs": 48.976299999998446
+    },
+    {
+      "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/6",
+      "players": 5,
+      "turn": 32,
+      "points": 631,
+      "legal": 117,
+      "encodeMs": 39.3311999999969,
+      "unionViewMs": 0.052999999999883585,
+      "relationsMs": 1.4593999999997322,
+      "forwardMs": 52.79019999999946,
+      "headsMs": 7.147699999997712,
+      "backboneIncludingRelationsMs": 45.642500000001746
+    },
+    {
+      "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/7",
+      "players": 5,
+      "turn": 96,
+      "points": 631,
+      "legal": 168,
+      "encodeMs": 121.70270000000164,
+      "unionViewMs": 0.04130000000077416,
+      "relationsMs": 0.7700000000004366,
+      "forwardMs": 57.051900000002206,
+      "headsMs": 6.739000000001397,
+      "backboneIncludingRelationsMs": 50.31290000000081
+    },
+    {
+      "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/8",
+      "players": 5,
+      "turn": 128,
+      "points": 631,
+      "legal": 109,
+      "encodeMs": 89.39550000000236,
+      "unionViewMs": 0.051200000001699664,
+      "relationsMs": 0.8676000000014028,
+      "forwardMs": 57.24019999999655,
+      "headsMs": 6.3202000000019325,
+      "backboneIncludingRelationsMs": 50.919999999994616
+    },
+    {
+      "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/9",
+      "players": 6,
+      "turn": 32,
+      "points": 631,
+      "legal": 148,
+      "encodeMs": 34.83940000000075,
+      "unionViewMs": 0.03590000000258442,
+      "relationsMs": 0.6409999999996217,
+      "forwardMs": 53.8038000000015,
+      "headsMs": 7.555299999999988,
+      "backboneIncludingRelationsMs": 46.24850000000151
+    },
+    {
+      "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/10",
+      "players": 6,
+      "turn": 96,
+      "points": 631,
+      "legal": 178,
+      "encodeMs": 113.95930000000226,
+      "unionViewMs": 0.04680000000007567,
+      "relationsMs": 0.7798000000002503,
+      "forwardMs": 55.38130000000092,
+      "headsMs": 6.784299999999348,
+      "backboneIncludingRelationsMs": 48.59700000000157
+    },
+    {
+      "id": "local_artifacts/multiplayer-20261022/latency/fixtures.json/11",
+      "players": 6,
+      "turn": 128,
+      "points": 631,
+      "legal": 91,
+      "encodeMs": 81.4497999999985,
+      "unionViewMs": 0.05939999999827705,
+      "relationsMs": 0.878099999998085,
+      "forwardMs": 57.76629999999932,
+      "headsMs": 6.221399999998539,
+      "backboneIncludingRelationsMs": 51.54490000000078
+    },
+    {
+      "id": "p3-s15-empty",
+      "players": 3,
+      "turn": 0,
+      "points": 120,
+      "legal": 24,
+      "encodeMs": 1.4711999999999534,
+      "unionViewMs": 0.014400000000023283,
+      "relationsMs": 0.09660000000076252,
+      "forwardMs": 9.23949999999968,
+      "headsMs": 1.6509000000005472,
+      "backboneIncludingRelationsMs": 7.588599999999133
+    },
+    {
+      "id": "p4-s15-empty",
+      "players": 4,
+      "turn": 0,
+      "points": 631,
+      "legal": 52,
+      "encodeMs": 7.064099999999598,
+      "unionViewMs": 0.019800000001851004,
+      "relationsMs": 0.5601999999998952,
+      "forwardMs": 50.82310000000143,
+      "headsMs": 6.712100000000646,
+      "backboneIncludingRelationsMs": 44.111000000000786
+    },
+    {
+      "id": "p5-s15-empty",
+      "players": 5,
+      "turn": 0,
+      "points": 631,
+      "legal": 52,
+      "encodeMs": 5.386800000000221,
+      "unionViewMs": 0.01540000000022701,
+      "relationsMs": 0.3728999999984808,
+      "forwardMs": 56.92540000000008,
+      "headsMs": 9.707500000000437,
+      "backboneIncludingRelationsMs": 47.217899999999645
+    },
+    {
+      "id": "p6-s15-empty",
+      "players": 6,
+      "turn": 0,
+      "points": 631,
+      "legal": 50,
+      "encodeMs": 6.352200000001176,
+      "unionViewMs": 0.017399999996996485,
+      "relationsMs": 0.40169999999852735,
+      "forwardMs": 54.08899999999994,
+      "headsMs": 8.107500000001892,
+      "backboneIncludingRelationsMs": 45.98149999999805
+    }
+  ],
+  "timing": [],
+  "repeats": 0,
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-scratch-gnn.mjs",
+    "docs/verification/multiplayer-20261022/scratch-gnn-equivalence-v1.json",
+    "correctness"
+  ],
+  "boundaries": [
+    "Isolated experiment only; production model/runtime/weights unchanged.",
+    "Single-pass diagnostic profile can be affected by concurrent jobs and is not speedup evidence.",
+    "Even paired Node benchmarks exclude loading, Worker/browser scheduling and online search; no universal one-second guarantee."
+  ]
+}

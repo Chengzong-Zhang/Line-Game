@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "scope": "Exact Node computation; cold fresh engines separate from optional identical-repeat query. No browser/device display claim.",
+  "hashes": {
+    "baseline": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "current": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0"
+  },
+  "samples": 1,
+  "warmups": 0,
+  "runtimeWarmup": "One long-lived Node Worker per variant; sequential alternating samples; every sample constructs a new Engine and restores the same state, retaining no previous per-engine dependency cache.",
+  "cases": [
+    {
+      "name": "triangle-15-three",
+      "exact": true,
+      "resultSha256": "6ab1e9170d36949200e4e961a2bc411d6ff6457cdf947c40f3aef1ef70774086",
+      "times": {
+        "baseline": [
+          {
+            "coldMs": 63.010400000000004,
+            "repeatMs": null
+          }
+        ],
+        "current": [
+          {
+            "coldMs": 46.6182,
+            "repeatMs": null
+          }
+        ]
+      },
+      "baselineMedianMs": 63.010400000000004,
+      "currentMedianMs": 46.6182
+    }
+  ]
+}

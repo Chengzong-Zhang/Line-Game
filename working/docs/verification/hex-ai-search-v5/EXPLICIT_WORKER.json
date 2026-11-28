@@ -1,0 +1,259 @@
+{
+  "status": "PASS_HEX_V5_EXPLICIT_WORKER_CONTRACT",
+  "elapsedMs": 1495,
+  "modelId": "hex-player-search-v5",
+  "candidateSha256": "e19d45b26e5fb7e2783e392993622bede692838043a9cb4d5af91d170f8448b5",
+  "sourceHashes": {
+    "AIWorker.js": "26a8d2b9c45f0884f3985d1a8bb1a10ef821f7903159f296733746d9569b93fc",
+    "AIStateProtocol.js": "b35f674947aebd31cc2c6dd799d964bc112ba9e9b659cc2799b04bcd9114c0c4",
+    "GameEngine.js": "a3f90baa9a3ab3a3e5462d974834fa5cfceeb0cabddb6a242eaa205cc1f2cbfc",
+    "AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "HexFastSearchAI.js": "04860f6957f226a67c114bac3482c27b3bb6cda332f9fc26c45d6e76193698f8",
+    "HexPlayerRuntime.js": "0e200b2b820f8f38c9a835438487d3b02e07454a67c5438d4ec6d671e2f6ae20",
+    "HexSearchOptions.js": "d82c0402a70156f38ce9504301bb01919c400a594aecaec831a1bb7cfb771f2d"
+  },
+  "frozenRuleCompatibility": {
+    "status": "PASS_BYTE_IDENTICAL_EVALUATED_SOURCES",
+    "manifestSha256": "1b424f0b80ebab66e70e4ddcc4fe56752812b8c52654a7fd0d7414bbb6155e77",
+    "scope": "Default opening evaluation uses these exact sources; custom starts remain outside strength evidence"
+  },
+  "rows": [
+    {
+      "count": 4,
+      "size": 5,
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "ERROR",
+      "moves": null,
+      "ms": 55.126
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 21,
+      "ms": 33.285
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "requestedModel": "hex-player-policy-v1",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 21,
+      "ms": 18.997
+    },
+    {
+      "count": 5,
+      "size": 5,
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 15,
+      "ms": 10.892
+    },
+    {
+      "count": 5,
+      "size": 5,
+      "requestedModel": "hex-player-policy-v1",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 15,
+      "ms": 11.52
+    },
+    {
+      "count": 6,
+      "size": 5,
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 8,
+      "ms": 6.491
+    },
+    {
+      "count": 6,
+      "size": 5,
+      "requestedModel": "hex-player-policy-v1",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 8,
+      "ms": 7.639
+    },
+    {
+      "count": 4,
+      "size": 7,
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 18,
+      "ms": 16.571
+    },
+    {
+      "count": 4,
+      "size": 7,
+      "requestedModel": "hex-player-policy-v1",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 18,
+      "ms": 16.503
+    },
+    {
+      "count": 5,
+      "size": 7,
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 22,
+      "ms": 252.545
+    },
+    {
+      "count": 5,
+      "size": 7,
+      "requestedModel": "hex-player-policy-v1",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 22,
+      "ms": 22.332
+    },
+    {
+      "count": 6,
+      "size": 7,
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 15,
+      "ms": 21.124
+    },
+    {
+      "count": 6,
+      "size": 7,
+      "requestedModel": "hex-player-policy-v1",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 15,
+      "ms": 17.757
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "requestedModel": "default-v1",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 21,
+      "ms": 11.633
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "requestedModel": "missing",
+      "customStart": false,
+      "type": "ERROR",
+      "moves": null,
+      "ms": 0.726
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "requestedModel": "hex-player-search-v4",
+      "customStart": false,
+      "type": "ERROR",
+      "moves": null,
+      "ms": 1.26
+    },
+    {
+      "count": 4,
+      "size": 6,
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "ERROR",
+      "moves": null,
+      "ms": 0.556
+    },
+    {
+      "count": 3,
+      "size": 5,
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "ERROR",
+      "moves": null,
+      "ms": 0.328
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "ERROR",
+      "moves": null,
+      "ms": 1.747
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "ERROR",
+      "moves": null,
+      "ms": 1.095
+    },
+    {
+      "count": 6,
+      "size": 5,
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 8,
+      "ms": 8.412
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "requestedModel": "hex-player-search-v5",
+      "customStart": true,
+      "type": "RESULT",
+      "moves": 21,
+      "ms": 9.013
+    },
+    {
+      "count": 6,
+      "size": 5,
+      "requestedModel": "hex-player-search-v5",
+      "customStart": true,
+      "type": "RESULT",
+      "moves": 5,
+      "ms": 68.26
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 0,
+      "ms": 1.379
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 0,
+      "ms": 3.139
+    }
+  ],
+  "testSha256": "8e07705d443487f00ec1dac6cbed99338aae57f11b91798a836db62cf1903332",
+  "adapterSha256": "ee727a77089cc0260eae53df6551757a728da155590f8e18cd93b1130529e99f",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-hex-v5-worker.mjs",
+    "--source-manifest",
+    "local_artifacts/hex-search-v5-20261021/source-manifest.json",
+    "--receipt",
+    "docs/verification/hex-ai-search-v5/EXPLICIT_WORKER.json"
+  ],
+  "scope": "Actual production handler in an isolated Node Worker thread with controlled local asset fetch; defaults unchanged; native browser and main UI acceptance remain separate; custom starts have functionality coverage only"
+}

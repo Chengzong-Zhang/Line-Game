@@ -1,0 +1,21 @@
+{
+  "status": "PASS_APPLICATION_EVALUATION",
+  "identity": "0bdbbd2c0fb427ed2ab72fbfb4a2fe94ea65806e3679213f626d24d0d1be93c9",
+  "verificationIdentity": "8e4923a11df5f3ab12675b29415e3eb845cb5e3fd318d234f4998bf334a91e53",
+  "verifiedGames": 90,
+  "plannedGames": 90,
+  "verifiedActions": 28229,
+  "verifiedDecisions": 27149,
+  "verifiedSearchActions": 33890,
+  "terminalGames": 90,
+  "truncatedGames": 0,
+  "promotionPass": false,
+  "summaryFieldsVerified": "all",
+  "gameHashesSha256": "031c5e7541a5d674c234603d960d1836ce1f50bbb2397dec18d7f7e4c27a4185",
+  "proofHashesSha256": "a65e74ce64f5303711c367b7608d561ea83515a73f6d9792b627cd97ce1fc3d4",
+  "verifierSha256": "ce555849dfb1fbd81588f17b2556bde441ced8cce91698588f0c3c9dc9fa6629",
+  "restoredGames": 88,
+  "freshGames": 2,
+  "sourceScope": "All actions, policy decisions, terminal areas, work counts and summary fields; valid per-game proofs resume without repeated policy evaluation.",
+  "integrity": "19d2d4f639470163aa26cf3791c6aa0a96e4f623fb0c4f469bc003da0dbe6372"
+}

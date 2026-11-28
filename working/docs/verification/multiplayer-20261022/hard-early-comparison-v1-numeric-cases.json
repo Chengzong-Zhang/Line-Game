@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "candidate-numeric-guard-contract-cases",
+  "status": "PREPARED_NOT_EXECUTED",
+  "candidate": "hard-early-comparison-v1",
+  "caseCount": 18,
+  "binding": {
+    "candidateSha256": "fdc0f1cef15ea72d75cb0452b51bce16e0515706d46ba5bc85d41a708caf6e33",
+    "publicationAdapterSha256": "2b621e8583c7d5601ccdc5b2a7ba842c4c96b520f1fc22c7a070453f3d7adee0",
+    "publicationCasesSha256": "6acaa10feed9dadc2725cb5f54705f2656746848f975603bb894533eac71435b"
+  },
+  "scope": [
+    "Actual candidate validation statements, publication loop and exception propagation; controlled/mock data only.",
+    "Leaf-result cases supply the specified result through the existing synthetic controlledLeaf seam after the actual leaf returns.",
+    "Native-area-result cases write the specified cachedTerritories areas through mock _updateTerritories; the real candidate canonicalAreas validation loop and leaf arithmetic remain unchanged.",
+    "The adapter must not throw the expected guard errors itself. Observation hooks immediately before and after each unchanged guard establish which guard was entered and whether it returned.",
+    "No real GameEngine geometry, legality, native area correctness, source preservation, timing or playing strength is established by these synthetic cases.",
+    "Old candidate, 46-case table and publication adapter remain frozen. This table is additional prepared coverage, not executed coverage."
+  ],
+  "encoding": {
+    "$number": "Only the singleton objects {$number:NaN}, {$number:+Infinity}, {$number:-Infinity} decode to nonfinite JavaScript numbers. All other values retain their JSON type.",
+    "expectedProfile": "Select the exact constant profile named by each case; no expected values are computed by the candidate or adapter."
+  },
+  "request": {
+    "rulesVersion": "territory-v3",
+    "player": "actor",
+    "activePlayers": ["actor", "other-1", "other-2"],
+    "boardPointCount": 10,
+    "rootKeys": ["A", "PASS"],
+    "rootDictionary": {"A": {"point": [0, 0], "baseScore": 3}, "PASS": {"point": null, "baseScore": "-Infinity"}},
+    "fallbackRoots": ["A", "PASS"],
+    "rolloutPlies": [0, 12, 24],
+    "responsePolicyCount": 1,
+    "timeMs": 650,
+    "minimumImprovement": 0.02,
+    "topN": 5,
+    "completion": "Rejected cases must throw before the response postcheck. Legal controls complete the A anchor, then stop only by throwing the candidate's private DEADLINE at the PASS evaluateResponse.entry checkpoint."
+  },
+  "expectedProfiles": {
+    "leaf-rejected": {
+      "outcome": "throw", "error": {"type": "Error", "message": "Invalid rollout leaf score"},
+      "returnedRoots": null, "publishedPacket": null, "publicationKind": "fallback-only", "publishedStage": null,
+      "comparisonCounts": {"C0": 0, "C12": 0, "C24": 0}, "completedRootComparisons": 0,
+      "partialPhasePublished": false, "timedOut": false, "intentionalDeadline": false,
+      "guardTrace": ["leaf.before"], "controlledLeafCalls": 1, "areaWriteCalls": 0,
+      "canonicalScoreCalls": 0, "evaluatedLeaves": 1, "heuristicLeaves": 1, "terminalLeaves": 0
+    },
+    "area-rejected": {
+      "outcome": "throw", "error": {"type": "Error", "message": "Invalid native terminal area"},
+      "returnedRoots": null, "publishedPacket": null, "publicationKind": "fallback-only", "publishedStage": null,
+      "comparisonCounts": {"C0": 0, "C12": 0, "C24": 0}, "completedRootComparisons": 0,
+      "partialPhasePublished": false, "timedOut": false, "intentionalDeadline": false,
+      "guardTrace": ["native-area.before"], "controlledLeafCalls": 0, "areaWriteCalls": 1,
+      "canonicalScoreCalls": 1, "evaluatedLeaves": 0, "heuristicLeaves": 0, "terminalLeaves": 0
+    },
+    "leaf-control": {
+      "outcome": "return", "error": null, "returnedRoots": ["A", "PASS"],
+      "publishedPacket": null, "publicationKind": "fallback-only", "publishedStage": null,
+      "comparisonCounts": {"C0": 0, "C12": 0, "C24": 0}, "completedRootComparisons": 0,
+      "partialPhasePublished": false, "timedOut": true, "intentionalDeadline": true,
+      "guardTrace": ["leaf.before", "leaf.after"], "controlledLeafCalls": 1, "areaWriteCalls": 0,
+      "canonicalScoreCalls": 0, "evaluatedLeaves": 1, "heuristicLeaves": 1, "terminalLeaves": 0
+    },
+    "area-control": {
+      "outcome": "return", "error": null, "returnedRoots": ["A"],
+      "publishedPacket": {
+        "stage": {"horizon": 0, "responsePrefix": 1}, "publicationKind": "proof-only",
+        "reason": "complete-immediate-root-win-proof", "selectedRoot": "A",
+        "ranked": [{"root": "A", "score": 1, "margin": 1, "immediateTerminalWin": true}],
+        "coveredRoots": ["A"], "evaluatedRoots": 1, "completedComparisons": 0,
+        "rootCount": 2, "fullRootCoverage": false, "immediateTerminalWin": true
+      },
+      "publicationKind": "proof-only", "publishedStage": {"horizon": 0, "responsePrefix": 1},
+      "comparisonCounts": {"C0": 0, "C12": 0, "C24": 0}, "completedRootComparisons": 0,
+      "partialPhasePublished": true, "timedOut": true, "intentionalDeadline": true,
+      "guardTrace": ["native-area.before", "native-area.after", "leaf.before", "leaf.after"],
+      "controlledLeafCalls": 1, "areaWriteCalls": 1,
+      "canonicalScoreCalls": 1, "evaluatedLeaves": 1, "heuristicLeaves": 0, "terminalLeaves": 1
+    }
+  },
+  "cases": [
+    {"id":"N-L01-value-nan","mode":"leaf-result","leaf":{"value":{"$number":"NaN"},"margin":0.1,"terminal":false},"expectedProfile":"leaf-rejected"},
+    {"id":"N-L02-value-positive-infinity","mode":"leaf-result","leaf":{"value":{"$number":"+Infinity"},"margin":0.1,"terminal":false},"expectedProfile":"leaf-rejected"},
+    {"id":"N-L03-value-negative-infinity","mode":"leaf-result","leaf":{"value":{"$number":"-Infinity"},"margin":0.1,"terminal":false},"expectedProfile":"leaf-rejected"},
+    {"id":"N-L04-value-below-zero","mode":"leaf-result","leaf":{"value":-0.01,"margin":0.1,"terminal":false},"expectedProfile":"leaf-rejected"},
+    {"id":"N-L05-value-above-one","mode":"leaf-result","leaf":{"value":1.01,"margin":0.1,"terminal":false},"expectedProfile":"leaf-rejected"},
+    {"id":"N-L06-margin-nan","mode":"leaf-result","leaf":{"value":0.5,"margin":{"$number":"NaN"},"terminal":false},"expectedProfile":"leaf-rejected"},
+    {"id":"N-L07-margin-positive-infinity","mode":"leaf-result","leaf":{"value":0.5,"margin":{"$number":"+Infinity"},"terminal":false},"expectedProfile":"leaf-rejected"},
+    {"id":"N-L08-margin-negative-infinity","mode":"leaf-result","leaf":{"value":0.5,"margin":{"$number":"-Infinity"},"terminal":false},"expectedProfile":"leaf-rejected"},
+    {"id":"N-L09-terminal-string","mode":"leaf-result","leaf":{"value":0.5,"margin":0.1,"terminal":"false"},"expectedProfile":"leaf-rejected"},
+    {"id":"N-A01-area-negative","mode":"native-area-result","areas":{"actor":-1,"other-1":1,"other-2":0},"expectedProfile":"area-rejected"},
+    {"id":"N-A02-area-fractional","mode":"native-area-result","areas":{"actor":0.5,"other-1":1,"other-2":0},"expectedProfile":"area-rejected"},
+    {"id":"N-A03-area-above-board-size","mode":"native-area-result","areas":{"actor":11,"other-1":1,"other-2":0},"expectedProfile":"area-rejected"},
+    {"id":"N-A04-area-nan","mode":"native-area-result","areas":{"actor":{"$number":"NaN"},"other-1":1,"other-2":0},"expectedProfile":"area-rejected"},
+    {"id":"N-A05-area-positive-infinity","mode":"native-area-result","areas":{"actor":{"$number":"+Infinity"},"other-1":1,"other-2":0},"expectedProfile":"area-rejected"},
+    {"id":"N-A06-area-negative-infinity","mode":"native-area-result","areas":{"actor":{"$number":"-Infinity"},"other-1":1,"other-2":0},"expectedProfile":"area-rejected"},
+    {"id":"N-C01-leaf-lower-bound","mode":"leaf-result","leaf":{"value":0,"margin":0,"terminal":false},"expectedProfile":"leaf-control"},
+    {"id":"N-C02-leaf-upper-bound","mode":"leaf-result","leaf":{"value":1,"margin":0,"terminal":false},"expectedProfile":"leaf-control"},
+    {"id":"N-C03-area-zero-and-board-size","mode":"native-area-result","areas":{"actor":10,"other-1":0,"other-2":0},"expectedNativeLeaf":{"value":1,"margin":1,"terminal":true},"expectedProfile":"area-control"}
+  ]
+}

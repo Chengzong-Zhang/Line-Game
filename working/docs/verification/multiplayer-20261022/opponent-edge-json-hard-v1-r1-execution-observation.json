@@ -1,0 +1,57 @@
+{
+  "schema": "lifeline-finite-hard-edge-root-observation-v1",
+  "runId": "opponent-edge-json-hard-v1-r1",
+  "kind": "root-tool-transcript-and-live-readback",
+  "independentLogger": false,
+  "command": "& 'C:/Users/zcz/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe' -NoProfile -File 'web/tools/experiments/run-opponent-edge-json-hard-v1.ps1'",
+  "toolSessionId": 2068,
+  "outerToolExitCode": 1,
+  "outerStdout": {
+    "runId": "opponent-edge-json-hard-v1-r1",
+    "exitCode": 1,
+    "reaped": true,
+    "timedOut": false,
+    "stopped": false,
+    "sourcesUnchanged": true,
+    "receiptWriteObservedMs": 27595.7451,
+    "closedMs": 27617.522
+  },
+  "toolShellObservation": {
+    "event": "TOOL_OUTER_OBSERVATION",
+    "outerExitCode": 1,
+    "toolShellElapsedMs": 28327.0459,
+    "independentLogger": false
+  },
+  "closureInterpretation": "The retained-child exit and source hashes are in the parent receipt; its durable write observation is a separate same-parent receipt. closedMs and the tool-shell clock here were transcribed from this invocation's output, not produced by an additional independent logger.",
+  "coordination": {
+    "weightsThread": "01a166f4-8b6f-7530-80f5-cd1d7e3eb595",
+    "weightsFreshWindowAcknowledgement": true,
+    "weightsAcknowledgement": "No relevant Minimax search/verification process or timing task; AIEngine e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380 unchanged; the short window may be used.",
+    "rulesThread": "01a1643a-101f-7590-a1d4-9844c492cfa8",
+    "rulesFreshWindowAcknowledgement": false,
+    "rulesObservedTurns": [
+      "01a1697a-505b-7882-af56-91c30a8d74c7",
+      "01a1697c-6414-7f72-92a7-28567e956bda"
+    ],
+    "rulesReadback": "Both new turns completed with empty final text. Read-only recent turns showed no calculation or source-edit tools; thread status was idle. These empty replies were not treated as acknowledgement.",
+    "centralWindowDecision": "After announcing the bounded window, root proceeded under the user's existing coordination and experiment authorization, with the weights acknowledgement, rules idle/readback evidence, all 30 frozen sources matching, and an independent pre-dispatch conflict scan. No new affirmative acknowledgement from the rules thread is claimed.",
+    "releaseSentToBoth": true,
+    "furtherComputationScheduledInThisTurn": false
+  },
+  "liveReadbackAfterClosure": {
+    "relevantProcessCount": 1,
+    "preservedServerPid": 41680,
+    "preservedServerCreationFileTimeUtc": "134371510447558490",
+    "preservedServerCommand": "\"C:\\Program Files\\nodejs\\node.exe\" web/tools/multiplayer-browser-server.mjs",
+    "runWorkerObserved": false,
+    "scope": "Read-only snapshot after closure, not a continuous process trace or a replacement for held-handle exit evidence."
+  },
+  "evidence": [
+    { "path": "docs/verification/multiplayer-20261022/opponent-edge-json-hard-v1-r1.json", "bytes": 141948, "sha256": "737c03ae61da2b992616211aa0bfc79bfce9ba46768df6a39cb2fb9a87ef4cdc" },
+    { "path": "docs/verification/multiplayer-20261022/opponent-edge-json-hard-v1-r1-outer.json", "bytes": 13522, "sha256": "ac0a2c07be73559257cde97cd4559841a6055f74d177fc818da343facc7f7b9f" },
+    { "path": "docs/verification/multiplayer-20261022/opponent-edge-json-hard-v1-r1-outer-write-observation.json", "bytes": 482, "sha256": "c8d7bf871116f205452ebd8d7b25020a88c4b9b0eb997896f86ac7ad2290807e" },
+    { "path": "local_artifacts/multiplayer-20261023/opponent-edge-json-hard-v1-r1/requests.ndjson", "bytes": 392681, "sha256": "3d3e1cddbcbfdf707da3fc32cb33da8c3b26daee53e0ed1f7d118f572bdae904" },
+    { "path": "local_artifacts/multiplayer-20261023/opponent-edge-json-hard-v1-r1/stdout.txt", "bytes": 3852, "sha256": "3fa2f9f567366279e6573c872886243b9de6d327190278cf7b96b1faa0623395" },
+    { "path": "local_artifacts/multiplayer-20261023/opponent-edge-json-hard-v1-r1/stderr.txt", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" }
+  ]
+}

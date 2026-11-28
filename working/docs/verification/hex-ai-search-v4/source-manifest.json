@@ -1,0 +1,12 @@
+{
+  "schema": "lifeline-hex-v4-campaign-sources-v1",
+  "createdAt": "2026-10-21T05:16:17.6623851Z",
+  "gitHead": "93757e1b4c30839561c64693d83fef2a393bd4e0",
+  "scope": "Default initial points only; current sources include unrelated custom-start support, frozen once for DEV and FINAL",
+  "sources": {
+    "GameEngine.js": "a3f90baa9a3ab3a3e5462d974834fa5cfceeb0cabddb6a242eaa205cc1f2cbfc",
+    "AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "HexSearchAI.js": "48153c27c225247e6668b095b68d4978f389536a0ec266df9a9825efece34e78"
+  }
+}

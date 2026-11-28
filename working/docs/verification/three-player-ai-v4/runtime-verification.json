@@ -1,0 +1,237 @@
+{
+  "status": "PASS_V4_RUNTIME_WORKER_SEATS_REPLAY",
+  "modelId": "three-player-search-v4-round12",
+  "modelHash": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+  "moves": [
+    {
+      "size": 5,
+      "player": "BLACK",
+      "point": [
+        0,
+        2
+      ]
+    },
+    {
+      "size": 5,
+      "player": "WHITE",
+      "point": [
+        0,
+        2
+      ]
+    },
+    {
+      "size": 5,
+      "player": "PURPLE",
+      "point": [
+        2,
+        0
+      ]
+    },
+    {
+      "size": 7,
+      "player": "BLACK",
+      "point": [
+        4,
+        0
+      ]
+    },
+    {
+      "size": 7,
+      "player": "WHITE",
+      "point": [
+        0,
+        2
+      ]
+    },
+    {
+      "size": 7,
+      "player": "PURPLE",
+      "point": [
+        2,
+        0
+      ]
+    },
+    {
+      "size": 9,
+      "player": "BLACK",
+      "point": [
+        6,
+        0
+      ]
+    },
+    {
+      "size": 9,
+      "player": "WHITE",
+      "point": [
+        6,
+        2
+      ]
+    },
+    {
+      "size": 9,
+      "player": "PURPLE",
+      "point": [
+        2,
+        0
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "aiSeats": [
+        "BLACK"
+      ],
+      "actions": 8,
+      "winner": "DRAW",
+      "actors": {
+        "BLACK": {
+          "kind": "ai",
+          "strategy": "three-player",
+          "modelId": "three-player-search-v4-round12"
+        },
+        "WHITE": {
+          "kind": "human"
+        },
+        "PURPLE": {
+          "kind": "human"
+        }
+      },
+      "replayValidated": true,
+      "fixturePath": "C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-runtime-1792556694383\\ai1-black.json"
+    },
+    {
+      "aiSeats": [
+        "WHITE"
+      ],
+      "actions": 8,
+      "winner": "WHITE",
+      "actors": {
+        "BLACK": {
+          "kind": "human"
+        },
+        "WHITE": {
+          "kind": "ai",
+          "strategy": "three-player",
+          "modelId": "three-player-search-v4-round12"
+        },
+        "PURPLE": {
+          "kind": "human"
+        }
+      },
+      "replayValidated": true,
+      "fixturePath": "C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-runtime-1792556694383\\ai1-white.json"
+    },
+    {
+      "aiSeats": [
+        "PURPLE"
+      ],
+      "actions": 9,
+      "winner": "DRAW",
+      "actors": {
+        "BLACK": {
+          "kind": "human"
+        },
+        "WHITE": {
+          "kind": "human"
+        },
+        "PURPLE": {
+          "kind": "ai",
+          "strategy": "three-player",
+          "modelId": "three-player-search-v4-round12"
+        }
+      },
+      "replayValidated": true,
+      "fixturePath": "C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-runtime-1792556694383\\ai1-purple.json"
+    },
+    {
+      "aiSeats": [
+        "WHITE",
+        "PURPLE"
+      ],
+      "actions": 9,
+      "winner": "DRAW",
+      "actors": {
+        "BLACK": {
+          "kind": "human"
+        },
+        "WHITE": {
+          "kind": "ai",
+          "strategy": "three-player",
+          "modelId": "three-player-search-v4-round12"
+        },
+        "PURPLE": {
+          "kind": "ai",
+          "strategy": "three-player",
+          "modelId": "three-player-search-v4-round12"
+        }
+      },
+      "replayValidated": true,
+      "fixturePath": "C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-runtime-1792556694383\\ai2-black.json"
+    },
+    {
+      "aiSeats": [
+        "BLACK",
+        "PURPLE"
+      ],
+      "actions": 8,
+      "winner": "DRAW",
+      "actors": {
+        "BLACK": {
+          "kind": "ai",
+          "strategy": "three-player",
+          "modelId": "three-player-search-v4-round12"
+        },
+        "WHITE": {
+          "kind": "human"
+        },
+        "PURPLE": {
+          "kind": "ai",
+          "strategy": "three-player",
+          "modelId": "three-player-search-v4-round12"
+        }
+      },
+      "replayValidated": true,
+      "fixturePath": "C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-runtime-1792556694383\\ai2-white.json"
+    },
+    {
+      "aiSeats": [
+        "BLACK",
+        "WHITE"
+      ],
+      "actions": 8,
+      "winner": "DRAW",
+      "actors": {
+        "BLACK": {
+          "kind": "ai",
+          "strategy": "three-player",
+          "modelId": "three-player-search-v4-round12"
+        },
+        "WHITE": {
+          "kind": "ai",
+          "strategy": "three-player",
+          "modelId": "three-player-search-v4-round12"
+        },
+        "PURPLE": {
+          "kind": "human"
+        }
+      },
+      "replayValidated": true,
+      "fixturePath": "C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-runtime-1792556694383\\ai2-purple.json"
+    }
+  ],
+  "fixtureRoot": "C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-runtime-1792556694383\\",
+  "fixtureScope": "Synthetic engineering games with scripted human seats and actual v4 Worker requests; no human data or uploads.",
+  "checks": [
+    "hash-failure-retry",
+    "cached-model-copy-isolation",
+    "relative-asset-only",
+    "5-7-9-three-seats",
+    "legacy-v1-v2-explicit-requests",
+    "unsupported-request-error-without-fallback",
+    "all-six-single-double-seat-games",
+    "worker-request-revision-rules-identity",
+    "complete-input-state-preserved",
+    "actual-model-actor-labels",
+    "complete-rule-replays"
+  ]
+}

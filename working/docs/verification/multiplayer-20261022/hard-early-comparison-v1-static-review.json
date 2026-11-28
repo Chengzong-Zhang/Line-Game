@@ -1,0 +1,215 @@
+{
+  "schema": "lifeline-early-comparison-static-preparation-review-v1",
+  "status": "PASS_STATIC_PREPARATION_REVIEW_WITH_EXECUTION_BLOCKERS",
+  "reviewedAtUtc": "2026-10-23 17:49:22 UTC",
+  "reviewer": "multiplayer_ui",
+  "executionAdmitted": false,
+  "executionPerformed": false,
+  "runId": null,
+  "inventory": {
+    "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-preparation-inputs.json",
+    "sha256": "c699a1a7f732743f846c60cd9416f8ecd9f1cac857a7a671c4e36b25e93b9b7c",
+    "status": "STATIC_INPUT_INVENTORY_NOT_EXECUTION_MANIFEST",
+    "declaredSourceCount": 39,
+    "checkedSourceCount": 39,
+    "uniqueSourcePaths": 39,
+    "matchingByteCounts": 39,
+    "matchingSha256": 39,
+    "mismatches": [],
+    "method": "Read every listed file; compare current byte length and SHA256 to its inventory row. No listed executable or game module was run."
+  },
+  "bindings": {
+    "candidate": {
+      "path": "web/tools/experiments/hard-early-comparison-v1-candidate.mjs",
+      "bytes": 17489,
+      "sha256": "fdc0f1cef15ea72d75cb0452b51bce16e0515706d46ba5bc85d41a708caf6e33"
+    },
+    "protocol": {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-protocol-draft.md",
+      "bytes": 9851,
+      "sha256": "7bec760ed24cb23b3987349a02a394d6d2e8df877b2eca84ecc3f6319d3cd539"
+    },
+    "fixtures": {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-fixtures.json",
+      "bytes": 44730,
+      "sha256": "118118b58f55344f834b15b0978dcfda98f772ef582573f22ea412b4ba04dc0e"
+    },
+    "fixtureNotes": {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-fixtures.md",
+      "bytes": 5507,
+      "sha256": "bdb4bfd33e191de38c845ec6deb353fec43a25b9eb31fde9d945de6a91e54996"
+    },
+    "publicationCases": {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-publication-cases.json",
+      "bytes": 50108,
+      "sha256": "6acaa10feed9dadc2725cb5f54705f2656746848f975603bb894533eac71435b"
+    },
+    "preparation": {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-preparation.md",
+      "bytes": 4115,
+      "sha256": "ad3eb616704f5eea9d3113142a03bb0f51261fbbace67f2b56ffa6795f73c212"
+    },
+    "gameEngine": {
+      "path": "web/web前端/GameEngine.js",
+      "bytes": 107430,
+      "sha256": "3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca"
+    },
+    "publicationCandidateBindingMatches": true
+  },
+  "structuralReview": {
+    "jsonParsed": true,
+    "ruleCases": {
+      "synthetic": 4,
+      "natural": 9,
+      "superko": 1,
+      "total": 14,
+      "uniqueIds": 14,
+      "localReferencesResolved": 79
+    },
+    "publicationCases": {
+      "declared": 46,
+      "actual": 46,
+      "uniqueIds": 46,
+      "localReferenceUsesExpanded": 143,
+      "defaultsAndReferencesResolved": true,
+      "expectedPacketAndCounterFieldsConsistent": true,
+      "executedCases": 0
+    },
+    "combinedUniqueCaseIds": 60,
+    "idListSource": "All case IDs in the two bound JSON files; all were included in count/uniqueness checks.",
+    "semanticLimit": "JSON/reference/counter consistency is data inspection, not replay of publication logic, native scoring or game validation."
+  },
+  "naturalCavityStaticReview": {
+    "caseId": "native-size9-p3-two-move-cavity-pass-win",
+    "sources": [
+      "hard-early-comparison-v1-fixtures.json#/naturalTerminalCases/8",
+      "hard-early-comparison-v1-fixtures.md",
+      "web/web前端/GameEngine.js:2330-2384",
+      "web/web前端/GameEngine.js:2534-2585"
+    ],
+    "priorLegalityReview": "Root reported multiplayer_data's source-level argument and multiplayer_training's independent static legality/no-auto-skip review. This receipt does not represent those as engine execution.",
+    "thisReview": "Read the exact six-action table, literal physical/history states, independent counting argument and terminal defaults; check point-set arithmetic and MOVE/PASS counter rules against source. Did not execute or independently enumerate all legal actions.",
+    "prefix": [
+      [
+        "BLACK",
+        "MOVE",
+        [
+          4,
+          0
+        ]
+      ],
+      [
+        "WHITE",
+        "PASS",
+        null
+      ],
+      [
+        "PURPLE",
+        "PASS",
+        null
+      ],
+      [
+        "BLACK",
+        "MOVE",
+        [
+          0,
+          4
+        ]
+      ],
+      [
+        "WHITE",
+        "PASS",
+        null
+      ],
+      [
+        "PURPLE",
+        "PASS",
+        null
+      ]
+    ],
+    "beforeRoot": {
+      "actor": "BLACK",
+      "positionRevision": 6,
+      "turnCount": 2,
+      "consecutiveSkips": 2,
+      "historyLength": 3
+    },
+    "rootAction": {
+      "actor": "BLACK",
+      "kind": "PASS"
+    },
+    "specifiedExpected": {
+      "gameOver": true,
+      "actor": "BLACK",
+      "positionRevision": 7,
+      "turnCount": 2,
+      "consecutiveSkips": 3,
+      "historyLength": 3,
+      "areas": {
+        "BLACK": 15,
+        "WHITE": 1,
+        "PURPLE": 1
+      },
+      "uniqueWinner": "BLACK",
+      "value": 1,
+      "margin": {
+        "numerator": 14,
+        "denominator": 45
+      }
+    },
+    "staticCount": {
+      "uniqueBlackWallPoints": 12,
+      "interiorEnemyFreePoints": 3,
+      "blackArea": 15,
+      "triangleSize9PointCount": 45,
+      "marginNumerator": 14
+    },
+    "nativeExecutionVerified": false,
+    "naturallyReachedMultipleCavitiesClaim": false,
+    "tacticalStrengthClaim": false
+  },
+  "stateConsistency": {
+    "inventoryIsNotExecutionManifest": true,
+    "fixturesStatus": "PREPARATION_ONLY_NOT_ADMITTED_NOT_RUN",
+    "publicationStatus": "PREPARED_NOT_EXECUTED",
+    "protocolStatus": "IMPLEMENTATION_PREPARATION / NOT_ADMITTED / NOT_RUN",
+    "preparationStatus": "IMPLEMENTED_AS_TEXT_TRANSFORM_NOT_EXECUTED / NOT_ADMITTED",
+    "consistent": true,
+    "oldBundleStatement": "Earlier design observation b9a05c8d is explicitly superseded by protocol/preparation/product readback. Current listed bundle bea2a7c9587a8697e71a981a4e5f3cb92ff7bd92d8ad107b845ba6ba004e6911 is context only, not candidate evidence."
+  },
+  "executionBlockers": [
+    {
+      "id": "tactical-h0-greedy-counterexample",
+      "status": "UNADMITTED",
+      "independentInputAndOutcomeMissing": true
+    },
+    {
+      "id": "tactical-cut-or-remote-player-threat",
+      "status": "UNADMITTED",
+      "independentInputAndOutcomeMissing": true
+    },
+    {
+      "id": "actual-candidate-control-flow-adapter",
+      "status": "MISSING"
+    },
+    {
+      "id": "complete-checker-and-bounded-parent",
+      "status": "MISSING"
+    },
+    {
+      "id": "final-immutable-execution-protocol-and-identities",
+      "status": "MISSING"
+    },
+    {
+      "id": "independent-execution-admission-review",
+      "status": "NOT_GRANTED"
+    }
+  ],
+  "limitations": [
+    "No candidate transform invocation, generated game module, game import, engine construction, native action/scoring call, AI request, old checker invocation, benchmark, training or historical trajectory replay.",
+    "No fresh syntax/behavior check of generated Runtime/Rollout. Candidate source static review remains bound to its unchanged fdc0f1ce hash.",
+    "Existing product build/check receipts were only identified as listed files; no product execution or verification was repeated.",
+    "This receipt validates preparation identity and stated boundaries only. It cannot admit execution, qualify strength, prove response time, or authorize production integration.",
+    "Only this review receipt was written in this final review. Shared worktree changes were preserved; no commit or push."
+  ]
+}

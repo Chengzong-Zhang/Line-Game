@@ -1,0 +1,330 @@
+{
+  "started": "2026-10-29",
+  "note": "Node/mock verification; not a browser or strength claim",
+  "results": [
+    {
+      "name": "verify-board-definition-v1.mjs",
+      "command": "node web/web前端/tests/verify-board-definition-v1.mjs",
+      "status": 0,
+      "ms": 160
+    },
+    {
+      "name": "verify-board-editor-v1.mjs",
+      "command": "node web/web前端/tests/verify-board-editor-v1.mjs",
+      "status": 0,
+      "ms": 137
+    },
+    {
+      "name": "verify-board-input.mjs",
+      "command": "node web/web前端/tests/verify-board-input.mjs",
+      "status": 0,
+      "ms": 176
+    },
+    {
+      "name": "verify-board-paths-v1.mjs",
+      "command": "node web/web前端/tests/verify-board-paths-v1.mjs",
+      "status": 0,
+      "ms": 166
+    },
+    {
+      "name": "verify-board-shapes.mjs",
+      "command": "node web/web前端/tests/verify-board-shapes.mjs",
+      "status": 0,
+      "ms": 2739
+    },
+    {
+      "name": "verify-board-topology-v1.mjs",
+      "command": "node web/web前端/tests/verify-board-topology-v1.mjs",
+      "status": 0,
+      "ms": 178
+    },
+    {
+      "name": "verify-custom-board-v1.mjs",
+      "command": "node web/web前端/tests/verify-custom-board-v1.mjs",
+      "status": 0,
+      "ms": 279
+    },
+    {
+      "name": "verify-guide-content.mjs",
+      "command": "node web/web前端/tests/verify-guide-content.mjs",
+      "status": 0,
+      "ms": 182
+    },
+    {
+      "name": "verify-local-player-setup.mjs",
+      "command": "node web/web前端/tests/verify-local-player-setup.mjs",
+      "status": 0,
+      "ms": 158
+    },
+    {
+      "name": "verify-random-board-v1.mjs",
+      "command": "node web/web前端/tests/verify-random-board-v1.mjs",
+      "status": 0,
+      "ms": 179
+    },
+    {
+      "name": "verify-random-board-v2.mjs",
+      "command": "node web/web前端/tests/verify-random-board-v2.mjs",
+      "status": 0,
+      "ms": 276
+    },
+    {
+      "name": "verify-random-surface-v4.mjs",
+      "command": "node web/web前端/tests/verify-random-surface-v4.mjs",
+      "status": 0,
+      "ms": 46887
+    },
+    {
+      "name": "verify-replay-codec.mjs",
+      "command": "node web/web前端/tests/verify-replay-codec.mjs",
+      "status": 0,
+      "ms": 240
+    },
+    {
+      "name": "verify-root-stability.mjs",
+      "command": "node web/web前端/tests/verify-root-stability.mjs",
+      "status": 0,
+      "ms": 480
+    },
+    {
+      "name": "verify-round3-board-markers.mjs",
+      "command": "node web/web前端/tests/verify-round3-board-markers.mjs",
+      "status": 0,
+      "ms": 113
+    },
+    {
+      "name": "verify-starting-point-session.mjs",
+      "command": "node web/web前端/tests/verify-starting-point-session.mjs",
+      "status": 0,
+      "ms": 792
+    },
+    {
+      "name": "verify-starting-points.mjs",
+      "command": "node web/web前端/tests/verify-starting-points.mjs",
+      "status": 0,
+      "ms": 1695
+    },
+    {
+      "name": "verify-topology-ai-v1.mjs",
+      "command": "node web/web前端/tests/verify-topology-ai-v1.mjs",
+      "status": 0,
+      "ms": 159
+    },
+    {
+      "name": "verify-topology-algebra.mjs",
+      "command": "node web/web前端/tests/verify-topology-algebra.mjs",
+      "status": 0,
+      "ms": 482
+    },
+    {
+      "name": "verify-topology-app-ai-result-v1.mjs",
+      "command": "node web/web前端/tests/verify-topology-app-ai-result-v1.mjs",
+      "status": 0,
+      "ms": 2940
+    },
+    {
+      "name": "verify-topology-app-lifecycle-v1.mjs",
+      "command": "node web/web前端/tests/verify-topology-app-lifecycle-v1.mjs",
+      "status": 0,
+      "ms": 300
+    },
+    {
+      "name": "verify-topology-app-persistence-v1.mjs",
+      "command": "node web/web前端/tests/verify-topology-app-persistence-v1.mjs",
+      "status": 0,
+      "ms": 1891
+    },
+    {
+      "name": "verify-topology-assets-round2.mjs",
+      "command": "node web/web前端/tests/verify-topology-assets-round2.mjs",
+      "status": 0,
+      "ms": 225
+    },
+    {
+      "name": "verify-topology-atlas-visual-v1.mjs",
+      "command": "node web/web前端/tests/verify-topology-atlas-visual-v1.mjs",
+      "status": 1,
+      "ms": 120
+    },
+    {
+      "name": "verify-topology-board-switch-round2.mjs",
+      "command": "node web/web前端/tests/verify-topology-board-switch-round2.mjs",
+      "status": 0,
+      "ms": 377
+    },
+    {
+      "name": "verify-topology-controller-render-v1.mjs",
+      "command": "node web/web前端/tests/verify-topology-controller-render-v1.mjs",
+      "status": 0,
+      "ms": 1751
+    },
+    {
+      "name": "verify-topology-entry-contract-v1.mjs",
+      "command": "node web/web前端/tests/verify-topology-entry-contract-v1.mjs",
+      "status": 0,
+      "ms": 709
+    },
+    {
+      "name": "verify-topology-graphic-editor-v1.mjs",
+      "command": "node web/web前端/tests/verify-topology-graphic-editor-v1.mjs",
+      "status": 0,
+      "ms": 654
+    },
+    {
+      "name": "verify-topology-guide-v1.mjs",
+      "command": "node web/web前端/tests/verify-topology-guide-v1.mjs",
+      "status": 0,
+      "ms": 150
+    },
+    {
+      "name": "verify-topology-new-match-version.mjs",
+      "command": "node web/web前端/tests/verify-topology-new-match-version.mjs",
+      "status": 0,
+      "ms": 1083
+    },
+    {
+      "name": "verify-topology-online-app-entry-v1.mjs",
+      "command": "node web/web前端/tests/verify-topology-online-app-entry-v1.mjs",
+      "status": 0,
+      "ms": 155
+    },
+    {
+      "name": "verify-topology-online-v1.mjs",
+      "command": "node web/web前端/tests/verify-topology-online-v1.mjs",
+      "status": 0,
+      "ms": 201
+    },
+    {
+      "name": "verify-topology-persistence-v1.mjs",
+      "command": "node web/web前端/tests/verify-topology-persistence-v1.mjs",
+      "status": 0,
+      "ms": 451
+    },
+    {
+      "name": "verify-topology-round2-app.mjs",
+      "command": "node web/web前端/tests/verify-topology-round2-app.mjs",
+      "status": 0,
+      "ms": 772
+    },
+    {
+      "name": "verify-topology-round2-complex.mjs",
+      "command": "node web/web前端/tests/verify-topology-round2-complex.mjs",
+      "status": 0,
+      "ms": 2080
+    },
+    {
+      "name": "verify-topology-round2-roots.mjs",
+      "command": "node web/web前端/tests/verify-topology-round2-roots.mjs",
+      "status": 0,
+      "ms": 2820
+    },
+    {
+      "name": "verify-topology-round2-start-count.mjs",
+      "command": "node web/web前端/tests/verify-topology-round2-start-count.mjs",
+      "status": 0,
+      "ms": 245
+    },
+    {
+      "name": "verify-topology-round2-ui.mjs",
+      "command": "node web/web前端/tests/verify-topology-round2-ui.mjs",
+      "status": 0,
+      "ms": 1124
+    },
+    {
+      "name": "verify-topology-round3-opening.mjs",
+      "command": "node web/web前端/tests/verify-topology-round3-opening.mjs",
+      "status": 1,
+      "ms": 468
+    },
+    {
+      "name": "verify-topology-round3-poles-worker.mjs",
+      "command": "node web/web前端/tests/verify-topology-round3-poles-worker.mjs",
+      "status": 0,
+      "ms": 556
+    },
+    {
+      "name": "verify-topology-round3-poles.mjs",
+      "command": "node web/web前端/tests/verify-topology-round3-poles.mjs",
+      "status": 0,
+      "ms": 3728
+    },
+    {
+      "name": "verify-topology-round3-screenshots.mjs",
+      "command": "node web/web前端/tests/verify-topology-round3-screenshots.mjs",
+      "status": 0,
+      "ms": 508
+    },
+    {
+      "name": "verify-topology-round3-territory.mjs",
+      "command": "node web/web前端/tests/verify-topology-round3-territory.mjs",
+      "status": 0,
+      "ms": 822
+    },
+    {
+      "name": "verify-topology-round3-ui.mjs",
+      "command": "node web/web前端/tests/verify-topology-round3-ui.mjs",
+      "status": 0,
+      "ms": 2340
+    },
+    {
+      "name": "verify-topology-round4-paths.mjs",
+      "command": "node web/web前端/tests/verify-topology-round4-paths.mjs",
+      "status": 0,
+      "ms": 556
+    },
+    {
+      "name": "verify-topology-round4-territory.mjs",
+      "command": "node web/web前端/tests/verify-topology-round4-territory.mjs",
+      "status": 0,
+      "ms": 1058
+    },
+    {
+      "name": "verify-topology-round4-ui.mjs",
+      "command": "node web/web前端/tests/verify-topology-round4-ui.mjs",
+      "status": 0,
+      "ms": 196
+    },
+    {
+      "name": "verify-topology-round5-replay-ui.mjs",
+      "command": "node web/web前端/tests/verify-topology-round5-replay-ui.mjs",
+      "status": 1,
+      "ms": 695
+    },
+    {
+      "name": "verify-topology-rule-parity-v1.mjs",
+      "command": "node web/web前端/tests/verify-topology-rule-parity-v1.mjs",
+      "status": 0,
+      "ms": 787
+    },
+    {
+      "name": "verify-topology-state-v1.mjs",
+      "command": "node web/web前端/tests/verify-topology-state-v1.mjs",
+      "status": 0,
+      "ms": 182
+    },
+    {
+      "name": "verify-topology-surface-visual-v1.mjs",
+      "command": "node web/web前端/tests/verify-topology-surface-visual-v1.mjs",
+      "status": 0,
+      "ms": 509
+    },
+    {
+      "name": "verify-topology-tetrahedron-3d.mjs",
+      "command": "node web/web前端/tests/verify-topology-tetrahedron-3d.mjs",
+      "status": 0,
+      "ms": 610
+    },
+    {
+      "name": "verify-topology-tutorial-v1.mjs",
+      "command": "node web/web前端/tests/verify-topology-tutorial-v1.mjs",
+      "status": 0,
+      "ms": 105
+    },
+    {
+      "name": "verify-topology-worker-isolation-v1.mjs",
+      "command": "node web/web前端/tests/verify-topology-worker-isolation-v1.mjs",
+      "status": 0,
+      "ms": 275
+    }
+  ]
+}

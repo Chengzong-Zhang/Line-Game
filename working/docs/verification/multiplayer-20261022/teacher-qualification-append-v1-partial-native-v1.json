@@ -1,0 +1,166 @@
+{
+  "schema": "lifeline-qualification-append-partial-native-audit-v1",
+  "status": "PASS_NATIVE_AUDIT_OF_14_COMPLETED_RESULTS_ONLY",
+  "root": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1",
+  "identity": "f9f601b9efd10f3a47a293a492768c45e9a40654ab99623faac5eb491f4f5346",
+  "sourceSha256": "f257825bd8487574c9774336df71af3ee2a655e560383d320cce2370eb838f6d",
+  "protocolSha256": "85e6fef80d73f7642c838c34b8b25053def81908259cd7dc170d86658c388107",
+  "supervisorStatus": "STOPPED",
+  "originalDeadlineEpochMs": 1792706875686,
+  "absoluteBudgetSha256": "ff270a67eedf48b6050e31caaa09c3f52271b73187740335f6f52776ba299e88",
+  "observedCompletedResults": 14,
+  "auditedCompletedResults": 14,
+  "plannedQualificationUnits": 48,
+  "inheritedTerminals": 10,
+  "newlyReplayedUnits": 4,
+  "newlyAuditedNaturalTerminals": 2,
+  "newlyAuditedTruncations": 2,
+  "suffixActionsReplayed": 1090,
+  "all48NaturalTerminals": false,
+  "qualificationPassed": false,
+  "fullLabelsUnlocked": false,
+  "modelFittingUnlocked": false,
+  "uncompletedUnits": 34,
+  "inFlight": [
+    {
+      "id": "late-p4-s15-r0-train-ply128--medium--gnn",
+      "checkpointPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\units\\late-p4-s15-r0-train-ply128--medium--gnn\\checkpoint.json",
+      "checkpointSha256": "2b35154d1143e060e3abb4177424e046cf5960cb769f6343f48669187ab142cf",
+      "suffixActions": 437,
+      "audited": false
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "late-p4-s15-r0-train-ply128--medium--teacher",
+      "playerCount": 4,
+      "legalPlacements": 126,
+      "historyLength": 898,
+      "nodeCount": 19,
+      "occupiedPointCoverage": 63
+    },
+    {
+      "id": "late-p4-s15-r0-train-ply128--medium--medium",
+      "playerCount": 4,
+      "legalPlacements": 126,
+      "historyLength": 898,
+      "nodeCount": 19,
+      "occupiedPointCoverage": 63
+    }
+  ],
+  "refs": [
+    {
+      "id": "late-p3-s15-r0-train-ply128--medium--teacher",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\partial-native-audit-v1\\late-p3-s15-r0-train-ply128--medium--teacher.json",
+      "sha256": "5c27f5a452cf1c1c62c01834b1af6a835d6f84aadcf55fa6123cce064a96a63d",
+      "resultPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\units\\late-p3-s15-r0-train-ply128--medium--teacher\\result.json",
+      "resultSha256": "103fdd8f47f2bbfbb37d47da423b83ae2f398b186d2cf97434813359ad0e4688"
+    },
+    {
+      "id": "late-p3-s15-r0-train-ply128--medium--medium",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\partial-native-audit-v1\\late-p3-s15-r0-train-ply128--medium--medium.json",
+      "sha256": "90ec12ed1491aa9f7f38c39a675c798c1338f3c6581764b1080aab4e196c1e29",
+      "resultPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\units\\late-p3-s15-r0-train-ply128--medium--medium\\result.json",
+      "resultSha256": "11359f31f6964e828c8b256df386e62919c3298d5d76675fe3cc403f03455597"
+    },
+    {
+      "id": "late-p3-s15-r0-train-ply128--medium--gnn",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\partial-native-audit-v1\\late-p3-s15-r0-train-ply128--medium--gnn.json",
+      "sha256": "25f76635f4a5895148d85c6794dffe4039deefca5dca05fb0e6820a6a6c579a9",
+      "resultPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\units\\late-p3-s15-r0-train-ply128--medium--gnn\\result.json",
+      "resultSha256": "4b640a8575f51442fd4e3abce25cdd98aa943dddbf2aaf8083f9466cd4e17ca4"
+    },
+    {
+      "id": "late-p3-s15-r0-train-ply128--simple--teacher",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\partial-native-audit-v1\\late-p3-s15-r0-train-ply128--simple--teacher.json",
+      "sha256": "1436cee3528191def058701150661c01661e8bf181788373268a8f0d6541ed3a",
+      "resultPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\units\\late-p3-s15-r0-train-ply128--simple--teacher\\result.json",
+      "resultSha256": "de7e0dc268333a3cf608e3805fe51820923b81fa060bfebf7cc2d49b2aadb5d5"
+    },
+    {
+      "id": "late-p3-s15-r0-train-ply128--simple--medium",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\partial-native-audit-v1\\late-p3-s15-r0-train-ply128--simple--medium.json",
+      "sha256": "2da69282073444ff110ec904a48bf835efc9ca88df58f405e52569a850eff3f0",
+      "resultPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\units\\late-p3-s15-r0-train-ply128--simple--medium\\result.json",
+      "resultSha256": "e94096982a34d1aa92e640c27a363712815721be3b3a71fca75316423d60cfa8"
+    },
+    {
+      "id": "late-p3-s15-r0-train-ply128--simple--gnn",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\partial-native-audit-v1\\late-p3-s15-r0-train-ply128--simple--gnn.json",
+      "sha256": "ce334876d5e79d002a3afa1d8b5d6ebd098ddfe04ce8f5d08f8dc413cc8c3cd8",
+      "resultPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\units\\late-p3-s15-r0-train-ply128--simple--gnn\\result.json",
+      "resultSha256": "408f66d8483c287cd5241d2955f973caf9548d7b9b9b4d593cfb3cb4e065c038"
+    },
+    {
+      "id": "late-p3-s15-r2-train-ply96--medium--teacher",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\partial-native-audit-v1\\late-p3-s15-r2-train-ply96--medium--teacher.json",
+      "sha256": "e47ad67dfa0653be3b01327f66047ddd8f3b9911fbef9fcf64e18bd2e4b59311",
+      "resultPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\units\\late-p3-s15-r2-train-ply96--medium--teacher\\result.json",
+      "resultSha256": "36c517c00daaaa56d00998837a10ad7e494cf7a5d41aa9dcc2114865097252a3"
+    },
+    {
+      "id": "late-p3-s15-r2-train-ply96--medium--medium",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\partial-native-audit-v1\\late-p3-s15-r2-train-ply96--medium--medium.json",
+      "sha256": "a36e0ba2f502bb9e6d2b7847f980aa284b660311e1438c63e43e30f627b0ff4d",
+      "resultPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\units\\late-p3-s15-r2-train-ply96--medium--medium\\result.json",
+      "resultSha256": "89e7ddb7086f5cbe41c2d7fc6784c7686b63299fa8fa3f8f6bbf5a8739826f32"
+    },
+    {
+      "id": "late-p3-s15-r2-train-ply96--medium--gnn",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\partial-native-audit-v1\\late-p3-s15-r2-train-ply96--medium--gnn.json",
+      "sha256": "a6e31ea3c1676079df6e105bd386f90cf51d343d0b423d81bd94b98d897ee2d0",
+      "resultPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\units\\late-p3-s15-r2-train-ply96--medium--gnn\\result.json",
+      "resultSha256": "49a16ef85008746f10422be9ce7c782a7598640c6990f4d1859a4a881cd31e13"
+    },
+    {
+      "id": "late-p3-s15-r2-train-ply96--simple--teacher",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\partial-native-audit-v1\\late-p3-s15-r2-train-ply96--simple--teacher.json",
+      "sha256": "2a0510847d5d5113dacf22afbbee58fb6ff100a895eb5c90caaf53ce30bfba28",
+      "resultPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\units\\late-p3-s15-r2-train-ply96--simple--teacher\\result.json",
+      "resultSha256": "130513c345c267b71de1c4ee6117b2da9bccbd80d2bb84d1fc11e63351027c8c"
+    },
+    {
+      "id": "late-p3-s15-r2-train-ply96--simple--medium",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\partial-native-audit-v1\\late-p3-s15-r2-train-ply96--simple--medium.json",
+      "sha256": "287b148b66a2fb34c8fb0723676cbf0f86b988a43f30723c23a623c0277137b8",
+      "resultPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\units\\late-p3-s15-r2-train-ply96--simple--medium\\result.json",
+      "resultSha256": "fb70999bd0fc0415c263b89fef6a821a0be9d59fe3c17b095283166b72a33324"
+    },
+    {
+      "id": "late-p3-s15-r2-train-ply96--simple--gnn",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\partial-native-audit-v1\\late-p3-s15-r2-train-ply96--simple--gnn.json",
+      "sha256": "d0a93e77153a5c0cdea129b0f2b6b5477fc0bad9aacea0fa585ede181704589e",
+      "resultPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\units\\late-p3-s15-r2-train-ply96--simple--gnn\\result.json",
+      "resultSha256": "d1163567d51a4101b3788f7509c8c784d10eac969a22353818bbe24770b8f4eb"
+    },
+    {
+      "id": "late-p4-s15-r0-train-ply128--medium--teacher",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\partial-native-audit-v1\\late-p4-s15-r0-train-ply128--medium--teacher.json",
+      "sha256": "a9fea3660e83e45f33097d93f9c21c2d1e74c365bc1fd6c221ca3d7c2785ce30",
+      "resultPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\units\\late-p4-s15-r0-train-ply128--medium--teacher\\result.json",
+      "resultSha256": "43b6cddbe9ae0c4e55c69387396df103af1e5b4ecb4f6222be199a154e40f2ff"
+    },
+    {
+      "id": "late-p4-s15-r0-train-ply128--medium--medium",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\partial-native-audit-v1\\late-p4-s15-r0-train-ply128--medium--medium.json",
+      "sha256": "bd9a853ebd0050d936cb7237dfa798ae496dc2b44d1090f23f78edb0a352e791",
+      "resultPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\teacher-qualification-append-v1\\units\\late-p4-s15-r0-train-ply128--medium--medium\\result.json",
+      "resultSha256": "e7d87c8573a5fd98f9f60f634f967d9dc75756fe7a6006d3cc2d12c8f517b6b5"
+    }
+  ],
+  "failure": null,
+  "maximumWallMs": 55000,
+  "elapsedMs": 10711.2919,
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\audit-multiplayer-qualification-append-partial-v1.mjs",
+    "local_artifacts/multiplayer-20261023/teacher-qualification-append-v1",
+    "docs/verification/multiplayer-20261022/teacher-qualification-append-v1-partial-native-v1.json"
+  ],
+  "boundaries": [
+    "Only immutable completed results at the explicit stop are audited; no absent results are fabricated and the 437-action in-flight checkpoint is preserved without an outcome.",
+    "Ten parent terminal proofs inherited without rescoring; four completed appended suffixes replayed using native rule methods and exact native scoring only at gameOver.",
+    "No policy decisions, search, new continuation, validation/heldout selection, full 48-unit verification, model fitting or strength claim.",
+    "Repeated 512-ply append truncations make the fixed all-48-natural-terminal gate false. The stopped run and original deadline are not modified."
+  ]
+}

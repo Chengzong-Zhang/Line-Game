@@ -1,0 +1,16 @@
+{
+  "command": [
+    "C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe",
+    "-B",
+    "web/tools/calibrate-multiplayer-heuristic-full-model-v1.py",
+    "--output",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\heuristic-full-model-calibration-v1.json",
+    "--wall-seconds",
+    "75"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 55.90700000000652,
+  "outerMaximumWallSeconds": 90,
+  "stdout": "{\"status\": \"COMPLETE_CALIBRATION_ONLY_REPEATED_TENSOR_PROXY\", \"elapsedSeconds\": 53.98500000004424, \"processCpuSeconds\": 44.546875, \"medianUpdateSeconds\": 0.07800000003771856, \"fullRepeatedValidationSeconds\": 32.90600000001723, \"fiveUpdatesPlusValidationSecondsProxy\": 33.29600000020582, \"peakCudaAllocatedBytes\": 119537152}\n",
+  "stderr": ""
+}

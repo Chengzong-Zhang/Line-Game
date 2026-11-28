@@ -1,0 +1,694 @@
+{
+  "schema": "lifeline-native-commit-probe-potential-v3-v1",
+  "status": "REJECTED_BY_PREDECLARED_POTENTIAL_GATE",
+  "maximumWallMs": 20000,
+  "gate": {
+    "pairs": 9,
+    "repeatsPerPlayer": 3,
+    "overallMedianSavedMsAtLeast": 5,
+    "eachPlayerMedianSavedMsAtLeast": 0
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\diagnose-native-commit-probe-v3-v1.mjs",
+    "docs/verification/multiplayer-20261022/native-commit-probe-v3-v1-r1.json",
+    "local_artifacts/multiplayer-20261023/native-commit-probe-v3-v1-r1.jsonl"
+  ],
+  "rows": [
+    {
+      "players": 4,
+      "gridSize": 15,
+      "turnCount": 128,
+      "point": [
+        16,
+        0
+      ],
+      "repeat": 0,
+      "order": [
+        "A",
+        "B"
+      ],
+      "fixtureSha256": "831f61d0dd6e260dd40dd1c6d3e8cde1488783a63c306b2440e94dbed850fcba",
+      "nativeRootScoringMs": 2478.1047,
+      "rootPreparationMs": 2497.5670999999998,
+      "rootTerritories": {
+        "BLACK": {
+          "area": 45,
+          "polygonVertices": 39
+        },
+        "WHITE": {
+          "area": 228,
+          "polygonVertices": 81
+        },
+        "PURPLE": {
+          "area": 191,
+          "polygonVertices": 75
+        },
+        "GREEN": {
+          "area": 106,
+          "polygonVertices": 42
+        }
+      },
+      "rootStateSha256": "ac4723b4807876f2e6990078d01727b4d120c878b9b22d06d3557bc95f479723",
+      "realRootTerritoryCache": true,
+      "A": {
+        "prerequisiteMs": 2.4779999999996107,
+        "commitMs": 256.3818000000001,
+        "totalMs": 258.8597999999997
+      },
+      "B": {
+        "prerequisiteMs": 0.20159999999987122,
+        "commitMs": 273.02459999999974,
+        "totalMs": 273.2261999999996
+      },
+      "savedMs": -14.366399999999885,
+      "isolatedProbeMinusCaptureMs": 2.2763999999997395,
+      "probeFractionOfBaselineTotal": 0.009572749418795863,
+      "probeFractionOfNativeCommit": 0.009665272651957392,
+      "nativeResultAndRuleDisplayStateEquivalent": true,
+      "resultSha256": "04cb16dff625359fadb73824998635aba11157c247544af60975eceed10d41d9",
+      "stateSha256": "585b688211fc710e1603ae12d809552650ef752b28966308ee9d63b49323f17a"
+    },
+    {
+      "players": 4,
+      "gridSize": 15,
+      "turnCount": 128,
+      "point": [
+        16,
+        0
+      ],
+      "repeat": 1,
+      "order": [
+        "B",
+        "A"
+      ],
+      "fixtureSha256": "831f61d0dd6e260dd40dd1c6d3e8cde1488783a63c306b2440e94dbed850fcba",
+      "nativeRootScoringMs": 2478.1047,
+      "rootPreparationMs": 2497.5670999999998,
+      "rootTerritories": {
+        "BLACK": {
+          "area": 45,
+          "polygonVertices": 39
+        },
+        "WHITE": {
+          "area": 228,
+          "polygonVertices": 81
+        },
+        "PURPLE": {
+          "area": 191,
+          "polygonVertices": 75
+        },
+        "GREEN": {
+          "area": 106,
+          "polygonVertices": 42
+        }
+      },
+      "rootStateSha256": "ac4723b4807876f2e6990078d01727b4d120c878b9b22d06d3557bc95f479723",
+      "realRootTerritoryCache": true,
+      "A": {
+        "prerequisiteMs": 1.8261999999999716,
+        "commitMs": 227.7524999999996,
+        "totalMs": 229.57869999999957
+      },
+      "B": {
+        "prerequisiteMs": 0.3065000000001419,
+        "commitMs": 236.71939999999995,
+        "totalMs": 237.0259000000001
+      },
+      "savedMs": -7.447200000000521,
+      "isolatedProbeMinusCaptureMs": 1.5196999999998297,
+      "probeFractionOfBaselineTotal": 0.007954570698413986,
+      "probeFractionOfNativeCommit": 0.00801835325627589,
+      "nativeResultAndRuleDisplayStateEquivalent": true,
+      "resultSha256": "04cb16dff625359fadb73824998635aba11157c247544af60975eceed10d41d9",
+      "stateSha256": "585b688211fc710e1603ae12d809552650ef752b28966308ee9d63b49323f17a"
+    },
+    {
+      "players": 4,
+      "gridSize": 15,
+      "turnCount": 128,
+      "point": [
+        16,
+        0
+      ],
+      "repeat": 2,
+      "order": [
+        "A",
+        "B"
+      ],
+      "fixtureSha256": "831f61d0dd6e260dd40dd1c6d3e8cde1488783a63c306b2440e94dbed850fcba",
+      "nativeRootScoringMs": 2478.1047,
+      "rootPreparationMs": 2497.5670999999998,
+      "rootTerritories": {
+        "BLACK": {
+          "area": 45,
+          "polygonVertices": 39
+        },
+        "WHITE": {
+          "area": 228,
+          "polygonVertices": 81
+        },
+        "PURPLE": {
+          "area": 191,
+          "polygonVertices": 75
+        },
+        "GREEN": {
+          "area": 106,
+          "polygonVertices": 42
+        }
+      },
+      "rootStateSha256": "ac4723b4807876f2e6990078d01727b4d120c878b9b22d06d3557bc95f479723",
+      "realRootTerritoryCache": true,
+      "A": {
+        "prerequisiteMs": 1.3251000000000204,
+        "commitMs": 224.02250000000004,
+        "totalMs": 225.34760000000006
+      },
+      "B": {
+        "prerequisiteMs": 0.13770000000022264,
+        "commitMs": 218.24419999999964,
+        "totalMs": 218.38189999999986
+      },
+      "savedMs": 6.965700000000197,
+      "isolatedProbeMinusCaptureMs": 1.1873999999997977,
+      "probeFractionOfBaselineTotal": 0.0058802490019863535,
+      "probeFractionOfNativeCommit": 0.0059150308562756874,
+      "nativeResultAndRuleDisplayStateEquivalent": true,
+      "resultSha256": "04cb16dff625359fadb73824998635aba11157c247544af60975eceed10d41d9",
+      "stateSha256": "585b688211fc710e1603ae12d809552650ef752b28966308ee9d63b49323f17a"
+    },
+    {
+      "players": 5,
+      "gridSize": 15,
+      "turnCount": 128,
+      "point": [
+        25,
+        14
+      ],
+      "repeat": 0,
+      "order": [
+        "B",
+        "A"
+      ],
+      "fixtureSha256": "39fd8bbc8e648b7122eb0129f56f074e245ef3e0da1d92c9fd2047a0d1b9885c",
+      "nativeRootScoringMs": 2572.4198000000006,
+      "rootPreparationMs": 2593.3818,
+      "rootTerritories": {
+        "BLACK": {
+          "area": 134,
+          "polygonVertices": 49
+        },
+        "WHITE": {
+          "area": 87,
+          "polygonVertices": 79
+        },
+        "PURPLE": {
+          "area": 158,
+          "polygonVertices": 61
+        },
+        "GREEN": {
+          "area": 117,
+          "polygonVertices": 54
+        },
+        "ORANGE": {
+          "area": 32,
+          "polygonVertices": 31
+        }
+      },
+      "rootStateSha256": "b8e4ac9de34180d341e9103df7c01b926485dd0d1f617b2bd6366aefb64527fe",
+      "realRootTerritoryCache": true,
+      "A": {
+        "prerequisiteMs": 6.5986000000002605,
+        "commitMs": 87.36380000000008,
+        "totalMs": 93.96240000000034
+      },
+      "B": {
+        "prerequisiteMs": 0.22779999999966094,
+        "commitMs": 117.00950000000012,
+        "totalMs": 117.23729999999978
+      },
+      "savedMs": -23.274899999999434,
+      "isolatedProbeMinusCaptureMs": 6.3708000000005995,
+      "probeFractionOfBaselineTotal": 0.07022596272551826,
+      "probeFractionOfNativeCommit": 0.07553013948569377,
+      "nativeResultAndRuleDisplayStateEquivalent": true,
+      "resultSha256": "b5d0ad7139e5199e29dcbcc0ebd0e445cc54b6f1e115dbe7d50872f8e091a601",
+      "stateSha256": "2938036c6f4d6f12e726429e71413135593ee314d6880601b503caa6cc4009e1"
+    },
+    {
+      "players": 5,
+      "gridSize": 15,
+      "turnCount": 128,
+      "point": [
+        25,
+        14
+      ],
+      "repeat": 1,
+      "order": [
+        "A",
+        "B"
+      ],
+      "fixtureSha256": "39fd8bbc8e648b7122eb0129f56f074e245ef3e0da1d92c9fd2047a0d1b9885c",
+      "nativeRootScoringMs": 2572.4198000000006,
+      "rootPreparationMs": 2593.3818,
+      "rootTerritories": {
+        "BLACK": {
+          "area": 134,
+          "polygonVertices": 49
+        },
+        "WHITE": {
+          "area": 87,
+          "polygonVertices": 79
+        },
+        "PURPLE": {
+          "area": 158,
+          "polygonVertices": 61
+        },
+        "GREEN": {
+          "area": 117,
+          "polygonVertices": 54
+        },
+        "ORANGE": {
+          "area": 32,
+          "polygonVertices": 31
+        }
+      },
+      "rootStateSha256": "b8e4ac9de34180d341e9103df7c01b926485dd0d1f617b2bd6366aefb64527fe",
+      "realRootTerritoryCache": true,
+      "A": {
+        "prerequisiteMs": 4.680500000000393,
+        "commitMs": 86.13760000000002,
+        "totalMs": 90.81810000000041
+      },
+      "B": {
+        "prerequisiteMs": 0.26379999999971915,
+        "commitMs": 85.2464,
+        "totalMs": 85.51019999999971
+      },
+      "savedMs": 5.3079000000007,
+      "isolatedProbeMinusCaptureMs": 4.416700000000674,
+      "probeFractionOfBaselineTotal": 0.05153708346684605,
+      "probeFractionOfNativeCommit": 0.054337478638833585,
+      "nativeResultAndRuleDisplayStateEquivalent": true,
+      "resultSha256": "b5d0ad7139e5199e29dcbcc0ebd0e445cc54b6f1e115dbe7d50872f8e091a601",
+      "stateSha256": "2938036c6f4d6f12e726429e71413135593ee314d6880601b503caa6cc4009e1"
+    },
+    {
+      "players": 5,
+      "gridSize": 15,
+      "turnCount": 128,
+      "point": [
+        25,
+        14
+      ],
+      "repeat": 2,
+      "order": [
+        "B",
+        "A"
+      ],
+      "fixtureSha256": "39fd8bbc8e648b7122eb0129f56f074e245ef3e0da1d92c9fd2047a0d1b9885c",
+      "nativeRootScoringMs": 2572.4198000000006,
+      "rootPreparationMs": 2593.3818,
+      "rootTerritories": {
+        "BLACK": {
+          "area": 134,
+          "polygonVertices": 49
+        },
+        "WHITE": {
+          "area": 87,
+          "polygonVertices": 79
+        },
+        "PURPLE": {
+          "area": 158,
+          "polygonVertices": 61
+        },
+        "GREEN": {
+          "area": 117,
+          "polygonVertices": 54
+        },
+        "ORANGE": {
+          "area": 32,
+          "polygonVertices": 31
+        }
+      },
+      "rootStateSha256": "b8e4ac9de34180d341e9103df7c01b926485dd0d1f617b2bd6366aefb64527fe",
+      "realRootTerritoryCache": true,
+      "A": {
+        "prerequisiteMs": 8.13720000000012,
+        "commitMs": 77.26569999999992,
+        "totalMs": 85.40290000000005
+      },
+      "B": {
+        "prerequisiteMs": 0.1540000000004511,
+        "commitMs": 90.08619999999974,
+        "totalMs": 90.24020000000019
+      },
+      "savedMs": -4.837300000000141,
+      "isolatedProbeMinusCaptureMs": 7.98319999999967,
+      "probeFractionOfBaselineTotal": 0.09528013685718069,
+      "probeFractionOfNativeCommit": 0.10531451860269342,
+      "nativeResultAndRuleDisplayStateEquivalent": true,
+      "resultSha256": "b5d0ad7139e5199e29dcbcc0ebd0e445cc54b6f1e115dbe7d50872f8e091a601",
+      "stateSha256": "2938036c6f4d6f12e726429e71413135593ee314d6880601b503caa6cc4009e1"
+    },
+    {
+      "players": 6,
+      "gridSize": 15,
+      "turnCount": 128,
+      "point": [
+        22,
+        8
+      ],
+      "repeat": 0,
+      "order": [
+        "A",
+        "B"
+      ],
+      "fixtureSha256": "59e331cc9088d8943c47bd49350d887fd72af298993e982271446d789c2e3bd7",
+      "nativeRootScoringMs": 1663.5412999999999,
+      "rootPreparationMs": 1686.4063999999998,
+      "rootTerritories": {
+        "BLACK": {
+          "area": 125,
+          "polygonVertices": 53
+        },
+        "WHITE": {
+          "area": 73,
+          "polygonVertices": 45
+        },
+        "PURPLE": {
+          "area": 109,
+          "polygonVertices": 45
+        },
+        "GREEN": {
+          "area": 76,
+          "polygonVertices": 55
+        },
+        "ORANGE": {
+          "area": 80,
+          "polygonVertices": 47
+        },
+        "CYAN": {
+          "area": 108,
+          "polygonVertices": 59
+        }
+      },
+      "rootStateSha256": "dde8f413af8a65f5e7f2900a3178bfdc3d8522d6a2fe8ad7e288f10ef94c2609",
+      "realRootTerritoryCache": true,
+      "A": {
+        "prerequisiteMs": 5.349799999999959,
+        "commitMs": 126.85729999999967,
+        "totalMs": 132.20709999999963
+      },
+      "B": {
+        "prerequisiteMs": 0.189699999998993,
+        "commitMs": 137.08760000000075,
+        "totalMs": 137.27729999999974
+      },
+      "savedMs": -5.0702000000001135,
+      "isolatedProbeMinusCaptureMs": 5.160100000000966,
+      "probeFractionOfBaselineTotal": 0.040465300275098495,
+      "probeFractionOfNativeCommit": 0.042171794607010975,
+      "nativeResultAndRuleDisplayStateEquivalent": true,
+      "resultSha256": "aa7b898d0df286212b55d03acf0d5134077646de6ef13c963b34056693d97260",
+      "stateSha256": "b49bbb56e39d97ec1ab2ef3468807129c27d41f7fe872110b55469869b794afc"
+    },
+    {
+      "players": 6,
+      "gridSize": 15,
+      "turnCount": 128,
+      "point": [
+        22,
+        8
+      ],
+      "repeat": 1,
+      "order": [
+        "B",
+        "A"
+      ],
+      "fixtureSha256": "59e331cc9088d8943c47bd49350d887fd72af298993e982271446d789c2e3bd7",
+      "nativeRootScoringMs": 1663.5412999999999,
+      "rootPreparationMs": 1686.4063999999998,
+      "rootTerritories": {
+        "BLACK": {
+          "area": 125,
+          "polygonVertices": 53
+        },
+        "WHITE": {
+          "area": 73,
+          "polygonVertices": 45
+        },
+        "PURPLE": {
+          "area": 109,
+          "polygonVertices": 45
+        },
+        "GREEN": {
+          "area": 76,
+          "polygonVertices": 55
+        },
+        "ORANGE": {
+          "area": 80,
+          "polygonVertices": 47
+        },
+        "CYAN": {
+          "area": 108,
+          "polygonVertices": 59
+        }
+      },
+      "rootStateSha256": "dde8f413af8a65f5e7f2900a3178bfdc3d8522d6a2fe8ad7e288f10ef94c2609",
+      "realRootTerritoryCache": true,
+      "A": {
+        "prerequisiteMs": 7.97190000000046,
+        "commitMs": 118.82709999999861,
+        "totalMs": 126.79899999999907
+      },
+      "B": {
+        "prerequisiteMs": 0.183100000000195,
+        "commitMs": 133.1830000000009,
+        "totalMs": 133.3661000000011
+      },
+      "savedMs": -6.5671000000020285,
+      "isolatedProbeMinusCaptureMs": 7.788800000000265,
+      "probeFractionOfBaselineTotal": 0.06287036964014321,
+      "probeFractionOfNativeCommit": 0.06708823155661085,
+      "nativeResultAndRuleDisplayStateEquivalent": true,
+      "resultSha256": "aa7b898d0df286212b55d03acf0d5134077646de6ef13c963b34056693d97260",
+      "stateSha256": "b49bbb56e39d97ec1ab2ef3468807129c27d41f7fe872110b55469869b794afc"
+    },
+    {
+      "players": 6,
+      "gridSize": 15,
+      "turnCount": 128,
+      "point": [
+        22,
+        8
+      ],
+      "repeat": 2,
+      "order": [
+        "A",
+        "B"
+      ],
+      "fixtureSha256": "59e331cc9088d8943c47bd49350d887fd72af298993e982271446d789c2e3bd7",
+      "nativeRootScoringMs": 1663.5412999999999,
+      "rootPreparationMs": 1686.4063999999998,
+      "rootTerritories": {
+        "BLACK": {
+          "area": 125,
+          "polygonVertices": 53
+        },
+        "WHITE": {
+          "area": 73,
+          "polygonVertices": 45
+        },
+        "PURPLE": {
+          "area": 109,
+          "polygonVertices": 45
+        },
+        "GREEN": {
+          "area": 76,
+          "polygonVertices": 55
+        },
+        "ORANGE": {
+          "area": 80,
+          "polygonVertices": 47
+        },
+        "CYAN": {
+          "area": 108,
+          "polygonVertices": 59
+        }
+      },
+      "rootStateSha256": "dde8f413af8a65f5e7f2900a3178bfdc3d8522d6a2fe8ad7e288f10ef94c2609",
+      "realRootTerritoryCache": true,
+      "A": {
+        "prerequisiteMs": 6.185999999999694,
+        "commitMs": 110.71720000000096,
+        "totalMs": 116.90320000000065
+      },
+      "B": {
+        "prerequisiteMs": 0.14680000000043947,
+        "commitMs": 129.19970000000103,
+        "totalMs": 129.34650000000147
+      },
+      "savedMs": -12.443300000000818,
+      "isolatedProbeMinusCaptureMs": 6.039199999999255,
+      "probeFractionOfBaselineTotal": 0.05291557459504667,
+      "probeFractionOfNativeCommit": 0.055872077689822726,
+      "nativeResultAndRuleDisplayStateEquivalent": true,
+      "resultSha256": "aa7b898d0df286212b55d03acf0d5134077646de6ef13c963b34056693d97260",
+      "stateSha256": "b49bbb56e39d97ec1ab2ef3468807129c27d41f7fe872110b55469869b794afc"
+    }
+  ],
+  "productChanged": false,
+  "performanceAcceptance": false,
+  "strengthClaim": false,
+  "scope": [
+    "Node native-code proxy for the main-thread successful AI move path; not browser end-to-end timing.",
+    "A=one native probe+native playMove; B=native captureReplayState+native playMove; both include auto-skip and full returned snapshot.",
+    "Fresh engines per side/pair; no warmup, search geometry override, batch mode or trajectory generation.",
+    "Root territory caches are computed natively inside the global bound and copied equally to both sides; capture includes actual root polygons.",
+    "Rule/display state and snapshot legal cache are compared; pure derived geometry/hash/scratch caches need not be byte-identical.",
+    "Only legal successful actions; failure/Superko/exception rollback, stale Worker rejection, rendering and Controller integration are untested."
+  ],
+  "sourceAndInputHashes": {
+    "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/GameController.js": "914a0898c7f5b590407e09d395f25b1999c36fd6a2c5edbaab879ac6742a22e5",
+    "web/web前端/OnlineApp.js": "783e1c93918b607a9a489d6cf8e6b133eef0e8c17e7780f86a09b99cbd150080",
+    "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json": "759cae5fd80ec0fba3224b5924aa586d77c4c44c4fc7fe98942733b7d8703d53",
+    "docs/verification/multiplayer-20261022/policy-enumeration-current-v1-r1.json": "f5732173ca01e23c7696b61544ff5f285aef0dc0d87e6c1c3cc4c8ac563ed71c",
+    "web/tools/experiments/diagnose-native-commit-probe-v3-v1.mjs": "8ef31970944ac5a2243be2af4fcbf9857d7203d06216fd7bdf1b438163ce2b1d",
+    "docs/verification/multiplayer-20261022/native-commit-probe-v3-v1-protocol.md": "9a4eb253a5ff8e8ce4729f953ff43f3dba2070fe5d2c410f3098521fc4c06347",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-v3-fixtures-v2-r1\\p4-native-v3-complete-prefix-replay.json": "8d5a69592cf261dbf1de04fde7b5c4bf32cad9019d3edd5fd4f104b6b0de86dc",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\policy-enumeration-current-v1-r1\\p4-s15-t128-candidates.json": "c0c7b4d48e3be92a01cc9d5140423ec4fba20b44f552033c2c031e3698485b4d",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-v3-fixtures-v2-r1\\p5-native-v3-complete-prefix-replay.json": "4af0ce25e542611345a10cb2b4bcd2e978608c763c818af25fae0cbd08bce210",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\policy-enumeration-current-v1-r1\\p5-s15-t128-candidates.json": "32fb11becd20a2024d2220b587a9c26e3579cfb14a248b149268c3f9a389a2cc",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-v3-fixtures-v2-r1\\p6-native-v3-complete-prefix-replay.json": "9b459bd7c0cecbbdd5089cd9e40c2a5264e2ce61fbd49bb6dad94cd207cf5b7f",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\policy-enumeration-current-v1-r1\\p6-s15-t128-candidates.json": "17653cb489b8711b79e15707dd4f8f70f5aba7a7413ab84cd0ec44376edfb7cf"
+  },
+  "fixtures": [
+    {
+      "players": 4,
+      "point": [
+        16,
+        0
+      ],
+      "fixtureSha256": "831f61d0dd6e260dd40dd1c6d3e8cde1488783a63c306b2440e94dbed850fcba",
+      "actionRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\policy-enumeration-current-v1-r1\\p4-s15-t128-candidates.json",
+        "sha256": "c0c7b4d48e3be92a01cc9d5140423ec4fba20b44f552033c2c031e3698485b4d"
+      },
+      "fixtureRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-v3-fixtures-v2-r1\\p4-native-v3-complete-prefix-replay.json",
+        "sha256": "8d5a69592cf261dbf1de04fde7b5c4bf32cad9019d3edd5fd4f104b6b0de86dc"
+      }
+    },
+    {
+      "players": 5,
+      "point": [
+        25,
+        14
+      ],
+      "fixtureSha256": "39fd8bbc8e648b7122eb0129f56f074e245ef3e0da1d92c9fd2047a0d1b9885c",
+      "actionRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\policy-enumeration-current-v1-r1\\p5-s15-t128-candidates.json",
+        "sha256": "32fb11becd20a2024d2220b587a9c26e3579cfb14a248b149268c3f9a389a2cc"
+      },
+      "fixtureRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-v3-fixtures-v2-r1\\p5-native-v3-complete-prefix-replay.json",
+        "sha256": "4af0ce25e542611345a10cb2b4bcd2e978608c763c818af25fae0cbd08bce210"
+      }
+    },
+    {
+      "players": 6,
+      "point": [
+        22,
+        8
+      ],
+      "fixtureSha256": "59e331cc9088d8943c47bd49350d887fd72af298993e982271446d789c2e3bd7",
+      "actionRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\policy-enumeration-current-v1-r1\\p6-s15-t128-candidates.json",
+        "sha256": "17653cb489b8711b79e15707dd4f8f70f5aba7a7413ab84cd0ec44376edfb7cf"
+      },
+      "fixtureRef": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-v3-fixtures-v2-r1\\p6-native-v3-complete-prefix-replay.json",
+        "sha256": "9b459bd7c0cecbbdd5089cd9e40c2a5264e2ce61fbd49bb6dad94cd207cf5b7f"
+      }
+    }
+  ],
+  "latestProgress": {
+    "kind": "PROGRESS",
+    "stage": "paired-commit-measurement",
+    "players": 6,
+    "nativeRootScoringMs": 1663.5412999999999,
+    "rootPreparationMs": 1686.4063999999998,
+    "rootTerritories": {
+      "BLACK": {
+        "area": 125,
+        "polygonVertices": 53
+      },
+      "WHITE": {
+        "area": 73,
+        "polygonVertices": 45
+      },
+      "PURPLE": {
+        "area": 109,
+        "polygonVertices": 45
+      },
+      "GREEN": {
+        "area": 76,
+        "polygonVertices": 55
+      },
+      "ORANGE": {
+        "area": 80,
+        "polygonVertices": 47
+      },
+      "CYAN": {
+        "area": 108,
+        "polygonVertices": 59
+      }
+    },
+    "rootStateSha256": "dde8f413af8a65f5e7f2900a3178bfdc3d8522d6a2fe8ad7e288f10ef94c2609"
+  },
+  "workerTerminationExitCode": 0,
+  "workerTerminated": true,
+  "sourcesUnchanged": true,
+  "summary": {
+    "pairs": 9,
+    "byPlayerCount": [
+      {
+        "players": 4,
+        "medianSavedMs": -7.447200000000521,
+        "medianProbeMs": 1.8261999999999716,
+        "medianCaptureMs": 0.20159999999987122,
+        "medianBaselineTotalMs": 229.57869999999957,
+        "medianCandidateTotalMs": 237.0259000000001,
+        "medianProbeFractionOfBaseline": 0.007954570698413986
+      },
+      {
+        "players": 5,
+        "medianSavedMs": -4.837300000000141,
+        "medianProbeMs": 6.5986000000002605,
+        "medianCaptureMs": 0.22779999999966094,
+        "medianBaselineTotalMs": 90.81810000000041,
+        "medianCandidateTotalMs": 90.24020000000019,
+        "medianProbeFractionOfBaseline": 0.07022596272551826
+      },
+      {
+        "players": 6,
+        "medianSavedMs": -6.5671000000020285,
+        "medianProbeMs": 6.185999999999694,
+        "medianCaptureMs": 0.183100000000195,
+        "medianBaselineTotalMs": 126.79899999999907,
+        "medianCandidateTotalMs": 133.3661000000011,
+        "medianProbeFractionOfBaseline": 0.05291557459504667
+      }
+    ],
+    "overallMedianSavedMs": -6.5671000000020285
+  },
+  "potentialScreenPass": false,
+  "elapsedMs": 10031.5789,
+  "journal": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\native-commit-probe-v3-v1-r1.jsonl",
+    "sha256": "80f5f761eff012dd7c390bde6c07d8b88de2acc91bb1e0f3544c83453f002252"
+  }
+}

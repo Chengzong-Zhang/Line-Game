@@ -1,0 +1,63 @@
+{
+  "schema": "lifeline-v3-cost-job-deadline-outer-v2",
+  "status": "FAIL_V3_JOB_DEADLINE_OUTER",
+  "fixture": true,
+  "run": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1",
+  "startedEpochMs": 1792744619243,
+  "originalDeadlineEpochMs": 1792744679243,
+  "maximumTotalMs": 60000,
+  "forcedStopAtMs": 55000,
+  "manifestSha256": "95fc3959e57559ff5f65264abc916d221d726f4ee5eb0fd6651e25df1c63c6c0",
+  "realCostAdmitted": false,
+  "calibrationComplete": false,
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "processDispatched": true,
+  "checkerPid": 94848,
+  "checkerCreationFileTime": "134372182199802095",
+  "checkerExitObservedAtMs": 8829.9316,
+  "checkerExitCode": 1,
+  "sourcesUnchanged": true,
+  "gateReceiptSha256": "a011c87df339da31e846a30ff44686a4a85f43c4ca46b455e49bca601f34aa54",
+  "checkerStatus": "FAIL_MECHANISM",
+  "error": "Mechanism checker did not pass and close exactly once",
+  "checkerExited": true,
+  "forcedStop": false,
+  "externalEvents": [
+    {
+      "receivedAtOuterMs": 8423.6257,
+      "receivedEpochMs": 1792744627668,
+      "timestampFrequency": 10000000,
+      "receivedTimestamp": "3524098429108",
+      "payload": {
+        "event": "CASE_CLOSED",
+        "caseId": "01-normal",
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\cases\\01-normal\\result.json",
+        "sha256": "c19d747458b36e401da655db7dae3584bdb909ce804e877d9d8d64d672aa8155",
+        "status": "FAIL",
+        "caseOriginTimestamp": "3524064142163",
+        "caseOriginEpochMs": 1792744624242,
+        "timestampFrequency": 10000000,
+        "elapsedAfterCloseMs": 3350.6607
+      }
+    },
+    {
+      "receivedAtOuterMs": 8560.0374,
+      "receivedEpochMs": 1792744627802,
+      "timestampFrequency": 10000000,
+      "receivedTimestamp": "3524099754079",
+      "payload": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v2-r1\\gate-result.json",
+        "originTimestamp": "3524028569369",
+        "originEpochMs": 1792744620684,
+        "absoluteDeadlineEpochMs": 1792744679243,
+        "status": "FAIL_MECHANISM",
+        "sha256": "a011c87df339da31e846a30ff44686a4a85f43c4ca46b455e49bca601f34aa54",
+        "elapsedAfterCloseMs": 7102.1475,
+        "event": "SUITE_CLOSED"
+      }
+    }
+  ],
+  "elapsedBeforeReportWriteMs": 9207.1714
+}

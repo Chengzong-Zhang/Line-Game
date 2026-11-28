@@ -1,0 +1,367 @@
+{
+  "schema": "lifeline-hard-delta-edge-correctness-v1",
+  "status": "PASS",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-hard-delta-edges-v1.mjs",
+    "docs/verification/multiplayer-20261022/hard-delta-edges-correctness-r1.json"
+  ],
+  "sourceHashes": {
+    "./verify-hard-delta-edges-v1.mjs": "c807495a4141efe8478b4b289ac7edd50a4d9695a4af94cea6355da6db213b5c",
+    "./NativeDeltaEdgeCleanupV1.mjs": "9cc0664db7ad7d3eaaa6c7ef9918891a3ac57bfadb360dfb45d9248134f45a0c",
+    "./MultiplayerDeltaEdgeSearchV1.mjs": "471f9a8fada57b9b5d5bf250ea682694125d4ee7fdd2b3f027e443f2c0d3ff43",
+    "./MultiplayerEdgeGeometrySearch.generated.mjs": "b6fcc70b462a56ce48b60284abedf36dabf400a88fa27115e5c702f25e2483d3",
+    "./NativeEdgeGeometryV1.mjs": "ee1d98a1046ee1a5165a0db03db79bda91d4f810a58843fcd8403e51d0ceaccf",
+    "../../web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../../web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../../web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5"
+  },
+  "sourceHashesUnchanged": true,
+  "fixtureSha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+  "rows": [
+    {
+      "kind": "CASE",
+      "label": "p3-ply32",
+      "candidates": 21,
+      "diagnostics": {
+        "calls": 40,
+        "baselineEdges": 46,
+        "baselineInvalidEdges": 0,
+        "invalidBaselineChecks": 0,
+        "skippedEdges": 443,
+        "checkedEdges": 32,
+        "newEdges": 15,
+        "dirtyEdges": 34,
+        "nativeCalls": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p3-ply64",
+      "candidates": 5,
+      "diagnostics": {
+        "calls": 20,
+        "baselineEdges": 113,
+        "baselineInvalidEdges": 0,
+        "invalidBaselineChecks": 0,
+        "skippedEdges": 555,
+        "checkedEdges": 19,
+        "newEdges": 9,
+        "dirtyEdges": 20,
+        "nativeCalls": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p3-ply128",
+      "candidates": 11,
+      "diagnostics": {
+        "calls": 24,
+        "baselineEdges": 125,
+        "baselineInvalidEdges": 0,
+        "invalidBaselineChecks": 0,
+        "skippedEdges": 738,
+        "checkedEdges": 24,
+        "newEdges": 12,
+        "dirtyEdges": 24,
+        "nativeCalls": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p3-full-superko",
+      "candidates": 10,
+      "diagnostics": {
+        "calls": 24,
+        "baselineEdges": 125,
+        "baselineInvalidEdges": 0,
+        "invalidBaselineChecks": 0,
+        "skippedEdges": 738,
+        "checkedEdges": 24,
+        "newEdges": 12,
+        "dirtyEdges": 24,
+        "nativeCalls": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p3-preexisting-broken-edge",
+      "candidates": 11,
+      "diagnostics": {
+        "calls": 24,
+        "baselineEdges": 125,
+        "baselineInvalidEdges": 12,
+        "invalidBaselineChecks": 72,
+        "skippedEdges": 666,
+        "checkedEdges": 96,
+        "newEdges": 12,
+        "dirtyEdges": 79,
+        "nativeCalls": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p3-exception-restoration",
+      "candidates": 0
+    },
+    {
+      "kind": "CASE",
+      "label": "p4-ply32",
+      "candidates": 169,
+      "diagnostics": {
+        "calls": 50,
+        "baselineEdges": 50,
+        "baselineInvalidEdges": 0,
+        "invalidBaselineChecks": 0,
+        "skippedEdges": 464,
+        "checkedEdges": 53,
+        "newEdges": 17,
+        "dirtyEdges": 90,
+        "nativeCalls": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p4-ply64",
+      "candidates": 127,
+      "diagnostics": {
+        "calls": 95,
+        "baselineEdges": 109,
+        "baselineInvalidEdges": 0,
+        "invalidBaselineChecks": 0,
+        "skippedEdges": 2034,
+        "checkedEdges": 68,
+        "newEdges": 31,
+        "dirtyEdges": 76,
+        "nativeCalls": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p4-ply128",
+      "candidates": 29,
+      "diagnostics": {
+        "calls": 65,
+        "baselineEdges": 276,
+        "baselineInvalidEdges": 0,
+        "invalidBaselineChecks": 0,
+        "skippedEdges": 3557,
+        "checkedEdges": 59,
+        "newEdges": 28,
+        "dirtyEdges": 64,
+        "nativeCalls": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p4-full-superko",
+      "candidates": 28,
+      "diagnostics": {
+        "calls": 65,
+        "baselineEdges": 276,
+        "baselineInvalidEdges": 0,
+        "invalidBaselineChecks": 0,
+        "skippedEdges": 3557,
+        "checkedEdges": 59,
+        "newEdges": 28,
+        "dirtyEdges": 64,
+        "nativeCalls": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p4-preexisting-broken-edge",
+      "candidates": 31,
+      "diagnostics": {
+        "calls": 65,
+        "baselineEdges": 276,
+        "baselineInvalidEdges": 12,
+        "invalidBaselineChecks": 156,
+        "skippedEdges": 3401,
+        "checkedEdges": 214,
+        "newEdges": 27,
+        "dirtyEdges": 64,
+        "nativeCalls": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p4-exception-restoration",
+      "candidates": 0
+    },
+    {
+      "kind": "CASE",
+      "label": "p5-ply32",
+      "candidates": 117,
+      "diagnostics": {
+        "calls": 114,
+        "baselineEdges": 34,
+        "baselineInvalidEdges": 0,
+        "invalidBaselineChecks": 0,
+        "skippedEdges": 627,
+        "checkedEdges": 45,
+        "newEdges": 26,
+        "dirtyEdges": 57,
+        "nativeCalls": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p5-ply64",
+      "candidates": 94,
+      "diagnostics": {
+        "calls": 48,
+        "baselineEdges": 95,
+        "baselineInvalidEdges": 0,
+        "invalidBaselineChecks": 0,
+        "skippedEdges": 749,
+        "checkedEdges": 26,
+        "newEdges": 15,
+        "dirtyEdges": 58,
+        "nativeCalls": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p5-ply128",
+      "candidates": 109,
+      "diagnostics": {
+        "calls": 108,
+        "baselineEdges": 217,
+        "baselineInvalidEdges": 0,
+        "invalidBaselineChecks": 0,
+        "skippedEdges": 3863,
+        "checkedEdges": 79,
+        "newEdges": 36,
+        "dirtyEdges": 114,
+        "nativeCalls": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p5-full-superko",
+      "candidates": 108,
+      "diagnostics": {
+        "calls": 108,
+        "baselineEdges": 217,
+        "baselineInvalidEdges": 0,
+        "invalidBaselineChecks": 0,
+        "skippedEdges": 3863,
+        "checkedEdges": 79,
+        "newEdges": 36,
+        "dirtyEdges": 114,
+        "nativeCalls": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p5-preexisting-broken-edge",
+      "candidates": 109,
+      "diagnostics": {
+        "calls": 108,
+        "baselineEdges": 217,
+        "baselineInvalidEdges": 1,
+        "invalidBaselineChecks": 18,
+        "skippedEdges": 3845,
+        "checkedEdges": 97,
+        "newEdges": 36,
+        "dirtyEdges": 114,
+        "nativeCalls": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p5-exception-restoration",
+      "candidates": 0
+    },
+    {
+      "kind": "CASE",
+      "label": "p6-ply32",
+      "candidates": 148,
+      "diagnostics": {
+        "calls": 70,
+        "baselineEdges": 43,
+        "baselineInvalidEdges": 0,
+        "invalidBaselineChecks": 0,
+        "skippedEdges": 420,
+        "checkedEdges": 25,
+        "newEdges": 15,
+        "dirtyEdges": 22,
+        "nativeCalls": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p6-ply64",
+      "candidates": 108,
+      "diagnostics": {
+        "calls": 105,
+        "baselineEdges": 89,
+        "baselineInvalidEdges": 0,
+        "invalidBaselineChecks": 0,
+        "skippedEdges": 1300,
+        "checkedEdges": 61,
+        "newEdges": 26,
+        "dirtyEdges": 87,
+        "nativeCalls": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p6-ply128",
+      "candidates": 91,
+      "diagnostics": {
+        "calls": 119,
+        "baselineEdges": 229,
+        "baselineInvalidEdges": 0,
+        "invalidBaselineChecks": 0,
+        "skippedEdges": 3834,
+        "checkedEdges": 106,
+        "newEdges": 47,
+        "dirtyEdges": 189,
+        "nativeCalls": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p6-full-superko",
+      "candidates": 90,
+      "diagnostics": {
+        "calls": 119,
+        "baselineEdges": 229,
+        "baselineInvalidEdges": 0,
+        "invalidBaselineChecks": 0,
+        "skippedEdges": 3834,
+        "checkedEdges": 106,
+        "newEdges": 47,
+        "dirtyEdges": 189,
+        "nativeCalls": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p6-preexisting-broken-edge",
+      "candidates": 91,
+      "diagnostics": {
+        "calls": 119,
+        "baselineEdges": 229,
+        "baselineInvalidEdges": 1,
+        "invalidBaselineChecks": 17,
+        "skippedEdges": 3817,
+        "checkedEdges": 123,
+        "newEdges": 47,
+        "dirtyEdges": 189,
+        "nativeCalls": 0
+      }
+    },
+    {
+      "kind": "CASE",
+      "label": "p6-exception-restoration",
+      "candidates": 0
+    }
+  ],
+  "error": null,
+  "elapsedMs": 4564.259499999999,
+  "workerTerminated": true,
+  "boundary": "Only one native policy enumeration with observational callbacks. No support for arbitrary callback board mutations or nested probes. No performance, full-runtime, strength or promotion claim."
+}

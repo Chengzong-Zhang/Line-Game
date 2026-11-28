@@ -1,0 +1,11 @@
+{
+  "schema": "teacher-runtime-snapshot-v1",
+  "createdAt": "2026-10-22T17:58:07.646Z",
+  "source": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-data-v1",
+  "replacements": {
+    "MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "MultiplayerRollout.js": "7803eb76e9cb7ed35468af2ba0d9f18859ab07582091902045e5476a5372abbd"
+  },
+  "indexSha256": "2594770e7d2b1feb5f090bf5a5a0953677c41900f4256a653cca9baf1be95510",
+  "files": 28
+}

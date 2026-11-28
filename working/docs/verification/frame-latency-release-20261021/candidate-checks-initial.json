@@ -1,0 +1,611 @@
+{
+  "status": "FAIL",
+  "release_id": "web-frame-latency-20261021",
+  "asset_version": "20261021-frame-latency2",
+  "candidate_manifest_sha256": "734333b650be137d99ce4f5f61248b842962ae78d056bdaff72a1fbbbe56337a",
+  "runtime_drift": [],
+  "syntax_checks": [
+    {
+      "name": "syntax-AIEngine",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\AIEngine.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.095,
+      "output": ""
+    },
+    {
+      "name": "syntax-AIStateProtocol",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\AIStateProtocol.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.102,
+      "output": ""
+    },
+    {
+      "name": "syntax-AIWorker",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\AIWorker.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.092,
+      "output": ""
+    },
+    {
+      "name": "syntax-app",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\app.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.09,
+      "output": ""
+    },
+    {
+      "name": "syntax-CrossPlatformNetwork",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\CrossPlatformNetwork.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.097,
+      "output": ""
+    },
+    {
+      "name": "syntax-GameController",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\GameController.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.09,
+      "output": ""
+    },
+    {
+      "name": "syntax-GameEngine",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\GameEngine.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.1,
+      "output": ""
+    },
+    {
+      "name": "syntax-GuideContent",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\GuideContent.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.116,
+      "output": ""
+    },
+    {
+      "name": "syntax-HexPlayerAI",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\HexPlayerAI.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.091,
+      "output": ""
+    },
+    {
+      "name": "syntax-HintWorkerSession",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\HintWorkerSession.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.093,
+      "output": ""
+    },
+    {
+      "name": "syntax-LocalAIModes",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\LocalAIModes.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.093,
+      "output": ""
+    },
+    {
+      "name": "syntax-LocalGameSession",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\LocalGameSession.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.09,
+      "output": ""
+    },
+    {
+      "name": "syntax-LocalPlayerSetup",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\LocalPlayerSetup.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.101,
+      "output": ""
+    },
+    {
+      "name": "syntax-LocalUndo",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\LocalUndo.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.092,
+      "output": ""
+    },
+    {
+      "name": "syntax-main",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\main.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.099,
+      "output": ""
+    },
+    {
+      "name": "syntax-ModelFreeAI",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\ModelFreeAI.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.102,
+      "output": ""
+    },
+    {
+      "name": "syntax-NetworkManager",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\NetworkManager.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.105,
+      "output": ""
+    },
+    {
+      "name": "syntax-OnlineApp",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\OnlineApp.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.096,
+      "output": ""
+    },
+    {
+      "name": "syntax-OnlineAppI18n",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\OnlineAppI18n.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.095,
+      "output": ""
+    },
+    {
+      "name": "syntax-OnlineAppState",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\OnlineAppState.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.1,
+      "output": ""
+    },
+    {
+      "name": "syntax-OnlineRoomSync",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\OnlineRoomSync.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.1,
+      "output": ""
+    },
+    {
+      "name": "syntax-Renderer",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\Renderer.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.103,
+      "output": ""
+    },
+    {
+      "name": "syntax-ReplayCodec",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\ReplayCodec.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.097,
+      "output": ""
+    },
+    {
+      "name": "syntax-ResearchAI",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\ResearchAI.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.103,
+      "output": ""
+    },
+    {
+      "name": "syntax-ResearchAIOptions",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\ResearchAIOptions.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.095,
+      "output": ""
+    },
+    {
+      "name": "syntax-SharedRoomClient",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\SharedRoomClient.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.093,
+      "output": ""
+    },
+    {
+      "name": "syntax-StartingPoints",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\StartingPoints.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.098,
+      "output": ""
+    },
+    {
+      "name": "syntax-StartingPointSetup",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\StartingPointSetup.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.093,
+      "output": ""
+    },
+    {
+      "name": "syntax-TerritoryWorker",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\TerritoryWorker.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.093,
+      "output": ""
+    },
+    {
+      "name": "syntax-TerritoryWorkerPool",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\TerritoryWorkerPool.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.095,
+      "output": ""
+    },
+    {
+      "name": "syntax-TerritoryWorkerSession",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\TerritoryWorkerSession.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.1,
+      "output": ""
+    },
+    {
+      "name": "syntax-ThreePlayerAI",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\ThreePlayerAI.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.095,
+      "output": ""
+    },
+    {
+      "name": "syntax-ThreePlayerModels",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\ThreePlayerModels.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.103,
+      "output": ""
+    },
+    {
+      "name": "syntax-ThreePlayerSearchAI",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\ThreePlayerSearchAI.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.101,
+      "output": ""
+    },
+    {
+      "name": "syntax-TrainingContribution",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\TrainingContribution.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.093,
+      "output": ""
+    },
+    {
+      "name": "syntax-TutorialRunner",
+      "command": [
+        "node",
+        "--check",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\TutorialRunner.js"
+      ],
+      "exit_code": 0,
+      "seconds": 0.091,
+      "output": ""
+    }
+  ],
+  "checks": [
+    {
+      "name": "verify-online-recovery.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "local_artifacts/frame-latency-release-20261021/candidate/tests/verify-online-recovery.mjs"
+      ],
+      "exit_code": 0,
+      "evidence": "atomicRecovery replayedActions=8; territoryUpdates=1; candidateSnapshots=1; renderCommits=1; failedReplayPreservedEngine=true; responseOwnership=2/2"
+    },
+    {
+      "name": "verify-local-undo.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "local_artifacts/frame-latency-release-20261021/candidate/tests/verify-local-undo.mjs"
+      ],
+      "exit_code": 0,
+      "evidence": "PASS (20 rule/shape/player restore cases; turn windows, quotas, save, actual app handlers, failed restore)"
+    },
+    {
+      "name": "verify-frame-latency.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\tests\\verify-frame-latency.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 18.667,
+      "output": "{\"status\":\"PASS\",\"baseline\":\"19221448d92798d88877b3b9a9c955c2da2a22bd\",\"positions\":360,\"legalMovesCompared\":5086,\"attacks\":99,\"captures\":82,\"games\":20,\"terminal\":20,\"checks\":[\"v1/v2\",\"2-6 players\",\"triangle/hexagon\",\"legal ordering and flags\",\"full state and hash bytes\",\"attacks and captures\",\"skips and resignations\",\"terminal scores and winner\",\"same-revision Superko mutation\",\"snapshot isolation\",\"exception rollback\",\"mature large-board territories\"]}\n"
+    },
+    {
+      "name": "verify-undo-timeline-latency.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\tests\\verify-undo-timeline-latency.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 28.441,
+      "output": "{\"name\":\"triangle-15-two\",\"historyLength\":20,\"originalMs\":406.31780000000003,\"incrementalMs\":1.0375999999999976,\"unchangedMs\":0.04719999999997526,\"exact\":true}\n{\"name\":\"triangle-15-three\",\"historyLength\":15,\"originalMs\":92.85530000000017,\"incrementalMs\":0.4197999999996682,\"unchangedMs\":0.014599999999973079,\"exact\":true}\n{\"name\":\"hexagon-9-six\",\"historyLength\":72,\"originalMs\":851.1390000000001,\"incrementalMs\":5.078299999999217,\"unchangedMs\":0.10669999999845459,\"exact\":true}\n{\"name\":\"hexagon-15-six\",\"historyLength\":72,\"originalMs\":1850.762499999997,\"incrementalMs\":1.4557999999997264,\"unchangedMs\":0.06600000000253203,\"exact\":true}\n"
+    },
+    {
+      "name": "verify-ai-search-15.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\tests\\verify-ai-search-15.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 1.51,
+      "output": "{\n  \"fixture\": \"two-player-15-midgame\",\n  \"gridSize\": 15,\n  \"depth\": 2,\n  \"topN\": 5,\n  \"elapsedMs\": 1235.756,\n  \"legalMoveScans\": 21,\n  \"speculativeSnapshotCalls\": 0,\n  \"moves\": [\n    {\n      \"point\": [\n        2,\n        5\n      ],\n      \"score\": 164\n    },\n    {\n      \"point\": [\n        4,\n        3\n      ],\n      \"score\": 156\n    },\n    {\n      \"point\": [\n        3,\n        2\n      ],\n      \"score\": -1502\n    },\n    {\n      \"point\": [\n        3,\n        1\n      ],\n      \"score\": -1605\n    },\n    {\n      \"point\": [\n        4,\n        1\n      ],\n      \"score\": -1605\n    }\n  ],\n  \"ruleStatePreserved\": true,\n  \"replayStatePreserved\": true,\n  \"replayFlagRestoredAfterFailure\": true\n}\n"
+    },
+    {
+      "name": "verify-ai-control-flow.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\tests\\verify-ai-control-flow.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.476,
+      "output": "{\n  \"witness\": \"CONTROL-SKIP\",\n  \"maxContinuation\": {\n    \"rootPlayer\": \"WHITE\",\n    \"rootMoves\": [\n      [\n        2,\n        0\n      ],\n      [\n        3,\n        0\n      ],\n      [\n        3,\n        1\n      ],\n      [\n        0,\n        2\n      ]\n    ],\n    \"scores\": [\n      [\n        \"0,2\",\n        376\n      ],\n      [\n        \"2,0\",\n        376\n      ],\n      [\n        \"3,0\",\n        303\n      ],\n      [\n        \"3,1\",\n        376\n      ]\n    ]\n  },\n  \"minContinuation\": {\n    \"rootPlayer\": \"WHITE\",\n    \"rootMoves\": [\n      [\n        2,\n        2\n      ],\n      [\n        1,\n        3\n      ],\n      [\n        0,\n        4\n      ]\n    ],\n    \"scores\": [\n      [\n        \"0,4\",\n        -289\n      ],\n      [\n        \"1,3\",\n        -289\n      ],\n      [\n        \"2,2\",\n        -4\n      ]\n    ]\n  },\n  \"engineStatePreserved\": true\n}\n"
+    },
+    {
+      "name": "verify-territory-v2.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\tests\\verify-territory-v2.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 6.972,
+      "output": "{\n  \"legacyContract\": {\n    \"degenerateLineArea\": 3,\n    \"mirrorAreas\": [\n      {\n        \"BLACK\": 10,\n        \"WHITE\": 10\n      },\n      {\n        \"BLACK\": 11,\n        \"WHITE\": 10\n      }\n    ]\n  },\n  \"territoryV2\": {\n    \"degenerateLineArea\": 0,\n    \"mirrorAreas\": [\n      {\n        \"BLACK\": 10,\n        \"WHITE\": 11\n      },\n      {\n        \"BLACK\": 11,\n        \"WHITE\": 10\n      }\n    ],\n    \"d3PermutationsVerified\": 6,\n    \"hotPathFixturesVerified\": 4\n  },\n  \"pageContract\": {\n    \"discreteScorePreferred\": true,\n    \"engineReplacementFingerprintVerified\": true,\n    \"isolatedHintLayerVerified\": true,\n    \"controllerSingleSnapshotVerified\": true,\n    \"workerRoundTripVerified\": true,\n    \"staleStateFieldsRoundTripped\": true\n  }\n}\n"
+    },
+    {
+      "name": "verify-territory-pool.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\tests\\verify-territory-pool.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.411,
+      "output": "{\"status\":\"PASS\",\"duplicateSyncs\":30,\"queuedRevisions\":40,\"currentOnlyProgress\":true,\"warmReuse\":true,\"reset\":true,\"errorRecovery\":true,\"timeout\":true,\"staleFields\":true,\"duplicateLateReply\":true}\n{\"status\":\"PASS\",\"exactSubsetReplies\":34,\"rules\":[\"v1\",\"v2\"],\"shapes\":[\"triangle\",\"hexagon\"]}\n"
+    },
+    {
+      "name": "verify-hex-render-worker.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\tests\\verify-hex-render-worker.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.559,
+      "output": "{\"status\":\"PASS\",\"layoutCases\":27,\"sixPlayerWorker\":true,\"scoreAndInput\":true}\n"
+    },
+    {
+      "name": "verify-starting-points.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\tests\\verify-starting-points.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 1.77,
+      "output": "{\"status\":\"PASS\",\"openings\":30,\"cutCases\":10,\"workerCases\":5,\"coverage\":[\"2–6 players\",\"sizes 5/9/15\",\"unique in-board roots\",\"both sides of cuts\",\"save/refresh\",\"batch replay\",\"tamper rejection\",\"default reset\",\"AI and territory Workers\",\"training isolation\"]}\n"
+    },
+    {
+      "name": "verify-territory-worker.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\tests\\verify-territory-worker.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 4.424,
+      "output": "{\n  \"oneShotTerritoryWorker\": true,\n  \"requestGuardFields\": [\n    \"requestId\",\n    \"engineIdentity\",\n    \"positionRevision\",\n    \"rulesVersion\",\n    \"currentPlayer\",\n    \"territoryStateRevision\",\n    \"gameOver\",\n    \"workerEchoes\"\n  ],\n  \"terminalPaths\": [\n    \"result\",\n    \"stale\",\n    \"cancelled\",\n    \"worker-error\",\n    \"worker-message-error\",\n    \"post-message-error\",\n    \"protocol-error\",\n    \"duplicate-terminal-ignored\"\n  ],\n  \"parityFixtures\": [\n    \"two-player-15-midgame\",\n    \"three-player-15-midgame\"\n  ],\n  \"controllerIntegration\": [\n    \"15x15-default-deferred\",\n    \"accepted-result-forced-render\",\n    \"stale-result-no-render\"\n  ],\n  \"terminalSnapshotRegression\": [\n    \"skip\",\n    \"resign\"\n  ],\n  \"executionBoundary\": \"actual Worker module under a Node self shim; no browser Worker-thread or canvas timing coverage\"\n}\n"
+    },
+    {
+      "name": "verify-replay-codec.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\tests\\verify-replay-codec.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.259,
+      "output": "verify-replay-codec: PASS (rule replay rejects rehashed actors, effects and terminal summaries)\n"
+    },
+    {
+      "name": "verify-local-game-session.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\tests\\verify-local-game-session.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.142,
+      "output": "verify-local-game-session: PASS\n"
+    },
+    {
+      "name": "verify-board-input.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\tests\\verify-board-input.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.174,
+      "output": "verify-board-input: PASS (resize, corner bounds, nearest-point input, scaled coordinates)\n"
+    },
+    {
+      "name": "verify-local-ai-session.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\tests\\verify-local-ai-session.mjs"
+      ],
+      "exit_code": 1,
+      "seconds": 0.158,
+      "output": "node:internal/modules/esm/resolve:275\r\n    throw new ERR_MODULE_NOT_FOUND(\r\n          ^\r\n\r\nError [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\tools\\validate_contribution.mjs' imported from C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\tests\\verify-local-ai-session.mjs\r\n    at finalizeResolution (node:internal/modules/esm/resolve:275:11)\r\n    at moduleResolve (node:internal/modules/esm/resolve:861:10)\r\n    at defaultResolve (node:internal/modules/esm/resolve:985:11)\r\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)\r\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)\r\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)\r\n    at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {\r\n  code: 'ERR_MODULE_NOT_FOUND',\r\n  url: 'file:///C:/coding/py/line%20game/local_artifacts/frame-latency-release-20261021/tools/validate_contribution.mjs'\r\n}\r\n\r\nNode.js v22.22.3\r\n"
+    },
+    {
+      "name": "verify-hex-ai-session.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\tests\\verify-hex-ai-session.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.692,
+      "output": "verify-hex-ai-session: PASS (4/5/6, every AI/starting seat, multiple/all AI, pause/refresh, stale/reset/settings, model identity failures/retry, failures/retry/timeouts, Worker constructor recovery, terminal stop, no training upload, reduced-count bot clamp)\n"
+    },
+    {
+      "name": "verify-tutorial.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\tests\\verify-tutorial.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2,
+      "output": "verify-tutorial: PASS (5 real lessons, full cut cleanup, direct-cut three-point exception, Red no-move settlement, target highlights, red/blue copy)\n"
+    },
+    {
+      "name": "verify-hint-worker.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\frame-latency-release-20261021\\candidate\\tests\\verify-hint-worker.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.12,
+      "output": "{\n  \"oneShotWorkerLifecycle\": true,\n  \"requestGuardFields\": [\n    \"requestId\",\n    \"engineIdentity\",\n    \"positionRevision\",\n    \"rulesVersion\",\n    \"currentPlayer\"\n  ],\n  \"terminalPaths\": [\n    \"result\",\n    \"empty\",\n    \"error\",\n    \"worker-error\",\n    \"post-message-error\",\n    \"invalid-protocol\",\n    \"stale\",\n    \"cancelled\"\n  ],\n  \"duplicateTerminalIgnored\": true,\n  \"lateResultIsolation\": true\n}\n"
+    }
+  ],
+  "versioned_module_references": 76,
+  "secret_scan": {
+    "status": "PASS",
+    "files": 29,
+    "patterns": "private key, AWS, GitHub, OpenAI tokens"
+  },
+  "archive_inventory_hashes": "PASS",
+  "browser": "NOT_RUN_TOOL_UNAVAILABLE"
+}

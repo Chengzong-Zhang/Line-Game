@@ -1,0 +1,15 @@
+{
+  "schema": "lifeline-hex-search-arena-v4",
+  "version": 1,
+  "stage": "DEVELOPMENT",
+  "sizes": [5, 7],
+  "counts": [4, 5, 6],
+  "starters": ["BLACK"],
+  "prefixesPerCell": 1,
+  "prefixMoves": 12,
+  "maxActions": 3000,
+  "maxGameSeconds": 900,
+  "totalBudgetSeconds": 1800,
+  "lineups": "paired",
+  "seedNamespace": "hex-search-v4/development/20261021"
+}

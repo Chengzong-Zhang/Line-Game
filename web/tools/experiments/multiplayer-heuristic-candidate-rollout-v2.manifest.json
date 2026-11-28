@@ -1,0 +1,21 @@
+{
+  "schema": "lifeline-heuristic-candidate-derived-rollout-v2",
+  "original": {
+    "path": "../../web前端/MultiplayerHardRollout.js",
+    "sha256": "f7208dcd794f684b80c8ffb2d8d6a5a1e06fda5a3a1a4ebf090b19dd8b9db5c7"
+  },
+  "generated": {
+    "path": "./MultiplayerHeuristicCandidateRolloutV2.mjs",
+    "sha256": "5d0703835c77f223931bbaad273a562946d34b9ad8ae47c07b317f2dffa8f35d"
+  },
+  "changes": [
+    "Import relocation",
+    "Optional rootPriorResolver after complete root collection before prior sort",
+    "Per-call resolved prior Map and exact normalized fallback restoration"
+  ],
+  "liveSourceChanged": false,
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true
+}

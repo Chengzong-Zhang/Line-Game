@@ -1,0 +1,65 @@
+{
+  "schema": "lifeline-loader-io-diagnostic-v2",
+  "status": "BOUNDED_DIAGNOSTIC_INTERRUPTED_NO_LOADER_PASS",
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "loaderPass": false,
+  "observedSources": {
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer_heuristic_dataset_v2.py": "27ec8fd39071d7658e43c3ee29c18df658130ecd7bfe893b3e34f0d40ae9c9e2"
+  },
+  "heldoutBodiesRead": 0,
+  "verificationCommand": [
+    "C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\diagnose-multiplayer-heuristic-loader-v2.py",
+    "--data-root",
+    "local_artifacts/multiplayer-20261023/heuristic-real-assembly-v2-r1/assembled",
+    "--assembly-audit",
+    "local_artifacts/multiplayer-20261023/heuristic-real-assembly-v2-r1/assembly-audit.json",
+    "--cost-exclusions",
+    "docs/verification/multiplayer-20261022/teacher-cost-exclusions-v1.json",
+    "--output",
+    "docs/verification/multiplayer-20261022/heuristic-real-loader-io-diagnostic-v2-r1.json",
+    "--worker"
+  ],
+  "elapsedSeconds": 25.26600000000326,
+  "functions": {
+    "file_hash": {
+      "calls": 10855,
+      "completed": 10855,
+      "totalSeconds": 17.234999999869615,
+      "maxSeconds": 0.1559999999590218,
+      "maxPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-v2\\episodes\\p4-s12-r0.json"
+    },
+    "read_sealed": {
+      "calls": 6,
+      "completed": 6,
+      "totalSeconds": 1.1570000000065193,
+      "maxSeconds": 0.5779999999795109,
+      "maxPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-real-assembly-v2-r1\\assembled\\manifest.json"
+    },
+    "Path.resolve": {
+      "calls": 10856,
+      "completed": 10855,
+      "totalSeconds": 5.469000000273809,
+      "maxSeconds": 0.01600000000325963,
+      "maxPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\late-data-v1\\episodes\\late-p4-s15-r5-heldout.json"
+    },
+    "Path.stat": {
+      "calls": 21708,
+      "completed": 21708,
+      "totalSeconds": 2.0,
+      "maxSeconds": 0.01600000000325963,
+      "maxPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-trial-v3\\units\\late-p3-s15-r0-train-ply128\\candidate-2-h24-medium.checkpoint.json"
+    }
+  },
+  "activeCalls": [
+    {
+      "name": "Path.resolve",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\units\\late-p6-s15-r2-train-ply160\\candidate-3-h24-medium.budget.json",
+      "started": 322667.125,
+      "elapsedSeconds": 0.0
+    }
+  ]
+}

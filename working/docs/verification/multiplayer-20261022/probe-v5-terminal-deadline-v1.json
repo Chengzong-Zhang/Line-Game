@@ -1,0 +1,12 @@
+{
+  "status": "FAIL_STALE_TERMINAL_TEST_ROUTING",
+  "wrapperSha256": "4a137e6b4a2cb3e95aefb0adb5d6ae881bcda80d1e666c55b230dfea7eacc460",
+  "command": [
+    "node",
+    "web/web前端/tests/verify-multiplayer-v5-terminal.mjs",
+    "docs/verification/multiplayer-20261022/probe-v5-terminal-deadline-v1.json"
+  ],
+  "error": "assert(scoring.calls > 0)",
+  "cause": "Historical test calls hard runtime but expects minimax completedDepth and heuristic scoreBound. Current hard runtime is rollout and did not reach a canonical leaf before deadline.",
+  "scope": "Preserved failed attempt, not a production regression verdict."
+}

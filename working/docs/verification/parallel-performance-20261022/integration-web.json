@@ -1,0 +1,37 @@
+{
+  "status": "PASS_LOCAL_WEB_INTEGRATION",
+  "recordedAtUtc": "2026-10-22T14:07:01.9539498Z",
+  "files": {
+    "web/web前端/GameEngine.js": "1545a4678e488057d70b5b3f038a42c9393b17b125afb2e45f769acd45d85b5c",
+    "web/web前端/Renderer.js": "098137d623c5d3e9140f46ada435e7aa5fe083bbfb38b5c463e0d00fba1912a4",
+    "web/web前端/tests/verify-territory-v2.mjs": "7ab12a1a82bde41a05a650fd4e36ce65d5adc437c7e9035531c016feb49f891c",
+    "web/web前端/tests/verify-territory-pool.mjs": "648e9733aea7f813c1858b5ff500375a0593b94f1be50711dfd4603cbe732c87",
+    "web/web前端/TerritoryWorkerPool.js": "109452dfb937627b94d36196478c1b66d5f78d636d07990c0a245339ef4d35fd",
+    "web/web前端/TerritoryWorker.js": "aa41002ca435f0e8e6bf0467f1562402ccd9bc10f967d551f2d66b1c2f81f2ff",
+    "web/web前端/GameController.js": "f05fcadbb9b20ae0bc5b5676e4e20c5517a8f5abc47e63b212dc2473319c27d0"
+  },
+  "tests": [
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-territory-v2.mjs",
+      "exitCode": 0,
+      "scope": "v1/v2 scoring, D3 symmetry, Worker serialized state, renderer fingerprint, isolated hint layer, controller snapshot",
+      "log": "local_artifacts/parallel-performance-20261022/verify-territory-v2.log"
+    },
+    {
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-territory-pool.mjs",
+      "exitCode": 0,
+      "scope": "30 duplicate syncs, 40 queued revisions, current-only progress, cancellation, timeout, stale fields, 34 exact v1/v2 subset replies",
+      "log": "local_artifacts/parallel-performance-20261022/verify-territory-pool.log"
+    }
+  ],
+  "testLoaderChange": "Only adds an explicit throwing stub for newly imported MultiplayerRuntime in the existing data URL Worker probe; assertions unchanged",
+  "miniChrome": {
+    "status": "NOT_RUN_TRANSPORT_FAILURE",
+    "serverStarted": true,
+    "port": 8798,
+    "failure": "CUA transport closed before response; tab creation, tab listing and reinitialized inventory failed",
+    "fallback": "32 Node Canvas exact command and RGBA comparisons recorded by minigame agent",
+    "deviceVerified": false
+  },
+  "deployment": "NOT_PERFORMED_THIS_ROUND"
+}

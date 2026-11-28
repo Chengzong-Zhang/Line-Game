@@ -1,0 +1,21 @@
+{
+  "schema": "lifeline-teacher-qualification-fixture-failure-v1",
+  "status": "FAIL_RECOVERY_FIXTURE_CONFIGURATION",
+  "evidenceTier": "RECOVERY-FIXTURE",
+  "localFixtureRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\qualification-recovery-z2ESO5",
+  "failure": "The synthetic source fixture omitted rulesVersion territory-v2. The frozen three-player runtime rejected it before any continuation action was committed.",
+  "observedSupervisorStatus": "FATAL",
+  "observedSupervisorAttempts": 1,
+  "observedProgressUnits": 0,
+  "observedWorkerPidAtExit": null,
+  "observedGuardStatus": "TERMINAL_SUPERVISOR",
+  "retainedEvidence": [
+    "supervised/protocol.json",
+    "supervised/supervisor-state.json",
+    "supervised/supervisor-events.jsonl",
+    "supervised/worker-1.stderr.log",
+    "supervised/original-deadline-guard.json"
+  ],
+  "correction": "Generate native triangle/hexagon size5 states with rulesVersion territory-v2 in a fresh fixture directory. The failed directory and original budget were not reused or overwritten.",
+  "boundary": "Synthetic reliability fixture setup failure; no real data episodes, labels, teacher qualification, training or production change. Later successful recovery receipts are separate evidence."
+}

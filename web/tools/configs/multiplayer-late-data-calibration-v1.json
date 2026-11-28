@@ -1,0 +1,26 @@
+{
+  "schema": "lifeline-multiplayer-late-data-config-v1",
+  "evidenceTier": "CALIBRATION-ONLY",
+  "seed": 2026102391,
+  "playerCounts": [3, 4, 5, 6],
+  "gridSize": 15,
+  "splits": ["calibration"],
+  "maxSteps": 112,
+  "samplePlies": [32, 64, 96],
+  "behavior": { "fastMedium": 0.425, "gnnPlacement": 0.425, "uniformPlacement": 0.15 },
+  "sourceRun": "local_artifacts/multiplayer-20261022/runtime-pilot-v4",
+  "expectedGameEngineSha256": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+  "expectedRuntimeSha256": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+  "expectedModelSha256": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a",
+  "oldDatasetManifest": "local_artifacts/multiplayer-20261022/data-v2/manifest-final.json",
+  "excludeEvaluationRuns": ["runtime-pilot", "runtime-pilot-v2", "runtime-pilot-v3", "runtime-pilot-v4", "v3-hard-screen"],
+  "excludeStateFiles": [
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+    "local_artifacts/multiplayer-20261022/medium-v4-stress/fixtures.json",
+    "web/web前端/tests/fixtures/three-player-v4-browser-positions.json"
+  ],
+  "excludeActionFixtures": ["web/web前端/tests/fixtures/multiplayer-terminal-deadline.json"],
+  "behaviorPolicyUsesOnlyCurrentTrajectory": true,
+  "budgetMinutes": 10,
+  "boundary": "Four fresh, separately seeded throughput calibration trajectories only. Exclude accepted calibration inputs from the later 24-trajectory collection; no training labels or strength claims."
+}

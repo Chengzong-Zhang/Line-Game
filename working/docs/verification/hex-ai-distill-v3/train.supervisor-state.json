@@ -1,0 +1,18 @@
+{
+  "schema": "lifeline-supervisor-state-v1",
+  "identity": "f9a028188a8cd694caf4a0b75a6200c87e1eb6bdd71f255548ec3720217a6c97",
+  "status": "COMPLETE",
+  "attempts": 7,
+  "abnormal_exits": 0,
+  "no_progress_exits": 0,
+  "progress_units": 13410,
+  "worker_identity": "630b43ddb9303fa41921bf72e22c3fee4464b8a7ebdbb38708d2e05ffe5507fb",
+  "active_attempt": null,
+  "deadline_epoch_ms": 1792554279334,
+  "supervisor_pid": 48384,
+  "supervisor_lease_port": 29808,
+  "attempt_start_units": 10954,
+  "worker_pid": null,
+  "updated_epoch_ms": 1792553748880,
+  "integrity": "0dafdea118c9dbac778a9c794bf4e42968d2795f64466a24f928e7829f403ca8"
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "lifeline-metrics-loop-outer-v2",
+  "stage": "correctness",
+  "workingDirectory": "C:\\coding\\py\\line game",
+  "script": "web/tools/experiments/verify-metrics-loop-v2.mjs",
+  "scriptSha256": "abacd8cbc222121439f7eca84fc02348f857c12675025eff5d66f8237e2c7110",
+  "arguments": [
+    "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json",
+    "docs/verification/multiplayer-20261022/metrics-loop-correctness-v2-r1.json",
+    "local_artifacts/multiplayer-20261023/metrics-loop-correctness-v2-r1"
+  ],
+  "manifestSha256": "61d64985d7309fb19eb46a2c055e3d885f403b5fbf53e517096fc6f634254a43",
+  "startedUtc": "2026-10-23T04:40:42.6782566Z",
+  "maximumWallMs": 120000,
+  "processId": 96792,
+  "timedOut": false,
+  "exitCode": 0,
+  "elapsedMs": 10842.7817,
+  "reaped": true,
+  "stdout": "local_artifacts/multiplayer-20261023/metrics-loop-correctness-v2-r1.stdout.log",
+  "stderr": "local_artifacts/multiplayer-20261023/metrics-loop-correctness-v2-r1.stderr.log"
+}

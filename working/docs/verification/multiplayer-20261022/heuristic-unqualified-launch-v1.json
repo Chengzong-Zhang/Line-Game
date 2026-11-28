@@ -1,0 +1,99 @@
+{
+  "schema": "lifeline-heuristic-distillation-unqualified-launch-receipt-v1",
+  "status": "LAUNCHED_WITH_ACTUAL_ACK_AND_DURABLE_PROGRESS",
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "protocolIdentity": "d3a4b8333118b852a6b37c57c95e99c2449c2c279eb0b85b31a86b82c5326b55",
+  "protocolSha256": "605b2b5903b34792c338ef4de65029abce1a3eed0dd87ea6f680c17c32d4d3d9",
+  "launchAcknowledgement": {
+    "status": "UNQUALIFIED_HEURISTIC_SUPERVISED_WITH_ACTUAL_PROCESS_ACKNOWLEDGEMENT",
+    "teacherQualified": false,
+    "strengthVerified": false,
+    "productionPromoted": false,
+    "candidateOnly": true,
+    "run": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1",
+    "proposalWatcherPid": 8532,
+    "supervisorPid": 64968,
+    "workerPid": 83292,
+    "guardPid": 58600,
+    "supervisorStatus": "RUNNING",
+    "progressUnits": 11,
+    "originalDeadlineEpochMs": 1792712561465,
+    "absoluteBudgetSha256": "b0c55cbb1049eda77b6f85645913bf87af10dd0ab6331f124f9ea33a036d4a4c",
+    "ports": {
+      "supervisor": 28909,
+      "workerHost": 43693,
+      "worker": 52711,
+      "guard": 50764,
+      "teacherLauncher": 44486,
+      "unqualifiedHeuristicLauncher": 53552,
+      "proposalWatcher": 49087
+    },
+    "pause": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\PAUSE",
+    "stop": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v1\\STOP",
+    "resume": "Use this launcher with --resume; the original deadline cannot be extended."
+  },
+  "liveProcessesAtReceipt": [
+    {
+      "name": "node",
+      "pid": 64968
+    },
+    {
+      "name": "node",
+      "pid": 83292
+    },
+    {
+      "name": "node",
+      "pid": 58600
+    },
+    {
+      "name": "node",
+      "pid": 8532
+    }
+  ],
+  "initialDurableProgress": {
+    "schema": "lifeline-heuristic-distillation-unqualified-progress-v1",
+    "teacherQualified": false,
+    "strengthVerified": false,
+    "productionPromoted": false,
+    "candidateOnly": true,
+    "identity": "d3a4b8333118b852a6b37c57c95e99c2449c2c279eb0b85b31a86b82c5326b55",
+    "leafContractIdentity": "a692a33cef18892f711f6c3e0df6a48c2f36a3eb73ad10ef3376c407557b9e82",
+    "status": "RUNNING",
+    "progress_units": 461,
+    "completedCells": 23,
+    "exhaustedCells": 0,
+    "completeComparisons": 1,
+    "eligibleLabels": 1,
+    "inheritedLabels": 16,
+    "plannedNewStates": 93,
+    "plannedUnionStates": 109,
+    "integrity": "856a9a9d004401046461a1d18abf21d3093a495b66aea41a88c521f13868fc90"
+  },
+  "supervisorAtReceipt": {
+    "schema": "lifeline-supervisor-state-v1",
+    "identity": "b202299a1baceb4627d5abc9f551d7d68c8239ccfe8a07cae60295ada217dd3a",
+    "status": "RUNNING",
+    "attempts": 1,
+    "abnormal_exits": 0,
+    "no_progress_exits": 0,
+    "progress_units": 424,
+    "worker_identity": "d3a4b8333118b852a6b37c57c95e99c2449c2c279eb0b85b31a86b82c5326b55",
+    "active_attempt": 1,
+    "deadline_epoch_ms": 1792712562766,
+    "supervisor_pid": 64968,
+    "supervisor_lease_port": 28909,
+    "attempt_start_units": 0,
+    "worker_pid": 83292,
+    "updated_epoch_ms": 1792705389092,
+    "integrity": "defd3547705bdebac4ef89a5c8ac0cf5d85a77c49240ccd1f4fd53cc3615afc9"
+  },
+  "createdEpochMs": 1792705361465,
+  "originalDeadlineEpochMs": 1792712561465,
+  "originalDeadlineChina": "2026-10-23 07:42:41.465 +08:00",
+  "absoluteBudgetSha256": "b0c55cbb1049eda77b6f85645913bf87af10dd0ab6331f124f9ea33a036d4a4c",
+  "heldoutBodiesRead": 0,
+  "boundary": "Started and progressing only. Sixteen inherited labels are not new work. Completion, independent assembly, fitting, strength and production promotion remain unverified."
+}

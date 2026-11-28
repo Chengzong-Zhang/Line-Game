@@ -1,0 +1,367 @@
+{
+  "schema": "lifeline-hard-delta-edge-throughput-v1",
+  "status": "FAIL",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\benchmark-hard-delta-edges-v1.mjs",
+    "docs/verification/multiplayer-20261022/hard-delta-edges-correctness-r1.json",
+    "docs/verification/multiplayer-20261022/hard-delta-edges-throughput-r1.json"
+  ],
+  "correctnessRef": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\hard-delta-edges-correctness-r1.json",
+    "sha256": "89670fd0e2c6dbb77107d6f82e9a9099847fb553545872ba2a37fa8555a3d489"
+  },
+  "sourceHashes": {
+    "./verify-hard-delta-edges-v1.mjs": "c807495a4141efe8478b4b289ac7edd50a4d9695a4af94cea6355da6db213b5c",
+    "./NativeDeltaEdgeCleanupV1.mjs": "9cc0664db7ad7d3eaaa6c7ef9918891a3ac57bfadb360dfb45d9248134f45a0c",
+    "./MultiplayerDeltaEdgeSearchV1.mjs": "471f9a8fada57b9b5d5bf250ea682694125d4ee7fdd2b3f027e443f2c0d3ff43",
+    "./MultiplayerEdgeGeometrySearch.generated.mjs": "b6fcc70b462a56ce48b60284abedf36dabf400a88fa27115e5c702f25e2483d3",
+    "./NativeEdgeGeometryV1.mjs": "ee1d98a1046ee1a5165a0db03db79bda91d4f810a58843fcd8403e51d0ceaccf",
+    "../../web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../../web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../../web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5"
+  },
+  "sourceHashesUnchanged": true,
+  "harnessSha256": "1f6705c25e4a22e56d9d17f03098afa7b610abbf9cf53346a858fc6c2ff43dd9",
+  "fixtureSha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+  "protocol": {
+    "repetitions": 7,
+    "warmups": 1,
+    "minimumRatio": 1.1,
+    "minimumWins": 6,
+    "maximumMedianRegression": 1.05,
+    "budgetMs": 45000,
+    "completeUnchangedCandidatesAndFeatures": true,
+    "baseline": "accepted EdgeGeometry"
+  },
+  "rows": [
+    {
+      "players": 3,
+      "size": 15,
+      "turn": 128,
+      "candidates": 11,
+      "cold": {
+        "baseline": 18.9067,
+        "candidate": 17.386499999999955
+      },
+      "pairs": [
+        {
+          "repeat": 0,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 14.15949999999998,
+          "baseline": 17.16160000000002
+        },
+        {
+          "repeat": 1,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 8.932399999999916,
+          "candidate": 15.039999999999964
+        },
+        {
+          "repeat": 2,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 8.597399999999993,
+          "baseline": 7.021499999999946
+        },
+        {
+          "repeat": 3,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 6.7842999999999165,
+          "candidate": 12.657000000000039
+        },
+        {
+          "repeat": 4,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 11.339200000000005,
+          "baseline": 8.631900000000087
+        },
+        {
+          "repeat": 5,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 5.284099999999967,
+          "candidate": 8.331900000000019
+        },
+        {
+          "repeat": 6,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 6.1802000000000135,
+          "baseline": 6.4990999999999985
+        }
+      ],
+      "baselineMs": 7.021499999999946,
+      "candidateMs": 11.339200000000005,
+      "ratio": 0.7612441794835688,
+      "wins": 2,
+      "improved": false,
+      "noMaterialRegression": false
+    },
+    {
+      "players": 4,
+      "size": 15,
+      "turn": 128,
+      "candidates": 29,
+      "cold": {
+        "candidate": 77.35120000000006,
+        "baseline": 47.56449999999995
+      },
+      "pairs": [
+        {
+          "repeat": 0,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 35.33420000000001,
+          "candidate": 48.30539999999996
+        },
+        {
+          "repeat": 1,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 53.34840000000008,
+          "baseline": 36.177200000000084
+        },
+        {
+          "repeat": 2,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 38.54099999999994,
+          "candidate": 35.92969999999991
+        },
+        {
+          "repeat": 3,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 39.65240000000017,
+          "baseline": 41.48940000000016
+        },
+        {
+          "repeat": 4,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 37.535499999999956,
+          "candidate": 48.52419999999984
+        },
+        {
+          "repeat": 5,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 51.48559999999998,
+          "baseline": 62.15769999999998
+        },
+        {
+          "repeat": 6,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 36.449100000000044,
+          "candidate": 31.778999999999996
+        }
+      ],
+      "baselineMs": 37.535499999999956,
+      "candidateMs": 48.30539999999996,
+      "ratio": 1.0463275867286717,
+      "wins": 4,
+      "improved": false,
+      "noMaterialRegression": false
+    },
+    {
+      "players": 5,
+      "size": 15,
+      "turn": 128,
+      "candidates": 109,
+      "cold": {
+        "baseline": 84.43029999999999,
+        "candidate": 87.07870000000003
+      },
+      "pairs": [
+        {
+          "repeat": 0,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 88.47409999999991,
+          "baseline": 86.63729999999987
+        },
+        {
+          "repeat": 1,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 95.45899999999983,
+          "candidate": 80.27280000000019
+        },
+        {
+          "repeat": 2,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 75.50800000000027,
+          "baseline": 77.83039999999983
+        },
+        {
+          "repeat": 3,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 89.16160000000036,
+          "candidate": 89.2543999999998
+        },
+        {
+          "repeat": 4,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 80.61240000000043,
+          "baseline": 80.05190000000039
+        },
+        {
+          "repeat": 5,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 77.40719999999965,
+          "candidate": 88.54619999999977
+        },
+        {
+          "repeat": 6,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 98.4739999999997,
+          "baseline": 94.17529999999988
+        }
+      ],
+      "baselineMs": 86.63729999999987,
+      "candidateMs": 88.47409999999991,
+      "ratio": 0.9930469754032872,
+      "wins": 2,
+      "improved": false,
+      "noMaterialRegression": true
+    },
+    {
+      "players": 6,
+      "size": 15,
+      "turn": 128,
+      "candidates": 91,
+      "cold": {
+        "candidate": 98.28690000000006,
+        "baseline": 76.64640000000054
+      },
+      "pairs": [
+        {
+          "repeat": 0,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 70.86329999999998,
+          "candidate": 69.3827999999994
+        },
+        {
+          "repeat": 1,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 65.53430000000026,
+          "baseline": 62.89350000000013
+        },
+        {
+          "repeat": 2,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 67.15779999999995,
+          "candidate": 80.6943999999994
+        },
+        {
+          "repeat": 3,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 72.08119999999963,
+          "baseline": 68.90030000000024
+        },
+        {
+          "repeat": 4,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 80.9333000000006,
+          "candidate": 71.18589999999949
+        },
+        {
+          "repeat": 5,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": 64.8090000000002,
+          "baseline": 74.29779999999937
+        },
+        {
+          "repeat": 6,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": 70.13720000000012,
+          "candidate": 76.36519999999928
+        }
+      ],
+      "baselineMs": 70.13720000000012,
+      "candidateMs": 71.18589999999949,
+      "ratio": 0.9597035445560551,
+      "wins": 3,
+      "improved": false,
+      "noMaterialRegression": true
+    }
+  ],
+  "error": null,
+  "elapsedMs": 5243.5417,
+  "workerTerminated": true,
+  "boundary": "Four existing large late diagnostic positions; enumeration only. No construction, Worker/UI, full-game or playing-strength claim."
+}

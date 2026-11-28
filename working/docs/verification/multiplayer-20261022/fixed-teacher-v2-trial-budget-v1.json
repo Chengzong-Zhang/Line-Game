@@ -1,0 +1,42 @@
+{
+  "schema": "lifeline-fixed-teacher-v2-trial-budget-decision-v1",
+  "status": "FROZEN_COST_BASED_TRIAL_BUDGET_NOT_RUN",
+  "costSummarySha256": "262dd44471525155b079e46ff7784e0124f9ace45ee220c4ef691dfb6d5a9eac",
+  "selectionSha256": "5a8f642e8cf5c9f07279346a413e3655d9427fc54720796738190c6dd73c22fe",
+  "trialConfigSha256": "1757423b2c98c0ce8dd5a13e57c1a09141bba9ff237e824ea02b2fb9abe02e54",
+  "selectionCount": 16,
+  "qualificationCount": 8,
+  "costInputsPermanentExclusions": 4,
+  "observedProposalTotalMs": 7763.978900000002,
+  "observedCellWallMsByHorizon": {
+    "12": 10477,
+    "24": 18835
+  },
+  "projectionSeconds": {
+    "bothHorizonsTwoCandidates": 265.55191560000003,
+    "bothHorizonsFourCandidates": 500.0479156,
+    "h24OnlyTwoCandidates": 181.7359156,
+    "h24OnlyFourCandidates": 332.4159156
+  },
+  "decision": {
+    "horizons": [
+      12,
+      24
+    ],
+    "responses": [
+      "medium",
+      "simple"
+    ],
+    "minimaxNodes": 1200,
+    "cellAbsoluteWallMs": 30000,
+    "jobAbsoluteWallSeconds": 1800,
+    "workerSegmentSeconds": 60,
+    "maximumCells": 256
+  },
+  "rationale": "Retain both planned horizons; four cost states suggest manageable trial cost. No teacher scores were used to select states. The original fixed trial/qualification membership is unchanged.",
+  "limits": [
+    "Projection scales four excluded cost states to sixteen later trial states and two to four deduplicated candidates; it is not a duration guarantee.",
+    "Natural terminal cells still require exact native area and can time out. A missing, PASS-selected or incomplete label is not replaced.",
+    "Trial labels alone cannot authorize fitting; the fixed native continuation qualification gate remains required."
+  ]
+}

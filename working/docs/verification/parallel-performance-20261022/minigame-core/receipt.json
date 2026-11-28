@@ -1,0 +1,109 @@
+{
+  "status": "PASS_NEW_CORE_DIFFERENTIAL_WITH_3_EXISTING_R4_TEST_FAILURES",
+  "date": "2026-10-22",
+  "scope": "Local Mini Game core integration and compiled main/Worker regression; not WeChat device or production acceptance",
+  "merge": {
+    "mode": "three-way",
+    "previousEngineSha256": "9d88e2716134355b1388a98f9a36679e3f68f370c6cb00e4501d4cf8cdf3758e",
+    "candidateEngineSha256": "36a29ec9aea590cf790fae6f8e36d486ff90574e5e1a4bbaa54a543661fde06b",
+    "preWriteSourceAndCandidateGuardsPassed": true,
+    "retained": [
+      "Mini-specific exact path-envelope and perimeter pruning",
+      "2026-10-22 multiplayer reconnection correction"
+    ],
+    "modifiedProductFiles": [
+      "web/web前端/GameEngine.js"
+    ]
+  },
+  "runtime": {
+    "node": "v22.22.3",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "sourceHashes": {
+    "web/web前端/GameEngine.js": "36a29ec9aea590cf790fae6f8e36d486ff90574e5e1a4bbaa54a543661fde06b",
+    "wechat/minigame/src/board.js": "7f606968ffb8656e9593b25ffb3e01695b0c3ab446c75ebba7a75c7ac7e2990d",
+    "wechat/minigame/src/scheduler.js": "d09dfc804579c660fbd3f4803b10277faa7b4eb6c10c72acf63cd3b715f1e5b8",
+    "wechat/minigame/src/session.js": "915fa17acf28e08f987b88e500b9ba27cd7089621bbec8f24d7d698a1d967a6b"
+  },
+  "testSourceHashes": {
+    "wechat/minigame/tests/warm-worker.test.mjs": "198a0a244c3f0540c44b34b0010929a8c562d627eede2be28f882db5b010f3a6",
+    "wechat/minigame/tests/scheduler.test.mjs": "a3a69d13a5affadad17a929806e3827397cac85698a082955cdb923e76dea5bd",
+    "wechat/minigame/tests/worker-transport.test.mjs": "8dcacc3eeff83d52046113d9ff8cc81cf40d66b883ec2a46c91c7ce3e1a395a4",
+    "wechat/minigame/tests/hex-ui.test.mjs": "dd13080c5642949219e32e631a93d794b12c8c81548cb5d924982a205ff9a153",
+    "wechat/minigame/tests/rules.test.mjs": "360288e9deadf2264a34072b662aeb2f25fdb8829361126c3f116a4814015bc6",
+    "wechat/minigame/tests/multiplayer-rules-codec.test.mjs": "206bb234fc04de7b6004baa028db06491d3ac807249e0453abb6c44e0b93219c",
+    "wechat/minigame/tests/production-worker.test.mjs": "290e3fed512a741249949ef1f9069bf5b03ced72719ae10b97dfc258f8d384e5",
+    "wechat/minigame/tests/local-features-0110.test.mjs": "57cff6144e6584a6c357b36db0439bb771ff2a33404db2792bd85acd814bf70f",
+    "wechat/minigame/tests/replay-settings.test.mjs": "b6f47a29ff74c0e8cbeb67858a8971344fc34caccd9bc990937b77f14ae12f2e",
+    "wechat/minigame/tests/multiplayer-reconnection.test.mjs": "58b445b93369c0f2936317c6f82730f58fa0ed7f3b0c7fede157fb86cc11f2d0"
+  },
+  "differential": {
+    "command": "node docs/verification/parallel-performance-20261022/minigame-core/verify.mjs --verify --minigame-root \"C:/Users/zcz/.codex/worktrees/wechat-minigame/line game\"",
+    "exitCode": 0,
+    "evidence": "equivalence.json",
+    "counts": {
+      "geometries": 22,
+      "pointIndices": 19624,
+      "walls": 1408,
+      "positions": 316,
+      "territories": 1250,
+      "games": 20,
+      "attacks": 101,
+      "captures": 94,
+      "terminal": 20
+    },
+    "wrapperSha256": "00b2a0f4cd8e764eda6f609d22dbef714a6dc66ab35e1b49e58290b63039670a"
+  },
+  "build": {
+    "command": "node wechat/minigame/tools/build.mjs",
+    "exitCode": 0,
+    "status": "BUILT_NOT_WECHAT_VERIFIED",
+    "manifestSha256": "41bb1d4cee0bdf0bd443faa2feb7e377c20c988eb0caf4ddf9d913697d009be6",
+    "totalBytes": 19561828,
+    "mainPackageBytes": 1408012,
+    "outputs": [
+      {
+        "path": "game.js",
+        "bytes": 354716,
+        "sha256": "ba5723f3eed558adf6acf2dd05af91bca19fa37a17f875ab5fb4531188d96907"
+      },
+      {
+        "path": "workers/index.js",
+        "bytes": 170896,
+        "sha256": "a54def09e00a77b062db639adf72c2aee04ed918fe853c70a86049bc84a890ed"
+      }
+    ],
+    "sourceAndOutputHashesVerifiedAfterTests": true
+  },
+  "integration": {
+    "command": "node --test --test-concurrency=1 --test-timeout=180000 wechat/minigame/tests/warm-worker.test.mjs wechat/minigame/tests/scheduler.test.mjs wechat/minigame/tests/worker-transport.test.mjs wechat/minigame/tests/hex-ui.test.mjs wechat/minigame/tests/rules.test.mjs wechat/minigame/tests/multiplayer-rules-codec.test.mjs wechat/minigame/tests/production-worker.test.mjs wechat/minigame/tests/local-features-0110.test.mjs wechat/minigame/tests/replay-settings.test.mjs wechat/minigame/tests/multiplayer-reconnection.test.mjs",
+    "exitCode": 1,
+    "tests": 56,
+    "pass": 53,
+    "fail": 3,
+    "cancelled": 0,
+    "skipped": 0,
+    "failuresAreAlreadyPresentInBaseline": true,
+    "rawLog": "local_artifacts/parallel-performance-20261022/minigame-core-merge/integration-tests.tap",
+    "rawLogSha256": "e4fff786d70afb34f9e14b262e758bcd95cd90f039e1a003368550bb555f803e"
+  },
+  "frozenR4Comparison": {
+    "command": "node docs/verification/parallel-performance-20261022/minigame-core/verify-baseline-r4.mjs --minigame-root \"C:/Users/zcz/.codex/worktrees/wechat-minigame/line game\"",
+    "probeExitCode": 0,
+    "baselineSuiteExitCode": 1,
+    "baselinePass": 5,
+    "baselineFail": 3,
+    "engineLoadsVerified": 2,
+    "sameFailureNamesAndAssertions": true,
+    "evidence": "baseline-r4-failures.json",
+    "originalSuiteAndFixturesModified": false,
+    "wrapperSha256": "14401f98fa2f1eb6c3238c7bf8ab4bedfe8064892e521e0c1d1a5e6fd290b481"
+  },
+  "boundaries": [
+    "No new performance timing in this integration step",
+    "Previous renderer timing evidence remains bound to its 9d88 pre-integration engine",
+    "Three frozen-r4 tests remain failing exactly as before this merge",
+    "No commit, push, upload or deployment"
+  ]
+}

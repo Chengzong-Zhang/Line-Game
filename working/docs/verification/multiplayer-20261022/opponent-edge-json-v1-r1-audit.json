@@ -1,0 +1,800 @@
+{
+  "schema": "lifeline-opponent-edge-json-v1-record-audit-v1",
+  "status": "PASS_RECORD_AUDIT",
+  "method": "Read existing records, hash sources and reproduce generated source strings only; no engine/search module imported, no case or timing rerun.",
+  "verification": {
+    "script": "web/tools/experiments/audit-opponent-edge-json-v1-r1.mjs",
+    "sha256": "d76f45f14aad696aa2f3086e7e8aa2e349e54181904b08dace622265a3aa16e8",
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\coding\\py\\line game\\web\\tools\\experiments\\audit-opponent-edge-json-v1-r1.mjs",
+      "--check"
+    ]
+  },
+  "evidence": {
+    "summary": {
+      "path": "docs/verification/multiplayer-20261022/opponent-edge-json-v1-r1.json",
+      "bytes": 29431,
+      "sha256": "0cdac3e1563d20a05787195d3b64caea361770e5ff42a88b18ba70e1c2bc0658"
+    },
+    "outer": {
+      "path": "docs/verification/multiplayer-20261022/opponent-edge-json-v1-r1-outer.json",
+      "bytes": 5290,
+      "sha256": "5e062059712d81aa3086ee86a523a4a7e1c50c9cb0b6a72ab2568db373aab448"
+    },
+    "journal": {
+      "path": "local_artifacts/multiplayer-20261023/opponent-edge-json-v1-r1/cases.ndjson",
+      "bytes": 1675380,
+      "sha256": "6590baca1f88a44de9f844cbe67789dafe695c7fb4d8191f90bd0114f787ef0f"
+    },
+    "preflight": {
+      "path": "docs/verification/multiplayer-20261022/opponent-edge-json-v1-preflight-rejection.json",
+      "bytes": 2196,
+      "sha256": "9b9eb01febd793eca5af30de52bb6812bf48dfce4018dbcf96d67045b15b048d"
+    }
+  },
+  "counts": {
+    "journalRows": 54,
+    "correctnessUnits": 29,
+    "formatVariants": 16,
+    "completeMarker": 1,
+    "pairs": 24,
+    "nativeCandidatesPerSide": 652,
+    "nativeCacheHits": 526,
+    "allCorrectnessCandidatesPerSide": 784,
+    "correctnessHashDigestsPerSide": 803,
+    "timedCandidatesPerSide": 1956,
+    "timedFeatureScalarsPerSide": 31296
+  },
+  "gatePassed": true,
+  "overall": {
+    "count": 24,
+    "medianRatio": 1.080322962422874,
+    "medianSavedMs": 2.0788999999997486,
+    "medianBaselineMs": 76.08849999999984,
+    "medianCandidateMs": 72.50250000000005,
+    "baselineFirst": 12,
+    "candidateFirst": 12
+  },
+  "byPlayer": {
+    "3": {
+      "count": 6,
+      "medianRatio": 1.1555705637377445,
+      "medianSavedMs": 1.1323500000000877,
+      "medianBaselineMs": 9.605350000000044,
+      "medianCandidateMs": 8.48109999999997,
+      "baselineFirst": 3,
+      "candidateFirst": 3
+    },
+    "4": {
+      "count": 6,
+      "medianRatio": 1.0013423385333857,
+      "medianSavedMs": 0.057150000000092405,
+      "medianBaselineMs": 47.69970000000012,
+      "medianCandidateMs": 51.2469500000002,
+      "baselineFirst": 3,
+      "candidateFirst": 3
+    },
+    "5": {
+      "count": 6,
+      "medianRatio": 1.0423649172072522,
+      "medianSavedMs": 3.2878500000001623,
+      "medianBaselineMs": 132.65004999999974,
+      "medianCandidateMs": 120.56494999999995,
+      "baselineFirst": 3,
+      "candidateFirst": 3
+    },
+    "6": {
+      "count": 6,
+      "medianRatio": 1.080322962422874,
+      "medianSavedMs": 7.3186500000001615,
+      "medianBaselineMs": 120.49245000000019,
+      "medianCandidateMs": 107.72194999999965,
+      "baselineFirst": 3,
+      "candidateFirst": 3
+    }
+  },
+  "byOrder": {
+    "baselineFirst": {
+      "count": 12,
+      "medianRatio": 1.09642284805143,
+      "medianSavedMs": 1.4457500000000891,
+      "medianBaselineMs": 75.3838500000004,
+      "medianCandidateMs": 71.72375000000011,
+      "baselineFirst": 12,
+      "candidateFirst": 0
+    },
+    "candidateFirst": {
+      "count": 12,
+      "medianRatio": 1.06039837904185,
+      "medianSavedMs": 2.0788999999997486,
+      "medianBaselineMs": 76.08849999999984,
+      "medianCandidateMs": 72.50250000000005,
+      "baselineFirst": 0,
+      "candidateFirst": 12
+    }
+  },
+  "cells": {
+    "p3-s15-t96": {
+      "count": 3,
+      "medianRatio": 0.9803843574911206,
+      "medianSavedMs": -0.17259999999987485,
+      "medianBaselineMs": 5.730000000000018,
+      "medianCandidateMs": 8.132900000000063,
+      "baselineFirst": 2,
+      "candidateFirst": 1
+    },
+    "p3-s15-t128": {
+      "count": 3,
+      "medianRatio": 1.231470599757062,
+      "medianSavedMs": 2.363499999999476,
+      "medianBaselineMs": 10.893500000000131,
+      "medianCandidateMs": 9.09920000000011,
+      "baselineFirst": 1,
+      "candidateFirst": 2
+    },
+    "p4-s15-t96": {
+      "count": 3,
+      "medianRatio": 1.0051410844844286,
+      "medianSavedMs": 0.23500000000012733,
+      "medianBaselineMs": 45.94520000000011,
+      "medianCandidateMs": 45.710199999999986,
+      "baselineFirst": 2,
+      "candidateFirst": 1
+    },
+    "p4-s15-t128": {
+      "count": 3,
+      "medianRatio": 0.9975435925823427,
+      "medianSavedMs": -0.12069999999994252,
+      "medianBaselineMs": 53.84559999999965,
+      "medianCandidateMs": 53.35710000000017,
+      "baselineFirst": 1,
+      "candidateFirst": 2
+    },
+    "p5-s15-t96": {
+      "count": 3,
+      "medianRatio": 0.9826324282887238,
+      "medianSavedMs": -2.3494000000000597,
+      "medianBaselineMs": 132.92569999999978,
+      "medianCandidateMs": 147.3087999999998,
+      "baselineFirst": 2,
+      "candidateFirst": 1
+    },
+    "p5-s15-t128": {
+      "count": 3,
+      "medianRatio": 1.1020974061257807,
+      "medianSavedMs": 8.925100000000384,
+      "medianBaselineMs": 96.34259999999995,
+      "medianCandidateMs": 104.0039999999999,
+      "baselineFirst": 1,
+      "candidateFirst": 2
+    },
+    "p6-s15-t96": {
+      "count": 3,
+      "medianRatio": 1.039048561703551,
+      "medianSavedMs": 6.292499999999563,
+      "medianBaselineMs": 155.29390000000058,
+      "medianCandidateMs": 144.08639999999923,
+      "baselineFirst": 2,
+      "candidateFirst": 1
+    },
+    "p6-s15-t128": {
+      "count": 3,
+      "medianRatio": 1.0817481963801494,
+      "medianSavedMs": 7.440900000000511,
+      "medianBaselineMs": 101.75160000000051,
+      "medianCandidateMs": 88.03129999999965,
+      "baselineFirst": 1,
+      "candidateFirst": 2
+    }
+  },
+  "slowerPairs": 9,
+  "slowerCells": [
+    "p3-s15-t96",
+    "p4-s15-t128",
+    "p5-s15-t96"
+  ],
+  "pairs": [
+    {
+      "pairIndex": 0,
+      "id": "p3-s15-t96",
+      "repeat": 0,
+      "order": "baseline/candidate",
+      "baselineMs": 5.730000000000018,
+      "candidateMs": 8.132900000000063,
+      "ratio": 0.704545733994021,
+      "savedMs": -2.402900000000045,
+      "candidateCount": 4
+    },
+    {
+      "pairIndex": 1,
+      "id": "p3-s15-t96",
+      "repeat": 1,
+      "order": "candidate/baseline",
+      "baselineMs": 8.62649999999985,
+      "candidateMs": 8.799099999999726,
+      "ratio": 0.9803843574911206,
+      "savedMs": -0.17259999999987485,
+      "candidateCount": 4
+    },
+    {
+      "pairIndex": 2,
+      "id": "p3-s15-t96",
+      "repeat": 2,
+      "order": "baseline/candidate",
+      "baselineMs": 4.5986000000002605,
+      "candidateMs": 4.128200000000106,
+      "ratio": 1.1139479676372612,
+      "savedMs": 0.47040000000015425,
+      "candidateCount": 4
+    },
+    {
+      "pairIndex": 3,
+      "id": "p3-s15-t128",
+      "repeat": 0,
+      "order": "candidate/baseline",
+      "baselineMs": 10.893500000000131,
+      "candidateMs": 9.09920000000011,
+      "ratio": 1.1971931598382275,
+      "savedMs": 1.794300000000021,
+      "candidateCount": 11
+    },
+    {
+      "pairIndex": 4,
+      "id": "p3-s15-t128",
+      "repeat": 1,
+      "order": "baseline/candidate",
+      "baselineMs": 10.584200000000237,
+      "candidateMs": 8.163100000000213,
+      "ratio": 1.2965907559628034,
+      "savedMs": 2.421100000000024,
+      "candidateCount": 11
+    },
+    {
+      "pairIndex": 5,
+      "id": "p3-s15-t128",
+      "repeat": 2,
+      "order": "candidate/baseline",
+      "baselineMs": 12.574299999999766,
+      "candidateMs": 10.21080000000029,
+      "ratio": 1.231470599757062,
+      "savedMs": 2.363499999999476,
+      "candidateCount": 11
+    },
+    {
+      "pairIndex": 6,
+      "id": "p4-s15-t96",
+      "repeat": 0,
+      "order": "baseline/candidate",
+      "baselineMs": 35.30229999999983,
+      "candidateMs": 31.08259999999973,
+      "ratio": 1.13575762645339,
+      "savedMs": 4.219700000000103,
+      "candidateCount": 62
+    },
+    {
+      "pairIndex": 7,
+      "id": "p4-s15-t96",
+      "repeat": 1,
+      "order": "candidate/baseline",
+      "baselineMs": 46.38329999999996,
+      "candidateMs": 57.63979999999992,
+      "ratio": 0.8047095930242649,
+      "savedMs": -11.25649999999996,
+      "candidateCount": 62
+    },
+    {
+      "pairIndex": 8,
+      "id": "p4-s15-t96",
+      "repeat": 2,
+      "order": "baseline/candidate",
+      "baselineMs": 45.94520000000011,
+      "candidateMs": 45.710199999999986,
+      "ratio": 1.0051410844844286,
+      "savedMs": 0.23500000000012733,
+      "candidateCount": 62
+    },
+    {
+      "pairIndex": 9,
+      "id": "p4-s15-t128",
+      "repeat": 0,
+      "order": "candidate/baseline",
+      "baselineMs": 58.885299999999916,
+      "candidateMs": 53.35710000000017,
+      "ratio": 1.1036075798722143,
+      "savedMs": 5.528199999999742,
+      "candidateCount": 29
+    },
+    {
+      "pairIndex": 10,
+      "id": "p4-s15-t128",
+      "repeat": 1,
+      "order": "baseline/candidate",
+      "baselineMs": 49.01610000000028,
+      "candidateMs": 49.13680000000022,
+      "ratio": 0.9975435925823427,
+      "savedMs": -0.12069999999994252,
+      "candidateCount": 29
+    },
+    {
+      "pairIndex": 11,
+      "id": "p4-s15-t128",
+      "repeat": 2,
+      "order": "candidate/baseline",
+      "baselineMs": 53.84559999999965,
+      "candidateMs": 54.99350000000004,
+      "ratio": 0.9791266240555632,
+      "savedMs": -1.1479000000003907,
+      "candidateCount": 29
+    },
+    {
+      "pairIndex": 12,
+      "id": "p5-s15-t96",
+      "repeat": 0,
+      "order": "baseline/candidate",
+      "baselineMs": 172.94199999999955,
+      "candidateMs": 152.20060000000012,
+      "ratio": 1.1362767295266867,
+      "savedMs": 20.74139999999943,
+      "candidateCount": 168
+    },
+    {
+      "pairIndex": 13,
+      "id": "p5-s15-t96",
+      "repeat": 1,
+      "order": "candidate/baseline",
+      "baselineMs": 132.3743999999997,
+      "candidateMs": 147.3087999999998,
+      "ratio": 0.8986184124777331,
+      "savedMs": -14.934400000000096,
+      "candidateCount": 168
+    },
+    {
+      "pairIndex": 14,
+      "id": "p5-s15-t96",
+      "repeat": 2,
+      "order": "baseline/candidate",
+      "baselineMs": 132.92569999999978,
+      "candidateMs": 135.27509999999984,
+      "ratio": 0.9826324282887238,
+      "savedMs": -2.3494000000000597,
+      "candidateCount": 168
+    },
+    {
+      "pairIndex": 15,
+      "id": "p5-s15-t128",
+      "repeat": 0,
+      "order": "candidate/baseline",
+      "baselineMs": 93.29169999999976,
+      "candidateMs": 105.85480000000007,
+      "ratio": 0.8813176162063477,
+      "savedMs": -12.563100000000304,
+      "candidateCount": 109
+    },
+    {
+      "pairIndex": 16,
+      "id": "p5-s15-t128",
+      "repeat": 1,
+      "order": "baseline/candidate",
+      "baselineMs": 133.72580000000016,
+      "candidateMs": 104.0039999999999,
+      "ratio": 1.2857755470943453,
+      "savedMs": 29.721800000000258,
+      "candidateCount": 109
+    },
+    {
+      "pairIndex": 17,
+      "id": "p5-s15-t128",
+      "repeat": 2,
+      "order": "candidate/baseline",
+      "baselineMs": 96.34259999999995,
+      "candidateMs": 87.41749999999956,
+      "ratio": 1.1020974061257807,
+      "savedMs": 8.925100000000384,
+      "candidateCount": 109
+    },
+    {
+      "pairIndex": 18,
+      "id": "p6-s15-t96",
+      "repeat": 0,
+      "order": "baseline/candidate",
+      "baselineMs": 138.8756999999996,
+      "candidateMs": 144.08639999999923,
+      "ratio": 0.963836281564397,
+      "savedMs": -5.210699999999633,
+      "candidateCount": 178
+    },
+    {
+      "pairIndex": 19,
+      "id": "p6-s15-t96",
+      "repeat": 1,
+      "order": "candidate/baseline",
+      "baselineMs": 167.4379999999992,
+      "candidateMs": 161.14549999999963,
+      "ratio": 1.039048561703551,
+      "savedMs": 6.292499999999563,
+      "candidateCount": 178
+    },
+    {
+      "pairIndex": 20,
+      "id": "p6-s15-t96",
+      "repeat": 2,
+      "order": "baseline/candidate",
+      "baselineMs": 155.29390000000058,
+      "candidateMs": 121.1331999999993,
+      "ratio": 1.282009391314697,
+      "savedMs": 34.16070000000127,
+      "candidateCount": 178
+    },
+    {
+      "pairIndex": 21,
+      "id": "p6-s15-t128",
+      "repeat": 0,
+      "order": "candidate/baseline",
+      "baselineMs": 95.22769999999946,
+      "candidateMs": 88.03129999999965,
+      "ratio": 1.0817481963801494,
+      "savedMs": 7.196399999999812,
+      "candidateCount": 91
+    },
+    {
+      "pairIndex": 22,
+      "id": "p6-s15-t128",
+      "repeat": 1,
+      "order": "baseline/candidate",
+      "baselineMs": 101.75160000000051,
+      "candidateMs": 94.3107,
+      "ratio": 1.0788977284655985,
+      "savedMs": 7.440900000000511,
+      "candidateCount": 91
+    },
+    {
+      "pairIndex": 23,
+      "id": "p6-s15-t128",
+      "repeat": 2,
+      "order": "candidate/baseline",
+      "baselineMs": 102.10920000000078,
+      "candidateMs": 87.36520000000019,
+      "ratio": 1.1687628483652595,
+      "savedMs": 14.744000000000597,
+      "candidateCount": 91
+    }
+  ],
+  "correctness": [
+    {
+      "name": "native-p3-s15-t96",
+      "candidates": 4,
+      "hashDigests": 4,
+      "hits": 0,
+      "invalidations": 0,
+      "outputSha256": "43ce8e8c1510ec1584374dd4b081fed74b68316769e90c02bbc0ca1aa9561f58",
+      "hashSequenceSha256": "0de2a10214ce9baef5ba1f9e829de010de25d4a60acd57f58f62f3b32523dbee",
+      "exception": null
+    },
+    {
+      "name": "native-p3-s15-t128",
+      "candidates": 11,
+      "hashDigests": 11,
+      "hits": 4,
+      "invalidations": 0,
+      "outputSha256": "b70101421602cb76670171461afadd56dc8a69f5b56019b3f85ef80dc02a7b14",
+      "hashSequenceSha256": "c5906693445fadae62afb1ab3a2275088f649865d882b5506f4eb15c19a6a6de",
+      "exception": null
+    },
+    {
+      "name": "native-p4-s15-t96",
+      "candidates": 62,
+      "hashDigests": 62,
+      "hits": 55,
+      "invalidations": 0,
+      "outputSha256": "5521b8508612a083f314fdcce9ee9ab5f31462dae4280a822c68024b18855fd2",
+      "hashSequenceSha256": "81466d5e7a12b09dee40ba6b2ef6e737c9e05b87998c71c00b5a3d834f693996",
+      "exception": null
+    },
+    {
+      "name": "native-p4-s15-t128",
+      "candidates": 29,
+      "hashDigests": 29,
+      "hits": 15,
+      "invalidations": 0,
+      "outputSha256": "55f23bc2021b1f81edc3b27e21fc4eabbf0af2ba037aa489e0c8ddb59765d653",
+      "hashSequenceSha256": "9c9e7ac8d0126c5e35160abe8c9da792115a9e9d0bfdb22b5bdc3b2eb31a2ea9",
+      "exception": null
+    },
+    {
+      "name": "native-p5-s15-t96",
+      "candidates": 168,
+      "hashDigests": 168,
+      "hits": 137,
+      "invalidations": 0,
+      "outputSha256": "a9b76884d4757dff710d7af7db7e8cdb9cc1f5ce4c1a71b66323b758b7ac6096",
+      "hashSequenceSha256": "91256e6842cc8c6c2b77de987eb92d3de43e88846d902a332e9bbdd1063aa36f",
+      "exception": null
+    },
+    {
+      "name": "native-p5-s15-t128",
+      "candidates": 109,
+      "hashDigests": 109,
+      "hits": 90,
+      "invalidations": 0,
+      "outputSha256": "655dbdbc149ac4cc6fba43b081c354b9fce27bf8c5eef797f40e2c2a4a36cae2",
+      "hashSequenceSha256": "cc9bd8a0177ac42ae021b8819aae21ff0411bd6e025f6e0322724cec3c6d6c78",
+      "exception": null
+    },
+    {
+      "name": "native-p6-s15-t96",
+      "candidates": 178,
+      "hashDigests": 178,
+      "hits": 152,
+      "invalidations": 0,
+      "outputSha256": "bb2f5187c8c8dc59cab174e1eaf3e84c923ac194b146876aa9a9e2ce4f4f03cb",
+      "hashSequenceSha256": "3ebaf61d6b385cebcfae2b59982dca57177a2c1b0ddebd983c802e26e8ef4ba0",
+      "exception": null
+    },
+    {
+      "name": "native-p6-s15-t128",
+      "candidates": 91,
+      "hashDigests": 91,
+      "hits": 73,
+      "invalidations": 0,
+      "outputSha256": "d13d9cc9adc62ee59a0a0486675ec6a696645bf279270d742fde3fddd8749233",
+      "hashSequenceSha256": "06b462cf95c9a9d88740efd8aeb66fe02122cd7e461b30988f56694184e18952",
+      "exception": null
+    },
+    {
+      "name": "native-hash-format-variants",
+      "variants": 16
+    },
+    {
+      "name": "synthetic-same-size-visit",
+      "candidates": 12,
+      "hashDigests": 12,
+      "hits": 1,
+      "invalidations": 1,
+      "outputSha256": "0147ad048bf24c45408c73cb466b8810bdf0d00c07972f978c99b1a247cfb99b",
+      "hashSequenceSha256": "0e1f0fe742e77e103f6059fc51501a5fbdddcea8068f9c1a845b7f9c485eec72",
+      "exception": null
+    },
+    {
+      "name": "synthetic-different-size-before",
+      "candidates": 12,
+      "hashDigests": 12,
+      "hits": 1,
+      "invalidations": 1,
+      "outputSha256": "0147ad048bf24c45408c73cb466b8810bdf0d00c07972f978c99b1a247cfb99b",
+      "hashSequenceSha256": "8fe2f726848d1d9304266c85cc01690f58f7b20e9e858b189a9aea0b07f7d958",
+      "exception": null
+    },
+    {
+      "name": "synthetic-order-change",
+      "candidates": 12,
+      "hashDigests": 12,
+      "hits": 1,
+      "invalidations": 1,
+      "outputSha256": "0147ad048bf24c45408c73cb466b8810bdf0d00c07972f978c99b1a247cfb99b",
+      "hashSequenceSha256": "1e9cf2708325cf08cd4335263e2931d8ad10a4abe2bc4c19eb54f4376b516c02",
+      "exception": null
+    },
+    {
+      "name": "synthetic-set-replacement",
+      "candidates": 12,
+      "hashDigests": 12,
+      "hits": 11,
+      "invalidations": 0,
+      "outputSha256": "0147ad048bf24c45408c73cb466b8810bdf0d00c07972f978c99b1a247cfb99b",
+      "hashSequenceSha256": "4f210f60f49844cc8833479bb0e8461e0f1cf7c658b9473c6ee52bc9aa3d9ae1",
+      "exception": null
+    },
+    {
+      "name": "synthetic-custom-evaluate",
+      "candidates": 12,
+      "hashDigests": 12,
+      "hits": 1,
+      "invalidations": 1,
+      "outputSha256": "0147ad048bf24c45408c73cb466b8810bdf0d00c07972f978c99b1a247cfb99b",
+      "hashSequenceSha256": "af35834dba1eb4078357bddd0046982aaf314338fdda9e01602b540de3884cad",
+      "exception": null
+    },
+    {
+      "name": "synthetic-custom-hash",
+      "candidates": 12,
+      "hashDigests": 12,
+      "hits": 0,
+      "invalidations": 1,
+      "outputSha256": "0147ad048bf24c45408c73cb466b8810bdf0d00c07972f978c99b1a247cfb99b",
+      "hashSequenceSha256": "4e95743b0db374d8f973d70a6e453ac0c53dbd3e8eb9351e108264981e1a63b2",
+      "exception": null
+    },
+    {
+      "name": "synthetic-custom-get-edges",
+      "candidates": 12,
+      "hashDigests": 12,
+      "hits": 0,
+      "invalidations": 1,
+      "outputSha256": "0147ad048bf24c45408c73cb466b8810bdf0d00c07972f978c99b1a247cfb99b",
+      "hashSequenceSha256": "4f210f60f49844cc8833479bb0e8461e0f1cf7c658b9473c6ee52bc9aa3d9ae1",
+      "exception": null
+    },
+    {
+      "name": "synthetic-nested-feature-hash",
+      "candidates": 12,
+      "hashDigests": 24,
+      "hits": 11,
+      "invalidations": 0,
+      "outputSha256": "0147ad048bf24c45408c73cb466b8810bdf0d00c07972f978c99b1a247cfb99b",
+      "hashSequenceSha256": "09625aced5659f10867ab2542591e5607f520982a00e609620e7253a99411e91",
+      "exception": null
+    },
+    {
+      "name": "synthetic-before-candidate-hash",
+      "candidates": 12,
+      "hashDigests": 13,
+      "hits": 11,
+      "invalidations": 0,
+      "outputSha256": "0147ad048bf24c45408c73cb466b8810bdf0d00c07972f978c99b1a247cfb99b",
+      "hashSequenceSha256": "54c3cfbc3906604705233d0d2e7b697e564a37409c4766b6a0cf88fd45e16f4a",
+      "exception": null
+    },
+    {
+      "name": "synthetic-wrong-receiver",
+      "candidates": 0,
+      "hashDigests": 1,
+      "hits": 0,
+      "invalidations": 0,
+      "outputSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "hashSequenceSha256": "55a2f10116b1354bf7567be5b6f2568909593370437bc75e8d2cebecc0c8982b",
+      "exception": "Native move-probe hash contract changed"
+    },
+    {
+      "name": "synthetic-wrong-order",
+      "candidates": 0,
+      "hashDigests": 1,
+      "hits": 0,
+      "invalidations": 0,
+      "outputSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "hashSequenceSha256": "b977a40c56e80932c5631fc9a2fe7b20659ff0a9a057ebf951a44be9dac91f49",
+      "exception": "Native move-probe hash contract changed"
+    },
+    {
+      "name": "synthetic-double-hash",
+      "candidates": 0,
+      "hashDigests": 2,
+      "hits": 0,
+      "invalidations": 0,
+      "outputSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "hashSequenceSha256": "c95e60296fc00121ebd57d30ed215dc2bd92678a66cdfd55f60ada62e0ff7299",
+      "exception": "Native move-probe hash contract changed"
+    },
+    {
+      "name": "synthetic-feature-throws",
+      "candidates": 0,
+      "hashDigests": 1,
+      "hits": 0,
+      "invalidations": 0,
+      "outputSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "hashSequenceSha256": "b977a40c56e80932c5631fc9a2fe7b20659ff0a9a057ebf951a44be9dac91f49",
+      "exception": "synthetic feature-throws"
+    },
+    {
+      "name": "synthetic-visit-throws",
+      "candidates": 1,
+      "hashDigests": 1,
+      "hits": 0,
+      "invalidations": 0,
+      "outputSha256": "09727742191bb43c9438b8b46dc364ed61086ea37674fb248de9ff0ca278791c",
+      "hashSequenceSha256": "b977a40c56e80932c5631fc9a2fe7b20659ff0a9a057ebf951a44be9dac91f49",
+      "exception": "synthetic visit-throws"
+    },
+    {
+      "name": "synthetic-own-native-descriptor",
+      "candidates": 12,
+      "hashDigests": 12,
+      "hits": 11,
+      "invalidations": 0,
+      "outputSha256": "0147ad048bf24c45408c73cb466b8810bdf0d00c07972f978c99b1a247cfb99b",
+      "hashSequenceSha256": "4f210f60f49844cc8833479bb0e8461e0f1cf7c658b9473c6ee52bc9aa3d9ae1",
+      "exception": null
+    },
+    {
+      "name": "custom-set-iterator",
+      "accessorCalls": 1,
+      "fallback": "disabled-custom-set"
+    },
+    {
+      "name": "custom-set-has",
+      "accessorCalls": 0,
+      "fallback": "disabled-custom-set"
+    },
+    {
+      "name": "custom-set-size",
+      "accessorCalls": 0,
+      "fallback": "disabled-custom-set"
+    },
+    {
+      "name": "custom-set-nonstring",
+      "accessorCalls": 0,
+      "fallback": "disabled-nonstring-edge"
+    },
+    {
+      "name": "native-superko-rejection",
+      "candidates": 11,
+      "hashDigests": 12,
+      "hits": 11,
+      "invalidations": 0,
+      "outputSha256": "24888f72fd6cbb839cc722461dd855fa5e390ea7c9ad5af116436af5b9f648ee",
+      "hashSequenceSha256": "c3a8b59ef3e450fc5b932c6b6c5fca278064b34fb1f1fd8a6977cf206cfbc0e0",
+      "exception": null
+    }
+  ],
+  "coverage": {
+    "guards": [
+      "attack",
+      "reuse",
+      "original",
+      "nested",
+      "no-pending",
+      "wrong-receiver",
+      "wrong-order"
+    ],
+    "cacheEvents": [
+      "cache-built",
+      "cache-hit",
+      "disabled-content-mismatch",
+      "disabled-player-order",
+      "disabled-custom-hash",
+      "disabled-custom-get-edges",
+      "disabled-custom-set",
+      "disabled-nonstring-edge"
+    ]
+  },
+  "generatedHashes": {
+    "baseline/GameEngine.mjs": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "baseline/AIEngine.mjs": "a2453be85518104212454f73a8c569ce009bee5ba22125a37c26d800e9b5b776",
+    "baseline/MultiplayerSearch.mjs": "2ea20dc4caf2527053eb3cb59698ca3ccbe0f89530cdaa36b9ab5bdbe91a663b",
+    "baseline/MultiplayerNativeGeometry.mjs": "921bc36de2801ca75498a5e90c9abda4645b8282ceb281db854dbdd7659c779d",
+    "baseline/AIStateProtocol.mjs": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "candidate/GameEngine.mjs": "61c41da3f8a87b917ffb6146cb20b8ae84e001fd013695ac101cd00082042fe1",
+    "candidate/AIEngine.mjs": "a2453be85518104212454f73a8c569ce009bee5ba22125a37c26d800e9b5b776",
+    "candidate/MultiplayerSearch.mjs": "7d8e8450e96e0f2218e010bb7de7b9e6da60f83c7293129f4abbe7d4595bc0d7",
+    "candidate/MultiplayerNativeGeometry.mjs": "921bc36de2801ca75498a5e90c9abda4645b8282ceb281db854dbdd7659c779d",
+    "candidate/AIStateProtocol.mjs": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2"
+  },
+  "sourcesVerified": {
+    "checkerSourceBindings": 15,
+    "parentSourceBindings": 12,
+    "generatedModules": 10,
+    "allMatchedBeforeAfterAndAuditRead": true
+  },
+  "preflight": {
+    "status": "REJECTED_BEFORE_DISPATCH",
+    "controlledNodeStarts": 0,
+    "completedUnits": 0,
+    "pairs": 0,
+    "prior39dfReconstructedExactly": true,
+    "newWrapperOnlyChangesExpectedHash": true,
+    "oldCheckerSha256": "39df78fde34f88f2f7569f9132488c2bd817a9d7e86364727ef651b79c789376",
+    "executedCheckerSha256": "30fe6166073e95b6ee14debae5c9ae7fe11d399182419fac797f16e9f53b0045"
+  },
+  "outer": {
+    "pid": 99280,
+    "creationFileTimeUtc": "134372411587700368",
+    "heldProcessHandle": true,
+    "exitCode": 0,
+    "reaped": true,
+    "timedOut": false,
+    "exitObservedMs": 7854.689,
+    "closedMs": 8141.3504,
+    "executionCutoffMs": 23000,
+    "maximumMs": 25000,
+    "longJobAdmission": false
+  },
+  "limits": [
+    "Gate uses the median of the 24 paired ratios, not the ratio of separate medians. Three of eight cell medians and nine individual pairs regress.",
+    "Three fixed pairs per cell, ordered AB/BA globally; correctness had already exercised both runtimes. No extra warmup, repetition, discarded pair or changed gate is inferred.",
+    "Raw correctness rows store per-hash SHA256 for most probes; full-string equality and descriptor/source-state restoration were assertions in the successful source-bound harness, not independently rerun here.",
+    "Custom evaluation/callback cases test hash contracts on synthetic states; they do not demonstrate improved game strategy.",
+    "Preflight rejection was before run directory/Node creation; the reconstruction is verified source evidence, not a contemporaneously captured old file.",
+    "The parent reports one child exited and reaped within the 25-second final acceptance boundary. This is not a long-job admission or hard guarantee against blocked parent I/O.",
+    "PASS permits separate full-Hard validation only; product was unchanged and full-Hard, browser latency, universal subsecond response and strength are unverified."
+  ]
+}

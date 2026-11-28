@@ -1,0 +1,69 @@
+{
+  "schema": "lifeline-metrics-loop-derived-v1",
+  "algorithm": "exact-local-metrics-loop-v1",
+  "files": [
+    {
+      "kind": "search",
+      "original": {
+        "path": "../../web前端/MultiplayerSearch.js",
+        "sha256": "e6b9b85a74436ecb04978c88c6a7081f9677e50d0d39187c1054963dc1331891"
+      },
+      "generated": {
+        "path": "./MultiplayerMetricsLoopSearchV1.generated.mjs",
+        "sha256": "0382b65c24e420a1459ecba459e50aad40e21bfe2bd003ead4b405925172e3c9"
+      }
+    },
+    {
+      "kind": "rollout",
+      "original": {
+        "path": "../../web前端/MultiplayerHardRollout.js",
+        "sha256": "f7208dcd794f684b80c8ffb2d8d6a5a1e06fda5a3a1a4ebf090b19dd8b9db5c7"
+      },
+      "generated": {
+        "path": "./MultiplayerMetricsLoopHardRolloutV1.generated.mjs",
+        "sha256": "7563913fa22c7081a000849a18d1dba5932a8c2522590b2dbe7c34d078669ad3"
+      }
+    },
+    {
+      "kind": "fallback",
+      "original": {
+        "path": "../../web前端/MultiplayerHardFallback.js",
+        "sha256": "e925d9e3d5427e952793bbf4ade101c0cabd5d9cf24d0b64e85e2dedc03eccea"
+      },
+      "generated": {
+        "path": "./MultiplayerMetricsLoopHardFallbackV1.generated.mjs",
+        "sha256": "ee9253aa4a607e965f66936e2ec4e4cfe55a03d15c3ec3d6e0aeaddabfe33007"
+      }
+    },
+    {
+      "kind": "runtime",
+      "original": {
+        "path": "../../web前端/MultiplayerHardRuntime.js",
+        "sha256": "a8fdbd6038a5a0c9782b3d91f792f302796d13ccf24353a2b4eff2803a5d4322"
+      },
+      "generated": {
+        "path": "./MultiplayerMetricsLoopHardRuntimeV1.generated.mjs",
+        "sha256": "1e9158fb4c9942e87a38a6bf057473032845f7fcc1cd48997ef9da0bcba19b2e"
+      }
+    }
+  ],
+  "helper": {
+    "path": "./MultiplayerMetricsLoopV1.mjs",
+    "sha256": "d176d2de086ea758f2902552b02745dff66c6cb7a3b87f89c2742f1e26c54c3c"
+  },
+  "generator": {
+    "path": "./generate-metrics-loop-v1.mjs",
+    "sha256": "e90fa39303ad5ab210f6deb3de67bc5a9a3f8fc1d9027b339dcb3d4e1a3609a4"
+  },
+  "featureSourceSha256": "e38fca208f3bf542790ce807858926be56f65d1742df1fda028e3de2e8f25421",
+  "changes": [
+    "Search replaces only multiplayerMetrics body and relocates imports; 16-feature function bytes unchanged",
+    "Hard Rollout, Fallback and Runtime change imports only; all exported names and search behavior are retained",
+    "Single-call local references, fused owner scan and plain loops; engine state accessor and exact Map keys retained",
+    "Fresh owner/seen/queue per call; no cross-state cache, scratch pool, learned ordering or pruning"
+  ],
+  "correctnessVerified": false,
+  "performanceVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true
+}

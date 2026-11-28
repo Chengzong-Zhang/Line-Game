@@ -1,0 +1,94 @@
+{
+  "date": "2026-10-21",
+  "scope": "local browser only",
+  "origin": "http://127.0.0.1:18021/",
+  "viewport": {
+    "width": 687,
+    "height": 704
+  },
+  "randomOpenings": [
+    {
+      "count": 3,
+      "preview": "1\n蓝方玩家\n(2, 8)\n2\n红方玩家\n(6, 3)\n3\n紫方玩家\n(1, 5)",
+      "inputEnabled": true,
+      "gridSize": 9
+    },
+    {
+      "count": 4,
+      "preview": "1\n蓝方玩家\n(9, 3)\n2\n红方玩家\n(11, 8)\n3\n紫方玩家\n(11, 1)\n4\n绿方玩家\n(16, 2)",
+      "inputEnabled": true,
+      "gridSize": 9
+    },
+    {
+      "count": 5,
+      "preview": "1\n蓝方玩家\n(17, 4)\n2\n红方玩家\n(5, 12)\n3\n紫方玩家\n(17, 1)\n4\n绿方玩家\n(16, 10)\n5\n橙方玩家\n(11, 12)",
+      "inputEnabled": true,
+      "gridSize": 9
+    },
+    {
+      "count": 6,
+      "preview": "1\n蓝方玩家\n(4, 14)\n2\n红方玩家\n(11, 4)\n3\n紫方玩家\n(1, 16)\n4\n绿方玩家\n(9, 17)\n5\n橙方玩家\n(9, 3)\n6\n青方玩家\n(13, 8)",
+      "inputEnabled": true,
+      "gridSize": 9
+    }
+  ],
+  "twoPlayerRandom": "PASS: separate two-player random opening and default reset exercised",
+  "customOpenings": [
+    {
+      "count": 2,
+      "chosen": "2\n红方玩家\n(2, 2)",
+      "inputEnabled": true,
+      "applied": true,
+      "gridSize": 5
+    },
+    {
+      "count": 3,
+      "chosen": "3\n紫方玩家\n(2, 2)",
+      "inputEnabled": true,
+      "applied": true,
+      "gridSize": 5
+    },
+    {
+      "count": 4,
+      "chosen": "4\n绿方玩家\n(5, 5)",
+      "inputEnabled": true,
+      "applied": true,
+      "gridSize": 5
+    },
+    {
+      "count": 5,
+      "chosen": "5\n橙方玩家\n(5, 5)",
+      "inputEnabled": true,
+      "applied": true,
+      "gridSize": 5
+    },
+    {
+      "count": 6,
+      "chosen": "6\n青方玩家\n(5, 5)",
+      "inputEnabled": true,
+      "applied": true,
+      "gridSize": 5
+    }
+  ],
+  "checks": [
+    "two-player custom interior starts, extend, cut and remove disconnected pieces",
+    "refresh and skip tutorial restore the cut board and selected roots",
+    "six-player custom opening with real Hexagon AI Worker completes one move",
+    "six-player replay seeks to opening and exits to live position",
+    "overlap rejection",
+    "out-of-board hex coordinate rejection",
+    "Chinese and English mode labels",
+    "default opening restoration",
+    "Start match button inside settings applies the preview"
+  ],
+  "consoleErrorsAndWarnings": [],
+  "screenshots": [
+    "starting-points-board.png",
+    "starting-points-settings.png"
+  ],
+  "notVerified": [
+    "physical mobile devices",
+    "production deployment",
+    "AI playing strength for nondefault openings"
+  ]
+}

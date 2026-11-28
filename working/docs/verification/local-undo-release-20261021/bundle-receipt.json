@@ -1,0 +1,8 @@
+{
+  "release_id": "web-local-undo-20261021",
+  "archive_sha256": "af88dca7af984b8db508aab29fcfccfa52ae86532791d1e88b069d1cebb88db6",
+  "archive_bytes": 168447,
+  "overlay_file_count": 28,
+  "runtime_file_count": 87,
+  "predecessor_manifest_sha256": "eb835e42afc08156b7ce204464c37f794e2c849bcfa9c1de4a0a0bfa50910af7"
+}

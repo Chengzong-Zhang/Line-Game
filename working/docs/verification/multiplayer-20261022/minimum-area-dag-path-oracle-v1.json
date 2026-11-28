@@ -1,0 +1,32 @@
+{
+  "schema": "lifeline-minimum-area-dag-path-oracle-v1",
+  "status": "PASS_EXACT_MINIMUM_PICK_DAG_AND_CONDITIONAL_NATIVE_CERTIFICATE",
+  "families": 384,
+  "refused": 0,
+  "pathsChecked": 4312,
+  "candidatesChecked": 4312,
+  "tieFamilies": 0,
+  "nativeCertificates": 384,
+  "exteriorPocket": {
+    "pickArea": 17,
+    "nativeArea": 18,
+    "shortcutRefused": true
+  },
+  "rejectionAndDeadlineAssertions": 68,
+  "proofHash": "bf94ca7a67c3729976a13b8e23d9583e8d8f56d508984eee653305438f032049",
+  "elapsedMs": 365.8286,
+  "externalWallLimitMs": 12000,
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-minimum-area-dag-path-v1.mjs": "1f6be51ac474aec82acc37404f725c0bd17e29cd1a01012591b29cdc9d2e24f6",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\MinimumAreaDagPath.mjs": "73971d803b08d92b2a72bd268bb9df8f661adfc6d361cfb5f30128e2a973980e",
+    "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238"
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-minimum-area-dag-path-v1.mjs",
+    "docs/verification/multiplayer-20261022/minimum-area-dag-path-oracle-v1.json"
+  ],
+  "limits": [
+    "Isolated finite-family certificate tests, not engine integration, complete leaf speed, or AI strength."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "status": "PASS_MULTIPLAYER_RUNTIME_BOUND_NUMERICS",
+  "sourceHashes": {
+    "web/web\u524d\u7aef/GameEngine.js": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "web/web\u524d\u7aef/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "web/web\u524d\u7aef/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web\u524d\u7aef/MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "web/web\u524d\u7aef/MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "web/web\u524d\u7aef/tests/verify-multiplayer-model-parity.mjs": "d7ebec4123bc22bc8d511128ec4f5516578425af941e4a96f3c9d325b7e31f10",
+    "web/tools/verify-multiplayer-training.py": "f69e0b2469375f787f307d8e46a2d4d92e06f68b4a2e133ccceebf1a5a3c581e",
+    "web/tools/train-multiplayer-refine.py": "54ea736869b3d84020b1c8618471093f0d24be7196b8f6067b86d017a052989b"
+  },
+  "sourcesUnchangedDuringVerification": true,
+  "numericalReportSha256": "ea1ae91207ac3735d0941e70effb15863e42ab0f07f0b4aa99695b978432715e",
+  "javascriptParitySha256": "1064519a4612171e5cd03c613a14442c0f2931679044fe1ca79479bf5f35208d",
+  "exitCode": 0,
+  "command": "C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe -B \"C:\\coding\\py\\line game\\web\\tools\\train-multiplayer-refine.py\" --verify --parent-output \"C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\training-sac-v2\\output\" --parent-verification \"C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\training-sac-v2\\numerical-verification.json\" --run-root \"C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\training-rollout-v1\" --data-root \"C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\data-rollout-overlay-v1\" --output-dir \"C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\training-rollout-v1\\output\"",
+  "wrapperSha256": "ce4c906df7720477d61005f00e07d3428c8eeaa4efb04b764bffb5e5034be6d6"
+}

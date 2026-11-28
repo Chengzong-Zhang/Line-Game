@@ -1,0 +1,816 @@
+{
+  "schema": "lifeline-heuristic-label-recovery-readonly-audit-v1",
+  "status": "PASS_HISTORICAL_RECEIPT_ARTIFACTS_CURRENT_SOURCE_CHANGED",
+  "receiptRef": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\heuristic-label-v2-recovery-r2.json",
+    "sha256": "ae6f980f6951361343c8eb4f0dc162f318c16779beb3e9b38a01f8dc43ef3065"
+  },
+  "fixtureRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD",
+  "declaredChecks": 20,
+  "sourceChecks": [
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs",
+      "expected": "182b96977e5ad62f409d10ced5ea76cfbdb452b8a9fe04fc26b86494fe58424c",
+      "actual": "55401a0739d7920dfb12bba1c9d914f754b927b7b62e6eaceb91586286121a19",
+      "matches": false
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-lib-v2.mjs",
+      "expected": "d81996a02ec79d458831b7b447c3be4af5871bd8a1968a740fe00abcf6e1b73e",
+      "actual": "be8d689d3bfd8e0e7386f50d1b8228e177307ee9f281105a48e4a063731987cd",
+      "matches": false
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-launch-v2.mjs",
+      "expected": "a995faf60f747a166347b42c97504f95c81c81e7c59baf60859d81cdce2a9533",
+      "actual": "a995faf60f747a166347b42c97504f95c81c81e7c59baf60859d81cdce2a9533",
+      "matches": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-lib-v1.mjs",
+      "expected": "f3ba8450d1c6dffa359ab2ae7ba0bceb56e9295af75777bdb065d8205aaf20c8",
+      "actual": "f3ba8450d1c6dffa359ab2ae7ba0bceb56e9295af75777bdb065d8205aaf20c8",
+      "matches": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-v3.mjs",
+      "expected": "2f7309cb9161fd2c3b0d93398444d7b7630d0c993eae41e1e9559393100f3bbd",
+      "actual": "2f7309cb9161fd2c3b0d93398444d7b7630d0c993eae41e1e9559393100f3bbd",
+      "matches": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-value-v2.mjs",
+      "expected": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+      "actual": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+      "matches": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-lib.mjs",
+      "expected": "339954d3f69b908430ead016b6b6785b71e57526137241ff24e98ea6aa81098c",
+      "actual": "339954d3f69b908430ead016b6b6785b71e57526137241ff24e98ea6aa81098c",
+      "matches": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-late-data-lib.mjs",
+      "expected": "67c164a471bb5ec796a4ffbb1e1b2367146c0186222b29352c73d00bc7cb310c",
+      "actual": "67c164a471bb5ec796a4ffbb1e1b2367146c0186222b29352c73d00bc7cb310c",
+      "matches": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-launch-v1.mjs",
+      "expected": "4af167c5741df86553765088130489de761d23d80e8b86749708787c92095287",
+      "actual": "4af167c5741df86553765088130489de761d23d80e8b86749708787c92095287",
+      "matches": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\supervise-three-player-job.mjs",
+      "expected": "c0101c8c7e3276a3dca180ccf35073a6608f9afc6438092b9a40176307fe4389",
+      "actual": "c0101c8c7e3276a3dca180ccf35073a6608f9afc6438092b9a40176307fe4389",
+      "matches": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-deadline-guard.mjs",
+      "expected": "1728594daddfcccce27dfcf84fece3d00ccd6e849b37b06241a402f17d326219",
+      "actual": "1728594daddfcccce27dfcf84fece3d00ccd6e849b37b06241a402f17d326219",
+      "matches": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\watch-multiplayer-teacher-proposal-v2.mjs",
+      "expected": "69763c6f6d44f9513344b3bc9f5f696bc7eb10cdc135de7ab678abd976803b17",
+      "actual": "69763c6f6d44f9513344b3bc9f5f696bc7eb10cdc135de7ab678abd976803b17",
+      "matches": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-heuristic-distillation-unqualified-recovery-v2.mjs",
+      "expected": "9fa12080d52f9ab22c644b2981283c1837431e060d4d21e06164aadb3340f4fd",
+      "actual": "488daefd76ec93dfac17dfe5ad743b6530942c1e00362a67f1e0e5781213e623",
+      "matches": false
+    }
+  ],
+  "matchingCurrentSourceCount": 10,
+  "verifiedInheritedAndUnionRefs": [
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\clean\\union-manifest.json",
+      "sha256": "3f5ab076665b43a8d6dcab240896d03f2dd05f25d858984bc0bd1f3b6b5609cc"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-unqualified-recovery-mADmCi\\original-v3-trial\\units\\late-p4-s5-r0-train-ply1\\proposal.json",
+      "sha256": "1ebb5d339dba9fdbe60fe5136aff1f35632d81bee34d3dd3f30f35ee64f7b1be"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-unqualified-recovery-mADmCi\\original-v3-trial\\units\\late-p4-s5-r0-train-ply1\\label.json",
+      "sha256": "9db4a744879226cbabf53952e3fc12bbcc59f06d015bae8befefcc6ac25fb04d"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-unqualified-recovery-mADmCi\\original-v3-trial\\units\\late-p4-s5-r0-train-ply1\\candidate-0-h2-medium.json",
+      "sha256": "52fb62f98b28e7f09b8c753e18e5f25f21e0911f62e33d83a8af662f7dc79b18"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-unqualified-recovery-mADmCi\\original-v3-trial\\units\\late-p4-s5-r0-train-ply1\\candidate-0-h2-medium.budget.json",
+      "sha256": "b21c809949dabbdbf4f22187259536a278c273f6dc9ce8b22079803fd3ae3e15"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-unqualified-recovery-mADmCi\\original-v3-trial\\units\\late-p4-s5-r0-train-ply1\\candidate-0-h2-simple.json",
+      "sha256": "069075e733f0f9d5be91956bcfda534ff8a1f3cb18194eb2f5f3ae630517f4ba"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-unqualified-recovery-mADmCi\\original-v3-trial\\units\\late-p4-s5-r0-train-ply1\\candidate-0-h2-simple.budget.json",
+      "sha256": "4035e1f41a0d5d6d7f0d2a46c70b156f5582b3a5fe63b6721d1ee563143c86c3"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-unqualified-recovery-mADmCi\\original-v3-trial\\units\\late-p4-s5-r0-train-ply1\\candidate-1-h2-medium.json",
+      "sha256": "c3a9f7fa8d791448a548dc4908e19609e108080e7cb3eef589fcf22180d787c8"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-unqualified-recovery-mADmCi\\original-v3-trial\\units\\late-p4-s5-r0-train-ply1\\candidate-1-h2-medium.budget.json",
+      "sha256": "0efb98085ea171d2b34264921b906d0d9f3aa81d83b9277be0e014bcd32fac01"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-unqualified-recovery-mADmCi\\original-v3-trial\\units\\late-p4-s5-r0-train-ply1\\candidate-1-h2-simple.json",
+      "sha256": "2caeb6d89a6badc11137c2004f31d6b46ac104458d5c935c7a55283e396c4c3e"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-unqualified-recovery-mADmCi\\original-v3-trial\\units\\late-p4-s5-r0-train-ply1\\candidate-1-h2-simple.budget.json",
+      "sha256": "c70bf15d9e2f0f9c589dc9fca938e749f45d2b026d4333aa34f5d1b8a5bc8675"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-unqualified-recovery-mADmCi\\original-v3-trial\\units\\late-p4-s5-r0-train-ply1\\candidate-2-h2-medium.json",
+      "sha256": "e80dbd577162310cbf433735e3f3cc5b437a6e465cd77ff47767f86693d09d4a"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-unqualified-recovery-mADmCi\\original-v3-trial\\units\\late-p4-s5-r0-train-ply1\\candidate-2-h2-medium.budget.json",
+      "sha256": "285dd6b156904df6b7e2760397fe38069d323be95c3d0412699dd1803f2e62e8"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-unqualified-recovery-mADmCi\\original-v3-trial\\units\\late-p4-s5-r0-train-ply1\\candidate-2-h2-simple.json",
+      "sha256": "8cb26448e53500b51c4f9322daf33668e1b7dd6917ac604482eb5edf5bebf007"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-unqualified-recovery-mADmCi\\original-v3-trial\\units\\late-p4-s5-r0-train-ply1\\candidate-2-h2-simple.budget.json",
+      "sha256": "4dc3de3060c38db102481fe2e0006602a1094628f6bb8ca961f151c31486975b"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-unqualified-recovery-mADmCi\\original-v3-trial\\units\\late-p4-s5-r0-train-ply1\\candidate-3-h2-medium.json",
+      "sha256": "38d76e5b7631a64c2c41a56053b635cb9e50d3ffe0fe856156cc39b9f3037cac"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-unqualified-recovery-mADmCi\\original-v3-trial\\units\\late-p4-s5-r0-train-ply1\\candidate-3-h2-medium.budget.json",
+      "sha256": "635383b683198f9cb0aa573ec8e88d76dd7cee36ed14336352a6af635a10d169"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-unqualified-recovery-mADmCi\\original-v3-trial\\units\\late-p4-s5-r0-train-ply1\\candidate-3-h2-simple.json",
+      "sha256": "4e40d69538cda74a068b463e57192b395acfac68aa4beb5a5745400002050934"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-unqualified-recovery-mADmCi\\original-v3-trial\\units\\late-p4-s5-r0-train-ply1\\candidate-3-h2-simple.budget.json",
+      "sha256": "59cc7d958c4358a624a071c972fedf4366f53c2c1d7e410efb3c8453e2ccac10"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\synthetic-v1-parent\\units\\late-p4-s5-r1-validation-ply6\\proposal.json",
+      "sha256": "04ca0a44131eb73eb01e34b5c99fd964ea5ea1b76c532b07a28d937524b35417"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\synthetic-v1-parent\\units\\late-p4-s5-r1-validation-ply6\\candidate-0-h2-medium.json",
+      "sha256": "ea04253bf1103ba040ba69f642a405d00e3a94456dea456056fbac9d4ba9edb3"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\synthetic-v1-parent\\units\\late-p4-s5-r1-validation-ply6\\candidate-0-h2-medium.budget.json",
+      "sha256": "5eb18dba40778aa14aea7d3046dcea80c73771d6ca3d44f4cf98496a2e5555bc"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\synthetic-v1-parent\\units\\late-p4-s5-r1-validation-ply6\\candidate-0-h2-simple.budget.json",
+      "sha256": "a7af15cf28b8c5d04984659b8e3203ac5212bbf61ad536962ecb629d4f2026d7"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\synthetic-v1-parent\\units\\late-p4-s5-r1-validation-ply6\\candidate-0-h2-simple.checkpoint.json",
+      "sha256": "0979d456c50be1f36b19123040d82dbc480ead8c3c8264b1f77af82f710f0efa"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\synthetic-v1-parent\\units\\late-p4-s5-r1-validation-ply6\\candidate-1-h2-medium.json",
+      "sha256": "2fac7b39b5b830247d3050e83ae28e55a127fbd393eefa3cd42131c0db97efe6"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\synthetic-v1-parent\\units\\late-p4-s5-r1-validation-ply6\\candidate-1-h2-medium.budget.json",
+      "sha256": "177ff9c2a636e0dd960c9531197efd675a4caeae87f721de6cfa5e706de1ecb2"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\clean\\units\\late-p4-s5-r1-validation-ply6\\label.json",
+      "sha256": "879931451f8ea80330c9ff0fed6fcbf2caca7d6f196ac7f6268a1a60e78b49fb"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\clean\\units\\late-p4-s5-r1-validation-ply6\\candidate-0-h2-simple.json",
+      "sha256": "6e18390096b7d8f44f829e3faedf0dd6d8e4620e97656bf648cbce1a39823a60"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\clean\\units\\late-p4-s5-r1-validation-ply6\\candidate-0-h2-simple.budget.json",
+      "sha256": "2a48bb78cb467298303cd8d47d9c25ee26c4d68a7e1a250442fc259f6fe5b005"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\clean\\units\\late-p4-s5-r1-validation-ply6\\candidate-1-h2-medium.json",
+      "sha256": "9a39c018d72c967b0af4c5c2fce44787d4fc01e9e56daadbb67a62e448111063"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\clean\\units\\late-p4-s5-r1-validation-ply6\\candidate-1-h2-medium.budget.json",
+      "sha256": "9af4f7a92055d99d4a3070102eec2a6f386991eb5193b9e370e29faabe3dc81c"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\clean\\units\\late-p4-s5-r1-validation-ply6\\candidate-1-h2-simple.json",
+      "sha256": "e773b8c9d1a9a152f423e35b42d940c05cab950ed9e913e5b20570e3c5b0491d"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\clean\\units\\late-p4-s5-r1-validation-ply6\\candidate-1-h2-simple.budget.json",
+      "sha256": "b102a417c2672dd8ca5b1d719f7c8679544360fcb21be14502bb463e8ec5c5c2"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\clean\\units\\late-p4-s5-r1-validation-ply6\\candidate-2-h2-medium.json",
+      "sha256": "b1aed321dee59ede803e2d664d7173ae3f8fbfaa5576bfb34668fe0944f10d89"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\clean\\units\\late-p4-s5-r1-validation-ply6\\candidate-2-h2-medium.budget.json",
+      "sha256": "0289874c7fba9b0de6d4edd9960d67a6fc1ecd5cf186338d2c6ff89daf0c0917"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\clean\\units\\late-p4-s5-r1-validation-ply6\\candidate-2-h2-simple.json",
+      "sha256": "80d0996463a27ead0d298365a4cbed4426a09cefa6dfa5ea8a23cc96e4ccc0b4"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\clean\\units\\late-p4-s5-r1-validation-ply6\\candidate-2-h2-simple.budget.json",
+      "sha256": "f854a43022e572d0a56463b6d4021752c283a7b292434630f7ffe756f4fb44fa"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\clean\\units\\late-p4-s5-r1-validation-ply6\\candidate-3-h2-medium.json",
+      "sha256": "829b68bdcc6e498cb3fa4bc1ef71d15ea72647fb37fe77a2574b959d53a7d474"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\clean\\units\\late-p4-s5-r1-validation-ply6\\candidate-3-h2-medium.budget.json",
+      "sha256": "bde7db8b6a7c0fbc5cc1699481485b6630d02f914c609c7f75e5018dbf9f5387"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\clean\\units\\late-p4-s5-r1-validation-ply6\\candidate-3-h2-simple.json",
+      "sha256": "325677c1f51e19c016eee73a8c38c6b8da1349f86e7eb253600dc35427c37658"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\clean\\units\\late-p4-s5-r1-validation-ply6\\candidate-3-h2-simple.budget.json",
+      "sha256": "ac6f912f373c6381d498edd24826de981d5ae72b97ccc0301e96bdc70c451b21"
+    }
+  ],
+  "failureStatuses": [
+    "INCOMPLETE",
+    "BUDGET_EXHAUSTED"
+  ],
+  "unionEntries": 2,
+  "checks": [
+    {
+      "name": "inherited-complete-original-bytes",
+      "independentCoverage": "Artifact hashes or persisted supervisor event records checked; see runs and references."
+    },
+    {
+      "name": "old-failures-remain-failed",
+      "independentCoverage": "Artifact hashes or persisted supervisor event records checked; see runs and references."
+    },
+    {
+      "name": "mixed-cell-origin-union",
+      "independentCoverage": "Artifact hashes or persisted supervisor event records checked; see runs and references."
+    },
+    {
+      "name": "full-cell-before-segment-admission",
+      "independentCoverage": "Producer assertion claimed by receipt; residual files inspected where available. No independent replay or per-execute exit receipt in r2."
+    },
+    {
+      "name": "cell-allowed-past-segment-midpoint",
+      "independentCoverage": "Producer assertion claimed by receipt; residual files inspected where available. No independent replay or per-execute exit receipt in r2."
+    },
+    {
+      "name": "action-checkpoint-hard-exit-recovery",
+      "independentCoverage": "Producer assertion claimed by receipt; residual files inspected where available. No independent replay or per-execute exit receipt in r2."
+    },
+    {
+      "name": "same-v2-cell-absolute-deadline",
+      "independentCoverage": "Producer assertion claimed by receipt; residual files inspected where available. No independent replay or per-execute exit receipt in r2."
+    },
+    {
+      "name": "immutable-result-recovery",
+      "independentCoverage": "Producer assertion claimed by receipt; residual files inspected where available. No independent replay or per-execute exit receipt in r2."
+    },
+    {
+      "name": "completed-rerun-preserves-bytes",
+      "independentCoverage": "Producer assertion claimed by receipt; residual files inspected where available. No independent replay or per-execute exit receipt in r2."
+    },
+    {
+      "name": "checkpoint-corruption-rejected",
+      "independentCoverage": "Producer assertion claimed by receipt; residual files inspected where available. No independent replay or per-execute exit receipt in r2."
+    },
+    {
+      "name": "result-corruption-rejected",
+      "independentCoverage": "Producer assertion claimed by receipt; residual files inspected where available. No independent replay or per-execute exit receipt in r2."
+    },
+    {
+      "name": "input-corruption-rejected",
+      "independentCoverage": "Producer assertion claimed by receipt; residual files inspected where available. No independent replay or per-execute exit receipt in r2."
+    },
+    {
+      "name": "failure-origin-complete-rejected",
+      "independentCoverage": "Producer assertion claimed by receipt; residual files inspected where available. No independent replay or per-execute exit receipt in r2."
+    },
+    {
+      "name": "duplicate-worker-rejected",
+      "independentCoverage": "Producer assertion claimed by receipt; residual files inspected where available. No independent replay or per-execute exit receipt in r2."
+    },
+    {
+      "name": "pause-stop-preserves-progress",
+      "independentCoverage": "Producer assertion claimed by receipt; residual files inspected where available. No independent replay or per-execute exit receipt in r2."
+    },
+    {
+      "name": "heldout-alias-rejected",
+      "independentCoverage": "Producer assertion claimed by receipt; residual files inspected where available. No independent replay or per-execute exit receipt in r2."
+    },
+    {
+      "name": "detached-supervisor-recovery",
+      "independentCoverage": "Artifact hashes or persisted supervisor event records checked; see runs and references."
+    },
+    {
+      "name": "launcher-actual-pid-ack",
+      "independentCoverage": "Producer assertion claimed by receipt; residual files inspected where available. No independent replay or per-execute exit receipt in r2."
+    },
+    {
+      "name": "launcher-original-global-budget",
+      "independentCoverage": "Producer assertion claimed by receipt; residual files inspected where available. No independent replay or per-execute exit receipt in r2."
+    },
+    {
+      "name": "lost-launch-ack-fails-closed",
+      "independentCoverage": "Artifact hashes or persisted supervisor event records checked; see runs and references."
+    }
+  ],
+  "runs": [
+    {
+      "name": "clean",
+      "evidence": {
+        "progress.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\clean\\progress.json",
+          "sha256": "795ad554eb7b175b8e6e4237af88028ce22e7ac83d4bf508b18be9a81aadf367",
+          "status": "COMPLETE",
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": null
+        },
+        "verification.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\clean\\verification.json",
+          "sha256": "462ee07d6fb733f3caa7f18b4dbb5c3628431024faf19172b3d029a6845ca3ee",
+          "status": "COMPLETE_UNQUALIFIED_HEURISTIC_LABELS_FIXTURE_V2",
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": null
+        }
+      },
+      "launchReceipts": []
+    },
+    {
+      "name": "resumed",
+      "evidence": {
+        "progress.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\resumed\\progress.json",
+          "sha256": "4ae108361716fbb7ba56022a9d8f9f749b858893844d2d5653ac99e91b609dee",
+          "status": "COMPLETE",
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": null
+        },
+        "verification.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\resumed\\verification.json",
+          "sha256": "8792573ab5602facda5a95887b2be0b2e31883daf492c731d7738711735874ce",
+          "status": "COMPLETE_UNQUALIFIED_HEURISTIC_LABELS_FIXTURE_V2",
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": null
+        }
+      },
+      "launchReceipts": []
+    },
+    {
+      "name": "after-cell",
+      "evidence": {
+        "progress.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\after-cell\\progress.json",
+          "sha256": "78fc3d23b69ae33fddc1c577dc3e5c1e47a5ee0c728d49d04acf0e2f624b835a",
+          "status": "COMPLETE",
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": null
+        },
+        "verification.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\after-cell\\verification.json",
+          "sha256": "9108f591e2fcd4119dbec866ac30f06e7119ef7ee10ba150abba4a5b7b7ad646",
+          "status": "COMPLETE_UNQUALIFIED_HEURISTIC_LABELS_FIXTURE_V2",
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": null
+        }
+      },
+      "launchReceipts": []
+    },
+    {
+      "name": "corrupt-checkpoint",
+      "evidence": {
+        "progress.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\corrupt-checkpoint\\progress.json",
+          "sha256": "dcc0d1a568a675d85e1970cd6cb5d995b5051f6d094eebc02684320de4c0747d",
+          "status": "RUNNING",
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": null
+        }
+      },
+      "launchReceipts": []
+    },
+    {
+      "name": "corrupt-result",
+      "evidence": {
+        "progress.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\corrupt-result\\progress.json",
+          "sha256": "e4265002d50ab13ed0b0857d1321672bcd412776b7c3858ea205a758fe5ffcae",
+          "status": "RUNNING",
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": null
+        }
+      },
+      "launchReceipts": []
+    },
+    {
+      "name": "corrupt-input",
+      "evidence": {},
+      "launchReceipts": []
+    },
+    {
+      "name": "duplicate",
+      "evidence": {},
+      "launchReceipts": []
+    },
+    {
+      "name": "controls",
+      "evidence": {
+        "progress.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\controls\\progress.json",
+          "sha256": "a6247f4ac12f1970d5a1bd396224565a65a99e334dbd0ada8b277116572759be",
+          "status": "STOPPED",
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": null
+        }
+      },
+      "launchReceipts": []
+    },
+    {
+      "name": "supervised",
+      "evidence": {
+        "progress.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\supervised\\progress.json",
+          "sha256": "f096c62f98150ad0e692a1d7930a9e6f5c20255cab18f13c783905d1f17e2573",
+          "status": "COMPLETE",
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": null
+        },
+        "verification.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\supervised\\verification.json",
+          "sha256": "3dcc01f48ba2e7c36411d49aa8c4c597abdc12131b10615350723680d208c719",
+          "status": "COMPLETE_UNQUALIFIED_HEURISTIC_LABELS_FIXTURE_V2",
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": null
+        },
+        "supervisor-state.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\supervised\\supervisor-state.json",
+          "sha256": "15daacabefe812fa596e461ed30602018c577b1bf7eb1c7f2ba608cc2939f175",
+          "status": "COMPLETE",
+          "attempts": 2,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": null
+        },
+        "proposal-budget-watch.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\supervised\\proposal-budget-watch.json",
+          "sha256": "535ee973d31b3f6f61f6b83426c99d69e6ee0d45951fe6994c1cc04b56b4a4db",
+          "status": "FINISHED_WITHOUT_UNCOMMITTED_PROPOSAL_TIMEOUT",
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": null
+        },
+        "original-deadline-guard.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\supervised\\original-deadline-guard.json",
+          "sha256": "6a01453c848a858374bf55777c8f9864c8109e00ec8bcb4ff2822c7e79170382",
+          "status": "COMPLETE_BEFORE_ORIGINAL_DEADLINE",
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": 1792711550179
+        },
+        "absolute-budget.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\supervised\\absolute-budget.json",
+          "sha256": "95abad1b9c45af1ec090824a41a1c322e2ed1cdc236c39fcc5fbe4dc16e54d86",
+          "status": null,
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": 1792711550179
+        }
+      },
+      "events": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\supervised\\supervisor-events.jsonl",
+        "sha256": "4cb8776dc118d8204dbdad09464aecce848b0162ac42dbe61c7ae989f1a2a9ce",
+        "rows": [
+          {
+            "type": "WORKER_START",
+            "time_epoch_ms": 1792711460530,
+            "supervisor_pid": 78908,
+            "attempt": 1,
+            "progress_units": 0
+          },
+          {
+            "type": "WORKER_EXIT",
+            "time_epoch_ms": 1792711461510,
+            "supervisor_pid": 78908,
+            "attempt": 1,
+            "code": 71,
+            "signal": null,
+            "cancellation": null,
+            "progress_units": 2
+          },
+          {
+            "type": "WORKER_START",
+            "time_epoch_ms": 1792711461736,
+            "supervisor_pid": 78908,
+            "attempt": 2,
+            "progress_units": 2
+          },
+          {
+            "type": "WORKER_EXIT",
+            "time_epoch_ms": 1792711464548,
+            "supervisor_pid": 78908,
+            "attempt": 2,
+            "code": 0,
+            "signal": null,
+            "cancellation": null,
+            "progress_units": 28
+          },
+          {
+            "type": "COMPLETE",
+            "time_epoch_ms": 1792711464553,
+            "supervisor_pid": 78908
+          }
+        ]
+      },
+      "launchReceipts": [
+        {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\supervised\\worker-1.launch.json",
+          "sha256": "4e6ee95e090d302ed4aaa46e1543d0247c16067e916c2999b356d14f463ffc37",
+          "workerPid": 33092,
+          "attempt": 1
+        },
+        {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\supervised\\worker-2.launch.json",
+          "sha256": "034d2f592bfe20f16259884bbdb004443f0dbe66d369e5917eceb60bda6bff6e",
+          "workerPid": 96136,
+          "attempt": 2
+        }
+      ]
+    },
+    {
+      "name": "paused-launch",
+      "evidence": {
+        "progress.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\paused-launch\\progress.json",
+          "sha256": "74555b55a2b9219c433e8dac2ec2b5cb5c1174dcc83ee64fcb64a9eace0e3a89",
+          "status": "COMPLETE",
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": null
+        },
+        "verification.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\paused-launch\\verification.json",
+          "sha256": "69b25c14d5968049c874539b788d50bc7778e321f27599312bfc1d8a2656d614",
+          "status": "COMPLETE_UNQUALIFIED_HEURISTIC_LABELS_FIXTURE_V2",
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": null
+        },
+        "supervisor-state.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\paused-launch\\supervisor-state.json",
+          "sha256": "c92f1b889e8b8b9749c437d61cc92f426f34e8647835179dfd8598243b6779ff",
+          "status": "COMPLETE",
+          "attempts": 2,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": null
+        },
+        "proposal-budget-watch.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\paused-launch\\proposal-budget-watch.json",
+          "sha256": "825cdbbd3dc571f9a67ba0943c1f1850564c864993e22a67f24aefe04964732e",
+          "status": "FINISHED_WITHOUT_UNCOMMITTED_PROPOSAL_TIMEOUT",
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": null
+        },
+        "original-deadline-guard.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\paused-launch\\original-deadline-guard.json",
+          "sha256": "18a2e16480fe347bfe7d61a13264df70f60de4697b65ce7b4af004332ef91738",
+          "status": "COMPLETE_BEFORE_ORIGINAL_DEADLINE",
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": 1792711555807
+        },
+        "absolute-budget.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\paused-launch\\absolute-budget.json",
+          "sha256": "5244207dea8a225864367e5553ae42d6529f30f0303978d5686650f878562618",
+          "status": null,
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": 1792711555807
+        }
+      },
+      "events": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\paused-launch\\supervisor-events.jsonl",
+        "sha256": "17085a180eccdf35949648f60552e309a66d9e7430cb1e872c5513aa41ba84cd",
+        "rows": [
+          {
+            "type": "WORKER_START",
+            "time_epoch_ms": 1792711466164,
+            "supervisor_pid": 95444,
+            "attempt": 1,
+            "progress_units": 0
+          },
+          {
+            "type": "WORKER_EXIT",
+            "time_epoch_ms": 1792711468121,
+            "supervisor_pid": 95444,
+            "attempt": 1,
+            "code": 0,
+            "signal": null,
+            "cancellation": "PAUSED",
+            "progress_units": 2
+          },
+          {
+            "type": "PAUSED",
+            "time_epoch_ms": 1792711468126,
+            "supervisor_pid": 95444
+          },
+          {
+            "type": "EXPLICIT_RESUME",
+            "time_epoch_ms": 1792711469245,
+            "supervisor_pid": 37212
+          },
+          {
+            "type": "WORKER_START",
+            "time_epoch_ms": 1792711469347,
+            "supervisor_pid": 37212,
+            "attempt": 2,
+            "progress_units": 2
+          },
+          {
+            "type": "WORKER_EXIT",
+            "time_epoch_ms": 1792711479752,
+            "supervisor_pid": 37212,
+            "attempt": 2,
+            "code": 0,
+            "signal": null,
+            "cancellation": null,
+            "progress_units": 27
+          },
+          {
+            "type": "COMPLETE",
+            "time_epoch_ms": 1792711479757,
+            "supervisor_pid": 37212
+          }
+        ]
+      },
+      "deadlineBoundary": {
+        "originalBudgetEpochMs": 1792711555807,
+        "resumedSupervisorEpochMs": 1792711559245,
+        "supervisorExtensionMs": 3438,
+        "guardOriginalDeadlineEpochMs": 1792711555807,
+        "note": "Supervisor own deadline changed; original-budget file and independent guard retain original bound."
+      },
+      "launchReceipts": [
+        {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\paused-launch\\worker-1.launch.json",
+          "sha256": "462aed709feaa67807ac18a6fd66c49d3bfcb9d9d301893c1ce1315924f6e5de",
+          "workerPid": 29388,
+          "attempt": 1
+        },
+        {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\paused-launch\\worker-2.launch.json",
+          "sha256": "629fe8adb23e8c4bd9264f6a2eb51ebcb917822f61964a2f80867599f541e787",
+          "workerPid": 71568,
+          "attempt": 2
+        }
+      ]
+    },
+    {
+      "name": "lost-ack",
+      "evidence": {
+        "progress.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\lost-ack\\progress.json",
+          "sha256": "3076463a091800b617fab9bb7c6e4e48890645d09f1ab3882635ec2ccb947fd5",
+          "status": "STOPPED",
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": null
+        },
+        "supervisor-state.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\lost-ack\\supervisor-state.json",
+          "sha256": "ba22e23652f4690f85a7de77af3d477b3633e6c49bcc7c435984bafe70db59ad",
+          "status": "STOPPED",
+          "attempts": 1,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": null
+        },
+        "original-deadline-guard.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\lost-ack\\original-deadline-guard.json",
+          "sha256": "a9a48d9cf202b2e2f996b9ebf15b2e1fe22495c12f30cf2586fdfc5ea9d91bbf",
+          "status": "TERMINAL_SUPERVISOR",
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": 1792711570922
+        },
+        "absolute-budget.json": {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\lost-ack\\absolute-budget.json",
+          "sha256": "64639b75695e54fbdfebcce4b0ed7d2554ec604e744520ad9472bdbb882d8b12",
+          "status": null,
+          "attempts": null,
+          "workerPid": null,
+          "error": null,
+          "originalDeadlineEpochMs": 1792711570922
+        }
+      },
+      "events": {
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\lost-ack\\supervisor-events.jsonl",
+        "sha256": "4ea275d8b9f10665dbb2cfc2932e41c8eabb40455c73478fd9dec2e628efe11c",
+        "rows": [
+          {
+            "type": "WORKER_START",
+            "time_epoch_ms": 1792711481252,
+            "supervisor_pid": 86252,
+            "attempt": 1,
+            "progress_units": 0
+          },
+          {
+            "type": "WORKER_EXIT",
+            "time_epoch_ms": 1792711482537,
+            "supervisor_pid": 86252,
+            "attempt": 1,
+            "code": 0,
+            "signal": null,
+            "cancellation": "STOPPED",
+            "progress_units": 13
+          },
+          {
+            "type": "STOPPED",
+            "time_epoch_ms": 1792711482541,
+            "supervisor_pid": 86252
+          }
+        ]
+      },
+      "launchReceipts": [
+        {
+          "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-recovery-zbTCTD\\lost-ack\\worker-1.launch.json",
+          "sha256": "e3ad461726397409f07aca77b604001be0288c60a19fa8b3eaaaac8640b239e3",
+          "workerPid": 92540,
+          "attempt": 1
+        }
+      ]
+    }
+  ],
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\audit-heuristic-label-recovery-receipt-v1.mjs",
+    "docs/verification/multiplayer-20261022/heuristic-label-v2-recovery-r2.json",
+    "docs/verification/multiplayer-20261022/heuristic-label-v2-recovery-independent-r2.json"
+  ],
+  "limits": [
+    "No producer, game engine, model, training, fault injection or timing was run.",
+    "Current source mismatch does not invalidate historical bytes; it prevents use of r2 as current launch qualification.",
+    "The r2 report stores final checks only. Most direct execute() child results were not persisted as individual receipts; the old verifier source bytes were not retained here.",
+    "Supervisor snapshots and events show recorded terminal states; current process liveness is a separate CIM observation.",
+    "Clean fixture original failure was explicitly synthetic. No real large-board strength, training or sub-second response claim."
+  ]
+}

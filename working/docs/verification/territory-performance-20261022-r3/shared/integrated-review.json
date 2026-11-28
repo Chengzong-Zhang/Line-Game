@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "scope": "Independent shared candidate area bound and compatibility verification of integrated candidate",
+  "candidateSha256": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+  "verifierSha256": "1110c368268b1694d959f74d113913614ce3bef6e40ff746e5d06ec7d82d4e46",
+  "exitCode": 0,
+  "rawComparisons": 168,
+  "pathComparisons": 243,
+  "sideCases": 36,
+  "areaCases": 800,
+  "excludedSideProofs": 26064,
+  "improvingPairsInOrder": 7428,
+  "legacyCoveredPointOverrideCalls": 11,
+  "compatibleFallbackReview": "PASS: legacy envelope guards preserved; new bounds/scalar/shared wall cache require stricter native guards; absent shared context preserves legacy short-circuit behavior",
+  "evidence": "../integrated-shared-final/"
+}

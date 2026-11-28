@@ -1,0 +1,44 @@
+{
+  "status": "PASS_PICK_AREA_NATIVE_PATH_ORACLE",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-pick-area-territory-v1.mjs",
+    "local_artifacts/multiplayer-20261023/fixed-teacher-cost-v1/frozen/GameEngine.js",
+    "docs/verification/multiplayer-20261022/pick-area-path-oracle-v1.json"
+  ],
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\fixed-teacher-cost-v1\\frozen\\GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/PickAreaTerritory.mjs": "067519bb9c11ce4313de3b67c23669b47a4f04bc9afadb8e369d24676f52fa89",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/verify-pick-area-territory-v1.mjs": "583889b8182abdf4ec4be9fca5d3d4fdef6046e4ae1d6c3be93a59c15ae161c4"
+  },
+  "candidateSourceSha256": "dd0f767d8d6379ec4797875a899ccc303e9f60d55dc8c3dce17a1f039de7f5fe",
+  "elapsedMs": 329.56579999999997,
+  "cases": 324,
+  "retainedPairs": 13168,
+  "excludedPairs": 15876,
+  "rawCases": 12,
+  "statistics": {
+    "contexts": 327,
+    "simpleArcs": 492,
+    "attemptedSides": 728,
+    "eligibleSides": 448,
+    "queries": 448,
+    "prunedSides": 48,
+    "intersectingSides": 280
+  },
+  "scenarios": [
+    {
+      "name": "triangle",
+      "completePaths": 70
+    },
+    {
+      "name": "triangle-obstacle",
+      "completePaths": 18
+    },
+    {
+      "name": "hexagon",
+      "completePaths": 70
+    }
+  ],
+  "scope": "Exact complete native paths/full flood oracle, including invalid simple-arc proofs, both orientations, native integration and dynamic incumbents. No production, strength or latency claim."
+}

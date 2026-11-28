@@ -1,0 +1,90 @@
+{
+  "status": "PASS_LOGIN_RECOVERY_FIXTURES",
+  "cases": [
+    {
+      "case": "state-PREPARED",
+      "pass": true
+    },
+    {
+      "case": "state-RUNNING",
+      "pass": true
+    },
+    {
+      "case": "state-PAUSED",
+      "pass": true
+    },
+    {
+      "case": "state-STOPPED",
+      "pass": true
+    },
+    {
+      "case": "state-COMPLETE",
+      "pass": true
+    },
+    {
+      "case": "state-FATAL",
+      "pass": true
+    },
+    {
+      "case": "state-RETRY_EXHAUSTED",
+      "pass": true
+    },
+    {
+      "case": "state-BUDGET_EXHAUSTED",
+      "pass": true
+    },
+    {
+      "case": "state-INTERRUPTED",
+      "pass": true
+    },
+    {
+      "case": "marker-PAUSE-never-removed",
+      "pass": true
+    },
+    {
+      "case": "marker-STOP-never-removed",
+      "pass": true
+    },
+    {
+      "case": "expired-never-launched",
+      "pass": true
+    },
+    {
+      "case": "missing-state-no-new-budget",
+      "pass": true
+    },
+    {
+      "case": "corrupt-deadline-rejected",
+      "pass": true
+    },
+    {
+      "case": "frozen-source-drift-rejected",
+      "pass": true
+    },
+    {
+      "case": "actual-supervisor-kill-login-recovery",
+      "pass": true,
+      "preservedUnits": 2,
+      "completedUnits": 12,
+      "originalDeadlineEpochMs": 1792559997657,
+      "recoveredDeadlineEpochMs": 1792559997657,
+      "attempts": 2,
+      "noCompletedUnitsRepeated": true,
+      "duplicateLaunchAttempted": true,
+      "completedStateNeverRerun": true
+    }
+  ],
+  "elapsedMs": 42877,
+  "files": {
+    "web/tools/supervise-three-player-job.mjs": "a4f05cb802ad9479faae0e7121bce0ad66bc81f56fe5bbdeaa4d33e0bb63fe8c",
+    "web/web前端/tests/fixtures/supervised-job-worker.mjs": "9df6d885462f4bb6cdcb83331838edaa24e311d75055762e774d80bef9133648",
+    "web/tools/recover-supervised-job-at-login.ps1": "2ff1dbed5b9c2c3dffdf417ff4dbd3e6a95752228802b7dad678a02381e6e5f9",
+    "web/web前端/tests/verify-supervised-login-recovery.mjs": "b84308f0b2f9c60559404c88d001a4f043d688dda9fcf9cf323e248d8fb1612c"
+  },
+  "artifactDirectory": "C:\\coding\\py\\line game\\local_artifacts\\login recovery-1792559939855",
+  "command": "node --unhandled-rejections=strict web/web前端/tests/verify-supervised-login-recovery.mjs",
+  "sourceSupervisorModified": false,
+  "loginItemInstalled": false,
+  "formalJobStarted": false,
+  "scope": "Read-only state decisions plus real fixture supervisor kill and hidden restart retaining its original absolute deadline; no real Hex run"
+}

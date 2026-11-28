@@ -1,0 +1,75 @@
+{
+  "schema": "lifeline-ultimate-product-admission-verification-v1",
+  "status": "PASS_LOCAL_ULTIMATE_ADMISSION_INTEGRATION",
+  "scope": "Product runtime refuses unqualified Ultimate; no model inference, strength or browser acceptance",
+  "realQualifiedUltimateReleases": 0,
+  "changes": [
+    "Formal Ultimate runtime admission with no experiment bypass",
+    "Typed Worker refusal before READY/RESULT",
+    "Existing pause/save flow with bilingual qualification notice",
+    "Saved difficulty and manifest preserved",
+    "Cache revision updated only for changed import chain"
+  ],
+  "verification": [
+    {
+      "command": "node 'web/web前端/tests/verify-multiplayer-ultimate-admission.mjs'",
+      "exitCode": 0,
+      "wallTimeSeconds": 0.7809985,
+      "output": "{\"status\":\"PASS_ULTIMATE_ADMISSION_HELPER_ONLY\",\"realQualifiedReleases\":0,\"scope\":\"Synthetic pure-function fixtures; no product integration, scientific qualification, browser or playing-strength claim\"}"
+    },
+    {
+      "command": "node 'web/web前端/tests/verify-multiplayer-runtime-admission.mjs'",
+      "exitCode": 0,
+      "wallTimeSeconds": 0.9201576,
+      "output": "{\"status\":\"PASS_MULTIPLAYER_RUNTIME_ADMISSION\",\"rows\":[{\"playerCount\":3,\"ultimateRejected\":true,\"warmupRejected\":true,\"otherTiersLoad\":true},{\"playerCount\":4,\"ultimateRejected\":true,\"warmupRejected\":true,\"otherTiersLoad\":true},{\"playerCount\":5,\"ultimateRejected\":true,\"warmupRejected\":true,\"otherTiersLoad\":true},{\"playerCount\":6,\"ultimateRejected\":true,\"warmupRejected\":true,\"otherTiersLoad\":true}],\"scope\":\"Module/model loading only; no AI decisions, performance or strength claim\"}"
+    },
+    {
+      "command": "node 'web/web前端/tests/verify-multiplayer-ui-session.mjs'",
+      "exitCode": 0,
+      "wallTimeSeconds": 1.7556391,
+      "output": "{\"status\":\"PASS_MULTIPLAYER_UI_SESSION\",\"sessions\":16,\"replays\":4,\"scope\":\"controlled Worker orchestration; real rule engine; no browser performance claim\",\"checks\":[\"four distinct profiles across 3–6 seats\",\"mixed difficulties\",\"zero artificial delay\",\"save/restore\",\"optional hash-bound replay actors\",\"foreign/empty replies fail closed\",\"15-second loading and READY-triggered 2-second thinking watchdog\",\"stale/wrong/duplicate READY never extends deadlines\",\"RESULT before READY ignored\",\"loading timeout/cancel/save/retry\",\"generic board easy/hard\",\"bilingual options and ultimate release gate\",\"new actor contribution isolation\"]}"
+    },
+    {
+      "command": "node 'web/web前端/tests/verify-multiplayer-worker-ready.mjs' 'docs/verification/multiplayer-20261022/ultimate-admission-worker-r1.json' --admission-only",
+      "exitCode": 0,
+      "wallTimeSeconds": 1.6371405,
+      "output": "{\"name\":\"ultimate-unqualified-p3\",\"players\":3,\"loads\":2,\"readyCount\":0,\"replyType\":\"ERROR\",\"readyElapsedMs\":null,\"decisionElapsedMs\":null,\"totalElapsedMs\":82.77279999999999,\"deliberateLoadDelayMs\":0,\"inputUnchanged\":true}\n{\"name\":\"ultimate-unqualified-p4\",\"players\":4,\"loads\":2,\"readyCount\":0,\"replyType\":\"ERROR\",\"readyElapsedMs\":null,\"decisionElapsedMs\":null,\"totalElapsedMs\":104.87350000000004,\"deliberateLoadDelayMs\":0,\"inputUnchanged\":true}\n{\"name\":\"ultimate-unqualified-p5\",\"players\":5,\"loads\":2,\"readyCount\":0,\"replyType\":\"ERROR\",\"readyElapsedMs\":null,\"decisionElapsedMs\":null,\"totalElapsedMs\":93.0471,\"deliberateLoadDelayMs\":0,\"inputUnchanged\":true}\n{\"name\":\"ultimate-unqualified-p6\",\"players\":6,\"loads\":2,\"readyCount\":0,\"replyType\":\"ERROR\",\"readyElapsedMs\":null,\"decisionElapsedMs\":null,\"totalElapsedMs\":92.93589999999995,\"deliberateLoadDelayMs\":0,\"inputUnchanged\":true}\n{\"status\":\"PASS_MULTIPLAYER_WORKER_ULTIMATE_ADMISSION\",\"cases\":4}"
+    }
+  ],
+  "syntaxOnly": {
+    "command": "node --check web/web前端/tests/verify-multiplayer-v4-integration.mjs",
+    "exitCode": 0
+  },
+  "frozenIsolation": {
+    "labelProtocolSha256": "605b2b5903b34792c338ef4de65029abce1a3eed0dd87ea6f680c17c32d4d3d9",
+    "labelImplementationsUnchanged": 11,
+    "labelFrozenResourcesUnchanged": 28,
+    "preparedBrowserResourcesUnchanged": 38,
+    "allBoundChecksPassed": true,
+    "sourceHashes": {
+      "web\\web前端\\LocalGameSession.js": "3854b45666de983b62223acf38bdf704931751ea1b3cbcd400c67bddf123ae9b",
+      "web\\web前端\\tests\\verify-multiplayer-worker-ready.mjs": "2814a3da2ddab50052ad6775dfbf869858196e81ee69df07c904aa0b0443dcfb",
+      "web\\web前端\\index.html": "f43dbc04ea81d411e297e25e99b774db7a663620f39e8d6d23da31c76579dd23",
+      "web\\web前端\\MultiplayerUltimateAdmission.js": "7743c1a4ce99a0b4b8b1dbed5aa8c496ef66b467588ed6bb8bc75c8a4a4a7b69",
+      "web\\web前端\\OnlineApp.js": "0196a22d17f7e7bcc6fa0d76d324d65443f296b3d2597fb47f5913e0077f3840",
+      "web\\web前端\\main.js": "3a727fd05628da452d7fc4251c328d6dea754a279296e1058f7a167754621f98",
+      "web\\web前端\\tests\\verify-multiplayer-runtime-admission.mjs": "19fd53abba820020ba938627bfd4f3824866755e28d996e87368196e39e9d098",
+      "web\\web前端\\OnlineAppI18n.js": "b41d25dc72b673f229a7b520881432b14603a7aba7228a6377f8afdd64474d21",
+      "web\\web前端\\tests\\verify-multiplayer-ui-session.mjs": "fbfc75832464cca81f45622657a1f1b000325116dc5e54a0525e57509d369abc",
+      "web\\web前端\\AIWorker.js": "b6e8aea8a805fa01d793f545cccb62c6e4ccdb52982fa60702f0c5dc5e267f26",
+      "web\\web前端\\MultiplayerAIWarmup.js": "7bec1af1ef47905733728bdd5993a7dced1d8a727a0c9db7ae72b64aa13af320",
+      "web\\web前端\\LocalAIModes.js": "52ecf53c4aa958eb5e9188faedb35728947fb18a8f2431d81869ff2edd0c2bd8",
+      "web\\web前端\\tests\\verify-multiplayer-ultimate-admission.mjs": "6a25ef6efcdf3a917162f134be983980948fffb13db18b11e7115579b28abc66",
+      "web\\web前端\\assets\\research-ai\\multiplayer-v1\\manifest.json": "d7560db53483ab9ee2a7c423509142924545f1679ec35201b369e3b91fe161a0",
+      "web\\web前端\\tests\\verify-multiplayer-v4-integration.mjs": "55168cd5c3740f4893c56920ae8e88755eb12e7ca0597f580d1219274e14be2a",
+      "web\\web前端\\MultiplayerRuntime.js": "f7c63ec64a32a9af50b4861b77d41594e4dd73f890fbd5b72a39ca8d59a63f7f"
+    },
+    "workerReceiptSha256": "612b4195c9e5e492bf556d5e3c68756c7d3946b8cd11e2bc18deaf860e7f72fd"
+  },
+  "limits": [
+    "Controlled UI test plus actual Node Worker denial only; no browser/device interaction claim",
+    "Other tiers were loaded without getTopMoves/model.evaluate",
+    "Full scheduler and performance checks were not rerun",
+    "New heuristic training candidate remains unqualified and Ultimate remains unavailable"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "status": "PASS_READ_ONLY_TRANSPORT_R2_INTERFACE_AUDIT",
+  "verified_epoch": 1792690376.018639,
+  "reviewed_sources": {
+    "docs\\verification\\current-sync-20261023\\release-r2\\prepare-transport.py": "ec43033b12a0451db31c8e311446367e7497b3bee2713faa4b047a75dc5bcecb",
+    "docs\\verification\\current-sync-20261023\\release-r2\\remote-release.py": "3c51c7f4d0b0d81a467276a1c945a2acd486d586dc4423f6684049aa93920445"
+  },
+  "frontend": "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\frontend-r2",
+  "evidence": "C:\\coding\\py\\line game\\docs\\verification\\current-sync-20261023\\release-r2",
+  "transport": "C:\\coding\\py\\line game\\local_artifacts\\current-sync-20261023\\transport-r2",
+  "release_id": "web-current-sync-20261023-r2",
+  "archive_sha256": "e127bcc58c594dd4a7f14cbf4957bb78884ac7b2ed8460482a71cb3fc84453f6",
+  "manifest_sha256": "9361a392f17ef1cfe7ad901949d3c28c89d91d054df0892db718bb37d4a72e7f",
+  "checks": [
+    "r2 frontend/evidence/output paths",
+    "r2 collector local and remote roots",
+    "r2 bootstrap and runner release identity",
+    "readiness archive hash equals archive and bundle receipt",
+    "readiness manifest hash equals actual manifest",
+    "current source drift gate before transfer",
+    "remote release identity and predecessor guards"
+  ],
+  "limits": [
+    "Static interface and current frontend binding only",
+    "Collector descriptor was still being generated; not evaluated",
+    "No generator execution, network mutation or deployment"
+  ],
+  "optional_hardening": "Assert all four local release_id fields against RELEASE_ID before constructing transfer; actual files already match."
+}

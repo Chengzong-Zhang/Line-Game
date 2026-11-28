@@ -1,0 +1,364 @@
+{
+  "date": "2026-10-29",
+  "node": "v22.22.3",
+  "scope": "Local Web Node verification; browser and network evidence recorded separately",
+  "tests": [
+    {
+      "check": "verify-ai-control-flow",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-board-definition-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-board-editor-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-board-paths-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-board-shapes",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-board-topology-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-custom-board-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-guide-content",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-local-ai-session",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-local-player-setup",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-local-undo",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-online-recovery",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-random-board-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-replay-codec",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-starting-point-session",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-starting-points",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-surface-territory-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-territory-display-round2",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-territory-v2",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-territory-v3",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-territory-v3-renderer",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-ai-search-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-ai-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-app-ai-result-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-app-lifecycle-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-app-persistence-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-assets-round2",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-atlas-visual-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-board-switch-round2",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-controller-render-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-entry-contract-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-graphic-editor-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-guide-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-online-app-entry-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-online-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-persistence-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-round2-app",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-round2-complex",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-round2-roots",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-round2-ui",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-rule-parity-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-state-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-surface-visual-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-tetrahedron-3d",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-tutorial-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-topology-worker-isolation-v1",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    },
+    {
+      "check": "verify-tutorial",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false
+    }
+  ],
+  "sourceHashes": {
+    "TopologyGameEngine.js": "35f68786b2539de73c3495e07e6b9e4ebd12705c1c1ea1861a85c2ce29c28655",
+    "BoardPaths.js": "0288cdad2250b501221b55944925e2df4d3a910f42d89dab68f6441595811e8a",
+    "Renderer.js": "577ae40aa6558a2b267cdb3c74d231bc45fd3d946b3a84d6bbf2588bb7e11cb3",
+    "BoardView.js": "7a23099c9ae32bee804699944633232b040a12c2dd24755e72bdbabceef9814b",
+    "TopologySurface3D.js": "29163e797ef6c133758bd45da7c4f4d4652fc3c7a2cf4cca853b75946518f350",
+    "TopologyGraphicEditor.js": "8cf80f5e4f93eba5de349df03b16cc31b5c954cc6aafd7d57689279bf9f4983b",
+    "RandomBoard.js": "492a5eac72fbe79c069199f560a7d301876334b0309b79e4de6907b2d3c1e74b",
+    "TopologySearchAI.js": "c6604346eec657481ceb9f6d0fbc941c085eb24c734960c919ccfd15bc15bc53",
+    "AIWorker.js": "c45ced69d6e579c3dd959d7a6f3616106e99907f9d5e01bdb354ac828f4b2e53",
+    "OnlineApp.js": "4a7c3001f0e6e07ddc6158c389bfa1e4aecc762ed0e5e5a9ebfb33cb5162e725",
+    "GameController.js": "7bd0f10d4c25a900983d5cea1882db7115ba49cc9e8ce00e18c899a0db556045",
+    "main.js": "419fecc7c5e199bd94a8af3c943b194d2e4659e76693fb94344b79b5daa383e0",
+    "index.html": "0f5bd3b0a7802d0d2ee9149111903ba3cb753506a1f2a417446b05c8ff3d39e9",
+    "styles.css": "427db3f86b51accca482ceec1cf521f8990a7cfd91c6f2122c90cb6c0d8c3ca8",
+    "BoardDefinition.js": "a4f5b818ca6c396ed08d05956ba77f8e5490c29793c55d23906da22baa08c560",
+    "BoardCompiler.js": "1a379a47b70a7e29365f99e42dcce6ba8372acca6bc7f9eae307ad1b91328e4e",
+    "BoardTopology.js": "212785d537887bc2fd6aa38e72aa607c491ec81312626a761cbf801782673530",
+    "BoardPresets.js": "05fca9a6c20edef30899d77dbef370702a5f22f90fb5d850c6b6170be1778c2e",
+    "BoardEditor.js": "55e6fa40490b670a6a872aa826b8d922d8c8ccb8458ba4d96d016d91a0bfaf18",
+    "TopologyStateCodec.js": "a4a5d8f104f4e15fbd2fe897526abe273d7e5f4c9ac414c9b6e5b4b14072749a",
+    "TopologyStartingPoints.js": "cb4aad73a3bce46cb121c63f2909086fac70671fcc8f7f0bbb34f9f63e4c1c29",
+    "TopologyStartingPointSetup.js": "85f2801bb13be130809ded386e6fe9cf47510bb6a1df2607cda95e1d0afddff3",
+    "TerritoryDisplay.js": "ed7dcfece2c85ddeb5e23fc92ad8ff85eb15780cd5fb084506af855bcc751ee9",
+    "OnlineAppState.js": "a5a584e9b0889b8f4f9efd3450d6197a626793cceeb0d6c03a8636c397b9e32c",
+    "OnlineAppI18n.js": "9e09245b329ca0c4db9a79e92a11f04a3492f6eac733d06ccdec3e10f9080235",
+    "GuideContent.js": "c2571d4c3827dfb40fd395b18eb1e3a6a53fdf3bc20315ebc9313598d79cbdba"
+  }
+}

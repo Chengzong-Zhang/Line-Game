@@ -1,0 +1,67 @@
+{
+  "status": "PASS_LOCAL_ENGINE_PREFLIGHT",
+  "scope": "Frozen deployed profile tree local mirror only",
+  "beforeEngineSha256": "9d88e2716134355b1388a98f9a36679e3f68f370c6cb00e4501d4cf8cdf3758e",
+  "afterEngineSha256": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+  "sourceFiles": 51,
+  "changed": [
+    "web/web前端/GameEngine.js"
+  ],
+  "verification": {
+    "status": "PASS_SERVICE_ENGINE_EXACT_COMPATIBILITY",
+    "beforeEngineSha256": "9d88e2716134355b1388a98f9a36679e3f68f370c6cb00e4501d4cf8cdf3758e",
+    "afterEngineSha256": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "stateComparisons": 54,
+    "validatorChecks": [
+      {
+        "name": "play-2-5",
+        "accepted": true,
+        "exact": true
+      },
+      {
+        "name": "play-2-9",
+        "accepted": true,
+        "exact": true
+      },
+      {
+        "name": "resign-2-9",
+        "accepted": true,
+        "exact": true
+      },
+      {
+        "name": "play-3-5",
+        "accepted": true,
+        "exact": true
+      },
+      {
+        "name": "play-3-9",
+        "accepted": true,
+        "exact": true
+      },
+      {
+        "name": "resign-3-9",
+        "accepted": true,
+        "exact": true
+      },
+      {
+        "name": "third-party-reconnection",
+        "accepted": true,
+        "exact": true
+      },
+      {
+        "name": "invalid-point-rejected",
+        "accepted": false,
+        "exact": true
+      }
+    ],
+    "scope": "Installed 2/3-player validator module; no online protocol expansion or production writes"
+  },
+  "toolHashes": {
+    "preflight-wechat-engine.py": "45a3faee5c63c04d04c2d630d2cb19573c085cdd1779a7626512d5cca1a6e02b",
+    "compare-service-engine.mjs": "20121f726d3e64d79dcbf0368fd26b49b684629ace372863ea6982b55eee4a31",
+    "profile-source-baseline.json": "484e3d2d65d4fefde6220ff5283f5de3937c3b590ddba288f5f18eb1fcd7e76d",
+    "server-regression.json": "c91d9513b399a2908adbab38a1d5bafdeb77d92efa2dccedddde2ac0dad60f06"
+  },
+  "productionModified": false,
+  "liveLinuxChecks": "NOT-RUN"
+}

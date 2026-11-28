@@ -1,0 +1,121 @@
+{
+  "schema": "lifeline-finite-opponent-edge-screen-outer-v1",
+  "runId": "opponent-edge-json-v1-r1",
+  "startedUtc": "2026-10-23T14:59:18.4913941Z",
+  "executionCutoffMs": 23000,
+  "maximumMs": 25000,
+  "pid": 99280,
+  "creationFileTimeUtc": "134372411587700368",
+  "heldProcessHandle": true,
+  "timedOut": false,
+  "killRequestedMs": null,
+  "reaped": true,
+  "exitObservedMs": 7854.689,
+  "exitCode": 0,
+  "sourcesBefore": [
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\experiments\\screen-opponent-edge-json-v1.mjs",
+      "sha256": "30fe6166073e95b6ee14debae5c9ae7fe11d399182419fac797f16e9f53b0045"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\experiments\\run-opponent-edge-json-v1-bound.ps1",
+      "sha256": "37eff5c7b108724ebd4b1d2174ee868c72ff13047d3c7c1c12aa38ead5a67d17"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\opponent-edge-json-v1-protocol.md",
+      "sha256": "ed0e1c095de83e207cbc6bc808186a95564fa122daf226fd40826f7c5cebe920"
+    },
+    {
+      "path": "C:\\Program Files\\nodejs\\node.exe",
+      "sha256": "780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js",
+      "sha256": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\AIEngine.js",
+      "sha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\AIStateProtocol.js",
+      "sha256": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerSearch.js",
+      "sha256": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerNativeGeometry.js",
+      "sha256": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerHardRollout.js",
+      "sha256": "436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\OnlineApp.js",
+      "sha256": "e457f236e9d5cbb6ae57a7eafd07b8b644211f915f0b22c09056626d1ee4db76"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\experiments\\opponent-edge-json-v1-patch.mjs",
+      "sha256": "6255458e9405d75497fae0e02057c92eb9514805f16a45d8f834d2de4aa93e2d"
+    }
+  ],
+  "sourcesAfter": [
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\experiments\\screen-opponent-edge-json-v1.mjs",
+      "sha256": "30fe6166073e95b6ee14debae5c9ae7fe11d399182419fac797f16e9f53b0045"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\experiments\\run-opponent-edge-json-v1-bound.ps1",
+      "sha256": "37eff5c7b108724ebd4b1d2174ee868c72ff13047d3c7c1c12aa38ead5a67d17"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\opponent-edge-json-v1-protocol.md",
+      "sha256": "ed0e1c095de83e207cbc6bc808186a95564fa122daf226fd40826f7c5cebe920"
+    },
+    {
+      "path": "C:\\Program Files\\nodejs\\node.exe",
+      "sha256": "780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js",
+      "sha256": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\AIEngine.js",
+      "sha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\AIStateProtocol.js",
+      "sha256": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerSearch.js",
+      "sha256": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerNativeGeometry.js",
+      "sha256": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerHardRollout.js",
+      "sha256": "436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\OnlineApp.js",
+      "sha256": "e457f236e9d5cbb6ae57a7eafd07b8b644211f915f0b22c09056626d1ee4db76"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\experiments\\opponent-edge-json-v1-patch.mjs",
+      "sha256": "6255458e9405d75497fae0e02057c92eb9514805f16a45d8f834d2de4aa93e2d"
+    }
+  ],
+  "sourcesUnchanged": true,
+  "closedMs": 8141.3504,
+  "error": null,
+  "longJobAdmission": false,
+  "summaryPath": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\opponent-edge-json-v1-r1.json",
+  "rawPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\opponent-edge-json-v1-r1\\cases.ndjson"
+}

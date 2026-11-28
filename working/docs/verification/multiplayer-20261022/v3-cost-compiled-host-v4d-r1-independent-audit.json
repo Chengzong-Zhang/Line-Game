@@ -1,0 +1,1540 @@
+{
+  "schema": "lifeline-v3-cost-compiled-host-independent-audit-v4d-r1",
+  "status": "PASS_EVIDENCE_AUDIT_REPORTS_MECHANISM_FAILURE",
+  "mechanismStatus": "FAIL_INDEPENDENT_NATIVE_MODULE_OBSERVATION_AFTER_MAIN_BEFORE_NODE",
+  "runId": "v3-cost-compiled-host-v4d-r1",
+  "mechanismRevision": "runtime-config-v4d",
+  "scope": "Independent read-only audit of the one closed execution. No retry, resume, candidate compilation, constructor/display/Emit probe, host launch, fixture run, game, training or browser run was performed by this audit.",
+  "reviewer": "/root/multiplayer_data",
+  "nativeEvidenceCrossReview": "/root/multiplayer_ui",
+  "summary": {
+    "manifestSha256": "a965b3852c07c394fedbd3216a4126f1a3f0ceb791aa55ce555924fdaa74d227",
+    "checksPassed": 40,
+    "checksTotal": 40,
+    "sourceIdentitiesVerified": 401,
+    "identityRoleEntries": 401,
+    "parentSourcesRetained": 393,
+    "baselineSourcesRetained": 183,
+    "sourceCopiesVerified": 9,
+    "compilerInputs": 174,
+    "implementationReferences": 168,
+    "targetRuntimeFiles": 184,
+    "hostBootstrapFiles": 186,
+    "singleBuildSucceeded": true,
+    "actualEmitInvocations": 1,
+    "actualDisplayInvocations": 1,
+    "actualCompilationOptionsObserved": 20,
+    "assemblySha256": "28a9d8ad3b885695f2ce1b013595176019624bf49f676c1071b95a0013f00d40",
+    "runtimeConfigSha256": "cd3e3492100187a5b4bb8388a7956c257f3f8b4b7bf768ae096a37c075dbf9be",
+    "assemblyLoadedInChecker": true,
+    "entryInvokedByChecker": false,
+    "freshDotnetProcesses": 1,
+    "childMainReached": true,
+    "childSourceHashesCompleted": 401,
+    "childIdentityRolesPhaseCompleted": true,
+    "childReportedNativeModulesMatchedManifest": 3,
+    "parentIndependentNativeModuleAcceptance": false,
+    "nativeJobCreated": true,
+    "nativeJobDeadlineArmed": true,
+    "readyEventObserved": true,
+    "ackReadyAccepted": false,
+    "controlledNodeProcesses": 0,
+    "gameDispatchCount": 0,
+    "trainingUpdates": 0,
+    "passedCases": 0,
+    "closedFailedCases": 1,
+    "unreachedCases": [
+      "02-stress",
+      "03-host-before-resume",
+      "04-host-after-resume",
+      "05-admission-rejections"
+    ],
+    "caseJournalRows": 29,
+    "consumedGuardianEvents": 25,
+    "checkerStdoutEvents": 10,
+    "compactOriginalByteCopies": 6,
+    "unresolvedGuardian": false,
+    "failSafeHoldRequired": false,
+    "mechanismPassed": false,
+    "realCostAdmitted": false,
+    "teacherQualified": false,
+    "productionPromoted": false,
+    "strengthVerified": false,
+    "timingGuarantee": false
+  },
+  "failure": {
+    "checker": "Case 01-normal failed or closed late: Independent selected native host module observation differs",
+    "normalCase": "Independent selected native host module observation differs",
+    "source": "web/tools/experiments/verify-v3-cost-compiled-host-v4d.ps1:589",
+    "predicate": "matches.Count == 1 and Same-Path(matches[0].FileName, required.path)",
+    "guardianFailurePhase": "ready",
+    "guardianFailure": "Await observer post-load ACK_READY: original admission closed",
+    "known": "The child reached managed Main, verified all 401 frozen sources and identity roles, reported target .NET 8.0.21 with the three selected native module paths/hashes, entered the native core, created its Job, armed its original deadlines and emitted READY. The checker rejected independent selected-module observation before ACK_READY. No controlled Node was created or resumed.",
+    "evidenceGap": "The failing required-module identity, match count, enumerated paths and precise observation/failure timestamp were not persisted before the assertion. hostIdentityObserved and independentNativeModules are assigned only after all modules pass, so their null values do not establish that child observations were absent or that no earlier module passed.",
+    "unprovedAlternatives": [
+      "zero matching modules",
+      "duplicate module matches",
+      "wrong selected module path",
+      "process-exit timing during observation",
+      "which required module first failed"
+    ],
+    "noInventedRootCause": true,
+    "rawGuardianReportExists": true,
+    "rawGuardianReportAcceptedByCheckerCloseProtocol": false,
+    "distinction": "The audit independently reads guardian.json. reportClosedObservedMs is null and no guardian REPORT_CLOSED event was consumed. A raw report plus timely independently witnessed exit does not establish successful lifecycle acceptance."
+  },
+  "observedMilestonesCaseMs": {
+    "parentBootstrapStart": 4.17,
+    "parentBootstrapComplete": 612.7367,
+    "childMainStartup": 791.2164,
+    "childSourceHashEnd": 1631.732,
+    "childSourceHashDuration": 672.1747,
+    "childIdentityRolesEnd": 1810.8021,
+    "childHostIdentityReported": 1849.1235,
+    "childCoreEntry": 1856.5403,
+    "childNativeJobEnd": 1873.7159,
+    "childDeadlineArmEnd": 1875.5463,
+    "childReady": 1875.6011,
+    "checkerObservedReady": 1956.03,
+    "guardianStopHandler": 2001.5447,
+    "guardianTerminateJob": 2002.1491,
+    "guardianReportBeforeWrite": 2003.772,
+    "firstGenericProcessExitObserved": 2865.0637,
+    "firstHeldWitnessExitProof": 2867.5617,
+    "secondHeldWitnessExitProof": 2879.5053,
+    "caseReportBeforeWrite": 2936.5102,
+    "caseClosedLocal": 2953.7966,
+    "caseClosureReceivedOuterQpc": 2992.4451
+  },
+  "processEvidence": {
+    "dotnet": {
+      "pid": 79748,
+      "creationFileTime": "134372330741514419",
+      "imagePath": "C:\\Program Files\\dotnet\\dotnet.exe",
+      "exitCode": 1,
+      "heldWitnessObservations": 2,
+      "twoObservationsAreNotTwoSpawns": true,
+      "observerForcedTermination": false,
+      "originalObserverFallbackFired": false
+    },
+    "checker": {
+      "pid": 76324,
+      "creationFileTime": "134372330643011514",
+      "exitCode": 1,
+      "retainedOuterProcessExitObservedMs": 14900.261,
+      "buildRanInSameChecker": true,
+      "separateCompilerProcess": false
+    },
+    "outer": {
+      "closureTranscribedMs": 16275.413,
+      "exitCodeTranscribed": 1,
+      "evidenceKind": "root-transcription-of-exec-tool-results-not-independent-logger",
+      "independentOuterExitLogger": false
+    },
+    "cleanup": "The guardian reported MAIN_FAILURE at the original ready admission boundary, successful Job termination and closure with zero processes. The checker wrote its independent STOP file, made no forced guardian/member termination attempt, and recorded two successful held-handle exit proofs. No suite cleanup journal or unresolved guardian was present."
+  },
+  "timing": {
+    "outerCloseTranscribedMs": 16275.413,
+    "checkerExitObservedAtMs": 14900.261,
+    "outerOriginTimestamp": "3672441359776",
+    "caseOriginTimestamp": "3672557053513",
+    "buildFinishedTimestamp": "3672552935786",
+    "buildCloseReceivedBeforeCaseOriginMs": 177.2277,
+    "checkerExitCode": 1,
+    "outerReportBeforeWriteMs": 16199.3258,
+    "caseClosedExternalQpcMs": 2992.4451,
+    "checkerOriginTimestamp": "3672473000461",
+    "outerExitTranscribedCode": 1,
+    "caseClosedLocalMs": 2953.7966,
+    "frequency": 10000000,
+    "buildIntervalMs": 4773.8507,
+    "buildStartedTimestamp": "3672505197279",
+    "fixedContractMs": {
+      "stop": 2000,
+      "jobKill": 4000,
+      "observerKill": 5000,
+      "caseClosure": 6000,
+      "outerCleanup": 55000,
+      "outerTotal": 60000,
+      "finalReserve": 3000
+    },
+    "interpretation": "Build, failed case closure and independently witnessed checker/dotnet exits occurred within their original enclosing deadlines. The build interval includes preparation and validation; it is not pure Emit time. Root OUTER_CLOSED/exit transcription remains distinct from the original outer's checker observations and case QPC observations. None establishes a successful five-case lifecycle, AI response time or a universal latency bound."
+  },
+  "childReportedNativeModules": [
+    {
+      "path": "C:\\Program Files\\dotnet\\host\\fxr\\8.0.21\\hostfxr.dll",
+      "sha256": "69e3090ca4433d38b148a1375e66465078814ddadab57858410bee132458ceaa",
+      "observed": true
+    },
+    {
+      "path": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\8.0.21\\hostpolicy.dll",
+      "sha256": "6d7198628da312bab62b02da73dadccc5a37659c8f0f21e4b9ed4d0e8ea8400d",
+      "observed": true
+    },
+    {
+      "path": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\8.0.21\\coreclr.dll",
+      "sha256": "558f66ef034a194169137dbcfbbdb6f4c82d4af69fc0da545cc4dbb111e0ded2",
+      "observed": true
+    }
+  ],
+  "compilationOptions": {
+    "stage": "before-unique-compilation-create",
+    "timestamp": "3672523183131",
+    "values": {
+      "moduleName": "guardian-v4.dll",
+      "mainTypeName": "Lifeline.V3CompiledHostV4.Program",
+      "scriptClassName": "Script",
+      "cryptoKeyContainer": "",
+      "cryptoKeyFile": null,
+      "outputKind": "ConsoleApplication",
+      "platform": "X64",
+      "optimizationLevel": "Release",
+      "deterministic": true,
+      "allowUnsafe": false,
+      "nullableContextOptions": "Disable",
+      "publicSign": false,
+      "delaySign": null,
+      "cryptoPublicKeyLength": 0,
+      "checkOverflow": false,
+      "concurrentBuild": true,
+      "reportSuppressedDiagnostics": false,
+      "warningLevel": 4,
+      "generalDiagnosticOption": "Default",
+      "metadataImportOptions": "Public"
+    },
+    "error": null
+  },
+  "generatedPeIdentity": {
+    "name": "Lifeline.V3CompiledHostV4",
+    "version": "0.0.0.0",
+    "mvid": "d76db2ae-9edd-4f9d-bbfd-e56157b9680a",
+    "bytes": 77312,
+    "moduleName": "guardian-v4.dll",
+    "machine": "Amd64",
+    "entryPointToken": 100663297,
+    "corFlags": "ILOnly"
+  },
+  "productHashes": [
+    {
+      "name": "GameEngine",
+      "expected": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+      "sha256": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js"
+    },
+    {
+      "name": "AIEngine",
+      "expected": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+      "sha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\AIEngine.js"
+    },
+    {
+      "name": "MultiplayerSearch",
+      "expected": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+      "sha256": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerSearch.js"
+    }
+  ],
+  "sourceCopies": [
+    {
+      "sha256": "94591c231c3a030404f0bef22372471256be358b7abd724548d514c06b8c3ca2",
+      "matchesOriginal": true,
+      "bytes": 18144,
+      "matchesManifest": true,
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\sources\\prepare-v3-cost-compiled-host-v4d.ps1",
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\prepare-v3-cost-compiled-host-v4d.ps1"
+    },
+    {
+      "sha256": "9769c3f4305118000fd8e868adef1513976e1ba20e2242e9bfa28df79a75f76d",
+      "matchesOriginal": true,
+      "bytes": 26381,
+      "matchesManifest": true,
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\sources\\run-v3-cost-compiled-host-gate-v4d.ps1",
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\run-v3-cost-compiled-host-gate-v4d.ps1"
+    },
+    {
+      "sha256": "342b947a18f83a4d69a24a90bf2d12996573d487518f3d78ef8a9bd89a9356bb",
+      "matchesOriginal": true,
+      "bytes": 96665,
+      "matchesManifest": true,
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\sources\\verify-v3-cost-compiled-host-v4d.ps1",
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-v3-cost-compiled-host-v4d.ps1"
+    },
+    {
+      "sha256": "33489ecff1461b3090d4c6fea71cdbc122a517149ebb9cb3baa7a36e4b75531e",
+      "matchesOriginal": true,
+      "bytes": 5354,
+      "matchesManifest": true,
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\sources\\v3-cost-compiled-host-v4d-protocol.md",
+      "original": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-protocol.md"
+    },
+    {
+      "sha256": "e07af69823de2953674631f1bc8323e08a729847f8587dcc3ff85ad2d45b3350",
+      "matchesOriginal": true,
+      "bytes": 15715,
+      "matchesManifest": true,
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\sources\\v3-cost-compiled-host-v4d-implementation-static-review.json",
+      "original": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-implementation-static-review.json"
+    },
+    {
+      "sha256": "823a6262c3001f108252427d5a51db6fb2ac87cff2114b23b1f40ca898eaaa97",
+      "matchesOriginal": true,
+      "bytes": 41278,
+      "matchesManifest": true,
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\sources\\v3-cost-job-guardian-v3.cs",
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-job-guardian-v3.cs"
+    },
+    {
+      "sha256": "4b1cb98489ea79d12e69e6c45733f5763f485363da8c95f99e818c1f6972e24a",
+      "matchesOriginal": true,
+      "bytes": 3961,
+      "matchesManifest": true,
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\sources\\v3-cost-job-controlled-entry-v3.mjs",
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-job-controlled-entry-v3.mjs"
+    },
+    {
+      "sha256": "57c5e2a601ecfb8b00b79aace13c0f182234c4153e9c5913ee1158b8e3fe30ce",
+      "matchesOriginal": true,
+      "bytes": 45490,
+      "matchesManifest": true,
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\sources\\v3-cost-compiled-host-v4.cs",
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-compiled-host-v4.cs"
+    },
+    {
+      "sha256": "cd3e3492100187a5b4bb8388a7956c257f3f8b4b7bf768ae096a37c075dbf9be",
+      "matchesOriginal": true,
+      "bytes": 171,
+      "matchesManifest": true,
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\sources\\v3-cost-compiled-host-v4d.runtimeconfig.json",
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-compiled-host-v4d.runtimeconfig.json"
+    }
+  ],
+  "checks": [
+    {
+      "id": "manifest-raw-byte-copies",
+      "pass": true,
+      "detail": {
+        "bytes": 420670,
+        "sha256": "a965b3852c07c394fedbd3216a4126f1a3f0ceb791aa55ce555924fdaa74d227"
+      }
+    },
+    {
+      "id": "401-current-source-hashes",
+      "pass": true,
+      "detail": {
+        "checked": 401,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "393-parent-hashes-and-roles-preserved",
+      "pass": true,
+      "detail": {
+        "mismatches": [],
+        "checked": 393,
+        "parentManifestSha256": "12e274e253ae1bf6f71bd0358ac4f293b10cb694d1589ecd42d2b008e79bd865"
+      }
+    },
+    {
+      "id": "183-retained-baseline",
+      "pass": true,
+      "detail": {
+        "mismatches": [],
+        "sha256": "da87184aa3040488a5a9e2aee7a738033a3cd404da34d0adcb843187f814d0c0",
+        "checked": 183
+      }
+    },
+    {
+      "id": "parent-plus-eight-source-union",
+      "pass": true,
+      "detail": {
+        "addedPaths": [
+          "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4c-r1-manifest.json",
+          "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4c-r1-failure-static-analysis.md",
+          "C:\\coding\\py\\line game\\web\\tools\\experiments\\prepare-v3-cost-compiled-host-v4d.ps1",
+          "C:\\coding\\py\\line game\\web\\tools\\experiments\\run-v3-cost-compiled-host-gate-v4d.ps1",
+          "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-v3-cost-compiled-host-v4d.ps1",
+          "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-protocol.md",
+          "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-implementation-static-review.json",
+          "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-compiled-host-v4d.runtimeconfig.json"
+        ]
+      }
+    },
+    {
+      "id": "nine-preserved-source-copies",
+      "pass": true,
+      "detail": {
+        "checked": 9,
+        "allOriginalAndCopyHashesMatch": true
+      }
+    },
+    {
+      "id": "three-product-hashes-unchanged",
+      "pass": true,
+      "detail": {
+        "products": [
+          {
+            "name": "GameEngine",
+            "expected": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+            "sha256": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+            "path": "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js"
+          },
+          {
+            "name": "AIEngine",
+            "expected": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+            "sha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+            "path": "C:\\coding\\py\\line game\\web\\web前端\\AIEngine.js"
+          },
+          {
+            "name": "MultiplayerSearch",
+            "expected": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+            "sha256": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+            "path": "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerSearch.js"
+          }
+        ]
+      }
+    },
+    {
+      "id": "host-spec-exact-utf8-string-and-structure",
+      "pass": true,
+      "detail": {
+        "computedSha256": "3b5348f8abbb3fce7d597eb65b5106151e979ce88b1f5a2ee3080c3ba3262914",
+        "structuralEquivalent": true
+      }
+    },
+    {
+      "id": "174-compiler-and-reference-metadata-identities",
+      "pass": true,
+      "detail": {
+        "mismatches": [],
+        "checked": 174,
+        "metadataMethod": "Read-only AssemblyName and PEReader; no compiler method invocation"
+      }
+    },
+    {
+      "id": "compiler-input-source-membership",
+      "pass": true,
+      "detail": {
+        "compilerInputCount": 174,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "168-reference-identities-and-ordinal-order",
+      "pass": true,
+      "detail": {
+        "pathsAndDescriptorsMatch": true,
+        "observedCount": 168,
+        "checked": 168,
+        "order": "Ordinal"
+      }
+    },
+    {
+      "id": "184-target-runtime-file-inventory",
+      "pass": true,
+      "detail": {
+        "actualCount": 184,
+        "mismatches": [],
+        "exactInventory": true,
+        "checked": 184
+      }
+    },
+    {
+      "id": "186-bootstrap-file-identities",
+      "pass": true,
+      "detail": {
+        "checked": 186,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "installed-host-selection-inventory",
+      "pass": true,
+      "detail": {
+        "hostFxrVersions": [
+          "6.0.16",
+          "8.0.21"
+        ],
+        "frameworkVersions": [
+          "6.0.16",
+          "8.0.21"
+        ]
+      }
+    },
+    {
+      "id": "build-role-specification-binding",
+      "pass": true,
+      "detail": {
+        "runToken": "4373dc7e63c4667d8831c2ca4b2fb219563932fa6b7d87d2ea8a9041393e6113",
+        "mismatches": [],
+        "hostSpecSha256": "3b5348f8abbb3fce7d597eb65b5106151e979ce88b1f5a2ee3080c3ba3262914"
+      }
+    },
+    {
+      "id": "177-prebuild-and-postbuild-inputs",
+      "pass": true,
+      "detail": {
+        "postcheckCompleted": true,
+        "prebuildCount": 177,
+        "postbuildCount": 177
+      }
+    },
+    {
+      "id": "full-401-identity-role-map",
+      "pass": true,
+      "detail": {
+        "checked": 401,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "checker-preflight-full-source-map",
+      "pass": true,
+      "detail": {
+        "checked": 401
+      }
+    },
+    {
+      "id": "one-successful-display-and-method-identities",
+      "pass": true,
+      "detail": {
+        "apiInvokedByAudit": false,
+        "emitMethodMetadata": {
+          "mvid": "bc961ed5-3be6-478b-adaf-34d3f75b70ec",
+          "name": "Emit",
+          "declaringType": "Microsoft.CodeAnalysis.Compilation",
+          "signatureHex": "200B12938C128125128125128125128125151280A50112875C1294141289FC128125151280A50112862412812511812D",
+          "metadataToken": 100666489,
+          "parameterNames": [
+            "peStream",
+            "pdbStream",
+            "xmlDocumentationStream",
+            "win32Resources",
+            "manifestResources",
+            "options",
+            "debugEntryPoint",
+            "sourceLinkStream",
+            "embeddedTexts",
+            "metadataPEStream",
+            "cancellationToken"
+          ]
+        },
+        "displayMethodMetadata": {
+          "mvid": "bc961ed5-3be6-478b-adaf-34d3f75b70ec",
+          "name": "ToDisplayString",
+          "declaringType": "Microsoft.CodeAnalysis.ISymbol",
+          "signatureHex": "20010E128904",
+          "metadataToken": 100669752,
+          "parameterNames": [
+            "format"
+          ]
+        },
+        "displayRecord": {
+          "method": {
+            "declaringType": "Microsoft.CodeAnalysis.ISymbol",
+            "name": "ToDisplayString",
+            "metadataToken": 100669752,
+            "parameterTypes": [
+              "Microsoft.CodeAnalysis.SymbolDisplayFormat"
+            ],
+            "returnType": "System.String",
+            "assemblyPath": "C:\\Users\\zcz\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\Microsoft.CodeAnalysis.dll",
+            "assemblySha256": "a11461236d71889c0d7e440e9b08cb2e381f59a16a845648c3809855b6305dcd",
+            "mvid": "bc961ed5-3be6-478b-adaf-34d3f75b70ec"
+          },
+          "attemptCount": 1,
+          "actualInvocationCount": 1,
+          "returned": true,
+          "result": "Lifeline.V3CompiledHostV4.Program",
+          "error": null,
+          "failureStage": null
+        }
+      }
+    },
+    {
+      "id": "single-successful-build-and-emit-helper-loaded-without-main",
+      "pass": true,
+      "detail": {
+        "buildSucceeded": true,
+        "actualEmitInvocations": 1,
+        "mainInvokedByChecker": false,
+        "helperLoadedInChecker": true,
+        "emitCompleted": true,
+        "emitSucceeded": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "20-actual-options-preserve-null-versus-empty",
+      "pass": true,
+      "detail": {
+        "rootCauseOfParentNotRetroactivelyProved": true,
+        "observation": {
+          "stage": "before-unique-compilation-create",
+          "timestamp": "3672523183131",
+          "values": {
+            "moduleName": "guardian-v4.dll",
+            "mainTypeName": "Lifeline.V3CompiledHostV4.Program",
+            "scriptClassName": "Script",
+            "cryptoKeyContainer": "",
+            "cryptoKeyFile": null,
+            "outputKind": "ConsoleApplication",
+            "platform": "X64",
+            "optimizationLevel": "Release",
+            "deterministic": true,
+            "allowUnsafe": false,
+            "nullableContextOptions": "Disable",
+            "publicSign": false,
+            "delaySign": null,
+            "cryptoPublicKeyLength": 0,
+            "checkOverflow": false,
+            "concurrentBuild": true,
+            "reportSuppressedDiagnostics": false,
+            "warningLevel": 4,
+            "generalDiagnosticOption": "Default",
+            "metadataImportOptions": "Public"
+          },
+          "error": null
+        },
+        "typeDistinction": "cryptoKeyContainer is an observed empty string; cryptoKeyFile and delaySign are JSON null"
+      }
+    },
+    {
+      "id": "generated-pe-identity-module-and-entrypoint",
+      "pass": true,
+      "detail": {
+        "assemblyLoadedByAudit": false,
+        "identity": {
+          "name": "Lifeline.V3CompiledHostV4",
+          "version": "0.0.0.0",
+          "mvid": "d76db2ae-9edd-4f9d-bbfd-e56157b9680a",
+          "bytes": 77312,
+          "moduleName": "guardian-v4.dll",
+          "machine": "Amd64",
+          "entryPointToken": 100663297,
+          "corFlags": "ILOnly"
+        },
+        "mainMethodMetadata": {
+          "mvid": "d76db2ae-9edd-4f9d-bbfd-e56157b9680a",
+          "name": "Main",
+          "declaringType": "Lifeline.V3CompiledHostV4.Program",
+          "signatureHex": "0001081D0E",
+          "metadataToken": 100663297,
+          "parameterNames": [
+            "args"
+          ]
+        },
+        "signatureDecoded": "static System.Int32 Main(System.String[])",
+        "sha256": "28a9d8ad3b885695f2ce1b013595176019624bf49f676c1071b95a0013f00d40"
+      }
+    },
+    {
+      "id": "generated-config-exact-three-field-template",
+      "pass": true,
+      "detail": {
+        "config": {
+          "runtimeOptions": {
+            "tfm": "net8.0",
+            "framework": {
+              "name": "Microsoft.NETCore.App",
+              "version": "8.0.21"
+            },
+            "rollForward": "Disable"
+          }
+        },
+        "bytes": 171,
+        "applicationDepsExists": false,
+        "sha256": "cd3e3492100187a5b4bb8388a7956c257f3f8b4b7bf768ae096a37c075dbf9be",
+        "devConfigExists": false
+      }
+    },
+    {
+      "id": "request-manifest-build-and-argument-binding",
+      "pass": true,
+      "detail": {
+        "launchToken": "a05736d25731a1180d600bbc05bc5c0e216317fb911ce8686662c5af320896a6",
+        "requestCreatedEpochMs": 1792759473380,
+        "sourceCount": 401,
+        "requestSha256": "784032ca57c6f582ae893cbe5e3a34f18442b9de412c0a39787a2f4c8469b6a7",
+        "totalRemainingMsArgument": "5405"
+      }
+    },
+    {
+      "id": "191-parent-bootstrap-complete-before-host-spawn",
+      "pass": true,
+      "detail": {
+        "closureComposition": "186 selected bootstrap files plus DLL, runtimeconfig, manifest, build receipt and request",
+        "bootstrap": {
+          "tag": "primary",
+          "startedAtMs": 4.17,
+          "finishedAtMs": 612.7367,
+          "completed": 191,
+          "required": 191,
+          "success": true,
+          "error": null,
+          "requestSha256": "784032ca57c6f582ae893cbe5e3a34f18442b9de412c0a39787a2f4c8469b6a7",
+          "hostSpecSha256": "3b5348f8abbb3fce7d597eb65b5106151e979ce88b1f5a2ee3080c3ba3262914",
+          "removedEnvironmentNames": [],
+          "effectiveResolverEnvironment": {
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_MULTILEVEL_LOOKUP": "0",
+            "DOTNET_ROLL_FORWARD": "Disable",
+            "DOTNET_ROLL_FORWARD_TO_PRERELEASE": "0",
+            "DOTNET_ROOT": "C:\\Program Files\\dotnet",
+            "DOTNET_ROOT_X64": "C:\\Program Files\\dotnet",
+            "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "29-record-raw-journal-chain-and-25-event-copy",
+      "pass": true,
+      "detail": {
+        "method": "Hash exact raw JSON prefix after removing only final sha256 field; preserve original ordering/numeric spelling",
+        "finalHash": "a6bc9e716a5ebbbc713452e9854169d9940202d7fd765c8d55472eb9630f81c2",
+        "rows": [
+          {
+            "computedHash": "9faf09bd1c4ebfa6d13c12a7959aa384475be096c260dd8ffc0a32ef18dc2f99",
+            "storedHash": "9faf09bd1c4ebfa6d13c12a7959aa384475be096c260dd8ffc0a32ef18dc2f99",
+            "kind": "guardian-bootstrap-verified",
+            "elapsedMs": 669.6134,
+            "sequence": 1
+          },
+          {
+            "computedHash": "afeeb75fb8543c5c344161885b13f9c3cdac19519bf156a0002039f0278a6630",
+            "storedHash": "afeeb75fb8543c5c344161885b13f9c3cdac19519bf156a0002039f0278a6630",
+            "kind": "guardian-spawn-bound",
+            "elapsedMs": 680.9054,
+            "sequence": 2
+          },
+          {
+            "computedHash": "30073c6df55fa54a0482dbc7f4299981b413e7f6e7e285b7cb6f4c5ab35dab40",
+            "storedHash": "30073c6df55fa54a0482dbc7f4299981b413e7f6e7e285b7cb6f4c5ab35dab40",
+            "kind": "guardian-event",
+            "elapsedMs": 902.3406,
+            "sequence": 3
+          },
+          {
+            "computedHash": "a09c71ac622b03e0625c3e695194d80fc5e66c5f4e7bc78229659d2d27fd9544",
+            "storedHash": "a09c71ac622b03e0625c3e695194d80fc5e66c5f4e7bc78229659d2d27fd9544",
+            "kind": "guardian-event",
+            "elapsedMs": 915.1491,
+            "sequence": 4
+          },
+          {
+            "computedHash": "51e4ff45af6e40de523429e8a586dea6b07915d53c96276a203b9f2c39746caa",
+            "storedHash": "51e4ff45af6e40de523429e8a586dea6b07915d53c96276a203b9f2c39746caa",
+            "kind": "guardian-event",
+            "elapsedMs": 921.8865,
+            "sequence": 5
+          },
+          {
+            "computedHash": "187243d544048b37e70e066f9e1a43e0e6388c1551329d5c7367b9fd054e09d9",
+            "storedHash": "187243d544048b37e70e066f9e1a43e0e6388c1551329d5c7367b9fd054e09d9",
+            "kind": "guardian-event",
+            "elapsedMs": 929.9025,
+            "sequence": 6
+          },
+          {
+            "computedHash": "49d239a3350dd4200565eadc63fd917a04579580e2486851f2ae99f1a2a6bce9",
+            "storedHash": "49d239a3350dd4200565eadc63fd917a04579580e2486851f2ae99f1a2a6bce9",
+            "kind": "guardian-event",
+            "elapsedMs": 938.7527,
+            "sequence": 7
+          },
+          {
+            "computedHash": "07cae9cb9cbe72c360dafb57ca2130826e8373e09a3af99e81c5b536c5a6d6bb",
+            "storedHash": "07cae9cb9cbe72c360dafb57ca2130826e8373e09a3af99e81c5b536c5a6d6bb",
+            "kind": "guardian-event",
+            "elapsedMs": 946.4422,
+            "sequence": 8
+          },
+          {
+            "computedHash": "83de1e3017e3acecceece0901ade9b39a630b0f6edf3d2452a641bb7393f013c",
+            "storedHash": "83de1e3017e3acecceece0901ade9b39a630b0f6edf3d2452a641bb7393f013c",
+            "kind": "guardian-event",
+            "elapsedMs": 953.6276,
+            "sequence": 9
+          },
+          {
+            "computedHash": "012600a8dbf77300ccb8bbabc4546e4e778b498ae3202a2c13fd71172f92493b",
+            "storedHash": "012600a8dbf77300ccb8bbabc4546e4e778b498ae3202a2c13fd71172f92493b",
+            "kind": "guardian-event",
+            "elapsedMs": 961.6731,
+            "sequence": 10
+          },
+          {
+            "computedHash": "d7a89d0a45a2eb9724e931397c8e2ed73fbb1ef26d794af9b4c99d47b726084f",
+            "storedHash": "d7a89d0a45a2eb9724e931397c8e2ed73fbb1ef26d794af9b4c99d47b726084f",
+            "kind": "guardian-event",
+            "elapsedMs": 969.8969,
+            "sequence": 11
+          },
+          {
+            "computedHash": "aae8040cd5743112667e10d2987734c068a431c2980d0f8eead7012f47ab62c1",
+            "storedHash": "aae8040cd5743112667e10d2987734c068a431c2980d0f8eead7012f47ab62c1",
+            "kind": "guardian-event",
+            "elapsedMs": 978.3695,
+            "sequence": 12
+          },
+          {
+            "computedHash": "607e03ec7842c72c6c05bcdc9f28ee3fc453a7f6f66ad5db958b9490ba329975",
+            "storedHash": "607e03ec7842c72c6c05bcdc9f28ee3fc453a7f6f66ad5db958b9490ba329975",
+            "kind": "guardian-event",
+            "elapsedMs": 1639.8325,
+            "sequence": 13
+          },
+          {
+            "computedHash": "143f601a61fd48fe0e30581e1315027d959b75297c5749e7549caa24685a1ec3",
+            "storedHash": "143f601a61fd48fe0e30581e1315027d959b75297c5749e7549caa24685a1ec3",
+            "kind": "guardian-event",
+            "elapsedMs": 1647.126,
+            "sequence": 14
+          },
+          {
+            "computedHash": "a29966868b2891b4aee6fed0e86e7e981033be23f986dfc43fefba027feae602",
+            "storedHash": "a29966868b2891b4aee6fed0e86e7e981033be23f986dfc43fefba027feae602",
+            "kind": "guardian-event",
+            "elapsedMs": 1820.9171,
+            "sequence": 15
+          },
+          {
+            "computedHash": "a43eedd738f7afa75ba379454deafb483565fd4e5ec9f798a8ce836f1afa5fe5",
+            "storedHash": "a43eedd738f7afa75ba379454deafb483565fd4e5ec9f798a8ce836f1afa5fe5",
+            "kind": "guardian-event",
+            "elapsedMs": 1829.8897,
+            "sequence": 16
+          },
+          {
+            "computedHash": "315ea37fe7e8b8ea83ea5e6a220b96725e3df6296bd50230cb10900a0f883491",
+            "storedHash": "315ea37fe7e8b8ea83ea5e6a220b96725e3df6296bd50230cb10900a0f883491",
+            "kind": "guardian-event",
+            "elapsedMs": 1871.145,
+            "sequence": 17
+          },
+          {
+            "computedHash": "16f9208592fd096a2de53a797b869719ed8a29b8e50a959cc6ecb8a51097a079",
+            "storedHash": "16f9208592fd096a2de53a797b869719ed8a29b8e50a959cc6ecb8a51097a079",
+            "kind": "guardian-event",
+            "elapsedMs": 1879.5349,
+            "sequence": 18
+          },
+          {
+            "computedHash": "ce222b18d433d0ec6aab1a48f6007f9b847de705a4b5d2004cf321bd719ebe8a",
+            "storedHash": "ce222b18d433d0ec6aab1a48f6007f9b847de705a4b5d2004cf321bd719ebe8a",
+            "kind": "guardian-event",
+            "elapsedMs": 1888.0013,
+            "sequence": 19
+          },
+          {
+            "computedHash": "e0503740b61ac3afa7dc187288b963e6c760cd244b0f3a736007e5a6317a2135",
+            "storedHash": "e0503740b61ac3afa7dc187288b963e6c760cd244b0f3a736007e5a6317a2135",
+            "kind": "guardian-event",
+            "elapsedMs": 1895.2829,
+            "sequence": 20
+          },
+          {
+            "computedHash": "3547f21209127e41286b8d63b5aeda5e0470f6d3526da879b7571c1fbba2352c",
+            "storedHash": "3547f21209127e41286b8d63b5aeda5e0470f6d3526da879b7571c1fbba2352c",
+            "kind": "guardian-event",
+            "elapsedMs": 1902.9978,
+            "sequence": 21
+          },
+          {
+            "computedHash": "2d323d891f145a2d01724b0211ac451e263671af81210ef6ba7d25d27e48cd6c",
+            "storedHash": "2d323d891f145a2d01724b0211ac451e263671af81210ef6ba7d25d27e48cd6c",
+            "kind": "guardian-event",
+            "elapsedMs": 1910.8716,
+            "sequence": 22
+          },
+          {
+            "computedHash": "efc0a41de9177bf2bcb7baec2bc17b5014e3aa1b27cd35ad9e66d5d043fe1cd8",
+            "storedHash": "efc0a41de9177bf2bcb7baec2bc17b5014e3aa1b27cd35ad9e66d5d043fe1cd8",
+            "kind": "guardian-event",
+            "elapsedMs": 1918.6409,
+            "sequence": 23
+          },
+          {
+            "computedHash": "6c29af1621120df2e814acaef3ba199eba196acfb34d27cdc1f059be732eaeff",
+            "storedHash": "6c29af1621120df2e814acaef3ba199eba196acfb34d27cdc1f059be732eaeff",
+            "kind": "guardian-event",
+            "elapsedMs": 1927.0361,
+            "sequence": 24
+          },
+          {
+            "computedHash": "b7d2c2cdf2df93ec915b593534f81ebca32bf57688391df707f6305d97584c08",
+            "storedHash": "b7d2c2cdf2df93ec915b593534f81ebca32bf57688391df707f6305d97584c08",
+            "kind": "guardian-event",
+            "elapsedMs": 1935.3205,
+            "sequence": 25
+          },
+          {
+            "computedHash": "4a07aa44b033201bdefbc9757138710bb01e9877ef9a914eae5be288fa56aa95",
+            "storedHash": "4a07aa44b033201bdefbc9757138710bb01e9877ef9a914eae5be288fa56aa95",
+            "kind": "guardian-event",
+            "elapsedMs": 1948.0089,
+            "sequence": 26
+          },
+          {
+            "computedHash": "8caaa7ce047d41e950e497a7c6ce7ed82f3e3ae91ff73e37160f31d60c1c541a",
+            "storedHash": "8caaa7ce047d41e950e497a7c6ce7ed82f3e3ae91ff73e37160f31d60c1c541a",
+            "kind": "guardian-event",
+            "elapsedMs": 1956.4307,
+            "sequence": 27
+          },
+          {
+            "computedHash": "c3edc662dfb87617512d080d2ab00e98cde6c1c50a30084e39955b24f7f2b2a8",
+            "storedHash": "c3edc662dfb87617512d080d2ab00e98cde6c1c50a30084e39955b24f7f2b2a8",
+            "kind": "guardian-held-handle-exit-proof",
+            "elapsedMs": 2868.5835,
+            "sequence": 28
+          },
+          {
+            "computedHash": "a6bc9e716a5ebbbc713452e9854169d9940202d7fd765c8d55472eb9630f81c2",
+            "storedHash": "a6bc9e716a5ebbbc713452e9854169d9940202d7fd765c8d55472eb9630f81c2",
+            "kind": "guardian-held-handle-exit-proof",
+            "elapsedMs": 2879.6387,
+            "sequence": 29
+          }
+        ],
+        "mismatches": []
+      }
+    },
+    {
+      "id": "one-dotnet-process-two-held-witness-exit-observations",
+      "pass": true,
+      "detail": {
+        "exitProofs": [
+          {
+            "tag": "primary",
+            "pid": 79748,
+            "creationFileTime": "134372330741514419",
+            "handleKind": "independent-witness",
+            "waitMilliseconds": 0,
+            "waitReturned": true,
+            "signaled": true,
+            "exitCode": 1,
+            "error": null,
+            "elapsedMs": 2867.5617,
+            "status": "EXIT_OBSERVED"
+          },
+          {
+            "tag": "primary",
+            "pid": 79748,
+            "creationFileTime": "134372330741514419",
+            "handleKind": "independent-witness",
+            "waitMilliseconds": 0,
+            "waitReturned": true,
+            "signaled": true,
+            "exitCode": 1,
+            "error": null,
+            "elapsedMs": 2879.5053,
+            "status": "EXIT_OBSERVED"
+          }
+        ],
+        "interpretation": "Two exact-handle observations of one process; not two spawns",
+        "firstGenericExitObservedMs": 2865.0637,
+        "spawn": {
+          "assemblyPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\build\\guardian-v4.dll",
+          "fallbackTargetMs": 5000,
+          "pid": 79748,
+          "creationFileTime": "134372330741514419",
+          "imagePath": "C:\\Program Files\\dotnet\\dotnet.exe",
+          "tag": "primary",
+          "runtimeConfigPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\build\\guardian-v4.runtimeconfig.json"
+        },
+        "forcedObserverTermination": false,
+        "finalExitProof": {
+          "tag": "primary",
+          "pid": 79748,
+          "creationFileTime": "134372330741514419",
+          "handleKind": "independent-witness",
+          "waitMilliseconds": 0,
+          "waitReturned": true,
+          "signaled": true,
+          "exitCode": 1,
+          "error": null,
+          "elapsedMs": 2879.5053,
+          "status": "EXIT_OBSERVED"
+        }
+      }
+    },
+    {
+      "id": "main-source-hashes-host-identity-and-ready-observed",
+      "pass": true,
+      "detail": {
+        "nativeModuleMismatches": [],
+        "hostIdentityEvent": {
+          "event": "HOST_IDENTITY_OBSERVED",
+          "phase": "executing-image",
+          "dotnetPath": "C:\\Program Files\\dotnet\\dotnet.exe",
+          "assemblyPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\build\\guardian-v4.dll",
+          "assemblySha256": "28a9d8ad3b885695f2ce1b013595176019624bf49f676c1071b95a0013f00d40",
+          "runtimeConfigPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\build\\guardian-v4.runtimeconfig.json",
+          "runtimeConfigSha256": "cd3e3492100187a5b4bb8388a7956c257f3f8b4b7bf768ae096a37c075dbf9be",
+          "hostSpecSha256": "3b5348f8abbb3fce7d597eb65b5106151e979ce88b1f5a2ee3080c3ba3262914",
+          "manifestSha256": "a965b3852c07c394fedbd3216a4126f1a3f0ceb791aa55ce555924fdaa74d227",
+          "runToken": "4373dc7e63c4667d8831c2ca4b2fb219563932fa6b7d87d2ea8a9041393e6113",
+          "runRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\cases\\01-normal\\run",
+          "requestSha256": "784032ca57c6f582ae893cbe5e3a34f18442b9de412c0a39787a2f4c8469b6a7",
+          "fixture": true,
+          "realCostAdmitted": false,
+          "frameworkDescription": ".NET 8.0.21",
+          "runtimeVersion": "8.0.21",
+          "coreLibPath": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\8.0.21\\System.Private.CoreLib.dll",
+          "nativeModules": [
+            {
+              "path": "C:\\Program Files\\dotnet\\host\\fxr\\8.0.21\\hostfxr.dll",
+              "sha256": "69e3090ca4433d38b148a1375e66465078814ddadab57858410bee132458ceaa",
+              "observed": true
+            },
+            {
+              "path": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\8.0.21\\hostpolicy.dll",
+              "sha256": "6d7198628da312bab62b02da73dadccc5a37659c8f0f21e4b9ed4d0e8ea8400d",
+              "observed": true
+            },
+            {
+              "path": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\8.0.21\\coreclr.dll",
+              "sha256": "558f66ef034a194169137dbcfbbdb6f4c82d4af69fc0da545cc4dbb111e0ded2",
+              "observed": true
+            }
+          ],
+          "environment": {
+            "DOTNET_ROOT": "C:\\Program Files\\dotnet",
+            "DOTNET_ROOT_X64": "C:\\Program Files\\dotnet",
+            "DOTNET_MULTILEVEL_LOOKUP": "0",
+            "DOTNET_ROLL_FORWARD": "Disable",
+            "DOTNET_ROLL_FORWARD_TO_PRERELEASE": "0",
+            "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+            "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1"
+          },
+          "rootCreated": false,
+          "entryResumed": false,
+          "noDispatch": true,
+          "token": "a05736d25731a1180d600bbc05bc5c0e216317fb911ce8686662c5af320896a6",
+          "originTimestamp": "3672557053513",
+          "timestamp": "3672575544748",
+          "timestampFrequency": 10000000,
+          "elapsedMs": 1849.1235,
+          "hostProtocolVersion": 4,
+          "coreProtocolVersion": 3
+        },
+        "eventCount": 25,
+        "readyEvent": {
+          "jobFlags": 8192,
+          "jobHandleInheritable": false,
+          "atomicJobListRequired": true,
+          "deadlineArmed": true,
+          "stopAtMs": 2000,
+          "killAtMs": 4000,
+          "totalMs": 6000,
+          "requestSha256": "784032ca57c6f582ae893cbe5e3a34f18442b9de412c0a39787a2f4c8469b6a7",
+          "event": "READY",
+          "token": "a05736d25731a1180d600bbc05bc5c0e216317fb911ce8686662c5af320896a6",
+          "phase": "ready",
+          "originTimestamp": "3672557053513",
+          "timestamp": "3672575809524",
+          "timestampFrequency": 10000000,
+          "elapsedMs": 1875.6011
+        },
+        "eventClockOrNoDispatchMismatches": [],
+        "childObservationIsIndependentParentObservation": false,
+        "sourceHashEnd": {
+          "event": "GUARDIAN_PHASE",
+          "phase": "source-hash",
+          "edge": "end",
+          "detail": "",
+          "sourceHashProgress": {
+            "total": 401,
+            "completed": 401,
+            "elapsedMs": 672.1747,
+            "lastCompletedPath": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-compiled-host-v4d.runtimeconfig.json",
+            "maxItemPath": "C:\\Program Files\\nodejs\\node.exe",
+            "maxItemMs": 217.2154,
+            "currentItemStartedTimestamp": "3672573369375",
+            "currentItemFinishedTimestamp": "3672573370481"
+          },
+          "rootCreated": false,
+          "entryResumed": false,
+          "noDispatch": true,
+          "token": "a05736d25731a1180d600bbc05bc5c0e216317fb911ce8686662c5af320896a6",
+          "originTimestamp": "3672557053513",
+          "timestamp": "3672573370833",
+          "timestampFrequency": 10000000,
+          "elapsedMs": 1631.732,
+          "hostProtocolVersion": 4,
+          "coreProtocolVersion": 3
+        }
+      }
+    },
+    {
+      "id": "parent-native-module-rejection-is-not-full-runtime-acceptance",
+      "pass": true,
+      "detail": {
+        "missingVsWrongPathVsObservationRaceProved": false,
+        "firstFailingModuleProved": false,
+        "childNativeModuleReports": [
+          {
+            "path": "C:\\Program Files\\dotnet\\host\\fxr\\8.0.21\\hostfxr.dll",
+            "sha256": "69e3090ca4433d38b148a1375e66465078814ddadab57858410bee132458ceaa",
+            "observed": true
+          },
+          {
+            "path": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\8.0.21\\hostpolicy.dll",
+            "sha256": "6d7198628da312bab62b02da73dadccc5a37659c8f0f21e4b9ed4d0e8ea8400d",
+            "observed": true
+          },
+          {
+            "path": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\8.0.21\\coreclr.dll",
+            "sha256": "558f66ef034a194169137dbcfbbdb6f4c82d4af69fc0da545cc4dbb111e0ded2",
+            "observed": true
+          }
+        ],
+        "parentSuccessfulModuleObservation": false,
+        "failingSource": "web/tools/experiments/verify-v3-cost-compiled-host-v4d.ps1:589",
+        "missingEvidence": "The failing required module name, match count and observed paths were not recorded before the assertion. Actual parent module enumeration results cannot be reconstructed from the sealed record."
+      }
+    },
+    {
+      "id": "guardian-ready-admission-closed-with-no-node-dispatch",
+      "pass": true,
+      "detail": {
+        "rawReportSha256": "c77fd86e15811a2e0f3bf16e17cee5c458a7d4a7b42ff9391f1885769aed99ec",
+        "rawReportObservedByCheckerCloseProtocol": false,
+        "scope": "Raw report exists and is independently parsed by audit; checker reportClosedObservedMs is null and no REPORT_CLOSED guardian event was consumed.",
+        "guardianReport": {
+          "schema": "lifeline-v3-cost-job-guardian-v3",
+          "status": "FAIL_JOB_GUARDIAN",
+          "mode": "normal",
+          "fixture": true,
+          "token": "a05736d25731a1180d600bbc05bc5c0e216317fb911ce8686662c5af320896a6",
+          "originEpochMs": 1792759473533,
+          "originTimestamp": "3672557053513",
+          "timestampFrequency": 10000000,
+          "advertisedRemainingMsAtSpawn": 5405,
+          "totalMs": 6000,
+          "stopAtMs": 2000,
+          "killAtMs": 4000,
+          "requestSha256": "784032ca57c6f582ae893cbe5e3a34f18442b9de412c0a39787a2f4c8469b6a7",
+          "assemblyPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\build\\guardian-v4.dll",
+          "assemblySha256": "28a9d8ad3b885695f2ce1b013595176019624bf49f676c1071b95a0013f00d40",
+          "buildReceiptPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\build\\build-receipt.json",
+          "buildReceiptSha256": "9e50c37cce6729df4ecafbfa4245692da5c038df508172de7514e34cc952bd88",
+          "manifestSha256": "a965b3852c07c394fedbd3216a4126f1a3f0ceb791aa55ce555924fdaa74d227",
+          "suiteRunToken": "4373dc7e63c4667d8831c2ca4b2fb219563932fa6b7d87d2ea8a9041393e6113",
+          "phase": "ready",
+          "failurePhase": "ready",
+          "originalFailure": "Await observer post-load ACK_READY: original admission closed",
+          "noDispatch": true,
+          "atomicJobListRequired": true,
+          "jobFlags": 8192,
+          "jobHandleInheritable": false,
+          "rootCreated": false,
+          "entryResumed": false,
+          "resumeAccepted": false,
+          "observerReadyAck": false,
+          "observerRootHandleAck": false,
+          "observerTreeHandlesAck": false,
+          "expectedMembers": 1,
+          "bindings": [],
+          "heldHandleExits": [],
+          "createCallStartedAtMs": 0,
+          "createReturnedAtMs": 0,
+          "resumeCallStartedAtMs": 0,
+          "resumeReturnedAtMs": 0,
+          "lateCreateReturn": false,
+          "lateResumeReturn": false,
+          "mainAbortTerminateCalled": false,
+          "mainAbortTerminateSucceeded": false,
+          "jobCloseAttempted": true,
+          "jobCloseSucceeded": true,
+          "lastActiveProcesses": 0,
+          "lastTotalProcesses": 0,
+          "terminateJobCalled": true,
+          "terminateJobSucceeded": true,
+          "terminateAtMs": 2002.1491,
+          "terminateError": null,
+          "syntheticBlockedStopHandler": false,
+          "stopHandlerStarted": true,
+          "stopHandlerAtMs": 2001.5447,
+          "stopAttempted": true,
+          "stopAttemptAtMs": 2001.5476,
+          "stopWritten": false,
+          "stopError": null,
+          "syntheticSlowAudit": false,
+          "syntheticAuditStarted": false,
+          "auditHandlerAtMs": 0,
+          "syntheticAuditCompleted": false,
+          "auditError": null,
+          "stdinEof": false,
+          "cancelReason": "MAIN_FAILURE",
+          "error": "Await observer post-load ACK_READY: original admission closed",
+          "elapsedBeforeReportWriteMs": 2003.772,
+          "realCostAdmitted": false,
+          "arbitraryTreeCoverage": false,
+          "timingGuarantee": false
+        }
+      }
+    },
+    {
+      "id": "one-failed-closed-case-no-node-and-four-unreached-cases",
+      "pass": true,
+      "detail": {
+        "controlledNodeProcesses": 0,
+        "unreachedCases": [
+          "02-stress",
+          "03-host-before-resume",
+          "04-host-after-resume",
+          "05-admission-rejections"
+        ],
+        "suiteCleanupJournalExists": false,
+        "guardianReportExists": true,
+        "stopContents": "Independent mechanism STOP at original boundary.\n",
+        "passedCases": 0,
+        "freshDotnetProcesses": 1,
+        "closedFailedCases": 1,
+        "runFiles": [
+          "guardian.json",
+          "request.json",
+          "STOP"
+        ],
+        "completedCasesRecorded": 1
+      }
+    },
+    {
+      "id": "ten-stdout-events-match-outer-and-checker-phases",
+      "pass": true,
+      "detail": {
+        "stderrBytes": 0,
+        "eventCount": 10,
+        "phaseNames": [
+          "BUILD_PREPARATION_STARTED",
+          "BEFORE_UNIQUE_ROSLYN_EMIT",
+          "AFTER_UNIQUE_ROSLYN_EMIT",
+          "POST_BUILD_INPUT_CHECK_START",
+          "POST_BUILD_INPUT_CHECK_END",
+          "OUTPUT_LOAD_START",
+          "OUTPUT_LOAD_END"
+        ]
+      }
+    },
+    {
+      "id": "closed-build-case-suite-raw-hash-chain",
+      "pass": true,
+      "detail": {
+        "buildSha256": "9e50c37cce6729df4ecafbfa4245692da5c038df508172de7514e34cc952bd88",
+        "checkerSha256": "b54d698178533e9b7ef070f08e1a6849f759cd3f4f5d29a3eda8955f61535ca8",
+        "buildClosedAtCheckerMs": 8220.4846,
+        "suiteClosedAtCheckerMs": 11453.5357,
+        "manifestSha256": "a965b3852c07c394fedbd3216a4126f1a3f0ceb791aa55ce555924fdaa74d227",
+        "normalCaseSha256": "23f52e9a899aec66c89f9cbb81e87b1a80b6a3b08ce0014d9ca1d6337a3de58b",
+        "caseClosedAtCaseMs": 2953.7966
+      }
+    },
+    {
+      "id": "checker-builder-retained-process-exit",
+      "pass": true,
+      "detail": {
+        "creationFileTime": "134372330643011514",
+        "observer": "Original outer retained Diagnostics.Process; audit reads the original observation and frozen observer source",
+        "exitObservedAtOuterMs": 14900.261,
+        "imagePath": "C:\\Users\\zcz\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe",
+        "imageSha256": "362a356ce7f0940ec74f73a8fc2c990a2cc24a38a11c90bbd8eca947110ad139",
+        "pid": 76324,
+        "exitCode": 1,
+        "forcedStop": false
+      }
+    },
+    {
+      "id": "unchanged-suite-and-case-budget-contract",
+      "pass": true,
+      "detail": {
+        "mismatches": [],
+        "caseDeadlinesExercisedAsSuccessfulLifecycle": false,
+        "budgets": {
+          "suiteTotalMs": 60000,
+          "strictReportAndExitLimitMs": 6000,
+          "jobKillAtMs": 4000,
+          "finalReserveMs": 3000,
+          "suiteKillAtMs": 55000,
+          "automaticRetries": 0,
+          "stopAtMs": 2000,
+          "caseTotalMs": 6000,
+          "observerKillAtMs": 5000
+        },
+        "originalDeadlineEpochMs": 1792759521965,
+        "originalStartedEpochMs": 1792759461965
+      }
+    },
+    {
+      "id": "causal-qpc-order-and-failed-case-closure",
+      "pass": true,
+      "detail": {
+        "buildReceiptIntervalMs": 4773.8507,
+        "caseClosedExternalQpcMs": 2992.4451,
+        "outerOriginTimestamp": "3672441359776",
+        "caseOriginTimestamp": "3672557053513",
+        "buildFinishedTimestamp": "3672552935786",
+        "mismatches": [],
+        "caseReportBeforeWriteMs": 2936.5102,
+        "buildIntervalIsPureEmitTime": false,
+        "checkerOriginTimestamp": "3672473000461",
+        "caseClosedLocalMs": 2953.7966,
+        "outerReceiveTimesMs": [
+          6414.5852,
+          9572.4782,
+          10515.7628,
+          10803.9117,
+          11124.7427,
+          11170.1067,
+          11201.9004,
+          11389.8325,
+          14559.4878,
+          14618.7349
+        ],
+        "buildCloseReceivedBeforeCaseOriginMs": 177.2277,
+        "frequency": 10000000,
+        "note": "Closure is of a failed preparation case, not AI latency or passing lifecycle timing",
+        "buildStartedTimestamp": "3672505197279"
+      }
+    },
+    {
+      "id": "six-compact-original-byte-copies",
+      "pass": true,
+      "detail": {
+        "copies": [
+          {
+            "match": true,
+            "copy": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-manifest.json",
+            "sha256": "a965b3852c07c394fedbd3216a4126f1a3f0ceb791aa55ce555924fdaa74d227",
+            "original": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1/manifest.json",
+            "bytes": 420670
+          },
+          {
+            "match": true,
+            "copy": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-envelope.json",
+            "sha256": "b3c7594006644fc315a798e2850600372f86e56b29081c506f3e0d0284b73d26",
+            "original": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1/gate-envelope.json",
+            "bytes": 301
+          },
+          {
+            "match": true,
+            "copy": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-checker.json",
+            "sha256": "b54d698178533e9b7ef070f08e1a6849f759cd3f4f5d29a3eda8955f61535ca8",
+            "original": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1/gate-result.json",
+            "bytes": 78467
+          },
+          {
+            "match": true,
+            "copy": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-build.json",
+            "sha256": "9e50c37cce6729df4ecafbfa4245692da5c038df508172de7514e34cc952bd88",
+            "original": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1/build/build-receipt.json",
+            "bytes": 241436
+          },
+          {
+            "match": true,
+            "copy": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-normal-case.json",
+            "sha256": "23f52e9a899aec66c89f9cbb81e87b1a80b6a3b08ce0014d9ca1d6337a3de58b",
+            "original": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\cases\\01-normal\\result.json",
+            "bytes": 17893
+          },
+          {
+            "match": true,
+            "copy": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-guardian.json",
+            "sha256": "c77fd86e15811a2e0f3bf16e17cee5c458a7d4a7b42ff9391f1885769aed99ec",
+            "original": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1/cases/01-normal/run/guardian.json",
+            "bytes": 2434
+          }
+        ]
+      }
+    },
+    {
+      "id": "outer-close-tool-transcription-boundary",
+      "pass": true,
+      "detail": {
+        "outerCloseElapsedMs": 16275.413,
+        "observationKind": "root-transcription-of-exec-tool-results-not-independent-logger",
+        "note": "Root transcription of exec/write_stdin results; distinct from retained checker and dotnet witness exit evidence",
+        "outerToolExitCode": 1,
+        "independentOuterExitLogger": false
+      }
+    },
+    {
+      "id": "preparer-tool-transcription-consistency",
+      "pass": true,
+      "detail": {
+        "scope": "Metadata-only preparer snapshot; later unique gate compiled successfully",
+        "record": {
+          "sourceCopies": 9,
+          "compilerInputCount": 174,
+          "sha256": "a965b3852c07c394fedbd3216a4126f1a3f0ceb791aa55ce555924fdaa74d227",
+          "sourceCount": 401,
+          "retainedSourceCount": 183,
+          "compilationExecuted": false,
+          "run": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1",
+          "manifest": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-manifest.json",
+          "executionStarted": false,
+          "activeImplementationReferences": 168,
+          "bootstrapFiles": 186,
+          "targetRuntimeFiles": 184
+        }
+      }
+    },
+    {
+      "id": "no-mechanism-or-business-promotion",
+      "pass": true,
+      "detail": {
+        "outerStatus": "FAIL_V4D_COMPILED_HOST_OUTER",
+        "productionPromoted": false,
+        "checkerStatus": "FAIL_MECHANISM",
+        "trainingUpdates": 0,
+        "passedCases": 0,
+        "gameDispatchCount": 0,
+        "strengthVerified": false,
+        "timingGuarantee": false,
+        "closedFailedCases": 1,
+        "realCostAdmitted": false
+      }
+    }
+  ],
+  "rawEvidenceFiles": [
+    {
+      "bytes": 420670,
+      "sha256": "a965b3852c07c394fedbd3216a4126f1a3f0ceb791aa55ce555924fdaa74d227",
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-manifest.json"
+    },
+    {
+      "bytes": 10719,
+      "sha256": "57264192b6613b5f47451b125a17bae12ebf52600e5ad89a8be61320b055a659",
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-outer.json"
+    },
+    {
+      "bytes": 301,
+      "sha256": "b3c7594006644fc315a798e2850600372f86e56b29081c506f3e0d0284b73d26",
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-envelope.json"
+    },
+    {
+      "bytes": 78467,
+      "sha256": "b54d698178533e9b7ef070f08e1a6849f759cd3f4f5d29a3eda8955f61535ca8",
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-checker.json"
+    },
+    {
+      "bytes": 241436,
+      "sha256": "9e50c37cce6729df4ecafbfa4245692da5c038df508172de7514e34cc952bd88",
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-build.json"
+    },
+    {
+      "bytes": 17893,
+      "sha256": "23f52e9a899aec66c89f9cbb81e87b1a80b6a3b08ce0014d9ca1d6337a3de58b",
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-normal-case.json"
+    },
+    {
+      "bytes": 3461,
+      "sha256": "000bcd97217e94df9660a4db01ad843770a40efe758462a1f1996b67debef04f",
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-execution-observation.json"
+    },
+    {
+      "bytes": 420670,
+      "sha256": "a965b3852c07c394fedbd3216a4126f1a3f0ceb791aa55ce555924fdaa74d227",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\manifest.json"
+    },
+    {
+      "bytes": 301,
+      "sha256": "b3c7594006644fc315a798e2850600372f86e56b29081c506f3e0d0284b73d26",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\gate-envelope.json"
+    },
+    {
+      "bytes": 78467,
+      "sha256": "b54d698178533e9b7ef070f08e1a6849f759cd3f4f5d29a3eda8955f61535ca8",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\gate-result.json"
+    },
+    {
+      "bytes": 241436,
+      "sha256": "9e50c37cce6729df4ecafbfa4245692da5c038df508172de7514e34cc952bd88",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\build\\build-receipt.json"
+    },
+    {
+      "bytes": 5540,
+      "sha256": "0c9dcb256f352b70f051fb6eacde792ffd093ca34fb4485b58ed9020d76371fa",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\gate.stdout.log"
+    },
+    {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\gate.stderr.log"
+    },
+    {
+      "bytes": 77312,
+      "sha256": "28a9d8ad3b885695f2ce1b013595176019624bf49f676c1071b95a0013f00d40",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\build\\guardian-v4.dll"
+    },
+    {
+      "bytes": 171,
+      "sha256": "cd3e3492100187a5b4bb8388a7956c257f3f8b4b7bf768ae096a37c075dbf9be",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\build\\guardian-v4.runtimeconfig.json"
+    },
+    {
+      "bytes": 17893,
+      "sha256": "23f52e9a899aec66c89f9cbb81e87b1a80b6a3b08ce0014d9ca1d6337a3de58b",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\cases\\01-normal\\result.json"
+    },
+    {
+      "bytes": 21235,
+      "sha256": "9f1f0796781837eafaee31d6bcbac196ee018c81050d2cdd6952ab6ae8d58799",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\cases\\01-normal\\journal.ndjson"
+    },
+    {
+      "bytes": 74144,
+      "sha256": "784032ca57c6f582ae893cbe5e3a34f18442b9de412c0a39787a2f4c8469b6a7",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\cases\\01-normal\\run\\request.json"
+    },
+    {
+      "bytes": 2434,
+      "sha256": "c77fd86e15811a2e0f3bf16e17cee5c458a7d4a7b42ff9391f1885769aed99ec",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\cases\\01-normal\\run\\guardian.json"
+    },
+    {
+      "bytes": 2434,
+      "sha256": "c77fd86e15811a2e0f3bf16e17cee5c458a7d4a7b42ff9391f1885769aed99ec",
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-guardian.json"
+    },
+    {
+      "bytes": 49,
+      "sha256": "160972ee1ec933ced00b21f9274bb14d00cb433a5c7f68d9e147c4264cb3d91d",
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\cases\\01-normal\\run\\STOP"
+    }
+  ],
+  "strictJsonFilesRead": [
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-manifest.json",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1/build/build-receipt.json",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1/gate-result.json",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-outer.json",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1/gate-envelope.json",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1/manifest.json",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4c-r1-manifest.json",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v3-r1-manifest.json",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\cases\\01-normal\\result.json",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\cases\\01-normal\\run\\request.json",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-execution-observation.json",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\build\\guardian-v4.runtimeconfig.json",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1\\cases\\01-normal\\run\\guardian.json",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-envelope.json",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-checker.json",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-build.json",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-normal-case.json",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4d-r1/cases/01-normal/run/guardian.json",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-compiled-host-v4d-r1-guardian.json"
+  ],
+  "auditMethods": [
+    "Strict UTF-8 decoding and recursive duplicate-key rejection for JSON evidence; typed structural comparison.",
+    "SHA256 over original bytes for every 401-entry source-map file, all nine immutable copies, compact/raw receipt pairs, generated DLL/config, request, guardian report and logs.",
+    "Read-only AssemblyName/PEReader metadata validation of compiler/reference identities, generated PE module/entry point and recorded method metadata; no assembly or candidate API invocation by this audit.",
+    "Recompute every journal row hash from its exact original JSON prefix with only the final sha256 field removed; verify sequence, previous hash, increasing timestamps and final seal.",
+    "Compare ten stdout events with outer-received payloads and checker phases, then bind build/case/suite closure hashes and cross-process QPC order.",
+    "Compare child self-reported identity with the frozen manifest while explicitly preserving the failed parent independent-native-observation boundary.",
+    "Parse the root execution observation only as a transcription. Keep its outer closure/exit evidence separate from held-handle observations."
+  ],
+  "auditImplementationCorrection": "An initial audit-only event-shape check assumed READY included rootCreated/entryResumed/noDispatch. READY has a different frozen schema. The read-only audit check was corrected to validate those fields when present, while separately proving no Node dispatch from the guardian report, absent member bindings and absent create/resume calls. No candidate/evidence bytes were changed.",
+  "disposition": "Execution remains FAIL/CLOSED with no retry. Preserve this run and every prior run. No real-cost, recovery calibration, model-training, strength, deployment or universal one-second admission follows from this evidence audit.",
+  "selfHashBinding": false
+}

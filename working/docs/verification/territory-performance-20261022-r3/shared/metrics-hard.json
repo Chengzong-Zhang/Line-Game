@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "scope": "Instrumented deterministic operation counts; no timing claim",
+  "hashes": {
+    "baseline": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "current": "40e012770ea36741099b4a4db02b6ebea4419a5df3ef05639872a74e73f2164e"
+  },
+  "instrumentedHashes": {
+    "baseline": "ac463e5d1a74eaf36565df6ee0d2ab48023875c05b3fb6e95a2c24ef415b15f9",
+    "current": "cce54167dd54b70e0a4904e5330f27993f6895019988298ec85bbbc8f43352b9"
+  },
+  "cases": [
+    {
+      "name": "dispersed-hexagon-15-six",
+      "baseline": {
+        "candidateSides": 203705,
+        "floodCalls": 174248,
+        "wallDuplicate": 135097,
+        "cycleRejected": 0,
+        "areaRejected": 66542,
+        "friendlyRejected": 1190,
+        "enemyRejected": 0
+      },
+      "candidate": {
+        "candidateSides": 88168,
+        "floodCalls": 125128,
+        "wallDuplicate": 58919,
+        "cycleRejected": 0,
+        "areaRejected": 27375,
+        "friendlyRejected": 998,
+        "enemyRejected": 0
+      }
+    }
+  ]
+}

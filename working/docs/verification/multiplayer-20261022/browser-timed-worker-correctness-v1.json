@@ -1,0 +1,70 @@
+{
+  "status": "PASS_DIAGNOSTIC_WORKER_QUEUE_AND_TIMESTAMPS",
+  "hashes": {
+    "tests/multiplayer-timed-worker.mjs": "05b76b128908537c5e7310789cac9fa5a1f2d2e59836b11385eac03205ae65c2",
+    "AIWorker.js": "06ea847818f03d1f06368000a7f4f63bdde9179d075977e519fcc72244356926",
+    "MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914"
+  },
+  "checks": [
+    "request posted before import is delivered once",
+    "warm request delivered once",
+    "identity-bound READY before RESULT",
+    "ordered finite timestamps",
+    "same deterministic real moves",
+    "caller state unchanged"
+  ],
+  "timing": [
+    {
+      "requestId": 8101,
+      "type": "READY",
+      "workerTiming": {
+        "bootEpochMs": 1792690763163.3447,
+        "loadedEpochMs": 1792690763237.29,
+        "receivedEpochMs": 1792690763237.8022,
+        "dispatchedEpochMs": 1792690763237.8372,
+        "readySentEpochMs": 1792690763279.2834,
+        "sentEpochMs": 1792690763279.2834
+      }
+    },
+    {
+      "requestId": 8101,
+      "type": "RESULT",
+      "workerTiming": {
+        "bootEpochMs": 1792690763163.3447,
+        "loadedEpochMs": 1792690763237.29,
+        "receivedEpochMs": 1792690763237.8022,
+        "dispatchedEpochMs": 1792690763237.8372,
+        "readySentEpochMs": 1792690763279.2834,
+        "sentEpochMs": 1792690763286.637,
+        "resources": []
+      }
+    },
+    {
+      "requestId": 8102,
+      "type": "READY",
+      "workerTiming": {
+        "bootEpochMs": 1792690763163.3447,
+        "loadedEpochMs": 1792690763237.29,
+        "receivedEpochMs": 1792690763289.3027,
+        "dispatchedEpochMs": 1792690763289.311,
+        "readySentEpochMs": 1792690763289.771,
+        "sentEpochMs": 1792690763289.771
+      }
+    },
+    {
+      "requestId": 8102,
+      "type": "RESULT",
+      "workerTiming": {
+        "bootEpochMs": 1792690763163.3447,
+        "loadedEpochMs": 1792690763237.29,
+        "receivedEpochMs": 1792690763289.3027,
+        "dispatchedEpochMs": 1792690763289.311,
+        "readySentEpochMs": 1792690763289.771,
+        "sentEpochMs": 1792690763292.134,
+        "resources": []
+      }
+    }
+  ],
+  "limit": "Instrumentation correctness in native Node Workers; not browser latency acceptance."
+}

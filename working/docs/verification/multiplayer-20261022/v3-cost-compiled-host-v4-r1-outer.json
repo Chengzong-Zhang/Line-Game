@@ -1,0 +1,102 @@
+{
+  "schema": "lifeline-v3-cost-compiled-host-outer-v4",
+  "status": "FAIL_V4_COMPILED_HOST_OUTER",
+  "fixture": true,
+  "run": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4-r1",
+  "startedEpochMs": 1792753074546,
+  "originalDeadlineEpochMs": 1792753134546,
+  "originTimestamp": "3608567166806",
+  "timestampFrequency": 10000000,
+  "maximumTotalMs": 60000,
+  "forcedStopAtMs": 55000,
+  "manifestSha256": "f04b9f8fe604c5112312f35edf5f0a58026a94981faa10b0a8157d7512f8874f",
+  "realCostAdmitted": false,
+  "calibrationComplete": false,
+  "teacherQualified": false,
+  "compilerContract": "one-direct-roslyn-emit-inside-original-suite-envelope",
+  "coldContract": "fresh-dotnet-process-no-entry-warmup",
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "processDispatched": true,
+  "checkerPid": 7148,
+  "checkerCreationFileTime": "134372266766062846",
+  "checkerExitObservedAtMs": 9549.1528,
+  "checkerExitCode": 1,
+  "sourcesUnchanged": true,
+  "gateReceiptSha256": "5e3be1d4ffcc64a51cc6cb4e11cc91b75bf439f0a09cd4bf933b905d82945318",
+  "checkerStatus": "FAIL_MECHANISM",
+  "buildCloseEventCount": 1,
+  "buildReceiptSha256": "056b53d7010692e6779f0276ca807a7f62021f28f6cb9cba319c18385d17be60",
+  "buildSucceeded": false,
+  "buildInProcess": true,
+  "emitInvoked": false,
+  "actualEmitCount": 0,
+  "actualEmitInvocations": 0,
+  "builderExitIndependentlyObserved": true,
+  "assemblySha256": null,
+  "error": "Mechanism checker did not pass and close exactly once",
+  "checkerExited": true,
+  "forcedStop": false,
+  "externalEvents": [
+    {
+      "receivedEpochMs": 1792753080294,
+      "receivedTimestamp": "3608624672570",
+      "timestampFrequency": 10000000,
+      "payload": {
+        "event": "BUILD_PHASE",
+        "phase": "BUILD_PREPARATION_STARTED",
+        "originTimestamp": "3608595262332",
+        "timestamp": "3608623861730",
+        "timestampFrequency": 10000000,
+        "elapsedMs": 2860.1969,
+        "manifestSha256": "f04b9f8fe604c5112312f35edf5f0a58026a94981faa10b0a8157d7512f8874f",
+        "runToken": "2a1f3e7c93220d186e4f2e7aa2e3b0329c1ac59c965f6e0ee5e2919d67629bd8",
+        "detail": {
+          "suiteRunRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4-r1"
+        }
+      },
+      "receivedAtOuterMs": 5746.3967
+    },
+    {
+      "receivedEpochMs": 1792753083797,
+      "receivedTimestamp": "3608659708354",
+      "timestampFrequency": 10000000,
+      "payload": {
+        "runtimeConfigSha256": null,
+        "manifestSha256": "f04b9f8fe604c5112312f35edf5f0a58026a94981faa10b0a8157d7512f8874f",
+        "buildSucceeded": false,
+        "originTimestamp": "3608595262332",
+        "sha256": "056b53d7010692e6779f0276ca807a7f62021f28f6cb9cba319c18385d17be60",
+        "buildStartedTimestamp": "3608624187273",
+        "actualEmitInvocations": 0,
+        "buildFinishedTimestamp": "3608658400221",
+        "assemblyPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4-r1\\build\\guardian-v4.dll",
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4-r1\\build\\build-receipt.json",
+        "runtimeConfigPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4-r1\\build\\guardian-v4.runtimeconfig.json",
+        "elapsedAfterCloseMs": 6423.3665,
+        "actualEmitCount": 0,
+        "assemblySha256": null,
+        "event": "BUILD_CLOSED",
+        "runToken": "2a1f3e7c93220d186e4f2e7aa2e3b0329c1ac59c965f6e0ee5e2919d67629bd8"
+      },
+      "receivedAtOuterMs": 9251.2859
+    },
+    {
+      "receivedEpochMs": 1792753083869,
+      "receivedTimestamp": "3608660428911",
+      "timestampFrequency": 10000000,
+      "payload": {
+        "sha256": "5e3be1d4ffcc64a51cc6cb4e11cc91b75bf439f0a09cd4bf933b905d82945318",
+        "originTimestamp": "3608595262332",
+        "status": "FAIL_MECHANISM",
+        "originEpochMs": 1792753077353,
+        "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-compiled-host-v4-r1\\gate-result.json",
+        "elapsedAfterCloseMs": 6490.8466,
+        "event": "SUITE_CLOSED",
+        "absoluteDeadlineEpochMs": 1792753134546
+      },
+      "receivedAtOuterMs": 9323.3174
+    }
+  ],
+  "elapsedBeforeReportWriteMs": 10756.8911
+}

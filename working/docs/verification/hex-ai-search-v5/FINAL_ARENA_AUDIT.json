@@ -1,0 +1,408 @@
+{
+  "schema": "lifeline-hex-v5-final-arena-audit-v1",
+  "status": "PASS_FINAL_ARENA_INTEGRITY_AUDIT_CANDIDATE_REJECTED",
+  "auditedAtUtc": "2026-10-21T06:47:24.188Z",
+  "auditor": "release_audit",
+  "scope": "Independently recomputed complete paired FINAL aggregation, all 10000 stratified cluster-bootstrap draws, latency and input/launch identities. No game, policy or canonical area replay rerun; full policy verifier is pending.",
+  "inputs": {
+    "arenaRoot": "local_artifacts/hex-search-v5-20261021/final",
+    "arenaIdentity": "0bdbbd2c0fb427ed2ab72fbfb4a2fe94ea65806e3679213f626d24d0d1be93c9",
+    "summarySha256": "40d874af2e6440e7d2d276264f7ad7b82e98a8bd0256e6ac292501970a64adf9",
+    "checkpointSha256": "b2b7cf1fd6d79a2df450191b51eaeefa4baea39f8ccbfae0dff87f56d2cfa92f",
+    "configSha256": "25cb748c0f69826ecaf888c15559c519f5157a89eb68c59d21b1074447560a84",
+    "candidateSha256": "e19d45b26e5fb7e2783e392993622bede692838043a9cb4d5af91d170f8448b5",
+    "sourceAuditPath": "docs/verification/hex-ai-search-v5/INDEPENDENT_AUDIT.json",
+    "sourceAuditSha256": "59e5ee8ea77bebb3ed8adfc62c05e5df3489806a36ea6cedca984c3943b7646c",
+    "allPreviouslyAuditedSourceAndProtocolHashesMatch": true,
+    "gameFileCount": 90,
+    "gameHashesSha256": "031c5e7541a5d674c234603d960d1836ce1f50bbb2397dec18d7f7e4c27a4185"
+  },
+  "integrity": {
+    "exactPlannedIdsAndUnitsVerified": true,
+    "uniqueCompletedGames": 90,
+    "naturalTerminalsRecorded": 90,
+    "truncatedGames": 0,
+    "independentPrefixClusters": 30,
+    "sharedPrefixLineupPairingVerified": true,
+    "allStartingSeatsCovered": true,
+    "finalSeedsDisjointFromDev": true,
+    "storedTerminalAreaWinnerSharedRewardAndPairwiseConsistency": true,
+    "cumulativeBudgetMonotonic": true,
+    "allRecordSealsMatch": true,
+    "actions": 28229,
+    "policyDecisions": 27149,
+    "candidatePolicyCalls": 9076,
+    "simulatedActions": 33890,
+    "canonicalRuleAndPolicyReplayByThisAuditor": false
+  },
+  "results": {
+    "endpoint": "Candidate seats average shared-first-place reward minus the same seats in paired control.",
+    "weighting": "Equal single/multi weight within prefix cluster; equal six size-by-count cell weights.",
+    "meanDelta": -0.057638888888888885,
+    "clusterBootstrap95": [
+      -0.11944444444444445,
+      0.004861111111111105
+    ],
+    "bootstrap": {
+      "replicates": 10000,
+      "unit": "Paired prefix cluster, resampled within each size/count cell",
+      "seedNamespace": "hex-search-v5/final/20261021/cluster-bootstrap",
+      "generator": "32-bit LCG 1664525*x+1013904223; first 32 SHA-256 seed bits",
+      "quantileIndices": [
+        250,
+        9750
+      ],
+      "everyRecomputedEndpointMatchesSavedSummary": true
+    },
+    "bySize": {
+      "5": {
+        "games": 30,
+        "meanDelta": -0.034722222222222224
+      },
+      "7": {
+        "games": 30,
+        "meanDelta": -0.08055555555555555
+      }
+    },
+    "byCount": {
+      "4": {
+        "games": 16,
+        "meanDelta": -0.041666666666666664
+      },
+      "5": {
+        "games": 20,
+        "meanDelta": -0.006249999999999999
+      },
+      "6": {
+        "games": 24,
+        "meanDelta": -0.125
+      }
+    },
+    "byLineup": {
+      "single": {
+        "games": 30,
+        "meanDelta": -0.08333333333333333
+      },
+      "multi": {
+        "games": 30,
+        "meanDelta": -0.03194444444444444
+      }
+    },
+    "cells": [
+      {
+        "size": 5,
+        "count": 4,
+        "clusters": 4,
+        "meanDelta": -0.08333333333333334
+      },
+      {
+        "size": 5,
+        "count": 5,
+        "clusters": 5,
+        "meanDelta": 0.0625
+      },
+      {
+        "size": 5,
+        "count": 6,
+        "clusters": 6,
+        "meanDelta": -0.08333333333333333
+      },
+      {
+        "size": 7,
+        "count": 4,
+        "clusters": 4,
+        "meanDelta": 1.3877787807814457e-17
+      },
+      {
+        "size": 7,
+        "count": 5,
+        "clusters": 5,
+        "meanDelta": -0.075
+      },
+      {
+        "size": 7,
+        "count": 6,
+        "clusters": 6,
+        "meanDelta": -0.16666666666666666
+      }
+    ],
+    "clusterResults": [
+      {
+        "cluster": "n5-c4-black-p0",
+        "size": 5,
+        "count": 4,
+        "meanDelta": -0.16666666666666669,
+        "games": 2
+      },
+      {
+        "cluster": "n5-c4-green-p0",
+        "size": 5,
+        "count": 4,
+        "meanDelta": -0.3333333333333333,
+        "games": 2
+      },
+      {
+        "cluster": "n5-c4-purple-p0",
+        "size": 5,
+        "count": 4,
+        "meanDelta": 0.16666666666666666,
+        "games": 2
+      },
+      {
+        "cluster": "n5-c4-white-p0",
+        "size": 5,
+        "count": 4,
+        "meanDelta": 0,
+        "games": 2
+      },
+      {
+        "cluster": "n5-c5-black-p0",
+        "size": 5,
+        "count": 5,
+        "meanDelta": 0.1875,
+        "games": 2
+      },
+      {
+        "cluster": "n5-c5-green-p0",
+        "size": 5,
+        "count": 5,
+        "meanDelta": 0,
+        "games": 2
+      },
+      {
+        "cluster": "n5-c5-orange-p0",
+        "size": 5,
+        "count": 5,
+        "meanDelta": -0.125,
+        "games": 2
+      },
+      {
+        "cluster": "n5-c5-purple-p0",
+        "size": 5,
+        "count": 5,
+        "meanDelta": 0.25,
+        "games": 2
+      },
+      {
+        "cluster": "n5-c5-white-p0",
+        "size": 5,
+        "count": 5,
+        "meanDelta": 0,
+        "games": 2
+      },
+      {
+        "cluster": "n5-c6-black-p0",
+        "size": 5,
+        "count": 6,
+        "meanDelta": -0.4,
+        "games": 2
+      },
+      {
+        "cluster": "n5-c6-cyan-p0",
+        "size": 5,
+        "count": 6,
+        "meanDelta": 0,
+        "games": 2
+      },
+      {
+        "cluster": "n5-c6-green-p0",
+        "size": 5,
+        "count": 6,
+        "meanDelta": -0.1,
+        "games": 2
+      },
+      {
+        "cluster": "n5-c6-orange-p0",
+        "size": 5,
+        "count": 6,
+        "meanDelta": 0,
+        "games": 2
+      },
+      {
+        "cluster": "n5-c6-purple-p0",
+        "size": 5,
+        "count": 6,
+        "meanDelta": 0,
+        "games": 2
+      },
+      {
+        "cluster": "n5-c6-white-p0",
+        "size": 5,
+        "count": 6,
+        "meanDelta": 0,
+        "games": 2
+      },
+      {
+        "cluster": "n7-c4-black-p0",
+        "size": 7,
+        "count": 4,
+        "meanDelta": 0.33333333333333337,
+        "games": 2
+      },
+      {
+        "cluster": "n7-c4-green-p0",
+        "size": 7,
+        "count": 4,
+        "meanDelta": 0,
+        "games": 2
+      },
+      {
+        "cluster": "n7-c4-purple-p0",
+        "size": 7,
+        "count": 4,
+        "meanDelta": -0.16666666666666666,
+        "games": 2
+      },
+      {
+        "cluster": "n7-c4-white-p0",
+        "size": 7,
+        "count": 4,
+        "meanDelta": -0.16666666666666666,
+        "games": 2
+      },
+      {
+        "cluster": "n7-c5-black-p0",
+        "size": 7,
+        "count": 5,
+        "meanDelta": 0,
+        "games": 2
+      },
+      {
+        "cluster": "n7-c5-green-p0",
+        "size": 7,
+        "count": 5,
+        "meanDelta": 0,
+        "games": 2
+      },
+      {
+        "cluster": "n7-c5-orange-p0",
+        "size": 7,
+        "count": 5,
+        "meanDelta": -0.375,
+        "games": 2
+      },
+      {
+        "cluster": "n7-c5-purple-p0",
+        "size": 7,
+        "count": 5,
+        "meanDelta": 0,
+        "games": 2
+      },
+      {
+        "cluster": "n7-c5-white-p0",
+        "size": 7,
+        "count": 5,
+        "meanDelta": 0,
+        "games": 2
+      },
+      {
+        "cluster": "n7-c6-black-p0",
+        "size": 7,
+        "count": 6,
+        "meanDelta": -0.1,
+        "games": 2
+      },
+      {
+        "cluster": "n7-c6-cyan-p0",
+        "size": 7,
+        "count": 6,
+        "meanDelta": 0,
+        "games": 2
+      },
+      {
+        "cluster": "n7-c6-green-p0",
+        "size": 7,
+        "count": 6,
+        "meanDelta": -0.4,
+        "games": 2
+      },
+      {
+        "cluster": "n7-c6-orange-p0",
+        "size": 7,
+        "count": 6,
+        "meanDelta": -0.1,
+        "games": 2
+      },
+      {
+        "cluster": "n7-c6-purple-p0",
+        "size": 7,
+        "count": 6,
+        "meanDelta": -0.4,
+        "games": 2
+      },
+      {
+        "cluster": "n7-c6-white-p0",
+        "size": 7,
+        "count": 6,
+        "meanDelta": 0,
+        "games": 2
+      }
+    ],
+    "checks": {
+      "allTerminal": true,
+      "minimumMean": false,
+      "positiveLower95": false,
+      "eachSize": false,
+      "eachCount": false,
+      "eachLineup": false
+    },
+    "promotionPass": false,
+    "interpretation": "The candidate fails the preregistered strength gate. The interval includes zero, so this is not a statistically conclusive general inferiority claim. Do not tune or resample from FINAL, and retain v1 as default."
+  },
+  "latency": {
+    "candidatePolicyCalls": 9076,
+    "p50Ms": 22,
+    "p95Ms": 222,
+    "p99Ms": 259,
+    "maximumMs": 6332,
+    "p99ThresholdMs": 2000,
+    "maximumThresholdMs": 8000,
+    "p99Pass": true,
+    "maximumPass": true,
+    "population": "All recorded FINAL candidate-policy calls",
+    "percentileMethod": "Nearest-rank sorted index ceil(p*N)-1",
+    "gatePass": true,
+    "boundary": "Recorded Node decision latency only; independent policy verification and actual browser/Worker acceptance are separate."
+  },
+  "execution": {
+    "supervisorStatus": "COMPLETE",
+    "attempts": 17,
+    "abnormalExits": 0,
+    "noProgressExits": 0,
+    "normalYieldExits": 16,
+    "finalExitCode": 0,
+    "cumulativeRunnerMs": 1995639,
+    "supervisorWallMs": 2016495,
+    "maximumBudgetSeconds": 5400,
+    "summary": "90 games completed in the unchanged budget with normal slice recovery."
+  },
+  "finalVerifierLaunch": {
+    "jobPath": "local_artifacts/hex-search-v5-20261021/final-verification/job.json",
+    "jobSha256": "1adadfb6a0c42a6d5e227dbcd3c09bd69f3939dcc9bf4fcd3d309ab5461e5fea",
+    "supervisorIdentity": "ab9c3fe7d5279492c104887d46ca5b9b0a4e4cfa4b87282c5c48c3247a81912d",
+    "verificationIdentity": "8e4923a11df5f3ab12675b29415e3eb845cb5e3fd318d234f4998bf334a91e53",
+    "identitiesIndependentlyRecomputed": true,
+    "frozenIdentityFilesIncludingSupervisor": 21,
+    "supervisorPidObserved": 62736,
+    "statusAtAudit": "RUNNING",
+    "verifiedGamesAtAudit": 53,
+    "originalAbsoluteDeadlineEpochMs": 1792570124768,
+    "maxWallSeconds": 5400,
+    "workerYieldSeconds": 120,
+    "workerWallSeconds": 150,
+    "maxAbnormalRestarts": 3,
+    "maxNoProgressExits": 3,
+    "automaticResumeFlag": false,
+    "actualSupervisorCommandObservedWithoutResume": true
+  },
+  "acceptance": {
+    "arenaIntegrityAndAggregation": "PASS",
+    "latencyTelemetryGate": "PASS",
+    "strengthPromotionGate": "FAIL",
+    "allPolicyIndependentVerification": "PENDING",
+    "defaultModel": "KEEP_V1",
+    "candidatePromotion": "REJECTED",
+    "deployment": "NOT_AUTHORIZED_BY_THIS_RECEIPT"
+  },
+  "remainingWork": "Finish the already running all-policy verifier and append its final receipt without altering this audit or frozen inputs. Verification PASS would validate the recorded rejection; it would not reverse the failed strength gate."
+}

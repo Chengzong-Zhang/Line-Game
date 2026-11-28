@@ -1,0 +1,43 @@
+{
+  "schema": "lifeline-supervised-job-v1",
+  "run_root": "C:\\coding\\py\\line game\\local_artifacts\\hex-search-v5-20261021\\final-verification",
+  "cwd": "C:\\coding\\py\\line game",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\verify-hex-v5-arena.mjs",
+    "--run-root",
+    "C:\\coding\\py\\line game\\local_artifacts\\hex-search-v5-20261021\\final",
+    "--verify-root",
+    "C:\\coding\\py\\line game\\local_artifacts\\hex-search-v5-20261021\\final-verification",
+    "--max-seconds",
+    "120"
+  ],
+  "identity_files": [
+    "docs/verification/hex-ai-search-v5/PROTOCOL.md",
+    "docs/verification/hex-ai-search-v5/final-vs-v1.config.json",
+    "web/tools/configs/hex-search-v5-candidate.json",
+    "web/web前端/assets/research-ai/hex-player-policy-v1.json",
+    "local_artifacts/hex-search-v5-20261021/source-manifest.json",
+    "C:\\coding\\py\\line game\\local_artifacts\\hex-search-v5-20261021\\sources\\GameEngine.js",
+    "C:\\coding\\py\\line game\\local_artifacts\\hex-search-v5-20261021\\sources\\AIEngine.js",
+    "C:\\coding\\py\\line game\\local_artifacts\\hex-search-v5-20261021\\sources\\HexPlayerAI.js",
+    "C:\\coding\\py\\line game\\local_artifacts\\hex-search-v5-20261021\\sources\\HexSearchAI.js",
+    "C:\\coding\\py\\line game\\web\\tools\\evaluate-hex-v5.mjs",
+    "C:\\coding\\py\\line game\\web\\tools\\hex-v4-arena-lib.mjs",
+    "C:\\coding\\py\\line game\\web\\tools\\three-player-arena-lib.mjs",
+    "C:\\coding\\py\\line game\\web\\tools\\verify-hex-v5-arena.mjs",
+    "C:\\coding\\py\\line game\\web\\tools\\neural-posttraining-data.mjs",
+    "C:\\coding\\py\\line game\\local_artifacts\\hex-search-v5-20261021\\final\\identity.json",
+    "C:\\coding\\py\\line game\\local_artifacts\\hex-search-v5-20261021\\final\\config.json",
+    "C:\\coding\\py\\line game\\local_artifacts\\hex-search-v5-20261021\\final\\candidate.json",
+    "C:\\coding\\py\\line game\\local_artifacts\\hex-search-v5-20261021\\final\\baseline.json",
+    "C:\\coding\\py\\line game\\local_artifacts\\hex-search-v5-20261021\\final\\summary.json",
+    "C:\\coding\\py\\line game\\local_artifacts\\hex-search-v5-20261021\\final\\checkpoint.json"
+  ],
+  "max_wall_seconds": 5400,
+  "worker_wall_seconds": 150,
+  "max_restarts": 3,
+  "max_no_progress_exits": 3,
+  "poll_ms": 500,
+  "stop_grace_seconds": 5
+}

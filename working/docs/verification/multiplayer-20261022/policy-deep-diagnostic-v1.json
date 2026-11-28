@@ -1,0 +1,284 @@
+{
+  "schema": "lifeline-policy-deep-diagnostic-v1",
+  "status": "PASS_BOUNDED_DIAGNOSTIC",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\profile-multiplayer-policy-deep-v1.mjs",
+    "docs/verification/multiplayer-20261022/policy-deep-diagnostic-v1.json"
+  ],
+  "node": "v22.22.3",
+  "inputs": {
+    "web/web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "web/web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "web/web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e"
+  },
+  "harnessSha256": "b68dfcd7be4077fff402c62058019250e63ac8e02a3a8d32c609df94eaffa9f2",
+  "sourceHashesUnchanged": true,
+  "elapsedMs": 1590.6098000000002,
+  "rows": [
+    {
+      "players": 3,
+      "size": 15,
+      "turn": 128,
+      "candidateCount": 11,
+      "totals": {
+        "_evaluateMove": {
+          "calls": 11,
+          "inclusiveMs": 30.501199999999983
+        },
+        "_addNode": {
+          "calls": 11,
+          "inclusiveMs": 26.42590000000007
+        },
+        "_connectAllCrawl": {
+          "calls": 23,
+          "inclusiveMs": 3.295599999999979
+        },
+        "_handleBlockingAttack": {
+          "calls": 11,
+          "inclusiveMs": 20.648799999999994
+        },
+        "_getOpponentConnectedPieces": {
+          "calls": 6,
+          "inclusiveMs": 9.184600000000017
+        },
+        "_cleanupBrokenEdges": {
+          "calls": 24,
+          "inclusiveMs": 6.520299999999963
+        },
+        "_restoreEdges": {
+          "calls": 16,
+          "inclusiveMs": 8.561499999999995
+        },
+        "_getPlayerNodes": {
+          "calls": 13,
+          "inclusiveMs": 0.4824999999999875
+        },
+        "getLinePoints": {
+          "calls": 2112,
+          "inclusiveMs": 8.447499999999934
+        },
+        "canConnectWithBlocking": {
+          "calls": 542,
+          "inclusiveMs": 4.196199999999806
+        },
+        "_computeStateHash": {
+          "calls": 11,
+          "inclusiveMs": 0.7980000000000018
+        }
+      },
+      "diagnostics": {
+        "potentialCandidates": 11,
+        "legalCandidates": 11,
+        "hashProbes": 11,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 11,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "elapsedMs": 39.33449999999999,
+      "exactCandidatesAndFeatures": true,
+      "sourceAndProbeStateUnchanged": true
+    },
+    {
+      "players": 4,
+      "size": 15,
+      "turn": 128,
+      "candidateCount": 29,
+      "totals": {
+        "_evaluateMove": {
+          "calls": 29,
+          "inclusiveMs": 134.37810000000025
+        },
+        "_addNode": {
+          "calls": 29,
+          "inclusiveMs": 100.51409999999959
+        },
+        "_connectAllCrawl": {
+          "calls": 68,
+          "inclusiveMs": 22.295900000000017
+        },
+        "_handleBlockingAttack": {
+          "calls": 29,
+          "inclusiveMs": 73.1001
+        },
+        "_getOpponentConnectedPieces": {
+          "calls": 13,
+          "inclusiveMs": 23.04270000000008
+        },
+        "_cleanupBrokenEdges": {
+          "calls": 65,
+          "inclusiveMs": 37.276400000000024
+        },
+        "_restoreEdges": {
+          "calls": 44,
+          "inclusiveMs": 19.933400000000347
+        },
+        "_getPlayerNodes": {
+          "calls": 40,
+          "inclusiveMs": 5.185699999999656
+        },
+        "getLinePoints": {
+          "calls": 6736,
+          "inclusiveMs": 32.291900000000226
+        },
+        "canConnectWithBlocking": {
+          "calls": 1476,
+          "inclusiveMs": 11.319799999998509
+        },
+        "_computeStateHash": {
+          "calls": 29,
+          "inclusiveMs": 16.2208999999998
+        }
+      },
+      "diagnostics": {
+        "potentialCandidates": 29,
+        "legalCandidates": 29,
+        "hashProbes": 29,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 29,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "elapsedMs": 169.74329999999992,
+      "exactCandidatesAndFeatures": true,
+      "sourceAndProbeStateUnchanged": true
+    },
+    {
+      "players": 5,
+      "size": 15,
+      "turn": 128,
+      "candidateCount": 109,
+      "totals": {
+        "_evaluateMove": {
+          "calls": 109,
+          "inclusiveMs": 175.9056999999999
+        },
+        "_addNode": {
+          "calls": 109,
+          "inclusiveMs": 120.05000000000018
+        },
+        "_connectAllCrawl": {
+          "calls": 181,
+          "inclusiveMs": 33.33350000000007
+        },
+        "_handleBlockingAttack": {
+          "calls": 109,
+          "inclusiveMs": 72.40519999999981
+        },
+        "_getOpponentConnectedPieces": {
+          "calls": 18,
+          "inclusiveMs": 23.502900000000068
+        },
+        "_cleanupBrokenEdges": {
+          "calls": 108,
+          "inclusiveMs": 32.977899999998954
+        },
+        "_restoreEdges": {
+          "calls": 90,
+          "inclusiveMs": 18.380799999999226
+        },
+        "_getPlayerNodes": {
+          "calls": 73,
+          "inclusiveMs": 8.716100000000097
+        },
+        "getLinePoints": {
+          "calls": 6595,
+          "inclusiveMs": 36.388600000005
+        },
+        "canConnectWithBlocking": {
+          "calls": 3439,
+          "inclusiveMs": 13.984199999997827
+        },
+        "_computeStateHash": {
+          "calls": 109,
+          "inclusiveMs": 17.41989999999919
+        }
+      },
+      "diagnostics": {
+        "potentialCandidates": 109,
+        "legalCandidates": 109,
+        "hashProbes": 109,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 109,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "elapsedMs": 208.9153,
+      "exactCandidatesAndFeatures": true,
+      "sourceAndProbeStateUnchanged": true
+    },
+    {
+      "players": 6,
+      "size": 15,
+      "turn": 128,
+      "candidateCount": 91,
+      "totals": {
+        "_evaluateMove": {
+          "calls": 91,
+          "inclusiveMs": 177.1472000000008
+        },
+        "_addNode": {
+          "calls": 91,
+          "inclusiveMs": 120.38389999999958
+        },
+        "_connectAllCrawl": {
+          "calls": 176,
+          "inclusiveMs": 41.25320000000124
+        },
+        "_handleBlockingAttack": {
+          "calls": 91,
+          "inclusiveMs": 64.01390000000015
+        },
+        "_getOpponentConnectedPieces": {
+          "calls": 17,
+          "inclusiveMs": 13.543400000000474
+        },
+        "_cleanupBrokenEdges": {
+          "calls": 119,
+          "inclusiveMs": 37.44600000000014
+        },
+        "_restoreEdges": {
+          "calls": 98,
+          "inclusiveMs": 14.159800000000587
+        },
+        "_getPlayerNodes": {
+          "calls": 86,
+          "inclusiveMs": 11.63570000000118
+        },
+        "getLinePoints": {
+          "calls": 5977,
+          "inclusiveMs": 26.759699999996883
+        },
+        "canConnectWithBlocking": {
+          "calls": 2390,
+          "inclusiveMs": 11.787099999999555
+        },
+        "_computeStateHash": {
+          "calls": 91,
+          "inclusiveMs": 21.929000000001224
+        }
+      },
+      "diagnostics": {
+        "potentialCandidates": 91,
+        "legalCandidates": 91,
+        "hashProbes": 91,
+        "superkoRejected": 0,
+        "sampledLegalPositions": 91,
+        "nodeEnumerations": 1,
+        "hashOrderEnumerations": 1
+      },
+      "elapsedMs": 212.24869999999987,
+      "exactCandidatesAndFeatures": true,
+      "sourceAndProbeStateUnchanged": true
+    }
+  ],
+  "error": null,
+  "workersTerminated": true,
+  "limits": [
+    "Instrumented inclusive costs overlap and include wrapper overhead; no exclusive timing claim.",
+    "Four preexisting size15 turn128 diagnostic states only; no strength or universal-latency claim."
+  ]
+}

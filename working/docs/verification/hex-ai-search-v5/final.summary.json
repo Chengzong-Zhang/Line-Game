@@ -1,0 +1,273 @@
+{
+  "identity": "0bdbbd2c0fb427ed2ab72fbfb4a2fe94ea65806e3679213f626d24d0d1be93c9",
+  "stage": "FINAL",
+  "plannedGames": 90,
+  "completedGames": 90,
+  "terminalGames": 90,
+  "truncatedGames": 0,
+  "complete": true,
+  "clusters": 30,
+  "clusterResults": [
+    {
+      "cluster": "n5-c4-black-p0",
+      "size": 5,
+      "count": 4,
+      "meanDelta": -0.16666666666666669,
+      "games": 2
+    },
+    {
+      "cluster": "n5-c4-green-p0",
+      "size": 5,
+      "count": 4,
+      "meanDelta": -0.3333333333333333,
+      "games": 2
+    },
+    {
+      "cluster": "n5-c4-purple-p0",
+      "size": 5,
+      "count": 4,
+      "meanDelta": 0.16666666666666666,
+      "games": 2
+    },
+    {
+      "cluster": "n5-c4-white-p0",
+      "size": 5,
+      "count": 4,
+      "meanDelta": 0,
+      "games": 2
+    },
+    {
+      "cluster": "n5-c5-black-p0",
+      "size": 5,
+      "count": 5,
+      "meanDelta": 0.1875,
+      "games": 2
+    },
+    {
+      "cluster": "n5-c5-green-p0",
+      "size": 5,
+      "count": 5,
+      "meanDelta": 0,
+      "games": 2
+    },
+    {
+      "cluster": "n5-c5-orange-p0",
+      "size": 5,
+      "count": 5,
+      "meanDelta": -0.125,
+      "games": 2
+    },
+    {
+      "cluster": "n5-c5-purple-p0",
+      "size": 5,
+      "count": 5,
+      "meanDelta": 0.25,
+      "games": 2
+    },
+    {
+      "cluster": "n5-c5-white-p0",
+      "size": 5,
+      "count": 5,
+      "meanDelta": 0,
+      "games": 2
+    },
+    {
+      "cluster": "n5-c6-black-p0",
+      "size": 5,
+      "count": 6,
+      "meanDelta": -0.4,
+      "games": 2
+    },
+    {
+      "cluster": "n5-c6-cyan-p0",
+      "size": 5,
+      "count": 6,
+      "meanDelta": 0,
+      "games": 2
+    },
+    {
+      "cluster": "n5-c6-green-p0",
+      "size": 5,
+      "count": 6,
+      "meanDelta": -0.1,
+      "games": 2
+    },
+    {
+      "cluster": "n5-c6-orange-p0",
+      "size": 5,
+      "count": 6,
+      "meanDelta": 0,
+      "games": 2
+    },
+    {
+      "cluster": "n5-c6-purple-p0",
+      "size": 5,
+      "count": 6,
+      "meanDelta": 0,
+      "games": 2
+    },
+    {
+      "cluster": "n5-c6-white-p0",
+      "size": 5,
+      "count": 6,
+      "meanDelta": 0,
+      "games": 2
+    },
+    {
+      "cluster": "n7-c4-black-p0",
+      "size": 7,
+      "count": 4,
+      "meanDelta": 0.33333333333333337,
+      "games": 2
+    },
+    {
+      "cluster": "n7-c4-green-p0",
+      "size": 7,
+      "count": 4,
+      "meanDelta": 0,
+      "games": 2
+    },
+    {
+      "cluster": "n7-c4-purple-p0",
+      "size": 7,
+      "count": 4,
+      "meanDelta": -0.16666666666666666,
+      "games": 2
+    },
+    {
+      "cluster": "n7-c4-white-p0",
+      "size": 7,
+      "count": 4,
+      "meanDelta": -0.16666666666666666,
+      "games": 2
+    },
+    {
+      "cluster": "n7-c5-black-p0",
+      "size": 7,
+      "count": 5,
+      "meanDelta": 0,
+      "games": 2
+    },
+    {
+      "cluster": "n7-c5-green-p0",
+      "size": 7,
+      "count": 5,
+      "meanDelta": 0,
+      "games": 2
+    },
+    {
+      "cluster": "n7-c5-orange-p0",
+      "size": 7,
+      "count": 5,
+      "meanDelta": -0.375,
+      "games": 2
+    },
+    {
+      "cluster": "n7-c5-purple-p0",
+      "size": 7,
+      "count": 5,
+      "meanDelta": 0,
+      "games": 2
+    },
+    {
+      "cluster": "n7-c5-white-p0",
+      "size": 7,
+      "count": 5,
+      "meanDelta": 0,
+      "games": 2
+    },
+    {
+      "cluster": "n7-c6-black-p0",
+      "size": 7,
+      "count": 6,
+      "meanDelta": -0.1,
+      "games": 2
+    },
+    {
+      "cluster": "n7-c6-cyan-p0",
+      "size": 7,
+      "count": 6,
+      "meanDelta": 0,
+      "games": 2
+    },
+    {
+      "cluster": "n7-c6-green-p0",
+      "size": 7,
+      "count": 6,
+      "meanDelta": -0.4,
+      "games": 2
+    },
+    {
+      "cluster": "n7-c6-orange-p0",
+      "size": 7,
+      "count": 6,
+      "meanDelta": -0.1,
+      "games": 2
+    },
+    {
+      "cluster": "n7-c6-purple-p0",
+      "size": 7,
+      "count": 6,
+      "meanDelta": -0.4,
+      "games": 2
+    },
+    {
+      "cluster": "n7-c6-white-p0",
+      "size": 7,
+      "count": 6,
+      "meanDelta": 0,
+      "games": 2
+    }
+  ],
+  "meanDelta": -0.057638888888888885,
+  "clusterBootstrap95": [
+    -0.11944444444444445,
+    0.004861111111111105
+  ],
+  "bySize": {
+    "5": {
+      "games": 30,
+      "meanDelta": -0.034722222222222224
+    },
+    "7": {
+      "games": 30,
+      "meanDelta": -0.08055555555555555
+    }
+  },
+  "byCount": {
+    "4": {
+      "games": 16,
+      "meanDelta": -0.041666666666666664
+    },
+    "5": {
+      "games": 20,
+      "meanDelta": -0.006249999999999999
+    },
+    "6": {
+      "games": 24,
+      "meanDelta": -0.125
+    }
+  },
+  "byLineup": {
+    "single": {
+      "games": 30,
+      "meanDelta": -0.08333333333333333
+    },
+    "multi": {
+      "games": 30,
+      "meanDelta": -0.03194444444444444
+    }
+  },
+  "checks": {
+    "allTerminal": true,
+    "minimumMean": false,
+    "positiveLower95": false,
+    "eachSize": false,
+    "eachCount": false,
+    "eachLineup": false
+  },
+  "promotionPass": false,
+  "statisticalUnit": "Paired random-prefix cluster; control/single/multi share prefix; bootstrap within size x count, six cells weighted equally",
+  "evidenceTier": "Application evaluation, bounded to frozen candidate/opponent/seeds/sizes",
+  "integrity": "69fa4751e0be38ec65be6f29ea646f7e53a52667ce14e821902cd611df716e2e"
+}

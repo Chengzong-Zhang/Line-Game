@@ -1,0 +1,633 @@
+{
+  "schema": "lifeline-project-handoff-inventory-v1",
+  "root": "C:\\coding\\py\\line game",
+  "scan_started_at_utc": "2026-11-23T18:49:56.118291+00:00",
+  "scan_completed_at_utc": "2026-11-23T18:57:47.976073+00:00",
+  "display_timezone": "America/New_York",
+  "scope": "All physical entries, including hidden and ignored entries. Reparse points are inventoried without traversal. File contents are not read.",
+  "totals": {
+    "directories": 87637,
+    "files": 537711,
+    "logical_bytes": 119820007247,
+    "links": 65
+  },
+  "csv_entry_counts_verified": {
+    "directory": 87637,
+    "file": 537711,
+    "reparse_or_symlink": 65
+  },
+  "csv_logical_bytes_verified": 119820007247,
+  "root_files": [
+    ".gitattributes",
+    ".gitignore",
+    "AGENTS.md",
+    "README.md",
+    "pytest.ini"
+  ],
+  "root_directories": [
+    {
+      "path": ".git",
+      "files_direct": 8,
+      "bytes_direct": 205489,
+      "dirs_direct": 8,
+      "links_direct": 0,
+      "files_total": 7044,
+      "bytes_total": 107633680,
+      "dirs_total": 504,
+      "links_total": 0
+    },
+    {
+      "path": "499d14367b62b8c19f7a6bd77d135358",
+      "files_direct": 0,
+      "bytes_direct": 0,
+      "dirs_direct": 0,
+      "links_direct": 0,
+      "files_total": 0,
+      "bytes_total": 0,
+      "dirs_total": 0,
+      "links_total": 0
+    },
+    {
+      "path": "bab2966dcd12528dad6e7ee341797cdf",
+      "files_direct": 0,
+      "bytes_direct": 0,
+      "dirs_direct": 0,
+      "links_direct": 0,
+      "files_total": 0,
+      "bytes_total": 0,
+      "dirs_total": 0,
+      "links_total": 0
+    },
+    {
+      "path": "core algorithm",
+      "files_direct": 12,
+      "bytes_direct": 233995,
+      "dirs_direct": 2,
+      "links_direct": 1,
+      "files_total": 33,
+      "bytes_total": 789365,
+      "dirs_total": 2,
+      "links_total": 1
+    },
+    {
+      "path": "line-game-ai-search-publish-20260910",
+      "files_direct": 5,
+      "bytes_direct": 13992,
+      "dirs_direct": 5,
+      "links_direct": 0,
+      "files_total": 302,
+      "bytes_total": 12238069,
+      "dirs_total": 52,
+      "links_total": 0
+    },
+    {
+      "path": "local_artifacts",
+      "files_direct": 14,
+      "bytes_direct": 881753,
+      "dirs_direct": 307,
+      "links_direct": 0,
+      "files_total": 453497,
+      "bytes_total": 67578196572,
+      "dirs_total": 70451,
+      "links_total": 45
+    },
+    {
+      "path": "mobile",
+      "files_direct": 1,
+      "bytes_direct": 429,
+      "dirs_direct": 4,
+      "links_direct": 0,
+      "files_total": 5,
+      "bytes_total": 7788,
+      "dirs_total": 6,
+      "links_total": 3
+    },
+    {
+      "path": "platform",
+      "files_direct": 1,
+      "bytes_direct": 283,
+      "dirs_direct": 3,
+      "links_direct": 0,
+      "files_total": 4,
+      "bytes_total": 817,
+      "dirs_total": 3,
+      "links_total": 3
+    },
+    {
+      "path": "research",
+      "files_direct": 1,
+      "bytes_direct": 586,
+      "dirs_direct": 1,
+      "links_direct": 0,
+      "files_total": 28390,
+      "bytes_total": 49286103526,
+      "dirs_total": 6727,
+      "links_total": 0
+    },
+    {
+      "path": "web",
+      "files_direct": 1,
+      "bytes_direct": 3051,
+      "dirs_direct": 6,
+      "links_direct": 0,
+      "files_total": 1323,
+      "bytes_total": 38437533,
+      "dirs_total": 31,
+      "links_total": 0
+    },
+    {
+      "path": "wechat",
+      "files_direct": 1,
+      "bytes_direct": 427,
+      "dirs_direct": 0,
+      "links_direct": 1,
+      "files_total": 1,
+      "bytes_total": 427,
+      "dirs_total": 0,
+      "links_total": 1
+    },
+    {
+      "path": "working",
+      "files_direct": 1,
+      "bytes_direct": 1932,
+      "dirs_direct": 11,
+      "links_direct": 1,
+      "files_total": 47107,
+      "bytes_total": 2796577372,
+      "dirs_total": 9849,
+      "links_total": 7
+    }
+  ],
+  "file_category_counts": {
+    "source_or_other": 1998,
+    "dependencies_or_cache": 250721,
+    "local_artifact_or_workspace": 247732,
+    "git_metadata": 7124,
+    "documentation_task_or_skill": 1747,
+    "research": 28389
+  },
+  "ownership_counts": {
+    "tracked_in_root_repository": 1464,
+    "untracked_not_ignored": 2236,
+    "local_ignored_or_directory": 493647,
+    "nested_checkout_or_repository": 33320,
+    "git_internal": 7044
+  },
+  "links": [
+    {
+      "path": "docs",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\working\\docs",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "output",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\working\\output",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "softcopyright",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\working\\softcopyright",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "tasks",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\working\\task",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "tmp",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\working\\tmp",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "working/local_artifacts",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "working/tmp/wechat-fix-20261030/wechat/minigame/node_modules",
+      "target": "\\\\?\\C:\\Users\\zcz\\.codex\\worktrees\\unified-web-mini-20261029\\line game\\wechat\\minigame\\node_modules",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "working/tmp/wechat-fix-20261030/wechat/ci/node_modules",
+      "target": "\\\\?\\C:\\Users\\zcz\\.codex\\worktrees\\unified-web-mini-20261029\\line game\\wechat\\ci\\node_modules",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "working/tmp/board-topology-web-sync-20261027/web前端",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\working\\tmp\\board-topology-web-sync-20261027\\candidate-frontend",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "working/tmp/board-topology-web-sync-20261027/bridge-stage/tools",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\working\\tmp\\board-topology-web-sync-20261027\\tools",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "working/tmp/board-topology-web-sync-20261027/bridge-stage/web前端",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\working\\tmp\\board-topology-web-sync-20261027\\candidate-frontend",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "working/archives/ai-search-publish",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\line-game-ai-search-publish-20260910",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "wechat/project",
+      "target": "\\\\?\\C:\\Users\\zcz\\.codex\\worktrees\\wechat-minigame\\line game\\wechat",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "platform/taptap/project",
+      "target": "\\\\?\\C:\\Users\\zcz\\.codex\\worktrees\\lifeline-taptap\\line game\\mobile",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "platform/steam/project",
+      "target": "\\\\?\\C:\\Users\\zcz\\.codex\\worktrees\\lifeline-steam-m1\\line game",
+      "exists": false,
+      "is_directory": true
+    },
+    {
+      "path": "platform/itch/project",
+      "target": "\\\\?\\C:\\Users\\zcz\\.codex\\worktrees\\lifeline-itch-release\\line game\\itch",
+      "exists": false,
+      "is_directory": true
+    },
+    {
+      "path": "mobile/ios/project",
+      "target": "\\\\?\\C:\\Users\\zcz\\.codex\\worktrees\\ios-softcopyright-prep\\line game\\mobile",
+      "exists": false,
+      "is_directory": true
+    },
+    {
+      "path": "mobile/harmonyos/project",
+      "target": "\\\\?\\C:\\Users\\zcz\\.codex\\worktrees\\lifeline-mobile\\line game\\mobile",
+      "exists": false,
+      "is_directory": true
+    },
+    {
+      "path": "mobile/android/project",
+      "target": "\\\\?\\C:\\Users\\zcz\\.codex\\worktrees\\lifeline-mobile\\line game\\mobile",
+      "exists": false,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/three-v4-verifier-adapter-recovery-1792554769786/arena-alias",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-recovery-1792551576977\\clean",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/three-v4-verifier-adapter-recovery-1792551421135/arena-alias",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-recovery-1792551305201\\clean",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/r4_fresh_install_20260910_agent_b/python/cpython-3.10-windows-x86_64-none",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\r4_fresh_install_20260910_agent_b\\python\\cpython-3.10.20-windows-x86_64-none",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/project-layout-20261026/fresh-layout-smoke/docs",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\project-layout-20261026\\fresh-layout-smoke\\working\\docs",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/project-layout-20261026/fresh-layout-smoke/output",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\project-layout-20261026\\fresh-layout-smoke\\working\\output",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/project-layout-20261026/fresh-layout-smoke/softcopyright",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\project-layout-20261026\\fresh-layout-smoke\\working\\softcopyright",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/project-layout-20261026/fresh-layout-smoke/tasks",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\project-layout-20261026\\fresh-layout-smoke\\working\\task",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/project-layout-20261026/fresh-layout-smoke/tmp",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\project-layout-20261026\\fresh-layout-smoke\\working\\tmp",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/project-layout-20261026/fresh-layout-smoke/working/local_artifacts",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\project-layout-20261026\\fresh-layout-smoke\\local_artifacts",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/project-layout-20261026/fresh-layout-smoke/core algorithm/research",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\project-layout-20261026\\fresh-layout-smoke\\research",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/neural-verifier-adapter-recovery-1792518776021/arena-alias",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\neural-arena-v2-recovery-1792517887310\\clean",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/heuristic-assembly-fixture-v2-r3/physical-alias/junction",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-assembly-fixture-v2-r3\\physical-alias\\original",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/heuristic-assembly-fixture-v2-r2/physical-alias/junction",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-assembly-fixture-v2-r2\\physical-alias\\original",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/heuristic-assembly-fixture-v1-r2/physical-alias/junction",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-assembly-fixture-v1-r2\\physical-alias\\original",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/multi-start-steam/node_modules",
+      "target": "\\\\?\\C:\\Users\\zcz\\.codex\\worktrees\\lifeline-steam-m1\\line game\\node_modules",
+      "exists": false,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/multi-start-mobile/mobile/node_modules",
+      "target": "\\\\?\\C:\\Users\\zcz\\.codex\\worktrees\\lifeline-mobile\\line game\\mobile\\node_modules",
+      "exists": false,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/hex-v5-recovery-1792561360146/killed-arena-alias",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\hex-v5-recovery-1792561360146\\arenas\\killed",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/hex-v4-recovery-1792559841296/killed-arena-alias",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\hex-v4-recovery-1792559841296\\arenas\\killed",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/hex-v4-recovery-1792559722124/killed-arena-alias",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\hex-v4-recovery-1792559722124\\arenas\\killed",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/all-platform-sync-20261026/node_modules",
+      "target": "\\\\?\\C:\\Users\\zcz\\.codex\\worktrees\\lifeline-steam-m1\\line game\\node_modules",
+      "exists": false,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/all-platform-sync-20261026/mobile/node_modules",
+      "target": "\\\\?\\C:\\Users\\zcz\\.codex\\worktrees\\lifeline-mobile\\line game\\mobile\\node_modules",
+      "exists": false,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/all-platform-sync-20261026/mobile/ios-candidate/node_modules",
+      "target": "\\\\?\\C:\\Users\\zcz\\.codex\\worktrees\\ios-softcopyright-prep\\line game\\mobile\\ios-app-current-web-sync-20261023\\node_modules",
+      "exists": false,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/all-platform-sync-20261026/mobile/harmony/node_modules/@ohos/hvigor",
+      "target": "\\\\?\\C:\\Users\\zcz\\.codex\\worktrees\\lifeline-mobile\\line game\\mobile\\local_artifacts\\harmony-native-20261022-01\\tools\\command-line-tools\\hvigor\\hvigor",
+      "exists": false,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/all-platform-sync-20261026/mobile/harmony/node_modules/@ohos/hvigor-ohos-plugin",
+      "target": "\\\\?\\C:\\Users\\zcz\\.codex\\worktrees\\lifeline-mobile\\line game\\mobile\\local_artifacts\\harmony-native-20261022-01\\tools\\command-line-tools\\hvigor\\hvigor-ohos-plugin",
+      "exists": false,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/all-platform-sync-20261026/local_artifacts/wechat-service-package-test-yvf8LZ/linked-parent",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\all-platform-sync-20261026\\local_artifacts\\wechat-service-package-test-yvf8LZ\\candidate",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/all-platform-sync-20261026/local_artifacts/wechat-service-package-test-yvf8LZ/linked-package/service",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\all-platform-sync-20261026\\local_artifacts\\wechat-service-package-test-yvf8LZ\\candidate\\service",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/all-platform-sync-20261026/local_artifacts/wechat-service-package-test-wg7w2N/linked-parent",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\all-platform-sync-20261026\\local_artifacts\\wechat-service-package-test-wg7w2N\\candidate",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/all-platform-sync-20261026/local_artifacts/wechat-service-package-test-wg7w2N/linked-package/service",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\all-platform-sync-20261026\\local_artifacts\\wechat-service-package-test-wg7w2N\\candidate\\service",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/all-platform-sync-20261026/local_artifacts/wechat-service-package-test-k9S0bJ/linked-parent",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\all-platform-sync-20261026\\local_artifacts\\wechat-service-package-test-k9S0bJ\\candidate",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/all-platform-sync-20261026/local_artifacts/wechat-service-package-test-k9S0bJ/linked-package/service",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\all-platform-sync-20261026\\local_artifacts\\wechat-service-package-test-k9S0bJ\\candidate\\service",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/all-platform-sync-20261026/local_artifacts/wechat-service-package-test-gIJfzO/linked-parent",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\all-platform-sync-20261026\\local_artifacts\\wechat-service-package-test-gIJfzO\\candidate",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/all-platform-sync-20261026/local_artifacts/wechat-service-package-test-gIJfzO/linked-package/service",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\all-platform-sync-20261026\\local_artifacts\\wechat-service-package-test-gIJfzO\\candidate\\service",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/all-platform-sync-20261026/local_artifacts/wechat-service-package-test-drGiiN/linked-parent",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\all-platform-sync-20261026\\local_artifacts\\wechat-service-package-test-drGiiN\\candidate",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/all-platform-sync-20261026/local_artifacts/wechat-service-package-test-drGiiN/linked-package/service",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\all-platform-sync-20261026\\local_artifacts\\wechat-service-package-test-drGiiN\\candidate\\service",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/all-platform-sync-20261026/itch/node_modules",
+      "target": "\\\\?\\C:\\Users\\zcz\\.codex\\worktrees\\lifeline-itch-release\\line game\\itch\\node_modules",
+      "exists": false,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/alignment-20261031/wechat-v3-final-01/working/tmp/wechat-service-package-test-wFd50m/linked-parent",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\alignment-20261031\\wechat-v3-final-01\\working\\tmp\\wechat-service-package-test-wFd50m\\candidate",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/alignment-20261031/wechat-v3-final-01/working/tmp/wechat-service-package-test-wFd50m/linked-package/service",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\alignment-20261031\\wechat-v3-final-01\\working\\tmp\\wechat-service-package-test-wFd50m\\candidate\\service",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/alignment-20261031/wechat-final-source-20261101-r2/working/tmp/wechat-service-package-test-pFjUGv/linked-parent",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\alignment-20261031\\wechat-final-source-20261101-r2\\working\\tmp\\wechat-service-package-test-pFjUGv\\candidate",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/alignment-20261031/wechat-final-source-20261101-r2/working/tmp/wechat-service-package-test-pFjUGv/linked-package/service",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\alignment-20261031\\wechat-final-source-20261101-r2\\working\\tmp\\wechat-service-package-test-pFjUGv\\candidate\\service",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/alignment-20261031/wechat-final-source-20261101/working/tmp/wechat-service-package-test-WFJnIK/linked-parent",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\alignment-20261031\\wechat-final-source-20261101\\working\\tmp\\wechat-service-package-test-WFJnIK\\candidate",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/alignment-20261031/wechat-final-source-20261101/working/tmp/wechat-service-package-test-WFJnIK/linked-package/service",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\alignment-20261031\\wechat-final-source-20261101\\working\\tmp\\wechat-service-package-test-WFJnIK\\candidate\\service",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/alignment-20261031/wechat-final-01/working/tmp/wechat-service-package-test-xZzW9g/linked-parent",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\alignment-20261031\\wechat-final-01\\working\\tmp\\wechat-service-package-test-xZzW9g\\candidate",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/alignment-20261031/wechat-final-01/working/tmp/wechat-service-package-test-xZzW9g/linked-package/service",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\local_artifacts\\alignment-20261031\\wechat-final-01\\working\\tmp\\wechat-service-package-test-xZzW9g\\candidate\\service",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/alignment-20261031/mobile/mobile/harmony/node_modules/@ohos/hvigor",
+      "target": "\\\\?\\C:\\Users\\zcz\\.codex\\worktrees\\lifeline-mobile\\line game\\mobile\\local_artifacts\\harmony-native-20261022-01\\tools\\command-line-tools\\hvigor\\hvigor",
+      "exists": false,
+      "is_directory": true
+    },
+    {
+      "path": "local_artifacts/alignment-20261031/mobile/mobile/harmony/node_modules/@ohos/hvigor-ohos-plugin",
+      "target": "\\\\?\\C:\\Users\\zcz\\.codex\\worktrees\\lifeline-mobile\\line game\\mobile\\local_artifacts\\harmony-native-20261022-01\\tools\\command-line-tools\\hvigor\\hvigor-ohos-plugin",
+      "exists": false,
+      "is_directory": true
+    },
+    {
+      "path": "core algorithm/research",
+      "target": "\\\\?\\C:\\coding\\py\\line game\\research",
+      "exists": true,
+      "is_directory": true
+    }
+  ],
+  "nested_checkout_roots": [
+    "line-game-ai-search-publish-20260910",
+    "local_artifacts/all-platform-sync-20261026",
+    "local_artifacts/all-platform-sync-20261026/working/local_artifacts/replay-undo-reconstructed",
+    "local_artifacts/base-search-worktree",
+    "local_artifacts/board-shapes-release-20261021/patch-reconstruction",
+    "local_artifacts/board-shapes-release-20261021/patch-reconstruction-lf",
+    "local_artifacts/d20-recovery-worktree",
+    "local_artifacts/mechanism-diagnostics-worktree",
+    "local_artifacts/multi-start-integrated-base",
+    "local_artifacts/multi-start-itch",
+    "local_artifacts/multi-start-merge-base",
+    "local_artifacts/multi-start-mobile",
+    "local_artifacts/multi-start-steam",
+    "local_artifacts/multi-start-wechat",
+    "local_artifacts/multi-start-worktree",
+    "local_artifacts/r4_fresh_install_20260910_agent_b/subject",
+    "local_artifacts/submissionv5_subject_0970f367",
+    "local_artifacts/submissionv5_subject_ba92ee77",
+    "local_artifacts/submissionv6_subject_2f4872c",
+    "local_artifacts/supplement-clean-copy-worktree",
+    "local_artifacts/targeted-history-witness-worktree",
+    "local_artifacts/topology-wechat-release",
+    "local_artifacts/web-ai-correctness-worktree",
+    "local_artifacts/web-security-hardening-worktree",
+    "working/tmp/r3-baseline-test",
+    "working/tmp/r3-closure-isolated",
+    "working/tmp/topology-web-r3",
+    "working/tmp/topology-web-r3-full",
+    "working/tmp/wechat-fix-20261030"
+  ],
+  "read_errors": [],
+  "excluded_self_outputs": [
+    "directory-inventory.json",
+    "full-file-inventory.csv",
+    "inventory-summary.json"
+  ],
+  "limitations": [
+    "Reparse targets are not traversed. External platform contents are not counted in root physical totals.",
+    "Logical sizes may count hard links and copied trees more than once; this is not allocated unique disk usage.",
+    "Concurrent filesystem changes are possible; this is not an atomic snapshot.",
+    "File metadata coverage is not semantic review of every source, experiment, or release.",
+    "This handoff index, receipt, and generator were produced after parts of the scan; they are delivery additions outside that earlier snapshot."
+  ],
+  "artifacts": {
+    "directory-inventory.json": {
+      "relative_path": "working/local_artifacts/claude-handoff-20261123/directory-inventory.json",
+      "bytes": 30342741,
+      "sha256": "69a0b6d2edb8edc7a045c6d4c05743c5731b8fb63b3bd233a448cd0b4e498ded"
+    },
+    "full-file-inventory.csv": {
+      "relative_path": "working/local_artifacts/claude-handoff-20261123/full-file-inventory.csv",
+      "bytes": 120765465,
+      "sha256": "751653f1fcf60a1d1be2f1439867a5b5534269d1b6e694769a557e9578d4c7d8"
+    },
+    "inventory-summary.json": {
+      "relative_path": "working/local_artifacts/claude-handoff-20261123/inventory-summary.json",
+      "bytes": 25658,
+      "sha256": "cfaf77d31f4fb9510076b02259d18a315c936d0ba3d860aab4b5bd890758cbb8"
+    }
+  },
+  "scanner": {
+    "path": "working/tmp/claude-handoff-20261123/inventory_project.py",
+    "sha256": "059183e475a3bc07fc04446c9b16f1c358911912b88ffdf2ffaeff6b1b8a6903"
+  }
+}

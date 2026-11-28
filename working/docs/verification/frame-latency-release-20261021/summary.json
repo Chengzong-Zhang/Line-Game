@@ -1,0 +1,27 @@
+{
+  "status": "PASS-CURRENT_DEPLOYMENT_HASHES_HEALTH",
+  "release_id": "web-frame-latency-20261021",
+  "asset_version": "20261021-frame-latency2",
+  "site": "https://lifelinegame.cn/",
+  "verified_epoch": 1792594078.4467716,
+  "public_root_equals_index": true,
+  "public_manifest_equals_frozen_manifest": true,
+  "public_overlay_files": 29,
+  "all_public_overlay_hashes_match": true,
+  "wechat_enabled": true,
+  "node_regressions_passed": 18,
+  "server_runtime_files_verified": 88,
+  "backend_database_unchanged": true,
+  "rollback_retained": true,
+  "browser": {
+    "status": "NOT_RUN_TOOL_UNAVAILABLE",
+    "attempts": [
+      "getTab local performance harness",
+      "getBrowser production URL"
+    ],
+    "error": "Codex app tool request failed"
+  },
+  "physical_mobile": "NOT_RUN",
+  "source_committed": false,
+  "git_pushed": false
+}

@@ -1,0 +1,113 @@
+{
+  "schema": "lifeline-hard-v2-browser-loader-failure-r1",
+  "status": "FAIL_BROWSER_MODULE_ROUTE_NO_RESULTS",
+  "preparationIdentity": "46156bf6db3bd40c4753d494b9a5bef9b8735035f2952096dcffa8acf4c1f380",
+  "preparationSha256": "1db3dad12002aee0a9e2a38d20cd19bec51fa3dc9ba8a5fe5f682fb6ba24f1ff",
+  "plannedRequests": 40,
+  "attemptedRequests": 3,
+  "completedRequests": 0,
+  "allThreeOriginalBatchesPreserved": true,
+  "sourcesUnchanged": true,
+  "independentAuditExitCode": 1,
+  "independentAuditFailure": "audit-hard-v2-browser-v1.mjs:40 rejects errors.length = 1; no successful audit receipt produced",
+  "independentAuditLog": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-v2-browser-r1\\independent-audit-failure.txt",
+    "sha256": "42e95c29f670419c882dca9a2406ec724bc3916d8ac60c512936a7063ce6adb1"
+  },
+  "rootCause": {
+    "shim": "C:\\coding\\py\\line game\\web\\tools\\experiments\\HardV2BrowserRuntime.mjs",
+    "incorrectImport": "../../tools/experiments/MultiplayerHardHeuristicRuntimeV2.generated.mjs",
+    "resolvedMissingRoute": "/isolated/tools/experiments/MultiplayerHardHeuristicRuntimeV2.generated.mjs",
+    "correctImport": "../tools/experiments/MultiplayerHardHeuristicRuntimeV2.generated.mjs",
+    "resolvedKnownRoute": "/isolated/web/tools/experiments/MultiplayerHardHeuristicRuntimeV2.generated.mjs"
+  },
+  "rawBatches": [
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-v2-browser-r1\\reports\\cold-0-1792710557680-2.json",
+      "sha256": "e9224fbef7ea2dc9421df893b943eec28a1e185065ba8d555d34fce4fdea7f7c",
+      "mode": "cold",
+      "batchIndex": 0,
+      "planned": 12,
+      "completed": 0,
+      "error": "Failed to fetch dynamically imported module: http://127.0.0.1:8784/isolated/web/web%E5%89%8D%E7%AB%AF/MultiplayerRuntime.js?v=20261022-multiplayer1",
+      "failedRequest": {
+        "requestId": 2,
+        "modelId": "multiplayer-hard-heuristic-deadline-v2-experiment",
+        "requestedTopN": 5,
+        "startMs": 252.9000000357628,
+        "visibilityStart": "visible",
+        "workerCreated": true,
+        "messages": [
+          {
+            "type": "ERROR",
+            "elapsedMs": 69.59999996423721
+          }
+        ],
+        "workerOrdinal": 1,
+        "elapsedMs": 69.69999998807907,
+        "readyElapsedMs": null,
+        "error": "Failed to fetch dynamically imported module: http://127.0.0.1:8784/isolated/web/web%E5%89%8D%E7%AB%AF/MultiplayerRuntime.js?v=20261022-multiplayer1"
+      }
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-v2-browser-r1\\reports\\resident-0-1792710496328-0.json",
+      "sha256": "fa5fbd0706448df84661e79aef86ad9a0dd9b82ec122e40229688f9c57ea85ed",
+      "mode": "resident",
+      "batchIndex": 0,
+      "planned": 24,
+      "completed": 0,
+      "error": "Failed to fetch dynamically imported module: http://127.0.0.1:8784/isolated/web/web%E5%89%8D%E7%AB%AF/MultiplayerRuntime.js?v=20261022-multiplayer1",
+      "failedRequest": {
+        "requestId": 1,
+        "modelId": "multiplayer-hard-heuristic-deadline-v2-experiment",
+        "requestedTopN": 5,
+        "startMs": 380.10000002384186,
+        "visibilityStart": "visible",
+        "workerCreated": true,
+        "messages": [
+          {
+            "type": "ERROR",
+            "elapsedMs": 180.5
+          }
+        ],
+        "workerOrdinal": 1,
+        "elapsedMs": 180.80000001192093,
+        "readyElapsedMs": null,
+        "error": "Failed to fetch dynamically imported module: http://127.0.0.1:8784/isolated/web/web%E5%89%8D%E7%AB%AF/MultiplayerRuntime.js?v=20261022-multiplayer1"
+      }
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-v2-browser-r1\\reports\\resident-1-1792710538172-1.json",
+      "sha256": "f0bc44412c39e696e40e0ba90db79e4dc0b821f238c11ed65d10d5493594bf08",
+      "mode": "resident",
+      "batchIndex": 1,
+      "planned": 4,
+      "completed": 0,
+      "error": "Failed to fetch dynamically imported module: http://127.0.0.1:8784/isolated/web/web%E5%89%8D%E7%AB%AF/MultiplayerRuntime.js?v=20261022-multiplayer1",
+      "failedRequest": {
+        "requestId": 1,
+        "modelId": "multiplayer-hard-heuristic-deadline-v2-experiment",
+        "requestedTopN": 5,
+        "startMs": 330,
+        "visibilityStart": "visible",
+        "workerCreated": true,
+        "messages": [
+          {
+            "type": "ERROR",
+            "elapsedMs": 66.89999997615814
+          }
+        ],
+        "workerOrdinal": 1,
+        "elapsedMs": 67,
+        "readyElapsedMs": null,
+        "error": "Failed to fetch dynamically imported module: http://127.0.0.1:8784/isolated/web/web%E5%89%8D%E7%AB%AF/MultiplayerRuntime.js?v=20261022-multiplayer1"
+      }
+    }
+  ],
+  "latencyGate": "NOT_EVALUATED",
+  "nativeLegality": "NOT_EVALUATED",
+  "productionChanged": false,
+  "limits": [
+    "The failure is module loading in the isolated browser shim, not a decision, playing-strength or latency result."
+  ]
+}

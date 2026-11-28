@@ -1,0 +1,151 @@
+{
+  "status": "PASS_RESOURCE_ONLY_WARMUP_NATIVE_WORKER",
+  "sourceHashes": {
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/AIWorker.js": "67de533cd4f2ba790ae21993cdad69a97d5b730e51719f4fe76c076e7b0882a6",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/OnlineApp.js": "4b7559ca8aa9ff03bcd9c44652e90bf5c65ffe9d883b6cb4f7a41d9061b7d2aa",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/LocalAIModes.js": "52ecf53c4aa958eb5e9188faedb35728947fb18a8f2431d81869ff2edd0c2bd8",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/MultiplayerRuntime.js": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/MultiplayerRollout.js": "645356436f1900c69837e867e702ee63c5ff04a8494d3069faa9508b4202d805",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/ThreePlayerRuntime.js": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/ThreePlayerModels.js": "a8550793e8be9e58831f79f22af718c933ea99e1f7420b18053fe4d3a66ac3ca",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/ThreePlayerAI.js": "edfa92c657fa28a617f18586191a09686336af15843a8423a07b863743e0381b",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/ThreePlayerSearchAI.js": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/ThreePlayerSearchOptions.js": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/multiplayer-v1/manifest.json": "d7560db53483ab9ee2a7c423509142924545f1679ec35201b369e3b91fe161a0",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/three-player-policy-v1.json": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/three-player-search-v4-round12.json": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/MultiplayerAIWarmup.candidate.mjs": "c33d6425f4272c3e7cd294076305797497852e994dfee56d2473f69e34a62978",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/prepare-multiplayer-warmup-v1.mjs": "eaacb57c8d6a61646a1196255000c086601766bbf206239ea4182c0f5a242777",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/verify-multiplayer-warmup-v1.mjs": "b38f269d47facc14a68578543223d78902c290d0e2049988e8efe5803f62689c",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/AIWorkerWarmupOracle.generated.mjs": "c87a88edffa5ae457f141f1f9d21300b050e2ff6f6dfbf42b826c6d9c6be2c60",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/AIWorkerWarmup.generated.mjs": "590003b9a55307feb637f693cd60318ebe08668d839c08912ce48243d215e805",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/AIWorkerWarmup.production.js": "d27211d121c3e17fdfaa94bf6a52ab1c94a323c0077748a4414f942fc69d961a",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/OnlineAppWarmup.production.js": "e31fceeb27aefa674313c28271e5b60a9369f58a2121ec9058a362884f2c7fb3",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/MultiplayerAIWarmup.production.js": "af0919c63fdd466077c95c4424888ace0820d87203053b14c689fa0216bd1078",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/multiplayer-warmup-v1.manifest.json": "61910ff398b3213e75c6f8e9c51313841a699a047f63f181074c23995c25c4b6",
+    "file:///C:/coding/py/line%20game/web/tools/experiments/verify-multiplayer-warmup-native-v1.mjs": "9d53b77277b4ad045cc7566260c756ffe31b3e97fe89ca38df475b081b29642e"
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-multiplayer-warmup-native-v1.mjs",
+    "docs/verification/multiplayer-20261022/multiplayer-warmup-native-v1.json"
+  ],
+  "cases": [
+    {
+      "name": "duplicate-warmup-and-fresh-compute-concurrent-during-held-asset-fetch",
+      "pass": true
+    },
+    {
+      "name": "same-worker-3-players-fresh-nonterminal-easy-top5",
+      "pass": true,
+      "returnedCount": 4,
+      "positionRevision": 1,
+      "currentPlayer": "WHITE",
+      "exactRepliesExceptTiming": true,
+      "everyMoveNativeLegal": true,
+      "sourceUnchanged": true
+    },
+    {
+      "name": "same-worker-4-players-fresh-nonterminal-easy-top5",
+      "pass": true,
+      "returnedCount": 5,
+      "positionRevision": 1,
+      "currentPlayer": "WHITE",
+      "exactRepliesExceptTiming": true,
+      "everyMoveNativeLegal": true,
+      "sourceUnchanged": true
+    },
+    {
+      "name": "same-worker-5-players-fresh-nonterminal-easy-top5",
+      "pass": true,
+      "returnedCount": 5,
+      "positionRevision": 1,
+      "currentPlayer": "WHITE",
+      "exactRepliesExceptTiming": true,
+      "everyMoveNativeLegal": true,
+      "sourceUnchanged": true
+    },
+    {
+      "name": "same-worker-6-players-fresh-nonterminal-easy-top5",
+      "pass": true,
+      "returnedCount": 5,
+      "positionRevision": 1,
+      "currentPlayer": "WHITE",
+      "exactRepliesExceptTiming": true,
+      "everyMoveNativeLegal": true,
+      "sourceUnchanged": true
+    },
+    {
+      "name": "ultimate-binary-warmup-and-terminal-formal-routing",
+      "pass": true,
+      "inferenceOrSearchExercised": false
+    },
+    {
+      "name": "actual-assets-shared-between-warmups-and-compute-across-3-to-6-players",
+      "pass": true,
+      "multiplayerManifestFetches": 2,
+      "reason": "One cached manifest load for Easy and one for Ultimate; underlying policy and binary assets each loaded once"
+    },
+    {
+      "name": "real-asset-fetch-failure-only-warmup-failure-then-fresh-compute-retry",
+      "pass": true
+    }
+  ],
+  "startedAt": "2026-10-22T19:18:35.479Z",
+  "residentFetches": {
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/multiplayer-v1/manifest.json": {
+      "attempts": 2,
+      "successes": 2,
+      "failures": 0,
+      "hash": "d7560db53483ab9ee2a7c423509142924545f1679ec35201b369e3b91fe161a0"
+    },
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/three-player-search-v4-round12.json": {
+      "attempts": 1,
+      "successes": 1,
+      "failures": 0,
+      "hash": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230"
+    },
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/hex-player-policy-v1.json": {
+      "attempts": 1,
+      "successes": 1,
+      "failures": 0,
+      "hash": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b"
+    },
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/three-player-policy-v1.json": {
+      "attempts": 1,
+      "successes": 1,
+      "failures": 0,
+      "hash": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794"
+    },
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32": {
+      "attempts": 1,
+      "successes": 1,
+      "failures": 0,
+      "hash": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a"
+    }
+  },
+  "failureRetryFetches": {
+    "file:///C:/coding/py/line%20game/web/web%E5%89%8D%E7%AB%AF/assets/research-ai/multiplayer-v1/manifest.json": {
+      "attempts": 2,
+      "successes": 1,
+      "failures": 1,
+      "hash": "d7560db53483ab9ee2a7c423509142924545f1679ec35201b369e3b91fe161a0"
+    }
+  },
+  "limits": [
+    "Real Node Workers and actual hash-pinned assets; not browser/network timing acceptance or AI strength evidence",
+    "Nonterminal computations use Easy; Medium/Hard resource-only loading and Ultimate terminal routing do not validate their nonterminal search",
+    "Warmup does not create engine or search per separate VM contract; native test observes production messages, asset fetches and formal legal replies"
+  ],
+  "workersTerminated": true,
+  "finishedAt": "2026-10-22T19:18:36.740Z"
+}

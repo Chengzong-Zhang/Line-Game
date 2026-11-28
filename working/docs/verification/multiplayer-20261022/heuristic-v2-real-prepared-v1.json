@@ -1,0 +1,55 @@
+{
+  "schema": "lifeline-heuristic-v2-real-prepared-v1",
+  "status": "PREPARED_NOT_STARTED",
+  "recordedAt": "2026-10-22T23:59:08.198Z",
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "runRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2",
+  "protocolIdentity": "4eba7ddddb5d018bef02e90490c77210ee2ae396cc61f9ad71f32ef06c96e81d",
+  "protocolRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\protocol.json",
+    "sha256": "fc0630182c4e3091943e4ff2f28e776e07f7ae3d50cac707142fbfc5b1747fa7"
+  },
+  "jobRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\supervised-job.json",
+    "sha256": "4a0997ae6f35e956e9eaa9d8b44eca38cfb019638cb84885a06b4049a6d3990b"
+  },
+  "configRef": {
+    "path": "C:\\coding\\py\\line game\\web\\tools\\configs\\multiplayer-heuristic-distillation-unqualified-v2.json",
+    "sha256": "e39724d9c5a84132cbab595e6d5db3b34c600181cedd38b6c53a9b4f31eda3f0"
+  },
+  "recoveryRef": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\heuristic-label-v2-recovery-r5.json",
+    "sha256": "7419a709b3b36aa977b8bb8444ddaac731130f833de5df6eef610eb691580b96"
+  },
+  "restoreCostRef": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\heuristic-v2-budget-decision-r1.json",
+    "sha256": "ea41ec260e152f1607475785013291db9d13bb3b546caaa12ae537191e9f0964"
+  },
+  "inheritanceLedgerRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\inheritance-ledger.json",
+    "sha256": "c5fb2b9def024f5ccaaa397ee88c917e84999d56742a59fabdd90e0fe391e2df"
+  },
+  "oldFailureLedgerRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-distillation-unqualified-v2\\old-failure-ledger.json",
+    "sha256": "08fdfab05048322ad88cf0d6e43366b91f8483b37f6e2046badb65757e8dd9d4"
+  },
+  "selectionCount": 109,
+  "reusedCells": 1659,
+  "reusedLabels": 93,
+  "originalNewTotalSeconds": 7200,
+  "workerWallSeconds": 60,
+  "cellTimeMs": 30000,
+  "prepareInvocationRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-prepare-real-r1.invocation.json",
+    "sha256": "1326e0e0597f9163ae70e366be081e56d72d0bedd5cbc3c09796ee6b340945e1"
+  },
+  "prelaunchProcessCheckRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-real-prelaunch-process-check.json",
+    "sha256": "bbe9db608045944e79f74e65501dcf0a126715e9406469d7e7fcec4cde1b3827"
+  },
+  "oldStatus": "STOPPED",
+  "oldWorkerPid": null
+}

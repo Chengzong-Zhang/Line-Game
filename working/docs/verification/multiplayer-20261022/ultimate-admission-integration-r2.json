@@ -1,0 +1,42 @@
+{
+  "schema": "lifeline-ultimate-product-admission-wording-verification-v1",
+  "status": "PASS_LOCAL_ULTIMATE_ADMISSION_WORDING_R2",
+  "supersedesWordingOnly": "docs/verification/multiplayer-20261022/ultimate-admission-integration-r1.json",
+  "changes": [
+    "Restored-save helper notice states that AI turns are paused and the saved selection is preserved",
+    "Chinese and English product notices omit unsupported mid-game difficulty switching"
+  ],
+  "doesNotAddMidGameSwitching": true,
+  "priorIntegrationBehaviorUnchanged": true,
+  "verification": [
+    {
+      "command": "node 'web/web前端/tests/verify-multiplayer-ultimate-admission.mjs'",
+      "exitCode": 0,
+      "wallTimeSeconds": 0.772261,
+      "output": "{\"status\":\"PASS_ULTIMATE_ADMISSION_HELPER_ONLY\",\"realQualifiedReleases\":0,\"scope\":\"Synthetic pure-function fixtures; no product integration, scientific qualification, browser or playing-strength claim\"}"
+    },
+    {
+      "command": "node 'web/web前端/tests/verify-multiplayer-ui-session.mjs'",
+      "exitCode": 0,
+      "wallTimeSeconds": 1.7374475,
+      "output": "{\"status\":\"PASS_MULTIPLAYER_UI_SESSION\",\"sessions\":16,\"replays\":4,\"scope\":\"controlled Worker orchestration; real rule engine; no browser performance claim\",\"checks\":[\"four distinct profiles across 3–6 seats\",\"mixed difficulties\",\"zero artificial delay\",\"save/restore\",\"optional hash-bound replay actors\",\"foreign/empty replies fail closed\",\"15-second loading and READY-triggered 2-second thinking watchdog\",\"stale/wrong/duplicate READY never extends deadlines\",\"RESULT before READY ignored\",\"loading timeout/cancel/save/retry\",\"generic board easy/hard\",\"bilingual options and ultimate release gate\",\"new actor contribution isolation\"]}"
+    },
+    {
+      "command": "node 'web/web前端/tests/verify-multiplayer-worker-ready.mjs' 'docs/verification/multiplayer-20261022/ultimate-admission-worker-r2.json' --admission-only",
+      "exitCode": 0,
+      "wallTimeSeconds": 1.6200860000000001,
+      "output": "{\"name\":\"ultimate-unqualified-p3\",\"players\":3,\"loads\":2,\"readyCount\":0,\"replyType\":\"ERROR\",\"readyElapsedMs\":null,\"decisionElapsedMs\":null,\"totalElapsedMs\":101.80299999999997,\"deliberateLoadDelayMs\":0,\"inputUnchanged\":true}\n{\"name\":\"ultimate-unqualified-p4\",\"players\":4,\"loads\":2,\"readyCount\":0,\"replyType\":\"ERROR\",\"readyElapsedMs\":null,\"decisionElapsedMs\":null,\"totalElapsedMs\":104.06380000000001,\"deliberateLoadDelayMs\":0,\"inputUnchanged\":true}\n{\"name\":\"ultimate-unqualified-p5\",\"players\":5,\"loads\":2,\"readyCount\":0,\"replyType\":\"ERROR\",\"readyElapsedMs\":null,\"decisionElapsedMs\":null,\"totalElapsedMs\":89.08069999999998,\"deliberateLoadDelayMs\":0,\"inputUnchanged\":true}\n{\"name\":\"ultimate-unqualified-p6\",\"players\":6,\"loads\":2,\"readyCount\":0,\"replyType\":\"ERROR\",\"readyElapsedMs\":null,\"decisionElapsedMs\":null,\"totalElapsedMs\":88.2346,\"deliberateLoadDelayMs\":0,\"inputUnchanged\":true}\n{\"status\":\"PASS_MULTIPLAYER_WORKER_ULTIMATE_ADMISSION\",\"cases\":4}"
+    }
+  ],
+  "hashes": {
+    "web/web前端/OnlineAppI18n.js": "92f775c0e128d9131e92827a26735ec9db945cc63783c734bca860883d3d92ef",
+    "web/web前端/MultiplayerUltimateAdmission.js": "609b90a50690fbfb72701a78ac054ec4b774593dc2688866916568d30afa278f",
+    "docs/verification/multiplayer-20261022/ultimate-admission-worker-r2.json": "011b80b11d93f80bc8e72bdedec1ddb87f512b575bc2290adccec58207991faf",
+    "docs/verification/multiplayer-20261022/ultimate-admission-integration-r1.json": "478e1fa81bca899711a8ec02e76dade092b747ad41aa2e3777dcff4cee80994a"
+  },
+  "limits": [
+    "Wording and affected short correctness regressions only",
+    "No AI decision, training, browser timing, strength or deployment claim",
+    "Original r1 receipts preserved"
+  ]
+}

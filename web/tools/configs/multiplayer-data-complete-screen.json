@@ -1,0 +1,1 @@
+{"schema":"lifeline-complete-two-player-screen-v1","sources":"local_artifacts/multiplayer-20261022/selection/frozen","sizes":[5,7],"maxSteps":160,"neuralSimulations":4,"teacherDepth":2,"teacherNodes":1500,"selection":"remaining-cnn-and-model-free","evidenceTier":"PILOT-ONLY"}

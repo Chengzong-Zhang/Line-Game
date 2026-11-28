@@ -1,0 +1,226 @@
+{
+  "schema": "lifeline-hard-early-comparison-greedy-custom-static-review-v1",
+  "date": "2026-10-24",
+  "reviewer": "multiplayer_ui",
+  "status": "PASS_STATIC_CONDITIONAL_ORACLE_AND_CHECKER_REVIEW_NOT_EXECUTED",
+  "executionAdmitted": false,
+  "tacticalAdoptionStatus": "UNADMITTED",
+  "runId": null,
+  "bindings": [
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-greedy-custom-draft.json",
+      "bytes": 53879,
+      "sha256": "c16947ad72e89699583d4df77573ed026e84ca67da65694d0946b3158015ff1e"
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-greedy-custom-draft.md",
+      "bytes": 6720,
+      "sha256": "5857c2fcf500baa846ea6ff60e44ada8f3107809acd507aaf7c071ad93b75865"
+    },
+    {
+      "path": "web/tools/experiments/hard-early-comparison-v1-greedy-custom-checker.mjs",
+      "bytes": 35217,
+      "sha256": "d440fb586960a000391aaa2c423f4ba30c9e4b27fff5e988ac445baf20ffa0b1"
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-greedy-custom-preparation.md",
+      "bytes": 5710,
+      "sha256": "3190399df2040b6005de2b426550e05c0a7ab4304b925957c3e4d483e6301273"
+    },
+    {
+      "path": "web/web前端/GameEngine.js",
+      "bytes": 107430,
+      "sha256": "3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca"
+    },
+    {
+      "path": "web/web前端/MultiplayerSearch.js",
+      "bytes": 20093,
+      "sha256": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f"
+    },
+    {
+      "path": "web/web前端/MultiplayerHardRollout.js",
+      "bytes": 21532,
+      "sha256": "436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a"
+    },
+    {
+      "path": "web/web前端/MultiplayerHardRuntime.js",
+      "bytes": 4538,
+      "sha256": "252452374945f9dcbb963a8201b83b163dbb8f8218542704aa20541c93f03c43"
+    },
+    {
+      "path": "web/web前端/MultiplayerHardValue.js",
+      "bytes": 1976,
+      "sha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb"
+    },
+    {
+      "path": "web/web前端/MultiplayerHardFallback.js",
+      "bytes": 9256,
+      "sha256": "0df510a7455f94c64d1d77db61b0acc31e14fefea661e83b2eb1c3e47e46a753"
+    },
+    {
+      "path": "web/web前端/AIEngine.js",
+      "bytes": 21922,
+      "sha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380"
+    },
+    {
+      "path": "web/web前端/AIStateProtocol.js",
+      "bytes": 2692,
+      "sha256": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2"
+    },
+    {
+      "path": "web/tools/experiments/hard-early-comparison-v1-candidate.mjs",
+      "bytes": 17489,
+      "sha256": "fdc0f1cef15ea72d75cb0452b51bce16e0515706d46ba5bc85d41a708caf6e33"
+    },
+    {
+      "path": "web/web前端/ThreePlayerSearchOptions.js",
+      "bytes": 522,
+      "sha256": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87"
+    },
+    {
+      "path": "web/web前端/assets/research-ai/three-player-policy-v1.json",
+      "bytes": 2354,
+      "sha256": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794"
+    },
+    {
+      "path": "web/web前端/MultiplayerHardResources.js",
+      "bytes": 3031,
+      "sha256": "474c61781743a91b78a3edde8f03d7cd23d8dff635fbabd27197a0b4bf2502f5"
+    },
+    {
+      "path": "web/web前端/StartingPoints.js",
+      "bytes": 1534,
+      "sha256": "7b09547988a75cbccda06fbd554af8aaa18957f9b3029d772106894e4921894d"
+    },
+    {
+      "path": "web/web前端/StartingPointSetup.js",
+      "bytes": 10819,
+      "sha256": "36f8fa51286e2dd865862d7751f2d338d1b0cccc4a2aac9d10adfca428e2b1a6"
+    },
+    {
+      "path": "web/web前端/LocalGameSession.js",
+      "bytes": 7786,
+      "sha256": "4968d215771a3cfe71cfd230e0dc3108faf40c56d2705231c0501440f55a12f0"
+    },
+    {
+      "path": "web/web前端/OnlineApp.js",
+      "bytes": 254987,
+      "sha256": "89e0f72212d3fe3c451e04995b59206e3d09c42dc4a9a9a1733f4c1ee61110ca"
+    },
+    {
+      "path": "web/tools/experiments/v3-teacher-calibration-core-v1.mjs",
+      "bytes": 25794,
+      "sha256": "feda5c2f2dfc532c432bc136dfba3133c7e3eccedc9326cde9490eecc3c4355d"
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-protocol-draft.md",
+      "bytes": 9851,
+      "sha256": "7bec760ed24cb23b3987349a02a394d6d2e8df877b2eca84ecc3f6319d3cd539"
+    }
+  ],
+  "method": "Independent manual review of the new size8 scene followed by literal JSON/Markdown and full checker-source readback. Only fixed JSON tuples, field differences, history links and file bytes were checked programmatically. No game, checker, transformer, geometry/legal generator or scalar certificate was executed; old size6/size9 calculations were not rerun.",
+  "mustFixFindings": [],
+  "fixedDocumentReview": {
+    "states": 11,
+    "allPlayerMoveDomains": 33,
+    "branches": 4,
+    "explicitActionsAcrossBranches": 12,
+    "moveActionsAcrossBranches": 11,
+    "passActionsAcrossBranches": 1,
+    "uniqueTransitions": 10,
+    "literalHashDictionaryEntries": 14,
+    "literalCurrentStateHashChecksMatched": 11,
+    "literalActionHistoryLinksMatched": 12,
+    "literalMoveAppendPhysicalAndNextSeatChecksMatched": 11,
+    "fixtureSourceHashBindingsMatched": 6,
+    "findings": [
+      "The final source matches the independently reviewed36-point custom triangle: B15/W11/P7, three empties, complete root-connected explicit edges B32/W35/P15 and no initial NODE in an enemy-root protection zone. Synthetic natural reachability is not claimed.",
+      "Complete BLACK roots are D20,G60,PASS. D20 keeps the state live with currentBLACK/skips2 and unique60; its next state has currentPURPLE/skips1 and exactly40/50. Both expected leaves win forBLACK:15/11/10 or15/11/9. G/PASS each continueW20,P30 to8/12/11, WHITE winner. Every branch has two actual response actions; auto-skips are not plies.",
+      "The non-currentWHITE60 correction is present afterGW/afterPassW: W20 can reach60 before actualPURPLE30 blocks that path. All terminal MOVE domains are empty under the prior manual target analysis, and mixed-color empty components add no exclusive V3 area.",
+      "All10 distinct literal occupation/edge transitions match the manual deltas. Eleven current-state hashes,12 branch history links and11 MOVE append tuples match. D20/B60 appendWHITE hashes before auto-skips; finalP moves appendBLACK although terminal currentPlayer isPURPLE/skips3. PASS appends no hash or turn. G/PASS leaves share grid/edges but retain different counters/history.",
+      "The h0 table and new symbolic proof use the bound weights/temperature: full h0 choosesG from any legal anchor with improvement above.02; complete deep phases instead chooseD. The16-feature P40/P50 table uses the same Search feature definition and predicts the boundV1 policy preferenceP40. These are conditional source-level arguments, not timed observations or Runtime internal action traces; no scalar program was rerun."
+    ]
+  },
+  "checkerSourceReview": {
+    "status": "PASS_STATIC_INTERFACE_AND_FAIL_CLOSED_REVIEW_NOT_CALLED",
+    "findings": [
+      "Only node:assert/strict is imported; no top-level game load or transform occurs. Fresh sources restore fixed custom roots, complete grid/edges/history/controls and invalidated scoring cache. Prototype checks reject changed native methods. Four actual playMove/skipTurn branches cover all11 states, full all-player legal domains, native hashes/areas/winners and controls. Native getLegalMoves/_evaluateMove do not short-circuit ongameOver, so terminal domains are genuinely probed when this checker is eventually called.",
+      "Automatic-skip and next-seat history checks are explicit; all roots must be nonterminal. Both P replies are replayed, then actual native metrics and same-module multiplayerMoveFeatures are compared against every fixed feature and the V1 argmax is recomputed separately. Branch receipts state expectedDefaultPolicyBranchFromBoundPolicy and runtimeInternalActionTrace:false.",
+      "Exactly one actual default factory/getTopMoves request per side is prepared:650ms,TopN5,all3 roots includingPASS,.02,null candidateCap/rootPriors,V1 lineage and real linear HardDeadlineFallbackV2. Reference horizons stay12/24; candidate horizons0/12/24. Factory and request both lie inside finally; caller keys/descriptors/references/deep values/prototype/saveState/serialization are checked immediately before further native probes.",
+      "Complete evidence requires no partial/timeout/fallback change/scoring interruption, all roots/phases,4 reference or6 candidate comparisons and candidate C0/C12/C24=2 each. Candidate completeh0 must selectG; deep phases/final rankings selectD with exact scores/margins. No later win may claim immediateTerminalWin. Final packet, ranking,stage24/prefix1 and full coverage must agree; usedFallback and cache-hit counts are not treated as proof.",
+      "Seven planned receipts retain four branches, native-feature argmax, both runtime rankings, anytime/completed phases and candidate packet/counts. Only known PASS baseScore=-Infinity is string-encoded in cloned ranking/packet data with explicit JSON pointers. Other nonfinite/undefined/holes/accessors/nonplain/hidden/symbol data fail. Baseline-absent fields are explicitly null. Any assertion/record/exception failure prevents final unitPASS.",
+      "A separately bounded runner remains necessary because checkBudget is cooperative. Byte-authenticated same-side module closure and execution manifest remain external gates. Success would be a custom synthetic unit result only; wholeSuiteResult,executionAdmission,defaultCalibrationEvidence,strengthEvidence,timingQualification remainfalse. No native or Runtime success occurred in this review."
+    ],
+    "moduleIdentityBoundary": "Type/prototype/interface checks are not source-byte authentication. The future admitted runner must bind the complete actual dependency closure, candidate transformation, fixture and policy before calling this helper. This review is neither that runner nor its execution manifest.",
+    "h0Boundary": "The complete h0 failure is a deliberate tactical stress condition. Earlier publication at h0 can select the losing expansion; completing deeper phases corrects this particular case. This does not establish deadline-time strength preservation or multiplayer strength generally.",
+    "responsePolicyBoundary": "Recomputed argmax from actual native features and bound V1 weights is distinct from observing internal Runtime action traces. Both legal P leaves are independently specified; the checker does not inject response callbacks or scripted PASS suffixes."
+  },
+  "customConfigurationBoundary": {
+    "supportedConfiguration": "StartingPointSetup exposes default/random/custom, OnlineApp uses it for local matches, LocalGameSession persists normalized starting points, and AIStateProtocol carries custom roots. GameEngine validates complete distinct in-board roots; no minimum-distance requirement is added.",
+    "routing": "Hard resources and runtime route by original playerCount/gridSize/boardShape/rulesVersion; size8 uses three-player-policy-v1 because V4 sizes are5/7/9. Custom roots do not convert this to default-corner evidence.",
+    "excludedShortcut": "Resignation retains pieces, roots and protection while changing living competitors and automatic-skip thresholds. No resigned player is used in this oracle.",
+    "independentGates": "The original screen is eight size15 states, p3/p4/p5/p6 at turn96/128, with32 requests. The separate V3 teacher-calibration core explicitly requires default roots and no resignations. Neither gate is satisfied, replaced or weakened by this custom-start tactical preparation."
+  },
+  "preservedReviewHistory": [
+    {
+      "issue": "The initially described post-cut domain omitted the non-current WHITE60 option.",
+      "resolution": "Both afterGW and afterPassW explicitly retain WHITE={(6,0)}; current PURPLE={(3,0)} and its blocking effect are recorded. The actual branch remains unchanged."
+    },
+    {
+      "issue": "An initial scope sentence called the existing screen a default-start size8 screen.",
+      "resolution": "The final JSON/Markdown identify the fixed eight-state size15 screen and separate default-start long-teacher calibration. Only the new draft wording changed."
+    },
+    {
+      "issue": "The first checker branch receipt copied actualDefaultPolicyBranch before the separate argmax unit, risking confusion with internal policy observation.",
+      "resolution": "The final35217-byte checker uses expectedDefaultPolicyBranchFromBoundPolicy and runtimeInternalActionTrace:false. Inputs, assertions and algorithms are unchanged; both syntax-check versions remain recorded."
+    },
+    {
+      "issue": "Automatic skips can make currentPlayer differ from the next seat used by the newly appended MOVE hash.",
+      "resolution": "The fixed fixture and checker preserve the WHITE append hashes after both BLACK moves and the BLACK append hashes before terminal automatic skips."
+    }
+  ],
+  "preparationNoteReview": {
+    "result": "NO_SCOPE_EXPANSION_FOUND",
+    "findings": [
+      "The final note retains synthetic custom starts, unclaimed reachability, WHITE60 correction, two actual response actions, source-only h0/feature conclusions and NOT_RUN/NOT_ADMITTED boundaries.",
+      "The eight-state32-request screen and650ms/inner45s/outer48s/held49.5s/close50s gates remain unchanged. Full suite,bounded parent,protocol,manifest,run identity and independent admission remain pending. Both root-reported checker-only syntax versions are preserved; parsing is not behavior,training or product evidence."
+    ]
+  },
+  "reviewExecutionCounts": {
+    "gameImports": 0,
+    "gameConstructors": 0,
+    "gameActions": 0,
+    "gameHelpers": 0,
+    "transformCalls": 0,
+    "checkerCalls": 0,
+    "scriptedGeometryOrLegalEnumeration": 0,
+    "aiRequests": 0,
+    "scalarCertificateRuns": 0,
+    "timedRequests": 0,
+    "reviewerSyntaxChecks": 0,
+    "literalJsonAndFileMetadataReadback": true
+  },
+  "separatelyReportedSyntaxChecks": [
+    {
+      "reportedBy": "root",
+      "targetBytes": 35159,
+      "targetSha256": "7385766e707aa477a590d611667d5bfd2851fb917b829e29727f588459395be2",
+      "command": "node --check web/tools/experiments/hard-early-comparison-v1-greedy-custom-checker.mjs",
+      "reportedExitCode": 0,
+      "reportedStdout": "",
+      "independentlyRepeatedByThisReviewer": false,
+      "meaning": "Superseded receipt-field version; checker parsing only."
+    },
+    {
+      "reportedBy": "root",
+      "targetBytes": 35217,
+      "targetSha256": "d440fb586960a000391aaa2c423f4ba30c9e4b27fff5e988ac445baf20ffa0b1",
+      "command": "node --check web/tools/experiments/hard-early-comparison-v1-greedy-custom-checker.mjs",
+      "reportedExitCode": 0,
+      "reportedStdout": "",
+      "independentlyRepeatedByThisReviewer": false,
+      "meaning": "Final bound version; checker parsing only, not import or native/Runtime execution."
+    }
+  ],
+  "claimBoundary": "Independent static conditional review of one synthetic custom-start greedy-failure oracle and its uncalled checker. No native game or Runtime PASS, natural-play prefix, timed benefit, strength preservation, default screening/calibration, long-job admission, training benefit, deployment or completion of the user's multiplayer-AI request follows. This reviewer adds only this compact review; existing frozen sources and evidence remain unchanged."
+}

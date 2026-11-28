@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "hashes": {
+    "baseline": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "current": "213a07a3f8b12fe327c5e1892410248ef26d7783f25bbfe4f9496e90d8c20901"
+  },
+  "sharedContextCases": 36,
+  "excludedSidesVerifiedByFullFlood": 210,
+  "pathShapeAndOrderUnchanged": true,
+  "earlierEdgeHarnessAdaptedSha256": "8a92563362d8cfe79a57b2daa7600082daca54df4e1cb0f3cbcbb81865a1dcb5"
+}

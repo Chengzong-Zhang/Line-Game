@@ -1,0 +1,352 @@
+{
+  "schema": "lifeline-early-comparison-preparation-inputs-v1",
+  "status": "STATIC_INPUT_INVENTORY_NOT_EXECUTION_MANIFEST",
+  "createdUtc": "2026-10-23T17:45:52.6771163Z",
+  "executionAdmitted": false,
+  "runId": null,
+  "sourceCount": 39,
+  "modulePaths": [
+    "web/web前端/MultiplayerHardRuntime.js",
+    "web/web前端/MultiplayerHardRollout.js",
+    "web/web前端/MultiplayerHardFallback.js",
+    "web/web前端/MultiplayerHardValue.js",
+    "web/web前端/MultiplayerSearch.js",
+    "web/web前端/MultiplayerNativeGeometry.js",
+    "web/web前端/GameEngine.js",
+    "web/web前端/AIEngine.js",
+    "web/web前端/ThreePlayerSearchAI.js",
+    "web/web前端/ThreePlayerAI.js",
+    "web/web前端/AIStateProtocol.js"
+  ],
+  "policies": {
+    "triangle": "web/web前端/assets/research-ai/three-player-policy-v1.json",
+    "hexagon": "web/web前端/assets/research-ai/hex-player-policy-v1.json"
+  },
+  "sources": [
+    {
+      "path": "web/web前端/MultiplayerHardRuntime.js",
+      "bytes": 4538,
+      "sha256": "252452374945f9dcbb963a8201b83b163dbb8f8218542704aa20541c93f03c43",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/MultiplayerHardRollout.js",
+      "bytes": 21532,
+      "sha256": "436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/MultiplayerHardFallback.js",
+      "bytes": 9256,
+      "sha256": "0df510a7455f94c64d1d77db61b0acc31e14fefea661e83b2eb1c3e47e46a753",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/MultiplayerHardValue.js",
+      "bytes": 1976,
+      "sha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/MultiplayerSearch.js",
+      "bytes": 20093,
+      "sha256": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/MultiplayerNativeGeometry.js",
+      "bytes": 3463,
+      "sha256": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/GameEngine.js",
+      "bytes": 107430,
+      "sha256": "3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/AIEngine.js",
+      "bytes": 21922,
+      "sha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/ThreePlayerSearchAI.js",
+      "bytes": 6660,
+      "sha256": "fbef96e73a25ef7378fbc0f5e73cb1eb9f4773813bf366eec8e3caa8a974ec34",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/ThreePlayerAI.js",
+      "bytes": 6780,
+      "sha256": "200c456a8e94198ce09dfa165af0f747960852ab7861a6e70ef8e01d77503a39",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/AIStateProtocol.js",
+      "bytes": 2692,
+      "sha256": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+      "roles": [
+        "current-isolated-module-input"
+      ]
+    },
+    {
+      "path": "web/web前端/assets/research-ai/three-player-policy-v1.json",
+      "bytes": 2354,
+      "sha256": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+      "roles": [
+        "unchanged-policy-input"
+      ]
+    },
+    {
+      "path": "web/web前端/assets/research-ai/hex-player-policy-v1.json",
+      "bytes": 3321,
+      "sha256": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+      "roles": [
+        "unchanged-policy-input"
+      ]
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p3-native-v3-complete-prefix-replay.json",
+      "bytes": 445817,
+      "sha256": "52ebd089b408ffd27c45353bbe9665c2d63d3a67dcb6beef293b54165c806bf4",
+      "roles": [
+        "historical-physical-state-source-not-new-rule-verification"
+      ]
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p4-native-v3-complete-prefix-replay.json",
+      "bytes": 896924,
+      "sha256": "8d5a69592cf261dbf1de04fde7b5c4bf32cad9019d3edd5fd4f104b6b0de86dc",
+      "roles": [
+        "historical-physical-state-source-not-new-rule-verification"
+      ]
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p5-native-v3-complete-prefix-replay.json",
+      "bytes": 894752,
+      "sha256": "4af0ce25e542611345a10cb2b4bcd2e978608c763c818af25fae0cbd08bce210",
+      "roles": [
+        "historical-physical-state-source-not-new-rule-verification"
+      ]
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p6-native-v3-complete-prefix-replay.json",
+      "bytes": 887874,
+      "sha256": "9b459bd7c0cecbbdd5089cd9e40c2a5264e2ce61fbd49bb6dad94cd207cf5b7f",
+      "roles": [
+        "historical-physical-state-source-not-new-rule-verification"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json",
+      "bytes": 6555,
+      "sha256": "759cae5fd80ec0fba3224b5924aa586d77c4c44c4fc7fe98942733b7d8703d53",
+      "roles": [
+        "historical-source-receipt"
+      ]
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+      "bytes": 3121616,
+      "sha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+      "roles": [
+        "historical-v2-source-only"
+      ]
+    },
+    {
+      "path": "C:/Program Files/nodejs/node.exe",
+      "bytes": 86969160,
+      "sha256": "780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b",
+      "roles": [
+        "node-executable-metadata"
+      ]
+    },
+    {
+      "path": "C:/Users/zcz/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe",
+      "bytes": 301368,
+      "sha256": "362a356ce7f0940ec74f73a8fc2c990a2cc24a38a11c90bbd8eca947110ad139",
+      "roles": [
+        "powershell-executable-metadata"
+      ]
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 3034,
+      "sha256": "0295571719d6fc4a790410e1989297231657dbdb68f6a1250efec4bd93a87717",
+      "roles": [
+        "repository-agreement"
+      ]
+    },
+    {
+      "path": "web/tools/experiments/hard-early-comparison-v1-candidate.mjs",
+      "bytes": 17489,
+      "sha256": "fdc0f1cef15ea72d75cb0452b51bce16e0515706d46ba5bc85d41a708caf6e33",
+      "roles": [
+        "unexecuted-text-transform"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-design.md",
+      "bytes": 9577,
+      "sha256": "14b658af20fbc80ae515d753043cf9454cd909fc5df3855105a725d228d0e126",
+      "roles": [
+        "preparation-document"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-protocol-draft.md",
+      "bytes": 9851,
+      "sha256": "7bec760ed24cb23b3987349a02a394d6d2e8df877b2eca84ecc3f6319d3cd539",
+      "roles": [
+        "preparation-document"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-fixtures.json",
+      "bytes": 44730,
+      "sha256": "118118b58f55344f834b15b0978dcfda98f772ef582573f22ea412b4ba04dc0e",
+      "roles": [
+        "preparation-document"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-fixtures.md",
+      "bytes": 5507,
+      "sha256": "bdb4bfd33e191de38c845ec6deb353fec43a25b9eb31fde9d945de6a91e54996",
+      "roles": [
+        "preparation-document"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-publication-cases.json",
+      "bytes": 50108,
+      "sha256": "6acaa10feed9dadc2725cb5f54705f2656746848f975603bb894533eac71435b",
+      "roles": [
+        "preparation-document"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-preparation.md",
+      "bytes": 4115,
+      "sha256": "ad3eb616704f5eea9d3113142a03bb0f51261fbbace67f2b56ffa6795f73c212",
+      "roles": [
+        "preparation-document"
+      ]
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/hard-early-comparison-v1-product-readback.json",
+      "bytes": 3384,
+      "sha256": "11b3bbf6138b471bda99620ac67d644853ad14a0c637be1b6cc1cca0d8dd635a",
+      "roles": [
+        "preparation-document"
+      ]
+    },
+    {
+      "path": "web/web前端/MultiplayerHardAIWorker.bundle.mjs",
+      "bytes": 240388,
+      "sha256": "bea2a7c9587a8697e71a981a4e5f3cb92ff7bd92d8ad107b845ba6ba004e6911",
+      "roles": [
+        "product-context-readback-only"
+      ]
+    },
+    {
+      "path": "web/web前端/MultiplayerHardAIWorker.bundle.manifest.json",
+      "bytes": 2472,
+      "sha256": "65451533e0bedd23f5f1df5fc67fff4a5f99f0b116635befec9c2c4ce6895589",
+      "roles": [
+        "product-context-readback-only"
+      ]
+    },
+    {
+      "path": "web/web前端/LocalAIWorkerFactory.js",
+      "bytes": 1567,
+      "sha256": "98c457341db112223bf6262748cf2070163dc69c0ed3b157fe3ff82200c935e2",
+      "roles": [
+        "product-context-readback-only"
+      ]
+    },
+    {
+      "path": "web/web前端/OnlineApp.js",
+      "bytes": 254987,
+      "sha256": "89e0f72212d3fe3c451e04995b59206e3d09c42dc4a9a9a1733f4c1ee61110ca",
+      "roles": [
+        "product-context-readback-only"
+      ]
+    },
+    {
+      "path": "local_artifacts/territory-v3-hard-worker-build-20261024-r1/MultiplayerHardAIWorker.bundle.mjs.map",
+      "bytes": 404391,
+      "sha256": "d60c79e72650dfc5cbe71809400ae126c4da3ac06ccb016aaabb08c699b966bb",
+      "roles": [
+        "product-context-readback-only"
+      ]
+    },
+    {
+      "path": "local_artifacts/territory-v3-hard-worker-build-20261024-r1/build-receipt.json",
+      "bytes": 23145,
+      "sha256": "8a847a5df1626fdde4f99d142ba52b0d6f29610657eff74e8fd8f261dca4c751",
+      "roles": [
+        "product-context-readback-only"
+      ]
+    },
+    {
+      "path": "local_artifacts/territory-v3-hard-worker-build-20261024-r1/v3-hard-worker-verification.json",
+      "bytes": 1151,
+      "sha256": "179d4659c70a221ad8621dc807df71cad85d2ead81c8f0b4dba0a88134d78983",
+      "roles": [
+        "product-context-readback-only"
+      ]
+    },
+    {
+      "path": "local_artifacts/territory-v3-hard-worker-build-20261024-r1/hard-scoring-contract.json",
+      "bytes": 4975,
+      "sha256": "dba281c3ce7bce093c9c695068d3f60ef025131267115ef0dbcef24bda2ef7fa",
+      "roles": [
+        "product-context-readback-only"
+      ]
+    },
+    {
+      "path": "local_artifacts/territory-v3-hard-worker-build-20261024-r1/hard-bundle-contract.json",
+      "bytes": 113141,
+      "sha256": "18c4f110928e9709ab67c51ed92f8747ac02716e6d2558b402dd6c4151f87b8a",
+      "roles": [
+        "product-context-readback-only"
+      ]
+    }
+  ],
+  "missingForExecution": [
+    "independent-greedy-and-cut-or-distant-threat-oracles",
+    "actual-candidate-control-flow-adapter",
+    "complete-checker-and-bounded-parent",
+    "final-immutable-execution-protocol-and-identities",
+    "independent-execution-admission-review"
+  ],
+  "limits": [
+    "This inventory cannot authorize game imports, transform execution, pilot or benchmark.",
+    "No generated game module exists for this candidate.",
+    "Historical source hashes are retained in fixture lineage; this file records current inputs separately.",
+    "Shared checkout inputs and local historical states are not all present in a clean checkout."
+  ]
+}

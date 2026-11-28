@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "command": "node --unhandled-rejections=strict web/web前端/tests/verify-web-render-r2.mjs",
+  "exitCode": 0,
+  "scope": "Resolved fill/stroke paths, paint state, order and final currentPath; browser pixels verified separately",
+  "comparisons": 820,
+  "maxObservedBoardPaths": 12,
+  "maxAllowedBoardPaths": 13,
+  "rendererSha256": "c318d960b5562840c16da0bdcadbd854a5f8b80860c93e2f2e89ca313f176048",
+  "baselineRendererSha256": "098137d623c5d3e9140f46ada435e7aa5fe083bbfb38b5c463e0d00fba1912a4",
+  "verifierSha256": "aa9bf41ae969f1d8c38145bcecf27ac33f3c000d912c3272cf59b800d892c6fb",
+  "fallbackCheck": {
+    "command": "node --unhandled-rejections=strict web/web前端/tests/verify-web-render-cache.mjs",
+    "exitCode": 0,
+    "comparisons": 536,
+    "note": "The minimal Path2D shim lacks arc, so this exercises the exact original-command fallback."
+  }
+}

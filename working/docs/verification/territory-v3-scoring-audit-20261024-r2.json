@@ -1,0 +1,69 @@
+{
+  "schema": "lifeline-territory-v3-scoring-audit-v2",
+  "date": "2026-10-24",
+  "scope": "web source and emitted multiplayer Hard Worker; no browser, device, signing, store, or release verification",
+  "supersedes": "territory-v3-scoring-audit-20261024.json",
+  "formula": "official score is the count of friendly nodes and line points plus each enemy-free region cut off from the board boundary by those owned points; displayArea remains diagnostic",
+  "differentialFixture": {
+    "board": "triangle gridSize=7, two players, territory-v3",
+    "center": [3, 2],
+    "friendlyRing": [[4, 2], [2, 2], [3, 3], [3, 1], [4, 1], [2, 3]],
+    "selectedContour": null,
+    "scoreBeforeEnemy": { "web": 8, "oldMobileFormula": 7 },
+    "scoreAfterEnemyOccupiesPocket": { "web": 7, "oldMobileFormula": 7 },
+    "explanation": "BLACK's initialized base is one additional owned point beside the six ring points."
+  },
+  "documentation": {
+    "essentialRule": "web/web前端/guide/rule/essential rule.md",
+    "mathRule": "web/web前端/guide/rule/math rule.md",
+    "guideContent": "web/web前端/GuideContent.js",
+    "finding": "All three sources describe owned points plus separately counted boundary-disconnected enemy-free pockets, including multiple pockets and donut holes."
+  },
+  "cacheToken": {
+    "value": "20261024-v3-pocket1",
+    "factory": "web/web前端/LocalAIWorkerFactory.js",
+    "onlineAppImport": "web/web前端/OnlineApp.js",
+    "finding": "The factory URL and OnlineApp module import use the same new token."
+  },
+  "workerBuild": {
+    "builder": "web/tools/build-multiplayer-hard-worker-v1.mjs",
+    "compiler": "esbuild 0.25.12",
+    "appendOnlyReceiptDirectory": "local_artifacts/territory-v3-hard-worker-build-20261024-r1",
+    "receiptDirectoryIsIgnored": true,
+    "bundle": "web/web前端/MultiplayerHardAIWorker.bundle.mjs",
+    "bundleBytes": 240388,
+    "bundleSha256": "bea2a7c9587a8697e71a981a4e5f3cb92ff7bd92d8ad107b845ba6ba004e6911",
+    "manifest": "web/web前端/MultiplayerHardAIWorker.bundle.manifest.json",
+    "manifestSha256": "65451533e0bedd23f5f1df5fc67fff4a5f99f0b116635befec9c2c4ce6895589",
+    "embeddedGameEngineSha256": "3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca",
+    "currentGameEngineSha256": "3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca",
+    "previousBundleSha256": "b9a05c8d0e1a4dd85a5e72141f20ec2d71e3f2e84beee074052d3928243da8c1"
+  },
+  "verification": {
+    "newVerifier": "web/web前端/tests/verify-territory-v3-hard-worker.mjs",
+    "newVerifierSha256": "b8f4ab2b8c41460dc7ce99d8ed1d57ddf14dc08b562db6d8d9c85745007344c1",
+    "newVerifierResult": "PASS_V3_HARD_WORKER_SOURCE_AND_ROUTE",
+    "newVerifierChecks": [
+      "bundle manifest GameEngine hash equals current source hash",
+      "createLocalAIWorker production route resolves to the emitted bundle under the new cache token",
+      "actual emitted bundle listener receives territory-v3 native Hard COMPUTE and returns a V3 RESULT"
+    ],
+    "existingHardBundleContract": "PASS_DUAL_RULES_BUNDLE_CONTRACT; 40 contexts and 18 nonzero requests",
+    "existingHardScoringContract": "PASS_DUAL_RULES_SCORING_CONTRACT; 8 cases",
+    "additionalTests": {
+      "verify-territory-v3.mjs": "PASS",
+      "verify-territory-v2.mjs": "PASS; includes AI/Worker state round-trip",
+      "verify-replay-codec.mjs": "PASS",
+      "verify-territory-worker.mjs": "PASS",
+      "verify-local-ai-worker-factory.mjs": "PASS",
+      "verify-ai-control-flow.mjs": "PASS"
+    }
+  },
+  "parityBoundary": "The public Worker response does not expose internal territory scores. This audit verifies exact embedded GameEngine source identity and actual V3 Worker execution; deterministic score checks remain in the main-thread fixture and source-level Hard scoring contract. No same-state numeric score comparison was claimed.",
+  "preEditCopies": "local_artifacts/territory-v3-hard-worker-20261024/prechange",
+  "webHardWorkerStatus": "V3_SOURCE_AND_ROUTE_VERIFIED",
+  "remainingGates": [
+    "Mobile worktree source migration and corresponding native package rebuild are separate and remain unverified here.",
+    "No browser latency, model strength, real-device, signing, store acceptance, or public release claim."
+  ]
+}

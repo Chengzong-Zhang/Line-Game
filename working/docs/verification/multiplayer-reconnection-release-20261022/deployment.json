@@ -1,0 +1,29 @@
+{
+  "release_id": "web-multiplayer-reconnection-20261022",
+  "status": "ROLLED_BACK_AFTER_FAILURE",
+  "started": 1792677491.885437,
+  "backend_changed": false,
+  "database_changed": false,
+  "service_restart_requested": false,
+  "swapped": true,
+  "health_before": {
+    "game": "PASS",
+    "collector": "PASS",
+    "wechat": "PASS"
+  },
+  "candidate_rule_probe": {
+    "status": "PASS_SERVER_RECONNECTION_RULES",
+    "probes": 2,
+    "installedValidatorChecked": false
+  },
+  "runtime_files_verified": 88,
+  "overlay_files_verified": 29,
+  "predecessor_tree_sha256": "bb28e7f86a79e4e3167e15d16fc4eb57ad43e95b5c0bd35888627a191173a0dd",
+  "error": "RuntimeError: node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Installed action validator must accept the regression\n\n1 !== 0\n\n    at file:///home/ubuntu/line-game/.deploy-artifacts/web-multiplayer-reconnection-20261022/verify-server-rules.mjs:28:12 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.3\n",
+  "health_after_rollback": {
+    "game": "PASS",
+    "collector": "PASS",
+    "wechat": "PASS"
+  },
+  "finished": 1792677496.2961712
+}

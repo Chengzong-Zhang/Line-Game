@@ -1,0 +1,18 @@
+{
+  "schema": "lifeline-v3-calibration-cost-config-v1",
+  "recoveryFixture": false,
+  "playerCount": 3,
+  "gridSize": 5,
+  "rulesVersion": "territory-v3",
+  "rootExplicitDecisions": 12,
+  "rootPolicy": "current-full-medium",
+  "proposalVisits": 1200,
+  "candidate": "medium",
+  "response": "medium-linear",
+  "maxResponsePlies": 24,
+  "maxWallSeconds": 60,
+  "stopNewStepsAfterSeconds": 52,
+  "maxRestarts": 2,
+  "maxNoProgressExits": 2,
+  "scope": "one-root-one-prefix-cost-only"
+}

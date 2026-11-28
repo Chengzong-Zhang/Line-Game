@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "release_id": "web-multiplayer-reconnection-20261022-r2",
+  "candidate_manifest_sha256": "bfd7eec11544312129f9af1e439efb446997132306cbbecfb86af79808eade55",
+  "checks": [
+    {
+      "name": "verify-multiplayer-reconnection.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-reconnection-release-20261022-r2\\candidate\\tests\\verify-multiplayer-reconnection.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.823,
+      "output": "{\"status\":\"PASS\",\"scenarios\":87,\"coverage\":[\"legal A/B/C/D cut-reconnect-cut sequence\",\"3-6 players / all seats\",\"triangle / hexagon\",\"territory-v1 / territory-v2\",\"D6 rotations / reflections\",\"repeated third-party reconnections\",\"persistent blockers / real captures\",\"legality-probe preservation\",\"Superko rollback\",\"replay effects\"]}\n"
+    },
+    {
+      "name": "verify-hexagon-engine.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-reconnection-release-20261022-r2\\candidate\\tests\\verify-hexagon-engine.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 2.124,
+      "output": "{\"status\":\"PASS\",\"playerCounts\":[2,3,4,5,6],\"sideLengths\":[5,9,15],\"coverage\":[\"vertices\",\"regular hex geometry\",\"six-side flood\",\"D6 territory symmetry\",\"turns\",\"skips\",\"resignation\",\"all-color cuts\",\"AI state preservation\",\"Superko\"]}\n"
+    },
+    {
+      "name": "verify-territory-v2.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-reconnection-release-20261022-r2\\candidate\\tests\\verify-territory-v2.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 5.329,
+      "output": "{\n  \"legacyContract\": {\n    \"degenerateLineArea\": 3,\n    \"mirrorAreas\": [\n      {\n        \"BLACK\": 10,\n        \"WHITE\": 10\n      },\n      {\n        \"BLACK\": 11,\n        \"WHITE\": 10\n      }\n    ]\n  },\n  \"territoryV2\": {\n    \"degenerateLineArea\": 0,\n    \"mirrorAreas\": [\n      {\n        \"BLACK\": 10,\n        \"WHITE\": 11\n      },\n      {\n        \"BLACK\": 11,\n        \"WHITE\": 10\n      }\n    ],\n    \"d3PermutationsVerified\": 6,\n    \"hotPathFixturesVerified\": 4\n  },\n  \"pageContract\": {\n    \"discreteScorePreferred\": true,\n    \"engineReplacementFingerprintVerified\": true,\n    \"isolatedHintLayerVerified\": true,\n    \"controllerSingleSnapshotVerified\": true,\n    \"workerRoundTripVerified\": true,\n    \"staleStateFieldsRoundTripped\": true\n  }\n}\n"
+    },
+    {
+      "name": "verify-starting-points.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-reconnection-release-20261022-r2\\candidate\\tests\\verify-starting-points.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 1.807,
+      "output": "{\"status\":\"PASS\",\"openings\":30,\"cutCases\":10,\"workerCases\":5,\"coverage\":[\"2–6 players\",\"sizes 5/9/15\",\"unique in-board roots\",\"both sides of cuts\",\"save/refresh\",\"batch replay\",\"tamper rejection\",\"default reset\",\"AI and territory Workers\",\"training isolation\"]}\n"
+    },
+    {
+      "name": "verify-replay-codec.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-reconnection-release-20261022-r2\\candidate\\tests\\verify-replay-codec.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.23,
+      "output": "verify-replay-codec: PASS (rule replay rejects rehashed actors, effects and terminal summaries)\n"
+    },
+    {
+      "name": "verify-ai-control-flow.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-reconnection-release-20261022-r2\\candidate\\tests\\verify-ai-control-flow.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.368,
+      "output": "{\n  \"witness\": \"CONTROL-SKIP\",\n  \"maxContinuation\": {\n    \"rootPlayer\": \"WHITE\",\n    \"rootMoves\": [\n      [\n        2,\n        0\n      ],\n      [\n        3,\n        0\n      ],\n      [\n        3,\n        1\n      ],\n      [\n        0,\n        2\n      ]\n    ],\n    \"scores\": [\n      [\n        \"0,2\",\n        376\n      ],\n      [\n        \"2,0\",\n        376\n      ],\n      [\n        \"3,0\",\n        303\n      ],\n      [\n        \"3,1\",\n        376\n      ]\n    ]\n  },\n  \"minContinuation\": {\n    \"rootPlayer\": \"WHITE\",\n    \"rootMoves\": [\n      [\n        2,\n        2\n      ],\n      [\n        1,\n        3\n      ],\n      [\n        0,\n        4\n      ]\n    ],\n    \"scores\": [\n      [\n        \"0,4\",\n        -289\n      ],\n      [\n        \"1,3\",\n        -289\n      ],\n      [\n        \"2,2\",\n        -4\n      ]\n    ]\n  },\n  \"engineStatePreserved\": true\n}\n"
+    },
+    {
+      "name": "verify-local-game-session.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-reconnection-release-20261022-r2\\candidate\\tests\\verify-local-game-session.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.123,
+      "output": "verify-local-game-session: PASS\n"
+    },
+    {
+      "name": "verify-online-recovery.mjs",
+      "command": [
+        "node",
+        "--unhandled-rejections=strict",
+        "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-reconnection-release-20261022-r2\\candidate\\tests\\verify-online-recovery.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.437,
+      "output": "{\n  \"atomicRecovery\": {\n    \"replayedActions\": 8,\n    \"territoryUpdates\": 1,\n    \"candidateSnapshots\": 1,\n    \"renderCommits\": 1,\n    \"failedReplayPreservedEngine\": true\n  },\n  \"responseOwnership\": {\n    \"registeredResponseEvents\": 2,\n    \"requestResponseApplications\": 2\n  }\n}\n"
+    }
+  ],
+  "syntax_checks": [
+    "AIEngine.js",
+    "AIWorker.js",
+    "CrossPlatformNetwork.js",
+    "GameController.js",
+    "GameEngine.js",
+    "HexPlayerAI.js",
+    "HintWorkerSession.js",
+    "LocalAIModes.js",
+    "LocalGameSession.js",
+    "LocalPlayerSetup.js",
+    "LocalUndo.js",
+    "OnlineApp.js",
+    "OnlineAppI18n.js",
+    "OnlineAppState.js",
+    "Renderer.js",
+    "ReplayCodec.js",
+    "ResearchAI.js",
+    "SharedRoomClient.js",
+    "StartingPointSetup.js",
+    "StartingPoints.js",
+    "TerritoryWorker.js",
+    "TerritoryWorkerPool.js",
+    "TerritoryWorkerSession.js",
+    "ThreePlayerAI.js",
+    "ThreePlayerModels.js",
+    "ThreePlayerSearchAI.js",
+    "TrainingContribution.js",
+    "main.js"
+  ],
+  "versioned_module_references": 76,
+  "secret_and_size_scan": "PASS",
+  "archive_inventory_hashes": "PASS",
+  "runtime_drift": [],
+  "browser": "NOT_RUN",
+  "physical_mobile": "NOT_RUN"
+}

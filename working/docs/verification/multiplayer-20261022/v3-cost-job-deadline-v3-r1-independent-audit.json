@@ -1,0 +1,770 @@
+{
+  "schema": "lifeline-v3-cost-job-deadline-independent-audit-v3-r1",
+  "auditor": "multiplayer_data",
+  "createdUtc": "2026-10-23T10:01:30.5017977+00:00",
+  "status": "PASS_EVIDENCE_AUDIT_REPORTS_MECHANISM_FAILURE",
+  "mechanismStatus": "FAIL_COLD_ADMISSION_SOURCE_HASH_BEFORE_CONTROLLED_DISPATCH",
+  "run": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1",
+  "manifestSha256": "da87184aa3040488a5a9e2aee7a738033a3cd404da34d0adcb843187f814d0c0",
+  "checksPassed": 29,
+  "checksTotal": 29,
+  "checks": [
+    {
+      "name": "manifestRawHashAndDuplicate",
+      "verified": true,
+      "detail": "da87184aa3040488a5a9e2aee7a738033a3cd404da34d0adcb843187f814d0c0"
+    },
+    {
+      "name": "fixedRunAndBudgets",
+      "verified": true,
+      "detail": "one-source-bound-build-inside-original-suite-envelope"
+    },
+    {
+      "name": "liveSourceRawHashes",
+      "verified": true,
+      "detail": {
+        "mismatches": [],
+        "count": 183
+      }
+    },
+    {
+      "name": "checkerPreflightSourceMap",
+      "verified": true,
+      "detail": {
+        "count": 183
+      }
+    },
+    {
+      "name": "selectedCompilerAndReferenceRawHashes",
+      "verified": true,
+      "detail": {
+        "mismatches": [],
+        "count": 173
+      }
+    },
+    {
+      "name": "explicitReferencesCompleteAndOrdinalSorted",
+      "verified": true,
+      "detail": {
+        "count": 167
+      }
+    },
+    {
+      "name": "selectedCompilerAndReferencePEMetadata",
+      "verified": true,
+      "detail": {
+        "count": 173,
+        "mismatches": [],
+        "method": "GetAssemblyName and PEReader metadata only; no reviewed DLL load or execution"
+      }
+    },
+    {
+      "name": "frozenSourceCopies",
+      "verified": true,
+      "detail": {
+        "count": 8
+      }
+    },
+    {
+      "name": "productRawHashesUnchanged",
+      "verified": true,
+      "detail": {
+        "count": 3
+      }
+    },
+    {
+      "name": "protocolOnlyStatusChangedSinceStaticReview",
+      "verified": true,
+      "detail": {
+        "frozenSha256": "8eaddc2aeff6b305e030f3dfa23fe16c450b97f108c84479ff6679f1184153fc",
+        "restoredDraftSha256": "8182afcb46f23fb41fceac8765f46a578b5a3ccccd41d3cbc73e75522a7a6e6e"
+      }
+    },
+    {
+      "name": "compactReceiptsAreRawByteCopies",
+      "verified": true,
+      "detail": {
+        "count": 3
+      }
+    },
+    {
+      "name": "receiptAndCloseEventHashBindings",
+      "verified": true,
+      "detail": {
+        "build": 1,
+        "suite": 1,
+        "case": 1
+      }
+    },
+    {
+      "name": "uniqueSuccessfulInProcessBuildEvidence",
+      "verified": true,
+      "detail": {
+        "externalCompilerChildObserved": false,
+        "compiler": "in-process Add-Type/Roslyn",
+        "warnings": []
+      }
+    },
+    {
+      "name": "buildSourceCompilerRuntimeAndRunBindings",
+      "verified": true,
+      "detail": null
+    },
+    {
+      "name": "builderMatchesOuterHeldChecker",
+      "verified": true,
+      "detail": {
+        "exitObservedAtOuterMs": 8751.3531,
+        "exitCode": 1,
+        "pid": 85868,
+        "creationFileTime": "134372226669933539"
+      }
+    },
+    {
+      "name": "compiledDLLRawAndMetadataIdentity",
+      "verified": true,
+      "detail": {
+        "name": "woecq1ps.i45",
+        "version": "0.0.0.0",
+        "mvid": "64331738-633f-40ab-b210-ae058b1660ab",
+        "bytes": 37888
+      }
+    },
+    {
+      "name": "rawCheckerStdoutMatchesOuterObservedPayloads",
+      "verified": true,
+      "detail": {
+        "rows": 12
+      }
+    },
+    {
+      "name": "suiteBuildPhasesMatchOuterObservedPhases",
+      "verified": true,
+      "detail": {
+        "rows": 9
+      }
+    },
+    {
+      "name": "allJournalRawBodySealsLinksAndFinalBinding",
+      "verified": true,
+      "detail": {
+        "method": "SHA256 of exact UTF8 line prefix with final sha256 field removed; no JSON reserialization",
+        "errors": [],
+        "finalHash": "4b4f7fca1809c66579f666ce10ace3cc028b4f274bc09f49f0eac820f224a7bc",
+        "rows": 16
+      }
+    },
+    {
+      "name": "caseEventsMatchSealedJournalEvents",
+      "verified": true,
+      "detail": {
+        "rows": 11
+      }
+    },
+    {
+      "name": "caseRequestIdentityBindings",
+      "verified": true,
+      "detail": {
+        "requestSha256": "bd3b6253affb4157772c81e443f51bda7d98d939f78fc9ae98a3ce8966e48479"
+      }
+    },
+    {
+      "name": "failureIsAdmissionHashSweepBeforeNativeEntry",
+      "verified": true,
+      "detail": {
+        "total": 183,
+        "completed": 156,
+        "lastCompletedPath": "C:\\Users\\zcz\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\ref\\System.Threading.Overlapped.dll"
+      }
+    },
+    {
+      "name": "noControlledDispatchOrUnrunCaseArtifacts",
+      "verified": true,
+      "detail": {
+        "guardianDllLoadReached": false,
+        "unrunCases": [
+          "02-stress",
+          "03-host-before-resume",
+          "04-host-after-resume",
+          "05-admission-rejections"
+        ],
+        "observedControlledNodeCount": 0,
+        "jobLifecycleExercised": false
+      }
+    },
+    {
+      "name": "forcedCleanupExactHeldIdentityAndAcceptedCall",
+      "verified": true,
+      "detail": {
+        "termination": {
+          "Outcome": "TERMINATE_REQUEST_ACCEPTED",
+          "NativeCallAttempted": true,
+          "NativeCallSucceeded": true,
+          "OriginalWin32Error": null,
+          "SignaledBeforeCall": false,
+          "SignaledAfterFailedCall": null,
+          "PreCallWaitError": null,
+          "PostFailureWaitError": null,
+          "CallTimestamp": "3568563452972",
+          "ObservedTimestamp": "3568563466761",
+          "RequestedExitCode": 3758096390,
+          "TimestampFrequency": 10000000
+        },
+        "pid": 37836,
+        "creationFileTime": "134372226721139265"
+      }
+    },
+    {
+      "name": "heldGuardianExitProofPersistedAndConsistent",
+      "verified": true,
+      "detail": {
+        "firstStoredExitObservedMs": 2132.2006,
+        "proofCount": 2,
+        "persistedProofRows": [
+          {
+            "tag": "primary",
+            "pid": 37836,
+            "creationFileTime": "134372226721139265",
+            "handleKind": "independent-witness",
+            "waitMilliseconds": 50,
+            "waitReturned": true,
+            "signaled": true,
+            "exitCode": 3758096390,
+            "error": null,
+            "elapsedMs": 2134.9517,
+            "status": "EXIT_OBSERVED"
+          },
+          {
+            "tag": "primary",
+            "pid": 37836,
+            "creationFileTime": "134372226721139265",
+            "handleKind": "independent-witness",
+            "waitMilliseconds": 0,
+            "waitReturned": true,
+            "signaled": true,
+            "exitCode": 3758096390,
+            "error": null,
+            "elapsedMs": 2142.9685,
+            "status": "EXIT_OBSERVED"
+          }
+        ]
+      }
+    },
+    {
+      "name": "noFallbackOrLateCleanupAndFailurePreserved",
+      "verified": true,
+      "detail": null
+    },
+    {
+      "name": "originalQpcClockOrderingAndBounds",
+      "verified": true,
+      "detail": {
+        "caseCloseReceivedQpcMs": 2278.0925,
+        "rejectionQpcMs": 2021.0369
+      }
+    },
+    {
+      "name": "guardianPhaseQpcAndReceiveOrdering",
+      "verified": true,
+      "detail": {
+        "eventCount": 11,
+        "mismatches": 0
+      }
+    },
+    {
+      "name": "rootToolTranscriptionBoundButNotIndependent",
+      "verified": true,
+      "detail": {
+        "independentRawOuterCloseLogger": false
+      }
+    }
+  ],
+  "auditExecution": {
+    "readOnlyInputs": true,
+    "onlyNewAuditOutput": true,
+    "reviewedSourceParsedOrExecuted": false,
+    "compilationExecutedByAuditor": false,
+    "fixtureGameModelOrTestExecutedByAuditor": false,
+    "reviewedDllLoadedByAuditor": false,
+    "hashMethod": "SHA256 raw bytes",
+    "metadataMethod": "GetAssemblyName and PEReader metadata only",
+    "journalMethod": "Exact raw UTF8 line-prefix hash after removing final sha256 field; validate sequence and previous links",
+    "jsonBindingMethod": "Recursive structural field/array equality, no schema execution"
+  },
+  "inputArtifacts": [
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\manifest.json",
+      "sha256": "da87184aa3040488a5a9e2aee7a738033a3cd404da34d0adcb843187f814d0c0",
+      "bytes": 140558
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v3-r1-manifest.json",
+      "sha256": "da87184aa3040488a5a9e2aee7a738033a3cd404da34d0adcb843187f814d0c0",
+      "bytes": 140558
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v3-r1-outer.json",
+      "sha256": "9b1453232f783b7afc17ce34f2ffb057da80b7b6df83038595174b9158a03064",
+      "bytes": 11166
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\gate-result.json",
+      "sha256": "ac40199463212daa46daf6ee7fe1adcfa38364fdf6e96adaa79344fa3bc285ca",
+      "bytes": 42905
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\build\\build-receipt.json",
+      "sha256": "7bf80a9386d04263d9502d1bcf0416a18c8635acbec5ddde73f6951d001e8f3e",
+      "bytes": 88083
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\build\\guardian-v3.dll",
+      "sha256": "3c16a09bae8e10f860757de25cf6d683db469741eec274cc8b29804c424322dc",
+      "bytes": 37888
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\cases\\01-normal\\result.json",
+      "sha256": "4f6d4ce0d78c6067d597d901620a898b0b41d8c13c54c2da9f7f7cfeffefa394",
+      "bytes": 9222
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\cases\\01-normal\\journal.ndjson",
+      "sha256": "d3c4999437d9aa592c9c8357dff5af4a04f7492f530f870715493d77b6ade5fa",
+      "bytes": 10490
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\cases\\01-normal\\run\\request.json",
+      "sha256": "bd3b6253affb4157772c81e443f51bda7d98d939f78fc9ae98a3ce8966e48479",
+      "bytes": 37670
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\gate-envelope.json",
+      "sha256": "d8caa4cb7fcea3cce5cf46e67595c279612505c95feaf40c39718b1cb4cc4c90",
+      "bytes": 254
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\gate.stdout.log",
+      "sha256": "6345e78669bcb65f5eb279bb13dbc2f0a0cb82866615f41628489a661e500aac",
+      "bytes": 5753
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\gate.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v3-r1-execution-observation.json",
+      "sha256": "27d324f54d7b269460d9a9cd83c841b2116dd1f36597a2fd5e1bc7d486a05b6e",
+      "bytes": 2056
+    }
+  ],
+  "archivedReceiptCopies": [
+    {
+      "original": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\gate-result.json",
+      "copy": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v3-r1-checker.json",
+      "sha256": "ac40199463212daa46daf6ee7fe1adcfa38364fdf6e96adaa79344fa3bc285ca",
+      "bytes": 42905,
+      "verified": true
+    },
+    {
+      "original": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\cases\\01-normal\\result.json",
+      "copy": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v3-r1-normal-case.json",
+      "sha256": "4f6d4ce0d78c6067d597d901620a898b0b41d8c13c54c2da9f7f7cfeffefa394",
+      "bytes": 9222,
+      "verified": true
+    },
+    {
+      "original": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\build\\build-receipt.json",
+      "copy": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v3-r1-build.json",
+      "sha256": "7bf80a9386d04263d9502d1bcf0416a18c8635acbec5ddde73f6951d001e8f3e",
+      "bytes": 88083,
+      "verified": true
+    }
+  ],
+  "frozenSourceCopies": [
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\sources\\v3-cost-job-guardian-v3.cs",
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-job-guardian-v3.cs",
+      "sha256": "823a6262c3001f108252427d5a51db6fb2ac87cff2114b23b1f40ca898eaaa97",
+      "verified": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\sources\\v3-cost-job-guardian-v3.ps1",
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-job-guardian-v3.ps1",
+      "sha256": "cf81c0afc9121facda32ef7396ca29dcc80720f8c8edf1d2eaf03b9dcece0a5c",
+      "verified": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\sources\\v3-cost-job-controlled-entry-v3.mjs",
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\v3-cost-job-controlled-entry-v3.mjs",
+      "sha256": "4b1cb98489ea79d12e69e6c45733f5763f485363da8c95f99e818c1f6972e24a",
+      "verified": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\sources\\verify-v3-cost-job-deadline-v3.ps1",
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-v3-cost-job-deadline-v3.ps1",
+      "sha256": "37d875030cc0f5a0cf9eeade31cf6905c0c2e62c6be5ffafd4259a6251f2b9d8",
+      "verified": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\sources\\run-v3-cost-job-deadline-gate-v3.ps1",
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\run-v3-cost-job-deadline-gate-v3.ps1",
+      "sha256": "88c1e9e764d2ae233b5dc58324422bdb83745e1c888e1cc5b42be9d7d8f73eb6",
+      "verified": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\sources\\prepare-v3-cost-job-deadline-v3.ps1",
+      "original": "C:\\coding\\py\\line game\\web\\tools\\experiments\\prepare-v3-cost-job-deadline-v3.ps1",
+      "sha256": "8b618997974af29d050a4742af7726250ec98ff33ff9a3d6b0554ed6a0d2676a",
+      "verified": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\sources\\v3-cost-job-deadline-v3-protocol.md",
+      "original": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v3-protocol.md",
+      "sha256": "8eaddc2aeff6b305e030f3dfa23fe16c450b97f108c84479ff6679f1184153fc",
+      "verified": true
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\v3-cost-job-deadline-v3-r1\\sources\\v3-cost-job-deadline-v3-static-review.md",
+      "original": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v3-static-review.md",
+      "sha256": "edf9f12f5bd4edc0b326037dac3bbd1816cb7148bb046e4e8c751ba16dd5c2c3",
+      "verified": true
+    }
+  ],
+  "currentProductHashes": [
+    {
+      "name": "GameEngine",
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js",
+      "sha256": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+      "verified": true
+    },
+    {
+      "name": "AIEngine",
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\AIEngine.js",
+      "sha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+      "verified": true
+    },
+    {
+      "name": "MultiplayerSearch",
+      "path": "C:\\coding\\py\\line game\\web\\web前端\\MultiplayerSearch.js",
+      "sha256": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+      "verified": true
+    }
+  ],
+  "build": {
+    "compilationInvocations": 1,
+    "buildSucceeded": true,
+    "buildInProcess": true,
+    "builder": {
+      "imageSha256": "362a356ce7f0940ec74f73a8fc2c990a2cc24a38a11c90bbd8eca947110ad139",
+      "imagePath": "C:\\Users\\zcz\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe",
+      "creationFileTime": "134372226669933539",
+      "pid": 85868,
+      "exitProof": "same-checker-process-still-running"
+    },
+    "assemblySha256": "3c16a09bae8e10f860757de25cf6d683db469741eec274cc8b29804c424322dc",
+    "assemblyIdentity": {
+      "name": "woecq1ps.i45",
+      "version": "0.0.0.0",
+      "mvid": "64331738-633f-40ab-b210-ae058b1660ab",
+      "bytes": 37888
+    },
+    "buildIntervalQpcMs": 1826.1282,
+    "buildEndBeforeCaseOrigin": true,
+    "compilerLoadedInCheckerReceipt": true,
+    "guardianDllLoadReached": false,
+    "internalCompilationReferencesObserved": false,
+    "completeNativeRuntimeClosureObserved": false,
+    "scope": "One successful shared source build is not a mechanism-case PASS"
+  },
+  "coverage": {
+    "plannedCases": 5,
+    "attemptedCases": 1,
+    "closedCases": 1,
+    "passedCases": 0,
+    "failedCase": "01-normal",
+    "unrunCases": [
+      "02-stress",
+      "03-host-before-resume",
+      "04-host-after-resume",
+      "05-admission-rejections"
+    ],
+    "controlledNodeDispatchCount": 0,
+    "guardianProcessCount": 1,
+    "nativeJobLifecycleExercised": false,
+    "processTerminationCleanupExercised": true,
+    "negativeAdmissionTableExercised": false,
+    "hostDeathCasesExercised": false
+  },
+  "failure": {
+    "error": "Original STOP threshold reached before dispatch; phase=source-hash; edge=item-end; detail=C:\\Users\\zcz\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\ref\\System.Threading.Overlapped.dll; no budget extension",
+    "phase": "source-hash",
+    "edge": "item-end",
+    "sourceHashProgress": {
+      "total": 183,
+      "completed": 156,
+      "elapsedMs": 646.8992,
+      "lastCompletedPath": "C:\\Users\\zcz\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\ref\\System.Threading.Overlapped.dll",
+      "maxItemPath": "C:\\Program Files\\nodejs\\node.exe",
+      "maxItemMs": 234.1194,
+      "currentItemStartedTimestamp": "3568562486390",
+      "currentItemFinishedTimestamp": "3568562494724"
+    },
+    "rejectionEmitterCaseMs": 2021.0369,
+    "rejectionObserverCaseMs": 2035.8004,
+    "rootCreated": false,
+    "entryResumed": false,
+    "guardianFinalReportAbsent": true,
+    "uncaughtUnknownProgressClaimed": false
+  },
+  "cleanup": {
+    "identity": {
+      "imagePath": "C:\\Users\\zcz\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe",
+      "tag": "primary",
+      "creationFileTime": "134372226721139265",
+      "pid": 37836,
+      "fallbackTargetMs": 5000
+    },
+    "cause": "failed-case-cleanup",
+    "acceptedTerminationCallCaseQpcMs": 2096.0106,
+    "terminationObservationCaseQpcMs": 2097.3895,
+    "termination": {
+      "Outcome": "TERMINATE_REQUEST_ACCEPTED",
+      "NativeCallAttempted": true,
+      "NativeCallSucceeded": true,
+      "OriginalWin32Error": null,
+      "SignaledBeforeCall": false,
+      "SignaledAfterFailedCall": null,
+      "PreCallWaitError": null,
+      "PostFailureWaitError": null,
+      "CallTimestamp": "3568563452972",
+      "ObservedTimestamp": "3568563466761",
+      "RequestedExitCode": 3758096390,
+      "TimestampFrequency": 10000000
+    },
+    "firstStoredExitObservedCaseMs": 2132.2006,
+    "durableHeldExitProofRows": [
+      {
+        "tag": "primary",
+        "pid": 37836,
+        "creationFileTime": "134372226721139265",
+        "handleKind": "independent-witness",
+        "waitMilliseconds": 50,
+        "waitReturned": true,
+        "signaled": true,
+        "exitCode": 3758096390,
+        "error": null,
+        "elapsedMs": 2134.9517,
+        "status": "EXIT_OBSERVED"
+      },
+      {
+        "tag": "primary",
+        "pid": 37836,
+        "creationFileTime": "134372226721139265",
+        "handleKind": "independent-witness",
+        "waitMilliseconds": 0,
+        "waitReturned": true,
+        "signaled": true,
+        "exitCode": 3758096390,
+        "error": null,
+        "elapsedMs": 2142.9685,
+        "status": "EXIT_OBSERVED"
+      }
+    ],
+    "observerFiveSecondFallbackAttempted": false,
+    "lateCleanupJournalPresent": false,
+    "unresolvedGuardian": false,
+    "scope": "Explicit failed-case cleanup and held exit proof; not normal natural exit or Job-deadline success"
+  },
+  "timing": {
+    "originalOuterOriginQpc": "3568481224814",
+    "originalSuiteOriginQpc": "3568499176580",
+    "originalCaseOriginQpc": "3568542492866",
+    "frequency": 10000000,
+    "admissionLimitMs": 2000,
+    "caseLimitMs": 6000,
+    "suiteLimitMs": 60000,
+    "caseReportLocalClosedMs": 2236.74,
+    "caseReportOuterQpcReceivedMs": 2278.0925,
+    "checkerExitObservedByOuterMs": 8751.3531,
+    "checkerExitCode": 1,
+    "outerBeforeReportWriteMs": 9539.9271,
+    "outerFinalCloseIndependentLoggerAvailable": false,
+    "rootToolTranscription": {
+      "sha256": "27d324f54d7b269460d9a9cd83c841b2116dd1f36597a2fd5e1bc7d486a05b6e",
+      "evidenceKind": "root-transcription-of-tool-output-not-independent-raw-logger",
+      "claimedOuterAfterReportCloseMs": 9629.4323,
+      "sessionId": 28406,
+      "claimedProcessExitCode": 1,
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\v3-cost-job-deadline-v3-r1-execution-observation.json"
+    },
+    "phaseRows": [
+      {
+        "event": "GUARDIAN_PHASE",
+        "phase": "script-startup",
+        "edge": "end",
+        "emitterCaseMs": 737.7671,
+        "observerCaseMs": 1009.6777
+      },
+      {
+        "event": "GUARDIAN_PHASE",
+        "phase": "preflight",
+        "edge": "start",
+        "emitterCaseMs": 984.2745,
+        "observerCaseMs": 1023.2158
+      },
+      {
+        "event": "GUARDIAN_PHASE",
+        "phase": "preflight",
+        "edge": "end",
+        "emitterCaseMs": 1138.6996,
+        "observerCaseMs": 1143.8465
+      },
+      {
+        "event": "GUARDIAN_PHASE",
+        "phase": "request",
+        "edge": "start",
+        "emitterCaseMs": 1139.5422,
+        "observerCaseMs": 1149.6485
+      },
+      {
+        "event": "GUARDIAN_PHASE",
+        "phase": "request",
+        "edge": "end",
+        "emitterCaseMs": 1239.6036,
+        "observerCaseMs": 1248.5549
+      },
+      {
+        "event": "GUARDIAN_PHASE",
+        "phase": "build-receipt",
+        "edge": "start",
+        "emitterCaseMs": 1240.3937,
+        "observerCaseMs": 1255.3802
+      },
+      {
+        "event": "GUARDIAN_PHASE",
+        "phase": "build-receipt",
+        "edge": "end",
+        "emitterCaseMs": 1300.2273,
+        "observerCaseMs": 1307.6381
+      },
+      {
+        "event": "GUARDIAN_PHASE",
+        "phase": "manifest",
+        "edge": "start",
+        "emitterCaseMs": 1301.2632,
+        "observerCaseMs": 1315.7059
+      },
+      {
+        "event": "GUARDIAN_PHASE",
+        "phase": "manifest",
+        "edge": "end",
+        "emitterCaseMs": 1352.8101,
+        "observerCaseMs": 1363.5152
+      },
+      {
+        "event": "GUARDIAN_PHASE",
+        "phase": "source-hash",
+        "edge": "start",
+        "emitterCaseMs": 1353.4161,
+        "observerCaseMs": 1369.2667
+      },
+      {
+        "event": "GUARDIAN_SETUP_REJECTED",
+        "phase": "source-hash",
+        "edge": "item-end",
+        "emitterCaseMs": 2021.0369,
+        "observerCaseMs": 2035.8004
+      }
+    ],
+    "outerEventRows": [
+      {
+        "event": "BUILD_PHASE",
+        "phase": "BUILD_PREPARATION_STARTED",
+        "outerQpcReceivedMs": 2987.767,
+        "outerStopwatchRecordedMs": 2982.6828
+      },
+      {
+        "event": "BUILD_PHASE",
+        "phase": "BEFORE_UNIQUE_ADD_TYPE",
+        "outerQpcReceivedMs": 3966.9175,
+        "outerStopwatchRecordedMs": 3963.0221
+      },
+      {
+        "event": "BUILD_PHASE",
+        "phase": "AFTER_UNIQUE_ADD_TYPE",
+        "outerQpcReceivedMs": 5401.8352,
+        "outerStopwatchRecordedMs": 5397.9874
+      },
+      {
+        "event": "BUILD_PHASE",
+        "phase": "POST_BUILD_INPUT_CHECK_START",
+        "outerQpcReceivedMs": 5431.7931,
+        "outerStopwatchRecordedMs": 5427.9315
+      },
+      {
+        "event": "BUILD_PHASE",
+        "phase": "POST_BUILD_INPUT_CHECK_END",
+        "outerQpcReceivedMs": 5771.1046,
+        "outerStopwatchRecordedMs": 5767.2557
+      },
+      {
+        "event": "BUILD_PHASE",
+        "phase": "OUTPUT_VERIFY_START",
+        "outerQpcReceivedMs": 5801.6296,
+        "outerStopwatchRecordedMs": 5797.762
+      },
+      {
+        "event": "BUILD_PHASE",
+        "phase": "OUTPUT_VERIFY_END",
+        "outerQpcReceivedMs": 5807.092,
+        "outerStopwatchRecordedMs": 5803.2389
+      },
+      {
+        "event": "BUILD_PHASE",
+        "phase": "OUTPUT_LOAD_START",
+        "outerQpcReceivedMs": 5807.6573,
+        "outerStopwatchRecordedMs": 5803.8229
+      },
+      {
+        "event": "BUILD_PHASE",
+        "phase": "OUTPUT_LOAD_END",
+        "outerQpcReceivedMs": 5840.8804,
+        "outerStopwatchRecordedMs": 5837.0336
+      },
+      {
+        "event": "BUILD_CLOSED",
+        "phase": null,
+        "outerQpcReceivedMs": 6058.5172,
+        "outerStopwatchRecordedMs": 6054.6654
+      },
+      {
+        "event": "CASE_CLOSED",
+        "phase": null,
+        "outerQpcReceivedMs": 8404.8977,
+        "outerStopwatchRecordedMs": 8401.039
+      },
+      {
+        "event": "SUITE_CLOSED",
+        "phase": null,
+        "outerQpcReceivedMs": 8463.5259,
+        "outerStopwatchRecordedMs": 8459.6879
+      }
+    ],
+    "note": "QPC differences are recalculated from retained origins. Outer Stopwatch and independently sampled phase elapsed fields have different sampling instants; do not substitute them for exact same-event QPC differences."
+  },
+  "limits": [
+    "Audit PASS means persistent evidence is internally consistent and currently hash-matched; mechanism remains FAIL.",
+    "The shared checker build succeeded, but the fresh guardian did not finish its full identity sweep or reach DLL load, READY, Job creation or controlled dispatch.",
+    "No five-case native lifecycle or timing success is established.",
+    "Only selected compiler/runtime files and the complete explicit ref-directory set are bound; internal Roslyn references and complete native CLR/JIT dependency closure are not observed.",
+    "Final outer close and process exit are root tool-output transcription, not an independently captured raw logger.",
+    "The root-reported post-run server snapshot does not replace held-handle exit evidence.",
+    "V1/V2 frozen failures remain unchanged and cannot be combined with this partial V3 run."
+  ],
+  "realCostAdmitted": false,
+  "continuationUnitsAdmitted": false,
+  "trainingExecuted": false,
+  "strengthVerified": false,
+  "productionPromoted": false
+}

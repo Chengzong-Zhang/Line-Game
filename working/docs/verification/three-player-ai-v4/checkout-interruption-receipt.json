@@ -1,0 +1,21 @@
+{
+  "status": "PASS_EXACT_JOB_IDENTITIES_RESTORED",
+  "observedAt": "2026-10-21T04:17:13.927Z",
+  "rows": [
+    {
+      "name": "final-vs-v1",
+      "status": "PASS_EXACT_JOB_IDENTITY_RESTORED",
+      "supervisorIdentity": "2aca0f8821766ede1dcd69fa34490479e38e86de7ee45a5d092a1017332a4eba",
+      "proofsRetained": 103,
+      "error": "ENOENT: no such file or directory, open 'C:\\coding\\py\\line game\\docs\\verification\\three-player-ai-v4\\selected-candidate.json'"
+    },
+    {
+      "name": "final-vs-v2",
+      "status": "PASS_EXACT_JOB_IDENTITY_RESTORED",
+      "supervisorIdentity": "983cdb41bfccc34f417e4f9d064a6369b92c113c8befcb49f4bb8a19ae0b9f26",
+      "proofsRetained": 103,
+      "error": "ENOENT: no such file or directory, open 'C:\\coding\\py\\line game\\docs\\verification\\three-player-ai-v4\\selected-candidate.json'"
+    }
+  ],
+  "explanation": "Shared checkout switched during verification. Supervisors stopped on transient selected-candidate ENOENT. The two documentation configs had line endings normalized; original bytes were restored from immutable arena configs after semantic comparison. All frozen job/source/config bytes now reproduce original identities; old FATAL roots are preserved."
+}

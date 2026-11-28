@@ -1,0 +1,27 @@
+{
+  "schema": "lifeline-bounded-real-loader-outer-v2",
+  "command": [
+    "C:\\Users\\zcz\\anaconda3\\envs\\rl310\\python.exe",
+    "-B",
+    "web/tools/verify-multiplayer-heuristic-real-loader-v2.py",
+    "--data-root",
+    "local_artifacts/multiplayer-20261023/heuristic-real-assembly-v2-r1/assembled",
+    "--assembly-audit",
+    "local_artifacts/multiplayer-20261023/heuristic-real-assembly-v2-r1/assembly-audit.json",
+    "--cost-exclusions",
+    "docs/verification/multiplayer-20261022/teacher-cost-exclusions-v1.json",
+    "--output",
+    "docs/verification/multiplayer-20261022/heuristic-real-loader-v2-r3.json"
+  ],
+  "timeoutSeconds": 90,
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "status": "EXITED",
+  "exitCode": 1,
+  "timedOut": false,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-heuristic-real-loader-v2.py\", line 67, in main\n    manifest, rows, files = load_audited_dataset(args.data_root, args.cost_exclusions, args.assembly_audit,\n  File \"C:\\coding\\py\\line game\\web\\tools\\multiplayer_heuristic_dataset_v2.py\", line 133, in load_audited_dataset\n    emit_phase(\"episode-sample-validation\", episode=record[\"id\"], samples=record[\"samples\"])\n  File \"C:\\coding\\py\\line game\\web\\tools\\multiplayer_heuristic_dataset_v2.py\", line 29, in emit_phase\n    on_phase(name, details)\n  File \"C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-heuristic-real-loader-v2.py\", line 63, in phase\n    save()\n  File \"C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-heuristic-real-loader-v2.py\", line 48, in save\n    os.replace(temporary, partial)\nPermissionError: [WinError 5] 拒绝访问。: 'C:\\\\coding\\\\py\\\\line game\\\\docs\\\\verification\\\\multiplayer-20261022\\\\heuristic-real-loader-v2-r3.partial.tmp' -> 'C:\\\\coding\\\\py\\\\line game\\\\docs\\\\verification\\\\multiplayer-20261022\\\\heuristic-real-loader-v2-r3.partial.json'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-heuristic-real-loader-v2.py\", line 99, in <module>\n    main()\n  File \"C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-heuristic-real-loader-v2.py\", line 91, in main\n    phase(\"failed\", {})\n  File \"C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-heuristic-real-loader-v2.py\", line 63, in phase\n    save()\n  File \"C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-heuristic-real-loader-v2.py\", line 48, in save\n    os.replace(temporary, partial)\nPermissionError: [WinError 5] 拒绝访问。: 'C:\\\\coding\\\\py\\\\line game\\\\docs\\\\verification\\\\multiplayer-20261022\\\\heuristic-real-loader-v2-r3.partial.tmp' -> 'C:\\\\coding\\\\py\\\\line game\\\\docs\\\\verification\\\\multiplayer-20261022\\\\heuristic-real-loader-v2-r3.partial.json'\n",
+  "outerElapsedSeconds": 17.20299999997951
+}

@@ -1,0 +1,140 @@
+{
+  "schema": "lifeline-hex-v4-independent-audit-v1",
+  "status": "PASS_INDEPENDENT_RECOVERY_AND_PROTOCOL_AUDIT",
+  "auditedAtUtc": "2026-10-21T05:26:19Z",
+  "auditor": "release_audit",
+  "scope": "Read-only source, recovery evidence, statistical gate and frozen DEVELOPMENT launch audit. This file is the only new artifact authorized for this audit phase.",
+  "methods": {
+    "sourceAndReceiptHashesIndependentlyRecomputed": true,
+    "freshAlgorithmSuiteRerunInThisAuditPhase": false,
+    "recoveryFixturesIndependentlyRerun": false,
+    "longEvaluationIndependentlyRerun": false,
+    "inMemoryParentBindingRejectionCasesExecuted": 5,
+    "inMemoryIncompleteOrTruncatedGateRejectionCasesExecuted": 6,
+    "inMemoryEqualCellWeightAndRecordOrderChecksExecuted": true,
+    "explanation": "Reviewed implementation and independently read the executing agent's final recovery receipt; recomputed every recorded source hash. Did not rerun the algorithm suite or the recovery campaign in this audit phase."
+  },
+  "recoveryEvidence": {
+    "path": "local_artifacts/hex-v4-recovery-1792559841296/receipt.json",
+    "sha256": "841a648e0f0fa63c30c6728eece8ecade49d605b79e10f7b371a2c932f2dd64f",
+    "compactPath": "docs/verification/hex-ai-search-v4/RECOVERY.json",
+    "compactSha256": "17a2492dea4e8661332830b1b21c395835bfbc8a6bcaefba3baec902408a7da0",
+    "recordedStatus": "PASS_HEX_V4_RECOVERY",
+    "passedChecks": 18,
+    "childExecutions": 34,
+    "longestChildSeconds": 12.21,
+    "hardTimeouts": 0,
+    "checkedSourceFileCount": 12,
+    "allRecordedSourceHashesMatch": true,
+    "evidenceBoundary": "Deliberately truncated RECOVERY_TEST games establish recovery mechanics, not natural-terminal completion, strength, promotion, browser behavior or deployment."
+  },
+  "conclusions": [
+    "Active proof identity and input-game SHA bind nextAction; earlier actions rebuild rule state without repeating their completed policy checks.",
+    "Durable whole-game proofs are reused, including a proof committed before its checkpoint. Completed proof/game bytes and modification times were preserved in the recorded recovery fixtures.",
+    "Action progress and completed-game bonuses compose monotonically across ordinary restart; the supervisor independently rejects regressing progress.",
+    "Runner leases normalize real paths. Invalid active-game identity, action array, null tail and telemetry are rejected before a recovery checkpoint is rewritten.",
+    "Atomic writes fsync temporary content, retry transient Windows rename failures within a bounded delay, and preserve interrupted writes.",
+    "Candidate parent binding checks raw parent bytes, payload digest, exact features, weights and temperature.",
+    "DEVELOPMENT uses the shared frozen campaign sources; its copied rule hashes match the source manifest and the earlier algorithm audit.",
+    "The score summary is only a provisional gate. Promotion additionally requires complete independent replay of every planned action and policy decision."
+  ],
+  "frozenSourceManifest": {
+    "path": "local_artifacts/hex-search-v4-20261021/source-manifest.json",
+    "sha256": "9e23a7cae735c4370fa3fbc4dedefa4bf8bdfb3bdeeda414f4aa42cf5475eb8a",
+    "snapshotGitHead": "93757e1b4c30839561c64693d83fef2a393bd4e0",
+    "scope": "Default initial points only; current sources include unrelated custom-start support, frozen once for DEV and FINAL",
+    "ruleHashes": {
+      "GameEngine.js": "a3f90baa9a3ab3a3e5462d974834fa5cfceeb0cabddb6a242eaa205cc1f2cbfc",
+      "AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+      "HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+      "HexSearchAI.js": "48153c27c225247e6668b095b68d4978f389536a0ec266df9a9825efece34e78"
+    }
+  },
+  "sourceHashes": {
+    "web/tools/configs/hex-search-v4-candidate.json": "12009835cfc4a125dc804bf5e361e8c2a053e1b2e4a89f5def3c71f32386f93b",
+    "web/tools/evaluate-hex-v4.mjs": "86a78373ae29490f117f5b0f9e91f7f5802c85ee3b96c5c260ceaaa282e65a5b",
+    "web/tools/verify-hex-v4-arena.mjs": "70256cb167444bfad0443a96a8ecfdb6efaea09b95a474870f93d24e311d0e3d",
+    "web/web前端/tests/verify-hex-v4-recovery.mjs": "791bc659ef81c02bc866aca377a54621542a172cd9ca1ae829744ec660d345da",
+    "web/tools/hex-v4-arena-lib.mjs": "f9793786b147e0665aaf8fe6cdb89a66093779df240ffbaabdbd96bea9fc17d4",
+    "web/tools/three-player-arena-lib.mjs": "4cc3c30f82d4881c7c72e1e29a342bd62d938abde0e80292ab3b38401173a56b",
+    "web/tools/neural-posttraining-data.mjs": "8d4f027ea0b60336763cda432977fd896517c683aca245269dac03c01e418655",
+    "web/web前端/GameEngine.js": "a3f90baa9a3ab3a3e5462d974834fa5cfceeb0cabddb6a242eaa205cc1f2cbfc",
+    "web/web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "web/web前端/HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "web/web前端/HexSearchAI.js": "48153c27c225247e6668b095b68d4978f389536a0ec266df9a9825efece34e78",
+    "web/web前端/assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b"
+  },
+  "protocolHashes": {
+    "docs/verification/hex-ai-search-v4/PROTOCOL.md": "c42ce0f305e2d45e6217ac6e48b67468ae70f2bc6564523e83697429c1e27c18",
+    "docs/verification/hex-ai-search-v4/development.config.json": "3e2d9391c4d7de9b9b90fc92a2f5b43d54aafedd5cf5da050311e8fd11f6b7a4",
+    "docs/verification/hex-ai-search-v4/final-vs-v1.config.json": "99fad2f4cc4b04e1bea3c15821e11cc1ffaf68c83436b46f8967613cc132c3c1"
+  },
+  "developmentJob": {
+    "path": "local_artifacts/hex-search-v4-20261021/development/job.json",
+    "sha256": "76ebb8bfe4f5171d8550d064a0108b56a2094e2db7b9652acc71543a57f0032f",
+    "supervisorIdentity": "64f1bc842c689ca4d3a98dd27edd5497ec73443b51631d679317b1d9bf9a439c",
+    "arenaIdentity": "6cd441e65bc6f06d00024eaeb3f14f8e9f192dc4b326f3e19601e72de6b5e0b1",
+    "originalAbsoluteDeadlineEpochMs": 1792561760780,
+    "plannedGames": 18,
+    "frozenIdentityFileCountIncludingSupervisor": 15,
+    "sourceRoot": "local_artifacts/hex-search-v4-20261021/sources",
+    "maxWallSeconds": 1800,
+    "workerWallSeconds": 150,
+    "workerYieldSeconds": 120,
+    "maxAbnormalRestarts": 3,
+    "maxConsecutiveNoProgressExits": 3,
+    "automaticResumeFlag": false,
+    "assessment": "Configuration, model, source hashes and supervisor identity verified; no DEVELOPMENT result or completion claim is made here."
+  },
+  "finalDesignBoundary": {
+    "sizes": [
+      5,
+      7
+    ],
+    "playerCounts": [
+      4,
+      5,
+      6
+    ],
+    "startingSeats": "all",
+    "independentPrefixClusters": 30,
+    "plannedGames": 90,
+    "randomActionsPerPrefix": 12,
+    "prefixesPerSizeCountStarter": 1,
+    "lineups": [
+      "control: all v1",
+      "single: starter is candidate",
+      "multi: all non-starters are candidate"
+    ],
+    "endpoint": "Candidate seats' mean shared-first-place reward minus the same seats' reward in paired control.",
+    "weighting": "Single and multi equally weighted within prefix; six size-by-count cells equally weighted.",
+    "bootstrap": "10000 resamples of paired prefix clusters within each size-by-count cell.",
+    "gates": {
+      "minimumMeanDelta": 0.04,
+      "lower95StrictlyPositive": true,
+      "minimumEachSizeDelta": -0.05,
+      "minimumEachCountDelta": -0.05,
+      "minimumEachLineupDelta": 0,
+      "naturalTerminalGamesRequired": 90,
+      "allPolicyIndependentVerificationRequired": true
+    },
+    "excludedStrengthClaims": [
+      "exactly two candidate seats",
+      "human opponents",
+      "custom initial points",
+      "other board sizes",
+      "other opponents",
+      "universal win-rate guarantees"
+    ],
+    "limitation": "Only four to six prefix clusters per size-by-count cell and one random realization per starting-seat stratum. Ninety games are not ninety independent samples."
+  },
+  "acceptance": {
+    "infrastructureAudit": "PASS",
+    "completedStrengthEvaluation": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+    "finalIndependentVerification": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+    "promotion": "NOT_AUTHORIZED_BY_THIS_RECEIPT",
+    "browserAndNativeWorkerAcceptance": "NOT_RUN_IN_THIS_AUDIT",
+    "deployment": "NOT_RUN",
+    "modifiedExperimentSources": false
+  }
+}

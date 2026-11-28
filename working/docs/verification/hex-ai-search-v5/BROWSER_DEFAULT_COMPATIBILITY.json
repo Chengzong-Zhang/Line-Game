@@ -1,0 +1,66 @@
+{
+  "schema": "lifeline-hex-v5-default-browser-compatibility-v1",
+  "status": "PASS_EXISTING_DEFAULT_UI_SMOKE",
+  "observedAt": "2026-10-21T06:22:39.597Z",
+  "browser": "CUA in-app Chromium",
+  "url": "http://127.0.0.1:8012/",
+  "scope": "Default v1 via the new runtime adapter; not v5 main UI or strength",
+  "rows": [
+    {
+      "size": 5,
+      "count": 4,
+      "aiSeats": [
+        "BLACK"
+      ],
+      "turnCount": 1,
+      "currentPlayer": "WHITE"
+    },
+    {
+      "size": 7,
+      "count": 5,
+      "aiSeats": [
+        "BLACK",
+        "WHITE"
+      ],
+      "turnCount": 2,
+      "currentPlayer": "PURPLE"
+    },
+    {
+      "size": 5,
+      "count": 6,
+      "aiSeats": [
+        "BLACK",
+        "WHITE"
+      ],
+      "turnCount": 2,
+      "currentPlayer": "PURPLE"
+    }
+  ],
+  "refresh": {
+    "count": 6,
+    "size": 5,
+    "pausedBefore": true,
+    "pausedAfter": true,
+    "turnCountAfter": 2,
+    "currentPlayerAfter": "PURPLE",
+    "notice": "已回到原来的对局，可以继续下棋。"
+  },
+  "entryRepair": {
+    "reason": "Two malformed dynamic-import template strings in concurrently changed main.js caused SyntaxError",
+    "validation": "node --check web/web前端/main.js exit 0, then browser reload and saved-game restore",
+    "scope": "Only corrected strings and aligned existing asset version; other board-shape changes preserved"
+  },
+  "sourceHashes": {
+    "main.js": "b9725a0ee729ceeb560e14c74222980f16b91ccc12bf62d8fb776cbb877de699",
+    "OnlineApp.js": "7b042fb805423cc96cfe8ac383640227700b7e821c0565f3da05deabfb6da223",
+    "GameEngine.js": "a7d62a6212023b94d2e4af028d4676aa080ab51c2473f8087a0b90a3df16eb36",
+    "AIWorker.js": "0ef9227bc0deab0042c779db143d4812c4e802a6d3dd2d7160acdd6798f437a8",
+    "AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "LocalAIModes.js": "25ea469b575133a7150d3595052d41440536221843994735d4cb2c90328b85b4"
+  },
+  "limitations": [
+    "Only initial AI turns and pause/refresh tested in full UI",
+    "Other seats were not physically played on Canvas",
+    "No entire games, device or deployment acceptance"
+  ]
+}

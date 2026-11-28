@@ -1,0 +1,41 @@
+{
+  "schema": "lifeline-native-commit-probe-outer-v1",
+  "startedUtc": "2026-10-23T05:20:07.3771029Z",
+  "workingDirectory": "C:\\coding\\py\\line game",
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "arguments": [
+    "web/tools/experiments/diagnose-native-commit-probe-v3-v1.mjs",
+    "docs/verification/multiplayer-20261022/native-commit-probe-v3-v1-r1.json",
+    "local_artifacts/multiplayer-20261023/native-commit-probe-v3-v1-r1.jsonl"
+  ],
+  "maximumProcessWallMs": 25000,
+  "expectedSourceAndInputHashes": {
+    "web/tools/experiments/diagnose-native-commit-probe-v3-v1.mjs": "8ef31970944ac5a2243be2af4fcbf9857d7203d06216fd7bdf1b438163ce2b1d",
+    "docs/verification/multiplayer-20261022/native-commit-probe-v3-v1-protocol.md": "9a4eb253a5ff8e8ce4729f953ff43f3dba2070fe5d2c410f3098521fc4c06347",
+    "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/GameController.js": "914a0898c7f5b590407e09d395f25b1999c36fd6a2c5edbaab879ac6742a22e5",
+    "web/web前端/OnlineApp.js": "783e1c93918b607a9a489d6cf8e6b133eef0e8c17e7780f86a09b99cbd150080",
+    "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json": "759cae5fd80ec0fba3224b5924aa586d77c4c44c4fc7fe98942733b7d8703d53",
+    "docs/verification/multiplayer-20261022/policy-enumeration-current-v1-r1.json": "f5732173ca01e23c7696b61544ff5f285aef0dc0d87e6c1c3cc4c8ac563ed71c",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p4-native-v3-complete-prefix-replay.json": "8d5a69592cf261dbf1de04fde7b5c4bf32cad9019d3edd5fd4f104b6b0de86dc",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p5-native-v3-complete-prefix-replay.json": "4af0ce25e542611345a10cb2b4bcd2e978608c763c818af25fae0cbd08bce210",
+    "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p6-native-v3-complete-prefix-replay.json": "9b459bd7c0cecbbdd5089cd9e40c2a5264e2ce61fbd49bb6dad94cd207cf5b7f",
+    "local_artifacts/multiplayer-20261023/policy-enumeration-current-v1-r1/p4-s15-t128-candidates.json": "c0c7b4d48e3be92a01cc9d5140423ec4fba20b44f552033c2c031e3698485b4d",
+    "local_artifacts/multiplayer-20261023/policy-enumeration-current-v1-r1/p5-s15-t128-candidates.json": "32fb11becd20a2024d2220b587a9c26e3579cfb14a248b149268c3f9a389a2cc",
+    "local_artifacts/multiplayer-20261023/policy-enumeration-current-v1-r1/p6-s15-t128-candidates.json": "17653cb489b8711b79e15707dd4f8f70f5aba7a7413ab84cd0ec44376edfb7cf"
+  },
+  "syntaxCheckCount": 0,
+  "mainRunCount": 0,
+  "note": "Internal elapsedMs excludes final journal hashing/report write; processLifetimeMs measures start through process exit.",
+  "competingComputationBefore": [
+    {
+      "ProcessId": 41680,
+      "ParentProcessId": 67424,
+      "Name": "node.exe",
+      "CommandLine": "\"C:\\Program Files\\nodejs\\node.exe\" web/tools/multiplayer-browser-server.mjs"
+    }
+  ],
+  "supervisorError": "Possible competing computation; do not launch.",
+  "finishedUtc": "2026-10-23T05:20:09.0922883Z"
+}

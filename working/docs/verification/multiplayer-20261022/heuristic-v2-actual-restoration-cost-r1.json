@@ -1,0 +1,86 @@
+{
+  "schema": "lifeline-heuristic-distillation-unqualified-actual-restoration-measurement-v2",
+  "status": "MEASURED_ACTUAL_V1_INHERITANCE_RESTORE_V2",
+  "teacherQualified": false,
+  "strengthVerified": false,
+  "productionPromoted": false,
+  "candidateOnly": true,
+  "fixture": false,
+  "runRoot": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-actual-restoration-oV4Ezi",
+  "parentProtocolIdentity": "d3a4b8333118b852a6b37c57c95e99c2449c2c279eb0b85b31a86b82c5326b55",
+  "recoveryRef": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\heuristic-label-v2-recovery-r3.json",
+    "sha256": "8f1d1b327e738091bbbf6c974073b46ca556a3da5cfed8d7b12d6d553a975cff"
+  },
+  "inheritedV1CompleteCells": 1363,
+  "inheritedTrialCompleteCells": 296,
+  "inheritedCompleteCells": 1659,
+  "inheritedLabels": 93,
+  "oldFailureCount": 5,
+  "completedInheritedInputsRehashed": 5235,
+  "maximumRestoreMs": 31927,
+  "fullSupervisorExitMs": 35592,
+  "preparationMs": 30215,
+  "workerProcessUptimeMs": 10322.025099999999,
+  "workerEntryToAdmissionMs": 10233.2478,
+  "contextMs": 9903.698999999999,
+  "metadataMs": 161.8078000000005,
+  "runtimeAndFirstStateMs": 167.7446,
+  "firstSampleId": "late-p4-s15-r4-validation-ply96",
+  "computationCellIdentity": "781941c514de39fd3934da77568e18df12b05c350f4aa650bb1cb31e276f6ab1",
+  "newCellBudgetsCreated": 0,
+  "newCellsComputed": 0,
+  "newLabelsCreated": 0,
+  "unionProduced": false,
+  "supervisorStateRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-actual-restoration-oV4Ezi\\supervisor-state.json",
+    "sha256": "c37f445049bfd21d05852316378c4eb7eabfbf005b87e65915619fed3d5a705f"
+  },
+  "restorationCostRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-actual-restoration-oV4Ezi\\restoration-cost.json",
+    "sha256": "556970d2954b0a63b6dd4717b57c865a229c01d2eb6a1c0294962d7e88590b38"
+  },
+  "protocolRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-actual-restoration-oV4Ezi\\protocol.json",
+    "sha256": "f0b33f657575784ec007e1ada1c3ca43d2594d4d4f3484ecf9b6392562d4a37e"
+  },
+  "configRef": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-actual-restoration-oV4Ezi\\preflight-config.json",
+    "sha256": "57f77b1dff4cd522088b7653a1ceb0be4f4985207a9176a21a679b3b8f8dc042"
+  },
+  "invocations": [
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-actual-restoration-oV4Ezi\\prepare-invocation.json",
+      "sha256": "8060d69ffad9786d47ad882419660c6c8877ef6e19d6005a5e4591517af3b9be"
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\heuristic-v2-actual-restoration-oV4Ezi\\supervisor-invocation.json",
+      "sha256": "9e9e9f1cd549220231de14149c3575bdcb46c4a94f3dd5714ac41f305368c8ce"
+    }
+  ],
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-job-v2.mjs": "55401a0739d7920dfb12bba1c9d914f754b927b7b62e6eaceb91586286121a19",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-lib-v2.mjs": "be8d689d3bfd8e0e7386f50d1b8228e177307ee9f281105a48e4a063731987cd",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-launch-v2.mjs": "a995faf60f747a166347b42c97504f95c81c81e7c59baf60859d81cdce2a9533",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-distillation-unqualified-lib-v1.mjs": "f3ba8450d1c6dffa359ab2ae7ba0bceb56e9295af75777bdb065d8205aaf20c8",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-v3.mjs": "2f7309cb9161fd2c3b0d93398444d7b7630d0c993eae41e1e9559393100f3bbd",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-heuristic-value-v2.mjs": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-lib.mjs": "339954d3f69b908430ead016b6b6785b71e57526137241ff24e98ea6aa81098c",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-late-data-lib.mjs": "67c164a471bb5ec796a4ffbb1e1b2367146c0186222b29352c73d00bc7cb310c",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-fixed-teacher-launch-v1.mjs": "4af167c5741df86553765088130489de761d23d80e8b86749708787c92095287",
+    "C:\\coding\\py\\line game\\web\\tools\\supervise-three-player-job.mjs": "c0101c8c7e3276a3dca180ccf35073a6608f9afc6438092b9a40176307fe4389",
+    "C:\\coding\\py\\line game\\web\\tools\\multiplayer-data-deadline-guard.mjs": "1728594daddfcccce27dfcf84fece3d00ccd6e849b37b06241a402f17d326219",
+    "C:\\coding\\py\\line game\\web\\tools\\watch-multiplayer-teacher-proposal-v2.mjs": "69763c6f6d44f9513344b3bc9f5f696bc7eb10cdc135de7ab678abd976803b17",
+    "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-heuristic-distillation-unqualified-recovery-v2.mjs": "4f141361948f2906de7e29fdf600261abf2762d2b2c23f74f7ff863e0baa6703",
+    "C:\\coding\\py\\line game\\web\\tools\\measure-multiplayer-heuristic-restoration-v2.mjs": "8dc5f8a33ca33279e22696e08b78a92320604674a478e25f1489704501fd6942"
+  },
+  "elapsedMs": 72899,
+  "maximumWallMs": 120000,
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\measure-multiplayer-heuristic-restoration-v2.mjs",
+    "docs/verification/multiplayer-20261022/heuristic-label-v2-recovery-r3.json",
+    "docs/verification/multiplayer-20261022/heuristic-v2-actual-restoration-cost-r1.json"
+  ],
+  "boundary": "One actual complete supervisor restart to first admissible missing cell, including identity-files scan, worker host/module startup, metadata and first state/teacher. This observation is not a general runtime bound, completed label job, fitting, strength verification or approval of a new total budget."
+}

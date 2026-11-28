@@ -1,0 +1,145 @@
+{
+  "date": "2026-10-29",
+  "platform": "Actual Chrome through CUA",
+  "url": "http://localhost:18929/",
+  "finalAssetVersion": "20261029-topology-round2f",
+  "scope": "Local Web manual interaction; not remote server or device acceptance",
+  "checks": [
+    {
+      "case": "shape-controls-and-draft-isolation",
+      "status": "PASS",
+      "observation": "Triangle / hexagon / topology selection and actual new games; editing next-match size preserves the active game"
+    },
+    {
+      "case": "size-and-editor",
+      "status": "PASS",
+      "observation": "5-point canvas has 25 lattice points; 15-point canvas has 225; preset and random generation change accordingly"
+    },
+    {
+      "case": "multiple-contours-and-territory",
+      "status": "PASS",
+      "observation": "Actual pointer-drawn outer ring plus inner hole; open line has no strip; a closed blue triangle gets continuous original-style fill"
+    },
+    {
+      "case": "tetrahedron-multi-root-ai-and-3d",
+      "status": "PASS",
+      "score": {
+        "BLACK": 21,
+        "WHITE": 9
+      },
+      "observation": "Actual AI game, two roots per player, rotated/paused/zoomed regular tetrahedron result"
+    },
+    {
+      "case": "ordinary-triangle-settlement",
+      "status": "PASS",
+      "score": {
+        "BLACK": 7,
+        "WHITE": 6
+      },
+      "observation": "Real 5-point Minimax game and final board coloration"
+    },
+    {
+      "case": "ordinary-hexagon-settlement",
+      "status": "PASS",
+      "score": {
+        "BLACK": 25,
+        "WHITE": 18
+      },
+      "observation": "Real 5-point generic-AI game and final board coloration"
+    },
+    {
+      "case": "multi-root-refresh",
+      "status": "PASS",
+      "boardHash": "56a9e6da1d5bd2e1f1b534509325f222c2c6cf3dd49f421d523bd2be7cd8b0f6",
+      "roots": {
+        "BLACK": 2,
+        "WHITE": 2
+      },
+      "currentPlayer": "WHITE",
+      "turnCount": 1,
+      "score": {
+        "BLACK": 21,
+        "WHITE": 2
+      },
+      "observation": "Refresh and leave pre-existing onboarding; saved board, roots, turn, score, action count and visible hash restored"
+    },
+    {
+      "case": "multi-root-replay-return",
+      "status": "PASS",
+      "observation": "Final version shows move cv:15, seeks to 0/1, exits to original red turn with success message; actual 3D preview remains operable"
+    },
+    {
+      "case": "guide-and-topology-onboarding",
+      "status": "PASS",
+      "observation": "Ranking-scope button opens topology guide; onboarding starts, advances to seam directions, and exits"
+    },
+    {
+      "case": "final-application-errors",
+      "status": "PASS",
+      "observation": "Chrome captured warn/error entries filtered to round2f returned [] after final replay and preview operations; not a guarantee about unexercised paths"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "working/local_artifacts/topology-round2-20261029/closed-territory-hole-board.jpg",
+      "bytes": 50289,
+      "sha256": "dcdef6cca368a40cc73f6130e803fa86571ebff7cc8d54adf5d125c6b498f41a"
+    },
+    {
+      "path": "working/local_artifacts/topology-round2-20261029/hexagon-final-territory.jpg",
+      "bytes": 39536,
+      "sha256": "393c80753a9a1982f55cd5fa52a09558b9ec0589e80dcadda01c1a4ae4b5ec56"
+    },
+    {
+      "path": "working/local_artifacts/topology-round2-20261029/hole-board.jpg",
+      "bytes": 47035,
+      "sha256": "1b191798f7321c51777ae0bf55ff2761571b9606c538e6d6d86dc050d28ba2af"
+    },
+    {
+      "path": "working/local_artifacts/topology-round2-20261029/multi-root-after-refresh.jpg",
+      "bytes": 57202,
+      "sha256": "c03dba084c8cf67c403bb5b498f2c1193a31cbf7eaad11538115b2405995a56c"
+    },
+    {
+      "path": "working/local_artifacts/topology-round2-20261029/multi-root-before-refresh.jpg",
+      "bytes": 55821,
+      "sha256": "d7689d12ee9f7d4386bb5d2baaa72ca8fd630aaea5a52efc77c02ab542568b76"
+    },
+    {
+      "path": "working/local_artifacts/topology-round2-20261029/multiple-contours-editor.jpg",
+      "bytes": 35847,
+      "sha256": "acb57f2a5870f397d083560b3cde1e9d32afd81a5fc4e074c90117c86e540bab"
+    },
+    {
+      "path": "working/local_artifacts/topology-round2-20261029/open-line-no-fill.jpg",
+      "bytes": 48065,
+      "sha256": "77175a78f84f2c7b41ad12de2ed2b2a1c01ac326b08ecec0f58c65d730a65df9"
+    },
+    {
+      "path": "working/local_artifacts/topology-round2-20261029/restored-multi-root-3d.jpg",
+      "bytes": 39340,
+      "sha256": "0677fa66e74b1c0c45dfce53e5599840cf7e098505ff603b1d3cfccaf1a79148"
+    },
+    {
+      "path": "working/local_artifacts/topology-round2-20261029/tetrahedron-final-territory.jpg",
+      "bytes": 35659,
+      "sha256": "6e0e8d51d6a9d1a81a5f20d359dc0853ce677f4e6f4238730378dddbc46ae20f"
+    },
+    {
+      "path": "working/local_artifacts/topology-round2-20261029/tetrahedron-multi-root.jpg",
+      "bytes": 52722,
+      "sha256": "34f42aaa4c2d9764a1bbfe70fde6e46dc40527b29ff845c2599930193ce7bbea"
+    },
+    {
+      "path": "working/local_artifacts/topology-round2-20261029/triangle-final-territory.jpg",
+      "bytes": 33649,
+      "sha256": "cfad0d2751ca48f01315f4c0a35b334f00704d54b8f0c679f70975a1738787b9"
+    }
+  ],
+  "limitations": [
+    "Self-intersection and all size/player combinations additionally covered by module tests; not exhaustively hand-tested",
+    "No true two-browser remote online match or device acceptance",
+    "Topology leaderboard unconnected and AI strength unassessed",
+    "Surface territory/3D are conservative discrete displays; even point-count tetrahedron uses adjacent smaller odd net"
+  ]
+}

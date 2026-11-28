@@ -1,0 +1,166 @@
+{
+  "status": "PASS_V4_BACKEND_CONTRIBUTION_RECEIVER",
+  "createdAt": "2026-10-21T04:35:00.714199+00:00",
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+  "command": "C:\\Users\\zcz\\anaconda3\\python.exe \"C:\\coding\\py\\line game\\web\\tools\\verify-three-player-v4-contributions.py\" --fixture-root \"C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-runtime-1792556694383\" --output \"C:\\coding\\py\\line game\\docs\\verification\\three-player-ai-v4\\backend-contribution-verification.json\"",
+  "modelId": "three-player-search-v4-round12",
+  "fixturesAcceptedInIsolation": 6,
+  "rows": [
+    {
+      "fixture": "C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-runtime-1792556694383\\ai1-black.json",
+      "fixtureSha256": "1ae84b96a1c360dad19d7096e6c0fd37bf0658c4ee801d2ce15d5958f8ecbe14",
+      "aiSeats": [
+        "BLACK"
+      ],
+      "gameId": "6b18f98ad3bf72a061876b671ba0acaefe7464f3027b32400da077881e2cfd2b",
+      "httpStatus": 200,
+      "acceptStatus": "awaiting_review",
+      "repeatStatus": "duplicate",
+      "restartStatus": "duplicate",
+      "storedRows": 1,
+      "actorsPreserved": true,
+      "fullReplayAndTerminalPreserved": true,
+      "duplicateLeavesBytesAndTimestampUnchanged": true
+    },
+    {
+      "fixture": "C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-runtime-1792556694383\\ai1-white.json",
+      "fixtureSha256": "4e3760177f219e97b1c07ae66466bf3f49b9d97fa3ba5726a66ef54dba286bbf",
+      "aiSeats": [
+        "WHITE"
+      ],
+      "gameId": "28c4a8d32ff71caa9e74794c1c734b895890207050571b6acd2de15953f240d9",
+      "httpStatus": 200,
+      "acceptStatus": "awaiting_review",
+      "repeatStatus": "duplicate",
+      "restartStatus": "duplicate",
+      "storedRows": 1,
+      "actorsPreserved": true,
+      "fullReplayAndTerminalPreserved": true,
+      "duplicateLeavesBytesAndTimestampUnchanged": true
+    },
+    {
+      "fixture": "C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-runtime-1792556694383\\ai1-purple.json",
+      "fixtureSha256": "56ad403724b1648b861c345a56689ebabdfb441dc58fdeb25d586005d48d5043",
+      "aiSeats": [
+        "PURPLE"
+      ],
+      "gameId": "a18c14276b99ca73e7d1dffa8c88bd2047e450193274306d4f40255687c7c981",
+      "httpStatus": 200,
+      "acceptStatus": "awaiting_review",
+      "repeatStatus": "duplicate",
+      "restartStatus": "duplicate",
+      "storedRows": 1,
+      "actorsPreserved": true,
+      "fullReplayAndTerminalPreserved": true,
+      "duplicateLeavesBytesAndTimestampUnchanged": true
+    },
+    {
+      "fixture": "C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-runtime-1792556694383\\ai2-black.json",
+      "fixtureSha256": "e1588b1e286c2e91bbb7490996e935aec7439e7f4bf5305c45ed87d12773d312",
+      "aiSeats": [
+        "PURPLE",
+        "WHITE"
+      ],
+      "gameId": "a18c14276b99ca73e7d1dffa8c88bd2047e450193274306d4f40255687c7c981",
+      "httpStatus": 200,
+      "acceptStatus": "awaiting_review",
+      "repeatStatus": "duplicate",
+      "restartStatus": "duplicate",
+      "storedRows": 1,
+      "actorsPreserved": true,
+      "fullReplayAndTerminalPreserved": true,
+      "duplicateLeavesBytesAndTimestampUnchanged": true
+    },
+    {
+      "fixture": "C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-runtime-1792556694383\\ai2-white.json",
+      "fixtureSha256": "eafba56eb0a2c82425f9697295652391b4bd2ce099899c4145bd33976061f44d",
+      "aiSeats": [
+        "BLACK",
+        "PURPLE"
+      ],
+      "gameId": "6b18f98ad3bf72a061876b671ba0acaefe7464f3027b32400da077881e2cfd2b",
+      "httpStatus": 200,
+      "acceptStatus": "awaiting_review",
+      "repeatStatus": "duplicate",
+      "restartStatus": "duplicate",
+      "storedRows": 1,
+      "actorsPreserved": true,
+      "fullReplayAndTerminalPreserved": true,
+      "duplicateLeavesBytesAndTimestampUnchanged": true
+    },
+    {
+      "fixture": "C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-runtime-1792556694383\\ai2-purple.json",
+      "fixtureSha256": "d899ae6a8e3e7dd39bc92651f5eebbfae02fb64bf0238cb85589c4e2f7f26f8c",
+      "aiSeats": [
+        "BLACK",
+        "WHITE"
+      ],
+      "gameId": "6b18f98ad3bf72a061876b671ba0acaefe7464f3027b32400da077881e2cfd2b",
+      "httpStatus": 200,
+      "acceptStatus": "awaiting_review",
+      "repeatStatus": "duplicate",
+      "restartStatus": "duplicate",
+      "storedRows": 1,
+      "actorsPreserved": true,
+      "fullReplayAndTerminalPreserved": true,
+      "duplicateLeavesBytesAndTimestampUnchanged": true
+    }
+  ],
+  "sharedStore": {
+    "uniqueGameplayRows": 3,
+    "firstPass": [
+      {
+        "fixture": "ai1-black.json",
+        "game_id": "6b18f98ad3bf72a061876b671ba0acaefe7464f3027b32400da077881e2cfd2b",
+        "status": "awaiting_review"
+      },
+      {
+        "fixture": "ai1-white.json",
+        "game_id": "28c4a8d32ff71caa9e74794c1c734b895890207050571b6acd2de15953f240d9",
+        "status": "awaiting_review"
+      },
+      {
+        "fixture": "ai1-purple.json",
+        "game_id": "a18c14276b99ca73e7d1dffa8c88bd2047e450193274306d4f40255687c7c981",
+        "status": "awaiting_review"
+      },
+      {
+        "fixture": "ai2-black.json",
+        "game_id": "a18c14276b99ca73e7d1dffa8c88bd2047e450193274306d4f40255687c7c981",
+        "status": "duplicate"
+      },
+      {
+        "fixture": "ai2-white.json",
+        "game_id": "6b18f98ad3bf72a061876b671ba0acaefe7464f3027b32400da077881e2cfd2b",
+        "status": "duplicate"
+      },
+      {
+        "fixture": "ai2-purple.json",
+        "game_id": "6b18f98ad3bf72a061876b671ba0acaefe7464f3027b32400da077881e2cfd2b",
+        "status": "duplicate"
+      }
+    ],
+    "secondPassAllDuplicate": true,
+    "firstAcceptedActorsAndReplayPreserved": true
+  },
+  "sourceHashes": {
+    "C:\\coding\\py\\line game\\web\\tools\\verify-three-player-v4-contributions.py": "ec058805554145f48051308a11e7616a06f82af58f96d630971fd34c6d656bd7",
+    "C:\\coding\\py\\line game\\web\\web后端\\training_contributions.py": "7a268390fed613f1f953c4296c15031937685e9d0856d19b3a1922b0ab07eac3",
+    "C:\\coding\\py\\line game\\web\\tools\\validate_contribution.mjs": "f7f26b5f9c1a86e5aee6ea21252d56ced865cdcaeb2aae7777e6ba293233fc08",
+    "C:\\coding\\py\\line game\\web\\web前端\\GameEngine.js": "625e8d8a92801647702f963f56148040248cf471228a6ce5c719e20e4414a555",
+    "C:\\coding\\py\\line game\\web\\web前端\\ReplayCodec.js": "11c9d4dd13b46a9eed77e9230b29043d36737f8b05bee8e6f748c89b85f9aee5",
+    "C:\\coding\\py\\line game\\web\\web前端\\ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "C:\\coding\\py\\line game\\web\\web前端\\assets\\research-ai\\three-player-search-v4-round12.json": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+    "C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-runtime-1792556694383\\ai1-black.json": "1ae84b96a1c360dad19d7096e6c0fd37bf0658c4ee801d2ce15d5958f8ecbe14",
+    "C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-runtime-1792556694383\\ai1-white.json": "4e3760177f219e97b1c07ae66466bf3f49b9d97fa3ba5726a66ef54dba286bbf",
+    "C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-runtime-1792556694383\\ai1-purple.json": "56ad403724b1648b861c345a56689ebabdfb441dc58fdeb25d586005d48d5043",
+    "C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-runtime-1792556694383\\ai2-black.json": "e1588b1e286c2e91bbb7490996e935aec7439e7f4bf5305c45ed87d12773d312",
+    "C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-runtime-1792556694383\\ai2-white.json": "eafba56eb0a2c82425f9697295652391b4bd2ce099899c4145bd33976061f44d",
+    "C:\\coding\\py\\line game\\local_artifacts\\three-player-v4-runtime-1792556694383\\ai2-purple.json": "d899ae6a8e3e7dd39bc92651f5eebbfae02fb64bf0238cb85589c4e2f7f26f8c"
+  },
+  "collectionEnvironmentUnchanged": true,
+  "temporaryStoresRemoved": true,
+  "networkServerStarted": false,
+  "remoteUpload": false,
+  "scope": "Existing synthetic v4 Worker terminal fixtures through real FastAPI router, ContributionStore, SQLite and Node rule replay validator via in-process TestClient; no server, remote upload or collection-switch changes."
+}

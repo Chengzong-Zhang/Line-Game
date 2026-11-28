@@ -1,0 +1,33 @@
+{
+  "status": "PASS_ORIGINAL_DEADLINE_GUARD",
+  "guardSha256": "1728594daddfcccce27dfcf84fece3d00ccd6e849b37b06241a402f17d326219",
+  "rows": [
+    {
+      "mode": "complete",
+      "status": "COMPLETE_BEFORE_ORIGINAL_DEADLINE",
+      "exitCode": 0
+    },
+    {
+      "mode": "stop",
+      "status": "TERMINAL_SUPERVISOR",
+      "exitCode": 0
+    },
+    {
+      "mode": "corrupt",
+      "status": "FAILED_CLOSED",
+      "exitCode": 1
+    },
+    {
+      "mode": "duplicate",
+      "status": "COMPLETE_BEFORE_ORIGINAL_DEADLINE",
+      "exitCode": 0
+    }
+  ],
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\verify-multiplayer-deadline-guard.mjs"
+  ],
+  "boundaries": [
+    "Supplemental marker control; existing supervisor remains responsible for checkpoint grace and worker termination."
+  ]
+}

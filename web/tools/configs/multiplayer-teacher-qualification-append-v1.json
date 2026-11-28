@@ -1,0 +1,25 @@
+{
+  "schema": "lifeline-teacher-qualification-append-config-v1",
+  "parentRoot": "local_artifacts/multiplayer-20261023/teacher-qualification-v3",
+  "expectedParentProtocolSha256": "1b6673943e5e3dff5702fddbbab56b7432353120c7634e4d06ff7712dfda17d0",
+  "expectedParentVerificationSha256": "cbb6d971d325ad89283293f6b850e5a35429eebd8540794130fa6963544f10e0",
+  "maxAdditionalPlies": 512,
+  "maxTotalContinuedPlies": 768,
+  "maxWallSeconds": 3600,
+  "workerWallSeconds": 60,
+  "acceptance": {
+    "parentSummary": {
+      "path": "docs/verification/multiplayer-20261022/teacher-qualification-v3-summary.json",
+      "sha256": "36849c6c1d96d684755ae3cdd07a6ff7ab068492d1224193ecf1c6a6047c3884",
+      "status": "FAIL_DEVELOPMENT_TEACHER_QUALIFICATION"
+    },
+    "originalUnits": 48,
+    "inheritedNaturalTerminals": 10,
+    "continuedTruncations": 38,
+    "maximumNewActions": 19456,
+    "parentActions": 10888,
+    "parentWallElapsedMs": 1456497,
+    "recoveryGate": "Real prepare requires --recovery-verification naming a PASS receipt bound to current source bytes; recovery and launch have not run.",
+    "boundary": "New append protocol and new absolute budget only. Parent 256-ply/1800-second failure is immutable. Same original 48 units, first choices and responses. No replacement, heuristic terminal score, budget extension or completion guarantee."
+  }
+}

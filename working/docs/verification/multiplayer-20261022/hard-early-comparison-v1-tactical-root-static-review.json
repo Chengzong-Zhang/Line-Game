@@ -1,0 +1,55 @@
+{
+  "schema":"lifeline-hard-early-comparison-tactical-root-static-review-v1",
+  "reviewer":"multiplayer_data",
+  "status":"PASS_STATIC_BOUNDED_ROOT_DOMAIN_REVIEW_WITH_TACTICAL_GAPS",
+  "executionAdmitted":false,
+  "tacticalAdoptionStatus":"UNADMITTED",
+  "bindings":[
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-root-domain-draft.json","bytes":11957,"sha256":"ce04771e3a18f84f99051ad067f2c90c1ad58863a6dbb09e839931e5e72b68c7"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-root-domain-draft.md","bytes":3741,"sha256":"96a22b7a3b32cfeadfb987506791bb90df5cc75965420e0b0be3575c1c5a1468"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-defence-draft.json","sha256":"cafe984d563435c60ea5d533f3c15a7aad93167d25992de4af38addb3f827a73"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-defence-draft.md","sha256":"f5e3f56cd6c9c56db372ac4e2b1299a2a6f4f16f331a9bf17d6931310314dbf9"},
+    {"path":"web/web前端/GameEngine.js","sha256":"3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca"},
+    {"path":"web/web前端/MultiplayerHardRollout.js","sha256":"436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a"}
+  ],
+  "scope":"Independent manual coordinate, ray, adjacency, explicit-edge connectivity and area-bound review of the UI author's root-domain draft. This receipt records the already completed review; no game or arithmetic work was rerun to write it. The shared synthetic input has no claimed natural reachability.",
+  "mustFixFindings":[],
+  "resolvedFindings":[
+    {
+      "location":"boundedOneWhiteReplyThenPassDomain.safeRootNoAutoSkipWitnesses.afterBlackPassWhenWhiteMoved final category",
+      "originalIssue":"The first draft said the WHITE (0,7) witness stays EMPTY for all remaining replies. After WHITE (0,2..5), the x=0 connection to (0,8) makes (0,7) WHITE_LINE.",
+      "resolution":"The bound final draft distinguishes legal own-line promotion from EMPTY placement. In both branches the target is adjacent only to WHITE (0,8), which has no other adjacent WHITE NODE; the x=0 connection is clear. The witness and bounded outcome are unchanged.",
+      "status":"CORRECTED_AND_STATICALLY_REVIEWED"
+    }
+  ],
+  "confirmedStaticFindings":[
+    "The 45 board points partition disjointly into 24 legal BLACK MOVE targets, 8 occupied NODEs, 4 enemy-root protection points, 4 ordinary three-point exclusions and 5 points outside all BLACK-node rays. PASS adds the twenty-fifth root.",
+    "Every legal MOVE has an unblocked BLACK-node connection and satisfies ordinary adjacency restrictions. Its WHITE-to-move successor hash differs from the sole stored BLACK-to-move hash. WHITE (1,6) remains EMPTY and legal after every root, so no root is an immediate terminal win.",
+    "Ten roots block WHITE (2,0): the cut target becomes NODE or the path from WHITE (2,6) acquires BLACK occupation at (2,2) or (2,4). The remaining fifteen roots keep the cut legal.",
+    "The ten safe roots do not enlarge WHITE's next-MOVE ray domain. Protection and original BLACK blockers remain, and WHITE's legal replies form a subset of the thirteen original D replies plus PASS.",
+    "For those ten roots a WHITE attack can affect only new BLACK occupation. Every original BLACK edge and endpoint survives, retaining the original root-connected twelve occupied points. BLACK area is therefore at least 12.",
+    "WHITE after its one move has at most three nodes. Its only possible noncollinear two-parent connection is the side-two triangle at (0,6), without an empty interior lattice point. Its area is at most 9; PURPLE area remains 1. This establishes BLACK victory only after the declared fixed PASS suffix.",
+    "For the fifteen losing-cut roots, WHITE (2,0) gives area WHITE=9 and PURPLE=1. Retained BLACK area is 2 at roots (1,0)/(0,1), 4 at (0,3), 6 at (0,5), and 1 for the other eleven roots including PASS. These are individual losing continuations, not claims about every WHITE reply.",
+    "The branch-specific no-autoskip witnesses remain legal after the corrected own-line case. MOVE-root cut suffix counters are turnCount=2, positionRevision=5, historyLength=3, consecutiveSkips=3, currentPlayer=WHITE; the PASS-root case instead has turnCount=1 and historyLength=2."
+  ],
+  "boundedDomain":{
+    "definition":"One BLACK root, one legal WHITE MOVE or PASS, then only PASS actions.",
+    "moveRoots":24,
+    "passRoots":1,
+    "totalRoots":25,
+    "safeAgainstEveryDeclaredWhiteChoice":10,
+    "rootsWithALosingWhiteCutContinuation":15,
+    "unclassifiedWithinThisDomain":0
+  },
+  "remainingGaps":{
+    "actualPolicyOrUnrestrictedUnknownRoots":25,
+    "unknownRootsMustRemainEligible":true,
+    "actualFullRootH0MaximumKnown":false,
+    "actualFallbackAnchorKnown":false,
+    "actualFullRootSelectionKnown":false,
+    "laterPolicyContinuationsVerified":false,
+    "nativeStatesAndAreaBoundsValidated":false,
+    "claimBoundary":"This static bounded-domain partition is not full-game minimax, a forced-loss proof, an actual candidate-selection result or AI-strength qualification. Real response policies, later continuations, full-root acceptance and native validation remain open."
+  },
+  "reviewExecutionCounts":{"gameImports":0,"transformCalls":0,"scriptedLegalEnumeration":0,"scorerCalls":0,"nativeCases":0,"searches":0,"trainingRuns":0,"timedRequests":0}
+}

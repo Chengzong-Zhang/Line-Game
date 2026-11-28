@@ -1,0 +1,112 @@
+{
+  "schema": "lifeline-v2-live-source-dependency-observation-v1",
+  "status": "READ_ONLY_BINDING_CHECK",
+  "checkedAt": "2026-10-23T00:02:15.514Z",
+  "protocolIdentity": "4eba7ddddb5d018bef02e90490c77210ee2ae396cc61f9ad71f32ef06c96e81d",
+  "protocolSha256": "fc0630182c4e3091943e4ff2f28e776e07f7ae3d50cac707142fbfc5b1747fa7",
+  "jobSha256": "4a0997ae6f35e956e9eaa9d8b44eca38cfb019638cb84885a06b4049a6d3990b",
+  "requested": {
+    "OnlineApp.js": {
+      "protocolFiles": [],
+      "implementations": [],
+      "jobIdentityFiles": [],
+      "frozen": []
+    },
+    "MultiplayerRuntime.js": {
+      "protocolFiles": [],
+      "implementations": [],
+      "jobIdentityFiles": [],
+      "frozen": []
+    },
+    "AIWorker.js": {
+      "protocolFiles": [],
+      "implementations": [],
+      "jobIdentityFiles": [],
+      "frozen": []
+    },
+    "MultiplayerAIWarmup.js": {
+      "protocolFiles": [],
+      "implementations": [],
+      "jobIdentityFiles": [],
+      "frozen": []
+    },
+    "LocalAIModes.js": {
+      "protocolFiles": [],
+      "implementations": [],
+      "jobIdentityFiles": [],
+      "frozen": []
+    }
+  },
+  "allLiveFrontendFileBindings": {
+    "protocolFiles": [],
+    "implementations": [],
+    "jobIdentityFiles": [],
+    "frozen": []
+  },
+  "counts": {
+    "protocolFiles": 5236,
+    "implementations": 15,
+    "jobIdentityFiles": 5280,
+    "frozen": 28
+  },
+  "frozenNames": [
+    "GameEngine.js",
+    "AIEngine.js",
+    "AIStateProtocol.js",
+    "ResearchAI.js",
+    "MultiplayerSearch.js",
+    "MultiplayerModel.js",
+    "MultiplayerRuntime.js",
+    "ThreePlayerRuntime.js",
+    "ThreePlayerModels.js",
+    "ThreePlayerAI.js",
+    "ThreePlayerSearchAI.js",
+    "ThreePlayerSearchOptions.js",
+    "HexPlayerAI.js",
+    "MultiplayerRollout.js",
+    "assets\\research-ai\\hex-player-policy-v1.json",
+    "assets\\research-ai\\hex-player-policy-v1.training-receipt.json",
+    "assets\\research-ai\\hex-player-search-v5.json",
+    "assets\\research-ai\\manifest.json",
+    "assets\\research-ai\\model-free-manifest.json",
+    "assets\\research-ai\\three-player-policy-v1.json",
+    "assets\\research-ai\\three-player-policy-v1.training-receipt.json",
+    "assets\\research-ai\\three-player-policy-v2.json",
+    "assets\\research-ai\\three-player-policy-v2.training-receipt.json",
+    "assets\\research-ai\\three-player-policy-v3.json",
+    "assets\\research-ai\\three-player-policy-v3.training-receipt.json",
+    "assets\\research-ai\\three-player-search-v4-round12.json",
+    "assets\\research-ai\\multiplayer-v1\\manifest.json",
+    "assets\\research-ai\\multiplayer-v1\\multiplayer-ultimate-v1.f32"
+  ],
+  "protocolTopLevelKeys": [
+    "schema",
+    "teacherQualified",
+    "strengthVerified",
+    "productionPromoted",
+    "candidateOnly",
+    "evidenceTier",
+    "config",
+    "runRoot",
+    "preflightOnly",
+    "dataRoot",
+    "inventory",
+    "selections",
+    "teacherSettings",
+    "teacherCore",
+    "proposalStrategy",
+    "proposalStrategyIdentity",
+    "leafEvaluationContract",
+    "leafContractIdentity",
+    "exhaustiveSelectionRef",
+    "oldFailureLedgerRef",
+    "inheritanceLedgerRef",
+    "recoveryRef",
+    "restoreCostRef",
+    "files",
+    "frozen",
+    "implementations",
+    "boundary"
+  ],
+  "heldoutBodiesRead": 0
+}

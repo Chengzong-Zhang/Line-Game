@@ -1,0 +1,159 @@
+{
+  "schema": "lifeline-hex-v5-development-verification-audit-v1",
+  "status": "PASS_DEV_FULL_VERIFICATION_AND_FINAL_LAUNCH_AUDIT",
+  "auditedAtUtc": "2026-10-21T06:03:43.708Z",
+  "auditor": "release_audit",
+  "scope": "Read-only independent receipt, hash, per-game-proof count and launch identity audit. No evaluation or policy replay repeated by this auditor. This is a new addendum; earlier evidence is unchanged.",
+  "previousEvidence": {
+    "developmentAuditPath": "docs/verification/hex-ai-search-v5/DEVELOPMENT_AUDIT.json",
+    "developmentAuditSha256": "9033a043675244dcc92e0baba257367aca98e069bc1d104cdd1a80a6f9701b53",
+    "allPreviouslyAuditedSourceProtocolAndGameHashesMatch": true
+  },
+  "verification": {
+    "path": "local_artifacts/hex-search-v5-20261021/development-verification/verification.json",
+    "sha256": "b7e8e35a288ac62c62431ddcef925381cb5ac06513d236908bda0125e69928e9",
+    "recordedStatus": "PASS_APPLICATION_EVALUATION",
+    "arenaIdentity": "5e7cb8d8806a1f76e46ace4ac461c187e8223139e1eea376b667a89a326f6f5e",
+    "verificationIdentity": "57574033b860a188323d7ae61c08c00d1c4b6ea020bb2c64f9b4e3b87f30e795",
+    "verifiedGames": 18,
+    "plannedGames": 18,
+    "verifiedActions": 5346,
+    "verifiedPolicyDecisions": 5130,
+    "candidatePolicyCalls": 1788,
+    "verifiedSimulatedActions": 7202,
+    "terminalGames": 18,
+    "truncatedGames": 0,
+    "summaryFieldsVerified": "all",
+    "gameHashesSha256": "03fbd6978a217a0014d63281ceef6d84c2e385b8dc5b54d5b43782409d6a793a",
+    "proofHashesSha256": "e6cf4bc7527c78cbdfcbd3d25344bd326161391638d03a49c85805939460c617",
+    "perGameProofsIndependentlyReadAndHashChecked": 18,
+    "allProofCountsMatchGames": true,
+    "verificationIdentityIndependentlyRecomputed": true,
+    "verifierSha256": "ce555849dfb1fbd81588f17b2556bde441ced8cce91698588f0c3c9dc9fa6629",
+    "lastInvocationRestoredGames": 16,
+    "lastInvocationFreshGames": 2,
+    "interpretation": "5130 post-prefix decisions include candidate and baseline policy decisions; 1788 is the candidate-only timing population. The final invocation reused 16 durable proofs and freshly finished 2; total coverage remains all 18 games.",
+    "promotionPass": false
+  },
+  "supervisor": {
+    "jobPath": "local_artifacts/hex-search-v5-20261021/development-verification/job.json",
+    "jobSha256": "09da8fd285361cd1fc89af270727e0e0c65a369cad8e9d3070a50262eb9b8f44",
+    "identity": "4715e400d637c3f8fca40dc760079246664e8b0e2f27a2287122a7ed16b97aeb",
+    "statePath": "local_artifacts/hex-search-v5-20261021/development-verification/supervisor-state.json",
+    "stateSha256": "4365589bdfaf795592e1f0b5dbe5b8ad0ebdd69beb5d1364670bb4a8a6abc294",
+    "eventsPath": "local_artifacts/hex-search-v5-20261021/development-verification/supervisor-events.jsonl",
+    "eventsSha256": "7040c5d4c8762d660095f22576a627d74535e1b299954f9c399eafbb48e6f877",
+    "status": "COMPLETE",
+    "attempts": 4,
+    "exitCodes": [
+      75,
+      75,
+      75,
+      0
+    ],
+    "abnormalExits": 0,
+    "noProgressExits": 0,
+    "originalAbsoluteDeadlineEpochMs": 1792563726077,
+    "observedWallMs": 451271,
+    "firstWorkerToCompleteMs": 451248,
+    "sumWorkerIntervalsMs": 450845,
+    "maxWallSeconds": 1800,
+    "workerWallSeconds": 150,
+    "workerYieldSeconds": 120
+  },
+  "finalVerifierBudgetFeasibility": {
+    "plannedGames": 90,
+    "plannedIndependentClusters": 30,
+    "configuredBudgetSeconds": 5400,
+    "observedDevWallMs": 451271,
+    "method": "Scale each DEV size/count cell to all starting seats. Cell wall intervals use completed proof mtimes relative to the supervisor start; a second estimate scales total observed wall time by post-prefix policy decision count.",
+    "cells": [
+      {
+        "size": 5,
+        "count": 4,
+        "verifiedActions": 236,
+        "verifiedDecisions": 200,
+        "proofBoundaryWallMs": 7495
+      },
+      {
+        "size": 5,
+        "count": 5,
+        "verifiedActions": 299,
+        "verifiedDecisions": 263,
+        "proofBoundaryWallMs": 11260
+      },
+      {
+        "size": 5,
+        "count": 6,
+        "verifiedActions": 205,
+        "verifiedDecisions": 169,
+        "proofBoundaryWallMs": 8656
+      },
+      {
+        "size": 7,
+        "count": 4,
+        "verifiedActions": 1596,
+        "verifiedDecisions": 1560,
+        "proofBoundaryWallMs": 141466
+      },
+      {
+        "size": 7,
+        "count": 5,
+        "verifiedActions": 1566,
+        "verifiedDecisions": 1530,
+        "proofBoundaryWallMs": 143610
+      },
+      {
+        "size": 7,
+        "count": 6,
+        "verifiedActions": 1444,
+        "verifiedDecisions": 1408,
+        "proofBoundaryWallMs": 138235
+      }
+    ],
+    "completionTailMs": 548,
+    "projectedPolicyDecisions": 25467,
+    "cellBoundaryProjectionMs": 2252088,
+    "policyCountProjectionMs": 2240257,
+    "twoTimesScenarioMs": 4504176,
+    "twoTimesScenarioWithinBudget": true,
+    "assessment": "Measured DEV verification supports proceeding within the existing 5400-second FINAL verifier cap.",
+    "limitations": "Planning estimates only. Proof mtime intervals include filesystem/scheduling overhead. FINAL unseen prefixes and starting seats can change workload. The two-times scenario is a sensitivity calculation, not a guaranteed upper bound; retain the hard cap."
+  },
+  "finalLaunch": {
+    "jobPath": "local_artifacts/hex-search-v5-20261021/final/job.json",
+    "jobSha256": "59e826da9c764e62708c1aef348a3ae60678ad5df3e40d061603c39aa6f91845",
+    "supervisorIdentity": "fc37d06eb1ad4f7e6adfc189d03f94d4e0c772db355261904c860320664746c7",
+    "supervisorIdentityMatchesPreflight": true,
+    "arenaIdentity": "0bdbbd2c0fb427ed2ab72fbfb4a2fe94ea65806e3679213f626d24d0d1be93c9",
+    "identityFileCountIncludingSupervisor": 15,
+    "supervisorPidObserved": 47520,
+    "observedStatus": "RUNNING",
+    "originalAbsoluteDeadlineEpochMs": 1792567832904,
+    "maxWallSeconds": 5400,
+    "workerWallSeconds": 150,
+    "workerYieldSeconds": 120,
+    "maxAbnormalRestarts": 3,
+    "maxConsecutiveNoProgressExits": 3,
+    "automaticResumeFlag": false,
+    "sameFrozenRulesCandidateBaselineAndTools": true,
+    "processCommandLineObservedWithoutResume": true,
+    "assessment": "FINAL launch matches the prechecked job and frozen source snapshot. No FINAL completion/result claim is made."
+  },
+  "remainingAcceptance": [
+    "All 90 FINAL games must complete at natural terminals within existing limits.",
+    "Frozen FINAL score and subgroup gates must pass; DEV five-player delta -0.0625 remains a diagnostic risk only.",
+    "All FINAL actions, baseline/candidate policy decisions, simulated actions, terminal areas and aggregates require the independent verifier.",
+    "All FINAL candidate-policy calls must satisfy nearest-rank p99 <=2000 ms and max <=8000 ms.",
+    "Actual browser/Worker checks must pass before local default promotion."
+  ],
+  "acceptance": {
+    "developmentEvidenceIntegrity": "PASS",
+    "developmentAllPolicyVerificationReceipt": "PASS",
+    "finalArenaAndVerifierBudgetPlanning": "FEASIBLE_ESTIMATE_WITH_FIXED_CAPS",
+    "finalLaunchIdentity": "PASS",
+    "finalResults": "PENDING",
+    "defaultPromotion": "NOT_AUTHORIZED_BY_THIS_RECEIPT",
+    "deployment": "NOT_RUN"
+  }
+}

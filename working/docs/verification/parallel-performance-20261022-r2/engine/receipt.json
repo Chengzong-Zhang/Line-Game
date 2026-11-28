@@ -1,0 +1,229 @@
+{
+  "status": "PASS_LOCAL_EXACT_ENGINE_R2",
+  "date": "2026-10-22",
+  "scope": "Exact engine implementation and Node computation only; no browser, WeChat device or deployment claim",
+  "runtime": {
+    "node": "v22.22.3",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "baseline": {
+    "path": "local_artifacts/parallel-performance-20261022-r2/baseline/web/GameEngine.js",
+    "sha256": "1545a4678e488057d70b5b3f038a42c9393b17b125afb2e45f769acd45d85b5c",
+    "oldGitHeadIsNotThisBaseline": true
+  },
+  "sourceHashes": {
+    "web/web前端/GameEngine.js": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "web/web前端/tests/engine-perf-20261022-r2.mjs": "4b6051372ca9acb6d96d6d6e2b9fb28cb0548ec2c78da65172ca629e80d3582d",
+    "web/web前端/tests/engine-perf-r2-edgecases.mjs": "4acb410d0a5cbf1a2d9a72ba8948a2176e13c7e1fd12614a08febf3ac4fcf530",
+    "web/web前端/tests/engine-perf-20261022.mjs": "2e0c61c4013193bd8b5d21724e7c6563d9324924c36b3ec3f00b74683c48923f",
+    "web/web前端/tests/frame-latency-fixtures.mjs": "2ded3ffe4ac2e4a04752d3208cce66f736462e063fbae1cb41e11b673a5b2522",
+    "web/web前端/tests/verify-territory-v2.mjs": "7ab12a1a82bde41a05a650fd4e36ce65d5adc437c7e9035531c016feb49f891c",
+    "web/web前端/tests/verify-hexagon-engine.mjs": "3197e6a5d2cfe432eeef85857dbce2436d07106f9434d50a4290ad42efcabdfd",
+    "web/web前端/tests/verify-multiplayer-reconnection.mjs": "be111ff84f72f37737dd04e6dc10a63b3f1871a3ed81598e848599f891d424ae",
+    "web/web前端/tests/verify-ai-search-15.mjs": "28cd3783b2534e8257a44fbadfee956e88d60596c7aece6ea0970afc3b0be3d9",
+    "docs/verification/parallel-performance-20261022-r2/minigame-core/verify.mjs": "50be26233db118e40097980408c9d6e75e2e68e0db2064e88fd818daa4759a9d"
+  },
+  "productionFiles": [
+    "web/web前端/GameEngine.js"
+  ],
+  "methods": [
+    "Exact all-path wall-envelope exclusion",
+    "Exact predecessor-DAG subtree envelope exclusion",
+    "Live incumbent perimeter bounds preserving eligible path and greedy tie order"
+  ],
+  "checks": [
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/engine-perf-20261022-r2.mjs' --verify",
+      "exitCode": 0,
+      "evidence": "equivalence.json"
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/engine-perf-r2-edgecases.mjs'",
+      "exitCode": 0,
+      "evidence": "edgecases.json",
+      "rawComparisons": 168,
+      "orderedPathComparisons": 243,
+      "provablyInvalidPathsPruned": 630
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-territory-v2.mjs'",
+      "exitCode": 0,
+      "result": {
+        "legacyContract": {
+          "degenerateLineArea": 3,
+          "mirrorAreas": [
+            {
+              "BLACK": 10,
+              "WHITE": 10
+            },
+            {
+              "BLACK": 11,
+              "WHITE": 10
+            }
+          ]
+        },
+        "territoryV2": {
+          "degenerateLineArea": 0,
+          "mirrorAreas": [
+            {
+              "BLACK": 10,
+              "WHITE": 11
+            },
+            {
+              "BLACK": 11,
+              "WHITE": 10
+            }
+          ],
+          "d3PermutationsVerified": 6,
+          "hotPathFixturesVerified": 4
+        },
+        "pageContract": {
+          "discreteScorePreferred": true,
+          "engineReplacementFingerprintVerified": true,
+          "isolatedHintLayerVerified": true,
+          "controllerSingleSnapshotVerified": true,
+          "workerRoundTripVerified": true,
+          "staleStateFieldsRoundTripped": true
+        }
+      }
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-hexagon-engine.mjs'",
+      "exitCode": 0,
+      "result": {
+        "status": "PASS",
+        "playerCounts": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sideLengths": [
+          5,
+          9,
+          15
+        ],
+        "coverage": [
+          "vertices",
+          "regular hex geometry",
+          "six-side flood",
+          "D6 territory symmetry",
+          "turns",
+          "skips",
+          "resignation",
+          "all-color cuts",
+          "AI state preservation",
+          "Superko"
+        ]
+      }
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-multiplayer-reconnection.mjs'",
+      "exitCode": 0,
+      "result": {
+        "status": "PASS",
+        "scenarios": 87,
+        "coverage": [
+          "legal A/B/C/D cut-reconnect-cut sequence",
+          "3-6 players / all seats",
+          "triangle / hexagon",
+          "territory-v1 / territory-v2",
+          "D6 rotations / reflections",
+          "repeated third-party reconnections",
+          "persistent blockers / real captures",
+          "legality-probe preservation",
+          "Superko rollback",
+          "replay effects"
+        ]
+      }
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-ai-search-15.mjs'",
+      "exitCode": 0,
+      "result": {
+        "fixture": "two-player-15-midgame",
+        "gridSize": 15,
+        "depth": 2,
+        "topN": 5,
+        "elapsedMs": 1475.916,
+        "legalMoveScans": 21,
+        "speculativeSnapshotCalls": 0,
+        "moves": [
+          {
+            "point": [
+              2,
+              5
+            ],
+            "score": 164
+          },
+          {
+            "point": [
+              4,
+              3
+            ],
+            "score": 156
+          },
+          {
+            "point": [
+              3,
+              2
+            ],
+            "score": -1502
+          },
+          {
+            "point": [
+              3,
+              1
+            ],
+            "score": -1605
+          },
+          {
+            "point": [
+              4,
+              1
+            ],
+            "score": -1605
+          }
+        ],
+        "ruleStatePreserved": true,
+        "replayStatePreserved": true,
+        "replayFlagRestoredAfterFailure": true
+      }
+    },
+    {
+      "command": "git diff --check -- 'web/web前端/GameEngine.js'",
+      "exitCode": 0
+    }
+  ],
+  "benchmark": {
+    "command": "node --unhandled-rejections=strict 'web/web前端/tests/engine-perf-20261022-r2.mjs' --benchmark",
+    "exitCode": 0,
+    "evidence": "benchmark.json",
+    "warmupRounds": 2,
+    "measuredRounds": 9,
+    "alternatingVariantOrder": true,
+    "exactFullResultComparedEverySample": true,
+    "otherTaskAgentsPausedCPUWork": true
+  },
+  "hardCase": {
+    "command": "node --cpu-prof --cpu-prof-dir='local_artifacts/parallel-performance-20261022-r2/engine' --unhandled-rejections=strict 'web/web前端/tests/engine-perf-20261022-r2.mjs' --complex --largest-only --current-only --label final",
+    "exitCode": 0,
+    "evidence": "complex-final.json",
+    "profiledCandidateMs": 9722.1567,
+    "baselineCompleteResultAvailable": false,
+    "baselineLimitMs": 20000,
+    "baselineEqualityForThisHardCase": "NOT_VERIFIED",
+    "preciseSpeedupClaim": false
+  },
+  "limits": [
+    "Full baseline result is unavailable for the hardest dispersed 15-side 6-player 72-ply recipe; its 20 second timeout is not an exact runtime or equivalence result",
+    "The hardest candidate recipe still takes roughly 9 seconds; no claim of eliminating every territory-computation tail",
+    "No browser, WeChat-device, build, upload or deployment claim in this engine receipt"
+  ],
+  "productionTimingOrCancellationHooks": false,
+  "committed": false,
+  "pushed": false,
+  "deployed": false
+}

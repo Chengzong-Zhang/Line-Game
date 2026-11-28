@@ -1,0 +1,110 @@
+{
+  "at": "2026-10-29T10:26:32.894Z",
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": "web/web前端/TopologyAlgebra.js",
+      "sha256": "e25df5fca2a9ebdb6de8b590b9423a9415d406e97819d13a319705026508c770"
+    },
+    {
+      "path": "web/web前端/RootStability.js",
+      "sha256": "d67771e865d1921acbf4b03f3ae9562b98aa4a4f63de1c2449bb62a2139d547c"
+    },
+    {
+      "path": "web/web前端/GuideTopologyChapters.js",
+      "sha256": "ae992fb54632eaf64401e5fd1f0fc58d4dadf77c2f1e32f6b8bf3995e63387fb"
+    },
+    {
+      "path": "web/web前端/RandomSurfaceBoard.js",
+      "sha256": "ce992b8364047e24c7535f44bf0e1532d4dd109b093737480a2fa35240ad4da5"
+    },
+    {
+      "path": "web/web前端/RandomBoard.js",
+      "sha256": "8a7ffbf3525c22dca7b68bd95d4cfed73487b8c36425c38cddadfff6b76bc69c"
+    },
+    {
+      "path": "web/web前端/TopologySurface3D.js",
+      "sha256": "84fc297f9ac555cb36a43fe8c2e916f77e9ba1dd1abf3443e04d4b0409a136f1"
+    },
+    {
+      "path": "web/web前端/TopologySearchAI.js",
+      "sha256": "538324abaf70f88904fcceb6b34c13936d6e6627a0e1b4cec68cfb592940f520"
+    },
+    {
+      "path": "web/web前端/RootTacticalOverlay.js",
+      "sha256": "6ed38e8ace055fbf8d17b30678a41160bdac9c0c650db7163e485e993705b2f1"
+    },
+    {
+      "path": "web/web前端/EncirclementFeatures.js",
+      "sha256": "dc2d49def6970a39fd0adb6a9b84602639b5dd1bb004b510889e4f87c5432b30"
+    },
+    {
+      "path": "web/web前端/AIWorker.js",
+      "sha256": "1c65d63e48dc2be1793c330ad19a56a0e745b27b9a6ddf2f7906d460ff881906"
+    },
+    {
+      "path": "web/web前端/AIEngine.js",
+      "sha256": "bea88af6af248539a8f19b784742f79afaf99984ad31db64ba5517554c40dd5d"
+    },
+    {
+      "path": "web/web前端/AIStateProtocol.js",
+      "sha256": "fd9f5086de9e0411c25b253b3c63922332804b0ecc235dbaa6f8a1c1a6b8cff7"
+    },
+    {
+      "path": "web/web前端/OnlineApp.js",
+      "sha256": "527890606a67465e8afce2e79863d478730eb8b4019bbf0c7462249f985aad84"
+    },
+    {
+      "path": "web/web前端/Renderer.js",
+      "sha256": "54f6a6de4d7a222a7caaa77b86bd134cc503c1b2b7e8133e7cb76450bb3641cc"
+    },
+    {
+      "path": "web/web前端/styles.css",
+      "sha256": "9ce30ea4bc35b369381406dd7dc12b9ce68a66a3112538ddb3d2814493bbbf67"
+    },
+    {
+      "path": "web/web前端/LocalPlayerSetup.js",
+      "sha256": "5cb8d6afa43128c91dbb9b426583f97cffaa2cf81b5dcaeab6774f2cb66647ef"
+    },
+    {
+      "path": "web/web前端/TopologyStartingPointSetup.js",
+      "sha256": "be04798c7c44d0e3df3c241c7c194b6a29c5b96269442d3eaed8fad36d29738e"
+    },
+    {
+      "path": "web/web前端/TopologyStartingPoints.js",
+      "sha256": "e571a847dad14a20257c43e8e018bca35444f5666d5a37a2a2a32782b2ab0e76"
+    },
+    {
+      "path": "web/web前端/StartingPointSetup.js",
+      "sha256": "73afdd6945531b0f8f33e823c0e7188924a1db09bd125ed635eb583bb394d22a"
+    },
+    {
+      "path": "web/web前端/GuideContent.js",
+      "sha256": "ce3093b03e451eb23ee454763165d66a410ab09806ee673c0454f7549dcfcfa2"
+    },
+    {
+      "path": "web/web前端/GuideArticleFormat.js",
+      "sha256": "1c39fbeeb88853ae1c3995909891574a7ef33f327e22a6b43412e5840a6870a5"
+    },
+    {
+      "path": "web/web前端/GuideMathChapters.js",
+      "sha256": "41f9304d2b45700cc992e0baf2ef98855bb7a6bf0c389685e85a26ad1a768025"
+    },
+    {
+      "path": "web/web前端/GuideTechnicalChapters.js",
+      "sha256": "be6f416173bf95133087565ac1f79dd892e795ca56c903531b1e03ec7c500922"
+    },
+    {
+      "path": "web/web前端/GuideImplementation.js",
+      "sha256": "d70f3ac6f818b74f1a4d29b37396eadfd614563edb8853cefc27c27dc93b1822"
+    },
+    {
+      "path": "web/web前端/MultiplayerHardAIWorker.bundle.mjs",
+      "sha256": "a0a4a4bc1963b73988d8a66d330e002f80bb638142926c0e4ff1be10ad57fb7a"
+    },
+    {
+      "path": "web/web前端/MultiplayerHardAIWorker.bundle.manifest.json",
+      "sha256": "93f0cffa832fd6e013755e03f9adca36ceaddf542904b7f3257ff9923f7cc741"
+    }
+  ]
+}

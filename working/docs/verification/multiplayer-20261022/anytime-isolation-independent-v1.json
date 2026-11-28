@@ -1,0 +1,117 @@
+{
+  "status": "PASS_INDEPENDENT_ANYTIME_CALLER_CACHE_AND_EXCEPTION_ISOLATION",
+  "sourceHashes": {
+    "../GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "../AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "../MultiplayerSearch.js": "56f70bc6996c67ff341114b1a204e0e8fa4ea719af0d536d824de0a825558cda",
+    "../../tools/experiments/MultiplayerAnytimeRollout.mjs": "8528c840430fb34c4a2f92c3fec97bd86b5860cc26442ffa11ddcd25cfb5593f",
+    "./verify-multiplayer-anytime-isolation.mjs": "a8ee620575b4812332f645e4928778faeed07d6c3cd5830e8b3ccfe7b273d921"
+  },
+  "rows": [
+    {
+      "players": 3,
+      "mode": "native-poll-timeout",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": true,
+      "nativeTraversalMethodsUnchanged": true
+    },
+    {
+      "players": 3,
+      "mode": "canonical-exception",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": true,
+      "nativeTraversalMethodsUnchanged": true
+    },
+    {
+      "players": 3,
+      "mode": "policy-exception",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": false,
+      "nativeTraversalMethodsUnchanged": null
+    },
+    {
+      "players": 4,
+      "mode": "native-poll-timeout",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": true,
+      "nativeTraversalMethodsUnchanged": true
+    },
+    {
+      "players": 4,
+      "mode": "canonical-exception",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": true,
+      "nativeTraversalMethodsUnchanged": true
+    },
+    {
+      "players": 4,
+      "mode": "policy-exception",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": false,
+      "nativeTraversalMethodsUnchanged": null
+    },
+    {
+      "players": 5,
+      "mode": "native-poll-timeout",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": true,
+      "nativeTraversalMethodsUnchanged": true
+    },
+    {
+      "players": 5,
+      "mode": "canonical-exception",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": true,
+      "nativeTraversalMethodsUnchanged": true
+    },
+    {
+      "players": 5,
+      "mode": "policy-exception",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": false,
+      "nativeTraversalMethodsUnchanged": null
+    },
+    {
+      "players": 6,
+      "mode": "native-poll-timeout",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": true,
+      "nativeTraversalMethodsUnchanged": true
+    },
+    {
+      "players": 6,
+      "mode": "canonical-exception",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": true,
+      "nativeTraversalMethodsUnchanged": true
+    },
+    {
+      "players": 6,
+      "mode": "policy-exception",
+      "allCallerReferencesAndNestedValuesPreserved": true,
+      "cleanFollowingEvaluationMatches": true,
+      "privateIndexRestored": false,
+      "nativeTraversalMethodsUnchanged": null
+    }
+  ],
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-multiplayer-anytime-isolation.mjs",
+    "docs/verification/multiplayer-20261022/anytime-isolation-independent-v1.json"
+  ],
+  "boundaries": [
+    "Deterministic fault injection, not a wall-clock or strength benchmark.",
+    "Experiment module only; application runtime is unchanged."
+  ]
+}

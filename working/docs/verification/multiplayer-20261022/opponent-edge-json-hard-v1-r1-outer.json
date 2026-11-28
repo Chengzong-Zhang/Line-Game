@@ -1,0 +1,351 @@
+{
+  "schema": "lifeline-finite-hard-edge-screen-outer-v1",
+  "runId": "opponent-edge-json-hard-v1-r1",
+  "startedUtc": "2026-10-23T16:01:05.5485782Z",
+  "manifestSha256": "3663e1dc9a6d347b66010a15a1f7b6e353f6c03c93c4f0ab7ab1648e80a2e5d7",
+  "executionCutoffMs": 48000,
+  "cleanupBoundaryMs": 49500,
+  "maximumMs": 50000,
+  "pid": 23104,
+  "creationFileTimeUtc": "134372448679005915",
+  "heldProcessHandle": true,
+  "timedOut": false,
+  "stopOrPauseObserved": false,
+  "killRequestedMs": null,
+  "killError": null,
+  "cleanupError": null,
+  "reaped": true,
+  "exitObservedMs": 27236.121,
+  "exitCode": 1,
+  "sourcesBefore": [
+    {
+      "path": "web/web前端/MultiplayerHardRuntime.js",
+      "sha256": "252452374945f9dcbb963a8201b83b163dbb8f8218542704aa20541c93f03c43",
+      "bytes": 4538
+    },
+    {
+      "path": "web/web前端/MultiplayerHardRollout.js",
+      "sha256": "436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a",
+      "bytes": 21532
+    },
+    {
+      "path": "web/web前端/MultiplayerHardFallback.js",
+      "sha256": "0df510a7455f94c64d1d77db61b0acc31e14fefea661e83b2eb1c3e47e46a753",
+      "bytes": 9256
+    },
+    {
+      "path": "web/web前端/MultiplayerHardValue.js",
+      "sha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+      "bytes": 1976
+    },
+    {
+      "path": "web/web前端/MultiplayerSearch.js",
+      "sha256": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+      "bytes": 20093
+    },
+    {
+      "path": "web/web前端/MultiplayerNativeGeometry.js",
+      "sha256": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+      "bytes": 3463
+    },
+    {
+      "path": "web/web前端/GameEngine.js",
+      "sha256": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+      "bytes": 106125
+    },
+    {
+      "path": "web/web前端/AIEngine.js",
+      "sha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+      "bytes": 21922
+    },
+    {
+      "path": "web/web前端/ThreePlayerSearchAI.js",
+      "sha256": "fbef96e73a25ef7378fbc0f5e73cb1eb9f4773813bf366eec8e3caa8a974ec34",
+      "bytes": 6660
+    },
+    {
+      "path": "web/web前端/ThreePlayerAI.js",
+      "sha256": "200c456a8e94198ce09dfa165af0f747960852ab7861a6e70ef8e01d77503a39",
+      "bytes": 6780
+    },
+    {
+      "path": "web/web前端/AIStateProtocol.js",
+      "sha256": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+      "bytes": 2692
+    },
+    {
+      "path": "web/web前端/assets/research-ai/three-player-policy-v1.json",
+      "sha256": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+      "bytes": 2354
+    },
+    {
+      "path": "web/web前端/assets/research-ai/hex-player-policy-v1.json",
+      "sha256": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+      "bytes": 3321
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p3-native-v3-complete-prefix-replay.json",
+      "sha256": "52ebd089b408ffd27c45353bbe9665c2d63d3a67dcb6beef293b54165c806bf4",
+      "bytes": 445817
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p4-native-v3-complete-prefix-replay.json",
+      "sha256": "8d5a69592cf261dbf1de04fde7b5c4bf32cad9019d3edd5fd4f104b6b0de86dc",
+      "bytes": 896924
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p5-native-v3-complete-prefix-replay.json",
+      "sha256": "4af0ce25e542611345a10cb2b4bcd2e978608c763c818af25fae0cbd08bce210",
+      "bytes": 894752
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p6-native-v3-complete-prefix-replay.json",
+      "sha256": "9b459bd7c0cecbbdd5089cd9e40c2a5264e2ce61fbd49bb6dad94cd207cf5b7f",
+      "bytes": 887874
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json",
+      "sha256": "759cae5fd80ec0fba3224b5924aa586d77c4c44c4fc7fe98942733b7d8703d53",
+      "bytes": 6555
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+      "sha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+      "bytes": 3121616
+    },
+    {
+      "path": "web/tools/experiments/opponent-edge-json-v1-patch.mjs",
+      "sha256": "6255458e9405d75497fae0e02057c92eb9514805f16a45d8f834d2de4aa93e2d",
+      "bytes": 9855
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/opponent-edge-json-hard-v1-protocol.md",
+      "sha256": "31b7b38d6991c1c504bcdf0401bf071e18b3132941d521ce759c109a41b42f76",
+      "bytes": 11569
+    },
+    {
+      "path": "web/tools/experiments/screen-opponent-edge-json-hard-v1.mjs",
+      "sha256": "c672de681f8decaedb89de0123ef17233bc25ba0615e1c51d1fe02063e12b07d",
+      "bytes": 32761
+    },
+    {
+      "path": "web/web前端/MultiplayerHardAIWorker.bundle.manifest.json",
+      "sha256": "f9dff6090618104738fee0a5f29712005ea3c1b19b66e9920b9186a19ec04ff2",
+      "bytes": 2472
+    },
+    {
+      "path": "web/web前端/MultiplayerHardAIWorker.bundle.mjs",
+      "sha256": "b9a05c8d0e1a4dd85a5e72141f20ec2d71e3f2e84beee074052d3928243da8c1",
+      "bytes": 238859
+    },
+    {
+      "path": "web/web前端/OnlineApp.js",
+      "sha256": "e457f236e9d5cbb6ae57a7eafd07b8b644211f915f0b22c09056626d1ee4db76",
+      "bytes": 255001
+    },
+    {
+      "path": "web/tools/build-multiplayer-hard-worker-v1.mjs",
+      "sha256": "04549fbce5a83c271d4bfa2a97be5f5936032a05df58fdaff2b907ae530e96d4",
+      "bytes": 7336
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/opponent-edge-json-v1-r1.json",
+      "sha256": "0cdac3e1563d20a05787195d3b64caea361770e5ff42a88b18ba70e1c2bc0658",
+      "bytes": 29431
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/opponent-edge-json-v1-r1-audit.json",
+      "sha256": "f9763a22f4d134e5dd39c3e1afba21996999a790dbf89cb4fe988b3b26de0e15",
+      "bytes": 26096
+    },
+    {
+      "path": "C:/Program Files/nodejs/node.exe",
+      "sha256": "780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b",
+      "bytes": 86969160
+    },
+    {
+      "path": "C:/Users/zcz/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe",
+      "sha256": "362a356ce7f0940ec74f73a8fc2c990a2cc24a38a11c90bbd8eca947110ad139",
+      "bytes": 301368
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\opponent-edge-json-hard-v1-manifest.json",
+      "sha256": "3663e1dc9a6d347b66010a15a1f7b6e353f6c03c93c4f0ab7ab1648e80a2e5d7",
+      "bytes": 10534
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\experiments\\run-opponent-edge-json-hard-v1.ps1",
+      "sha256": "ef097564c8cc259ae490c61ad0e5e2e0bb1c9095a22a537110bc343d711a3387",
+      "bytes": 10487
+    }
+  ],
+  "sourcesAfter": [
+    {
+      "path": "web/web前端/MultiplayerHardRuntime.js",
+      "sha256": "252452374945f9dcbb963a8201b83b163dbb8f8218542704aa20541c93f03c43",
+      "bytes": 4538
+    },
+    {
+      "path": "web/web前端/MultiplayerHardRollout.js",
+      "sha256": "436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a",
+      "bytes": 21532
+    },
+    {
+      "path": "web/web前端/MultiplayerHardFallback.js",
+      "sha256": "0df510a7455f94c64d1d77db61b0acc31e14fefea661e83b2eb1c3e47e46a753",
+      "bytes": 9256
+    },
+    {
+      "path": "web/web前端/MultiplayerHardValue.js",
+      "sha256": "53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb",
+      "bytes": 1976
+    },
+    {
+      "path": "web/web前端/MultiplayerSearch.js",
+      "sha256": "de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f",
+      "bytes": 20093
+    },
+    {
+      "path": "web/web前端/MultiplayerNativeGeometry.js",
+      "sha256": "fc0a65a9c935d6922731e5f5ca983520cf8290de0d9b831b9ca05cffa65b13fe",
+      "bytes": 3463
+    },
+    {
+      "path": "web/web前端/GameEngine.js",
+      "sha256": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+      "bytes": 106125
+    },
+    {
+      "path": "web/web前端/AIEngine.js",
+      "sha256": "e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380",
+      "bytes": 21922
+    },
+    {
+      "path": "web/web前端/ThreePlayerSearchAI.js",
+      "sha256": "fbef96e73a25ef7378fbc0f5e73cb1eb9f4773813bf366eec8e3caa8a974ec34",
+      "bytes": 6660
+    },
+    {
+      "path": "web/web前端/ThreePlayerAI.js",
+      "sha256": "200c456a8e94198ce09dfa165af0f747960852ab7861a6e70ef8e01d77503a39",
+      "bytes": 6780
+    },
+    {
+      "path": "web/web前端/AIStateProtocol.js",
+      "sha256": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+      "bytes": 2692
+    },
+    {
+      "path": "web/web前端/assets/research-ai/three-player-policy-v1.json",
+      "sha256": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+      "bytes": 2354
+    },
+    {
+      "path": "web/web前端/assets/research-ai/hex-player-policy-v1.json",
+      "sha256": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+      "bytes": 3321
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p3-native-v3-complete-prefix-replay.json",
+      "sha256": "52ebd089b408ffd27c45353bbe9665c2d63d3a67dcb6beef293b54165c806bf4",
+      "bytes": 445817
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p4-native-v3-complete-prefix-replay.json",
+      "sha256": "8d5a69592cf261dbf1de04fde7b5c4bf32cad9019d3edd5fd4f104b6b0de86dc",
+      "bytes": 896924
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p5-native-v3-complete-prefix-replay.json",
+      "sha256": "4af0ce25e542611345a10cb2b4bcd2e978608c763c818af25fae0cbd08bce210",
+      "bytes": 894752
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261023/metrics-loop-v3-fixtures-v2-r1/p6-native-v3-complete-prefix-replay.json",
+      "sha256": "9b459bd7c0cecbbdd5089cd9e40c2a5264e2ce61fbd49bb6dad94cd207cf5b7f",
+      "bytes": 887874
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json",
+      "sha256": "759cae5fd80ec0fba3224b5924aa586d77c4c44c4fc7fe98942733b7d8703d53",
+      "bytes": 6555
+    },
+    {
+      "path": "local_artifacts/multiplayer-20261022/latency/fixtures.json",
+      "sha256": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+      "bytes": 3121616
+    },
+    {
+      "path": "web/tools/experiments/opponent-edge-json-v1-patch.mjs",
+      "sha256": "6255458e9405d75497fae0e02057c92eb9514805f16a45d8f834d2de4aa93e2d",
+      "bytes": 9855
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/opponent-edge-json-hard-v1-protocol.md",
+      "sha256": "31b7b38d6991c1c504bcdf0401bf071e18b3132941d521ce759c109a41b42f76",
+      "bytes": 11569
+    },
+    {
+      "path": "web/tools/experiments/screen-opponent-edge-json-hard-v1.mjs",
+      "sha256": "c672de681f8decaedb89de0123ef17233bc25ba0615e1c51d1fe02063e12b07d",
+      "bytes": 32761
+    },
+    {
+      "path": "web/web前端/MultiplayerHardAIWorker.bundle.manifest.json",
+      "sha256": "f9dff6090618104738fee0a5f29712005ea3c1b19b66e9920b9186a19ec04ff2",
+      "bytes": 2472
+    },
+    {
+      "path": "web/web前端/MultiplayerHardAIWorker.bundle.mjs",
+      "sha256": "b9a05c8d0e1a4dd85a5e72141f20ec2d71e3f2e84beee074052d3928243da8c1",
+      "bytes": 238859
+    },
+    {
+      "path": "web/web前端/OnlineApp.js",
+      "sha256": "e457f236e9d5cbb6ae57a7eafd07b8b644211f915f0b22c09056626d1ee4db76",
+      "bytes": 255001
+    },
+    {
+      "path": "web/tools/build-multiplayer-hard-worker-v1.mjs",
+      "sha256": "04549fbce5a83c271d4bfa2a97be5f5936032a05df58fdaff2b907ae530e96d4",
+      "bytes": 7336
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/opponent-edge-json-v1-r1.json",
+      "sha256": "0cdac3e1563d20a05787195d3b64caea361770e5ff42a88b18ba70e1c2bc0658",
+      "bytes": 29431
+    },
+    {
+      "path": "docs/verification/multiplayer-20261022/opponent-edge-json-v1-r1-audit.json",
+      "sha256": "f9763a22f4d134e5dd39c3e1afba21996999a790dbf89cb4fe988b3b26de0e15",
+      "bytes": 26096
+    },
+    {
+      "path": "C:/Program Files/nodejs/node.exe",
+      "sha256": "780f44f2c53c108bae261ada21a525b4bfe733c020ac85e41bfe94479090ac9b",
+      "bytes": 86969160
+    },
+    {
+      "path": "C:/Users/zcz/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe",
+      "sha256": "362a356ce7f0940ec74f73a8fc2c990a2cc24a38a11c90bbd8eca947110ad139",
+      "bytes": 301368
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\opponent-edge-json-hard-v1-manifest.json",
+      "sha256": "3663e1dc9a6d347b66010a15a1f7b6e353f6c03c93c4f0ab7ab1648e80a2e5d7",
+      "bytes": 10534
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\web\\tools\\experiments\\run-opponent-edge-json-hard-v1.ps1",
+      "sha256": "ef097564c8cc259ae490c61ad0e5e2e0bb1c9095a22a537110bc343d711a3387",
+      "bytes": 10487
+    }
+  ],
+  "sourcesUnchanged": true,
+  "conflicts": [],
+  "preparedMs": 27569.5975,
+  "error": null,
+  "longJobAdmission": false,
+  "summaryPath": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\opponent-edge-json-hard-v1-r1.json",
+  "rawPath": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\opponent-edge-json-hard-v1-r1\\requests.ndjson"
+}

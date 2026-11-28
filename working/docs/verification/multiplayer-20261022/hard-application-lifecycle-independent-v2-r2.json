@@ -1,0 +1,50 @@
+{
+  "schema": "lifeline-actual-application-lifecycle-independent-v1",
+  "status": "PASS_APPLICATION_LIFECYCLE_EXTENSION",
+  "preparationIdentity": "1debae36659ab61c8f24e42e7defe6de1506b559092d54e06a820da470dc6058",
+  "bundleSha256": "de551f909904df5923eea4359801ea8573dbe9d90ff920b7f5066d7a4fe23ef5",
+  "coverage": {
+    "nativeHumanHardApplied": true,
+    "pauseThenResumeApplied": true,
+    "pendingUndoCancelledAndReplayed": true,
+    "pendingSameContextRestartCancelledAndApplied": true,
+    "pageReloadRestoredSavedMatchAndApplied": true
+  },
+  "verifiedTransitions": 125,
+  "pages": 3,
+  "rawReports": [
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-application-lifecycle-v2-r2\\game-reports\\1792717026486-0.json",
+      "sha256": "84e7594edaf0ff7b2cd2f31f0534c9d3c42c5d72e6f596568bc5c2300ae6fd8a",
+      "page": 1792716898827.1
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-application-lifecycle-v2-r2\\game-reports\\1792717149665-1.json",
+      "sha256": "9e8b4d052d74af5ad22f4bb4c5989060b3259316aee5a7bdd5901abc4e2e0076",
+      "page": 1792717065293.6
+    },
+    {
+      "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\hard-application-lifecycle-v2-r2\\game-reports\\1792717553433-2.json",
+      "sha256": "30981407f12c1cd33069f56924bf159cc4c3983de08bc99e0049118fd4bbc826",
+      "page": 1792717184106.5
+    }
+  ],
+  "coreReplayAudit": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\hard-application-game-lifecycle-v2-r2.json",
+    "sha256": "a0159c3bf903672d62018d63f97f0740f41d39c9db77379cc1f6f674e1d5fc90",
+    "status": "PASS_RECORDED_APPLICATION_REPLAY_COVERAGE_INCOMPLETE"
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\audit-hard-application-lifecycle-v1.mjs",
+    "local_artifacts/multiplayer-20261023/hard-application-lifecycle-v2-r2",
+    "docs/verification/multiplayer-20261022/hard-application-lifecycle-independent-v2-r2.json",
+    "docs/verification/multiplayer-20261022/hard-application-game-lifecycle-v2-r2.json"
+  ],
+  "auditorSha256": "58f4414576bc677b544dfc618a0df7f08526a1ddb1f41b92dbfbd8345da7d5a6",
+  "limits": [
+    "Supplemental real controls and state replay only; missing coverage remains explicit.",
+    "Same-context restart and undo require a request pending at the trusted click, its recorded cancellation, and independent native replay.",
+    "Reload requires the same saved match across two page lifetimes, restoration and a later applied request; no universal latency or strength claim."
+  ]
+}

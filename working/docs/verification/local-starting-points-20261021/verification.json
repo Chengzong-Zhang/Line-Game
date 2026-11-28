@@ -1,0 +1,112 @@
+{
+  "date": "2026-10-21",
+  "status": "PASS_LOCAL_FUNCTIONAL_VERIFICATION",
+  "scope": "Local Web starting points, 2-6 seats; no deployment or training",
+  "commands": [
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-starting-points.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-starting-point-session.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-hexagon-engine.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-local-game-session.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-replay-codec.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-local-ai-session.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-hex-ai-session.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-territory-v2.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-hex-replay-session.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-hex-render-worker.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-tutorial-session.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-online-recovery.mjs'",
+      "exitCode": 0
+    },
+    {
+      "command": "node --unhandled-rejections=strict 'web/web前端/tests/verify-board-input.mjs'",
+      "exitCode": 0
+    }
+  ],
+  "newCoverage": {
+    "openingCases": 30,
+    "cutCases": 10,
+    "aiAndTerritoryWorkerCases": 5,
+    "sizes": [
+      5,
+      9,
+      15
+    ],
+    "playerCounts": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "explicitRepeatedRandomPreview": "PASS: explicit preview remains authoritative even when it matches the current opening"
+  },
+  "sourceSha256AtReceipt": {
+    "web/web前端/AIStateProtocol.js": "b35f674947aebd31cc2c6dd799d964bc112ba9e9b659cc2799b04bcd9114c0c4",
+    "web/web前端/AIWorker.js": "0172dc50b27b626362a6aa83caca4c6a68800264a593da0741864bdb063bdfe3",
+    "web/web前端/GameController.js": "a7ba4d93ef223334e3442905e040ee16923e7c3998f151acb187a963d292a4f5",
+    "web/web前端/GameEngine.js": "a3f90baa9a3ab3a3e5462d974834fa5cfceeb0cabddb6a242eaa205cc1f2cbfc",
+    "web/web前端/LocalGameSession.js": "c9bab81e693d2d86eb4890ea475f3703b36b7dfdd637b4cfb7d122c02a4ddd61",
+    "web/web前端/LocalPlayerSetup.js": "3b1ca9906f2f1f7d295fe7176b958c177168bbe3643b26422a1390cae1c0cce6",
+    "web/web前端/OnlineApp.js": "c011df749ca5de4e028ac87920cabf9a2403b5bfab5e08064afb8ebb3cc56ddd",
+    "web/web前端/OnlineAppI18n.js": "196f292c6b6af7a9b0dc6c9c2f7d9f5f14196822429802fc89610318241d69af",
+    "web/web前端/OnlineAppState.js": "b93473f987341b621d6581f64027dec2489b75956b934e03b9e67556b370083f",
+    "web/web前端/Renderer.js": "83f4f17bf251ea64e502c1c3d9078a631b955c38fe63eeab33b2da4c4de98bbb",
+    "web/web前端/ReplayCodec.js": "da94666cb9f404a19ed8ec47f24aeed51d94494b1017dc0e87d1797481a3a388",
+    "web/web前端/TerritoryWorker.js": "d5f1f14734e3188dc6d01f5df0579e40f67060f54cec0bfddb84dd6d88d658f9",
+    "web/web前端/TrainingContribution.js": "03ef18483988cae1fb008e71d9b73bdbe16b1cbc7e05c3b0631c30833155405b",
+    "web/web前端/StartingPointSetup.js": "53e64e94662631547df8fd125aeaa3368672d847089f055acbb7f5900a0172eb",
+    "web/web前端/StartingPoints.js": "df147a5e15bd8319de8edf0d752ff0a83e10de6041c5eed3a4ed4b32ea57f069",
+    "web/web前端/index.html": "949456321728b7dc5a817d8657d8d01881ce1bb1a5ced940acb4089796de7301",
+    "web/web前端/main.js": "73618dba73fdd7b92dc8797371ad69afa603f39453c26b8256e390034b0d29bd",
+    "web/web前端/styles.css": "8e9ee87bcace01960ddc1a3c664b65a71557e27485124004867b91790b866db5",
+    "web/web前端/tests/verify-starting-points.mjs": "13fee7900663338a089e434f10611a1a0bf8e9ec18d0c565caef028b97d3acf1",
+    "web/web前端/tests/verify-starting-point-session.mjs": "5a54ebd8cb9f8892201c0bc17480ffebfc4f25ed221698b59cd41fe8a40eeae9",
+    "web/web前端/tests/verify-territory-v2.mjs": "60931d586bbfb74da10ad7b67b7e6fbbfd4c92de9a389a0f2633316679e95d96"
+  },
+  "browserEvidence": "browser.json",
+  "primaryLocalService": {
+    "url": "http://127.0.0.1:8012/",
+    "frontendResponseStatus": 200,
+    "updatedEntryVerified": true
+  },
+  "notVerified": [
+    "physical mobile device input",
+    "production deployment",
+    "AI strength for nondefault starting positions"
+  ],
+  "preservation": "Pre-existing and concurrent changes were kept; no commit, push, remote deployment, or experiment launch."
+}

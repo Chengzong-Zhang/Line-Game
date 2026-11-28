@@ -1,0 +1,64 @@
+{
+  "schema": "lifeline-ai-improvement-local-delivery-v1",
+  "createdUtc": "2026-10-21T04:47:28.625Z",
+  "status": "LOCAL_THREE_PLAYER_UPGRADE_DELIVERED",
+  "branch": "codex/ai-improvement-recovery-20261021",
+  "sourceAndEvidenceCommit": "bb10bd395e51bea0bc93b17ee5dc0b5b1391fb2d",
+  "localUrl": "http://127.0.0.1:8014/",
+  "promotedModel": "three-player-search-v4-round12",
+  "promotedSizes": [
+    5,
+    7,
+    9
+  ],
+  "threePlayer": {
+    "newGradientUpdates": 0,
+    "finalGames": 252,
+    "deltaVsV1": 0.20833333333333334,
+    "cluster95": [
+      0.16666666666666669,
+      0.24537037037037038
+    ],
+    "independentVerification": "PASS",
+    "mainUI": "PASS_SIZE_5_SINGLE_AND_DOUBLE_AI",
+    "backend": "PASS_6_SEAT_FIXTURES"
+  },
+  "neural": {
+    "trainingUpdates": 240,
+    "devGames": 72,
+    "finalGames": 120,
+    "independentVerification": "COMPLETE_INDEPENDENTLY_VERIFIED",
+    "eligibleModelIds": [],
+    "defaultsChanged": false
+  },
+  "hex": {
+    "trainingUpdates": 60,
+    "finalGames": 90,
+    "terminalAndSummaryAudit": "PASS",
+    "fullPolicyVerifiedGames": 67,
+    "status": "INCOMPLETE",
+    "promoted": false,
+    "defaultsChanged": false
+  },
+  "checkedFrozenArtifactHashes": 111,
+  "committedBytesMatch": true,
+  "mainUiSourcesAndEvidenceMatch": true,
+  "validationBoundary": "Frozen opponents/seeds/sizes only; main UI complete games tested at size 5; no human-strength or mobile-device claim.",
+  "publication": {
+    "serverDeployed": false,
+    "miniProgramUpdated": false,
+    "remotePushed": false,
+    "paidComputeUsed": false
+  },
+  "evidenceHashes": {
+    "docs/AI_IMPROVEMENT_LOCAL_DELIVERY_20261021.md": "cef0dc1a07cedca4a3f27a972b428126704aa333b6f69be322672be7d68f8889",
+    "docs/verification/three-player-ai-v4/delivery-receipt.json": "aab9f40e5e505a2e8c66e8b18fb777c909abc8a978e17e1cdf5a4d4817d2a239",
+    "docs/verification/neural-terminal-headonly-r3/delivery-receipt.json": "4278f10e0f9a41567e63c98a6d64b9e3e2315525fb3d2aae6010a7d27bf16cc6",
+    "docs/verification/hex-ai-distill-v3/delivery-receipt.json": "c0f0d7b5166640e462d9dbe3deb66ee9c02c85294c0c817b6208969d13fa0c62",
+    "docs/verification/three-player-ai-v4/main-ui-verification.json": "5a277962d25b0c1d64be444c2d5d575b994b49beec0c4c3a392896d001b91cb8",
+    "docs/verification/three-player-ai-v4/backend-contribution-verification.json": "d06eeace00af2b762a684c62421e0136ddc876034c573220427ea68d031e129d",
+    "docs/verification/hex-ai-distill-v3/SHUTDOWN.json": "9d1c248e57e59df7f7a0dba9d360233870f0db15e0a34ca092cc88ce78d079d7",
+    "docs/verification/ai-improvement-round2-20261021/NEURAL_CONFIRMATION_RESULTS.md": "58209a24faca79542f3de76d5ae634f3f31012e52a79539b9637d4b6b16eb0b5",
+    "docs/verification/three-player-ai-v3/delivery-receipt.json": "21c7af0c0cc1ec67cd7442b2f5ed73922e47e04c385982f62ca09fd384cad577"
+  }
+}

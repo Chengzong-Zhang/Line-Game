@@ -1,0 +1,372 @@
+{
+  "status": "PASS_TWO_CORE_IMPORT_VM_CONTRACT",
+  "wrapperSha256": "064e5b2fb8d090ba0069d7a6b5166e765926b20f91845088105eedd640b68c43",
+  "originalSha256": "eadbbe0d5d2ed4d69385218b5253bf591ef028e200c82987c4270706ee50b57d",
+  "candidateSha256": "c87a88edffa5ae457f141f1f9d21300b050e2ff6f6dfbf42b826c6d9c6be2c60",
+  "rows": [
+    {
+      "name": "success-greedy",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "RESULT"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": []
+    },
+    {
+      "name": "compute-error-greedy",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": []
+    },
+    {
+      "name": "success-minimax",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "RESULT"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": []
+    },
+    {
+      "name": "compute-error-minimax",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": []
+    },
+    {
+      "name": "success-mcts",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "RESULT"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": []
+    },
+    {
+      "name": "compute-error-mcts",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": []
+    },
+    {
+      "name": "success-neural-puct",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "RESULT"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": [
+        "ResearchAI.js"
+      ]
+    },
+    {
+      "name": "compute-error-neural-puct",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": [
+        "ResearchAI.js"
+      ]
+    },
+    {
+      "name": "success-model-free",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "RESULT"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": [
+        "ModelFreeAI.js"
+      ]
+    },
+    {
+      "name": "compute-error-model-free",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": [
+        "ModelFreeAI.js"
+      ]
+    },
+    {
+      "name": "success-multiplayer",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "READY",
+        "RESULT"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": [
+        "MultiplayerRuntime.js"
+      ]
+    },
+    {
+      "name": "compute-error-multiplayer",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "READY",
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": [
+        "MultiplayerRuntime.js"
+      ]
+    },
+    {
+      "name": "success-three-player",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "RESULT"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": [
+        "ThreePlayerRuntime.js"
+      ]
+    },
+    {
+      "name": "compute-error-three-player",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": [
+        "ThreePlayerRuntime.js"
+      ]
+    },
+    {
+      "name": "success-hex-player",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "RESULT"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": [
+        "HexPlayerRuntime.js"
+      ]
+    },
+    {
+      "name": "compute-error-hex-player",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": [
+        "HexPlayerRuntime.js"
+      ]
+    },
+    {
+      "name": "load-error-neural-puct",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": [
+        "ResearchAI.js"
+      ]
+    },
+    {
+      "name": "load-error-model-free",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": [
+        "ModelFreeAI.js"
+      ]
+    },
+    {
+      "name": "load-error-multiplayer",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": [
+        "MultiplayerRuntime.js"
+      ]
+    },
+    {
+      "name": "load-error-three-player",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": [
+        "ThreePlayerRuntime.js"
+      ]
+    },
+    {
+      "name": "load-error-hex-player",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": [
+        "HexPlayerRuntime.js"
+      ]
+    },
+    {
+      "name": "unsupported-shape-neural-puct",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": []
+    },
+    {
+      "name": "unsupported-shape-model-free",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": []
+    },
+    {
+      "name": "unsupported-shape-three-player",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": []
+    },
+    {
+      "name": "unsupported-shape-hex-player",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": []
+    },
+    {
+      "name": "default-fields",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "RESULT"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": []
+    },
+    {
+      "name": "ignored-message",
+      "exactMessagesAndCalls": true,
+      "replies": [],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": []
+    },
+    {
+      "name": "unknown-strategy",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": []
+    },
+    {
+      "name": "malformed-state",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": []
+    },
+    {
+      "name": "constructor-error",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": []
+    },
+    {
+      "name": "restore-error",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": []
+    },
+    {
+      "name": "model-identity-error",
+      "exactMessagesAndCalls": true,
+      "replies": [
+        "ERROR"
+      ],
+      "deferredDirectImports": 5,
+      "dynamicDirectImports": [
+        "MultiplayerRuntime.js"
+      ]
+    }
+  ],
+  "importFailures": [
+    {
+      "file": "ResearchAI.js",
+      "originalBootstrapFailure": false,
+      "requestScopedErrorUnchanged": true,
+      "unrelatedGreedyUnaffected": true
+    },
+    {
+      "file": "ModelFreeAI.js",
+      "originalBootstrapFailure": false,
+      "requestScopedErrorUnchanged": true,
+      "unrelatedGreedyUnaffected": true
+    },
+    {
+      "file": "MultiplayerRuntime.js",
+      "originalBootstrapFailure": false,
+      "requestScopedErrorUnchanged": true,
+      "unrelatedGreedyUnaffected": true
+    },
+    {
+      "file": "ThreePlayerRuntime.js",
+      "originalBootstrapFailure": false,
+      "requestScopedErrorUnchanged": true,
+      "unrelatedGreedyUnaffected": true
+    },
+    {
+      "file": "HexPlayerRuntime.js",
+      "originalBootstrapFailure": false,
+      "requestScopedErrorUnchanged": true,
+      "unrelatedGreedyUnaffected": true
+    }
+  ],
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "--experimental-vm-modules",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\verify-worker-core-contract-v1.mjs",
+    "docs/verification/multiplayer-20261022/worker-core-contract-v1.json"
+  ],
+  "limits": [
+    "VM stub-provider differential test only; no actual rule/model/Worker/browser or timing acceptance",
+    "Only two core imports use bare URLs; multiplayer graph still has two GameEngine and two AIEngine module identities",
+    "Original v6 and candidate preserve request-scoped import failures and exact model/search errors",
+    "Direct import counts do not measure transitive module graph or downloaded byte savings"
+  ]
+}

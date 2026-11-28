@@ -1,0 +1,364 @@
+{
+  "schema": "lifeline-hex-v5-recovery-evidence",
+  "version": 1,
+  "status": "PASS_HEX_V5_RECOVERY",
+  "beganAt": "2026-10-21T05:42:40.152Z",
+  "endedAt": "2026-10-21T05:43:34.517Z",
+  "elapsedMs": 54365,
+  "command": [
+    "node",
+    "--unhandled-rejections=strict",
+    "web/web前端/tests/verify-hex-v5-recovery.mjs",
+    "--candidate",
+    "web/tools/configs/hex-search-v5-candidate.json",
+    "--source-root",
+    "local_artifacts/hex-search-v5-20261021/sources"
+  ],
+  "plannedGames": 3,
+  "deliberatelyTruncated": true,
+  "limits": {
+    "childWallSeconds": 30,
+    "childExecutionSeconds": 25,
+    "arenaTotalBudgetSeconds": 180
+  },
+  "checks": [
+    "three-deliberately-truncated-recovery-games",
+    "action-before-commit-and-after-commit-resume",
+    "completed-game-bytes-and-mtime-preserved",
+    "partial-game-write-isolated",
+    "active-and-orphan-game-budget-adopted-before-new-work",
+    "failed-action-write-reports-only-durable-progress-and-resumes",
+    "arena-pause-stop-without-new-games",
+    "actual-worker-kill-after-durable-action",
+    "duplicate-arena-worker-and-realpath-alias-excluded",
+    "durable-cumulative-budget-restored-from-action-record",
+    "identity-candidate-and-source-corruption-rejected-without-rewrite",
+    "resealed-null-active-actions-null-tail-and-wrong-identity-rejected-without-checkpoint-rewrite",
+    "invalid-negative-and-undercharged-active-budget-rejected",
+    "independent-replay-all-42-actions-and-six-policy-decisions",
+    "orphan-proof-adopted-without-reverification",
+    "verifier-real-kill-and-next-action-resume",
+    "completed-proof-bytes-and-mtime-preserved",
+    "duplicate-verifier-excluded",
+    "verifier-pause-stop",
+    "partial-proof-write-isolated",
+    "semantically-forged-proof-rejected",
+    "post-verification-game-and-proof-mutation-rejected"
+  ],
+  "executionCount": 42,
+  "executions": [
+    {
+      "label": "arena-clean",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 1594
+    },
+    {
+      "label": "arena-action",
+      "code": 91,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 428
+    },
+    {
+      "label": "arena-action",
+      "code": 75,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 307
+    },
+    {
+      "label": "arena-action",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 804
+    },
+    {
+      "label": "arena-partial",
+      "code": 92,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 951
+    },
+    {
+      "label": "arena-partial",
+      "code": 75,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 505
+    },
+    {
+      "label": "arena-partial",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 803
+    },
+    {
+      "label": "arena-committed",
+      "code": 93,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 498
+    },
+    {
+      "label": "arena-committed",
+      "code": 75,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 385
+    },
+    {
+      "label": "arena-committed",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 872
+    },
+    {
+      "label": "arena-write-failure",
+      "code": 1,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 442
+    },
+    {
+      "label": "arena-write-failure",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 5496
+    },
+    {
+      "label": "arena-controls",
+      "code": 75,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 331
+    },
+    {
+      "label": "arena-controls",
+      "code": 75,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 313
+    },
+    {
+      "label": "arena-controls",
+      "code": 75,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 302
+    },
+    {
+      "label": "arena-real-kill",
+      "code": null,
+      "signal": "SIGKILL",
+      "timedOut": false,
+      "elapsedMs": 1631
+    },
+    {
+      "label": "arena-killed",
+      "code": 75,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 162
+    },
+    {
+      "label": "arena-duplicate-realpath-alias",
+      "code": 75,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 154
+    },
+    {
+      "label": "arena-killed",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 780
+    },
+    {
+      "label": "arena-corrupt-identity",
+      "code": 78,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 178
+    },
+    {
+      "label": "arena-corrupt-candidate",
+      "code": 78,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 331
+    },
+    {
+      "label": "arena-corrupt-source",
+      "code": 78,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 295
+    },
+    {
+      "label": "arena-active-template",
+      "code": 91,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 598
+    },
+    {
+      "label": "arena-corrupt-active-null-actions",
+      "code": 78,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 345
+    },
+    {
+      "label": "arena-corrupt-active-null-tail",
+      "code": 78,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 343
+    },
+    {
+      "label": "arena-corrupt-active-wrong-identity",
+      "code": 78,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 366
+    },
+    {
+      "label": "arena-corrupt-active-negative-budget",
+      "code": 78,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 368
+    },
+    {
+      "label": "arena-corrupt-active-null-budget",
+      "code": 78,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 797
+    },
+    {
+      "label": "arena-corrupt-active-budget-below-compute",
+      "code": 78,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 842
+    },
+    {
+      "label": "verify-clean",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 2018
+    },
+    {
+      "label": "verify-orphan",
+      "code": 91,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 641
+    },
+    {
+      "label": "verify-orphan",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 1227
+    },
+    {
+      "label": "verify-real-kill",
+      "code": null,
+      "signal": "SIGKILL",
+      "timedOut": false,
+      "elapsedMs": 10291
+    },
+    {
+      "label": "verify-killed",
+      "code": 78,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 200
+    },
+    {
+      "label": "verify-killed",
+      "code": 94,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 442
+    },
+    {
+      "label": "verify-killed",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 2852
+    },
+    {
+      "label": "verify-controls",
+      "code": 75,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 336
+    },
+    {
+      "label": "verify-controls",
+      "code": 75,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 333
+    },
+    {
+      "label": "verify-orphan",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 434
+    },
+    {
+      "label": "verify-corrupt-proof",
+      "code": 78,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 207
+    },
+    {
+      "label": "verify-live-mutation-game",
+      "code": 78,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 6925
+    },
+    {
+      "label": "verify-live-mutation-proof",
+      "code": 78,
+      "signal": null,
+      "timedOut": false,
+      "elapsedMs": 6745
+    }
+  ],
+  "sourceHashes": {
+    "web/tools/configs/hex-search-v5-candidate.json": "e19d45b26e5fb7e2783e392993622bede692838043a9cb4d5af91d170f8448b5",
+    "web/tools/evaluate-hex-v5.mjs": "c1acf6dc1cf85b6cee91580be3c4cd2656876771d078ab6ea0c387276372d36c",
+    "web/tools/verify-hex-v5-arena.mjs": "ce555849dfb1fbd81588f17b2556bde441ced8cce91698588f0c3c9dc9fa6629",
+    "web/web前端/tests/verify-hex-v5-recovery.mjs": "ebcc8b74dee93acca4e651691202f30b244ccf867fa96f32f976836e8e2357d3",
+    "web/tools/hex-v4-arena-lib.mjs": "f9793786b147e0665aaf8fe6cdb89a66093779df240ffbaabdbd96bea9fc17d4",
+    "web/tools/three-player-arena-lib.mjs": "4cc3c30f82d4881c7c72e1e29a342bd62d938abde0e80292ab3b38401173a56b",
+    "web/tools/neural-posttraining-data.mjs": "8d4f027ea0b60336763cda432977fd896517c683aca245269dac03c01e418655",
+    "local_artifacts/hex-search-v5-20261021/sources/GameEngine.js": "a3f90baa9a3ab3a3e5462d974834fa5cfceeb0cabddb6a242eaa205cc1f2cbfc",
+    "local_artifacts/hex-search-v5-20261021/sources/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "local_artifacts/hex-search-v5-20261021/sources/HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "local_artifacts/hex-search-v5-20261021/sources/HexSearchAI.js": "04860f6957f226a67c114bac3482c27b3bb6cda332f9fc26c45d6e76193698f8",
+    "web/web前端/assets/research-ai/hex-player-policy-v1.json": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b"
+  },
+  "rawReceipt": {
+    "path": "local_artifacts/hex-v5-recovery-1792561360146/receipt.json",
+    "sha256": "abd4be1d572842f7782295eab42105628e5d32d2a593e77f5aa7e8acc6315892"
+  },
+  "scope": "Direct bounded child processes and recovery fixtures only; no supervisor, natural-terminal, playing-strength, browser, deployment or promotion claim."
+}

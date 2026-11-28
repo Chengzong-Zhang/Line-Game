@@ -1,0 +1,181 @@
+{
+  "schema": "lifeline-hard-immediate-win-integration-audit-v1",
+  "status": "PASS_SAVED_EVIDENCE_AUDIT",
+  "auditedUtc": "2026-10-23T13:49:02.006Z",
+  "method": "Independent data-only Node fs/crypto audit of saved receipts, current and frozen bytes; no application imports, build, tests, game replay or browser execution.",
+  "sources": {
+    "v7BuildReceipt": {
+      "path": "local_artifacts/multiplayer-20261023/hard-application-build-v7-terminal-win/build-receipt.json",
+      "sha256": "04639fbb59ab10ed9f4a80ed61f2162f0a2dfd82cca51c506fe87dd85ca3ca92"
+    },
+    "v7CopiedManifest": {
+      "path": "local_artifacts/multiplayer-20261023/hard-application-build-v7-terminal-win/manifest.json",
+      "sha256": "f9dff6090618104738fee0a5f29712005ea3c1b19b66e9920b9186a19ec04ff2"
+    },
+    "v7SourceMap": {
+      "path": "local_artifacts/multiplayer-20261023/hard-application-build-v7-terminal-win/MultiplayerHardAIWorker.bundle.mjs.map",
+      "sha256": "ef177b3da1baa6f1c368cd3b9bc8ce30586ead4dcb7bfe70076574ba6e0a7d43"
+    },
+    "v7Metafile": {
+      "path": "local_artifacts/multiplayer-20261023/hard-application-build-v7-terminal-win/metafile.json",
+      "sha256": "cd5c28d885b3a7f52bf6e67c9d5e016a79890fc8b5d27fff30bb86b7251e07b3"
+    },
+    "bundleContract": {
+      "path": "local_artifacts/multiplayer-20261023/hard-immediate-win-v1/v7-bundle-contract.json",
+      "sha256": "e59e1ba2a4116b07f5a67ccdda5d1aa0280d6553ec0a1e0d788704a73ad0514e"
+    },
+    "unchangedBundleVerifier": {
+      "path": "web/web前端/tests/verify-multiplayer-hard-rules-bundle-v1.mjs",
+      "sha256": "ab1422b07198bb26b2391f8781a83247b1f192989e91c3bdaec3cee92ce9c0df"
+    },
+    "integrationOuter": {
+      "path": "docs/verification/multiplayer-20261022/hard-immediate-win-v1-integration-outer.json",
+      "sha256": "c57643c9b7bdf1c56a78a0eb69c344ea05f78982c66cf7a1abd65eabc5034bbb"
+    },
+    "sourceRegression": {
+      "path": "docs/verification/multiplayer-20261022/hard-immediate-win-v1-r1.json",
+      "sha256": "0e7d61b68738641d31eb4d693e59ba7af0f0f63e9f6d343a257516f17511c26e"
+    },
+    "sourceRegressionOuter": {
+      "path": "docs/verification/multiplayer-20261022/hard-immediate-win-v1-r1-outer.json",
+      "sha256": "3f45873b8fcca5baaa6325ffa061bef675b801c40bec797e8960ae496a301b90"
+    },
+    "sourceRegressionJournal": {
+      "path": "docs/verification/multiplayer-20261022/hard-immediate-win-v1-r1.json.cases.ndjson",
+      "sha256": "8b8f25221d6897b1e27b74dd4b3fe381e2fafe7033d361d0bd3af07b2e6f238e"
+    },
+    "v6BuildReceipt": {
+      "path": "local_artifacts/multiplayer-20261023/hard-application-build-v6-defense/build-receipt.json",
+      "sha256": "064fc13d5067c46d83f79636a9ac5ed0a4b612594db735d997f947140860e050"
+    },
+    "v6BundleCopy": {
+      "path": "local_artifacts/multiplayer-20261023/hard-application-build-v6-defense/MultiplayerHardAIWorker.bundle.mjs",
+      "sha256": "bf008c72281a9689c3e30b89920338e13686c558103d78e106cb25d46d71b315"
+    },
+    "v6Manifest": {
+      "path": "local_artifacts/multiplayer-20261023/hard-application-build-v6-defense/manifest.json",
+      "sha256": "50fa712b0670bbe5f430bfd7634fc8b12a26d2bd4db8cecef4b520e33ad5ef1d"
+    },
+    "v6SourceMap": {
+      "path": "local_artifacts/multiplayer-20261023/hard-application-build-v6-defense/MultiplayerHardAIWorker.bundle.mjs.map",
+      "sha256": "0b86ea0bc37d571a4a99c5894f74eab8c1bedfa323af918067d0a30957fd8ea2"
+    }
+  },
+  "counts": {
+    "buildInputModules": 20,
+    "applicationEvidenceEntries": 17,
+    "buildRefsIncludingCompiler": 44,
+    "uniqueBuildRefPaths": 42,
+    "allUniqueAuditedFiles": 69,
+    "sourceMapEntries": 20,
+    "bundleContractChecks": 6,
+    "contexts": 40,
+    "nonzeroTopNRequests": 18,
+    "earlyTopNZeroRequests": 2,
+    "sourceRegressionCases": 32,
+    "defaultThresholdNativeWinCases": 8,
+    "controlledThresholdOneNativeWinCases": 8,
+    "separateScoringVerifierExecuted": 0
+  },
+  "bundle": {
+    "sha256": "b9a05c8d0e1a4dd85a5e72141f20ec2d71e3f2e84beee074052d3928243da8c1",
+    "bytes": 238859,
+    "publicModelId": "multiplayer-hard-v1",
+    "implementationId": "multiplayer-hard-heuristic-deadline-v2",
+    "manifestVerified": false
+  },
+  "changesFromV6": {
+    "bundleInputs": [
+      "MultiplayerHardRollout.js"
+    ],
+    "evidenceEntries": [
+      "LocalAIWorkerFactory.js",
+      "OnlineApp.js"
+    ],
+    "exactSingleTagChanges": [
+      {
+        "name": "LocalAIWorkerFactory.js",
+        "beforeSha256": "9e46206040763fe4b03ae756282223e8bf88c29b5b0689b18f44f296e9e10e34",
+        "afterSha256": "04b22b9b00a17f5a589ac9e9bced68c78e6768f6e180cba2952b22ed47dddb41"
+      },
+      {
+        "name": "OnlineApp.js",
+        "beforeSha256": "340f7733f59506bfc2d253109e66c444239ca4a4f6a4c0d866cc0bfa7b7da9fb",
+        "afterSha256": "e457f236e9d5cbb6ae57a7eafd07b8b644211f915f0b22c09056626d1ee4db76"
+      }
+    ],
+    "oldTag": "20261023-hardbundle5-defense",
+    "newTag": "20261023-hardbundle6-terminal-win"
+  },
+  "checks": [
+    "v7-receipt-integrity-all-current-build-and-compiler-refs-public-and-copied-bundle",
+    "both-frozen-source-maps-bind-exact-source-content-v6-receipt-and-artifacts-preserved",
+    "only-hard-rollout-input-and-two-exact-cache-tag-expressions-changed-from-v6",
+    "unchanged-verifier-current-v7-40-contexts-18-nonzero-requests-2-early-handshakes-ultimate-denied-both-rules",
+    "32-case-source-regression-and-incremental-journal-bind-same-source-as-v7-no-old-scoring-cases-relabelled",
+    "saved-process-receipts-report-zero-exit-no-timeout-and-reaped-no-execution-rerun"
+  ],
+  "ultimate": {
+    "qualified": false,
+    "bothRuleRejection": "ULTIMATE_NOT_QUALIFIED",
+    "evidence": "Unchanged hash-bound bundle verifier asserts rejection inside each rules iteration; PASS receipt is bound above."
+  },
+  "cache": {
+    "tag": "20261023-hardbundle6-terminal-win",
+    "entryRefs": [
+      {
+        "path": "web/web前端/index.html",
+        "sha256": "f43dbc04ea81d411e297e25e99b774db7a663620f39e8d6d23da31c76579dd23"
+      },
+      {
+        "path": "web/web前端/main.js",
+        "sha256": "3a727fd05628da452d7fc4251c328d6dea754a279296e1058f7a167754621f98"
+      },
+      {
+        "path": "web/web后端/server.py",
+        "sha256": "f30de21e6d55ba0b330f8ab56b678ce1d22755f0f8fa57c9cd77a977d3b67442"
+      },
+      {
+        "path": "web/web前端/OnlineApp.js",
+        "sha256": "e457f236e9d5cbb6ae57a7eafd07b8b644211f915f0b22c09056626d1ee4db76"
+      },
+      {
+        "path": "web/web前端/LocalAIWorkerFactory.js",
+        "sha256": "04b22b9b00a17f5a589ac9e9bced68c78e6768f6e180cba2952b22ed47dddb41"
+      }
+    ],
+    "localReload": "Default backend disables caching for /, .html and .js; .mjs uses new Worker URL tag. Existing page and Worker require full page reload.",
+    "otherHostingCacheVerified": false
+  },
+  "savedExecution": {
+    "stages": [
+      {
+        "name": "v7-build",
+        "exitCode": 0,
+        "timedOut": false,
+        "reaped": true
+      },
+      {
+        "name": "v7-node-compatibility",
+        "exitCode": 0,
+        "timedOut": false,
+        "reaped": true
+      }
+    ],
+    "sourceRegressionExitCode": 0
+  },
+  "auditedFileSetSha256": "6114c41843455d881b6337b4bc8baf366850b45ca42ac95aa6b66ed493ba2b77",
+  "timingClaim": false,
+  "browserRun": false,
+  "strengthClaim": false,
+  "trainingRun": false,
+  "ultimateQualification": false,
+  "pushOrDeployment": false,
+  "limits": [
+    "Saved-evidence and current-byte audit only; no new AI execution or independent replay of move legality.",
+    "40 contexts and 18 requests belong to v7 bundle compatibility; native terminal fixtures belong to the separate 32-case source regression, not an extra eight-case bundle run.",
+    "Default-threshold cases do not reproduce a natural failure; threshold 1 is a controlled sticky-incumbent trigger.",
+    "No v7 real-browser, large-board latency, strength-preservation, four-tier progression or universal-subsecond acceptance.",
+    "The v6 receipt and frozen outputs remain historical evidence for v6 bytes; no v6 receipt was modified."
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "createdAt": "2026-10-22T17:22:41.987Z",
+  "status": "PASS_LOCAL_DOCUMENTATION_AND_BROWSER_PREVIEW",
+  "scope": "Bilingual Math and Code guides reorganized into three chapters; no game/AI behavior changes or release",
+  "branches": {
+    "web": "codex/ai-improvement-recovery-20261021",
+    "mini": "codex/wechat-minigame"
+  },
+  "stats": {
+    "rulesMath": {
+      "chapters": 3,
+      "subsections": 20,
+      "displayEquations": 21,
+      "codeBlocks": 0,
+      "sourceExcerpts": 0
+    },
+    "whyCode": {
+      "chapters": 3,
+      "subsections": 25,
+      "displayEquations": 1,
+      "codeBlocks": 33,
+      "sourceExcerpts": 11
+    }
+  },
+  "shared": [
+    {
+      "file": "web/web前端/GuideArticleFormat.js",
+      "sha256": "46a88f8001ad4d4519c55653323e719d195cb1f788e2a9d22de39ad76c30b1ec",
+      "bytes": 1028,
+      "identicalAcrossCheckouts": true
+    },
+    {
+      "file": "web/web前端/GuideImplementation.js",
+      "sha256": "ae32417fbd17c2f61739f8cac1ea88756e9aa2206ea53374f8d9315c0bfc5d7e",
+      "bytes": 5253,
+      "identicalAcrossCheckouts": true
+    },
+    {
+      "file": "web/web前端/GuideImplementationNotes.js",
+      "sha256": "0255d8f048c6e39ed0c477c8965e174d53661ee43ece0c18dc9c977e89191d8e",
+      "bytes": 61194,
+      "identicalAcrossCheckouts": true
+    },
+    {
+      "file": "web/web前端/GuideMathChapters.js",
+      "sha256": "fdbddcc7de464bb62bd6c24076e4f2e9ee4c760f48a2e61d3f56d914af864ab8",
+      "bytes": 46640,
+      "identicalAcrossCheckouts": true
+    },
+    {
+      "file": "web/web前端/GuideTechnicalChapters.js",
+      "sha256": "3014eaf69c84e267ce3e82bce06471a9ddd508b69c5cfed7e38f3b2c5b41e8ec",
+      "bytes": 41005,
+      "identicalAcrossCheckouts": true
+    },
+    {
+      "file": "web/web前端/guide/rule/math rule.md",
+      "sha256": "830c73b9923b43b91ac9298bfa465da4a8ebcd2c6961946a08e8827d94a96ad4",
+      "bytes": 24915,
+      "identicalAcrossCheckouts": true
+    },
+    {
+      "file": "web/web前端/guide/rule/math rule.en.md",
+      "sha256": "b17c4aa965e49d99c9431fa7e7cf9e641859b0c83c00fbfa65ea4b939c122e18",
+      "bytes": 25244,
+      "identicalAcrossCheckouts": true
+    },
+    {
+      "file": "web/web前端/guide/interesting/why-code.zh.md",
+      "sha256": "7b573b7c425e994357f9a72937d2fb671b3366394727bcfeebafcd9b996a8af2",
+      "bytes": 53304,
+      "identicalAcrossCheckouts": true
+    },
+    {
+      "file": "web/web前端/guide/interesting/why-code.en.md",
+      "sha256": "3a38974e6d329cd31c2f3cfb6b7002b279818c1b8733ac5c0c9e61c864b8b8a1",
+      "bytes": 54901,
+      "identicalAcrossCheckouts": true
+    }
+  ],
+  "coreBaselineComparison": [
+    {
+      "root": "C:/coding/py/line game",
+      "core": [
+        {
+          "file": "web/web前端/GameEngine.js",
+          "before": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+          "after": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+          "unchanged": true
+        },
+        {
+          "file": "web/web前端/AIEngine.js",
+          "before": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+          "after": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+          "unchanged": true
+        },
+        {
+          "file": "web/web前端/ResearchAI.js",
+          "before": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+          "after": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+          "unchanged": true
+        },
+        {
+          "file": "web/web前端/ModelFreeAI.js",
+          "before": "f17771f1af1b94ad637b61407e81af485f0c53b0137551a1eaf8a57d0eca01be",
+          "after": "f17771f1af1b94ad637b61407e81af485f0c53b0137551a1eaf8a57d0eca01be",
+          "unchanged": true
+        },
+        {
+          "file": "web/web前端/ThreePlayerSearchAI.js",
+          "before": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+          "after": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+          "unchanged": true
+        },
+        {
+          "file": "web/web前端/HexFastSearchAI.js",
+          "before": "04860f6957f226a67c114bac3482c27b3bb6cda332f9fc26c45d6e76193698f8",
+          "after": "04860f6957f226a67c114bac3482c27b3bb6cda332f9fc26c45d6e76193698f8",
+          "unchanged": true
+        }
+      ]
+    },
+    {
+      "root": "C:/Users/zcz/.codex/worktrees/wechat-minigame/line game",
+      "core": [
+        {
+          "file": "web/web前端/GameEngine.js",
+          "before": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+          "after": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+          "unchanged": true
+        },
+        {
+          "file": "web/web前端/AIEngine.js",
+          "before": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+          "after": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+          "unchanged": true
+        },
+        {
+          "file": "web/web前端/ResearchAI.js",
+          "before": "5a6a184947c6ef2d0be1d964e5d554f9841081d9df427eae04bb1f3821fe7166",
+          "after": "5a6a184947c6ef2d0be1d964e5d554f9841081d9df427eae04bb1f3821fe7166",
+          "unchanged": true
+        },
+        {
+          "file": "web/web前端/ModelFreeAI.js",
+          "before": "5589c9449210367a42859649d94424b75dd592994af47bd276fd26bf8ae4659d",
+          "after": "5589c9449210367a42859649d94424b75dd592994af47bd276fd26bf8ae4659d",
+          "unchanged": true
+        },
+        {
+          "file": "web/web前端/ThreePlayerSearchAI.js",
+          "before": "4e104439fc3d048edbfe67ec89b03ff4ac95c35dc2f1785cd7d0d4a25e473ce2",
+          "after": "4e104439fc3d048edbfe67ec89b03ff4ac95c35dc2f1785cd7d0d4a25e473ce2",
+          "unchanged": true
+        },
+        {
+          "file": "web/web前端/HexFastSearchAI.js",
+          "before": "4a4a4d5a664fbd7046fbcc84697647a8e5d2e948be72bcff67a7936debb82a04",
+          "after": "4a4a4d5a664fbd7046fbcc84697647a8e5d2e948be72bcff67a7936debb82a04",
+          "unchanged": true
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "cwd": "C:/coding/py/line game",
+      "command": "node --unhandled-rejections=strict web/web前端/tests/verify-guide-content.mjs",
+      "exitCode": 0,
+      "sourceExcerptsVerified": 11
+    },
+    {
+      "cwd": "C:/Users/zcz/.codex/worktrees/wechat-minigame/line game",
+      "command": "node --test --test-timeout=180000 wechat/minigame/tests/guide-cabin.test.mjs",
+      "exitCode": 0,
+      "passed": 7,
+      "failed": 0,
+      "durationMs": 104371.6265
+    },
+    {
+      "cwd": "both checkouts",
+      "command": "node web/tools/sync-implementation-guides.mjs --check",
+      "exitCode": 0
+    },
+    {
+      "cwd": "both checkouts",
+      "command": "node --check web/web前端/OnlineApp.js",
+      "exitCode": 0
+    },
+    {
+      "cwd": "both checkouts",
+      "command": "git diff --check -- <scoped guide files listed in README>",
+      "exitCode": 0
+    }
+  ],
+  "visualChecks": [
+    {
+      "surface": "Web localhost:8798",
+      "language": "zh",
+      "observed": [
+        "Math contents link to state/horizon bounds",
+        "MathJax display equations",
+        "Code contents link to Minimax",
+        "Numbered pseudocode and attributed JavaScript excerpt"
+      ]
+    },
+    {
+      "surface": "Mini Game browser preview localhost:8797",
+      "language": "en",
+      "viewport": "320x568 Canvas within desktop browser",
+      "observed": [
+        "Math contents chapter/subsection hierarchy",
+        "Jump to lattice section and return to contents",
+        "Plain-text equations with no raw TeX",
+        "Code article and algorithm contents jump",
+        "Numbered pseudocode wrapped across pages"
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "mini-code-en-320.png",
+      "sha256": "56d7e1e8b39aaa4988e8cba6372e0d584dd275d060b29bc116517d48330bf769",
+      "bytes": 33201
+    },
+    {
+      "file": "mini-contents-en-320.png",
+      "sha256": "def160094b658416c366be31d02f588b34b79c10fe9f082ed8fbcf8e9c7d17d7",
+      "bytes": 21978
+    },
+    {
+      "file": "mini-math-en-320.png",
+      "sha256": "8c5036700944f07e94b5e50ead39170007ae910da93116eb4046bf04cbd28816",
+      "bytes": 28584
+    },
+    {
+      "file": "web-code-zh.png",
+      "sha256": "0d7743ed0e994fe71768327d4df9aeca7a01413e1c5e13b961a2b8a64c819ae0",
+      "bytes": 79617
+    },
+    {
+      "file": "web-math-zh.png",
+      "sha256": "f333ad7c5a76d5a31727f51b451382d599776706913ede163db886f625335d63",
+      "bytes": 79610
+    }
+  ],
+  "notPerformed": [
+    "WeChat device acceptance",
+    "Official developer upload",
+    "Deployment or public release",
+    "Training or model modification",
+    "Independent theorem verification",
+    "Full unrelated application regression"
+  ],
+  "adapterAndVerifierHashes": [
+    {
+      "root": "C:/coding/py/line game",
+      "files": [
+        {
+          "file": "web/web前端/GuideContent.js",
+          "sha256": "9749405a639a2fa70cd674f504e63695aedfc1031436de55200fd28baa6d8368"
+        },
+        {
+          "file": "web/web前端/OnlineApp.js",
+          "sha256": "4b7559ca8aa9ff03bcd9c44652e90bf5c65ffe9d883b6cb4f7a41d9061b7d2aa"
+        },
+        {
+          "file": "web/tools/sync-implementation-guides.mjs",
+          "sha256": "8003022ea59c2250b4357052fc57285856ae22e373917f279017af7e7455aacc"
+        },
+        {
+          "file": "web/web前端/tests/verify-guide-content.mjs",
+          "sha256": "b69586eb2436574d2d3901c0156ac0aa946ae1af4d8e60993ee441fd0139f130"
+        }
+      ]
+    },
+    {
+      "root": "C:/Users/zcz/.codex/worktrees/wechat-minigame/line game",
+      "files": [
+        {
+          "file": "web/web前端/GuideContent.js",
+          "sha256": "43488bc79097e252d81c37de1f7dad1625453886471e4eb8f0f8857c76ff8c6d"
+        },
+        {
+          "file": "web/web前端/OnlineApp.js",
+          "sha256": "e745fef24a5fd8c12df23f65792cc169097f889df03bd6265d4864f1b8c514b3"
+        },
+        {
+          "file": "web/tools/sync-implementation-guides.mjs",
+          "sha256": "8003022ea59c2250b4357052fc57285856ae22e373917f279017af7e7455aacc"
+        },
+        {
+          "file": "wechat/minigame/src/guide-content.js",
+          "sha256": "2ce821f132f693af66e90cc0858e18ad03c25738c86c8d7c2b5e0ea75d626a42"
+        },
+        {
+          "file": "wechat/minigame/src/help-ui.js",
+          "sha256": "0e5c1350ef6e6b269440fb4f932a410807863aa0361f1a577e79456c1ae707b4"
+        },
+        {
+          "file": "wechat/minigame/tests/guide-cabin.test.mjs",
+          "sha256": "fff07a55e758b2d965d2956d58e5f5cd2087c4d100455e7ff3cbe202ac59a81c"
+        }
+      ]
+    }
+  ]
+}

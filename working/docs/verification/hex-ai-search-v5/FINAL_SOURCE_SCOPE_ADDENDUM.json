@@ -1,0 +1,101 @@
+{
+  "schema": "lifeline-hex-v5-final-source-scope-addendum-v1",
+  "status": "PASS_STATIC_DEFAULT_HEX_CHANGE_ISOLATION",
+  "createdAt": "2026-10-21T08:04:15.125Z",
+  "sourcePath": "web/web前端/GameEngine.js",
+  "previousSha256": "a7d62a6212023b94d2e4af028d4676aa080ab51c2473f8087a0b90a3df16eb36",
+  "currentSha256": "513e0cbc99ec6d25614a4487b1ac1b5860a50b13af2472b7f5c79bcd2240c639",
+  "snapshots": [
+    {
+      "path": "local_artifacts/hex-v5-final-source-scope/GameEngine.current-513e0cbc.js",
+      "sha256": "513e0cbc99ec6d25614a4487b1ac1b5860a50b13af2472b7f5c79bcd2240c639",
+      "bytes": 72463,
+      "provenance": "Byte-for-byte snapshot of the inspected working tree source"
+    },
+    {
+      "path": "local_artifacts/hex-v5-final-source-scope/GameEngine.reconstructed-a7d62a62.js",
+      "sha256": "a7d62a6212023b94d2e4af028d4676aa080ab51c2473f8087a0b90a3df16eb36",
+      "bytes": 72276,
+      "provenance": "Exact inverse of the single stored changed block; SHA256 matches the independently recorded earlier rule-compatibility receipt"
+    }
+  ],
+  "exactReconstruction": {
+    "method": "Replace exactly one currentBlock occurrence with previousBlock in UTF-8 bytes; preserve all other bytes and line endings; assert recorded old SHA256 and exact byte equality after reversing the replacement.",
+    "matchCount": 1,
+    "currentLineStart": 1540,
+    "currentLineEnd": 1544,
+    "currentBlock": "    // Map each edge seat to the same reference edge and compare its two\n    // orientations, just as corner seats use their two base orientations.\n    if (player === Player.GREEN) return [BARYCENTRIC_TRANSFORMS.IDENTITY, BARYCENTRIC_TRANSFORMS.SWAP_YZ];\n    if (player === Player.ORANGE) return [BARYCENTRIC_TRANSFORMS.CYCLE_XZY, BARYCENTRIC_TRANSFORMS.SWAP_XZ];\n    if (player === Player.CYAN) return [BARYCENTRIC_TRANSFORMS.CYCLE_XYZ, BARYCENTRIC_TRANSFORMS.SWAP_XY];\n",
+    "previousBlock": "    // Edge seats have no corner orientation. Evaluate every board symmetry so\n    // their score does not depend on the side on which the seat was added.\n    if ([Player.GREEN, Player.ORANGE, Player.CYAN].includes(player)) {\n      return Object.values(BARYCENTRIC_TRANSFORMS);\n    }\n",
+    "previousBytes": 72276,
+    "currentBytes": 72463,
+    "reconstructedSha256MatchesRecordedReceipt": true,
+    "roundTripByteEquality": true
+  },
+  "staticControlFlow": {
+    "method": "_getCanonicalTerritoryTransforms",
+    "methodLine": 1522,
+    "hexGuardLine": 1523,
+    "hexReturnLine": 1529,
+    "changedBehavior": "Only triangle GREEN/ORANGE/CYAN change from all six barycentric transforms to two seat-specific transforms each. Hexagon returns before the changed block.",
+    "conclusion": "This exact a7d62a62 to 513e0cbc source delta cannot execute for default 4/5/6-player hexagon matches; default geometry, moves, turn order, hashes and hexagon scoring paths are unchanged by this delta."
+  },
+  "otherBoundSources": [
+    {
+      "path": "web/web前端/AIEngine.js",
+      "sha256": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+      "unchanged": true
+    },
+    {
+      "path": "web/web前端/HexPlayerAI.js",
+      "sha256": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+      "unchanged": true
+    },
+    {
+      "path": "web/web前端/HexFastSearchAI.js",
+      "sha256": "04860f6957f226a67c114bac3482c27b3bb6cda332f9fc26c45d6e76193698f8",
+      "unchanged": true
+    },
+    {
+      "path": "web/web前端/AIWorker.js",
+      "sha256": "0ef9227bc0deab0042c779db143d4812c4e802a6d3dd2d7160acdd6798f437a8",
+      "unchanged": true
+    },
+    {
+      "path": "web/web前端/AIStateProtocol.js",
+      "sha256": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+      "unchanged": true
+    },
+    {
+      "path": "web/web前端/LocalAIModes.js",
+      "sha256": "25ea469b575133a7150d3595052d41440536221843994735d4cb2c90328b85b4",
+      "unchanged": true
+    }
+  ],
+  "references": [
+    {
+      "path": "docs/verification/hex-ai-search-v5/DEFAULT_HEX_RULE_COMPATIBILITY_CONTINUED_20261021.json",
+      "sha256": "fb928bf48a953de04ea622da60b1e04b1d9fe85a2f18467865e4f4ee5b4715fd"
+    },
+    {
+      "path": "docs/verification/hex-ai-search-v5/DEFAULT_HEX_RULE_COMPATIBILITY_SUMMARY.json",
+      "sha256": "e629c3cba8a11cdb4d7c099bca6919042e4fd88a949575fa6cc733a52bd9bc94"
+    },
+    {
+      "path": "docs/verification/hex-ai-search-v5/FINAL_SOURCE_WORKER_CHECK.json",
+      "sha256": "450156b8e0b179be7a1add83bc5a49145520e16dbf08bde7116e72acc44059a3"
+    }
+  ],
+  "verificationBoundary": {
+    "sourceDriftDuringAudit": false,
+    "reranGames": false,
+    "reranTraining": false,
+    "reranBrowser": false,
+    "previousReplayEvidence": "Six default hexagon histories, 1469 accepted actions; original receipt remains bound to a7d62a62 and is not rewritten or relabelled as a new execution.",
+    "currentExecutionEvidence": "FINAL_SOURCE_WORKER_CHECK.json separately records loader and 31 isolated Node Worker requests on 513e0cbc.",
+    "limits": "Static source-delta isolation adds no whole-state-space rule proof, no triangle correctness or playing-strength claim, no custom-start strength evidence, and no new browser or server acceptance.",
+    "minimumFurtherValidation": "No replay or long evaluation is needed solely for this unreachable hexagon delta. Any release claim for the changed triangle edge-seat scoring requires its own focused scoring checks; browser/server claims require separately bound acceptance evidence."
+  },
+  "promotionPass": false,
+  "defaultHexModel": "hex-player-policy-v1",
+  "independentReview": "A separate read-only subagent independently reconstructed the same recorded previous SHA256 and confirmed the hexagon early return before this block."
+}

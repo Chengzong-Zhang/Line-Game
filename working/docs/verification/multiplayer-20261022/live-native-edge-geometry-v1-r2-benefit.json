@@ -1,0 +1,1185 @@
+{
+  "schema": "lifeline-live-native-edge-geometry-screen-v1",
+  "mode": "benefit",
+  "status": "REJECTED_BY_PREDECLARED_LIVE_GEOMETRY_GATE",
+  "maximumWallMs": 25000,
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\screen-live-native-edge-geometry-v1.mjs",
+    "benefit",
+    "docs/verification/multiplayer-20261022/live-native-edge-geometry-v1-r2-benefit.json",
+    "local_artifacts/multiplayer-20261023/live-native-edge-geometry-v1-r2/benefit.jsonl",
+    "docs/verification/multiplayer-20261022/live-native-edge-geometry-v1-r2-correctness.json"
+  ],
+  "cases": [],
+  "pairs": [
+    {
+      "players": 3,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "cold",
+      "repeat": 0,
+      "order": [
+        "B",
+        "A"
+      ],
+      "point": [
+        6,
+        5
+      ],
+      "stateSha256": "769bf2b657fd1b360c58ff2a6fcb754be7f447aa38da590339a996dc969f3df9",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.0033999999999991815,
+        "probeMs": 5.89020000000005,
+        "commitMs": 19.195699999999988,
+        "totalMs": 25.089300000000037
+      },
+      "B": {
+        "installMs": 0.6888000000000147,
+        "probeMs": 10.096299999999985,
+        "commitMs": 20.887400000000014,
+        "totalMs": 31.672500000000014
+      },
+      "ratio": 0.7921477622543224,
+      "savedMs": -6.583199999999977,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "84e3970e9dcacb8979f5ac26d731f64693e48274f3d670b287fa7011abdbf93a",
+      "stateSha256After": "640e82e8ab6404ce93c6cba30eeb85a76f5fe6094624e0b0514684d9c97b1541",
+      "geometryStats": {
+        "calls": 951,
+        "hits": 821,
+        "misses": 130,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 3,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "warm",
+      "repeat": 0,
+      "order": [
+        "A",
+        "B"
+      ],
+      "point": [
+        6,
+        5
+      ],
+      "stateSha256": "769bf2b657fd1b360c58ff2a6fcb754be7f447aa38da590339a996dc969f3df9",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.006499999999959982,
+        "probeMs": 6.4302000000000135,
+        "commitMs": 22.59140000000002,
+        "totalMs": 29.028099999999995
+      },
+      "B": {
+        "installMs": 0.004099999999993997,
+        "probeMs": 4.276100000000042,
+        "commitMs": 14.854999999999961,
+        "totalMs": 19.135199999999998
+      },
+      "ratio": 1.5170000836155357,
+      "savedMs": 9.892899999999997,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "84e3970e9dcacb8979f5ac26d731f64693e48274f3d670b287fa7011abdbf93a",
+      "stateSha256After": "640e82e8ab6404ce93c6cba30eeb85a76f5fe6094624e0b0514684d9c97b1541",
+      "geometryStats": {
+        "calls": 1201,
+        "hits": 1071,
+        "misses": 130,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 3,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "cold",
+      "repeat": 1,
+      "order": [
+        "A",
+        "B"
+      ],
+      "point": [
+        6,
+        5
+      ],
+      "stateSha256": "769bf2b657fd1b360c58ff2a6fcb754be7f447aa38da590339a996dc969f3df9",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.002999999999985903,
+        "probeMs": 7.229600000000005,
+        "commitMs": 19.56090000000006,
+        "totalMs": 26.79350000000005
+      },
+      "B": {
+        "installMs": 0.3704999999999927,
+        "probeMs": 4.109199999999987,
+        "commitMs": 16.722000000000094,
+        "totalMs": 21.201700000000073
+      },
+      "ratio": 1.2637430017404245,
+      "savedMs": 5.591799999999978,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "84e3970e9dcacb8979f5ac26d731f64693e48274f3d670b287fa7011abdbf93a",
+      "stateSha256After": "640e82e8ab6404ce93c6cba30eeb85a76f5fe6094624e0b0514684d9c97b1541",
+      "geometryStats": {
+        "calls": 951,
+        "hits": 821,
+        "misses": 130,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 3,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "warm",
+      "repeat": 1,
+      "order": [
+        "B",
+        "A"
+      ],
+      "point": [
+        6,
+        5
+      ],
+      "stateSha256": "769bf2b657fd1b360c58ff2a6fcb754be7f447aa38da590339a996dc969f3df9",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.0027000000000043656,
+        "probeMs": 3.0737000000000307,
+        "commitMs": 13.964600000000019,
+        "totalMs": 17.041000000000054
+      },
+      "B": {
+        "installMs": 0.0018999999999778083,
+        "probeMs": 2.163699999999949,
+        "commitMs": 10.457300000000032,
+        "totalMs": 12.622899999999959
+      },
+      "ratio": 1.3500067337933526,
+      "savedMs": 4.418100000000095,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "84e3970e9dcacb8979f5ac26d731f64693e48274f3d670b287fa7011abdbf93a",
+      "stateSha256After": "640e82e8ab6404ce93c6cba30eeb85a76f5fe6094624e0b0514684d9c97b1541",
+      "geometryStats": {
+        "calls": 1201,
+        "hits": 1071,
+        "misses": 130,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 3,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "cold",
+      "repeat": 2,
+      "order": [
+        "B",
+        "A"
+      ],
+      "point": [
+        6,
+        5
+      ],
+      "stateSha256": "769bf2b657fd1b360c58ff2a6fcb754be7f447aa38da590339a996dc969f3df9",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.0020999999999276042,
+        "probeMs": 3.488800000000083,
+        "commitMs": 14.197299999999927,
+        "totalMs": 17.688199999999938
+      },
+      "B": {
+        "installMs": 0.22820000000001528,
+        "probeMs": 6.032399999999939,
+        "commitMs": 13.506500000000074,
+        "totalMs": 19.767100000000028
+      },
+      "ratio": 0.8948302988298695,
+      "savedMs": -2.0789000000000897,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "84e3970e9dcacb8979f5ac26d731f64693e48274f3d670b287fa7011abdbf93a",
+      "stateSha256After": "640e82e8ab6404ce93c6cba30eeb85a76f5fe6094624e0b0514684d9c97b1541",
+      "geometryStats": {
+        "calls": 951,
+        "hits": 821,
+        "misses": 130,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 3,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "warm",
+      "repeat": 2,
+      "order": [
+        "A",
+        "B"
+      ],
+      "point": [
+        6,
+        5
+      ],
+      "stateSha256": "769bf2b657fd1b360c58ff2a6fcb754be7f447aa38da590339a996dc969f3df9",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.0018000000000029104,
+        "probeMs": 4.197000000000003,
+        "commitMs": 12.434300000000007,
+        "totalMs": 16.633100000000013
+      },
+      "B": {
+        "installMs": 0.003500000000030923,
+        "probeMs": 2.4641000000000304,
+        "commitMs": 16.12919999999997,
+        "totalMs": 18.59680000000003
+      },
+      "ratio": 0.8944065645702479,
+      "savedMs": -1.963700000000017,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "84e3970e9dcacb8979f5ac26d731f64693e48274f3d670b287fa7011abdbf93a",
+      "stateSha256After": "640e82e8ab6404ce93c6cba30eeb85a76f5fe6094624e0b0514684d9c97b1541",
+      "geometryStats": {
+        "calls": 1201,
+        "hits": 1071,
+        "misses": 130,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 4,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "cold",
+      "repeat": 0,
+      "order": [
+        "A",
+        "B"
+      ],
+      "point": [
+        16,
+        0
+      ],
+      "stateSha256": "831f61d0dd6e260dd40dd1c6d3e8cde1488783a63c306b2440e94dbed850fcba",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.0036999999999807187,
+        "probeMs": 1.93850000000009,
+        "commitMs": 184.06449999999995,
+        "totalMs": 186.00670000000002
+      },
+      "B": {
+        "installMs": 0.15050000000007913,
+        "probeMs": 2.6084999999999354,
+        "commitMs": 185.32550000000003,
+        "totalMs": 188.08450000000005
+      },
+      "ratio": 0.9889528376873159,
+      "savedMs": -2.0778000000000247,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "04cb16dff625359fadb73824998635aba11157c247544af60975eceed10d41d9",
+      "stateSha256After": "df0783d6b081d73d33059ac716c99c708273f2a1318f431c81132b32957f988a",
+      "geometryStats": {
+        "calls": 8281,
+        "hits": 7950,
+        "misses": 331,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 4,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "warm",
+      "repeat": 0,
+      "order": [
+        "B",
+        "A"
+      ],
+      "point": [
+        16,
+        0
+      ],
+      "stateSha256": "831f61d0dd6e260dd40dd1c6d3e8cde1488783a63c306b2440e94dbed850fcba",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.0025000000000545697,
+        "probeMs": 1.06899999999996,
+        "commitMs": 200.09310000000005,
+        "totalMs": 201.16460000000006
+      },
+      "B": {
+        "installMs": 0.0025000000000545697,
+        "probeMs": 1.0507000000000062,
+        "commitMs": 165.46489999999994,
+        "totalMs": 166.5181
+      },
+      "ratio": 1.2080644686673705,
+      "savedMs": 34.64650000000006,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "04cb16dff625359fadb73824998635aba11157c247544af60975eceed10d41d9",
+      "stateSha256After": "df0783d6b081d73d33059ac716c99c708273f2a1318f431c81132b32957f988a",
+      "geometryStats": {
+        "calls": 8833,
+        "hits": 8502,
+        "misses": 331,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 4,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "cold",
+      "repeat": 1,
+      "order": [
+        "B",
+        "A"
+      ],
+      "point": [
+        16,
+        0
+      ],
+      "stateSha256": "831f61d0dd6e260dd40dd1c6d3e8cde1488783a63c306b2440e94dbed850fcba",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.0027000000000043656,
+        "probeMs": 1.0190999999999804,
+        "commitMs": 157.66790000000015,
+        "totalMs": 158.68970000000013
+      },
+      "B": {
+        "installMs": 0.11889999999993961,
+        "probeMs": 1.4463000000000648,
+        "commitMs": 145.30770000000007,
+        "totalMs": 146.87290000000007
+      },
+      "ratio": 1.0804559588596674,
+      "savedMs": 11.816800000000057,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "04cb16dff625359fadb73824998635aba11157c247544af60975eceed10d41d9",
+      "stateSha256After": "df0783d6b081d73d33059ac716c99c708273f2a1318f431c81132b32957f988a",
+      "geometryStats": {
+        "calls": 8281,
+        "hits": 7950,
+        "misses": 331,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 4,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "warm",
+      "repeat": 1,
+      "order": [
+        "A",
+        "B"
+      ],
+      "point": [
+        16,
+        0
+      ],
+      "stateSha256": "831f61d0dd6e260dd40dd1c6d3e8cde1488783a63c306b2440e94dbed850fcba",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.0036000000000058208,
+        "probeMs": 1.8215999999999894,
+        "commitMs": 195.57500000000005,
+        "totalMs": 197.40020000000004
+      },
+      "B": {
+        "installMs": 0.004500000000007276,
+        "probeMs": 1.285399999999754,
+        "commitMs": 148.5852,
+        "totalMs": 149.87509999999975
+      },
+      "ratio": 1.317098036965449,
+      "savedMs": 47.52510000000029,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "04cb16dff625359fadb73824998635aba11157c247544af60975eceed10d41d9",
+      "stateSha256After": "df0783d6b081d73d33059ac716c99c708273f2a1318f431c81132b32957f988a",
+      "geometryStats": {
+        "calls": 8833,
+        "hits": 8502,
+        "misses": 331,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 4,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "cold",
+      "repeat": 2,
+      "order": [
+        "A",
+        "B"
+      ],
+      "point": [
+        16,
+        0
+      ],
+      "stateSha256": "831f61d0dd6e260dd40dd1c6d3e8cde1488783a63c306b2440e94dbed850fcba",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.003699999999753345,
+        "probeMs": 2.8585000000002765,
+        "commitMs": 180.42849999999999,
+        "totalMs": 183.29070000000002
+      },
+      "B": {
+        "installMs": 0.12089999999989232,
+        "probeMs": 1.4899000000000342,
+        "commitMs": 151.0547999999999,
+        "totalMs": 152.6655999999998
+      },
+      "ratio": 1.2006024932925312,
+      "savedMs": 30.625100000000202,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "04cb16dff625359fadb73824998635aba11157c247544af60975eceed10d41d9",
+      "stateSha256After": "df0783d6b081d73d33059ac716c99c708273f2a1318f431c81132b32957f988a",
+      "geometryStats": {
+        "calls": 8281,
+        "hits": 7950,
+        "misses": 331,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 4,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "warm",
+      "repeat": 2,
+      "order": [
+        "B",
+        "A"
+      ],
+      "point": [
+        16,
+        0
+      ],
+      "stateSha256": "831f61d0dd6e260dd40dd1c6d3e8cde1488783a63c306b2440e94dbed850fcba",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.0032999999998537533,
+        "probeMs": 1.299800000000232,
+        "commitMs": 194.9964,
+        "totalMs": 196.29950000000008
+      },
+      "B": {
+        "installMs": 0.0028999999999541615,
+        "probeMs": 1.2112999999999374,
+        "commitMs": 156.2750000000001,
+        "totalMs": 157.48919999999998
+      },
+      "ratio": 1.2464315013346954,
+      "savedMs": 38.8103000000001,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "04cb16dff625359fadb73824998635aba11157c247544af60975eceed10d41d9",
+      "stateSha256After": "df0783d6b081d73d33059ac716c99c708273f2a1318f431c81132b32957f988a",
+      "geometryStats": {
+        "calls": 8833,
+        "hits": 8502,
+        "misses": 331,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 5,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "cold",
+      "repeat": 0,
+      "order": [
+        "B",
+        "A"
+      ],
+      "point": [
+        25,
+        14
+      ],
+      "stateSha256": "39fd8bbc8e648b7122eb0129f56f074e245ef3e0da1d92c9fd2047a0d1b9885c",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.00680000000011205,
+        "probeMs": 6.0327000000002045,
+        "commitMs": 70.9676999999997,
+        "totalMs": 77.00720000000001
+      },
+      "B": {
+        "installMs": 0.13020000000005894,
+        "probeMs": 6.364900000000034,
+        "commitMs": 77.17669999999998,
+        "totalMs": 83.67180000000008
+      },
+      "ratio": 0.9203483132907376,
+      "savedMs": -6.664600000000064,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "b5d0ad7139e5199e29dcbcc0ebd0e445cc54b6f1e115dbe7d50872f8e091a601",
+      "stateSha256After": "b88c9658b1afac32e7b739fdbb3d264cf765a3d3b0b344ec783a7ccebca176a3",
+      "geometryStats": {
+        "calls": 3901,
+        "hits": 3655,
+        "misses": 246,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 5,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "warm",
+      "repeat": 0,
+      "order": [
+        "A",
+        "B"
+      ],
+      "point": [
+        25,
+        14
+      ],
+      "stateSha256": "39fd8bbc8e648b7122eb0129f56f074e245ef3e0da1d92c9fd2047a0d1b9885c",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.0026000000002568413,
+        "probeMs": 4.800999999999931,
+        "commitMs": 83.31770000000006,
+        "totalMs": 88.12130000000025
+      },
+      "B": {
+        "installMs": 0.005400000000008731,
+        "probeMs": 4.407000000000153,
+        "commitMs": 65.48529999999982,
+        "totalMs": 69.89769999999999
+      },
+      "ratio": 1.2607181638308596,
+      "savedMs": 18.22360000000026,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "b5d0ad7139e5199e29dcbcc0ebd0e445cc54b6f1e115dbe7d50872f8e091a601",
+      "stateSha256After": "b88c9658b1afac32e7b739fdbb3d264cf765a3d3b0b344ec783a7ccebca176a3",
+      "geometryStats": {
+        "calls": 4335,
+        "hits": 4089,
+        "misses": 246,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 5,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "cold",
+      "repeat": 1,
+      "order": [
+        "A",
+        "B"
+      ],
+      "point": [
+        25,
+        14
+      ],
+      "stateSha256": "39fd8bbc8e648b7122eb0129f56f074e245ef3e0da1d92c9fd2047a0d1b9885c",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.002199999999902502,
+        "probeMs": 5.505200000000059,
+        "commitMs": 78.07850000000008,
+        "totalMs": 83.58590000000004
+      },
+      "B": {
+        "installMs": 0.0838000000003376,
+        "probeMs": 8.082899999999881,
+        "commitMs": 61.058700000000044,
+        "totalMs": 69.22540000000026
+      },
+      "ratio": 1.2074455329979996,
+      "savedMs": 14.360499999999774,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "b5d0ad7139e5199e29dcbcc0ebd0e445cc54b6f1e115dbe7d50872f8e091a601",
+      "stateSha256After": "b88c9658b1afac32e7b739fdbb3d264cf765a3d3b0b344ec783a7ccebca176a3",
+      "geometryStats": {
+        "calls": 3901,
+        "hits": 3655,
+        "misses": 246,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 5,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "warm",
+      "repeat": 1,
+      "order": [
+        "B",
+        "A"
+      ],
+      "point": [
+        25,
+        14
+      ],
+      "stateSha256": "39fd8bbc8e648b7122eb0129f56f074e245ef3e0da1d92c9fd2047a0d1b9885c",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.002800000000206637,
+        "probeMs": 5.985299999999825,
+        "commitMs": 77.68910000000005,
+        "totalMs": 83.67720000000008
+      },
+      "B": {
+        "installMs": 0.0027000000000043656,
+        "probeMs": 3.709799999999632,
+        "commitMs": 63.50770000000011,
+        "totalMs": 67.22019999999975
+      },
+      "ratio": 1.2448222409335348,
+      "savedMs": 16.457000000000335,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "b5d0ad7139e5199e29dcbcc0ebd0e445cc54b6f1e115dbe7d50872f8e091a601",
+      "stateSha256After": "b88c9658b1afac32e7b739fdbb3d264cf765a3d3b0b344ec783a7ccebca176a3",
+      "geometryStats": {
+        "calls": 4335,
+        "hits": 4089,
+        "misses": 246,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 5,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "cold",
+      "repeat": 2,
+      "order": [
+        "B",
+        "A"
+      ],
+      "point": [
+        25,
+        14
+      ],
+      "stateSha256": "39fd8bbc8e648b7122eb0129f56f074e245ef3e0da1d92c9fd2047a0d1b9885c",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.00279999999975189,
+        "probeMs": 4.511300000000119,
+        "commitMs": 73.02169999999978,
+        "totalMs": 77.53579999999965
+      },
+      "B": {
+        "installMs": 0.18560000000024957,
+        "probeMs": 8.515100000000075,
+        "commitMs": 55.98349999999982,
+        "totalMs": 64.68420000000015
+      },
+      "ratio": 1.1986822129669916,
+      "savedMs": 12.851599999999507,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "b5d0ad7139e5199e29dcbcc0ebd0e445cc54b6f1e115dbe7d50872f8e091a601",
+      "stateSha256After": "b88c9658b1afac32e7b739fdbb3d264cf765a3d3b0b344ec783a7ccebca176a3",
+      "geometryStats": {
+        "calls": 3901,
+        "hits": 3655,
+        "misses": 246,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 5,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "warm",
+      "repeat": 2,
+      "order": [
+        "A",
+        "B"
+      ],
+      "point": [
+        25,
+        14
+      ],
+      "stateSha256": "39fd8bbc8e648b7122eb0129f56f074e245ef3e0da1d92c9fd2047a0d1b9885c",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.00279999999975189,
+        "probeMs": 8.755799999999908,
+        "commitMs": 77.40059999999994,
+        "totalMs": 86.1591999999996
+      },
+      "B": {
+        "installMs": 0.003299999999399006,
+        "probeMs": 9.5596000000005,
+        "commitMs": 63.414999999999964,
+        "totalMs": 72.97789999999986
+      },
+      "ratio": 1.1806204344054811,
+      "savedMs": 13.181299999999737,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "b5d0ad7139e5199e29dcbcc0ebd0e445cc54b6f1e115dbe7d50872f8e091a601",
+      "stateSha256After": "b88c9658b1afac32e7b739fdbb3d264cf765a3d3b0b344ec783a7ccebca176a3",
+      "geometryStats": {
+        "calls": 4335,
+        "hits": 4089,
+        "misses": 246,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 6,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "cold",
+      "repeat": 0,
+      "order": [
+        "A",
+        "B"
+      ],
+      "point": [
+        22,
+        8
+      ],
+      "stateSha256": "59e331cc9088d8943c47bd49350d887fd72af298993e982271446d789c2e3bd7",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.002599999999802094,
+        "probeMs": 4.346300000000156,
+        "commitMs": 149.5653999999995,
+        "totalMs": 153.91429999999946
+      },
+      "B": {
+        "installMs": 0.131600000000617,
+        "probeMs": 4.778800000000047,
+        "commitMs": 98.06129999999939,
+        "totalMs": 102.97170000000006
+      },
+      "ratio": 1.494724278612467,
+      "savedMs": 50.9425999999994,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "aa7b898d0df286212b55d03acf0d5134077646de6ef13c963b34056693d97260",
+      "stateSha256After": "d7656e31cecca9f751653e0fd4b2805fc3570d11747c8625977e95102a6a01c6",
+      "geometryStats": {
+        "calls": 7010,
+        "hits": 6740,
+        "misses": 270,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 6,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "warm",
+      "repeat": 0,
+      "order": [
+        "B",
+        "A"
+      ],
+      "point": [
+        22,
+        8
+      ],
+      "stateSha256": "59e331cc9088d8943c47bd49350d887fd72af298993e982271446d789c2e3bd7",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.007799999999406282,
+        "probeMs": 5.829200000000128,
+        "commitMs": 127.32130000000052,
+        "totalMs": 133.15830000000005
+      },
+      "B": {
+        "installMs": 0.003299999999399006,
+        "probeMs": 8.393100000000231,
+        "commitMs": 91.75720000000001,
+        "totalMs": 100.15359999999964
+      },
+      "ratio": 1.3295408252923562,
+      "savedMs": 33.00470000000041,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "aa7b898d0df286212b55d03acf0d5134077646de6ef13c963b34056693d97260",
+      "stateSha256After": "d7656e31cecca9f751653e0fd4b2805fc3570d11747c8625977e95102a6a01c6",
+      "geometryStats": {
+        "calls": 7468,
+        "hits": 7198,
+        "misses": 270,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 6,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "cold",
+      "repeat": 1,
+      "order": [
+        "B",
+        "A"
+      ],
+      "point": [
+        22,
+        8
+      ],
+      "stateSha256": "59e331cc9088d8943c47bd49350d887fd72af298993e982271446d789c2e3bd7",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.003499999999803549,
+        "probeMs": 5.294499999999971,
+        "commitMs": 117.59820000000036,
+        "totalMs": 122.89620000000014
+      },
+      "B": {
+        "installMs": 0.08130000000073778,
+        "probeMs": 4.955799999999726,
+        "commitMs": 92.76990000000023,
+        "totalMs": 97.8070000000007
+      },
+      "ratio": 1.2565174271780062,
+      "savedMs": 25.089199999999437,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "aa7b898d0df286212b55d03acf0d5134077646de6ef13c963b34056693d97260",
+      "stateSha256After": "d7656e31cecca9f751653e0fd4b2805fc3570d11747c8625977e95102a6a01c6",
+      "geometryStats": {
+        "calls": 7010,
+        "hits": 6740,
+        "misses": 270,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 6,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "warm",
+      "repeat": 1,
+      "order": [
+        "A",
+        "B"
+      ],
+      "point": [
+        22,
+        8
+      ],
+      "stateSha256": "59e331cc9088d8943c47bd49350d887fd72af298993e982271446d789c2e3bd7",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.0021000000006097252,
+        "probeMs": 4.09940000000006,
+        "commitMs": 118.24709999999959,
+        "totalMs": 122.34860000000026
+      },
+      "B": {
+        "installMs": 0.003800000000410364,
+        "probeMs": 4.019899999999325,
+        "commitMs": 89.64580000000024,
+        "totalMs": 93.66949999999997
+      },
+      "ratio": 1.30617330080763,
+      "savedMs": 28.67910000000029,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "aa7b898d0df286212b55d03acf0d5134077646de6ef13c963b34056693d97260",
+      "stateSha256After": "d7656e31cecca9f751653e0fd4b2805fc3570d11747c8625977e95102a6a01c6",
+      "geometryStats": {
+        "calls": 7468,
+        "hits": 7198,
+        "misses": 270,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 6,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "cold",
+      "repeat": 2,
+      "order": [
+        "A",
+        "B"
+      ],
+      "point": [
+        22,
+        8
+      ],
+      "stateSha256": "59e331cc9088d8943c47bd49350d887fd72af298993e982271446d789c2e3bd7",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.0030000000006111804,
+        "probeMs": 4.341799999999239,
+        "commitMs": 115.33930000000055,
+        "totalMs": 119.6841000000004
+      },
+      "B": {
+        "installMs": 0.14429999999993015,
+        "probeMs": 5.760699999999815,
+        "commitMs": 103.94200000000001,
+        "totalMs": 109.84699999999975
+      },
+      "ratio": 1.0895527415405124,
+      "savedMs": 9.837100000000646,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "aa7b898d0df286212b55d03acf0d5134077646de6ef13c963b34056693d97260",
+      "stateSha256After": "d7656e31cecca9f751653e0fd4b2805fc3570d11747c8625977e95102a6a01c6",
+      "geometryStats": {
+        "calls": 7010,
+        "hits": 6740,
+        "misses": 270,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    },
+    {
+      "players": 6,
+      "gridSize": 15,
+      "turnCount": 128,
+      "mode": "warm",
+      "repeat": 2,
+      "order": [
+        "B",
+        "A"
+      ],
+      "point": [
+        22,
+        8
+      ],
+      "stateSha256": "59e331cc9088d8943c47bd49350d887fd72af298993e982271446d789c2e3bd7",
+      "realRootTerritoryCache": true,
+      "A": {
+        "installMs": 0.0030999999999039574,
+        "probeMs": 6.052099999999882,
+        "commitMs": 119.32160000000022,
+        "totalMs": 125.3768
+      },
+      "B": {
+        "installMs": 0.0037999999995008693,
+        "probeMs": 5.932800000000498,
+        "commitMs": 110.35549999999967,
+        "totalMs": 116.29209999999966
+      },
+      "ratio": 1.0781196659102412,
+      "savedMs": 9.084700000000339,
+      "completeSnapshotAndStateEqual": true,
+      "resultSha256": "aa7b898d0df286212b55d03acf0d5134077646de6ef13c963b34056693d97260",
+      "stateSha256After": "d7656e31cecca9f751653e0fd4b2805fc3570d11747c8625977e95102a6a01c6",
+      "geometryStats": {
+        "calls": 7468,
+        "hits": 7198,
+        "misses": 270,
+        "evictions": 0,
+        "bypasses": 0,
+        "fallbackCalls": 0,
+        "invalidations": 0
+      }
+    }
+  ],
+  "preparedRoots": [],
+  "productChanged": false,
+  "performanceAcceptance": false,
+  "strengthClaim": false,
+  "scope": [
+    "Actual Controller-tagged native engine, unchanged legal enumeration/auto-skip/full snapshot.",
+    "Node native-code proxy and Controller renderer method mocks; no browser/end-to-end or playing-strength claim.",
+    "Cold/warm describe geometry cache only, not OS/JIT/module/browser cold start.",
+    "Native direct playMove has no general exception rollback; only equivalence is tested for injected commit exceptions."
+  ],
+  "sourceAndInputHashes": {
+    "web/tools/experiments/screen-live-native-edge-geometry-v1.mjs": "c927bf908cda1ff72aecaba7fe1be7304762310c511f97d00b25720265b84d0b",
+    "docs/verification/multiplayer-20261022/live-native-edge-geometry-v1-screen-protocol.md": "292bec94d2be82c743153fbb259a38dac32eae65386feb39e8ec79d7bd6ba046",
+    "web/tools/experiments/LiveNativeEdgeGeometryV1.mjs": "84365a670e19c543334eb0a69624b17fb97e91b31f148afd89be353da194d210",
+    "docs/verification/multiplayer-20261022/hard-live-native-edge-geometry-v1-design.md": "31fa2506329734feadd29b1fbf3fef7ddbc0683b6996430a444016d6a719fcd4",
+    "web/web前端/GameEngine.js": "3351258b794ec9af4c09579eeb8be127900e7a7da07ed030c15aac19e4e46627",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "web/web前端/GameController.js": "914a0898c7f5b590407e09d395f25b1999c36fd6a2c5edbaab879ac6742a22e5",
+    "web/web前端/Renderer.js": "c318d960b5562840c16da0bdcadbd854a5f8b80860c93e2f2e89ca313f176048",
+    "web/web前端/NetworkManager.js": "41e83397247d144b00822318d879701b5c609984d5742f25cb8498df3dec198b",
+    "web/web前端/TerritoryWorkerSession.js": "b1df4de597ee0f4d99ea08a961a0d70f6d1a34028c4aeeaf15493c73376f4cf8",
+    "web/web前端/TerritoryWorkerPool.js": "cd845530d2e44715089dff43c94b01895a7f699ed91e4f15ce16ff1dafc81be2",
+    "web/web前端/LocalUndo.js": "8844fce34d440128e0e57982b0903cfe85ddacce62fd4a353aae3f39be7528c7",
+    "web/web前端/OnlineApp.js": "340f7733f59506bfc2d253109e66c444239ca4a4f6a4c0d866cc0bfa7b7da9fb",
+    "docs/verification/multiplayer-20261022/metrics-loop-v3-fixtures-v2-r1.json": "759cae5fd80ec0fba3224b5924aa586d77c4c44c4fc7fe98942733b7d8703d53",
+    "docs/verification/multiplayer-20261022/policy-enumeration-current-v1-r1.json": "f5732173ca01e23c7696b61544ff5f285aef0dc0d87e6c1c3cc4c8ac563ed71c",
+    "web/tools/experiments/live-native-edge-geometry-v1-screen.manifest.json": "e1204d92da2c14b2ff60af582b39ffbe4ff0a339f30070025ef078c70946eef1",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-v3-fixtures-v2-r1\\p3-native-v3-complete-prefix-replay.json": "52ebd089b408ffd27c45353bbe9665c2d63d3a67dcb6beef293b54165c806bf4",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\policy-enumeration-current-v1-r1\\p3-s15-t128-candidates.json": "588ad84a263ea80f473fe7551e2a9040c6334603759bb0a91eb4199a88465e75",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-v3-fixtures-v2-r1\\p4-native-v3-complete-prefix-replay.json": "8d5a69592cf261dbf1de04fde7b5c4bf32cad9019d3edd5fd4f104b6b0de86dc",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\policy-enumeration-current-v1-r1\\p4-s15-t128-candidates.json": "c0c7b4d48e3be92a01cc9d5140423ec4fba20b44f552033c2c031e3698485b4d",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-v3-fixtures-v2-r1\\p5-native-v3-complete-prefix-replay.json": "4af0ce25e542611345a10cb2b4bcd2e978608c763c818af25fae0cbd08bce210",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\policy-enumeration-current-v1-r1\\p5-s15-t128-candidates.json": "32fb11becd20a2024d2220b587a9c26e3579cfb14a248b149268c3f9a389a2cc",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\metrics-loop-v3-fixtures-v2-r1\\p6-native-v3-complete-prefix-replay.json": "9b459bd7c0cecbbdd5089cd9e40c2a5264e2ce61fbd49bb6dad94cd207cf5b7f",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\policy-enumeration-current-v1-r1\\p6-s15-t128-candidates.json": "17653cb489b8711b79e15707dd4f8f70f5aba7a7413ab84cd0ec44376edfb7cf",
+    "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\live-native-edge-geometry-v1-r2-correctness.json": "2d7ec8132f16572605fa896b1b61ab2f02006467037020097c67ac62bf6798a1",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\live-native-edge-geometry-v1-r2\\prepared-roots\\p3-native-v3-real-root.json": "bca9e8f0c83765544b4949790aef6437d1332df8f76a359f2c7a4dbc0c76ab3e",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\live-native-edge-geometry-v1-r2\\prepared-roots\\p4-native-v3-real-root.json": "7c7314dd31f0f66bef4c6a0886cb8dfe65f4b55817324223e2f7b0468d4ec6ea",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\live-native-edge-geometry-v1-r2\\prepared-roots\\p5-native-v3-real-root.json": "596c00f2c3c4692be834c21942df3c6967a33a138dbd34f3108c5390e74ed294",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\live-native-edge-geometry-v1-r2\\prepared-roots\\p6-native-v3-real-root.json": "96726553547500c20a4379e6450aaf8d125c285f18341dd0e0101be870dd0fc6"
+  },
+  "manifestSha256": "e1204d92da2c14b2ff60af582b39ffbe4ff0a339f30070025ef078c70946eef1",
+  "gate": {
+    "pairs": 24,
+    "repeatsPerPlayerMode": 3,
+    "overallMedianRatioAtLeast": 1.05,
+    "overallMedianSavedMsAtLeast": 5,
+    "eachPlayerModeMedianRatioAtLeast": 1,
+    "eachPlayerModeMedianSavedMsAtLeast": 0
+  },
+  "correctnessReceipt": {
+    "path": "C:\\coding\\py\\line game\\docs\\verification\\multiplayer-20261022\\live-native-edge-geometry-v1-r2-correctness.json",
+    "sha256": "2d7ec8132f16572605fa896b1b61ab2f02006467037020097c67ac62bf6798a1"
+  },
+  "latestProgress": {
+    "kind": "PAIR",
+    "count": 24
+  },
+  "expectedCompletion": {
+    "kind": "DONE",
+    "expectedPairs": 24
+  },
+  "workerTerminationExitCode": 1,
+  "workerTerminated": true,
+  "sourcesUnchanged": true,
+  "summary": {
+    "overall": {
+      "pairs": 24,
+      "medianRatio": 1.2077550008326852,
+      "medianSavedMs": 13.016449999999622
+    },
+    "cells": [
+      {
+        "players": 3,
+        "mode": "cold",
+        "pairs": 3,
+        "medianRatio": 0.8948302988298695,
+        "medianSavedMs": -2.0789000000000897
+      },
+      {
+        "players": 3,
+        "mode": "warm",
+        "pairs": 3,
+        "medianRatio": 1.3500067337933526,
+        "medianSavedMs": 4.418100000000095
+      },
+      {
+        "players": 4,
+        "mode": "cold",
+        "pairs": 3,
+        "medianRatio": 1.0804559588596674,
+        "medianSavedMs": 11.816800000000057
+      },
+      {
+        "players": 4,
+        "mode": "warm",
+        "pairs": 3,
+        "medianRatio": 1.2464315013346954,
+        "medianSavedMs": 38.8103000000001
+      },
+      {
+        "players": 5,
+        "mode": "cold",
+        "pairs": 3,
+        "medianRatio": 1.1986822129669916,
+        "medianSavedMs": 12.851599999999507
+      },
+      {
+        "players": 5,
+        "mode": "warm",
+        "pairs": 3,
+        "medianRatio": 1.2448222409335348,
+        "medianSavedMs": 16.457000000000335
+      },
+      {
+        "players": 6,
+        "mode": "cold",
+        "pairs": 3,
+        "medianRatio": 1.2565174271780062,
+        "medianSavedMs": 25.089199999999437
+      },
+      {
+        "players": 6,
+        "mode": "warm",
+        "pairs": 3,
+        "medianRatio": 1.30617330080763,
+        "medianSavedMs": 28.67910000000029
+      }
+    ]
+  },
+  "potentialScreenPass": false,
+  "elapsedBeforeReportWriteMs": 5872.3698,
+  "journal": {
+    "path": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261023\\live-native-edge-geometry-v1-r2\\benefit.jsonl",
+    "sha256": "18aa679d328044a02422cb59530f7f9f4c07806a7a3a6ee6d96af578ff6e694f"
+  }
+}

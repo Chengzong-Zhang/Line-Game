@@ -1,0 +1,20 @@
+{
+  "exitCode": 0,
+  "signal": null,
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "--unhandled-rejections=strict",
+    "C:\\coding\\py\\line game\\web\\tools\\assess-neural-headonly-r3.mjs",
+    "--run-root",
+    "C:\\coding\\py\\line game\\local_artifacts\\neural-terminal-headonly-r3-20261021\\final",
+    "--verification-execution",
+    "C:\\coding\\py\\line game\\local_artifacts\\neural-terminal-headonly-r3-20261021\\final-verification\\verification-execution.json"
+  ],
+  "startedEpochMs": 1792557571471,
+  "endedEpochMs": 1792557574943,
+  "deadlineEpochMs": 1792557625232,
+  "timedOut": false,
+  "assessorSha256": "8277977f644b82ca21ba490e55e09e8924abf8f34a488473b8f7086cc65a993c",
+  "assessmentSha256": "a29b99df7c2234b0f15d41d86c52b06e9d2812db86dd932864108a50fdea8e4f",
+  "executionMode": "Bounded child process; original absolute campaign deadline retained"
+}

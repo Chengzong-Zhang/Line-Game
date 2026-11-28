@@ -1,0 +1,349 @@
+{
+  "status": "PASS_HEX_V5_EXPLICIT_WORKER_CONTRACT",
+  "elapsedMs": 1340,
+  "modelId": "hex-player-search-v5",
+  "candidateSha256": "e19d45b26e5fb7e2783e392993622bede692838043a9cb4d5af91d170f8448b5",
+  "sourceHashes": {
+    "AIWorker.js": "0ef9227bc0deab0042c779db143d4812c4e802a6d3dd2d7160acdd6798f437a8",
+    "AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "GameEngine.js": "a7d62a6212023b94d2e4af028d4676aa080ab51c2473f8087a0b90a3df16eb36",
+    "AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "HexFastSearchAI.js": "04860f6957f226a67c114bac3482c27b3bb6cda332f9fc26c45d6e76193698f8",
+    "HexPlayerRuntime.js": "c065ecf001c9b8aad75fb3de018c13bfeb4e1b0c1b84621291f08daa074b9270",
+    "HexSearchOptions.js": "d82c0402a70156f38ce9504301bb01919c400a594aecaec831a1bb7cfb771f2d",
+    "LocalAIModes.js": "25ea469b575133a7150d3595052d41440536221843994735d4cb2c90328b85b4"
+  },
+  "frozenRuleCompatibility": {
+    "status": "REFERENCED_SIX_CELL_RULE_COMPATIBILITY_SAMPLE",
+    "receiptSha256": "fb928bf48a953de04ea622da60b1e04b1d9fe85a2f18467865e4f4ee5b4715fd",
+    "checkedActions": 1469,
+    "completedGames": 6,
+    "scope": "Default 4/5/6-player hexagon territory-v2, sizes 5 and 7, six selected DEV histories only. No AI decision recomputation, no full-state-space equivalence, no custom-start or 4–6-player triangle strength claim. Existing browser receipts remain bound to their original source hashes."
+  },
+  "rows": [
+    {
+      "count": 4,
+      "size": 5,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "ERROR",
+      "moves": null,
+      "ms": 56.074
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 21,
+      "ms": 27.18
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-policy-v1",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 21,
+      "ms": 21.494
+    },
+    {
+      "count": 5,
+      "size": 5,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 15,
+      "ms": 9.779
+    },
+    {
+      "count": 5,
+      "size": 5,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-policy-v1",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 15,
+      "ms": 7.87
+    },
+    {
+      "count": 6,
+      "size": 5,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 8,
+      "ms": 6.755
+    },
+    {
+      "count": 6,
+      "size": 5,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-policy-v1",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 8,
+      "ms": 6.466
+    },
+    {
+      "count": 4,
+      "size": 7,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 18,
+      "ms": 13.937
+    },
+    {
+      "count": 4,
+      "size": 7,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-policy-v1",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 18,
+      "ms": 15.631
+    },
+    {
+      "count": 5,
+      "size": 7,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 22,
+      "ms": 228.776
+    },
+    {
+      "count": 5,
+      "size": 7,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-policy-v1",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 22,
+      "ms": 18.147
+    },
+    {
+      "count": 6,
+      "size": 7,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 15,
+      "ms": 15.633
+    },
+    {
+      "count": 6,
+      "size": 7,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-policy-v1",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 15,
+      "ms": 15.762
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "boardShape": "hexagon",
+      "requestedModel": "default-v1",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 21,
+      "ms": 9.139
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "boardShape": "hexagon",
+      "requestedModel": "missing",
+      "customStart": false,
+      "type": "ERROR",
+      "moves": null,
+      "ms": 1.648
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-search-v4",
+      "customStart": false,
+      "type": "ERROR",
+      "moves": null,
+      "ms": 0.663
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "boardShape": "triangle",
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "ERROR",
+      "moves": null,
+      "ms": 0.352
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "boardShape": "triangle",
+      "requestedModel": "hex-player-policy-v1",
+      "customStart": false,
+      "type": "ERROR",
+      "moves": null,
+      "ms": 0.332
+    },
+    {
+      "count": 5,
+      "size": 5,
+      "boardShape": "triangle",
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "ERROR",
+      "moves": null,
+      "ms": 0.405
+    },
+    {
+      "count": 5,
+      "size": 5,
+      "boardShape": "triangle",
+      "requestedModel": "hex-player-policy-v1",
+      "customStart": false,
+      "type": "ERROR",
+      "moves": null,
+      "ms": 0.283
+    },
+    {
+      "count": 6,
+      "size": 5,
+      "boardShape": "triangle",
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "ERROR",
+      "moves": null,
+      "ms": 0.267
+    },
+    {
+      "count": 6,
+      "size": 5,
+      "boardShape": "triangle",
+      "requestedModel": "hex-player-policy-v1",
+      "customStart": false,
+      "type": "ERROR",
+      "moves": null,
+      "ms": 0.426
+    },
+    {
+      "count": 4,
+      "size": 6,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "ERROR",
+      "moves": null,
+      "ms": 0.644
+    },
+    {
+      "count": 3,
+      "size": 5,
+      "boardShape": "triangle",
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "ERROR",
+      "moves": null,
+      "ms": 0.434
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "ERROR",
+      "moves": null,
+      "ms": 0.497
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "ERROR",
+      "moves": null,
+      "ms": 0.606
+    },
+    {
+      "count": 6,
+      "size": 5,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 8,
+      "ms": 4.805
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-search-v5",
+      "customStart": true,
+      "type": "RESULT",
+      "moves": 21,
+      "ms": 5.794
+    },
+    {
+      "count": 6,
+      "size": 5,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-search-v5",
+      "customStart": true,
+      "type": "RESULT",
+      "moves": 5,
+      "ms": 59.818
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 0,
+      "ms": 1.17
+    },
+    {
+      "count": 4,
+      "size": 5,
+      "boardShape": "hexagon",
+      "requestedModel": "hex-player-search-v5",
+      "customStart": false,
+      "type": "RESULT",
+      "moves": 0,
+      "ms": 4.588
+    }
+  ],
+  "testSha256": "3b6350c1fe3ddc1125ea43974650383d5a0dda918f697d17b7678ac794397a48",
+  "adapterSha256": "ee727a77089cc0260eae53df6551757a728da155590f8e18cd93b1130529e99f",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\web前端\\tests\\verify-hex-v5-worker.mjs",
+    "--rule-compatibility",
+    "docs/verification/hex-ai-search-v5/DEFAULT_HEX_RULE_COMPATIBILITY_CONTINUED_20261021.json",
+    "--rule-compatibility-sha256",
+    "fb928bf48a953de04ea622da60b1e04b1d9fe85a2f18467865e4f4ee5b4715fd",
+    "--receipt",
+    "docs/verification/hex-ai-search-v5/EXPLICIT_WORKER_SHAPE_GUARD.json"
+  ],
+  "scope": "Actual production handler in an isolated Node Worker thread with controlled local asset fetch; defaults unchanged; native browser and main UI acceptance remain separate; custom starts have functionality coverage only"
+}

@@ -1,0 +1,105 @@
+{
+  "schema": "lifeline-hard-early-comparison-forced-cut-static-review-v1",
+  "reviewer": "multiplayer_ui",
+  "status": "PASS_STATIC_CONDITIONAL_ORACLE_AND_CHECKER_REVIEW_NOT_EXECUTED",
+  "executionAdmitted": false,
+  "tacticalAdoptionStatus": "UNADMITTED",
+  "runId": null,
+  "bindings": [
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-forced-cut-draft.json","bytes":70957,"sha256":"eeffa4e0ea56b9f6a8dde0cac172c3205685592bfa6dc04d065a7f5012d36999"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-tactical-forced-cut-draft.md","bytes":5782,"sha256":"95ac9151f6dfdf99319be8a19ae016ccaab9b6a7a211d1e53e1cd7412c6b0b77"},
+    {"path":"web/tools/experiments/hard-early-comparison-v1-forced-cut-checker.mjs","bytes":26796,"sha256":"cfc08afed6b4ef934b0a0b7897b9c5c416135bc9ac2bf7276690136be1a7ec18"},
+    {"path":"docs/verification/multiplayer-20261022/hard-early-comparison-v1-forced-cut-preparation.md","bytes":4026,"sha256":"2d008189150b179f503b6afb95b1f211bd42bd68c9d754abc13f1413f2d383f6"},
+    {"path":"web/web前端/GameEngine.js","bytes":107430,"sha256":"3b70b69c4c480117a4952b06c279054ec535268b4293b04b4d63f960ac4b0fca"},
+    {"path":"web/web前端/MultiplayerSearch.js","bytes":20093,"sha256":"de2b68377c3297e046d97417c94d4d0df9b5c72d75c32762fc08f9bd6a88108f"},
+    {"path":"web/web前端/MultiplayerHardRollout.js","bytes":21532,"sha256":"436096c1aa2147f589808330bd992e91c5d5eb9815b1c96e70a792fee539853a"},
+    {"path":"web/web前端/MultiplayerHardRuntime.js","bytes":4538,"sha256":"252452374945f9dcbb963a8201b83b163dbb8f8218542704aa20541c93f03c43"},
+    {"path":"web/web前端/MultiplayerHardValue.js","bytes":1976,"sha256":"53f1f6f6d515538d73e31393e814b7b2e02c0fde8093d30142c1aaa1222247fb"},
+    {"path":"web/web前端/ThreePlayerRuntime.js","bytes":3186,"sha256":"9308d4cd4c0cbef3f656b36cf4af9df54961b74cd6166a53d3b59fdde85f49d8"},
+    {"path":"web/web前端/assets/research-ai/three-player-policy-v1.json","bytes":2354,"sha256":"8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794"},
+    {"path":"web/web前端/ThreePlayerSearchOptions.js","bytes":522,"sha256":"299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87"},
+    {"path":"web/web前端/AIEngine.js","bytes":21922,"sha256":"e4305b1fa918482863995cd7c235daf610faa25dfc23e073746ffb27fc508380"},
+    {"path":"web/web前端/MultiplayerHardFallback.js","bytes":9256,"sha256":"0df510a7455f94c64d1d77db61b0acc31e14fefea661e83b2eb1c3e47e46a753"},
+    {"path":"web/web前端/AIStateProtocol.js","bytes":2692,"sha256":"bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2"},
+    {"path":"web/tools/experiments/hard-early-comparison-v1-candidate.mjs","bytes":17489,"sha256":"fdc0f1cef15ea72d75cb0452b51bce16e0515706d46ba5bc85d41a708caf6e33"}
+  ],
+  "method": "Independent manual rule/coordinate/edge review during construction, followed by source and fixed JSON/Markdown readback. Metadata checks parse and compare literal JSON fields and hash file bytes only. No game module, constructor, checker, transformation, board traversal program, search or scalar certificate was invoked by this reviewer.",
+  "mustFixFindings": [],
+  "fixedDocumentReview": {
+    "states": 9,
+    "allPlayerMoveDomains": 27,
+    "branches": 3,
+    "explicitActionsAcrossBranches": 8,
+    "moveActionsAcrossBranches": 7,
+    "passActionsAcrossBranches": 1,
+    "literalCurrentStateHashChecksMatched": 9,
+    "literalActionHistoryLinksMatched": 8,
+    "literalMoveAppendPhysicalAndNextSeatChecksMatched": 7,
+    "fixtureSourceHashBindingsMatched": 8,
+    "findings": [
+      "The size6 triangle has 21 points. Its declared occupied points and explicit edges match the independently reviewed physical state. Node targets, root-neighbor protection, own-line promotion, enemy-line attack, blocking rays and post-attack crawl are accounted for in all live domains; this does not establish natural reachability.",
+      "Complete BLACK roots are D=(1,2), G=(3,1), and PASS. D has unique actual responses WHITE(0,2), PURPLE(0,3), BLACK(3,1), then native automatic skips WHITE/PURPLE/BLACK. Its declared terminal occupation and V3 areas are 9/3/7, BLACK winner.",
+      "G and root PASS automatically skip WHITE, then PURPLE has the unique MOVE(2,0). All three players then have empty MOVE domains; declared terminal areas are 3/3/13, PURPLE winner. PURPLE is a later seat but this is one actual response. D requires three actual responses.",
+      "The non-current WHITE domain after D-WHITE(0,2) correctly includes attack(1,1). The actual current PURPLE domain remains only(0,3). The intermediate D-W02-P03 state is live with BLACK MOVE(3,1), not a terminal draw.",
+      "G and PASS terminal occupations coincide but their PURPLE edges differ: 16 versus17 edges, with long edge1,3|4,0 only in PASS. Neither terminal contains2,0|5,0: before attack cleanup BLACK nodes block that connection, and later crawl stops at PURPLE(4,0). Separate literal states and histories retain this distinction.",
+      "The final D attack(3,1) connects to BLACK(0,1),(2,1),(3,0). The first connection crosses own LINE(1,1) and own NODE(2,1), adding an explicit long edge without adding occupied cells. PURPLE retains its alternate root path through(3,2),(2,2),(1,3),(0,3).",
+      "All selected MOVE successors have physical occupation distinct from earlier history within their branch. The fixed history is only the synthetic source hash plus the branch's actual MOVE hashes. No earlier play is invented. PASS adds neither history nor turnCount.",
+      "The nine literal current-state hashes match the declared actor, occupied triples and edge arrays. Each of seven MOVE append hashes instead names the next seat before automatic skipping; all eight transition histories extend or preserve the declared prior history correctly.",
+      "Terminal D counters are current BLACK/revision4/turn4/skips3/history5; terminal G is PURPLE/2/2/3/3; terminal PASS is PURPLE/2/1/3/2. Automatic skips do not increment revision, turn or history.",
+      "The terminal empty points are board-boundary points, so they cannot create extra friendly enclosed area. Remaining non-owned occupied points are enemies. The stated V3 terminal scores equal occupied counts."
+    ]
+  },
+  "checkerSourceReview": {
+    "status": "PASS_STATIC_INTERFACE_AND_FAIL_CLOSED_REVIEW_NOT_CALLED",
+    "findings": [
+      "The checker imports only node:assert/strict and exports a callable function. It does not load or transform the game at top level. Its future runner must provide the actual same-side GameEngine/AIEngine/Search/Fallback/Runtime closure and bound V1 asset.",
+      "Fresh sources use the native GameEngine and restoreState with the fixed physical source, real history and invalidated territory cache. Native method/prototype checks reject own overrides of the checked rule methods. Every branch uses actual playMove/skipTurn, native full getLegalMoves for each player, current and pre-auto-skip native hashes, native territory scoring and winner calculation.",
+      "All nine states are covered by the three independently reset branches. Each actual response must have exactly the stated unique MOVE. The checker verifies full occupation, empty domain, edges, counters, history, legal domains, area and winner, and recomputes auto-skip bookkeeping from the observed native domains without replacing rule methods.",
+      "The helper calls createHardRuntimeV2 and getTopMoves exactly once per baseline/candidate request. It asserts the V1 lineage, actual HardDeadlineFallbackV2 prototype, searchV4=false, default650ms, topN5, all three roots including PASS, null candidateCap/rootPriors and minimumImprovement.02. It retains reference horizons12/24 and candidate horizons0/12/24.",
+      "Runtime fields and returned packet expectations match the bound Runtime, Rollout and candidate text-transform source. Complete phase coverage, all three returned roots, D selection, final root scores/margins, four baseline or six candidate completed comparisons, and candidate C0/C12/C24 counts are required. All roots are nonterminal immediately after application, so later wins cannot satisfy an immediateTerminalWin assertion.",
+      "The source is captured before factory/request use and checked immediately in finally before any new legality probe. Own keys, descriptors, references, deep values, prototype, saveState and serialized state are compared. This distinguishes request mutation from legitimate later probe restoration of edge Set references.",
+      "Timeout, partial enumeration/publication, fallback change, scoring interruption, failed assertion, record failure or unexpected exception cannot produce the final PASS_FORCED_CUT_UNITS return. The helper does not catch and relabel them. The caller-supplied checkBudget remains cooperative; a separately bounded outer runner is still required.",
+      "Completed runtime receipts retain both anytimePhases and completedPhases plus candidate comparisonCounts and publishedPacket. Baseline-absent fields are explicitly null with a field-name explanation. The actual packet is asserted before a clone encodes the known PASS baseScore=-Infinity as a string with its JSON pointer. Recursive receipt validation rejects unexpected nonfinite numbers, undefined values, array holes and unsupported objects.",
+      "No assertion conflates the G/PASS physical coincidence with equal explicit-edge hashes or a fixed canonical-cache hit count. The prepared runtime return remains a unit result only; wholeSuiteResult, executionAdmission, strengthEvidence, greedyFailureEvidence and timingQualification are false."
+    ],
+    "moduleIdentityBoundary": "Function/prototype/interface checks do not authenticate source bytes. The future admitted runner must establish exact fixture, policy and complete module-closure bindings. This helper and this review are not that runner or execution manifest.",
+    "h0Boundary": "The checker is prepared to compare native node/coverage/reach metrics with the fixed table and compute future h0 values. This reviewer read that wiring and the scope language but did not rerun the new exponential bounds or any old Taylor certificate. The existing h0 analysis is attributed to training with data cross-check; it already favors D and is not a greedy-failure counterexample."
+  },
+  "preservedReviewHistory": [
+    {"issue":"The initial D-W02-P03 proposal omitted legal BLACK(3,1) and called8/3/8 terminal.","resolution":"Withdrawn before fixture execution; extended to D-W02-P03-B31 and natural9/3/7 terminal. The fixed draft retains this correction."},
+    {"issue":"The proposed non-current WHITE domain afterDW omitted attack(1,1).","resolution":"The fixed draft records WHITE={(1,1)}; the actual PURPLE continuation is unaffected."},
+    {"issue":"G and PASS losing terminals were initially conflated as one state.","resolution":"Distinct PURPLE long-edge sets, state hashes and histories are retained."},
+    {"issue":"The first checker receipt omitted native anytime-phase coverage and candidate publication detail.","resolution":"The bound26796-byte checker preserves these records and explicit JSON encoding of the known PASS negative-infinity baseScore."}
+  ],
+  "preparationNoteReview": {
+    "result": "NO_SCOPE_EXPANSION_FOUND",
+    "findings": [
+      "The final note precisely distinguishes G/PASS long edges, seat distance versus actual responses, size6 V1 versus size9 V4/V2, and nonterminal roots versus later wins.",
+      "The B31 omission and non-current WHITE move correction remain visible. Natural reachability, completed timed requests and tactical adoption are not claimed.",
+      "The independent greedy-failure case, full suite, protocol, manifest, run identity and bounded parent remain open. Existing performance gates and NOT_RUN status are retained."
+    ]
+  },
+  "reviewExecutionCounts": {
+    "gameImports": 0,
+    "gameConstructors": 0,
+    "gameActions": 0,
+    "gameHelpers": 0,
+    "transformCalls": 0,
+    "checkerCalls": 0,
+    "scriptedGeometryOrLegalEnumeration": 0,
+    "aiRequests": 0,
+    "scalarCertificateRuns": 0,
+    "timedRequests": 0,
+    "reviewerSyntaxChecks": 0,
+    "literalJsonAndFileMetadataReadback": true
+  },
+  "separatelyReportedSyntaxCheck": {
+    "reportedBy": "root",
+    "targetSha256": "cfc08afed6b4ef934b0a0b7897b9c5c416135bc9ac2bf7276690136be1a7ec18",
+    "command": "node --check web/tools/experiments/hard-early-comparison-v1-forced-cut-checker.mjs",
+    "reportedExitCode": 0,
+    "independentlyRepeatedByThisReviewer": false,
+    "meaning": "Checker parsing only, not import, native validation or runtime execution."
+  },
+  "claimBoundary": "Independent static conditional rule oracle and checker-source review only. No real game or Runtime PASS, timing result, strength preservation, training benefit, natural play prefix, greedy-failure oracle, suite admission or product qualification follows. Existing frozen sources and evidence were not edited by this review."
+}

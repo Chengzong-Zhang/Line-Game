@@ -1,0 +1,233 @@
+{
+  "status": "PASS_EXACT_DEPENDENCY_CACHE_AND_REAL_MOVE_REUSE",
+  "hashes": {
+    "baseline": "b97a09d18c701ca5290fe993f582152ddc38fa3144307603f1056f2edeac14d0",
+    "current": "12cf2b1aceaca16e252972d515e4c82f5fbe7038424ed2156a779613dd83ea3c"
+  },
+  "counters": {
+    "exactRaw": 110,
+    "exactBfs": 127,
+    "fullPositions": 48,
+    "normalMoves": 16,
+    "skips": 4,
+    "resignations": 4,
+    "restores": 12,
+    "temporaryMoves": 4
+  },
+  "actualMoveReuse": [
+    {
+      "fixture": "triangle-15-two",
+      "turn": 21,
+      "point": [
+        3,
+        0
+      ],
+      "rawHits": 0,
+      "bfsExactHits": 5,
+      "bfsDependencyHits": 0,
+      "bfsMisses": 41
+    },
+    {
+      "fixture": "triangle-15-two",
+      "turn": 22,
+      "point": [
+        13,
+        1
+      ],
+      "rawHits": 0,
+      "bfsExactHits": 6,
+      "bfsDependencyHits": 0,
+      "bfsMisses": 44
+    },
+    {
+      "fixture": "triangle-15-two",
+      "turn": 23,
+      "point": [
+        2,
+        5
+      ],
+      "rawHits": 0,
+      "bfsExactHits": 0,
+      "bfsDependencyHits": 0,
+      "bfsMisses": 48
+    },
+    {
+      "fixture": "triangle-15-two",
+      "turn": 24,
+      "point": [
+        12,
+        0
+      ],
+      "rawHits": 1,
+      "bfsExactHits": 6,
+      "bfsDependencyHits": 0,
+      "bfsMisses": 19
+    },
+    {
+      "fixture": "triangle-15-three",
+      "turn": 16,
+      "point": [
+        0,
+        1
+      ],
+      "rawHits": 4,
+      "bfsExactHits": 12,
+      "bfsDependencyHits": 0,
+      "bfsMisses": 20
+    },
+    {
+      "fixture": "triangle-15-three",
+      "turn": 17,
+      "point": [
+        2,
+        10
+      ],
+      "rawHits": 4,
+      "bfsExactHits": 12,
+      "bfsDependencyHits": 0,
+      "bfsMisses": 12
+    },
+    {
+      "fixture": "triangle-15-three",
+      "turn": 18,
+      "point": [
+        11,
+        1
+      ],
+      "rawHits": 0,
+      "bfsExactHits": 10,
+      "bfsDependencyHits": 0,
+      "bfsMisses": 68
+    },
+    {
+      "fixture": "triangle-15-three",
+      "turn": 19,
+      "point": [
+        2,
+        1
+      ],
+      "rawHits": 0,
+      "bfsExactHits": 12,
+      "bfsDependencyHits": 0,
+      "bfsMisses": 67
+    },
+    {
+      "fixture": "hexagon-9-six",
+      "turn": 73,
+      "point": [
+        13,
+        0
+      ],
+      "rawHits": 0,
+      "bfsExactHits": 0,
+      "bfsDependencyHits": 6,
+      "bfsMisses": 215
+    },
+    {
+      "fixture": "hexagon-9-six",
+      "turn": 74,
+      "point": [
+        10,
+        3
+      ],
+      "rawHits": 0,
+      "bfsExactHits": 0,
+      "bfsDependencyHits": 0,
+      "bfsMisses": 229
+    },
+    {
+      "fixture": "hexagon-9-six",
+      "turn": 75,
+      "point": [
+        11,
+        12
+      ],
+      "rawHits": 0,
+      "bfsExactHits": 0,
+      "bfsDependencyHits": 6,
+      "bfsMisses": 231
+    },
+    {
+      "fixture": "hexagon-9-six",
+      "turn": 76,
+      "point": [
+        6,
+        13
+      ],
+      "rawHits": 0,
+      "bfsExactHits": 12,
+      "bfsDependencyHits": 0,
+      "bfsMisses": 225
+    },
+    {
+      "fixture": "hexagon-15-six",
+      "turn": 73,
+      "point": [
+        15,
+        4
+      ],
+      "rawHits": 10,
+      "bfsExactHits": 12,
+      "bfsDependencyHits": 0,
+      "bfsMisses": 22
+    },
+    {
+      "fixture": "hexagon-15-six",
+      "turn": 74,
+      "point": [
+        28,
+        5
+      ],
+      "rawHits": 0,
+      "bfsExactHits": 0,
+      "bfsDependencyHits": 0,
+      "bfsMisses": 210
+    },
+    {
+      "fixture": "hexagon-15-six",
+      "turn": 75,
+      "point": [
+        23,
+        16
+      ],
+      "rawHits": 0,
+      "bfsExactHits": 12,
+      "bfsDependencyHits": 0,
+      "bfsMisses": 198
+    },
+    {
+      "fixture": "hexagon-15-six",
+      "turn": 76,
+      "point": [
+        12,
+        25
+      ],
+      "rawHits": 0,
+      "bfsExactHits": 12,
+      "bfsDependencyHits": 0,
+      "bfsMisses": 198
+    }
+  ],
+  "checks": [
+    "complete raw inputs, explicit empty contour, changed enemy/node, and caller mutation isolation",
+    "BFS copied buffers, remote disconnected obstacle reuse, newly opened channel invalidation, Set types, ordered topology changes",
+    "2/3/6-player full ordered territory results, real moves, skips, resignation, full-history separation, restore and temporary search states"
+  ],
+  "scope": "Exact dependency-cache verification; reuse counters are not latency measurements.",
+  "memoryBounds": {
+    "rawHits": 0,
+    "rawMisses": 100,
+    "bfsExactHits": 0,
+    "bfsDependencyHits": 0,
+    "bfsMisses": 120,
+    "geometryChanges": 0,
+    "rawEntries": 64,
+    "rawKeyCharacters": 1024,
+    "rawCoordinateUnits": 0,
+    "bfsEntries": 12,
+    "bfsObstacleGroups": 12,
+    "bfsKeyCharacters": 40,
+    "bfsNumericUnits": 734
+  },
+  "verifierSha256": "c0a5a40ae94953b9f1ccb71edde10cdc57f95a05b27c0898416b335d56a8e4d5"
+}

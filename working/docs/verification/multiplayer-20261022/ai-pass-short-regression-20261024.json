@@ -1,0 +1,81 @@
+{
+  "schema": "lifeline-ai-pass-short-regression-v1",
+  "status": "PASS_CURRENT_SOURCE_SHORT_REGRESSION",
+  "recordedAt": "2026-10-24T23:10:48.1223863+08:00",
+  "workingDirectory": "C:\\coding\\py\\line game",
+  "execution": "six PASS checks ran in independent parallel Node processes; one 15x15 boundary check then ran separately; every process exited 0",
+  "checks": [
+    {
+      "command": "node \"web/web前端/tests/verify-minimax-voluntary-pass.mjs\"",
+      "exitCode": 0,
+      "wallSeconds": 1.2776446,
+      "status": "PASS_VOLUNTARY_MINIMAX_PASS",
+      "summary": "territory-v2/v3 root PASS and recursive PASS; actual Worker returns PASS with legal placements; exact terminal area and source state preserved"
+    },
+    {
+      "command": "node \"web/web前端/tests/verify-model-free-voluntary-pass.mjs\"",
+      "exitCode": 0,
+      "wallSeconds": 1.1745001,
+      "status": "PASS_MODEL_FREE_VOLUNTARY_PASS",
+      "summary": "PASS remains in the legal policy output with six legal placements; high and low PASS priors preserve ranking"
+    },
+    {
+      "command": "node \"web/web前端/tests/verify-model-free-worker-pass.mjs\"",
+      "exitCode": 0,
+      "wallSeconds": 1.1665245,
+      "status": "PASS_MODEL_FREE_WORKER_ROUTE",
+      "summary": "actual Worker route returns ModelFree PASS and binds cache identity 20261024-model-free-pass2"
+    },
+    {
+      "command": "node \"web/web前端/tests/verify-multiplayer-safe-pass.mjs\"",
+      "exitCode": 0,
+      "wallSeconds": 2.3435846,
+      "status": "PASS_MULTIPLAYER_SAFE_PASS",
+      "summary": "16 territory-v2/v3 x 3/4/5/6 players x Easy/Medium cases; unique-win terminal PASS and draw fallback"
+    },
+    {
+      "command": "node \"web/web前端/tests/verify-worker-terminal-winning-pass.mjs\"",
+      "exitCode": 0,
+      "wallSeconds": 1.7913552,
+      "status": "PASS_WORKER_TERMINAL_WINNING_PASS",
+      "summary": "Greedy, MCTS, legacy neural PUCT and multiplayer Easy p3-p6; win/draw/ordinary controls, unsupported model rejection, READY ordering and source preservation"
+    },
+    {
+      "command": "node \"web/web前端/tests/verify-local-ai-session.mjs\"",
+      "exitCode": 0,
+      "wallSeconds": 1.5060995,
+      "status": "PASS_LOCAL_AI_SESSION",
+      "summary": "actual Controller AI PASS application and rejection path; 15-second total request bound and multiplayer READY decision bound are source-asserted"
+    },
+    {
+      "command": "node \"web/web前端/tests/verify-ai-search-15.mjs\"",
+      "exitCode": 0,
+      "wallSeconds": 4.015497,
+      "status": "PASS_TWO_PLAYER_15_DEPTH2_STATE_AND_RANKING",
+      "summary": "single local measurement 3295.724ms; 22 legal-move scans, zero speculative UI snapshots, rule/replay state preserved; this is not a universal latency guarantee"
+    }
+  ],
+  "sourceHashes": {
+    "AIEngine.js": "fd43cd3053a0b92569a4d26524a036f45a2920271cc06a49ef0200aec07ffabf",
+    "ModelFreeAI.js": "0c3aaebd0ede1b7b6c00c7757301c12ed5bfd16bcfee3fc3b8dbe7e20b430627",
+    "AIWorker.js": "4ce952a544111fdfba3e786992023e48665973257ae1669a4ff8c378584ae8b6",
+    "OnlineApp.js": "b341f99dab286c1f164965d5442447d2d4eba6cfda5e918dcf27a6673cabc67d",
+    "MultiplayerRuntime.js": "1893d77350363b9c31d2a29a21adb3cbee87122160ba40ab24d68495221f22d9",
+    "MultiplayerStandardDefense.js": "7e488f0c4cac8f1f57298f8a2518adb8aed235472f1f4e2e886c8f7c12292239"
+  },
+  "verifierHashes": {
+    "verify-minimax-voluntary-pass.mjs": "97d6c1f80d8f814421dede2105029fe4d58d2db2f0cb1156de79de86a0ea506d",
+    "verify-model-free-voluntary-pass.mjs": "220edb3c0974b7a6e9308f948fdd5b26cef50864e5f3c88e0db18a9f85bfe4cb",
+    "verify-model-free-worker-pass.mjs": "30d0fb7fc6465d9f4f339378f267d8809b5a8b275ec62811e4de7741009dae72",
+    "verify-multiplayer-safe-pass.mjs": "f260a2e19e8a8d254c369dbfa846c5c9c2a3b4ccbb6df5a7e54e249c3b572c64",
+    "verify-worker-terminal-winning-pass.mjs": "7a2fab9452e363294378cdda346a2e79229322dc42054b57f118fe0a93dbf897",
+    "verify-local-ai-session.mjs": "19d9d70189e83a4fe6f220afe4f2c4bed1c1870269638df630d04b241de9cccd",
+    "verify-ai-search-15.mjs": "c58361b2a7a87ba9e139ea801d37a1bb861cf70fdb029ce3896efc7abe71cbf6"
+  },
+  "boundaries": [
+    "All normal 2-6 player Worker routes have the certain immediate unique-win terminal PASS gate.",
+    "General nonterminal strategic PASS is established for two-player Minimax, structurally available to ModelFree, and witnessed once for three-player Hard; Easy/Medium have no general nonterminal PASS claim.",
+    "Controlled Node and Controller tests do not establish real browser Worker scheduling, device latency, overall playing strength, win rate, deployment or release."
+  ],
+  "closedExperimentUntouched": "hard-early-comparison-v1-r1"
+}

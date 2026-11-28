@@ -1,0 +1,19 @@
+{
+  "configSha256": "25cb748c0f69826ecaf888c15559c519f5157a89eb68c59d21b1074447560a84",
+  "candidateSha256": "e19d45b26e5fb7e2783e392993622bede692838043a9cb4d5af91d170f8448b5",
+  "baselineSha256": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+  "toolHashes": {
+    "evaluate-hex-v5.mjs": "c1acf6dc1cf85b6cee91580be3c4cd2656876771d078ab6ea0c387276372d36c",
+    "hex-v4-arena-lib.mjs": "f9793786b147e0665aaf8fe6cdb89a66093779df240ffbaabdbd96bea9fc17d4",
+    "three-player-arena-lib.mjs": "4cc3c30f82d4881c7c72e1e29a342bd62d938abde0e80292ab3b38401173a56b",
+    "verify-hex-v5-arena.mjs": "ce555849dfb1fbd81588f17b2556bde441ced8cce91698588f0c3c9dc9fa6629"
+  },
+  "ruleHashes": {
+    "GameEngine.js": "a3f90baa9a3ab3a3e5462d974834fa5cfceeb0cabddb6a242eaa205cc1f2cbfc",
+    "AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "HexPlayerAI.js": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+    "HexSearchAI.js": "04860f6957f226a67c114bac3482c27b3bb6cda332f9fc26c45d6e76193698f8"
+  },
+  "id": "0bdbbd2c0fb427ed2ab72fbfb4a2fe94ea65806e3679213f626d24d0d1be93c9",
+  "integrity": "a7442789462ea31298e1db15d3e8f407bbbdc85d315aba3060657a6e244035ee"
+}

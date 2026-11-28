@@ -1,0 +1,88 @@
+{
+  "schema": "lifeline-lazy-gnn-argmax-independent-receipt-audit-v1",
+  "status": "PASS_SOURCE_INPUT_COVERAGE_RECEIPT_AUDIT",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\coding\\py\\line game\\web\\tools\\experiments\\audit-lazy-gnn-argmax-v1.mjs",
+    "docs/verification/multiplayer-20261022/lazy-gnn-argmax-independent-v1.json"
+  ],
+  "auditorSha256": "96480a7a57265f835d268309cafa38f58e7b3d43f9d13c735f081a892abdb0d7",
+  "auditedAt": "2026-10-22T22:40:22.670Z",
+  "evidenceHashes": {
+    "docs/verification/multiplayer-20261022/lazy-gnn-argmax-quick-v1.json": "904b8698eff16c687915cd23218b769f1fc79c5f6d0e9bb69b26d00bf1b49de7",
+    "docs/verification/multiplayer-20261022/lazy-gnn-argmax-all-v1.json": "adf0f3b858318ba8866cce595748c84bd3c9c21e40caebc2596ccf3dadc01b7a",
+    "web/tools/experiments/MultiplayerLazyGnnArgmaxV1.mjs": "da39cd8292f964ce8c1f2a491e424e7b606fa6c80e1ca0e7a4498e7a819379c6",
+    "web/tools/experiments/verify-multiplayer-lazy-gnn-argmax-v1.mjs": "634de1a58d4c47ae521418da469db087e1f04c7010828b88d15b333b6017cefe",
+    "web/web前端/MultiplayerModel.js": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+    "web/web前端/ResearchAI.js": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+    "web/web前端/GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "web/web前端/MultiplayerSearch.js": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+    "web/web前端/AIEngine.js": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+    "web/web前端/AIStateProtocol.js": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+    "local_artifacts/multiplayer-20261022/training-rollout-v1/parity-probes.json": "8d9d1f965fbd89659e04909c0644eb8533b269e64af4a809cc1159e90ea675f4",
+    "local_artifacts/multiplayer-20261022/latency/fixtures.json": "9cd6abefc205abc09f28e30a3797642d0b12cca70632e77786173618606c142e",
+    "local_artifacts/multiplayer-20261022/training-rollout-v1/candidates/step-000075/multiplayer-ultimate-v1.f32": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a"
+  },
+  "sourcesVerified": 8,
+  "inputsVerified": 3,
+  "summary": {
+    "quick": {
+      "checks": 30,
+      "realProbes": 8,
+      "lateFixtures": 4,
+      "syntheticChecks": 18,
+      "players": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "sizes": [
+        5,
+        15
+      ],
+      "elapsedMs": 1596.8049,
+      "recordedNearTieFallbacks": 4
+    },
+    "all": {
+      "checks": 118,
+      "realProbes": 88,
+      "lateFixtures": 12,
+      "syntheticChecks": 18,
+      "players": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "sizes": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "elapsedMs": 7037.398300000001,
+      "recordedNearTieFallbacks": 4
+    }
+  },
+  "uniqueCases": 118,
+  "recordedAssertionsReviewed": [
+    "Unmasked forward equals all original Float32 logit bits and exact value/PASS scalars.",
+    "Returned point equals original normalized-prior argmax, including subnormal distinct logits rounded to a prior tie.",
+    "Complete history remains visible to native legality; highest-logit Superko and no-legal-placement cases are covered.",
+    "Caller rule state and object references survive successful, interrupted and rejected calls.",
+    "One empty legal-mask evaluation; full original distribution only on the explicit near-tie fallback; no prior is returned."
+  ],
+  "limits": [
+    "File-only independent verification of existing receipts and their checked assertion scope; no repeated inference.",
+    "Quick cases are a subset of all; 30 + 118 is not 148 independent cases.",
+    "Execution duration is not a response latency comparison. No performance, strength, training, production admission or integration claim."
+  ]
+}

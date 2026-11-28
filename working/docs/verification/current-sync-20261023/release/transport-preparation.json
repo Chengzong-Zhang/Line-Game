@@ -1,0 +1,30 @@
+{
+  "status": "PREPARED_NOT_UPLOADED",
+  "release_id": "web-current-sync-20261023",
+  "artifactHashes": {
+    "frontend-overlay.zip": "1b2cc40a0111aeb36b8fd56711e0070fd248c2af2ce7d57b1f5032ce1db34de4",
+    "release-manifest.json": "95a63d0ae90a819319a2561f6f94e2dae42cd313a313d037127075fe39ea102f",
+    "bundle-receipt.json": "8f6e86841d62f376927684800590066a205db8ec934668db1c79a1f92a908c48",
+    "atomic_frontend_release.py": "49525fe31720e5abcaaa26a4aea2b957cc58ca177dec8c72a8f65cea0fec0fe4",
+    "remote-release.py": "1e8d29a95ce4a8bedd9dc1917681d0056f56c602da4ea7f5da5f6659f590f785",
+    "server-GameEngine.js": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+    "backend/preflight-wechat-engine.py": "45a3faee5c63c04d04c2d630d2cb19573c085cdd1779a7626512d5cca1a6e02b",
+    "backend/guard-wechat-engine.py": "9b59a2ea323a966b9382bb602619bb28933dce716beddea493be879aaae0f260",
+    "backend/compare-service-engine.mjs": "20121f726d3e64d79dcbf0368fd26b49b684629ace372863ea6982b55eee4a31",
+    "backend/profile-source-baseline.json": "484e3d2d65d4fefde6220ff5283f5de3937c3b590ddba288f5f18eb1fcd7e76d",
+    "backend/server-regression.json": "c91d9513b399a2908adbab38a1d5bafdeb77d92efa2dccedddde2ac0dad60f06",
+    "backend/bind-collector-site.py": "b3e33c8386b94b782ea3c5907425c98237ccce4ab7b3f0f4b6cf8c212439192b",
+    "backend/profile-release-lock.py": "52c184d65ab21dcb4fb941b75298439b4c8d8f2df3c8737de7f8e68ca0798674",
+    "backend/replace-wechat-engine.py": "9f3627e85ff8871302e2b51b35162fe1ae48e6880970174d884e438adfda3969"
+  },
+  "collectorArtifactHashes": {
+    "bundle.zlib": "22a327e876166a0c1f673815666caf4e258228351b731a8bcc9355d0625a7637",
+    "activate.py": "8ae977d5debf4890163b67d06b3375a44e5c72480b9a70db5e73c480debcd5e3",
+    "unpack.py": "a51c5678fb40e5267e0abd1f3c9d0d84193fc72a9526b4bf5817dfab8f17cbf3",
+    "launch.py": "76ba1ecb4392c51515d1309d08a56dec2d2b2b7df988746ae43a545486dd242c"
+  },
+  "bootstrapSha256": "7376e0c16dd2313c6243d6352ad326a3b3e22db9aa1ac97708942da49086c208",
+  "runnerSha256": "f2f7a5ab4cf6a9504d893180f6dd5741f1a9818078827dc263ef460e7e29a422",
+  "credentialsReadOrStored": false,
+  "interactiveAuthenticationRequired": true
+}

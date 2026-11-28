@@ -1,0 +1,20 @@
+// Reuse the bounded native-decision harness, binding the precise predecessor.
+import assert from 'node:assert/strict';
+import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const original=await readFile(new URL('./benchmark-hard-deferred-root-v1.mjs',import.meta.url));
+let source=original.toString();
+const replace=(from,to)=>{assert.equal(source.split(from).length,2,from);source=source.replace(from,to);};
+replace("'./hard-deferred-root-v1.manifest.json'","'./hard-line-geometry-v1.manifest.json'");
+replace("import('./MultiplayerHardDeferredRootRuntime.generated.mjs')","import('./MultiplayerHardLineGeometryRuntime.generated.mjs')");
+replace("import('./MultiplayerHardHeuristicRuntimeV2.generated.mjs')","import('./MultiplayerHardDeferredRootRuntime.generated.mjs')");
+replace('node benchmark-hard-deferred-root-v1.mjs','node benchmark-hard-line-geometry-v1.mjs');
+replace("'lifeline-hard-deferred-root-bounded-latency-v1'","'lifeline-hard-line-geometry-bounded-latency-v1'");
+replace("predecessorHarnessSha256: '2ecc39e02ca69461db88a0481d297576cd7c7ec2f7ed465dc152cd84e6a59a0a'",`predecessorHarnessSha256: '${sha(original)}'`);
+replace("'frozen Hard v2 versus deferred-root-only candidate'","'frozen deferred-root Hard versus exact line-geometry cache candidate'");
+const target=new URL('./benchmark-hard-line-geometry-v1.mjs',import.meta.url);
+const old=await readFile(target).catch(e=>e.code==='ENOENT'?null:Promise.reject(e));
+if(old)assert.equal(sha(old),sha(source),'Preserve earlier generated harness');
+else await writeFile(target,source,{flag:'wx'});
+console.log(JSON.stringify({status:'PREPARED_NOT_RUN',sha256:sha(source),predecessorSha256:sha(original)}));

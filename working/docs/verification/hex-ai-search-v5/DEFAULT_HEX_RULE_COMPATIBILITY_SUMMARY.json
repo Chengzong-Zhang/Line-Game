@@ -1,0 +1,45 @@
+{
+  "schema": "lifeline-hex-v5-default-rule-compatibility-summary-v1",
+  "status": "PASS_SIX_CELL_REPLAY_SAMPLE",
+  "sourceSha256": "a7d62a6212023b94d2e4af028d4676aa080ab51c2473f8087a0b90a3df16eb36",
+  "frozenSourceSha256": "a3f90baa9a3ab3a3e5462d974834fa5cfceeb0cabddb6a242eaa205cc1f2cbfc",
+  "receipts": [
+    {
+      "path": "docs/verification/hex-ai-search-v5/DEFAULT_HEX_RULE_COMPATIBILITY_20261021.json",
+      "sha256": "9184ecc9331289af5089fe8af3cdc3fa918a00f163c0a930a3b8fb5e4a43773d",
+      "status": "INCOMPLETE_HARD_TIME_LIMIT",
+      "elapsedMs": 30035,
+      "completedGames": 4,
+      "checkedActions": 719
+    },
+    {
+      "path": "docs/verification/hex-ai-search-v5/DEFAULT_HEX_RULE_COMPATIBILITY_CONTINUED_20261021.json",
+      "sha256": "fb928bf48a953de04ea622da60b1e04b1d9fe85a2f18467865e4f4ee5b4715fd",
+      "status": "PASS_SIX_CELL_REPLAY_SAMPLE",
+      "elapsedMs": 23790,
+      "completedGames": 6,
+      "checkedActions": 1469
+    }
+  ],
+  "execution": {
+    "workerHardLimitMsPerInvocation": 30000,
+    "watchdog": "Independent parent Node thread terminates replay worker at 30000 ms; reported wall time includes termination and receipt preparation.",
+    "firstStatus": "INCOMPLETE_HARD_TIME_LIMIT",
+    "acceptedPriorUnits": 4,
+    "recomputedPriorCompleteUnits": 0,
+    "continuedUnits": 2,
+    "interruptedUnit": "n7-c5-black-p0-single",
+    "interruptedUncommittedProgressDiscarded": 300,
+    "continuedWallMs": 23790
+  },
+  "completedGames": 6,
+  "checkedActions": 1469,
+  "comparedStates": 1481,
+  "legalSets": 1475,
+  "automaticSkipTransitions": 159,
+  "sourceDrift": false,
+  "checkMethod": "All 33 enumerable engine-owned data fields compared after every accepted action, complete legal move list at every state, terminal canonical areas and polygons plus stored game areas and winner; implicit and explicit hex initial state compared.",
+  "staticReview": "Default count>=4 still resolves to hexagon; default vertices and occupied seats unchanged; ten adjacency/protection/hash/turn/skip/resign methods unchanged; new triangle symmetry branch follows the hex early return.",
+  "scope": "Default 4/5/6-player hexagon territory-v2, sizes 5 and 7, six selected DEV histories only. No AI decision recomputation, no full-state-space equivalence, no custom-start or 4–6-player triangle strength claim. Existing browser receipts remain bound to their original source hashes.",
+  "promotionPass": false
+}

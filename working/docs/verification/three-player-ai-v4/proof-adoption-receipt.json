@@ -1,0 +1,19 @@
+{
+  "status": "PASS_PROOF_ADOPTION_WITHOUT_REVERIFICATION",
+  "rows": [
+    {
+      "name": "final-vs-v1",
+      "proofs": 103,
+      "bytesAndMtimePreserved": true,
+      "proofSetSha256": "febaf79120538badf9db0f8ad1e12d567f7051de192db400653b10560ef33ea5"
+    },
+    {
+      "name": "final-vs-v2",
+      "proofs": 103,
+      "bytesAndMtimePreserved": true,
+      "proofSetSha256": "baded90466e91754d20c38ba4208488083c18e2966b9c776af8cfe2ac5488019"
+    }
+  ],
+  "globalDeadline": "2026-10-21T12:25:53+08:00",
+  "oldFatalRootsPreserved": true
+}

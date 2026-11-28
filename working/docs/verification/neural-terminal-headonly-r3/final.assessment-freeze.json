@@ -1,0 +1,19 @@
+{
+  "status": "FROZEN_BEFORE_FINAL",
+  "selectedIds": [
+    "padded-cnn-transfer-v1-seed2026092203-terminal-head-r3-s040",
+    "grid-gnn-transfer-v1-seed2026092202-terminal-head-r3-s040"
+  ],
+  "sourceManifestSha256": "ec4d30147863869c50c2ca9a0f2a935e314f3179305229f964f3f5e894232836",
+  "selectionSha256": "911eb9940ae14815980b1e1092c8b67261ca4fab1db6b4610c61f66a2a2519ff",
+  "assessmentSha256": "8277977f644b82ca21ba490e55e09e8924abf8f34a488473b8f7086cc65a993c",
+  "testSha256": "6abc585f48ce0cb59d6274eab256530be68b81d47a0f7cfdbc6e26ef84c7f929",
+  "numericGate": {
+    "familySize": 2,
+    "gamesPerModel": 60,
+    "minimumMeanScore": 0.55,
+    "minimumPerSizeScore": 0.45,
+    "holmAlpha": 0.05
+  },
+  "generatedFrom": "assess-neural-confirmation-v2.mjs; same verified math and replay checks, predeclared two-model family and fresh seeds"
+}

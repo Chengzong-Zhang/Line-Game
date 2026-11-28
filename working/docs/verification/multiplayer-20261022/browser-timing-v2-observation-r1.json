@@ -1,0 +1,4669 @@
+{
+  "schema": "lifeline-multiplayer-browser-timing-v2",
+  "status": "DIAGNOSTIC_TIMING_OBSERVED",
+  "input": "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\browser\\report-1792690928103.json",
+  "rawSha256": "1adb08a8dcccc8cc8059f395d7b51f15662b9f89eb59af059fecc9b2bb8c4e9c",
+  "sourceChecks": [
+    {
+      "name": "GameEngine.js",
+      "hash": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+      "actual": "469b9c47377f47633589c29039ee849922ec525c17be859945209622586b8238",
+      "matched": true
+    },
+    {
+      "name": "AIEngine.js",
+      "hash": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+      "actual": "6738fe3a98a616dfd6c060636f5d2684fd49ebc561c95a96247db28c7170ccc3",
+      "matched": true
+    },
+    {
+      "name": "AIStateProtocol.js",
+      "hash": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+      "actual": "bd82e144304f429b354d7d7a722f1a691b7902a6e6e418f3739342191b5291a2",
+      "matched": true
+    },
+    {
+      "name": "AIWorker.js",
+      "hash": "06ea847818f03d1f06368000a7f4f63bdde9179d075977e519fcc72244356926",
+      "actual": "06ea847818f03d1f06368000a7f4f63bdde9179d075977e519fcc72244356926",
+      "matched": true
+    },
+    {
+      "name": "MultiplayerRuntime.js",
+      "hash": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+      "actual": "f75b52b07bfded228413de9ff8f02259e6c0b393f7b29ee9f58f9cb9478c1914",
+      "matched": true
+    },
+    {
+      "name": "MultiplayerModel.js",
+      "hash": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+      "actual": "7813e04ee2d580cd13513288fcdc30ac06bd73794ad106d1b631422ab6ffd79f",
+      "matched": true
+    },
+    {
+      "name": "MultiplayerSearch.js",
+      "hash": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+      "actual": "90f10d80fac4a8210d063eeecd0b48335bd9e80cf29df5f0c8ce1e91717195c5",
+      "matched": true
+    },
+    {
+      "name": "MultiplayerRollout.js",
+      "hash": "7803eb76e9cb7ed35468af2ba0d9f18859ab07582091902045e5476a5372abbd",
+      "actual": "7803eb76e9cb7ed35468af2ba0d9f18859ab07582091902045e5476a5372abbd",
+      "matched": true
+    },
+    {
+      "name": "ThreePlayerRuntime.js",
+      "hash": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+      "actual": "20f642ead9f36194b00e8f15d581e7bf84e47bd1585e484ba9c29b12c8641f7f",
+      "matched": true
+    },
+    {
+      "name": "ThreePlayerModels.js",
+      "hash": "a8550793e8be9e58831f79f22af718c933ea99e1f7420b18053fe4d3a66ac3ca",
+      "actual": "a8550793e8be9e58831f79f22af718c933ea99e1f7420b18053fe4d3a66ac3ca",
+      "matched": true
+    },
+    {
+      "name": "ThreePlayerSearchOptions.js",
+      "hash": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+      "actual": "299e238d74acdcf6f86e5b4f7108a16393b8709439b7b8c3292197d512d39c87",
+      "matched": true
+    },
+    {
+      "name": "ThreePlayerSearchAI.js",
+      "hash": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+      "actual": "32bc2f6c0ef90059b8bccb9eed5c37b278613d023da58ee03769eba49a8bc0d2",
+      "matched": true
+    },
+    {
+      "name": "ThreePlayerAI.js",
+      "hash": "edfa92c657fa28a617f18586191a09686336af15843a8423a07b863743e0381b",
+      "actual": "edfa92c657fa28a617f18586191a09686336af15843a8423a07b863743e0381b",
+      "matched": true
+    },
+    {
+      "name": "HexPlayerAI.js",
+      "hash": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+      "actual": "62340c349b53a13e20d47171187228a2359c5d8dcbf12344a4bf6a0017b9f673",
+      "matched": true
+    },
+    {
+      "name": "ResearchAI.js",
+      "hash": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+      "actual": "f20be33d27fc35c5b85fbf88da6325d508cccf2ae90f81286434722b3359b039",
+      "matched": true
+    },
+    {
+      "name": "assets/research-ai/three-player-policy-v1.json",
+      "hash": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+      "actual": "8cd1a2f36267f96b1e32b7749a9cdc785f489ea7ec12e31aee0beb0a72901794",
+      "matched": true
+    },
+    {
+      "name": "assets/research-ai/three-player-search-v4-round12.json",
+      "hash": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+      "actual": "9b85f5fff27001d68407c30d6f707b461b1b468d657c8292339e97d23868c230",
+      "matched": true
+    },
+    {
+      "name": "assets/research-ai/hex-player-policy-v1.json",
+      "hash": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+      "actual": "74aa7f945c3ea7ff5ca3edc9e7bdc431dc0ec5ad56d2563ce6d6d24c0494162b",
+      "matched": true
+    },
+    {
+      "name": "tests/multiplayer-browser-timing.mjs",
+      "hash": "5f31270a8ae61e5d999342317928ce9de280036e546774b51fd9bfdf5dcd5d7f",
+      "actual": "5f31270a8ae61e5d999342317928ce9de280036e546774b51fd9bfdf5dcd5d7f",
+      "matched": true
+    },
+    {
+      "name": "tests/multiplayer-timed-worker.mjs",
+      "hash": "05b76b128908537c5e7310789cac9fa5a1f2d2e59836b11385eac03205ae65c2",
+      "actual": "05b76b128908537c5e7310789cac9fa5a1f2d2e59836b11385eac03205ae65c2",
+      "matched": true
+    },
+    {
+      "name": "assets/research-ai/multiplayer-v1/manifest.json",
+      "hash": "d7560db53483ab9ee2a7c423509142924545f1679ec35201b369e3b91fe161a0",
+      "actual": "d7560db53483ab9ee2a7c423509142924545f1679ec35201b369e3b91fe161a0",
+      "matched": true
+    },
+    {
+      "name": "assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32",
+      "hash": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a",
+      "actual": "34f7129f4495d5e914b94051ba4b220d7ab0185a1620b324bda1bfad3fe4586a",
+      "matched": true
+    }
+  ],
+  "timestamp": "2026-10-22T17:42:08.089Z",
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+  "coverage": {
+    "completed": 24,
+    "planned": 24
+  },
+  "metrics": {
+    "elapsedMs": {
+      "count": 24,
+      "p50": 844.3999999761581,
+      "p95": 1675.8999999761581,
+      "max": 2236.300000011921
+    },
+    "readyElapsedMs": {
+      "count": 24,
+      "p50": 184.19999998807907,
+      "p95": 906.8999999761581,
+      "max": 1583.8999999761581
+    },
+    "createToWrapperBootMs": {
+      "count": 24,
+      "p50": 17.60009765625,
+      "p95": 29.199951171875,
+      "max": 45.30029296875
+    },
+    "moduleImportMs": {
+      "count": 24,
+      "p50": 137.599853515625,
+      "p95": 737.800048828125,
+      "max": 1553.5
+    },
+    "restoreAndLoadMs": {
+      "count": 24,
+      "p50": 33.5,
+      "p95": 98,
+      "max": 150.7998046875
+    },
+    "workerAfterReadyMs": {
+      "count": 24,
+      "p50": 653.10009765625,
+      "p95": 733.199951171875,
+      "max": 1197.199951171875
+    },
+    "reportedSearchMs": {
+      "count": 24,
+      "p50": 651.9000000357628,
+      "p95": 732.7000000476837,
+      "max": 1195.1000000238419
+    },
+    "workerOutsideReportedSearchMs": {
+      "count": 24,
+      "p50": 0.8999999761581421,
+      "p95": 2.099951148033142,
+      "max": 3.300146520137787
+    },
+    "readyDeliveryMs": {
+      "count": 24,
+      "p50": 0.199951171875,
+      "p95": 4,
+      "max": 5.699951171875
+    },
+    "resultDeliveryMs": {
+      "count": 24,
+      "p50": 0.7998046875,
+      "p95": 2.7998046875,
+      "max": 82
+    }
+  },
+  "overOneSecond": [
+    "complex-3-128/hard",
+    "complex-3-128/ultimate",
+    "complex-5-128/ultimate",
+    "terminal-threat-4-15/ultimate",
+    "terminal-threat-5-15/hard",
+    "terminal-threat-5-15/ultimate",
+    "terminal-threat-6-15/ultimate"
+  ],
+  "rows": [
+    {
+      "id": "initial-3-15/hard",
+      "elapsedMs": 896.1000000238419,
+      "readyElapsedMs": 245.80000001192093,
+      "createToWrapperBootMs": 29.400146484375,
+      "moduleImportMs": 183.599853515625,
+      "dispatchWaitMs": 0.10009765625,
+      "restoreAndLoadMs": 28.699951171875,
+      "workerAfterReadyMs": 653.400146484375,
+      "reportedSearchMs": 650.0999999642372,
+      "workerOutsideReportedSearchMs": 3.300146520137787,
+      "readyDeliveryMs": 4,
+      "resultDeliveryMs": 0.89990234375,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 12.5,
+          "durationMs": 8.5,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 28.19999998807907,
+          "durationMs": 12.699999988079071,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 29.5,
+          "durationMs": 22.899999976158142,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 29.799999952316284,
+          "durationMs": 21.80000001192093,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 30.099999964237213,
+          "durationMs": 22.80000001192093,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 30.599999964237213,
+          "durationMs": 31.30000001192093,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 30.899999976158142,
+          "durationMs": 32.19999998807907,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 32.19999998807907,
+          "durationMs": 42.89999997615814,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 34.799999952316284,
+          "durationMs": 42,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 100.59999996423721,
+          "durationMs": 34.5,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 101.79999995231628,
+          "durationMs": 34.200000047683716,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 103.39999997615814,
+          "durationMs": 33.30000001192093,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 104.29999995231628,
+          "durationMs": 38.200000047683716,
+          "transferSize": 822
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 104.5,
+          "durationMs": 39,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 105.09999996423721,
+          "durationMs": 39.19999998807907,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 105.19999998807907,
+          "durationMs": 42.80000001192093,
+          "transferSize": 733
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 105.59999996423721,
+          "durationMs": 42.69999998807907,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 105.89999997615814,
+          "durationMs": 45.10000002384186,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 106.09999996423721,
+          "durationMs": 46.40000003576279,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 106.29999995231628,
+          "durationMs": 47,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 106.69999998807907,
+          "durationMs": 46.80000001192093,
+          "transferSize": 822
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 156.19999998807907,
+          "durationMs": 19.19999998807907,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 157.29999995231628,
+          "durationMs": 19.900000035762787,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 157.5,
+          "durationMs": 22.599999964237213,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 157.69999998807907,
+          "durationMs": 25.099999964237213,
+          "transferSize": 6922
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 178.29999995231628,
+          "durationMs": 11.800000011920929,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/three-player-policy-v1.json?v=20261020-three1",
+          "startMs": 202.19999998807907,
+          "durationMs": 7.599999964237213,
+          "transferSize": 2654
+        }
+      ]
+    },
+    {
+      "id": "initial-3-15/ultimate",
+      "elapsedMs": 864.3000000119209,
+      "readyElapsedMs": 211.69999998807907,
+      "createToWrapperBootMs": 17.60009765625,
+      "moduleImportMs": 151.800048828125,
+      "dispatchWaitMs": 0.099853515625,
+      "restoreAndLoadMs": 42.10009765625,
+      "workerAfterReadyMs": 652,
+      "reportedSearchMs": 651.5999999642372,
+      "workerOutsideReportedSearchMs": 0.40000003576278687,
+      "readyDeliveryMs": 0.099853515625,
+      "resultDeliveryMs": 0.699951171875,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 5,
+          "durationMs": 6,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 13.5,
+          "durationMs": 15.800000011920929,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 13.800000011920929,
+          "durationMs": 16.30000001192093,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 14,
+          "durationMs": 16.30000001192093,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 14.199999988079071,
+          "durationMs": 17.700000047683716,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 14.5,
+          "durationMs": 17.600000023841858,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 14.600000023841858,
+          "durationMs": 17.099999964237213,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 14.699999988079071,
+          "durationMs": 20.200000047683716,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 14.900000035762787,
+          "durationMs": 24.19999998807907,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 43,
+          "durationMs": 15.5,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 45.30000001192093,
+          "durationMs": 22.80000001192093,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 45.80000001192093,
+          "durationMs": 23.30000001192093,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 46,
+          "durationMs": 25.19999998807907,
+          "transferSize": 822
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 46.69999998807907,
+          "durationMs": 25.900000035762787,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 47,
+          "durationMs": 25.69999998807907,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 47.19999998807907,
+          "durationMs": 25.100000023841858,
+          "transferSize": 733
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 47.5,
+          "durationMs": 26.400000035762787,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 47.69999998807907,
+          "durationMs": 26.80000001192093,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 48.10000002384186,
+          "durationMs": 36.80000001192093,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 48.5,
+          "durationMs": 36.80000001192093,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 49.19999998807907,
+          "durationMs": 38.80000001192093,
+          "transferSize": 822
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 76.5,
+          "durationMs": 20.80000001192093,
+          "transferSize": 6922
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 78.19999998807907,
+          "durationMs": 19.900000035762787,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 78.40000003576279,
+          "durationMs": 20.599999964237213,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 78.5,
+          "durationMs": 23.19999998807907,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 87.80000001192093,
+          "durationMs": 15.699999988079071,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/manifest.json",
+          "startMs": 160.19999998807907,
+          "durationMs": 6.600000023841858,
+          "transferSize": 15612
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32",
+          "startMs": 169.10000002384186,
+          "durationMs": 6.399999976158142,
+          "transferSize": 252984
+        },
+        {
+          "name": "/assets/research-ai/three-player-policy-v1.json?v=20261020-three1",
+          "startMs": 189.80000001192093,
+          "durationMs": 6.300000011920929,
+          "transferSize": 2654
+        }
+      ]
+    },
+    {
+      "id": "initial-4-15/hard",
+      "elapsedMs": 880.2000000476837,
+      "readyElapsedMs": 229.80000001192093,
+      "createToWrapperBootMs": 20.900146484375,
+      "moduleImportMs": 173.699951171875,
+      "dispatchWaitMs": 0,
+      "restoreAndLoadMs": 32.39990234375,
+      "workerAfterReadyMs": 652.10009765625,
+      "reportedSearchMs": 650.1000000238419,
+      "workerOutsideReportedSearchMs": 2.000097632408142,
+      "readyDeliveryMs": 2.800048828125,
+      "resultDeliveryMs": 1.099853515625,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 5.600000023841858,
+          "durationMs": 7.199999988079071,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 16.69999998807907,
+          "durationMs": 21.30000001192093,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 18.100000023841858,
+          "durationMs": 22,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 19.30000001192093,
+          "durationMs": 25.30000001192093,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 20.19999998807907,
+          "durationMs": 25.19999998807907,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 20.899999976158142,
+          "durationMs": 25.400000035762787,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 22.30000001192093,
+          "durationMs": 35.80000001192093,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 22.69999998807907,
+          "durationMs": 34.60000002384186,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 23.399999976158142,
+          "durationMs": 35,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 78.69999998807907,
+          "durationMs": 24.19999998807907,
+          "transferSize": 105326
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 79.30000001192093,
+          "durationMs": 25,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 80.19999998807907,
+          "durationMs": 24.19999998807907,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 80.30000001192093,
+          "durationMs": 23.80000001192093,
+          "transferSize": 733
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 80.5,
+          "durationMs": 25.600000023841858,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 80.60000002384186,
+          "durationMs": 25.799999952316284,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 80.80000001192093,
+          "durationMs": 36.69999998807907,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 81.10000002384186,
+          "durationMs": 38.39999997615814,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 81.39999997615814,
+          "durationMs": 38.80000001192093,
+          "transferSize": 822
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 81.80000001192093,
+          "durationMs": 38.59999996423721,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 82.10000002384186,
+          "durationMs": 40.39999997615814,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 82.19999998807907,
+          "durationMs": 39.5,
+          "transferSize": 822
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 143.89999997615814,
+          "durationMs": 11,
+          "transferSize": 16254
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 144.19999998807907,
+          "durationMs": 12.400000035762787,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 144.39999997615814,
+          "durationMs": 12.700000047683716,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 144.80000001192093,
+          "durationMs": 19.5,
+          "transferSize": 6922
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 145.19999998807907,
+          "durationMs": 18.69999998807907,
+          "transferSize": 6922
+        },
+        {
+          "name": "/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+          "startMs": 189.19999998807907,
+          "durationMs": 7.400000035762787,
+          "transferSize": 3621
+        }
+      ]
+    },
+    {
+      "id": "initial-4-15/ultimate",
+      "elapsedMs": 969.3000000119209,
+      "readyElapsedMs": 316.5,
+      "createToWrapperBootMs": 19.89990234375,
+      "moduleImportMs": 207.800048828125,
+      "dispatchWaitMs": 0,
+      "restoreAndLoadMs": 88.699951171875,
+      "workerAfterReadyMs": 652.2001953125,
+      "reportedSearchMs": 651.8999999761581,
+      "workerOutsideReportedSearchMs": 0.3001953363418579,
+      "readyDeliveryMs": 0.10009765625,
+      "resultDeliveryMs": 0.699951171875,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 5.800000011920929,
+          "durationMs": 7.699999988079071,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 21.69999998807907,
+          "durationMs": 22.5,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 22.30000001192093,
+          "durationMs": 14.799999952316284,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 22.80000001192093,
+          "durationMs": 14.399999976158142,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 23.19999998807907,
+          "durationMs": 15.899999976158142,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 23.30000001192093,
+          "durationMs": 16,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 23.599999964237213,
+          "durationMs": 16.200000047683716,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 24.899999976158142,
+          "durationMs": 25.5,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 25.5,
+          "durationMs": 24.5,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 48.69999998807907,
+          "durationMs": 12.399999976158142,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 58.59999996423721,
+          "durationMs": 25,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 59,
+          "durationMs": 25.30000001192093,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 59.09999996423721,
+          "durationMs": 38.30000001192093,
+          "transferSize": 822
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 61.5,
+          "durationMs": 28.599999964237213,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 61.69999998807907,
+          "durationMs": 36.80000001192093,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 61.69999998807907,
+          "durationMs": 38.10000002384186,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 63.59999996423721,
+          "durationMs": 36.10000002384186,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 63.89999997615814,
+          "durationMs": 36.60000002384186,
+          "transferSize": 822
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 64,
+          "durationMs": 39.69999998807907,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 64.30000001192093,
+          "durationMs": 42.799999952316284,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 64.39999997615814,
+          "durationMs": 45.80000001192093,
+          "transferSize": 733
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 151,
+          "durationMs": 14.5,
+          "transferSize": 6922
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 151.30000001192093,
+          "durationMs": 18.5,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 151.5999999642372,
+          "durationMs": 21.80000001192093,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 151.80000001192093,
+          "durationMs": 32.5,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 152.5999999642372,
+          "durationMs": 31.600000023841858,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/manifest.json",
+          "startMs": 223.0999999642372,
+          "durationMs": 11.300000011920929,
+          "transferSize": 15612
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32",
+          "startMs": 251.30000001192093,
+          "durationMs": 10.199999988079071,
+          "transferSize": 252984
+        },
+        {
+          "name": "/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+          "startMs": 289.5,
+          "durationMs": 6.800000011920929,
+          "transferSize": 3621
+        }
+      ]
+    },
+    {
+      "id": "initial-5-15/hard",
+      "elapsedMs": 795.5,
+      "readyElapsedMs": 143.30000001192093,
+      "createToWrapperBootMs": 16.10009765625,
+      "moduleImportMs": 107.60009765625,
+      "dispatchWaitMs": 0.099853515625,
+      "restoreAndLoadMs": 19.199951171875,
+      "workerAfterReadyMs": 651.800048828125,
+      "reportedSearchMs": 650.1000000238419,
+      "workerOutsideReportedSearchMs": 1.700048804283142,
+      "readyDeliveryMs": 0.300048828125,
+      "resultDeliveryMs": 0.699951171875,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 6,
+          "durationMs": 5.800000011920929,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 14,
+          "durationMs": 13,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 14.199999988079071,
+          "durationMs": 13.600000023841858,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 14.399999976158142,
+          "durationMs": 13.699999988079071,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 14.5,
+          "durationMs": 14.899999976158142,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 14.699999988079071,
+          "durationMs": 14.5,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 15.099999964237213,
+          "durationMs": 14.800000011920929,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 15.300000011920929,
+          "durationMs": 21.899999976158142,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 15.5,
+          "durationMs": 24.19999998807907,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 42.69999998807907,
+          "durationMs": 12.800000011920929,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 45,
+          "durationMs": 20.899999976158142,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 45.39999997615814,
+          "durationMs": 19.69999998807907,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 45.69999998807907,
+          "durationMs": 23.5,
+          "transferSize": 822
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 47.80000001192093,
+          "durationMs": 22.69999998807907,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 48.19999998807907,
+          "durationMs": 22.5,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 48.30000001192093,
+          "durationMs": 22.099999964237213,
+          "transferSize": 733
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 48.69999998807907,
+          "durationMs": 23.399999976158142,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 48.89999997615814,
+          "durationMs": 32.80000001192093,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 49.09999996423721,
+          "durationMs": 34.10000002384186,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 49.39999997615814,
+          "durationMs": 36.5,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 49.80000001192093,
+          "durationMs": 36.19999998807907,
+          "transferSize": 822
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 74.19999998807907,
+          "durationMs": 20.80000001192093,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 74.30000001192093,
+          "durationMs": 25.599999964237213,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 74.59999996423721,
+          "durationMs": 26.200000047683716,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 75.59999996423721,
+          "durationMs": 25.80000001192093,
+          "transferSize": 6922
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 95.30000001192093,
+          "durationMs": 10.699999988079071,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+          "startMs": 120.59999996423721,
+          "durationMs": 5.900000035762787,
+          "transferSize": 3621
+        }
+      ]
+    },
+    {
+      "id": "initial-5-15/ultimate",
+      "elapsedMs": 800.8999999761581,
+      "readyElapsedMs": 146.79999995231628,
+      "createToWrapperBootMs": 14.5,
+      "moduleImportMs": 89.60009765625,
+      "dispatchWaitMs": 0.10009765625,
+      "restoreAndLoadMs": 42.39990234375,
+      "workerAfterReadyMs": 653.5,
+      "reportedSearchMs": 653.3000000119209,
+      "workerOutsideReportedSearchMs": 0.19999998807907104,
+      "readyDeliveryMs": 0.199951171875,
+      "resultDeliveryMs": 0.7998046875,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 4.900000035762787,
+          "durationMs": 5.699999988079071,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 12.5,
+          "durationMs": 12.800000011920929,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 12.600000023841858,
+          "durationMs": 13.599999964237213,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 12.800000011920929,
+          "durationMs": 14.5,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 13.100000023841858,
+          "durationMs": 13.199999988079071,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 13.199999988079071,
+          "durationMs": 14.900000035762787,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 13.400000035762787,
+          "durationMs": 14.5,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 13.5,
+          "durationMs": 17,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 13.900000035762787,
+          "durationMs": 19.69999998807907,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 35.80000001192093,
+          "durationMs": 18.80000001192093,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 36.80000001192093,
+          "durationMs": 18.600000023841858,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 37,
+          "durationMs": 18.600000023841858,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 37.30000001192093,
+          "durationMs": 19.5,
+          "transferSize": 822
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 38.69999998807907,
+          "durationMs": 18.400000035762787,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 39,
+          "durationMs": 19.100000023841858,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 39.19999998807907,
+          "durationMs": 22.900000035762787,
+          "transferSize": 733
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 39.40000003576279,
+          "durationMs": 28.399999976158142,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 39.60000002384186,
+          "durationMs": 28.30000001192093,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 39.69999998807907,
+          "durationMs": 28.900000035762787,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 39.90000003576279,
+          "durationMs": 29.399999976158142,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 40.19999998807907,
+          "durationMs": 29.30000001192093,
+          "transferSize": 822
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 65.30000001192093,
+          "durationMs": 17,
+          "transferSize": 6922
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 66.40000003576279,
+          "durationMs": 17.299999952316284,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 66.5,
+          "durationMs": 19.100000023841858,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 66.80000001192093,
+          "durationMs": 19.30000001192093,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 78.19999998807907,
+          "durationMs": 9.700000047683716,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/manifest.json",
+          "startMs": 101.5,
+          "durationMs": 5.600000023841858,
+          "transferSize": 15612
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32",
+          "startMs": 109.90000003576279,
+          "durationMs": 5.699999988079071,
+          "transferSize": 252984
+        },
+        {
+          "name": "/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+          "startMs": 127.40000003576279,
+          "durationMs": 6.099999964237213,
+          "transferSize": 3621
+        }
+      ]
+    },
+    {
+      "id": "initial-6-15/hard",
+      "elapsedMs": 816.5,
+      "readyElapsedMs": 137.89999997615814,
+      "createToWrapperBootMs": 14.10009765625,
+      "moduleImportMs": 105.300048828125,
+      "dispatchWaitMs": 0,
+      "restoreAndLoadMs": 18.300048828125,
+      "workerAfterReadyMs": 677.800048828125,
+      "reportedSearchMs": 676.5999999642372,
+      "workerOutsideReportedSearchMs": 1.2000488638877869,
+      "readyDeliveryMs": 0.19970703125,
+      "resultDeliveryMs": 0.999755859375,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 4.699999988079071,
+          "durationMs": 5.699999988079071,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 13,
+          "durationMs": 15.699999988079071,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 13.199999988079071,
+          "durationMs": 16.5,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 13.399999976158142,
+          "durationMs": 16.600000023841858,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 13.699999988079071,
+          "durationMs": 18.30000001192093,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 14,
+          "durationMs": 17.100000023841858,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 14.5,
+          "durationMs": 17.399999976158142,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 14.699999988079071,
+          "durationMs": 18.19999998807907,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 15,
+          "durationMs": 23,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 43.10000002384186,
+          "durationMs": 17.099999964237213,
+          "transferSize": 105326
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 43.39999997615814,
+          "durationMs": 21.900000035762787,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 43.69999998807907,
+          "durationMs": 22.19999998807907,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 43.89999997615814,
+          "durationMs": 24.30000001192093,
+          "transferSize": 733
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 45,
+          "durationMs": 24.19999998807907,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 46.19999998807907,
+          "durationMs": 24,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 46.39999997615814,
+          "durationMs": 25.80000001192093,
+          "transferSize": 822
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 47,
+          "durationMs": 26.600000023841858,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 47.19999998807907,
+          "durationMs": 25.400000035762787,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 47.5,
+          "durationMs": 31.80000001192093,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 47.89999997615814,
+          "durationMs": 31.30000001192093,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 48.10000002384186,
+          "durationMs": 32.5,
+          "transferSize": 822
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 74,
+          "durationMs": 21.100000023841858,
+          "transferSize": 16254
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 74.30000001192093,
+          "durationMs": 22.19999998807907,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 80.89999997615814,
+          "durationMs": 16.200000047683716,
+          "transferSize": 6922
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 81,
+          "durationMs": 18.30000001192093,
+          "transferSize": 6922
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 82.89999997615814,
+          "durationMs": 18.600000023841858,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+          "startMs": 117.39999997615814,
+          "durationMs": 6.300000011920929,
+          "transferSize": 3621
+        }
+      ]
+    },
+    {
+      "id": "initial-6-15/ultimate",
+      "elapsedMs": 836.1999999880791,
+      "readyElapsedMs": 183.5999999642372,
+      "createToWrapperBootMs": 18.60009765625,
+      "moduleImportMs": 115.89990234375,
+      "dispatchWaitMs": 0,
+      "restoreAndLoadMs": 48.800048828125,
+      "workerAfterReadyMs": 652.300048828125,
+      "reportedSearchMs": 651.6999999880791,
+      "workerOutsideReportedSearchMs": 0.600048840045929,
+      "readyDeliveryMs": 0.300048828125,
+      "resultDeliveryMs": 0.599853515625,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 4.899999976158142,
+          "durationMs": 5.600000023841858,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 12.899999976158142,
+          "durationMs": 12.199999988079071,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 13.099999964237213,
+          "durationMs": 14.400000035762787,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 13.599999964237213,
+          "durationMs": 14.100000023841858,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 14,
+          "durationMs": 14.599999964237213,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 14.699999988079071,
+          "durationMs": 16.80000001192093,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 15,
+          "durationMs": 20,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 15.199999988079071,
+          "durationMs": 20,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 15.300000011920929,
+          "durationMs": 22.399999976158142,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 51.89999997615814,
+          "durationMs": 10.300000011920929,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 58.69999998807907,
+          "durationMs": 17.399999976158142,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 58.89999997615814,
+          "durationMs": 20.100000023841858,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 59.09999996423721,
+          "durationMs": 19.700000047683716,
+          "transferSize": 822
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 59.39999997615814,
+          "durationMs": 20.5,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 59.5,
+          "durationMs": 21.19999998807907,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 60.39999997615814,
+          "durationMs": 25.80000001192093,
+          "transferSize": 733
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 61,
+          "durationMs": 25.80000001192093,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 61.19999998807907,
+          "durationMs": 29.899999976158142,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 61.5,
+          "durationMs": 30.19999998807907,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 61.69999998807907,
+          "durationMs": 30.399999976158142,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 62.19999998807907,
+          "durationMs": 30.399999976158142,
+          "transferSize": 822
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 82.30000001192093,
+          "durationMs": 23.5,
+          "transferSize": 6922
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 89.69999998807907,
+          "durationMs": 18.600000023841858,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 90.09999996423721,
+          "durationMs": 20.900000035762787,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 90.30000001192093,
+          "durationMs": 21.69999998807907,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 99.89999997615814,
+          "durationMs": 11.800000011920929,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/manifest.json",
+          "startMs": 128.0999999642372,
+          "durationMs": 5.700000047683716,
+          "transferSize": 15612
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32",
+          "startMs": 136.19999998807907,
+          "durationMs": 6.300000011920929,
+          "transferSize": 252984
+        },
+        {
+          "name": "/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+          "startMs": 157.19999998807907,
+          "durationMs": 8.100000023841858,
+          "transferSize": 3621
+        }
+      ]
+    },
+    {
+      "id": "complex-3-128/hard",
+      "elapsedMs": 2236.300000011921,
+      "readyElapsedMs": 1583.8999999761581,
+      "createToWrapperBootMs": 17.60009765625,
+      "moduleImportMs": 1553.5,
+      "dispatchWaitMs": 0.10009765625,
+      "restoreAndLoadMs": 12.60009765625,
+      "workerAfterReadyMs": 651.699951171875,
+      "reportedSearchMs": 650.5,
+      "workerOutsideReportedSearchMs": 1.199951171875,
+      "readyDeliveryMs": 0.099609375,
+      "resultDeliveryMs": 0.7998046875,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 6.200000047683716,
+          "durationMs": 7.099999964237213,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 41.40000003576279,
+          "durationMs": 17.19999998807907,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 41.90000003576279,
+          "durationMs": 16,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 42.10000002384186,
+          "durationMs": 15.100000023841858,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 43.30000001192093,
+          "durationMs": 14.900000035762787,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 44.80000001192093,
+          "durationMs": 22.400000035762787,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 48.200000047683716,
+          "durationMs": 22.099999964237213,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 48.80000001192093,
+          "durationMs": 23.400000035762787,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 51,
+          "durationMs": 21.700000047683716,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 200,
+          "durationMs": 5.300000011920929,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 683.9000000357628,
+          "durationMs": 13.099999964237213,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 684.2000000476837,
+          "durationMs": 20.5,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 685.1000000238419,
+          "durationMs": 37.89999997615814,
+          "transferSize": 822
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 686.8000000119209,
+          "durationMs": 40,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 688.4000000357628,
+          "durationMs": 37.19999998807907,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 688.5,
+          "durationMs": 38.5,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 688.8000000119209,
+          "durationMs": 41.30000001192093,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 688.9000000357628,
+          "durationMs": 40.19999998807907,
+          "transferSize": 822
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 689.2000000476837,
+          "durationMs": 45.39999997615814,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 689.3000000119209,
+          "durationMs": 50.19999998807907,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 689.6000000238419,
+          "durationMs": 50.39999997615814,
+          "transferSize": 733
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 730.4000000357628,
+          "durationMs": 18.69999998807907,
+          "transferSize": 6922
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 869.6000000238419,
+          "durationMs": 6.300000011920929,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 869.8000000119209,
+          "durationMs": 7.400000035762787,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 869.9000000357628,
+          "durationMs": 7.399999976158142,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 1526.4000000357628,
+          "durationMs": 5.899999976158142,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/three-player-policy-v1.json?v=20261020-three1",
+          "startMs": 1563.4000000357628,
+          "durationMs": 5.599999964237213,
+          "transferSize": 2654
+        }
+      ]
+    },
+    {
+      "id": "complex-3-128/ultimate",
+      "elapsedMs": 1044.9000000357628,
+      "readyElapsedMs": 389.5,
+      "createToWrapperBootMs": 22.60009765625,
+      "moduleImportMs": 268.5,
+      "dispatchWaitMs": 0,
+      "restoreAndLoadMs": 98,
+      "workerAfterReadyMs": 653,
+      "reportedSearchMs": 652.1000000238419,
+      "workerOutsideReportedSearchMs": 0.8999999761581421,
+      "readyDeliveryMs": 0.39990234375,
+      "resultDeliveryMs": 2.7998046875,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 5.899999976158142,
+          "durationMs": 6.400000035762787,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 16,
+          "durationMs": 17.600000023841858,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 16.19999998807907,
+          "durationMs": 19.600000023841858,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 16.5,
+          "durationMs": 19.5,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 17.399999976158142,
+          "durationMs": 20,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 17.600000023841858,
+          "durationMs": 27.099999964237213,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 17.899999976158142,
+          "durationMs": 31.30000001192093,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 18,
+          "durationMs": 31.600000023841858,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 18.30000001192093,
+          "durationMs": 39.89999997615814,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 119.80000001192093,
+          "durationMs": 11.099999964237213,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 120.80000001192093,
+          "durationMs": 25.5,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 122.30000001192093,
+          "durationMs": 24.5,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 122.89999997615814,
+          "durationMs": 25.80000001192093,
+          "transferSize": 822
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 124.39999997615814,
+          "durationMs": 27.200000047683716,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 128,
+          "durationMs": 39.60000002384186,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 128.10000002384186,
+          "durationMs": 40,
+          "transferSize": 733
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 128.30000001192093,
+          "durationMs": 40,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 141,
+          "durationMs": 35.10000002384186,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 143.69999998807907,
+          "durationMs": 35.40000003576279,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 143.89999997615814,
+          "durationMs": 38.5,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 144,
+          "durationMs": 37.69999998807907,
+          "transferSize": 822
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 190.10000002384186,
+          "durationMs": 8.299999952316284,
+          "transferSize": 6922
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 197.19999998807907,
+          "durationMs": 12.600000023841858,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 198.60000002384186,
+          "durationMs": 14.199999988079071,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 199,
+          "durationMs": 19.399999976158142,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 245.69999998807907,
+          "durationMs": 18.100000023841858,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/manifest.json",
+          "startMs": 279.39999997615814,
+          "durationMs": 9.600000023841858,
+          "transferSize": 15612
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32",
+          "startMs": 296.19999998807907,
+          "durationMs": 14.199999988079071,
+          "transferSize": 252984
+        },
+        {
+          "name": "/assets/research-ai/three-player-policy-v1.json?v=20261020-three1",
+          "startMs": 353.10000002384186,
+          "durationMs": 15.099999964237213,
+          "transferSize": 2654
+        }
+      ]
+    },
+    {
+      "id": "complex-4-128/hard",
+      "elapsedMs": 806.2000000476837,
+      "readyElapsedMs": 151.70000004768372,
+      "createToWrapperBootMs": 18.60009765625,
+      "moduleImportMs": 112.300048828125,
+      "dispatchWaitMs": 0.099853515625,
+      "restoreAndLoadMs": 20.5,
+      "workerAfterReadyMs": 654.10009765625,
+      "reportedSearchMs": 653,
+      "workerOutsideReportedSearchMs": 1.10009765625,
+      "readyDeliveryMs": 0.199951171875,
+      "resultDeliveryMs": 0.599853515625,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 5.899999976158142,
+          "durationMs": 6,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 14.399999976158142,
+          "durationMs": 15.200000047683716,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 14.699999988079071,
+          "durationMs": 16.600000023841858,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 15.199999988079071,
+          "durationMs": 16.80000001192093,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 15.5,
+          "durationMs": 17,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 15.600000023841858,
+          "durationMs": 19,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 15.800000011920929,
+          "durationMs": 19.899999976158142,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 15.899999976158142,
+          "durationMs": 20.400000035762787,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 19.80000001192093,
+          "durationMs": 21.30000001192093,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 41.69999998807907,
+          "durationMs": 32.5,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 44.30000001192093,
+          "durationMs": 20,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 44.69999998807907,
+          "durationMs": 20.19999998807907,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 44.69999998807907,
+          "durationMs": 20.80000001192093,
+          "transferSize": 822
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 45.10000002384186,
+          "durationMs": 21.799999952316284,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 45.30000001192093,
+          "durationMs": 21.599999964237213,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 45.5,
+          "durationMs": 31.69999998807907,
+          "transferSize": 733
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 47.30000001192093,
+          "durationMs": 34.5,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 47.5,
+          "durationMs": 36.60000002384186,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 47.80000001192093,
+          "durationMs": 36.39999997615814,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 48,
+          "durationMs": 35.80000001192093,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 48.30000001192093,
+          "durationMs": 35.59999996423721,
+          "transferSize": 822
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 71.60000002384186,
+          "durationMs": 27.899999976158142,
+          "transferSize": 6922
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 75.80000001192093,
+          "durationMs": 23.099999964237213,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 76.10000002384186,
+          "durationMs": 26.899999976158142,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 82.19999998807907,
+          "durationMs": 23.400000035762787,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 100.89999997615814,
+          "durationMs": 12.900000035762787,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+          "startMs": 127.19999998807907,
+          "durationMs": 6.900000035762787,
+          "transferSize": 3621
+        }
+      ]
+    },
+    {
+      "id": "complex-4-128/ultimate",
+      "elapsedMs": 838.5,
+      "readyElapsedMs": 184.19999998807907,
+      "createToWrapperBootMs": 15.10009765625,
+      "moduleImportMs": 115.699951171875,
+      "dispatchWaitMs": 0.10009765625,
+      "restoreAndLoadMs": 52.599853515625,
+      "workerAfterReadyMs": 654.199951171875,
+      "reportedSearchMs": 652.6000000238419,
+      "workerOutsideReportedSearchMs": 1.599951148033142,
+      "readyDeliveryMs": 0.699951171875,
+      "resultDeliveryMs": 0.800048828125,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 4.5,
+          "durationMs": 5.600000023841858,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 12.600000023841858,
+          "durationMs": 13,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 12.900000035762787,
+          "durationMs": 13.599999964237213,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 13,
+          "durationMs": 13.800000011920929,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 13.200000047683716,
+          "durationMs": 14.899999976158142,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 13.400000035762787,
+          "durationMs": 14.899999976158142,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 14,
+          "durationMs": 14.900000035762787,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 14.100000023841858,
+          "durationMs": 17.30000001192093,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 14.300000011920929,
+          "durationMs": 20.600000023841858,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 41.60000002384186,
+          "durationMs": 12.600000023841858,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 44,
+          "durationMs": 19.600000023841858,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 44.30000001192093,
+          "durationMs": 20.19999998807907,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 44.700000047683716,
+          "durationMs": 20.399999976158142,
+          "transferSize": 822
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 45.30000001192093,
+          "durationMs": 20.900000035762787,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 45.60000002384186,
+          "durationMs": 22.600000023841858,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 45.80000001192093,
+          "durationMs": 23.69999998807907,
+          "transferSize": 733
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 46.200000047683716,
+          "durationMs": 30.299999952316284,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 46.40000003576279,
+          "durationMs": 31.099999964237213,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 46.700000047683716,
+          "durationMs": 31.099999964237213,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 47.200000047683716,
+          "durationMs": 31,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 47.700000047683716,
+          "durationMs": 36.39999997615814,
+          "transferSize": 822
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 76.30000001192093,
+          "durationMs": 26.5,
+          "transferSize": 6922
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 78.5,
+          "durationMs": 25.100000023841858,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 79.40000003576279,
+          "durationMs": 26.30000001192093,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 79.90000003576279,
+          "durationMs": 26.69999998807907,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 91.30000001192093,
+          "durationMs": 18.5,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/manifest.json",
+          "startMs": 129,
+          "durationMs": 5.400000035762787,
+          "transferSize": 15612
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32",
+          "startMs": 139.5,
+          "durationMs": 7.700000047683716,
+          "transferSize": 252984
+        },
+        {
+          "name": "/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+          "startMs": 160.10000002384186,
+          "durationMs": 5.699999988079071,
+          "transferSize": 3621
+        }
+      ]
+    },
+    {
+      "id": "complex-5-128/hard",
+      "elapsedMs": 806.1000000238419,
+      "readyElapsedMs": 153.19999998807907,
+      "createToWrapperBootMs": 16.7001953125,
+      "moduleImportMs": 119.5,
+      "dispatchWaitMs": 0.099853515625,
+      "restoreAndLoadMs": 16.800048828125,
+      "workerAfterReadyMs": 652.300048828125,
+      "reportedSearchMs": 651.3999999761581,
+      "workerOutsideReportedSearchMs": 0.9000488519668579,
+      "readyDeliveryMs": 0.099853515625,
+      "resultDeliveryMs": 0.699951171875,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 6,
+          "durationMs": 5.599999964237213,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 13.799999952316284,
+          "durationMs": 14.800000011920929,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 13.899999976158142,
+          "durationMs": 15.5,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 14,
+          "durationMs": 16.399999976158142,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 14.199999988079071,
+          "durationMs": 16.899999976158142,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 14.5,
+          "durationMs": 20.099999964237213,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 15,
+          "durationMs": 20.299999952316284,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 16,
+          "durationMs": 19.399999976158142,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 17.399999976158142,
+          "durationMs": 19.899999976158142,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 40.19999998807907,
+          "durationMs": 20.5,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 42.89999997615814,
+          "durationMs": 19.100000023841858,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 43.09999996423721,
+          "durationMs": 19.100000023841858,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 43.19999998807907,
+          "durationMs": 18.899999976158142,
+          "transferSize": 822
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 43.39999997615814,
+          "durationMs": 20.399999976158142,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 43.5,
+          "durationMs": 20.5,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 43.59999996423721,
+          "durationMs": 26.600000023841858,
+          "transferSize": 733
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 44.39999997615814,
+          "durationMs": 31.69999998807907,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 44.59999996423721,
+          "durationMs": 31.400000035762787,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 45,
+          "durationMs": 31.19999998807907,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 45.19999998807907,
+          "durationMs": 31.599999964237213,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 45.39999997615814,
+          "durationMs": 31.600000023841858,
+          "transferSize": 822
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 72.19999998807907,
+          "durationMs": 19.399999976158142,
+          "transferSize": 6922
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 73.19999998807907,
+          "durationMs": 24,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 73.39999997615814,
+          "durationMs": 20.69999998807907,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 73.79999995231628,
+          "durationMs": 29.700000047683716,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 85.79999995231628,
+          "durationMs": 12.100000023841858,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+          "startMs": 133.5,
+          "durationMs": 5.899999976158142,
+          "transferSize": 3621
+        }
+      ]
+    },
+    {
+      "id": "complex-5-128/ultimate",
+      "elapsedMs": 1674.8999999761581,
+      "readyElapsedMs": 1022,
+      "createToWrapperBootMs": 14.500244140625,
+      "moduleImportMs": 969.099853515625,
+      "dispatchWaitMs": 0,
+      "restoreAndLoadMs": 38.300048828125,
+      "workerAfterReadyMs": 652.199951171875,
+      "reportedSearchMs": 651.8999999761581,
+      "workerOutsideReportedSearchMs": 0.2999511957168579,
+      "readyDeliveryMs": 0.099853515625,
+      "resultDeliveryMs": 0.7998046875,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 4.899999976158142,
+          "durationMs": 5.700000047683716,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 69.30000001192093,
+          "durationMs": 11.300000011920929,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 69.60000002384186,
+          "durationMs": 11.899999976158142,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 69.80000001192093,
+          "durationMs": 11.899999976158142,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 69.89999997615814,
+          "durationMs": 11.800000011920929,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 70.19999998807907,
+          "durationMs": 13.199999988079071,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 70.60000002384186,
+          "durationMs": 12.599999964237213,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 70.80000001192093,
+          "durationMs": 17.899999976158142,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 71,
+          "durationMs": 19.19999998807907,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 273,
+          "durationMs": 6.399999976158142,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 892.3000000119209,
+          "durationMs": 18.399999976158142,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 892.6999999880791,
+          "durationMs": 19.30000001192093,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 893,
+          "durationMs": 18.899999976158142,
+          "transferSize": 822
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 894.1000000238419,
+          "durationMs": 18.19999998807907,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 894.3999999761581,
+          "durationMs": 19.80000001192093,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 894.5,
+          "durationMs": 19.399999976158142,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 894.8000000119209,
+          "durationMs": 27.599999964237213,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 895,
+          "durationMs": 30.30000001192093,
+          "transferSize": 822
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 895.1000000238419,
+          "durationMs": 30.5,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 895.8999999761581,
+          "durationMs": 30.100000023841858,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 896,
+          "durationMs": 30.5,
+          "transferSize": 733
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 919.1999999880791,
+          "durationMs": 19.5,
+          "transferSize": 6922
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 923,
+          "durationMs": 16.19999998807907,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 923.1999999880791,
+          "durationMs": 17.900000035762787,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 923.3999999761581,
+          "durationMs": 20.200000047683716,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 926.5,
+          "durationMs": 17.600000023841858,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/manifest.json",
+          "startMs": 981,
+          "durationMs": 5.100000023841858,
+          "transferSize": 15612
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32",
+          "startMs": 988,
+          "durationMs": 5.600000023841858,
+          "transferSize": 252984
+        },
+        {
+          "name": "/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+          "startMs": 1004.1999999880791,
+          "durationMs": 5.300000011920929,
+          "transferSize": 3621
+        }
+      ]
+    },
+    {
+      "id": "complex-6-128/hard",
+      "elapsedMs": 826.1000000238419,
+      "readyElapsedMs": 173.5,
+      "createToWrapperBootMs": 14.300048828125,
+      "moduleImportMs": 137.599853515625,
+      "dispatchWaitMs": 0,
+      "restoreAndLoadMs": 21.400146484375,
+      "workerAfterReadyMs": 652.199951171875,
+      "reportedSearchMs": 650.4000000357628,
+      "workerOutsideReportedSearchMs": 1.7999511361122131,
+      "readyDeliveryMs": 0.199951171875,
+      "resultDeliveryMs": 0.60009765625,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 4.5,
+          "durationMs": 5.399999976158142,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 12.5,
+          "durationMs": 13.799999952316284,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 12.699999988079071,
+          "durationMs": 14.300000011920929,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 12.899999976158142,
+          "durationMs": 14.399999976158142,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 13.099999964237213,
+          "durationMs": 16.100000023841858,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 13.399999976158142,
+          "durationMs": 14.899999976158142,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 13.599999964237213,
+          "durationMs": 15.5,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 13.699999988079071,
+          "durationMs": 16.599999964237213,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 14.099999964237213,
+          "durationMs": 20.600000023841858,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 35.59999996423721,
+          "durationMs": 21.400000035762787,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 37.69999998807907,
+          "durationMs": 21.69999998807907,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 37.89999997615814,
+          "durationMs": 23,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 38.09999996423721,
+          "durationMs": 22.600000023841858,
+          "transferSize": 822
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 39.39999997615814,
+          "durationMs": 21.69999998807907,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 39.5,
+          "durationMs": 23,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 39.69999998807907,
+          "durationMs": 25.19999998807907,
+          "transferSize": 733
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 40.799999952316284,
+          "durationMs": 33.700000047683716,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 40.89999997615814,
+          "durationMs": 35.10000002384186,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 41.09999996423721,
+          "durationMs": 35.90000003576279,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 41.19999998807907,
+          "durationMs": 35.5,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 41.299999952316284,
+          "durationMs": 35.60000002384186,
+          "transferSize": 822
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 96.29999995231628,
+          "durationMs": 11.400000035762787,
+          "transferSize": 6922
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 96.59999996423721,
+          "durationMs": 11.900000035762787,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 96.79999995231628,
+          "durationMs": 15.300000011920929,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 109.5,
+          "durationMs": 9.299999952316284,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 131.79999995231628,
+          "durationMs": 5.700000047683716,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+          "startMs": 150.5,
+          "durationMs": 5.799999952316284,
+          "transferSize": 3621
+        }
+      ]
+    },
+    {
+      "id": "complex-6-128/ultimate",
+      "elapsedMs": 856.6999999880791,
+      "readyElapsedMs": 202.80000001192093,
+      "createToWrapperBootMs": 18.900146484375,
+      "moduleImportMs": 131.5,
+      "dispatchWaitMs": 0.099853515625,
+      "restoreAndLoadMs": 52.199951171875,
+      "workerAfterReadyMs": 653.300048828125,
+      "reportedSearchMs": 652.8999999761581,
+      "workerOutsideReportedSearchMs": 0.4000488519668579,
+      "readyDeliveryMs": 0.10009765625,
+      "resultDeliveryMs": 0.699951171875,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 7.899999976158142,
+          "durationMs": 5.900000035762787,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 16.19999998807907,
+          "durationMs": 13.699999988079071,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 16.5,
+          "durationMs": 14.099999964237213,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 16.899999976158142,
+          "durationMs": 15.400000035762787,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 17.399999976158142,
+          "durationMs": 15.100000023841858,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 17.69999998807907,
+          "durationMs": 17.899999976158142,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 17.899999976158142,
+          "durationMs": 18.19999998807907,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 18.099999964237213,
+          "durationMs": 20.400000035762787,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 18.30000001192093,
+          "durationMs": 21.099999964237213,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 45.89999997615814,
+          "durationMs": 18.30000001192093,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 48.09999996423721,
+          "durationMs": 23.700000047683716,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 48.69999998807907,
+          "durationMs": 25.30000001192093,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 49.30000001192093,
+          "durationMs": 26.299999952316284,
+          "transferSize": 822
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 49.69999998807907,
+          "durationMs": 28.80000001192093,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 50.19999998807907,
+          "durationMs": 29.5,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 50.59999996423721,
+          "durationMs": 28.900000035762787,
+          "transferSize": 733
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 50.89999997615814,
+          "durationMs": 30.400000035762787,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 51.09999996423721,
+          "durationMs": 34.5,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 51.5,
+          "durationMs": 35.09999996423721,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 51.89999997615814,
+          "durationMs": 41.90000003576279,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 52.09999996423721,
+          "durationMs": 44.700000047683716,
+          "transferSize": 822
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 84.19999998807907,
+          "durationMs": 26.100000023841858,
+          "transferSize": 6922
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 87.19999998807907,
+          "durationMs": 23.899999976158142,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 87.5,
+          "durationMs": 28.399999976158142,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 87.69999998807907,
+          "durationMs": 44.5,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 103.80000001192093,
+          "durationMs": 13.799999952316284,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/manifest.json",
+          "startMs": 151.39999997615814,
+          "durationMs": 6.800000011920929,
+          "transferSize": 15612
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32",
+          "startMs": 164.69999998807907,
+          "durationMs": 6.5,
+          "transferSize": 252984
+        },
+        {
+          "name": "/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+          "startMs": 181.69999998807907,
+          "durationMs": 6.399999976158142,
+          "transferSize": 3621
+        }
+      ]
+    },
+    {
+      "id": "terminal-threat-3-15/hard",
+      "elapsedMs": 764.8000000119209,
+      "readyElapsedMs": 110.80000001192093,
+      "createToWrapperBootMs": 14.10009765625,
+      "moduleImportMs": 85.39990234375,
+      "dispatchWaitMs": 0,
+      "restoreAndLoadMs": 11.199951171875,
+      "workerAfterReadyMs": 653.400146484375,
+      "reportedSearchMs": 652.2999999523163,
+      "workerOutsideReportedSearchMs": 1.1001465320587158,
+      "readyDeliveryMs": 0.10009765625,
+      "resultDeliveryMs": 0.699951171875,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 4.599999964237213,
+          "durationMs": 5.800000011920929,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 12.599999964237213,
+          "durationMs": 12.100000023841858,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 12.800000011920929,
+          "durationMs": 12.799999952316284,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 13,
+          "durationMs": 12.800000011920929,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 13.199999988079071,
+          "durationMs": 13.800000011920929,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 13.399999976158142,
+          "durationMs": 13.699999988079071,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 13.599999964237213,
+          "durationMs": 13.200000047683716,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 13.699999988079071,
+          "durationMs": 18.899999976158142,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 13.899999976158142,
+          "durationMs": 20.19999998807907,
+          "transferSize": 8531
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 36.80000001192093,
+          "durationMs": 16.899999976158142,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 37,
+          "durationMs": 17.69999998807907,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 37.19999998807907,
+          "durationMs": 17.399999976158142,
+          "transferSize": 822
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 38.59999996423721,
+          "durationMs": 16.400000035762787,
+          "transferSize": 105326
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 38.80000001192093,
+          "durationMs": 17.5,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 39,
+          "durationMs": 17.5,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 39.09999996423721,
+          "durationMs": 23.700000047683716,
+          "transferSize": 733
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 39.30000001192093,
+          "durationMs": 27.69999998807907,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 39.5,
+          "durationMs": 28.599999964237213,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 39.69999998807907,
+          "durationMs": 28.5,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 39.89999997615814,
+          "durationMs": 29,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 40.39999997615814,
+          "durationMs": 28.30000001192093,
+          "transferSize": 822
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 61.30000001192093,
+          "durationMs": 18.299999952316284,
+          "transferSize": 6922
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 64.5,
+          "durationMs": 16.599999964237213,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 64.69999998807907,
+          "durationMs": 17.69999998807907,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 64.89999997615814,
+          "durationMs": 18.100000023841858,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 75.19999998807907,
+          "durationMs": 9.800000011920929,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/three-player-policy-v1.json?v=20261020-three1",
+          "startMs": 92.80000001192093,
+          "durationMs": 5.599999964237213,
+          "transferSize": 2654
+        }
+      ]
+    },
+    {
+      "id": "terminal-threat-3-15/ultimate",
+      "elapsedMs": 799.8999999761581,
+      "readyElapsedMs": 145.10000002384186,
+      "createToWrapperBootMs": 13.80029296875,
+      "moduleImportMs": 92,
+      "dispatchWaitMs": 0,
+      "restoreAndLoadMs": 39.099853515625,
+      "workerAfterReadyMs": 654.10009765625,
+      "reportedSearchMs": 653.9000000357628,
+      "workerOutsideReportedSearchMs": 0.20009762048721313,
+      "readyDeliveryMs": 0.199951171875,
+      "resultDeliveryMs": 0.899658203125,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 4.399999976158142,
+          "durationMs": 5.199999988079071,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 11.5,
+          "durationMs": 10.899999976158142,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 11.699999988079071,
+          "durationMs": 11.800000011920929,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 11.899999976158142,
+          "durationMs": 11.699999988079071,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 12.199999988079071,
+          "durationMs": 12.899999976158142,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 12.599999964237213,
+          "durationMs": 12.5,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 12.899999976158142,
+          "durationMs": 12,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 13.300000011920929,
+          "durationMs": 19.799999952316284,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 13.5,
+          "durationMs": 21.099999964237213,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 35.59999996423721,
+          "durationMs": 16.900000035762787,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 35.80000001192093,
+          "durationMs": 17.399999976158142,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 35.89999997615814,
+          "durationMs": 19.19999998807907,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 36,
+          "durationMs": 19,
+          "transferSize": 822
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 37,
+          "durationMs": 19.30000001192093,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 37.19999998807907,
+          "durationMs": 19.19999998807907,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 37.30000001192093,
+          "durationMs": 20.399999976158142,
+          "transferSize": 733
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 38,
+          "durationMs": 20,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 38.19999998807907,
+          "durationMs": 29.80000001192093,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 38.30000001192093,
+          "durationMs": 30.799999952316284,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 38.39999997615814,
+          "durationMs": 30.400000035762787,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 38.69999998807907,
+          "durationMs": 30.19999998807907,
+          "transferSize": 822
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 65.89999997615814,
+          "durationMs": 18.100000023841858,
+          "transferSize": 6922
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 73.30000001192093,
+          "durationMs": 11.099999964237213,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 73.69999998807907,
+          "durationMs": 11.199999988079071,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 73.89999997615814,
+          "durationMs": 11.600000023841858,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 78.80000001192093,
+          "durationMs": 12.399999976158142,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/manifest.json",
+          "startMs": 99.89999997615814,
+          "durationMs": 5.800000011920929,
+          "transferSize": 15612
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32",
+          "startMs": 108.69999998807907,
+          "durationMs": 6.5,
+          "transferSize": 252984
+        },
+        {
+          "name": "/assets/research-ai/three-player-policy-v1.json?v=20261020-three1",
+          "startMs": 127.5,
+          "durationMs": 5.699999988079071,
+          "transferSize": 2654
+        }
+      ]
+    },
+    {
+      "id": "terminal-threat-4-15/hard",
+      "elapsedMs": 844.3999999761581,
+      "readyElapsedMs": 180.29999995231628,
+      "createToWrapperBootMs": 13.800048828125,
+      "moduleImportMs": 149.199951171875,
+      "dispatchWaitMs": 0.2001953125,
+      "restoreAndLoadMs": 16.89990234375,
+      "workerAfterReadyMs": 654.60009765625,
+      "reportedSearchMs": 653.8000000119209,
+      "workerOutsideReportedSearchMs": 0.800097644329071,
+      "readyDeliveryMs": 0.199951171875,
+      "resultDeliveryMs": 9.69970703125,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 4.399999976158142,
+          "durationMs": 5.699999988079071,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 12.599999964237213,
+          "durationMs": 11.200000047683716,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 12.800000011920929,
+          "durationMs": 11.599999964237213,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 13,
+          "durationMs": 12.300000011920929,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 13.099999964237213,
+          "durationMs": 12.300000011920929,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 13.300000011920929,
+          "durationMs": 12.899999976158142,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 13.5,
+          "durationMs": 12.599999964237213,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 13.699999988079071,
+          "durationMs": 19.19999998807907,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 13.899999976158142,
+          "durationMs": 19.30000001192093,
+          "transferSize": 8531
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 36.69999998807907,
+          "durationMs": 14.600000023841858,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 37.09999996423721,
+          "durationMs": 14.800000011920929,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 37.19999998807907,
+          "durationMs": 15.5,
+          "transferSize": 822
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 38.59999996423721,
+          "durationMs": 14.800000011920929,
+          "transferSize": 105326
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 38.89999997615814,
+          "durationMs": 15.300000011920929,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 39,
+          "durationMs": 16.19999998807907,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 39.19999998807907,
+          "durationMs": 16.69999998807907,
+          "transferSize": 733
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 39.30000001192093,
+          "durationMs": 21.299999952316284,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 39.39999997615814,
+          "durationMs": 25.30000001192093,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 39.69999998807907,
+          "durationMs": 26.100000023841858,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 39.80000001192093,
+          "durationMs": 26.399999976158142,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 40,
+          "durationMs": 26.5,
+          "transferSize": 822
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 59.69999998807907,
+          "durationMs": 19.19999998807907,
+          "transferSize": 6922
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 60.39999997615814,
+          "durationMs": 19.69999998807907,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 60.59999996423721,
+          "durationMs": 19.900000035762787,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 60.69999998807907,
+          "durationMs": 21.30000001192093,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 73.30000001192093,
+          "durationMs": 9.5,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+          "startMs": 161.5,
+          "durationMs": 6.099999964237213,
+          "transferSize": 3621
+        }
+      ]
+    },
+    {
+      "id": "terminal-threat-4-15/ultimate",
+      "elapsedMs": 1675.8999999761581,
+      "readyElapsedMs": 843,
+      "createToWrapperBootMs": 19.10009765625,
+      "moduleImportMs": 730.89990234375,
+      "dispatchWaitMs": 0,
+      "restoreAndLoadMs": 88.5,
+      "workerAfterReadyMs": 836.10009765625,
+      "reportedSearchMs": 835.3999999761581,
+      "workerOutsideReportedSearchMs": 0.7000976800918579,
+      "readyDeliveryMs": 4.5,
+      "resultDeliveryMs": 1.2998046875,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 6.599999964237213,
+          "durationMs": 6.600000023841858,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 27.899999976158142,
+          "durationMs": 7.699999988079071,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 31.599999964237213,
+          "durationMs": 20.200000047683716,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 35.89999997615814,
+          "durationMs": 16.69999998807907,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 36.09999996423721,
+          "durationMs": 22.5,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 37.09999996423721,
+          "durationMs": 22.30000001192093,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 37.19999998807907,
+          "durationMs": 22.100000023841858,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 37.30000001192093,
+          "durationMs": 24.599999964237213,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 37.39999997615814,
+          "durationMs": 25,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 197,
+          "durationMs": 11.800000011920929,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 197.19999998807907,
+          "durationMs": 15.899999976158142,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 197.19999998807907,
+          "durationMs": 19,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 199.5,
+          "durationMs": 14.300000011920929,
+          "transferSize": 822
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 200.5999999642372,
+          "durationMs": 26.100000023841858,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 201.69999998807907,
+          "durationMs": 29.600000023841858,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 201.89999997615814,
+          "durationMs": 31.400000035762787,
+          "transferSize": 733
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 441.0999999642372,
+          "durationMs": 9.800000011920929,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 441.39999997615814,
+          "durationMs": 10.300000011920929,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 441.5999999642372,
+          "durationMs": 12.200000047683716,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 441.69999998807907,
+          "durationMs": 14.600000023841858,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 441.89999997615814,
+          "durationMs": 14.600000023841858,
+          "transferSize": 822
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 450.5,
+          "durationMs": 12.199999988079071,
+          "transferSize": 6922
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 675.8000000119209,
+          "durationMs": 7.699999988079071,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 676.1999999880791,
+          "durationMs": 8.399999976158142,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 676.3999999761581,
+          "durationMs": 9.800000011920929,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 691.0999999642372,
+          "durationMs": 6,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/manifest.json",
+          "startMs": 747.3999999761581,
+          "durationMs": 5.400000035762787,
+          "transferSize": 15612
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32",
+          "startMs": 756.5999999642372,
+          "durationMs": 11.600000023841858,
+          "transferSize": 252984
+        },
+        {
+          "name": "/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+          "startMs": 795.3999999761581,
+          "durationMs": 13.199999988079071,
+          "transferSize": 3621
+        }
+      ]
+    },
+    {
+      "id": "terminal-threat-5-15/hard",
+      "elapsedMs": 1849.5999999642372,
+      "readyElapsedMs": 576.0999999642372,
+      "createToWrapperBootMs": 29.199951171875,
+      "moduleImportMs": 507.7001953125,
+      "dispatchWaitMs": 0,
+      "restoreAndLoadMs": 33.5,
+      "workerAfterReadyMs": 1197.199951171875,
+      "reportedSearchMs": 1195.1000000238419,
+      "workerOutsideReportedSearchMs": 2.099951148033142,
+      "readyDeliveryMs": 5.699951171875,
+      "resultDeliveryMs": 82,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 11.300000011920929,
+          "durationMs": 13.300000011920929,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 64.70000004768372,
+          "durationMs": 22.099999964237213,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 65.10000002384186,
+          "durationMs": 31.899999976158142,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 65.20000004768372,
+          "durationMs": 32.19999998807907,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 65.30000001192093,
+          "durationMs": 32.19999998807907,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 65.60000002384186,
+          "durationMs": 28.19999998807907,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 67,
+          "durationMs": 31,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 69.80000001192093,
+          "durationMs": 28.5,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 70.10000002384186,
+          "durationMs": 28.69999998807907,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 145.5,
+          "durationMs": 17.400000035762787,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 145.70000004768372,
+          "durationMs": 31,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 147.4000000357628,
+          "durationMs": 30.099999964237213,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 147.70000004768372,
+          "durationMs": 30.599999964237213,
+          "transferSize": 822
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 147.9000000357628,
+          "durationMs": 30.5,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 149,
+          "durationMs": 30.600000023841858,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 149.10000002384186,
+          "durationMs": 37.30000001192093,
+          "transferSize": 733
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 149.70000004768372,
+          "durationMs": 44.39999997615814,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 149.80000001192093,
+          "durationMs": 45.90000003576279,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 149.9000000357628,
+          "durationMs": 45.59999996423721,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 150.20000004768372,
+          "durationMs": 45,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 150.4000000357628,
+          "durationMs": 45,
+          "transferSize": 822
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 201.4000000357628,
+          "durationMs": 21.599999964237213,
+          "transferSize": 6922
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 201.9000000357628,
+          "durationMs": 34.39999997615814,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 202.30000001192093,
+          "durationMs": 34.19999998807907,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 202.5,
+          "durationMs": 34.30000001192093,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 266.5,
+          "durationMs": 223.9000000357628,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+          "startMs": 530.1000000238419,
+          "durationMs": 11.699999988079071,
+          "transferSize": 3621
+        }
+      ]
+    },
+    {
+      "id": "terminal-threat-5-15/ultimate",
+      "elapsedMs": 1097.699999988079,
+      "readyElapsedMs": 363.9000000357628,
+      "createToWrapperBootMs": 45.30029296875,
+      "moduleImportMs": 215.599853515625,
+      "dispatchWaitMs": 0,
+      "restoreAndLoadMs": 102.900146484375,
+      "workerAfterReadyMs": 733.199951171875,
+      "reportedSearchMs": 732.7000000476837,
+      "workerOutsideReportedSearchMs": 0.4999511241912842,
+      "readyDeliveryMs": 0.099609375,
+      "resultDeliveryMs": 0.69970703125,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 17.399999976158142,
+          "durationMs": 8.699999988079071,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 28.5,
+          "durationMs": 18.69999998807907,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 28.69999998807907,
+          "durationMs": 16.100000023841858,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 28.899999976158142,
+          "durationMs": 16.900000035762787,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 29,
+          "durationMs": 28.19999998807907,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 29.19999998807907,
+          "durationMs": 27,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 29.19999998807907,
+          "durationMs": 27.69999998807907,
+          "transferSize": 6416
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 30.399999976158142,
+          "durationMs": 30,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 30.69999998807907,
+          "durationMs": 30.30000001192093,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 75.69999998807907,
+          "durationMs": 24.399999976158142,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 76.09999996423721,
+          "durationMs": 23.700000047683716,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 76.39999997615814,
+          "durationMs": 26.80000001192093,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 77.19999998807907,
+          "durationMs": 25.69999998807907,
+          "transferSize": 822
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 77.59999996423721,
+          "durationMs": 28,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 77.80000001192093,
+          "durationMs": 28.099999964237213,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 77.80000001192093,
+          "durationMs": 44,
+          "transferSize": 733
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 78.19999998807907,
+          "durationMs": 29.80000001192093,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 78.39999997615814,
+          "durationMs": 45.10000002384186,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 78.69999998807907,
+          "durationMs": 45.80000001192093,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 79.39999997615814,
+          "durationMs": 46,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 82.80000001192093,
+          "durationMs": 42.799999952316284,
+          "transferSize": 822
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 140.89999997615814,
+          "durationMs": 26.600000023841858,
+          "transferSize": 6922
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 189.80000001192093,
+          "durationMs": 13.199999988079071,
+          "transferSize": 16254
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 190.19999998807907,
+          "durationMs": 11.800000011920929,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 190.80000001192093,
+          "durationMs": 12.199999988079071,
+          "transferSize": 6922
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 191.80000001192093,
+          "durationMs": 15.099999964237213,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/manifest.json",
+          "startMs": 260.5,
+          "durationMs": 10.300000011920929,
+          "transferSize": 15612
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32",
+          "startMs": 279.69999998807907,
+          "durationMs": 14.100000023841858,
+          "transferSize": 252984
+        },
+        {
+          "name": "/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+          "startMs": 319.5,
+          "durationMs": 7.199999988079071,
+          "transferSize": 3621
+        }
+      ]
+    },
+    {
+      "id": "terminal-threat-6-15/hard",
+      "elapsedMs": 818.1000000238419,
+      "readyElapsedMs": 164.10000002384186,
+      "createToWrapperBootMs": 18.7001953125,
+      "moduleImportMs": 125.89990234375,
+      "dispatchWaitMs": 0,
+      "restoreAndLoadMs": 19.39990234375,
+      "workerAfterReadyMs": 653.10009765625,
+      "reportedSearchMs": 650.6999999880791,
+      "workerOutsideReportedSearchMs": 2.400097668170929,
+      "readyDeliveryMs": 0.10009765625,
+      "resultDeliveryMs": 1,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 6,
+          "durationMs": 8.399999976158142,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 17.899999976158142,
+          "durationMs": 13,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 18.099999964237213,
+          "durationMs": 13.800000011920929,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 18.399999976158142,
+          "durationMs": 14.300000011920929,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 18.5,
+          "durationMs": 19.899999976158142,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 18.69999998807907,
+          "durationMs": 16.30000001192093,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 18.899999976158142,
+          "durationMs": 20,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 18.899999976158142,
+          "durationMs": 20.600000023841858,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 19,
+          "durationMs": 21.599999964237213,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 46.299999952316284,
+          "durationMs": 11.300000011920929,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 49.19999998807907,
+          "durationMs": 19.30000001192093,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 49.39999997615814,
+          "durationMs": 22.19999998807907,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 49.69999998807907,
+          "durationMs": 24.599999964237213,
+          "transferSize": 822
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 50.299999952316284,
+          "durationMs": 27.700000047683716,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 50.69999998807907,
+          "durationMs": 28.30000001192093,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 51,
+          "durationMs": 28.5,
+          "transferSize": 733
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 51.19999998807907,
+          "durationMs": 33,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 54.09999996423721,
+          "durationMs": 33,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 57.69999998807907,
+          "durationMs": 30.099999964237213,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 58.799999952316284,
+          "durationMs": 38.30000001192093,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 59.5,
+          "durationMs": 39.799999952316284,
+          "transferSize": 822
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 79.5,
+          "durationMs": 31.899999976158142,
+          "transferSize": 6922
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 80.89999997615814,
+          "durationMs": 31,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 81.29999995231628,
+          "durationMs": 31.700000047683716,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 81.5,
+          "durationMs": 32.299999952316284,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 115.09999996423721,
+          "durationMs": 11.100000023841858,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+          "startMs": 142,
+          "durationMs": 5.799999952316284,
+          "transferSize": 3621
+        }
+      ]
+    },
+    {
+      "id": "terminal-threat-6-15/ultimate",
+      "elapsedMs": 1559.5,
+      "readyElapsedMs": 906.8999999761581,
+      "createToWrapperBootMs": 18,
+      "moduleImportMs": 737.800048828125,
+      "dispatchWaitMs": 0.10009765625,
+      "restoreAndLoadMs": 150.7998046875,
+      "workerAfterReadyMs": 652.10009765625,
+      "reportedSearchMs": 651.9000000357628,
+      "workerOutsideReportedSearchMs": 0.20009762048721313,
+      "readyDeliveryMs": 0.199951171875,
+      "resultDeliveryMs": 0.699951171875,
+      "resources": [
+        {
+          "name": "/AIWorker.js?v=20261022-multiplayer1",
+          "startMs": 6.099999964237213,
+          "durationMs": 6.800000011920929,
+          "transferSize": 5780
+        },
+        {
+          "name": "/GameEngine.js?v=20261021-boardshapes1",
+          "startMs": 19.299999952316284,
+          "durationMs": 22.80000001192093,
+          "transferSize": 105326
+        },
+        {
+          "name": "/AIStateProtocol.js?v=20261021-boardshapes1",
+          "startMs": 19.5,
+          "durationMs": 26.799999952316284,
+          "transferSize": 2992
+        },
+        {
+          "name": "/AIEngine.js?v=20261020-three1",
+          "startMs": 19.599999964237213,
+          "durationMs": 29.19999998807907,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ResearchAI.js?v=20261020-three1",
+          "startMs": 19.69999998807907,
+          "durationMs": 28.5,
+          "transferSize": 23474
+        },
+        {
+          "name": "/ModelFreeAI.js?v=20261020-three1",
+          "startMs": 19.799999952316284,
+          "durationMs": 30.80000001192093,
+          "transferSize": 6416
+        },
+        {
+          "name": "/ThreePlayerRuntime.js?v=20261021-three4",
+          "startMs": 20,
+          "durationMs": 29.19999998807907,
+          "transferSize": 3410
+        },
+        {
+          "name": "/HexPlayerRuntime.js?v=20261021-hexsearch5",
+          "startMs": 20.099999964237213,
+          "durationMs": 30.30000001192093,
+          "transferSize": 3794
+        },
+        {
+          "name": "/MultiplayerRuntime.js?v=20261022-multiplayer1",
+          "startMs": 20.299999952316284,
+          "durationMs": 40.90000003576279,
+          "transferSize": 8531
+        },
+        {
+          "name": "/GameEngine.js?v=20261020-three1",
+          "startMs": 155.5,
+          "durationMs": 13.099999964237213,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ThreePlayerModels.js?v=20261021-three2",
+          "startMs": 155.69999998807907,
+          "durationMs": 13.699999988079071,
+          "transferSize": 4184
+        },
+        {
+          "name": "/ThreePlayerSearchAI.js?v=20261021-three4",
+          "startMs": 156,
+          "durationMs": 14.099999964237213,
+          "transferSize": 6833
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js?v=20261021-three4",
+          "startMs": 156.29999995231628,
+          "durationMs": 21,
+          "transferSize": 822
+        },
+        {
+          "name": "/HexPlayerAI.js",
+          "startMs": 156.69999998807907,
+          "durationMs": 22.599999964237213,
+          "transferSize": 9216
+        },
+        {
+          "name": "/HexFastSearchAI.js",
+          "startMs": 156.89999997615814,
+          "durationMs": 21.5,
+          "transferSize": 10364
+        },
+        {
+          "name": "/HexSearchOptions.js",
+          "startMs": 157.89999997615814,
+          "durationMs": 21.19999998807907,
+          "transferSize": 733
+        },
+        {
+          "name": "/MultiplayerSearch.js",
+          "startMs": 328.19999998807907,
+          "durationMs": 13.599999964237213,
+          "transferSize": 19900
+        },
+        {
+          "name": "/MultiplayerModel.js",
+          "startMs": 329.19999998807907,
+          "durationMs": 16.599999964237213,
+          "transferSize": 7652
+        },
+        {
+          "name": "/MultiplayerRollout.js",
+          "startMs": 330,
+          "durationMs": 15.399999976158142,
+          "transferSize": 19307
+        },
+        {
+          "name": "/ThreePlayerRuntime.js",
+          "startMs": 330.5,
+          "durationMs": 22.5,
+          "transferSize": 3410
+        },
+        {
+          "name": "/ThreePlayerSearchOptions.js",
+          "startMs": 331.0999999642372,
+          "durationMs": 22.19999998807907,
+          "transferSize": 822
+        },
+        {
+          "name": "/ThreePlayerAI.js?v=20261020-three1",
+          "startMs": 606,
+          "durationMs": 11.399999976158142,
+          "transferSize": 6922
+        },
+        {
+          "name": "/AIEngine.js",
+          "startMs": 606.8999999761581,
+          "durationMs": 11.800000011920929,
+          "transferSize": 16254
+        },
+        {
+          "name": "/ThreePlayerAI.js",
+          "startMs": 607.0999999642372,
+          "durationMs": 12.800000011920929,
+          "transferSize": 6922
+        },
+        {
+          "name": "/GameEngine.js",
+          "startMs": 607.3999999761581,
+          "durationMs": 13.100000023841858,
+          "transferSize": 105326
+        },
+        {
+          "name": "/ResearchAI.js",
+          "startMs": 645.2999999523163,
+          "durationMs": 41.60000002384186,
+          "transferSize": 23474
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/manifest.json",
+          "startMs": 758,
+          "durationMs": 24.5,
+          "transferSize": 15612
+        },
+        {
+          "name": "/assets/research-ai/multiplayer-v1/multiplayer-ultimate-v1.f32",
+          "startMs": 827,
+          "durationMs": 17.399999976158142,
+          "transferSize": 252984
+        },
+        {
+          "name": "/assets/research-ai/hex-player-policy-v1.json?v=20261021-hexai1",
+          "startMs": 881.8999999761581,
+          "durationMs": 8.5,
+          "transferSize": 3621
+        }
+      ]
+    }
+  ],
+  "failedRequest": null,
+  "longTasks": [
+    {
+      "startMs": 7435.699999988079,
+      "durationMs": 54
+    },
+    {
+      "startMs": 7645.5,
+      "durationMs": 199
+    },
+    {
+      "startMs": 29901.69999998808,
+      "durationMs": 71
+    }
+  ],
+  "visibilityChanges": [
+    {
+      "atMs": 7440.199999988079,
+      "state": "visible"
+    }
+  ],
+  "issues": [],
+  "command": [
+    "node",
+    "web/tools/summarize-multiplayer-browser-timing.mjs",
+    "C:\\coding\\py\\line game\\local_artifacts\\multiplayer-20261022\\browser\\report-1792690928103.json",
+    "docs/verification/multiplayer-20261022/browser-timing-v2-observation-r1.json"
+  ],
+  "limits": [
+    "Diagnostic wrapper adds import/message overhead; production Worker source and algorithms are unchanged.",
+    "Within-Worker intervals use one clock; delivery estimates use performance.timeOrigin and may include clock precision error.",
+    "Fresh Workers with existing browser caches; this is not a cleared-cache or network benchmark.",
+    "This observation cannot cancel previous failures or replace the original latency/playing-strength gates."
+  ]
+}
