@@ -49,7 +49,7 @@ export {
   SURFACE_PRESET_NAMES,
 } from './topology/BoardPresets.js';
 export { generateBoard, RandomBoardGeneratorVersion } from './topology/RandomBoard.js';
-export { projectBoard, hitTestBoard, projectPath } from './topology/BoardView.js';
+export { projectBoard, hitTestBoard, projectPath, createPathProjector } from './topology/BoardView.js';
 export { computeTerritory } from './topology/SurfaceTerritory.js';
 export { TopologyGameEngine, createTopologyGameEngine } from './topology/TopologyGameEngine.js';
 export {

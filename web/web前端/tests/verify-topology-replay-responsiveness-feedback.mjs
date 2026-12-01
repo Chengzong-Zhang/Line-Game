@@ -26,6 +26,46 @@ test('topology automatic PASS stops at the first legal move and preserves comple
   assert.deepEqual(engine._captureTopologyState(), before);
 });
 
+test('snapshot legal moves are detached and follow full Superko history on restored branches', () => {
+  const engine = new GameEngine({ boardDefinition: createSurfacePreset('torus', { gridSize: 7 }) });
+  const base = engine._captureTopologyState();
+  const originalHash = [...engine.historyHashes][0];
+  const moves = engine.getLegalMoves();
+  const [{ vertexId }] = moves;
+  let enumerations = 0;
+  const enumerate = engine.getLegalMoves;
+  engine.getLegalMoves = function (...args) { enumerations++; return enumerate.apply(this, args); };
+  engine.getSnapshot().legalMoves[0].vertexId = 'changed-by-view';
+  assert.deepEqual(engine.getSnapshot().legalMoves, moves);
+  assert.equal(enumerations, 1, 'a repeated snapshot must not enumerate again');
+
+  assert.ok(engine._addNode(vertexId));
+  const forbidden = engine._computeStateHash(engine._getNextPlayer(engine.currentPlayer));
+  engine._restoreTopologyState(base);
+  engine.historyHashes.delete(originalHash);
+  engine.historyHashes.add(forbidden);
+  assert.ok(!engine.getSnapshot().legalMoves.some(move => move.vertexId === vertexId));
+  assert.equal(enumerations, 2, 'changing a history member at the same size/revision invalidates the cache');
+  engine._restoreTopologyState(base);
+  assert.deepEqual(engine.getSnapshot().legalMoves, moves);
+  assert.equal(enumerations, 3);
+});
+
+test('interrupted legal cut probes leave the live position intact', () => {
+  const engine = new GameEngine({ boardDefinition: createSurfacePreset('cylinder', { gridSize: 5 }) });
+  assert.ok(engine.playMove('cv:4').success);
+  const before = engine._captureTopologyState();
+  const crawl = engine._crawlTopology;
+  engine._crawlTopology = function (...args) {
+    crawl.apply(this, args);
+    throw new Error('interrupted cut probe');
+  };
+  assert.throws(() => engine._evaluateMove('cv:3'), /interrupted cut probe/);
+  engine._crawlTopology = crawl;
+  assert.deepEqual(engine._captureTopologyState(), before);
+  assert.ok(engine._evaluateMove('cv:3').isAttack);
+});
+
 test('topology replay build and strict validation avoid UI snapshots and yield between actions', async () => {
   const fixture = JSON.parse(await readFile(new URL(
     '../../../working/docs/verification/player-feedback-20261112/fixtures/F06-torus-territory-61-v4.json', import.meta.url), 'utf8'));

@@ -54,9 +54,16 @@ function unfoldedDirection(index, transition, directionIndex) {
   return ((t + orientation * (directionIndex - s)) % 6 + 6) % 6;
 }
 
-function deepCloneCoverage(position) {
-  return Object.fromEntries(Object.entries(position.coverageByPlayer)
-    .map(([playerId, vertexIds]) => [playerId, [...vertexIds]]));
+const sampleIdSets = new WeakMap();
+function sampleIdSet(board) {
+  const ids = board.sampleIds;
+  if (!Array.isArray(ids) || !Object.isFrozen(ids)) return new Set(ids ?? []);
+  let samples = sampleIdSets.get(ids);
+  if (!samples) {
+    samples = new Set(ids);
+    sampleIdSets.set(ids, samples);
+  }
+  return samples;
 }
 
 /**
@@ -76,7 +83,7 @@ export function normalizeTopologyPosition(board, position) {
   if (!isPlainObject(position) || !isPlainObject(position.coverageByPlayer)) {
     throw pathError("INVALID_POSITION", "Position requires a coverageByPlayer object.");
   }
-  const sampleIds = new Set(board.sampleIds ?? []);
+  const sampleIds = sampleIdSet(board);
   const ownerByVertexId = new Map();
   const normalized = {};
   for (const [playerId, coverage] of Object.entries(position.coverageByPlayer)) {
@@ -198,6 +205,7 @@ function buildTraversalIndex(board) {
     seamExits,
     completeSeams,
     edgeClassByOccurrence,
+    continuations: new Map(),
     seamContinuationCache: new Map(),
     realBoundary: new Set(board.realBoundarySampleIds ?? []),
     specialVertices: new Set((board.specialVertices ?? []).map((vertex) => vertex.id)),
@@ -234,6 +242,16 @@ function regularStep(index, rawVertexId, directionIndex) {
 }
 
 function continuationKind(index, rawVertexId, directionIndex) {
+  let directions = index.continuations.get(rawVertexId);
+  if (!directions) {
+    directions = [];
+    index.continuations.set(rawVertexId, directions);
+  }
+  if (!directions[directionIndex]) directions[directionIndex] = findContinuation(index, rawVertexId, directionIndex);
+  return directions[directionIndex];
+}
+
+function findContinuation(index, rawVertexId, directionIndex) {
   const direct = regularStep(index, rawVertexId, directionIndex);
   if (direct) return { kind: "regular", ...direct };
   if (index.completeSeams) return completeSeamContinuation(index, rawVertexId, directionIndex);
@@ -327,12 +345,15 @@ function stopResult({
  * are canonical; directionState may optionally select an atlas copy.
  */
 export function traceRay(board, position, fromVertexId, directionState) {
-  const normalizedPosition = normalizeTopologyPosition(board, position);
+  const { ownerByVertexId } = normalizeTopologyPosition(board, position);
   const direction = normalizeDirectionState(directionState);
-  if (!(board.sampleIds ?? []).includes(fromVertexId)) {
+  if (!sampleIdSet(board).has(fromVertexId)) {
     throw pathError("UNKNOWN_START_VERTEX", "Unknown canonical start: " + fromVertexId);
   }
-  const index = buildTraversalIndex(board);
+  return traceValidatedRay(board, buildTraversalIndex(board), ownerByVertexId, fromVertexId, direction);
+}
+
+function traceValidatedRay(board, index, blockers, fromVertexId, direction) {
   const maxSteps = direction.maxSteps ?? defaultStepBudget(board);
   let rawVertexId;
   try {
@@ -371,7 +392,7 @@ export function traceRay(board, position, fromVertexId, directionState) {
       canonicalVertexId = board.rawVertexToCanonical[rawVertexId];
       edgeOccurrences.push(...continuation.occurrenceIds);
       vertices.push(canonicalVertexId);
-      const owner = normalizedPosition.ownerByVertexId.get(canonicalVertexId);
+      const owner = blockers.get(canonicalVertexId);
       if (owner) {
         return stopResult({ vertices, edgeOccurrences, seamCrossings,
           stopReason: RayStopReason.BLOCKED, steps,
@@ -491,14 +512,6 @@ export function isExistingPathSegment(board, connection, paths) {
   });
 }
 
-function pendingPlacementPosition(position, playerId, newVertexId) {
-  const coverageByPlayer = deepCloneCoverage(position);
-  const coverage = coverageByPlayer[playerId] ?? [];
-  if (!coverage.includes(newVertexId)) coverage.push(newVertexId);
-  coverageByPlayer[playerId] = coverage;
-  return { coverageByPlayer };
-}
-
 /**
  * Enumerate every simple directed ray from a pending move that reaches an
  * already-covered own vertex. Different seam routes remain distinct pathIds;
@@ -509,38 +522,42 @@ export function enumerateConnections(board, position, newVertexId, playerId, opt
     throw pathError("INVALID_PLAYER", "playerId must be a non-empty string.");
   }
   const normalizedPosition = normalizeTopologyPosition(board, position);
-  if (!(board.sampleIds ?? []).includes(newVertexId)) {
+  if (!sampleIdSet(board).has(newVertexId)) {
     throw pathError("UNKNOWN_START_VERTEX", "Unknown canonical start: " + newVertexId);
   }
   if (normalizedPosition.ownerByVertexId.has(newVertexId)) return [];
   const connections = [];
   const fingerprints = new Set();
-  // Only nodes are logical endpoints. Friendly lines and intermediate nodes do
-  // not block a connection; every enemy element does. Keep the legacy API's
-  // coverage-only meaning for callers which do not provide node identities.
+  // Friendly lines are transparent. Coverage-only callers use their own
+  // covered points as endpoints when they do not supply separate node IDs.
   const ownTargets = position.nodesByPlayer?.[playerId]
     ?? normalizedPosition.position.coverageByPlayer[playerId] ?? [];
-  const copies = board.canonicalVertices.find((vertex) => vertex.id === newVertexId)?.sourceVertexIds ?? [];
-  for (const target of ownTargets) {
-    if (target === newVertexId) continue;
-    if (!normalizedPosition.position.coverageByPlayer[playerId]?.includes(target)) {
+  const targets = new Set(ownTargets);
+  targets.delete(newVertexId);
+  if (!targets.size) return [];
+  const blockers = normalizedPosition.ownerByVertexId;
+  for (const target of targets) {
+    if (blockers.get(target) !== playerId) {
       throw pathError("INVALID_POSITION", "A node must be covered by its owner: " + target);
     }
-    const coverageByPlayer = Object.fromEntries(Object.entries(normalizedPosition.position.coverageByPlayer)
-      .map(([owner, coverage]) => [owner, owner === playerId ? [target] : [...coverage]]));
-    const pending = pendingPlacementPosition({ coverageByPlayer }, playerId, newVertexId);
+  }
+  for (const id of normalizedPosition.position.coverageByPlayer[playerId] ?? []) blockers.delete(id);
+  blockers.set(newVertexId, playerId); // A wrapping ray cannot reconnect to the pending node.
+  const index = buildTraversalIndex(board);
+  const copies = index.rawCopiesByCanonical.get(newVertexId) ?? [];
+  const traceDirections = () => {
     for (const atlasVertexId of copies) {
       for (let directionIndex = 0; directionIndex < TRIANGULAR_UNIT_DIRECTIONS.length; directionIndex += 1) {
-        const trace = traceRay(board, pending, newVertexId, { directionIndex, atlasVertexId });
+        const trace = traceValidatedRay(board, index, blockers, newVertexId, { directionIndex, atlasVertexId });
         if (trace.stopReason !== RayStopReason.BLOCKED
           || trace.blockedByPlayerId !== playerId
-          || trace.blockedVertexId !== target) continue;
+          || trace.blockedVertexId === newVertexId) continue;
         const connection = {
           startVertexId: newVertexId,
           endVertexId: trace.blockedVertexId,
-          vertices: [...trace.vertices],
-          edgeOccurrences: [...trace.edgeOccurrences],
-          seamCrossings: trace.seamCrossings.map((crossing) => ({ ...crossing })),
+          vertices: trace.vertices,
+          edgeOccurrences: trace.edgeOccurrences,
+          seamCrossings: trace.seamCrossings,
           directionState: directionIndex,
         };
         const fingerprint = pathFingerprint(connection);
@@ -550,18 +567,26 @@ export function enumerateConnections(board, position, newVertexId, playerId, opt
         connections.push(connection);
       }
     }
+  };
+  const strategy = board.definition.topology.movementStrategy;
+  const stopAtFirstNode = strategy === "simple-rays-v6" && !options.geometryOnly;
+  if (stopAtFirstNode) {
+    for (const target of targets) blockers.set(target, playerId);
+    traceDirections();
+  } else {
+    // Historical versions and geometric path validation allow a ray through
+    // other friendly nodes. Only the requested endpoint blocks each trace.
+    for (const target of targets) {
+      blockers.set(target, playerId);
+      traceDirections();
+      blockers.delete(target);
+    }
   }
   connections.sort((left, right) => compareStableIdentifiers(left.pathId, right.pathId));
-  const strategy = board.definition.topology.movementStrategy;
-  if (strategy === "simple-rays-v6" && !options.geometryOnly) {
-    // Each ray ends at its first friendly node. Friendly line coverage and
-    // other rays from this placement can intersect without suppressing a
-    // connection. Enemy coverage was already enforced by traceRay above.
-    const nodes = new Set(ownTargets);
+  if (stopAtFirstNode) {
     const physicalPaths = new Set();
     return connections.filter(connection => {
-      if (new Set(connection.vertices).size !== connection.vertices.length
-        || connection.vertices.slice(1, -1).some(id => nodes.has(id))) return false;
+      if (new Set(connection.vertices).size !== connection.vertices.length) return false;
       const key = physicalPathKey(board, connection);
       if (physicalPaths.has(key)) return false;
       physicalPaths.add(key);

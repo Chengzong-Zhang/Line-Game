@@ -5243,7 +5243,7 @@ const App = {
           const candidateOptions = { ...nextSettings, deferTerritoryUpdates: false };
           if (Object.keys(candidateOptions.boardDefinition?.startingVertices ?? {}).length) delete candidateOptions.initialPositions;
           const candidate = new GameEngine(candidateOptions);
-          const blockedPlayers = candidate.activePlayers.filter((player) => candidate.getLegalMoves(player).length === 0);
+          const blockedPlayers = candidate.activePlayers.filter((player) => !candidate._hasValidMoves(player));
           if (blockedPlayers.length) {
             const names = blockedPlayers.map((player) => formatAppPlayerName(player, language.value, uiStyle.value)).join(language.value === "zh" ? "、" : ", ");
             const message = language.value === "zh"

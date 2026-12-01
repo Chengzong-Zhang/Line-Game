@@ -1,4 +1,4 @@
-import { hitTestBoard, projectBoard, projectPath } from './core.js';
+import { hitTestBoard, projectBoard, createPathProjector } from './core.js';
 import { PLAYER_COLORS, PLAYER_CONTRAST_COLORS } from './display.js';
 import { buildTopologyTerritoryDisplay } from './topology/TerritoryDisplay.js';
 import { PRESENTATION_TOKENS } from '../../../web/web前端/PresentationTokens.js';
@@ -136,13 +136,13 @@ function drawTopologyTerritory(ctx, snapshot, colors, layout) {
   }
 }
 
-function drawTopologyPaths(ctx, snapshot, viewBoard, viewOptions, colors, scale) {
+function drawTopologyPaths(ctx, snapshot, layout, colors) {
   for (const player of snapshot.players ?? []) {
     for (const connection of snapshot.topologyPaths?.[player] ?? []) {
       // projectPath uses source copy IDs only as chart metadata.  The logical
       // path itself continues to be keyed by canonical vertex IDs.
-      for (const segment of projectPath(viewBoard, connection, viewOptions)) {
-        drawPolyline(ctx, segment.points, colors[player] ?? '#244d3d', Math.max(2, scale * 0.075));
+      for (const segment of layout.projectPath(connection)) {
+        drawPolyline(ctx, segment.points, colors[player] ?? '#244d3d', Math.max(2, layout.scale * 0.075));
       }
     }
   }
@@ -185,6 +185,7 @@ export function layoutTopologyBoard(snapshot, rect, options = {}) {
     viewBoard,
     viewOptions: Object.freeze(viewOptions),
     projected,
+    projectPath: createPathProjector(viewBoard, projected),
     pointCopiesById: copyMap(projected),
     copiesByCanonicalVertex: canonicalMap(projected),
     hitRadius: Number.isFinite(options.hitRadius) && options.hitRadius >= 0
@@ -229,12 +230,12 @@ export function drawTopologyBoard(ctx, snapshot, layout, {
   // 2. Discrete territory comes from the canonical score output.
   if (display.territories !== false) drawTopologyTerritory(ctx, snapshot, colors, layout);
   // 3. Logical paths split at seams through BoardView.projectPath.
-  drawTopologyPaths(ctx, snapshot, viewBoard, layout.viewOptions, colors, scale);
+  drawTopologyPaths(ctx, snapshot, layout, colors);
   if (effects) {
     for (const [player, paths] of Object.entries(snapshot.topologyPaths ?? {})) {
       const added = new Set(effects.addedEdgesByPlayer?.[player] ?? []);
       for (const path of paths) if (added.has(path.pathId)) {
-        for (const segment of projectPath(viewBoard, path, layout.viewOptions))
+        for (const segment of layout.projectPath(path))
           drawPolyline(ctx, segment.points, colors[player] ?? '#244d3d', Math.max(2, scale * 0.11), [5, 3]);
       }
     }

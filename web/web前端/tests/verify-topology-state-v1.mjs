@@ -81,6 +81,16 @@ const badHash = structuredClone(encoded);
 badHash.boardHash = "0".repeat(64);
 expectCode(() => decodeTopologyState(badHash), "BOARD_HASH_MISMATCH");
 
+// Warm caches must still enforce the caller's limits and independent state.
+assert.equal(decodeTopologyState(structuredClone(encoded)).board, decoded.board);
+expectCode(() => decodeTopologyState(encoded, { maxVertices: 1 }), "INVALID_BOARD_DEFINITION");
+assert.equal(compileBoard(board.definition).value, board);
+assert.equal(compileBoard(board.definition, { maxVertices: 1 }).ok, false);
+const later = structuredClone(encoded);
+later.ruleState.historyHashes.push("later-position");
+assert.deepEqual(decodeTopologyState(later).ruleState.historyHashes, later.ruleState.historyHashes);
+assert.deepEqual(decoded.ruleState.historyHashes, ruleState.historyHashes);
+
 const tamperedDefinition = structuredClone(encoded);
 tamperedDefinition.boardDefinition = copyDefinition(tamperedDefinition.boardDefinition);
 tamperedDefinition.boardDefinition.topology.preset = "tampered-but-still-valid";

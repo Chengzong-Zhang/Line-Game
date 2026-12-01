@@ -169,9 +169,10 @@ function selectInitialPositions(board, players, requested, aliases) {
     }
     let best = available[0];
     let bestDistance = Number.NEGATIVE_INFINITY;
+    const distancesFromRoots = [...claimed].map(source => graphDistances(board, source));
     for (const candidate of available) {
-      const minimumDistance = Math.min(...[...claimed].map((source) =>
-        graphDistances(board, source).get(candidate) ?? Number.NEGATIVE_INFINITY));
+      const minimumDistance = Math.min(...distancesFromRoots.map(distances =>
+        distances.get(candidate) ?? Number.NEGATIVE_INFINITY));
       if (minimumDistance > bestDistance
         || (minimumDistance === bestDistance && compareStableIdentifiers(candidate, best) < 0)) {
         best = candidate;
@@ -617,43 +618,62 @@ export class TopologyGameEngine {
     }
   }
 
-  _connectionsForPlacement(vertexId, player, originalState) {
-    const position = {
-      coverageByPlayer: this._coverageByPlayer(
-        this._isOwnLineState(originalState, player) || this._isEnemyLineState(originalState, player)
-          ? vertexId : null,
-      ),
-      nodesByPlayer: Object.fromEntries(this.activePlayers.map((owner) =>
-        [owner, this._getPlayerNodes(owner)])),
+  _placementPosition(player) {
+    return {
+      coverageByPlayer: this._coverageByPlayer(),
+      nodesByPlayer: { [player]: this._getPlayerNodes(player) },
       pathsByPlayer: { [player]: [...this.topologyPaths[player].values()] },
     };
+  }
+
+  _connectionsForPlacement(vertexId, player, originalState, position = this._placementPosition(player)) {
+    if (originalState !== this._runtime.pointState.EMPTY) {
+      const owner = this.activePlayers.find(other => originalState === this._getPlayerStates(other).line);
+      if (owner) {
+        const coverageByPlayer = { ...position.coverageByPlayer,
+          [owner]: position.coverageByPlayer[owner].filter(id => id !== vertexId) };
+        return enumerateConnections(this.compiledBoard, { ...position, coverageByPlayer }, vertexId, player);
+      }
+    }
     return enumerateConnections(this.compiledBoard, position, vertexId, player);
   }
 
   _crawlTopology(player) {
     const nodes = this._getPlayerNodes(player);
     const nodeSet = new Set(nodes);
+    const paths = this.topologyPaths[player];
+    const comparePhysicalKeys = ["simple-rays-v3", "simple-rays-v4", "simple-rays-v5", "simple-rays-v6"]
+      .includes(this.boardDefinition.topology.movementStrategy);
+    let physicalKeys = null;
     for (const source of nodes) {
+      let addedPath = false;
       const coverageByPlayer = this._coverageByPlayer(source);
       const candidates = enumerateConnections(this.compiledBoard, {
         coverageByPlayer,
         nodesByPlayer: { [player]: nodes.filter((id) => id !== source) },
-        pathsByPlayer: { [player]: [...this.topologyPaths[player].values()] },
+        pathsByPlayer: { [player]: [...paths.values()] },
       }, source, player);
       for (const path of candidates) {
         // The legacy crawl connects the first node in each direction.
         if (path.vertices.slice(1, -1).some((id) => nodeSet.has(id))) continue;
-        if ([...this.topologyPaths[player].values()].some((existing) =>
-          ["simple-rays-v3", "simple-rays-v4", "simple-rays-v5", "simple-rays-v6"].includes(this.boardDefinition.topology.movementStrategy)
-            ? physicalPathKey(this.compiledBoard, existing) === physicalPathKey(this.compiledBoard, path)
-            : samePhysicalPath(existing, path))) continue;
-        this.topologyPaths[player].set(path.pathId, cloneConnection(path));
+        if (comparePhysicalKeys) {
+          physicalKeys ??= new Set([...paths.values()].map(existing => physicalPathKey(this.compiledBoard, existing)));
+          const key = physicalPathKey(this.compiledBoard, path);
+          if (physicalKeys.has(key)) continue;
+          physicalKeys.add(key);
+        } else if ([...paths.values()].some(existing => samePhysicalPath(existing, path))) continue;
+        paths.set(path.pathId, cloneConnection(path));
+        addedPath = true;
       }
-      this._rebuildTopology();
+      // Each source starts from the settled result of the previous one.
+      if (addedPath) {
+        this._rebuildTopology();
+        physicalKeys = null;
+      }
     }
   }
 
-  _addNode(point, player = this.currentPlayer, diagnostics = null) {
+  _planPlacement(point, player, diagnostics, position) {
     const vertexId = this._canonicalId(point);
     if (!vertexId || this.resignedPlayers.has(player)) {
       if (diagnostics) diagnostics.detailReason = vertexId ? "PLAYER_RESIGNED" : "UNKNOWN_VERTEX";
@@ -679,11 +699,15 @@ export class TopologyGameEngine {
       return false;
     }
 
-    const connections = this._connectionsForPlacement(vertexId, player, originalState);
+    const connections = this._connectionsForPlacement(vertexId, player, originalState, position);
     if (!connections.length) {
       if (diagnostics) diagnostics.detailReason = "NO_CONNECTION";
       return false;
     }
+    return { vertexId, connections, cutsEnemyPath };
+  }
+
+  _applyPlacement({ vertexId, connections, cutsEnemyPath }, player, diagnostics) {
     this.grid.set(vertexId, this._getPlayerStates(player).node);
     for (const connection of connections) {
       this.topologyPaths[player].set(connection.pathId, cloneConnection(connection));
@@ -696,6 +720,11 @@ export class TopologyGameEngine {
     const connected = this.grid.get(vertexId) === this._getPlayerStates(player).node;
     if (!connected && diagnostics) diagnostics.detailReason = "DISCONNECTED";
     return connected;
+  }
+
+  _addNode(point, player = this.currentPlayer, diagnostics = null) {
+    const placement = this._planPlacement(point, player, diagnostics);
+    return placement && this._applyPlacement(placement, player, diagnostics);
   }
 
   _computeStateHash(nextPlayer) {
@@ -764,17 +793,28 @@ export class TopologyGameEngine {
       [player, cloneTerritory(state.cachedTerritories[player])]));
   }
 
-  _evaluateMove(point, player = this.currentPlayer) {
+  _evaluateMove(point, player = this.currentPlayer, position) {
     if (this.resignedPlayers.has(player)) {
       return { legal: false, reason: "PLAYER_RESIGNED", state: null, isAttack: false };
     }
     const vertexId = this._canonicalId(point);
     if (!vertexId) return { legal: false, reason: "INVALID_MOVE", detailReason: "UNKNOWN_VERTEX", state: null, isAttack: false };
     const originalState = this.grid.get(vertexId);
-    const state = this._captureTopologyState();
     const diagnostics = {};
+    const placement = this._planPlacement(vertexId, player, diagnostics, position);
+    if (!placement) {
+      return { legal: false, reason: "INVALID_MOVE", detailReason: diagnostics.detailReason,
+        state: originalState, isAttack: false };
+    }
+    // Applying a placement changes grid cells, path membership and derived
+    // edge sets. Existing path records, territory, history and turn metadata
+    // are read-only throughout the probe, including during a cut and crawl.
+    const { grid, edges, topologyPaths } = this;
     try {
-      if (!this._addNode(vertexId, player, diagnostics)) {
+      this.grid = new Map(grid);
+      this.edges = { ...edges };
+      this.topologyPaths = Object.fromEntries(this.activePlayers.map(owner => [owner, new Map(topologyPaths[owner])]));
+      if (!this._applyPlacement(placement, player, diagnostics)) {
         return { legal: false, reason: "INVALID_MOVE", detailReason: diagnostics.detailReason,
           state: originalState, isAttack: false };
       }
@@ -794,14 +834,17 @@ export class TopologyGameEngine {
         isAttack: this._isEnemyLineState(originalState, player),
       };
     } finally {
-      this._restoreTopologyState(state);
+      this.grid = grid;
+      this.edges = edges;
+      this.topologyPaths = topologyPaths;
     }
   }
 
   getLegalMoves(player = this.currentPlayer) {
     const moves = [];
+    const position = this._placementPosition(player);
     for (const vertexId of this.validPositions) {
-      const evaluation = this._evaluateMove(vertexId, player);
+      const evaluation = this._evaluateMove(vertexId, player, position);
       if (evaluation.legal) moves.push({
         point: vertexId,
         vertexId,
@@ -813,8 +856,9 @@ export class TopologyGameEngine {
   }
 
   _hasValidMoves(player) {
+    const position = this._placementPosition(player);
     for (const vertexId of this.validPositions) {
-      if (this._evaluateMove(vertexId, player).legal) return true;
+      if (this._evaluateMove(vertexId, player, position).legal) return true;
     }
     return false;
   }
@@ -972,7 +1016,19 @@ export class TopologyGameEngine {
   }
 
   _getSnapshotLegalMoves() {
-    return this.getLegalMoves(this.currentPlayer).map((move) => ({ ...move }));
+    // Equal revision numbers can occur on different replay/search branches.
+    // Include complete logical paths and compare history membership separately
+    // so even an in-place Superko edit is visible without re-encoding history.
+    const key = JSON.stringify([this.positionRevision, this.gameOver, this.currentPlayer, this.activePlayers,
+      this.turnOrder, this.initialRoots, this.boardHash, this.boardDefinition.topology.movementStrategy,
+      this.validPositions, [...this.positionKeys], [...this.grid],
+      this.activePlayers.map(player => [...this.topologyPaths[player]]), [...this.resignedPlayers]]);
+    const cache = this._snapshotLegalCache;
+    if (cache?.key !== key || cache.history.length !== this.historyHashes.size
+      || !cache.history.every(hash => this.historyHashes.has(hash))) {
+      this._snapshotLegalCache = { key, history: [...this.historyHashes], moves: this.getLegalMoves(this.currentPlayer) };
+    }
+    return this._snapshotLegalCache.moves.map(move => ({ ...move }));
   }
 
   getSnapshot() {

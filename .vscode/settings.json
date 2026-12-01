@@ -1,0 +1,11 @@
+{
+  "java.import.gradle.enabled": false,
+  "java.import.exclusions": [
+    "**/node_modules/**",
+    "**/.metadata/**",
+    "**/archetype-resources/**",
+    "**/META-INF/maven/**",
+    "**/working/platform-hosts/**"
+  ],
+  "gradle.autoDetect": "off"
+}

@@ -429,7 +429,7 @@ function stateDocumentFromCompiledBoard(compiledBoard, ruleState, limits) {
     format: TOPOLOGY_STATE_FORMAT,
     schemaVersion: TOPOLOGY_STATE_SCHEMA_VERSION,
     contractVersion: BOARD_TOPOLOGY_CONTRACT_VERSION,
-    boardDefinition: cloneJson(compiledBoard.definition, "board.definition"),
+    boardDefinition: compiledBoard.definition, // The complete document is cloned before returning it.
     boardHash: compiledBoard.boardHash,
     strategies,
     ruleState: normalizedRuleState,
@@ -465,8 +465,7 @@ function parseStateInput(json) {
 
 /**
  * Encode a compiled board plus explicit topology rule state into a pure JSON
- * document.  The function recompiles the supplied definition before emitting
- * anything, so a forged compiled object cannot be persisted.
+ * document. Geometry and identity come from the compiler's validated definition.
  */
 export function encodeTopologyState(board, ruleState, limits = {}) {
   const resolvedLimits = mergeLimits(limits);
@@ -478,24 +477,28 @@ export function encodeTopologyState(board, ruleState, limits = {}) {
   return cloneJson(document, "topology state");
 }
 
-/**
- * Decode in isolation.  No caller-owned engine or state is mutated: the
- * returned CompiledBoard was rebuilt from the complete embedded definition.
- */
+// Consecutive local saves and worker requests usually carry the same geometry.
+// Keep one immutable board, keyed by the full validated definition text.
+let lastDecodedBoard = null;
+
 export function decodeTopologyState(json, limits = {}) {
   const resolvedLimits = mergeLimits(limits);
   const input = parseStateInput(json);
   assertDocumentEnvelope(input, resolvedLimits);
-  const definitionClone = cloneJson(input.boardDefinition, "boardDefinition");
-  const compiledBoard = compileOrThrow(definitionClone, limits);
+  assertJsonValue(input.boardDefinition, "boardDefinition");
+  const definitionText = JSON.stringify(input.boardDefinition);
+  const useDefaults = !limits || Object.keys(limits).length === 0;
+  const cached = useDefaults && lastDecodedBoard?.text === definitionText;
+  const compiledBoard = cached ? lastDecodedBoard.board : compileOrThrow(JSON.parse(definitionText), limits);
   if (input.boardHash !== compiledBoard.boardHash) {
     fail("BOARD_HASH_MISMATCH", "Stored boardHash does not match the embedded definition.");
   }
-  if (!sameJson(input.boardDefinition, compiledBoard.definition)) {
+  if (!cached && !sameJson(input.boardDefinition, compiledBoard.definition)) {
     fail("NONCANONICAL_DEFINITION", "Stored boardDefinition is not canonical; it cannot be silently rewritten.");
   }
   const strategies = normalizeStrategies(input.strategies, compiledBoard.rules);
   const ruleState = normalizeRuleState(input.ruleState, compiledBoard, resolvedLimits);
+  if (useDefaults && !cached) lastDecodedBoard = { text: definitionText, board: compiledBoard };
   return {
     format: TOPOLOGY_STATE_FORMAT,
     schemaVersion: TOPOLOGY_STATE_SCHEMA_VERSION,

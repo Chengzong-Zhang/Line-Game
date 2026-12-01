@@ -74,6 +74,9 @@ export function runTopologyAutoconnectChecks({ GameEngine, createSurfacePreset, 
     'friendly line coverage does not block a straight ray');
   assert.ok(connections.every(path => !path.vertices.slice(1, -1).some(vertex => vertex === near || vertex === far)),
     'each ray ends at its first friendly node');
+  const geometry = enumerateConnections(board, friendly, source, 'BLACK', { geometryOnly: true });
+  assert.ok(geometry.some(path => path.endVertexId === far && path.vertices.slice(1, -1).includes(near)),
+    'geometric reconstruction can identify a pre-existing ray through a nearer friendly node');
   const blocked = enumerateConnections(board, {
     coverageByPlayer: { BLACK: [near], WHITE: [middle] }, nodesByPlayer: { BLACK: [near] },
   }, source, 'BLACK');

@@ -138,11 +138,28 @@ function buildCompiledBoard(definition, boardHash, topology) {
   return { ok: true, value: deepFreeze(compiled), errors: [] };
 }
 
+// Only definitions emitted and recursively frozen by this compiler are keys.
+// Editors and imported JSON can change in place and must be compiled afresh.
+const compiledDefinitions = new WeakMap();
+
 export function compileBoard(definition, limits = {}) {
+  const cached = compiledDefinitions.get(definition);
+  if (cached) {
+    const useDefaults = !limits || Object.keys(limits).length === 0;
+    if (!useDefaults || !cached.validWithDefaults) {
+      // Limits apply to this canonical representation too (including its byte size).
+      const validation = validateBoardDefinition(definition, limits);
+      if (!validation.ok) return validation;
+      if (useDefaults) cached.validWithDefaults = true;
+    }
+    return { ok: true, value: cached.board, errors: [] };
+  }
   const canonicalized = canonicalizeBoard(definition, limits);
   if (!canonicalized.ok) return canonicalized;
-  return buildCompiledBoard(canonicalized.definition, canonicalized.boardHash,
+  const result = buildCompiledBoard(canonicalized.definition, canonicalized.boardHash,
     analyzeBoardTopology(canonicalized.definition));
+  if (result.ok) compiledDefinitions.set(result.value.definition, { board: result.value, validWithDefaults: false });
+  return result;
 }
 
 export function compileBoardOrThrow(definition, limits = {}) {

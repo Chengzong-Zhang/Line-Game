@@ -1,6 +1,6 @@
 import { compareStableIdentifiers } from "./BoardDefinition.js?v=20261029-topology-round5";
 import { buildTopologyTerritoryDisplay } from "./TerritoryDisplay.js?v=20261029-topology-round5";
-import { expandPathEdgeOccurrences } from "./BoardPathProjection.js?v=20261029-topology-round5";
+import { createOccurrenceExpander } from "./BoardPathProjection.js?v=20261029-topology-round5";
 
 export const BOARD_VIEW_CONTRACT_VERSION = "board-topology-v1";
 
@@ -155,16 +155,26 @@ export function hitTestBoard(projectedBoard, point, options = {}) {
 }
 
 export function projectPath(board, connection, viewOptions = {}) {
-  const projected = projectBoard(board, viewOptions);
+  return createPathProjector(board, projectBoard(board, viewOptions))(connection);
+}
+
+// Use the complete atlas here. A single visible chart can omit the other
+// endpoint of a seam, so callers filter visibility after projecting a path.
+export function createPathProjector(board, projected = projectBoard(board)) {
   const index = indexCopies(projected.pointCopies);
+  const edges = new Map((board?.displayEdges ?? []).map(edge => [edge.id, edge]));
+  const expandOccurrences = createOccurrenceExpander(board);
+  return connection => projectIndexedPath(connection, index, edges, expandOccurrences);
+}
+
+function projectIndexedPath(connection, index, edges, expandOccurrences) {
   const vertices = connection?.vertices ?? connection?.vertexIds ?? [];
   if (!Array.isArray(vertices) || vertices.length < 2) return [];
   // Actual traced paths retain the atlas edge occurrences traversed. Drawing
   // those concrete local edges avoids choosing the wrong canonical copy near
   // a seam; a seam crossing itself is an identification, never a long chord.
   if (Array.isArray(connection.edgeOccurrences) && connection.edgeOccurrences.length) {
-    const edges = new Map((board.displayEdges ?? []).map((edge) => [edge.id, edge]));
-    return expandPathEdgeOccurrences(board, connection.edgeOccurrences).map((id) => {
+    return expandOccurrences(connection.edgeOccurrences).map((id) => {
       const edge = edges.get("guide:" + id) ?? edges.get(id);
       const copyIds = edge?.copyIds ?? [edge?.fromCopyId, edge?.toCopyId];
       if (!edge || copyIds.length !== 2 || copyIds.some((copyId) => !index.byId.has(copyId))) {
@@ -246,7 +256,7 @@ export function projectPath(board, connection, viewOptions = {}) {
 // rendering path available without changing legacy module resolution.
 const TOPOLOGY_BOARD_VIEW_RUNTIME = Symbol.for("lifeline.topology-board-view-runtime.v1");
 Object.defineProperty(globalThis, TOPOLOGY_BOARD_VIEW_RUNTIME, {
-  value: Object.freeze({ projectBoard, projectPath, hitTestBoard, buildTopologyTerritoryDisplay }),
+  value: Object.freeze({ projectBoard, projectPath, createPathProjector, hitTestBoard, buildTopologyTerritoryDisplay }),
   configurable: true,
   writable: true,
 });

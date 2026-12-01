@@ -15,7 +15,7 @@ const TOPOLOGY_BOARD_VIEW_RUNTIME = Symbol.for("lifeline.topology-board-view-run
 function getTopologyBoardViewRuntime() {
   const runtime = globalThis[TOPOLOGY_BOARD_VIEW_RUNTIME];
   if (!runtime || typeof runtime.projectBoard !== "function"
-    || typeof runtime.projectPath !== "function" || typeof runtime.hitTestBoard !== "function") {
+    || typeof runtime.createPathProjector !== "function" || typeof runtime.hitTestBoard !== "function") {
     throw new Error("Topology board view support is unavailable. Load BoardView.js before rendering a topology board.");
   }
   return runtime;
@@ -554,7 +554,8 @@ export class Renderer {
       copies.push(copy);
       byCanonicalVertex.set(copy.canonicalVertexId, copies);
     }
-    const value = { runtime, viewBoard, projected, byCopyId, byCanonicalVertex, visibleCopyIds, chart };
+    const projectPath = runtime.createPathProjector(viewBoard, fullProjected);
+    const value = { runtime, viewBoard, projected, projectPath, byCopyId, byCanonicalVertex, visibleCopyIds, chart };
     this._topologyProjection = { key, value };
     return value;
   }
@@ -726,10 +727,7 @@ export class Renderer {
       ctx.lineJoin = "round";
       ctx.lineWidth = layout.lineWidth;
       for (const connection of connections) {
-        const segments = projection.runtime.projectPath(projection.viewBoard, connection, {
-          scale: layout.scale,
-          offset: [layout.offsetX, layout.offsetY],
-        });
+        const segments = projection.projectPath(connection);
         for (const segment of segments) {
           if (!segment.points?.length || segment.points.length < 2 || (projection.visibleCopyIds && segment.copyIds?.some(id => !projection.visibleCopyIds.has(id)))) continue;
           ctx.beginPath();

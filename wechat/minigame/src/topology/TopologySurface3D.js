@@ -1,5 +1,5 @@
 import { createSurfacePreset } from "./BoardPresets.js?v=20261029-topology-round5";
-import { projectPath } from "./BoardView.js?v=20261029-topology-round5";
+import { createPathProjector } from "./BoardView.js?v=20261029-topology-round5";
 import { buildTopologyTerritoryDisplay, pointInDisplayPolygon } from "./TerritoryDisplay.js?v=20261029-topology-round5";
 import { createDoubleTorusBoardDefinition, createDoubleSphereBoardDefinition } from "./RandomSurfaceBoard.js?v=20261029-topology-round5";
 import { GEOMETRIC_SURFACE_PALETTE, PRESENTATION_TOKENS } from '../../../../web/web前端/PresentationTokens.js?v=20261114-geometric-space-r1';
@@ -239,10 +239,12 @@ export function buildSurfaceCells(snapshot, subdivisions = 3, lastMoves = {}) {
       if (!seenEdges.has(key)) { seenEdges.add(key); appendLine(pair); }
     }
   }
+  let projectPath;
   for (const [player, paths] of Object.entries(snapshot.topologyPaths ?? {})) {
     if (!Array.isArray(paths)) continue;
     for (const path of paths) {
-      for (const segment of projectPath(view, path)) {
+      projectPath ??= createPathProjector(view);
+      for (const segment of projectPath(path)) {
         for (let i = 0; i + 1 < segment.copyIds.length; i += 1) appendLine(segment.copyIds.slice(i, i + 2), player);
       }
     }

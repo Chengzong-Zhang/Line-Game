@@ -369,6 +369,8 @@ for (const chart of ['front', 'back', 'both', 'front']) {
   const projection = chartRenderer._getTopologyProjection(movedDoubleSnapshot, chartRenderer.layout);
   for (const paths of Object.values(movedDoubleSnapshot.topologyPaths)) for (const path of paths) {
     const segments = projection.runtime.projectPath(projection.viewBoard, path, { scale: chartRenderer.layout.scale, offset: [chartRenderer.layout.offsetX, chartRenderer.layout.offsetY] });
+    assert.deepEqual(projection.projectPath(path), segments,
+      'the cached projection retains every chart copy and both sides of played seams');
     const visible = segments.filter(segment => segment.copyIds.every(id => projection.visibleCopyIds.has(id)));
     assert.ok(visible.every(segment => segment.copyIds.every(id => projection.byCopyId.has(id))), 'visible path endpoints belong to the selected pane');
   }
