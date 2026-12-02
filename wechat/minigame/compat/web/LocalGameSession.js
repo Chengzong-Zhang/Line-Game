@@ -357,15 +357,18 @@ export function createTopologyLocalGameSession(topologyState, actions = [], meta
   if (normalizedActions.some((action) => !action)) {
     throw new Error("Cannot create topology local session with an invalid action.");
   }
-  const normalizedMetadata = normalizeTopologySessionMetadata(metadata, decoded, normalizedActions);
+  return buildTopologyLocalSession(topologyState, decoded, normalizedActions, metadata);
+}
+
+function buildTopologyLocalSession(topologyState, decoded, actions, metadata) {
   return {
     format: TOPOLOGY_LOCAL_GAME_SESSION_FORMAT,
     schemaVersion: TOPOLOGY_LOCAL_GAME_SESSION_SCHEMA_VERSION,
     savedAt: Date.now(),
     boardHash: decoded.boardHash,
     topologyState: cloneJson(topologyState),
-    actions: normalizedActions,
-    ...normalizedMetadata,
+    actions,
+    ...normalizeTopologySessionMetadata(metadata, decoded, actions),
   };
 }
 
@@ -381,7 +384,7 @@ export function appendTopologyLocalGameAction(session, action, topologyState = s
   if (decoded.boardHash !== current.boardHash) return null;
   const nextAction = normalizeTopologySessionAction(action, new Set(decoded.board.sampleIds));
   if (!nextAction) return null;
-  return createTopologyLocalGameSession(topologyState, [...current.actions, nextAction], metadata);
+  return buildTopologyLocalSession(topologyState, decoded, [...current.actions, nextAction], metadata);
 }
 
 export function loadTopologyLocalGameSession(storage = globalThis.localStorage) {

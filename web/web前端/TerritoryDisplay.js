@@ -37,6 +37,45 @@ function makeDisplayWorkspace(size) {
   return engine;
 }
 
+// The optional planar contour can enumerate exponentially many equally short
+// paths on a wrapped chart. Keep the exact canonical score and face regions
+// independently available when tightening a display contour is too costly.
+const MAX_CONTOUR_WORK = 500_000;
+const MAX_WORKSPACE_POINTS = 4096;
+const CONTOUR_LIMIT = Symbol("display contour limit");
+
+function createDisplayContourSolver() {
+  const workspaces = new Map();
+  const remainingByPlayer = new Map();
+  return (size, player, nodes, lines, enemies) => {
+    const points = size * (size + 1) / 2;
+    let remaining = remainingByPlayer.get(player) ?? MAX_CONTOUR_WORK;
+    if (points > MAX_WORKSPACE_POINTS || remaining < points) return null;
+    let engine = workspaces.get(size);
+    if (!engine) {
+      engine = makeDisplayWorkspace(size);
+      workspaces.set(size, engine);
+    }
+    // Charge grid traversals in cells and endpoint comparisons individually.
+    // A fixed allowance per player makes a given frame independent of CPU speed.
+    const chargeDisplayWork = units => {
+      remaining -= units;
+      if (remaining < 0) throw CONTOUR_LIMIT;
+    };
+    try {
+      const { polygon } = engine._computeRawTerritory(nodes, lines, enemies, { chargeDisplayWork });
+      if (!polygon) return null;
+      const covered = engine._getCoveredPoints(polygon);
+      return enemies.some(p => covered.has(keyOf(p))) ? null : polygon;
+    } catch (error) {
+      if (error !== CONTOUR_LIMIT) throw error;
+      return null;
+    } finally {
+      remainingByPlayer.set(player, remaining);
+    }
+  };
+}
+
 // Clip a contour to one genuine atlas face. This prevents any part of a
 // local contour from connecting across a seam or leaking into another chart.
 function clipToFace(polygon, triangle) {
@@ -147,6 +186,7 @@ export function buildTopologyTerritoryDisplay(snapshot) {
   const view = snapshot.topology?.viewBoard;
   const copies = view?.pointCopies ?? [];
   if (!copies.length || !snapshot.boardStates) return [];
+  const displayContour = createDisplayContourSolver();
   const edges = new Set();
   for (const face of view.faces ?? []) {
     for (let i = 0; i < (face.copyIds?.length ?? 0); i++) {
@@ -230,12 +270,9 @@ export function buildTopologyTerritoryDisplay(snapshot) {
           const state = snapshot.boardStates[c.canonicalVertexId];
           return Number.isInteger(state) && state > 0 && state !== nodeState && state !== lineState;
         }).map(c=>shift(c.coordinate));
-        const workspace = makeDisplayWorkspace(size);
-        const result = workspace._computeRawTerritory(nodes, lines, enemies);
-        if (!result.polygon) continue;
-        const covered = workspace._getCoveredPoints(result.polygon);
-        if (enemies.some(p => covered.has(keyOf(p)))) continue;
-        const polygon = result.polygon.map(unshift);
+        const contour = displayContour(size, player, nodes, lines, enemies);
+        if (!contour) continue;
+        const polygon = contour.map(unshift);
         const area = polygon.reduce((sum,p,i)=>sum+p[0]*polygon[(i+1)%polygon.length][1]-p[1]*polygon[(i+1)%polygon.length][0],0);
         if (!area) continue;
         for (const face of view.faces ?? []) {
@@ -293,7 +330,6 @@ export function buildTopologyTerritoryDisplay(snapshot) {
     const size = Math.max(5, Math.max(...xs) - minX + Math.max(...ys) - minY + 3);
     const shift = ([x,y]) => [x - minX + 1, y - minY + 1];
     const unshift = ([x,y]) => [x + minX - 1, y + minY - 1];
-    const engine = makeDisplayWorkspace(size);
     for (let index = 0; index < PLAYER_ORDER.length; index++) {
       const player = PLAYER_ORDER[index], stateNode = 1 + 2 * index, stateLine = stateNode + 1;
       const owned = chart.filter((c) => [stateNode, stateLine].includes(snapshot.boardStates[c.canonicalVertexId]));
@@ -312,13 +348,8 @@ export function buildTopologyTerritoryDisplay(snapshot) {
         const s = snapshot.boardStates[c.canonicalVertexId];
         return Number.isInteger(s) && s > 0 && s !== stateNode && s !== stateLine;
       }).map((c) => shift(c.coordinate));
-      const result = engine._computeRawTerritory(nodes, lines, enemies);
-      const polygon = result.polygon?.map(unshift);
+      const polygon = displayContour(size, player, nodes, lines, enemies)?.map(unshift);
       if (!polygon || polygon.length < 4) continue;
-      // The native non-closed mode permits open chains but does not reject an
-      // enemy contained by its initial contour. Never paint through an enemy.
-      const covered = engine._getCoveredPoints(result.polygon);
-      if (enemies.some(point => covered.has(keyOf(point)))) continue;
       const signed = polygon.slice(0, -1).reduce((sum, p, i) => sum + p[0] * polygon[i+1][1] - p[1] * polygon[i+1][0], 0);
       if (signed === 0) continue;
       // The legacy contour is only a candidate: intersect it with each

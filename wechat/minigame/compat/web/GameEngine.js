@@ -480,6 +480,33 @@ function computeTriangularPolygonArea(polygon) {
 }
 
 
+// An inward shortcut removes an arc. Every friendly node on that arc belongs
+// to its wedge and must reappear on the replacement path. A shortest path
+// has just one vertex at each BFS distance. Test the constrained predecessor
+// DAG once instead of constructing paths which cannot meet these conditions.
+function inwardShortcutExists(engine, bfs, source, target, arc, friendlyKeys, covered) {
+  const required = new Map();
+  for (const point of arc) {
+    const key = pointKey(point);
+    if (!friendlyKeys.has(key)) continue;
+    const index = engine._keyToIdx.get(key);
+    const depth = bfs.dist[index];
+    if (depth < 0 || depth > bfs.dist[target] || (required.has(depth) && required.get(depth) !== index)) return false;
+    required.set(depth, index);
+  }
+  const reachable = new Map();
+  const visit = index => {
+    if (reachable.has(index)) return reachable.get(index);
+    const depth = bfs.dist[index];
+    const allowed = (!required.has(depth) || required.get(depth) === index)
+      && (index === source || index === target || covered.has(pointKey(engine.validPositions[index])));
+    const ok = allowed && (index === source || bfs.pred[index].some(visit));
+    reachable.set(index, ok);
+    return ok;
+  };
+  return visit(target);
+}
+
 export class GameEngine {
   constructor(options = {}) {
     // Do not send a quotient board through resolveBoardShape(): that legacy
@@ -1969,9 +1996,12 @@ export class GameEngine {
     friendlyNodes,
     friendlyLines,
     rawEnemyPoints,
-    { requireClosedRegion = false, initialContour = null } = {},
+    { requireClosedRegion = false, initialContour = null, chargeDisplayWork } = {},
   ) {
     const options = { requireClosedRegion, initialContour };
+    if (chargeDisplayWork) {
+      return this._rawTerritoryUncached(friendlyNodes, friendlyLines, rawEnemyPoints, { ...options, chargeDisplayWork });
+    }
     if (!NATIVE_DEPENDENCY_METHODS.every(([name, method]) => this[name] === method)) {
       return this._rawTerritoryUncached(friendlyNodes, friendlyLines, rawEnemyPoints, options);
     }
@@ -2013,7 +2043,7 @@ export class GameEngine {
     friendlyNodes,
     friendlyLines,
     rawEnemyPoints,
-    { requireClosedRegion = false, initialContour = null } = {},
+    { requireClosedRegion = false, initialContour = null, chargeDisplayWork } = {},
   ) {
     const friendlyNodeKeys = new Set(friendlyNodes.map(pointKey));
     // The envelope proof relies on the native predecessor-DAG enumerator and
@@ -2065,7 +2095,8 @@ export class GameEngine {
       // With no adjacent duplicate contour vertices, joining a simple shortest
       // path adds no adjacent duplicates. These are exact post-dedup lengths.
       // Custom/diagnostic contour or path behavior retains the original checks.
-      const usePerimeterBounds = usePathEnvelope
+      const openDisplay = !requireClosedRegion && Boolean(chargeDisplayWork);
+      const usePerimeterBounds = (usePathEnvelope || openDisplay)
         && currentPoly.every((point, index) => index === 0 || !pointEquals(point, currentPoly[index - 1]));
 
       // 每轮开始精确计算覆盖集：
@@ -2115,6 +2146,7 @@ export class GameEngine {
         const srcIdx = this._keyToIdx.get(pointKey(currentPoly[i]));
         if (srcIdx !== undefined) {
           if (!bfsBySource.has(srcIdx)) {
+            chargeDisplayWork?.(this.validPositions.length);
             const bfs = this._bfsFromSource(srcIdx, enemyIdxSet);
             bfsBySource.set(srcIdx, {
               srcIdx, dist: bfs.dist, pred: bfs.pred,
@@ -2135,6 +2167,7 @@ export class GameEngine {
         const { srcIdx, dist: distI } = bfsCache[i];
 
         for (let j = polyLen - 1; j > i + 1; j -= 1) {
+          chargeDisplayWork?.(1);
           const arcLen = j - i; // 弧段边数（轮廓逐格，每段恰好 1 格）
           const tgtIdx = this._keyToIdx.get(pointKey(currentPoly[j]));
           if (tgtIdx === undefined) continue;
@@ -2151,7 +2184,8 @@ export class GameEngine {
           let possibleA = true, possibleB = true;
           const perimeterA = polyLen - arcLen + shortestDist;
           const perimeterB = arcLen + 1 + Math.max(0, shortestDist - 1);
-          if (usePathEnvelope) {
+          let inwardA = false;
+          if (usePathEnvelope || openDisplay) {
             possibleA = !usePerimeterBounds || perimeterA <= bestCandPerim;
             possibleB = !usePerimeterBounds || perimeterB <= bestCandPerim;
             if (!possibleA && !possibleB) continue;
@@ -2163,11 +2197,15 @@ export class GameEngine {
             }
             const pathEnvelope = [...union].map(index => this.validPositions[index]);
             const couldCoverNodes = wall => {
-              if (useSharedValidation) return this._coversFriendlyNodes(wall, friendlyNodeKeys);
+              if (useSharedValidation || openDisplay) return this._coversFriendlyNodes(wall, friendlyNodeKeys);
               const covered = this._getCoveredPoints(wall);
               return [...friendlyNodeKeys].every(key => covered.has(key));
             };
-            possibleA = possibleA && couldCoverNodes([...currentPoly.slice(0, i), ...pathEnvelope, ...currentPoly.slice(j + 1)]);
+            if (possibleA && openDisplay) {
+              inwardA = inwardShortcutExists(this, bfsCache[i], srcIdx, tgtIdx,
+                currentPoly.slice(i, j + 1), friendlyNodeKeys, curCovered);
+            }
+            possibleA = possibleA && (inwardA || couldCoverNodes([...currentPoly.slice(0, i), ...pathEnvelope, ...currentPoly.slice(j + 1)]));
             possibleB = possibleB && couldCoverNodes([...currentPoly.slice(i, j + 1), ...pathEnvelope]);
             if (!possibleA && !possibleB) continue;
           }
@@ -2175,16 +2213,17 @@ export class GameEngine {
             (possibleA && (!usePerimeterBounds || perimeterA <= bestCandPerim) ? 1 : 0)
             | (possibleB && (!usePerimeterBounds || perimeterB <= bestCandPerim) ? 2 : 0)
           );
-          const paths = usePathEnvelope
+          const paths = (usePathEnvelope || (openDisplay && !inwardA))
             ? this._iterateCoveredTerritoryPaths(bfsCache[i], srcIdx, tgtIdx,
               [...currentPoly.slice(0, i), ...currentPoly.slice(j + 1)],
               currentPoly.slice(i, j + 1), friendlyNodeKeys, possibleSides,
-              useSharedValidation ? bfsCache[i].paths : null,
+              useSharedValidation || openDisplay ? bfsCache[i].paths : null,
               useSharedValidation && usePerimeterBounds ? side => (
                 (side === 1 ? perimeterA : perimeterB) === bestCandPerim ? bestCandArea : Infinity
               ) : null)
             : this._iterateTerritoryPaths(bfsCache[i], srcIdx, tgtIdx);
           for (const path of paths) {
+            chargeDisplayWork?.(this.validPositions.length);
             if (usePerimeterBounds && !possibleSides()) break;
             // The generator emits ordinary path arrays. Only the private
             // raw-call context carries the side proof; diagnostics retain

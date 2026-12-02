@@ -131,9 +131,9 @@
       "reason": "Native compatibility rebased on unified source, preserving rule and model logic."
     },
     "web/web前端/LocalGameSession.js": {
-      "canonicalSha256": "00bb0720648e3d90464baf27a783984294965f9517309996e9a0f3f832115ecd",
+      "canonicalSha256": "6850b7e28575318fd5b97ba833c435ee30ae882064381fa052f90fefc57fc216",
       "override": "wechat/minigame/compat/web/LocalGameSession.js",
-      "overrideSha256": "00bb0720648e3d90464baf27a783984294965f9517309996e9a0f3f832115ecd",
+      "overrideSha256": "6850b7e28575318fd5b97ba833c435ee30ae882064381fa052f90fefc57fc216",
       "reason": "Unified local-session schema is shared; native bundler handles import cache suffixes."
     },
     "web/web前端/MultiplayerModel.js": {
@@ -161,9 +161,9 @@
       "reason": "Native compatibility rebased on unified source, preserving rule and model logic."
     },
     "web/web前端/GameEngine.js": {
-      "canonicalSha256": "ef2cba5ab7abad06d895ef0b243249cb1ecfb41c670c27dd0baa914f1707aeb4",
+      "canonicalSha256": "10c49309b987a3c3f85727c5f64520f341a5f588ea7f4871d34ae30020624ff5",
       "override": "wechat/minigame/compat/web/GameEngine.js",
-      "overrideSha256": "2289324d4644e216733520b062001077dcdced193098630e85fd274b7be4d7c6",
+      "overrideSha256": "d20f19292421fad9b3adb34f21304bd1c0d3936c1719305fb1de3d5d41e9184a",
       "reason": "Shared rule engine with atomic placement recovery and native-compatible own-property checks."
     }
   }
