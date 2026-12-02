@@ -60,8 +60,21 @@ try {
     const key = topology ? TOPOLOGY_LOCAL_GAME_SESSION_STORAGE_KEY : LOCAL_GAME_SESSION_STORAGE_KEY;
     const lastSuccessfulSave = values.get(key);
     assert.equal(JSON.parse(lastSuccessfulSave).actions.length, 1);
+    if (topology) {
+      const engine = controller.engine;
+      const originalEncode = engine.encodeTopologyState;
+      engine.encodeTopologyState = () => { throw new Error("Simulated state encoding failure"); };
+      try {
+        move(controller);
+        assert.equal(app.localGameSaveFailed.value, true);
+        assert.equal(app.localGameActions.value.length, 2, "encoding failure must retain the committed action");
+        assert.equal(values.get(key), lastSuccessfulSave);
+      } finally {
+        engine.encodeTopologyState = originalEncode;
+      }
+    }
     failedKey = key;
-    move(controller);
+    if (!topology) move(controller);
     move(controller);
     const unsavedState = serializeEngineState(controller.engine);
     assert.equal(values.get(key), lastSuccessfulSave, "write failure preserves the previous successful checkpoint");

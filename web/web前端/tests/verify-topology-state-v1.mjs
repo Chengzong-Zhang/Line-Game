@@ -68,6 +68,14 @@ const decoded = decodeTopologyState(encoded);
 assert.equal(decoded.boardHash, board.boardHash);
 assert.deepEqual(decoded.boardDefinition, board.definition);
 assert.deepEqual(decoded.ruleState, ruleState, "round-trip must preserve state exactly");
+const wireLimit = DEFAULT_TOPOLOGY_STATE_LIMITS.maxStateBytes;
+const sizeWithEmptyKey = Buffer.byteLength(JSON.stringify({
+  ...encoded, ruleState: { ...encoded.ruleState, historyHashes: [""] },
+}));
+const boundaryKey = "x".repeat(wireLimit - sizeWithEmptyKey);
+const atLimit = encodeTopologyState(board, { ...ruleState, historyHashes: [boundaryKey] });
+assert.equal(Buffer.byteLength(JSON.stringify(atLimit)), wireLimit);
+assert.equal(atLimit.schemaVersion, 1, "all existing v1 public replay commitments must remain stable");
 assert.deepEqual(decoded.ruleState.logicPaths.map((path) => path.pathId),
   ["path:v1:test-a", "path:v1:test-b"], "same-endpoint paths retain separate stable IDs");
 assert.ok(Object.isFrozen(decoded.board), "decode rebuilds an immutable compiled board");

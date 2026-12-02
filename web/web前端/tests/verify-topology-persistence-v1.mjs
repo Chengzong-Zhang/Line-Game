@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 
 import "../TopologyGameEngine.js";
 import { GameEngine } from "../GameEngine.js";
+import { decodeTopologyState } from "../TopologyStateCodec.js";
+import { serializeEngineState } from "../AIStateProtocol.js";
 import {
   TOPOLOGY_LOCAL_GAME_SESSION_STORAGE_KEY,
   appendTopologyLocalGameAction,
@@ -77,6 +79,39 @@ assert.equal(topologySessionMatchesBoard(session, "wrong"), false);
 const appended = appendTopologyLocalGameAction(session, { type: "skip" });
 assert.deepEqual(appended.actions.map((action) => action.type), ["player_move", "player_skip"]);
 
+// A legal move becomes a repeat only in the branch with its successor in
+// history. Exercise that distinction across the old 1 MiB wire boundary.
+const longGame = new GameEngine({ boardDefinition: CONCAVE_GAP_DEFINITION });
+const successor = [...engine.historyHashes].find(key => !longGame.historyHashes.has(key));
+assert.ok(successor);
+const sharedFragment = "旧局面".repeat(1800);
+for (let i = 0; i < 75; i++) longGame.historyHashes.add(sharedFragment + ",[" + i);
+const allowed = longGame.encodeTopologyState();
+assert.equal(state.schemaVersion, 1);
+assert.equal(allowed.schemaVersion, 2);
+longGame.historyHashes.add(successor);
+const blocked = serializeEngineState(longGame).topologyState;
+const expanded = decodeTopologyState(blocked).ruleState;
+assert.deepEqual(expanded, longGame.getTopologyRuleState());
+assert.ok(Buffer.byteLength(JSON.stringify({ ...blocked, schemaVersion: 1, ruleState: expanded })) > 1024 * 1024);
+assert.ok(Buffer.byteLength(JSON.stringify(blocked)) < 1024 * 1024);
+assert.deepEqual(longGame.encodeTopologyState({ maxStateBytes: 2 * 1024 * 1024 }), blocked);
+assert.ok(persistTopologyLocalGameSession(createTopologyLocalGameSession(blocked), storage));
+restored.restoreTopologyState(loadTopologyLocalGameSession(storage).topologyState);
+assert.equal(restored.playMove(firstMove).reason, "SUPERKO_VIOLATION");
+assert.deepEqual(restored.encodeTopologyState(), blocked);
+restored.restoreTopologyState(allowed);
+assert.equal(restored.playMove(firstMove).success, true);
+
+const badReference = structuredClone(blocked);
+badReference.ruleState.historyHashes.positions[0][0] = -1;
+assert.throws(() => decodeTopologyState(badReference), { code: "INVALID_HISTORY_DICTIONARY" });
+assert.throws(() => decodeTopologyState(blocked, { maxExpandedHistoryChars: 2048 }), { code: "LIMIT_EXCEEDED" });
+assert.throws(() => decodeTopologyState(blocked, { maxHistoryHashes: 1 }), { code: "LIMIT_EXCEEDED" });
+assert.throws(() => longGame.encodeTopologyState({ maxStateBytes: 2048 }), { code: "LIMIT_EXCEEDED" });
+const badVersion = { ...blocked, schemaVersion: 1 };
+assert.throws(() => decodeTopologyState(badVersion), { code: "INVALID_ARRAY" });
+
 const replay = await createTopologyReplayDocument(
   { boardDefinition: CONCAVE_GAP_DEFINITION },
   [{ type: "move", vertexId: firstMove }, { type: "skip" }, { type: "skip" }],
@@ -96,6 +131,7 @@ console.log(JSON.stringify({
     "tampered import preserves active match",
     "forged logical paths must reproduce compiled rays",
     "separate topology local-session storage",
+    "large Worker and save histories preserve exact Superko decisions and enforce decoding limits",
     "canonical vertex action replay and terminal verification",
   ],
 }));

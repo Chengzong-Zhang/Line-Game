@@ -4,13 +4,15 @@ import { utf8Bytes } from './PortableUtf8.js';
 
 export const TOPOLOGY_STATE_FORMAT = "lifeline-topology-state";
 export const TOPOLOGY_STATE_SCHEMA_VERSION = 1;
+const DICTIONARY_STATE_SCHEMA_VERSION = 2;
+const V1_WIRE_LIMIT = 1024 * 1024;
 export const TOPOLOGY_RULE_STATE_VERSION = 1;
 
 // These limits apply in addition to BoardDefinition's parsing limits.  They
 // deliberately describe the persisted match, not a renderer or a Worker
 // cache.  Callers may pass stricter positive integer values to decode.
 export const DEFAULT_TOPOLOGY_STATE_LIMITS = Object.freeze({
-  maxStateBytes: 1024 * 1024,
+  maxStateBytes: V1_WIRE_LIMIT,
   maxPlayers: 6,
   maxVertexStates: 4096,
   maxLogicPaths: 4096,
@@ -18,6 +20,7 @@ export const DEFAULT_TOPOLOGY_STATE_LIMITS = Object.freeze({
   maxPathEdgeOccurrences: 4096,
   maxSeamCrossingsPerPath: 4096,
   maxHistoryHashes: 32768,
+  maxExpandedHistoryChars: 32 * 1024 * 1024,
   maxPassHistory: 32768,
   maxResignedPlayers: 6,
 });
@@ -168,6 +171,65 @@ function assertBoundedArray(value, label, maximum) {
   if (!Array.isArray(value)) fail("INVALID_ARRAY", label + " must be an array.");
   if (value.length > maximum) fail("LIMIT_EXCEEDED", label + " exceeds its configured limit.");
   return value;
+}
+
+// Superko keys contain serialized paths and occupied vertices. Adjacent
+// positions reuse most of those fragments. Splitting and joining on a literal
+// delimiter also round-trips opaque keys from older rules, including Unicode.
+const HISTORY_SEPARATOR = ",[";
+const HISTORY_DICTIONARY_KEYS = new Set(["fragments", "positions"]);
+
+function packHistory(hashes, maxStateBytes) {
+  const ids = new Map();
+  const fragments = [];
+  let references = 0;
+  const positions = hashes.map(hash => {
+    const row = [];
+    let start = 0;
+    for (;;) {
+      // Each JSON reference occupies at least one digit and a delimiter.
+      if (++references * 2 > maxStateBytes) fail("LIMIT_EXCEEDED", "Topology state exceeds maxStateBytes.");
+      const end = hash.indexOf(HISTORY_SEPARATOR, start);
+      const fragment = end < 0 ? hash.slice(start) : hash.slice(start, end);
+      let id = ids.get(fragment);
+      if (id === undefined) {
+        id = fragments.length;
+        fragments.push(fragment);
+        ids.set(fragment, id);
+      }
+      row.push(id);
+      if (end < 0) return row;
+      start = end + HISTORY_SEPARATOR.length;
+    }
+  });
+  return { fragments, positions };
+}
+
+function unpackHistory(value, limits) {
+  const label = "ruleState.historyHashes";
+  assertPlainObject(value, label);
+  assertOnlyKeys(value, HISTORY_DICTIONARY_KEYS, label);
+  const { fragments, positions } = value;
+  if (!Array.isArray(fragments)) fail("INVALID_HISTORY_DICTIONARY", "Expected a fragment dictionary.");
+  for (const fragment of fragments) {
+    if (typeof fragment !== "string") fail("INVALID_HISTORY_DICTIONARY", "Expected a string fragment.");
+  }
+  assertBoundedArray(positions, label, limits.maxHistoryHashes);
+  let remaining = limits.maxExpandedHistoryChars;
+  return positions.map(row => {
+    if (!Array.isArray(row) || !row.length) fail("INVALID_HISTORY_DICTIONARY", "Expected a non-empty position.");
+    remaining -= (row.length - 1) * HISTORY_SEPARATOR.length;
+    const parts = [];
+    for (const id of row) {
+      if (!Number.isInteger(id) || id < 0 || id >= fragments.length) {
+        fail("INVALID_HISTORY_DICTIONARY", "Unknown history fragment.");
+      }
+      remaining -= fragments[id].length;
+      if (remaining < 0) fail("LIMIT_EXCEEDED", "Expanded topology history exceeds its configured limit.");
+      parts.push(fragments[id]);
+    }
+    return parts.join(HISTORY_SEPARATOR);
+  });
 }
 
 function compileOrThrow(definition, limits) {
@@ -372,8 +434,11 @@ function normalizeRuleState(value, compiledBoard, limits) {
   });
   const historyHashes = assertBoundedArray(value.historyHashes, "ruleState.historyHashes", limits.maxHistoryHashes);
   const historySet = new Set();
+  let historyChars = 0;
   for (const hash of historyHashes) {
     assertIdentifier(hash, "ruleState.historyHashes");
+    historyChars += hash.length;
+    if (historyChars > limits.maxExpandedHistoryChars) fail("LIMIT_EXCEEDED", "Expanded topology history exceeds its configured limit.");
     if (historySet.has(hash)) fail("DUPLICATE_HISTORY_HASH", "ruleState.historyHashes repeats " + hash);
     historySet.add(hash);
   }
@@ -441,7 +506,7 @@ function assertDocumentEnvelope(document, limits) {
   assertOnlyKeys(document, STATE_KEYS, "topology state");
   assertRequiredKeys(document, STATE_KEYS, "topology state");
   if (document.format !== TOPOLOGY_STATE_FORMAT) fail("UNSUPPORTED_FORMAT", "Unsupported topology state format.");
-  if (document.schemaVersion !== TOPOLOGY_STATE_SCHEMA_VERSION) {
+  if (document.schemaVersion !== TOPOLOGY_STATE_SCHEMA_VERSION && document.schemaVersion !== DICTIONARY_STATE_SCHEMA_VERSION) {
     fail("UNSUPPORTED_STATE_SCHEMA", "Unsupported topology state schema version.");
   }
   if (document.contractVersion !== BOARD_TOPOLOGY_CONTRACT_VERSION) {
@@ -471,7 +536,17 @@ export function encodeTopologyState(board, ruleState, limits = {}) {
   const resolvedLimits = mergeLimits(limits);
   const compiledBoard = canonicalBoardFromInput(board, limits);
   const document = stateDocumentFromCompiledBoard(compiledBoard, ruleState, resolvedLimits);
-  if (stateByteLength(document) > resolvedLimits.maxStateBytes) {
+  const history = document.ruleState.historyHashes;
+  const historyChars = history.reduce((sum, hash) => sum + hash.length, 0);
+  // Public replay commitments include the wire document. Preserve the exact
+  // v1 bytes for every position that fitted the original 1 MiB contract.
+  let bytes = historyChars > V1_WIRE_LIMIT ? Infinity : stateByteLength(document);
+  if (bytes > V1_WIRE_LIMIT) {
+    document.schemaVersion = DICTIONARY_STATE_SCHEMA_VERSION;
+    document.ruleState.historyHashes = packHistory(history, resolvedLimits.maxStateBytes);
+    bytes = stateByteLength(document);
+  }
+  if (bytes > resolvedLimits.maxStateBytes) {
     fail("LIMIT_EXCEEDED", "Topology state exceeds maxStateBytes.");
   }
   return cloneJson(document, "topology state");
@@ -497,11 +572,15 @@ export function decodeTopologyState(json, limits = {}) {
     fail("NONCANONICAL_DEFINITION", "Stored boardDefinition is not canonical; it cannot be silently rewritten.");
   }
   const strategies = normalizeStrategies(input.strategies, compiledBoard.rules);
-  const ruleState = normalizeRuleState(input.ruleState, compiledBoard, resolvedLimits);
+  assertPlainObject(input.ruleState, "ruleState");
+  const rawRuleState = input.schemaVersion === DICTIONARY_STATE_SCHEMA_VERSION
+    ? { ...input.ruleState, historyHashes: unpackHistory(input.ruleState.historyHashes, resolvedLimits) }
+    : input.ruleState;
+  const ruleState = normalizeRuleState(rawRuleState, compiledBoard, resolvedLimits);
   if (useDefaults && !cached) lastDecodedBoard = { text: definitionText, board: compiledBoard };
   return {
     format: TOPOLOGY_STATE_FORMAT,
-    schemaVersion: TOPOLOGY_STATE_SCHEMA_VERSION,
+    schemaVersion: input.schemaVersion,
     contractVersion: BOARD_TOPOLOGY_CONTRACT_VERSION,
     board: compiledBoard,
     boardDefinition: cloneJson(compiledBoard.definition, "compiled definition"),

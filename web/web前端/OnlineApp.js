@@ -66,7 +66,6 @@ import {
 } from "./TutorialRunner.js?v=20261029-unified-r1";
 import {
   appendLocalGameAction,
-  appendTopologyLocalGameAction,
   clearLocalGameSession,
   clearTopologyLocalGameSession,
   createLocalGameSession,
@@ -3716,7 +3715,6 @@ const App = {
     const tutorialResultSnapshot = shallowRef(null);
     const tutorialRestrictionObserved = ref(false);
     const localGameActions = ref([]);
-    let topologyLocalSession = storedTopologyDecoded ? storedTopologyGame : null;
     const contributionState = ref({ enabled: false, pending: 0, status: "off", receipt: null });
     const contribution = new TrainingContribution({ onChange: (state) => { contributionState.value = state; } });
     contributionState.value = contribution.snapshot();
@@ -5169,7 +5167,6 @@ const App = {
           topologyActionsForController(localGameActions.value, engine.boardHash),
           topologySessionMetadata(),
         );
-        topologyLocalSession = session;
         return persistTopologyLocalGameSession(session);
       } catch (error) {
         console.warn("Could not persist topology local match.", error);
@@ -5319,7 +5316,6 @@ const App = {
       undoUsage.value = normalizeUndoUsage();
       invalidateContributionTicket();
       localGamePositionRevision.value = -1;
-      topologyLocalSession = null;
       clearLocalGameSession();
       clearTopologyLocalGameSession();
     };
@@ -5350,34 +5346,12 @@ const App = {
           console.warn("Topology controller emitted an invalid local action.", action);
           return;
         }
-        let nextSession;
-        try {
-          const encodedState = engine.encodeTopologyState();
-          const baseSession = topologyLocalSession ?? createTopologyLocalGameSession(
-            encodedState,
-            topologyActionsForController(localGameActions.value, engine.boardHash),
-            topologySessionMetadata(),
-          );
-          // appendTopologyLocalGameAction validates the action family and the
-          // canonical board identity while the state is still isolated.
-          nextSession = appendTopologyLocalGameAction(
-            baseSession,
-            topologyAction,
-            encodedState,
-            topologySessionMetadata(),
-          );
-        } catch (error) {
-          console.warn("Could not append topology local action.", error);
-          return;
-        }
-        if (!nextSession) return;
-        const nextUndoUsage = recordUndoAction(undoUsage.value, action.player);
-        const saved = persistTopologyLocalGameSession(nextSession);
-        topologyLocalSession = nextSession;
-        undoUsage.value = nextUndoUsage;
+        // The move has already been played. A failed save must still leave
+        // the complete in-memory log available to retry, export and undo.
+        undoUsage.value = recordUndoAction(undoUsage.value, action.player);
         localGameActions.value = [...localGameActions.value, topologyAction];
         localGamePositionRevision.value = nextState.positionRevision;
-        recordLocalSaveResult(saved);
+        recordLocalSaveResult(persistTopologyMatch());
         return;
       }
 
@@ -6272,7 +6246,6 @@ const App = {
             selectedTopologySource.value = inferSavedTopologyPreset(restoredSettings.boardDefinition)?.preset
               ?? (language.value === "zh" ? "已恢复的本地对局" : "restored local match");
             topologyDefinitionText.value = JSON.stringify(restoredSettings.boardDefinition, null, 2);
-            topologyLocalSession = tutorialReturnTopologySession;
           }
         } else if (isTopologyGameSettings(normalGameSettings)) {
           if (!normalGameSettings.boardDefinition) {
