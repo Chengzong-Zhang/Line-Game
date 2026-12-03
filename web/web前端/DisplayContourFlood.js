@@ -1,57 +1,64 @@
-// The contour solver uses an isolated triangular lattice. One 32-bit word
-// holds a whole row of the common workspaces, including both ends of a seam
-// chart after it has been translated into this local coordinate system.
+// Display contours live on an isolated triangular lattice with six axial
+// neighbors. Up to 32 columns fit in one word, including seam chart copies.
 export function createDisplayContourFlood(engine) {
   const size = engine.gridSize;
   if (engine.boardShape !== "triangle" || size > 32) return null;
-  const valid = new Int32Array(size + 2);
-  const boundary = new Int32Array(size + 2);
-  const open = new Int32Array(size + 2);
-  for (let y = 0; y < size; y++) {
-    const width = size - y;
-    valid[y + 1] = 0xffffffff >>> (32 - width);
-    boundary[y + 1] = y === 0 ? valid[1] : 1 | (1 << (width - 1));
-  }
+  const walls = new Int32Array(size + 2);
   const { validPositions, _keyToIdx: indices } = engine;
   return polygon => {
-    open.set(valid);
+    walls.fill(0);
+    let first = size + 1, last = 0;
     for (const [x, y] of polygon) {
-      if (Number.isInteger(x) && Number.isInteger(y) && x >= 0 && y >= 0 && x + y < size) {
-        open[y + 1] &= ~(1 << x);
+      if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x + y >= size) continue;
+      const row = y + 1, bit = 1 << x;
+      if (!walls[row]) {
+        first = Math.min(first, row);
+        last = Math.max(last, row);
       }
+      walls[row] |= bit;
     }
-    // Keep each result independent. The caller can query an earlier
-    // candidate while evaluating another wall on the same workspace.
-    const water = new Int32Array(size + 2);
-    let step = 1, changed;
-    do {
+    // The caller may retain this snapshot across subsequent contour trials.
+    const covered = new Int32Array(walls);
+    let firstGap = size + 1, lastGap = 0;
+    for (let row = first + 1; row < last; row++) {
+      // Beyond either end wall, an empty point can escape horizontally.
+      // On the first and last wall rows it can escape vertically as well.
+      const wall = walls[row];
+      const between = -(wall & -wall) & (0xffffffff >>> Math.clz32(wall));
+      if (!(between & ~wall)) continue;
+      covered[row] = between;
+      firstGap = Math.min(firstGap, row);
+      lastGap = row;
+    }
+    // Only runs between walls could still be enclosed. Remove entire runs
+    // reached from adjacent exterior rows, including diagonal axial steps.
+    let step = 1, changed = firstGap <= lastGap;
+    while (changed) {
       changed = false;
-      for (let row = step === 1 ? 1 : size; row >= 1 && row <= size; row += step) {
-        // From the row above, axial neighbors arrive at x or x-1.
-        // From the row below they arrive at x or x+1.
-        const above = water[row - 1], below = water[row + 1];
-        let dry = open[row] & ~water[row];
-        let seeds = dry & (boundary[row] | above | (above >>> 1) | below | (below << 1));
-        if (!seeds) continue;
-        changed = true;
-        // A horizontal run is connected. Clear its lowest contiguous group
-        // of set bits at once and flood the entire run if any seed reaches it.
-        while (seeds) {
-          const rest = dry & (dry + (dry & -dry));
-          const run = dry ^ rest;
-          if (run & seeds) {
-            water[row] |= run;
-            seeds &= ~run;
+      for (let row = step > 0 ? firstGap : lastGap; row >= firstGap && row <= lastGap; row += step) {
+        let gaps = covered[row] & ~walls[row];
+        const above = ~covered[row - 1], below = ~covered[row + 1];
+        let exits = gaps & (above | (above >>> 1) | below | (below << 1));
+        while (exits) {
+          const rest = gaps & (gaps + (gaps & -gaps));
+          const run = gaps ^ rest;
+          if (run & exits) {
+            covered[row] ^= run;
+            exits &= ~run;
+            changed = true;
           }
-          dry = rest;
+          gaps = rest;
         }
       }
       step = -step;
-    } while (changed);
+    }
     let count = 0;
-    for (let row = 1; row <= size; row++) {
-      let bits = valid[row] & ~water[row];
-      while (bits) { bits &= bits - 1; count++; }
+    for (let row = first; row <= last; row++) {
+      // Population count in pairs, nibbles, then bytes of the row word.
+      let bits = covered[row];
+      bits -= (bits >>> 1) & 0x55555555;
+      bits = (bits & 0x33333333) + ((bits >>> 2) & 0x33333333);
+      count += Math.imul((bits + (bits >>> 4)) & 0x0f0f0f0f, 0x01010101) >>> 24;
     }
     return {
       size: count,
@@ -59,7 +66,7 @@ export function createDisplayContourFlood(engine) {
         const index = indices.get(key);
         if (index === undefined) return false;
         const [x, y] = validPositions[index];
-        return (water[y + 1] & (1 << x)) === 0;
+        return (covered[y + 1] & (1 << x)) !== 0;
       },
     };
   };

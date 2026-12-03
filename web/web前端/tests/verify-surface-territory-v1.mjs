@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { computeTerritory } from "../SurfaceTerritory.js";
+import { computeTerritory, createTerritoryCalculator } from "../SurfaceTerritory.js";
 
 const graph = (sampleIds, links, boundary = []) => ({
   sampleIds,
@@ -27,6 +27,11 @@ const occupiedDonut = computeTerritory(ring, {
 }, "BLACK");
 assert.equal(occupiedDonut.area, 6);
 assert.deepEqual(occupiedDonut.enclosedSampleIds, []);
+const scoreRing = createTerritoryCalculator(ring);
+const saved = scoreRing(ringPosition, "BLACK");
+const open = { ownedSampleIdsByPlayer: { BLACK: ringPosition.ownedSampleIdsByPlayer.BLACK.slice(1) } };
+assert.deepEqual(scoreRing(open, "BLACK"), computeTerritory(ring, open, "BLACK"));
+assert.deepEqual(saved, safeDonut, "a later open region cannot alter an earlier score");
 
 const pockets = graph(["wallA", "wallB", "safe", "enemy", "outside"], [], ["outside"]);
 connect(pockets, "wallA", "safe");
@@ -58,6 +63,9 @@ const weighted = graph(["a", "b"], [], []);
 connect(weighted, "a", "b");
 weighted.sampleWeights = { a: 2, b: 3 };
 assert.equal(computeTerritory(weighted, { samplesByPlayer: { BLACK: { nodeSampleIds: ["a"] } } }, "BLACK").area, 5);
+weighted.realBoundarySampleIds.push("b");
+assert.equal(computeTerritory(weighted, { ownedSampleIdsByPlayer: { BLACK: ["a"] } }, "BLACK").area, 2,
+  "one-shot calls still validate the current board and see boundary edits");
 
 assert.throws(() => computeTerritory(closed, {
   ownedSampleIdsByPlayer: { BLACK: ["wall"], WHITE: ["wall"] },

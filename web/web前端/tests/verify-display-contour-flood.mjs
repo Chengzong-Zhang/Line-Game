@@ -29,6 +29,16 @@ const small = workspace(4), smallFlood = createDisplayContourFlood(small);
 for (let mask = 0; mask < 2 ** small.validPositions.length; mask++) {
   compare(small, smallFlood, small.validPositions.filter((_, i) => mask & (1 << i)));
 }
+const board = workspace(12), flood = createDisplayContourFlood(board);
+const directions = [[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]];
+const ring = directions.map(([x,y]) => [4+x,4+y]);
+assert.equal(compare(board, flood, [...ring, ...ring, [0,0], [1,0]]).has('4,4'), true,
+  'a closed pocket survives duplicates and a disconnected open line');
+for (let i = 0; i < ring.length; i++) {
+  assert.equal(compare(board, flood, ring.filter((_, j) => i !== j)).has('4,4'), false);
+}
+const looseRing = directions.map(([x,y]) => [4+2*x,4+2*y]);
+assert.equal(compare(board, flood, looseRing).has('4,4'), false, 'escape can require a turn');
 let seed = 20261203;
 for (const size of [5, 15, 25, 31, 32]) {
   const engine = workspace(size), flood = createDisplayContourFlood(engine);

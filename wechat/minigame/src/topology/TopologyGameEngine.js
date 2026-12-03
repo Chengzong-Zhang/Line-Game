@@ -1,7 +1,7 @@
 import { compileBoard } from "./BoardCompiler.js?v=20261029-topology-round5";
 import { compareStableIdentifiers, stableStringify } from "./BoardDefinition.js?v=20261029-topology-round5";
 import { enumerateConnections, isExistingPathSegment, physicalPathKey } from "./BoardPaths.js?v=20261029-topology-round5";
-import { computeTerritory } from "./SurfaceTerritory.js?v=20261029-topology-round5";
+import { createTerritoryCalculator } from "./SurfaceTerritory.js?v=20261029-topology-round5";
 import { topologyStartingRoots, topologyStartingState } from "./TopologyStartingPoints.js?v=20261029-topology-round5";
 import {
   decodeTopologyState,
@@ -341,6 +341,7 @@ export class TopologyGameEngine {
     // start layout, freeze it back into the definition before exposing the
     // boardHash so saves, replays and rooms cannot describe a different game.
     this.compiledBoard = compiledBoardWithStarts(this.compiledBoard, selectedStarts);
+    this._scoreSurfaceTerritory = createTerritoryCalculator(this.compiledBoard);
     this.boardDefinition = cloneJson(this.compiledBoard.definition);
     this.boardHash = this.compiledBoard.boardHash;
     this.topologyContractVersion = this.compiledBoard.contractVersion;
@@ -928,17 +929,14 @@ export class TopologyGameEngine {
   _updateTerritories() {
     const position = this._topologyPositionForTerritory();
     for (const player of this.activePlayers) {
-      const result = computeTerritory(this.compiledBoard, position, player);
+      const result = this._scoreSurfaceTerritory(position, player);
       this.cachedTerritories[player] = {
         polygon: null,
         area: result.area,
         displayArea: result.area,
         renderPoints: sorted(new Set([...result.ownedSampleIds, ...result.enclosedSampleIds])),
         ...this._ownedTerritorySummary(player, result.ownedSampleIds),
-        components: result.components.map((component) => ({
-          ...component,
-          sampleIds: [...component.sampleIds],
-        })),
+        components: result.components,
       };
     }
     this._territoryCacheRevision = this._territoryStateRevision;
@@ -970,7 +968,7 @@ export class TopologyGameEngine {
           || component.sampleIds.some((id) => !this.positionKeys.has(id))
           || typeof component.counted !== "boolean"))) return false;
       const components = territory.components
-        ?? computeTerritory(this.compiledBoard, this._topologyPositionForTerritory(), player).components;
+        ?? this._scoreSurfaceTerritory(this._topologyPositionForTerritory(), player).components;
       const owned = this._ownedTerritorySummary(player, coverageByPlayer[player]);
       const area = owned.ownedArea + components.filter(component => component.counted)
         .reduce((sum, component) => sum + component.weight, 0);

@@ -1,6 +1,7 @@
 import { GameEngine, PLAYER_ORDER } from "./GameEngine.js?v=20261029-topology-round5";
 import { createOccurrenceExpander } from "./BoardPathProjection.js?v=20261029-topology-round5";
 import { createDisplayContourFlood } from "../../../../web/web前端/DisplayContourFlood.js";
+import { displayEdgeKey as edgeKey, enclosedFaceRegions, indexDisplayFaces } from "../../../../web/web前端/DisplayFaceFlood.js";
 
 // Display-only adaptation of the legacy right-hand contour, shortest-path
 // tightening and flood validation. The official topology area is never read or
@@ -8,7 +9,6 @@ import { createDisplayContourFlood } from "../../../../web/web前端/DisplayCont
 // copies with a chord. Ambiguous local adjacencies are left unpainted.
 const cache = new WeakMap();
 const keyOf = ([x, y]) => `${x},${y}`;
-const edgeKey = (a, b) => [a, b].sort().join("\0");
 const neighbors = [[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
 
 // Canvas fills all of one player's pieces in a single nonzero-winding path.
@@ -102,85 +102,6 @@ function clipToFace(polygon, triangle) {
   return output;
 }
 
-// Face-dual enclosure complements the chart contour where a genuine closed
-// wall surrounds only narrow faces and no interior canonical vertex exists.
-// A seam pairs edge occurrences, never merely equal endpoint IDs. On a closed
-// surface no outside is distinguished, so only a strict minority of all
-// faces smaller than the largest component is selected. Ties and an uncut
-// whole surface stay unpainted.
-function enclosedFaceRegions(snapshot, view, player, played, copies, countedFaces) {
-  const faces = view.faces ?? [];
-  const playerIndex = PLAYER_ORDER.indexOf(player);
-  if (playerIndex < 0 || !faces.length || !played.size) return [];
-  const occurrences = new Map(), groups = new Map();
-  for (const face of faces) for (let i=0;i<(face.copyIds?.length ?? 0);i++) {
-    const id = `${face.id}:${i}`, a=face.copyIds[i], b=face.copyIds[(i+1)%face.copyIds.length];
-    const key=edgeKey(a,b), item={id,face,key};
-    occurrences.set(id,item);
-    if (!groups.has(key)) groups.set(key,[]);
-    groups.get(key).push(item);
-  }
-  const seamMate = new Map();
-  for (const pair of view.seamPairs ?? []) {
-    seamMate.set(pair.edgeOccurrenceA,pair.edgeOccurrenceB);
-    seamMate.set(pair.edgeOccurrenceB,pair.edgeOccurrenceA);
-  }
-  const adjacency=new Map(faces.map(face=>[face.id,[]]));
-  const boundary=new Set(), wallFaces=new Set();
-  const visitedEdges=new Set();
-  for (const item of occurrences.values()) {
-    let group=groups.get(item.key) ?? [];
-    const seam=seamMate.get(item.id);
-    if (seam && occurrences.has(seam)) group=[item,occurrences.get(seam)];
-    const edgeId=group.map(x=>x.id).sort().join("\0");
-    if (visitedEdges.has(edgeId)) continue;
-    visitedEdges.add(edgeId);
-    const wall=group.some(x=>played.has(x.id));
-    if (wall) for (const x of group) wallFaces.add(x.face.id);
-    // An exposed edge is an escape only when it is not part of this player's
-    // wall. A played edge along a real boundary closes the face component;
-    // treating it as open loses enclosed triangles attached to that boundary.
-    if (group.length === 1) { if (!wall) boundary.add(item.face.id); continue; }
-    if (!wall) for (const x of group) for (const y of group) if (x.face.id !== y.face.id) adjacency.get(x.face.id).push(y.face.id);
-  }
-  const faceById=new Map(faces.map(face=>[face.id,face]));
-  const noRealBoundary=(view.realBoundarySegments ?? []).length === 0;
-  const counted = new Set((snapshot.territories?.[player]?.components ?? [])
-    .filter(component => component.counted).flatMap(component => component.sampleIds ?? []));
-  const seen=new Set(), regions=[], components=[];
-  for (const root of faces) {
-    if (seen.has(root.id)) continue;
-    const queue=[root.id], component=[]; seen.add(root.id);
-    let touchesBoundary=false, touchesWall=false, containsEnemy=false, containsCounted=false;
-    while (queue.length) {
-      const id=queue.pop(), face=faceById.get(id); component.push(face);
-      touchesBoundary ||= boundary.has(id); touchesWall ||= wallFaces.has(id);
-      containsEnemy ||= (face.copyIds ?? []).some(copyId=> {
-        const state=snapshot.boardStates[copies.get(copyId)?.canonicalVertexId];
-        return Number.isInteger(state) && state > 0 && state !== 1+2*playerIndex && state !== 2+2*playerIndex;
-      });
-      containsCounted ||= (face.copyIds ?? []).some(copyId=>counted.has(copies.get(copyId)?.canonicalVertexId));
-      for (const next of adjacency.get(id) ?? []) if (!seen.has(next)) {seen.add(next);queue.push(next);}
-    }
-    components.push({component,touchesBoundary,touchesWall,containsEnemy,containsCounted});
-  }
-  // Several noncontractible cuts can produce three or more components all
-  // smaller than half the surface. Never color all of them: components tied
-  // for largest supply no uniquely preferred outside and remain unpainted.
-  const maxSize=Math.max(...components.map(c=>c.component.length));
-  for (const {component,touchesBoundary,touchesWall,containsEnemy,containsCounted} of components) {
-    if (touchesBoundary || !touchesWall || containsEnemy
-      || (noRealBoundary && !containsCounted && (component.length*2 >= faces.length || component.length === maxSize))) continue;
-    for (const face of component) {
-      const vertices=(face.copyIds ?? []).map(id=>copies.get(id));
-      if (vertices.length !== 3 || !vertices.every(Boolean)) continue;
-      if (containsCounted) countedFaces.add(face.id);
-      regions.push({player, faceId:face.id, chartId:vertices[0].chartId ?? "chart:0", kind:"face", polygon:vertices.map(c=>[...c.coordinate])});
-    }
-  }
-  return regions;
-}
-
 export function buildTopologyTerritoryDisplay(snapshot) {
   if (!snapshot || typeof snapshot !== "object") return [];
   const signature = JSON.stringify([snapshot.boardStates, snapshot.territoryPending, snapshot.territories, snapshot.topologyPaths]);
@@ -193,19 +114,16 @@ export function buildTopologyTerritoryDisplay(snapshot) {
   const expand = createOccurrenceExpander(view);
   const walls = new Map();
   const enclosedRegions = [];
+  let faceGraph;
+  const getFaceGraph = () => faceGraph ??= indexDisplayFaces(view);
   for (const player of PLAYER_ORDER) {
     const paths = snapshot.topologyPaths?.[player];
     if (!paths?.length) continue;
     const played = new Set(expand(paths.flatMap(path => path.edgeOccurrences ?? [])));
     const countedFaces = new Set();
-    enclosedRegions.push(...enclosedFaceRegions(snapshot, view, player, played, byId, countedFaces));
+    if (played.size) enclosedRegions.push(...enclosedFaceRegions(getFaceGraph(), snapshot, player,
+      PLAYER_ORDER.indexOf(player), played, byId, countedFaces));
     walls.set(player, { played, countedFaces });
-  }
-  const edges = new Set();
-  for (const face of view.faces ?? []) {
-    for (let i = 0; i < (face.copyIds?.length ?? 0); i++) {
-      edges.add(edgeKey(face.copyIds[i], face.copyIds[(i + 1) % face.copyIds.length]));
-    }
   }
   // For a quotient surface there is no globally distinguished outside. A
   // canonical flood component identifies the counted side without inventing
@@ -267,7 +185,7 @@ export function buildTopologyTerritoryDisplay(snapshot) {
         const pieceHasCountedSide = piece.some(copy => countedFaceCopies.has(copy.id));
         if (byCoordinate.size !== piece.length || !piece.every(c => neighbors.every(([dx,dy]) => {
           const other = byCoordinate.get(keyOf([c.coordinate[0]+dx,c.coordinate[1]+dy]));
-          return !other || edges.has(edgeKey(c.id, other.id));
+          return !other || getFaceGraph().localEdges.has(edgeKey(c.id, other.id));
         }))) continue;
         const chart = copies.filter(c => (c.chartId ?? "chart:0") === (piece[0].chartId ?? "chart:0"));
         const minX = Math.min(...chart.map(c=>c.coordinate[0])), minY = Math.min(...chart.map(c=>c.coordinate[1]));
@@ -350,7 +268,7 @@ export function buildTopologyTerritoryDisplay(snapshot) {
       const ownedByCoord = new Map(owned.map((c) => [keyOf(c.coordinate), c]));
       const safe = owned.every((c) => neighbors.every(([dx,dy]) => {
         const other = ownedByCoord.get(keyOf([c.coordinate[0] + dx, c.coordinate[1] + dy]));
-        return !other || edges.has(edgeKey(c.id, other.id));
+        return !other || getFaceGraph().localEdges.has(edgeKey(c.id, other.id));
       }));
       if (!safe) continue;
       const nodes = owned.filter((c) => snapshot.boardStates[c.canonicalVertexId] === stateNode).map((c) => shift(c.coordinate));
