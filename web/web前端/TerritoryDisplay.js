@@ -1,5 +1,6 @@
 import { GameEngine, PLAYER_ORDER } from "./GameEngine.js?v=20261029-unified-r1";
-import { expandPathEdgeOccurrences } from "./BoardPathProjection.js?v=20261029-unified-r1";
+import { createOccurrenceExpander } from "./BoardPathProjection.js?v=20261029-unified-r1";
+import { createDisplayContourFlood } from "./DisplayContourFlood.js";
 
 // Display-only adaptation of the legacy right-hand contour, shortest-path
 // tightening and flood validation. The official topology area is never read or
@@ -34,6 +35,8 @@ function makeDisplayWorkspace(size) {
     engine.grid = new Map();
     engine._initGrid();
   }
+  const flood = createDisplayContourFlood(engine);
+  if (flood) engine._getCoveredPoints = flood;
   return engine;
 }
 
@@ -105,12 +108,10 @@ function clipToFace(polygon, triangle) {
 // surface no outside is distinguished, so only a strict minority of all
 // faces smaller than the largest component is selected. Ties and an uncut
 // whole surface stay unpainted.
-function enclosedFaceRegions(snapshot, view, player, { countedOnly = false } = {}) {
-  const faces = view.faces ?? [], copies = new Map((view.pointCopies ?? []).map(c=>[c.id,c]));
+function enclosedFaceRegions(snapshot, view, player, played, copies, countedFaces) {
+  const faces = view.faces ?? [];
   const playerIndex = PLAYER_ORDER.indexOf(player);
-  if (playerIndex < 0 || !faces.length) return [];
-  const played = new Set(expandPathEdgeOccurrences(view, (snapshot.topologyPaths?.[player] ?? []).flatMap(path=>path.edgeOccurrences ?? [])));
-  if (!played.size) return [];
+  if (playerIndex < 0 || !faces.length || !played.size) return [];
   const occurrences = new Map(), groups = new Map();
   for (const face of faces) for (let i=0;i<(face.copyIds?.length ?? 0);i++) {
     const id = `${face.id}:${i}`, a=face.copyIds[i], b=face.copyIds[(i+1)%face.copyIds.length];
@@ -169,11 +170,12 @@ function enclosedFaceRegions(snapshot, view, player, { countedOnly = false } = {
   const maxSize=Math.max(...components.map(c=>c.component.length));
   for (const {component,touchesBoundary,touchesWall,containsEnemy,containsCounted} of components) {
     if (touchesBoundary || !touchesWall || containsEnemy
-      || (countedOnly && !containsCounted)
-      || (!countedOnly && noRealBoundary && !containsCounted && (component.length*2 >= faces.length || component.length === maxSize))) continue;
+      || (noRealBoundary && !containsCounted && (component.length*2 >= faces.length || component.length === maxSize))) continue;
     for (const face of component) {
       const vertices=(face.copyIds ?? []).map(id=>copies.get(id));
-      if (vertices.length === 3 && vertices.every(Boolean)) regions.push({player, faceId:face.id, chartId:vertices[0].chartId ?? "chart:0", kind:"face", polygon:vertices.map(c=>[...c.coordinate])});
+      if (vertices.length !== 3 || !vertices.every(Boolean)) continue;
+      if (containsCounted) countedFaces.add(face.id);
+      regions.push({player, faceId:face.id, chartId:vertices[0].chartId ?? "chart:0", kind:"face", polygon:vertices.map(c=>[...c.coordinate])});
     }
   }
   return regions;
@@ -187,6 +189,18 @@ export function buildTopologyTerritoryDisplay(snapshot) {
   const copies = view?.pointCopies ?? [];
   if (!copies.length || !snapshot.boardStates) return [];
   const displayContour = createDisplayContourSolver();
+  const byId = new Map(copies.map(copy => [copy.id, copy]));
+  const expand = createOccurrenceExpander(view);
+  const walls = new Map();
+  const enclosedRegions = [];
+  for (const player of PLAYER_ORDER) {
+    const paths = snapshot.topologyPaths?.[player];
+    if (!paths?.length) continue;
+    const played = new Set(expand(paths.flatMap(path => path.edgeOccurrences ?? [])));
+    const countedFaces = new Set();
+    enclosedRegions.push(...enclosedFaceRegions(snapshot, view, player, played, byId, countedFaces));
+    walls.set(player, { played, countedFaces });
+  }
   const edges = new Set();
   for (const face of view.faces ?? []) {
     for (let i = 0; i < (face.copyIds?.length ?? 0); i++) {
@@ -198,7 +212,6 @@ export function buildTopologyTerritoryDisplay(snapshot) {
   // one; represent it with actual triangular faces, not vertex-sized tiles.
   // Owned-only faces require all three genuine played edge occurrences.
   if (snapshot.boardDefinition?.seamPairs?.length) {
-    const byId = new Map(copies.map(copy => [copy.id, copy]));
     const displayEdges = new Map((view.displayEdges ?? []).map(edge => [edge.id, edge]));
     const regions = [];
     for (const [player, territory] of Object.entries(snapshot.territories ?? {})) {
@@ -209,20 +222,18 @@ export function buildTopologyTerritoryDisplay(snapshot) {
       // counted is on the counted side of the wall. Alias copies and boundary
       // vertices occur on both sides. Resolve the side using actual face-edge
       // adjacency first, then admit only faces in that counted component.
-      const countedFaces = new Set(enclosedFaceRegions(snapshot, view, player, {countedOnly:true}).map(part=>part.faceId));
+      const countedFaces = walls.get(player)?.countedFaces ?? new Set();
       const countedFaceCopies = new Set((view.faces ?? []).filter(face=>countedFaces.has(face.id)).flatMap(face=>face.copyIds ?? []));
       const playedEdges = new Set();
       const adjacency = new Map();
-      for (const path of snapshot.topologyPaths?.[player] ?? []) {
-        for (const occurrence of expandPathEdgeOccurrences(view, path.edgeOccurrences ?? [])) {
-          const edge = displayEdges.get("guide:" + occurrence) ?? displayEdges.get(occurrence);
-          const ids = edge?.copyIds ?? [edge?.fromCopyId, edge?.toCopyId];
-          if (ids.length === 2 && ids.every(id => byId.has(id))) {
-            playedEdges.add(edgeKey(...ids));
-            for (const [a,b] of [ids, [...ids].reverse()]) {
-              if (!adjacency.has(a)) adjacency.set(a, new Set());
-              adjacency.get(a).add(b);
-            }
+      for (const occurrence of walls.get(player)?.played ?? []) {
+        const edge = displayEdges.get("guide:" + occurrence) ?? displayEdges.get(occurrence);
+        const ids = edge?.copyIds ?? [edge?.fromCopyId, edge?.toCopyId];
+        if (ids.length === 2 && ids.every(id => byId.has(id))) {
+          playedEdges.add(edgeKey(...ids));
+          for (const [a,b] of [ids, [...ids].reverse()]) {
+            if (!adjacency.has(a)) adjacency.set(a, new Set());
+            adjacency.get(a).add(b);
           }
         }
       }
@@ -302,7 +313,7 @@ export function buildTopologyTerritoryDisplay(snapshot) {
         }
       }
     }
-    for (const player of PLAYER_ORDER) regions.push(...enclosedFaceRegions(snapshot, view, player));
+    for (const region of enclosedRegions) regions.push(region);
     orientPieces(regions);
     cache.set(snapshot, { signature, polygons: regions });
     return regions;
@@ -366,9 +377,7 @@ export function buildTopologyTerritoryDisplay(snapshot) {
   }
   // Closed enemy-free components are independent of whether another piece of
   // this player's native contour was rendered elsewhere on the chart.
-  for (const player of PLAYER_ORDER) {
-    polygons.push(...enclosedFaceRegions(snapshot, view, player));
-  }
+  for (const region of enclosedRegions) polygons.push(region);
   orientPieces(polygons);
   cache.set(snapshot, { signature, polygons });
   return polygons;
